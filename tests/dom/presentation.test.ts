@@ -1,0 +1,225 @@
+/**
+ * @vitest-environment jsdom
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { connectAudio } from '../../js/modules/audio/audio-director.ts';
+import type { AudioPort, MusicId, SoundId } from '../../js/modules/audio/audio-port.ts';
+import { EventBus } from '../../js/modules/core/event-bus.ts';
+import { GamepadInput, readSnapshot } from '../../js/modules/input/input-snapshot.ts';
+import { KeyboardInput } from '../../js/modules/input/keyboard-input.ts';
+import { TouchInput } from '../../js/modules/input/touch-input.ts';
+import { DEFAULT_BINDINGS } from '../../js/modules/persistence/settings.ts';
+import { Effects } from '../../js/modules/render/effects.ts';
+import { Renderer } from '../../js/modules/render/renderer.ts';
+import { SpriteCache, spriteNames } from '../../js/modules/render/sprite-cache.ts';
+import { byId } from '../../js/modules/ui/dom.ts';
+import type { GameEvents } from '../../js/modules/world/events.ts';
+import { botInput } from '../helpers/bot.ts';
+import { installCanvas, loadIndexHtml } from '../helpers/dom-doubles.ts';
+import { newWorld, run } from '../helpers/world.ts';
+
+beforeEach(() => {
+  loadIndexHtml();
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+class RecordingAudio implements AudioPort {
+  readonly sounds: SoundId[] = [];
+  readonly music: (MusicId | null)[] = [];
+  unlock(): Promise<void> {
+    return Promise.resolve();
+  }
+  play(id: SoundId): void {
+    this.sounds.push(id);
+  }
+  playMusic(id: MusicId | null): void {
+    this.music.push(id);
+  }
+  readonly settings: string[] = [];
+  setMuted(muted: boolean): void {
+    this.settings.push(`muted:${String(muted)}`);
+  }
+  setVolume(bus: string, value: number): void {
+    this.settings.push(`${bus}:${String(value)}`);
+  }
+}
+
+describe('audio director', () => {
+  it('plays sounds and music for a real game session', () => {
+    const audio = new RecordingAudio();
+    const world = newWorld({ startLevel: 15, seed: 3 });
+    world.player.lives = 9;
+    const off = connectAudio(world.events, audio);
+    run(world, 40, botInput);
+    expect(audio.sounds.length).toBeGreaterThan(0);
+    expect(audio.music).toContain('boss-theme');
+    off();
+    const before = audio.sounds.length;
+    run(world, 5, botInput);
+    expect(audio.sounds.length).toBe(before);
+  });
+
+  it('maps every collectable and outcome event', () => {
+    const audio = new RecordingAudio();
+    const events = new EventBus<GameEvents>();
+    connectAudio(events, audio);
+    for (const kind of ['goldStar', 'greenStar', 'blueStar', 'purpleStar', 'redRocket', 'azureBomb'] as const) {
+      events.emit('collectable:collected', { kind, score: 1, combo: 0, pos: { x: 0, y: 0 } });
+    }
+    events.emit('game:over', { score: 1, level: 1, canContinue: false });
+    events.emit('game:victory', { score: 1 });
+    expect(new Set(audio.sounds).size).toBeGreaterThanOrEqual(6);
+  });
+});
+
+describe('effects', () => {
+  it('spawns particles and popups from events and decays them', () => {
+    const fx = new Effects();
+    const events = new EventBus<GameEvents>();
+    fx.connect(events, () => ({ x: 100, y: 100 }));
+    events.emit('enemy:killed', { id: 1, type: 'rammer.teal', points: 10, cause: 'ionPulse', pos: { x: 5, y: 5 } });
+    events.emit('player:hit', { livesLeft: 2, source: 'contact' });
+    expect(fx.particles.length).toBeGreaterThan(0);
+    expect(fx.shake).toBeGreaterThan(0);
+    for (let i = 0; i < 300; i++) fx.update(1 / 60);
+    expect(fx.particles).toHaveLength(0);
+    expect(fx.shake).toBe(0);
+  });
+
+  it('uses fewer particles with reduced motion', () => {
+    const normal = new Effects();
+    const reduced = new Effects();
+    reduced.reducedMotion = true;
+    normal.burst({ x: 0, y: 0 }, '#fff', 20, 100);
+    reduced.burst({ x: 0, y: 0 }, '#fff', 20, 100);
+    expect(reduced.particles.length).toBeLessThan(normal.particles.length);
+    normal.clear();
+    expect(normal.particles).toHaveLength(0);
+  });
+});
+
+describe('renderer', () => {
+  it('draws every layer of live worlds without throwing', () => {
+    const rec = installCanvas();
+    const fx = new Effects();
+    const renderer = new Renderer(byId('arena', HTMLCanvasElement), new SpriteCache(), fx);
+    renderer.render(null, 1, 1 / 60);
+    for (const level of [1, 15, 30, 45, 60, 75, 44]) {
+      const world = newWorld({ startLevel: level, seed: level });
+      world.player.lives = 9;
+      world.player.starPower = 2;
+      fx.connect(world.events, () => world.player.pos);
+      for (let i = 0; i < 20; i++) {
+        run(world, 0.5, botInput);
+        renderer.render(world, 0.5, 1 / 60);
+      }
+    }
+    renderer.reducedMotion = true;
+    renderer.render(newWorld(), 1, 1 / 60);
+    renderer.dispose();
+    expect(rec.calls).toContain('fillRect');
+    expect(rec.calls).toContain('setLineDash');
+    expect(rec.calls).toContain('ResizeObserver.disconnect');
+  });
+
+  it('lists every design sprite and returns null before loading', () => {
+    installCanvas();
+    expect(spriteNames()).toContain('player-avatar');
+    expect(new SpriteCache().get('player-avatar', '#fff', 32)).toBeNull();
+  });
+});
+
+describe('input', () => {
+  const keyboard = (enabled = true): { kb: KeyboardInput; actions: string[] } => {
+    const actions: string[] = [];
+    const kb = new KeyboardInput(window, {
+      bindings: () => DEFAULT_BINDINGS,
+      enabled: () => enabled,
+      onAction: (a) => actions.push(a),
+    });
+    return { kb, actions };
+  };
+  const key = (type: 'keydown' | 'keyup', code: string, repeat = false): void => {
+    window.dispatchEvent(new KeyboardEvent(type, { code, repeat }));
+  };
+
+  it('maps held keys to movement and presses to edges', () => {
+    const { kb, actions } = keyboard();
+    const pad = new GamepadInput();
+    key('keydown', 'KeyD');
+    key('keydown', 'KeyW');
+    const shieldCode = DEFAULT_BINDINGS.shield[0] ?? '';
+    key('keydown', shieldCode);
+    key('keydown', shieldCode, true);
+    expect(readSnapshot(kb, null, pad)).toEqual({ moveX: 1, moveY: -1, shieldPressed: true, ionPressed: false });
+    expect(readSnapshot(kb, null, pad).shieldPressed).toBe(false);
+    key('keyup', 'KeyD');
+    expect(readSnapshot(kb, null, pad).moveX).toBe(0);
+    key('keydown', DEFAULT_BINDINGS.pause[0] ?? '');
+    expect(actions).toEqual(['pause']);
+    window.dispatchEvent(new Event('blur'));
+    expect(kb.held('up')).toBe(false);
+    kb.dispose();
+  });
+
+  it('ignores keys while disabled', () => {
+    const { kb, actions } = keyboard(false);
+    key('keydown', 'KeyD');
+    key('keydown', DEFAULT_BINDINGS.pause[0] ?? '');
+    expect(kb.held('right')).toBe(false);
+    expect(actions).toEqual([]);
+    kb.reset();
+    kb.dispose();
+  });
+
+  it('reads the touch stick and buttons', () => {
+    const stick = byId('touch-stick', HTMLElement);
+    stick.setPointerCapture = vi.fn();
+    vi.spyOn(stick, 'getBoundingClientRect').mockReturnValue(DOMRect.fromRect({ x: 0, y: 0, width: 120, height: 120 }));
+    const touch = new TouchInput({
+      stick,
+      knob: byId('touch-knob', HTMLElement),
+      shield: byId('touch-shield', HTMLButtonElement),
+      ion: byId('touch-ion', HTMLButtonElement),
+    });
+    const pointer = (type: string, x: number, y: number): void => {
+      const event = new MouseEvent(type, { clientX: x, clientY: y });
+      Object.defineProperty(event, 'pointerId', { value: 1 });
+      stick.dispatchEvent(event);
+    };
+    pointer('pointerdown', 60, 60);
+    pointer('pointermove', 180, 60);
+    expect(touch.move).toEqual({ x: 1, y: 0 });
+    pointer('pointerup', 0, 0);
+    expect(touch.move).toEqual({ x: 0, y: 0 });
+    byId('touch-ion', HTMLButtonElement).click();
+    expect(touch.takeIon()).toBe(true);
+    expect(touch.takeIon()).toBe(false);
+    byId('touch-shield', HTMLButtonElement).click();
+    expect(touch.takeShield()).toBe(true);
+  });
+
+  it('reads a gamepad stick with a dead zone and button edges', () => {
+    const pad = new GamepadInput();
+    const gamepad = (axes: number[], pressed: number[]): Gamepad =>
+      ({
+        connected: true,
+        axes,
+        buttons: Array.from({ length: 10 }, (_, i) => ({ pressed: pressed.includes(i), touched: false, value: 0 })),
+      }) as unknown as Gamepad;
+    pad.poll([null, gamepad([0.1, 0.1], [])]);
+    expect(pad.move).toEqual({ x: 0, y: 0 });
+    pad.poll([gamepad([0.8, 0], [0, 9])]);
+    expect(pad.move).toEqual({ x: 0.8, y: 0 });
+    expect(pad.takePause()).toBe(true);
+    pad.poll([gamepad([0.8, 0], [0, 9])]);
+    expect(pad.takePause()).toBe(false);
+    expect(pad.take(0)).toBe(true);
+    pad.poll([]);
+    expect(pad.move).toEqual({ x: 0, y: 0 });
+  });
+});

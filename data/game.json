@@ -1,0 +1,136 @@
+{
+  "arena": { "width": 1280, "height": 720, "wallMargin": 4, "spawnWallMargin": 80 },
+  "spawnSafety": { "enemy": 300, "goldStar": 150, "bomb": 120, "bombFromBoss": 160 },
+  "player": {
+    "size": 48,
+    "hurtRadius": 16,
+    "pickupRadius": 28,
+    "maxSpeed": 300,
+    "accelTau": 0.08,
+    "decelTau": 0.1,
+    "wallDecelTau": 0.05,
+    "wallSlowZone": 40,
+    "facingSmoothing": 0.2,
+    "startLives": 3,
+    "maxLives": 9,
+    "invulnerability": 2.0,
+    "mercyRadius": 120,
+    "inputBuffer": 0.15,
+    "assistLives": 2,
+    "assistSpeed": 0.8
+  },
+  "scoring": {
+    "goldStar": 2,
+    "greenStar": 1,
+    "blueStar": 2,
+    "purplePerEnemy": 1,
+    "azureBomb": 1,
+    "starPowerKillBonus": 5,
+    "comboThreshold": 5,
+    "comboMultiplier": 2,
+    "levelClearPerLevel": 10,
+    "noHitPerLevel": 5,
+    "bossNoHitShare": 0.5
+  },
+  "combo": { "window": 3.0 },
+  "levelFlow": {
+    "intro": 1.5,
+    "clear": 2.0,
+    "bossIntro": 2.5,
+    "bossDefeat": 3.0,
+    "goal": 10,
+    "spawnStagger": 0.3,
+    "portal": 1.0,
+    "respawnDelay": 4.0
+  },
+  "collectables": {
+    "kinds": {
+      "goldStar": { "life": 10, "max": 5, "radius": 14, "sprite": "collectable-gold-star" },
+      "greenStar": { "life": 8, "max": 1, "radius": 14, "sprite": "collectable-green-star" },
+      "blueStar": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-blue-star" },
+      "purpleStar": { "life": 6, "max": 1, "radius": 14, "sprite": "collectable-purple-star" },
+      "redRocket": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-red-rocket" },
+      "azureBomb": { "life": 5, "max": 6, "radius": 16, "sprite": "collectable-azure-bomb" }
+    },
+    "blinkLast": 3,
+    "gold": { "base": 2.5, "perLevel": 0.05, "min": 0.5, "firstDelay": 1.0 },
+    "green": { "fromLevel": 4, "firstAt": 3, "secondAt": 7, "secondChance": 0.5 },
+    "blue": { "firstLevel": 6, "every": 5, "at": 4, "randomFrom": 16, "randomChance": 0.1 },
+    "purple": { "fromLevel": 10, "combo": 5, "maxPerLevel": 2 },
+    "red": { "firstLevel": 13, "every": 3, "at": 5 },
+    "boss": {
+      "bombEvery": 5,
+      "bombCount": 3,
+      "bombFadeIn": 0.4,
+      "greenEvery": 25,
+      "greenLife": 8,
+      "blueEvery": 40,
+      "blueLife": 8,
+      "blueFromPhase": 2
+    }
+  },
+  "powerups": {
+    "starPower": { "duration": 10, "bossKnockback": 160 },
+    "shield": {
+      "base": { "duration": 10, "cooldown": 30, "freeze": 2 },
+      "extended": { "duration": 15, "cooldown": 25, "freeze": 3 },
+      "radius": 36,
+      "knockback": 140,
+      "bossKnockback": 100
+    },
+    "ionPulse": {
+      "base": { "radius": 225, "damage": 1, "cooldown": 25 },
+      "extended": { "radius": 300, "damage": 2, "cooldown": 20 },
+      "expandTime": 0.75,
+      "glow": 3
+    },
+    "radar": {
+      "base": { "warning": 3 },
+      "extended": { "warning": 5 },
+      "pingInterval": 2
+    },
+    "freeze": { "duration": 3, "bossSlow": 0.5 },
+    "purple": { "respawnPause": 3 }
+  },
+  "bossRules": {
+    "phase2": 0.66,
+    "phase3": 0.33,
+    "transition": 1.5,
+    "minTelegraph": 0.4,
+    "vulnerableMultiplier": 2,
+    "ionPulseHits": 3,
+    "starPowerHits": 3,
+    "eyeHits": 2,
+    "wallBoost": 1.5,
+    "wallBoostTime": 3,
+    "enrageScale": 0.7,
+    "minionCap": 6,
+    "contactKnockback": 120
+  },
+  "director": {
+    "tokenRecheck": 0.25,
+    "tokenRelease": 0.3,
+    "slots": 8,
+    "enemyProjectileCap": 160
+  },
+  "projectiles": {
+    "burstRadius": 8,
+    "meteorRadius": 12,
+    "bigMeteorRadius": 22,
+    "skullRadius": 12,
+    "missileRadius": 10
+  },
+  "scoreBounds": {
+    "comboCapPerLevel": 400,
+    "maxKillPointsPerSecond": [
+      { "fromLevel": 1, "value": 20 },
+      { "fromLevel": 16, "value": 40 },
+      { "fromLevel": 31, "value": 60 },
+      { "fromLevel": 46, "value": 80 },
+      { "fromLevel": 61, "value": 100 },
+      { "fromLevel": 76, "value": 200 }
+    ],
+    "minSecondsPerLevel": 12,
+    "minSecondsPerBoss": 30
+  }
+}

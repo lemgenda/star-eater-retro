@@ -1,0 +1,742 @@
+{
+  "bosses": [
+    {
+      "id": "meteorCommander",
+      "level": 15,
+      "hp": 20,
+      "bombDamage": 1,
+      "size": 96,
+      "reward": "radar",
+      "score": 500,
+      "enrageAfter": 180,
+      "baseCooldown": 2.0,
+      "sprite": "boss-meteor-commander",
+      "color": "#20b2aa",
+      "movement": {
+        "kind": "patrol",
+        "speed": 70,
+        "band": [
+          0.08,
+          0.35
+        ]
+      },
+      "vulnerability": [
+        {
+          "after": "orbitalStrike",
+          "duration": 4
+        }
+      ],
+      "phases": [
+        {
+          "cooldownScale": 1.0,
+          "telegraphScale": 1.0,
+          "attacks": [
+            {
+              "attack": "meteorSpread",
+              "weight": 60,
+              "params": {
+                "count": 5,
+                "speed": 180
+              }
+            },
+            {
+              "attack": "orbitalStrike",
+              "weight": 40,
+              "params": {
+                "track": 1.2,
+                "lock": 0.4,
+                "active": 0.5,
+                "width": 70
+              }
+            }
+          ]
+        },
+        {
+          "cooldownScale": 0.75,
+          "telegraphScale": 0.85,
+          "attacks": [
+            {
+              "attack": "meteorSpread",
+              "weight": 40,
+              "params": {
+                "count": 8,
+                "speed": 180
+              }
+            },
+            {
+              "attack": "orbitalStrike",
+              "weight": 30,
+              "params": {
+                "track": 1.2,
+                "lock": 0.4,
+                "active": 0.5,
+                "width": 70
+              }
+            },
+            {
+              "attack": "bigMeteor",
+              "weight": 30,
+              "params": {
+                "speed": 120,
+                "splitAfter": 2.5,
+                "splitCount": 3,
+                "splitSpeed": 180
+              }
+            }
+          ]
+        },
+        {
+          "cooldownScale": 0.5,
+          "telegraphScale": 0.7,
+          "attacks": [
+            {
+              "attack": "meteorSpread",
+              "weight": 35,
+              "params": {
+                "count": 12,
+                "speed": 180
+              }
+            },
+            {
+              "attack": "orbitalStrike",
+              "weight": 30,
+              "params": {
+                "track": 1.2,
+                "lock": 0.4,
+                "active": 0.5,
+                "width": 70
+              }
+            },
+            {
+              "attack": "bigMeteor",
+              "weight": 35,
+              "params": {
+                "speed": 120,
+                "splitAfter": 2.5,
+                "splitCount": 3,
+                "splitSpeed": 180
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "skullReaper",
+      "level": 30,
+      "hp": 50,
+      "bombDamage": 1,
+      "size": 100,
+      "reward": "shield",
+      "score": 1000,
+      "enrageAfter": 180,
+      "baseCooldown": 4.0,
+      "sprite": "boss-skull-reaper",
+      "color": "#c0c0c0",
+      "movement": {
+        "kind": "dash",
+        "speed": 260,
+        "rest": 1.2,
+        "band": [
+          0.08,
+          0.6
+        ]
+      },
+      "vulnerability": [
+        {
+          "after": "reaperSweep",
+          "duration": 3
+        }
+      ],
+      "phases": [
+        {
+          "cooldownScale": 1.0,
+          "telegraphScale": 1.0,
+          "attacks": [
+            {
+              "attack": "skullBarrage",
+              "weight": 50,
+              "params": {
+                "count": 4,
+                "speed": 170
+              }
+            },
+            {
+              "attack": "reaperSweep",
+              "weight": 50,
+              "params": {
+                "gapTelegraph": 1.0,
+                "speed": 160,
+                "gap": 140
+              }
+            }
+          ]
+        },
+        {
+          "cooldownScale": 0.75,
+          "telegraphScale": 0.85,
+          "attacks": [
+            {
+              "attack": "skullBarrage",
+              "weight": 35,
+              "params": {
+                "count": 6,
+                "speed": 170
+              }
+            },
+            {
+              "attack": "reaperSweep",
+              "weight": 35,
+              "params": {
+                "gapTelegraph": 1.0,
+                "speed": 160,
+                "gap": 140
+              }
+            },
+            {
+              "attack": "deathSpiral",
+              "weight": 30,
+              "params": {
+                "arms": 2,
+                "rotateDeg": 120,
+                "rate": 8,
+                "duration": 3,
+                "speed": 140
+              }
+            }
+          ]
+        },
+        {
+          "cooldownScale": 0.5,
+          "telegraphScale": 0.7,
+          "attacks": [
+            {
+              "attack": "skullBarrage",
+              "weight": 30,
+              "params": {
+                "count": 8,
+                "speed": 170
+              }
+            },
+            {
+              "attack": "reaperSweep",
+              "weight": 35,
+              "params": {
+                "gapTelegraph": 1.0,
+                "speed": 160,
+                "gap": 140
+              }
+            },
+            {
+              "attack": "deathSpiral",
+              "weight": 35,
+              "params": {
+                "arms": 2,
+                "rotateDeg": 120,
+                "rate": 8,
+                "duration": 3,
+                "speed": 140
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "theMachine",
+      "level": 45,
+      "hp": 100,
+      "bombDamage": 2,
+      "size": 120,
+      "reward": "ionPulse",
+      "score": 2000,
+      "enrageAfter": 180,
+      "baseCooldown": 3.0,
+      "sprite": "boss-the-machine",
+      "color": "#1e90ff",
+      "movement": {
+        "kind": "anchors",
+        "speed": 160,
+        "anchors": [
+          [
+            0.2,
+            0.25
+          ],
+          [
+            0.5,
+            0.2
+          ],
+          [
+            0.8,
+            0.25
+          ]
+        ],
+        "relocate": [
+          8,
+          12
+        ]
+      },
+      "vulnerability": [
+        {
+          "after": "rotatingLasers",
+          "duration": 4
+        }
+      ],
+      "phases": [
+        {
+          "cooldownScale": 1.0,
+          "telegraphScale": 1.0,
+          "attacks": [
+            {
+              "attack": "rotatingLasers",
+              "weight": 45,
+              "params": {
+                "arms": 3,
+                "rotateDeg": 30,
+                "duration": 4,
+                "telegraph": 1.0,
+                "length": 400
+              }
+            },
+            {
+              "attack": "missileBarrage",
+              "weight": 55,
+              "params": {
+                "count": 3,
+                "speed": 200,
+                "turnDeg": 90,
+                "life": 6
+              }
+            }
+          ]
+        },
+        {
+          "cooldownScale": 0.8,
+          "telegraphScale": 0.85,
+          "attacks": [
+            {
+              "attack": "rotatingLasers",
+              "weight": 35,
+              "params": {
+                "arms": 4,
+                "rotateDeg": 40,
+                "duration": 4,
+                "telegraph": 1.0,
+                "length": 400
+              }
+            },
+            {
+              "attack": "missileBarrage",
+              "weight": 35,
+              "params": {
+                "count": 4,
+                "speed": 200,
+                "turnDeg": 90,
+                "life": 6
+              }
+            },
+            {
+              "attack": "laserGrid",
+              "weight": 30,
+              "params": {
+                "lanes": 3,
+                "telegraph": 1.2,
+                "active": 2.5,
+                "gap": 160,
+                "laneWidth": 120
+              }
+            }
+          ]
+        },
+        {
+          "cooldownScale": 0.6,
+          "telegraphScale": 0.7,
+          "attacks": [
+            {
+              "attack": "rotatingLasers",
+              "weight": 35,
+              "params": {
+                "arms": 6,
+                "rotateDeg": 50,
+                "duration": 4,
+                "telegraph": 1.0,
+                "length": 400
+              }
+            },
+            {
+              "attack": "missileBarrage",
+              "weight": 30,
+              "params": {
+                "count": 6,
+                "speed": 200,
+                "turnDeg": 90,
+                "life": 6
+              }
+            },
+            {
+              "attack": "laserGrid",
+              "weight": 35,
+              "params": {
+                "lanes": 4,
+                "telegraph": 1.2,
+                "active": 2.5,
+                "gap": 160,
+                "laneWidth": 120
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biohazardTitan",
+      "level": 60,
+      "hp": 200,
+      "bombDamage": 3,
+      "size": 130,
+      "reward": "extendedPower",
+      "score": 3500,
+      "enrageAfter": 180,
+      "baseCooldown": 3.5,
+      "sprite": "boss-biohazard-titan",
+      "color": "#ff69b4",
+      "movement": {
+        "kind": "pursue",
+        "speed": 50,
+        "keepDistance": 250
+      },
+      "vulnerability": [
+        {
+          "during": "acidRain"
+        }
+      ],
+      "phases": [
+        {
+          "cooldownScale": 1.0,
+          "telegraphScale": 1.0,
+          "attacks": [
+            {
+              "attack": "summon",
+              "weight": 0,
+              "params": {
+                "count": 2,
+                "typeMin": 1,
+                "typeMax": 2
+              },
+              "ownCooldown": 12
+            },
+            {
+              "attack": "toxicClouds",
+              "weight": 55,
+              "params": {
+                "count": 2,
+                "radius": 90,
+                "telegraph": 1.0,
+                "linger": 6
+              }
+            },
+            {
+              "attack": "acidRain",
+              "weight": 45,
+              "params": {
+                "drops": 12,
+                "waves": 3,
+                "telegraph": 1.0,
+                "radius": 30
+              }
+            }
+          ]
+        },
+        {
+          "cooldownScale": 0.8,
+          "telegraphScale": 0.85,
+          "attacks": [
+            {
+              "attack": "summon",
+              "weight": 0,
+              "params": {
+                "count": 3,
+                "typeMin": 1,
+                "typeMax": 6
+              },
+              "ownCooldown": 12
+            },
+            {
+              "attack": "toxicClouds",
+              "weight": 45,
+              "params": {
+                "count": 3,
+                "radius": 90,
+                "telegraph": 1.0,
+                "linger": 6
+              }
+            },
+            {
+              "attack": "acidRain",
+              "weight": 55,
+              "params": {
+                "drops": 16,
+                "waves": 3,
+                "telegraph": 1.0,
+                "radius": 30
+              }
+            }
+          ]
+        },
+        {
+          "cooldownScale": 0.6,
+          "telegraphScale": 0.7,
+          "attacks": [
+            {
+              "attack": "summon",
+              "weight": 0,
+              "params": {
+                "count": 5,
+                "typeMin": 3,
+                "typeMax": 8
+              },
+              "ownCooldown": 12
+            },
+            {
+              "attack": "toxicClouds",
+              "weight": 40,
+              "params": {
+                "count": 4,
+                "radius": 90,
+                "telegraph": 1.0,
+                "linger": 6
+              }
+            },
+            {
+              "attack": "acidRain",
+              "weight": 60,
+              "params": {
+                "drops": 20,
+                "waves": 3,
+                "telegraph": 1.0,
+                "radius": 30
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cosmicHorror",
+      "level": 75,
+      "hp": 500,
+      "bombDamage": 5,
+      "size": 160,
+      "reward": "endless",
+      "score": 10000,
+      "enrageAfter": 300,
+      "baseCooldown": 2.5,
+      "sprite": "boss-cosmic-horror",
+      "color": "#9370db",
+      "movement": {
+        "kind": "teleport",
+        "anchors": [
+          [
+            0.5,
+            0.2
+          ],
+          [
+            0.2,
+            0.3
+          ],
+          [
+            0.8,
+            0.3
+          ],
+          [
+            0.3,
+            0.65
+          ],
+          [
+            0.7,
+            0.65
+          ]
+        ],
+        "interval": 10,
+        "fade": 0.8
+      },
+      "vulnerability": [],
+      "phases": [
+        {
+          "cooldownScale": 1.0,
+          "telegraphScale": 1.0,
+          "attacks": [
+            {
+              "attack": "tentacleWhip",
+              "weight": 1,
+              "params": {
+                "lanes": 2,
+                "telegraph": 0.9,
+                "active": 0.4,
+                "width": 80
+              }
+            },
+            {
+              "attack": "cosmicRay",
+              "weight": 1,
+              "params": {
+                "duration": 4,
+                "trackDeg": 35,
+                "telegraph": 1.0,
+                "length": 900
+              }
+            },
+            {
+              "attack": "voidBlast",
+              "weight": 1,
+              "params": {
+                "charge": 2.0,
+                "radius": 320
+              }
+            }
+          ]
+        },
+        {
+          "cooldownScale": 0.8,
+          "telegraphScale": 0.85,
+          "attacks": [
+            {
+              "attack": "tentacleWhip",
+              "weight": 1,
+              "params": {
+                "lanes": 3,
+                "telegraph": 0.9,
+                "active": 0.4,
+                "width": 80
+              }
+            },
+            {
+              "attack": "cosmicRay",
+              "weight": 1,
+              "params": {
+                "duration": 4,
+                "trackDeg": 35,
+                "telegraph": 1.0,
+                "length": 900
+              }
+            },
+            {
+              "attack": "voidBlast",
+              "weight": 1,
+              "params": {
+                "charge": 2.0,
+                "radius": 320
+              }
+            },
+            {
+              "attack": "meteorSpread",
+              "weight": 1,
+              "params": {
+                "count": 8,
+                "speed": 180
+              }
+            },
+            {
+              "attack": "blackHole",
+              "weight": 1,
+              "params": {
+                "duration": 6,
+                "pull": 120,
+                "radius": 260,
+                "eyes": 3
+              }
+            },
+            {
+              "attack": "summon",
+              "weight": 0,
+              "params": {
+                "count": 2,
+                "typeMin": 5,
+                "typeMax": 16
+              },
+              "ownCooldown": 15
+            }
+          ]
+        },
+        {
+          "cooldownScale": 0.6,
+          "telegraphScale": 0.7,
+          "attacks": [
+            {
+              "attack": "tentacleWhip",
+              "weight": 1,
+              "params": {
+                "lanes": 4,
+                "telegraph": 0.9,
+                "active": 0.4,
+                "width": 80
+              }
+            },
+            {
+              "attack": "cosmicRay",
+              "weight": 1,
+              "params": {
+                "duration": 4,
+                "trackDeg": 35,
+                "telegraph": 1.0,
+                "length": 900
+              }
+            },
+            {
+              "attack": "voidBlast",
+              "weight": 1,
+              "params": {
+                "charge": 2.0,
+                "radius": 320
+              }
+            },
+            {
+              "attack": "meteorSpread",
+              "weight": 1,
+              "params": {
+                "count": 8,
+                "speed": 180
+              }
+            },
+            {
+              "attack": "blackHole",
+              "weight": 1,
+              "params": {
+                "duration": 6,
+                "pull": 120,
+                "radius": 260,
+                "eyes": 3
+              }
+            },
+            {
+              "attack": "summon",
+              "weight": 0,
+              "params": {
+                "count": 2,
+                "typeMin": 5,
+                "typeMax": 16
+              },
+              "ownCooldown": 15
+            },
+            {
+              "attack": "skullBarrage",
+              "weight": 1,
+              "params": {
+                "count": 8,
+                "speed": 170
+              }
+            },
+            {
+              "attack": "realityWarp",
+              "weight": 0.5,
+              "params": {
+                "duration": 4,
+                "countdown": 1.0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

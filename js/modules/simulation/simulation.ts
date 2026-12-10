@@ -1,0 +1,54 @@
+/** Simulation orchestrator: ordered systems, assist time scale, event flush. */
+import { bossSystem } from '../bosses/boss-system.ts';
+import { collectableSystem } from '../collectables/collectable-system.ts';
+import { collisionSystem } from '../combat/collision-system.ts';
+import { projectileSystem } from '../combat/projectile-system.ts';
+import { directorSystem, freeEnemyResources } from '../enemies/director.ts';
+import { enemySystem } from '../enemies/enemy-system.ts';
+import { playerSystem } from '../player/player-system.ts';
+import { powerupSystem } from '../powerups/powerup-system.ts';
+import { levelFlowSystem, progressionSystem } from '../progression/level-flow.ts';
+import type { GameConfig } from '../config/game-config.ts';
+import { startLevel } from '../progression/level-flow.ts';
+import { createWorld, sweepDead, type NewRunOptions } from '../world/world.ts';
+import type { InputSnapshot, System, World } from '../world/types.ts';
+
+export const cleanupSystem: System = {
+  id: 'cleanup',
+  update(world) {
+    for (const enemy of world.enemies) if (enemy.dead) freeEnemyResources(world, enemy);
+    sweepDead(world);
+  },
+};
+
+/** Spec / guide system order (guide Section 6.3). */
+export const SYSTEMS: readonly System[] = [
+  levelFlowSystem,
+  playerSystem,
+  powerupSystem,
+  directorSystem,
+  collectableSystem,
+  enemySystem,
+  bossSystem,
+  projectileSystem,
+  collisionSystem,
+  progressionSystem,
+  cleanupSystem,
+];
+
+export function stepWorld(world: World, input: InputSnapshot, dt: number): void {
+  world.input = input;
+  const scaled = world.run.assist ? dt * world.config.rules.player.assistSpeed : dt;
+  world.player.prev = { ...world.player.pos };
+  for (const system of SYSTEMS) system.update(world, scaled);
+  world.time += scaled;
+  world.tick += 1;
+  world.events.flush();
+}
+
+/** Create a world and enter its first level. */
+export function startRun(config: GameConfig, options: NewRunOptions): World {
+  const world = createWorld(config, options);
+  startLevel(world);
+  return world;
+}

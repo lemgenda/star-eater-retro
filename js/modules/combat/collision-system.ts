@@ -1,0 +1,130 @@
+/** Narrow-phase collision and contact resolution (spec 8.7). */
+import { distPointSegment, distance } from '../core/vec2.ts';
+import { checkSpecials } from '../collectables/collectable-system.ts';
+import { collect } from '../collectables/collectable-effects.ts';
+import { isEnemyHarmful } from '../enemies/enemy-system.ts';
+import type { HazardShape, System, World } from '../world/types.ts';
+import { damageBoss, knockPlayer, resolvePlayerHit } from './damage.ts';
+import { beamEnd, isBeamLive, isHazardLive } from './spawn.ts';
+
+export function shapeHits(shape: HazardShape, x: number, y: number, r: number): boolean {
+  switch (shape.type) {
+    case 'circle':
+      return Math.hypot(x - shape.x, y - shape.y) <= shape.r + r;
+    case 'rect': {
+      const cx = Math.max(shape.x, Math.min(x, shape.x + shape.w));
+      const cy = Math.max(shape.y, Math.min(y, shape.y + shape.h));
+      return Math.hypot(x - cx, y - cy) <= r;
+    }
+    case 'band': {
+      const inBand = Math.abs(y - shape.y) <= shape.h / 2 + r;
+      const inGap = x - r >= shape.gapX && x + r <= shape.gapX + shape.gapW;
+      return inBand && !inGap;
+    }
+  }
+}
+
+const playing = (world: World): boolean => world.flow.phase === 'active' || world.flow.phase === 'bossFight';
+
+function contactRadius(world: World): number {
+  const rules = world.config.rules;
+  return world.powers.shield.status === 'active' ? rules.powerups.shield.radius : rules.player.hurtRadius;
+}
+
+function enemyContacts(world: World): void {
+  const p = world.player;
+  const r = contactRadius(world);
+  for (const enemy of world.enemies) {
+    if (!isEnemyHarmful(world, enemy)) continue;
+    if (distance(enemy.pos, p.pos) <= r + enemy.def.size * 0.4) resolvePlayerHit(world, 'contact', enemy);
+  }
+}
+
+function projectileContacts(world: World): void {
+  const p = world.player;
+  const shielded = world.powers.shield.status === 'active';
+  const r = contactRadius(world);
+  for (const proj of world.projectiles) {
+    if (proj.dead || distance(proj.pos, p.pos) > r + proj.radius) continue;
+    if (shielded) {
+      proj.dead = true;
+      world.events.enqueue('player:absorbed', { source: 'projectile' });
+      continue;
+    }
+    const outcome = resolvePlayerHit(world, 'projectile', null);
+    if (outcome === 'lifeLost' || outcome === 'absorbed') proj.dead = true;
+  }
+}
+
+function beamAndHazardContacts(world: World): void {
+  const p = world.player;
+  const r = world.config.rules.player.hurtRadius;
+  for (const beam of world.beams) {
+    if (beam.dead || !isBeamLive(beam)) continue;
+    if (distPointSegment(p.pos, beam.origin, beamEnd(beam)) > beam.hitWidth / 2 + r) continue;
+    // A beam that costs a life discharges (spec 5.3), so one beam can never
+    // outlast the invulnerability and take a second life. Rotating laser arms
+    // are arena structure and keep turning.
+    if (resolvePlayerHit(world, 'beam', null) === 'lifeLost' && beam.kind !== 'rotLaser') beam.dead = true;
+  }
+  for (const hazard of world.hazards) {
+    if (hazard.dead || !isHazardLive(hazard) || hazard.kind === 'blackHole') continue;
+    if (shapeHits(hazard.shape, p.pos.x, p.pos.y, r)) resolvePlayerHit(world, 'hazard', null);
+  }
+}
+
+function bossContacts(world: World): void {
+  const p = world.player;
+  const rules = world.config.rules;
+  const r = contactRadius(world);
+  for (const boss of world.bosses) {
+    if (boss.dead || boss.move.fade > 0) continue;
+    if (distance(boss.pos, p.pos) > r + boss.def.size * 0.4) continue;
+    if (p.starPower > 0) {
+      damageBoss(world, boss, 'starPower');
+      p.starPower = 0;
+      world.events.enqueue('powerup:changed', { id: 'starPower', status: 'ready' });
+      knockPlayer(world, boss.pos, rules.powerups.starPower.bossKnockback);
+    } else if (world.powers.shield.status === 'active') {
+      knockPlayer(world, boss.pos, rules.powerups.shield.bossKnockback);
+      world.events.enqueue('player:absorbed', { source: 'boss' });
+    } else if (resolvePlayerHit(world, 'boss', null) === 'lifeLost') {
+      knockPlayer(world, boss.pos, rules.bossRules.contactKnockback);
+    }
+  }
+  for (const eye of world.eyes) {
+    if (eye.dead || distance(eye.pos, p.pos) > r + 18) continue;
+    eye.dead = true;
+    const boss = world.bosses.find((b) => b.id === eye.boss && !b.dead);
+    if (boss !== undefined) damageBoss(world, boss, 'eye');
+  }
+}
+
+function pickups(world: World): void {
+  const p = world.player;
+  const kinds = world.config.rules.collectables.kinds;
+  const reach = world.config.rules.player.pickupRadius;
+  let collected = false;
+  for (const item of world.collectables) {
+    if (item.dead || item.fadeIn > 0) continue;
+    if (distance(item.pos, p.pos) <= reach + kinds[item.kind].radius) {
+      collect(world, item);
+      collected = true;
+    }
+  }
+  if (collected) checkSpecials(world);
+}
+
+export const collisionSystem: System = {
+  id: 'collision',
+  update(world) {
+    // A boss drops its Red Rocket during the defeat phase; it stays collectable.
+    if (world.flow.phase === 'bossDefeat') pickups(world);
+    if (!playing(world)) return;
+    enemyContacts(world);
+    projectileContacts(world);
+    beamAndHazardContacts(world);
+    bossContacts(world);
+    pickups(world);
+  },
+};

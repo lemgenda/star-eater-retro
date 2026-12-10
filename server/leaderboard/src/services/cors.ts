@@ -1,0 +1,41 @@
+/** CORS for the configured origins only (guide 8.18). */
+import { log } from './log.ts';
+
+/**
+ * Parse `ALLOWED_ORIGINS`. Browsers send a bare origin (scheme, host, port),
+ * so an entry written with a path, such as a GitHub Pages project URL, is
+ * reduced to its origin; entries that are not URLs are logged and skipped.
+ */
+export function allowedOrigins(value: string): readonly string[] {
+  const origins: string[] = [];
+  for (const entry of value.split(',').map((s) => s.trim())) {
+    if (entry === '') continue;
+    if (!URL.canParse(entry)) {
+      log('warning', 'cors.invalidOrigin', { entry });
+      continue;
+    }
+    const { origin } = new URL(entry);
+    if (origin !== entry) log('info', 'cors.originNormalised', { entry, origin });
+    origins.push(origin);
+  }
+  return origins;
+}
+
+export function corsHeaders(request: Request, allowed: readonly string[]): Record<string, string> | null {
+  const origin = request.headers.get('origin');
+  if (origin === null) return {};
+  if (!allowed.includes(origin)) return null;
+  return {
+    'access-control-allow-origin': origin,
+    'access-control-allow-methods': 'GET, POST, OPTIONS',
+    'access-control-allow-headers': 'content-type',
+    'access-control-max-age': '86400',
+    vary: 'Origin',
+  };
+}
+
+export function withHeaders(response: Response, headers: Record<string, string>): Response {
+  const next = new Response(response.body, response);
+  for (const [k, v] of Object.entries(headers)) next.headers.set(k, v);
+  return next;
+}

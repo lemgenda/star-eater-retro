@@ -1,0 +1,74 @@
+/** Touch source: virtual stick plus two buttons (guide 8.2). */
+const DEAD_ZONE = 0.15;
+const STICK_RADIUS = 60;
+
+export interface TouchElements {
+  readonly stick: HTMLElement;
+  readonly knob: HTMLElement;
+  readonly shield: HTMLButtonElement;
+  readonly ion: HTMLButtonElement;
+}
+
+export class TouchInput {
+  #pointer: number | null = null;
+  #origin = { x: 0, y: 0 };
+  #move = { x: 0, y: 0 };
+  #shield = false;
+  #ion = false;
+  readonly #els: TouchElements;
+
+  constructor(els: TouchElements) {
+    this.#els = els;
+    els.stick.addEventListener('pointerdown', this.#onDown);
+    els.stick.addEventListener('pointermove', this.#onMove);
+    els.stick.addEventListener('pointerup', this.#onUp);
+    els.stick.addEventListener('pointercancel', this.#onUp);
+    els.shield.addEventListener('click', () => {
+      this.#shield = true;
+    });
+    els.ion.addEventListener('click', () => {
+      this.#ion = true;
+    });
+  }
+
+  readonly #onDown = (event: PointerEvent): void => {
+    this.#pointer = event.pointerId;
+    const rect = this.#els.stick.getBoundingClientRect();
+    this.#origin = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    this.#els.stick.setPointerCapture(event.pointerId);
+    this.#onMove(event);
+  };
+
+  readonly #onMove = (event: PointerEvent): void => {
+    if (event.pointerId !== this.#pointer) return;
+    const dx = (event.clientX - this.#origin.x) / STICK_RADIUS;
+    const dy = (event.clientY - this.#origin.y) / STICK_RADIUS;
+    const len = Math.hypot(dx, dy);
+    const clamped = len > 1 ? { x: dx / len, y: dy / len } : { x: dx, y: dy };
+    this.#move = len < DEAD_ZONE ? { x: 0, y: 0 } : clamped;
+    this.#els.knob.style.translate = `${clamped.x * STICK_RADIUS}px ${clamped.y * STICK_RADIUS}px`;
+  };
+
+  readonly #onUp = (event: PointerEvent): void => {
+    if (event.pointerId !== this.#pointer) return;
+    this.#pointer = null;
+    this.#move = { x: 0, y: 0 };
+    this.#els.knob.style.translate = '0 0';
+  };
+
+  get move(): { x: number; y: number } {
+    return this.#move;
+  }
+
+  takeShield(): boolean {
+    const v = this.#shield;
+    this.#shield = false;
+    return v;
+  }
+
+  takeIon(): boolean {
+    const v = this.#ion;
+    this.#ion = false;
+    return v;
+  }
+}

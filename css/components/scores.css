@@ -1,0 +1,52 @@
+.modal-wide {
+  max-width: min(52rem, 96vw);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 2px solid var(--surface-2);
+}
+
+.tab {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid transparent;
+  border-bottom: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.score-table caption {
+  padding: 0.5rem 0;
+  color: var(--accent);
+  text-align: start;
+}
+
+.score-table th,
+.score-table td {
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--surface-2);
+  text-align: start;
+}
+
+.score-table td.num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.assist-mark {
+  color: var(--muted);
+  font-size: 0.625rem;
+}

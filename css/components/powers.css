@@ -1,0 +1,33 @@
+.powers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.power {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.5rem;
+  border: 2px solid var(--surface-2);
+  border-radius: var(--radius);
+}
+
+.power-status {
+  color: var(--muted);
+}
+
+.power[data-status="locked"] {
+  opacity: 0.55;
+  border-style: dashed;
+}
+
+.power[data-status="ready"],
+.power[data-status="passive"] {
+  border-color: var(--focus);
+}
+
+.power[data-status="active"] {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}

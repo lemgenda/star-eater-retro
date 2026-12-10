@@ -1,0 +1,48 @@
+.touch-controls {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .touch-controls {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 1rem;
+    pointer-events: none;
+  }
+
+  .touch-stick {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border: 2px solid rgb(255 255 255 / 40%);
+    border-radius: 50%;
+    pointer-events: auto;
+    touch-action: none;
+  }
+
+  .touch-knob {
+    position: absolute;
+    inset: 35px;
+    border-radius: 50%;
+    background: rgb(255 215 0 / 60%);
+  }
+
+  .touch-buttons {
+    display: flex;
+    gap: 1rem;
+    pointer-events: auto;
+  }
+
+  .touch-button {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 2px solid var(--focus);
+    border-radius: 50%;
+    background: rgb(16 19 42 / 80%);
+  }
+}

@@ -1,0 +1,61 @@
+/** Merges keyboard, touch and gamepad into one snapshot per tick. */
+import type { InputSnapshot } from '../world/types.ts';
+import type { KeyboardInput } from './keyboard-input.ts';
+import type { TouchInput } from './touch-input.ts';
+
+const PAD_DEAD_ZONE = 0.2;
+const BUTTON_A = 0;
+const BUTTON_B = 1;
+const BUTTON_START = 9;
+
+export class GamepadInput {
+  #prev = new Set<number>();
+  #move = { x: 0, y: 0 };
+  #pressed = new Set<number>();
+
+  /** Poll once per animation frame. */
+  poll(pads: readonly (Gamepad | null)[]): void {
+    const pad = pads.find((p) => p?.connected === true) ?? null;
+    if (pad === null) {
+      this.#move = { x: 0, y: 0 };
+      this.#prev.clear();
+      return;
+    }
+    const x = pad.axes[0] ?? 0;
+    const y = pad.axes[1] ?? 0;
+    this.#move = Math.hypot(x, y) < PAD_DEAD_ZONE ? { x: 0, y: 0 } : { x, y };
+    const now = new Set<number>();
+    pad.buttons.forEach((b, i) => {
+      if (b.pressed) now.add(i);
+    });
+    for (const i of now) if (!this.#prev.has(i)) this.#pressed.add(i);
+    this.#prev = now;
+  }
+
+  get move(): { x: number; y: number } {
+    return this.#move;
+  }
+
+  take(button: number): boolean {
+    return this.#pressed.delete(button);
+  }
+
+  takePause(): boolean {
+    return this.take(BUTTON_START);
+  }
+}
+
+export function readSnapshot(keyboard: KeyboardInput, touch: TouchInput | null, pad: GamepadInput): InputSnapshot {
+  let x = (keyboard.held('right') ? 1 : 0) - (keyboard.held('left') ? 1 : 0);
+  let y = (keyboard.held('down') ? 1 : 0) - (keyboard.held('up') ? 1 : 0);
+  const sources = [touch?.move ?? { x: 0, y: 0 }, pad.move];
+  for (const s of sources) {
+    if (s.x !== 0 || s.y !== 0) {
+      x = s.x;
+      y = s.y;
+    }
+  }
+  const shield = keyboard.takeEdge('shield') || (touch?.takeShield() ?? false) || pad.take(BUTTON_A);
+  const ion = keyboard.takeEdge('ion') || (touch?.takeIon() ?? false) || pad.take(BUTTON_B);
+  return { moveX: x, moveY: y, shieldPressed: shield, ionPressed: ion };
+}

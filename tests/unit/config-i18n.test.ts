@@ -1,0 +1,78 @@
+import { describe, expect, it } from 'vitest';
+import { ConfigError, buildConfig, bundledRawConfig } from '../../js/modules/config/game-config.ts';
+import { getLocale, isStringKey, pickLocale, setLocale, t } from '../../js/modules/ui/i18n.ts';
+import { stringsEn } from '../../js/modules/ui/strings-en.ts';
+import { stringsHr } from '../../js/modules/ui/strings-hr.ts';
+
+const EMOJI = /\p{Extended_Pictographic}/u;
+
+describe('config validation', () => {
+  it('accepts the bundled data', () => {
+    const cfg = buildConfig(bundledRawConfig());
+    expect(cfg.enemiesByIndex).toHaveLength(16);
+    expect(cfg.bossOrder.map((b) => b.level)).toEqual([15, 30, 45, 60, 75]);
+    for (const boss of cfg.bossOrder) expect(boss.phases).toHaveLength(3);
+  });
+
+  it('rejects a schema violation with file and path', () => {
+    const raw = bundledRawConfig();
+    const game = structuredClone(raw.game) as { player: { maxLives: unknown } };
+    game.player.maxLives = 'nine';
+    expect(() => buildConfig({ ...raw, game })).toThrow(ConfigError);
+    try {
+      buildConfig({ ...raw, game });
+    } catch (error) {
+      if (!(error instanceof ConfigError)) throw error;
+      expect(error.message).toContain('game.json');
+      expect(error.issues.some((i) => i.startsWith('player.maxLives'))).toBe(true);
+    }
+  });
+
+  it('rejects broken cross-references', () => {
+    const raw = bundledRawConfig();
+    const progression = structuredClone(raw.progression) as { bossLevels: { level: number; boss: string }[] };
+    const first = progression.bossLevels[0];
+    if (first === undefined) throw new Error('fixture needs a boss level');
+    first.level = 16;
+    expect(() => buildConfig({ ...raw, progression })).toThrow(/level mismatch/);
+  });
+});
+
+describe('i18n', () => {
+  it('has the same keys in English and Croatian', () => {
+    expect(Object.keys(stringsHr).sort()).toEqual(Object.keys(stringsEn).sort());
+  });
+
+  it('has no empty strings and no emojis', () => {
+    for (const table of [stringsEn, stringsHr]) {
+      for (const value of Object.values(table)) {
+        expect(value.trim()).not.toBe('');
+        expect(EMOJI.test(value)).toBe(false);
+      }
+    }
+  });
+
+  it('uses the same placeholders in both languages', () => {
+    const holes = (s: string): string[] => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1] ?? '').sort();
+    for (const key of Object.keys(stringsEn) as (keyof typeof stringsEn)[]) {
+      expect(holes(stringsHr[key]), key).toEqual(holes(stringsEn[key]));
+    }
+  });
+
+  it('picks a saved locale, then the browser, then English', () => {
+    expect(pickLocale('hr', ['en-US'])).toBe('hr');
+    expect(pickLocale(null, ['hr-HR', 'en'])).toBe('hr');
+    expect(pickLocale(null, ['de-DE'])).toBe('en');
+  });
+
+  it('interpolates parameters in the active locale', () => {
+    setLocale('en');
+    expect(t('announce.level', { level: 7 })).toContain('7');
+    setLocale('hr');
+    expect(getLocale()).toBe('hr');
+    expect(t('announce.level', { level: 7 })).toContain('7');
+    setLocale('en');
+    expect(isStringKey('announce.level')).toBe(true);
+    expect(isStringKey('nope.missing')).toBe(false);
+  });
+});

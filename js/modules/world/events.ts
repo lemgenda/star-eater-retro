@@ -1,0 +1,60 @@
+import type {
+  BossAttackId,
+  BossId,
+  CollectableKind,
+  EnemyTypeId,
+  RewardId,
+} from '../config/schemas.ts';
+import type { Vec2 } from '../core/vec2.ts';
+import type { ChosenAttack, EntityId, FlowPhase, PowerStatus } from './types.ts';
+
+export type KillCause = 'starPower' | 'purpleStar' | 'ionPulse' | 'shield';
+export type PowerUpId = 'shield' | 'ionPulse' | 'starPower' | 'radar';
+export type HitSource = 'contact' | 'projectile' | 'beam' | 'hazard' | 'boss';
+
+/** Domain events emitted by the simulation (queued, flushed after a tick). */
+export interface GameEvents {
+  'flow:phase': { phase: FlowPhase; level: number };
+  'level:started': { level: number; isBoss: boolean };
+  'level:cleared': { level: number; bonus: number; noHit: boolean };
+  'player:hit': { livesLeft: number; source: HitSource };
+  'player:died': { score: number; level: number };
+  'player:lifeGained': { lives: number };
+  'player:absorbed': { source: HitSource };
+  'enemy:spawning': { id: EntityId; type: EnemyTypeId; pos: Vec2 };
+  'enemy:spawned': { id: EntityId; type: EnemyTypeId };
+  'enemy:killed': {
+    id: EntityId;
+    type: EnemyTypeId;
+    points: number;
+    cause: KillCause;
+    pos: Vec2;
+  };
+  'enemy:attackStarted': { id: EntityId; kind: ChosenAttack };
+  'collectable:spawned': { id: EntityId; kind: CollectableKind };
+  'collectable:collected': {
+    kind: CollectableKind;
+    score: number;
+    combo: number;
+    pos: Vec2;
+  };
+  'collectable:expired': { kind: CollectableKind };
+  'powerup:changed': { id: PowerUpId; status: PowerStatus | 'passive' };
+  'powerup:unlocked': { id: RewardId };
+  'radar:ping': { positions: readonly Vec2[]; lead: number };
+  'freeze:started': { duration: number };
+  'ion:fired': { radius: number };
+  'boss:intro': { boss: BossId; mini: boolean };
+  'boss:damaged': { boss: BossId; hp: number; max: number; amount: number };
+  'boss:phase': { boss: BossId; phase: 1 | 2 | 3 };
+  'boss:attack': { boss: BossId; attack: BossAttackId };
+  'boss:vulnerable': { boss: BossId; duration: number };
+  'boss:defeated': { boss: BossId; reward: RewardId | null; score: number };
+  'warp:countdown': { seconds: number };
+  'score:changed': { score: number; delta: number };
+  'combo:changed': { combo: number };
+  'checkpoint:reached': { level: number; score: number };
+  'game:over': { score: number; level: number; canContinue: boolean };
+  'game:victory': { score: number };
+  'design:warning': { message: string };
+}

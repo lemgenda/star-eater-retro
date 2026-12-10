@@ -1,0 +1,91 @@
+/** HUD binding: labelled text values updated from world state. */
+import type { BossId } from '../config/schemas.ts';
+import type { PowerState, World } from '../world/types.ts';
+import { byId, setText } from './dom.ts';
+import { t } from './i18n.ts';
+import type { StringKey } from './strings-en.ts';
+
+interface PowerView {
+  readonly item: HTMLElement;
+  readonly status: HTMLElement | null;
+}
+
+function powerView(id: string): PowerView {
+  const item = byId(id, HTMLElement);
+  return { item, status: item.querySelector<HTMLElement>('.power-status') };
+}
+
+export class Hud {
+  readonly #score = byId('hud-score', HTMLOutputElement);
+  readonly #level = byId('hud-level', HTMLOutputElement);
+  readonly #lives = byId('hud-lives', HTMLOutputElement);
+  readonly #stars = byId('hud-stars', HTMLOutputElement);
+  readonly #combo = byId('hud-combo', HTMLOutputElement);
+  readonly #comboItem = byId('hud-combo-item', HTMLElement);
+  readonly #bossWrap = byId('boss-bar-wrap', HTMLElement);
+  readonly #bossBar = byId('boss-bar', HTMLProgressElement);
+  readonly #bossName = byId('boss-name', HTMLLabelElement);
+  readonly #bossText = byId('boss-hp-text', HTMLElement);
+  readonly #powers = {
+    starPower: powerView('power-starPower'),
+    radar: powerView('power-radar'),
+    shield: powerView('power-shield'),
+    ionPulse: powerView('power-ionPulse'),
+    endless: powerView('power-endless'),
+  };
+  #bossId: BossId | null = null;
+
+  update(world: World): void {
+    const run = world.run;
+    setText(this.#score, run.score.toString());
+    setText(this.#level, run.level.toString());
+    setText(this.#lives, world.player.lives.toString());
+    setText(this.#stars, run.plan.kind === 'normal' ? `${Math.min(run.progress, world.config.rules.levelFlow.goal)} / ${world.config.rules.levelFlow.goal}` : '-');
+    this.#comboItem.hidden = run.combo < 2;
+    setText(this.#combo, run.combo.toString());
+    this.#power(this.#powers.shield, world.powers.shield);
+    this.#power(this.#powers.ionPulse, world.powers.ionPulse);
+    this.#setStatus(this.#powers.radar, run.unlocks.has('radar') ? 'passive' : 'locked', t(run.unlocks.has('radar') ? 'power.passive' : 'power.locked'));
+    const star = world.player.starPower;
+    this.#powers.starPower.item.hidden = star <= 0;
+    if (star > 0) this.#setStatus(this.#powers.starPower, 'active', `${Math.ceil(star)} s`);
+    this.#powers.endless.item.hidden = !run.unlocks.has('endless');
+    this.#boss(world);
+  }
+
+  #setStatus(view: PowerView, status: string, text: string): void {
+    if (view.item.dataset['status'] !== status) view.item.dataset['status'] = status;
+    if (view.status !== null) setText(view.status, text);
+  }
+
+  #power(view: PowerView, state: PowerState): void {
+    const text =
+      state.status === 'cooldown' ? t('power.cooldown', { seconds: Math.ceil(state.remaining) }) : t(`power.${state.status}` as StringKey);
+    this.#setStatus(view, state.status, text);
+  }
+
+  #boss(world: World): void {
+    const alive = world.bosses.filter((b) => !b.dead);
+    const boss = alive[0];
+    this.#bossWrap.hidden = boss === undefined;
+    if (boss === undefined) {
+      this.#bossId = null;
+      return;
+    }
+    const hp = alive.reduce((s, b) => s + b.hp, 0);
+    const max = alive.reduce((s, b) => s + b.maxHp, 0);
+    if (this.#bossId !== boss.def.id) {
+      this.#bossId = boss.def.id;
+      setText(this.#bossName, alive.map((b) => t(`boss.${b.def.id}` as StringKey)).join(' + '));
+    }
+    const percent = Math.round((hp / max) * 100);
+    if (this.#bossBar.value !== percent) this.#bossBar.value = percent;
+    setText(this.#bossText, `${t('hud.boss')}: ${percent}%`);
+    this.#bossWrap.dataset['vulnerable'] = alive.some((b) => b.vulnerable > 0) ? 'true' : 'false';
+  }
+
+  reset(): void {
+    this.#bossWrap.hidden = true;
+    this.#bossId = null;
+  }
+}

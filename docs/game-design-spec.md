@@ -1,0 +1,1050 @@
+# Star Eater Retro: Game Design Specification
+
+Version 3.0 (consolidated). Status: design baseline for implementation.
+
+This document is the single reconciled design for Star Eater Retro. It
+replaces the draft design notes (two GDD Word files, the implementation guide
+drafts, the enemy and collectable overviews and the beam showcase) and the
+in-repo page `src/docs/game-spec.html` (v2.1). Where the drafts disagreed,
+Section 2.3 records the conflict and the decision taken.
+
+Once `data/*.json` exists (see `docs/ts-implementation-guide.md`), the JSON
+files become the canonical source for every number in this document. The
+tables here are then a readable mirror and must be updated in the same change
+as the JSON.
+
+## Contents
+
+1. Purpose and scope
+2. Audit summary
+3. Design pillars and core loop
+4. Arena, units and time
+5. Player
+6. Scoring and combo
+7. Collectables
+8. Power-ups
+9. Enemies
+10. Projectiles and hazards
+11. Level progression
+12. Bosses
+13. Endless mode
+14. Meta progression and persistence
+15. Fairness invariants
+16. Accessibility requirements
+17. Feedback map (audio and visual)
+18. Cut and deferred features
+19. Open questions for the owner
+
+## 1. Purpose and scope
+
+Star Eater Retro is a single-player, retro-styled arcade survival and
+collection game in the browser. The player pilots a small ship in a closed
+arena, collects stars to clear levels and avoids 16 enemy variants and 5
+bosses over 75 levels, followed by an endless mode.
+
+The player has no gun. Offence comes only from collectables (Blue Star, Purple
+Star, Azure Bomb) and boss-reward power-ups (Ion Pulse, Shield knockback).
+This is the defining constraint of the design: every system must keep
+"dodge and collect" as the primary verb.
+
+## 2. Audit summary
+
+### 2.1 Sources audited
+
+| Source                                  | Type    | Notes                   |
+| --------------------------------------- | ------- | ----------------------- |
+| StarEater.docx (GDD v1.0)               | GDD     | Most complete rules     |
+| StarEater2.docx (GDD v2.2)              | GDD     | SVG assets, tables      |
+| Collectables Overview.txt               | Spec    | Weights, lifetimes      |
+| RAMMER ENEMIES (Levels 1-14).txt        | Spec    | All 16 enemies, bosses  |
+| documentation/BASIC ENEMY UNITS.md      | Spec    | Second stat set         |
+| Boss Implementation Guide.txt           | Guide   | Phases, weak points     |
+| Collectables System Implementation.txt  | Guide   | Spawn rules             |
+| Complete Game System Implementation.txt | Guide   | Engine-agnostic outline |
+| Enemy System Implementation Guide.txt   | Guide   | AI levels               |
+| Player System Implementation Guide.txt  | Guide   | Movement numbers        |
+| Power-ups System Implementation Gui.txt | Guide   | Unlocks, Extended Power |
+| Projectile System Implementation Gu.txt | Guide   | Projectile catalogue    |
+| Game Audio Best Practices.txt           | Guide   | Formats, SFX prompts    |
+| AttacksShowcase (2).html                | Demo    | 8 beam render styles    |
+| src/docs/game-spec.html                 | In repo | v2.1 summary page       |
+
+The implementation guides were written for an engine with prefabs, scenes and
+materials. Their architecture vocabulary does not map to a browser game and
+has been translated in the implementation guide.
+
+### 2.2 Codebase state (findings)
+
+- 11 of 12 modules in `src/js/` are 0-byte files. Only `audio.js` has code.
+- All CSS except `docs.css` is empty. `data/*.json` are empty.
+- 9 of 10 test files are empty. `test-runner.js` imports file names that do
+  not exist (`test-player.js`, ...) and uses inline styles.
+- All 23 sound files under `src/assets/sounds/` are 0 bytes.
+- The 49 SVGs are valid. They are Font Awesome Free 7.1 paths (single colour,
+  CC BY 4.0 attribution comment present). They can be tinted at runtime.
+- `package.json` pins `react-scripts` to `^0.0.0`. The installed package is an
+  empty placeholder, so `npm start` and `npm run build` cannot work. The
+  rest is untouched Create React App boilerplate.
+- `audio.js` points at sound files that do not exist, contains emoji comments
+  (forbidden by `CLAUDE.md`) and reads the private field `Howler._muted`.
+- `src/index.html` declares `lang="en"` with a Croatian description and an
+  empty body. A second CRA template lives in `public/index.html`.
+- GDD v2.2 names `collectable-red-player.svg`; the repo file is
+  `collectable-red-rocket.svg` (the repo name is kept).
+
+Conclusion: there is no game logic to migrate. The TypeScript work is a
+greenfield build that reuses the assets and the one audio module.
+
+### 2.3 Conflict log and decisions
+
+| ID  | Topic                 | Conflict in drafts            | Decision       |
+| --- | --------------------- | ----------------------------- | -------------- |
+| C1  | Player damage model   | Lives vs damage 4, 8, 10      | Lives only     |
+| C2  | Enemy HP              | 1 to 30 HP, player has no gun | HP 1 to 3      |
+| C3  | Speed units           | 1.0-4.5 vs 50-225 px/s        | px/s, dt-based |
+| C4  | Shooter range         | 600 to 800 px band            | 200 to 380 px  |
+| C5  | 4-level tier counts   | 3,4,6,10 vs 3,4,7,10          | 3,4,6,10       |
+| C6  | Levels 61 to 74       | 15 values for 14 levels       | 14-step ramp   |
+| C7  | Shooter start level   | 15 vs 16                      | 16             |
+| C8  | Boss 1 HP             | 20 vs 30                      | 20             |
+| C9  | Radar source          | Boss 1 vs Boss 2              | Boss 1         |
+| C10 | Shield contact        | Push 5 s / freeze 2 s / knock | Knock + freeze |
+| C11 | Ion Pulse             | Instant vs 2 s; boss 1 to 10  | 0.75 s ring    |
+| C12 | Star Power duration   | 15 s vs 10 s                  | 10 s           |
+| C13 | Green freeze          | 2 s vs 3 s                    | 3 s            |
+| C14 | Blue Star schedule    | L6 every 5 vs L7 weighted     | 6 + 5k         |
+| C15 | Purple Star trigger   | Every 10 lv/combo/L16+combo   | Combo, L10+    |
+| C16 | Red Rocket schedule   | L13 every 3 vs L11 weighted   | 13 + 3k        |
+| C17 | Bomb rules            | 3 s vs 8 s; weighted vs set   | 3 per 5 s, 5 s |
+| C18 | Gold on boss levels   | Weight 30 vs never            | Never          |
+| C19 | Enemies in boss fight | Keep spawning vs none         | Summons only   |
+| C20 | Boss attack sets      | Differ per draft              | Merged, 12     |
+| C21 | Weak points           | -5 HP, -20% HP, 2x            | 2x windows     |
+| C22 | Combo windows         | 3 s and 2 s                   | One 3 s window |
+| C23 | Beam line of sight    | Needs obstacles; none exist   | No LOS         |
+| C24 | Burst projectile      | Fragments vs volley 1/2/3/5   | Volley         |
+| C25 | Endless start         | Button vs automatic           | Button, saved  |
+| C26 | Boss time-to-kill     | Boss 5 takes 14 min on bombs  | Bomb damage    |
+| C27 | Tech stack            | React CRA vs broken install   | Vite + TS      |
+| C28 | Icons                 | FA icon font vs SVG rule      | SVG sprite     |
+| C29 | Audio formats         | WAV/MP3 vs Opus/AAC/MP3 rule  | Ladder         |
+| C30 | Gold Star value       | +2 score vs +1 progress       | Both           |
+| C31 | Player hitbox         | 48 x 48 box                   | r16 hurt, r28  |
+| C32 | Blue Star on bosses   | Excluded, yet 3 boss damage   | Phase 2+, rare |
+
+Rationale for the decisions that change the drafts most:
+
+- **C1, C2.** A lives counter and numeric damage of 4 to 10 cannot coexist
+  readably. Every hit costs exactly one life. Enemy HP matters only for Ion
+  Pulse, so it stays small: tank (silver) variants and Destroyers take two or
+  three pulses, everything else dies to one.
+- **C3, C4.** The "px/s" values 1.0 to 4.5 are per-frame values at 60 fps.
+  All speeds are now pixels per second on a fixed 1280 x 720 logical arena.
+  An 800 px keep-away band does not fit that arena.
+- **C11.** Ion Pulse boss damage was given as 1, 2, 5 and 10 in four places.
+  It is now defined relative to the boss (3 bomb-equivalents), so it stays
+  meaningful from Boss 1 to Boss 5.
+- **C26.** With 3 bombs per 5 s, a 500 HP boss takes over 14 minutes even at
+  full collection. Each boss now has a `bombDamage` value (1, 1, 2, 3, 5) so
+  the HP numbers from the GDD stay and fights land between 1 and 5 minutes.
+- **Owner decisions 2026-12-10.** Weaponless player, 9-life cap, English
+  then Croatian UI, Endless-only continues, separate Assist boards
+  (Section 19).
+- **C27.** See the implementation guide, decision D2. Approved by the owner
+  on 2026-12-10: no React.
+
+## 3. Design pillars and core loop
+
+Pillars:
+
+1. **Readable danger.** Every threat is telegraphed. A skilled player can
+   avoid every hit.
+2. **Progressive teaching.** Each 3 to 4 levels introduce one new behaviour.
+   Each 15 levels introduce one new attack family and end with a boss that
+   tests it.
+3. **Risk for reward.** Combos, kills and no-hit bonuses pay for aggressive
+   routing. Safe play still clears levels.
+4. **Short sessions.** A level lasts 25 to 60 s. A boss lasts 1 to 5 minutes.
+
+Core loop (normal level):
+
+```text
+Level intro (1.5 s)
+  -> collect 10 Gold Stars while dodging enemies
+  -> optional: use specials to kill enemies for score
+  -> level clear (2 s, bonuses)
+  -> next level (every 15th level is a boss)
+```
+
+Session loop: start at level 1 with 3 lives, progress through 5 bosses, each
+boss unlocks a permanent (for the run) power-up, the final boss unlocks
+Endless Mode.
+
+## 4. Arena, units and time
+
+- Logical arena: 1280 x 720 units (16:9), letterboxed and scaled to the
+  viewport. All numbers in this document use logical units, written "px".
+- Wall margin: entities are clamped 4 px inside the border. The player can
+  never touch the border.
+- Simulation: fixed step at 60 Hz. Durations are in seconds, speeds in px/s,
+  turn rates in degrees per second.
+- Randomness: a seeded RNG drives every random choice, so runs are
+  reproducible in tests.
+- Spawn safety: enemies spawn at least 300 px from the player, Gold Stars at
+  least 150 px, bombs at least 120 px. Nothing spawns within 80 px of a wall.
+
+## 5. Player
+
+### 5.1 Body and movement
+
+| Property         | Value                                        |
+| ---------------- | -------------------------------------------- |
+| Sprite           | `player-avatar.svg`, 48 px, goldenrod        |
+| Hurtbox          | Circle, radius 16 px                         |
+| Pickup radius    | Circle, radius 28 px                         |
+| Max speed        | 300 px/s, diagonals normalised               |
+| Acceleration     | Exponential approach, time constant 0.08 s   |
+| Deceleration     | Time constant 0.10 s, 0.05 s near walls      |
+| Facing           | Rotates toward velocity, 0.2 smoothing       |
+| Thrust particles | While moving, 0.3 chance per tick, 0.3-0.5 s |
+
+The hurtbox is smaller than the sprite and the pickup radius is larger. This
+is deliberate arcade fairness: near misses feel good, near pickups count.
+
+### 5.2 Controls
+
+| Action         | Keyboard (default)  | Touch         | Gamepad    |
+| -------------- | ------------------- | ------------- | ---------- |
+| Move           | W A S D, arrow keys | Virtual stick | Left stick |
+| Shield         | Q                   | Button        | A          |
+| Ion Pulse      | E                   | Button        | B          |
+| Pause / resume | P, Escape           | HUD button    | Start      |
+| Mute           | M                   | HUD button    | -          |
+
+All keys are remappable (Section 16). Activations are edge-triggered with a
+150 ms input buffer, so a press just before a cooldown ends still fires.
+
+### 5.3 Lives and damage
+
+- Start with 3 lives. Maximum 9.
+- Any hit (contact, projectile, beam, hazard) costs exactly 1 life.
+- After a hit: 2.0 s invulnerability, sprite blinks at 2.5 Hz, screen shake
+  10 px for 0.3 s, red tint 1.0 s. Enemy projectiles within 120 px are
+  cleared (mercy rule).
+- A beam that costs a life discharges at once (enemy beams and the Cosmic
+  Ray), so no beam can outlast the invulnerability and take a second life.
+  Rotating laser arms (The Machine) are arena structure and keep turning.
+- The player keeps position after a hit (no respawn teleport).
+- At 0 lives: Game Over.
+
+### 5.4 Player states
+
+States combine; resolution order is fixed (Section 8.6).
+
+| State        | Source               | Effect                                |
+| ------------ | -------------------- | ------------------------------------- |
+| Normal       | Default              | Takes hits                            |
+| Invulnerable | After hit, intros    | Ignores hits                          |
+| Star Power   | Blue Star            | Ignores hits, kills on contact        |
+| Shielded     | Shield               | Absorbs hits, knocks enemies back     |
+| Warped       | Cosmic Horror attack | Controls inverted (accessibility opt) |
+
+## 6. Scoring and combo
+
+| Event                           | Score                                 |
+| ------------------------------- | ------------------------------------- |
+| Gold Star                       | +2                                    |
+| Green Star                      | +1                                    |
+| Blue Star                       | +2                                    |
+| Purple Star                     | +1 per enemy cleared, plus kill score |
+| Azure Bomb                      | +1                                    |
+| Enemy killed (any source)       | Enemy points (Section 9.4)            |
+| Enemy killed during Star Power  | +5 bonus                              |
+| Combo pickup at combo 5 or more | +combo x 2                            |
+| Level clear                     | +10 x level                           |
+| Level cleared without a hit     | +5 x level                            |
+| Boss defeated                   | 500, 1000, 2000, 3500, 10000          |
+| Boss defeated without a hit     | +50% of boss score                    |
+
+Combo:
+
+- A combo counts consecutive pickups of stars (any colour) and Azure Bombs,
+  each within 3.0 s of the previous one. Red Rockets do not count or break
+  it.
+- The combo breaks when the 3.0 s window expires or the player is hit.
+- The HUD shows the combo from 2 upward. Collection pitch rises per step.
+- Reaching combo 5 on a normal level from level 10 makes a Purple Star spawn
+  (Section 7).
+
+## 7. Collectables
+
+Gold Stars run on their own spawner. All other collectables use schedules
+tied to level progress, which keeps them predictable and testable. A
+collectable blinks at 2 Hz in its last 3 s and fades out on expiry.
+
+| Item        | Sprite                    | Life | Max | Effect             |
+| ----------- | ------------------------- | ---- | --- | ------------------ |
+| Gold Star   | `collectable-gold-star`   | 10 s | 5   | +1 level progress  |
+| Green Star  | `collectable-green-star`  | 8 s  | 1   | Freeze enemies 3 s |
+| Blue Star   | `collectable-blue-star`   | 10 s | 1   | Star Power 10 s    |
+| Purple Star | `collectable-purple-star` | 6 s  | 1   | Kill all enemies   |
+| Red Rocket  | `collectable-red-rocket`  | 12 s | 1   | +1 life (max 9)    |
+| Azure Bomb  | `collectable-azure-bomb`  | 5 s  | 6   | Damage boss        |
+
+### 7.1 Spawn rules on normal levels
+
+- **Gold Star.** First spawn 1.0 s after the level intro. Then one spawn
+  every `max(0.5, 2.5 - 0.05 x level)` seconds while fewer than 5 are on
+  screen and the level goal is not reached. Level goal: 10 Gold Stars.
+- **Green Star.** From level 4. One spawns when level progress reaches 3. A
+  second spawns at progress 7 with 50% chance.
+- **Blue Star.** Guaranteed one on levels 6, 11, 16, 21, ... (6 + 5k) when
+  progress reaches 4. From level 16, every other normal level has a 10%
+  chance of one at progress 4.
+- **Purple Star.** From level 10, spawns when the combo reaches 5. At most
+  one on screen and two per level.
+- **Red Rocket.** Guaranteed one on levels 13, 16, 19, ... (13 + 3k) at
+  progress 5. Boss levels are skipped. Every boss defeat also drops one.
+
+### 7.2 Spawn rules on boss levels
+
+- No Gold Stars.
+- **Azure Bomb.** 3 spawn together every 5.0 s from the end of the boss
+  intro. Each is at least 160 px from the boss, 120 px from the player, and
+  outside active hazards. They fade in over 0.4 s.
+- **Green Star.** One every 25 s, life 8 s.
+- **Blue Star.** From phase 2, one every 40 s, life 8 s.
+- **Radar.** When unlocked, shows each bomb position 3 s (5 s with Extended
+  Power) before it spawns.
+
+### 7.3 Effects
+
+- **Freeze (Green Star).** All regular enemies and enemy projectiles stop for
+  3.0 s. Active beams cancel. Frozen enemies are harmless to touch. Bosses
+  are not frozen: they move and attack at 50% speed for 3.0 s and their
+  in-flight projectiles freeze.
+- **Purple Star.** Kills every regular enemy on screen (kill score applies)
+  and clears enemy projectiles. Respawns pause for 3.0 s.
+- **Azure Bomb.** Deals `boss.bombDamage` (x2 inside a vulnerability window).
+
+## 8. Power-ups
+
+### 8.1 State machine
+
+```text
+Locked --(boss reward)--> Ready --(key)--> Active --(time)--> Cooldown
+  ^                                                              |
+  +------------------------- (new run) --------------------------+
+Cooldown --(time)--> Ready
+```
+
+Radar has a separate path: `Locked -> Passive`, active automatically on boss
+levels. Star Power has no Locked state: it is granted by Blue Stars only.
+
+### 8.2 Catalogue
+
+| Power-up   | Unlock | Trigger    | Duration | Cooldown | HUD icon          |
+| ---------- | ------ | ---------- | -------- | -------- | ----------------- |
+| Star Power | Always | Blue Star  | 10 s     | -        | hud-player-star-  |
+| Radar      | Boss 1 | Boss level | Fight    | -        | hud-player-radar  |
+| Shield     | Boss 2 | Q          | 10 s     | 30 s     | hud-player-shield |
+| Ion Pulse  | Boss 3 | E          | 0.75 s   | 25 s     | hud-player-ion-   |
+| Extended   | Boss 4 | Passive    | Run      | -        | none              |
+| Endless    | Boss 5 | End modal  | -        | -        | hud-player-end-   |
+
+HUD icon names are truncated in the table; the files are
+`hud-player-star-power.svg`, `hud-player-ion-pulse.svg` and
+`hud-player-endless-mode.svg`.
+
+### 8.3 Star Power
+
+- Player ignores hits. Touching a regular enemy kills it (+5 bonus).
+- Touching a boss deals 3 x `bombDamage`, ends Star Power at once and knocks
+  the player back 160 px.
+- Visual: blue glow. The HUD icon blinks at 2 Hz for the first 3 s and the
+  last 3 s.
+
+### 8.4 Shield
+
+- Absorbs every hit while active; projectiles touching the shield are
+  destroyed.
+- Enemies touching the shield are knocked back 140 px and frozen 2 s.
+- Bosses touching the shield knock the player back 100 px; no damage either
+  way.
+- Visual: green bubble, radius 36 px, pulsing.
+
+### 8.5 Ion Pulse
+
+- A ring expands from the player to 225 px over 0.75 s.
+- Each regular enemy the ring passes takes 1 damage (one hit per pulse).
+- Enemy projectiles and missiles the ring passes are destroyed.
+- A boss the ring touches takes 3 x `bombDamage` and is pushed out of the
+  ring radius.
+- Player glows white for 3 s after use.
+
+### 8.6 Extended Power (Boss 4 reward)
+
+| Stat               | Base   | Extended |
+| ------------------ | ------ | -------- |
+| Shield duration    | 10 s   | 15 s     |
+| Shield cooldown    | 30 s   | 25 s     |
+| Shield freeze      | 2 s    | 3 s      |
+| Ion Pulse radius   | 225 px | 300 px   |
+| Ion Pulse damage   | 1      | 2        |
+| Ion Pulse cooldown | 25 s   | 20 s     |
+| Radar warning      | 3 s    | 5 s      |
+
+### 8.7 Interaction priority
+
+When a hazard touches the player, resolve in this order and stop at the first
+match:
+
+1. Star Power active: hazard is an enemy, kill it; a projectile is ignored.
+2. Shield active: absorb, apply knockback and freeze.
+3. Invulnerable: ignore.
+4. Otherwise: lose 1 life, start invulnerability.
+
+## 9. Enemies
+
+### 9.1 Archetypes and variants
+
+Four archetypes, four variants each (16 enemy types). Variants are colour
+coded and also carry a non-colour cue (1 to 4 pips on the hull) for colour
+vision deficiency.
+
+| Variant | Colour    | Pips | Role                              |
+| ------- | --------- | ---- | --------------------------------- |
+| Teal    | `#20b2aa` | 1    | Basic, predictable                |
+| Silver  | `#c0c0c0` | 2    | Tank: more HP, slower, alternates |
+| Blue    | `#1e90ff` | 3    | Elite: predicts, pressures        |
+| Pink    | `#ff69b4` | 4    | Master: flanks, high tempo        |
+
+| Archetype    | Debut | Attack                       | Sprite prefix         |
+| ------------ | ----- | ---------------------------- | --------------------- |
+| Rammer       | 1-3   | Telegraphed charge (contact) | `enemy-rammer-`       |
+| Shooter      | 4-6   | Burst volley                 | `enemy-shooter-`      |
+| Beam Shooter | 7-10  | Telegraphed beam             | `enemy-beam-shooter-` |
+| Destroyer    | 11-14 | Burst or beam (weighted)     | `enemy-destroyer-`    |
+
+Each colour is one act of the campaign (Section 11.1) and introduces all
+four archetypes in the order above. A type's index (1 to 16) is its
+introduction order: Teal Rammer 1, Teal Shooter 2, Teal Beam 3, Teal
+Destroyer 4, Silver Rammer 5, and so on to Pink Destroyer 16. Type ranges
+elsewhere in this document (levels 61 to 74, summons, Endless weights) use
+this index.
+
+### 9.2 AI building blocks
+
+Enemies are composed from three reusable parts. This is what makes the 16
+types cheap to build and tune.
+
+#### Movement behaviours
+
+| Id                 | Description                                       |
+| ------------------ | ------------------------------------------------- |
+| wander             | Random heading changes every 1.5-3 s, wall bounce |
+| alternatingPursuit | Pursue at x1.5 or x0.7 speed, toggles 1.5-3 s     |
+| pressurePursuit    | Close to 160-220 px, never retreats               |
+| flank              | Takes an angle slot around the player (9.3)       |
+| strafe             | Holds range band, moves perpendicular to player   |
+| orbit              | Circles the player inside the range band          |
+| figureEight        | Lissajous path around the player, 4 s period      |
+| blindSpot          | Seeks the side opposite the player's velocity     |
+| interceptPosition  | Positions on the player's predicted escape line   |
+
+#### Aim levels
+
+| Id              | Rule                                               |
+| --------------- | -------------------------------------------------- |
+| current         | Aim at the player's current position               |
+| lead            | Aim at position + velocity x 0.25 s                |
+| intercept       | Solve the intercept for projectile speed           |
+| interceptBiased | Intercept, then bias 15 deg toward the escape side |
+
+#### Attack state machine (all archetypes)
+
+```text
+Idle --(cooldown done and token granted)--> Windup (telegraph)
+Windup --> Active (charge, volley or beam) --> Recover --> Idle
+```
+
+### 9.3 Director: attack tokens and angle slots
+
+- **Attack tokens.** At most N enemies can be in Windup or Active at once.
+  An enemy whose cooldown is ready waits for a token (re-check every
+  0.25 s). Tokens are released 0.3 s after Active ends.
+  Tokens per tier are listed in Section 11.1 (2 to 4, rising across the
+  acts); levels 61 to 74: 4, Endless: 5 (6 from level 100).
+- **Angle slots.** Flank and interceptPosition enemies reserve one of 8
+  slots around the player, so groups spread out and cut escape routes
+  instead of stacking. This implements the drafts' "coordination" without
+  per-enemy pathfinding.
+
+### 9.4 Stat tables
+
+Columns: HP, speed (px/s), size (px), points, movement, aim. Attack columns
+follow per archetype.
+
+**Rammers** (attack: charge)
+
+| Variant | Lv    | HP  | Spd | Size | Pts | Move               | Aim       |
+| ------- | ----- | --- | --- | ---- | --- | ------------------ | --------- |
+| Teal    | 1-3   | 1   | 90  | 30   | 10  | wander             | current   |
+| Silver  | 4-6   | 2   | 80  | 32   | 12  | alternatingPursuit | lead      |
+| Blue    | 7-10  | 1   | 120 | 30   | 15  | pressurePursuit    | intercept |
+| Pink    | 11-14 | 1   | 140 | 30   | 18  | flank              | intBiased |
+
+| Variant | Windup | Charge spd | Distance | Steer   | Cooldown |
+| ------- | ------ | ---------- | -------- | ------- | -------- |
+| Teal    | 0.8 s  | 260        | 220 px   | 0       | 5.0 s    |
+| Silver  | 0.7 s  | 280        | 240 px   | 0       | 6.0 s    |
+| Blue    | 0.6 s  | 320        | 260 px   | 90 d/s  | 3.5 s    |
+| Pink    | 0.5 s  | 360        | 300 px   | 120 d/s | 2.0 s    |
+
+Windup telegraph: the rammer stops, flashes its outline and draws a fading
+line along the charge direction.
+
+**Shooters** (attack: burst volley)
+
+| Variant | Lv    | HP  | Spd | Size | Pts | Move        | Aim       |
+| ------- | ----- | --- | --- | ---- | --- | ----------- | --------- |
+| Teal    | 16-18 | 1   | 90  | 30   | 25  | strafe      | current   |
+| Silver  | 19-21 | 2   | 75  | 32   | 28  | orbit       | lead      |
+| Blue    | 22-25 | 1   | 110 | 30   | 32  | figureEight | intercept |
+| Pink    | 26-29 | 1   | 130 | 30   | 35  | flank       | intBiased |
+
+| Variant | Band (px) | Shots | Spread | Proj spd | Windup | Cooldown |
+| ------- | --------- | ----- | ------ | -------- | ------ | -------- |
+| Teal    | 260-360   | 1     | 0 deg  | 240      | 0.5 s  | 4.5 s    |
+| Silver  | 240-340   | 2     | 15 deg | 260      | 0.5 s  | 4.5 s    |
+| Blue    | 200-380   | 3     | 30 deg | 300      | 0.4 s  | 2.6 s    |
+| Pink    | 220-320   | 5     | 45 deg | 340      | 0.4 s  | 1.8 s    |
+
+Projectile: `projectile-burst.svg`, radius 8 px, range 800 px.
+
+**Beam Shooters** (attack: beam)
+
+| Variant | Lv    | HP  | Spd | Size | Pts | Move              | Aim       |
+| ------- | ----- | --- | --- | ---- | --- | ----------------- | --------- |
+| Teal    | 31-33 | 1   | 70  | 30   | 40  | strafe            | current   |
+| Silver  | 34-36 | 2   | 60  | 32   | 45  | blindSpot         | lead      |
+| Blue    | 37-40 | 1   | 90  | 30   | 50  | interceptPosition | intercept |
+| Pink    | 41-44 | 1   | 110 | 30   | 55  | flank             | intBiased |
+
+| Variant | Band (px) | Telegraph | Active | Sweep  | Track  | Cooldown |
+| ------- | --------- | --------- | ------ | ------ | ------ | -------- |
+| Teal    | 220-300   | 0.8 s     | 2.0 s  | 30 deg | 0 d/s  | 4.2 s    |
+| Silver  | 220-300   | 0.7 s     | 1.5 s  | 0      | 20 d/s | 5.0 s    |
+| Blue    | 200-300   | 0.6 s     | 2.5 s  | 0      | 30 d/s | 3.0 s    |
+| Pink    | 200-280   | 0.5 s     | 3.0 s  | 0      | 38 d/s | 2.2 s    |
+
+Beam: length 400 px, width 6 px (hit width 10 px). Telegraph is a thin
+dashed line at the start angle. Teal sweeps left-right across 30 deg; the
+others track the player at the listed angular speed (Section 15, F3).
+
+**Destroyers** (attack: burst or beam)
+
+| Variant | Lv    | HP  | Spd | Size | Pts | Move              | Burst % |
+| ------- | ----- | --- | --- | ---- | --- | ----------------- | ------- |
+| Teal    | 46-48 | 2   | 50  | 35   | 60  | pressurePursuit   | 70      |
+| Silver  | 49-51 | 3   | 40  | 37   | 65  | blindSpot         | 60      |
+| Blue    | 52-55 | 2   | 65  | 35   | 70  | interceptPosition | 40      |
+| Pink    | 56-59 | 2   | 90  | 35   | 75  | flank             | 30      |
+
+A Destroyer uses the burst and beam parameters of the Shooter and Beam
+Shooter of the same variant, with one shared cooldown: Teal 3.6 s, Silver
+4.5 s, Blue 2.6 s, Pink 1.8 s. Keep-away band 200-250 px.
+
+### 9.5 Spawning and respawning
+
+- Enemies of a level spawn during the intro, staggered 0.3 s apart, each
+  behind a 1.0 s portal telegraph (`enemy-spawn` sound).
+- A killed enemy respawns as the same type 4.0 s later, with the same
+  telegraph and spawn safety rules. Population therefore stays constant.
+- When the level is cleared, all enemies dissolve without score.
+
+## 10. Projectiles and hazards
+
+| Id         | Owner          | Shape       | Speed   | Notes                |
+| ---------- | -------------- | ----------- | ------- | -------------------- |
+| burst      | Shooter, Destr | Circle r8   | 240-340 | Straight             |
+| beam       | Beam, Destr    | Segment     | -       | Tele, track or sweep |
+| meteor     | Boss 1, 5      | Circle r12  | 180     | Straight             |
+| bigMeteor  | Boss 1, 5      | Circle r22  | 120     | Splits in 3 at 2.5 s |
+| orbital    | Boss 1         | Column w70  | -       | Aim 1.2 s, on 0.5 s  |
+| skull      | Boss 2, 5      | Circle r12  | 140-170 | Ring or spiral       |
+| sweepBeam  | Boss 2         | Full width  | 160     | Moves down, one gap  |
+| rotLaser   | Boss 3         | Segment 400 | 30-50 d | Arms rotate          |
+| missile    | Boss 3         | Circle r10  | 200     | Homing 90 d/s, 6 s   |
+| laserGrid  | Boss 3         | Lanes       | -       | Tele 1.2 s, on 2.5 s |
+| toxicCloud | Boss 4         | Circle r90  | -       | Tele 1.0 s, 6 s      |
+| acidDrop   | Boss 4         | Circle r30  | -       | Marker 1.0 s, impact |
+| tentacle   | Boss 5         | Lane w80    | -       | Tele 0.9 s, on 0.4 s |
+| cosmicRay  | Boss 5         | Segment 900 | 35 d/s  | Tracking 4 s         |
+| voidBlast  | Boss 5         | Circle r320 | -       | Charge 2.0 s         |
+| blackHole  | Boss 5         | Field r260  | -       | Pull up to 120 px/s  |
+
+Projectiles despawn on leaving the arena, on lifetime end, on Shield contact,
+on Ion Pulse contact or on Purple Star. Missiles and big meteors explode on
+walls. The enemy projectile pool is capped at 160; reaching the cap is a
+design bug, logged as a warning.
+
+The beam showcase draft is the visual reference: "enemy sustained beam" for
+Beam Shooters, "instant beam" for the Orbital Strike column, "growing beam"
+for the Cosmic Ray, "continuous energy beam" for Rotating Lasers.
+
+## 11. Level progression
+
+### 11.1 Level table
+
+The campaign runs in four colour acts. Each act showcases one new
+archetype every 3 or 4 levels, in the order Rammer, Shooter, Beam Shooter,
+Destroyer, so a new player meets every attack kind before the first boss.
+Later acts bring the same archetypes back in tougher colours with new
+movement (Section 9.1).
+
+| Levels | Act      | New type         | Counts per level | Tokens | Boss |
+| ------ | -------- | ---------------- | ---------------- | ------ | ---- |
+| 1-3    | 1 Teal   | Teal Rammer      | 3, 6, 10         | 2      |      |
+| 4-6    | 1 Teal   | Teal Shooter     | 3, 6, 10         | 2      |      |
+| 7-10   | 1 Teal   | Teal Beam        | 3, 4, 6, 10      | 2      |      |
+| 11-14  | 1 Teal   | Teal Destroyer   | 3, 4, 6, 10      | 3      |      |
+| 15     | Boss     | -                | -                | 1      | B1   |
+| 16-18  | 2 Silver | Silver Rammer    | 3, 6, 10         | 2      |      |
+| 19-21  | 2 Silver | Silver Shooter   | 3, 6, 10         | 3      |      |
+| 22-25  | 2 Silver | Silver Beam      | 3, 4, 6, 10      | 3      |      |
+| 26-29  | 2 Silver | Silver Destroyer | 3, 4, 6, 10      | 3      |      |
+| 30     | Boss     | -                | -                | 1      | B2   |
+| 31-33  | 3 Blue   | Blue Rammer      | 3, 6, 10         | 3      |      |
+| 34-36  | 3 Blue   | Blue Shooter     | 3, 6, 10         | 3      |      |
+| 37-40  | 3 Blue   | Blue Beam        | 3, 4, 6, 10      | 3      |      |
+| 41-44  | 3 Blue   | Blue Destroyer   | 3, 4, 6, 10      | 4      |      |
+| 45     | Boss     | -                | -                | 1      | B3   |
+| 46-48  | 4 Pink   | Pink Rammer      | 3, 6, 10         | 3      |      |
+| 49-51  | 4 Pink   | Pink Shooter     | 3, 6, 10         | 4      |      |
+| 52-55  | 4 Pink   | Pink Beam        | 3, 4, 5, 7       | 3      |      |
+| 56-59  | 4 Pink   | Pink Destroyer   | 3, 4, 6, 8       | 3      |      |
+| 60     | Boss     | -                | -                | 1      | B4   |
+| 61-74  | Mixed    | Types 5-16       | See 11.3         | 4      |      |
+| 75     | Boss     | -                | -                | 1      | B5   |
+| 76+    | Endless  | All              | Section 13       | 5, 6   | 15k  |
+
+### 11.2 Composition rule (levels 1 to 59)
+
+Within a tier, the count is split between the new type and the four types
+introduced just before it, whatever their archetype:
+
+- Levels 1 to 3: 100% Teal Rammer.
+- Every later tier: 70% new type, 30% cycling through the previous four
+  introduced types (fewer in act 1), starting at a seeded position. Round
+  the new type up; at least one enemy of the new type.
+
+Example, level 20 (Silver Shooter tier, count 6): 5 Silver Shooters and 1
+of Teal Shooter, Teal Beam, Teal Destroyer or Silver Rammer.
+
+### 11.3 Levels 61 to 74
+
+Counts: 6, 7, 8, 9, 10, 11, 12, 12, 13, 13, 14, 14, 15, 16.
+
+Type weights shift from lower to higher tiers across the band. For level
+`L`, let `t = (L - 61) / 13` (0 to 1). Weight per type `k` in 5..16
+(Silver 5-8, Blue 9-12, Pink 13-16):
+
+```text
+weight(k) = 1 + 3 * t * ((k - 5) / 11) + 3 * (1 - t) * ((16 - k) / 11)
+```
+
+Early in the band Silver types dominate; by level 74 Pink types dominate.
+
+### 11.4 Level flow
+
+| Phase       | Duration   | Rules                                     |
+| ----------- | ---------- | ----------------------------------------- |
+| Intro       | 1.5 s      | Banner "Level N", player invulnerable     |
+| Active      | Until goal | 10 Gold Stars collected                   |
+| Clear       | 2.0 s      | Enemies dissolve, bonuses, level-up sound |
+| Boss intro  | 2.5 s      | Name card, music change, invulnerable     |
+| Boss fight  | Until HP 0 | Section 12                                |
+| Boss defeat | 3.0 s      | Explosion, reward card, Red Rocket drop   |
+
+Remaining collectables vanish at Clear without effect.
+
+## 12. Bosses
+
+### 12.1 Common framework
+
+- **HP and bomb damage.** Each boss has HP and a `bombDamage`. Damage
+  sources: Azure Bomb (1 x bombDamage), Ion Pulse (3 x), Star Power contact
+  (3 x), Cosmic Horror eyes (Section 12.6).
+- **Phases.** Phase 2 at 66% HP, phase 3 at 33%. A transition lasts 1.5 s:
+  boss invulnerable, boss projectiles cleared, screen shake, roar.
+- **Phase scaling.** Each phase has a cooldown scale and a telegraph scale.
+  Telegraphs never go below 0.4 s.
+- **Attack scheduler.** Weighted random from the phase table, never the same
+  attack three times in a row, minimum gap = base cooldown x phase scale.
+- **Vulnerability windows.** During a window all boss damage is doubled. The
+  boss shows a glowing core and the HUD bar pulses.
+- **Enrage.** After 180 s (300 s for Cosmic Horror) cooldowns scale by 0.7.
+- **Contact.** Touching a boss costs a life (see 8.3 and 8.4 for powers).
+- **Movement.** Bosses stay inside the arena. After a wall bounce, speed
+  rises x1.5 for 3 s (GDD v1 rule).
+- **Radar.** Active on boss levels once unlocked (from level 30).
+- **No regular spawns.** Only summons (Boss 4 and 5) add enemies; summons do
+  not respawn and are capped at 6 alive.
+- **Time-to-kill check.** At 50% bomb collection, each boss must be
+  killable within 6 minutes by bombs alone (Section 15, F9).
+
+| Boss             | Lv  | HP  | Bomb dmg | Hits | Size | Reward         |
+| ---------------- | --- | --- | -------- | ---- | ---- | -------------- |
+| Meteor Commander | 15  | 20  | 1        | 20   | 96   | Radar          |
+| Skull Reaper     | 30  | 50  | 1        | 50   | 100  | Shield         |
+| The Machine      | 45  | 100 | 2        | 50   | 120  | Ion Pulse      |
+| Biohazard Titan  | 60  | 200 | 3        | 67   | 130  | Extended Power |
+| Cosmic Horror    | 75  | 500 | 5        | 100  | 160  | Endless Mode   |
+
+"Hits" is bombs needed without vulnerability windows.
+
+### 12.2 Boss 1: Meteor Commander (level 15)
+
+Teaches: reading projectile spreads and a telegraphed strike.
+
+- Movement: horizontal patrol in the top 35% of the arena at 70 px/s.
+- Base cooldown: 2.0 s. Phase scales: cooldown 1.0 / 0.75 / 0.5, telegraph
+  1.0 / 0.85 / 0.7.
+
+| Attack         | Phases | Weights  | Spec                                  |
+| -------------- | ------ | -------- | ------------------------------------- |
+| Meteor Spread  | 1-3    | 60/40/35 | Radial meteors 5 / 8 / 12, glow 0.8 s |
+| Orbital Strike | 1-3    | 40/30/30 | Reticle 1.2 s, lock 0.4 s, beam       |
+| Big Meteor     | 2-3    | -/30/35  | At player, splits in 3 after 2.5 s    |
+
+- Vulnerability: 4 s after each Orbital Strike.
+
+### 12.3 Boss 2: Skull Reaper (level 30)
+
+Teaches: rings, spirals and moving through a gap.
+
+- Movement: dashes to random points in the top 60% at 260 px/s, rests 1.2 s.
+- Base cooldown: 4.0 s. Phase scales: cooldown 1.0 / 0.75 / 0.5.
+
+| Attack        | Phases | Weights  | Spec                                  |
+| ------------- | ------ | -------- | ------------------------------------- |
+| Skull Barrage | 1-3    | 50/35/30 | Ring of 4 / 6 / 8 skulls, 170 px/s    |
+| Reaper Sweep  | 1-3    | 50/35/35 | Beam sweeps top to bottom, 140 px gap |
+| Death Spiral  | 2-3    | -/30/35  | 2 arms, 120 d/s, 8 skulls/s, 3 s      |
+
+- Reaper Sweep: the gap position is telegraphed 1.0 s before the beam moves.
+- Vulnerability: 3 s after each Reaper Sweep.
+
+### 12.4 Boss 3: The Machine (level 45)
+
+Teaches: rotating geometry, homing threats and lane reading.
+
+- Movement: relocates between 3 anchors (left, centre, right, upper half)
+  every 8 to 12 s. Stationary while lasers are active.
+- Base cooldown: 3.0 s. Phase scales: cooldown 1.0 / 0.8 / 0.6.
+
+| Attack          | Phases | Weights  | Spec                                  |
+| --------------- | ------ | -------- | ------------------------------------- |
+| Rotating Lasers | 1-3    | 45/35/35 | 3 / 4 / 6 arms, 30 / 40 / 50 d/s, 4 s |
+| Missile Barrage | 1-3    | 55/35/30 | 3 / 4 / 6 homing missiles             |
+| Laser Grid      | 2-3    | -/30/35  | 3 / 4 lanes, at least one 160 px gap  |
+
+- Rotating Lasers telegraph: arms drawn dashed for 1.0 s before firing.
+- Vulnerability: core exposed 4 s after Rotating Lasers end.
+- Missiles can be destroyed by Shield and Ion Pulse.
+
+### 12.5 Boss 4: Biohazard Titan (level 60)
+
+Teaches: area denial and managing adds.
+
+- Movement: slow pursuit at 50 px/s, keeps at least 250 px from the player.
+- Base cooldown: 3.5 s. Phase scales: cooldown 1.0 / 0.8 / 0.6.
+  Summon has its own 12 s cooldown.
+
+| Attack       | Phases | Weights  | Spec                                      |
+| ------------ | ------ | -------- | ----------------------------------------- |
+| Summon       | 1-3    | own cd   | 2 / 3 / 5 enemies, types 1-2 / 1-6 / 3-8  |
+| Toxic Clouds | 1-3    | 55/45/40 | 2 / 3 / 4 clouds, r90, linger 6 s         |
+| Acid Rain    | 1-3    | 45/55/60 | 12 / 16 / 20 drops in 3 waves, 1.0 s mark |
+
+- Vulnerability: heart exposed during Acid Rain.
+
+### 12.6 Boss 5: Cosmic Horror (level 75, mega boss)
+
+Tests: everything. Combined arsenal of the earlier bosses.
+
+- Movement: teleports between 5 anchors every 10 s (0.8 s fade telegraph).
+- Colour cycles teal, silver, blue, pink.
+- Base cooldown: 2.5 s. Phase scales: cooldown 1.0 / 0.8 / 0.6.
+
+| Attack        | Phases | Spec                                           |
+| ------------- | ------ | ---------------------------------------------- |
+| Tentacle Whip | 1-3    | 2 / 3 / 4 edge lanes, tele 0.9 s, on 0.4 s     |
+| Cosmic Ray    | 1-3    | Tracking beam 4 s, 35 d/s, tele 1.0 s          |
+| Void Blast    | 1-3    | Charge 2.0 s, r320 around boss, safe outside   |
+| Meteor Spread | 2-3    | As Boss 1 phase 2                              |
+| Black Hole    | 2-3    | Well 6 s, pull up to 120 px/s, spawns 3 eyes   |
+| Summon        | 2-3    | 2 enemies of types 5-16, 15 s own cooldown     |
+| Skull Barrage | 3      | As Boss 2 phase 3                              |
+| Reality Warp  | 3      | 4 s inverted controls, 1.0 s countdown overlay |
+
+Weights: phase 1 equal; phase 2 and 3 equal across available attacks except
+Reality Warp (weight 0.5, never twice within 30 s).
+
+- **Eyes.** During Black Hole, 3 eyes appear around the boss for 6 s. Eyes do
+  not hurt. Touching an eye closes it and deals 2 x bombDamage (10).
+- **Reality Warp accessibility.** With "Disable control inversion" on, the
+  attack shows its visual distortion only (Section 16).
+- **Defeat.** Victory sequence, `ui-final-theme`, The End modal with
+  Restart and Endless buttons.
+
+## 13. Endless mode
+
+- Entered from The End modal, or from the intro once unlocked (persisted).
+- Starts at level 76 with every power-up and Extended Power.
+- Let `e = level - 75`.
+
+| Parameter           | Formula                              |
+| ------------------- | ------------------------------------ |
+| Population          | `min(16, 8 + floor((e - 1) / 4))`    |
+| Type pool           | All 16 types, weights rise with tier |
+| Speed multiplier    | `min(1.4, 1 + 0.008 * e)`            |
+| Cooldown multiplier | `max(0.65, 1 - 0.007 * e)`           |
+| Extra enemy HP      | `floor(e / 25)`                      |
+| Attack tokens       | 5, then 6 from level 100             |
+| Kill score          | `points * (1 + 0.02 * e)`            |
+
+Mini-bosses every 15 levels (90, 105, 120, ...):
+
+- Order Boss 1 to Boss 5, then random from level 106.
+- HP 30% of normal (rounded up to whole bomb hits), cooldowns / 1.5.
+- From level 120, 20% chance of two different mini-bosses at once.
+- Mini-bosses grant score only; no rewards.
+
+### 13.1 Endless checkpoints
+
+The campaign (levels 1 to 75) has no continues: Game Over ends the run.
+Once a run reaches Endless Mode, checkpoints apply:
+
+- Checkpoints: level 76, and the level after each cleared mini-boss level
+  (91, 106, 121, ...). An Endless run started from the intro starts at the
+  level 76 checkpoint.
+- On Game Over in Endless, the modal offers "Continue from level N" or
+  "Finish run". Continuing restarts at the last checkpoint with 3 lives,
+  all power-ups, and the score the run had when it first reached that
+  checkpoint.
+- Unlimited continues within the run ticket's 24 h validity.
+- The run's leaderboard score is the highest score reached across all
+  attempts. The entry also shows the number of continues used.
+- The best attempt so far is saved as a pending run after every Game
+  Over, so closing the tab instead of choosing still submits the run on
+  the next launch.
+
+## 14. Meta progression and persistence
+
+| Data          | Scope   | Contents                                      |
+| ------------- | ------- | --------------------------------------------- |
+| Run state     | Session | Level, score, lives, unlocks, combo           |
+| Global scores | Server  | Shared leaderboard for all players (14.1)     |
+| Local scores  | Device  | Top 10 on this device, offline fallback       |
+| Pending runs  | Device  | Finished runs not yet sent to the server      |
+| Settings      | Device  | Volumes, mute, key bindings, accessibility    |
+| Meta progress | Device  | Endless unlocked, best level, bosses defeated |
+
+- A new run resets all run state, including boss unlocks.
+- Player name: 1 to 12 characters, trimmed; letters, digits, space, `-`,
+  `_`. Always rendered as text, never as HTML.
+- The bundled `high-scores.json` is only the seed for an empty local table.
+
+### 14.1 Shared leaderboard
+
+Players on any machine compete on one global leaderboard. The game itself is
+static and hosted on GitHub Pages; scores go to a small serverless API
+(implementation guide, decision D10), because GitHub Pages cannot store
+data.
+
+#### Boards
+
+| Board       | Contents                                  | Shown       |
+| ----------- | ----------------------------------------- | ----------- |
+| Campaign    | Best runs, ranked by score                | Top 100     |
+| Endless     | Endless runs, ranked by score             | Top 100     |
+| Weekly      | Campaign and Endless, Monday 00:00 UTC on | Top 10 each |
+| Assist      | Assist-mode runs, Campaign and Endless    | Top 100     |
+| This device | Local top 10, any mode                    | Top 10      |
+
+Each entry shows rank, name, score, level reached, date, continues used
+(Endless only) and an "assist" marker. Assist-mode runs are listed only on
+the Assist boards and never compete with unassisted runs.
+
+#### Player flow
+
+1. Pressing Start asks the server for a run ticket (run id plus seed). The
+   game plays that seeded run. If the server is unreachable, the run is
+   offline and can only enter the device board.
+2. On Game Over or Victory the run is submitted with the name, score, level
+   reached, mode, bosses defeated, play time and assist flag.
+3. The Game Over modal shows the global rank, or "Saved, will upload when
+   online" when the request failed. Pending runs retry on the next launch
+   while their ticket is valid (24 h).
+4. The top bar shows the global best score and holder; the device best is
+   the fallback when offline.
+5. The High Score modal has tabs: Campaign, Endless, Weekly, Assist, This
+   device.
+
+#### Fair play rules (server side)
+
+- One submission per run ticket; tickets expire after 24 h.
+- Play time must reach the minimum for the level reached: 12 s per normal
+  level cleared plus 30 s per boss defeated. (Intro and clear phases alone
+  take 3.5 s per level; tune the 12 s from play-test data.)
+- Score must not exceed the theoretical maximum for the level reached and
+  play time (computed from the shared scoring config).
+- Bosses defeated must match the level reached.
+- At most 20 run tickets and 20 submissions per hour per client network.
+- Names go through the name rules above and a word blocklist; rejected
+  names fall back to "PILOT" plus 4 digits.
+- Entries can be hidden by the owner (moderation); hidden entries vanish
+  from every board.
+
+These rules stop casual cheating, not a determined one. Because the
+simulation is deterministic, a later version can upload the input log and
+replay suspicious runs on the server to verify them (Section 18).
+
+#### Privacy
+
+- Only the chosen name, the run data above and the time are stored. No
+  account, email or location.
+- The client network address is never stored in plain form; only a salted
+  hash for rate limiting, deleted after 7 days.
+- The Intro modal states that names and scores are public.
+
+## 15. Fairness invariants
+
+Each invariant is an automated test over the config and the simulation.
+
+| ID  | Invariant                                                     |
+| --- | ------------------------------------------------------------- |
+| F1  | Spawn distances from Section 4 hold over 10 000 seeded spawns |
+| F2  | Every non-projectile attack has a telegraph of at least 0.4 s |
+| F3  | Beam track speed <= 0.9 x player speed / beam length (rad/s)  |
+| F4  | Homing projectile speed < player max speed                    |
+| F5  | Gravity pull <= 50% of player max speed                       |
+| F6  | Sweeps, grids and lane attacks leave a gap >= 96 px           |
+| F7  | No two lives lost within 2.0 s                                |
+| F8  | Enemies in Windup or Active <= attack tokens for the level    |
+| F9  | Boss hits / (0.3 hits per s) <= 360 s for every boss          |
+| F10 | Enemy projectiles on screen never reach the pool cap in tests |
+| F11 | Every level 1-74 is cleared by the scripted test bot          |
+
+F3 numbers: 0.9 x 300 / 400 = 0.675 rad/s = 38.7 deg/s, so the Pink Beam
+Shooter's 38 deg/s is the ceiling. The Cosmic Ray (900 px) is exempt from F3
+because it is a boss beam; it must instead be outrun at its 35 deg/s by
+staying within 400 px of the boss, which a test must show.
+
+## 16. Accessibility requirements
+
+Accessibility rules win over every other design rule.
+
+- **Pause anywhere.** P, Escape or the HUD button. Auto-pause on tab hide or
+  window blur.
+- **Flashing.** Nothing flashes more than 3 times per second. Blinks in this
+  document are 2 to 2.5 Hz. No full-screen flashes.
+- **Reduced motion.** Honour `prefers-reduced-motion` and a settings toggle:
+  no screen shake, no parallax, particle count / 4, Reality Warp distortion
+  replaced by a static border tint.
+- **Disable control inversion.** Setting, off by default; when on, Reality
+  Warp never inverts controls.
+- **Colour independence.** Variant pips, hazard patterns (dashes, hatching)
+  and telegraph shapes carry meaning; colour is never the only cue.
+- **Contrast.** HUD text at least 7:1 against its background.
+- **Keyboard.** Every key is remappable; single-key shortcuts can be turned
+  off. Modals are native dialogs with visible focus and focus return.
+- **Screen readers.** HUD values are labelled text. A polite live region
+  announces level start, boss start, phase change, life lost, power-up
+  unlocked, game over. Score ticks are not announced.
+- **Touch.** Targets at least 44 x 44 CSS px.
+- **Assist mode (optional).** Game speed 0.8 and +2 starting lives; scores
+  are flagged "assist" and ranked on separate Assist boards (14.1).
+- **Readable text option.** Swap Press Start 2P for a readable fallback
+  font in long texts (rules modal).
+
+## 17. Feedback map (audio and visual)
+
+Existing files (currently 0 bytes, must be produced) and new files needed.
+
+| Event               | Sound file             | Visual                       |
+| ------------------- | ---------------------- | ---------------------------- |
+| Player thrust       | player-thrust          | Flame trail                  |
+| Gold Star pickup    | player-collect-star    | Burst, popup, pitch by combo |
+| Green Star pickup   | collectable-freeze*    | Ice tint on enemies          |
+| Blue Star pickup    | player-powerup         | Blue glow                    |
+| Purple Star pickup  | collectable-purple*    | Shockwave, mass explosion    |
+| Red Rocket pickup   | collectable-life*      | Life icon pulse              |
+| Azure Bomb pickup   | boss-hit               | Bolt to boss, HP bar shake   |
+| Player hit          | player-hit             | Red tint, shake, blink       |
+| Player death        | player-die             | Explosion                    |
+| Enemy spawn         | enemy-spawn            | Portal                       |
+| Enemy shot          | enemy-shoot            | Muzzle flash                 |
+| Enemy beam          | enemy-laser (loop)     | Beam                         |
+| Enemy killed        | enemy-die              | Explosion, popup             |
+| Shield on           | power-up-shield*       | Bubble                       |
+| Ion Pulse           | power-up-ion-pulse*    | Expanding ring               |
+| Radar ping          | power-up-radar*        | Concentric circles           |
+| Boss intro          | boss-intro             | Name card                    |
+| Boss attacks        | see note 1             | Telegraphs                   |
+| Boss phase / defeat | boss-hit, boss-explode | Shake, multi-explosion       |
+| Level up            | ui-level-up            | Banner                       |
+| Game over           | ui-game-over           | Modal                        |
+| UI click            | ui-click               | -                            |
+| Music               | see note 2             | -                            |
+
+Note 1: `boss-laser-charge`, `boss-laser-fire`, `boss-meteor`,
+`boss-spread-fire` and `boss-toxic-release`, chosen per attack.
+
+Note 2: `ui-space-ambience` (levels), `boss-theme*` (boss fights),
+`ui-final-theme` (victory).
+
+Files marked `*` do not exist yet. The audio guide draft contains prompts
+for most of them. Every sound ships as Opus, AAC and MP3 (implementation
+guide, Section 8.12).
+
+Sprites missing for new projectiles (skull, missile, acid drop, toxic cloud,
+eye) and the `contact-ram-charge` and `beam-basic-beam` icons referenced in
+the enemy draft. Beams, rings and telegraphs are drawn procedurally.
+
+## 18. Cut and deferred features
+
+| Feature                      | Status   | Reason                          |
+| ---------------------------- | -------- | ------------------------------- |
+| Gravity Crush (Boss 1)       | Deferred | Arena resize breaks spawn rules |
+| Overload Pulse (The Machine) | Replaced | Laser Grid covers area denial   |
+| Spore Burst (Titan)          | Replaced | Acid Rain covers it             |
+| Obstacles and line of sight  | Deferred | No obstacles in the arena       |
+| Player weapons (showcase)    | Cut      | Conflicts with core pillar      |
+| Online leaderboard           | In scope | Section 14.1                    |
+| Server replay verification   | Deferred | Needs input log upload          |
+| Player accounts and profiles | Deferred | Names only for now              |
+| Co-op and versus             | Deferred | Future expansion list           |
+| Daily runs, skins, boss rush | Deferred | Future expansion list           |
+
+## 19. Open questions for the owner
+
+1. Resolved 2026-12-10: React is dropped for a framework-free canvas
+   build (C27).
+2. Resolved 2026-12-10: no continues in the campaign; checkpoints and
+   continues exist only in Endless Mode (Section 13.1).
+3. Resolved 2026-12-10: assist runs are marked and ranked on separate
+   Assist boards (Section 14.1).
+4. Resolved 2026-12-10: the player stays weaponless.
+5. Resolved 2026-12-10: the Font Awesome derived sprites stay as
+   placeholders for now; custom art can replace them without code changes.
+6. Resolved 2026-12-10: maximum lives is 9.
+7. Resolved 2026-12-10, revised the same day: `src/docs/game-spec.html`
+   is kept as the published summary page and regenerated from the data
+   files; this document stays the authoritative design. `manual.html` is
+   the player manual.
+8. Resolved 2026-12-10: English first, Croatian second.
+9. Resolved 2026-12-10: Cloudflare (free plan) hosts the leaderboard API
+   and database (implementation guide, D10).

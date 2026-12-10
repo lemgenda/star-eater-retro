@@ -1,0 +1,155 @@
+/**
+ * App-level run lifecycle (guide 6.4): title, playing, paused, game over,
+ * victory. Owns the World and the run ticket; the UI talks only to this.
+ */
+import type { RunTicket } from '../../../shared/leaderboard-contract.ts';
+import type { GameConfig } from '../config/game-config.ts';
+import { StateMachine } from '../core/state-machine.ts';
+import type { FinishedRun, LeaderboardService, SubmitOutcome } from '../leaderboard/leaderboard-service.ts';
+import { updateMeta } from '../persistence/meta-progress.ts';
+import type { StoragePort } from '../persistence/storage-port.ts';
+import { canContinue, continueFromCheckpoint, enterEndless } from '../progression/level-flow.ts';
+import { startRun, stepWorld } from '../simulation/simulation.ts';
+import type { GameMode, InputSnapshot, SimulationOptions, World } from '../world/types.ts';
+
+export type SessionState = 'title' | 'starting' | 'playing' | 'paused' | 'over' | 'victory';
+
+const TRANSITIONS: Readonly<Record<SessionState, readonly SessionState[]>> = {
+  title: ['starting'],
+  starting: ['playing', 'title'],
+  playing: ['paused', 'over', 'victory', 'title'],
+  paused: ['playing', 'title'],
+  over: ['playing', 'title'],
+  victory: ['playing', 'title'],
+};
+
+export interface SessionHooks {
+  /** Called for every new World so presentation can subscribe to its events. */
+  attach(world: World): () => void;
+  gameOver(world: World, canContinue: boolean): void;
+  victory(world: World): void;
+}
+
+export interface StartOptions {
+  readonly mode: GameMode;
+  readonly assist: boolean;
+  readonly name: string;
+  readonly options: SimulationOptions;
+}
+
+export class GameSession {
+  readonly fsm = new StateMachine<SessionState>('title', TRANSITIONS);
+  #world: World | null = null;
+  #ticket: RunTicket | null = null;
+  #name = '';
+  #detach: (() => void) | null = null;
+  readonly #config: GameConfig;
+  readonly #leaderboard: LeaderboardService;
+  readonly #storage: StoragePort;
+  readonly #hooks: SessionHooks;
+
+  constructor(config: GameConfig, leaderboard: LeaderboardService, storage: StoragePort, hooks: SessionHooks) {
+    this.#config = config;
+    this.#leaderboard = leaderboard;
+    this.#storage = storage;
+    this.#hooks = hooks;
+  }
+
+  get world(): World | null {
+    return this.#world;
+  }
+
+  get state(): SessionState {
+    return this.fsm.state;
+  }
+
+  async start(opts: StartOptions): Promise<void> {
+    this.fsm.transition('starting');
+    const started = await this.#leaderboard.startRun(opts.mode);
+    this.#ticket = started.ticket;
+    this.#name = opts.name;
+    this.#detach?.();
+    const world = startRun(this.#config, { seed: started.seed, mode: opts.mode, assist: opts.assist, options: opts.options });
+    this.#world = world;
+    this.#detach = this.#hooks.attach(world);
+    world.events.on('game:over', (e) => {
+      if (this.fsm.state !== 'playing') return;
+      this.fsm.transition('over');
+      if (this.#ticket !== null) this.#leaderboard.savePending(this.#ticket, this.finishedRun(false));
+      this.#hooks.gameOver(world, e.canContinue);
+    });
+    world.events.on('game:victory', () => {
+      if (this.fsm.state !== 'playing') return;
+      this.fsm.transition('victory');
+      this.#hooks.victory(world);
+    });
+    this.fsm.transition('playing');
+  }
+
+  step(input: InputSnapshot, dt: number): void {
+    if (this.fsm.state === 'playing' && this.#world !== null) stepWorld(this.#world, input, dt);
+  }
+
+  pause(): void {
+    if (this.fsm.state === 'playing') this.fsm.transition('paused');
+  }
+
+  resume(): void {
+    if (this.fsm.state === 'paused') this.fsm.transition('playing');
+  }
+
+  continueRun(): void {
+    const world = this.#world;
+    // Campaign runs never continue (spec 13.1): only an Endless checkpoint can.
+    if (world === null || this.fsm.state !== 'over' || !canContinue(world)) return;
+    continueFromCheckpoint(world);
+    this.fsm.transition('playing');
+  }
+
+  continueIntoEndless(): void {
+    const world = this.#world;
+    if (world === null || this.fsm.state !== 'victory') return;
+    enterEndless(world);
+    updateMeta(this.#storage, { level: world.run.maxLevel, bosses: world.run.bossesDefeated, endless: true });
+    this.fsm.transition('playing');
+  }
+
+  finishedRun(victory: boolean): FinishedRun {
+    const world = this.#world;
+    if (world === null) throw new Error('No run in progress');
+    const run = world.run;
+    return {
+      name: this.#name,
+      score: run.bestScore,
+      level: run.maxLevel,
+      mode: run.startMode,
+      bosses: run.bossesDefeated,
+      durationS: Math.floor(run.playTime),
+      assist: run.assist,
+      continues: run.continues,
+      victory,
+    };
+  }
+
+  /** Submit the run and return to the title. */
+  async finish(victory: boolean): Promise<SubmitOutcome> {
+    const finished = this.finishedRun(victory);
+    const world = this.#world;
+    updateMeta(this.#storage, {
+      level: finished.level,
+      bosses: finished.bosses,
+      endless: victory || (world?.run.unlocks.has('endless') ?? false),
+    });
+    const outcome = await this.#leaderboard.finishRun(this.#ticket, finished);
+    this.#ticket = null;
+    return outcome;
+  }
+
+  quitToTitle(): void {
+    this.#detach?.();
+    this.#detach = null;
+    this.#world = null;
+    this.#ticket = null;
+    if (this.fsm.state !== 'title') this.fsm.transition('title');
+  }
+}

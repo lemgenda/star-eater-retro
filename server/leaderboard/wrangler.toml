@@ -1,0 +1,20 @@
+name = "star-eater-leaderboard"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Comma-separated list of origins allowed by CORS. Replace the first entry
+# with the GitHub Pages origin of the game (guide 8.19, one-time setup).
+ALLOWED_ORIGINS = "https://lemgenda.github.io,http://localhost:5173"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "leaderboard"
+# Set to the id printed by: npx wrangler d1 create leaderboard
+database_id = "95f7da46-d1b7-4177-a2f9-d89e184dbef6"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["17 3 * * *"]
+
+# Secret (never committed): npx wrangler secret put IP_HASH_SALT

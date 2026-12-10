@@ -1,0 +1,69 @@
+import js from '@eslint/js';
+import { defineConfig } from 'eslint/config';
+import tseslint from 'typescript-eslint';
+
+const simulationModules = [
+  'js/modules/core/**',
+  'js/modules/config/**',
+  'js/modules/world/**',
+  'js/modules/player/**',
+  'js/modules/enemies/**',
+  'js/modules/combat/**',
+  'js/modules/collectables/**',
+  'js/modules/powerups/**',
+  'js/modules/bosses/**',
+  'js/modules/progression/**',
+  'js/modules/simulation/**',
+];
+
+export default defineConfig(
+  {
+    ignores: [
+      'dist/**',
+      'coverage/**',
+      'node_modules/**',
+      'server/leaderboard/.wrangler/**',
+    ],
+  },
+  js.configs.recommended,
+  tseslint.configs.strictTypeChecked,
+  tseslint.configs.stylisticTypeChecked,
+  {
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      'no-console': 'error',
+      '@typescript-eslint/explicit-module-boundary-types': 'error',
+      '@typescript-eslint/switch-exhaustiveness-check': 'error',
+      '@typescript-eslint/restrict-template-expressions': [
+        'error',
+        { allowNumber: true },
+      ],
+    },
+  },
+  {
+    // Policy: the structured logger owns the only console sink.
+    files: ['js/modules/core/logger.ts', 'server/leaderboard/src/services/log.ts'],
+    rules: { 'no-console': 'off' },
+  },
+  {
+    files: simulationModules,
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        { name: 'document', message: 'Simulation modules must not use the DOM.' },
+        { name: 'window', message: 'Simulation modules must not use the DOM.' },
+        { name: 'localStorage', message: 'Use the storage port.' },
+      ],
+      'no-restricted-properties': [
+        'error',
+        { object: 'Math', property: 'random', message: 'Use the seeded Rng.' },
+        { object: 'Date', property: 'now', message: 'Use world time.' },
+      ],
+    },
+  },
+);

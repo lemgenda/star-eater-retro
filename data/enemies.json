@@ -1,0 +1,540 @@
+{
+  "enemies": [
+    {
+      "id": "rammer.teal",
+      "index": 1,
+      "levels": [
+        1,
+        3
+      ],
+      "hp": 1,
+      "speed": 90,
+      "size": 30,
+      "points": 10,
+      "movement": "wander",
+      "aim": "current",
+      "rangeBand": null,
+      "attack": {
+        "kind": "ram",
+        "windup": 0.8,
+        "chargeSpeed": 260,
+        "chargeDistance": 220,
+        "steerDegPerSec": 0,
+        "cooldown": 5.0
+      },
+      "sprite": "enemy-rammer-teal",
+      "color": "#20b2aa",
+      "pips": 1
+    },
+    {
+      "id": "rammer.silver",
+      "index": 5,
+      "levels": [
+        4,
+        6
+      ],
+      "hp": 2,
+      "speed": 80,
+      "size": 32,
+      "points": 12,
+      "movement": "alternatingPursuit",
+      "aim": "lead",
+      "rangeBand": null,
+      "attack": {
+        "kind": "ram",
+        "windup": 0.7,
+        "chargeSpeed": 280,
+        "chargeDistance": 240,
+        "steerDegPerSec": 0,
+        "cooldown": 6.0
+      },
+      "sprite": "enemy-rammer-silver",
+      "color": "#c0c0c0",
+      "pips": 2
+    },
+    {
+      "id": "rammer.blue",
+      "index": 9,
+      "levels": [
+        7,
+        10
+      ],
+      "hp": 1,
+      "speed": 120,
+      "size": 30,
+      "points": 15,
+      "movement": "pressurePursuit",
+      "aim": "intercept",
+      "rangeBand": null,
+      "attack": {
+        "kind": "ram",
+        "windup": 0.6,
+        "chargeSpeed": 320,
+        "chargeDistance": 260,
+        "steerDegPerSec": 90,
+        "cooldown": 3.5
+      },
+      "sprite": "enemy-rammer-blue",
+      "color": "#1e90ff",
+      "pips": 3
+    },
+    {
+      "id": "rammer.pink",
+      "index": 13,
+      "levels": [
+        11,
+        14
+      ],
+      "hp": 1,
+      "speed": 140,
+      "size": 30,
+      "points": 18,
+      "movement": "flank",
+      "aim": "interceptBiased",
+      "rangeBand": null,
+      "attack": {
+        "kind": "ram",
+        "windup": 0.5,
+        "chargeSpeed": 360,
+        "chargeDistance": 300,
+        "steerDegPerSec": 120,
+        "cooldown": 2.0
+      },
+      "sprite": "enemy-rammer-pink",
+      "color": "#ff69b4",
+      "pips": 4
+    },
+    {
+      "id": "shooter.teal",
+      "index": 2,
+      "levels": [
+        16,
+        18
+      ],
+      "hp": 1,
+      "speed": 90,
+      "size": 30,
+      "points": 25,
+      "movement": "strafe",
+      "aim": "current",
+      "rangeBand": [
+        260,
+        360
+      ],
+      "attack": {
+        "kind": "burst",
+        "shots": 1,
+        "spreadDeg": 0,
+        "projectileSpeed": 240,
+        "range": 800,
+        "windup": 0.5,
+        "cooldown": 4.5
+      },
+      "sprite": "enemy-shooter-teal",
+      "color": "#20b2aa",
+      "pips": 1
+    },
+    {
+      "id": "shooter.silver",
+      "index": 6,
+      "levels": [
+        19,
+        21
+      ],
+      "hp": 2,
+      "speed": 75,
+      "size": 32,
+      "points": 28,
+      "movement": "orbit",
+      "aim": "lead",
+      "rangeBand": [
+        240,
+        340
+      ],
+      "attack": {
+        "kind": "burst",
+        "shots": 2,
+        "spreadDeg": 15,
+        "projectileSpeed": 260,
+        "range": 800,
+        "windup": 0.5,
+        "cooldown": 4.5
+      },
+      "sprite": "enemy-shooter-silver",
+      "color": "#c0c0c0",
+      "pips": 2
+    },
+    {
+      "id": "shooter.blue",
+      "index": 10,
+      "levels": [
+        22,
+        25
+      ],
+      "hp": 1,
+      "speed": 110,
+      "size": 30,
+      "points": 32,
+      "movement": "figureEight",
+      "aim": "intercept",
+      "rangeBand": [
+        200,
+        380
+      ],
+      "attack": {
+        "kind": "burst",
+        "shots": 3,
+        "spreadDeg": 30,
+        "projectileSpeed": 300,
+        "range": 800,
+        "windup": 0.4,
+        "cooldown": 2.6
+      },
+      "sprite": "enemy-shooter-blue",
+      "color": "#1e90ff",
+      "pips": 3
+    },
+    {
+      "id": "shooter.pink",
+      "index": 14,
+      "levels": [
+        26,
+        29
+      ],
+      "hp": 1,
+      "speed": 130,
+      "size": 30,
+      "points": 35,
+      "movement": "flank",
+      "aim": "interceptBiased",
+      "rangeBand": [
+        220,
+        320
+      ],
+      "attack": {
+        "kind": "burst",
+        "shots": 5,
+        "spreadDeg": 45,
+        "projectileSpeed": 340,
+        "range": 800,
+        "windup": 0.4,
+        "cooldown": 1.8
+      },
+      "sprite": "enemy-shooter-pink",
+      "color": "#ff69b4",
+      "pips": 4
+    },
+    {
+      "id": "beamShooter.teal",
+      "index": 3,
+      "levels": [
+        31,
+        33
+      ],
+      "hp": 1,
+      "speed": 70,
+      "size": 30,
+      "points": 40,
+      "movement": "strafe",
+      "aim": "current",
+      "rangeBand": [
+        220,
+        300
+      ],
+      "attack": {
+        "kind": "beam",
+        "telegraph": 0.8,
+        "active": 2.0,
+        "length": 400,
+        "width": 6,
+        "hitWidth": 10,
+        "sweepDeg": 30,
+        "trackDegPerSec": 0,
+        "cooldown": 4.2
+      },
+      "sprite": "enemy-beam-shooter-teal",
+      "color": "#20b2aa",
+      "pips": 1
+    },
+    {
+      "id": "beamShooter.silver",
+      "index": 7,
+      "levels": [
+        34,
+        36
+      ],
+      "hp": 2,
+      "speed": 60,
+      "size": 32,
+      "points": 45,
+      "movement": "blindSpot",
+      "aim": "lead",
+      "rangeBand": [
+        220,
+        300
+      ],
+      "attack": {
+        "kind": "beam",
+        "telegraph": 0.7,
+        "active": 1.5,
+        "length": 400,
+        "width": 6,
+        "hitWidth": 10,
+        "sweepDeg": 0,
+        "trackDegPerSec": 20,
+        "cooldown": 5.0
+      },
+      "sprite": "enemy-beam-shooter-silver",
+      "color": "#c0c0c0",
+      "pips": 2
+    },
+    {
+      "id": "beamShooter.blue",
+      "index": 11,
+      "levels": [
+        37,
+        40
+      ],
+      "hp": 1,
+      "speed": 90,
+      "size": 30,
+      "points": 50,
+      "movement": "interceptPosition",
+      "aim": "intercept",
+      "rangeBand": [
+        200,
+        300
+      ],
+      "attack": {
+        "kind": "beam",
+        "telegraph": 0.6,
+        "active": 2.5,
+        "length": 400,
+        "width": 6,
+        "hitWidth": 10,
+        "sweepDeg": 0,
+        "trackDegPerSec": 30,
+        "cooldown": 3.0
+      },
+      "sprite": "enemy-beam-shooter-blue",
+      "color": "#1e90ff",
+      "pips": 3
+    },
+    {
+      "id": "beamShooter.pink",
+      "index": 15,
+      "levels": [
+        41,
+        44
+      ],
+      "hp": 1,
+      "speed": 110,
+      "size": 30,
+      "points": 55,
+      "movement": "flank",
+      "aim": "interceptBiased",
+      "rangeBand": [
+        200,
+        280
+      ],
+      "attack": {
+        "kind": "beam",
+        "telegraph": 0.5,
+        "active": 3.0,
+        "length": 400,
+        "width": 6,
+        "hitWidth": 10,
+        "sweepDeg": 0,
+        "trackDegPerSec": 38,
+        "cooldown": 2.2
+      },
+      "sprite": "enemy-beam-shooter-pink",
+      "color": "#ff69b4",
+      "pips": 4
+    },
+    {
+      "id": "destroyer.teal",
+      "index": 4,
+      "levels": [
+        46,
+        48
+      ],
+      "hp": 2,
+      "speed": 50,
+      "size": 35,
+      "points": 60,
+      "movement": "pressurePursuit",
+      "aim": "current",
+      "rangeBand": [
+        200,
+        250
+      ],
+      "attack": {
+        "kind": "dual",
+        "burst": {
+          "kind": "burst",
+          "shots": 1,
+          "spreadDeg": 0,
+          "projectileSpeed": 240,
+          "range": 800,
+          "windup": 0.5,
+          "cooldown": 4.5
+        },
+        "beam": {
+          "kind": "beam",
+          "telegraph": 0.8,
+          "active": 2.0,
+          "length": 400,
+          "width": 6,
+          "hitWidth": 10,
+          "sweepDeg": 30,
+          "trackDegPerSec": 0,
+          "cooldown": 4.2
+        },
+        "burstWeight": 0.7,
+        "cooldown": 3.6
+      },
+      "sprite": "enemy-destroyer-teal",
+      "color": "#20b2aa",
+      "pips": 1
+    },
+    {
+      "id": "destroyer.silver",
+      "index": 8,
+      "levels": [
+        49,
+        51
+      ],
+      "hp": 3,
+      "speed": 40,
+      "size": 37,
+      "points": 65,
+      "movement": "blindSpot",
+      "aim": "lead",
+      "rangeBand": [
+        200,
+        250
+      ],
+      "attack": {
+        "kind": "dual",
+        "burst": {
+          "kind": "burst",
+          "shots": 2,
+          "spreadDeg": 15,
+          "projectileSpeed": 260,
+          "range": 800,
+          "windup": 0.5,
+          "cooldown": 4.5
+        },
+        "beam": {
+          "kind": "beam",
+          "telegraph": 0.7,
+          "active": 1.5,
+          "length": 400,
+          "width": 6,
+          "hitWidth": 10,
+          "sweepDeg": 0,
+          "trackDegPerSec": 20,
+          "cooldown": 5.0
+        },
+        "burstWeight": 0.6,
+        "cooldown": 4.5
+      },
+      "sprite": "enemy-destroyer-silver",
+      "color": "#c0c0c0",
+      "pips": 2
+    },
+    {
+      "id": "destroyer.blue",
+      "index": 12,
+      "levels": [
+        52,
+        55
+      ],
+      "hp": 2,
+      "speed": 65,
+      "size": 35,
+      "points": 70,
+      "movement": "interceptPosition",
+      "aim": "intercept",
+      "rangeBand": [
+        200,
+        250
+      ],
+      "attack": {
+        "kind": "dual",
+        "burst": {
+          "kind": "burst",
+          "shots": 3,
+          "spreadDeg": 30,
+          "projectileSpeed": 300,
+          "range": 800,
+          "windup": 0.4,
+          "cooldown": 2.6
+        },
+        "beam": {
+          "kind": "beam",
+          "telegraph": 0.6,
+          "active": 2.5,
+          "length": 400,
+          "width": 6,
+          "hitWidth": 10,
+          "sweepDeg": 0,
+          "trackDegPerSec": 30,
+          "cooldown": 3.0
+        },
+        "burstWeight": 0.4,
+        "cooldown": 2.6
+      },
+      "sprite": "enemy-destroyer-blue",
+      "color": "#1e90ff",
+      "pips": 3
+    },
+    {
+      "id": "destroyer.pink",
+      "index": 16,
+      "levels": [
+        56,
+        59
+      ],
+      "hp": 2,
+      "speed": 90,
+      "size": 35,
+      "points": 75,
+      "movement": "flank",
+      "aim": "interceptBiased",
+      "rangeBand": [
+        200,
+        250
+      ],
+      "attack": {
+        "kind": "dual",
+        "burst": {
+          "kind": "burst",
+          "shots": 5,
+          "spreadDeg": 45,
+          "projectileSpeed": 340,
+          "range": 800,
+          "windup": 0.4,
+          "cooldown": 1.8
+        },
+        "beam": {
+          "kind": "beam",
+          "telegraph": 0.5,
+          "active": 3.0,
+          "length": 400,
+          "width": 6,
+          "hitWidth": 10,
+          "sweepDeg": 0,
+          "trackDegPerSec": 38,
+          "cooldown": 2.2
+        },
+        "burstWeight": 0.3,
+        "cooldown": 1.8
+      },
+      "sprite": "enemy-destroyer-pink",
+      "color": "#ff69b4",
+      "pips": 4
+    }
+  ]
+}

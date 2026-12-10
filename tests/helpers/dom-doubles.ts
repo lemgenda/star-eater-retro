@@ -1,0 +1,81 @@
+/** Test doubles for browser APIs jsdom does not implement. */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { vi } from 'vitest';
+
+/** Load the real index.html body into the jsdom document. */
+export function loadIndexHtml(): void {
+  // Vitest runs from the project root; jsdom gives modules an http: import.meta.url.
+  const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
+  document.documentElement.innerHTML = new DOMParser().parseFromString(html, 'text/html').documentElement.innerHTML;
+}
+
+/** Minimal modal dialog behaviour: open flag, returnValue, close and cancel events. */
+export function installDialogs(): void {
+  const proto = HTMLDialogElement.prototype;
+  Object.defineProperty(proto, 'showModal', {
+    configurable: true,
+    value(this: HTMLDialogElement) {
+      this.setAttribute('open', '');
+    },
+  });
+  Object.defineProperty(proto, 'close', {
+    configurable: true,
+    value(this: HTMLDialogElement, value?: string) {
+      if (!this.hasAttribute('open')) return;
+      if (value !== undefined) this.returnValue = value;
+      this.removeAttribute('open');
+      this.dispatchEvent(new Event('close'));
+    },
+  });
+}
+
+export interface RecordingContext {
+  readonly calls: string[];
+  readonly context: CanvasRenderingContext2D;
+}
+
+/** A 2D context that accepts every call and property, recording method names. */
+export function recordingContext(): RecordingContext {
+  const calls: string[] = [];
+  const store = new Map<PropertyKey, unknown>();
+  const handler: ProxyHandler<object> = {
+    get(_target, key) {
+      if (store.has(key)) return store.get(key);
+      if (key === 'measureText') return () => ({ width: 10 });
+      return () => {
+        calls.push(String(key));
+        return proxy;
+      };
+    },
+    set(_target, key, value) {
+      store.set(key, value);
+      return true;
+    },
+  };
+  const proxy = new Proxy({}, handler);
+  return { calls, context: proxy as CanvasRenderingContext2D };
+}
+
+/** Route every canvas getContext('2d') to one recording context. */
+export function installCanvas(): RecordingContext {
+  const rec = recordingContext();
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => rec.context);
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(DOMRect.fromRect({ width: 1280, height: 720 }));
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe(): void {
+        calls(rec, 'observe');
+      }
+      disconnect(): void {
+        calls(rec, 'disconnect');
+      }
+    },
+  );
+  return rec;
+}
+
+const calls = (rec: RecordingContext, name: string): void => {
+  rec.calls.push(`ResizeObserver.${name}`);
+};

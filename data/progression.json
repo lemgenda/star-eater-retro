@@ -1,0 +1,57 @@
+{
+  "tiers": [
+    { "levels": [1, 3], "newType": "rammer.teal", "counts": [3, 6, 10], "tokens": 2 },
+    { "levels": [4, 6], "newType": "shooter.teal", "counts": [3, 6, 10], "tokens": 2 },
+    { "levels": [7, 10], "newType": "beamShooter.teal", "counts": [3, 4, 6, 10], "tokens": 2 },
+    { "levels": [11, 14], "newType": "destroyer.teal", "counts": [3, 4, 6, 10], "tokens": 3 },
+    { "levels": [16, 18], "newType": "rammer.silver", "counts": [3, 6, 10], "tokens": 2 },
+    { "levels": [19, 21], "newType": "shooter.silver", "counts": [3, 6, 10], "tokens": 3 },
+    { "levels": [22, 25], "newType": "beamShooter.silver", "counts": [3, 4, 6, 10], "tokens": 3 },
+    { "levels": [26, 29], "newType": "destroyer.silver", "counts": [3, 4, 6, 10], "tokens": 3 },
+    { "levels": [31, 33], "newType": "rammer.blue", "counts": [3, 6, 10], "tokens": 3 },
+    { "levels": [34, 36], "newType": "shooter.blue", "counts": [3, 6, 10], "tokens": 3 },
+    { "levels": [37, 40], "newType": "beamShooter.blue", "counts": [3, 4, 6, 10], "tokens": 3 },
+    { "levels": [41, 44], "newType": "destroyer.blue", "counts": [3, 4, 6, 10], "tokens": 4 },
+    { "levels": [46, 48], "newType": "rammer.pink", "counts": [3, 6, 10], "tokens": 3 },
+    { "levels": [49, 51], "newType": "shooter.pink", "counts": [3, 6, 10], "tokens": 4 },
+    { "levels": [52, 55], "newType": "beamShooter.pink", "counts": [3, 4, 5, 7], "tokens": 3 },
+    { "levels": [56, 59], "newType": "destroyer.pink", "counts": [3, 4, 6, 8], "tokens": 3 }
+  ],
+  "composition": { "newTypeShare": 0.7, "recentTypes": 4 },
+  "bossLevels": [
+    { "level": 15, "boss": "meteorCommander" },
+    { "level": 30, "boss": "skullReaper" },
+    { "level": 45, "boss": "theMachine" },
+    { "level": 60, "boss": "biohazardTitan" },
+    { "level": 75, "boss": "cosmicHorror" }
+  ],
+  "mixed": {
+    "levels": [61, 74],
+    "counts": [6, 7, 8, 9, 10, 11, 12, 12, 13, 13, 14, 14, 15, 16],
+    "typeMin": 5,
+    "typeMax": 16,
+    "tokens": 4
+  },
+  "endless": {
+    "startLevel": 76,
+    "populationBase": 8,
+    "populationStep": 4,
+    "populationCap": 16,
+    "speedPerLevel": 0.008,
+    "speedCap": 1.4,
+    "cooldownPerLevel": 0.007,
+    "cooldownFloor": 0.65,
+    "hpEvery": 25,
+    "tokens": 5,
+    "tokensLate": 6,
+    "tokensLateFrom": 100,
+    "scorePerLevel": 0.02,
+    "miniBossEvery": 15,
+    "miniBossFirst": 90,
+    "miniBossRandomFrom": 106,
+    "miniBossHpScale": 0.3,
+    "miniBossCooldownDivisor": 1.5,
+    "doubleBossFrom": 120,
+    "doubleBossChance": 0.2
+  }
+}

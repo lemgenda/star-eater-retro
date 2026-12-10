@@ -1,0 +1,161 @@
+/** Builds the plan for a level (spec Sections 11 and 13). Pure and seeded. */
+import { enemyByIndex, type GameConfig } from '../config/game-config.ts';
+import type { BossId, EnemyTypeId, TierDef } from '../config/schemas.ts';
+import type { Rng, WeightedEntry } from '../core/rng.ts';
+import type { LevelPlan, LevelPopulation, LevelScaling } from '../world/types.ts';
+
+const NO_SCALING: LevelScaling = { speed: 1, cooldown: 1, extraHp: 0, points: 1 };
+
+export const campaignEnd = (config: GameConfig): number =>
+  config.progression.endless.startLevel - 1;
+
+export function bossForLevel(config: GameConfig, level: number): BossId | null {
+  return config.progression.bossLevels.find((b) => b.level === level)?.boss ?? null;
+}
+
+export function isMiniBossLevel(config: GameConfig, level: number): boolean {
+  const e = config.progression.endless;
+  return level >= e.miniBossFirst && (level - e.miniBossFirst) % e.miniBossEvery === 0;
+}
+
+export function endlessScaling(config: GameConfig, level: number): LevelScaling {
+  const e = config.progression.endless;
+  const n = level - campaignEnd(config);
+  return {
+    speed: Math.min(e.speedCap, 1 + e.speedPerLevel * n),
+    cooldown: Math.max(e.cooldownFloor, 1 - e.cooldownPerLevel * n),
+    extraHp: Math.floor(n / e.hpEvery),
+    points: 1 + e.scorePerLevel * n,
+  };
+}
+
+function tally(types: readonly EnemyTypeId[]): LevelPopulation[] {
+  const counts = new Map<EnemyTypeId, number>();
+  for (const t of types) counts.set(t, (counts.get(t) ?? 0) + 1);
+  return [...counts].map(([type, count]) => ({ type, count }));
+}
+
+/**
+ * Showcase tiers (spec 11.2): at least `newTypeShare` of the population is the
+ * tier's new type; the rest cycles through the `recentTypes` types introduced
+ * just before it, whatever their family, so every level mixes recent skills.
+ */
+function tierPopulation(config: GameConfig, tier: TierDef, level: number, rng: Rng): LevelPopulation[] {
+  const { tiers, composition } = config.progression;
+  const count = tier.counts[level - tier.levels[0]] ?? tier.counts.at(-1) ?? 1;
+  const position = tiers.indexOf(tier);
+  const recent = tiers.slice(Math.max(0, position - composition.recentTypes), position).map((t) => t.newType);
+  if (recent.length === 0) return [{ type: tier.newType, count }];
+  const fresh = Math.min(count, Math.max(1, Math.ceil(count * composition.newTypeShare)));
+  const types: EnemyTypeId[] = Array.from({ length: fresh }, () => tier.newType);
+  const start = rng.int(0, recent.length - 1);
+  for (let i = 0; i < count - fresh; i++) {
+    const type = recent[(start + i) % recent.length];
+    if (type !== undefined) types.push(type);
+  }
+  return tally(types);
+}
+
+/** Spec 11.3 weight formula for type index k in the mixed band. */
+export function mixedWeight(level: number, k: number, first: number, last: number, from: number, to: number): number {
+  const t = (level - from) / (to - from);
+  const span = last - first;
+  return 1 + 3 * t * ((k - first) / span) + 3 * (1 - t) * ((last - k) / span);
+}
+
+function weightedTypes(
+  config: GameConfig,
+  rng: Rng,
+  count: number,
+  weight: (k: number) => number,
+  min: number,
+  max: number,
+): LevelPopulation[] {
+  const entries: WeightedEntry<EnemyTypeId>[] = [];
+  for (let k = min; k <= max; k++) {
+    entries.push({ value: enemyByIndex(config, k).id, weight: weight(k) });
+  }
+  return tally(Array.from({ length: count }, () => rng.weighted(entries)));
+}
+
+function endlessBosses(config: GameConfig, level: number, rng: Rng): BossId[] {
+  const e = config.progression.endless;
+  const order = config.bossOrder.map((b) => b.id);
+  const index = (level - e.miniBossFirst) / e.miniBossEvery;
+  if (level < e.miniBossRandomFrom) {
+    const id = order[index % order.length];
+    return id === undefined ? [] : [id];
+  }
+  const first = rng.pick(order);
+  if (level >= e.doubleBossFrom && rng.chance(e.doubleBossChance)) {
+    const second = rng.pick(order.filter((id) => id !== first));
+    return [first, second];
+  }
+  return [first];
+}
+
+export function planLevel(config: GameConfig, level: number, rng: Rng): LevelPlan {
+  const prog = config.progression;
+  const boss = bossForLevel(config, level);
+  if (boss !== null) {
+    return { level, kind: 'boss', population: [], bosses: [boss], attackTokens: 1, scaling: NO_SCALING };
+  }
+  if (level > campaignEnd(config)) {
+    const e = prog.endless;
+    const scaling = endlessScaling(config, level);
+    const tokens = level >= e.tokensLateFrom ? e.tokensLate : e.tokens;
+    if (isMiniBossLevel(config, level)) {
+      return {
+        level,
+        kind: 'endlessBoss',
+        population: [],
+        bosses: endlessBosses(config, level, rng),
+        attackTokens: tokens,
+        scaling,
+      };
+    }
+    const n = level - campaignEnd(config);
+    const population = Math.min(e.populationCap, e.populationBase + Math.floor((n - 1) / e.populationStep));
+    return {
+      level,
+      kind: 'normal',
+      population: weightedTypes(config, rng, population, (k) => k, 1, 16),
+      bosses: [],
+      attackTokens: tokens,
+      scaling,
+    };
+  }
+  const [from, to] = prog.mixed.levels;
+  if (level >= from && level <= to) {
+    const count = prog.mixed.counts[level - from] ?? prog.mixed.counts.at(-1) ?? 1;
+    const { typeMin, typeMax } = prog.mixed;
+    return {
+      level,
+      kind: 'normal',
+      population: weightedTypes(
+        config,
+        rng,
+        count,
+        (k) => mixedWeight(level, k, typeMin, typeMax, from, to),
+        typeMin,
+        typeMax,
+      ),
+      bosses: [],
+      attackTokens: prog.mixed.tokens,
+      scaling: NO_SCALING,
+    };
+  }
+  const tier = prog.tiers.find((t) => level >= t.levels[0] && level <= t.levels[1]);
+  if (tier === undefined) throw new RangeError(`No tier covers level ${level}`);
+  return {
+    level,
+    kind: 'normal',
+    population: tierPopulation(config, tier, level, rng),
+    bosses: [],
+    attackTokens: tier.tokens,
+    scaling: NO_SCALING,
+  };
+}
+
+export const populationSize = (plan: LevelPlan): number =>
+  plan.population.reduce((sum, p) => sum + p.count, 0);

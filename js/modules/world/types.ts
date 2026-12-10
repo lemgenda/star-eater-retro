@@ -1,0 +1,376 @@
+/**
+ * Plain-data entity and world state. Logic lives in systems, not here.
+ * All timers are "remaining seconds" counters unless named `age`.
+ */
+import type { GameConfig } from '../config/game-config.ts';
+import type {
+  BossAttackId,
+  BossDef,
+  BossId,
+  CollectableKind,
+  EnemyDef,
+  EnemyTypeId,
+  RewardId,
+  WeightedBossAttack,
+} from '../config/schemas.ts';
+import type { EventBus } from '../core/event-bus.ts';
+import type { Rng } from '../core/rng.ts';
+import type { Vec2 } from '../core/vec2.ts';
+import type { GameEvents } from './events.ts';
+
+export type EntityId = number;
+export type GameMode = 'campaign' | 'endless';
+
+export interface InputSnapshot {
+  readonly moveX: number;
+  readonly moveY: number;
+  readonly shieldPressed: boolean;
+  readonly ionPressed: boolean;
+}
+
+export const NO_INPUT: InputSnapshot = {
+  moveX: 0,
+  moveY: 0,
+  shieldPressed: false,
+  ionPressed: false,
+};
+
+export interface Body {
+  pos: Vec2;
+  prev: Vec2;
+  vel: Vec2;
+}
+
+export interface PlayerState extends Body {
+  facing: number;
+  lives: number;
+  invulnerable: number;
+  starPower: number;
+  glow: number;
+  warped: number;
+  /** Seconds since the last life lost; used by fairness invariant F7. */
+  sinceHit: number;
+}
+
+export type AttackPhase = 'idle' | 'windup' | 'active' | 'recover';
+export type ChosenAttack = 'ram' | 'burst' | 'beam';
+
+export interface EnemyAttackState {
+  phase: AttackPhase;
+  timer: number;
+  cooldown: number;
+  hasToken: boolean;
+  tokenWait: number;
+  aim: number;
+  chosen: ChosenAttack;
+  travelled: number;
+  beamId: EntityId | null;
+}
+
+export interface EnemyBrain {
+  timer: number;
+  heading: number;
+  toggle: boolean;
+  slot: number | null;
+  phase: number;
+  side: 1 | -1;
+}
+
+export interface EnemyState extends Body {
+  readonly id: EntityId;
+  readonly def: EnemyDef;
+  hp: number;
+  heading: number;
+  frozen: number;
+  /** Portal telegraph before the enemy becomes active. */
+  spawning: number;
+  speedScale: number;
+  cooldownScale: number;
+  pointsScale: number;
+  summoned: boolean;
+  lastPulse: number;
+  brain: EnemyBrain;
+  attack: EnemyAttackState;
+  dead: boolean;
+}
+
+export type ProjectileKind = 'burst' | 'meteor' | 'bigMeteor' | 'skull' | 'missile';
+
+export interface ProjectileState extends Body {
+  readonly id: EntityId;
+  readonly kind: ProjectileKind;
+  readonly radius: number;
+  readonly fromBoss: boolean;
+  life: number;
+  age: number;
+  turnRate: number;
+  splitAfter: number;
+  splitCount: number;
+  splitSpeed: number;
+  dead: boolean;
+}
+
+export type BeamKind = 'enemy' | 'rotLaser' | 'cosmicRay';
+
+export interface BeamState {
+  readonly id: EntityId;
+  readonly kind: BeamKind;
+  readonly owner: EntityId;
+  readonly ownerIsBoss: boolean;
+  origin: Vec2;
+  angle: number;
+  baseAngle: number;
+  length: number;
+  width: number;
+  hitWidth: number;
+  telegraph: number;
+  active: number;
+  age: number;
+  trackRate: number;
+  sweep: number;
+  spin: number;
+  dead: boolean;
+}
+
+export type HazardShape =
+  | { type: 'circle'; x: number; y: number; r: number }
+  | { type: 'rect'; x: number; y: number; w: number; h: number }
+  | { type: 'band'; y: number; h: number; gapX: number; gapW: number };
+
+export type HazardKind =
+  | 'orbital'
+  | 'sweep'
+  | 'laserLane'
+  | 'toxicCloud'
+  | 'acidDrop'
+  | 'tentacle'
+  | 'voidBlast'
+  | 'blackHole';
+
+export interface HazardState {
+  readonly id: EntityId;
+  readonly kind: HazardKind;
+  readonly owner: EntityId;
+  shape: HazardShape;
+  telegraph: number;
+  active: number;
+  age: number;
+  speed: number;
+  pull: number;
+  /** Seconds the shape follows the player before locking (orbital). */
+  track: number;
+  dead: boolean;
+}
+
+export interface CollectableState {
+  readonly id: EntityId;
+  readonly kind: CollectableKind;
+  pos: Vec2;
+  life: number;
+  age: number;
+  fadeIn: number;
+  dead: boolean;
+}
+
+export interface EyeState {
+  readonly id: EntityId;
+  readonly boss: EntityId;
+  pos: Vec2;
+  life: number;
+  dead: boolean;
+}
+
+export interface BossAttackRun {
+  readonly id: BossAttackId;
+  readonly entry: WeightedBossAttack;
+  readonly duration: number;
+  timer: number;
+  step: number;
+  spin: number;
+}
+
+export interface BossMoveState {
+  target: Vec2 | null;
+  rest: number;
+  anchor: number;
+  relocate: number;
+  fade: number;
+}
+
+export interface BossState extends Body {
+  readonly id: EntityId;
+  readonly def: BossDef;
+  readonly mini: boolean;
+  readonly cooldownDivisor: number;
+  hp: number;
+  readonly maxHp: number;
+  phase: 1 | 2 | 3;
+  transition: number;
+  cooldown: number;
+  history: BossAttackId[];
+  ownCooldowns: Partial<Record<BossAttackId, number>>;
+  vulnerable: number;
+  fightTime: number;
+  wallBoost: number;
+  slow: number;
+  lastWarp: number;
+  lastPulse: number;
+  move: BossMoveState;
+  running: BossAttackRun | null;
+  dead: boolean;
+}
+
+export type FlowPhase =
+  | 'intro'
+  | 'active'
+  | 'clear'
+  | 'bossIntro'
+  | 'bossFight'
+  | 'bossDefeat'
+  | 'gameOver'
+  | 'victory';
+
+export interface SpawnRequest {
+  readonly type: EnemyTypeId;
+  delay: number;
+}
+
+export interface LevelPopulation {
+  readonly type: EnemyTypeId;
+  readonly count: number;
+}
+
+export interface LevelScaling {
+  readonly speed: number;
+  readonly cooldown: number;
+  readonly extraHp: number;
+  readonly points: number;
+}
+
+export interface LevelPlan {
+  readonly level: number;
+  readonly kind: 'normal' | 'boss' | 'endlessBoss';
+  readonly population: readonly LevelPopulation[];
+  readonly bosses: readonly BossId[];
+  readonly attackTokens: number;
+  readonly scaling: LevelScaling;
+}
+
+export interface Checkpoint {
+  readonly level: number;
+  readonly score: number;
+}
+
+export interface RunState {
+  mode: GameMode;
+  readonly startMode: GameMode;
+  assist: boolean;
+  level: number;
+  /** Highest level reached across Endless continues. */
+  maxLevel: number;
+  score: number;
+  bestScore: number;
+  combo: number;
+  comboTimer: number;
+  progress: number;
+  hitThisLevel: boolean;
+  purpleThisLevel: number;
+  unlocks: Set<RewardId>;
+  bossesDefeated: number;
+  checkpoint: Checkpoint | null;
+  continues: number;
+  playTime: number;
+  levelKillPoints: number;
+  plan: LevelPlan;
+}
+
+export interface FlowState {
+  phase: FlowPhase;
+  timer: number;
+}
+
+export type PowerStatus = 'locked' | 'ready' | 'active' | 'cooldown';
+
+export interface PowerState {
+  status: PowerStatus;
+  remaining: number;
+  buffered: number;
+}
+
+export interface IonRing {
+  radius: number;
+  maxRadius: number;
+  age: number;
+  pulseId: number;
+}
+
+export interface PowerUps {
+  shield: PowerState;
+  ionPulse: PowerState;
+  ring: IonRing | null;
+  pulseCounter: number;
+}
+
+export interface DirectorState {
+  maxTokens: number;
+  tokensInUse: number;
+  releases: { enemy: EntityId; timer: number }[];
+  slots: (EntityId | null)[];
+  queue: SpawnRequest[];
+  respawnPause: number;
+}
+
+export interface RadarWarning {
+  pos: Vec2;
+  timer: number;
+}
+
+export interface SpawnerState {
+  goldTimer: number;
+  greenFirst: boolean;
+  greenSecond: boolean;
+  blueDone: boolean;
+  blueRoll: boolean;
+  redDone: boolean;
+  bombTimer: number;
+  bombBatch: Vec2[];
+  bossGreenTimer: number;
+  bossBlueTimer: number;
+  radar: RadarWarning[];
+  radarPing: number;
+}
+
+export interface World {
+  readonly config: GameConfig;
+  readonly rng: Rng;
+  readonly events: EventBus<GameEvents>;
+  readonly options: SimulationOptions;
+  time: number;
+  tick: number;
+  nextId: EntityId;
+  input: InputSnapshot;
+  run: RunState;
+  flow: FlowState;
+  player: PlayerState;
+  powers: PowerUps;
+  enemies: EnemyState[];
+  projectiles: ProjectileState[];
+  beams: BeamState[];
+  hazards: HazardState[];
+  collectables: CollectableState[];
+  eyes: EyeState[];
+  bosses: BossState[];
+  director: DirectorState;
+  spawners: SpawnerState;
+  freeze: number;
+  bossSlow: number;
+}
+
+export interface SimulationOptions {
+  readonly disableInversion: boolean;
+}
+
+export interface System {
+  readonly id: string;
+  update(world: World, dt: number): void;
+}

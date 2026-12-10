@@ -1,0 +1,34 @@
+/** Run tickets: one per run, valid 24 h, submitted at most once. */
+import { TICKET_TTL_MS, type GameModeWire, type RunTicket } from '../../../../shared/leaderboard-contract.ts';
+import type { Deps } from '../env.ts';
+import { HttpError } from './http.ts';
+import { runRowSchema, type RunRow } from './rows.ts';
+
+export type { RunRow };
+
+export async function issueTicket(deps: Deps, mode: GameModeWire, hash: string | null): Promise<RunTicket> {
+  const runId = deps.uuid();
+  const seed = deps.seed() >>> 0;
+  const issuedAt = deps.now();
+  await deps.db
+    .prepare('INSERT INTO runs (id, seed, mode, issued_at, ip_hash) VALUES (?, ?, ?, ?, ?)')
+    .bind(runId, seed, mode, issuedAt, hash)
+    .run();
+  return { runId, seed, mode, issuedAt, expiresAt: issuedAt + TICKET_TTL_MS };
+}
+
+/** Loads an open, unexpired ticket or throws the matching HTTP error. */
+export async function openTicket(deps: Deps, runId: string, mode: GameModeWire): Promise<RunRow> {
+  const raw = await deps.db.prepare('SELECT id, seed, mode, issued_at, status FROM runs WHERE id = ?').bind(runId).first();
+  const row = raw === null ? null : runRowSchema.parse(raw);
+  if (row === null) throw new HttpError(404, 'ticketInvalid', 'Unknown run');
+  if (row.status === 'submitted') throw new HttpError(409, 'ticketUsed', 'Run already submitted');
+  if (row.status === 'expired' || deps.now() - row.issued_at > TICKET_TTL_MS) {
+    throw new HttpError(410, 'ticketExpired', 'Run ticket expired');
+  }
+  if (row.mode !== mode) throw new HttpError(422, 'ticketInvalid', 'Mode does not match the ticket');
+  return row;
+}
+
+/** Elapsed seconds since the ticket was issued, the ceiling for durationS. */
+export const elapsedSeconds = (deps: Deps, row: RunRow): number => Math.floor((deps.now() - row.issued_at) / 1000);

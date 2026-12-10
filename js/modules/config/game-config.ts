@@ -1,0 +1,138 @@
+import type * as z from 'zod';
+import bossesJson from '../../../data/bosses.json' with { type: 'json' };
+import enemiesJson from '../../../data/enemies.json' with { type: 'json' };
+import gameJson from '../../../data/game.json' with { type: 'json' };
+import progressionJson from '../../../data/progression.json' with { type: 'json' };
+import {
+  bossesFileSchema,
+  enemiesFileSchema,
+  gameFileSchema,
+  progressionFileSchema,
+  type BossDef,
+  type BossId,
+  type EnemyDef,
+  type EnemyTypeId,
+  type GameRules,
+  type ProgressionDef,
+} from './schemas.ts';
+
+export class ConfigError extends Error {
+  readonly issues: readonly string[];
+
+  constructor(file: string, issues: readonly string[]) {
+    super(`Invalid config ${file}: ${issues.join('; ')}`);
+    this.name = 'ConfigError';
+    this.issues = issues;
+  }
+}
+
+export interface GameConfig {
+  readonly rules: GameRules;
+  readonly enemies: ReadonlyMap<EnemyTypeId, EnemyDef>;
+  readonly enemiesByIndex: readonly EnemyDef[];
+  readonly bosses: ReadonlyMap<BossId, BossDef>;
+  readonly bossOrder: readonly BossDef[];
+  readonly progression: ProgressionDef;
+}
+
+export interface RawConfig {
+  game: unknown;
+  enemies: unknown;
+  bosses: unknown;
+  progression: unknown;
+}
+
+export const bundledRawConfig = (): RawConfig => ({
+  game: gameJson,
+  enemies: enemiesJson,
+  bosses: bossesJson,
+  progression: progressionJson,
+});
+
+function parse<T>(file: string, schema: z.ZodType<T>, value: unknown): T {
+  const result = schema.safeParse(value);
+  if (!result.success) {
+    throw new ConfigError(
+      file,
+      result.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`),
+    );
+  }
+  return result.data;
+}
+
+/** Validate all data files and their cross references. Throws ConfigError. */
+export function buildConfig(raw: RawConfig): GameConfig {
+  const rules = parse('game.json', gameFileSchema, raw.game);
+  const enemyList = parse('enemies.json', enemiesFileSchema, raw.enemies).enemies;
+  const bossList = parse('bosses.json', bossesFileSchema, raw.bosses).bosses;
+  const progression = parse('progression.json', progressionFileSchema, raw.progression);
+
+  const issues: string[] = [];
+  const enemies = new Map(enemyList.map((e) => [e.id, e] as const));
+  if (enemies.size !== enemyList.length) issues.push('enemies: duplicate id');
+  const byIndex = [...enemyList].sort((a, b) => a.index - b.index);
+  byIndex.forEach((e, i) => {
+    if (e.index !== i + 1) issues.push(`enemies: index ${e.index} out of order`);
+  });
+  const bosses = new Map(bossList.map((b) => [b.id, b] as const));
+  if (bosses.size !== bossList.length) issues.push('bosses: duplicate id');
+  for (const entry of progression.bossLevels) {
+    const boss = bosses.get(entry.boss);
+    if (boss?.level !== entry.level) {
+      issues.push(`progression: boss ${entry.boss} level mismatch`);
+    }
+  }
+  for (const tier of progression.tiers) {
+    const span = tier.levels[1] - tier.levels[0] + 1;
+    if (span !== tier.counts.length) {
+      issues.push(`progression: tier ${tier.newType} counts length ${tier.counts.length} != ${span}`);
+    }
+    if (enemies.get(tier.newType)?.attack === undefined) {
+      issues.push(`progression: unknown type ${tier.newType}`);
+    }
+  }
+  // Tiers introduce types in enemy index order (the introduction order).
+  progression.tiers.forEach((tier, i) => {
+    const index = enemies.get(tier.newType)?.index;
+    if (index !== i + 1) issues.push(`progression: tier ${tier.newType} out of introduction order`);
+  });
+  const mixedSpan = progression.mixed.levels[1] - progression.mixed.levels[0] + 1;
+  if (mixedSpan !== progression.mixed.counts.length) {
+    issues.push('progression: mixed counts length mismatch');
+  }
+  if (issues.length > 0) throw new ConfigError('cross-reference', issues);
+
+  return {
+    rules,
+    enemies,
+    enemiesByIndex: byIndex,
+    bosses,
+    bossOrder: [...bossList].sort((a, b) => a.level - b.level),
+    progression,
+  };
+}
+
+let cached: GameConfig | null = null;
+
+export function loadConfig(): GameConfig {
+  cached ??= buildConfig(bundledRawConfig());
+  return cached;
+}
+
+export function enemyByIndex(config: GameConfig, index: number): EnemyDef {
+  const def = config.enemiesByIndex[index - 1];
+  if (def === undefined) throw new RangeError(`No enemy with index ${index}`);
+  return def;
+}
+
+export function enemyDef(config: GameConfig, id: EnemyTypeId): EnemyDef {
+  const def = config.enemies.get(id);
+  if (def === undefined) throw new RangeError(`No enemy ${id}`);
+  return def;
+}
+
+export function bossDef(config: GameConfig, id: BossId): BossDef {
+  const def = config.bosses.get(id);
+  if (def === undefined) throw new RangeError(`No boss ${id}`);
+  return def;
+}

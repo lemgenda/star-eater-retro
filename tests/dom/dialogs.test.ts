@@ -1,0 +1,161 @@
+/**
+ * @vitest-environment jsdom
+ */
+import { beforeEach, describe, expect, it } from 'vitest';
+import type { BoardEntry, BoardId, RunTicket, SubmitResult } from '../../shared/leaderboard-contract.ts';
+import { LeaderboardError, type LeaderboardPort } from '../../js/modules/leaderboard/leaderboard-port.ts';
+import { LeaderboardService } from '../../js/modules/leaderboard/leaderboard-service.ts';
+import { defaultSettings, type Settings } from '../../js/modules/persistence/settings.ts';
+import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
+import { byId } from '../../js/modules/ui/dom.ts';
+import { HighScoreModal } from '../../js/modules/ui/high-score-modal.ts';
+import { setLocale } from '../../js/modules/ui/i18n.ts';
+import { ModalController } from '../../js/modules/ui/modal-controller.ts';
+import { SettingsModal } from '../../js/modules/ui/settings-modal.ts';
+import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
+
+beforeEach(() => {
+  loadIndexHtml();
+  installDialogs();
+  setLocale('en');
+});
+
+describe('ModalController', () => {
+  it('resolves with the return value and restores focus', async () => {
+    const modals = new ModalController();
+    const opener = byId('btn-pause', HTMLButtonElement);
+    opener.focus();
+    const dialog = byId('dlg-pause', HTMLDialogElement);
+    const result = modals.open(dialog, { dismissable: true });
+    expect(modals.anyOpen).toBe(true);
+    modals.close(dialog, 'quit');
+    expect(await result).toBe('quit');
+    expect(modals.anyOpen).toBe(false);
+    expect(document.activeElement).toBe(opener);
+  });
+
+  it('blocks Escape on dialogs that need an explicit choice', () => {
+    const modals = new ModalController();
+    const dialog = byId('dlg-over', HTMLDialogElement);
+    void modals.open(dialog, { dismissable: false });
+    const cancel = new Event('cancel', { cancelable: true });
+    dialog.dispatchEvent(cancel);
+    expect(cancel.defaultPrevented).toBe(true);
+    modals.close(dialog);
+  });
+});
+
+describe('SettingsModal', () => {
+  it('renders, commits form changes and remaps keys', () => {
+    let settings: Settings = defaultSettings();
+    const modal = new SettingsModal({
+      get: () => settings,
+      change: (next) => {
+        settings = next;
+      },
+    });
+    modal.render();
+    const rows = byId('keys-body', HTMLElement).querySelectorAll('tr');
+    expect(rows.length).toBe(8);
+    const muted = byId('set-muted', HTMLInputElement);
+    muted.checked = true;
+    byId('settings-form', HTMLFormElement).dispatchEvent(new Event('change'));
+    expect(settings.muted).toBe(true);
+    const music = byId('set-music', HTMLInputElement);
+    music.value = '40';
+    byId('settings-form', HTMLFormElement).dispatchEvent(new Event('input'));
+    expect(settings.musicVolume).toBeCloseTo(0.4);
+
+    const rebind = rows[0]?.querySelector('button');
+    rebind?.click();
+    expect(rebind?.textContent).toBe('Press a key');
+    modal.dialog.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyI', bubbles: true }));
+    expect(settings.bindings.up[0]).toBe('KeyI');
+
+    byId('keys-reset', HTMLButtonElement).click();
+    expect(settings.bindings.up).toEqual(defaultSettings().bindings.up);
+  });
+
+  it('relabels the key table when the language changes', () => {
+    let settings: Settings = defaultSettings();
+    const modal = new SettingsModal({
+      get: () => settings,
+      change: (next) => {
+        settings = next;
+        setLocale(next.locale === 'hr' ? 'hr' : 'en');
+      },
+    });
+    modal.render();
+    const before = byId('keys-body', HTMLElement).textContent;
+    byId('set-locale', HTMLSelectElement).value = 'hr';
+    byId('settings-form', HTMLFormElement).dispatchEvent(new Event('change'));
+    expect(settings.locale).toBe('hr');
+    expect(byId('keys-body', HTMLElement).textContent).not.toBe(before);
+  });
+});
+
+class FakePort implements LeaderboardPort {
+  online = true;
+  fail = false;
+  readonly asked: BoardId[] = [];
+  createRun(): Promise<RunTicket> {
+    return Promise.reject(new LeaderboardError('offline', 'not used'));
+  }
+  submit(): Promise<SubmitResult> {
+    return Promise.reject(new LeaderboardError('offline', 'not used'));
+  }
+  board(board: BoardId): Promise<readonly BoardEntry[]> {
+    this.asked.push(board);
+    if (this.fail) return Promise.reject(new LeaderboardError('offline', 'down'));
+    return Promise.resolve([
+      { rank: 1, name: 'Nova', score: 900, level: 20, mode: 'campaign', bosses: 1, continues: 0, assist: board.startsWith('assist'), createdAt: 0 },
+    ]);
+  }
+}
+
+describe('HighScoreModal', () => {
+  const setup = (): { modal: HighScoreModal; port: FakePort } => {
+    const port = new FakePort();
+    const service = new LeaderboardService(port, new VersionedStorage(new MemoryStore()));
+    const modal = new HighScoreModal(service, () => [
+      { name: 'Me', score: 50, level: 3, mode: 'campaign', assist: true, continues: 0, date: 0 },
+    ]);
+    return { modal, port };
+  };
+
+  it('shows the shared board as a captioned table', async () => {
+    const { modal } = setup();
+    await modal.show();
+    const table = byId('scores-tables', HTMLElement).querySelector('table');
+    expect(table?.querySelector('caption')?.textContent).toBe('Campaign');
+    expect(table?.querySelectorAll('th[scope="col"]').length).toBe(6);
+    expect(table?.textContent).toContain('Nova');
+  });
+
+  it('loads both weekly boards and marks assist rows', async () => {
+    const { modal, port } = setup();
+    await modal.select(byId('tab-weekly', HTMLButtonElement));
+    expect(port.asked).toEqual(['weekly-campaign', 'weekly-endless']);
+    await modal.select(byId('tab-device', HTMLButtonElement));
+    expect(byId('scores-tables', HTMLElement).querySelector('.assist-mark')).not.toBeNull();
+    expect(byId('tab-device', HTMLButtonElement).getAttribute('aria-selected')).toBe('true');
+    expect(byId('scores-panel', HTMLElement).getAttribute('aria-labelledby')).toBe('tab-device');
+  });
+
+  it('moves between tabs with the arrow keys', async () => {
+    const { modal } = setup();
+    await modal.show();
+    const first = byId('tab-campaign', HTMLButtonElement);
+    first.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }));
+    await Promise.resolve();
+    expect(document.activeElement).toBe(byId('tab-device', HTMLButtonElement));
+  });
+
+  it('reports an offline leaderboard', async () => {
+    const { modal, port } = setup();
+    port.fail = true;
+    await modal.show();
+    expect(byId('scores-status', HTMLElement).textContent).not.toBe('');
+    expect(byId('scores-tables', HTMLElement).children).toHaveLength(0);
+  });
+});

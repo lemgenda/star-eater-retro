@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' __CONNECT_SRC__; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>Star Eater Retro: retro arcade space survival game</title>
+    <meta name="description" content="Star Eater Retro is a free browser arcade game: collect gold stars, dodge enemy fire, defeat five bosses and climb the shared leaderboard.">
+    <meta name="theme-color" content="#05060f">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Star Eater Retro">
+    <meta property="og:description" content="Collect the stars. Dodge everything else. A retro arcade game with five bosses and an endless mode.">
+    <meta property="og:image" content="assets/images/branding/icon-512.png">
+    <link rel="icon" href="assets/images/branding/favicon.ico" sizes="any">
+    <link rel="icon" href="assets/images/branding/logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="assets/images/branding/apple-touch-icon.png">
+    <link rel="preload" href="assets/fonts/press-start-2p-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/above-the-fold.css">
+    <script type="module" src="js/above-the-fold.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#game" data-i18n="nav.skip">Skip to the game</a>
+    <header class="topbar">
+      <h1 class="brand">
+        <img src="assets/images/branding/logo.svg" alt="" width="32" height="32">
+        <span data-i18n="app.title">Star Eater Retro</span>
+      </h1>
+      <p class="topbar-best">
+        <img src="assets/images/branding/hud-top-highscore.svg" alt="" width="20" height="20">
+        <span data-i18n="hud.best">Best</span>:
+        <span id="global-best" data-i18n="hud.bestNone">No scores yet</span>
+      </p>
+      <nav class="topbar-actions" aria-label="Game controls">
+        <button type="button" id="btn-pause" class="icon-button" aria-label="Pause" data-i18n-label="hud.pause">
+          <img src="assets/images/branding/hud-controls-pause.svg" alt="" width="24" height="24">
+        </button>
+        <button type="button" id="btn-mute" class="icon-button" aria-label="Mute" aria-pressed="false" data-i18n-label="hud.mute">
+          <img id="mute-icon" src="assets/images/branding/hud-controls-sound-on.svg" alt="" width="24" height="24">
+        </button>
+      </nav>
+    </header>
+
+    <main id="game" class="game" tabindex="-1">
+      <h2 class="visually-hidden" data-i18n="arena.label">Game arena</h2>
+      <h3 class="visually-hidden" data-i18n="hud.status">Status</h3>
+      <ul class="hud">
+        <li class="hud-item">
+          <img src="assets/images/branding/hud-player-score.svg" alt="" width="20" height="20">
+          <span class="hud-label" data-i18n="hud.score">Score</span>
+          <output id="hud-score" class="hud-value">0</output>
+        </li>
+        <li class="hud-item">
+          <img src="assets/images/branding/hud-player-level.svg" alt="" width="20" height="20">
+          <span class="hud-label" data-i18n="hud.level">Level</span>
+          <output id="hud-level" class="hud-value">1</output>
+        </li>
+        <li class="hud-item">
+          <img src="assets/images/branding/hud-player-life.svg" alt="" width="20" height="20">
+          <span class="hud-label" data-i18n="hud.lives">Lives</span>
+          <output id="hud-lives" class="hud-value">3</output>
+        </li>
+        <li class="hud-item">
+          <img src="assets/images/branding/hud-top-star.svg" alt="" width="20" height="20">
+          <span class="hud-label" data-i18n="hud.stars">Stars</span>
+          <output id="hud-stars" class="hud-value">0 / 10</output>
+        </li>
+        <li class="hud-item" id="hud-combo-item" hidden>
+          <span class="hud-label" data-i18n="hud.combo">Combo</span>
+          <output id="hud-combo" class="hud-value">0</output>
+        </li>
+      </ul>
+      <h3 class="visually-hidden" data-i18n="hud.powers">Power-ups</h3>
+      <ul class="powers">
+        <li class="power" id="power-starPower" data-status="ready" hidden>
+          <img src="assets/images/branding/hud-player-star-power.svg" alt="" width="24" height="24">
+          <span data-i18n="hud.starPower">Star Power</span>
+          <span class="power-status"></span>
+        </li>
+        <li class="power" id="power-radar" data-status="locked">
+          <img src="assets/images/branding/hud-player-radar.svg" alt="" width="24" height="24">
+          <span data-i18n="hud.radar">Radar</span>
+          <span class="power-status"></span>
+        </li>
+        <li class="power" id="power-shield" data-status="locked">
+          <img src="assets/images/branding/hud-player-shield.svg" alt="" width="24" height="24">
+          <span data-i18n="hud.shield">Shield</span>
+          <span class="power-status"></span>
+        </li>
+        <li class="power" id="power-ionPulse" data-status="locked">
+          <img src="assets/images/branding/hud-player-ion-pulse.svg" alt="" width="24" height="24">
+          <span data-i18n="hud.ionPulse">Ion Pulse</span>
+          <span class="power-status"></span>
+        </li>
+        <li class="power" id="power-endless" data-status="locked" hidden>
+          <img src="assets/images/branding/hud-player-endless-mode.svg" alt="" width="24" height="24">
+          <span data-i18n="hud.endless">Endless</span>
+        </li>
+      </ul>
+      <div class="boss-bar" id="boss-bar-wrap" hidden>
+        <label for="boss-bar" id="boss-name" class="boss-name">Boss</label>
+        <progress id="boss-bar" class="boss-progress" max="100" value="100" aria-describedby="boss-hp-text"></progress>
+        <span id="boss-hp-text" class="visually-hidden"></span>
+      </div>
+      <div class="arena">
+        <canvas id="arena" class="arena-canvas" width="1280" height="720" role="img" aria-label="Game arena" data-i18n-label="arena.label"></canvas>
+        <div class="touch-controls" id="touch-controls">
+          <div class="touch-stick" id="touch-stick" role="presentation">
+            <div class="touch-knob" id="touch-knob"></div>
+          </div>
+          <div class="touch-buttons">
+            <button type="button" class="touch-button" id="touch-shield" aria-label="Activate shield" data-i18n-label="touch.shield">
+              <img src="assets/images/branding/hud-player-shield.svg" alt="" width="28" height="28">
+            </button>
+            <button type="button" class="touch-button" id="touch-ion" aria-label="Fire Ion Pulse" data-i18n-label="touch.ion">
+              <img src="assets/images/branding/hud-player-ion-pulse.svg" alt="" width="28" height="28">
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <a href="manual.html" data-i18n="footer.manual">Manual</a>
+        <span aria-hidden="true">|</span>
+        <a href="src/docs/game-spec.html" data-i18n="footer.spec">Game specification</a>
+      </p>
+      <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0). Font: Press Start 2P (SIL OFL 1.1).</p>
+    </footer>
+
+    <dialog id="dlg-intro" class="modal" aria-labelledby="intro-title">
+      <form method="dialog" class="modal-body" id="intro-form">
+        <h2 id="intro-title" data-i18n="intro.heading">Ready, pilot?</h2>
+        <p data-i18n="intro.body">Collect 10 Gold Stars to clear each level. Every 15th level is a boss. Beat a boss to unlock a power-up.</p>
+        <p class="field">
+          <label for="intro-name" data-i18n="intro.name">Pilot name</label>
+          <input id="intro-name" name="name" type="text" maxlength="12" autocomplete="nickname" aria-describedby="intro-name-hint" spellcheck="false">
+          <small id="intro-name-hint" data-i18n="intro.nameHint">1 to 12 letters, digits, spaces, - or _</small>
+        </p>
+        <p class="field field-check">
+          <input id="intro-assist" name="assist" type="checkbox">
+          <label for="intro-assist" data-i18n="intro.assist">Assist mode (slower game, 2 extra lives, separate boards)</label>
+        </p>
+        <p class="note" data-i18n="intro.public">Names and scores on the shared leaderboard are public.</p>
+        <div class="modal-actions">
+          <button type="submit" value="campaign" class="button button-primary" id="intro-start" data-i18n="intro.start">Start campaign</button>
+          <button type="submit" value="endless" class="button" id="intro-endless" hidden data-i18n="intro.endless">Start Endless</button>
+        </div>
+        <div class="modal-links">
+          <button type="button" class="button button-small" id="intro-rules" data-i18n="intro.rules">How to play</button>
+          <button type="button" class="button button-small" id="intro-scores" data-i18n="intro.scores">High scores</button>
+          <button type="button" class="button button-small" id="intro-settings" data-i18n="intro.settings">Settings</button>
+          <a class="button button-small" href="manual.html" data-i18n="intro.manual">Full manual</a>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-pause" class="modal" aria-labelledby="pause-title">
+      <form method="dialog" class="modal-body">
+        <h2 id="pause-title" data-i18n="pause.heading">Paused</h2>
+        <div class="modal-actions">
+          <button type="submit" value="resume" class="button button-primary" data-i18n="pause.resume">Resume</button>
+          <button type="button" class="button" id="pause-settings" data-i18n="intro.settings">Settings</button>
+          <button type="submit" value="quit" class="button" data-i18n="pause.quit">Quit to title</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-over" class="modal" aria-labelledby="over-title">
+      <form method="dialog" class="modal-body">
+        <h2 id="over-title" data-i18n="over.heading">Game over</h2>
+        <p id="over-score"></p>
+        <p id="over-level"></p>
+        <p id="over-status" role="status"></p>
+        <div class="modal-actions">
+          <button type="submit" value="continue" class="button button-primary" id="over-continue" hidden>Continue</button>
+          <button type="submit" value="finish" class="button" id="over-finish" data-i18n="over.again">Play again</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-end" class="modal" aria-labelledby="end-title">
+      <form method="dialog" class="modal-body">
+        <h2 id="end-title" data-i18n="end.heading">The End</h2>
+        <p data-i18n="end.body">The Cosmic Horror is defeated. Endless Mode is unlocked.</p>
+        <p id="end-score"></p>
+        <p id="end-status" role="status"></p>
+        <div class="modal-actions">
+          <button type="submit" value="endless" class="button button-primary" data-i18n="end.endless">Continue into Endless</button>
+          <button type="submit" value="restart" class="button" data-i18n="end.restart">Restart campaign</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-scores" class="modal modal-wide" aria-labelledby="scores-title">
+      <div class="modal-body">
+        <h2 id="scores-title" data-i18n="scores.heading">High scores</h2>
+        <div class="tabs" role="tablist" aria-label="Boards">
+          <button type="button" role="tab" class="tab" id="tab-campaign" aria-controls="scores-panel" aria-selected="true" data-board="campaign" data-i18n="scores.campaign">Campaign</button>
+          <button type="button" role="tab" class="tab" id="tab-endless" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="endless" data-i18n="scores.endless">Endless</button>
+          <button type="button" role="tab" class="tab" id="tab-weekly" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="weekly" data-i18n="scores.weekly">Weekly</button>
+          <button type="button" role="tab" class="tab" id="tab-assist" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="assist" data-i18n="scores.assist">Assist</button>
+          <button type="button" role="tab" class="tab" id="tab-device" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="device" data-i18n="scores.device">This device</button>
+        </div>
+        <div id="scores-panel" role="tabpanel" aria-labelledby="tab-campaign" tabindex="0">
+          <p id="scores-status" role="status"></p>
+          <div id="scores-tables"></div>
+        </div>
+        <form method="dialog" class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="settings.close">Close</button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-rules" class="modal" aria-labelledby="rules-title">
+      <div class="modal-body readable">
+        <h2 id="rules-title" data-i18n="rules.heading">How to play</h2>
+        <ul class="rules-list">
+          <li data-i18n="rules.move">Move with W A S D or the arrow keys.</li>
+          <li data-i18n="rules.goal">Collect 10 Gold Stars to clear a level. Avoid enemies, shots, beams and hazards.</li>
+          <li data-i18n="rules.specials">Green Star freezes enemies. Blue Star gives Star Power. Purple Star clears the screen. Red Rocket adds a life.</li>
+          <li data-i18n="rules.bosses">On boss levels collect Azure Bombs to damage the boss. A glowing core doubles the damage.</li>
+          <li data-i18n="rules.powers">Shield (Q) and Ion Pulse (E) unlock by defeating bosses.</li>
+        </ul>
+        <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0). Font: Press Start 2P (SIL OFL 1.1).</p>
+        <form method="dialog" class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="settings.close">Close</button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-settings" class="modal modal-wide" aria-labelledby="settings-title">
+      <form method="dialog" class="modal-body" id="settings-form">
+        <h2 id="settings-title" data-i18n="settings.heading">Settings</h2>
+        <p class="field">
+          <label for="set-locale" data-i18n="settings.language">Language</label>
+          <select id="set-locale" name="locale">
+            <option value="en">English</option>
+            <option value="hr" lang="hr">Hrvatski</option>
+          </select>
+        </p>
+        <p class="field">
+          <label for="set-music" data-i18n="settings.music">Music volume</label>
+          <input id="set-music" name="music" type="range" min="0" max="100" step="5">
+        </p>
+        <p class="field">
+          <label for="set-sfx" data-i18n="settings.sfx">Sound effects volume</label>
+          <input id="set-sfx" name="sfx" type="range" min="0" max="100" step="5">
+        </p>
+        <p class="field field-check">
+          <input id="set-muted" name="muted" type="checkbox">
+          <label for="set-muted" data-i18n="settings.muted">Mute all sound</label>
+        </p>
+        <p class="field field-check">
+          <input id="set-motion" name="motion" type="checkbox">
+          <label for="set-motion" data-i18n="settings.reducedMotion">Reduce motion</label>
+        </p>
+        <p class="field field-check">
+          <input id="set-inversion" name="inversion" type="checkbox">
+          <label for="set-inversion" data-i18n="settings.disableInversion">Disable control inversion</label>
+        </p>
+        <p class="field field-check">
+          <input id="set-font" name="font" type="checkbox">
+          <label for="set-font" data-i18n="settings.readableFont">Readable font for long texts</label>
+        </p>
+        <p class="field field-check">
+          <input id="set-single" name="single" type="checkbox">
+          <label for="set-single" data-i18n="settings.singleKey">Single-key shortcuts</label>
+        </p>
+        <fieldset class="keys">
+          <legend data-i18n="settings.keys">Key bindings</legend>
+          <table class="keys-table">
+            <tbody id="keys-body"></tbody>
+          </table>
+          <button type="button" class="button button-small" id="keys-reset" data-i18n="settings.reset">Reset keys</button>
+        </fieldset>
+        <div class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="settings.close">Close</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-error" class="modal" aria-labelledby="error-title">
+      <div class="modal-body">
+        <h2 id="error-title">Error</h2>
+        <p id="error-text" data-i18n="error.config">The game data failed to load. Please reload the page.</p>
+      </div>
+    </dialog>
+  </body>
+</html>

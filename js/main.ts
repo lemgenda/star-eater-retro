@@ -1,0 +1,349 @@
+/**
+ * Orchestrator: builds every service, wires presentation to the session and
+ * runs the loop. All other modules have one responsibility each.
+ */
+import '../css/main.css';
+import { playerNameSchema } from '../shared/leaderboard-contract.ts';
+import { GameSession } from './modules/app/game-session.ts';
+import { connectAudio } from './modules/audio/audio-director.ts';
+import { SynthAudio } from './modules/audio/synth-audio.ts';
+import { ConfigError, loadConfig, type GameConfig } from './modules/config/game-config.ts';
+import { startLoop } from './modules/core/game-loop.ts';
+import { errorContext, logger } from './modules/core/logger.ts';
+import { GamepadInput, readSnapshot } from './modules/input/input-snapshot.ts';
+import { KeyboardInput } from './modules/input/keyboard-input.ts';
+import { TouchInput } from './modules/input/touch-input.ts';
+import { HttpLeaderboard, OfflineLeaderboard } from './modules/leaderboard/http-leaderboard.ts';
+import { LeaderboardError } from './modules/leaderboard/leaderboard-port.ts';
+import { LeaderboardService, type SubmitOutcome } from './modules/leaderboard/leaderboard-service.ts';
+import { deviceBest, loadHighScores } from './modules/persistence/high-scores.ts';
+import { loadMeta } from './modules/persistence/meta-progress.ts';
+import { loadSettings, saveSettings, type Settings } from './modules/persistence/settings.ts';
+import { browserStorage } from './modules/persistence/storage-port.ts';
+import { Effects } from './modules/render/effects.ts';
+import { Renderer } from './modules/render/renderer.ts';
+import { SpriteCache } from './modules/render/sprite-cache.ts';
+import { Announcer } from './modules/ui/announcer.ts';
+import { applyStaticText, byId, setText } from './modules/ui/dom.ts';
+import { HighScoreModal } from './modules/ui/high-score-modal.ts';
+import { Hud } from './modules/ui/hud.ts';
+import { pickLocale, setLocale, t } from './modules/ui/i18n.ts';
+import { ModalController } from './modules/ui/modal-controller.ts';
+import { SettingsModal } from './modules/ui/settings-modal.ts';
+import type { World } from './modules/world/types.ts';
+
+// Literal paths, so Vite rewrites them to the hashed build assets.
+const SOUND_ON_ICON = new URL('../assets/images/branding/hud-controls-sound-on.svg', import.meta.url).href;
+const SOUND_OFF_ICON = new URL('../assets/images/branding/hud-controls-sound-off.svg', import.meta.url).href;
+
+function showFatal(message: string): void {
+  setText(byId('error-text', HTMLElement), message);
+  const dialog = byId('dlg-error', HTMLDialogElement);
+  if (!dialog.open) dialog.showModal();
+}
+
+function readConfig(): GameConfig | null {
+  try {
+    return loadConfig();
+  } catch (error) {
+    if (!(error instanceof ConfigError)) throw error;
+    logger.error('config.invalid', { issues: error.issues });
+    showFatal(t('error.config'));
+    return null;
+  }
+}
+
+const fallbackName = (): string => `PILOT${String(crypto.getRandomValues(new Uint16Array(1))[0] ?? 0).padStart(4, '0').slice(-4)}`;
+
+export async function boot(intro: HTMLDialogElement): Promise<void> {
+  const config = readConfig();
+  if (config === null) {
+    if (intro.open) intro.close();
+    return;
+  }
+  const storage = browserStorage();
+  let settings: Settings = loadSettings(storage);
+  const audio = new SynthAudio();
+  const url = import.meta.env.VITE_LEADERBOARD_URL ?? '';
+  const leaderboard = new LeaderboardService(url === '' ? new OfflineLeaderboard() : new HttpLeaderboard(url), storage);
+  const sprites = new SpriteCache();
+  await sprites.load();
+  const effects = new Effects();
+  const canvas = byId('arena', HTMLCanvasElement);
+  const renderer = new Renderer(canvas, sprites, effects);
+  const hud = new Hud();
+  const announcer = new Announcer(byId('announcer', HTMLElement));
+  const modals = new ModalController();
+  const scores = new HighScoreModal(leaderboard, () => loadHighScores(storage));
+  const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+  const muteButton = byId('btn-mute', HTMLButtonElement);
+  const muteIcon = byId('mute-icon', HTMLImageElement);
+
+  const applySettings = (): void => {
+    const locale = pickLocale(settings.locale, navigator.languages);
+    setLocale(locale);
+    document.documentElement.lang = locale;
+    applyStaticText();
+    audio.setVolume('music', settings.musicVolume);
+    audio.setVolume('sfx', settings.sfxVolume);
+    audio.setMuted(settings.muted);
+    const reduced = settings.reducedMotion || motionQuery.matches;
+    renderer.reducedMotion = reduced;
+    effects.reducedMotion = reduced;
+    document.body.classList.toggle('readable-font', settings.readableFont);
+    muteButton.setAttribute('aria-pressed', String(settings.muted));
+    muteButton.setAttribute('aria-label', t(settings.muted ? 'hud.unmute' : 'hud.mute'));
+    muteIcon.src = settings.muted ? SOUND_OFF_ICON : SOUND_ON_ICON;
+  };
+  const changeSettings = (next: Settings): void => {
+    settings = next;
+    saveSettings(storage, settings);
+    applySettings();
+  };
+  const settingsModal = new SettingsModal({ get: () => settings, change: changeSettings });
+  motionQuery.addEventListener('change', applySettings);
+
+  const session = new GameSession(config, leaderboard, storage, {
+    attach(world: World) {
+      effects.clear();
+      hud.reset();
+      const offs = [
+        effects.connect(world.events, () => world.player.pos),
+        connectAudio(world.events, audio),
+        announcer.connect(world.events),
+      ];
+      return () => {
+        for (const off of offs) off();
+      };
+    },
+    gameOver(world, canContinue) {
+      void showGameOver(world, canContinue);
+    },
+    victory(world) {
+      void showVictory(world);
+    },
+  });
+
+  const togglePause = (): void => {
+    if (session.state !== 'playing') return;
+    session.pause();
+    void modals.open(byId('dlg-pause', HTMLDialogElement), { dismissable: true }).then((choice) => {
+      if (choice === 'quit') {
+        session.quitToTitle();
+        void showIntro();
+      } else {
+        session.resume();
+      }
+    });
+  };
+  const toggleMute = (): void => {
+    changeSettings({ ...settings, muted: !settings.muted });
+  };
+
+  const keyboard = new KeyboardInput(window, {
+    bindings: () => settings.bindings,
+    enabled: () => session.state === 'playing' && !modals.anyOpen,
+    onAction: (action) => {
+      if (action === 'pause') togglePause();
+      if (action === 'mute' && settings.singleKeyShortcuts) toggleMute();
+    },
+  });
+  const touch = new TouchInput({
+    stick: byId('touch-stick', HTMLElement),
+    knob: byId('touch-knob', HTMLElement),
+    shield: byId('touch-shield', HTMLButtonElement),
+    ion: byId('touch-ion', HTMLButtonElement),
+  });
+  const pad = new GamepadInput();
+
+  byId('btn-pause', HTMLButtonElement).addEventListener('click', togglePause);
+  muteButton.addEventListener('click', toggleMute);
+  byId('pause-settings', HTMLButtonElement).addEventListener('click', () => {
+    settingsModal.render();
+    void modals.open(settingsModal.dialog, { dismissable: true });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) togglePause();
+  });
+  window.addEventListener('blur', togglePause);
+
+  const updateBest = async (): Promise<void> => {
+    const node = byId('global-best', HTMLElement);
+    node.removeAttribute('data-i18n');
+    const local = deviceBest(storage);
+    const showLocal = (): void => {
+      setText(node, local === null ? t('hud.bestNone') : t('hud.bestBy', { score: local.score, name: local.name }));
+    };
+    if (!leaderboard.online) {
+      showLocal();
+      return;
+    }
+    try {
+      const [top] = await leaderboard.board('campaign', 1);
+      if (top === undefined) showLocal();
+      else setText(node, t('hud.bestBy', { score: top.score, name: top.name }));
+    } catch (error) {
+      if (!(error instanceof LeaderboardError)) throw error;
+      showLocal();
+    }
+  };
+
+  const overStatus = (outcome: SubmitOutcome): string => {
+    const local = outcome.localRank === null ? '' : ` ${t('over.localRank', { rank: outcome.localRank })}`;
+    switch (outcome.status) {
+      case 'ranked':
+        return `${outcome.result.rank === null ? '' : t('over.rank', { rank: outcome.result.rank })}${local}`;
+      case 'pending':
+        return `${t('over.pending')}${local}`;
+      case 'offline':
+        return `${t('over.offline')}${local}`;
+      case 'rejected':
+        return `${t('over.rejected')}${local}`;
+    }
+  };
+
+  const overDialog = byId('dlg-over', HTMLDialogElement);
+  const overContinue = byId('over-continue', HTMLButtonElement);
+  const overFinish = byId('over-finish', HTMLButtonElement);
+  const overStatusNode = byId('over-status', HTMLElement);
+
+  const showResult = async (world: World, victory: boolean): Promise<void> => {
+    setText(byId('over-score', HTMLElement), t('over.score', { score: world.run.bestScore }));
+    setText(byId('over-level', HTMLElement), t('over.level', { level: world.run.maxLevel }));
+    overContinue.hidden = true;
+    setText(overFinish, t('over.again'));
+    setText(overStatusNode, t('over.submitting'));
+    const pending = modals.open(overDialog, { dismissable: false });
+    try {
+      const outcome = await session.finish(victory);
+      setText(overStatusNode, overStatus(outcome));
+    } catch (error) {
+      logger.error('run.finishFailed', errorContext(error));
+      setText(overStatusNode, t('over.pending'));
+    }
+    void updateBest();
+    await pending;
+    session.quitToTitle();
+    await showIntro();
+  };
+
+  const showGameOver = async (world: World, canContinue: boolean): Promise<void> => {
+    if (!canContinue) {
+      await showResult(world, false);
+      return;
+    }
+    setText(byId('over-score', HTMLElement), t('over.score', { score: world.run.bestScore }));
+    setText(byId('over-level', HTMLElement), t('over.level', { level: world.run.level }));
+    setText(overStatusNode, '');
+    overContinue.hidden = false;
+    setText(overContinue, t('over.continue', { level: world.run.checkpoint?.level ?? world.run.level }));
+    setText(overFinish, t('over.finish'));
+    const choice = await modals.open(overDialog, { dismissable: false });
+    if (choice === 'continue') session.continueRun();
+    else await showResult(world, false);
+  };
+
+  const showVictory = async (world: World): Promise<void> => {
+    setText(byId('end-score', HTMLElement), t('over.score', { score: world.run.score }));
+    setText(byId('end-status', HTMLElement), '');
+    const choice = await modals.open(byId('dlg-end', HTMLDialogElement), { dismissable: false });
+    if (choice === 'endless') session.continueIntoEndless();
+    else await showResult(world, true);
+  };
+
+  const nameInput = byId('intro-name', HTMLInputElement);
+  const assistInput = byId('intro-assist', HTMLInputElement);
+  const introForm = byId('intro-form', HTMLFormElement);
+  introForm.addEventListener('submit', (event) => {
+    const raw = nameInput.value.trim();
+    if (raw !== '' && !playerNameSchema.safeParse(raw).success) {
+      event.preventDefault();
+      nameInput.setCustomValidity(t('intro.nameHint'));
+      nameInput.reportValidity();
+      return;
+    }
+    nameInput.setCustomValidity('');
+    void audio.unlock();
+  });
+  nameInput.addEventListener('input', () => {
+    nameInput.setCustomValidity('');
+  });
+  const openNested = (dialog: HTMLDialogElement): void => {
+    void modals.open(dialog, { dismissable: true });
+  };
+  byId('intro-rules', HTMLButtonElement).addEventListener('click', () => {
+    openNested(byId('dlg-rules', HTMLDialogElement));
+  });
+  byId('intro-scores', HTMLButtonElement).addEventListener('click', () => {
+    openNested(scores.dialog);
+    void scores.show();
+  });
+  byId('intro-settings', HTMLButtonElement).addEventListener('click', () => {
+    settingsModal.render();
+    openNested(settingsModal.dialog);
+  });
+
+  const waitForIntro = (): Promise<string> => {
+    byId('intro-endless', HTMLButtonElement).hidden = !loadMeta(storage).endlessUnlocked;
+    nameInput.value = settings.playerName;
+    assistInput.checked = settings.assist;
+    if (intro.open) {
+      return new Promise((resolve) => {
+        intro.addEventListener(
+          'close',
+          () => {
+            resolve(intro.returnValue);
+          },
+          { once: true },
+        );
+      });
+    }
+    return modals.open(intro, { dismissable: false });
+  };
+
+  const showIntro = async (): Promise<void> => {
+    const choice = await waitForIntro();
+    const parsed = playerNameSchema.safeParse(nameInput.value);
+    const name = parsed.success ? parsed.data : fallbackName();
+    changeSettings({ ...settings, playerName: parsed.success ? parsed.data : '', assist: assistInput.checked });
+    keyboard.reset();
+    byId('game', HTMLElement).focus();
+    await session.start({
+      mode: choice === 'endless' ? 'endless' : 'campaign',
+      assist: assistInput.checked,
+      name,
+      options: { disableInversion: settings.disableInversion },
+    });
+  };
+
+  applySettings();
+  void updateBest();
+  leaderboard.retryPending().then(
+    (sent) => {
+      if (sent > 0) logger.info('leaderboard.pendingSent', { sent });
+    },
+    (error: unknown) => {
+      logger.warning('leaderboard.retryFailed', errorContext(error));
+    },
+  );
+
+  let last = performance.now();
+  startLoop({
+    step(dt) {
+      pad.poll(navigator.getGamepads());
+      if (pad.takePause()) togglePause();
+      session.step(readSnapshot(keyboard, touch, pad), dt);
+    },
+    render(alpha) {
+      const now = performance.now();
+      const frameDt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      const world = session.world;
+      const frozen = session.state !== 'playing';
+      renderer.render(world, frozen ? 1 : alpha, frozen ? 0 : frameDt);
+      if (world !== null) hud.update(world);
+    },
+  });
+
+  await showIntro();
+}

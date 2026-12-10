@@ -1,0 +1,179 @@
+/** World construction and run/level reset helpers. */
+import type { GameConfig } from '../config/game-config.ts';
+import type { RewardId } from '../config/schemas.ts';
+import { EventBus } from '../core/event-bus.ts';
+import { Rng } from '../core/rng.ts';
+import { planLevel } from '../progression/level-planner.ts';
+import type { GameEvents } from './events.ts';
+import {
+  NO_INPUT,
+  type Checkpoint,
+  type GameMode,
+  type PlayerState,
+  type PowerState,
+  type SimulationOptions,
+  type SpawnerState,
+  type World,
+} from './types.ts';
+
+export interface NewRunOptions {
+  readonly seed: number;
+  readonly mode: GameMode;
+  readonly assist: boolean;
+  readonly startLevel?: number;
+  readonly options?: SimulationOptions;
+}
+
+const ALL_REWARDS: readonly RewardId[] = ['radar', 'shield', 'ionPulse', 'extendedPower', 'endless'];
+
+export const newPower = (unlocked: boolean): PowerState => ({
+  status: unlocked ? 'ready' : 'locked',
+  remaining: 0,
+  buffered: 0,
+});
+
+export function newSpawners(): SpawnerState {
+  return {
+    goldTimer: 0,
+    greenFirst: false,
+    greenSecond: false,
+    blueDone: false,
+    blueRoll: false,
+    redDone: false,
+    bombTimer: 0,
+    bombBatch: [],
+    bossGreenTimer: 0,
+    bossBlueTimer: 0,
+    radar: [],
+    radarPing: 0,
+  };
+}
+
+function newPlayer(config: GameConfig, lives: number): PlayerState {
+  const center = { x: config.rules.arena.width / 2, y: config.rules.arena.height / 2 };
+  return {
+    pos: { ...center },
+    prev: { ...center },
+    vel: { x: 0, y: 0 },
+    facing: -Math.PI / 2,
+    lives,
+    invulnerable: 0,
+    starPower: 0,
+    glow: 0,
+    warped: 0,
+    sinceHit: Infinity,
+  };
+}
+
+export function startingLives(config: GameConfig, assist: boolean): number {
+  const p = config.rules.player;
+  return Math.min(p.maxLives, p.startLives + (assist ? p.assistLives : 0));
+}
+
+export function createWorld(config: GameConfig, opts: NewRunOptions): World {
+  const rng = new Rng(opts.seed);
+  const endless = opts.mode === 'endless';
+  const level = opts.startLevel ?? (endless ? config.progression.endless.startLevel : 1);
+  const unlocks = new Set<RewardId>(endless ? ALL_REWARDS : []);
+  const lives = startingLives(config, opts.assist);
+  const checkpoint: Checkpoint | null = endless ? { level, score: 0 } : null;
+  return {
+    config,
+    rng,
+    events: new EventBus<GameEvents>(),
+    options: opts.options ?? { disableInversion: false },
+    time: 0,
+    tick: 0,
+    nextId: 1,
+    input: NO_INPUT,
+    run: {
+      mode: opts.mode,
+      startMode: opts.mode,
+      assist: opts.assist,
+      level,
+      maxLevel: level,
+      score: 0,
+      bestScore: 0,
+      combo: 0,
+      comboTimer: 0,
+      progress: 0,
+      hitThisLevel: false,
+      purpleThisLevel: 0,
+      unlocks,
+      bossesDefeated: endless ? config.bossOrder.length : 0,
+      checkpoint,
+      continues: 0,
+      playTime: 0,
+      levelKillPoints: 0,
+      plan: planLevel(config, level, rng),
+    },
+    flow: { phase: 'intro', timer: config.rules.levelFlow.intro },
+    player: newPlayer(config, lives),
+    powers: {
+      shield: newPower(unlocks.has('shield')),
+      ionPulse: newPower(unlocks.has('ionPulse')),
+      ring: null,
+      pulseCounter: 0,
+    },
+    enemies: [],
+    projectiles: [],
+    beams: [],
+    hazards: [],
+    collectables: [],
+    eyes: [],
+    bosses: [],
+    director: {
+      maxTokens: 1,
+      tokensInUse: 0,
+      releases: [],
+      slots: Array.from({ length: config.rules.director.slots }, () => null),
+      queue: [],
+      respawnPause: 0,
+    },
+    spawners: newSpawners(),
+    freeze: 0,
+    bossSlow: 0,
+  };
+}
+
+export const allocateId = (world: World): number => world.nextId++;
+
+/** Remove every transient entity (level change, continue). */
+export function clearArena(world: World): void {
+  world.enemies.length = 0;
+  world.projectiles.length = 0;
+  world.beams.length = 0;
+  world.hazards.length = 0;
+  world.collectables.length = 0;
+  world.eyes.length = 0;
+  world.bosses.length = 0;
+  world.director.tokensInUse = 0;
+  world.director.releases.length = 0;
+  world.director.queue.length = 0;
+  world.director.respawnPause = 0;
+  world.director.slots.fill(null);
+  world.powers.ring = null;
+  world.freeze = 0;
+  world.bossSlow = 0;
+  world.player.warped = 0;
+}
+
+/** Compact arrays in place, dropping dead entities. */
+export function sweepDead(world: World): void {
+  const compact = (list: { dead: boolean }[]): void => {
+    let w = 0;
+    for (const item of list) if (!item.dead) list[w++] = item;
+    list.length = w;
+  };
+  compact(world.enemies);
+  compact(world.projectiles);
+  compact(world.beams);
+  compact(world.hazards);
+  compact(world.collectables);
+  compact(world.eyes);
+  compact(world.bosses);
+}
+
+export const hasUnlock = (world: World, id: RewardId): boolean => world.run.unlocks.has(id);
+
+export const isBossLevel = (world: World): boolean => world.run.plan.kind !== 'normal';

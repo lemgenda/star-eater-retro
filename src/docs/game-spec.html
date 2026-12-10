@@ -1,419 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Star Eater Retro: game specification</title>
+    <meta name="description" content="Technical specification of Star Eater Retro: architecture, rules, enemies, level progression, bosses, Endless Mode, leaderboard API, fairness invariants and testing.">
+    <meta name="theme-color" content="#05060f">
+    <link rel="icon" href="../../assets/images/branding/logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../css/docs.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to the content</a>
+    <header class="doc-header">
+      <img src="../../assets/images/branding/logo.svg" alt="" width="40" height="40">
+      <div>
+        <h1>Star Eater Retro: game specification</h1>
+        <p>Updated 2026-12-10. <a href="../../index.html">Play the game</a> | <a href="../../manual.html">Player manual</a></p>
+      </div>
+    </header>
+    <div class="doc-shell">
+      <nav class="toc-sidebar" aria-labelledby="toc-title">
+        <h2 id="toc-title">Contents</h2>
+        <ol><li><a href="#overview">1. Overview</a></li><li><a href="#tech">2. Technology and architecture</a></li><li><a href="#rules">3. Core rules</a></li><li><a href="#enemies">4. Enemies</a></li><li><a href="#levels">5. Level progression</a></li><li><a href="#bosses">6. Bosses</a></li><li><a href="#endless">7. Endless Mode</a></li><li><a href="#leaderboard">8. Shared leaderboard</a></li><li><a href="#fairness">9. Fairness invariants</a></li><li><a href="#a11y">10. Accessibility</a></li><li><a href="#testing">11. Testing and quality</a></li></ol>
+      </nav>
+      <main id="content" class="doc-main" tabindex="-1">
+<section id="overview" aria-labelledby="overview-h"><h2 id="overview-h">1. Overview</h2>
+<p>This page summarises the game as implemented. The full design is in <code>docs/game-design-spec.md</code>, and the engineering plan is in <code>docs/ts-implementation-guide.md</code>. All numbers on this page are generated from the data files in <code>data/</code>, which the game validates at start-up.</p>
+<ul>
+<li><strong>Genre:</strong> weaponless arena survival. Collect stars, dodge telegraphed attacks.</li>
+<li><strong>Structure:</strong> 75 campaign levels, a boss every 15 levels, then Endless Mode from level 76.</li>
+<li><strong>Platform:</strong> static site on GitHub Pages; optional shared leaderboard on a Cloudflare Worker with D1.</li>
+<li><strong>Languages:</strong> English first, Croatian second.</li>
+</ul>
+</section>
+<section id="tech" aria-labelledby="tech-h"><h2 id="tech-h">2. Technology and architecture</h2>
+<ul>
+<li><strong>TypeScript 6</strong> in strict mode, bundled by <strong>Vite 8</strong>. No UI framework: native <code>dialog</code>, forms and Canvas 2D.</li>
+<li><strong>Zod 4</strong> schemas are the single source of truth for data files, settings, storage and the leaderboard API.</li>
+<li><strong>Fixed 60 Hz timestep</strong> with render interpolation, a seeded mulberry32 random generator and a typed event bus. The simulation never touches the DOM, <code>Math.random</code> or the clock, so a seed replays a run exactly.</li>
+<li><strong>Systems</strong> run in this order every tick: level flow, player, power-ups, director, collectables, enemies, bosses, projectiles, collisions, progression, clean-up.</li>
+<li><strong>Audio</strong> is synthesised with Web Audio, because the shipped sound files are empty placeholders.</li>
+<li><strong>Font:</strong> self-hosted Press Start 2P (WOFF2 latin and latin-ext, TTF fallback) with a metric-matched local fallback.</li>
+</ul>
+<div class="table-wrap"><table><caption>Source layout</caption><thead><tr><th scope="col">Folder</th><th scope="col">Responsibility</th></tr></thead><tbody>
+<tr><th scope="row"><code>js/modules/core</code></th><td>Vectors, maths, random generator, event bus, state machine, game loop, logger</td></tr>
+<tr><th scope="row"><code>js/modules/config</code></th><td>Zod schemas and the validated, cross-checked game configuration</td></tr>
+<tr><th scope="row"><code>js/modules/world</code>, <code>simulation</code></th><td>Plain-data world state, events and the tick</td></tr>
+<tr><th scope="row"><code>js/modules/player</code>, <code>enemies</code>, <code>bosses</code>, <code>combat</code>, <code>collectables</code>, <code>powerups</code>, <code>progression</code></th><td>Gameplay systems</td></tr>
+<tr><th scope="row"><code>js/modules/render</code>, <code>audio</code>, <code>input</code>, <code>ui</code></th><td>Presentation and input, driven by events</td></tr>
+<tr><th scope="row"><code>js/modules/persistence</code>, <code>leaderboard</code></th><td>Versioned local storage and the leaderboard client</td></tr>
+<tr><th scope="row"><code>shared/</code></th><td>Leaderboard wire contract and score bounds, used by client and server</td></tr>
+<tr><th scope="row"><code>server/leaderboard</code></th><td>Cloudflare Worker, D1 migrations and cron clean-up</td></tr>
+</tbody></table></div>
+</section>
+<section id="rules" aria-labelledby="rules-h"><h2 id="rules-h">3. Core rules</h2><div class="table-wrap"><table><caption>Rule values from data/game.json</caption><thead><tr><th scope="col">Rule</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Arena</th><td>1280 x 720 px, scaled to fit</td></tr><tr><th scope="row">Player speed</th><td>300 px/s, hurt radius 16 px, pickup radius 28 px</td></tr><tr><th scope="row">Lives</th><td>start 3, maximum 9, Assist +2</td></tr><tr><th scope="row">After a hit</th><td>2.0 s invulnerable; enemy shots within 120 px removed</td></tr><tr><th scope="row">Input buffer</th><td>0.15 s</td></tr><tr><th scope="row">Assist speed</th><td>x0.8 simulation speed</td></tr><tr><th scope="row">Level goal</th><td>10 Gold Stars; intro 1.5 s, clear 2.0 s, boss intro 2.5 s</td></tr><tr><th scope="row">Spawn safety</th><td>enemies 300 px from the player, Gold Stars 150 px</td></tr><tr><th scope="row">Combo</th><td>3.0 s window, bonus from 5</td></tr><tr><th scope="row">Projectile cap</th><td>160 enemy projectiles</td></tr></tbody></table></div></section>
+<section id="enemies" aria-labelledby="enemies-h"><h2 id="enemies-h">4. Enemies</h2><div class="table-wrap"><table><caption>Enemy stats from data/enemies.json</caption><thead><tr><th scope="col">Enemy</th><th scope="col">First level</th><th scope="col">HP</th><th scope="col">Points</th><th scope="col">Attack</th><th scope="col">Movement</th><th scope="col">Speed (px/s)</th><th scope="col">Cooldown (s)</th><th scope="col">Pips</th></tr></thead><tbody><tr><th scope="row">Rammer, <span class="swatch swatch-teal"></span>Teal</th><td class="num">1</td><td class="num">1</td><td class="num">10</td><td>Ram: winds up, then charges in a line</td><td>wanders, then charges</td><td class="num">90</td><td class="num">5.0</td><td class="num">1</td></tr><tr><th scope="row">Shooter, <span class="swatch swatch-teal"></span>Teal</th><td class="num">4</td><td class="num">1</td><td class="num">25</td><td>Shoots a burst of bullets</td><td>strafes across the arena</td><td class="num">90</td><td class="num">4.5</td><td class="num">1</td></tr><tr><th scope="row">Beam Shooter, <span class="swatch swatch-teal"></span>Teal</th><td class="num">7</td><td class="num">1</td><td class="num">40</td><td>Fires a telegraphed laser beam</td><td>strafes across the arena</td><td class="num">70</td><td class="num">4.2</td><td class="num">1</td></tr><tr><th scope="row">Destroyer, <span class="swatch swatch-teal"></span>Teal</th><td class="num">11</td><td class="num">2</td><td class="num">60</td><td>Alternates bullet bursts and laser beams</td><td>keeps steady pressure on you</td><td class="num">50</td><td class="num">3.6</td><td class="num">1</td></tr><tr><th scope="row">Rammer, <span class="swatch swatch-silver"></span>Silver</th><td class="num">16</td><td class="num">2</td><td class="num">12</td><td>Ram: winds up, then charges in a line</td><td>alternates between chasing and pausing</td><td class="num">80</td><td class="num">6.0</td><td class="num">2</td></tr><tr><th scope="row">Shooter, <span class="swatch swatch-silver"></span>Silver</th><td class="num">19</td><td class="num">2</td><td class="num">28</td><td>Shoots a burst of bullets</td><td>orbits around you</td><td class="num">75</td><td class="num">4.5</td><td class="num">2</td></tr><tr><th scope="row">Beam Shooter, <span class="swatch swatch-silver"></span>Silver</th><td class="num">22</td><td class="num">2</td><td class="num">45</td><td>Fires a telegraphed laser beam</td><td>tries to stay behind you</td><td class="num">60</td><td class="num">5.0</td><td class="num">2</td></tr><tr><th scope="row">Destroyer, <span class="swatch swatch-silver"></span>Silver</th><td class="num">26</td><td class="num">3</td><td class="num">65</td><td>Alternates bullet bursts and laser beams</td><td>tries to stay behind you</td><td class="num">40</td><td class="num">4.5</td><td class="num">2</td></tr><tr><th scope="row">Rammer, <span class="swatch swatch-blue"></span>Blue</th><td class="num">31</td><td class="num">1</td><td class="num">15</td><td>Ram: winds up, then charges in a line</td><td>keeps steady pressure on you</td><td class="num">120</td><td class="num">3.5</td><td class="num">3</td></tr><tr><th scope="row">Shooter, <span class="swatch swatch-blue"></span>Blue</th><td class="num">34</td><td class="num">1</td><td class="num">32</td><td>Shoots a burst of bullets</td><td>flies figure-eight patterns</td><td class="num">110</td><td class="num">2.6</td><td class="num">3</td></tr><tr><th scope="row">Beam Shooter, <span class="swatch swatch-blue"></span>Blue</th><td class="num">37</td><td class="num">1</td><td class="num">50</td><td>Fires a telegraphed laser beam</td><td>moves to where you are going</td><td class="num">90</td><td class="num">3.0</td><td class="num">3</td></tr><tr><th scope="row">Destroyer, <span class="swatch swatch-blue"></span>Blue</th><td class="num">41</td><td class="num">2</td><td class="num">70</td><td>Alternates bullet bursts and laser beams</td><td>moves to where you are going</td><td class="num">65</td><td class="num">2.6</td><td class="num">3</td></tr><tr><th scope="row">Rammer, <span class="swatch swatch-pink"></span>Pink</th><td class="num">46</td><td class="num">1</td><td class="num">18</td><td>Ram: winds up, then charges in a line</td><td>circles to your side before attacking</td><td class="num">140</td><td class="num">2.0</td><td class="num">4</td></tr><tr><th scope="row">Shooter, <span class="swatch swatch-pink"></span>Pink</th><td class="num">49</td><td class="num">1</td><td class="num">35</td><td>Shoots a burst of bullets</td><td>circles to your side before attacking</td><td class="num">130</td><td class="num">1.8</td><td class="num">4</td></tr><tr><th scope="row">Beam Shooter, <span class="swatch swatch-pink"></span>Pink</th><td class="num">52</td><td class="num">1</td><td class="num">55</td><td>Fires a telegraphed laser beam</td><td>circles to your side before attacking</td><td class="num">110</td><td class="num">2.2</td><td class="num">4</td></tr><tr><th scope="row">Destroyer, <span class="swatch swatch-pink"></span>Pink</th><td class="num">56</td><td class="num">2</td><td class="num">75</td><td>Alternates bullet bursts and laser beams</td><td>circles to your side before attacking</td><td class="num">90</td><td class="num">1.8</td><td class="num">4</td></tr></tbody></table></div></section>
+<section id="levels" aria-labelledby="levels-h"><h2 id="levels-h">5. Level progression</h2>
+<p>The campaign runs in four colour acts; each act introduces Rammer, Shooter, Beam Shooter and Destroyer in that order. At least 70% of each tier's population is its new type; the rest cycles through the 4 types introduced just before it. The enemy index (1 to 16) is this introduction order.</p>
+<div class="table-wrap"><table><caption>Levels 1 to 75</caption><thead><tr><th scope="col">Levels</th><th scope="col">Content</th><th scope="col">Enemies per level</th><th scope="col">Attack tokens</th></tr></thead><tbody><tr><th scope="row">1 to 3</th><td>New: Rammer Teal</td><td>3, 6, 10</td><td class="num">2</td></tr><tr><th scope="row">4 to 6</th><td>New: Shooter Teal</td><td>3, 6, 10</td><td class="num">2</td></tr><tr><th scope="row">7 to 10</th><td>New: Beam Shooter Teal</td><td>3, 4, 6, 10</td><td class="num">2</td></tr><tr><th scope="row">11 to 14</th><td>New: Destroyer Teal</td><td>3, 4, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">15</th><td>Boss: Meteor Commander</td><td>-</td><td class="num">1</td></tr><tr><th scope="row">16 to 18</th><td>New: Rammer Silver</td><td>3, 6, 10</td><td class="num">2</td></tr><tr><th scope="row">19 to 21</th><td>New: Shooter Silver</td><td>3, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">22 to 25</th><td>New: Beam Shooter Silver</td><td>3, 4, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">26 to 29</th><td>New: Destroyer Silver</td><td>3, 4, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">30</th><td>Boss: Skull Reaper</td><td>-</td><td class="num">1</td></tr><tr><th scope="row">31 to 33</th><td>New: Rammer Blue</td><td>3, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">34 to 36</th><td>New: Shooter Blue</td><td>3, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">37 to 40</th><td>New: Beam Shooter Blue</td><td>3, 4, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">41 to 44</th><td>New: Destroyer Blue</td><td>3, 4, 6, 10</td><td class="num">4</td></tr><tr><th scope="row">45</th><td>Boss: The Machine</td><td>-</td><td class="num">1</td></tr><tr><th scope="row">46 to 48</th><td>New: Rammer Pink</td><td>3, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">49 to 51</th><td>New: Shooter Pink</td><td>3, 6, 10</td><td class="num">4</td></tr><tr><th scope="row">52 to 55</th><td>New: Beam Shooter Pink</td><td>3, 4, 5, 7</td><td class="num">3</td></tr><tr><th scope="row">56 to 59</th><td>New: Destroyer Pink</td><td>3, 4, 6, 8</td><td class="num">3</td></tr><tr><th scope="row">60</th><td>Boss: Biohazard Titan</td><td>-</td><td class="num">1</td></tr><tr><th scope="row">61 to 74</th><td>Mixed: all types weighted toward later ones</td><td>6 to 16</td><td class="num">4</td></tr><tr><th scope="row">75</th><td>Boss: Cosmic Horror</td><td>-</td><td class="num">1</td></tr></tbody></table></div>
+</section>
+<section id="bosses" aria-labelledby="bosses-h"><h2 id="bosses-h">6. Bosses</h2>
+<p>Phases change at 66% and 33% health with a 1.5 s transition. Telegraphs never drop below 0.4 s. No attack repeats three times in a row. Vulnerability doubles damage.</p>
+<div class="table-wrap"><table><caption>Bosses from data/bosses.json</caption><thead><tr><th scope="col">Boss</th><th scope="col">Level</th><th scope="col">HP</th><th scope="col">Bomb damage</th><th scope="col">Reward</th><th scope="col">Attacks per phase</th></tr></thead><tbody><tr><th scope="row">Meteor Commander</th><td class="num">15</td><td class="num">20</td><td class="num">1</td><td>Radar</td><td>1: meteorSpread, orbitalStrike<br>2: meteorSpread, orbitalStrike, bigMeteor<br>3: meteorSpread, orbitalStrike, bigMeteor</td></tr><tr><th scope="row">Skull Reaper</th><td class="num">30</td><td class="num">50</td><td class="num">1</td><td>Shield</td><td>1: skullBarrage, reaperSweep<br>2: skullBarrage, reaperSweep, deathSpiral<br>3: skullBarrage, reaperSweep, deathSpiral</td></tr><tr><th scope="row">The Machine</th><td class="num">45</td><td class="num">100</td><td class="num">2</td><td>Ion Pulse</td><td>1: rotatingLasers, missileBarrage<br>2: rotatingLasers, missileBarrage, laserGrid<br>3: rotatingLasers, missileBarrage, laserGrid</td></tr><tr><th scope="row">Biohazard Titan</th><td class="num">60</td><td class="num">200</td><td class="num">3</td><td>Extended Power</td><td>1: summon, toxicClouds, acidRain<br>2: summon, toxicClouds, acidRain<br>3: summon, toxicClouds, acidRain</td></tr><tr><th scope="row">Cosmic Horror</th><td class="num">75</td><td class="num">500</td><td class="num">5</td><td>Endless Mode</td><td>1: tentacleWhip, cosmicRay, voidBlast<br>2: tentacleWhip, cosmicRay, voidBlast, meteorSpread, blackHole, summon<br>3: tentacleWhip, cosmicRay, voidBlast, meteorSpread, blackHole, summon, skullBarrage, realityWarp</td></tr></tbody></table></div>
+</section>
+<section id="endless" aria-labelledby="endless-h"><h2 id="endless-h">7. Endless Mode</h2>
+<ul>
+<li>Starts at level 76 with every power-up. Let e = level - 75.</li>
+<li>Population min(16, 8 + floor((e - 1) / 4)); speed x min(1.4, 1 + 0.008 e); cooldown x max(0.65, 1 - 0.007 e); +1 HP every 25 levels; kill points x (1 + 0.02 e).</li>
+<li>Mini-bosses every 15 levels from 90 at 30% HP; random from 106; 20% chance of two from 120.</li>
+<li>Checkpoints at level 76 and after each cleared mini-boss level. Continues only exist in Endless; the campaign has none.</li>
+</ul>
+</section>
+<section id="leaderboard" aria-labelledby="leaderboard-h"><h2 id="leaderboard-h">8. Shared leaderboard</h2>
+<p>The game asks the Worker for a run ticket when a run starts and submits the result when it ends. Without a configured Worker URL the game plays fully offline with local high scores.</p>
+<div class="table-wrap"><table><caption>Leaderboard API (version v1)</caption><thead><tr><th scope="col">Route</th><th scope="col">Purpose</th><th scope="col">Errors</th></tr></thead><tbody>
+<tr><th scope="row"><code>POST /v1/runs</code></th><td>Issue a run ticket: id, seed, mode, valid 24 h</td><td>400, 429</td></tr>
+<tr><th scope="row"><code>POST /v1/scores</code></th><td>Submit a finished run once per ticket; returns all-time and weekly rank</td><td>400, 404, 409, 410, 422, 429</td></tr>
+<tr><th scope="row"><code>GET /v1/boards/:board?limit=N</code></th><td>Read campaign, endless, weekly-campaign, weekly-endless, assist-campaign or assist-endless (limit 1 to 100, cached 30 s)</td><td>400, 404</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Plausibility:</strong> bosses beaten must match the level, play time must reach 12 s per level and 30 s per boss and cannot exceed the ticket's age, and the score must stay under a ceiling derived from the data files. Continues are only valid after reaching Endless.</li>
+<li><strong>Abuse limits:</strong> 20 tickets and 20 submissions per hour per client; client addresses are stored only as salted SHA-256 hashes; CORS allows only the configured origins.</li>
+<li><strong>Names:</strong> 1 to 12 letters, digits, spaces, <code>-</code> or <code>_</code>; blocked words (with digit swaps and diacritics normalised) become a numbered pilot name.</li>
+<li><strong>Retention:</strong> a daily cron expires stale tickets and deletes unsubmitted runs after 7 days.</li>
+</ul>
+</section>
+<section id="fairness" aria-labelledby="fairness-h"><h2 id="fairness-h">9. Fairness invariants</h2>
+<div class="table-wrap"><table><caption>Invariants and how the test suite checks them</caption><thead><tr><th scope="col">Id</th><th scope="col">Invariant</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><th scope="row">F1</th><td>Enemy spawns keep 300 px from the player over 10 000 spawns</td><td>Passing</td></tr>
+<tr><th scope="row">F2</th><td>Every telegraph and windup lasts at least 0.4 s</td><td>Passing</td></tr>
+<tr><th scope="row">F3</th><td>Beam track speed at most 0.9 x player speed / beam length; the Cosmic Ray is exempt but must be outrun within 400 px of the boss</td><td>Passing</td></tr>
+<tr><th scope="row">F4</th><td>Homing projectiles are slower than the player</td><td>Passing</td></tr>
+<tr><th scope="row">F5</th><td>Gravity pull is at most half the player speed</td><td>Passing</td></tr>
+<tr><th scope="row">F6</th><td>Sweeps, grids and lanes leave a gap of at least 96 px</td><td>Passing</td></tr>
+<tr><th scope="row">F7</th><td>No two lives lost within 2.0 s; a beam that costs a life discharges</td><td>Passing</td></tr>
+<tr><th scope="row">F8</th><td>Attacking enemies never exceed the level's attack tokens</td><td>Passing</td></tr>
+<tr><th scope="row">F9</th><td>Every boss can be beaten by bombs alone within 360 s</td><td>Passing</td></tr>
+<tr><th scope="row">F10</th><td>Enemy projectiles stay below the cap</td><td>Passing</td></tr>
+<tr><th scope="row">F11</th><td>The scripted bot clears every level 1 to 74</td><td>68 of 70 normal levels; levels 72 and 74 open</td></tr>
+</tbody></table></div>
+</section>
+<section id="a11y" aria-labelledby="a11y-h"><h2 id="a11y-h">10. Accessibility</h2>
+<ul>
+<li>Every dialog is a native modal <code>dialog</code> with focus return; Escape closes only dialogs that do not need an explicit choice.</li>
+<li>HUD values are labelled text; a polite live region announces events at most every 500 ms.</li>
+<li>Telegraphs use shape and pattern as well as colour; enemy variants carry pips.</li>
+<li>Remappable keys, keyboard, touch and gamepad input, reduced motion, a readable font option, and a switch for control inversion.</li>
+<li>Pauses on tab switch or loss of focus.</li>
+</ul>
+</section>
+<section id="testing" aria-labelledby="testing-h"><h2 id="testing-h">11. Testing and quality</h2>
+<ul>
+<li><strong>Vitest</strong> unit, integration and DOM tests (jsdom) cover the core, configuration, progression, combat, collectables, power-ups, bosses, persistence, i18n parity, the leaderboard client, the Worker and an end-to-end client to Worker run on an in-memory SQLite database (sql.js) using the real migrations.</li>
+<li>Headless simulation tests check determinism and the fairness invariants with a scripted bot.</li>
+<li>Line coverage threshold 80%.</li>
+<li><code>npm run check</code> runs the type checker, ESLint (strict type-checked, zero warnings), Stylelint, html-validate and the tests. CI runs it on every pull request.</li>
+</ul>
+</section>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Star Eater, game design specifications" />
-    <meta name="author" content="Lem Treursić" />
-    <title>Star Eater - Game Design Document</title>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../css/docs.css" />
-</head>
-
-<body>
-    <div class="grid-bg"></div>
-
-    <div class="container">
-        <header>
-            <h1 class="title">STAR EATER</h1>
-            <div class="subtitle">GAME DESIGN DOCUMENT</div>
-            <div class="version">Version 2.1</div>
-        </header>
-
-        <nav>
-            <div class="nav-links">
-                <button class="nav-btn" onclick="scrollToSection('overview')">Overview</button>
-                <button class="nav-btn" onclick="scrollToSection('technology')">Technology</button>
-                <button class="nav-btn" onclick="scrollToSection('hud')">HUD</button>
-                <button class="nav-btn" onclick="scrollToSection('player')">Player</button>
-                <button class="nav-btn" onclick="scrollToSection('enemies')">Enemies</button>
-                <button class="nav-btn" onclick="scrollToSection('levels')">Levels</button>
-                <button class="nav-btn" onclick="scrollToSection('testing')">Testing</button>
-            </div>
-        </nav>
-
-        <main>
-            <!-- Overview Section -->
-            <section id="overview" class="section">
-                <h2><i class="fas fa-gamepad icon"></i> OVERVIEW</h2>
-                <p><strong>Star Eater</strong> is a retro-style arcade space survival and collection game. The player
-                    controls a small spaceship inside a closed arena, collecting stars and avoiding or defeating alien
-                    enemies.</p>
-                <p>Gameplay features progressive difficulty with structured enemy introduction, dynamic levels,
-                    collectible power-ups, and unique boss battles with phase-based mechanics.</p>
-                <p><strong>Design Philosophy:</strong> Retro-futuristic - 80s arcade inspiration with modern smooth
-                    animations, Font Awesome icons, and neon gradients.</p>
-            </section>
-
-            <!-- Technology Section -->
-            <section id="technology" class="section">
-                <h2><i class="fas fa-microchip icon"></i> TECHNOLOGY AND ASSETS</h2>
-
-                <h3>Core Technology Stack</h3>
-                <table>
-                    <tr>
-                        <th>Component</th>
-                        <th>Technology</th>
-                    </tr>
-                    <tr>
-                        <td><strong>Frontend</strong></td>
-                        <td>HTML, CSS, React.js</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Font</strong></td>
-                        <td>Press Start 2P by CodeMan38</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Icons</strong></td>
-                        <td>Font Awesome 6.6.0</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Audio</strong></td>
-                        <td>Synthwave loops & SFX</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Data Storage</strong></td>
-                        <td>Local Storage, JSON files</td>
-                    </tr>
-                </table>
-
-                <h3>Project Structure</h3>
-                <div class="code-block">
-                    ./
-                    ├── index.html
-                    ├── favicon.ico
-                    ├── css/
-                    │ ├── main.css
-                    │ ├── game.css
-                    │ └── ui.css
-                    ├── js/
-                    │ ├── game-engine.js
-                    │ ├── player.js
-                    │ ├── enemies.js
-                    │ └── powerups.js
-                    ├── data/
-                    │ ├── levels.json
-                    │ ├── high-scores.json
-                    │ └── config.json
-                    └── tests/
-                    ├── test-suite.html
-                    ├── test-suite.css
-                    ├── test-suite.js
-                    ├── unit-test-*.js
-                    └── integration-test-*.js
-                </div>
-            </section>
-
-            <!-- HUD Section -->
-            <section id="hud" class="section">
-                <h2><i class="fas fa-tv icon"></i> HUD (HEADS-UP DISPLAY)</h2>
-
-                <h3>Layout Structure</h3>
-                <p><strong>First Row:</strong></p>
-                <ul>
-                    <li><strong>Left:</strong> "Star Eater" (Game Title)</li>
-                    <li><strong>Right:</strong> High Score Display <i class="fas fa-trophy icon-cyan"></i> + value +
-                        player name</li>
-                </ul>
-
-                <p><strong>Second Row - Dynamic Status & Controls:</strong></p>
-                <table>
-                    <tr>
-                        <th>Left Status Area</th>
-                        <th>Right Control Area</th>
-                    </tr>
-                    <tr>
-                        <td>• Player Name</td>
-                        <td>• Play/Pause <i class="fas fa-play icon-cyan"></i>/<i class="fas fa-pause icon-cyan"></i>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>• Score <i class="fas fa-star icon-cyan"></i></td>
-                        <td>• Restart <i class="fas fa-repeat icon-cyan"></i></td>
-                    </tr>
-                    <tr>
-                        <td>• Level <i class="fas fa-earth-americas icon-cyan"></i></td>
-                        <td>• Sound Toggle <i class="fas fa-volume-high icon-cyan"></i>/<i
-                                class="fas fa-volume-off icon-cyan"></i></td>
-                    </tr>
-                    <tr>
-                        <td>• Lives <i class="fas fa-shuttle-space icon-cyan"></i></td>
-                        <td>• Info <i class="fas fa-circle-info icon-cyan"></i></td>
-                    </tr>
-                    <tr>
-                        <td>• Radar <i class="fas fa-location-crosshairs icon-cyan"></i>*</td>
-                        <td></td>
-                    </tr>
-                    <tr>
-                        <td>• Blue Power <i class="fas fa-bolt icon-cyan"></i>*</td>
-                        <td></td>
-                    </tr>
-                </table>
-                <p><em>* Conditional visibility based on power-ups and abilities</em></p>
-            </section>
-
-            <!-- Player Section -->
-            <section id="player" class="section">
-                <h2><i class="fas fa-shuttle-space icon"></i> PLAYER</h2>
-
-                <h3>Visual Representation</h3>
-                <table>
-                    <tr>
-                        <th>Attribute</th>
-                        <th>Specification</th>
-                    </tr>
-                    <tr>
-                        <td><strong>Icon</strong></td>
-                        <td><i class="fas fa-shuttle-space icon-cyan"></i> fa-shuttle-space</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Color</strong></td>
-                        <td>Goldenrod</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Size</strong></td>
-                        <td>48x48px</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Movement</strong></td>
-                        <td>Smooth acceleration/deceleration</td>
-                    </tr>
-                </table>
-
-                <h3>Controls</h3>
-                <table>
-                    <tr>
-                        <th>Key</th>
-                        <th>Action</th>
-                    </tr>
-                    <tr>
-                        <td><strong>WASD</strong></td>
-                        <td>Move ship</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Q</strong></td>
-                        <td>Activate Shield</td>
-                    </tr>
-                    <tr>
-                        <td><strong>E</strong></td>
-                        <td>Activate Ion Pulse</td>
-                    </tr>
-                </table>
-
-                <h3>Boss Rewards (Unlocked Abilities)</h3>
-                <table>
-                    <tr>
-                        <th>Ability</th>
-                        <th>Activation</th>
-                        <th>Effect</th>
-                        <th>Source</th>
-                    </tr>
-                    <tr>
-                        <td><strong>Radar</strong></td>
-                        <td><span class="status">Automatic</span></td>
-                        <td>Shows ping 3 seconds before bombs spawn on boss levels</td>
-                        <td>Boss 1</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Shield</strong></td>
-                        <td><span class="status">Press Q</span></td>
-                        <td>Protect 10s + enemy knockback</td>
-                        <td>Boss 2</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Ion Pulse</strong></td>
-                        <td><span class="status">Press E</span></td>
-                        <td>Wave attack, 10 boss damage, 25s cooldown</td>
-                        <td>Boss 3</td>
-                    </tr>
-                </table>
-            </section>
-
-            <!-- Enemies Section -->
-            <section id="enemies" class="section">
-                <h2><i class="fas fa-alien-monster icon"></i> ENEMIES</h2>
-
-                <h3>Enemy Categories & Progression</h3>
-                <table>
-                    <tr>
-                        <th>Category</th>
-                        <th>Levels</th>
-                        <th>Types</th>
-                        <th>Behavior</th>
-                    </tr>
-                    <tr>
-                        <td><strong>Rammers</strong></td>
-                        <td>1-14</td>
-                        <td>1-4</td>
-                        <td>Direct contact damage</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Shooters</strong></td>
-                        <td>15-29</td>
-                        <td>5-8</td>
-                        <td>Projectile attacks</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Beam Shooters</strong></td>
-                        <td>30-44</td>
-                        <td>9-12</td>
-                        <td>Fast laser beams</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Destroyers</strong></td>
-                        <td>45-59</td>
-                        <td>13-16</td>
-                        <td>Mixed attacks</td>
-                    </tr>
-                </table>
-
-                <h3>Boss Specifications</h3>
-                <table>
-                    <tr>
-                        <th>Boss</th>
-                        <th>Icon</th>
-                        <th>HP</th>
-                        <th>Reward</th>
-                    </tr>
-                    <tr>
-                        <td><strong>Meteor Commander</strong></td>
-                        <td><i class="fas fa-mosquito icon-cyan"></i></td>
-                        <td>20</td>
-                        <td><strong>Radar</strong></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Skull Reaper</strong></td>
-                        <td><i class="fas fa-skull icon-cyan"></i></td>
-                        <td>50</td>
-                        <td>Shield</td>
-                    </tr>
-                    <tr>
-                        <td><strong>The Machine</strong></td>
-                        <td><i class="fas fa-robot icon-cyan"></i></td>
-                        <td>100</td>
-                        <td>Ion Pulse</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Biohazard Titan</strong></td>
-                        <td><i class="fas fa-biohazard icon-cyan"></i></td>
-                        <td>200</td>
-                        <td>Extended Power</td>
-                    </tr>
-                </table>
-            </section>
-
-            <!-- Levels Section -->
-            <section id="levels" class="section">
-                <h2><i class="fas fa-layer-group icon"></i> LEVEL PROGRESSION</h2>
-
-                <h3>Level Progression Table</h3>
-                <table>
-                    <tr>
-                        <th>Level Range</th>
-                        <th>Enemy Types</th>
-                        <th>Boss</th>
-                        <th>Notes</th>
-                    </tr>
-                    <tr>
-                        <td><strong>1-14</strong></td>
-                        <td>Rammers (1-4)</td>
-                        <td>-</td>
-                        <td>Learn avoidance</td>
-                    </tr>
-                    <tr>
-                        <td><strong>15</strong></td>
-                        <td>-</td>
-                        <td>Boss 1</td>
-                        <td><strong>Radar unlock</strong></td>
-                    </tr>
-                    <tr>
-                        <td><strong>16-29</strong></td>
-                        <td>Shooters (5-8)</td>
-                        <td>-</td>
-                        <td>Projectile patterns</td>
-                    </tr>
-                    <tr>
-                        <td><strong>30</strong></td>
-                        <td>-</td>
-                        <td>Boss 2</td>
-                        <td>Shield unlock</td>
-                    </tr>
-                    <tr>
-                        <td><strong>31-44</strong></td>
-                        <td>Beam Shooters (9-12)</td>
-                        <td>-</td>
-                        <td>Fast beam attacks</td>
-                    </tr>
-                    <tr>
-                        <td><strong>45</strong></td>
-                        <td>-</td>
-                        <td>Boss 3</td>
-                        <td>Ion Pulse unlock</td>
-                    </tr>
-                </table>
-            </section>
-
-            <!-- Testing Section -->
-            <section id="testing" class="section">
-                <h2><i class="fas fa-vial icon"></i> TESTING AND QUALITY ASSURANCE</h2>
-
-                <h3>Test Categories</h3>
-                <table>
-                    <tr>
-                        <th>Test Type</th>
-                        <th>Coverage</th>
-                    </tr>
-                    <tr>
-                        <td><strong>Unit Tests</strong></td>
-                        <td>Player, enemies, power-ups, bosses, radar system</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Integration Tests</strong></td>
-                        <td>Collisions, game states, radar timing, bomb spawns</td>
-                    </tr>
-                </table>
-
-                <h3>Radar-Specific Tests</h3>
-                <ul>
-                    <li><strong>Timing accuracy:</strong> Radar pings appear exactly 3 seconds before bomb spawns</li>
-                    <li><strong>Visual feedback:</strong> Ping animations are clear and visible</li>
-                    <li><strong>Upgrade functionality:</strong> Extended Power increases warning to 5 seconds</li>
-                    <li><strong>Boss level activation:</strong> Radar only active on appropriate levels</li>
-                </ul>
-
-                <h3>Performance Targets</h3>
-                <ul>
-                    <li><strong>Frame Rate:</strong> Consistent 60 FPS</li>
-                    <li><strong>Radar Performance:</strong> Smooth ping animations without frame drops</li>
-                    <li><strong>Memory:</strong> Efficient object pooling</li>
-                </ul>
-            </section>
-        </main>
-
-        <footer>
-            <p class="pulse">STAR EATER GAME DESIGN DOCUMENT v2.1</p>
-            <p>Designed by Lem Treursić | lem.treursic@gmail.com</p>
-        </footer>
+      </main>
     </div>
-
-    <script>
-        function scrollToSection(sectionId) {
-            document.getElementById(sectionId).scrollIntoView({
-                behavior: 'smooth'
-            });
-        }
-
-        // Add pulsating effect to important elements
-        document.addEventListener('DOMContentLoaded', function () {
-            const importantElements = document.querySelectorAll('th, .status');
-            importantElements.forEach(el => {
-                el.classList.add('pulse');
-            });
-        });
-    </script>
-</body>
-
+    <footer class="doc-footer">
+      <p>Star Eater Retro. Font: Press Start 2P (SIL Open Font License). Icons: Font Awesome Free (CC BY 4.0).</p>
+    </footer>
+  </body>
 </html>
