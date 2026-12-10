@@ -88,6 +88,15 @@ leaderboard; without it the game plays offline with local high scores.
 
 #### Boundaries & Negative Constraints (v0.3.0)
 
+- **[BOUNDARY] CI: Node Toolchain Only**
+  (`.github/workflows/`)
+  - **Limitation**: The Deno starter workflow (`deno.yml`, added on `main`
+    in `bca9653`) is removed: the project builds and tests with Node,
+    Vite and Vitest, so `deno lint` and `deno test` cannot pass, and its
+    unfilled `actions/setup-node` and `actions/cache` steps were invalid.
+  - **Enforcement**: `ci.yml` runs `npm run check`, `npm run lint:md` and
+    `npm run build` on every pull request.
+
 - **[BOUNDARY] Fairness: F11 Bot Coverage After the Rework**
   (`tests/integration/simulation.test.ts`)
   - **Limitation**: The scripted bot now clears 68 of the 70 normal levels
