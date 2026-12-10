@@ -86,11 +86,21 @@ describe('GameSession', () => {
 
 /** Records the Web Audio graph calls the synthesiser makes. */
 function fakeAudioContext(calls: string[]): unknown {
-  const param = { value: 1, setValueAtTime: () => param, exponentialRampToValueAtTime: () => param };
+  const param = {
+    value: 1,
+    setValueAtTime: () => param,
+    exponentialRampToValueAtTime: () => param,
+    linearRampToValueAtTime: () => param,
+    cancelScheduledValues: () => param,
+    setTargetAtTime: () => param,
+  };
   const node = (kind: string): Record<string, unknown> => ({
     gain: { ...param },
     frequency: { ...param },
+    detune: { ...param },
+    Q: { ...param },
     playbackRate: { ...param },
+    setPeriodicWave: () => undefined,
     type: 'sine',
     buffer: null,
     connect: () => undefined,
@@ -106,6 +116,8 @@ function fakeAudioContext(calls: string[]): unknown {
     createGain = (): unknown => node('gain');
     createOscillator = (): unknown => node('osc');
     createBufferSource = (): unknown => node('noise');
+    createBiquadFilter = (): unknown => node('filter');
+    createPeriodicWave = (): unknown => ({});
     createBuffer = (): unknown => ({ getChannelData: () => new Float32Array(8000) });
     resume = (): Promise<void> => Promise.resolve();
   };
@@ -132,14 +144,17 @@ describe('SynthAudio', () => {
     vi.stubGlobal('AudioContext', fakeAudioContext(calls));
     const audio = new SynthAudio();
     await audio.unlock();
-    audio.playMusic('boss-theme');
-    audio.playMusic('boss-theme');
+    audio.playMusic('boss.skullReaper');
+    audio.playMusic('boss.skullReaper');
+    audio.setMusicIntensity(2);
     vi.advanceTimersByTime(2000);
     const played = calls.length;
     expect(played).toBeGreaterThan(0);
+    audio.setMusicPaused(true);
     audio.playMusic(null);
     vi.advanceTimersByTime(2000);
     expect(calls.length).toBe(played);
+    audio.setMusicPaused(false);
   });
 
   it('degrades to silence where Web Audio is missing', async () => {
@@ -147,6 +162,20 @@ describe('SynthAudio', () => {
     const audio = new SynthAudio();
     await audio.unlock();
     audio.play('ui-click');
-    audio.playMusic('boss-theme');
+    audio.playMusic('level');
+    audio.setMusicIntensity(1);
+    audio.setMusicPaused(true);
+  });
+
+  it('starts music requested before the first user gesture once unlocked', async () => {
+    vi.useFakeTimers();
+    const calls: string[] = [];
+    vi.stubGlobal('AudioContext', fakeAudioContext(calls));
+    const audio = new SynthAudio();
+    audio.playMusic('level');
+    expect(calls).toEqual([]);
+    await audio.unlock();
+    vi.advanceTimersByTime(100);
+    expect(calls.filter((c) => c === 'osc.start').length).toBeGreaterThan(0);
   });
 });

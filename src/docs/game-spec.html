@@ -21,7 +21,7 @@
     <div class="doc-shell">
       <nav class="toc-sidebar" aria-labelledby="toc-title">
         <h2 id="toc-title">Contents</h2>
-        <ol><li><a href="#overview">1. Overview</a></li><li><a href="#tech">2. Technology and architecture</a></li><li><a href="#rules">3. Core rules</a></li><li><a href="#enemies">4. Enemies</a></li><li><a href="#levels">5. Level progression</a></li><li><a href="#bosses">6. Bosses</a></li><li><a href="#endless">7. Endless Mode</a></li><li><a href="#leaderboard">8. Shared leaderboard</a></li><li><a href="#fairness">9. Fairness invariants</a></li><li><a href="#a11y">10. Accessibility</a></li><li><a href="#testing">11. Testing and quality</a></li></ol>
+        <ol><li><a href="#overview">1. Overview</a></li><li><a href="#tech">2. Technology and architecture</a></li><li><a href="#rules">3. Core rules</a></li><li><a href="#enemies">4. Enemies</a></li><li><a href="#levels">5. Level progression</a></li><li><a href="#bosses">6. Bosses</a></li><li><a href="#endless">7. Endless Mode</a></li><li><a href="#leaderboard">8. Shared leaderboard</a></li><li><a href="#fairness">9. Fairness invariants</a></li><li><a href="#music">10. Music</a></li><li><a href="#a11y">11. Accessibility</a></li><li><a href="#testing">12. Testing and quality</a></li></ol>
       </nav>
       <main id="content" class="doc-main" tabindex="-1">
 <section id="overview" aria-labelledby="overview-h"><h2 id="overview-h">1. Overview</h2>
@@ -100,7 +100,11 @@
 <tr><th scope="row">F11</th><td>The scripted bot clears every level 1 to 74</td><td>68 of 70 normal levels; levels 72 and 74 open</td></tr>
 </tbody></table></div>
 </section>
-<section id="a11y" aria-labelledby="a11y-h"><h2 id="a11y-h">10. Accessibility</h2>
+<section id="music" aria-labelledby="music-h"><h2 id="music-h">10. Music</h2>
+<p>One 8-bit techno theme in A minor (an 8-bar loop of 16th-note steps over Am, F, C, G, then Am, F, G, E) is arranged into a variant for each context. The score is data (<code>data/music.json</code>) played by a look-ahead step sequencer on Web Audio, so loops are seamless and no audio files are needed. Boss phases 2 and 3 add intensity layers; the music pauses with the game.</p>
+<div class="table-wrap"><table><caption>Music variants from data/music.json</caption><thead><tr><th scope="col">Variant</th><th scope="col">Plays on</th><th scope="col">BPM</th><th scope="col">Key</th><th scope="col">Layers</th><th scope="col">Signature</th></tr></thead><tbody><tr><th scope="row"><code>level</code></th><td>Levels 1 to 74</td><td class="num">132</td><td>A minor</td><td class="num">1</td><td>Kick, clap, offbeat hats, triangle bass, pulse arpeggio and lead</td></tr><tr><th scope="row"><code>endless</code></th><td>Endless levels</td><td class="num">136</td><td>D minor</td><td class="num">1</td><td>Offbeat bass, 16th hats, syncopated melody, sparkle counter-line</td></tr><tr><th scope="row"><code>victory</code></th><td>Victory screen</td><td class="num">120</td><td>A minor</td><td class="num">1</td><td>Bright square lead over kick, bass and arpeggio</td></tr><tr><th scope="row"><code>boss.meteorCommander</code></th><td>Meteor Commander (level 15)</td><td class="num">140</td><td>A minor</td><td class="num">3</td><td>Falling meteor sweeps</td></tr><tr><th scope="row"><code>boss.skullReaper</code></th><td>Skull Reaper (level 30)</td><td class="num">146</td><td>B flat minor</td><td class="num">3</td><td>Eerie detuned bell counter-melody</td></tr><tr><th scope="row"><code>boss.theMachine</code></th><td>The Machine (level 45)</td><td class="num">152</td><td>B minor</td><td class="num">3</td><td>Laser zaps and a robotic vibrato lead</td></tr><tr><th scope="row"><code>boss.biohazardTitan</code></th><td>Biohazard Titan (level 60)</td><td class="num">158</td><td>C minor</td><td class="num">3</td><td>Acid bassline with a resonant swept filter</td></tr><tr><th scope="row"><code>boss.cosmicHorror</code></th><td>Cosmic Horror (level 75)</td><td class="num">166</td><td>G minor</td><td class="num">3</td><td>Detuned saw drone, breakbeat, noise riser, saw lead</td></tr></tbody></table></div>
+</section>
+<section id="a11y" aria-labelledby="a11y-h"><h2 id="a11y-h">11. Accessibility</h2>
 <ul>
 <li>Every dialog is a native modal <code>dialog</code> with focus return; Escape closes only dialogs that do not need an explicit choice.</li>
 <li>HUD values are labelled text; a polite live region announces events at most every 500 ms.</li>
@@ -109,7 +113,7 @@
 <li>Pauses on tab switch or loss of focus.</li>
 </ul>
 </section>
-<section id="testing" aria-labelledby="testing-h"><h2 id="testing-h">11. Testing and quality</h2>
+<section id="testing" aria-labelledby="testing-h"><h2 id="testing-h">12. Testing and quality</h2>
 <ul>
 <li><strong>Vitest</strong> unit, integration and DOM tests (jsdom) cover the core, configuration, progression, combat, collectables, power-ups, bosses, persistence, i18n parity, the leaderboard client, the Worker and an end-to-end client to Worker run on an in-memory SQLite database (sql.js) using the real migrations.</li>
 <li>Headless simulation tests check determinism and the fairness invariants with a scripted bot.</li>

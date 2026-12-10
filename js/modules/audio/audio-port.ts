@@ -1,4 +1,8 @@
 /** Audio port (guide 8.12). The sound ids follow design spec Section 17. */
+import type { MusicId } from '../config/schemas.ts';
+
+export { MUSIC_IDS, type MusicId } from '../config/schemas.ts';
+
 export const SOUND_IDS = [
   'player-collect-star',
   'collectable-freeze',
@@ -27,16 +31,18 @@ export const SOUND_IDS = [
   'ui-click',
 ] as const;
 
-export const MUSIC_IDS = ['ui-space-ambience', 'boss-theme', 'ui-final-theme'] as const;
-
 export type SoundId = (typeof SOUND_IDS)[number];
-export type MusicId = (typeof MUSIC_IDS)[number];
 export type Bus = 'music' | 'sfx';
 
 export interface AudioPort {
   unlock(): Promise<void>;
   play(id: SoundId, opts?: { rate?: number; volume?: number }): void;
+  /** Switch the background music variant; null stops it. */
   playMusic(id: MusicId | null): void;
+  /** Boss phase intensity: 0 for phase 1, up to 2 for phase 3. */
+  setMusicIntensity(level: number): void;
+  /** Hold the music while the game is paused. */
+  setMusicPaused(paused: boolean): void;
   setMuted(muted: boolean): void;
   setVolume(bus: Bus, value: number): void;
 }
@@ -45,6 +51,8 @@ export const silentAudio: AudioPort = {
   unlock: () => Promise.resolve(),
   play: () => undefined,
   playMusic: () => undefined,
+  setMusicIntensity: () => undefined,
+  setMusicPaused: () => undefined,
   setMuted: () => undefined,
   setVolume: () => undefined,
 };

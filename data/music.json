@@ -1,0 +1,207 @@
+{
+  "stepsPerBar": 16,
+  "bars": 8,
+  "instruments": {
+    "kick": { "wave": "sine", "fixedHz": 50, "pitchDrop": { "ratio": 3, "time": 0.07 }, "gain": 0.9, "attack": 0.001, "decay": 0.2, "sustain": 0, "release": 0.02 },
+    "clap": { "wave": "noise", "filter": { "type": "bandpass", "hz": 1500, "q": 1.2 }, "gain": 0.55, "attack": 0.001, "decay": 0.13, "sustain": 0, "release": 0.02 },
+    "snare": { "wave": "noise", "filter": { "type": "bandpass", "hz": 2600, "q": 0.8 }, "gain": 0.32, "attack": 0.001, "decay": 0.09, "sustain": 0, "release": 0.02 },
+    "hat": { "wave": "noise", "filter": { "type": "highpass", "hz": 8000, "q": 0.7 }, "gain": 0.28, "attack": 0.001, "decay": 0.035, "sustain": 0, "release": 0.01 },
+    "crash": { "wave": "noise", "filter": { "type": "highpass", "hz": 5000, "q": 0.5 }, "gain": 0.2, "attack": 0.001, "decay": 1.1, "sustain": 0, "release": 0.05 },
+    "bass": { "wave": "triangle", "gain": 0.45, "attack": 0.004, "decay": 0.12, "sustain": 0.6, "release": 0.05 },
+    "lead": { "wave": "pulse25", "vibrato": { "rate": 6, "cents": 12 }, "gain": 0.16, "attack": 0.004, "decay": 0.1, "sustain": 0.7, "release": 0.08 },
+    "leadRobot": { "wave": "pulse12", "vibrato": { "rate": 14, "cents": 30 }, "gain": 0.24, "attack": 0.002, "decay": 0.06, "sustain": 0.6, "release": 0.04 },
+    "leadSaw": { "wave": "sawtooth", "unison": 14, "filter": { "type": "lowpass", "hz": 3200, "q": 1 }, "gain": 0.1, "attack": 0.01, "decay": 0.15, "sustain": 0.7, "release": 0.12 },
+    "leadBright": { "wave": "square", "vibrato": { "rate": 5, "cents": 10 }, "gain": 0.14, "attack": 0.004, "decay": 0.1, "sustain": 0.75, "release": 0.15 },
+    "arp": { "wave": "pulse12", "gain": 0.1, "attack": 0.002, "decay": 0.08, "sustain": 0.2, "release": 0.03 },
+    "sparkle": { "wave": "triangle", "vibrato": { "rate": 7, "cents": 15 }, "gain": 0.13, "attack": 0.002, "decay": 0.35, "sustain": 0, "release": 0.2 },
+    "meteor": { "wave": "noise", "filter": { "type": "bandpass", "hz": 4500, "q": 5, "toHz": 180, "time": 0.6 }, "gain": 0.8, "attack": 0.005, "decay": 0.65, "sustain": 0, "release": 0.05 },
+    "bell": { "wave": "pulse12", "unison": 9, "vibrato": { "rate": 5, "cents": 25 }, "gain": 0.13, "attack": 0.003, "decay": 0.5, "sustain": 0.35, "release": 0.45 },
+    "zap": { "wave": "sawtooth", "pitchDrop": { "ratio": 4, "time": 0.06 }, "filter": { "type": "lowpass", "hz": 4000, "q": 2 }, "gain": 0.16, "attack": 0.001, "decay": 0.08, "sustain": 0, "release": 0.02 },
+    "acid": { "wave": "sawtooth", "filter": { "type": "lowpass", "hz": 2600, "q": 14, "toHz": 280, "time": 0.13 }, "gain": 0.2, "attack": 0.002, "decay": 0.12, "sustain": 0.35, "release": 0.04 },
+    "drone": { "wave": "sawtooth", "unison": 16, "filter": { "type": "lowpass", "hz": 520, "q": 3 }, "gain": 0.12, "attack": 0.3, "decay": 0.2, "sustain": 1, "release": 0.3 },
+    "riser": { "wave": "noise", "filter": { "type": "highpass", "hz": 300, "q": 1, "toHz": 7000, "time": 1.2 }, "gain": 0.22, "attack": 1.2, "decay": 0.01, "sustain": 1, "release": 0.05 }
+  },
+  "parts": {
+    "kick": { "instrument": "kick", "bars": ["x . . ."] },
+    "kickBreak": { "instrument": "kick", "bars": ["X . . . . . x . . . x . . . . ."] },
+    "clap": { "instrument": "clap", "bars": [". . . . x . . ."] },
+    "snareBreak": { "instrument": "snare", "bars": [". . . . X . . . . . . . X . . x"] },
+    "hat": { "instrument": "hat", "bars": [". . X ."] },
+    "hat16": { "instrument": "hat", "bars": ["x x X x"] },
+    "crash": { "instrument": "crash", "bars": ["X .", ".", ".", "."] },
+    "snareRoll": { "instrument": "snare", "bars": [".", ".", ".", ". . . . . . . . x x x x X X X X"] },
+    "bass": {
+      "instrument": "bass",
+      "bars": [
+        "A2 . A3 .",
+        "F2 . F3 .",
+        "C2 . C3 .",
+        "G2 . G3 .",
+        "A2 . A3 .",
+        "F2 . F3 .",
+        "G2 . G3 .",
+        "E2 . E3 ."
+      ]
+    },
+    "bassOffbeat": {
+      "instrument": "bass",
+      "bars": [
+        ". A2 A3 A2",
+        ". F2 F3 F2",
+        ". C2 C3 C2",
+        ". G2 G3 G2",
+        ". A2 A3 A2",
+        ". F2 F3 F2",
+        ". G2 G3 G2",
+        ". E2 E3 E2"
+      ]
+    },
+    "lead": {
+      "instrument": "lead",
+      "bars": [
+        "A4 - - . C5 - E5 - A5 - - - G5 - E5 -",
+        "F5 - - . E5 - C5 - A4 - - - C5 - D5 -",
+        "E5 - - . G5 - E5 - C5 - - - D5 - E5 -",
+        "D5 - - . B4 - G4 - D5 - - - . . . .",
+        "A5 - G5 - E5 - A5 - G5 - E5 - D5 - E5 -",
+        "F5 - E5 - C5 - F5 - E5 - C5 - A4 - C5 -",
+        "G5 - F5 - D5 - G5 - F5 - D5 - B4 - D5 -",
+        "E5 - - - G#5 - - - B5 - - - E5 . . ."
+      ]
+    },
+    "leadEndless": {
+      "instrument": "lead",
+      "bars": [
+        "A4 - - . C5 - E5 - A5 - - - G5 - E5 -",
+        "F5 - - . E5 - C5 - A4 - - - C5 - D5 -",
+        "E5 - - . G5 - E5 - C5 - - - D5 - E5 -",
+        "D5 - - . B4 - G4 - D5 - - - . . . .",
+        "A5 . A5 C6 - . A5 . G5 . E5 G5 - . E5 .",
+        "F5 . F5 A5 - . F5 . E5 . C5 E5 - . C5 .",
+        "G5 . G5 B5 - . G5 . F5 . D5 F5 - . D5 .",
+        "E5 - G#5 - B5 - E6 - D6 - B5 - G#5 - B5 -"
+      ]
+    },
+    "arp": {
+      "instrument": "arp",
+      "bars": [
+        "A4 C5 E5 C5",
+        "F4 A4 C5 A4",
+        "C5 E5 G5 E5",
+        "G4 B4 D5 B4",
+        "A4 C5 E5 C5",
+        "F4 A4 C5 A4",
+        "G4 B4 D5 B4",
+        "E4 G#4 B4 G#4"
+      ]
+    },
+    "sparkle": {
+      "instrument": "sparkle",
+      "bars": [
+        "E6 . . . A6 . . . . . E6 . C6 . . .",
+        "F6 . . . A6 . . . . . F6 . C6 . . .",
+        "G6 . . . C6 . . . . . G6 . E6 . . .",
+        "G6 . . . B5 . . . . . G6 . D6 . . .",
+        "E6 . . . A6 . . . . . E6 . C6 . . .",
+        "F6 . . . A6 . . . . . F6 . C6 . . .",
+        "G6 . . . B5 . . . . . G6 . D6 . . .",
+        "G#6 . . . B5 . . . . . E6 . B5 . . ."
+      ]
+    },
+    "meteor": { "instrument": "meteor", "bars": [". . . . . . . . . . . . x . . .", ". . . . . . x . . . . . . . x ."] },
+    "reaperBell": {
+      "instrument": "bell",
+      "bars": [
+        "E6 - - - F6 - - - E6 - - - . . . .",
+        "A5 - - - G#5 - - - A5 - - - . . . .",
+        "G5 - - - G#5 - - - G5 - - - . . . .",
+        "B5 - - - C6 - - - B5 - - - . . . ."
+      ]
+    },
+    "machineZap": {
+      "instrument": "zap",
+      "bars": [
+        "A5 . A5 A5 . A5 . A5",
+        "F5 . F5 F5 . F5 . F5",
+        "C6 . C6 C6 . C6 . C6",
+        "G5 . G5 G5 . G5 . G5",
+        "A5 . A5 A5 . A5 . A5",
+        "F5 . F5 F5 . F5 . F5",
+        "G5 . G5 G5 . G5 . G5",
+        "E5 . E5 E5 . E5 . E5"
+      ]
+    },
+    "acid": {
+      "instrument": "acid",
+      "bars": [
+        "A2 . A3 A2 A3 . A2 A3",
+        "F2 . F3 F2 F3 . F2 F3",
+        "C3 . C4 C3 C4 . C3 C4",
+        "G2 . G3 G2 G3 . G2 G3",
+        "A2 . A3 A2 A3 . A2 A3",
+        "F2 . F3 F2 F3 . F2 F3",
+        "G2 . G3 G2 G3 . G2 G3",
+        "E2 . E3 E2 E3 . E2 E3"
+      ]
+    },
+    "voidDrone": {
+      "instrument": "drone",
+      "bars": [
+        "A1 - - - - - - - - - - - - - - -",
+        "F1 - - - - - - - - - - - - - - -",
+        "C2 - - - - - - - - - - - - - - -",
+        "G1 - - - - - - - - - - - - - - -",
+        "A1 - - - - - - - - - - - - - - -",
+        "F1 - - - - - - - - - - - - - - -",
+        "G1 - - - - - - - - - - - - - - -",
+        "E1 - - - - - - - - - - - - - - -"
+      ]
+    },
+    "riser": { "instrument": "riser", "bars": [".", ".", ".", "x . . . . . . . . . . . . . . ."] }
+  },
+  "variants": {
+    "level": {
+      "bpm": 132,
+      "transpose": 0,
+      "layers": [["kick", "clap", "hat", "bass", "arp", "lead"]]
+    },
+    "endless": {
+      "bpm": 136,
+      "transpose": 5,
+      "layers": [["kick", "clap", "hat16", "bassOffbeat", "arp", "leadEndless", "sparkle"]]
+    },
+    "victory": {
+      "bpm": 120,
+      "transpose": 0,
+      "layers": [["kick", "bass", "arp", "lead"]],
+      "instruments": { "lead": "leadBright" }
+    },
+    "boss.meteorCommander": {
+      "bpm": 140,
+      "transpose": 0,
+      "layers": [["kick", "clap", "hat16", "bass", "lead", "meteor"], ["arp"], ["crash", "snareRoll"]]
+    },
+    "boss.skullReaper": {
+      "bpm": 146,
+      "transpose": 1,
+      "layers": [["kick", "clap", "hat16", "bass", "lead", "reaperBell"], ["arp"], ["crash", "snareRoll"]]
+    },
+    "boss.theMachine": {
+      "bpm": 152,
+      "transpose": 2,
+      "layers": [["kick", "clap", "hat16", "bass", "lead", "machineZap"], ["arp"], ["crash", "snareRoll"]],
+      "instruments": { "lead": "leadRobot" }
+    },
+    "boss.biohazardTitan": {
+      "bpm": 158,
+      "transpose": 3,
+      "layers": [["kick", "clap", "hat16", "acid", "lead"], ["arp", "bass"], ["crash", "snareRoll"]]
+    },
+    "boss.cosmicHorror": {
+      "bpm": 166,
+      "transpose": -2,
+      "layers": [["kickBreak", "snareBreak", "hat16", "bass", "lead", "voidDrone"], ["arp", "riser"], ["crash", "snareRoll", "kick"]],
+      "instruments": { "lead": "leadSaw" }
+    }
+  }
+}

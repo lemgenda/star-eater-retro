@@ -23,6 +23,48 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.4.0] - 2026-12-11
+
+#### Features & Architecture (v0.4.0)
+
+- **[FEAT] Audio: 8-Bit Techno Soundtrack With Boss Remixes**
+  (`data/music.json`, `js/modules/audio/music/`)
+  - **Mechanism**: One A minor theme (8 bars of 16th steps: Am, F, C, G,
+    then Am, F, G, E) in step notation, compiled by `compileScore` into
+    per-step `NoteEvent`s and played by `MusicPlayer`, a 25 ms look-ahead
+    scheduler on the AudioContext clock (0.12 s ahead, resyncs after
+    throttling). `ChipVoices` synthesises 12.5% and 25% pulse waves
+    (Fourier `PeriodicWave`), triangle, saw and noise drums with ADSR,
+    pitch drops, vibrato, unison detune and swept filters.
+  - **Control Planes**: GUI `set-music` (volume), `set-muted`; pause
+    dialog `dlg-pause` holds the music.
+  - **Invariants & Config**: Variants `level` (132 BPM), `endless`
+    (136 BPM, D minor, varied melody), `victory` (120 BPM) and one per boss
+    at 140, 146, 152, 158 and 166 BPM, each with a signature part (meteor
+    sweeps, reaper bell, machine zaps, acid bass, void drone). Boss phases
+    2 and 3 raise `setMusicIntensity` to add layers. `musicFileSchema`
+    plus cross-checks reject unknown parts or instruments, notes on drums
+    and bars that do not divide the loop.
+  - **Status**: `ACTIVE`
+- **[FEAT] Audio Port: Music Intensity and Pause**
+  (`js/modules/audio/audio-port.ts`, `js/modules/audio/audio-director.ts`)
+  - **Mechanism**: `AudioPort` gains `setMusicIntensity` and
+    `setMusicPaused`; `connectAudio` takes `{ endlessStartLevel }` to pick
+    `level` or `endless` on each level intro and `boss.<id>` on
+    `boss:intro`. Music requested before the first user gesture starts once
+    audio unlocks.
+  - **Control Planes**: None - Internal
+  - **Invariants & Config**: `MUSIC_IDS` in `schemas.ts` replaces the old
+    `ui-space-ambience`, `boss-theme` and `ui-final-theme` ids.
+  - **Status**: `ACTIVE`
+
+#### Terminology & Glossary (v0.4.0)
+
+- **[TERM] Music Variant**: One arrangement of the theme (`MusicId`) with
+  its own tempo, key, layers and instrument overrides.
+- **[TERM] Intensity Layer**: A group of parts in a variant that joins at
+  boss phase 2 (layer 1) or phase 3 (layer 2).
+
 ### [v0.3.0] - 2026-12-10
 
 #### Features & Architecture (v0.3.0)

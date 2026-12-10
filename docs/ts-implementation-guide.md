@@ -1366,6 +1366,9 @@ following ways. Each is deliberate; revisit them only with a reason.
 |                 |                         | files were 0 bytes; 25 recorded  |
 |                 |                         | MP3s now in `assets/audio/`,     |
 |                 |                         | not yet wired                    |
+| Music           | Looping music files     | Chiptune score in                |
+|                 |                         | `data/music.json`, played by a   |
+|                 |                         | look-ahead sequencer (spec 17.1) |
 | Font files      | WOFF2 plus OTF          | WOFF2 (latin, latin-ext) plus    |
 |                 |                         | TTF: no upstream OTF exists      |
 | DOM tests       | happy-dom               | jsdom 29: happy-dom types need   |

@@ -109,7 +109,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       hud.reset();
       const offs = [
         effects.connect(world.events, () => world.player.pos),
-        connectAudio(world.events, audio),
+        connectAudio(world.events, audio, { endlessStartLevel: config.progression.endless.startLevel }),
         announcer.connect(world.events),
       ];
       return () => {
@@ -127,8 +127,11 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const togglePause = (): void => {
     if (session.state !== 'playing') return;
     session.pause();
+    audio.setMusicPaused(true);
     void modals.open(byId('dlg-pause', HTMLDialogElement), { dismissable: true }).then((choice) => {
+      audio.setMusicPaused(false);
       if (choice === 'quit') {
+        audio.playMusic(null);
         session.quitToTitle();
         void showIntro();
       } else {

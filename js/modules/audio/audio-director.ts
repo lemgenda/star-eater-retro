@@ -20,7 +20,12 @@ const BOSS_ATTACK_SOUND: Readonly<Partial<Record<BossAttackId, SoundId>>> = {
   voidBlast: 'boss-laser-charge',
 };
 
-export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort): () => void {
+export interface MusicContext {
+  /** First Endless level; level intros from here on play the Endless theme. */
+  readonly endlessStartLevel: number;
+}
+
+export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, music: MusicContext): () => void {
   const offs = [
     events.on('collectable:collected', (e) => {
       const sound: Record<typeof e.kind, SoundId> = {
@@ -58,15 +63,18 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort): ()
     events.on('radar:ping', () => {
       audio.play('power-up-radar');
     }),
-    events.on('boss:intro', () => {
+    events.on('boss:intro', (e) => {
       audio.play('boss-intro');
+      audio.playMusic(`boss.${e.boss}`);
+      audio.setMusicIntensity(0);
     }),
     events.on('boss:attack', (e) => {
       const sound = BOSS_ATTACK_SOUND[e.attack];
       if (sound !== undefined) audio.play(sound);
     }),
-    events.on('boss:phase', () => {
+    events.on('boss:phase', (e) => {
       audio.play('boss-hit');
+      audio.setMusicIntensity(e.phase - 1);
     }),
     events.on('boss:defeated', () => {
       audio.play('boss-explode');
@@ -79,11 +87,10 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort): ()
       audio.playMusic(null);
     }),
     events.on('game:victory', () => {
-      audio.playMusic('ui-final-theme');
+      audio.playMusic('victory');
     }),
     events.on('flow:phase', (e) => {
-      if (e.phase === 'bossIntro') audio.playMusic('boss-theme');
-      if (e.phase === 'intro') audio.playMusic('ui-space-ambience');
+      if (e.phase === 'intro') audio.playMusic(e.level >= music.endlessStartLevel ? 'endless' : 'level');
     }),
   ];
   return () => {

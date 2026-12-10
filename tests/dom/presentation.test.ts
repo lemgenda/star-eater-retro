@@ -39,6 +39,14 @@ class RecordingAudio implements AudioPort {
   playMusic(id: MusicId | null): void {
     this.music.push(id);
   }
+  readonly intensity: number[] = [];
+  setMusicIntensity(level: number): void {
+    this.intensity.push(level);
+  }
+  readonly paused: boolean[] = [];
+  setMusicPaused(paused: boolean): void {
+    this.paused.push(paused);
+  }
   readonly settings: string[] = [];
   setMuted(muted: boolean): void {
     this.settings.push(`muted:${String(muted)}`);
@@ -53,10 +61,10 @@ describe('audio director', () => {
     const audio = new RecordingAudio();
     const world = newWorld({ startLevel: 15, seed: 3 });
     world.player.lives = 9;
-    const off = connectAudio(world.events, audio);
+    const off = connectAudio(world.events, audio, { endlessStartLevel: 76 });
     run(world, 40, botInput);
     expect(audio.sounds.length).toBeGreaterThan(0);
-    expect(audio.music).toContain('boss-theme');
+    expect(audio.music).toContain('boss.meteorCommander');
     off();
     const before = audio.sounds.length;
     run(world, 5, botInput);
@@ -66,13 +74,27 @@ describe('audio director', () => {
   it('maps every collectable and outcome event', () => {
     const audio = new RecordingAudio();
     const events = new EventBus<GameEvents>();
-    connectAudio(events, audio);
+    connectAudio(events, audio, { endlessStartLevel: 76 });
     for (const kind of ['goldStar', 'greenStar', 'blueStar', 'purpleStar', 'redRocket', 'azureBomb'] as const) {
       events.emit('collectable:collected', { kind, score: 1, combo: 0, pos: { x: 0, y: 0 } });
     }
     events.emit('game:over', { score: 1, level: 1, canContinue: false });
     events.emit('game:victory', { score: 1 });
     expect(new Set(audio.sounds).size).toBeGreaterThanOrEqual(6);
+    expect(audio.music).toEqual([null, 'victory']);
+  });
+
+  it('picks the music variant for levels, Endless, bosses and boss phases', () => {
+    const audio = new RecordingAudio();
+    const events = new EventBus<GameEvents>();
+    connectAudio(events, audio, { endlessStartLevel: 76 });
+    events.emit('flow:phase', { phase: 'intro', level: 5 });
+    events.emit('flow:phase', { phase: 'intro', level: 80 });
+    events.emit('boss:intro', { boss: 'theMachine', mini: false });
+    events.emit('boss:phase', { boss: 'theMachine', phase: 2 });
+    events.emit('boss:phase', { boss: 'theMachine', phase: 3 });
+    expect(audio.music).toEqual(['level', 'endless', 'boss.theMachine']);
+    expect(audio.intensity).toEqual([0, 1, 2]);
   });
 });
 

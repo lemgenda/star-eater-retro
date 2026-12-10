@@ -1,10 +1,13 @@
 /**
- * Web Audio synthesiser implementing AudioPort. Replaces the empty audio
- * files (documented deviation, guide D12): every effect is a short
- * procedural patch, music is a small step sequencer.
+ * Web Audio synthesiser implementing AudioPort (guide D12): every effect is a
+ * short procedural patch; music is the chiptune score in data/music.json,
+ * played by MusicPlayer.
  */
 import { errorContext, logger } from '../core/logger.ts';
 import type { AudioPort, Bus, MusicId, SoundId } from './audio-port.ts';
+import { ChipVoices } from './music/chip-voices.ts';
+import { MusicPlayer } from './music/music-player.ts';
+import { gameScore } from './music/score.ts';
 
 interface Patch {
   readonly wave: OscillatorType | 'noise';
@@ -51,11 +54,8 @@ const PATCHES: Readonly<Record<SoundId, readonly Patch[]>> = {
   'ui-click': [{ wave: 'square', from: 1000, to: 1000, duration: 0.03, gain: 0.1 }],
 };
 
-const MUSIC: Readonly<Record<MusicId, { notes: readonly number[]; step: number; wave: OscillatorType }>> = {
-  'ui-space-ambience': { notes: [220, 0, 330, 0, 262, 0, 392, 0], step: 0.5, wave: 'triangle' },
-  'boss-theme': { notes: [110, 110, 131, 110, 147, 110, 131, 165], step: 0.18, wave: 'square' },
-  'ui-final-theme': { notes: [262, 330, 392, 523, 392, 330], step: 0.3, wave: 'triangle' },
-};
+/** Headroom for the music mix before the music volume bus. */
+const MUSIC_LEVEL = 0.6;
 
 const MAX_VOICES = 24;
 
@@ -67,7 +67,8 @@ export class SynthAudio implements AudioPort {
   #muted = false;
   #noise: AudioBuffer | null = null;
   #voices = 0;
-  #music: { id: MusicId; timer: ReturnType<typeof setInterval> } | null = null;
+  #music: MusicPlayer | null = null;
+  #wanted: MusicId | null = null;
 
   async unlock(): Promise<void> {
     if (this.#ctx === null) {
@@ -87,6 +88,12 @@ export class SynthAudio implements AudioPort {
       }
       this.#applyMute();
       this.#noise = this.#makeNoise(ctx);
+      const musicIn = ctx.createGain();
+      musicIn.gain.value = MUSIC_LEVEL;
+      const musicBus = this.#buses.music;
+      if (musicBus !== undefined) musicIn.connect(musicBus);
+      this.#music = new MusicPlayer(ctx, new ChipVoices(ctx, musicIn), gameScore());
+      this.#music.play(this.#wanted);
     }
     try {
       await this.#ctx.resume();
@@ -149,21 +156,16 @@ export class SynthAudio implements AudioPort {
   }
 
   playMusic(id: MusicId | null): void {
-    if (this.#music?.id === id) return;
-    if (this.#music !== null) clearInterval(this.#music.timer);
-    this.#music = null;
-    const ctx = this.#ctx;
-    if (id === null || ctx === null) return;
-    const track = MUSIC[id];
-    let step = 0;
-    const timer = setInterval(() => {
-      const note = track.notes[step % track.notes.length] ?? 0;
-      step += 1;
-      if (note > 0) {
-        this.#voice({ wave: track.wave, from: note, to: note, duration: track.step * 0.9, gain: 0.12 }, 'music', 1, 1, ctx.currentTime);
-      }
-    }, track.step * 1000);
-    this.#music = { id, timer };
+    this.#wanted = id;
+    this.#music?.play(id);
+  }
+
+  setMusicIntensity(level: number): void {
+    this.#music?.setIntensity(level);
+  }
+
+  setMusicPaused(paused: boolean): void {
+    this.#music?.setPaused(paused);
   }
 
   setMuted(muted: boolean): void {

@@ -514,6 +514,58 @@ export const gameFileSchema = z.object({
   }),
 });
 
+// ---------------------------------------------------------------- music
+
+/** Music variants: one per context (data/music.json). */
+export const MUSIC_IDS = ['level', 'endless', 'victory', ...BOSS_IDS.map((b) => `boss.${b}` as const)] as const;
+export const musicIdSchema = z.enum(MUSIC_IDS);
+
+export const WAVES = ['sine', 'triangle', 'square', 'sawtooth', 'pulse12', 'pulse25', 'noise'] as const;
+
+const sweepFilterSchema = z.object({
+  type: z.enum(['lowpass', 'highpass', 'bandpass']),
+  hz: positive,
+  q: positive,
+  toHz: positive.optional(),
+  time: positive.optional(),
+});
+
+export const instrumentSchema = z.object({
+  wave: z.enum(WAVES),
+  gain: fraction,
+  attack: positive,
+  decay: positive,
+  sustain: fraction,
+  release: positive,
+  fixedHz: positive.optional(),
+  pitchDrop: z.object({ ratio: z.number().min(1), time: positive }).optional(),
+  vibrato: z.object({ rate: positive, cents: positive }).optional(),
+  unison: positive.optional(),
+  filter: sweepFilterSchema.optional(),
+});
+
+export const partSchema = z.object({
+  instrument: z.string().min(1),
+  /** Space-separated tokens per bar: a note (A4, G#5), "-" holds, "." rests, "x"/"X" hits. */
+  bars: z.array(z.string().min(1)).min(1),
+});
+
+export const musicVariantSchema = z.object({
+  bpm: z.number().min(60).max(220),
+  transpose: z.int().min(-12).max(12),
+  /** Layer 0 always plays; layers 1 and 2 join at higher intensity. */
+  layers: z.array(z.array(z.string().min(1)).min(1)).min(1).max(3),
+  instruments: z.record(z.string(), z.string()).optional(),
+});
+
+export const musicFileSchema = z.object({
+  stepsPerBar: z.int().min(4),
+  bars: z.int().min(1),
+  instruments: z.record(z.string(), instrumentSchema),
+  parts: z.record(z.string(), partSchema),
+  variants: z.record(musicIdSchema, musicVariantSchema),
+});
+
 // ---------------------------------------------------------------- types
 
 export type Archetype = z.infer<typeof archetypeSchema>;
@@ -539,3 +591,9 @@ export type TierDef = z.infer<typeof tierSchema>;
 export type ProgressionDef = z.infer<typeof progressionFileSchema>;
 export type GameRules = z.infer<typeof gameFileSchema>;
 export type CollectableKind = z.infer<typeof collectableKindSchema>;
+export type MusicId = z.infer<typeof musicIdSchema>;
+export type Wave = (typeof WAVES)[number];
+export type InstrumentDef = z.infer<typeof instrumentSchema>;
+export type PartDef = z.infer<typeof partSchema>;
+export type MusicVariant = z.infer<typeof musicVariantSchema>;
+export type MusicFile = z.infer<typeof musicFileSchema>;
