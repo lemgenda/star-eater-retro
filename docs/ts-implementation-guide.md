@@ -1362,9 +1362,10 @@ following ways. Each is deliberate; revisit them only with a reason.
 |                 |                         | allocation hot spot was measured |
 | Movement        | Separate integrate step | Each system integrates its own   |
 |                 |                         | entities; order stays fixed      |
-| Audio (D12)     | Howler with files       | Web Audio synthesiser: every     |
-|                 |                         | sound file in the repo is 0      |
-|                 |                         | bytes                            |
+| Audio (D12)     | Howler with files       | Web Audio synthesiser: local     |
+|                 |                         | files were 0 bytes; 25 recorded  |
+|                 |                         | MP3s now in `assets/audio/`,     |
+|                 |                         | not yet wired                    |
 | Font files      | WOFF2 plus OTF          | WOFF2 (latin, latin-ext) plus    |
 |                 |                         | TTF: no upstream OTF exists      |
 | DOM tests       | happy-dom               | jsdom 29: happy-dom types need   |

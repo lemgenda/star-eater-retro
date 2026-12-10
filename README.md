@@ -62,6 +62,17 @@ leaderboard; without it the game plays offline with local high scores.
     `tests/unit/combat.test.ts` (`beam discharge`).
   - **Status**: `ACTIVE`
 
+- **[FEAT] Audio: Recorded Sound Effects Imported**
+  (`assets/audio/design/*.mp3`)
+  - **Mechanism**: Brings the 25 MP3 effects (1.7 MB, 48 kHz) from the
+    JavaScript version on `lemgenda/main` (`assets/sounds/`) into the
+    canonical audio folder, byte-identical to the originals.
+  - **Control Planes**: None - Internal
+  - **Invariants & Config**: `SynthAudio` still produces every sound
+    (deviation D12); a file-backed `AudioPort` must map these files to
+    sound ids and add the Opus and AAC rungs of the audio ladder.
+  - **Status**: `INACTIVE (Unwired)`
+
 #### Pathologies & Remediations (v0.3.0)
 
 - **[PATHOLOGY-NEW] Leaderboard Rejects the Live Game Origin**
