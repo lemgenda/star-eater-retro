@@ -1,3 +1,6 @@
+import type { BreachChecker } from './accounts/breach.ts';
+import type { EmailSender } from './accounts/email.ts';
+
 /**
  * The minimal SQL port and dependencies the services use. D1 satisfies
  * `SqlDatabase` structurally (checked in bindings.ts); tests use sql.js.
@@ -19,8 +22,18 @@ export interface SqlDatabase {
   batch(statements: SqlStatement[]): Promise<unknown[]>;
 }
 
+/** Account services; null when the Worker has no email provider configured. */
+export interface AccountDeps {
+  readonly email: EmailSender;
+  readonly breach: BreachChecker;
+  /** The game's public URL; email links point here. */
+  readonly appUrl: string;
+  readonly passwordIterations: number;
+}
+
 export interface Deps {
   readonly db: SqlDatabase;
+  readonly accounts: AccountDeps | null;
   readonly now: () => number;
   readonly uuid: () => string;
   readonly seed: () => number;

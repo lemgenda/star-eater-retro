@@ -111,3 +111,53 @@ export const TIER_RIGHTS: Readonly<Record<Tier, ReadonlySet<Right>>> = {
 };
 
 export const can = (tier: Tier, right: Right): boolean => TIER_RIGHTS[tier].has(right);
+
+/** Version of the sign-up consent texts recorded with each consent row. */
+export const CONSENT_VERSION = '2026-12-11';
+
+export const localeSchema = z.enum(['en', 'hr']);
+
+/** POST /auth/register: the email and the two required confirmations. */
+export const registerRequestSchema = z.object({
+  email: emailSchema,
+  consent: z.literal(true),
+  age16: z.literal(true),
+  locale: localeSchema,
+});
+
+/** POST /auth/forgot and the "email me a sign-in link" request. */
+export const emailRequestSchema = z.object({ email: emailSchema, locale: localeSchema });
+
+const linkSecret = z.string().regex(/^[A-Za-z0-9_-]{43}$/);
+
+/** POST /auth/link: a setup or login link from an email. */
+export const linkRequestSchema = z.object({ purpose: z.enum(['setup', 'login']), token: linkSecret });
+
+/** POST /auth/setup: first-time account details (design Section 4.2). */
+export const setupRequestSchema = z.object({
+  nickname: nicknameSchema,
+  password: passwordSchema,
+  locale: localeSchema,
+  public: z.boolean(),
+});
+
+export const loginRequestSchema = z.object({ email: emailSchema, password: z.string().min(1).max(PASSWORD_MAX) });
+
+export const resetRequestSchema = z.object({ token: linkSecret, password: passwordSchema });
+
+export const logoutRequestSchema = z.object({ everywhere: z.boolean() });
+
+/** What the client should show next after an auth step. */
+export const nextStepSchema = z.object({ next: z.enum(['checkEmail', 'setup', 'login', 'signedIn', 'signedOut']) });
+
+/** GET /me and the body of a successful sign-in. */
+export const meSchema = z.object({
+  nickname: z.string(),
+  role: roleSchema,
+  tier: z.enum(TIERS),
+  rights: z.array(z.enum(RIGHTS)),
+  locale: localeSchema,
+});
+
+export type Me = z.infer<typeof meSchema>;
+export type NextStep = z.infer<typeof nextStepSchema>['next'];

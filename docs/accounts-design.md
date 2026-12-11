@@ -1,7 +1,7 @@
 # Accounts, Roles, Saves and Statistics: Design
 
-Status: all owner decisions in Section 14 accepted on 2026-12-11. Phase A
-(foundations) is in progress; see Section 15.
+Status: all owner decisions in Section 14 accepted on 2026-12-11. Phases
+A (foundations) and B (sign-up and sign-in) are built; see Section 15.
 
 ## 1. Abstract
 
@@ -332,6 +332,7 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `POST /auth/link`               | anyone     | Consume a setup, login link |
 | `POST /auth/setup`              | setup      | Nickname, password, profile |
 | `POST /auth/login`              | anyone     | Email and password          |
+| `POST /auth/login-link`         | anyone     | Email a sign-in link        |
 | `POST /auth/forgot`             | anyone     | Send a reset link           |
 | `POST /auth/reset`              | anyone     | New password from a link    |
 | `POST /auth/logout`             | full       | End this or every session   |
@@ -440,3 +441,29 @@ entry, like the Endless evolution.
   cleanup of expired tokens and sessions in the daily cron.
 - Owner steps for decisions 1, 2 and 5 (domain, email provider, Workers
   Paid) are listed in `docs/accounts-setup.md`.
+
+### 15.2 Phase B: sign-up and sign-in
+
+- Routes `register`, `login-link`, `forgot`, `link`, `setup`, `login`,
+  `reset`, `logout` and `GET /me` (Section 12), also under the `/api`
+  prefix. They answer 503 `unavailable` until `APP_URL`, `EMAIL_FROM`
+  and the `EMAIL_API_KEY` secret are set.
+- Register, forgot and login-link give the same answer for every
+  address. A new address gets a setup link, a known one a sign-in link.
+  Unknown addresses at login are checked against a dummy hash, so the
+  answer time does not reveal them either.
+- Email through an `EmailSender` port with a Resend adapter; EN and HR
+  plain-text templates; the secret travels in the URL fragment
+  (`#auth=<purpose>:<secret>`), which the page removes on load.
+- Limits: 3 emails per address and 10 per client per hour; after 5
+  failed sign-ins in 15 minutes a delay of 30 seconds that doubles up to
+  15 minutes. No permanent lockout.
+- Setup checks the nickname filter, uniqueness, reservations and
+  breached passwords (Pwned Passwords range API, 5-character prefix,
+  skipped with a warning when unreachable), then ends the setup session
+  so the player signs in with the new password.
+- Reset revokes every session. CORS sends
+  `access-control-allow-credentials` for the allowed origins.
+- Client: sign-up, sign-in, forgot, setup, new-password and message
+  dialogs, the account line on the title screen, EN and HR strings, and
+  draft `legal.html` and `legal-hr.html` awaiting the owner's approval.

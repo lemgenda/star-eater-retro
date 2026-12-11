@@ -75,11 +75,11 @@ describe('static text', () => {
     const hrefs = (): string[] =>
       [...document.querySelectorAll<HTMLAnchorElement>('a[data-i18n-href]')].map((a) => a.getAttribute('href') ?? '');
     applyStaticText();
-    expect(hrefs()).toEqual(['manual.html', 'src/docs/game-spec.html', 'manual.html']);
+    expect(hrefs()).toEqual(['manual.html', 'src/docs/game-spec.html', 'manual.html', 'legal.html']);
     setLocale('hr');
     applyStaticText();
-    expect(hrefs()).toEqual(['manual-hr.html', 'src/docs/game-spec-hr.html', 'manual-hr.html']);
-    for (const href of [...hrefs(), 'manual.html', 'src/docs/game-spec.html']) {
+    expect(hrefs()).toEqual(['manual-hr.html', 'src/docs/game-spec-hr.html', 'manual-hr.html', 'legal-hr.html']);
+    for (const href of [...hrefs(), 'manual.html', 'src/docs/game-spec.html', 'legal.html']) {
       expect(existsSync(join(process.cwd(), href)), href).toBe(true);
     }
   });

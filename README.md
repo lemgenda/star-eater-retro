@@ -23,6 +23,81 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.18.0] - 2026-12-11
+
+#### Features & Architecture (v0.18.0)
+
+- **[FEAT] Accounts: Sign-up, Sign-in and Password Routes (Phase B)**
+  (`server/leaderboard/src/routes/auth.ts`,
+  `server/leaderboard/src/accounts/users.ts`)
+  - **Mechanism**: Register sends a setup link to a new address and a
+    sign-in link to a known one, with the same 202 answer for both. The
+    setup link opens a 15-minute setup session; setup checks the nickname
+    filter, uniqueness, reservations and breached passwords, activates the
+    account and ends the session, so the player signs in again. Login
+    verifies PBKDF2 (a dummy hash for unknown addresses), rehashes when
+    the iteration count rises and sets a 30-day session. Reset revokes
+    every session.
+  - **Control Planes**: API `POST /v1/auth/register`, `login-link`,
+    `forgot`, `link`, `setup`, `login`, `reset`, `logout` and
+    `GET /v1/me`, also under the `/api` prefix.
+  - **Invariants & Config**: `APP_URL`, `EMAIL_FROM` vars and the
+    `EMAIL_API_KEY` secret; consents recorded with `CONSENT_VERSION`.
+  - **Status**: `ACTIVE` (answers 503 until configured)
+- **[FEAT] Accounts: Email Sender and Breach Check**
+  (`server/leaderboard/src/accounts/email.ts`,
+  `server/leaderboard/src/accounts/email-templates.ts`,
+  `server/leaderboard/src/accounts/breach.ts`)
+  - **Mechanism**: `EmailSender` port with a Resend adapter and EN and HR
+    plain-text templates; links carry the secret in the fragment
+    (`#auth=<purpose>:<secret>`). `PwnedPasswords` sends only the first 5
+    hex characters of the SHA-1 with padding on, and skips the check with
+    a warning when the service is unreachable.
+  - **Control Planes**: `None - Internal`.
+  - **Invariants & Config**: `AccountDeps` in `server/leaderboard/src/env.ts`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Client: Account Dialogs and Title Screen Account Line**
+  (`js/modules/ui/auth-dialogs.ts`, `js/modules/ui/account-bar.ts`,
+  `js/modules/accounts/`)
+  - **Mechanism**: Sign-up (email, link consent, 16+ confirmation),
+    sign-in (with forgot password, email-a-link and sign-up), setup,
+    new-password and message dialogs. `AccountsApi` sends credentials and
+    maps Worker error codes to EN and HR messages; the page reads and
+    removes the email link from the address bar on load.
+  - **Control Planes**: GUI `intro-signin`, `intro-signout`,
+    `dlg-signup`, `dlg-login`, `dlg-forgot`, `dlg-setup`, `dlg-reset`.
+  - **Invariants & Config**: Shown only when `VITE_LEADERBOARD_URL` is
+    set.
+  - **Status**: `ACTIVE`
+- **[FEAT] Docs: Draft Terms and Privacy Notice** (`legal.html`,
+  `legal-hr.html`)
+  - **Mechanism**: EN and HR drafts covering stored data, lawful basis,
+    retention, processors, rights and the single necessary cookie, marked
+    as awaiting the owner's approval.
+  - **Control Planes**: Linked from `dlg-signup`.
+  - **Invariants & Config**: `link.legal` string; `noindex` until
+    approved.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.18.0)
+
+- **[BOUNDARY] Accounts: Email and Sign-in Rate Limits**
+  (`server/leaderboard/src/accounts/auth-limits.ts`)
+  - **Limitation**: At most 3 emails per address and 10 per client per
+    hour; after 5 failed sign-ins in 15 minutes, per address or client,
+    a delay of 30 seconds doubling up to 15 minutes. No permanent lockout.
+  - **Enforcement**: HTTP 429 `rateLimited` with `Retry-After`.
+- **[BOUNDARY] Accounts: Off Until Configured**
+  (`server/leaderboard/src/worker.ts`)
+  - **Limitation**: Without `APP_URL`, `EMAIL_FROM` and `EMAIL_API_KEY`
+    no account can be created or used.
+  - **Enforcement**: HTTP 503 `unavailable` on every account route.
+
+#### Terminology & Glossary (v0.18.0)
+
+- **[TERM] Setup Session**: A 15-minute session opened by a setup link
+  that allows only `POST /auth/setup`.
+
 ### [v0.17.0] - 2026-12-11
 
 #### Features & Architecture (v0.17.0)

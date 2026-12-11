@@ -1,0 +1,100 @@
+/** Account rows: lookup, creation, consents and first-time setup. */
+import * as z from 'zod';
+import {
+  CONSENT_VERSION,
+  ROLES,
+  ACCOUNT_STATUSES,
+  type ConsentKind,
+} from '../../../../shared/accounts-contract.ts';
+import type { SqlDatabase } from '../env.ts';
+import { countOf } from '../services/rows.ts';
+
+export const userRowSchema = z.object({
+  id: z.string(),
+  email: z.string(),
+  nickname: z.string().nullable(),
+  password_hash: z.string().nullable(),
+  role: z.enum(ROLES),
+  status: z.enum(ACCOUNT_STATUSES),
+  endless_unlocked: z.number().int(),
+  locale: z.enum(['en', 'hr']).nullable(),
+});
+
+export type UserRow = z.infer<typeof userRowSchema>;
+
+const SELECT_USER =
+  'SELECT u.id, u.email, u.nickname, u.password_hash, u.role, u.status, u.endless_unlocked, p.locale FROM users u LEFT JOIN profiles p ON p.user_id = u.id';
+
+const parseUser = (row: Record<string, unknown> | null): UserRow | null => (row === null ? null : userRowSchema.parse(row));
+
+export async function findUserByEmailHash(db: SqlDatabase, emailHash: string): Promise<UserRow | null> {
+  return parseUser(await db.prepare(`${SELECT_USER} WHERE u.email_hash = ?`).bind(emailHash).first());
+}
+
+export async function getUser(db: SqlDatabase, id: string): Promise<UserRow | null> {
+  return parseUser(await db.prepare(`${SELECT_USER} WHERE u.id = ?`).bind(id).first());
+}
+
+/** A pending account and its sign-up consents, in one transaction. */
+export async function createPendingUser(
+  db: SqlDatabase,
+  id: string,
+  email: string,
+  emailHash: string,
+  consents: readonly ConsentKind[],
+  now: number,
+  clientHash: string | null,
+): Promise<void> {
+  await db.batch([
+    db
+      .prepare('INSERT INTO users (id, email_hash, email, created_at, updated_at) VALUES (?, ?, ?, ?, ?)')
+      .bind(id, emailHash, email, now, now),
+    ...consents.map((kind) =>
+      db
+        .prepare('INSERT INTO consents (user_id, kind, version, granted_at, ip_hash) VALUES (?, ?, ?, ?, ?)')
+        .bind(id, kind, CONSENT_VERSION, now, clientHash),
+    ),
+  ]);
+}
+
+/** Free when no other account uses it and no other account holds it reserved. */
+export async function nicknameAvailable(db: SqlDatabase, nickname: string, userId: string, now: number): Promise<boolean> {
+  const taken = countOf(
+    await db.prepare('SELECT COUNT(*) AS n FROM users WHERE nickname = ? AND id != ?').bind(nickname, userId).first(),
+  );
+  const reserved = countOf(
+    await db
+      .prepare('SELECT COUNT(*) AS n FROM nickname_reservations WHERE nickname = ? AND user_id != ? AND until > ?')
+      .bind(nickname, userId, now)
+      .first(),
+  );
+  return taken === 0 && reserved === 0;
+}
+
+export interface SetupDetails {
+  readonly nickname: string;
+  readonly passwordHash: string;
+  readonly locale: 'en' | 'hr';
+  readonly public: boolean;
+  readonly avatarSeed: number;
+}
+
+/** Activate a pending account with its nickname, password and profile. */
+export async function completeSetup(db: SqlDatabase, userId: string, d: SetupDetails, now: number): Promise<void> {
+  await db.batch([
+    db
+      .prepare(
+        "UPDATE users SET nickname = ?, password_hash = ?, status = 'active', updated_at = ? WHERE id = ? AND status = 'pending'",
+      )
+      .bind(d.nickname, d.passwordHash, now, userId),
+    db
+      .prepare(
+        "INSERT INTO profiles (user_id, avatar_seed, locale, public, hangar_json, meta_json, updated_at) VALUES (?, ?, ?, ?, '{}', '{}', ?)",
+      )
+      .bind(userId, d.avatarSeed, d.locale, d.public ? 1 : 0, now),
+  ]);
+}
+
+export async function setPasswordHash(db: SqlDatabase, userId: string, passwordHash: string, now: number): Promise<void> {
+  await db.prepare('UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?').bind(passwordHash, now, userId).run();
+}

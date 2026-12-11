@@ -6,6 +6,11 @@ compatibility_date = "2026-12-01"
 # Comma-separated list of origins allowed by CORS. Replace the first entry
 # with the GitHub Pages origin of the game (guide 8.19, one-time setup).
 ALLOWED_ORIGINS = "https://lemgenda.github.io,http://localhost:5173"
+# Accounts (docs/accounts-setup.md): the game URL for email links and the
+# sender address. Account routes stay off (503) until both are set and the
+# EMAIL_API_KEY secret exists.
+APP_URL = ""
+EMAIL_FROM = ""
 
 [[d1_databases]]
 binding = "DB"
@@ -17,4 +22,5 @@ migrations_dir = "migrations"
 [triggers]
 crons = ["17 3 * * *"]
 
-# Secret (never committed): npx wrangler secret put IP_HASH_SALT
+# Secrets (never committed): npx wrangler secret put IP_HASH_SALT
+#                             npx wrangler secret put EMAIL_API_KEY

@@ -1,0 +1,27 @@
+/* Sign-up, sign-in and account dialogs (accounts design, phase B). */
+.auth-form .field input[type="email"],
+.auth-form .field input[type="password"] {
+  min-height: 44px;
+  padding: 0.5rem;
+  border: 2px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.form-error {
+  min-height: 1.5em;
+  color: var(--danger);
+}
+
+.form-error:empty {
+  min-height: 0;
+}
+
+.account-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--muted);
+}

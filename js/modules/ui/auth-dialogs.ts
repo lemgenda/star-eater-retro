@@ -1,0 +1,196 @@
+/**
+ * Sign-up, sign-in, forgot-password, first-time setup and new-password
+ * dialogs (docs/accounts-design.md, Section 4). Every form uses native
+ * validation first; the Worker checks again and its error codes become
+ * readable messages here.
+ */
+import type { Me } from '../../../shared/accounts-contract.ts';
+import { AccountsApi, AccountsError, type AccountsErrorCode, type Locale } from '../accounts/accounts-api.ts';
+import type { AuthLink } from '../accounts/auth-link.ts';
+import { errorContext, logger } from '../core/logger.ts';
+import { byId, setText } from './dom.ts';
+import { t } from './i18n.ts';
+import type { ModalController } from './modal-controller.ts';
+import type { StringKey } from './strings-en.ts';
+
+export interface AuthDialogOptions {
+  readonly api: AccountsApi;
+  readonly modals: ModalController;
+  readonly locale: () => Locale;
+  /** The signed-in account changed (null when signed out). */
+  readonly onAccount: (me: Me | null) => void;
+}
+
+interface FormParts {
+  readonly dialog: HTMLDialogElement;
+  readonly form: HTMLFormElement;
+  readonly error: HTMLElement;
+}
+
+const parts = (name: string): FormParts => ({
+  dialog: byId(`dlg-${name}`, HTMLDialogElement),
+  form: byId(`${name}-form`, HTMLFormElement),
+  error: byId(`${name}-error`, HTMLElement),
+});
+
+/** Error codes with their own message; every other code reads as a generic failure. */
+const ERROR_TEXT: Partial<Record<AccountsErrorCode, StringKey>> = {
+  unauthorized: 'auth.error.unauthorized',
+  conflict: 'auth.error.conflict',
+  weakPassword: 'auth.error.weakPassword',
+  nicknameRejected: 'auth.error.nicknameRejected',
+  linkInvalid: 'auth.error.linkInvalid',
+  rateLimited: 'auth.error.rateLimited',
+  unavailable: 'auth.error.unavailable',
+  offline: 'auth.error.offline',
+};
+
+export function authErrorText(error: unknown): string {
+  if (!(error instanceof AccountsError)) return t('auth.error.other');
+  return t(ERROR_TEXT[error.code] ?? 'auth.error.other', { seconds: error.retryAfter ?? 60 });
+}
+
+export class AuthDialogs {
+  readonly #o: AuthDialogOptions;
+  readonly #signup = parts('signup');
+  readonly #login = parts('login');
+  readonly #forgot = parts('forgot');
+  readonly #setup = parts('setup');
+  readonly #reset = parts('reset');
+  readonly #message = byId('dlg-auth-message', HTMLDialogElement);
+  readonly #messageText = byId('auth-message', HTMLElement);
+  #resetToken = '';
+
+  constructor(options: AuthDialogOptions) {
+    this.#o = options;
+    this.#wire(this.#signup, async () => {
+      await this.#o.api.register(this.#value('signup-email'), this.#o.locale());
+      this.#replaceWithMessage(this.#signup, t('auth.checkEmail'));
+    });
+    this.#wire(this.#login, async () => {
+      const me = await this.#o.api.login(this.#value('login-email'), this.#value('login-password'));
+      byId('login-password', HTMLInputElement).value = '';
+      this.#o.modals.close(this.#login.dialog);
+      this.#o.onAccount(me);
+    });
+    this.#wire(this.#forgot, async () => {
+      await this.#o.api.forgot(this.#value('forgot-email'), this.#o.locale());
+      this.#replaceWithMessage(this.#forgot, t('auth.checkEmail'));
+    });
+    this.#wire(this.#setup, async () => {
+      await this.#o.api.setup(
+        this.#value('setup-nickname'),
+        this.#value('setup-password'),
+        this.#o.locale(),
+        byId('setup-public', HTMLInputElement).checked,
+      );
+      byId('setup-password', HTMLInputElement).value = '';
+      this.#o.modals.close(this.#setup.dialog);
+      await this.#showMessage(t('auth.setupDone'));
+      this.openSignIn();
+    });
+    this.#wire(this.#reset, async () => {
+      await this.#o.api.reset(this.#resetToken, this.#value('reset-password'));
+      byId('reset-password', HTMLInputElement).value = '';
+      this.#o.modals.close(this.#reset.dialog);
+      this.#o.onAccount(null);
+      await this.#showMessage(t('auth.resetDone'));
+      this.openSignIn();
+    });
+    byId('login-forgot', HTMLButtonElement).addEventListener('click', () => {
+      this.#switch(this.#login, this.#forgot);
+    });
+    byId('login-signup', HTMLButtonElement).addEventListener('click', () => {
+      this.#switch(this.#login, this.#signup);
+    });
+    byId('signup-login', HTMLButtonElement).addEventListener('click', () => {
+      this.#switch(this.#signup, this.#login);
+    });
+    byId('login-link', HTMLButtonElement).addEventListener('click', () => {
+      void this.#run(this.#login, async () => {
+        const email = byId('login-email', HTMLInputElement);
+        if (!email.reportValidity()) return;
+        await this.#o.api.loginLink(email.value, this.#o.locale());
+        this.#replaceWithMessage(this.#login, t('auth.checkEmail'));
+      });
+    });
+  }
+
+  openSignIn(): void {
+    this.#open(this.#login);
+  }
+
+  openSignUp(): void {
+    this.#open(this.#signup);
+  }
+
+  /** Act on a link from an email: setup, sign-in or a new password. */
+  async handleLink(link: AuthLink): Promise<void> {
+    try {
+      if (link.purpose === 'reset') {
+        this.#resetToken = link.token;
+        this.#open(this.#reset);
+        return;
+      }
+      const result = await this.#o.api.useLink(link.purpose, link.token);
+      if (typeof result === 'string') this.#open(this.#setup);
+      else this.#o.onAccount(result);
+    } catch (error) {
+      await this.#showMessage(authErrorText(error));
+    }
+  }
+
+  async signOut(): Promise<void> {
+    try {
+      await this.#o.api.logout(false);
+    } catch (error) {
+      logger.warning('accounts.signOutFailed', errorContext(error));
+    }
+    this.#o.onAccount(null);
+  }
+
+  #value(id: string): string {
+    return byId(id, HTMLInputElement).value;
+  }
+
+  #open(p: FormParts): void {
+    setText(p.error, '');
+    void this.#o.modals.open(p.dialog, { dismissable: true });
+  }
+
+  #switch(from: FormParts, to: FormParts): void {
+    this.#o.modals.close(from.dialog);
+    this.#open(to);
+  }
+
+  #replaceWithMessage(p: FormParts, text: string): void {
+    this.#o.modals.close(p.dialog);
+    void this.#showMessage(text);
+  }
+
+  #showMessage(text: string): Promise<string> {
+    setText(this.#messageText, text);
+    return this.#o.modals.open(this.#message, { dismissable: true });
+  }
+
+  #wire(p: FormParts, action: () => Promise<void>): void {
+    p.form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      void this.#run(p, action);
+    });
+  }
+
+  async #run(p: FormParts, action: () => Promise<void>): Promise<void> {
+    const buttons = [...p.form.querySelectorAll('button')];
+    for (const b of buttons) b.disabled = true;
+    setText(p.error, '');
+    try {
+      await action();
+    } catch (error) {
+      if (!(error instanceof AccountsError)) logger.error('accounts.formFailed', errorContext(error));
+      setText(p.error, authErrorText(error));
+    } finally {
+      for (const b of buttons) b.disabled = false;
+    }
+  }
+}

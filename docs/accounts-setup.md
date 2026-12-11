@@ -23,14 +23,22 @@ Session cookies only work when the game page and the API share a site.
 
 ## 2. Email provider (decision 2)
 
-1. Create a Resend or Postmark account and verify the domain.
+1. Create a Resend account and verify the domain. The Worker has a
+   Resend adapter; another provider needs a new `EmailSender` adapter in
+   `server/leaderboard/src/accounts/email.ts`.
 2. Add the SPF, DKIM and DMARC DNS records the provider shows.
-3. Use a sending address such as `no-reply@<domain>`.
-4. Store the API key as a Worker secret (never in the repository):
+3. Use a sending address such as `no-reply@<domain>`, and set it as
+   `EMAIL_FROM` in `server/leaderboard/wrangler.toml`.
+4. Set `APP_URL` in the same file to the game's public URL; email links
+   point there.
+5. Store the API key as a Worker secret (never in the repository):
 
    ```text
    npx wrangler secret put EMAIL_API_KEY
    ```
+
+Until `APP_URL`, `EMAIL_FROM` and the secret are all set, account routes
+answer 503 and the game shows "Accounts are not available yet".
 
 ## 3. Workers Paid plan (decision 5)
 
@@ -51,4 +59,6 @@ npx wrangler d1 migrations apply leaderboard --remote
 ## 5. Legal texts (decision 9)
 
 Approve the Terms and the Privacy Notice in English and Croatian before
-phase B goes live. The maintainer drafts them; the owner decides.
+phase B goes live. Drafts are in `legal.html` and `legal-hr.html`: add the
+owner's name and contact address, review the text, and remove the draft
+notice in section 1.

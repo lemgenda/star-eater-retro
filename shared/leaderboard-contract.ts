@@ -94,6 +94,12 @@ export const ERROR_CODES = [
   'notFound',
   'forbidden',
   'internal',
+  'unauthorized',
+  'conflict',
+  'weakPassword',
+  'nicknameRejected',
+  'linkInvalid',
+  'unavailable',
 ] as const;
 
 export const errorResponseSchema = z.object({

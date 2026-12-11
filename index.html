@@ -192,6 +192,11 @@
           <label for="intro-assist" data-i18n="intro.assist">Assist mode (slower game, 2 extra lives, separate boards)</label>
         </p>
         <p class="note" data-i18n="intro.public">Names and scores on the shared leaderboard are public.</p>
+        <p class="account-bar" id="intro-account-bar" hidden>
+          <span id="intro-account"></span>
+          <button type="button" class="button button-small" id="intro-signin" data-i18n="auth.signin">Sign in</button>
+          <button type="button" class="button button-small" id="intro-signout" hidden data-i18n="auth.signout">Sign out</button>
+        </p>
         <div class="modal-actions">
           <button type="submit" value="campaign" class="button button-primary" id="intro-start" data-i18n="intro.start">Start campaign</button>
           <button type="submit" value="endless" class="button" id="intro-endless" hidden data-i18n="intro.endless">Start Endless</button>
@@ -298,6 +303,117 @@
           <button type="submit" class="button button-primary" data-i18n="settings.close">Close</button>
         </form>
       </div>
+    </dialog>
+
+    <dialog id="dlg-signup" class="modal" aria-labelledby="signup-title">
+      <form class="modal-body auth-form" id="signup-form">
+        <h2 id="signup-title" data-i18n="signup.heading">Create an account</h2>
+        <p class="field">
+          <label for="signup-email" data-i18n="auth.email">Email</label>
+          <input id="signup-email" name="email" type="email" required maxlength="254" autocomplete="email" spellcheck="false">
+        </p>
+        <p class="field field-check">
+          <input id="signup-consent" name="consent" type="checkbox" required>
+          <label for="signup-consent" data-i18n="signup.consent">Send me a one-time sign-in link to finish creating my account.</label>
+        </p>
+        <p class="field field-check">
+          <input id="signup-age" name="age16" type="checkbox" required>
+          <label for="signup-age" data-i18n="signup.age">I am 16 or older.</label>
+        </p>
+        <p class="note"><a href="legal.html" data-i18n="signup.legal" data-i18n-href="link.legal">Terms and Privacy Notice</a></p>
+        <p class="form-error" id="signup-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="signup.submit">Send link</button>
+          <button type="button" class="button button-small" id="signup-login" data-i18n="signup.haveAccount">I have an account</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-login" class="modal" aria-labelledby="login-title">
+      <form class="modal-body auth-form" id="login-form">
+        <h2 id="login-title" data-i18n="login.heading">Sign in</h2>
+        <p class="field">
+          <label for="login-email" data-i18n="auth.email">Email</label>
+          <input id="login-email" name="email" type="email" required maxlength="254" autocomplete="username" spellcheck="false">
+        </p>
+        <p class="field">
+          <label for="login-password" data-i18n="auth.password">Password</label>
+          <input id="login-password" name="password" type="password" required maxlength="128" autocomplete="current-password">
+        </p>
+        <p class="form-error" id="login-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="login.submit">Sign in</button>
+        </div>
+        <div class="modal-links">
+          <button type="button" class="button button-small" id="login-forgot" data-i18n="login.forgot">Forgot password?</button>
+          <button type="button" class="button button-small" id="login-link" data-i18n="login.link">Email me a sign-in link</button>
+          <button type="button" class="button button-small" id="login-signup" data-i18n="login.signup">Sign up</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-forgot" class="modal" aria-labelledby="forgot-title">
+      <form class="modal-body auth-form" id="forgot-form">
+        <h2 id="forgot-title" data-i18n="forgot.heading">Reset your password</h2>
+        <p data-i18n="forgot.body">Enter your email and we will send a link to set a new password.</p>
+        <p class="field">
+          <label for="forgot-email" data-i18n="auth.email">Email</label>
+          <input id="forgot-email" name="email" type="email" required maxlength="254" autocomplete="email" spellcheck="false">
+        </p>
+        <p class="form-error" id="forgot-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="signup.submit">Send link</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-setup" class="modal" aria-labelledby="setup-title">
+      <form class="modal-body auth-form" id="setup-form">
+        <h2 id="setup-title" data-i18n="setup.heading">Finish your account</h2>
+        <p class="field">
+          <label for="setup-nickname" data-i18n="setup.nickname">Nickname</label>
+          <input id="setup-nickname" name="nickname" type="text" required minlength="3" maxlength="12" autocomplete="nickname" spellcheck="false" aria-describedby="setup-nickname-hint">
+          <small id="setup-nickname-hint" data-i18n="setup.nicknameHint">3 to 12 letters, digits, spaces, - or _</small>
+        </p>
+        <p class="field">
+          <label for="setup-password" data-i18n="auth.password">Password</label>
+          <input id="setup-password" name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="setup-password-hint">
+          <small id="setup-password-hint" data-i18n="setup.passwordHint">At least 12 characters. A phrase of several words is easy to remember.</small>
+        </p>
+        <p class="field field-check">
+          <input id="setup-public" name="public" type="checkbox">
+          <label for="setup-public" data-i18n="setup.public">Show my profile to other players</label>
+        </p>
+        <p class="form-error" id="setup-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="setup.submit">Save and continue</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-reset" class="modal" aria-labelledby="reset-title">
+      <form class="modal-body auth-form" id="reset-form">
+        <h2 id="reset-title" data-i18n="reset.heading">Set a new password</h2>
+        <p class="field">
+          <label for="reset-password" data-i18n="auth.password">Password</label>
+          <input id="reset-password" name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="reset-password-hint">
+          <small id="reset-password-hint" data-i18n="setup.passwordHint">At least 12 characters. A phrase of several words is easy to remember.</small>
+        </p>
+        <p class="form-error" id="reset-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="reset.submit">Save password</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-auth-message" class="modal" aria-labelledby="auth-message-title">
+      <form method="dialog" class="modal-body">
+        <h2 id="auth-message-title" data-i18n="auth.messageHeading">Account</h2>
+        <p id="auth-message"></p>
+        <div class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="auth.ok">OK</button>
+        </div>
+      </form>
     </dialog>
 
     <dialog id="dlg-perk" class="modal" aria-labelledby="perk-title">

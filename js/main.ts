@@ -34,6 +34,7 @@ import { applyStaticText, byId, setText } from './modules/ui/dom.ts';
 import { HangarModal } from './modules/ui/hangar-modal.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
+import { AccountBar } from './modules/ui/account-bar.ts';
 import { pickLocale, setLocale, t } from './modules/ui/i18n.ts';
 import { ModalController } from './modules/ui/modal-controller.ts';
 import { Parallax } from './modules/ui/parallax.ts';
@@ -94,6 +95,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   });
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
+  // Accounts share the leaderboard Worker; without one the game stays local only.
+  const accountBar = url === '' ? null : new AccountBar(url, modals);
   const scores = new HighScoreModal(leaderboard, () => loadHighScores(storage));
   const hangar = new HangarModal(config, () => loadProfile(storage));
   const muteButton = byId('btn-mute', HTMLButtonElement);
@@ -104,6 +107,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     setLocale(locale);
     document.documentElement.lang = locale;
     applyStaticText();
+    accountBar?.render();
     audio.setVolume('music', settings.musicVolume);
     audio.setVolume('sfx', settings.sfxVolume);
     audio.setMuted(settings.muted);
@@ -360,6 +364,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
 
   applySettings();
   void updateBest();
+  void accountBar?.start();
   leaderboard.retryPending().then(
     (sent) => {
       if (sent > 0) logger.info('leaderboard.pendingSent', { sent });
