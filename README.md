@@ -23,9 +23,9 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
-### [v0.6.1] - 2026-12-11
+### [v0.6.2] - 2026-12-11
 
-#### Pathologies & Remediations (v0.6.1)
+#### Pathologies & Remediations (v0.6.2)
 
 - **[PATHOLOGY-NEW] Two Copies of the Theme Playing at Once**
   (`js/modules/audio/synth-audio.ts`, `js/main.ts`)
@@ -57,6 +57,25 @@ leaderboard; without it the game plays offline with local high scores.
     before its start time is stopped at that start time.
   - **Verification**: `tests/unit/chip-voices.test.ts` (fails without the
     fix).
+
+### [v0.6.1] - 2026-12-11
+
+#### Features & Architecture (v0.6.1)
+
+- **[FEAT] Audio: Gloomy Game Over Theme** (`data/music.json`,
+  `js/modules/audio/audio-director.ts`)
+  - **Mechanism**: New `gameOver` variant: the theme's `vox` melody at
+    66 BPM, transposed -3 (F# minor), on a new `dirge` triangle lead, with
+    `padDark` pads, a `gloomDrone` part on the chord roots and a
+    `heartbeat` part (`thump` instrument) instead of drums. `game:over`
+    now plays `GAME_OVER_THEME` instead of returning to the level theme.
+  - **Control Planes**: None - Internal (plays while the Game Over dialog
+    `dlg-over` is open).
+  - **Invariants & Config**: `MUSIC_IDS` gains `gameOver`. Continuing runs
+    `startLevel`, whose `flow:phase` intro or `boss:intro` restores the
+    level, Endless or boss theme; leaving plays `MENU_THEME`. Offline
+    render: peak 0.31, -24.2 dB RMS (level theme -23.7 dB), 58.2 s loop.
+  - **Status**: `ACTIVE`
 
 ### [v0.6.0] - 2026-12-11
 

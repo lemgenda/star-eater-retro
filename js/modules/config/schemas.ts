@@ -580,7 +580,7 @@ export const soundsFileSchema = z.object({
 // ---------------------------------------------------------------- music
 
 /** Music variants: one per context (data/music.json). */
-export const MUSIC_IDS = ['level', 'endless', 'victory', ...BOSS_IDS.map((b) => `boss.${b}` as const)] as const;
+export const MUSIC_IDS = ['level', 'endless', 'victory', 'gameOver', ...BOSS_IDS.map((b) => `boss.${b}` as const)] as const;
 export const musicIdSchema = z.enum(MUSIC_IDS);
 
 export const WAVES = ['sine', 'triangle', 'square', 'sawtooth', 'pulse12', 'pulse25', 'noise'] as const;
