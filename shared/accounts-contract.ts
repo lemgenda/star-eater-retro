@@ -5,6 +5,7 @@
  * Free of DOM and Worker APIs.
  */
 import * as z from 'zod';
+import { shipBaseSchema, shipDecalSchema } from './ship-colours.ts';
 import { publicStatsSchema } from './stats-contract.ts';
 import { COUNTRY_CODES } from './countries.ts';
 import { NAME_PATTERN } from './leaderboard-contract.ts';
@@ -187,6 +188,9 @@ export const profileSchema = z.object({
   joinedAt: z.int(),
   /** When the nickname may change next; null when it may change now. */
   nicknameChangeAt: z.int().nullable(),
+  /** Ship colours from the curated palette; null is the gold ship and no decal. */
+  shipBase: shipBaseSchema,
+  shipDecal: shipDecalSchema,
 });
 
 /** PATCH /me/profile: any subset of the editable fields. */
@@ -197,6 +201,8 @@ export const profileUpdateSchema = z
     country: z.enum(COUNTRY_CODES).nullable(),
     locale: localeSchema,
     public: z.boolean(),
+    shipBase: shipBaseSchema,
+    shipDecal: shipDecalSchema,
   })
   .partial()
   .refine((v) => Object.keys(v).length > 0, 'Nothing to change');

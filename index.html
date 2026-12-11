@@ -479,6 +479,15 @@
               <option value="hr" lang="hr">Hrvatski</option>
             </select>
           </p>
+          <fieldset class="ship-colours" id="profile-ship">
+            <legend data-i18n="ship.heading">Ship colours</legend>
+            <span class="ship-preview" id="ship-preview" aria-hidden="true"><span class="ship-preview-hull"></span><span class="ship-preview-decal"></span></span>
+            <p id="ship-base-label" data-i18n="ship.base">Base colour</p>
+            <div class="swatches" id="ship-base" role="radiogroup" aria-labelledby="ship-base-label"></div>
+            <p id="ship-decal-label" data-i18n="ship.decal">Decal colour</p>
+            <div class="swatches" id="ship-decal" role="radiogroup" aria-labelledby="ship-decal-label"></div>
+            <p class="note" id="ship-note"></p>
+          </fieldset>
           <p class="field field-check">
             <input id="profile-public" name="public" type="checkbox">
             <label for="profile-public" data-i18n="setup.public">Show my profile to other players</label>

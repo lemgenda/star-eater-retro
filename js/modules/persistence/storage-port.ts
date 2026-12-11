@@ -10,6 +10,8 @@ export const STORAGE_KEYS = {
   hangar: 'star-eater:v1:hangar',
   /** Per account on this device: sync progress with the cloud, or keep it local. */
   cloudSync: 'star-eater:v1:cloud-sync',
+  /** The signed-in account's ship colours, cached so the ship is drawn without a request. */
+  shipLook: 'star-eater:v1:ship-look',
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

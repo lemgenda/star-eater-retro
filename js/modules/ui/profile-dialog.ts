@@ -11,6 +11,7 @@ import { randomSeed } from '../core/rng.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { authErrorText } from './auth-dialogs.ts';
 import { renderAvatar } from './avatar-view.ts';
+import { ShipColourPicker } from './ship-colour-picker.ts';
 import { byId, setText } from './dom.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
@@ -26,6 +27,8 @@ export interface ProfileDialogOptions {
   readonly onRenamed: (nickname: string) => void;
   /** The dialog opened; the statistics panel loads then. */
   readonly onOpened?: () => void;
+  /** The profile was loaded or saved (ship colours follow it). */
+  readonly onProfile?: (profile: Profile) => void;
 }
 
 const formatDate = (ms: number): string =>
@@ -43,6 +46,7 @@ export class ProfileDialog {
   readonly #country = byId('profile-country', HTMLSelectElement);
   readonly #locale = byId('profile-locale', HTMLSelectElement);
   readonly #sessions = byId('profile-sessions', HTMLUListElement);
+  readonly #colours = new ShipColourPicker();
   #profile: Profile | null = null;
   #avatarSeed = 0;
 
@@ -97,6 +101,8 @@ export class ProfileDialog {
 
   #show(profile: Profile): void {
     this.#profile = profile;
+    this.#colours.show(profile);
+    this.#o.onProfile?.(profile);
     this.#avatarSeed = profile.avatarSeed;
     renderAvatar(byId('profile-avatar', HTMLElement), profile.avatarSeed);
     setText(byId('profile-title', HTMLElement), profile.nickname);
@@ -170,6 +176,7 @@ export class ProfileDialog {
       country: COUNTRY_CODES.find((c) => c === country) ?? null,
       locale,
       public: input('profile-public').checked,
+      ...this.#colours.update(),
     });
     this.#show(updated);
     if (updated.nickname !== old.nickname) this.#o.onRenamed(updated.nickname);

@@ -188,3 +188,62 @@
   filter: grayscale(1);
   opacity: 0.5;
 }
+
+/* Ship colours in the profile (accounts phase H). */
+.ship-colours {
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--surface-2);
+}
+
+.ship-preview {
+  position: relative;
+  display: block;
+  inline-size: 4rem;
+  block-size: 4rem;
+  margin-block-end: 0.5rem;
+}
+
+.ship-preview-hull,
+.ship-preview-decal {
+  position: absolute;
+  inset: 0;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+.ship-preview-hull {
+  background: var(--ship-hull, #daa520);
+  mask-image: var(--ship-hull-mask);
+}
+
+.ship-preview-decal {
+  background: var(--ship-decal, transparent);
+  mask-image: var(--ship-decal-mask);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-block-end: 0.75rem;
+}
+
+.swatch {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.swatch-chip {
+  display: inline-block;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: 1px solid currentcolor;
+  background: var(--swatch, transparent);
+}
+
+.swatch-none {
+  background: linear-gradient(to top right, transparent 45%, currentcolor 45% 55%, transparent 55%);
+}

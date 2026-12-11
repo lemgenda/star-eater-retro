@@ -16,6 +16,7 @@ import { CollectablePainter } from './collectable-painter.ts';
 import type { Effects } from './effects.ts';
 import { Exhaust, type ExhaustSource } from './exhaust.ts';
 import { PlayerPainter } from './player-painter.ts';
+import type { ShipLook } from '../accounts/ship-look.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
 const TELEGRAPH = '#ffcc33';
@@ -53,14 +54,14 @@ export class Renderer {
     this.#exhaust.reducedMotion = value;
   }
 
-  constructor(canvas: HTMLCanvasElement, sprites: SpriteCache, effects: Effects) {
+  constructor(canvas: HTMLCanvasElement, sprites: SpriteCache, effects: Effects, look: () => ShipLook) {
     const ctx = canvas.getContext('2d');
     if (ctx === null) throw new Error('Canvas 2D is not available');
     this.#canvas = canvas;
     this.#ctx = ctx;
     this.#sprites = sprites;
     this.#effects = effects;
-    this.#painter = new PlayerPainter(sprites, this.#exhaust);
+    this.#painter = new PlayerPainter(sprites, this.#exhaust, look);
     this.#pickups = new CollectablePainter(sprites);
     this.#observer = new ResizeObserver(() => {
       this.#resize();

@@ -39,6 +39,7 @@ import { AdminPlayTools } from './modules/ui/admin-play-tools.ts';
 import { CloudProgressView, isSaveSlot } from './modules/ui/cloud-progress-view.ts';
 import { slotNumber } from './modules/ui/save-slots-view.ts';
 import { StatsApi } from './modules/accounts/stats-api.ts';
+import { loadShipLook, saveShipLook } from './modules/accounts/ship-look.ts';
 import { StatTracker } from './modules/stats/stat-tracker.ts';
 import { achievementName } from './modules/ui/achievement-text.ts';
 import { LevelJumpInput, LEVEL_JUMP_PAUSE_MS } from './modules/input/level-jump.ts';
@@ -91,7 +92,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   await sprites.load();
   const effects = new Effects();
   const canvas = byId('arena', HTMLCanvasElement);
-  const renderer = new Renderer(canvas, sprites, effects);
+  let shipLook = loadShipLook(storage);
+  const renderer = new Renderer(canvas, sprites, effects, () => shipLook);
   const hud = new Hud();
   const announcer = new Announcer(byId('announcer', HTMLElement));
   const cutscene = new Cutscene({
@@ -108,10 +110,18 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const accountBar =
     url === ''
       ? null
-      : new AccountBar(url, modals, (me) => {
-          playTools.setAvailable(me?.rights.includes('devTools') === true);
-          void cloud?.accountChanged(me);
-        });
+      : new AccountBar(
+          url,
+          modals,
+          (me) => {
+            playTools.setAvailable(me?.rights.includes('devTools') === true);
+            void cloud?.accountChanged(me);
+          },
+          (profile) => {
+            saveShipLook(storage, profile);
+            shipLook = loadShipLook(storage);
+          },
+        );
   if (accountBar !== null) {
     cloud = new CloudProgressView({
       transport: accountBar.transport,

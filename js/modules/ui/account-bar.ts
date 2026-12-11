@@ -3,7 +3,7 @@
  * and sign-out buttons. Owns the dialogs' wiring so the orchestrator only
  * constructs it (docs/accounts-design.md, phase B).
  */
-import type { Me } from '../../../shared/accounts-contract.ts';
+import type { Me, Profile } from '../../../shared/accounts-contract.ts';
 import { AccountsApi } from '../accounts/accounts-api.ts';
 import { StaffApi } from '../accounts/staff-api.ts';
 import type { ApiTransport } from '../accounts/api-transport.ts';
@@ -28,16 +28,27 @@ export class AccountBar {
   readonly #api: AccountsApi;
   readonly #staff: StaffPanel;
   readonly #onChange: (me: Me | null) => void;
+  readonly #onProfile: (profile: Profile | null) => void;
   readonly #dialogs: AuthDialogs;
   readonly #profile: ProfileDialog;
   #me: Me | null = null;
   /** The account `onChange` last heard about, so a redraw alone does not repeat it. */
   #notified: Me | null | undefined = undefined;
 
-  /** `onChange` hears every sign-in and sign-out, for example to show admin play tools. */
-  constructor(apiBase: string, modals: ModalController, onChange: (me: Me | null) => void = () => undefined) {
+  /**
+   * `onChange` hears every sign-in and sign-out, for example to show admin
+   * play tools; `onProfile` hears the profile after a sign-in and every
+   * profile load or save (null when signed out), for the ship colours.
+   */
+  constructor(
+    apiBase: string,
+    modals: ModalController,
+    onChange: (me: Me | null) => void = () => undefined,
+    onProfile: (profile: Profile | null) => void = () => undefined,
+  ) {
     this.#api = new AccountsApi(apiBase);
     this.#onChange = onChange;
+    this.#onProfile = onProfile;
     this.#staff = new StaffPanel(new StaffApi(this.#api.transport), modals);
     const stats = new StatsPanel(new StatsApi(this.#api.transport));
     this.#dialogs = new AuthDialogs({
@@ -67,6 +78,7 @@ export class AccountBar {
       onOpened: () => {
         void stats.load();
       },
+      onProfile,
     });
     this.#signOut.addEventListener('click', () => {
       void this.#dialogs.signOut();
@@ -112,6 +124,19 @@ export class AccountBar {
     if (me !== this.#notified) {
       this.#notified = me;
       this.#onChange(me);
+      void this.#loadProfile(me);
+    }
+  }
+
+  async #loadProfile(me: Me | null): Promise<void> {
+    if (me?.rights.includes('profile') !== true) {
+      this.#onProfile(null);
+      return;
+    }
+    try {
+      this.#onProfile(await this.#api.profile());
+    } catch (error) {
+      logger.warning('accounts.profileFailed', errorContext(error));
     }
   }
 }

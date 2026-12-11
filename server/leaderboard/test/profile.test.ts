@@ -152,3 +152,26 @@ describe('public profiles', () => {
     expect((await h.call('GET', '/profiles/Nobody')).status).toBe(404);
   });
 });
+
+describe('ship colours', () => {
+  it('lets a Pilot pick a base colour but not a decal', async () => {
+    expect((await profile()).shipBase).toBeNull();
+    const res = await h.call('PATCH', '/me/profile', { shipBase: 'crimson' });
+    expect(profileSchema.parse(await res.json())).toMatchObject({ shipBase: 'crimson', shipDecal: null });
+    expect(await errorOf(await h.call('PATCH', '/me/profile', { shipDecal: 'ivory' }))).toBe('forbidden');
+    expect((await h.call('PATCH', '/me/profile', { shipBase: 'teal' })).status).toBe(400);
+  });
+
+  it('lets an Ace pick a decal and clear it again', async () => {
+    h.db.raw.run('UPDATE users SET endless_unlocked = 1');
+    await h.call('PATCH', '/me/profile', { shipBase: 'violet', shipDecal: 'sun' });
+    expect(await profile()).toMatchObject({ shipBase: 'violet', shipDecal: 'sun' });
+    await h.call('PATCH', '/me/profile', { shipDecal: null });
+    expect((await profile()).shipDecal).toBeNull();
+  });
+
+  it('falls back to the default ship for a colour that left the palette', async () => {
+    h.db.raw.run("UPDATE profiles SET ship_base = 'retired'");
+    expect((await profile()).shipBase).toBeNull();
+  });
+});

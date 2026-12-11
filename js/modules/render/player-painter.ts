@@ -1,6 +1,7 @@
 /**
- * Draws the player ship and everything worn on it: thruster flame, Star
- * Power aura with afterimages, and the retro glowing shield. Flicker
+ * Draws the player ship and everything worn on it: the hull and decal in
+ * the account's palette colours, thruster flame, Star Power aura with
+ * afterimages, and the retro glowing shield. Flicker
  * warnings near expiry stay at 2 Hz, under the three-flashes limit.
  */
 import { starPowerBurns, starPowerStats } from '../powerups/power-stats.ts';
@@ -8,8 +9,8 @@ import type { Vec2 } from '../core/vec2.ts';
 import type { World } from '../world/types.ts';
 import { flameColor, type Exhaust } from './exhaust.ts';
 import type { SpriteCache } from './sprite-cache.ts';
+import type { ShipLook } from '../accounts/ship-look.ts';
 
-const PLAYER_COLOR = '#daa520';
 const SHIELD = '#39ff14';
 const STAR_BLUE = '#1e90ff';
 const TRAIL_LENGTH = 6;
@@ -29,10 +30,13 @@ export class PlayerPainter {
   readonly #sprites: SpriteCache;
   readonly #exhaust: Exhaust;
   readonly #trail: { pos: Vec2; facing: number }[] = [];
+  readonly #look: () => ShipLook;
 
-  constructor(sprites: SpriteCache, exhaust: Exhaust) {
+  /** `look` reads the ship colours each frame, so a profile change shows at once. */
+  constructor(sprites: SpriteCache, exhaust: Exhaust, look: () => ShipLook) {
     this.#sprites = sprites;
     this.#exhaust = exhaust;
+    this.#look = look;
   }
 
   reset(): void {
@@ -54,18 +58,22 @@ export class PlayerPainter {
     this.#flame(f);
     if (!blinking) {
       this.#nozzle(f, p, pl.facing, pl.thrust, size);
-      this.#ship(f.ctx, p, pl.facing, size, 1, PLAYER_COLOR);
+      const look = this.#look();
+      this.#ship(f.ctx, p, pl.facing, size, 1, look.hull, look.decal);
     }
   }
 
-  #ship(ctx: CanvasRenderingContext2D, p: Vec2, facing: number, size: number, alpha: number, color: string): void {
+  #ship(ctx: CanvasRenderingContext2D, p: Vec2, facing: number, size: number, alpha: number, color: string, decal: string | null = null): void {
     const sprite = this.#sprites.get('player-avatar', color, size);
+    const decalSprite = decal === null ? null : this.#sprites.get('player-decal', decal, size);
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.translate(p.x, p.y);
     ctx.rotate(facing);
-    if (sprite !== null) ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
-    else {
+    if (sprite !== null) {
+      ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
+      if (decalSprite !== null) ctx.drawImage(decalSprite, -size / 2, -size / 2, size, size);
+    } else {
       ctx.fillStyle = color;
       ctx.beginPath();
       ctx.arc(0, 0, size / 3, 0, Math.PI * 2);

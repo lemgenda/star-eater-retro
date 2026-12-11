@@ -262,7 +262,7 @@ describe('renderer', () => {
   it('draws every layer of live worlds without throwing', () => {
     const rec = installCanvas();
     const fx = new Effects();
-    const renderer = new Renderer(byId('arena', HTMLCanvasElement), new SpriteCache(), fx);
+    const renderer = new Renderer(byId('arena', HTMLCanvasElement), new SpriteCache(), fx, () => ({ hull: '#daa520', decal: '#ffffff' }));
     renderer.render(null, 1, 1 / 60);
     for (const level of [1, 15, 30, 45, 60, 75, 44]) {
       const world = newWorld({ startLevel: level, seed: level });

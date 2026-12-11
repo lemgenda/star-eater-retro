@@ -23,6 +23,55 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.24.0] - 2026-12-11
+
+#### Features & Architecture (v0.24.0)
+
+- **[FEAT] Accounts: Curated Ship Palette**
+  (`data/ship-colours.json`, `shared/ship-colours.ts`)
+  - **Mechanism**: 12 base and 12 decal colours, each with WCAG contrast
+    of at least 3:1 against the arena background `#05060f` and an RGB
+    distance of at least 80 from every enemy colour, both checked by
+    `tests/unit/ship-colours.test.ts`. `baseHex` and `decalHex` map ids
+    to colours, falling back to gold and no decal.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `minContrast`, `minEnemyDistance`,
+    `defaultBase` in the data file; `shipBaseSchema`, `shipDecalSchema`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Accounts: Ship Colours in the Profile**
+  (`server/leaderboard/src/routes/profile.ts`,
+  `js/modules/ui/ship-colour-picker.ts`)
+  - **Mechanism**: `shipBase` and `shipDecal` join the profile and its
+    update; the Worker checks the tier rights before storing them in
+    `profiles.ship_base` and `ship_decal`. The profile form shows radio
+    swatches with names and a masked SVG preview.
+  - **Control Planes**: GUI `profile-ship`, `ship-base`, `ship-decal` |
+    API `GET /v1/me/profile`, `PATCH /v1/me/profile`.
+  - **Invariants & Config**: rights `shipBaseColour` (Pilot) and
+    `shipDecalColour` (Ace); unknown ids are 400.
+  - **Status**: `ACTIVE`
+- **[FEAT] Render: Tinted Hull and Decal**
+  (`js/modules/render/player-painter.ts`,
+  `js/modules/accounts/ship-look.ts`)
+  - **Mechanism**: `PlayerPainter` reads a `ShipLook` each frame, tints
+    `player-avatar` with the hull colour and draws the new
+    `player-decal` sprite over it in the decal colour. `AccountBar`
+    reports the profile after sign-in and on every profile load or save,
+    and the choice is cached in the browser.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: storage key `star-eater:v1:ship-look`;
+    signed out, the ship is gold `#daa520`.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.24.0)
+
+- **[BOUNDARY] Accounts: Ship Colours by Tier**
+  (`server/leaderboard/src/routes/profile.ts`)
+  - **Limitation**: Only palette colours; no base colour below Pilot,
+    no decal below Ace.
+  - **Enforcement**: 400 `badRequest` for an id outside the palette; 403
+    `forbidden` for a colour the tier may not set.
+
 ### [v0.23.0] - 2026-12-11
 
 #### Features & Architecture (v0.23.0)

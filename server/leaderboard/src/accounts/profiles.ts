@@ -17,6 +17,8 @@ export const profileRowSchema = z.object({
   country: z.enum(COUNTRY_CODES).nullable(),
   locale: z.enum(['en', 'hr']).nullable(),
   public: z.number().int(),
+  ship_base: z.string().nullable(),
+  ship_decal: z.string().nullable(),
   created_at: z.number().int(),
   nickname_changed_at: z.number().int().nullable(),
 });
@@ -26,7 +28,7 @@ export type ProfileRow = z.infer<typeof profileRowSchema>;
 export async function getProfileRow(db: SqlDatabase, userId: string): Promise<ProfileRow | null> {
   const row = await db
     .prepare(
-      'SELECT p.avatar_seed, p.country, p.locale, p.public, u.created_at, u.nickname_changed_at FROM users u JOIN profiles p ON p.user_id = u.id WHERE u.id = ?',
+      'SELECT p.avatar_seed, p.country, p.locale, p.public, p.ship_base, p.ship_decal, u.created_at, u.nickname_changed_at FROM users u JOIN profiles p ON p.user_id = u.id WHERE u.id = ?',
     )
     .bind(userId)
     .first();
@@ -54,6 +56,8 @@ export async function updateProfile(
   if (update.country !== undefined) fields.push(['country', update.country]);
   if (update.locale !== undefined) fields.push(['locale', update.locale]);
   if (update.public !== undefined) fields.push(['public', update.public ? 1 : 0]);
+  if (update.shipBase !== undefined) fields.push(['ship_base', update.shipBase]);
+  if (update.shipDecal !== undefined) fields.push(['ship_decal', update.shipDecal]);
   if (fields.length > 0) {
     const set = fields.map(([column]) => `${column} = ?`).join(', ');
     statements.push(

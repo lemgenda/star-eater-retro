@@ -2,8 +2,8 @@
 
 Status: all owner decisions in Section 14 accepted on 2026-12-11. Phases
 A (foundations), B (sign-up and sign-in), C (profile), D (staff tools),
-E (cloud progress), F (save and load tokens) and G (statistics) are
-built; see Section 15.
+E (cloud progress), F (save and load tokens), G (statistics) and H
+(ship colours) are built; see Section 15.
 
 ## 1. Abstract
 
@@ -620,3 +620,22 @@ entry, like the Endless evolution.
   every achievement (hidden ones masked until earned) and saves up to 3
   shown badges. A public profile adds kills, play time, bosses, the
   streak and the shown badges.
+
+### 15.8 Phase H: ship colours
+
+- Palette: `data/ship-colours.json` holds 12 base and 12 decal colours,
+  read through `shared/ship-colours.ts` by the game and the Worker. A
+  test checks that each has at least 3:1 contrast against the arena
+  background and stays at least 80 apart (RGB distance) from every
+  enemy colour in `data/enemies.json`.
+- Profile: `shipBase` and `shipDecal` (palette ids, null for the gold
+  ship and no decal) in `GET` and `PATCH /me/profile`. A base colour
+  needs `shipBaseColour` (Pilot), a decal needs `shipDecalColour` (Ace);
+  otherwise 403. An id that leaves the palette reads as the default.
+- Drawing: the hull sprite is tinted with the base colour and a new
+  `player-decal` sprite (fuselage stripe, nose chevron, wing bars) is
+  drawn over it in the decal colour. The choice is cached in the browser
+  (`star-eater:v1:ship-look`) after sign-in and every profile load or
+  save; signed out, the ship is gold.
+- The profile form has radio swatches with colour names and a live
+  preview; the decal row stays disabled below Ace.
