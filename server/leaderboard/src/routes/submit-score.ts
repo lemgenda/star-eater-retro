@@ -1,5 +1,5 @@
 /** POST /v1/scores: validate and store a finished run. */
-import { boardsFor, runSubmissionSchema, type SubmitResult } from '../../../../shared/leaderboard-contract.ts';
+import { SCORE_RULESET, boardsFor, runSubmissionSchema, type SubmitResult } from '../../../../shared/leaderboard-contract.ts';
 import type { Deps } from '../env.ts';
 import { rankOf } from '../services/boards.ts';
 import { HttpError, json, readJson } from '../services/http.ts';
@@ -26,10 +26,10 @@ export async function submitScore(request: Request, deps: Deps, hash: string | n
   const results = await deps.db.batch([
     deps.db
       .prepare(
-        'INSERT INTO scores (run_id, name, score, level, mode, bosses, duration_s, assist, continues, created_at) ' +
-          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        'INSERT INTO scores (run_id, name, score, level, mode, bosses, duration_s, assist, continues, created_at, ruleset) ' +
+          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       )
-      .bind(run.runId, name, run.score, run.level, run.mode, run.bosses, run.durationS, run.assist ? 1 : 0, run.continues, now),
+      .bind(run.runId, name, run.score, run.level, run.mode, run.bosses, run.durationS, run.assist ? 1 : 0, run.continues, now, SCORE_RULESET),
     deps.db.prepare("UPDATE runs SET status = 'submitted' WHERE id = ? AND status = 'open'").bind(run.runId),
   ]);
   log('info', 'score.accepted', { runId: run.runId, score: run.score, statements: results.length });

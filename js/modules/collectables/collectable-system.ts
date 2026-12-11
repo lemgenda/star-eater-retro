@@ -128,7 +128,8 @@ function updateBossSpawns(world: World, dt: number): void {
 function updateGold(world: World, dt: number): void {
   const s = world.spawners;
   const rules = world.config.rules;
-  if (world.run.progress >= rules.levelFlow.goal) return;
+  // Endless sectors clear by quota; Gold Stars are not used (design 5.4).
+  if (world.run.mode === 'endless' || world.run.progress >= rules.levelFlow.goal) return;
   s.goldTimer -= dt;
   if (s.goldTimer > 0) return;
   if (countOf(world, 'goldStar') >= rules.collectables.kinds.goldStar.max) return;
@@ -160,8 +161,17 @@ export const collectableSystem: System = {
       });
     }
     if (world.flow.phase === 'bossFight') updateBossSpawns(world, dt);
+    placeStreakPurple(world);
   },
 };
+
+/** Endless Mode: a Purple Star for each no-damage kill streak (design 9). */
+function placeStreakPurple(world: World): void {
+  const run = world.run;
+  if (run.purpleDue <= 0 || world.flow.phase !== 'active' || countOf(world, 'purpleStar') > 0) return;
+  run.purpleDue -= 1;
+  spawnAtSafePoint(world, 'purpleStar');
+}
 
 export const nearestDistance = (a: Vec2, points: readonly Vec2[]): number =>
   points.reduce((best, p) => Math.min(best, distance(a, p)), Infinity);

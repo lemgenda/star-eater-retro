@@ -621,7 +621,7 @@ export interface LevelPlan {
   bosses: readonly BossId[];
   attackTokens: number;
   specials: readonly SpecialSpawn[];
-  scaling: { speed: number; cooldown: number; extraHp: number };
+  scaling: { speed: number; cooldown: number; hpScale: number };
 }
 
 export type KillCause = 'starPower' | 'purpleStar' | 'ionPulse';

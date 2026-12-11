@@ -4,7 +4,7 @@ import type { Vec2 } from '../core/vec2.ts';
 import { addScore, registerComboPickup } from '../progression/scoring.ts';
 import { allocateId } from '../world/world.ts';
 import { PICKUP_EFFECTS } from './pickup-effects.ts';
-import { isSpawnTableKind, markAppeared } from './spawn-clock.ts';
+import { markAppeared } from './spawn-clock.ts';
 import type { CollectableState, World } from '../world/types.ts';
 
 export function spawnCollectable(
@@ -24,7 +24,7 @@ export function spawnCollectable(
     dead: false,
   };
   world.collectables.push(item);
-  if (isSpawnTableKind(kind)) markAppeared(world.run.spawnTable, kind);
+  markAppeared(world.run.spawnTable, kind);
   world.events.enqueue('collectable:spawned', { id: item.id, kind });
   return item;
 }
@@ -38,7 +38,8 @@ export function collect(world: World, item: CollectableState): void {
   item.dead = true;
   const effect = PICKUP_EFFECTS[item.kind];
   const score = effect.apply(world, item);
-  const comboBonus = effect.combo ? registerComboPickup(world) : 0;
+  // Endless Mode has no star combo (design Section 5.4).
+  const comboBonus = effect.combo && world.run.mode === 'campaign' ? registerComboPickup(world) : 0;
   addScore(world, score + comboBonus);
   world.events.enqueue('collectable:collected', {
     kind: item.kind,

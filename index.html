@@ -54,14 +54,26 @@
           <span class="hud-label" data-i18n="hud.level">Level</span>
           <output id="hud-level" class="hud-value">1</output>
         </li>
-        <li class="hud-item">
+        <li class="hud-item" id="hud-lives-item">
           <img src="assets/images/branding/hud-player-life.svg" alt="" width="20" height="20">
           <span class="hud-label" data-i18n="hud.lives">Lives</span>
           <output id="hud-lives" class="hud-value">3</output>
         </li>
+        <li class="hud-item" id="hud-shield-item" hidden>
+          <img src="assets/images/branding/hud-player-shield.svg" alt="" width="20" height="20">
+          <label class="hud-label" for="hud-shield-meter" data-i18n="hud.shieldPool">Shield</label>
+          <meter id="hud-shield-meter" class="hud-meter" data-pool="shield" min="0" max="100" value="100"></meter>
+          <output id="hud-shield" class="hud-value" for="hud-shield-meter">100 / 100</output>
+        </li>
+        <li class="hud-item" id="hud-hull-item" hidden>
+          <img src="assets/images/branding/hud-player-life.svg" alt="" width="20" height="20">
+          <label class="hud-label" for="hud-hull-meter" data-i18n="hud.hull">Hull</label>
+          <meter id="hud-hull-meter" class="hud-meter" data-pool="hull" min="0" max="100" value="100"></meter>
+          <output id="hud-hull" class="hud-value" for="hud-hull-meter">100 / 100</output>
+        </li>
         <li class="hud-item">
           <img src="assets/images/branding/hud-top-star.svg" alt="" width="20" height="20">
-          <span class="hud-label" data-i18n="hud.stars">Stars</span>
+          <span class="hud-label" id="hud-stars-label" data-i18n="hud.stars">Stars</span>
           <output id="hud-stars" class="hud-value">0 / 10</output>
         </li>
         <li class="hud-item" id="hud-ammo-item" hidden>

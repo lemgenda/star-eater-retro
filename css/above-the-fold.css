@@ -250,6 +250,11 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .hud-meter {
+    width: 5rem;
+    height: 0.75rem;
+  }
+
   .modal {
     max-width: min(36rem, 94vw);
     padding: 0;

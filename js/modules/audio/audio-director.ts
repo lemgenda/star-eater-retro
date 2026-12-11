@@ -34,6 +34,10 @@ const COLLECT_SOUND: Readonly<Record<CollectableKind, SoundId>> = {
   starBlaster: 'player-powerup',
   bullet: 'player-collect-star',
   ammoStorage: 'collectable-life',
+  bulletPack: 'player-collect-star',
+  weldingSet: 'collectable-life',
+  hullPlate: 'player-powerup',
+  shieldUpgrade: 'player-powerup',
 };
 
 /** A combo chime plays each time the combo reaches a multiple of this. */
@@ -72,6 +76,15 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
     }),
     events.on('player:absorbed', () => {
       audio.play('shield-block');
+    }),
+    // Endless hits: a block while the shield holds, a hit once the hull takes it.
+    // Beams and hazards burn every tick, so they stay silent here.
+    events.on('player:damaged', (e) => {
+      if (e.source === 'beam' || e.source === 'hazard') return;
+      audio.play(e.shield > 0 ? 'shield-block' : 'player-hit', { volume: 0.8 });
+    }),
+    events.on('scrap:collected', () => {
+      audio.play('player-collect-star', { volume: 0.4 });
     }),
     events.on('player:died', () => {
       audio.play('player-die');

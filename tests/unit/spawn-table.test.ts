@@ -3,11 +3,18 @@ import gameJson from '../../data/game.json';
 import { spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
 import { checkComboReward, collectableSystem } from '../../js/modules/collectables/collectable-system.ts';
 import { isEligible, rollChance, rollTurn, updateSpawnTable } from '../../js/modules/collectables/spawn-table.ts';
-import { gameFileSchema, type SpawnTableKind } from '../../js/modules/config/schemas.ts';
+import { gameFileSchema, type CollectableKind } from '../../js/modules/config/schemas.ts';
+import type { SpawnClock, World } from '../../js/modules/world/types.ts';
 import { advanceLevel } from '../../js/modules/progression/level-flow.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
 const table = config().rules.collectables.spawnTable;
+
+function clock(w: World, kind: CollectableKind): SpawnClock {
+  const c = w.run.spawnTable.clocks[kind];
+  if (c === undefined) throw new Error(`no clock for ${kind}`);
+  return c;
+}
 
 function activeWorld(level: number): ReturnType<typeof newWorld> {
   const w = newWorld({ startLevel: level });
@@ -51,23 +58,23 @@ describe('spawn table eligibility', () => {
     const w = activeWorld(13);
     spawnCollectable(w, 'blueStar', { x: 100, y: 100 });
     w.collectables = [];
-    w.run.spawnTable.clocks.blueStar.sinceSpawn = table.items.blueStar.cooldown - 0.01;
+    clock(w, 'blueStar').sinceSpawn = table.items.blueStar.cooldown - 0.01;
     expect(isEligible(w, 'blueStar')).toBe(false);
-    w.run.spawnTable.clocks.blueStar.sinceSpawn = table.items.blueStar.cooldown;
+    clock(w, 'blueStar').sinceSpawn = table.items.blueStar.cooldown;
     expect(isEligible(w, 'blueStar')).toBe(true);
   });
 
   it('counts a boss Red Rocket drop as an appearance', () => {
     const w = activeWorld(13);
-    w.run.spawnTable.clocks.redRocket.misses = 4;
+    clock(w, 'redRocket').misses = 4;
     spawnCollectable(w, 'redRocket', { x: 100, y: 100 });
-    expect(w.run.spawnTable.clocks.redRocket).toEqual({ sinceSpawn: 0, misses: 0 });
+    expect(clock(w, 'redRocket')).toEqual({ sinceSpawn: 0, misses: 0 });
   });
 
   it('skips an item that is already on the field', () => {
     const w = activeWorld(13);
     spawnCollectable(w, 'greenStar', { x: 100, y: 100 });
-    w.run.spawnTable.clocks.greenStar.sinceSpawn = 1000;
+    clock(w, 'greenStar').sinceSpawn = 1000;
     expect(isEligible(w, 'greenStar')).toBe(false);
   });
 });
@@ -76,9 +83,9 @@ describe('spawn table rolls', () => {
   it('adds recovery percentage points per missed roll, capped at 1', () => {
     const w = activeWorld(13);
     expect(rollChance(w, 'redRocket')).toBeCloseTo(0.2);
-    w.run.spawnTable.clocks.redRocket.misses = 10;
+    clock(w, 'redRocket').misses = 10;
     expect(rollChance(w, 'redRocket')).toBeCloseTo(0.2 + 0.017 * 10);
-    w.run.spawnTable.clocks.greenStar.misses = 100;
+    clock(w, 'greenStar').misses = 100;
     expect(rollChance(w, 'greenStar')).toBe(1);
   });
 
@@ -86,16 +93,16 @@ describe('spawn table rolls', () => {
     const w = activeWorld(13);
     vi.spyOn(w.rng, 'chance').mockReturnValue(false);
     expect(rollTurn(w)).toEqual([]);
-    expect(w.run.spawnTable.clocks.greenStar.misses).toBe(1);
-    expect(w.run.spawnTable.clocks.redRocket.misses).toBe(1);
+    expect(clock(w, 'greenStar').misses).toBe(1);
+    expect(clock(w, 'redRocket').misses).toBe(1);
   });
 
   it('lets at most maxSpawn winners appear, rarest first; the rest count as missed', () => {
     const w = activeWorld(13);
     vi.spyOn(w.rng, 'chance').mockReturnValue(true);
     expect(rollTurn(w)).toEqual(['redRocket', 'blueStar']);
-    expect(w.run.spawnTable.clocks.greenStar.misses).toBe(1);
-    expect(w.run.spawnTable.clocks.redRocket.misses).toBe(0);
+    expect(clock(w, 'greenStar').misses).toBe(1);
+    expect(clock(w, 'redRocket').misses).toBe(0);
   });
 });
 
@@ -103,8 +110,8 @@ describe('spawn table turns', () => {
   it('rolls once per turn and places winners within the spread of the turn', () => {
     const w = activeWorld(13);
     vi.spyOn(w.rng, 'chance').mockReturnValue(true);
-    const spawned: SpawnTableKind[] = [];
-    const place = (k: SpawnTableKind): void => {
+    const spawned: CollectableKind[] = [];
+    const place = (k: CollectableKind): void => {
       spawned.push(k);
     };
     updateSpawnTable(w, table.spawnTime - 0.5, place);
@@ -119,9 +126,9 @@ describe('spawn table turns', () => {
   it('keeps the clocks running across levels', () => {
     const w = activeWorld(13);
     spawnCollectable(w, 'redRocket', { x: 100, y: 100 });
-    w.run.spawnTable.clocks.redRocket.sinceSpawn = 123;
+    clock(w, 'redRocket').sinceSpawn = 123;
     advanceLevel(w);
-    expect(w.run.spawnTable.clocks.redRocket.sinceSpawn).toBe(123);
+    expect(clock(w, 'redRocket').sinceSpawn).toBe(123);
   });
 
   it('only advances during active normal-level play', () => {

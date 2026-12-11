@@ -23,6 +23,101 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.13.0] - 2026-12-11
+
+#### Features & Architecture (v0.13.0)
+
+- **[FEAT] Endless: Shield and Hull Replace Lives**
+  (`js/modules/combat/health-pool.ts`, `js/modules/endless/survival.ts`,
+  `js/modules/endless/endless-damage.ts`, `js/modules/combat/damage.ts`)
+  - **Mechanism**: Endless runs carry a `HealthPool`: shield 100 and hull
+    100 to start. `resolvePlayerHit` takes a damage amount and, after Star
+    Power, the Shield power-up and invulnerability, drains the shield and
+    then the hull (outcome `damaged`). Damage at sector $e$ is
+    $d_0 (1 + 0.01 (e - 1))$ with $d_0$ = contact 25 (0.5 s grace),
+    bullet 10, heavy 20, boss projectile 20, boss contact 50, beams and
+    hazards 30/s. The shield regenerates 4/s after 3 s without damage;
+    hull 0 sets lives to 0 and ends the run. `fitHull` refits a full pool
+    on Endless start, entry and continue.
+  - **Control Planes**: GUI `hud-shield-item`, `hud-hull-item`.
+  - **Invariants & Config**: `endless.shield`, `endless.hull`,
+    `endless.damage`; events `player:damaged` and `player:hit`
+    (`hullDestroyed`). The campaign keeps lives unchanged.
+  - **Status**: `ACTIVE`
+- **[FEAT] Endless: Sectors, Scrap, Fabricator and Boss Damage**
+  (`js/modules/endless/sector-flow.ts`, `js/modules/endless/endless-kills.ts`,
+  `js/modules/progression/level-flow.ts`, `js/modules/weapons/star-blaster.ts`)
+  - **Mechanism**: A normal Endless level clears at 2 kills per enemy in
+    its wave or after 90 s of active play; Gold Stars and the star combo
+    are off. Kills drop a scrap bullet (50%) into the magazine and build a
+    no-damage streak that earns a Purple Star every 25 kills. The Ammo
+    Fabricator makes 1 bullet every 2 s while the magazine has room.
+    Enemy HP is multiplied by $1 + 0.04 e$. StarBlaster shots damage
+    Endless bosses, an Azure Bomb removes 10% of max HP, and bosses drop a
+    Welding Set instead of a Red Rocket.
+  - **Control Planes**: GUI `hud-stars` shows "kills / quota, seconds".
+  - **Invariants & Config**: `endless.sector.quotaPerEnemy` (new, 2),
+    `endless.sector.survivalFallback`, `endless.drops.bullet`,
+    `endless.purpleStreak`, `endless.enemyHpGrowthPerSector`,
+    `endless.azureBombBossShare`, `starBlaster.fabricatorInterval`.
+    `progression.endless.hpEvery` and `hpStep` are removed.
+  - **Status**: `ACTIVE`
+- **[FEAT] Collectables: Endless Spawn Table and Ship Pickups**
+  (`js/modules/config/spawn-tables.ts`,
+  `js/modules/collectables/spawn-table.ts`,
+  `js/modules/collectables/spawn-rules.ts`,
+  `js/modules/collectables/pickup-effects.ts`)
+  - **Mechanism**: `buildSpawnTables` derives the campaign table and the
+    Endless table (15 s turns, at most 3 winners, cooldown and recovery by
+    rarity); the run uses the table of its mode. New kinds Welding Set
+    (+30 hull), Hull Plate (+10 hull max), Shield Upgrade (+10 shield max,
+    +0.4/s) and Bullet Pack (+5), each with an SVG sprite, colour and
+    sound. Eligibility rules keep an item out of the roll unless it helps.
+  - **Control Planes**: `None - Internal`.
+  - **Invariants & Config**: `endless.collectables`, `endless.rarities`,
+    `rules.collectables.kinds.*`; caps 500 hull, 500 shield, 20/s.
+  - **Status**: `ACTIVE`
+- **[FEAT] Persistence: Hangar Profile Version 2**
+  (`js/modules/profile/hangar-profile.ts`)
+  - **Mechanism**: The profile stores ship upgrades (shield max, shield
+    regeneration, hull max), merged by per-field maxima; migration 1 to 2
+    adds them as none. Endless starts with them, full.
+  - **Control Planes**: `None - Internal`.
+  - **Invariants & Config**: `PROFILE_VERSION = 2`, `MIGRATIONS[1]`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Leaderboard: New Endless Board by Ruleset**
+  (`server/leaderboard/migrations/0002_endless_ruleset.sql`,
+  `server/leaderboard/src/services/boards.ts`,
+  `shared/leaderboard-contract.ts`)
+  - **Mechanism**: Scores record `ruleset` (`SCORE_RULESET = 2`); existing
+    rows are 1. Endless boards list only ruleset 2, campaign boards every
+    ruleset. The Endless kill rate ceiling rises from 200 to 400 points
+    per second for weapon kills.
+  - **Control Planes**: API `GET /v1/boards/:board`,
+    `POST /v1/scores`.
+  - **Invariants & Config**: `scoreBounds.maxKillPointsPerSecond`.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.13.0)
+
+- **[BOUNDARY] Endless: No Gold Stars, Red Rockets or Lives**
+  (`js/modules/collectables/collectable-system.ts`)
+  - **Limitation**: Endless never spawns Gold Stars or Red Rockets and has
+    no lives or star combo; ship pickups do nothing in the campaign.
+  - **Enforcement**: `updateGold` returns in Endless; the Endless spawn
+    table has no `redRocket`; `withHealth` skips a missing pool.
+- **[BOUNDARY] Leaderboard: Lives-Based Endless Scores Hidden**
+  (`server/leaderboard/src/services/boards.ts`)
+  - **Limitation**: Ruleset 1 Endless scores no longer appear on Endless
+    boards; they stay stored.
+  - **Enforcement**: `ruleset >= 2` in Endless board and rank queries.
+
+#### Terminology & Glossary (v0.13.0)
+
+- **[TERM] Sector**: One normal Endless level, cleared by its kill quota or
+  by surviving 90 s.
+- **[TERM] Ruleset**: The rules version a stored score was played under.
+
 ### [v0.12.0] - 2026-12-11
 
 #### Features & Architecture (v0.12.0)

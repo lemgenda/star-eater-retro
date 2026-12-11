@@ -347,12 +347,26 @@ Implemented in v0.12.0, with these differences from the plan:
 
 ### 10.4 Phase 4: Endless survival
 
-- `js/modules/combat/health-pool.ts`: shield, hull, regeneration, overflow.
-- `js/modules/endless/sector-flow.ts`: quota or timer, no Gold Stars.
-- Damage tables, enemy HP scaling, scrap drops, Ammo Fabricator, Endless
-  spawn table, Welding Set, Hull Plate, Shield Upgrade, Bullet Pack.
-- HUD shield and hull bars; Endless scoring; server score limits updated;
-  a new Endless board, because old Endless scores are not comparable.
+Implemented in v0.13.0, with these differences from the plan:
+
+- `js/modules/combat/health-pool.ts`: shield, hull, regeneration and
+  upgrades. Overflow is not needed: pickups that cannot help never roll.
+- `js/modules/endless/`: `endless-damage.ts` (damage table, growth from
+  sector 1, contact grace), `sector-flow.ts` (quota of 2 kills per enemy
+  in the wave, or 90 s), `endless-kills.ts` (quota, streak, scrap) and
+  `survival.ts` (fitting the hull, shield regeneration, sector clock and
+  the Ammo Fabricator).
+- `js/modules/config/spawn-tables.ts` derives the campaign and Endless
+  tables; the spawn table, rules and clocks work on either. Green and Blue
+  Stars got Endless rarities 2 and 3.
+- Boss hits use the boss damage values from Section 5.2: 20 for any boss
+  projectile, 50 for boss contact; beams and hazards burn 30/s.
+- Bosses drop a Welding Set in Endless instead of a Red Rocket.
+- The new Endless board is a `ruleset` column (migration `0002`); Endless
+  boards list only ruleset 2. The score ceiling keeps its Gold Star terms
+  as headroom and raises the Endless kill rate band to 400 points per
+  second for weapon kills.
+- The hangar profile is version 2 and stores ship upgrades.
 
 ### 10.5 Phase 5: energy and Nose Beam
 

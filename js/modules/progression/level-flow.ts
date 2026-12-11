@@ -6,8 +6,10 @@ import { resetSpawners } from '../collectables/collectable-system.ts';
 import { freeEnemyResources, queuePopulation } from '../enemies/director.ts';
 import { REWARD_IDS } from '../config/schemas.ts';
 import { grantReward } from '../powerups/powerup-system.ts';
+import { sectorCleared } from '../endless/sector-flow.ts';
+import { fitHull } from '../endless/survival.ts';
 import { equipBlaster, restoreStoredMagazine } from '../weapons/magazine.ts';
-import { clearArena, newPower, startingLives } from '../world/world.ts';
+import { clearArena, newPower, newSpawnTable } from '../world/world.ts';
 import type { FlowPhase, System, World } from '../world/types.ts';
 import { campaignEnd, isMiniBossLevel, planLevel } from './level-planner.ts';
 import { addScore, levelClearBonus, updateCombo } from './scoring.ts';
@@ -29,6 +31,7 @@ export function startLevel(world: World): void {
   clearArena(world);
   resetSpawners(world);
   run.progress = 0;
+  run.sectorTime = 0;
   run.hitThisLevel = false;
   run.purpleThisLevel = 0;
   run.levelKillPoints = 0;
@@ -66,6 +69,8 @@ export function enterEndless(world: World): void {
   for (const reward of REWARD_IDS) grantReward(world, reward);
   if (!world.run.arsenal.blaster) equipBlaster(world);
   restoreStoredMagazine(world);
+  fitHull(world);
+  world.run.spawnTable = newSpawnTable(world.config, 'endless');
   world.run.mode = 'endless';
   world.run.level = campaignEnd(world.config) + 1;
   world.run.maxLevel = Math.max(world.run.maxLevel, world.run.level);
@@ -88,7 +93,7 @@ export function continueFromCheckpoint(world: World): void {
   run.level = cp.level;
   run.plan = planLevel(world.config, cp.level, world.rng);
   const p = world.player;
-  p.lives = startingLives(world.config, run.assist);
+  fitHull(world);
   p.starPower = 0;
   p.invulnerable = 0;
   p.pos = { x: world.config.rules.arena.width / 2, y: world.config.rules.arena.height / 2 };
@@ -140,8 +145,14 @@ function defeatBosses(world: World): void {
     dropAt = boss.pos;
     world.events.enqueue('boss:defeated', { boss: boss.def.id, reward, score, pos: { ...boss.pos }, size: boss.def.size });
   }
-  spawnCollectable(world, 'redRocket', dropAt);
+  // Endless Mode has no lives: its bosses drop a Welding Set instead (design 9).
+  spawnCollectable(world, run.mode === 'endless' ? 'weldingSet' : 'redRocket', dropAt);
   setPhase(world, 'bossDefeat', world.config.rules.levelFlow.bossDefeat);
+}
+
+/** Campaign: the Gold Star goal. Endless: the sector quota or its survival fallback. */
+function levelGoalReached(world: World): boolean {
+  return world.run.mode === 'endless' ? sectorCleared(world) : world.run.progress >= world.config.rules.levelFlow.goal;
 }
 
 function gameOver(world: World): void {
@@ -200,7 +211,7 @@ export const progressionSystem: System = {
       gameOver(world);
       return;
     }
-    if (world.flow.phase === 'active' && world.run.progress >= world.config.rules.levelFlow.goal) {
+    if (world.flow.phase === 'active' && levelGoalReached(world)) {
       clearLevel(world);
       return;
     }

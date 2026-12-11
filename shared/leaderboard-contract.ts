@@ -9,6 +9,13 @@ export const TICKET_TTL_MS = 24 * 60 * 60 * 1000;
 export const NAME_MAX = 12;
 export const BOARD_LIMIT_MAX = 100;
 
+/**
+ * Rules version of newly stored scores. Endless boards list only scores of
+ * the current ruleset (2 since the shield and hull model); campaign boards
+ * list every ruleset, because the campaign rules did not change.
+ */
+export const SCORE_RULESET = 2;
+
 export const gameModeSchema = z.enum(['campaign', 'endless']);
 
 export const BOARD_IDS = [

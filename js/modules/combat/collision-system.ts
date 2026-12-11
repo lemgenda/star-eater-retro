@@ -6,6 +6,7 @@ import { isEnemyHarmful } from '../enemies/enemy-system.ts';
 import type { HazardShape, System, World } from '../world/types.ts';
 import { damageBoss, isShielded, knockPlayer, resolvePlayerHit } from './damage.ts';
 import { beamEnd, isBeamLive, isHazardLive } from './spawn.ts';
+import { hitDamage, projectileDamageKind } from '../endless/endless-damage.ts';
 
 export function shapeHits(shape: HazardShape, x: number, y: number, r: number): boolean {
   switch (shape.type) {
@@ -36,7 +37,9 @@ function enemyContacts(world: World): void {
   const r = contactRadius(world);
   for (const enemy of world.enemies) {
     if (!isEnemyHarmful(world, enemy)) continue;
-    if (distance(enemy.pos, p.pos) <= r + enemy.def.size * 0.4) resolvePlayerHit(world, 'contact', enemy);
+    if (distance(enemy.pos, p.pos) <= r + enemy.def.size * 0.4) {
+      resolvePlayerHit(world, 'contact', enemy, hitDamage(world, 'contact', 0));
+    }
   }
 }
 
@@ -51,12 +54,12 @@ function projectileContacts(world: World): void {
       world.events.enqueue('player:absorbed', { source: 'projectile' });
       continue;
     }
-    const outcome = resolvePlayerHit(world, 'projectile', null);
-    if (outcome === 'lifeLost' || outcome === 'absorbed') proj.dead = true;
+    const outcome = resolvePlayerHit(world, 'projectile', null, hitDamage(world, projectileDamageKind(proj), 0));
+    if (outcome === 'lifeLost' || outcome === 'absorbed' || outcome === 'damaged') proj.dead = true;
   }
 }
 
-function beamAndHazardContacts(world: World): void {
+function beamAndHazardContacts(world: World, dt: number): void {
   const p = world.player;
   const r = world.config.rules.player.hurtRadius;
   for (const beam of world.beams) {
@@ -65,11 +68,14 @@ function beamAndHazardContacts(world: World): void {
     // A beam that costs a life discharges (spec 5.3), so one beam can never
     // outlast the invulnerability and take a second life. Rotating laser arms
     // are arena structure and keep turning.
-    if (resolvePlayerHit(world, 'beam', null) === 'lifeLost' && beam.kind !== 'rotLaser') beam.dead = true;
+    // In Endless Mode beams burn per second instead (design 5.2).
+    if (resolvePlayerHit(world, 'beam', null, hitDamage(world, 'beam', dt)) === 'lifeLost' && beam.kind !== 'rotLaser') {
+      beam.dead = true;
+    }
   }
   for (const hazard of world.hazards) {
     if (hazard.dead || !isHazardLive(hazard) || hazard.kind === 'blackHole') continue;
-    if (shapeHits(hazard.shape, p.pos.x, p.pos.y, r)) resolvePlayerHit(world, 'hazard', null);
+    if (shapeHits(hazard.shape, p.pos.x, p.pos.y, r)) resolvePlayerHit(world, 'hazard', null, hitDamage(world, 'beam', dt));
   }
 }
 
@@ -88,8 +94,9 @@ function bossContacts(world: World): void {
     } else if (isShielded(world)) {
       knockPlayer(world, boss.pos, rules.powerups.shield.bossKnockback);
       world.events.enqueue('player:absorbed', { source: 'boss' });
-    } else if (resolvePlayerHit(world, 'boss', null) === 'lifeLost') {
-      knockPlayer(world, boss.pos, rules.bossRules.contactKnockback);
+    } else {
+      const outcome = resolvePlayerHit(world, 'boss', null, hitDamage(world, 'bossContact', 0));
+      if (outcome === 'lifeLost' || outcome === 'damaged') knockPlayer(world, boss.pos, rules.bossRules.contactKnockback);
     }
   }
   for (const eye of world.eyes) {
@@ -117,13 +124,13 @@ function pickups(world: World): void {
 
 export const collisionSystem: System = {
   id: 'collision',
-  update(world) {
+  update(world, dt) {
     // A boss drops its Red Rocket during the defeat phase; it stays collectable.
     if (world.flow.phase === 'bossDefeat') pickups(world);
     if (!playing(world)) return;
     enemyContacts(world);
     projectileContacts(world);
-    beamAndHazardContacts(world);
+    beamAndHazardContacts(world, dt);
     bossContacts(world);
     pickups(world);
   },

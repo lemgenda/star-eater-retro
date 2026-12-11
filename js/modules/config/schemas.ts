@@ -319,9 +319,6 @@ export const progressionFileSchema = z.object({
     speedCap: positive,
     cooldownPerLevel: nonNegative,
     cooldownFloor: positive,
-    hpEvery: z.int().min(1),
-    /** HP added each `hpEvery` levels; enemy HP is in tenths of a hit (one hit is 10). */
-    hpStep: z.int().min(1),
     tokens: z.int().min(1),
     tokensLate: z.int().min(1),
     tokensLateFrom: z.int().min(1),
@@ -351,6 +348,10 @@ export const COLLECTABLE_KINDS = [
   'starBlaster',
   'bullet',
   'ammoStorage',
+  'weldingSet',
+  'hullPlate',
+  'shieldUpgrade',
+  'bulletPack',
 ] as const;
 export const collectableKindSchema = z.enum(COLLECTABLE_KINDS);
 
@@ -455,6 +456,10 @@ export const gameFileSchema = z.object({
       starBlaster: collectableDef,
       bullet: collectableDef,
       ammoStorage: collectableDef,
+      weldingSet: collectableDef,
+      hullPlate: collectableDef,
+      shieldUpgrade: collectableDef,
+      bulletPack: collectableDef,
     }),
     blinkLast: positive,
     gold: z.object({ base: positive, perLevel: nonNegative, min: positive, firstDelay: positive }),

@@ -152,7 +152,7 @@ describe('audio director', () => {
     events.emit('collectable:expired', { kind: 'goldStar' });
     for (const combo of [4, 5, 6, 0]) events.emit('combo:changed', { combo });
     events.emit('freeze:started', { duration: 3 });
-    events.emit('player:hit', { livesLeft: 2, source: 'beam' });
+    events.emit('player:hit', { livesLeft: 2, source: 'beam', hullDestroyed: false });
     events.emit('player:absorbed', { source: 'contact' });
     events.emit('enemy:spawning', { id: 1, type: 'rammer.teal', pos });
     for (const kind of ['ram', 'burst', 'beam'] as const) events.emit('enemy:attackStarted', { id: 1, kind });
@@ -238,7 +238,7 @@ describe('effects', () => {
     const events = new EventBus<GameEvents>();
     fx.connect(events, () => ({ x: 100, y: 100 }));
     events.emit('enemy:killed', { id: 1, type: 'rammer.teal', points: 10, cause: 'ionPulse', pos: { x: 5, y: 5 } });
-    events.emit('player:hit', { livesLeft: 2, source: 'contact' });
+    events.emit('player:hit', { livesLeft: 2, source: 'contact', hullDestroyed: false });
     expect(fx.particles.length).toBeGreaterThan(0);
     expect(fx.shake).toBeGreaterThan(0);
     for (let i = 0; i < 300; i++) fx.update(1 / 60);

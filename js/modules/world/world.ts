@@ -1,8 +1,9 @@
 /** World construction and run/level reset helpers. */
 import type { GameConfig } from '../config/game-config.ts';
-import { REWARD_IDS, type RewardId } from '../config/schemas.ts';
+import { REWARD_IDS, type CollectableKind, type RewardId } from '../config/schemas.ts';
 import { EventBus } from '../core/event-bus.ts';
 import { Rng } from '../core/rng.ts';
+import { newHealthPool } from '../combat/health-pool.ts';
 import { EMPTY_HANGAR, newMastery } from '../mastery/mastery-tracker.ts';
 import { planLevel } from '../progression/level-planner.ts';
 import type { GameEvents } from './events.ts';
@@ -12,6 +13,7 @@ import {
   type Checkpoint,
   type GameMode,
   type HangarSnapshot,
+  type HealthPool,
   type PlayerState,
   type PowerState,
   type SimulationOptions,
@@ -60,6 +62,7 @@ export function newArsenal(config: GameConfig, armed: boolean, hasMagazine: bool
     capacity,
     cooldown: 0,
     shotsFired: 0,
+    fabricator: 0,
     unlockRolled: 0,
     unlockTimer: null,
   };
@@ -73,20 +76,12 @@ export const newPower = (unlocked: boolean): PowerState => ({
 });
 
 /** A fresh run has had no appearances yet, so every item starts off cooldown. */
-export function newSpawnTable(config: GameConfig): SpawnTableState {
-  const t = config.rules.collectables.spawnTable;
-  const ready = (cooldown: number): SpawnClock => ({ sinceSpawn: cooldown, misses: 0 });
-  return {
-    turnTimer: t.spawnTime,
-    clocks: {
-      greenStar: ready(t.items.greenStar.cooldown),
-      blueStar: ready(t.items.blueStar.cooldown),
-      redRocket: ready(t.items.redRocket.cooldown),
-      bullet: ready(t.items.bullet.cooldown),
-      ammoStorage: ready(t.items.ammoStorage.cooldown),
-    },
-    pending: [],
-  };
+/** Fresh clocks for the mode's table; every item starts off cooldown. */
+export function newSpawnTable(config: GameConfig, mode: GameMode): SpawnTableState {
+  const t = config.spawnTables[mode];
+  const clocks: Partial<Record<CollectableKind, SpawnClock>> = {};
+  for (const kind of t.kinds) clocks[kind] = { sinceSpawn: t.items[kind]?.cooldown ?? 0, misses: 0 };
+  return { turnTimer: t.spawnTime, clocks, pending: [] };
 }
 
 export function newSpawners(): SpawnerState {
@@ -101,7 +96,7 @@ export function newSpawners(): SpawnerState {
   };
 }
 
-function newPlayer(config: GameConfig, lives: number): PlayerState {
+function newPlayer(config: GameConfig, lives: number, health: HealthPool | null): PlayerState {
   const center = { x: config.rules.arena.width / 2, y: config.rules.arena.height / 2 };
   return {
     pos: { ...center },
@@ -115,6 +110,7 @@ function newPlayer(config: GameConfig, lives: number): PlayerState {
     glow: 0,
     warped: 0,
     sinceHit: Infinity,
+    health,
   };
 }
 
@@ -153,7 +149,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       progress: 0,
       hitThisLevel: false,
       purpleThisLevel: 0,
-      spawnTable: newSpawnTable(config),
+      spawnTable: newSpawnTable(config, opts.mode),
       unlocks,
       arsenal: newArsenal(
         config,
@@ -161,6 +157,9 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
         unlocks.has('ammoStorage'),
         endless ? hangar.magazineCapacity : 0,
       ),
+      streak: 0,
+      purpleDue: 0,
+      sectorTime: 0,
       hangar,
       mastery: newMastery(hangar),
       bossesDefeated: endless ? config.bossOrder.length : 0,
@@ -171,7 +170,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       plan: planLevel(config, level, rng),
     },
     flow: { phase: 'intro', timer: config.rules.levelFlow.intro },
-    player: newPlayer(config, lives),
+    player: newPlayer(config, endless ? 1 : lives, endless ? newHealthPool(config.endless, hangar.ship) : null),
     powers: {
       shield: newPower(unlocks.has('shield')),
       ionPulse: newPower(unlocks.has('ionPulse')),

@@ -181,12 +181,15 @@ describe('level flow and checkpoints', () => {
     advanceLevel(w);
     addScore(w, 2000);
     w.player.lives = 0;
+    if (w.player.health !== null) w.player.health.hull = 0;
     continueFromCheckpoint(w);
     expect(w.run.level).toBe(91);
     expect(w.run.score).toBe(5000);
     expect(w.run.bestScore).toBe(7000);
     expect(w.run.maxLevel).toBe(92);
     expect(w.run.continues).toBe(1);
-    expect(w.player.lives).toBe(3);
+    // Endless has no lives: a continue refits a full shield and hull (design 5.1).
+    expect(w.player.lives).toBe(1);
+    expect(w.player.health).toMatchObject({ shield: 100, hull: 100 });
   });
 });

@@ -4,7 +4,7 @@ import type { BossId, EnemyTypeId, TierDef } from '../config/schemas.ts';
 import type { Rng, WeightedEntry } from '../core/rng.ts';
 import type { LevelPlan, LevelPopulation, LevelScaling } from '../world/types.ts';
 
-const NO_SCALING: LevelScaling = { speed: 1, cooldown: 1, extraHp: 0, points: 1 };
+const NO_SCALING: LevelScaling = { speed: 1, cooldown: 1, hpScale: 1, points: 1 };
 
 export const campaignEnd = (config: GameConfig): number =>
   config.progression.endless.startLevel - 1;
@@ -24,7 +24,7 @@ export function endlessScaling(config: GameConfig, level: number): LevelScaling 
   return {
     speed: Math.min(e.speedCap, 1 + e.speedPerLevel * n),
     cooldown: Math.max(e.cooldownFloor, 1 - e.cooldownPerLevel * n),
-    extraHp: Math.floor(n / e.hpEvery) * e.hpStep,
+    hpScale: 1 + config.endless.enemyHpGrowthPerSector * n,
     points: 1 + e.scorePerLevel * n,
   };
 }

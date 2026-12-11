@@ -1,49 +1,58 @@
 /**
- * Timed spawn table for Green Stars, Blue Stars and Red Rockets on normal
- * levels. Every `spawnTime` seconds of active play is one turn. Each item
- * that has reached its level and finished its cooldown rolls its chance:
- * `baseChance` plus `recovery` percentage points per missed roll since it
- * last appeared. At most `maxSpawn` winners appear per turn, higher rarity
- * first; the rest count as missed. Winners appear at a random moment within
- * the first `spread` of the turn. The clocks are run-wide, so cooldowns carry
- * across levels.
+ * Timed spawn table for special pickups. The campaign and Endless Mode each
+ * have their own table (`config.spawnTables`). Every `spawnTime` seconds of
+ * active play is one turn. Each item that has reached its level and
+ * finished its cooldown rolls its chance: `baseChance` plus `recovery`
+ * percentage points per missed roll since it last appeared. At most
+ * `maxSpawn` winners appear per turn, higher rarity first; the rest count
+ * as missed. Winners appear at a random moment within the first `spread` of
+ * the turn. The clocks are run-wide, so cooldowns carry across levels.
  */
-import { SPAWN_TABLE_KINDS, type SpawnTableKind } from '../config/schemas.ts';
+import type { CollectableKind } from '../config/schemas.ts';
+import type { SpawnTable } from '../config/spawn-tables.ts';
 import { passesSpawnRules } from './spawn-rules.ts';
 import type { World } from '../world/types.ts';
 
-const tableRules = (world: World) => world.config.rules.collectables.spawnTable;
+/** The table of the run's current mode. */
+export const activeTable = (world: World): SpawnTable => world.config.spawnTables[world.run.mode];
 
 /** Whether an item takes part in this turn's roll (see spawn-rules.ts). */
-export const isEligible = (world: World, kind: SpawnTableKind): boolean => passesSpawnRules(world, kind);
+export const isEligible = (world: World, kind: CollectableKind): boolean =>
+  activeTable(world).items[kind] !== undefined && passesSpawnRules(world, kind);
 
 /** This turn's chance for an eligible item, capped at 1. */
-export function rollChance(world: World, kind: SpawnTableKind): number {
-  const rules = tableRules(world);
-  const misses = world.run.spawnTable.clocks[kind].misses;
-  return Math.min(1, rules.baseChance + (rules.items[kind].recovery / 100) * misses);
+export function rollChance(world: World, kind: CollectableKind): number {
+  const table = activeTable(world);
+  const misses = world.run.spawnTable.clocks[kind]?.misses ?? 0;
+  return Math.min(1, table.baseChance + ((table.items[kind]?.recovery ?? 0) / 100) * misses);
+}
+
+const rarityOf = (table: SpawnTable, kind: CollectableKind): number => table.items[kind]?.rarity ?? 0;
+
+function miss(world: World, kind: CollectableKind): void {
+  const clock = world.run.spawnTable.clocks[kind];
+  if (clock !== undefined) clock.misses += 1;
 }
 
 /** Roll every eligible item once; returns the winners allowed to appear, rarest first. */
-export function rollTurn(world: World): SpawnTableKind[] {
-  const rules = tableRules(world);
-  const clocks = world.run.spawnTable.clocks;
-  const winners: SpawnTableKind[] = [];
-  for (const kind of SPAWN_TABLE_KINDS) {
+export function rollTurn(world: World): CollectableKind[] {
+  const table = activeTable(world);
+  const winners: CollectableKind[] = [];
+  for (const kind of table.kinds) {
     if (!isEligible(world, kind)) continue;
     if (world.rng.chance(rollChance(world, kind))) winners.push(kind);
-    else clocks[kind].misses += 1;
+    else miss(world, kind);
   }
-  winners.sort((a, b) => rules.items[b].rarity - rules.items[a].rarity);
-  for (const kind of winners.slice(rules.maxSpawn)) clocks[kind].misses += 1;
-  return winners.slice(0, rules.maxSpawn);
+  winners.sort((a, b) => rarityOf(table, b) - rarityOf(table, a));
+  for (const kind of winners.slice(table.maxSpawn)) miss(world, kind);
+  return winners.slice(0, table.maxSpawn);
 }
 
 /** Advance the table by `dt` seconds of active play; `spawn` places a due item. */
-export function updateSpawnTable(world: World, dt: number, spawn: (kind: SpawnTableKind) => void): void {
-  const rules = tableRules(world);
+export function updateSpawnTable(world: World, dt: number, spawn: (kind: CollectableKind) => void): void {
+  const rules = activeTable(world);
   const table = world.run.spawnTable;
-  for (const kind of SPAWN_TABLE_KINDS) table.clocks[kind].sinceSpawn += dt;
+  for (const clock of Object.values(table.clocks)) clock.sinceSpawn += dt;
   table.turnTimer -= dt;
   if (table.turnTimer <= 0) {
     table.turnTimer += rules.spawnTime;

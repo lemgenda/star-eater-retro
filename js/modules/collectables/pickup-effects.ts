@@ -6,10 +6,11 @@
  */
 import type { CollectableKind } from '../config/schemas.ts';
 import { damageBoss } from '../combat/damage.ts';
+import { repairHull, upgradeHull, upgradeShield } from '../combat/health-pool.ts';
 import { cancelAttack } from '../enemies/attacks.ts';
 import { addBullets, equipBlaster, growMagazine } from '../weapons/magazine.ts';
 import { startPurpleWave } from './purple-wave.ts';
-import type { CollectableState, World } from '../world/types.ts';
+import type { CollectableState, HealthPool, World } from '../world/types.ts';
 
 export interface PickupEffect {
   /** Apply the effect; returns the base score it pays. */
@@ -29,6 +30,11 @@ export function applyFreeze(world: World): void {
 }
 
 const scoring = (world: World) => world.config.rules.scoring;
+
+/** Ship pickups only act in Endless Mode, where the shield and hull exist. */
+function withHealth(world: World, change: (pool: HealthPool) => void): void {
+  if (world.player.health !== null) change(world.player.health);
+}
 
 export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   goldStar: {
@@ -97,6 +103,40 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
     combo: false,
     apply: (world) => {
       growMagazine(world);
+      return 0;
+    },
+  },
+  bulletPack: {
+    combo: false,
+    apply: (world) => {
+      addBullets(world, world.config.endless.collectables.bulletPack.amount ?? 1);
+      return 0;
+    },
+  },
+  weldingSet: {
+    combo: false,
+    apply: (world) => {
+      withHealth(world, (pool) => {
+        repairHull(pool, world.config.endless.hull.weldRepair);
+      });
+      return 0;
+    },
+  },
+  hullPlate: {
+    combo: false,
+    apply: (world) => {
+      withHealth(world, (pool) => {
+        upgradeHull(pool, world.config.endless);
+      });
+      return 0;
+    },
+  },
+  shieldUpgrade: {
+    combo: false,
+    apply: (world) => {
+      withHealth(world, (pool) => {
+        upgradeShield(pool, world.config.endless);
+      });
       return 0;
     },
   },

@@ -8,6 +8,7 @@ import { enemySystem } from '../enemies/enemy-system.ts';
 import { playerSystem } from '../player/player-system.ts';
 import { powerupSystem } from '../powerups/powerup-system.ts';
 import { starBlasterSystem } from '../weapons/star-blaster.ts';
+import { survivalSystem } from '../endless/survival.ts';
 import { levelFlowSystem, progressionSystem } from '../progression/level-flow.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { startLevel } from '../progression/level-flow.ts';
@@ -27,6 +28,7 @@ export const SYSTEMS: readonly System[] = [
   levelFlowSystem,
   playerSystem,
   starBlasterSystem,
+  survivalSystem,
   powerupSystem,
   directorSystem,
   collectableSystem,

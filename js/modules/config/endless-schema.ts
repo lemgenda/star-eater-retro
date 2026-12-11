@@ -45,7 +45,8 @@ export const endlessFileSchema = z.object({
   enemyHpGrowthPerSector: nonNegative,
   /** Share of a boss's maximum HP one Azure Bomb removes. */
   azureBombBossShare: fraction,
-  sector: z.object({ survivalFallback: positive }),
+  /** A sector clears at `quotaPerEnemy` kills per enemy in its wave, or after `survivalFallback` s. */
+  sector: z.object({ survivalFallback: positive, quotaPerEnemy: positive }),
   drops: z.object({
     bullet: z.object({ chance: fraction, amount: z.int().min(1) }),
     energy: z.object({ chance: fraction, amount: z.int().min(1) }),
@@ -65,6 +66,8 @@ export const endlessFileSchema = z.object({
     '8': rarityEntry,
   }),
   collectables: z.object({
+    greenStar: endlessItem,
+    blueStar: endlessItem,
     weldingSet: endlessItem,
     bullet: endlessItem,
     ammoStorage: endlessItem,

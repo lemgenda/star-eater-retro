@@ -1,5 +1,7 @@
 /** Damage resolution with the fixed priority of spec Section 8.7. */
 import { fromAngle, normalize, sub, add, scale, type Vec2 } from '../core/vec2.ts';
+import { takeDamage } from '../endless/endless-damage.ts';
+import { onEndlessKill } from '../endless/endless-kills.ts';
 import { addScore, breakCombo } from '../progression/scoring.ts';
 import { clampToArena } from '../world/arena.ts';
 import type { HitSource, KillCause } from '../world/events.ts';
@@ -9,7 +11,7 @@ import type { BossState, EnemyState, World } from '../world/types.ts';
 export const isShielded = (world: World): boolean =>
   world.powers.shield.status === 'active' || world.options.invincible === true;
 
-export type HitOutcome = 'killedEnemy' | 'ignored' | 'absorbed' | 'invulnerable' | 'lifeLost';
+export type HitOutcome = 'killedEnemy' | 'ignored' | 'absorbed' | 'invulnerable' | 'lifeLost' | 'damaged';
 
 /** Push the player `distance` px away from `from`, clamped to the arena. */
 export function knockPlayer(world: World, from: Vec2, dist: number): void {
@@ -34,6 +36,7 @@ export function killEnemy(world: World, enemy: EnemyState, cause: KillCause): vo
   addScore(world, points);
   world.run.levelKillPoints += points;
   world.events.enqueue('enemy:killed', { id: enemy.id, type: enemy.def.id, points, cause, pos: { ...enemy.pos } });
+  if (world.run.mode === 'endless') onEndlessKill(world, enemy);
   if (!enemy.summoned && world.run.plan.kind === 'normal') {
     world.director.queue.push({ type: enemy.def.id, delay: world.config.rules.levelFlow.respawnDelay });
   }
@@ -63,14 +66,15 @@ export function loseLife(world: World, source: HitSource): void {
       proj.dead = true;
     }
   }
-  world.events.enqueue('player:hit', { livesLeft: p.lives, source });
+  world.events.enqueue('player:hit', { livesLeft: p.lives, source, hullDestroyed: false });
 }
 
 /**
  * Resolve a hazard touching the player. `enemy` is set when the hazard is a
- * regular enemy body (Star Power kills it, the Shield freezes it).
+ * regular enemy body (Star Power kills it, the Shield freezes it). In
+ * Endless Mode `damage` drains the shield and hull instead of a life.
  */
-export function resolvePlayerHit(world: World, source: HitSource, enemy: EnemyState | null): HitOutcome {
+export function resolvePlayerHit(world: World, source: HitSource, enemy: EnemyState | null, damage = 0): HitOutcome {
   const p = world.player;
   const powers = world.config.rules.powerups;
   if (p.starPower > 0) {
@@ -90,6 +94,7 @@ export function resolvePlayerHit(world: World, source: HitSource, enemy: EnemySt
     return 'absorbed';
   }
   if (p.invulnerable > 0) return 'invulnerable';
+  if (p.health !== null) return takeDamage(world, source, damage);
   loseLife(world, source);
   return 'lifeLost';
 }
@@ -98,15 +103,23 @@ export type BossDamageSource = 'bomb' | 'ionPulse' | 'starPower' | 'eye';
 
 export function bossDamageAmount(world: World, boss: BossState, source: BossDamageSource): number {
   const r = world.config.rules.bossRules;
-  const hits = { bomb: 1, ionPulse: r.ionPulseHits, starPower: r.starPowerHits, eye: r.eyeHits }[source];
   const multiplier = boss.vulnerable > 0 ? r.vulnerableMultiplier : 1;
+  // In Endless Mode an Azure Bomb removes a share of the boss's maximum HP (design 5.3).
+  if (source === 'bomb' && world.run.mode === 'endless') {
+    return Math.round(boss.maxHp * world.config.endless.azureBombBossShare) * multiplier;
+  }
+  const hits = { bomb: 1, ionPulse: r.ionPulseHits, starPower: r.starPowerHits, eye: r.eyeHits }[source];
   return hits * boss.def.bombDamage * multiplier;
 }
 
 /** Damage a boss; returns the amount applied (0 while in a transition). */
 export function damageBoss(world: World, boss: BossState, source: BossDamageSource): number {
+  return damageBossBy(world, boss, bossDamageAmount(world, boss, source));
+}
+
+/** Remove `amount` HP from a boss; returns the amount applied (0 while in a transition). */
+export function damageBossBy(world: World, boss: BossState, amount: number): number {
   if (boss.dead || boss.transition > 0) return 0;
-  const amount = bossDamageAmount(world, boss, source);
   boss.hp = Math.max(0, boss.hp - amount);
   world.events.enqueue('boss:damaged', { boss: boss.def.id, hp: boss.hp, max: boss.maxHp, amount });
   return amount;

@@ -2,10 +2,11 @@
  * StarBlaster firing and shots (design Section 4.1). While fire is held the
  * gun shoots along the ship's nose at its fire interval, one bullet per
  * shot. A shot hits one enemy, destroys any enemy projectile it touches
- * (beams excepted) and stops on a boss without hurting it (decision 4).
+ * (beams excepted). In the campaign it stops on a boss without hurting it
+ * (decision 4); in Endless Mode it damages the boss (design Section 5.3).
  */
 import { distance, fromAngle, add, scale } from '../core/vec2.ts';
-import { damageEnemy } from '../combat/damage.ts';
+import { damageBossBy, damageEnemy } from '../combat/damage.ts';
 import { allocateId } from '../world/world.ts';
 import type { PlayerShot, System, World } from '../world/types.ts';
 import { recordUse } from '../mastery/mastery-tracker.ts';
@@ -76,7 +77,9 @@ function hit(world: World, shot: PlayerShot): void {
     if (boss.dead || boss.move.fade > 0) continue;
     if (distance(boss.pos, shot.pos) > r + boss.def.size * 0.4) continue;
     shot.dead = true;
-    world.events.enqueue('shot:deflected', { pos: { ...shot.pos } });
+    // Campaign bosses are immune (decision 4); Endless bosses take weapon damage (design 5.3).
+    if (world.run.mode === 'endless') damageBossBy(world, boss, shot.damage);
+    else world.events.enqueue('shot:deflected', { pos: { ...shot.pos } });
     return;
   }
 }

@@ -193,6 +193,17 @@ describe('boards', () => {
     ]);
   });
 
+  it('lists only current-ruleset scores on Endless boards, every ruleset on campaign boards', async () => {
+    await play({ name: 'NewEndless', mode: 'endless', score: 300, level: 77, bosses: 5 });
+    await play({ name: 'NewCampaign', score: 200 });
+    db.raw.exec('UPDATE scores SET ruleset = 1');
+    await play({ name: 'Current', mode: 'endless', score: 100, level: 77, bosses: 5 });
+    const endless = boardResponseSchema.parse(await (await call('/boards/endless')).json());
+    expect(endless.entries.map((e) => e.name)).toEqual(['Current']);
+    const campaign = boardResponseSchema.parse(await (await call('/boards/campaign')).json());
+    expect(campaign.entries.map((e) => e.name)).toEqual(['NewCampaign']);
+  });
+
   it('resets weekly boards on Monday UTC', async () => {
     await play({ score: 200 });
     deps.clock += 7 * 24 * 60 * 60 * 1000;

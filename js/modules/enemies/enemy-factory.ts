@@ -17,7 +17,7 @@ export function createEnemy(
     pos: { ...pos },
     prev: { ...pos },
     vel: { x: 0, y: 0 },
-    hp: def.hp + scaling.extraHp,
+    hp: Math.round(def.hp * scaling.hpScale),
     heading,
     frozen: 0,
     spawning: world.config.rules.levelFlow.portal,

@@ -20,6 +20,10 @@ export const COLLECTABLE_COLORS: Readonly<Record<CollectableKind, string>> = {
   starBlaster: '#ff9f1c',
   bullet: '#ffb347',
   ammoStorage: '#e0a060',
+  bulletPack: '#ffc870',
+  weldingSet: '#7fffd4',
+  hullPlate: '#b0c4de',
+  shieldUpgrade: '#66ccff',
 };
 
 const POP_TIME = 0.35;

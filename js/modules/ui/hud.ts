@@ -1,5 +1,6 @@
 /** HUD binding: labelled text values updated from world state. */
 import type { BossId } from '../config/schemas.ts';
+import { sectorQuota, sectorTimeLeft } from '../endless/sector-flow.ts';
 import type { PowerState, World } from '../world/types.ts';
 import { byId, setText } from './dom.ts';
 import { t } from './i18n.ts';
@@ -15,11 +16,32 @@ function powerView(id: string): PowerView {
   return { item, status: item.querySelector<HTMLElement>('.power-status') };
 }
 
+interface PoolView {
+  readonly item: HTMLElement;
+  readonly meter: HTMLMeterElement;
+  readonly text: HTMLOutputElement;
+}
+
+function poolView(id: string): PoolView {
+  return { item: byId(`${id}-item`, HTMLElement), meter: byId(`${id}-meter`, HTMLMeterElement), text: byId(id, HTMLOutputElement) };
+}
+
+function showPool(view: PoolView, value: number, max: number): void {
+  const shown = Math.ceil(value);
+  if (view.meter.max !== max) view.meter.max = max;
+  if (view.meter.value !== shown) view.meter.value = shown;
+  setText(view.text, `${shown} / ${max}`);
+}
+
 export class Hud {
   readonly #score = byId('hud-score', HTMLOutputElement);
   readonly #level = byId('hud-level', HTMLOutputElement);
   readonly #lives = byId('hud-lives', HTMLOutputElement);
+  readonly #livesItem = byId('hud-lives-item', HTMLElement);
+  readonly #shield = poolView('hud-shield');
+  readonly #hull = poolView('hud-hull');
   readonly #stars = byId('hud-stars', HTMLOutputElement);
+  readonly #starsLabel = byId('hud-stars-label', HTMLElement);
   readonly #combo = byId('hud-combo', HTMLOutputElement);
   readonly #comboItem = byId('hud-combo-item', HTMLElement);
   readonly #ammo = byId('hud-ammo', HTMLOutputElement);
@@ -43,7 +65,7 @@ export class Hud {
     setText(this.#score, run.score.toString());
     setText(this.#level, run.level.toString());
     setText(this.#lives, world.player.lives.toString());
-    setText(this.#stars, run.plan.kind === 'normal' ? `${Math.min(run.progress, world.config.rules.levelFlow.goal)} / ${world.config.rules.levelFlow.goal}` : '-');
+    this.#survival(world);
     this.#comboItem.hidden = run.combo < 2;
     this.#arsenal(world);
     setText(this.#combo, run.combo.toString());
@@ -55,6 +77,30 @@ export class Hud {
     if (star > 0) this.#setStatus(this.#powers.starPower, 'active', `${Math.ceil(star)} s`);
     this.#powers.endless.item.hidden = !run.unlocks.has('endless');
     this.#boss(world);
+  }
+
+  /** Campaign: lives and Gold Stars. Endless: shield, hull and the sector quota. */
+  #survival(world: World): void {
+    const run = world.run;
+    const pool = world.player.health;
+    this.#livesItem.hidden = pool !== null;
+    this.#shield.item.hidden = pool === null;
+    this.#hull.item.hidden = pool === null;
+    const label = t(pool === null ? 'hud.stars' : 'hud.quota');
+    setText(this.#starsLabel, label);
+    if (pool !== null) {
+      showPool(this.#shield, pool.shield, pool.shieldMax);
+      showPool(this.#hull, pool.hull, pool.hullMax);
+    }
+    if (run.plan.kind !== 'normal') {
+      setText(this.#stars, '-');
+    } else if (pool !== null) {
+      const values = { kills: Math.min(run.progress, sectorQuota(world)), quota: sectorQuota(world), seconds: Math.ceil(sectorTimeLeft(world)) };
+      setText(this.#stars, t('hud.quotaValue', values));
+    } else {
+      const goal = world.config.rules.levelFlow.goal;
+      setText(this.#stars, `${Math.min(run.progress, goal)} / ${goal}`);
+    }
   }
 
   /** Ammo counter once there is a magazine; the touch fire button once the gun is held. */

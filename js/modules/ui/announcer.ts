@@ -10,6 +10,8 @@ export class Announcer {
   readonly #region: HTMLElement;
   readonly #queue: string[] = [];
   #timer: ReturnType<typeof setTimeout> | null = null;
+  /** Whether the Endless shield was empty after the last hit. */
+  #shieldDown = false;
 
   constructor(region: HTMLElement) {
     this.#region = region;
@@ -44,7 +46,13 @@ export class Announcer {
         this.say(t('announce.phase', { phase: e.phase }));
       }),
       events.on('player:hit', (e) => {
-        this.say(t('announce.lifeLost', { lives: e.livesLeft }));
+        this.say(e.hullDestroyed ? t('announce.hullDestroyed') : t('announce.lifeLost', { lives: e.livesLeft }));
+      }),
+      events.on('player:damaged', (e) => {
+        // Announce only the shield breaking, not every hit.
+        const down = e.shield <= 0;
+        if (down && !this.#shieldDown) this.say(t('announce.shieldDown', { hull: Math.ceil(e.hull) }));
+        this.#shieldDown = down;
       }),
       events.on('player:lifeGained', (e) => {
         this.say(t('announce.lifeGained', { lives: e.lives }));

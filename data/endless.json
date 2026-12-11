@@ -21,7 +21,7 @@
   },
   "enemyHpGrowthPerSector": 0.04,
   "azureBombBossShare": 0.1,
-  "sector": { "survivalFallback": 90 },
+  "sector": { "survivalFallback": 90, "quotaPerEnemy": 2 },
   "drops": {
     "bullet": { "chance": 0.5, "amount": 1 },
     "energy": { "chance": 0.3, "amount": 5 }
@@ -39,6 +39,8 @@
     "8": { "cooldown": 450, "recovery": 1.2 }
   },
   "collectables": {
+    "greenStar": { "rarity": 2 },
+    "blueStar": { "rarity": 3 },
     "weldingSet": { "rarity": 3 },
     "bullet": { "rarity": 4, "amount": 1 },
     "ammoStorage": { "rarity": 6 },

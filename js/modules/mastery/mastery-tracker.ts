@@ -11,6 +11,7 @@ export const EMPTY_HANGAR: HangarSnapshot = {
   counters: Object.fromEntries(MASTERY_COUNTERS.map((c) => [c, 0])) as Record<MasteryCounter, number>,
   badges: [],
   magazineCapacity: 0,
+  ship: { shieldMax: 0, shieldRegen: 0, hullMax: 0 },
 };
 
 export const newMastery = (hangar: HangarSnapshot): MasteryState => ({

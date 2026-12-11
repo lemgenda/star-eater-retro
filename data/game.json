@@ -56,7 +56,11 @@
       "azureBomb": { "life": 5, "max": 6, "radius": 16, "sprite": "collectable-azure-bomb" },
       "starBlaster": { "life": 12, "max": 1, "radius": 16, "sprite": "collectable-star-blaster" },
       "bullet": { "life": 10, "max": 1, "radius": 12, "sprite": "collectable-bullet" },
-      "ammoStorage": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-ammo-storage" }
+      "ammoStorage": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-ammo-storage" },
+      "weldingSet": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-welding-set" },
+      "hullPlate": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-hull-plate" },
+      "shieldUpgrade": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-shield-upgrade" },
+      "bulletPack": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-bullet-pack" }
     },
     "blinkLast": 3,
     "gold": { "base": 2.5, "perLevel": 0.05, "min": 0.5, "firstDelay": 1.0 },
@@ -144,7 +148,7 @@
       { "fromLevel": 31, "value": 60 },
       { "fromLevel": 46, "value": 80 },
       { "fromLevel": 61, "value": 100 },
-      { "fromLevel": 76, "value": 200 }
+      { "fromLevel": 76, "value": 400 }
     ],
     "minSecondsPerLevel": 12,
     "minSecondsPerBoss": 30

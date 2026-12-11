@@ -6,9 +6,11 @@
 import * as z from 'zod';
 import { logger } from '../core/logger.ts';
 import { STORAGE_KEYS, type StoragePort } from '../persistence/storage-port.ts';
-import { MASTERY_COUNTERS, type HangarSnapshot, type MasteryCounter, type World } from '../world/types.ts';
+import { shipUpgradesOf } from '../combat/health-pool.ts';
+import { nonNegative } from '../config/schema-primitives.ts';
+import { MASTERY_COUNTERS, type HangarSnapshot, type MasteryCounter, type ShipUpgrades, type World } from '../world/types.ts';
 
-export const PROFILE_VERSION = 1;
+export const PROFILE_VERSION = 2;
 
 /** A counter added later loads as 0, so new counters need no migration. */
 const counters = z.object(
@@ -23,14 +25,20 @@ export const hangarProfileSchema = z.object({
   counters,
   badges: z.array(z.string().max(32)).max(64),
   magazineCapacity: z.int().min(0),
+  /** Since version 2: Shield Upgrades and Hull Plates; 0 means the base value. */
+  ship: z.object({ shieldMax: nonNegative, shieldRegen: nonNegative, hullMax: nonNegative }),
 });
 
 export type HangarProfile = z.infer<typeof hangarProfileSchema>;
 
 type Migration = (data: Record<string, unknown>) => Record<string, unknown>;
 
+const NO_UPGRADES = { shieldMax: 0, shieldRegen: 0, hullMax: 0 };
+
 /** `MIGRATIONS[n]` turns a version n profile into version n + 1. */
-const MIGRATIONS: Readonly<Record<number, Migration>> = {};
+const MIGRATIONS: Readonly<Record<number, Migration>> = {
+  1: (data) => ({ ...data, ship: { ...NO_UPGRADES } }),
+};
 
 const versioned = z.looseObject({ version: z.int().min(1) });
 
@@ -39,6 +47,7 @@ export const defaultProfile = (): HangarProfile => ({
   counters: Object.fromEntries(MASTERY_COUNTERS.map((c) => [c, 0])) as Record<MasteryCounter, number>,
   badges: [],
   magazineCapacity: 0,
+  ship: { ...NO_UPGRADES },
 });
 
 function migrate(data: Record<string, unknown> & { version: number }): unknown {
@@ -73,6 +82,13 @@ export const toSnapshot = (profile: HangarProfile): HangarSnapshot => ({
   counters: { ...profile.counters },
   badges: [...profile.badges],
   magazineCapacity: profile.magazineCapacity,
+  ship: { ...profile.ship },
+});
+
+const mergeShip = (a: ShipUpgrades, b: ShipUpgrades): ShipUpgrades => ({
+  shieldMax: Math.max(a.shieldMax, b.shieldMax),
+  shieldRegen: Math.max(a.shieldRegen, b.shieldRegen),
+  hullMax: Math.max(a.hullMax, b.hullMax),
 });
 
 /** Merge a run into the stored profile; nothing kept ever goes down. */
@@ -86,6 +102,7 @@ export function recordRun(storage: StoragePort, world: World): HangarProfile {
     ) as Record<MasteryCounter, number>,
     badges: [...new Set([...stored.badges, ...live.badges])],
     magazineCapacity: Math.max(stored.magazineCapacity, world.run.arsenal.capacity),
+    ship: mergeShip(stored.ship, world.player.health === null ? NO_UPGRADES : shipUpgradesOf(world.player.health)),
   };
   storage.write(STORAGE_KEYS.hangar, next);
   return next;

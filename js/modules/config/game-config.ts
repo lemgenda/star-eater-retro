@@ -19,6 +19,7 @@ import {
 } from './schemas.ts';
 import { arsenalFileSchema, type ArsenalRules } from './arsenal-schema.ts';
 import { endlessFileSchema, type EndlessRules } from './endless-schema.ts';
+import { buildSpawnTables, type SpawnTables } from './spawn-tables.ts';
 
 export class ConfigError extends Error {
   readonly issues: readonly string[];
@@ -41,6 +42,8 @@ export interface GameConfig {
   readonly arsenal: ArsenalRules;
   /** Endless Mode survival rules (data/endless.json). */
   readonly endless: EndlessRules;
+  /** Campaign and Endless spawn tables, derived from the two files above. */
+  readonly spawnTables: SpawnTables;
 }
 
 export interface RawConfig {
@@ -129,6 +132,7 @@ export function buildConfig(raw: RawConfig): GameConfig {
     progression,
     arsenal,
     endless,
+    spawnTables: buildSpawnTables(rules, endless),
   };
 }
 

@@ -8,7 +8,6 @@ import type {
   BossDef,
   BossId,
   CollectableKind,
-  SpawnTableKind,
   EnemyDef,
   EnemyTypeId,
   RewardId,
@@ -56,6 +55,29 @@ export interface PlayerState extends Body {
   warped: number;
   /** Seconds since the last life lost; used by fairness invariant F7. */
   sinceHit: number;
+  /** Shield and hull in Endless Mode, where they replace lives; null in the campaign. */
+  health: HealthPool | null;
+}
+
+/** Endless Mode survival pools (design Section 5.1). */
+export interface HealthPool {
+  shield: number;
+  shieldMax: number;
+  /** Shield points regained per second once calm. */
+  shieldRegen: number;
+  hull: number;
+  hullMax: number;
+  /** Seconds since damage was last taken. */
+  calm: number;
+  /** Seconds during which further body contact does no damage. */
+  contactGrace: number;
+}
+
+/** Ship upgrades kept in the hangar (design Section 7). */
+export interface ShipUpgrades {
+  readonly shieldMax: number;
+  readonly shieldRegen: number;
+  readonly hullMax: number;
 }
 
 export type AttackPhase = 'idle' | 'windup' | 'active' | 'recover';
@@ -188,6 +210,8 @@ export interface HangarSnapshot {
   readonly badges: readonly string[];
   /** Largest magazine reached; restored when Endless Mode starts. */
   readonly magazineCapacity: number;
+  /** Shield Upgrades and Hull Plates collected; 0 means the base value. */
+  readonly ship: ShipUpgrades;
 }
 
 /** Live mastery: profile counters plus this run's uses, and badges earned. */
@@ -206,6 +230,8 @@ export interface ArsenalState {
   /** Seconds until the next shot may leave. */
   cooldown: number;
   shotsFired: number;
+  /** Endless Mode: seconds toward the next fabricated bullet. */
+  fabricator: number;
   /** Level whose unlock roll has been made, or 0. */
   unlockRolled: number;
   /** Active seconds until the StarBlaster pickup appears this level, or null. */
@@ -293,7 +319,8 @@ export interface LevelPopulation {
 export interface LevelScaling {
   readonly speed: number;
   readonly cooldown: number;
-  readonly extraHp: number;
+  /** Enemy HP multiplier: 1 in the campaign, 1 + growth per sector in Endless. */
+  readonly hpScale: number;
   readonly points: number;
 }
 
@@ -319,14 +346,15 @@ export interface SpawnClock {
 
 /** A roll winner waiting for its moment inside the current turn. */
 export interface PendingSpawn {
-  readonly kind: SpawnTableKind;
+  readonly kind: CollectableKind;
   delay: number;
 }
 
 /** Run-wide state of the timed spawn table; survives level changes. */
 export interface SpawnTableState {
   turnTimer: number;
-  clocks: Record<SpawnTableKind, SpawnClock>;
+  /** One clock per item of the table in use. */
+  clocks: Partial<Record<CollectableKind, SpawnClock>>;
   pending: PendingSpawn[];
 }
 
@@ -347,6 +375,12 @@ export interface RunState {
   spawnTable: SpawnTableState;
   unlocks: Set<RewardId>;
   arsenal: ArsenalState;
+  /** Endless Mode: kills since damage was last taken (Purple Star streak). */
+  streak: number;
+  /** Endless Mode: Purple Stars earned by the streak and not yet placed. */
+  purpleDue: number;
+  /** Endless Mode: active seconds spent in the current sector. */
+  sectorTime: number;
   readonly hangar: HangarSnapshot;
   mastery: MasteryState;
   bossesDefeated: number;

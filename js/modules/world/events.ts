@@ -17,10 +17,12 @@ export interface GameEvents {
   'flow:phase': { phase: FlowPhase; level: number };
   'level:started': { level: number; isBoss: boolean };
   'level:cleared': { level: number; bonus: number; noHit: boolean };
-  'player:hit': { livesLeft: number; source: HitSource };
+  /** A life lost, or in Endless Mode the hull destroyed (`hullDestroyed`). */
+  'player:hit': { livesLeft: number; source: HitSource; hullDestroyed: boolean };
   'player:died': { score: number; level: number };
   'player:lifeGained': { lives: number };
   'player:absorbed': { source: HitSource };
+  'player:damaged': { amount: number; shield: number; hull: number; source: HitSource };
   'enemy:spawning': { id: EntityId; type: EnemyTypeId; pos: Vec2 };
   'enemy:spawned': { id: EntityId; type: EnemyTypeId };
   'enemy:killed': {
@@ -48,6 +50,7 @@ export interface GameEvents {
   'weapon:fired': { weapon: 'starBlaster'; pos: Vec2; angle: number };
   'shot:deflected': { pos: Vec2 };
   'mastery:badge': { track: string; badge: string };
+  'scrap:collected': { kind: 'bullet'; from: Vec2 };
   'ammo:changed': { bullets: number; capacity: number };
   'boss:intro': { boss: BossId; mini: boolean };
   'boss:damaged': { boss: BossId; hp: number; max: number; amount: number };

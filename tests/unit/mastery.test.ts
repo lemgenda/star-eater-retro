@@ -14,6 +14,7 @@ const hangarWith = (shots: number, magazine = 0, badges: string[] = []): HangarS
   counters: { blasterShots: shots },
   badges,
   magazineCapacity: magazine,
+  ship: { shieldMax: 0, shieldRegen: 0, hullMax: 0 },
 });
 
 const runWith = (mode: GameMode, hangar: HangarSnapshot) =>
@@ -103,7 +104,22 @@ describe('hangar profile (design Section 7)', () => {
     const later = runWith('endless', hangarWith(0));
     recordUse(later, 'blasterShots', 5);
     recordRun(store, later);
-    expect(loadProfile(store)).toEqual({ version: 1, counters: { blasterShots: 10_000 }, badges: ['UltraLongRange'], magazineCapacity: 60 });
+    expect(loadProfile(store)).toMatchObject({ version: 2, counters: { blasterShots: 10_000 }, badges: ['UltraLongRange'], magazineCapacity: 60 });
+  });
+
+  it('keeps Hull Plates and Shield Upgrades for the next Endless run (design Section 7)', () => {
+    const store = storage();
+    const w = runWith('endless', hangarWith(0));
+    const pool = w.player.health;
+    if (pool === null) throw new Error('no health pool');
+    pool.hullMax = 150;
+    pool.shieldMax = 120;
+    pool.shieldRegen = 6;
+    recordRun(store, w);
+    recordRun(store, runWith('endless', hangarWith(0)));
+    expect(loadProfile(store).ship).toEqual({ shieldMax: 120, shieldRegen: 6, hullMax: 150 });
+    const next = runWith('endless', toSnapshot(loadProfile(store)));
+    expect(next.player.health).toMatchObject({ shield: 120, hull: 150, hullMax: 150 });
   });
 
   it('carries counters into the next run through the snapshot', () => {
@@ -117,15 +133,21 @@ describe('hangar profile (design Section 7)', () => {
 
   it('falls back to an empty profile when the stored one is invalid or newer', () => {
     const store = storage();
-    store.write(STORAGE_KEYS.hangar, { version: 1, counters: { blasterShots: -5 }, badges: [], magazineCapacity: 0 });
+    store.write(STORAGE_KEYS.hangar, { version: 2, counters: { blasterShots: -5 }, badges: [], magazineCapacity: 0, ship: { shieldMax: 0, shieldRegen: 0, hullMax: 0 } });
     expect(loadProfile(store)).toEqual(defaultProfile());
     store.write(STORAGE_KEYS.hangar, { version: 9, counters: {}, badges: [], magazineCapacity: 0 });
     expect(loadProfile(store)).toEqual(defaultProfile());
   });
 
-  it('loads a counter missing from an older save as 0', () => {
+  it('migrates a version 1 save: missing counters load as 0 and ship upgrades start at none', () => {
     const store = storage();
     store.write(STORAGE_KEYS.hangar, { version: 1, counters: {}, badges: ['FullBurst'], magazineCapacity: 20 });
-    expect(loadProfile(store)).toEqual({ version: 1, counters: { blasterShots: 0 }, badges: ['FullBurst'], magazineCapacity: 20 });
+    expect(loadProfile(store)).toEqual({
+      version: 2,
+      counters: { blasterShots: 0 },
+      badges: ['FullBurst'],
+      magazineCapacity: 20,
+      ship: { shieldMax: 0, shieldRegen: 0, hullMax: 0 },
+    });
   });
 });

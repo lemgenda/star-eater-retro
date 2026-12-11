@@ -58,7 +58,7 @@ describe('GameSession', () => {
     world.player.lives = 1;
     world.player.invulnerable = 0;
     world.flow.phase = 'active';
-    world.events.enqueue('player:hit', { livesLeft: 0, source: 'contact' });
+    world.events.enqueue('player:hit', { livesLeft: 0, source: 'contact', hullDestroyed: false });
     world.player.lives = 0;
     s.step(NO_INPUT, 1 / 60);
     expect(s.state).toBe('over');
