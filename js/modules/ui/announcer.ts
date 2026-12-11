@@ -1,4 +1,5 @@
 /** Polite live region, at most one message per 500 ms (spec 16). */
+import { PERK_TEXT } from './perk-text.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { GameEvents } from '../world/events.ts';
 import { t } from './i18n.ts';
@@ -83,6 +84,9 @@ export class Announcer {
       }),
       events.on('checkpoint:reached', (e) => {
         this.say(t('announce.checkpoint', { level: e.level }));
+      }),
+      events.on('perk:chosen', (e) => {
+        this.say(t('announce.perk', { perk: t(PERK_TEXT[e.perk].name) }));
       }),
     ];
     return () => {

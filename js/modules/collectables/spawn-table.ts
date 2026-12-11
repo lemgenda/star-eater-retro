@@ -11,6 +11,7 @@
 import type { CollectableKind } from '../config/schemas.ts';
 import type { SpawnTable } from '../config/spawn-tables.ts';
 import { passesSpawnRules } from './spawn-rules.ts';
+import { spawnItem } from './spawn-item.ts';
 import type { World } from '../world/types.ts';
 
 /** The table of the run's current mode. */
@@ -24,10 +25,10 @@ export const isEligible = (world: World, kind: CollectableKind): boolean =>
 export function rollChance(world: World, kind: CollectableKind): number {
   const table = activeTable(world);
   const misses = world.run.spawnTable.clocks[kind]?.misses ?? 0;
-  return Math.min(1, table.baseChance + ((table.items[kind]?.recovery ?? 0) / 100) * misses);
+  return Math.min(1, table.baseChance + ((spawnItem(world, kind)?.recovery ?? 0) / 100) * misses);
 }
 
-const rarityOf = (table: SpawnTable, kind: CollectableKind): number => table.items[kind]?.rarity ?? 0;
+const rarityOf = (world: World, kind: CollectableKind): number => spawnItem(world, kind)?.rarity ?? 0;
 
 function miss(world: World, kind: CollectableKind): void {
   const clock = world.run.spawnTable.clocks[kind];
@@ -43,7 +44,7 @@ export function rollTurn(world: World): CollectableKind[] {
     if (world.rng.chance(rollChance(world, kind))) winners.push(kind);
     else miss(world, kind);
   }
-  winners.sort((a, b) => rarityOf(table, b) - rarityOf(table, a));
+  winners.sort((a, b) => rarityOf(world, b) - rarityOf(world, a));
   for (const kind of winners.slice(table.maxSpawn)) miss(world, kind);
   return winners.slice(0, table.maxSpawn);
 }

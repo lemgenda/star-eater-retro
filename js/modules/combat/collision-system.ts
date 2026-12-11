@@ -7,6 +7,7 @@ import type { HazardShape, System, World } from '../world/types.ts';
 import { damageBoss, isShielded, knockPlayer, resolvePlayerHit } from './damage.ts';
 import { beamEnd, isBeamLive, isHazardLive } from './spawn.ts';
 import { hitDamage, projectileDamageKind } from '../endless/endless-damage.ts';
+import { perkBonus } from '../endless/perks.ts';
 
 export function shapeHits(shape: HazardShape, x: number, y: number, r: number): boolean {
   switch (shape.type) {
@@ -113,7 +114,8 @@ function bossContacts(world: World): void {
 function pickups(world: World): void {
   const p = world.player;
   const kinds = world.config.rules.collectables.kinds;
-  const reach = world.config.rules.player.pickupRadius;
+  // Magnet widens the pickup reach (design Section 8).
+  const reach = world.config.rules.player.pickupRadius * (1 + perkBonus(world, 'magnet'));
   let collected = false;
   for (const item of world.collectables) {
     if (item.dead || item.fadeIn > 0) continue;

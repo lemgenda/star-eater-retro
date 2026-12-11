@@ -1,0 +1,51 @@
+/**
+ * The run perk choice after a mini-boss (design Section 8). Shows the
+ * offered perks as buttons with their effect and how often each is
+ * already held; the dialog cannot be dismissed without a choice.
+ */
+import type { PerkId } from '../config/endless-schema.ts';
+import type { GameConfig } from '../config/game-config.ts';
+import { PERK_TEXT } from './perk-text.ts';
+import { byId, make } from './dom.ts';
+import { t } from './i18n.ts';
+import type { ModalController } from './modal-controller.ts';
+
+const isPerkId = (value: string): value is PerkId => value in PERK_TEXT;
+
+export class PerkModal {
+  readonly dialog = byId('dlg-perk', HTMLDialogElement);
+  readonly #choices = byId('perk-choices', HTMLElement);
+  readonly #config: GameConfig;
+  readonly #modals: ModalController;
+
+  constructor(config: GameConfig, modals: ModalController) {
+    this.#config = config;
+    this.#modals = modals;
+  }
+
+  /** Offer `choices`; resolves with the perk picked. */
+  async choose(choices: readonly PerkId[], held: Partial<Record<PerkId, number>>): Promise<PerkId> {
+    this.#choices.replaceChildren(...choices.map((id) => this.#button(id, held[id] ?? 0)));
+    const picked = await this.#modals.open(this.dialog, { dismissable: false });
+    const fallback = choices[0];
+    if (isPerkId(picked) && choices.includes(picked)) return picked;
+    if (fallback === undefined) throw new Error('No perks were offered');
+    return fallback;
+  }
+
+  #button(id: PerkId, held: number): HTMLButtonElement {
+    const value = this.#config.endless.perks.list.find((p) => p.id === id)?.value ?? 0;
+    const text = PERK_TEXT[id];
+    const button = make('button', undefined, 'button perk-choice');
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      this.#modals.close(this.dialog, id);
+    });
+    button.append(
+      make('strong', t(text.name)),
+      make('span', t(text.effect, { value: Math.round(value * 100), steps: value })),
+      make('span', held > 0 ? t('perk.held', { count: held }) : '', 'perk-held'),
+    );
+    return button;
+  }
+}

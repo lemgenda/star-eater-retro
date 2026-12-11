@@ -300,6 +300,14 @@
       </div>
     </dialog>
 
+    <dialog id="dlg-perk" class="modal" aria-labelledby="perk-title">
+      <div class="modal-body">
+        <h2 id="perk-title" data-i18n="perk.heading">Choose a perk</h2>
+        <p data-i18n="perk.note">The mini-boss is down. Pick one perk for the rest of this run.</p>
+        <div id="perk-choices" class="perk-choices"></div>
+      </div>
+    </dialog>
+
     <dialog id="dlg-rules" class="modal" aria-labelledby="rules-title">
       <div class="modal-body readable">
         <h2 id="rules-title" data-i18n="rules.heading">How to play</h2>
@@ -344,6 +352,10 @@
         <p class="field field-check">
           <input id="set-motion" name="motion" type="checkbox">
           <label for="set-motion" data-i18n="settings.reducedMotion">Reduce motion</label>
+        </p>
+        <p class="field field-check">
+          <input id="set-hold-toggle" name="holdToggle" type="checkbox">
+          <label for="set-hold-toggle" data-i18n="settings.holdToggle">Press to start and stop firing (instead of holding)</label>
         </p>
         <p class="field field-check">
           <input id="set-inversion" name="inversion" type="checkbox">

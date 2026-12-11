@@ -6,3 +6,4 @@
 @import url("components/starfield.css") layer(components);
 @import url("components/cutscene.css") layer(components);
 @import url("components/endings.css") layer(components);
+@import url("components/perks.css") layer(components);

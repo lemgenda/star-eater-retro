@@ -10,10 +10,14 @@ import { fraction, nonNegative, positive } from './schema-primitives.ts';
 const rarity = z.int().min(1).max(8);
 
 export const PERK_IDS = ['salvager', 'capacitor', 'plating', 'magnet', 'quartermaster'] as const;
+export type PerkId = (typeof PERK_IDS)[number];
 
 const rarityEntry = z.object({ cooldown: positive, recovery: positive });
-/** An Endless collectable: its rarity and, for consumables, the amount it gives. */
-const endlessItem = z.object({ rarity, amount: positive.optional() });
+/**
+ * An Endless collectable: its rarity, the amount it gives, and whether it
+ * is a consumable (the Quartermaster perk makes consumables commoner).
+ */
+const endlessItem = z.object({ rarity, amount: positive.optional(), consumable: z.boolean().optional() });
 
 export const endlessFileSchema = z.object({
   shield: z

@@ -26,6 +26,7 @@ function session(): { s: GameSession; storage: VersionedStorage; log: string[] }
     },
     gameOver: (_w: World, canContinue) => log.push(`over:${String(canContinue)}`),
     victory: () => log.push('victory'),
+    perkOffer: () => log.push('perk'),
   });
   return { s, storage, log };
 }

@@ -7,6 +7,7 @@
 import { addEnergy, isEnergyFull } from '../weapons/energy-cell.ts';
 import { addBullets, isMagazineFull } from '../weapons/magazine.ts';
 import type { EnemyState, World } from '../world/types.ts';
+import { perkBonus } from './perks.ts';
 
 export function onEndlessKill(world: World, enemy: EnemyState): void {
   const run = world.run;
@@ -14,13 +15,15 @@ export function onEndlessKill(world: World, enemy: EnemyState): void {
   if (run.plan.kind === 'normal') run.progress += 1;
   run.streak += 1;
   if (run.streak % rules.purpleStreak === 0) run.purpleDue += 1;
+  // Salvager raises both scrap chances (design Section 8).
+  const salvage = 1 + perkBonus(world, 'salvager');
   const bullet = rules.drops.bullet;
-  if (run.arsenal.capacity > 0 && !isMagazineFull(world) && world.rng.chance(bullet.chance)) {
+  if (run.arsenal.capacity > 0 && !isMagazineFull(world) && world.rng.chance(Math.min(1, bullet.chance * salvage))) {
     addBullets(world, bullet.amount);
     world.events.enqueue('scrap:collected', { kind: 'bullet', from: { ...enemy.pos } });
   }
   const energy = rules.drops.energy;
-  if (run.arsenal.energyCapacity > 0 && !isEnergyFull(world) && world.rng.chance(energy.chance)) {
+  if (run.arsenal.energyCapacity > 0 && !isEnergyFull(world) && world.rng.chance(Math.min(1, energy.chance * salvage))) {
     addEnergy(world, energy.amount);
     world.events.enqueue('scrap:collected', { kind: 'energy', from: { ...enemy.pos } });
   }

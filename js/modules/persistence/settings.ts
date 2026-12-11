@@ -38,6 +38,8 @@ export const settingsSchema = z.object({
   disableInversion: z.boolean(),
   readableFont: z.boolean(),
   singleKeyShortcuts: z.boolean(),
+  /** Press to start and stop hold-to-fire weapons; defaults off for older saves. */
+  holdToggle: z.boolean().default(false),
   assist: z.boolean(),
   playerName: z.string().max(12),
   bindings,
@@ -54,6 +56,7 @@ export const defaultSettings = (): Settings => ({
   disableInversion: false,
   readableFont: false,
   singleKeyShortcuts: true,
+  holdToggle: false,
   assist: false,
   playerName: '',
   bindings: Object.fromEntries(ACTIONS.map((a) => [a, [...DEFAULT_BINDINGS[a]]])) as Record<Action, string[]>,

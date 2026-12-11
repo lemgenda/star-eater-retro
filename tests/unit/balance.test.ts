@@ -1,0 +1,115 @@
+/**
+ * Balance guard (design Sections 2 and 5): a headless economy model that
+ * derives play-time targets from the data files, so tuning a number cannot
+ * silently break the design. Hours are hours of Endless play.
+ */
+import { describe, expect, it } from 'vitest';
+import type { SpawnTableItem } from '../../js/modules/config/spawn-tables.ts';
+import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
+import { hitDamage } from '../../js/modules/endless/endless-damage.ts';
+import { campaignEnd, planLevel } from '../../js/modules/progression/level-planner.ts';
+import type { World } from '../../js/modules/world/types.ts';
+import { config, newWorld } from '../helpers/world.ts';
+
+const cfg = config();
+const HOUR = 3600;
+const table = cfg.spawnTables.endless;
+
+/** Expected seconds between appearances: cooldown, then 15 s turns until a roll succeeds. */
+function appearanceInterval(item: SpawnTableItem): number {
+  let survive = 1;
+  let turns = 0;
+  for (let misses = 0; survive > 1e-9; misses++) {
+    turns += survive;
+    survive *= 1 - Math.min(1, table.baseChance + (item.recovery / 100) * misses);
+  }
+  return item.cooldown + turns * table.spawnTime;
+}
+
+function item(kind: keyof typeof table.items): SpawnTableItem {
+  const entry = table.items[kind];
+  if (entry === undefined) throw new Error(`no Endless item ${kind}`);
+  return entry;
+}
+
+const hoursToMax = (kind: keyof typeof table.items, steps: number): number => (steps * appearanceInterval(item(kind))) / HOUR;
+
+function worldAtSector(sector: number): World {
+  const w = newWorld({ mode: 'endless', startLevel: campaignEnd(cfg) + 1 });
+  w.run.level = campaignEnd(cfg) + sector;
+  w.run.plan = planLevel(cfg, w.run.level, w.rng);
+  return w;
+}
+
+describe('economy: milestone hours (design Sections 2.1 and 2.2)', () => {
+  const blaster = cfg.arsenal.starBlaster;
+  const fabricatorPerHour = HOUR / blaster.fabricatorInterval;
+  const blasterMilestones = Object.values(blaster.stats).map((s) => s.milestone);
+
+  it('the Ammo Fabricator alone brings the gun milestones within 3 to 14 hours of firing', () => {
+    expect(Math.min(...blasterMilestones) / fabricatorPerHour).toBeGreaterThanOrEqual(3);
+    expect(Math.max(...blasterMilestones) / fabricatorPerHour).toBeLessThanOrEqual(14);
+  });
+
+  it('the reactor alone brings the beam badges, Dual Laser included, within 0.5 to 11 hours', () => {
+    const reactorPerHour = cfg.arsenal.noseBeam.energy.reactorRegen * HOUR;
+    const beam = [...Object.values(cfg.arsenal.noseBeam.stats).map((s) => s.milestone), cfg.arsenal.noseBeam.dualLaser.milestone];
+    expect(Math.min(...beam) / reactorPerHour).toBeGreaterThanOrEqual(0.5);
+    expect(Math.max(...beam) / reactorPerHour).toBeLessThanOrEqual(11);
+  });
+
+  it('pickups alone stay top-ups: under 5 percent of the fabricator income', () => {
+    const c = cfg.endless.collectables;
+    const pickupsPerHour =
+      ((c.bullet.amount ?? 0) * HOUR) / appearanceInterval(item('bullet')) +
+      ((c.bulletPack.amount ?? 0) * HOUR) / appearanceInterval(item('bulletPack'));
+    expect(pickupsPerHour).toBeGreaterThan(0);
+    expect(pickupsPerHour / fabricatorPerHour).toBeLessThan(0.05);
+  });
+});
+
+describe('economy: upgrade grind lengths (design Section 2.3)', () => {
+  const mag = cfg.arsenal.starBlaster.magazine;
+  const energy = cfg.arsenal.noseBeam.energy;
+  const e = cfg.endless;
+  const cases = [
+    ['ammoStorage', (mag.maxCapacity - mag.unlockCapacity) / mag.storageStep, 4.7],
+    ['batteryBank', (energy.maxCapacity - energy.unlockCapacity) / energy.bankStep, 11.8],
+    ['hullPlate', (e.hull.max - e.hull.start) / e.hull.plateStep, 4.8],
+    ['shieldUpgrade', (e.shield.max - e.shield.start) / e.shield.upgradeStep, 5.9],
+  ] as const;
+
+  it.each(cases)('%s maxes out within 25 percent of the design target', (kind, steps, target) => {
+    const hours = hoursToMax(kind, steps);
+    expect(hours).toBeGreaterThan(target * 0.75);
+    expect(hours).toBeLessThan(target * 1.25);
+  });
+});
+
+describe('survival: time to death per sector (design Section 5)', () => {
+  const freshPool = cfg.endless.shield.start + cfg.endless.hull.start;
+  const fullPool = cfg.endless.shield.max + cfg.endless.hull.max;
+
+  it('a fresh ship survives at least 10 enemy bullets up to sector 100', () => {
+    for (const sector of [1, 50, 100]) {
+      expect(freshPool / hitDamage(worldAtSector(sector), 'bullet', 0)).toBeGreaterThanOrEqual(10);
+    }
+  });
+
+  it('a fully upgraded ship survives at least 20 enemy bullets at sector 300', () => {
+    expect(fullPool / hitDamage(worldAtSector(300), 'bullet', 0)).toBeGreaterThanOrEqual(20);
+  });
+
+  it('a fresh ship survives at least 4 boss contacts at sector 1', () => {
+    expect(freshPool / hitDamage(worldAtSector(1), 'bossContact', 0)).toBeGreaterThanOrEqual(4);
+  });
+
+  it('the mastered gun keeps the weakest enemy at two shots or fewer up to sector 100', () => {
+    const best = cfg.arsenal.starBlaster.stats.damage.best;
+    const w = worldAtSector(100);
+    const def = w.config.enemiesByIndex[0];
+    if (def === undefined) throw new Error('no enemies');
+    const enemy = createEnemy(w, def, { x: 0, y: 0 }, w.run.plan.scaling, false);
+    expect(Math.ceil(enemy.hp / best)).toBeLessThanOrEqual(2);
+  });
+});

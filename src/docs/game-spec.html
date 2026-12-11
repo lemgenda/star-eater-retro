@@ -78,6 +78,12 @@
 <li>Ion Pulse in Endless: radius 225 to 400 px (milestone 250), damage 20 to 100 (milestone 400), never below the campaign value it replaces (extended: 300 px, 20). Endless bosses take the pulse damage instead of fixed hits.</li>
 <li>Star Power in Endless: no instant kill on contact and no boss knockback; an aura burns every enemy and boss within its radius plus their body, at 50 to 200 damage per second (milestone 1200) in 24 to 60 px (milestone 800). The tick burns at the stats earned before it.</li>
 </ul>
+<h3>Run perks (data/endless.json)</h3>
+<ul>
+<li>Leaving a mini-boss sector offers <code>perks.choices</code> (3) distinct perks drawn with the run's seeded generator; the session enters the <code>choosing</code> state and the simulation does not step until one is taken. Perks stack per pick, last through continues and are not saved.</li>
+<li>Salvager: bullet and energy scrap chances times 1 + 0.5 per pick (capped at 1). Capacitor: reactor times 1 + 0.5. Plating: shield regeneration times 1 + 0.25. Magnet: pickup radius times 1 + 0.5. Quartermaster: items marked <code>consumable</code> (Welding Set, Bullet, Battery Pack, Bullet Pack) roll one rarity lower per pick, down to 1, with that rarity's cooldown and recovery.</li>
+<li>Balance guard: <code>tests/unit/balance.test.ts</code> derives milestone hours, pickup income, upgrade grind lengths and hits to death from the data files.</li>
+</ul>
 <h3>Mastery and hangar profile</h3>
 <ul>
 <li>Every stat that grows follows s(n) = start + (best - start) min(1, n / N)^0.6, with n uses and the milestone N (<code>masteryExponent</code>).</li>
@@ -148,6 +154,7 @@
 <li>Every dialog is a native modal <code>dialog</code> with focus return; Escape closes only dialogs that do not need an explicit choice.</li>
 <li>HUD values are labelled text; a polite live region announces events at most every 500 ms.</li>
 <li>Telegraphs use shape and pattern as well as colour; enemy variants carry pips.</li>
+<li>The hold toggle setting (<code>holdToggle</code>, off by default; older saves load with it off) turns the held fire and beam inputs into press-to-start, press-to-stop latches (<code>js/modules/input/hold-toggle.ts</code>).</li>
 <li>The Reduce motion setting (off by default; the system setting is not followed, since motion is the game) stills the CSS starfield, the pickup float and sway, boss cutscenes and ending scenes, thins the thruster flame and stops shake. Blinks and warnings stay at 2 per second, and a boss defeat fires one flash.</li>
 <li>Remappable keys, keyboard, touch and gamepad input, reduced motion, a readable font option, and a switch for control inversion.</li>
 <li>Pauses on tab switch or loss of focus; audio is suspended while the page is hidden.</li>

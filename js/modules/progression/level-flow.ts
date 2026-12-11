@@ -7,6 +7,7 @@ import { freeEnemyResources, queuePopulation } from '../enemies/director.ts';
 import { REWARD_IDS } from '../config/schemas.ts';
 import { grantReward } from '../powerups/powerup-system.ts';
 import { sectorCleared } from '../endless/sector-flow.ts';
+import { offerPerks } from '../endless/perks.ts';
 import { restoreStoredEnergy } from '../weapons/energy-cell.ts';
 import { resetBeam } from '../weapons/nose-beam.ts';
 import { fitHull } from '../endless/survival.ts';
@@ -62,7 +63,11 @@ export function advanceLevel(world: World): void {
   run.level += 1;
   run.maxLevel = Math.max(run.maxLevel, run.level);
   run.plan = planLevel(world.config, run.level, world.rng);
-  if (wasMiniBoss) setCheckpoint(world);
+  if (wasMiniBoss) {
+    setCheckpoint(world);
+    // A beaten mini-boss earns a run perk; the session holds play until one is chosen.
+    offerPerks(world);
+  }
   startLevel(world);
 }
 

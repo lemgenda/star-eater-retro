@@ -32,11 +32,14 @@ export function drainPool(pool: HealthPool, amount: number): number {
   return fromHull;
 }
 
-/** Advance timers and regenerate the shield once calm for `regenDelay` seconds. */
-export function regenPool(pool: HealthPool, dt: number, regenDelay: number): void {
+/**
+ * Advance timers and regenerate the shield once calm for `regenDelay`
+ * seconds, at `rate` times its regeneration (the Plating perk).
+ */
+export function regenPool(pool: HealthPool, dt: number, regenDelay: number, rate = 1): void {
   pool.calm += dt;
   pool.contactGrace = Math.max(0, pool.contactGrace - dt);
-  if (pool.calm >= regenDelay) pool.shield = Math.min(pool.shieldMax, pool.shield + pool.shieldRegen * dt);
+  if (pool.calm >= regenDelay) pool.shield = Math.min(pool.shieldMax, pool.shield + pool.shieldRegen * rate * dt);
 }
 
 export const isDestroyed = (pool: HealthPool): boolean => pool.hull <= 0;

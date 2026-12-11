@@ -1,6 +1,6 @@
 /**
- * App-level run lifecycle (guide 6.4): title, playing, paused, game over,
- * victory. Owns the World and the run ticket; the UI talks only to this.
+ * App-level run lifecycle (guide 6.4): title, playing, paused, choosing a
+ * run perk, game over, victory. Owns the World and the run ticket; the UI talks only to this.
  */
 import type { RunTicket } from '../../../shared/leaderboard-contract.ts';
 import type { GameConfig } from '../config/game-config.ts';
@@ -10,16 +10,19 @@ import { updateMeta } from '../persistence/meta-progress.ts';
 import { loadProfile, recordRun, toSnapshot } from '../profile/hangar-profile.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 import { canContinue, continueFromCheckpoint, enterEndless } from '../progression/level-flow.ts';
+import type { PerkId } from '../config/endless-schema.ts';
+import { choosePerk } from '../endless/perks.ts';
 import { startRun, stepWorld } from '../simulation/simulation.ts';
 import type { GameMode, InputSnapshot, SimulationOptions, World } from '../world/types.ts';
 
-export type SessionState = 'title' | 'starting' | 'playing' | 'paused' | 'over' | 'victory';
+export type SessionState = 'title' | 'starting' | 'playing' | 'paused' | 'choosing' | 'over' | 'victory';
 
 const TRANSITIONS: Readonly<Record<SessionState, readonly SessionState[]>> = {
   title: ['starting'],
   starting: ['playing', 'title'],
-  playing: ['paused', 'over', 'victory', 'title'],
+  playing: ['paused', 'choosing', 'over', 'victory', 'title'],
   paused: ['playing', 'title'],
+  choosing: ['playing', 'title'],
   over: ['playing', 'title'],
   victory: ['playing', 'title'],
 };
@@ -29,6 +32,8 @@ export interface SessionHooks {
   attach(world: World): () => void;
   gameOver(world: World, canContinue: boolean): void;
   victory(world: World): void;
+  /** A mini-boss fell: show the offered run perks; play waits for `choosePerk`. */
+  perkOffer(world: World, choices: readonly PerkId[]): void;
 }
 
 export interface StartOptions {
@@ -98,6 +103,11 @@ export class GameSession {
       }
       this.#hooks.gameOver(world, e.canContinue);
     });
+    world.events.on('perk:offered', (e) => {
+      if (this.fsm.state !== 'playing') return;
+      this.fsm.transition('choosing');
+      this.#hooks.perkOffer(world, e.choices);
+    });
     world.events.on('game:victory', () => {
       if (this.fsm.state !== 'playing') return;
       this.fsm.transition('victory');
@@ -116,6 +126,13 @@ export class GameSession {
 
   resume(): void {
     if (this.fsm.state === 'paused') this.fsm.transition('playing');
+  }
+
+  /** Take an offered run perk and resume play. */
+  choosePerk(id: PerkId): void {
+    const world = this.#world;
+    if (world === null || this.fsm.state !== 'choosing') return;
+    if (choosePerk(world, id)) this.fsm.transition('playing');
   }
 
   continueRun(): void {

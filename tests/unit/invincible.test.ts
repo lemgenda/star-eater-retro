@@ -61,6 +61,7 @@ describe('invincible player', () => {
       attach: () => () => undefined,
       gameOver: () => undefined,
       victory: () => undefined,
+      perkOffer: () => undefined,
     });
     await session.start({ mode: 'campaign', assist: false, name: 'Tester', options: { disableInversion: false, invincible: true } });
     const world = session.world;
@@ -81,6 +82,7 @@ describe('invincible player', () => {
       attach: () => () => undefined,
       gameOver: () => undefined,
       victory: () => undefined,
+      perkOffer: () => undefined,
     });
     await session.start({ mode: 'campaign', assist: false, name: 'Tester', options: { disableInversion: false } });
     const world = session.world;
@@ -98,6 +100,7 @@ describe('invincible player', () => {
       attach: () => () => undefined,
       gameOver: () => undefined,
       victory: () => undefined,
+      perkOffer: () => undefined,
     });
     await session.start({ mode: 'campaign', assist: false, name: 'Tester', options: { disableInversion: false }, startLevel: 75 });
     expect(session.world?.run.level).toBe(75);

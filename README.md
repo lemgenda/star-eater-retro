@@ -23,6 +23,57 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.16.0] - 2026-12-11
+
+#### Features & Architecture (v0.16.0)
+
+- **[FEAT] Endless: Run Perks After Mini-Bosses**
+  (`js/modules/endless/perks.ts`, `js/modules/ui/perk-modal.ts`,
+  `js/modules/collectables/spawn-item.ts`)
+  - **Mechanism**: Leaving a mini-boss sector offers 3 distinct perks drawn
+    with the run's seeded generator; the session enters `choosing` and the
+    simulation waits. Each pick adds its value: Salvager (scrap chance
+    $\times (1 + 0.5k)$), Capacitor (reactor), Plating (shield
+    regeneration), Magnet (pickup radius), Quartermaster (consumables one
+    rarity step commoner per pick, down to 1).
+  - **Control Planes**: GUI `dlg-perk`, `perk-choices`.
+  - **Invariants & Config**: `endless.perks.choices`, `endless.perks.list`,
+    `endless.collectables.*.consumable`; events `perk:offered`,
+    `perk:chosen`; `RunState.perks`, `RunState.perkOffer`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Accessibility: Hold-to-Fire Toggle**
+  (`js/modules/input/hold-toggle.ts`, `js/modules/persistence/settings.ts`)
+  - **Mechanism**: With the setting on, each press of fire or beam starts
+    or stops firing instead of holding.
+  - **Control Planes**: GUI `set-hold-toggle`.
+  - **Invariants & Config**: `Settings.holdToggle`, default `false`; older
+    saves load with it off.
+  - **Status**: `ACTIVE`
+- **[FEAT] Balance: Headless Economy Guard**
+  (`tests/unit/balance.test.ts`)
+  - **Mechanism**: Derives milestone hours from the fabricator and reactor,
+    pickup income, upgrade grind lengths from the expected appearance
+    interval $c + 15 \sum_k \prod_{j<k} (1 - p_j)$ and hits to death per
+    sector, and asserts the design targets.
+  - **Control Planes**: CLI `npm test`.
+  - **Invariants & Config**: Reads `data/arsenal.json` and
+    `data/endless.json`; grind lengths within 25% of design Section 2.3.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.16.0)
+
+- **[BOUNDARY] Endless: Perks Are Run-Only**
+  (`js/modules/endless/perks.ts`)
+  - **Limitation**: Perks never apply in the campaign and are not saved in
+    the hangar profile; a new run starts with none.
+  - **Enforcement**: `offerPerks` runs only for Endless mini-boss sectors;
+    `spawnItem` ignores Quartermaster outside Endless Mode.
+
+#### Terminology & Glossary (v0.16.0)
+
+- **[TERM] Perk**: A run-only bonus chosen after a mini-boss; picking the
+  same perk again stacks its value.
+
 ### [v0.15.0] - 2026-12-11
 
 #### Features & Architecture (v0.15.0)

@@ -398,13 +398,20 @@ these differences from the plan:
 - Endless Star Power burns by aura and no longer ends on a boss; the
   campaign keeps the instant kill and the boss hit.
 
-Remaining for phase 7:
+Phase 7 is implemented in v0.16.0:
 
-- Ion Pulse and Star Power damage and growth.
-- Perk choice modal after mini-bosses.
-- Balance: a headless economy simulation test that asserts the design
-  targets (milestone hours, ammunition income, time to death per sector)
-  from the config, so tuning the data cannot silently break them.
+- `js/modules/endless/perks.ts`: after each mini-boss the session enters a
+  `choosing` state and `dlg-perk` offers three seeded perks. Perks stack
+  per pick, last through continues and are not saved. Quartermaster acts
+  on collectables marked `consumable` in `data/endless.json`.
+- `tests/unit/balance.test.ts`: a headless economy model derives milestone
+  hours (fabricator, reactor), pickup income, upgrade grind lengths
+  (within 25% of Section 2.3) and hits to death per sector from the data.
+- Section 11 hold-to-fire toggle: setting `holdToggle` and
+  `js/modules/input/hold-toggle.ts`.
+- Audio and the leaderboard need no change: perk choices reuse existing
+  sounds and the Endless board shipped in phase 4. A play-test of the
+  numbers remains with the owner.
 
 ## 11. Accessibility
 

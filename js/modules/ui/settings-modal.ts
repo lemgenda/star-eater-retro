@@ -18,6 +18,7 @@ export class SettingsModal {
   readonly #inversion = byId('set-inversion', HTMLInputElement);
   readonly #font = byId('set-font', HTMLInputElement);
   readonly #single = byId('set-single', HTMLInputElement);
+  readonly #holdToggle = byId('set-hold-toggle', HTMLInputElement);
   readonly #keys = byId('keys-body', HTMLElement);
   readonly #options: SettingsModalOptions;
   #listening: Action | null = null;
@@ -71,6 +72,7 @@ export class SettingsModal {
       disableInversion: this.#inversion.checked,
       readableFont: this.#font.checked,
       singleKeyShortcuts: this.#single.checked,
+      holdToggle: this.#holdToggle.checked,
     });
     if (relabel) this.render();
   }
@@ -85,6 +87,7 @@ export class SettingsModal {
     this.#inversion.checked = s.disableInversion;
     this.#font.checked = s.readableFont;
     this.#single.checked = s.singleKeyShortcuts;
+    this.#holdToggle.checked = s.holdToggle;
     this.#keys.replaceChildren();
     for (const action of ACTIONS) {
       const row = make('tr');

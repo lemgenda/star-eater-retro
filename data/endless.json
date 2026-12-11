@@ -41,11 +41,11 @@
   "collectables": {
     "greenStar": { "rarity": 2 },
     "blueStar": { "rarity": 3 },
-    "weldingSet": { "rarity": 3 },
-    "bullet": { "rarity": 4, "amount": 1 },
+    "weldingSet": { "rarity": 3, "consumable": true },
+    "bullet": { "rarity": 4, "amount": 1, "consumable": true },
     "ammoStorage": { "rarity": 6 },
-    "batteryPack": { "rarity": 6, "amount": 50 },
-    "bulletPack": { "rarity": 7, "amount": 5 },
+    "batteryPack": { "rarity": 6, "amount": 50, "consumable": true },
+    "bulletPack": { "rarity": 7, "amount": 5, "consumable": true },
     "batteryBank": { "rarity": 7 },
     "hullPlate": { "rarity": 7 },
     "shieldUpgrade": { "rarity": 8 }

@@ -12,7 +12,7 @@ import type { World } from '../world/types.ts';
 
 export type SpawnRule = (world: World, kind: CollectableKind) => boolean;
 
-const item = (world: World, kind: CollectableKind) => world.config.spawnTables[world.run.mode].items[kind];
+import { spawnItem as item } from './spawn-item.ts';
 
 export const reachedLevel: SpawnRule = (world, kind) => world.run.level >= (item(world, kind)?.fromLevel ?? Infinity);
 

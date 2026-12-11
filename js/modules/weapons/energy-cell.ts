@@ -4,6 +4,7 @@
  * and kill scrap fill it, and in Endless Mode the reactor regenerates it.
  * Every change emits `energy:changed`.
  */
+import { perkBonus } from '../endless/perks.ts';
 import type { World } from '../world/types.ts';
 
 const energyRules = (world: World) => world.config.arsenal.noseBeam.energy;
@@ -64,9 +65,10 @@ export function restoreStoredEnergy(world: World): void {
   changed(world);
 }
 
-/** The reactor: `reactorRegen` energy per second while the cell has room. */
+/** The reactor: `reactorRegen` energy per second (more with Capacitor) while the cell has room. */
 export function runReactor(world: World, dt: number): void {
   const a = world.run.arsenal;
   if (a.energyCapacity <= 0 || isEnergyFull(world)) return;
-  a.energy = Math.min(a.energyCapacity, a.energy + energyRules(world).reactorRegen * dt);
+  const regen = energyRules(world).reactorRegen * (1 + perkBonus(world, 'capacitor'));
+  a.energy = Math.min(a.energyCapacity, a.energy + regen * dt);
 }

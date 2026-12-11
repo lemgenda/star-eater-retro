@@ -5,6 +5,7 @@
  */
 import { newHealthPool, regenPool, shipUpgradesOf } from '../combat/health-pool.ts';
 import { addBullets, isMagazineFull } from '../weapons/magazine.ts';
+import { perkBonus } from './perks.ts';
 import type { ShipUpgrades, System, World } from '../world/types.ts';
 
 const best = (a: ShipUpgrades, b: ShipUpgrades): ShipUpgrades => ({
@@ -36,7 +37,7 @@ export const survivalSystem: System = {
   update(world, dt) {
     const pool = world.player.health;
     if (pool === null || world.run.mode !== 'endless' || !playing(world)) return;
-    regenPool(pool, dt, world.config.endless.shield.regenDelay);
+    regenPool(pool, dt, world.config.endless.shield.regenDelay, 1 + perkBonus(world, 'plating'));
     if (world.flow.phase === 'active') world.run.sectorTime += dt;
     const a = world.run.arsenal;
     if (!a.blaster || isMagazineFull(world)) {

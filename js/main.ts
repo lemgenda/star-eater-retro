@@ -13,6 +13,7 @@ import { SynthAudio } from './modules/audio/synth-audio.ts';
 import { ConfigError, loadConfig, type GameConfig } from './modules/config/game-config.ts';
 import { startLoop } from './modules/core/game-loop.ts';
 import { errorContext, logger } from './modules/core/logger.ts';
+import { HoldToggle } from './modules/input/hold-toggle.ts';
 import { GamepadInput, readSnapshot } from './modules/input/input-snapshot.ts';
 import { KeyboardInput } from './modules/input/keyboard-input.ts';
 import { TouchInput } from './modules/input/touch-input.ts';
@@ -36,6 +37,7 @@ import { Hud } from './modules/ui/hud.ts';
 import { pickLocale, setLocale, t } from './modules/ui/i18n.ts';
 import { ModalController } from './modules/ui/modal-controller.ts';
 import { Parallax } from './modules/ui/parallax.ts';
+import { PerkModal } from './modules/ui/perk-modal.ts';
 import { SettingsModal } from './modules/ui/settings-modal.ts';
 import type { World } from './modules/world/types.ts';
 
@@ -121,9 +123,12 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     applySettings();
   };
   const settingsModal = new SettingsModal({ get: () => settings, change: changeSettings });
+  const perkModal = new PerkModal(config, modals);
 
   const session = new GameSession(config, leaderboard, storage, {
     attach(world: World) {
+      fireToggle.reset();
+      beamToggle.reset();
       effects.clear();
       hud.reset();
       const offs = [
@@ -140,6 +145,11 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     },
     victory(world) {
       void showVictory(world);
+    },
+    perkOffer(world, choices) {
+      void perkModal.choose(choices, world.run.perks).then((id) => {
+        session.choosePerk(id);
+      });
     },
   });
 
@@ -359,12 +369,23 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     },
   );
 
+  const fireToggle = new HoldToggle();
+  const beamToggle = new HoldToggle();
   let last = performance.now();
   startLoop({
     step(dt) {
       pad.poll(navigator.getGamepads());
       if (pad.takePause()) togglePause();
-      session.step(readSnapshot(keyboard, touch, pad), dt);
+      const snap = readSnapshot(keyboard, touch, pad);
+      if (session.state !== 'playing') return;
+      session.step(
+        {
+          ...snap,
+          fireHeld: fireToggle.update(snap.fireHeld, settings.holdToggle),
+          beamHeld: beamToggle.update(snap.beamHeld, settings.holdToggle),
+        },
+        dt,
+      );
     },
     render(alpha) {
       const now = performance.now();

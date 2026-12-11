@@ -1,0 +1,27 @@
+/* Run perk choice after a mini-boss (design Section 8). */
+.perk-choices {
+  display: grid;
+  gap: var(--space);
+}
+
+.perk-choice {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  text-align: start;
+}
+
+.perk-choice strong {
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+}
+
+.perk-held {
+  color: var(--muted);
+}
+
+.perk-held:empty {
+  display: none;
+}

@@ -5,6 +5,7 @@ import type {
   EnemyTypeId,
   RewardId,
 } from '../config/schemas.ts';
+import type { PerkId } from '../config/endless-schema.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { ChosenAttack, EntityId, FlowPhase, NoseBeamStatus, PowerStatus } from './types.ts';
 
@@ -65,6 +66,8 @@ export interface GameEvents {
   'score:changed': { score: number; delta: number };
   'combo:changed': { combo: number };
   'checkpoint:reached': { level: number; score: number };
+  'perk:offered': { choices: readonly PerkId[] };
+  'perk:chosen': { perk: PerkId; count: number };
   'game:over': { score: number; level: number; canContinue: boolean };
   'game:victory': { score: number };
   'design:warning': { message: string };

@@ -78,6 +78,12 @@
 <li>Ionski puls u beskonačnom načinu: polumjer 225 do 400 px (prekretnica 250), šteta 20 do 100 (prekretnica 400), nikad ispod vrijednosti kampanje koju zamjenjuje (pojačano: 300 px, 20). Bossovi u beskonačnom načinu primaju štetu pulsa umjesto fiksnih pogodaka.</li>
 <li>Zvjezdana moć u beskonačnom načinu: nema trenutnog uništenja dodirom ni odbijanja od bossa; aura prži svakog neprijatelja i bossa unutar svog polumjera uvećanog za njihovo tijelo, sa 50 do 200 štete u sekundi (prekretnica 1200) u 24 do 60 px (prekretnica 800). Takt prži sa svojstvima zarađenima prije njega.</li>
 </ul>
+<h3>Pogodnosti igre (data/endless.json)</h3>
+<ul>
+<li>Izlazak iz sektora mini-bossa nudi <code>perks.choices</code> (3) različite pogodnosti izvučene generatorom igre sa sjemenom; sesija ulazi u stanje <code>choosing</code> i simulacija ne napreduje dok se jedna ne odabere. Pogodnosti se zbrajaju po odabiru, traju kroz nastavke i ne spremaju se.</li>
+<li>Skupljač olupina: šanse za olupine metaka i energije puta 1 + 0,5 po odabiru (najviše 1). Kondenzator: reaktor puta 1 + 0,5. Oplata: punjenje štita puta 1 + 0,25. Magnet: polumjer skupljanja puta 1 + 0,5. Intendant: predmeti označeni s <code>consumable</code> (komplet za zavarivanje, metak, baterija, paket metaka) bacaju se jedan stupanj rjeđosti niže po odabiru, najniže 1, s vremenom čekanja i oporavkom te rjeđosti.</li>
+<li>Zaštita ravnoteže: <code>tests/unit/balance.test.ts</code> iz podatkovnih datoteka izvodi sate do prekretnica, prihod od predmeta, trajanje nadogradnji i pogotke do uništenja.</li>
+</ul>
 <h3>Majstorstvo i profil hangara</h3>
 <ul>
 <li>Svako svojstvo koje raste slijedi s(n) = početak + (najbolje - početak) min(1, n / N)^0,6, uz n uporaba i prekretnicu N (<code>masteryExponent</code>).</li>
@@ -148,6 +154,7 @@
 <li>Svaki prozor je izvorni modalni <code>dialog</code> s vraćanjem fokusa; Escape zatvara samo prozore koji ne traže izričit odabir.</li>
 <li>Vrijednosti na ekranu su označeni tekst; pristojna živa regija najavljuje događaje najviše svakih 500 ms.</li>
 <li>Najave uz boju koriste i oblik i uzorak; verzije neprijatelja imaju točkice.</li>
+<li>Postavka pritiska za pucanje (<code>holdToggle</code>, isključena prema zadanim postavkama; starija spremanja učitavaju se s njom isključenom) pretvara držanje pucanja i zrake u zasun koji se pokreće i zaustavlja pritiskom (<code>js/modules/input/hold-toggle.ts</code>).</li>
 <li>Postavka Smanji kretanje (isključena prema zadanim postavkama; postavka sustava se ne prati, jer je kretanje bit igre) umiruje CSS zvjezdano nebo, lebdenje i njihanje predmeta, scene bossova i završne scene, smanjuje plamen potisnika i zaustavlja tresenje. Treptanja i upozorenja ostaju na 2 u sekundi, a poraz bossa daje jedan bljesak.</li>
 <li>Promjenjive tipke, unos tipkovnicom, dodirom i gamepadom, smanjeno kretanje, opcija čitljivijeg fonta i prekidač za obrtanje kontrola.</li>
 <li>Pauzira se pri promjeni kartice ili gubitku fokusa; zvuk je zaustavljen dok je stranica skrivena.</li>

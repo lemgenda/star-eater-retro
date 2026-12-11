@@ -13,6 +13,7 @@ import type {
   RewardId,
   WeightedBossAttack,
 } from '../config/schemas.ts';
+import type { PerkId } from '../config/endless-schema.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { Rng } from '../core/rng.ts';
 import type { Vec2 } from '../core/vec2.ts';
@@ -405,6 +406,10 @@ export interface RunState {
   purpleDue: number;
   /** Endless Mode: active seconds spent in the current sector. */
   sectorTime: number;
+  /** Endless Mode: run perks taken so far, by how many times each was picked. */
+  perks: Partial<Record<PerkId, number>>;
+  /** Endless Mode: the perks offered after a mini-boss, until one is chosen. */
+  perkOffer: readonly PerkId[] | null;
   readonly hangar: HangarSnapshot;
   mastery: MasteryState;
   bossesDefeated: number;
