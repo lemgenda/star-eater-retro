@@ -88,6 +88,9 @@ export class ChipVoices implements NoteSink {
     const decayEnd = at + inst.attack + inst.decay;
     const holdEnd = Math.max(decayEnd, at + gate);
     const end = holdEnd + inst.release;
+    // A GainNode starts at 1: without this, cutting a note that is queued but
+    // not yet started (its events cancelled) would sound a full-level blip.
+    amp.gain.value = 0;
     amp.gain.setValueAtTime(0, at);
     amp.gain.linearRampToValueAtTime(peak, at + inst.attack);
     amp.gain.linearRampToValueAtTime(peak * inst.sustain, decayEnd);
@@ -149,7 +152,9 @@ export class ChipVoices implements NoteSink {
       cut: (when: number) => {
         amp.gain.cancelScheduledValues(when);
         amp.gain.setTargetAtTime(0, when, CUT_FADE);
-        for (const src of sources) src.stop(Math.min(end + 0.02, when + CUT_FADE * 6));
+        // A note still waiting to start is dropped; a sounding one fades out.
+        const stopAt = when <= at ? at : Math.min(end + 0.02, when + CUT_FADE * 6);
+        for (const src of sources) src.stop(stopAt);
       },
     };
   }

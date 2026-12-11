@@ -23,6 +23,41 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.6.1] - 2026-12-11
+
+#### Pathologies & Remediations (v0.6.1)
+
+- **[PATHOLOGY-NEW] Two Copies of the Theme Playing at Once**
+  (`js/modules/audio/synth-audio.ts`, `js/main.ts`)
+  - **Symptom / Recognition**: Music seemed not to stop or switch when a
+    modal opened, with two themes audible together. An audit logged every
+    scheduled note across 12 rapid High scores switches and found none
+    sounding past its switch, so the second theme came from another open
+    copy of the game.
+  - **Root Cause**: Audio was suspended only when the page was hidden during
+    play (`visibilitychange` paused the run). On the title and its dialogs
+    a hidden tab kept playing the menu theme indefinitely, under the copy
+    in use.
+  - **Remediation**: New `AudioPort.setHidden`, called from
+    `visibilitychange` on every screen; the context stays suspended while
+    paused or hidden and resumes only when both are cleared. Effects and
+    the engine loop are ignored while hidden, and `ContextKeeper` does not
+    revive a hidden page on a gesture.
+  - **Verification**: `tests/unit/session-audio.test.ts`; browser check of
+    suspend and resume on the title screen.
+- **[PATHOLOGY-NEW] Cut Queued Notes Fell Back to Unity Gain**
+  (`js/modules/audio/music/chip-voices.ts`)
+  - **Symptom / Recognition**: None audible in Chrome: offline renders of a
+    cut measured the same residual (30 to 45 dB below the music) before
+    and after. Hardening against the spec behaviour only.
+  - **Root Cause**: A theme switch cancels the automation of notes queued
+    up to 0.2 s ahead; with their `setValueAtTime(0, at)` gone, the spec
+    falls back to the `GainNode` default of 1.
+  - **Remediation**: Voice gains start at `value = 0`, and a note cut
+    before its start time is stopped at that start time.
+  - **Verification**: `tests/unit/chip-voices.test.ts` (fails without the
+    fix).
+
 ### [v0.6.0] - 2026-12-11
 
 #### Features & Architecture (v0.6.0)
