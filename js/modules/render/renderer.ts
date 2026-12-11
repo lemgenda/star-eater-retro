@@ -113,6 +113,7 @@ export class Renderer {
     this.#bosses(world, at, frameDt);
     this.#wrecks(world);
     this.#projectiles(world, at);
+    this.#playerShots(world);
     this.#purpleWaves(world);
     this.#player(world, at(world.player));
     this.#fx();
@@ -428,6 +429,29 @@ export class Renderer {
         this.#dot(p, pr.radius * 0.4, '#ffffff');
       }
     }
+  }
+
+  /** StarBlaster shots: short orange tracers with a hot white core. */
+  #playerShots(world: World): void {
+    const ctx = this.#ctx;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    for (const shot of world.playerShots) {
+      if (shot.dead) continue;
+      const speed = Math.hypot(shot.vel.x, shot.vel.y) || 1;
+      const tail = { x: shot.pos.x - (shot.vel.x / speed) * 14, y: shot.pos.y - (shot.vel.y / speed) * 14 };
+      ctx.strokeStyle = 'rgba(255, 159, 28, 0.85)';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(tail.x, tail.y);
+      ctx.lineTo(shot.pos.x, shot.pos.y);
+      ctx.stroke();
+      ctx.strokeStyle = '#fff6c8';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 
   #player(world: World, p: Vec2): void {

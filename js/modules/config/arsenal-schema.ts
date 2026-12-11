@@ -24,13 +24,21 @@ export const arsenalFileSchema = z.object({
   masteryExponent: z.number().gt(0).max(1),
   starBlaster: z.object({
     unlock: z
-      .object({ fromLevel: z.int().min(1), toLevel: z.int().min(1), startChance: fraction })
-      .refine((u) => u.toLevel > u.fromLevel, { error: 'toLevel must follow fromLevel' }),
+      .object({
+        fromLevel: z.int().min(1),
+        toLevel: z.int().min(1),
+        startChance: fraction,
+        /** Active seconds into the level when the pickup appears, as [min, max]. */
+        appearAfter: z.tuple([z.number().nonnegative(), z.number().nonnegative()]),
+      })
+      .refine((u) => u.toLevel > u.fromLevel, { error: 'toLevel must follow fromLevel' })
+      .refine((u) => u.appearAfter[1] >= u.appearAfter[0], { error: 'appearAfter must be [min, max]' }),
     magazine: z
       .object({ unlockCapacity: z.int().min(1), storageStep: z.int().min(1), maxCapacity: z.int().min(1) })
       .refine((m) => m.maxCapacity >= m.unlockCapacity, { error: 'maxCapacity below unlockCapacity' }),
     /** Seconds per bullet made by the Ammo Fabricator (Endless Mode only). */
     fabricatorInterval: positive,
+    shot: z.object({ radius: positive, maxShots: z.int().min(1) }),
     stats: z.object({
       range: masteryTrackSchema,
       fireInterval: masteryTrackSchema,

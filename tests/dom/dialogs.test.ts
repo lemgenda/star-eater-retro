@@ -56,7 +56,7 @@ describe('SettingsModal', () => {
     });
     modal.render();
     const rows = byId('keys-body', HTMLElement).querySelectorAll('tr');
-    expect(rows.length).toBe(8);
+    expect(rows.length).toBe(9);
     const muted = byId('set-muted', HTMLInputElement);
     muted.checked = true;
     byId('settings-form', HTMLFormElement).dispatchEvent(new Event('change'));

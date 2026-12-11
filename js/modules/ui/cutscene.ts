@@ -30,7 +30,10 @@ export function sceneText(world: World, scene: Exclude<Scene, 'none'>): SceneTex
   if (scene === 'intro') return { kicker: t('scene.warning'), title: names, sub: t('scene.approach') };
   const rewards = world.bosses
     .filter((b) => !b.mini)
-    .map((b) => t('announce.unlocked', { power: t(`reward.${b.def.reward}`) }));
+    .map((b) => {
+      const ids = b.def.bonusReward === undefined ? [b.def.reward] : [b.def.reward, b.def.bonusReward];
+      return t('announce.unlocked', { power: ids.map((id) => t(`reward.${id}`)).join(' + ') });
+    });
   return { kicker: t('scene.destroyed'), title: names, sub: rewards.join(' ') };
 }
 

@@ -4,7 +4,9 @@ import { createBoss } from '../bosses/boss-system.ts';
 import { spawnCollectable } from '../collectables/collectable-effects.ts';
 import { resetSpawners } from '../collectables/collectable-system.ts';
 import { freeEnemyResources, queuePopulation } from '../enemies/director.ts';
+import { REWARD_IDS } from '../config/schemas.ts';
 import { grantReward } from '../powerups/powerup-system.ts';
+import { equipBlaster } from '../weapons/magazine.ts';
 import { clearArena, newPower, startingLives } from '../world/world.ts';
 import type { FlowPhase, System, World } from '../world/types.ts';
 import { campaignEnd, isMiniBossLevel, planLevel } from './level-planner.ts';
@@ -61,7 +63,8 @@ export function advanceLevel(world: World): void {
 
 /** Victory -> Endless (spec 13): all power-ups, level 76 checkpoint. */
 export function enterEndless(world: World): void {
-  for (const reward of ['radar', 'shield', 'ionPulse', 'extendedPower', 'endless'] as const) grantReward(world, reward);
+  for (const reward of REWARD_IDS) grantReward(world, reward);
+  if (!world.run.arsenal.blaster) equipBlaster(world);
   world.run.mode = 'endless';
   world.run.level = campaignEnd(world.config) + 1;
   world.run.maxLevel = Math.max(world.run.maxLevel, world.run.level);
@@ -130,6 +133,7 @@ function defeatBosses(world: World): void {
     const reward = boss.mini ? null : boss.def.reward;
     if (reward !== null) {
       grantReward(world, reward);
+      if (boss.def.bonusReward !== undefined) grantReward(world, boss.def.bonusReward);
       run.bossesDefeated += 1;
     }
     dropAt = boss.pos;

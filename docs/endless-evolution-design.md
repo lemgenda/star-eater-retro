@@ -303,14 +303,28 @@ Implemented in v0.10.0.
 
 ### 10.2 Phase 2: campaign teaser
 
-- Titan reward `ammoStorage`; `RunState.magazine { bullets, capacity }`.
-- `js/modules/weapons/star-blaster.ts` and a weapon registry; player shots
-  pool; collisions with enemies and enemy projectiles; bosses skipped.
-- Fire input: keyboard (Space), gamepad (A or right trigger), a touch fire
-  button; bindings in settings.
-- StarBlaster unlock roll (Section 3.2); Bullet and Ammo Storage kinds.
-- HUD magazine counter; `player-blaster` sound; strings EN and HR.
-- Bot: optional gun, so fairness test F11 is unchanged.
+Implemented in v0.11.0, with these differences from the plan:
+
+- Titan bonus reward `ammoStorage`; the state is `RunState.arsenal`
+  (`blaster`, `bullets`, `capacity`, `shotsFired`, unlock roll state)
+  rather than a bare magazine, so phase 3 mastery reads `shotsFired`.
+- `js/modules/weapons/`: `magazine.ts` (capacity and bullets),
+  `blaster-unlock.ts` (the roll), `weapon-stats.ts` (campaign base stats)
+  and `star-blaster.ts` (the system and the player shots pool). A shot
+  hits one enemy or one enemy projectile; on a boss it stops and emits
+  `shot:deflected`. The weapon registry waits for the Nose Beam (phase 5).
+- Fire input: keyboard Space, gamepad X or right trigger (A and B are
+  already Shield and Ion Pulse), a held touch fire button shown once the
+  gun is owned. Saved settings from before gain the default key.
+- The pickup appears 3 to 12 s of active play into a level whose roll succeeds
+  (`unlock.appearAfter`).
+- Firing reuses the `enemy-shoot` sample at a higher rate; a dedicated
+  `player-blaster` recording waits for the audio pass (phase 7).
+- Bot: fires when an enemy is ahead. Its clear rate on levels 61 to 74 is
+  unchanged within noise, but level 74 clears only about 40 percent of
+  single runs, so F11 now allows ten seeded attempts instead of three.
+- Dev starts at a later level (`?level`) get the rewards of skipped bosses,
+  and the gun when starting past level 74.
 
 ### 10.3 Phase 3: mastery and profile
 

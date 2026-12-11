@@ -1,12 +1,13 @@
 /** World construction and run/level reset helpers. */
 import type { GameConfig } from '../config/game-config.ts';
-import type { RewardId } from '../config/schemas.ts';
+import { REWARD_IDS, type RewardId } from '../config/schemas.ts';
 import { EventBus } from '../core/event-bus.ts';
 import { Rng } from '../core/rng.ts';
 import { planLevel } from '../progression/level-planner.ts';
 import type { GameEvents } from './events.ts';
 import {
   NO_INPUT,
+  type ArsenalState,
   type Checkpoint,
   type GameMode,
   type PlayerState,
@@ -24,9 +25,37 @@ export interface NewRunOptions {
   readonly assist: boolean;
   readonly startLevel?: number;
   readonly options?: SimulationOptions;
+  /**
+   * Dev practice only: a run that starts past bosses gets their rewards, and
+   * one that starts past the StarBlaster unlock window gets the gun.
+   */
+  readonly practiceRewards?: boolean;
+  /** Start with the StarBlaster and a full magazine (Endless, dev practice). */
+  readonly armed?: boolean;
 }
 
-const ALL_REWARDS: readonly RewardId[] = ['radar', 'shield', 'ionPulse', 'extendedPower', 'endless'];
+function passedRewards(config: GameConfig, opts: NewRunOptions): RewardId[] {
+  if (opts.practiceRewards !== true || opts.startLevel === undefined) return [];
+  const level = opts.startLevel;
+  return config.bossOrder
+    .filter((b) => b.level < level)
+    .flatMap((b) => (b.bonusReward === undefined ? [b.reward] : [b.reward, b.bonusReward]));
+}
+
+/** A magazine starts full when the gun comes with it; otherwise it starts empty. */
+export function newArsenal(config: GameConfig, armed: boolean, hasMagazine: boolean): ArsenalState {
+  const capacity = armed || hasMagazine ? config.arsenal.starBlaster.magazine.unlockCapacity : 0;
+  return {
+    blaster: armed,
+    bullets: armed ? capacity : 0,
+    capacity,
+    cooldown: 0,
+    shotsFired: 0,
+    unlockRolled: 0,
+    unlockTimer: null,
+  };
+}
+
 
 export const newPower = (unlocked: boolean): PowerState => ({
   status: unlocked ? 'ready' : 'locked',
@@ -44,6 +73,8 @@ export function newSpawnTable(config: GameConfig): SpawnTableState {
       greenStar: ready(t.items.greenStar.cooldown),
       blueStar: ready(t.items.blueStar.cooldown),
       redRocket: ready(t.items.redRocket.cooldown),
+      bullet: ready(t.items.bullet.cooldown),
+      ammoStorage: ready(t.items.ammoStorage.cooldown),
     },
     pending: [],
   };
@@ -87,7 +118,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
   const rng = new Rng(opts.seed);
   const endless = opts.mode === 'endless';
   const level = opts.startLevel ?? (endless ? config.progression.endless.startLevel : 1);
-  const unlocks = new Set<RewardId>(endless ? ALL_REWARDS : []);
+  const unlocks = new Set<RewardId>(endless ? REWARD_IDS : passedRewards(config, opts));
   const lives = startingLives(config, opts.assist);
   const checkpoint: Checkpoint | null = endless ? { level, score: 0 } : null;
   return {
@@ -114,6 +145,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       purpleThisLevel: 0,
       spawnTable: newSpawnTable(config),
       unlocks,
+      arsenal: newArsenal(config, endless || (opts.armed ?? false), unlocks.has('ammoStorage')),
       bossesDefeated: endless ? config.bossOrder.length : 0,
       checkpoint,
       continues: 0,
@@ -136,6 +168,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
     collectables: [],
     eyes: [],
     purpleWaves: [],
+    playerShots: [],
     bosses: [],
     director: {
       maxTokens: 1,
@@ -162,6 +195,7 @@ export function clearArena(world: World): void {
   world.collectables.length = 0;
   world.eyes.length = 0;
   world.purpleWaves.length = 0;
+  world.playerShots.length = 0;
   world.bosses.length = 0;
   world.director.tokensInUse = 0;
   world.director.releases.length = 0;
@@ -187,6 +221,7 @@ export function sweepDead(world: World): void {
   compact(world.hazards);
   compact(world.collectables);
   compact(world.eyes);
+  compact(world.playerShots);
   compact(world.bosses);
 }
 

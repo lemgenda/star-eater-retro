@@ -7,6 +7,7 @@ import type { System, World } from '../world/types.ts';
 import { countOf, spawnCollectable } from './collectable-effects.ts';
 import { updatePurpleWaves } from './purple-wave.ts';
 import { updateSpawnTable } from './spawn-table.ts';
+import { updateBlasterUnlock } from '../weapons/blaster-unlock.ts';
 
 export const goldCooldown = (world: World): number => {
   const g = world.config.rules.collectables.gold;
@@ -154,6 +155,9 @@ export const collectableSystem: System = {
       if (world.run.plan.kind === 'normal') updateSpawnTable(world, dt, (kind) => {
           spawnAtSafePoint(world, kind);
         });
+      updateBlasterUnlock(world, dt, () => {
+        spawnAtSafePoint(world, 'starBlaster');
+      });
     }
     if (world.flow.phase === 'bossFight') updateBossSpawns(world, dt);
   },

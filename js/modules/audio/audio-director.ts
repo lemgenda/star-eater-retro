@@ -31,6 +31,9 @@ const COLLECT_SOUND: Readonly<Record<CollectableKind, SoundId>> = {
   purpleStar: 'collectable-purple',
   redRocket: 'collectable-life',
   azureBomb: 'collectable-bomb',
+  starBlaster: 'player-powerup',
+  bullet: 'player-collect-star',
+  ammoStorage: 'collectable-life',
 };
 
 /** A combo chime plays each time the combo reaches a multiple of this. */
@@ -79,6 +82,12 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
     events.on('enemy:attackStarted', (e) => {
       const sound: Record<typeof e.kind, SoundId> = { ram: 'enemy-ram', burst: 'enemy-shoot', beam: 'enemy-laser' };
       audio.play(sound[e.kind], { volume: e.kind === 'ram' ? 0.7 : 1 });
+    }),
+    events.on('weapon:fired', () => {
+      audio.play('enemy-shoot', { volume: 0.45, rate: 1.6 });
+    }),
+    events.on('shot:deflected', () => {
+      audio.play('shield-block', { volume: 0.35, rate: 1.8 });
     }),
     events.on('enemy:killed', () => {
       audio.play('enemy-die');

@@ -54,6 +54,18 @@ function goal(world: World): Vec2 | null {
   return best;
 }
 
+/** An enemy within StarBlaster range and close to the ship's nose. */
+function enemyAhead(world: World): boolean {
+  const p = world.player;
+  if (!world.run.arsenal.blaster) return false;
+  const range = world.config.arsenal.starBlaster.stats.range.start;
+  return world.enemies.some((e) => {
+    if (e.dead || e.spawning > 0 || distance(e.pos, p.pos) > range) return false;
+    const off = Math.atan2(e.pos.y - p.pos.y, e.pos.x - p.pos.x) - p.facing;
+    return Math.abs(Math.atan2(Math.sin(off), Math.cos(off))) < 0.35;
+  });
+}
+
 export function botInput(world: World): InputSnapshot {
   const p = world.player;
   const target = goal(world);
@@ -71,5 +83,5 @@ export function botInput(world: World): InputSnapshot {
     }
   }
   const threatened = danger(world, p.pos) > 200;
-  return { moveX: best.x, moveY: best.y, shieldPressed: threatened, ionPressed: threatened };
+  return { moveX: best.x, moveY: best.y, shieldPressed: threatened, ionPressed: threatened, fireHeld: enemyAhead(world) };
 }

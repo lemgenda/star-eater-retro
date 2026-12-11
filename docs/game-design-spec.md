@@ -42,10 +42,16 @@ collection game in the browser. The player pilots a small ship in a closed
 arena, collects stars to clear levels and avoids 16 enemy variants and 5
 bosses over 75 levels, followed by an endless mode.
 
-The player has no gun. Offence comes only from collectables (Blue Star, Purple
-Star, Azure Bomb) and boss-reward power-ups (Ion Pulse, Shield knockback).
-This is the defining constraint of the design: every system must keep
-"dodge and collect" as the primary verb.
+For its first 60 levels the player has no gun. Offence comes only from
+collectables (Blue Star, Purple Star, Azure Bomb) and boss-reward power-ups
+(Ion Pulse, Shield knockback). This is the defining constraint of the
+design: every system must keep "dodge and collect" as the primary verb.
+
+Revised 2026-12-11 by the Endless evolution design
+(`docs/endless-evolution-design.md`): from level 61 the player may find the
+StarBlaster, a gun with limited ammunition. In the campaign it is a teaser:
+base stats only, one magazine of 20, and bosses are immune to it, so
+"dodge and collect" stays the primary verb until Endless Mode.
 
 ## 2. Audit summary
 
@@ -150,9 +156,9 @@ Rationale for the decisions that change the drafts most:
   Since v0.10.0 HP is counted in tenths of a hit, so these read 10, 10, 20,
   30 and 50, with boss HP ten times the GDD numbers; bombs per boss are
   unchanged.
-- **Owner decisions 2026-12-10.** Weaponless player, 9-life cap, English
-  then Croatian UI, Endless-only continues, separate Assist boards
-  (Section 19).
+- **Owner decisions 2026-12-10.** Weaponless player (revised 2026-12-11:
+  StarBlaster from level 61), 9-life cap, English then Croatian UI,
+  Endless-only continues, separate Assist boards (Section 19).
 - **C27.** See the implementation guide, decision D2. Approved by the owner
   on 2026-12-10: no React.
 
@@ -285,14 +291,17 @@ Gold Stars run on their own spawner. All other collectables use schedules
 tied to level progress, which keeps them predictable and testable. A
 collectable blinks at 2 Hz in its last 3 s and fades out on expiry.
 
-| Item        | Sprite                    | Life | Max | Effect             |
-| ----------- | ------------------------- | ---- | --- | ------------------ |
-| Gold Star   | `collectable-gold-star`   | 10 s | 5   | +1 level progress  |
-| Green Star  | `collectable-green-star`  | 8 s  | 1   | Freeze enemies 3 s |
-| Blue Star   | `collectable-blue-star`   | 10 s | 1   | Star Power 10 s    |
-| Purple Star | `collectable-purple-star` | 6 s  | 1   | Kill all enemies   |
-| Red Rocket  | `collectable-red-rocket`  | 12 s | 1   | +1 life (max 9)    |
-| Azure Bomb  | `collectable-azure-bomb`  | 5 s  | 6   | Damage boss        |
+| Item         | Sprite                     | Life | Max | Effect             |
+| ------------ | -------------------------- | ---- | --- | ------------------ |
+| Gold Star    | `collectable-gold-star`    | 10 s | 5   | +1 level progress  |
+| Green Star   | `collectable-green-star`   | 8 s  | 1   | Freeze enemies 3 s |
+| Blue Star    | `collectable-blue-star`    | 10 s | 1   | Star Power 10 s    |
+| Purple Star  | `collectable-purple-star`  | 6 s  | 1   | Kill all enemies   |
+| Red Rocket   | `collectable-red-rocket`   | 12 s | 1   | +1 life (max 9)    |
+| Azure Bomb   | `collectable-azure-bomb`   | 5 s  | 6   | Damage boss        |
+| StarBlaster  | `collectable-star-blaster` | 12 s | 1   | Gun, full magazine |
+| Bullet       | `collectable-bullet`       | 10 s | 1   | +1 bullet          |
+| Ammo Storage | `collectable-ammo-storage` | 10 s | 1   | Magazine +20       |
 
 ### 7.1 Spawn rules on normal levels
 
@@ -1135,7 +1144,9 @@ loops are seamless and need no audio files.
    continues exist only in Endless Mode (Section 13.1).
 3. Resolved 2026-12-10: assist runs are marked and ranked on separate
    Assist boards (Section 14.1).
-4. Resolved 2026-12-10: the player stays weaponless.
+4. Resolved 2026-12-10: the player stays weaponless. Revised 2026-12-11:
+   the StarBlaster arrives from level 61 (Section 1 and
+   `docs/endless-evolution-design.md`).
 5. Resolved 2026-12-10: the Font Awesome derived sprites stay as
    placeholders for now; custom art can replace them without code changes.
 6. Resolved 2026-12-10: maximum lives is 9.

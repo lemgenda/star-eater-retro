@@ -64,6 +64,11 @@
           <span class="hud-label" data-i18n="hud.stars">Stars</span>
           <output id="hud-stars" class="hud-value">0 / 10</output>
         </li>
+        <li class="hud-item" id="hud-ammo-item" hidden>
+          <img src="assets/images/branding/hud-player-ammo.svg" alt="" width="20" height="20">
+          <span class="hud-label" data-i18n="hud.ammo">Ammo</span>
+          <output id="hud-ammo" class="hud-value">0 / 0</output>
+        </li>
         <li class="hud-item" id="hud-combo-item" hidden>
           <span class="hud-label" data-i18n="hud.combo">Combo</span>
           <output id="hud-combo" class="hud-value">0</output>
@@ -127,6 +132,9 @@
             </button>
             <button type="button" class="touch-button" id="touch-ion" aria-label="Fire Ion Pulse" data-i18n-label="touch.ion">
               <img src="assets/images/branding/hud-player-ion-pulse.svg" alt="" width="28" height="28">
+            </button>
+            <button type="button" class="touch-button" id="touch-fire" aria-label="Fire StarBlaster" data-i18n-label="touch.fire" hidden>
+              <img src="assets/images/branding/hud-player-star-blaster.svg" alt="" width="28" height="28">
             </button>
           </div>
         </div>

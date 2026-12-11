@@ -5,10 +5,10 @@ import { SHARED_SPAWN_RULES, passesSpawnRules } from '../../js/modules/collectab
 import { newWorld } from '../helpers/world.ts';
 
 describe('pickup effect registry', () => {
-  it('has one effect per collectable kind; only the Red Rocket skips the combo', () => {
+  it('has one effect per collectable kind; only stars and bombs feed the combo', () => {
     expect(Object.keys(PICKUP_EFFECTS).sort()).toEqual([...COLLECTABLE_KINDS].sort());
     const noCombo = Object.entries(PICKUP_EFFECTS).filter(([, e]) => !e.combo).map(([k]) => k);
-    expect(noCombo).toEqual(['redRocket']);
+    expect(noCombo).toEqual(['redRocket', 'starBlaster', 'bullet', 'ammoStorage']);
   });
 });
 

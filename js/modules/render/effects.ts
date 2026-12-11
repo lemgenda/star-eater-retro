@@ -166,6 +166,12 @@ export class Effects {
         if (e.kind === 'purpleStar') this.ring(e.pos, '#ffffff', 4, 60, 0.3, 6);
         if (e.score > 0) this.popup(e.pos, `+${e.score}`);
       }),
+      events.on('weapon:fired', (e) => {
+        this.burst(e.pos, '#ffd23f', 3, 90, 2);
+      }),
+      events.on('shot:deflected', (e) => {
+        this.burst(e.pos, '#cfe8ff', 5, 120, 2);
+      }),
       events.on('enemy:killed', (e) => {
         this.burst(e.pos, e.cause === 'purpleStar' ? '#e0aaff' : '#ff8844', 18, 180);
         this.popup(e.pos, `+${e.points}`);

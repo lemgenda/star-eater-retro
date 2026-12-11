@@ -52,6 +52,9 @@ export class Announcer {
       events.on('powerup:unlocked', (e) => {
         this.say(t('announce.unlocked', { power: t(`reward.${e.id}` as StringKey) }));
       }),
+      events.on('weapon:unlocked', () => {
+        this.say(t('announce.unlocked', { power: t('reward.starBlaster') }));
+      }),
       events.on('level:cleared', () => {
         this.say(t('announce.cleared'));
       }),

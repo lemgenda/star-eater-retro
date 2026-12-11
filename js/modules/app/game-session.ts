@@ -79,7 +79,7 @@ export class GameSession {
       mode: opts.mode,
       assist: opts.assist,
       options: opts.options,
-      ...(opts.startLevel === undefined ? {} : { startLevel: opts.startLevel }),
+      ...(opts.startLevel === undefined ? {} : this.#practiceStart(opts.startLevel)),
     });
     this.#world = world;
     this.#detach = this.#hooks.attach(world);
@@ -160,6 +160,14 @@ export class GameSession {
     const outcome = await this.#leaderboard.finishRun(this.#ticket, finished);
     this.#ticket = null;
     return outcome;
+  }
+
+  /**
+   * A dev start at a later level brings the rewards of the bosses it skips,
+   * and the StarBlaster once it starts past the gun's unlock window.
+   */
+  #practiceStart(level: number): { startLevel: number; practiceRewards: true; armed: boolean } {
+    return { startLevel: level, practiceRewards: true, armed: level > this.#config.arsenal.starBlaster.unlock.toLevel };
   }
 
   quitToTitle(): void {

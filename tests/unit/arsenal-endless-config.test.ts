@@ -7,7 +7,7 @@ describe('arsenal and endless data files', () => {
   it('load with the approved design values', () => {
     const cfg = buildConfig(bundledRawConfig());
     const blaster = cfg.arsenal.starBlaster;
-    expect(blaster.unlock).toEqual({ fromLevel: 61, toLevel: 74, startChance: 0.1 });
+    expect(blaster.unlock).toEqual({ fromLevel: 61, toLevel: 74, startChance: 0.1, appearAfter: [3, 12] });
     expect(blaster.magazine).toEqual({ unlockCapacity: 20, storageStep: 20, maxCapacity: 1000 });
     expect(Object.values(blaster.stats).map((t) => [t.milestone, t.badge])).toEqual([
       [10000, 'UltraLongRange'],

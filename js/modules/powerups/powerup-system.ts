@@ -6,6 +6,7 @@
 import { distance, normalize, sub, add, scale } from '../core/vec2.ts';
 import { damageBoss, damageEnemy } from '../combat/damage.ts';
 import { clampToArena } from '../world/arena.ts';
+import { grantMagazine } from '../weapons/magazine.ts';
 import type { GameRules } from '../config/schemas.ts';
 import type { PowerUpId } from '../world/events.ts';
 
@@ -116,5 +117,6 @@ export function grantReward(world: World, reward: Parameters<World['run']['unloc
   if (reward === 'shield') setStatus(world, 'shield', world.powers.shield, 'ready', 0);
   if (reward === 'ionPulse') setStatus(world, 'ionPulse', world.powers.ionPulse, 'ready', 0);
   if (reward === 'radar') world.events.enqueue('powerup:changed', { id: 'radar', status: 'passive' });
+  if (reward === 'ammoStorage') grantMagazine(world);
   world.events.enqueue('powerup:unlocked', { id: reward });
 }

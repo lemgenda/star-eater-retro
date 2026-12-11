@@ -816,6 +816,12 @@ are processed in a stable order (by entity id) for determinism.
 - Ion Pulse ring: track `radius(t)`; an enemy is hit once when
   `distance - enemy.radius <= radius(t)`; keep a per-pulse `Set<EntityId>`
   of already hit targets.
+- Weapons live in `js/modules/weapons/` (since v0.11.0): `magazine.ts`
+  changes bullets and capacity and emits `ammo:changed`;
+  `blaster-unlock.ts` rolls the StarBlaster pickup once per level from 61
+  to 74; `weapon-stats.ts` returns the campaign base stats;
+  `star-blaster.ts` is the system after `playerSystem` that fires while
+  `InputSnapshot.fireHeld` is set and moves `World.playerShots`.
 
 ### 8.10 Bosses
 

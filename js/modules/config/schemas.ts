@@ -114,7 +114,7 @@ export const BOSS_IDS = [
 ] as const;
 export const bossIdSchema = z.enum(BOSS_IDS);
 
-export const REWARD_IDS = ['radar', 'shield', 'ionPulse', 'extendedPower', 'endless'] as const;
+export const REWARD_IDS = ['radar', 'shield', 'ionPulse', 'extendedPower', 'endless', 'ammoStorage'] as const;
 export const rewardIdSchema = z.enum(REWARD_IDS);
 
 const p = {
@@ -274,6 +274,8 @@ export const bossDefSchema = z.object({
   bombDamage: z.int().min(1),
   size: positive,
   reward: rewardIdSchema,
+  /** A second reward granted with the first (Biohazard Titan: the magazine). */
+  bonusReward: rewardIdSchema.optional(),
   score: z.int().min(0),
   enrageAfter: positive,
   baseCooldown: positive,
@@ -346,11 +348,14 @@ export const COLLECTABLE_KINDS = [
   'purpleStar',
   'redRocket',
   'azureBomb',
+  'starBlaster',
+  'bullet',
+  'ammoStorage',
 ] as const;
 export const collectableKindSchema = z.enum(COLLECTABLE_KINDS);
 
 /** Kinds rolled by the timed spawn table on normal levels. */
-export const SPAWN_TABLE_KINDS = ['greenStar', 'blueStar', 'redRocket'] as const;
+export const SPAWN_TABLE_KINDS = ['greenStar', 'blueStar', 'redRocket', 'bullet', 'ammoStorage'] as const;
 export type SpawnTableKind = (typeof SPAWN_TABLE_KINDS)[number];
 
 const spawnTableItem = z.object({
@@ -369,6 +374,8 @@ const spawnTableSchema = z.object({
     greenStar: spawnTableItem,
     blueStar: spawnTableItem,
     redRocket: spawnTableItem,
+    bullet: spawnTableItem,
+    ammoStorage: spawnTableItem,
   }),
 });
 
@@ -445,6 +452,9 @@ export const gameFileSchema = z.object({
       purpleStar: collectableDef,
       redRocket: collectableDef,
       azureBomb: collectableDef,
+      starBlaster: collectableDef,
+      bullet: collectableDef,
+      ammoStorage: collectableDef,
     }),
     blinkLast: positive,
     gold: z.object({ base: positive, perLevel: nonNegative, min: positive, firstDelay: positive }),

@@ -17,6 +17,9 @@ export const COLLECTABLE_COLORS: Readonly<Record<CollectableKind, string>> = {
   purpleStar: '#c77dff',
   redRocket: '#ff5533',
   azureBomb: '#00bfff',
+  starBlaster: '#ff9f1c',
+  bullet: '#ffb347',
+  ammoStorage: '#e0a060',
 };
 
 const POP_TIME = 0.35;

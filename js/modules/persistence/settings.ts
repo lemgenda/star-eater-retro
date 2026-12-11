@@ -2,7 +2,7 @@
 import * as z from 'zod';
 import { STORAGE_KEYS, type StoragePort } from './storage-port.ts';
 
-export const ACTIONS = ['up', 'down', 'left', 'right', 'shield', 'ion', 'pause', 'mute'] as const;
+export const ACTIONS = ['up', 'down', 'left', 'right', 'shield', 'ion', 'fire', 'pause', 'mute'] as const;
 export type Action = (typeof ACTIONS)[number];
 
 export const DEFAULT_BINDINGS: Readonly<Record<Action, readonly string[]>> = {
@@ -12,16 +12,20 @@ export const DEFAULT_BINDINGS: Readonly<Record<Action, readonly string[]>> = {
   right: ['KeyD', 'ArrowRight'],
   shield: ['KeyQ'],
   ion: ['KeyE'],
+  fire: ['Space'],
   pause: ['KeyP', 'Escape'],
   mute: ['KeyM'],
 };
 
 const volume = z.number().min(0).max(1);
+/** Settings saved before an action existed get its default keys. */
+const binding = (action: Action) =>
+  z
+    .array(z.string().max(32))
+    .max(3)
+    .default(() => [...DEFAULT_BINDINGS[action]]);
 const bindings = z.object(
-  Object.fromEntries(ACTIONS.map((a) => [a, z.array(z.string().max(32)).max(3)])) as Record<
-    Action,
-    z.ZodArray<z.ZodString>
-  >,
+  Object.fromEntries(ACTIONS.map((a) => [a, binding(a)])) as Record<Action, ReturnType<typeof binding>>,
 );
 
 export const settingsSchema = z.object({

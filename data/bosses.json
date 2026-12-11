@@ -395,6 +395,7 @@
       "bombDamage": 30,
       "size": 130,
       "reward": "extendedPower",
+      "bonusReward": "ammoStorage",
       "score": 3500,
       "enrageAfter": 180,
       "baseCooldown": 3.5,

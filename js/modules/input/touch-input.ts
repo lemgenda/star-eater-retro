@@ -1,4 +1,4 @@
-/** Touch source: virtual stick plus two buttons (guide 8.2). */
+/** Touch source: virtual stick, two power buttons and a held fire button (guide 8.2). */
 const DEAD_ZONE = 0.15;
 const STICK_RADIUS = 60;
 
@@ -7,6 +7,7 @@ export interface TouchElements {
   readonly knob: HTMLElement;
   readonly shield: HTMLButtonElement;
   readonly ion: HTMLButtonElement;
+  readonly fire: HTMLButtonElement;
 }
 
 export class TouchInput {
@@ -15,6 +16,7 @@ export class TouchInput {
   #move = { x: 0, y: 0 };
   #shield = false;
   #ion = false;
+  #fire: number | null = null;
   readonly #els: TouchElements;
 
   constructor(els: TouchElements) {
@@ -29,6 +31,20 @@ export class TouchInput {
     els.ion.addEventListener('click', () => {
       this.#ion = true;
     });
+    els.fire.addEventListener('pointerdown', (event) => {
+      this.#fire = event.pointerId;
+      els.fire.setPointerCapture(event.pointerId);
+    });
+    const release = (event: PointerEvent): void => {
+      if (event.pointerId === this.#fire) this.#fire = null;
+    };
+    els.fire.addEventListener('pointerup', release);
+    els.fire.addEventListener('pointercancel', release);
+  }
+
+  /** Whether the fire button is held down. */
+  get fireHeld(): boolean {
+    return this.#fire !== null;
   }
 
   readonly #onDown = (event: PointerEvent): void => {

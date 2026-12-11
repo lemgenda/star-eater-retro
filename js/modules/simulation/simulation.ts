@@ -7,6 +7,7 @@ import { directorSystem, freeEnemyResources } from '../enemies/director.ts';
 import { enemySystem } from '../enemies/enemy-system.ts';
 import { playerSystem } from '../player/player-system.ts';
 import { powerupSystem } from '../powerups/powerup-system.ts';
+import { starBlasterSystem } from '../weapons/star-blaster.ts';
 import { levelFlowSystem, progressionSystem } from '../progression/level-flow.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { startLevel } from '../progression/level-flow.ts';
@@ -25,6 +26,7 @@ export const cleanupSystem: System = {
 export const SYSTEMS: readonly System[] = [
   levelFlowSystem,
   playerSystem,
+  starBlasterSystem,
   powerupSystem,
   directorSystem,
   collectableSystem,

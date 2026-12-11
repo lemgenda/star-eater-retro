@@ -1,9 +1,10 @@
 {
   "masteryExponent": 0.6,
   "starBlaster": {
-    "unlock": { "fromLevel": 61, "toLevel": 74, "startChance": 0.1 },
+    "unlock": { "fromLevel": 61, "toLevel": 74, "startChance": 0.1, "appearAfter": [3, 12] },
     "magazine": { "unlockCapacity": 20, "storageStep": 20, "maxCapacity": 1000 },
     "fabricatorInterval": 2,
+    "shot": { "radius": 4, "maxShots": 24 },
     "stats": {
       "range": { "start": 200, "best": 1470, "milestone": 10000, "badge": "UltraLongRange" },
       "fireInterval": { "start": 1, "best": 0.1, "milestone": 15000, "badge": "FullBurst" },

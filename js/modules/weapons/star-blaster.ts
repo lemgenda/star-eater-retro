@@ -1,0 +1,103 @@
+/**
+ * StarBlaster firing and shots (design Section 4.1). While fire is held the
+ * gun shoots along the ship's nose at its fire interval, one bullet per
+ * shot. A shot hits one enemy, destroys any enemy projectile it touches
+ * (beams excepted) and stops on a boss without hurting it (decision 4).
+ */
+import { distance, fromAngle, add, scale } from '../core/vec2.ts';
+import { damageEnemy } from '../combat/damage.ts';
+import { allocateId } from '../world/world.ts';
+import type { PlayerShot, System, World } from '../world/types.ts';
+import { blasterStats } from './weapon-stats.ts';
+
+const firing = (world: World): boolean => world.flow.phase === 'active' || world.flow.phase === 'bossFight';
+
+const shotRules = (world: World) => world.config.arsenal.starBlaster.shot;
+
+function fire(world: World): void {
+  const a = world.run.arsenal;
+  const p = world.player;
+  const stats = blasterStats(world);
+  const dir = fromAngle(p.facing);
+  const nose = add(p.pos, scale(dir, world.config.rules.player.size / 2));
+  world.playerShots.push({
+    id: allocateId(world),
+    pos: nose,
+    vel: add(scale(dir, stats.bulletSpeed), p.vel),
+    life: stats.range / stats.bulletSpeed,
+    damage: stats.damage,
+    dead: false,
+  });
+  a.bullets -= 1;
+  a.cooldown = stats.fireInterval;
+  a.shotsFired += 1;
+  world.events.enqueue('weapon:fired', { weapon: 'starBlaster', pos: { ...nose }, angle: p.facing });
+  world.events.enqueue('ammo:changed', { bullets: a.bullets, capacity: a.capacity });
+}
+
+/** Whether a shot may leave this tick. */
+export function canFire(world: World): boolean {
+  const a = world.run.arsenal;
+  const live = world.playerShots.reduce((n, s) => n + (s.dead ? 0 : 1), 0);
+  return (
+    a.blaster &&
+    world.input.fireHeld &&
+    firing(world) &&
+    a.cooldown <= 0 &&
+    a.bullets > 0 &&
+    live < shotRules(world).maxShots
+  );
+}
+
+function outside(world: World, shot: PlayerShot): boolean {
+  const { width, height } = world.config.rules.arena;
+  return shot.pos.x < 0 || shot.pos.y < 0 || shot.pos.x > width || shot.pos.y > height;
+}
+
+/** Resolve one shot against enemies, enemy projectiles and bosses. */
+function hit(world: World, shot: PlayerShot): void {
+  const r = shotRules(world).radius;
+  for (const enemy of world.enemies) {
+    if (enemy.dead || enemy.spawning > 0) continue;
+    if (distance(enemy.pos, shot.pos) > r + enemy.def.size * 0.4) continue;
+    damageEnemy(world, enemy, shot.damage, 'starBlaster');
+    shot.dead = true;
+    return;
+  }
+  for (const proj of world.projectiles) {
+    if (proj.dead || distance(proj.pos, shot.pos) > r + proj.radius) continue;
+    proj.dead = true;
+    shot.dead = true;
+    return;
+  }
+  for (const boss of world.bosses) {
+    if (boss.dead || boss.move.fade > 0) continue;
+    if (distance(boss.pos, shot.pos) > r + boss.def.size * 0.4) continue;
+    shot.dead = true;
+    world.events.enqueue('shot:deflected', { pos: { ...shot.pos } });
+    return;
+  }
+}
+
+export function updateShots(world: World, dt: number): void {
+  for (const shot of world.playerShots) {
+    if (shot.dead) continue;
+    shot.pos = add(shot.pos, scale(shot.vel, dt));
+    shot.life -= dt;
+    if (shot.life <= 0 || outside(world, shot)) {
+      shot.dead = true;
+      continue;
+    }
+    hit(world, shot);
+  }
+}
+
+export const starBlasterSystem: System = {
+  id: 'starBlaster',
+  update(world, dt) {
+    const a = world.run.arsenal;
+    a.cooldown = Math.max(0, a.cooldown - dt);
+    if (canFire(world)) fire(world);
+    updateShots(world, dt);
+  },
+};

@@ -8,7 +8,7 @@ import type {
 import type { Vec2 } from '../core/vec2.ts';
 import type { ChosenAttack, EntityId, FlowPhase, PowerStatus } from './types.ts';
 
-export type KillCause = 'starPower' | 'purpleStar' | 'ionPulse' | 'shield';
+export type KillCause = 'starPower' | 'purpleStar' | 'ionPulse' | 'shield' | 'starBlaster';
 export type PowerUpId = 'shield' | 'ionPulse' | 'starPower' | 'radar';
 export type HitSource = 'contact' | 'projectile' | 'beam' | 'hazard' | 'boss';
 
@@ -44,6 +44,10 @@ export interface GameEvents {
   'radar:ping': { positions: readonly Vec2[]; lead: number };
   'freeze:started': { duration: number };
   'ion:fired': { radius: number };
+  'weapon:unlocked': { weapon: 'starBlaster' };
+  'weapon:fired': { weapon: 'starBlaster'; pos: Vec2; angle: number };
+  'shot:deflected': { pos: Vec2 };
+  'ammo:changed': { bullets: number; capacity: number };
   'boss:intro': { boss: BossId; mini: boolean };
   'boss:damaged': { boss: BossId; hp: number; max: number; amount: number };
   'boss:phase': { boss: BossId; phase: 1 | 2 | 3 };

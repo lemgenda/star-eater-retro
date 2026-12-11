@@ -6,6 +6,8 @@ import type { TouchInput } from './touch-input.ts';
 const PAD_DEAD_ZONE = 0.2;
 const BUTTON_A = 0;
 const BUTTON_B = 1;
+const BUTTON_X = 2;
+const BUTTON_RIGHT_TRIGGER = 7;
 const BUTTON_START = 9;
 
 export class GamepadInput {
@@ -36,6 +38,11 @@ export class GamepadInput {
     return this.#move;
   }
 
+  /** Whether a button is down this frame. */
+  held(button: number): boolean {
+    return this.#prev.has(button);
+  }
+
   take(button: number): boolean {
     return this.#pressed.delete(button);
   }
@@ -57,5 +64,7 @@ export function readSnapshot(keyboard: KeyboardInput, touch: TouchInput | null, 
   }
   const shield = keyboard.takeEdge('shield') || (touch?.takeShield() ?? false) || pad.take(BUTTON_A);
   const ion = keyboard.takeEdge('ion') || (touch?.takeIon() ?? false) || pad.take(BUTTON_B);
-  return { moveX: x, moveY: y, shieldPressed: shield, ionPressed: ion };
+  const fire =
+    keyboard.held('fire') || (touch?.fireHeld ?? false) || pad.held(BUTTON_X) || pad.held(BUTTON_RIGHT_TRIGGER);
+  return { moveX: x, moveY: y, shieldPressed: shield, ionPressed: ion, fireHeld: fire };
 }

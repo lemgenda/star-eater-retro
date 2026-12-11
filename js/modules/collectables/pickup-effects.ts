@@ -7,6 +7,7 @@
 import type { CollectableKind } from '../config/schemas.ts';
 import { damageBoss } from '../combat/damage.ts';
 import { cancelAttack } from '../enemies/attacks.ts';
+import { addBullets, equipBlaster, growMagazine } from '../weapons/magazine.ts';
 import { startPurpleWave } from './purple-wave.ts';
 import type { CollectableState, World } from '../world/types.ts';
 
@@ -76,6 +77,27 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
       const boss = world.bosses.find((b) => !b.dead);
       if (boss !== undefined) damageBoss(world, boss, 'bomb');
       return scoring(world).azureBomb;
+    },
+  },
+  starBlaster: {
+    combo: false,
+    apply: (world) => {
+      equipBlaster(world);
+      return 0;
+    },
+  },
+  bullet: {
+    combo: false,
+    apply: (world) => {
+      addBullets(world, world.config.endless.collectables.bullet.amount ?? 1);
+      return 0;
+    },
+  },
+  ammoStorage: {
+    combo: false,
+    apply: (world) => {
+      growMagazine(world);
+      return 0;
     },
   },
 };

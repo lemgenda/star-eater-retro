@@ -27,6 +27,8 @@ export interface InputSnapshot {
   readonly moveY: number;
   readonly shieldPressed: boolean;
   readonly ionPressed: boolean;
+  /** Fire held down: the StarBlaster shoots at its fire interval. */
+  readonly fireHeld: boolean;
 }
 
 export const NO_INPUT: InputSnapshot = {
@@ -34,6 +36,7 @@ export const NO_INPUT: InputSnapshot = {
   moveY: 0,
   shieldPressed: false,
   ionPressed: false,
+  fireHeld: false,
 };
 
 export interface Body {
@@ -163,6 +166,32 @@ export interface HazardState {
   /** Seconds the shape follows the player before locking (orbital). */
   track: number;
   dead: boolean;
+}
+
+/** A StarBlaster bullet in flight. */
+export interface PlayerShot {
+  readonly id: EntityId;
+  pos: Vec2;
+  readonly vel: Vec2;
+  life: number;
+  readonly damage: number;
+  dead: boolean;
+}
+
+/** Run state of the StarBlaster and its magazine (design Sections 3 and 4.1). */
+export interface ArsenalState {
+  /** Whether the StarBlaster has been collected this run. */
+  blaster: boolean;
+  bullets: number;
+  /** Magazine size; 0 until the Biohazard Titan grants the magazine. */
+  capacity: number;
+  /** Seconds until the next shot may leave. */
+  cooldown: number;
+  shotsFired: number;
+  /** Level whose unlock roll has been made, or 0. */
+  unlockRolled: number;
+  /** Active seconds until the StarBlaster pickup appears this level, or null. */
+  unlockTimer: number | null;
 }
 
 export interface CollectableState {
@@ -299,6 +328,7 @@ export interface RunState {
   purpleThisLevel: number;
   spawnTable: SpawnTableState;
   unlocks: Set<RewardId>;
+  arsenal: ArsenalState;
   bossesDefeated: number;
   checkpoint: Checkpoint | null;
   continues: number;
@@ -385,6 +415,7 @@ export interface World {
   collectables: CollectableState[];
   eyes: EyeState[];
   purpleWaves: PurpleWave[];
+  playerShots: PlayerShot[];
   bosses: BossState[];
   director: DirectorState;
   spawners: SpawnerState;

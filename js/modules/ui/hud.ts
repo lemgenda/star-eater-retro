@@ -22,6 +22,9 @@ export class Hud {
   readonly #stars = byId('hud-stars', HTMLOutputElement);
   readonly #combo = byId('hud-combo', HTMLOutputElement);
   readonly #comboItem = byId('hud-combo-item', HTMLElement);
+  readonly #ammo = byId('hud-ammo', HTMLOutputElement);
+  readonly #ammoItem = byId('hud-ammo-item', HTMLElement);
+  readonly #fireButton = byId('touch-fire', HTMLButtonElement);
   readonly #bossWrap = byId('boss-bar-wrap', HTMLElement);
   readonly #bossBar = byId('boss-bar', HTMLProgressElement);
   readonly #bossName = byId('boss-name', HTMLLabelElement);
@@ -42,6 +45,7 @@ export class Hud {
     setText(this.#lives, world.player.lives.toString());
     setText(this.#stars, run.plan.kind === 'normal' ? `${Math.min(run.progress, world.config.rules.levelFlow.goal)} / ${world.config.rules.levelFlow.goal}` : '-');
     this.#comboItem.hidden = run.combo < 2;
+    this.#arsenal(world);
     setText(this.#combo, run.combo.toString());
     this.#power(this.#powers.shield, world.powers.shield);
     this.#power(this.#powers.ionPulse, world.powers.ionPulse);
@@ -51,6 +55,14 @@ export class Hud {
     if (star > 0) this.#setStatus(this.#powers.starPower, 'active', `${Math.ceil(star)} s`);
     this.#powers.endless.item.hidden = !run.unlocks.has('endless');
     this.#boss(world);
+  }
+
+  /** Ammo counter once there is a magazine; the touch fire button once the gun is held. */
+  #arsenal(world: World): void {
+    const a = world.run.arsenal;
+    this.#ammoItem.hidden = a.capacity === 0;
+    if (a.capacity > 0) setText(this.#ammo, `${a.bullets} / ${a.capacity}`);
+    if (this.#fireButton.hidden === a.blaster) this.#fireButton.hidden = !a.blaster;
   }
 
   #setStatus(view: PowerView, status: string, text: string): void {

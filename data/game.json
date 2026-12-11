@@ -53,7 +53,10 @@
       "blueStar": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-blue-star" },
       "purpleStar": { "life": 6, "max": 1, "radius": 14, "sprite": "collectable-purple-star" },
       "redRocket": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-red-rocket" },
-      "azureBomb": { "life": 5, "max": 6, "radius": 16, "sprite": "collectable-azure-bomb" }
+      "azureBomb": { "life": 5, "max": 6, "radius": 16, "sprite": "collectable-azure-bomb" },
+      "starBlaster": { "life": 12, "max": 1, "radius": 16, "sprite": "collectable-star-blaster" },
+      "bullet": { "life": 10, "max": 1, "radius": 12, "sprite": "collectable-bullet" },
+      "ammoStorage": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-ammo-storage" }
     },
     "blinkLast": 3,
     "gold": { "base": 2.5, "perLevel": 0.05, "min": 0.5, "firstDelay": 1.0 },
@@ -66,7 +69,9 @@
       "items": {
         "greenStar": { "rarity": 2, "cooldown": 40, "recovery": 13.3, "fromLevel": 4 },
         "blueStar": { "rarity": 3, "cooldown": 75, "recovery": 7.5, "fromLevel": 6 },
-        "redRocket": { "rarity": 7, "cooldown": 350, "recovery": 1.7, "fromLevel": 13 }
+        "redRocket": { "rarity": 7, "cooldown": 350, "recovery": 1.7, "fromLevel": 13 },
+        "bullet": { "rarity": 4, "cooldown": 133, "recovery": 4, "fromLevel": 61 },
+        "ammoStorage": { "rarity": 6, "cooldown": 265, "recovery": 2, "fromLevel": 61 }
       }
     },
     "boss": {
