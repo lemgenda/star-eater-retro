@@ -50,7 +50,9 @@ phase B goes live. No code change is needed; the iteration count is
 ## 4. Database migration
 
 Apply the new migration to the production database once phase A is
-merged:
+merged. Run every `npx wrangler` command in this guide from the
+`server/leaderboard` folder, where `wrangler.toml` lives; from the
+repository root Wrangler finds no configuration:
 
 ```text
 npx wrangler d1 migrations apply leaderboard --remote
