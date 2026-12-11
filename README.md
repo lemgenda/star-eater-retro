@@ -23,6 +23,25 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.9.2] - 2026-12-11
+
+#### Features & Architecture (v0.9.2)
+
+- **[FEAT] Render: Idle Animation for Pickups**
+  (`js/modules/render/collectable-painter.ts`)
+  - **Mechanism**: `collectableMotion` gives each pickup a springy pop on
+    appearing (ease-out with overshoot over 0.35 s), a glow that breathes
+    in its colour and a float of at most 3 px. Stars sway and catch a
+    four-point twinkle every 1.8 s; the Red Rocket rocks; Azure Bombs stay
+    in place and pulse a target ring every 1.2 s. Motion runs on the
+    item's own `age`, so it freezes with the game, and a per-item phase
+    keeps neighbours out of step. `COLLECTABLE_COLORS` is now one shared
+    table for the painter and `Effects`.
+  - **Control Planes**: Settings `Reduce motion` keeps only a steady glow.
+  - **Invariants & Config**: Presentation only; hit radii and positions in
+    the simulation are unchanged.
+  - **Status**: `ACTIVE`
+
 ### [v0.9.1] - 2026-12-11
 
 #### Features & Architecture (v0.9.1)

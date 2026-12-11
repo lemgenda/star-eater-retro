@@ -11,6 +11,7 @@ import { isShielded } from '../combat/damage.ts';
 import { bossDef } from '../config/game-config.ts';
 import { turnToward, wrapAngle } from '../core/math.ts';
 import type { BeamState, Body, BossState, EntityId, HazardState, World } from '../world/types.ts';
+import { CollectablePainter } from './collectable-painter.ts';
 import type { Effects } from './effects.ts';
 import { Exhaust, type ExhaustSource } from './exhaust.ts';
 import { PlayerPainter } from './player-painter.ts';
@@ -20,15 +21,6 @@ const TELEGRAPH = '#ffcc33';
 /** Radians per second a boss's facing can turn toward its motion. */
 const BOSS_TURN_RATE = 4;
 const DANGER = '#ff3355';
-
-const COLLECTABLE_COLORS = {
-  goldStar: '#ffd700',
-  greenStar: '#32cd32',
-  blueStar: '#1e90ff',
-  purpleStar: '#c77dff',
-  redRocket: '#ff5533',
-  azureBomb: '#00bfff',
-} as const;
 
 const PROJECTILE_COLORS = {
   burst: '#ff6b6b',
@@ -45,6 +37,7 @@ export class Renderer {
   readonly #effects: Effects;
   readonly #exhaust = new Exhaust();
   readonly #painter: PlayerPainter;
+  readonly #pickups: CollectablePainter;
   readonly #bossHeadings = new Map<EntityId, { heading: number; last: Vec2 }>();
   readonly #observer: ResizeObserver;
   #time = 0;
@@ -67,6 +60,7 @@ export class Renderer {
     this.#sprites = sprites;
     this.#effects = effects;
     this.#painter = new PlayerPainter(sprites, this.#exhaust);
+    this.#pickups = new CollectablePainter(sprites);
     this.#observer = new ResizeObserver(() => {
       this.#resize();
     });
@@ -284,18 +278,12 @@ export class Renderer {
   }
 
   #collectables(world: World): void {
-    const ctx = this.#ctx;
-    const blinkLast = world.config.rules.collectables.blinkLast;
+    const rules = world.config.rules.collectables;
     for (const c of world.collectables) {
       if (c.dead) continue;
-      if (c.life < blinkLast && Math.floor(this.#time * 4) % 2 === 0) continue;
-      const def = world.config.rules.collectables.kinds[c.kind];
-      const size = def.radius * 2.4;
-      const sprite = this.#sprites.get(def.sprite, COLLECTABLE_COLORS[c.kind], size);
-      ctx.globalAlpha = c.fadeIn > 0 ? 0.4 : 1;
-      if (sprite !== null) ctx.drawImage(sprite, c.pos.x - size / 2, c.pos.y - size / 2, size, size);
-      else this.#dot(c.pos, def.radius, COLLECTABLE_COLORS[c.kind]);
-      ctx.globalAlpha = 1;
+      if (c.life < rules.blinkLast && Math.floor(this.#time * 4) % 2 === 0) continue;
+      const def = rules.kinds[c.kind];
+      this.#pickups.draw(this.#ctx, c, def.radius, def.sprite, this.#reducedMotion);
     }
   }
 

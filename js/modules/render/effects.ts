@@ -6,6 +6,7 @@ import type { BossId } from '../config/schemas.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { GameEvents } from '../world/events.ts';
+import { COLLECTABLE_COLORS } from './collectable-painter.ts';
 
 export interface Particle {
   x: number;
@@ -51,15 +52,6 @@ interface Scheduled {
   delay: number;
   readonly run: () => void;
 }
-
-const COLLECT_COLORS = {
-  goldStar: '#ffd700',
-  greenStar: '#32cd32',
-  blueStar: '#1e90ff',
-  purpleStar: '#c77dff',
-  redRocket: '#ff5533',
-  azureBomb: '#00bfff',
-} as const;
 
 const BLAST_COLORS = ['#fff6c8', '#ffd23f', '#ff8a1f', '#d6332a'] as const;
 /** Seconds a wreck tumbles before the final blast. */
@@ -169,7 +161,7 @@ export class Effects {
   connect(events: EventBus<GameEvents>, playerPos: () => Vec2): () => void {
     const offs = [
       events.on('collectable:collected', (e) => {
-        this.burst(e.pos, COLLECT_COLORS[e.kind], 12, 140);
+        this.burst(e.pos, COLLECTABLE_COLORS[e.kind], 12, 140);
         if (e.kind === 'blueStar') this.starPowerBurst(e.pos);
         if (e.kind === 'purpleStar') this.ring(e.pos, '#ffffff', 4, 60, 0.3, 6);
         if (e.score > 0) this.popup(e.pos, `+${e.score}`);
