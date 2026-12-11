@@ -4,7 +4,7 @@ import { checkSpecials } from '../collectables/collectable-system.ts';
 import { collect } from '../collectables/collectable-effects.ts';
 import { isEnemyHarmful } from '../enemies/enemy-system.ts';
 import type { HazardShape, System, World } from '../world/types.ts';
-import { damageBoss, knockPlayer, resolvePlayerHit } from './damage.ts';
+import { damageBoss, isShielded, knockPlayer, resolvePlayerHit } from './damage.ts';
 import { beamEnd, isBeamLive, isHazardLive } from './spawn.ts';
 
 export function shapeHits(shape: HazardShape, x: number, y: number, r: number): boolean {
@@ -28,7 +28,7 @@ const playing = (world: World): boolean => world.flow.phase === 'active' || worl
 
 function contactRadius(world: World): number {
   const rules = world.config.rules;
-  return world.powers.shield.status === 'active' ? rules.powerups.shield.radius : rules.player.hurtRadius;
+  return isShielded(world) ? rules.powerups.shield.radius : rules.player.hurtRadius;
 }
 
 function enemyContacts(world: World): void {
@@ -42,7 +42,7 @@ function enemyContacts(world: World): void {
 
 function projectileContacts(world: World): void {
   const p = world.player;
-  const shielded = world.powers.shield.status === 'active';
+  const shielded = isShielded(world);
   const r = contactRadius(world);
   for (const proj of world.projectiles) {
     if (proj.dead || distance(proj.pos, p.pos) > r + proj.radius) continue;
@@ -85,7 +85,7 @@ function bossContacts(world: World): void {
       p.starPower = 0;
       world.events.enqueue('powerup:changed', { id: 'starPower', status: 'ready' });
       knockPlayer(world, boss.pos, rules.powerups.starPower.bossKnockback);
-    } else if (world.powers.shield.status === 'active') {
+    } else if (isShielded(world)) {
       knockPlayer(world, boss.pos, rules.powerups.shield.bossKnockback);
       world.events.enqueue('player:absorbed', { source: 'boss' });
     } else if (resolvePlayerHit(world, 'boss', null) === 'lifeLost') {

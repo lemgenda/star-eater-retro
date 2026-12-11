@@ -23,9 +23,34 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
-### [v0.6.1] - 2026-12-11
+### [v0.7.0] - 2026-12-11
 
-#### Pathologies & Remediations (v0.6.1)
+#### Features & Architecture (v0.7.0)
+
+- **[FEAT] Testing: Invincible Player** (`js/modules/app/dev-options.ts`,
+  `js/modules/combat/damage.ts`)
+  - **Mechanism**: `?invincible` sets `SimulationOptions.invincible`;
+    `isShielded` (shield active or invincible) now decides every shield
+    check in `resolvePlayerHit`, `collision-system.ts` and the renderer, so
+    the player behaves as permanently shielded.
+  - **Control Planes**: URL query `?invincible` on the dev server.
+  - **Invariants & Config**: `readDevOptions` ignores the flag unless
+    `import.meta.env.DEV`. Test runs return the `practice` submit outcome
+    and record no leaderboard entry, local score, pending run or unlock.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.7.0)
+
+- **[BOUNDARY] Testing: Invincibility Is Dev-Only and Unranked**
+  (`js/modules/app/game-session.ts`)
+  - **Limitation**: Production builds (GitHub Pages, `npm run preview`)
+    cannot enable invincibility, and invincible runs can never be ranked.
+  - **Enforcement**: `readDevOptions` returns `invincible: false` outside
+    dev; `GameSession.finish` short-circuits to `{ status: 'practice' }`.
+
+### [v0.6.2] - 2026-12-11
+
+#### Pathologies & Remediations (v0.6.2)
 
 - **[PATHOLOGY-NEW] Two Copies of the Theme Playing at Once**
   (`js/modules/audio/synth-audio.ts`, `js/main.ts`)
@@ -57,6 +82,25 @@ leaderboard; without it the game plays offline with local high scores.
     before its start time is stopped at that start time.
   - **Verification**: `tests/unit/chip-voices.test.ts` (fails without the
     fix).
+
+### [v0.6.1] - 2026-12-11
+
+#### Features & Architecture (v0.6.1)
+
+- **[FEAT] Audio: Gloomy Game Over Theme** (`data/music.json`,
+  `js/modules/audio/audio-director.ts`)
+  - **Mechanism**: New `gameOver` variant: the theme's `vox` melody at
+    66 BPM, transposed -3 (F# minor), on a new `dirge` triangle lead, with
+    `padDark` pads, a `gloomDrone` part on the chord roots and a
+    `heartbeat` part (`thump` instrument) instead of drums. `game:over`
+    now plays `GAME_OVER_THEME` instead of returning to the level theme.
+  - **Control Planes**: None - Internal (plays while the Game Over dialog
+    `dlg-over` is open).
+  - **Invariants & Config**: `MUSIC_IDS` gains `gameOver`. Continuing runs
+    `startLevel`, whose `flow:phase` intro or `boss:intro` restores the
+    level, Endless or boss theme; leaving plays `MENU_THEME`. Offline
+    render: peak 0.31, -24.2 dB RMS (level theme -23.7 dB), 58.2 s loop.
+  - **Status**: `ACTIVE`
 
 ### [v0.6.0] - 2026-12-11
 

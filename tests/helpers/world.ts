@@ -17,6 +17,7 @@ export interface WorldOptions {
   readonly assist?: boolean;
   readonly startLevel?: number;
   readonly disableInversion?: boolean;
+  readonly invincible?: boolean;
 }
 
 export function newWorld(o: WorldOptions = {}): World {
@@ -25,7 +26,7 @@ export function newWorld(o: WorldOptions = {}): World {
     mode: o.mode ?? 'campaign',
     assist: o.assist ?? false,
     ...(o.startLevel === undefined ? {} : { startLevel: o.startLevel }),
-    options: { disableInversion: o.disableInversion ?? false },
+    options: { disableInversion: o.disableInversion ?? false, invincible: o.invincible ?? false },
   });
 }
 
