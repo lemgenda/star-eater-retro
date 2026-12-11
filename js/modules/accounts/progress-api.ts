@@ -1,17 +1,20 @@
 /**
- * HTTP client for cloud progress and autosaves (docs/accounts-design.md,
- * phase E). Shares the account client's transport and session cookie.
+ * HTTP client for cloud progress, saves and tokens (docs/accounts-design.md,
+ * phases E and F). Shares the account client's transport and session cookie.
  */
 import {
   progressSchema,
   resumeSchema,
   saveListSchema,
   saveRevisionSchema,
-  type AutosaveSlot,
+  tokenPurseSchema,
   type Progress,
   type Resume,
-  type SaveSummary,
+  type SaveList,
+  type SaveSlot,
   type SaveWrite,
+  type TokenGain,
+  type TokenPurse,
 } from '../../../shared/progress-contract.ts';
 import type { ApiTransport } from './api-transport.ts';
 
@@ -31,15 +34,21 @@ export class ProgressApi {
     return this.#t.request('/me/progress', progressSchema, progress);
   }
 
-  async saves(): Promise<SaveSummary[]> {
-    return (await this.#t.request('/me/saves', saveListSchema)).saves;
+  /** The slots this account may use, and its tokens. */
+  saves(): Promise<SaveList> {
+    return this.#t.request('/me/saves', saveListSchema);
   }
 
-  async writeSave(slot: AutosaveSlot, save: SaveWrite): Promise<number> {
+  async writeSave(slot: SaveSlot, save: SaveWrite): Promise<number> {
     return (await this.#t.request(`/me/saves/${slot}`, saveRevisionSchema, save, 'PUT')).revision;
   }
 
-  resume(slot: AutosaveSlot): Promise<Resume> {
+  resume(slot: SaveSlot): Promise<Resume> {
     return this.#t.request(`/me/saves/${slot}/resume`, resumeSchema, {});
+  }
+
+  /** Report a token pickup; answers the account's tokens. */
+  gainToken(gain: TokenGain): Promise<TokenPurse> {
+    return this.#t.request('/me/tokens/gain', tokenPurseSchema, gain);
   }
 }

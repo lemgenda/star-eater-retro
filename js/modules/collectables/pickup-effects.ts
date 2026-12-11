@@ -4,6 +4,7 @@
  * the star combo. Adding a kind means adding an entry here; `collect` never
  * changes.
  */
+import { TOKEN_MAX, type TokenKind } from '../../../shared/progress-contract.ts';
 import type { CollectableKind } from '../config/schemas.ts';
 import { damageBoss } from '../combat/damage.ts';
 import { repairHull, upgradeHull, upgradeShield } from '../combat/health-pool.ts';
@@ -35,6 +36,14 @@ const scoring = (world: World) => world.config.rules.scoring;
 /** Ship pickups only act in Endless Mode, where the shield and hull exist. */
 function withHealth(world: World, change: (pool: HealthPool) => void): void {
   if (world.player.health !== null) change(world.player.health);
+}
+
+/** Count a token in the run and tell the session, which reports it to the account. */
+function collectToken(world: World, kind: TokenKind): number {
+  const tokens = world.run.tokens;
+  if (tokens !== null) tokens[kind] = Math.min(TOKEN_MAX, tokens[kind] + 1);
+  world.events.enqueue('token:collected', { kind });
+  return 0;
 }
 
 export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
@@ -155,4 +164,6 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
       return 0;
     },
   },
+  saveToken: { combo: false, apply: (world) => collectToken(world, 'save') },
+  loadToken: { combo: false, apply: (world) => collectToken(world, 'load') },
 };

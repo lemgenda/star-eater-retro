@@ -354,6 +354,8 @@ export const COLLECTABLE_KINDS = [
   'bulletPack',
   'batteryPack',
   'batteryBank',
+  'saveToken',
+  'loadToken',
 ] as const;
 export const collectableKindSchema = z.enum(COLLECTABLE_KINDS);
 
@@ -464,6 +466,8 @@ export const gameFileSchema = z.object({
       bulletPack: collectableDef,
       batteryPack: collectableDef,
       batteryBank: collectableDef,
+      saveToken: collectableDef,
+      loadToken: collectableDef,
     }),
     blinkLast: positive,
     gold: z.object({ base: positive, perLevel: nonNegative, min: positive, firstDelay: positive }),

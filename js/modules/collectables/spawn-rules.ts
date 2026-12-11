@@ -4,6 +4,7 @@
  * item never appears when it cannot help (design Section 9). New
  * conditions are added here as rules; the spawn table itself never changes.
  */
+import { TOKEN_MAX } from '../../../shared/progress-contract.ts';
 import { canRepairHull, canUpgradeHull, canUpgradeShield } from '../combat/health-pool.ts';
 import type { CollectableKind } from '../config/schemas.ts';
 import { canGrowEnergy, isEnergyFull } from '../weapons/energy-cell.ts';
@@ -49,6 +50,13 @@ export const hullCanGrow: SpawnRule = (world) =>
 export const shieldCanGrow: SpawnRule = (world) =>
   world.player.health !== null && canUpgradeShield(world.player.health, world.config.endless);
 
+/** A token drops only where the account may hold it, and while it holds fewer than the maximum. */
+export const tokenHasRoom: SpawnRule = (world, kind) => {
+  const tokens = world.run.tokens;
+  if (tokens === null) return false;
+  return (kind === 'saveToken' ? tokens.save : tokens.load) < TOKEN_MAX;
+};
+
 /** Extra rules for single kinds. */
 export const KIND_SPAWN_RULES: Readonly<Partial<Record<CollectableKind, readonly SpawnRule[]>>> = {
   bullet: [magazineHasRoom],
@@ -59,6 +67,8 @@ export const KIND_SPAWN_RULES: Readonly<Partial<Record<CollectableKind, readonly
   weldingSet: [hullDamaged],
   hullPlate: [hullCanGrow],
   shieldUpgrade: [shieldCanGrow],
+  saveToken: [tokenHasRoom],
+  loadToken: [tokenHasRoom],
 };
 
 export function passesSpawnRules(world: World, kind: CollectableKind): boolean {

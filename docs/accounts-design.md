@@ -1,8 +1,9 @@
 # Accounts, Roles, Saves and Statistics: Design
 
 Status: all owner decisions in Section 14 accepted on 2026-12-11. Phases
-A (foundations), B (sign-up and sign-in), C (profile), D (staff tools)
-and E (cloud progress) are built; see Section 15.
+A (foundations), B (sign-up and sign-in), C (profile), D (staff tools),
+E (cloud progress) and F (save and load tokens) are built; see Section
+15.
 
 ## 1. Abstract
 
@@ -348,10 +349,10 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `GET /me/export`                | full       | Data export                 |
 | `DELETE /me`                    | full       | Delete the account          |
 | `GET, POST /me/progress`        | full       | Hangar and meta, merged     |
-| `GET /me/saves`                 | tier       | Autosave slots              |
-| `PUT /me/saves/:slot`           | tier       | Write an autosave           |
+| `GET /me/saves`                 | tier       | Slots and tokens            |
+| `PUT /me/saves/:slot`           | tier       | Write a save                |
 | `POST /me/saves/:slot/resume`   | tier       | New run from a save         |
-| `POST /me/tokens/spend`         | Ace        | Spend a save or load token  |
+| `POST /me/tokens/gain`          | Ace        | Report a token pickup       |
 | `POST /me/stats`                | full       | Add stat deltas             |
 | `GET /profiles/:nickname`       | anyone     | Public profile              |
 | `GET /me/mfa`                   | staff      | Second factor state         |
@@ -567,3 +568,27 @@ entry, like the Endless evolution.
   to the saves it loaded. A run bound to an account keeps `user_id` on its
   score, so bans hide it.
 - Manual slots and Save and Load Tokens remain for phase F.
+
+### 15.6 Phase F: save and load tokens
+
+- Migration `0006_save_tokens.sql`: `runs.save_gains` and
+  `runs.load_gains` count the tokens each run reported, and `saves.mode`
+  records the mode a saved run started in, since a manual slot holds
+  either mode.
+- Pickups: **Save Token** and **Load Token** join the Endless spawn table
+  at rarity 5. They roll only in a ranked online run of a signed-in Ace
+  and only while the account holds fewer than 5 of that token
+  (`world.run.tokens`). A pickup raises `token:collected`; the game
+  reports it with `POST /me/tokens/gain`, and the Worker accepts at most
+  one gain of each kind per 190 s of the run's play time, capped by the
+  ticket's elapsed time, and never above 5 held.
+- Manual slots: `manual-1` to `manual-5` for Aces. Every level start of
+  a ranked run is a save point (after any perk choice). Save game in the
+  pause menu spends a Save Token and writes that point into a chosen
+  slot, asking before it replaces a filled slot; a write that loses a
+  revision race gives the token back. Load game on the title screen
+  spends a Load Token and continues the slot like an autosave (a new run
+  ticket with the save's play time credited).
+- Spending is a guarded decrement on `profiles`, so two devices never
+  spend the same token. `GET /me/saves` answers the slots and the tokens
+  (zero below Ace).

@@ -48,7 +48,9 @@
     "bulletPack": { "rarity": 7, "amount": 5, "consumable": true },
     "batteryBank": { "rarity": 7 },
     "hullPlate": { "rarity": 7 },
-    "shieldUpgrade": { "rarity": 8 }
+    "shieldUpgrade": { "rarity": 8 },
+    "saveToken": { "rarity": 5 },
+    "loadToken": { "rarity": 5 }
   },
   "perks": {
     "choices": 3,

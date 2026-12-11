@@ -62,7 +62,9 @@
       "shieldUpgrade": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-shield-upgrade" },
       "bulletPack": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-bullet-pack" },
       "batteryPack": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-battery-pack" },
-      "batteryBank": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-battery-bank" }
+      "batteryBank": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-battery-bank" },
+      "saveToken": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-save-token" },
+      "loadToken": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-load-token" }
     },
     "blinkLast": 3,
     "gold": { "base": 2.5, "perLevel": 0.05, "min": 0.5, "firstDelay": 1.0 },

@@ -217,6 +217,7 @@
         <div class="modal-actions" id="intro-saves" hidden>
           <button type="submit" value="auto-campaign" class="button" id="intro-continue-campaign" hidden data-i18n="saves.continueCampaignShort">Continue campaign</button>
           <button type="submit" value="auto-endless" class="button" id="intro-continue-endless" hidden data-i18n="saves.continueEndlessShort">Continue Endless</button>
+          <button type="button" class="button" id="intro-load" hidden data-i18n="slots.loadButton">Load game</button>
         </div>
         <p class="form-error" id="intro-saves-error" role="alert"></p>
         <div class="modal-links">
@@ -234,6 +235,7 @@
         <h2 id="pause-title" data-i18n="pause.heading">Paused</h2>
         <div class="modal-actions">
           <button type="submit" value="resume" class="button button-primary" data-i18n="pause.resume">Resume</button>
+          <button type="button" class="button" id="pause-save" hidden data-i18n="slots.saveButton">Save game</button>
           <button type="button" class="button" id="pause-settings" data-i18n="intro.settings">Settings</button>
           <button type="submit" value="quit" class="button" data-i18n="pause.quit">Quit to title</button>
         </div>
@@ -707,6 +709,36 @@
         <div class="modal-actions">
           <button type="submit" value="yes" class="button button-primary" data-i18n="import.yes">Add to my account</button>
           <button type="submit" value="no" class="button" data-i18n="import.no">Keep it on this device</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-slots" class="modal" aria-labelledby="slots-title">
+      <form method="dialog" class="modal-body">
+        <h2 id="slots-title" data-i18n="slots.saveHeading">Save game</h2>
+        <p id="slots-note" data-i18n="slots.saveNote">Saving stores this run as it was when the current level started. It costs one Save Token.</p>
+        <p id="slots-tokens"></p>
+        <ol class="slot-list">
+          <li><button type="submit" value="manual-1" class="button slot-button" id="slot-manual-1">Slot 1</button></li>
+          <li><button type="submit" value="manual-2" class="button slot-button" id="slot-manual-2">Slot 2</button></li>
+          <li><button type="submit" value="manual-3" class="button slot-button" id="slot-manual-3">Slot 3</button></li>
+          <li><button type="submit" value="manual-4" class="button slot-button" id="slot-manual-4">Slot 4</button></li>
+          <li><button type="submit" value="manual-5" class="button slot-button" id="slot-manual-5">Slot 5</button></li>
+        </ol>
+        <p class="form-error" id="slots-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="submit" value="cancel" class="button" data-i18n="slots.cancel">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-overwrite" class="modal" aria-labelledby="overwrite-title">
+      <form method="dialog" class="modal-body">
+        <h2 id="overwrite-title" data-i18n="slots.overwriteHeading">Overwrite this save?</h2>
+        <p id="overwrite-body"></p>
+        <div class="modal-actions">
+          <button type="submit" value="no" class="button button-primary" data-i18n="slots.overwriteNo">Keep it</button>
+          <button type="submit" value="yes" class="button" data-i18n="slots.overwriteYes">Overwrite</button>
         </div>
       </form>
     </dialog>

@@ -23,6 +23,70 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.22.0] - 2026-12-11
+
+#### Features & Architecture (v0.22.0)
+
+- **[FEAT] Collectables: Save Token and Load Token Pickups**
+  (`js/modules/collectables/spawn-rules.ts`,
+  `js/modules/collectables/pickup-effects.ts`, `data/endless.json`)
+  - **Mechanism**: Two Endless spawn table items at rarity 5 (cooldown
+    190 s, recovery 2.8). The `tokenHasRoom` rule lets one roll only when
+    `world.run.tokens` is set and holds fewer than `TOKEN_MAX` of that
+    kind; collecting one counts it in the run and raises
+    `token:collected`, which the session reports to the account.
+  - **Control Planes**: None - Internal (sprites
+    `collectable-save-token`, `collectable-load-token`).
+  - **Invariants & Config**: `saveToken` and `loadToken` in
+    `data/game.json` and `data/endless.json`; `TOKEN_MAX = 5` in
+    `shared/progress-contract.ts`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Accounts: Token Gains and Spending**
+  (`server/leaderboard/src/accounts/tokens.ts`,
+  `server/leaderboard/src/routes/progress.ts`)
+  - **Mechanism**: `gainToken` counts a gain on the run only while
+    `save_gains` or `load_gains` is below
+    $\lfloor t_{play} / 190 \rfloor$, where $t_{play}$ is the claimed play
+    time capped by the ticket's elapsed time, then adds a token below 5.
+    `spendToken` is a guarded decrement; `refundToken` returns a Save
+    Token when the slot write loses its revision check.
+  - **Control Planes**: API `POST /v1/me/tokens/gain`,
+    `GET /v1/me/saves` (now answers `tokens`).
+  - **Invariants & Config**: migration `0006_save_tokens.sql`;
+    `TOKEN_GAIN_SECONDS = 190`; right `saveTokens` (Ace).
+  - **Status**: `ACTIVE`
+- **[FEAT] Saves: Five Manual Slots**
+  (`js/modules/saves/save-writer.ts`,
+  `js/modules/ui/save-slots-view.ts`, `js/modules/app/game-session.ts`)
+  - **Mechanism**: `GameSession.savePoint` captures every level start of
+    a ranked run after any perk choice. Save game writes it into a chosen
+    slot for a Save Token, asking before it overwrites a filled slot;
+    Load game continues a slot for a Load Token. `SaveWriter` (formerly
+    `Autosaver`) writes autosaves and manual saves and keeps the tokens.
+  - **Control Planes**: GUI `pause-save`, `intro-load`, `dlg-slots`,
+    `dlg-overwrite` | API `PUT /v1/me/saves/manual-N`,
+    `POST /v1/me/saves/manual-N/resume`.
+  - **Invariants & Config**: `MANUAL_SLOTS`, `SAVE_SLOTS`;
+    `saves.mode` holds the saved run's start mode.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.22.0)
+
+- **[BOUNDARY] Accounts: Tokens Need an Ace and a Ranked Run**
+  (`server/leaderboard/src/routes/progress.ts`)
+  - **Limitation**: Tokens never drop signed out, below Ace, offline or
+    in practice runs; a run gains at most one token of each kind per
+    190 s of play, and an account holds at most 5 of each.
+  - **Enforcement**: 403 `forbidden` below Ace; 422 `implausible` for a
+    gain beyond the allowance or the cap; 409 `noToken` when a manual
+    save or load has no token left.
+
+#### Terminology & Glossary (v0.22.0)
+
+- **[TERM] Save Point**: The ranked run as it stood at the start of its
+  current level, after any perk choice; what autosaves and manual saves
+  store.
+
 ### [v0.21.0] - 2026-12-11
 
 #### Features & Architecture (v0.21.0)

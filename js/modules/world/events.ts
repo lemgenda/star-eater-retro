@@ -1,3 +1,4 @@
+import type { TokenKind } from '../../../shared/progress-contract.ts';
 import type {
   BossAttackId,
   BossId,
@@ -51,6 +52,8 @@ export interface GameEvents {
   'weapon:fired': { weapon: 'starBlaster' | 'noseBeam'; pos: Vec2; angle: number };
   'shot:deflected': { pos: Vec2 };
   'mastery:badge': { track: string; badge: string };
+  /** A Save or Load Token was picked up; the account learns of it from the session. */
+  'token:collected': { kind: TokenKind };
   'scrap:collected': { kind: 'bullet' | 'energy'; from: Vec2 };
   'ammo:changed': { bullets: number; capacity: number };
   'energy:changed': { energy: number; capacity: number };

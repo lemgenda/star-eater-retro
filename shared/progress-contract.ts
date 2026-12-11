@@ -89,10 +89,38 @@ export const emptyProgress = (): Progress => ({
   meta: { endlessUnlocked: false, bestLevel: 0, bossesDefeated: 0 },
 });
 
-/** Autosave slots of phase E; the 5 manual slots arrive with Save Tokens (phase F). */
+/** Autosave slots: one per mode, written after boss levels (phase E). */
 export const AUTOSAVE_SLOTS = ['auto-campaign', 'auto-endless'] as const;
 export type AutosaveSlot = (typeof AUTOSAVE_SLOTS)[number];
 export const autosaveSlotSchema = z.enum(AUTOSAVE_SLOTS);
+
+/** Manual slots, written with a Save Token and loaded with a Load Token (phase F). */
+export const MANUAL_SLOTS = ['manual-1', 'manual-2', 'manual-3', 'manual-4', 'manual-5'] as const;
+export type ManualSlot = (typeof MANUAL_SLOTS)[number];
+
+export const SAVE_SLOTS = [...AUTOSAVE_SLOTS, ...MANUAL_SLOTS] as const;
+export type SaveSlot = (typeof SAVE_SLOTS)[number];
+export const saveSlotSchema = z.enum(SAVE_SLOTS);
+export const isManualSlot = (slot: SaveSlot): slot is ManualSlot => slot.startsWith('manual-');
+
+/** Save and Load Tokens (design Section 6.2): at most this many of each. */
+export const TOKEN_MAX = 5;
+/** At most one token of each kind per this many seconds of play in a run. */
+export const TOKEN_GAIN_SECONDS = 190;
+export const TOKEN_KINDS = ['save', 'load'] as const;
+export type TokenKind = (typeof TOKEN_KINDS)[number];
+
+export const tokenPurseSchema = z.object({ save: z.int().min(0).max(TOKEN_MAX), load: z.int().min(0).max(TOKEN_MAX) });
+export type TokenPurse = z.infer<typeof tokenPurseSchema>;
+
+/** A token picked up in a run; `playS` is the run's play time so far. */
+export const tokenGainSchema = z.object({
+  runId: z.uuid(),
+  mode: gameModeSchema,
+  kind: z.enum(TOKEN_KINDS),
+  playS: z.int().min(0).max(30 * 24 * 3600),
+});
+export type TokenGain = z.infer<typeof tokenGainSchema>;
 export const slotForMode = (mode: z.infer<typeof gameModeSchema>): AutosaveSlot => (mode === 'campaign' ? 'auto-campaign' : 'auto-endless');
 
 /** Largest stored save (design Section 6.3), matching the table's CHECK. */
@@ -121,7 +149,9 @@ export const saveWriteSchema = z.object({
 export type SaveWrite = z.infer<typeof saveWriteSchema>;
 
 export const saveSummarySchema = z.object({
-  slot: autosaveSlotSchema,
+  slot: saveSlotSchema,
+  /** The mode the saved run started in. */
+  mode: gameModeSchema,
   revision: z.int().min(1),
   format: z.int(),
   gameVer: z.string(),
@@ -131,7 +161,9 @@ export const saveSummarySchema = z.object({
 });
 export type SaveSummary = z.infer<typeof saveSummarySchema>;
 
-export const saveListSchema = z.object({ saves: z.array(saveSummarySchema) });
+/** The slots this account may use, and its tokens (zero below Ace). */
+export const saveListSchema = z.object({ saves: z.array(saveSummarySchema), tokens: tokenPurseSchema });
+export type SaveList = z.infer<typeof saveListSchema>;
 export const saveRevisionSchema = z.object({ revision: z.int().min(1) });
 
 /** Continuing a save: a fresh run ticket and the stored snapshot. */

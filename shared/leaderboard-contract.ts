@@ -101,6 +101,7 @@ export const ERROR_CODES = [
   'linkInvalid',
   'unavailable',
   'banned',
+  'noToken',
   'mfaRequired',
 ] as const;
 

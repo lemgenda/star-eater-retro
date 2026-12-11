@@ -1,4 +1,5 @@
 /** World construction and run/level reset helpers. */
+import type { TokenPurse } from '../../../shared/progress-contract.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { REWARD_IDS, type CollectableKind, type RewardId } from '../config/schemas.ts';
 import { EventBus } from '../core/event-bus.ts';
@@ -38,6 +39,8 @@ export interface NewRunOptions {
   readonly armed?: boolean;
   /** The hangar profile; a run without one starts from nothing. */
   readonly hangar?: HangarSnapshot;
+  /** The account's Save and Load Tokens; omitted where tokens cannot drop. */
+  readonly tokens?: TokenPurse;
 }
 
 function passedRewards(config: GameConfig, opts: NewRunOptions): RewardId[] {
@@ -180,6 +183,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       mastery: newMastery(hangar),
       bossesDefeated: endless ? config.bossOrder.length : 0,
       checkpoint,
+      tokens: opts.tokens === undefined ? null : { ...opts.tokens },
       continues: 0,
       playTime: 0,
       levelKillPoints: 0,

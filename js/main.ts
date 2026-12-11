@@ -36,7 +36,8 @@ import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
 import { AccountBar } from './modules/ui/account-bar.ts';
 import { AdminPlayTools } from './modules/ui/admin-play-tools.ts';
-import { CloudProgressView, isAutosaveSlot } from './modules/ui/cloud-progress-view.ts';
+import { CloudProgressView, isSaveSlot } from './modules/ui/cloud-progress-view.ts';
+import { slotNumber } from './modules/ui/save-slots-view.ts';
 import { LevelJumpInput, LEVEL_JUMP_PAUSE_MS } from './modules/input/level-jump.ts';
 import { pickLocale, setLocale, t } from './modules/ui/i18n.ts';
 import { ModalController } from './modules/ui/modal-controller.ts';
@@ -178,13 +179,32 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         session.choosePerk(id);
       });
     },
-    autosave(world, ticket) {
-      void cloud?.autosaver.save(world, ticket);
+    autosave(point) {
+      void cloud?.writer.autosave(point);
     },
+    tokenCollected(kind, world, ticket) {
+      void cloud?.writer.gainToken({ ticket }, kind, world.run.playTime);
+    },
+  });
+
+  const pauseSave = byId('pause-save', HTMLButtonElement);
+  const renderPauseSave = (): void => {
+    const tokens = cloud?.writer.state.tokens.save ?? 0;
+    pauseSave.hidden = cloud?.slots.available !== true || session.savePoint === null;
+    setText(pauseSave, t('slots.saveButtonCount', { count: tokens }));
+  };
+  pauseSave.addEventListener('click', () => {
+    const point = session.savePoint;
+    if (point === null || cloud === null) return;
+    void cloud.slots.save(point).then((slot) => {
+      renderPauseSave();
+      if (slot !== null) announcer.say(t('slots.saved', { slot: slotNumber(slot) }));
+    });
   });
 
   const togglePause = (): void => {
     if (session.state !== 'playing') return;
+    renderPauseSave();
     session.pause();
     audio.setPaused(true);
     void modals.open(byId('dlg-pause', HTMLDialogElement), { dismissable: true }).then((choice) => {
@@ -400,7 +420,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     changeSettings({ ...settings, playerName: parsed.success ? parsed.data : '', assist: assistInput.checked });
     keyboard.reset();
     byId('game', HTMLElement).focus();
-    if (isAutosaveSlot(choice)) {
+    if (isSaveSlot(choice)) {
       const resumable = await cloud?.resume(choice);
       if (resumable === undefined || resumable === null) {
         setText(byId('intro-saves-error', HTMLElement), t('saves.resumeFailed'));
@@ -412,12 +432,14 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       session.resumeFrom({ name, options: { disableInversion: settings.disableInversion }, ...resumable });
       return;
     }
+    const tokens = cloud?.tokensForRun();
     await session.start({
       mode: choice === 'endless' ? 'endless' : 'campaign',
       assist: assistInput.checked,
       name,
       options: { disableInversion: settings.disableInversion, invincible },
       ...(startLevel === null || choice === 'endless' ? {} : { startLevel }),
+      ...(tokens === undefined ? {} : { tokens }),
     });
   };
 

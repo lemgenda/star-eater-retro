@@ -206,7 +206,7 @@ export interface PlayerShot {
 
 /** Use counters that feed mastery tracks (design Section 6). */
 export { MASTERY_COUNTERS, type MasteryCounter } from '../../../shared/progress-contract.ts';
-import type { MasteryCounter } from '../../../shared/progress-contract.ts';
+import type { MasteryCounter, TokenPurse } from '../../../shared/progress-contract.ts';
 
 /** What a run takes from the hangar profile when it starts (design Section 7). */
 export interface HangarSnapshot {
@@ -414,6 +414,12 @@ export interface RunState {
   mastery: MasteryState;
   bossesDefeated: number;
   checkpoint: Checkpoint | null;
+  /**
+   * Save and Load Tokens the account holds, counting pickups this run
+   * (accounts design Section 6.2); null where tokens cannot drop (signed
+   * out, below Ace, offline or practice).
+   */
+  tokens: TokenPurse | null;
   continues: number;
   playTime: number;
   levelKillPoints: number;

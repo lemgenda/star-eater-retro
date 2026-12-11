@@ -19,6 +19,8 @@ describe('pickup effect registry', () => {
       'weldingSet',
       'hullPlate',
       'shieldUpgrade',
+      'saveToken',
+      'loadToken',
     ]);
   });
 });

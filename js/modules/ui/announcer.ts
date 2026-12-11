@@ -61,6 +61,9 @@ export class Announcer {
       events.on('powerup:unlocked', (e) => {
         this.say(t('announce.unlocked', { power: t(`reward.${e.id}` as StringKey) }));
       }),
+      events.on('token:collected', (e) => {
+        this.say(t(e.kind === 'save' ? 'announce.saveToken' : 'announce.loadToken'));
+      }),
       events.on('mastery:badge', (e) => {
         this.say(t('announce.badge', { badge: e.badge }));
       }),

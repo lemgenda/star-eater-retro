@@ -49,14 +49,14 @@ describe('run snapshots', () => {
   });
 });
 
-function sessionWith(saves: World[]): GameSession {
+function sessionWith(saves: RunSnapshot[]): GameSession {
   const storage = new VersionedStorage(new MemoryStore());
   const s = new GameSession(cfg, new LeaderboardService(new OfflineLeaderboard(), storage), storage, {
     attach: () => () => undefined,
     gameOver: () => undefined,
     victory: () => undefined,
     perkOffer: () => undefined,
-    autosave: (world) => saves.push(world),
+    autosave: (point) => saves.push(point.snapshot),
   });
   return s;
 }
@@ -73,7 +73,7 @@ function resumeAt(s: GameSession, mode: 'campaign' | 'endless', level: number): 
 
 describe('autosave moments', () => {
   it('saves when the level after a boss level starts, not after a normal level', () => {
-    const saves: World[] = [];
+    const saves: RunSnapshot[] = [];
     const s = sessionWith(saves);
     const w = resumeAt(s, 'campaign', 14);
     advanceLevel(w);
@@ -82,11 +82,11 @@ describe('autosave moments', () => {
     advanceLevel(w);
     s.step(NO_INPUT, 1 / 60);
     expect(saves).toHaveLength(1);
-    expect(saves[0]?.run.level).toBe(16);
+    expect(saves[0]?.level).toBe(16);
   });
 
   it('waits for the perk choice after an Endless mini-boss', () => {
-    const saves: World[] = [];
+    const saves: RunSnapshot[] = [];
     const s = sessionWith(saves);
     let miniBoss = campaignEnd(cfg) + 1;
     while (!isMiniBossLevel(cfg, miniBoss)) miniBoss++;

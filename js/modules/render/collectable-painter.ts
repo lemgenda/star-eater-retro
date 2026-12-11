@@ -26,6 +26,8 @@ export const COLLECTABLE_COLORS: Readonly<Record<CollectableKind, string>> = {
   shieldUpgrade: '#66ccff',
   batteryPack: '#ff7ae0',
   batteryBank: '#d65cff',
+  saveToken: '#a3e635',
+  loadToken: '#f9a8d4',
 };
 
 const POP_TIME = 0.35;

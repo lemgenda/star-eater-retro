@@ -7,7 +7,7 @@
  * run) and puts that state back.
  */
 import * as z from 'zod';
-import { MASTERY_COUNTERS, type MasteryCounter } from '../../../shared/progress-contract.ts';
+import { MASTERY_COUNTERS, type MasteryCounter, type TokenPurse } from '../../../shared/progress-contract.ts';
 import { PERK_IDS } from '../config/endless-schema.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { collectableKindSchema, rewardIdSchema } from '../config/schemas.ts';
@@ -113,6 +113,8 @@ export interface RestoreOptions {
   readonly seed: number;
   readonly options: SimulationOptions;
   readonly hangar: HangarSnapshot;
+  /** The account's tokens; omitted where tokens cannot drop. */
+  readonly tokens?: TokenPurse;
 }
 
 /**
@@ -127,6 +129,7 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
     startLevel: snap.level,
     options: opts.options,
     hangar: opts.hangar,
+    ...(opts.tokens === undefined ? {} : { tokens: opts.tokens }),
   });
   const run = world.run;
   const mode: GameMode = snap.mode;

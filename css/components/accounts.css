@@ -123,3 +123,17 @@
   border: 1px solid currentcolor;
   border-radius: 0.5rem;
 }
+
+/* Manual save slots (accounts phase F): one full-width button per slot. */
+.slot-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.slot-list .slot-button {
+  width: 100%;
+  text-align: start;
+}

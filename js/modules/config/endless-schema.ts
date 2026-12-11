@@ -80,6 +80,9 @@ export const endlessFileSchema = z.object({
     batteryBank: endlessItem,
     hullPlate: endlessItem,
     shieldUpgrade: endlessItem,
+    /** Account tokens (accounts design Section 6.2); they spawn only for signed-in Aces. */
+    saveToken: endlessItem,
+    loadToken: endlessItem,
   }),
   perks: z.object({
     choices: z.int().min(1),

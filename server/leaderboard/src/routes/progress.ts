@@ -1,21 +1,25 @@
 /**
- * Cloud progress and autosave routes (design Sections 6 and 7.5, phase E).
- * Progress writes are merges; save writes are checked like a finished run
- * so far and guarded by revisions; continuing a save issues a new run
- * ticket that carries the save's proven play time.
+ * Cloud progress, save and token routes (design Sections 6 and 7.5,
+ * phases E and F). Progress writes are merges; save writes are checked
+ * like a finished run so far and guarded by revisions; continuing a save
+ * issues a new run ticket that carries the save's proven play time. A
+ * manual slot costs a Save Token to write and a Load Token to continue.
  */
 import { can, type Right } from '../../../../shared/accounts-contract.ts';
 import { TICKET_TTL_MS } from '../../../../shared/leaderboard-contract.ts';
 import {
-  autosaveSlotSchema,
+  isManualSlot,
   progressSchema,
+  saveSlotSchema,
   saveWriteSchema,
   slotForMode,
-  type AutosaveSlot,
+  tokenGainSchema,
   type Resume,
+  type SaveSlot,
 } from '../../../../shared/progress-contract.ts';
 import { loadProgress, mergeIntoProgress } from '../accounts/cloud-progress.ts';
 import { claimRun, getSave, listSaves, writeSave } from '../accounts/saves.ts';
+import { gainToken, refundToken, spendToken, tokensOf } from '../accounts/tokens.ts';
 import { HttpError, json } from '../services/http.ts';
 import { log } from '../services/log.ts';
 import { elapsedSeconds, issueResumeTicket, openTicket } from '../services/run-tickets.ts';
@@ -28,13 +32,13 @@ async function requireRight(ctx: AuthContext, right: Right): Promise<SignedIn> {
   return signedIn;
 }
 
-const RIGHT_OF_SLOT: Readonly<Record<AutosaveSlot, Right>> = {
-  'auto-campaign': 'campaignAutosave',
-  'auto-endless': 'endlessAutosave',
+const rightOfSlot = (slot: SaveSlot): Right => {
+  if (isManualSlot(slot)) return 'saveTokens';
+  return slot === 'auto-campaign' ? 'campaignAutosave' : 'endlessAutosave';
 };
 
-function slotParam(ctx: AuthContext): AutosaveSlot {
-  const parsed = autosaveSlotSchema.safeParse(ctx.params[0]);
+function slotParam(ctx: AuthContext): SaveSlot {
+  const parsed = saveSlotSchema.safeParse(ctx.params[0]);
   if (!parsed.success) throw new HttpError(404, 'notFound', 'No such slot');
   return parsed.data;
 }
@@ -52,20 +56,36 @@ export async function postProgress(ctx: AuthContext): Promise<Response> {
   return json(await mergeIntoProgress(ctx.deps.db, user.id, body, ctx.deps.now()));
 }
 
-/** GET /me/saves: the autosave slots this account may use. */
+/** GET /me/saves: the slots this account may use, and its tokens. */
 export async function getSaves(ctx: AuthContext): Promise<Response> {
   const signedIn = await requireRight(ctx, 'campaignAutosave');
   const tier = tierOfUser(signedIn.user);
-  const saves = (await listSaves(ctx.deps.db, signedIn.user.id)).filter((s) => can(tier, RIGHT_OF_SLOT[s.slot]));
-  return json({ saves });
+  const saves = (await listSaves(ctx.deps.db, signedIn.user.id)).filter((s) => can(tier, rightOfSlot(s.slot)));
+  const tokens = can(tier, 'saveTokens') ? await tokensOf(ctx.deps.db, signedIn.user.id) : { save: 0, load: 0 };
+  return json({ saves, tokens });
 }
 
-/** PUT /me/saves/:slot: write the run's snapshot after a boss level. */
+/** POST /me/tokens/gain: a token picked up in a run, within the run's gain allowance. */
+export async function postTokenGain(ctx: AuthContext): Promise<Response> {
+  const { user } = await requireRight(ctx, 'saveTokens');
+  const body = await parse(ctx.request, tokenGainSchema);
+  const ticket = await openTicket(ctx.deps, body.runId, body.mode);
+  if (!(await claimRun(ctx.deps.db, body.runId, user.id))) throw new HttpError(403, 'forbidden', 'This run belongs to another player');
+  const playS = Math.min(body.playS, elapsedSeconds(ctx.deps, ticket));
+  if (!(await gainToken(ctx.deps.db, user.id, body.runId, body.kind, playS))) {
+    log('warning', 'token.gainRefused', { runId: body.runId, kind: body.kind, playS });
+    throw new HttpError(422, 'implausible', 'No token gain allowed now');
+  }
+  return json(await tokensOf(ctx.deps.db, user.id));
+}
+
+/** PUT /me/saves/:slot: an autosave after a boss level, or a manual save for a Save Token. */
 export async function putSave(ctx: AuthContext): Promise<Response> {
   const slot = slotParam(ctx);
-  const { user } = await requireRight(ctx, RIGHT_OF_SLOT[slot]);
+  const { user } = await requireRight(ctx, rightOfSlot(slot));
   const body = await parse(ctx.request, saveWriteSchema);
-  if (slotForMode(body.facts.mode) !== slot) throw new HttpError(422, 'badRequest', 'The slot does not match the run mode');
+  const manual = isManualSlot(slot);
+  if (!manual && slotForMode(body.facts.mode) !== slot) throw new HttpError(422, 'badRequest', 'The slot does not match the run mode');
   const ticket = await openTicket(ctx.deps, body.runId, body.facts.mode);
   if (!(await claimRun(ctx.deps.db, body.runId, user.id))) throw new HttpError(403, 'forbidden', 'This run belongs to another player');
   try {
@@ -76,18 +96,23 @@ export async function putSave(ctx: AuthContext): Promise<Response> {
     throw error;
   }
   const record = { slot, format: body.format, gameVer: body.gameVer, data: body.data, facts: body.facts, loads: ticket.loads };
+  if (manual && !(await spendToken(ctx.deps.db, user.id, 'save'))) throw new HttpError(409, 'noToken', 'No Save Token left');
   const revision = await writeSave(ctx.deps.db, user.id, record, body.revision, ctx.deps.now());
-  if (revision === null) throw new HttpError(409, 'conflict', 'The slot changed on another device');
+  if (revision === null) {
+    if (manual) await refundToken(ctx.deps.db, user.id, 'save');
+    throw new HttpError(409, 'conflict', 'The slot changed on another device');
+  }
   return json({ revision });
 }
 
-/** POST /me/saves/:slot/resume: a new run continuing the save. */
+/** POST /me/saves/:slot/resume: a new run continuing the save; a manual slot costs a Load Token. */
 export async function resumeSave(ctx: AuthContext): Promise<Response> {
   const slot = slotParam(ctx);
-  const { user } = await requireRight(ctx, RIGHT_OF_SLOT[slot]);
+  const { user } = await requireRight(ctx, rightOfSlot(slot));
   const save = await getSave(ctx.deps.db, user.id, slot);
   if (save === null) throw new HttpError(404, 'notFound', 'This slot is empty');
-  const mode = slot === 'auto-campaign' ? 'campaign' : 'endless';
+  if (isManualSlot(slot) && !(await spendToken(ctx.deps.db, user.id, 'load'))) throw new HttpError(409, 'noToken', 'No Load Token left');
+  const mode = save.mode;
   const ticket = await issueResumeTicket(ctx.deps, mode, user.id, save.duration_s, save.loads + 1);
   const body: Resume = { ticket, format: save.format, data: save.data_json };
   log('info', 'save.resumed', { slot, level: save.level, ttlMs: TICKET_TTL_MS });

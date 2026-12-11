@@ -134,3 +134,67 @@ describe('autosaves', () => {
     expect((await h.call('POST', '/me/saves/auto-campaign/resume')).status).toBe(404);
   });
 });
+
+describe('save and load tokens', () => {
+  const ace = (): void => {
+    h.db.raw.run("UPDATE users SET endless_unlocked = 1 WHERE nickname = 'Pilot'");
+  };
+  /** An Endless run at the start of level 77: all five campaign bosses count. */
+  const manual = (runId: string, revision = 0): SaveWrite => ({
+    ...saveBody(runId, revision),
+    facts: { ...saveBody(runId).facts, mode: 'endless', level: 77, bosses: 5 },
+  });
+  const gain = (runId: string, kind: 'save' | 'load', playS: number): Promise<Response> =>
+    h.call('POST', '/me/tokens/gain', { runId, mode: 'endless', kind, playS });
+
+  it('gains one token per 190 s of play and at most 5', async () => {
+    ace();
+    const runId = await newRun('endless');
+    h.deps.clock += 2000_000;
+    expect(await errorOf(await gain(runId, 'save', 100))).toBe('implausible');
+    expect((await gain(runId, 'save', 200)).status).toBe(200);
+    expect(await errorOf(await gain(runId, 'save', 300))).toBe('implausible');
+    for (let i = 0; i < 4; i++) expect((await gain(runId, 'save', 2000)).status).toBe(200);
+    expect(await errorOf(await gain(runId, 'save', 2000))).toBe('implausible');
+    const list = saveListSchema.parse(await (await h.call('GET', '/me/saves')).json());
+    expect(list.tokens).toEqual({ save: 5, load: 0 });
+  });
+
+  it('caps the claimed play time at the ticket time', async () => {
+    ace();
+    const runId = await newRun('endless');
+    h.deps.clock += 100_000;
+    expect(await errorOf(await gain(runId, 'load', 5000))).toBe('implausible');
+  });
+
+  it('spends a Save Token to write a manual slot and a Load Token to continue it', async () => {
+    ace();
+    const runId = await newRun('endless');
+    h.deps.clock += 400_000;
+    expect(await errorOf(await h.call('PUT', '/me/saves/manual-2', manual(runId)))).toBe('noToken');
+    await gain(runId, 'save', 400);
+    await gain(runId, 'load', 400);
+    expect((await h.call('PUT', '/me/saves/manual-2', manual(runId))).status).toBe(200);
+    expect(saveListSchema.parse(await (await h.call('GET', '/me/saves')).json()).tokens).toEqual({ save: 0, load: 1 });
+    const resumed = resumeSchema.parse(await (await h.call('POST', '/me/saves/manual-2/resume')).json());
+    expect(resumed.ticket.mode).toBe('endless');
+    expect(await errorOf(await h.call('POST', '/me/saves/manual-2/resume'))).toBe('noToken');
+  });
+
+  it('refunds the Save Token when the slot changed on another device', async () => {
+    ace();
+    const runId = await newRun('endless');
+    h.deps.clock += 800_000;
+    for (let i = 0; i < 2; i++) await gain(runId, 'save', 800);
+    await h.call('PUT', '/me/saves/manual-1', manual(runId));
+    expect(await errorOf(await h.call('PUT', '/me/saves/manual-1', manual(runId, 0)))).toBe('conflict');
+    expect(saveListSchema.parse(await (await h.call('GET', '/me/saves')).json()).tokens.save).toBe(1);
+  });
+
+  it('keeps manual slots and tokens for Aces', async () => {
+    const runId = await newRun('endless');
+    h.deps.clock += 400_000;
+    expect((await gain(runId, 'save', 400)).status).toBe(403);
+    expect(saveListSchema.parse(await (await h.call('GET', '/me/saves')).json()).tokens).toEqual({ save: 0, load: 0 });
+  });
+});

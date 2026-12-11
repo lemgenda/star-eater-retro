@@ -40,6 +40,8 @@ const COLLECT_SOUND: Readonly<Record<CollectableKind, SoundId>> = {
   shieldUpgrade: 'player-powerup',
   batteryPack: 'player-collect-star',
   batteryBank: 'collectable-life',
+  saveToken: 'player-powerup',
+  loadToken: 'player-powerup',
 };
 
 /** A combo chime plays each time the combo reaches a multiple of this. */

@@ -3,6 +3,7 @@
  * run perk, game over, victory. Owns the World and the run ticket; the UI talks only to this.
  */
 import type { RunTicket } from '../../../shared/leaderboard-contract.ts';
+import type { TokenKind, TokenPurse } from '../../../shared/progress-contract.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { StateMachine } from '../core/state-machine.ts';
 import type { FinishedRun, LeaderboardService, SubmitOutcome } from '../leaderboard/leaderboard-service.ts';
@@ -12,7 +13,7 @@ import type { StoragePort } from '../persistence/storage-port.ts';
 import { canContinue, continueFromCheckpoint, enterEndless, jumpToLevel } from '../progression/level-flow.ts';
 import type { PerkId } from '../config/endless-schema.ts';
 import { choosePerk } from '../endless/perks.ts';
-import { restoreRun, type RunSnapshot } from '../saves/run-snapshot.ts';
+import { captureRun, restoreRun, type RunSnapshot } from '../saves/run-snapshot.ts';
 import { startRun, stepWorld } from '../simulation/simulation.ts';
 import type { GameMode, InputSnapshot, SimulationOptions, World } from '../world/types.ts';
 
@@ -36,7 +37,15 @@ export interface SessionHooks {
   /** A mini-boss fell: show the offered run perks; play waits for `choosePerk`. */
   perkOffer(world: World, choices: readonly PerkId[]): void;
   /** A boss level was cleared in a ranked run: the moment for an autosave (design Section 6.1). */
-  autosave?(world: World, ticket: RunTicket): void;
+  autosave?(point: SavePoint): void;
+  /** A Save or Load Token was picked up in a ranked run (design Section 6.2). */
+  tokenCollected?(kind: TokenKind, world: World, ticket: RunTicket): void;
+}
+
+/** A ranked run as it stood at the start of its current level: what a save stores. */
+export interface SavePoint {
+  readonly ticket: RunTicket;
+  readonly snapshot: RunSnapshot;
 }
 
 /** Continuing a cloud autosave: the new run's ticket and the stored snapshot. */
@@ -45,6 +54,8 @@ export interface ResumeOptions {
   readonly options: SimulationOptions;
   readonly ticket: RunTicket;
   readonly snapshot: RunSnapshot;
+  /** The account's tokens, so token pickups can drop in the continued run. */
+  readonly tokens?: TokenPurse;
 }
 
 export interface StartOptions {
@@ -54,6 +65,8 @@ export interface StartOptions {
   readonly options: SimulationOptions;
   /** Dev-only start level; makes the run a practice run. */
   readonly startLevel?: number;
+  /** The account's tokens; token pickups drop only in ranked online runs of an Ace. */
+  readonly tokens?: TokenPurse;
 }
 
 export class GameSession {
@@ -66,6 +79,8 @@ export class GameSession {
   #detach: (() => void) | null = null;
   /** An autosave waits while a run perk is being chosen. */
   #saveAfterPerk = false;
+  /** The current level's start, once any perk is chosen; null in practice or offline runs. */
+  #savePoint: SavePoint | null = null;
   readonly #config: GameConfig;
   readonly #leaderboard: LeaderboardService;
   readonly #storage: StoragePort;
@@ -100,6 +115,7 @@ export class GameSession {
       options: opts.options,
       hangar: toSnapshot(loadProfile(this.#storage)),
       ...(opts.startLevel === undefined ? {} : this.#practiceStart(opts.startLevel)),
+      ...(opts.tokens === undefined || started.ticket === null || this.#practice ? {} : { tokens: opts.tokens }),
     });
     this.#begin(world);
   }
@@ -115,6 +131,7 @@ export class GameSession {
       seed: opts.ticket.seed,
       options: opts.options,
       hangar: toSnapshot(loadProfile(this.#storage)),
+      ...(opts.tokens === undefined ? {} : { tokens: opts.tokens }),
     });
     this.#begin(world);
   }
@@ -122,8 +139,12 @@ export class GameSession {
   #begin(world: World): void {
     this.#world = world;
     this.#saveAfterPerk = false;
+    this.#savePoint = null;
     this.#detach = this.#hooks.attach(world);
     this.#watchBossLevels(world);
+    world.events.on('token:collected', (e) => {
+      if (this.#ticket !== null && !this.#practice) this.#hooks.tokenCollected?.(e.kind, world, this.#ticket);
+    });
     for (const moment of ['level:cleared', 'boss:defeated', 'mastery:badge', 'game:over', 'game:victory'] as const) {
       world.events.on(moment, () => {
         this.#saveProfile(world);
@@ -174,27 +195,37 @@ export class GameSession {
     if (world === null || this.fsm.state !== 'choosing') return;
     if (!choosePerk(world, id)) return;
     this.fsm.transition('playing');
-    if (this.#saveAfterPerk) this.#autosave(world);
+    if (this.#savePoint === null) this.#markSavePoint(world);
   }
 
-  /** A level that follows a cleared boss level starts with nothing on the field: save there. */
+  /** The run at the start of its current level, for a manual save; null when none can be made. */
+  get savePoint(): SavePoint | null {
+    return this.#savePoint;
+  }
+
+  /**
+   * Every level start is a save point (nothing is on the field yet); one
+   * that follows a cleared boss level is also an autosave.
+   */
   #watchBossLevels(world: World): void {
     let bossLevel: number | null = null;
     world.events.on('level:started', (e) => {
       const cleared = bossLevel !== null && e.level > bossLevel;
       bossLevel = e.isBoss ? e.level : null;
-      if (cleared) this.#autosave(world);
+      this.#savePoint = null;
+      this.#saveAfterPerk = cleared;
+      this.#markSavePoint(world);
     });
   }
 
-  #autosave(world: World): void {
-    if (world.run.perkOffer !== null) {
-      this.#saveAfterPerk = true;
-      return;
+  /** Capture once any offered perk is chosen, so the save includes it. */
+  #markSavePoint(world: World): void {
+    if (world.run.perkOffer !== null || world !== this.#world || this.#practice || this.#ticket === null) return;
+    this.#savePoint = { ticket: this.#ticket, snapshot: captureRun(world) };
+    if (this.#saveAfterPerk) {
+      this.#saveAfterPerk = false;
+      this.#hooks.autosave?.(this.#savePoint);
     }
-    this.#saveAfterPerk = false;
-    if (this.#practice || this.#ticket === null || world !== this.#world) return;
-    this.#hooks.autosave?.(world, this.#ticket);
   }
 
   continueRun(): void {
