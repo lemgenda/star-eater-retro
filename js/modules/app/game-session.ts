@@ -75,7 +75,9 @@ export class GameSession {
     world.events.on('game:over', (e) => {
       if (this.fsm.state !== 'playing') return;
       this.fsm.transition('over');
-      if (this.#ticket !== null) this.#leaderboard.savePending(this.#ticket, this.finishedRun(false));
+      if (this.#ticket !== null && world.options.invincible !== true) {
+        this.#leaderboard.savePending(this.#ticket, this.finishedRun(false));
+      }
       this.#hooks.gameOver(world, e.canContinue);
     });
     world.events.on('game:victory', () => {
@@ -135,6 +137,10 @@ export class GameSession {
   async finish(victory: boolean): Promise<SubmitOutcome> {
     const finished = this.finishedRun(victory);
     const world = this.#world;
+    if (world?.options.invincible === true) {
+      this.#ticket = null;
+      return { status: 'practice', localRank: null };
+    }
     updateMeta(this.#storage, {
       level: finished.level,
       bosses: finished.bosses,

@@ -53,6 +53,7 @@ export const stringsEn = {
   'over.pending': 'Saved, will upload when online.',
   'over.offline': 'Offline run: saved on this device only.',
   'over.rejected': 'The leaderboard did not accept this run.',
+  'over.practice': 'Test run (invincible): score not recorded.',
   'over.submitting': 'Submitting score...',
   'end.heading': 'The End',
   'end.body': 'The Cosmic Horror is defeated. Endless Mode is unlocked.',

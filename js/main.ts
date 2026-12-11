@@ -4,6 +4,7 @@
  */
 import '../css/main.css';
 import { playerNameSchema } from '../shared/leaderboard-contract.ts';
+import { readDevOptions } from './modules/app/dev-options.ts';
 import { GameSession } from './modules/app/game-session.ts';
 import { connectAudio } from './modules/audio/audio-director.ts';
 import { engineLevel } from './modules/audio/engine-level.ts';
@@ -65,6 +66,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   }
   const storage = browserStorage();
   let settings: Settings = loadSettings(storage);
+  const dev = readDevOptions(location.search, import.meta.env.DEV);
+  if (dev.invincible) logger.info('dev.invincible', { ranked: false });
   const audio = new SynthAudio();
   unlockOnFirstGesture(audio, document);
   const url = import.meta.env.VITE_LEADERBOARD_URL ?? '';
@@ -204,6 +207,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         return `${t('over.offline')}${local}`;
       case 'rejected':
         return `${t('over.rejected')}${local}`;
+      case 'practice':
+        return t('over.practice');
     }
   };
 
@@ -318,7 +323,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       mode: choice === 'endless' ? 'endless' : 'campaign',
       assist: assistInput.checked,
       name,
-      options: { disableInversion: settings.disableInversion },
+      options: { disableInversion: settings.disableInversion, invincible: dev.invincible },
     });
   };
 

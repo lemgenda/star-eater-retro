@@ -23,6 +23,31 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.7.0] - 2026-12-11
+
+#### Features & Architecture (v0.7.0)
+
+- **[FEAT] Testing: Invincible Player** (`js/modules/app/dev-options.ts`,
+  `js/modules/combat/damage.ts`)
+  - **Mechanism**: `?invincible` sets `SimulationOptions.invincible`;
+    `isShielded` (shield active or invincible) now decides every shield
+    check in `resolvePlayerHit`, `collision-system.ts` and the renderer, so
+    the player behaves as permanently shielded.
+  - **Control Planes**: URL query `?invincible` on the dev server.
+  - **Invariants & Config**: `readDevOptions` ignores the flag unless
+    `import.meta.env.DEV`. Test runs return the `practice` submit outcome
+    and record no leaderboard entry, local score, pending run or unlock.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.7.0)
+
+- **[BOUNDARY] Testing: Invincibility Is Dev-Only and Unranked**
+  (`js/modules/app/game-session.ts`)
+  - **Limitation**: Production builds (GitHub Pages, `npm run preview`)
+    cannot enable invincibility, and invincible runs can never be ranked.
+  - **Enforcement**: `readDevOptions` returns `invincible: false` outside
+    dev; `GameSession.finish` short-circuits to `{ status: 'practice' }`.
+
 ### [v0.6.0] - 2026-12-11
 
 #### Features & Architecture (v0.6.0)

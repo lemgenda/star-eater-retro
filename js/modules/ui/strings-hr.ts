@@ -55,6 +55,7 @@ export const stringsHr = {
   'over.pending': 'Spremljeno, poslat će se kad budeš na mreži.',
   'over.offline': 'Igra bez mreže: spremljeno samo na ovom uređaju.',
   'over.rejected': 'Ljestvica nije prihvatila ovu igru.',
+  'over.practice': 'Probna igra (neuništiv): rezultat se ne bilježi.',
   'over.submitting': 'Slanje rezultata...',
   'end.heading': 'Kraj',
   'end.body': 'Kozmički užas je poražen. Beskonačni način je otključan.',

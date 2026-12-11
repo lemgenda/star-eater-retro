@@ -7,6 +7,7 @@
 import { lerp } from '../core/math.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { beamEnd, isBeamLive, isHazardLive } from '../combat/spawn.ts';
+import { isShielded } from '../combat/damage.ts';
 import type { BeamState, Body, HazardState, World } from '../world/types.ts';
 import type { Effects } from './effects.ts';
 import type { SpriteCache } from './sprite-cache.ts';
@@ -417,7 +418,7 @@ export class Renderer {
       else this.#dot({ x: 0, y: 0 }, rules.player.hurtRadius, PLAYER_COLOR);
       ctx.restore();
     }
-    if (world.powers.shield.status === 'active') {
+    if (isShielded(world)) {
       const r = rules.powerups.shield.radius + Math.sin(this.#time * 6) * 2;
       ctx.strokeStyle = '#32cd32';
       ctx.lineWidth = 3;

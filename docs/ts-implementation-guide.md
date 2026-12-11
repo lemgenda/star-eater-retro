@@ -1244,6 +1244,17 @@ expect(sim.world.bosses).toHaveLength(0);
 - Performance budget: simulation step under 4 ms and render under 8 ms at
   the 95th percentile in the stress scene, on CI hardware calibrated once.
 
+### 10.1 Manual testing aids
+
+- `?invincible` (for example `http://localhost:5173/?invincible`) gives the
+  player a permanent shield: every hit is absorbed and enemies are knocked
+  back and frozen, as with the Shield power-up. `app/dev-options.ts` reads
+  it only when `import.meta.env.DEV` is true, so production builds ignore
+  it.
+- Test runs record nothing: `GameSession.finish` returns the `practice`
+  outcome without submitting to the leaderboard, saving a local high score
+  or updating unlock progress, and Game Over saves no pending run.
+
 ## 11. Migration plan (phases)
 
 Work on a feature branch. Each phase ends green on all quality gates

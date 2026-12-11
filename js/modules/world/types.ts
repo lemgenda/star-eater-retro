@@ -368,6 +368,8 @@ export interface World {
 
 export interface SimulationOptions {
   readonly disableInversion: boolean;
+  /** Testing aid: the player is permanently shielded (dev builds only, never ranked). */
+  readonly invincible?: boolean;
 }
 
 export interface System {

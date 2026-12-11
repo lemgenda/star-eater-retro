@@ -5,6 +5,10 @@ import { clampToArena } from '../world/arena.ts';
 import type { HitSource, KillCause } from '../world/events.ts';
 import type { BossState, EnemyState, World } from '../world/types.ts';
 
+/** Shield power-up active, or the testing-only permanent shield. */
+export const isShielded = (world: World): boolean =>
+  world.powers.shield.status === 'active' || world.options.invincible === true;
+
 export type HitOutcome = 'killedEnemy' | 'ignored' | 'absorbed' | 'invulnerable' | 'lifeLost';
 
 /** Push the player `distance` px away from `from`, clamped to the arena. */
@@ -76,7 +80,7 @@ export function resolvePlayerHit(world: World, source: HitSource, enemy: EnemySt
     }
     return 'ignored';
   }
-  if (world.powers.shield.status === 'active') {
+  if (isShielded(world)) {
     if (enemy !== null) {
       knockEnemy(world, enemy, p.pos, powers.shield.knockback);
       const stats = world.run.unlocks.has('extendedPower') ? powers.shield.extended : powers.shield.base;

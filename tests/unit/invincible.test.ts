@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest';
+import { readDevOptions } from '../../js/modules/app/dev-options.ts';
+import { GameSession } from '../../js/modules/app/game-session.ts';
+import { isShielded, resolvePlayerHit } from '../../js/modules/combat/damage.ts';
+import { OfflineLeaderboard } from '../../js/modules/leaderboard/http-leaderboard.ts';
+import { LeaderboardService } from '../../js/modules/leaderboard/leaderboard-service.ts';
+import { loadHighScores } from '../../js/modules/persistence/high-scores.ts';
+import { loadMeta } from '../../js/modules/persistence/meta-progress.ts';
+import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
+import { botInput } from '../helpers/bot.ts';
+import { config, newWorld, run } from '../helpers/world.ts';
+
+describe('dev options', () => {
+  it('honours ?invincible only on the dev server', () => {
+    expect(readDevOptions('?invincible', true).invincible).toBe(true);
+    expect(readDevOptions('?level=3&invincible=1', true).invincible).toBe(true);
+    expect(readDevOptions('', true).invincible).toBe(false);
+    expect(readDevOptions('?invincible', false).invincible).toBe(false);
+  });
+});
+
+describe('invincible player', () => {
+  it('absorbs every kind of hit like a permanent shield', () => {
+    const world = newWorld({ invincible: true });
+    world.player.invulnerable = 0;
+    expect(isShielded(world)).toBe(true);
+    for (const source of ['contact', 'projectile', 'beam', 'hazard', 'boss'] as const) {
+      expect(resolvePlayerHit(world, source, null)).toBe('absorbed');
+    }
+    expect(world.player.lives).toBe(3);
+    expect(isShielded(newWorld())).toBe(false);
+  });
+
+  it('survives boss fights from every act without losing a life', () => {
+    for (const level of [15, 30, 45, 60, 75]) {
+      const world = newWorld({ invincible: true, startLevel: level, seed: level });
+      let lowest = world.player.lives;
+      world.events.on('player:hit', (e) => (lowest = Math.min(lowest, e.livesLeft)));
+      run(world, 60, botInput);
+      expect(lowest, `level ${String(level)}`).toBe(3);
+      expect(world.flow.phase).not.toBe('gameOver');
+    }
+  });
+
+  it('keeps test runs off the leaderboard, local scores and unlock progress', async () => {
+    const storage = new VersionedStorage(new MemoryStore());
+    const session = new GameSession(config(), new LeaderboardService(new OfflineLeaderboard(), storage), storage, {
+      attach: () => () => undefined,
+      gameOver: () => undefined,
+      victory: () => undefined,
+    });
+    await session.start({ mode: 'campaign', assist: false, name: 'Tester', options: { disableInversion: false, invincible: true } });
+    const world = session.world;
+    if (world === null) throw new Error('expected a world');
+    world.run.score = 99999;
+    const outcome = await session.finish(true);
+    expect(outcome).toEqual({ status: 'practice', localRank: null });
+    expect(loadHighScores(storage)).toEqual([]);
+    expect(loadMeta(storage).endlessUnlocked).toBe(false);
+  });
+});
