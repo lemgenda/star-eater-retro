@@ -4,6 +4,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { connectAudio } from '../../js/modules/audio/audio-director.ts';
 import type { AudioPort, MusicId, SoundId } from '../../js/modules/audio/audio-port.ts';
+import { MENU_THEME, playWhile, unlockOnFirstGesture, WINNER_THEME } from '../../js/modules/audio/menu-music.ts';
 import { EventBus } from '../../js/modules/core/event-bus.ts';
 import { GamepadInput, readSnapshot } from '../../js/modules/input/input-snapshot.ts';
 import { KeyboardInput } from '../../js/modules/input/keyboard-input.ts';
@@ -17,6 +18,7 @@ import type { GameEvents } from '../../js/modules/world/events.ts';
 import { botInput } from '../helpers/bot.ts';
 import { installCanvas, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { newWorld, run } from '../helpers/world.ts';
+import { logRecords } from '../setup.ts';
 
 beforeEach(() => {
   loadIndexHtml();
@@ -31,6 +33,7 @@ class RecordingAudio implements AudioPort {
   readonly sounds: SoundId[] = [];
   readonly music: (MusicId | null)[] = [];
   unlock(): Promise<void> {
+    this.unlocks += 1;
     return Promise.resolve();
   }
   play(id: SoundId): void {
@@ -39,6 +42,10 @@ class RecordingAudio implements AudioPort {
   playMusic(id: MusicId | null): void {
     this.music.push(id);
   }
+  get currentMusic(): MusicId | null {
+    return this.music.at(-1) ?? null;
+  }
+  unlocks = 0;
   readonly intensity: number[] = [];
   setMusicIntensity(level: number): void {
     this.intensity.push(level);
@@ -175,6 +182,37 @@ describe('audio director', () => {
       'boss-vulnerable',
       'ui-checkpoint',
     ]);
+  });
+});
+
+describe('menu music', () => {
+  it('starts audio on the first gesture only', () => {
+    const audio = new RecordingAudio();
+    const page = new EventTarget();
+    unlockOnFirstGesture(audio, page);
+    page.dispatchEvent(new Event('pointerdown'));
+    page.dispatchEvent(new Event('keydown'));
+    expect(audio.unlocks).toBe(1);
+  });
+
+  it('plays the winner theme while a dialog is open and restores the menu theme', async () => {
+    const audio = new RecordingAudio();
+    audio.playMusic(MENU_THEME);
+    let close = (): void => undefined;
+    const done = playWhile(audio, WINNER_THEME, new Promise<void>((resolve) => (close = resolve)));
+    expect(audio.currentMusic).toBe('victory');
+    close();
+    await done;
+    expect(audio.music).toEqual(['level', 'victory', 'level']);
+  });
+
+  it('leaves newer music alone and survives a failed dialog', async () => {
+    const audio = new RecordingAudio();
+    const done = playWhile(audio, WINNER_THEME, Promise.reject(new Error('closed by reset')));
+    audio.playMusic('boss.skullReaper');
+    await done;
+    expect(audio.music).toEqual(['victory', 'boss.skullReaper']);
+    expect(logRecords.some((r) => r.event === 'audio.themeDialogFailed')).toBe(true);
   });
 });
 

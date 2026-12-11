@@ -23,6 +23,69 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.6.0] - 2026-12-11
+
+#### Features & Architecture (v0.6.0)
+
+- **[FEAT] Music: Electro Synth-Pop Theme** (`data/music.json`)
+  - **Mechanism**: The chiptune theme is replaced by an original 16-bar
+    A minor theme in an early-1980s electro synth-pop style (Am x4, F, G,
+    Dm, Am, F, G, Am; no closing cadence). New instruments: `seqBass`
+    (saw, resonant low-pass sweeping 1400 to 300 Hz), `pad` (three-voice
+    detuned saw, low-pass 1300 Hz), `vox` (saw with a 1100 Hz band-pass,
+    a vocoder-like lead), `pluck`, `bleep`, `tom`, `clank` and `esnare`.
+  - **Control Planes**: GUI `set-music` (volume), `set-muted`.
+  - **Invariants & Config**: `bars` is now 16 (256 steps). Tempos: level
+    120, Endless 126, victory 112 and bosses at 128, 134, 140, 146 and
+    154 BPM; each boss keeps its signature part.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Music: Menu and Winner Themes** (`js/modules/audio/menu-music.ts`)
+  - **Mechanism**: `unlockOnFirstGesture` starts audio on the first
+    `pointerdown` or `keydown` anywhere; `showIntro` plays `MENU_THEME`
+    (`level`); `playWhile` plays `WINNER_THEME` (`victory`) while the High
+    scores dialog is open and restores the previous theme unless newer
+    music started meanwhile.
+  - **Control Planes**: GUI `intro-scores`.
+  - **Invariants & Config**: `AudioPort.currentMusic` reports the last
+    requested variant.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.6.0)
+
+- **[PATHOLOGY-NEW] Title Screen and Menus Had No Music**
+  (`js/main.ts`)
+  - **Symptom / Recognition**: Only effects were heard on the title, How
+    to play and Settings screens.
+  - **Root Cause**: The `AudioContext` was created only on the Start
+    campaign submit, and no music was requested for the title.
+  - **Remediation**: Audio unlocks on the first gesture and the title
+    requests the level theme.
+  - **Verification**: `tests/dom/presentation.test.ts` (menu music)
+
+- **[PATHOLOGY-NEW] Background Music Starved or Left Silent**
+  (`js/modules/audio/music/ticker.ts`,
+  `js/modules/audio/music/tick-worker.ts`,
+  `js/modules/audio/context-keeper.ts`)
+  - **Symptom / Recognition**: The theme did not keep looping in play;
+    scheduled notes ran out and the music went quiet.
+  - **Root Cause**: The scheduler ran on a main-thread `setInterval`, which
+    browsers throttle (busy frames, background or embedded panes) far
+    beyond the 0.12 s look-ahead; and an `AudioContext` the browser
+    suspended on its own was never resumed.
+  - **Remediation**: `MusicPlayer` takes a `Ticker`; `createTicker` uses a
+    dedicated-worker metronome, falling back to `IntervalTicker` (and to it
+    on a worker `error`). Look-ahead raised to 0.2 s. `ContextKeeper`
+    resumes the context on `statechange` and on the next `pointerdown`,
+    `keydown` or `touchend` while the game is not paused.
+  - **Verification**: `tests/unit/music-clock.test.ts`,
+    `tests/unit/music.test.ts` (three-loop continuity)
+
+#### Terminology & Glossary (v0.6.0)
+
+- **[TERM] Ticker**: The periodic tick source that wakes the music
+  scheduler; a worker or an interval implementation.
+
 ### [v0.5.0] - 2026-12-11
 
 #### Features & Architecture (v0.5.0)

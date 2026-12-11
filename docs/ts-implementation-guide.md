@@ -893,7 +893,10 @@ export interface AudioPort {
   32 voices, drops restarts within 30 ms and fades out the oldest copy
   past `maxVoices`. `sfx/thrust-loop.ts` loops the engine recording at a
   level and pitch set from the ship's speed each frame.
-- Music: `music/` (design spec Section 17.1).
+- Music: `music/` (design spec Section 17.1). `music/ticker.ts` drives the
+  scheduler from `music/tick-worker.ts` (a dedicated worker, falling back
+  to `setInterval`); `context-keeper.ts` resumes a context the browser
+  suspended while the game is not paused, retrying on the next gesture.
 - Pause suspends the `AudioContext`, so music, effects and the engine stop
   together and resume in place; `unlock()` does not resume while paused.
 - No sound before a user gesture: `unlock()` runs from the intro Start
@@ -1374,9 +1377,10 @@ following ways. Each is deliberate; revisit them only with a reason.
 |                 |                         | AAC, MP3) via `data/sounds.json` |
 |                 |                         | with synthesised fallback and 15 |
 |                 |                         | synthesised-only sounds          |
-| Music           | Looping music files     | Chiptune score in                |
-|                 |                         | `data/music.json`, played by a   |
-|                 |                         | look-ahead sequencer (spec 17.1) |
+| Music           | Looping music files     | Synthesised score in             |
+|                 |                         | `data/music.json`, look-ahead    |
+|                 |                         | sequencer on a worker clock      |
+|                 |                         | (spec 17.1)                      |
 | Font files      | WOFF2 plus OTF          | WOFF2 (latin, latin-ext) plus    |
 |                 |                         | TTF: no upstream OTF exists      |
 | DOM tests       | happy-dom               | jsdom 29: happy-dom types need   |

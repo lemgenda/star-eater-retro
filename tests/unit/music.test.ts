@@ -36,10 +36,10 @@ describe('notation', () => {
 });
 
 describe('game score', () => {
-  it('compiles every variant to an eight-bar, 128-step loop', () => {
+  it('compiles every variant to a sixteen-bar, 256-step loop', () => {
     expect(Object.keys(score).sort()).toEqual([...MUSIC_IDS].sort());
     for (const id of MUSIC_IDS) {
-      expect(score[id].loopSteps).toBe(128);
+      expect(score[id].loopSteps).toBe(256);
       for (let layer = 0; layer < score[id].layerCount; layer++) {
         expect(score[id].steps.flat().some((e) => e.layer === layer), `${id} layer ${String(layer)}`).toBe(true);
       }
@@ -66,16 +66,21 @@ describe('game score', () => {
   it('keeps the theme in every variant and varies it for Endless', () => {
     for (const id of MUSIC_IDS) {
       const parts = partsOf(score[id]);
-      expect(parts.has('lead') || parts.has('leadEndless'), id).toBe(true);
+      expect(parts.has('vox') || parts.has('voxEndless'), id).toBe(true);
     }
     const endless = score.endless;
     expect(endless.bpm).not.toBe(score.level.bpm);
-    expect(partsOf(endless).has('leadEndless')).toBe(true);
-    expect(partsOf(endless).has('sparkle')).toBe(true);
+    expect(partsOf(endless).has('voxEndless')).toBe(true);
+    expect(partsOf(endless).has('bleep')).toBe(true);
+    expect(partsOf(endless).has('bassEndless')).toBe(true);
     // Transposed up a fourth: the opening A4 of the theme becomes D5.
-    const first = eventsAt(endless, 0, 0).find((e) => e.part === 'leadEndless');
+    const first = eventsAt(endless, 0, 0).find((e) => e.part === 'voxEndless');
     expect(first?.hz).toBeCloseTo(midiToHz(parseNote('D5')));
-    expect(first?.steps).toBe(3);
+    expect(first?.steps).toBe(2);
+    // The second half of the melody differs from the level theme.
+    const melody = (v: CompiledVariant, part: string): string =>
+      v.steps.slice(128).map((events) => events.filter((e) => e.part === part).map((e) => e.steps).join()).join('|');
+    expect(melody(endless, 'voxEndless')).not.toBe(melody(score.level, 'vox'));
   });
 
   it('adds layers only as intensity rises', () => {
@@ -89,10 +94,10 @@ describe('game score', () => {
 
   it('plays drums unpitched and notes at their transposed pitch', () => {
     const kick = eventsAt(score.level, 0, 0).find((e) => e.part === 'kick');
-    expect(kick?.hz).toBe(50);
+    expect(kick?.hz).toBe(55);
     const hat = eventsAt(score.level, 2, 0).find((e) => e.part === 'hat');
     expect(hat?.hz).toBeNull();
-    expect(hat?.velocity).toBe(1);
+    expect(hat?.velocity).toBe(0.7);
   });
 });
 
@@ -122,19 +127,19 @@ describe('score validation', () => {
   it('reports unknown parts, unknown instruments and unused overrides', () => {
     const bad = clone();
     bad.variants.level.layers[0]?.push('nope');
-    bad.parts.lead.instrument = 'missing';
-    (bad.variants.victory.instruments as Record<string, string>)['sparkle'] = 'lead';
+    bad.parts.vox.instrument = 'missing';
+    (bad.variants.victory.instruments as Record<string, string>)['bleep'] = 'vox';
     const found = issues(bad).join('\n');
     expect(found).toContain('unknown part nope');
     expect(found).toContain('unknown instrument missing');
-    expect(found).toContain('override for unused part sparkle');
+    expect(found).toContain('override for unused part bleep');
   });
 
   it('reports notes on drums, hits on pitched parts and bad bar lengths', () => {
     const bad = clone();
     bad.parts.kick.bars = ['A4 . . .'];
-    bad.parts.bass.bars = ['x . x .'];
-    bad.parts.clap.bars = ['x . .'];
+    bad.parts.seqBass.bars = ['x . x .'];
+    bad.parts.snare.bars = ['x . .'];
     const found = issues(bad).join('\n');
     expect(found).toContain('notes on an unpitched');
     expect(found).toContain('hits on a pitched');
@@ -178,6 +183,18 @@ describe('music player', () => {
     };
     return { clock, sink, player, advance };
   }
+
+  it('loops the theme endlessly with no gap at the loop boundary', () => {
+    const { sink, player, advance } = setup();
+    player.play('level');
+    const loop = score.level.loopSteps * score.level.stepSeconds;
+    advance(loop * 3.5);
+    const kicks = sink.notes.filter((n) => n.hz === 55).map((n) => n.at);
+    const beat = score.level.stepSeconds * 4;
+    expect(kicks.length).toBeGreaterThan(Math.floor((loop * 3.4) / beat));
+    for (let i = 1; i < kicks.length; i++) expect((kicks[i] ?? 0) - (kicks[i - 1] ?? 0)).toBeCloseTo(beat, 6);
+    expect(player.playing).toBe('level');
+  });
 
   it('schedules notes ahead of the clock, in order and on the step grid', () => {
     const { clock, sink, player, advance } = setup();

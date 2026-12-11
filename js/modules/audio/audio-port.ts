@@ -10,6 +10,8 @@ export interface AudioPort {
   play(id: SoundId, opts?: { rate?: number; volume?: number }): void;
   /** Switch the background music variant; null stops it. */
   playMusic(id: MusicId | null): void;
+  /** The variant last requested with playMusic. */
+  readonly currentMusic: MusicId | null;
   /** Boss phase intensity: 0 for phase 1, up to 2 for phase 3. */
   setMusicIntensity(level: number): void;
   /** Engine loop level, 0 (silent) to 1 (full speed). */
@@ -24,6 +26,7 @@ export const silentAudio: AudioPort = {
   unlock: () => Promise.resolve(),
   play: () => undefined,
   playMusic: () => undefined,
+  currentMusic: null,
   setMusicIntensity: () => undefined,
   setThrust: () => undefined,
   setPaused: () => undefined,

@@ -7,6 +7,7 @@
  */
 import { errorContext, logger } from '../core/logger.ts';
 import type { AudioPort, Bus, MusicId, SoundId } from './audio-port.ts';
+import { ContextKeeper } from './context-keeper.ts';
 import { ChipVoices } from './music/chip-voices.ts';
 import { MusicPlayer } from './music/music-player.ts';
 import { gameScore } from './music/score.ts';
@@ -28,6 +29,7 @@ export class SynthAudio implements AudioPort {
   #volumes: Record<Bus, number> = { music: 0.5, sfx: 0.7 };
   #muted = false;
   #paused = false;
+  #keeper: ContextKeeper | null = null;
   #effects: EffectPlayer | null = null;
   #bank: SampleBank | null = null;
   #thrust: ThrustLoop | null = null;
@@ -52,6 +54,7 @@ export class SynthAudio implements AudioPort {
 
   #build(ctx: AudioContext): void {
     this.#ctx = ctx;
+    this.#keeper = new ContextKeeper(ctx, () => this.#paused, typeof window === 'undefined' ? null : window);
     this.#master = ctx.createGain();
     this.#master.connect(ctx.destination);
     for (const bus of ['music', 'sfx'] as const) {
@@ -113,6 +116,10 @@ export class SynthAudio implements AudioPort {
     this.#music?.play(id);
   }
 
+  get currentMusic(): MusicId | null {
+    return this.#wanted;
+  }
+
   setMusicIntensity(level: number): void {
     this.#music?.setIntensity(level);
   }
@@ -128,7 +135,8 @@ export class SynthAudio implements AudioPort {
     this.#paused = paused;
     const ctx = this.#ctx;
     if (ctx === null) return;
-    void (paused ? this.#suspend(ctx) : this.#resume(ctx));
+    if (paused) void this.#suspend(ctx);
+    else this.#keeper?.revive();
   }
 
   setMuted(muted: boolean): void {

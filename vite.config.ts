@@ -40,6 +40,10 @@ function contentSecurityPolicy(mode: string): Plugin {
 export default defineConfig(({ mode }) => ({
   base: './',
   plugins: [contentSecurityPolicy(mode)],
+  worker: {
+    format: 'es',
+    rolldownOptions: { output: { entryFileNames: 'js/modules/[name]-[hash].js' } },
+  },
   build: {
     target: 'es2024',
     assetsInlineLimit: 0,

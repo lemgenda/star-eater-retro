@@ -7,9 +7,10 @@
 import type { MusicId } from '../../config/schemas.ts';
 import type { NoteSink, VoiceHandle } from './chip-voices.ts';
 import { eventsAt, type CompiledVariant, type Score } from './score.ts';
+import { createTicker, type Ticker } from './ticker.ts';
 
 const TICK_MS = 25;
-const LOOKAHEAD_S = 0.12;
+const LOOKAHEAD_S = 0.2;
 const START_DELAY_S = 0.05;
 /** If the clock ran ahead of the schedule (tab throttled), resync instead of bursting. */
 const MAX_LAG_S = 0.25;
@@ -23,13 +24,15 @@ export class MusicPlayer {
   #step = 0;
   #nextTime = 0;
   #intensity = 0;
-  #timer: ReturnType<typeof setInterval> | null = null;
+  readonly #ticker: Ticker;
+  #running = false;
   readonly #live = new Set<{ handle: VoiceHandle; end: number }>();
 
-  constructor(ctx: { readonly currentTime: number }, voices: NoteSink, score: Score) {
+  constructor(ctx: { readonly currentTime: number }, voices: NoteSink, score: Score, ticker: Ticker = createTicker(TICK_MS)) {
     this.#ctx = ctx;
     this.#voices = voices;
     this.#score = score;
+    this.#ticker = ticker;
   }
 
   get playing(): MusicId | null {
@@ -55,19 +58,20 @@ export class MusicPlayer {
   }
 
   #restart(): void {
-    if (this.#timer !== null) clearInterval(this.#timer);
-    this.#timer = null;
+    this.#ticker.stop();
+    this.#running = false;
     if (this.#variant === null) return;
     this.#nextTime = this.#ctx.currentTime + START_DELAY_S;
+    this.#running = true;
     this.#tick();
-    this.#timer = setInterval(() => {
+    this.#ticker.start(() => {
       this.#tick();
-    }, TICK_MS);
+    });
   }
 
   #tick(): void {
     const variant = this.#variant;
-    if (variant === null) return;
+    if (variant === null || !this.#running) return;
     const now = this.#ctx.currentTime;
     if (this.#nextTime < now - MAX_LAG_S) this.#nextTime = now + START_DELAY_S;
     for (const v of this.#live) if (v.end < now) this.#live.delete(v);

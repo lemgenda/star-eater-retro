@@ -7,6 +7,7 @@ import { playerNameSchema } from '../shared/leaderboard-contract.ts';
 import { GameSession } from './modules/app/game-session.ts';
 import { connectAudio } from './modules/audio/audio-director.ts';
 import { engineLevel } from './modules/audio/engine-level.ts';
+import { MENU_THEME, playWhile, unlockOnFirstGesture, WINNER_THEME } from './modules/audio/menu-music.ts';
 import { SynthAudio } from './modules/audio/synth-audio.ts';
 import { ConfigError, loadConfig, type GameConfig } from './modules/config/game-config.ts';
 import { startLoop } from './modules/core/game-loop.ts';
@@ -65,6 +66,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const storage = browserStorage();
   let settings: Settings = loadSettings(storage);
   const audio = new SynthAudio();
+  unlockOnFirstGesture(audio, document);
   const url = import.meta.env.VITE_LEADERBOARD_URL ?? '';
   const leaderboard = new LeaderboardService(url === '' ? new OfflineLeaderboard() : new HttpLeaderboard(url), storage);
   const sprites = new SpriteCache();
@@ -278,7 +280,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     openNested(byId('dlg-rules', HTMLDialogElement));
   });
   byId('intro-scores', HTMLButtonElement).addEventListener('click', () => {
-    openNested(scores.dialog);
+    void playWhile(audio, WINNER_THEME, modals.open(scores.dialog, { dismissable: true }));
     void scores.show();
   });
   byId('intro-settings', HTMLButtonElement).addEventListener('click', () => {
@@ -305,6 +307,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   };
 
   const showIntro = async (): Promise<void> => {
+    audio.playMusic(MENU_THEME);
     const choice = await waitForIntro();
     const parsed = playerNameSchema.safeParse(nameInput.value);
     const name = parsed.success ? parsed.data : fallbackName();

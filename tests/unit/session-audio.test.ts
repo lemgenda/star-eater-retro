@@ -112,6 +112,8 @@ function fakeAudioContext(calls: string[]): unknown {
   });
   return class {
     currentTime = 0;
+    state = 'suspended';
+    addEventListener = (): void => undefined;
     sampleRate = 8000;
     destination = node('destination');
     createGain = (): unknown => node('gain');

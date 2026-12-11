@@ -1040,46 +1040,62 @@ the enemy draft. Beams, rings and telegraphs are drawn procedurally.
 
 ### 17.1 Music
 
-All music is one 8-bit techno theme in A minor, an 8-bar loop of 16th-note
-steps: i-VI-III-VII (Am, F, C, G), then Am, F, G and E for a harmonic-minor
-lift. The score lives in `data/music.json` (instruments, parts in step
-notation, variants) and is synthesised at runtime by a look-ahead step
-sequencer (`js/modules/audio/music/`), so loops are seamless and need no
-audio files.
+All music is one original theme in the style of early-1980s European
+electro synth-pop: mid-tempo, precise and hypnotic, with a sequenced
+bass, a string-machine pad, a robotic vocoder-like lead and electronic
+percussion. It is a 16-bar loop of 16th-note steps in A minor: Am for 4
+bars, F, G, then Dm, Am, F, G, Am. There is no closing cadence, so the
+loop never sounds like an ending. The score lives in `data/music.json`
+(instruments, parts in step notation, variants) and is synthesised at
+runtime by a look-ahead step sequencer (`js/modules/audio/music/`), so
+loops are seamless and need no audio files.
 
 | Variant                | Plays on          | BPM | Key      | Layers |
 | ---------------------- | ----------------- | --- | -------- | ------ |
-| `level`                | Levels 1-74       | 132 | A minor  | 1      |
-| `endless`              | Endless levels    | 136 | D minor  | 1      |
-| `victory`              | Victory           | 120 | A minor  | 1      |
-| `boss.meteorCommander` | Boss 1 (level 15) | 140 | A minor  | 3      |
-| `boss.skullReaper`     | Boss 2 (level 30) | 146 | Bb minor | 3      |
-| `boss.theMachine`      | Boss 3 (level 45) | 152 | B minor  | 3      |
-| `boss.biohazardTitan`  | Boss 4 (level 60) | 158 | C minor  | 3      |
-| `boss.cosmicHorror`    | Boss 5 (level 75) | 166 | G minor  | 3      |
+| `level`                | Levels 1-74       | 120 | A minor  | 1      |
+| `endless`              | Endless levels    | 126 | D minor  | 1      |
+| `victory`              | Victory           | 112 | A minor  | 1      |
+| `boss.meteorCommander` | Boss 1 (level 15) | 128 | A minor  | 3      |
+| `boss.skullReaper`     | Boss 2 (level 30) | 134 | Bb minor | 3      |
+| `boss.theMachine`      | Boss 3 (level 45) | 140 | B minor  | 3      |
+| `boss.biohazardTitan`  | Boss 4 (level 60) | 146 | C minor  | 3      |
+| `boss.cosmicHorror`    | Boss 5 (level 75) | 154 | G minor  | 3      |
 
-- **Levels:** four-on-the-floor kick, clap, offbeat hats, triangle bass,
-  12.5% pulse arpeggio and the 25% pulse lead. The track keeps playing
-  across levels.
-- **Endless:** a fourth higher and faster, with an offbeat bass, 16th
-  hats, a syncopated second half of the melody and a triangle sparkle
-  counter-line.
-- **Bosses:** each boss is faster than the last (140 to 166 BPM), driven by
+- **Levels:** four-on-the-floor kick, electronic snare on 2 and 4, quiet
+  offbeat hats, a metallic clank every 2 bars and an electronic tom fill
+  every 8 bars. A filtered-saw sequencer bass bounces between octaves
+  under a three-voice detuned saw pad. Above them, a staccato square
+  pluck arpeggio and the bandpass-filtered saw "vox" lead carry the
+  melody.
+- **Endless:** a fourth higher and faster, with a driving 8th-note octave
+  bass, 16th hats, computer bleeps and a reworked second half of the
+  melody.
+- **Bosses:** each boss is faster than the last (128 to 154 BPM), driven by
   16th hats, and adds a signature sound: falling meteor sweeps (Meteor
   Commander), an eerie detuned bell counter-melody (Skull Reaper), laser
   zaps and a robotic vibrato lead (The Machine), an acid bassline with a
   resonant swept filter (Biohazard Titan), and a detuned saw drone,
   breakbeat, noise riser and saw lead (Cosmic Horror).
-- **Boss phases raise the intensity:** phase 2 adds layer 2 (arpeggio, and
-  for some bosses bass or the riser); phase 3 adds layer 3 (crash cymbal
-  every 4 bars and a snare roll into each 4-bar phrase).
+- **Boss phases raise the intensity:** phase 2 adds layer 2 (pluck
+  arpeggio with toms, the pad, the bass or the riser, by boss); phase 3
+  adds layer 3 (crash cymbal every 4 bars and a snare roll into each
+  4-bar phrase).
 - The level or Endless theme loops without stopping, across levels,
   deaths, continues and Game Over, until a boss arrives; after the boss is
   defeated (or the run ends during the fight) the theme returns. Music
   pauses with the game and follows the Music volume slider and Mute.
   Mini-bosses in Endless use their boss's variant.
-- Mix: peaks stay below 0.7 of full scale at the default music volume;
-  loudness rises from about -23 dB (levels) to -19 dB (Cosmic Horror).
+- **Menus:** the title screen and its dialogs (How to play, Settings) play
+  the level theme, starting at the first click or key press, since
+  browsers block audio until a gesture. High scores plays the `victory`
+  (winner) theme while open, then returns to the theme that was playing.
+  The pause menu, including Settings opened from it, is silent.
+- **Timing:** a Web Worker metronome drives the scheduler (falling back to
+  a main-thread timer), so throttled timers on a busy or background page
+  do not starve the music. If the browser suspends the audio engine while
+  the game runs, it is resumed at once or on the next key or tap.
+- Mix: peaks stay below 0.65 of full scale at the default music volume;
+  loudness rises from about -24 dB (levels) to -19.5 dB (Cosmic Horror).
 
 ## 18. Cut and deferred features
 
