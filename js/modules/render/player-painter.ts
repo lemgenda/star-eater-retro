@@ -3,6 +3,7 @@
  * Power aura with afterimages, and the retro glowing shield. Flicker
  * warnings near expiry stay at 2 Hz, under the three-flashes limit.
  */
+import { starPowerBurns, starPowerStats } from '../powerups/power-stats.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { World } from '../world/types.ts';
 import { flameColor, type Exhaust } from './exhaust.ts';
@@ -45,6 +46,7 @@ export class PlayerPainter {
       this.#trail.unshift({ pos: { ...p }, facing: pl.facing });
       this.#trail.length = Math.min(this.#trail.length, TRAIL_LENGTH);
       this.#starPower(f, p, pl.starPower, size);
+      if (starPowerBurns(world)) this.#aura(f, p, starPowerStats(world).auraRadius);
     } else {
       this.#trail.length = 0;
       if (pl.glow > 0) this.#glow(f, p);
@@ -80,6 +82,18 @@ export class PlayerPainter {
     f.ctx.beginPath();
     f.ctx.arc(p.x, p.y, 40, 0, Math.PI * 2);
     f.ctx.fill();
+  }
+
+  /** Endless Star Power: a steady ring marking the reach of the burning aura. */
+  #aura(f: PaintFrame, p: Vec2, radius: number): void {
+    const ctx = f.ctx;
+    ctx.save();
+    ctx.strokeStyle = 'rgba(150, 215, 255, 0.8)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
   }
 
   /** Star Power: pulsing aura, turning light rays, orbiting sparks, afterimages. */

@@ -72,6 +72,12 @@
 <li>Nose Beam, Endless Mode only, hold <kbd>F</kbd> (gamepad Y or left trigger, touch beam button): a sweep fires along the nose while held, up to its duration and while energy lasts, then cooldown; at the end of each sweep an overheat roll locks it for 3 cooldowns. It damages every enemy and boss whose body touches the beam, scaled by the share of the energy it got.</li>
 <li>Tracks share the counter <code>beamEnergy</code> (energy drawn): range 300 to 1470 px (LongBeam at 5000), width 6 to 24 px (WideBeam at 6500), energy use 10 to 4/s (EnergyEfficient at 9000), overheat 25% to 3% (HeatSink at 13 000), duration 2 to 6 s (LongSweep at 19 000), cooldown 8 to 2 s (HotThenNot at 28 000), damage 30 to 120/s (IntenseHeat at 40 000). DualLaser at 75 000 adds two wing beams at the best values, each drawing energy.</li>
 </ul>
+<h3>Ion Pulse and Star Power growth (data/arsenal.json)</h3>
+<ul>
+<li>Counters <code>ionPulses</code> (pulses fired) and <code>starPowerSeconds</code> (active seconds) grow in every mode; values grow in Endless Mode only.</li>
+<li>Ion Pulse in Endless: radius 225 to 400 px (milestone 250), damage 20 to 100 (milestone 400), never below the campaign value it replaces (extended: 300 px, 20). Endless bosses take the pulse damage instead of fixed hits.</li>
+<li>Star Power in Endless: no instant kill on contact and no boss knockback; an aura burns every enemy and boss within its radius plus their body, at 50 to 200 damage per second (milestone 1200) in 24 to 60 px (milestone 800). The tick burns at the stats earned before it.</li>
+</ul>
 <h3>Mastery and hangar profile</h3>
 <ul>
 <li>Every stat that grows follows s(n) = start + (best - start) min(1, n / N)^0.6, with n uses and the milestone N (<code>masteryExponent</code>).</li>

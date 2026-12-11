@@ -10,6 +10,7 @@ import { powerupSystem } from '../powerups/powerup-system.ts';
 import { starBlasterSystem } from '../weapons/star-blaster.ts';
 import { survivalSystem } from '../endless/survival.ts';
 import { noseBeamSystem } from '../weapons/nose-beam.ts';
+import { starPowerAuraSystem } from '../powerups/star-power-aura.ts';
 import { levelFlowSystem, progressionSystem } from '../progression/level-flow.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { startLevel } from '../progression/level-flow.ts';
@@ -30,6 +31,7 @@ export const SYSTEMS: readonly System[] = [
   playerSystem,
   starBlasterSystem,
   noseBeamSystem,
+  starPowerAuraSystem,
   survivalSystem,
   powerupSystem,
   directorSystem,

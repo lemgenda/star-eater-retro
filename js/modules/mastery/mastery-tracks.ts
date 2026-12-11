@@ -40,6 +40,8 @@ const SOURCES: Readonly<Record<MasteryCounter, MasterySource>> = {
     tracks: (c) => c.arsenal.noseBeam.stats,
     milestones: (c) => [c.arsenal.noseBeam.dualLaser],
   },
+  ionPulses: { owner: 'ionPulse', inCampaign: false, tracks: (c) => c.arsenal.ionPulse.stats, milestones: () => [] },
+  starPowerSeconds: { owner: 'starPower', inCampaign: false, tracks: (c) => c.arsenal.starPower.stats, milestones: () => [] },
 };
 
 /** The stat-free milestones fed by one counter. */

@@ -22,6 +22,8 @@ const STAT_FORMAT: Readonly<Record<string, { readonly unit: string; readonly dig
   duration: { unit: 's', digits: 1 },
   cooldown: { unit: 's', digits: 1 },
   damagePerSecond: { unit: 'HP/s', digits: 0 },
+  radius: { unit: 'px', digits: 0 },
+  auraRadius: { unit: 'px', digits: 0 },
 };
 
 export class HangarModal {

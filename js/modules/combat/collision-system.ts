@@ -86,7 +86,10 @@ function bossContacts(world: World): void {
   for (const boss of world.bosses) {
     if (boss.dead || boss.move.fade > 0) continue;
     if (distance(boss.pos, p.pos) > r + boss.def.size * 0.4) continue;
-    if (p.starPower > 0) {
+    if (p.starPower > 0 && world.run.mode === 'endless') {
+      // The Star Power aura burns Endless bosses over time (design 4.3).
+      continue;
+    } else if (p.starPower > 0) {
       damageBoss(world, boss, 'starPower');
       p.starPower = 0;
       world.events.enqueue('powerup:changed', { id: 'starPower', status: 'ready' });

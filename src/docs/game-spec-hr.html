@@ -72,6 +72,12 @@
 <li>Nosna zraka, samo u beskonačnom načinu, drži <kbd>F</kbd> (kontroler Y ili lijevi okidač, gumb zrake na dodirnom zaslonu): zamah puca duž nosa dok je pritisnuto, najviše do trajanja i dok ima energije, zatim hlađenje; na kraju svakog zamaha bacanje za pregrijavanje zaključava je na 3 hlađenja. Šteti svakom neprijatelju i bossu čije tijelo dodiruje zraku, razmjerno udjelu energije koji je dobila.</li>
 <li>Svojstva dijele brojač <code>beamEnergy</code> (potrošena energija): domet 300 do 1470 px (LongBeam na 5000), širina 6 do 24 px (WideBeam na 6500), potrošnja 10 do 4/s (EnergyEfficient na 9000), pregrijavanje 25% do 3% (HeatSink na 13 000), trajanje 2 do 6 s (LongSweep na 19 000), hlađenje 8 do 2 s (HotThenNot na 28 000), šteta 30 do 120/s (IntenseHeat na 40 000). DualLaser na 75 000 dodaje dvije krilne zrake s najboljim vrijednostima; svaka troši energiju.</li>
 </ul>
+<h3>Rast ionskog pulsa i zvjezdane moći (data/arsenal.json)</h3>
+<ul>
+<li>Brojači <code>ionPulses</code> (ispaljeni pulsevi) i <code>starPowerSeconds</code> (aktivne sekunde) rastu u svim načinima; vrijednosti rastu samo u beskonačnom načinu.</li>
+<li>Ionski puls u beskonačnom načinu: polumjer 225 do 400 px (prekretnica 250), šteta 20 do 100 (prekretnica 400), nikad ispod vrijednosti kampanje koju zamjenjuje (pojačano: 300 px, 20). Bossovi u beskonačnom načinu primaju štetu pulsa umjesto fiksnih pogodaka.</li>
+<li>Zvjezdana moć u beskonačnom načinu: nema trenutnog uništenja dodirom ni odbijanja od bossa; aura prži svakog neprijatelja i bossa unutar svog polumjera uvećanog za njihovo tijelo, sa 50 do 200 štete u sekundi (prekretnica 1200) u 24 do 60 px (prekretnica 800). Takt prži sa svojstvima zarađenima prije njega.</li>
+</ul>
 <h3>Majstorstvo i profil hangara</h3>
 <ul>
 <li>Svako svojstvo koje raste slijedi s(n) = početak + (najbolje - početak) min(1, n / N)^0,6, uz n uporaba i prekretnicu N (<code>masteryExponent</code>).</li>

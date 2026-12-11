@@ -23,6 +23,48 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.15.0] - 2026-12-11
+
+#### Features & Architecture (v0.15.0)
+
+- **[FEAT] Powers: Ion Pulse Growth in Endless Mode**
+  (`js/modules/powerups/power-stats.ts`,
+  `js/modules/powerups/powerup-system.ts`)
+  - **Mechanism**: Each pulse records one `ionPulses` use in every mode.
+    In Endless Mode radius (225 to 400 px) and damage (20 to 100) follow
+    the mastery curve, floored at the campaign value they replace; Endless
+    bosses take the pulse damage instead of fixed hits.
+  - **Control Planes**: Keyboard `E`, GUI `touch-ion`, `dlg-hangar`.
+  - **Invariants & Config**: `arsenal.ionPulse.stats`; the campaign keeps
+    `rules.powerups.ionPulse`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Powers: Star Power Aura in Endless Mode**
+  (`js/modules/powerups/star-power-aura.ts`,
+  `js/modules/combat/damage.ts`, `js/modules/combat/collision-system.ts`)
+  - **Mechanism**: Active seconds record `starPowerSeconds` in every mode.
+    In Endless Mode the aura burns enemies and bosses within its radius
+    at $\text{dps} \cdot dt$ (50 to 200 per second, 24 to 60 px) instead
+    of killing on contact; a boss no longer ends Star Power. Each tick
+    burns at the stats earned before it.
+  - **Control Planes**: Blue Star pickup; GUI `dlg-hangar`.
+  - **Invariants & Config**: `arsenal.starPower.stats`; the campaign keeps
+    the instant kill and `bossRules.starPowerHits`.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.15.0)
+
+- **[BOUNDARY] Powers: No Growth in the Campaign**
+  (`js/modules/powerups/power-stats.ts`)
+  - **Limitation**: Ion Pulse and Star Power values never grow in the
+    campaign, so campaign scores stay comparable.
+  - **Enforcement**: `ionPulseStats` returns `ionStats` and
+    `starPowerBurns` is false outside Endless Mode.
+
+#### Terminology & Glossary (v0.15.0)
+
+- **[TERM] Aura**: The Endless Star Power radius inside which enemies and
+  bosses burn each tick.
+
 ### [v0.14.0] - 2026-12-11
 
 #### Features & Architecture (v0.14.0)

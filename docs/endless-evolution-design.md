@@ -387,6 +387,19 @@ Implemented in v0.14.0, with these differences from the plan:
 
 ### 10.6 Phase 6 and 7
 
+Phase 6 (Ion Pulse and Star Power growth) is implemented in v0.15.0, with
+these differences from the plan:
+
+- `js/modules/powerups/power-stats.ts` and `star-power-aura.ts`; counters
+  `ionPulses` and `starPowerSeconds` count in every mode, values grow in
+  Endless Mode only.
+- The Endless Ion Pulse never drops below the campaign value it replaces,
+  so a StarHero with Extended Power keeps 300 px from the start.
+- Endless Star Power burns by aura and no longer ends on a boss; the
+  campaign keeps the instant kill and the boss hit.
+
+Remaining for phase 7:
+
 - Ion Pulse and Star Power damage and growth.
 - Perk choice modal after mini-bosses.
 - Balance: a headless economy simulation test that asserts the design

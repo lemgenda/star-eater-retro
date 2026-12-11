@@ -78,7 +78,8 @@ export function resolvePlayerHit(world: World, source: HitSource, enemy: EnemySt
   const p = world.player;
   const powers = world.config.rules.powerups;
   if (p.starPower > 0) {
-    if (enemy !== null) {
+    // Campaign Star Power kills on contact; in Endless Mode its aura burns instead (design 4.3).
+    if (enemy !== null && world.run.mode !== 'endless') {
       killEnemy(world, enemy, 'starPower');
       return 'killedEnemy';
     }

@@ -204,7 +204,7 @@ export interface PlayerShot {
 }
 
 /** Use counters that feed mastery tracks (design Section 6). */
-export const MASTERY_COUNTERS = ['blasterShots', 'beamEnergy'] as const;
+export const MASTERY_COUNTERS = ['blasterShots', 'beamEnergy', 'ionPulses', 'starPowerSeconds'] as const;
 export type MasteryCounter = (typeof MASTERY_COUNTERS)[number];
 
 /** What a run takes from the hangar profile when it starts (design Section 7). */

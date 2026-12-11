@@ -11,7 +11,7 @@ import type { GameMode, HangarSnapshot } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
 const hangarWith = (shots: number, magazine = 0, badges: string[] = []): HangarSnapshot => ({
-  counters: { blasterShots: shots, beamEnergy: 0 },
+  counters: { blasterShots: shots, beamEnergy: 0, ionPulses: 0, starPowerSeconds: 0 },
   badges,
   magazineCapacity: magazine,
   energyCapacity: 0,
@@ -43,7 +43,7 @@ describe('mastery curve (design Section 6)', () => {
     expect(mid).toBeGreaterThan(interval.best);
   });
 
-  it('lists every track by counter: StarBlaster shots, then Nose Beam energy', () => {
+  it('lists every track by counter: StarBlaster, Nose Beam, Ion Pulse, Star Power', () => {
     expect(masteryTracks(config()).map((r) => `${r.counter}:${r.id}`)).toEqual([
       'blasterShots:starBlaster.range',
       'blasterShots:starBlaster.fireInterval',
@@ -56,6 +56,10 @@ describe('mastery curve (design Section 6)', () => {
       'beamEnergy:noseBeam.duration',
       'beamEnergy:noseBeam.cooldown',
       'beamEnergy:noseBeam.damagePerSecond',
+      'ionPulses:ionPulse.damage',
+      'ionPulses:ionPulse.radius',
+      'starPowerSeconds:starPower.damagePerSecond',
+      'starPowerSeconds:starPower.auraRadius',
     ]);
   });
 });
@@ -170,7 +174,7 @@ describe('hangar profile (design Section 7)', () => {
     store.write(STORAGE_KEYS.hangar, { version: 1, counters: {}, badges: ['FullBurst'], magazineCapacity: 20 });
     expect(loadProfile(store)).toEqual({
       version: 3,
-      counters: { blasterShots: 0, beamEnergy: 0 },
+      counters: { blasterShots: 0, beamEnergy: 0, ionPulses: 0, starPowerSeconds: 0 },
       badges: ['FullBurst'],
       magazineCapacity: 20,
       energyCapacity: 0,

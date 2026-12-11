@@ -7,7 +7,8 @@ import { bossDamageAmount, damageBoss, resolvePlayerHit } from '../../js/modules
 import { spawnBeam, spawnProjectile } from '../../js/modules/combat/spawn.ts';
 import { Rng } from '../../js/modules/core/rng.ts';
 import { spawnEnemyOfType } from '../../js/modules/enemies/director.ts';
-import { grantReward, ionStats, shieldStats } from '../../js/modules/powerups/powerup-system.ts';
+import { ionStats } from '../../js/modules/powerups/power-stats.ts';
+import { grantReward, shieldStats } from '../../js/modules/powerups/powerup-system.ts';
 import { NO_INPUT, type BeamKind } from '../../js/modules/world/types.ts';
 import { newWorld, run } from '../helpers/world.ts';
 

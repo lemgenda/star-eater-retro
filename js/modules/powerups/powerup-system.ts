@@ -4,24 +4,21 @@
  * Activations are edge triggered with an input buffer.
  */
 import { distance, normalize, sub, add, scale } from '../core/vec2.ts';
-import { damageBoss, damageEnemy } from '../combat/damage.ts';
+import { damageBoss, damageBossBy, damageEnemy } from '../combat/damage.ts';
 import { clampToArena } from '../world/arena.ts';
 import { grantEnergyStorage } from '../weapons/energy-cell.ts';
 import { grantMagazine } from '../weapons/magazine.ts';
 import type { GameRules } from '../config/schemas.ts';
 import type { PowerUpId } from '../world/events.ts';
 
-type ShieldStats = GameRules['powerups']['shield']['base'];
-type IonStats = GameRules['powerups']['ionPulse']['base'];
 import type { PowerState, System, World } from '../world/types.ts';
+import { recordUse } from '../mastery/mastery-tracker.ts';
+import { ionPulseStats } from './power-stats.ts';
+
+type ShieldStats = GameRules['powerups']['shield']['base'];
 
 export const shieldStats = (world: World): ShieldStats => {
   const s = world.config.rules.powerups.shield;
-  return world.run.unlocks.has('extendedPower') ? s.extended : s.base;
-};
-
-export const ionStats = (world: World): IonStats => {
-  const s = world.config.rules.powerups.ionPulse;
   return world.run.unlocks.has('extendedPower') ? s.extended : s.base;
 };
 
@@ -35,7 +32,7 @@ function tick(world: World, id: 'shield' | 'ionPulse', state: PowerState, presse
   if (state.status === 'locked') return false;
   if (pressed) state.buffered = world.config.rules.player.inputBuffer;
   else state.buffered = Math.max(0, state.buffered - dt);
-  const stats = id === 'shield' ? shieldStats(world) : ionStats(world);
+  const stats = id === 'shield' ? shieldStats(world) : ionPulseStats(world);
   switch (state.status) {
     case 'active':
       state.remaining -= dt;
@@ -59,9 +56,11 @@ function tick(world: World, id: 'shield' | 'ionPulse', state: PowerState, presse
 function fireIon(world: World): void {
   const p = world.config.rules.powerups.ionPulse;
   world.powers.pulseCounter += 1;
-  world.powers.ring = { radius: 0, maxRadius: ionStats(world).radius, age: 0, pulseId: world.powers.pulseCounter };
+  const radius = ionPulseStats(world).radius;
+  world.powers.ring = { radius: 0, maxRadius: radius, age: 0, pulseId: world.powers.pulseCounter };
   world.player.glow = p.glow;
-  world.events.enqueue('ion:fired', { radius: ionStats(world).radius });
+  recordUse(world, 'ionPulses', 1);
+  world.events.enqueue('ion:fired', { radius });
 }
 
 function updateRing(world: World, dt: number): void {
@@ -71,7 +70,7 @@ function updateRing(world: World, dt: number): void {
   ring.age += dt;
   ring.radius = ring.maxRadius * Math.min(1, ring.age / expand);
   const center = world.player.pos;
-  const damage = ionStats(world).damage;
+  const damage = ionPulseStats(world).damage;
   for (const enemy of world.enemies) {
     if (enemy.dead || enemy.spawning > 0 || enemy.lastPulse === ring.pulseId) continue;
     if (distance(enemy.pos, center) <= ring.radius + enemy.def.size / 2) {
@@ -88,7 +87,9 @@ function updateRing(world: World, dt: number): void {
     if (distance(boss.pos, center) <= reach) {
       if (boss.lastPulse !== ring.pulseId) {
         boss.lastPulse = ring.pulseId;
-        damageBoss(world, boss, 'ionPulse');
+        // Endless bosses take the grown pulse damage (design 4.3); campaign bosses take fixed hits.
+        if (world.run.mode === 'endless') damageBossBy(world, boss, damage);
+        else damageBoss(world, boss, 'ionPulse');
       }
       const dir = normalize(sub(boss.pos, center));
       const pushed = add(center, scale(dir.x === 0 && dir.y === 0 ? { x: 0, y: -1 } : dir, reach + 1));
