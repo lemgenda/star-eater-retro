@@ -529,6 +529,7 @@
       "bombDamage": 50,
       "size": 160,
       "reward": "endless",
+      "bonusReward": "energyStorage",
       "score": 10000,
       "enrageAfter": 300,
       "baseCooldown": 2.5,

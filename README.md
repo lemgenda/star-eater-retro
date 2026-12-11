@@ -23,6 +23,84 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.14.0] - 2026-12-11
+
+#### Features & Architecture (v0.14.0)
+
+- **[FEAT] Weapons: Energy Cell and Reactor**
+  (`js/modules/weapons/energy-cell.ts`, `js/modules/powerups/powerup-system.ts`)
+  - **Mechanism**: The Cosmic Horror grants a full cell of 50
+    (`bonusReward: energyStorage`). Endless runs start with the cell of 50
+    or the hangar's larger one, full; a continue refills it. The reactor
+    adds 2 energy/s between sweeps; kills drop 5 energy with 30% chance.
+    New pickups Battery Pack (+50) and BatteryBank (+50 capacity, up to
+    5000), each eligible only when it helps.
+  - **Control Planes**: GUI `hud-energy-item`.
+  - **Invariants & Config**: `arsenal.noseBeam.energy`,
+    `endless.drops.energy`, `endless.collectables.batteryPack|batteryBank`;
+    event `energy:changed`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Weapons: Nose Beam with Heat and Overheat Lock**
+  (`js/modules/weapons/nose-beam.ts`, `js/modules/weapons/weapon-stats.ts`)
+  - **Mechanism**: Endless Mode only. Held, a sweep fires along the nose up
+    to its duration while energy lasts, then cools down; an overheat roll
+    at the end of a sweep locks it for 3 cooldowns. Every enemy and boss
+    touching the beam takes $\text{dps} \cdot dt \cdot s$, where $s$ is
+    the share of the requested energy that was drawn. Stats follow the
+    mastery curve of the `beamEnergy` counter (energy drawn); the
+    DualLaser badge at 75,000 adds two wing beams at the best values.
+  - **Control Planes**: Keyboard `F` (action `beam`), gamepad Y or left
+    trigger, GUI `touch-beam`, `power-noseBeam`, `hud-heat`.
+  - **Invariants & Config**: `arsenal.noseBeam.stats`, `overheatLock`,
+    `dualLaser`; events `beam:changed` and `weapon:fired`
+    (`weapon: 'noseBeam'`); kill cause `noseBeam`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Mastery: Stat-Free Milestones and Hangar Nose Beam Table**
+  (`js/modules/mastery/mastery-tracks.ts`, `js/modules/ui/hangar-modal.ts`)
+  - **Mechanism**: A mastery source may list milestones that award a badge
+    without growing a stat (Dual Laser). The Hangar shows the Nose Beam
+    with "-" in the campaign column, a Dual Laser row and the stored cell.
+  - **Control Planes**: GUI `dlg-hangar`.
+  - **Invariants & Config**: `MasteryTrackRef.inCampaign`, `milestonesFor`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Persistence: Hangar Profile Version 3**
+  (`js/modules/profile/hangar-profile.ts`)
+  - **Mechanism**: Stores the largest energy cell; migration 2 to 3 adds
+    it as 0.
+  - **Control Planes**: `None - Internal`.
+  - **Invariants & Config**: `PROFILE_VERSION = 3`, `MIGRATIONS[2]`.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.14.0)
+
+- **[PATHOLOGY-NEW] Fractional Beam Energy Invalidated the Hangar Profile**
+  (`js/modules/profile/hangar-profile.ts`)
+  - **Symptom / Recognition**: Found in the browser check before release:
+    a saved profile held `beamEnergy: 9.277...`, which the integer counter
+    schema rejects, so the next load would log `profile.invalid` and reset
+    all mastery, badges and upgrades.
+  - **Root Cause**: The beam records energy drawn per tick (fractions),
+    while stored counters are validated as whole uses.
+  - **Remediation**: `recordRun` stores `Math.floor` of each live counter;
+    in-run counters keep fractions.
+  - **Verification**: `tests/unit/mastery.test.ts` ("stores fractional beam
+    energy as whole uses").
+
+#### Boundaries & Negative Constraints (v0.14.0)
+
+- **[BOUNDARY] Weapons: Nose Beam Outside Endless Mode**
+  (`js/modules/weapons/nose-beam.ts`)
+  - **Limitation**: The beam never fires in the campaign, even after the
+    Cosmic Horror grants the cell; it does not destroy projectiles.
+  - **Enforcement**: `hasNoseBeam` requires `mode === 'endless'` and a
+    cell; `burn` only checks enemies and bosses.
+
+#### Terminology & Glossary (v0.14.0)
+
+- **[TERM] Sweep**: One continuous Nose Beam firing, ended by release, its
+  duration or an empty cell, and followed by a cooldown or an overheat
+  lock.
+
 ### [v0.13.0] - 2026-12-11
 
 #### Features & Architecture (v0.13.0)

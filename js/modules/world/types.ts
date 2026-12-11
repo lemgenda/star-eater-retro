@@ -28,6 +28,8 @@ export interface InputSnapshot {
   readonly ionPressed: boolean;
   /** Fire held down: the StarBlaster shoots at its fire interval. */
   readonly fireHeld: boolean;
+  /** Beam held down: the Nose Beam fires (Endless Mode). */
+  readonly beamHeld: boolean;
 }
 
 export const NO_INPUT: InputSnapshot = {
@@ -36,6 +38,7 @@ export const NO_INPUT: InputSnapshot = {
   shieldPressed: false,
   ionPressed: false,
   fireHeld: false,
+  beamHeld: false,
 };
 
 export interface Body {
@@ -201,7 +204,7 @@ export interface PlayerShot {
 }
 
 /** Use counters that feed mastery tracks (design Section 6). */
-export const MASTERY_COUNTERS = ['blasterShots'] as const;
+export const MASTERY_COUNTERS = ['blasterShots', 'beamEnergy'] as const;
 export type MasteryCounter = (typeof MASTERY_COUNTERS)[number];
 
 /** What a run takes from the hangar profile when it starts (design Section 7). */
@@ -210,6 +213,8 @@ export interface HangarSnapshot {
   readonly badges: readonly string[];
   /** Largest magazine reached; restored when Endless Mode starts. */
   readonly magazineCapacity: number;
+  /** Largest energy cell reached; restored when Endless Mode starts. */
+  readonly energyCapacity: number;
   /** Shield Upgrades and Hull Plates collected; 0 means the base value. */
   readonly ship: ShipUpgrades;
 }
@@ -221,6 +226,21 @@ export interface MasteryState {
 }
 
 /** Run state of the StarBlaster and its magazine (design Sections 3 and 4.1). */
+/**
+ * Nose Beam cycle (design Section 4.2): `firing` for at most the sweep
+ * duration while held, then `cooldown`; an overheat at the end of a sweep
+ * turns the cooldown into a longer `locked` wait.
+ */
+export type NoseBeamStatus = 'ready' | 'firing' | 'cooldown' | 'locked';
+
+export interface NoseBeamState {
+  status: NoseBeamStatus;
+  /** Firing: seconds fired this sweep. Cooldown and locked: seconds left. */
+  timer: number;
+  /** Whether the Dual Laser wing beams fire with this sweep. */
+  dual: boolean;
+}
+
 export interface ArsenalState {
   /** Whether the StarBlaster has been collected this run. */
   blaster: boolean;
@@ -232,6 +252,10 @@ export interface ArsenalState {
   shotsFired: number;
   /** Endless Mode: seconds toward the next fabricated bullet. */
   fabricator: number;
+  /** Nose Beam energy; the cell is 0 until the Cosmic Horror grants it. */
+  energy: number;
+  energyCapacity: number;
+  beam: NoseBeamState;
   /** Level whose unlock roll has been made, or 0. */
   unlockRolled: number;
   /** Active seconds until the StarBlaster pickup appears this level, or null. */

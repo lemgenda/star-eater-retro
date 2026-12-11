@@ -63,6 +63,9 @@ export class Announcer {
       events.on('mastery:badge', (e) => {
         this.say(t('announce.badge', { badge: e.badge }));
       }),
+      events.on('beam:changed', (e) => {
+        if (e.overheated) this.say(t('announce.overheated'));
+      }),
       events.on('weapon:unlocked', () => {
         this.say(t('announce.unlocked', { power: t('reward.starBlaster') }));
       }),

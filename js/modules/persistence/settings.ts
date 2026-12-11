@@ -2,7 +2,7 @@
 import * as z from 'zod';
 import { STORAGE_KEYS, type StoragePort } from './storage-port.ts';
 
-export const ACTIONS = ['up', 'down', 'left', 'right', 'shield', 'ion', 'fire', 'pause', 'mute'] as const;
+export const ACTIONS = ['up', 'down', 'left', 'right', 'shield', 'ion', 'fire', 'beam', 'pause', 'mute'] as const;
 export type Action = (typeof ACTIONS)[number];
 
 export const DEFAULT_BINDINGS: Readonly<Record<Action, readonly string[]>> = {
@@ -13,6 +13,7 @@ export const DEFAULT_BINDINGS: Readonly<Record<Action, readonly string[]>> = {
   shield: ['KeyQ'],
   ion: ['KeyE'],
   fire: ['Space'],
+  beam: ['KeyF'],
   pause: ['KeyP', 'Escape'],
   mute: ['KeyM'],
 };

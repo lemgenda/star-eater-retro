@@ -114,7 +114,7 @@ export const BOSS_IDS = [
 ] as const;
 export const bossIdSchema = z.enum(BOSS_IDS);
 
-export const REWARD_IDS = ['radar', 'shield', 'ionPulse', 'extendedPower', 'endless', 'ammoStorage'] as const;
+export const REWARD_IDS = ['radar', 'shield', 'ionPulse', 'extendedPower', 'endless', 'ammoStorage', 'energyStorage'] as const;
 export const rewardIdSchema = z.enum(REWARD_IDS);
 
 const p = {
@@ -352,6 +352,8 @@ export const COLLECTABLE_KINDS = [
   'hullPlate',
   'shieldUpgrade',
   'bulletPack',
+  'batteryPack',
+  'batteryBank',
 ] as const;
 export const collectableKindSchema = z.enum(COLLECTABLE_KINDS);
 
@@ -460,6 +462,8 @@ export const gameFileSchema = z.object({
       hullPlate: collectableDef,
       shieldUpgrade: collectableDef,
       bulletPack: collectableDef,
+      batteryPack: collectableDef,
+      batteryBank: collectableDef,
     }),
     blinkLast: positive,
     gold: z.object({ base: positive, perLevel: nonNegative, min: positive, firstDelay: positive }),

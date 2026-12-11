@@ -11,9 +11,10 @@ import type { GameMode, HangarSnapshot } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
 const hangarWith = (shots: number, magazine = 0, badges: string[] = []): HangarSnapshot => ({
-  counters: { blasterShots: shots },
+  counters: { blasterShots: shots, beamEnergy: 0 },
   badges,
   magazineCapacity: magazine,
+  energyCapacity: 0,
   ship: { shieldMax: 0, shieldRegen: 0, hullMax: 0 },
 });
 
@@ -42,12 +43,19 @@ describe('mastery curve (design Section 6)', () => {
     expect(mid).toBeGreaterThan(interval.best);
   });
 
-  it('lists every StarBlaster track under one counter', () => {
-    expect(masteryTracks(config()).map((r) => r.id)).toEqual([
-      'starBlaster.range',
-      'starBlaster.fireInterval',
-      'starBlaster.bulletSpeed',
-      'starBlaster.damage',
+  it('lists every track by counter: StarBlaster shots, then Nose Beam energy', () => {
+    expect(masteryTracks(config()).map((r) => `${r.counter}:${r.id}`)).toEqual([
+      'blasterShots:starBlaster.range',
+      'blasterShots:starBlaster.fireInterval',
+      'blasterShots:starBlaster.bulletSpeed',
+      'blasterShots:starBlaster.damage',
+      'beamEnergy:noseBeam.range',
+      'beamEnergy:noseBeam.width',
+      'beamEnergy:noseBeam.energyUse',
+      'beamEnergy:noseBeam.overheatChance',
+      'beamEnergy:noseBeam.duration',
+      'beamEnergy:noseBeam.cooldown',
+      'beamEnergy:noseBeam.damagePerSecond',
     ]);
   });
 });
@@ -104,7 +112,7 @@ describe('hangar profile (design Section 7)', () => {
     const later = runWith('endless', hangarWith(0));
     recordUse(later, 'blasterShots', 5);
     recordRun(store, later);
-    expect(loadProfile(store)).toMatchObject({ version: 2, counters: { blasterShots: 10_000 }, badges: ['UltraLongRange'], magazineCapacity: 60 });
+    expect(loadProfile(store)).toMatchObject({ version: 3, counters: { blasterShots: 10_000 }, badges: ['UltraLongRange'], magazineCapacity: 60 });
   });
 
   it('keeps Hull Plates and Shield Upgrades for the next Endless run (design Section 7)', () => {
@@ -122,6 +130,24 @@ describe('hangar profile (design Section 7)', () => {
     expect(next.player.health).toMatchObject({ shield: 120, hull: 150, hullMax: 150 });
   });
 
+  it('stores fractional beam energy as whole uses, so the profile still loads', () => {
+    const store = storage();
+    const w = runWith('endless', hangarWith(0));
+    recordUse(w, 'beamEnergy', 9.28);
+    recordRun(store, w);
+    expect(loadProfile(store).counters.beamEnergy).toBe(9);
+  });
+
+  it('keeps the largest energy cell and starts the next Endless run with it, full', () => {
+    const store = storage();
+    const w = runWith('endless', hangarWith(0));
+    w.run.arsenal.energyCapacity = 300;
+    recordRun(store, w);
+    expect(loadProfile(store).energyCapacity).toBe(300);
+    const next = runWith('endless', toSnapshot(loadProfile(store)));
+    expect(next.run.arsenal).toMatchObject({ energy: 300, energyCapacity: 300 });
+  });
+
   it('carries counters into the next run through the snapshot', () => {
     const store = storage();
     const w = runWith('campaign', hangarWith(0));
@@ -133,20 +159,21 @@ describe('hangar profile (design Section 7)', () => {
 
   it('falls back to an empty profile when the stored one is invalid or newer', () => {
     const store = storage();
-    store.write(STORAGE_KEYS.hangar, { version: 2, counters: { blasterShots: -5 }, badges: [], magazineCapacity: 0, ship: { shieldMax: 0, shieldRegen: 0, hullMax: 0 } });
+    store.write(STORAGE_KEYS.hangar, { version: 3, counters: { blasterShots: -5 }, badges: [], magazineCapacity: 0, energyCapacity: 0, ship: { shieldMax: 0, shieldRegen: 0, hullMax: 0 } });
     expect(loadProfile(store)).toEqual(defaultProfile());
     store.write(STORAGE_KEYS.hangar, { version: 9, counters: {}, badges: [], magazineCapacity: 0 });
     expect(loadProfile(store)).toEqual(defaultProfile());
   });
 
-  it('migrates a version 1 save: missing counters load as 0 and ship upgrades start at none', () => {
+  it('migrates a version 1 save: missing counters load as 0, no ship upgrades, no energy cell', () => {
     const store = storage();
     store.write(STORAGE_KEYS.hangar, { version: 1, counters: {}, badges: ['FullBurst'], magazineCapacity: 20 });
     expect(loadProfile(store)).toEqual({
-      version: 2,
-      counters: { blasterShots: 0 },
+      version: 3,
+      counters: { blasterShots: 0, beamEnergy: 0 },
       badges: ['FullBurst'],
       magazineCapacity: 20,
+      energyCapacity: 0,
       ship: { shieldMax: 0, shieldRegen: 0, hullMax: 0 },
     });
   });

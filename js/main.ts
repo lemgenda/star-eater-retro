@@ -175,6 +175,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     shield: byId('touch-shield', HTMLButtonElement),
     ion: byId('touch-ion', HTMLButtonElement),
     fire: byId('touch-fire', HTMLButtonElement),
+    beam: byId('touch-beam', HTMLButtonElement),
   });
   const pad = new GamepadInput();
 

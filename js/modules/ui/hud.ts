@@ -1,6 +1,8 @@
 /** HUD binding: labelled text values updated from world state. */
 import type { BossId } from '../config/schemas.ts';
 import { sectorQuota, sectorTimeLeft } from '../endless/sector-flow.ts';
+import { hasNoseBeam } from '../weapons/nose-beam.ts';
+import { beamStats } from '../weapons/weapon-stats.ts';
 import type { PowerState, World } from '../world/types.ts';
 import { byId, setText } from './dom.ts';
 import { t } from './i18n.ts';
@@ -33,6 +35,35 @@ function showPool(view: PoolView, value: number, max: number): void {
   setText(view.text, `${shown} / ${max}`);
 }
 
+interface BeamView {
+  readonly status: string;
+  readonly text: string;
+  /** 0 to 1: the share of the sweep used, or of the wait still left. */
+  readonly heat: number;
+}
+
+function beamView(world: World): BeamView {
+  const beam = world.run.arsenal.beam;
+  const stats = beamStats(world);
+  const seconds = (s: number): number => Math.ceil(Math.max(0, s));
+  switch (beam.status) {
+    case 'ready':
+      return { status: 'ready', text: t('power.ready'), heat: 0 };
+    case 'firing':
+      return {
+        status: 'active',
+        text: t('power.firing', { seconds: seconds(stats.duration - beam.timer) }),
+        heat: Math.min(1, beam.timer / stats.duration),
+      };
+    case 'cooldown':
+      return { status: 'cooldown', text: t('power.cooldown', { seconds: seconds(beam.timer) }), heat: Math.min(1, beam.timer / stats.cooldown) };
+    case 'locked': {
+      const total = stats.cooldown * world.config.arsenal.noseBeam.overheatLock;
+      return { status: 'overheated', text: t('power.overheated', { seconds: seconds(beam.timer) }), heat: Math.min(1, beam.timer / total) };
+    }
+  }
+}
+
 export class Hud {
   readonly #score = byId('hud-score', HTMLOutputElement);
   readonly #level = byId('hud-level', HTMLOutputElement);
@@ -46,6 +77,9 @@ export class Hud {
   readonly #comboItem = byId('hud-combo-item', HTMLElement);
   readonly #ammo = byId('hud-ammo', HTMLOutputElement);
   readonly #ammoItem = byId('hud-ammo-item', HTMLElement);
+  readonly #energy = poolView('hud-energy');
+  readonly #heat = byId('hud-heat', HTMLMeterElement);
+  readonly #beamButton = byId('touch-beam', HTMLButtonElement);
   readonly #fireButton = byId('touch-fire', HTMLButtonElement);
   readonly #bossWrap = byId('boss-bar-wrap', HTMLElement);
   readonly #bossBar = byId('boss-bar', HTMLProgressElement);
@@ -56,6 +90,7 @@ export class Hud {
     radar: powerView('power-radar'),
     shield: powerView('power-shield'),
     ionPulse: powerView('power-ionPulse'),
+    noseBeam: powerView('power-noseBeam'),
     endless: powerView('power-endless'),
   };
   #bossId: BossId | null = null;
@@ -109,6 +144,22 @@ export class Hud {
     this.#ammoItem.hidden = a.capacity === 0;
     if (a.capacity > 0) setText(this.#ammo, `${a.bullets} / ${a.capacity}`);
     if (this.#fireButton.hidden === a.blaster) this.#fireButton.hidden = !a.blaster;
+    this.#noseBeam(world);
+  }
+
+  /** Energy cell once there is one; the Nose Beam's cycle and heat in Endless Mode. */
+  #noseBeam(world: World): void {
+    const a = world.run.arsenal;
+    this.#energy.item.hidden = a.energyCapacity === 0;
+    if (a.energyCapacity > 0) showPool(this.#energy, a.energy, a.energyCapacity);
+    const armed = hasNoseBeam(world);
+    this.#powers.noseBeam.item.hidden = !armed;
+    if (this.#beamButton.hidden === armed) this.#beamButton.hidden = !armed;
+    if (!armed) return;
+    const view = beamView(world);
+    this.#setStatus(this.#powers.noseBeam, view.status, view.text);
+    const heat = Math.round(view.heat * 100) / 100;
+    if (this.#heat.value !== heat) this.#heat.value = heat;
   }
 
   #setStatus(view: PowerView, status: string, text: string): void {

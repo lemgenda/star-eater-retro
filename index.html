@@ -81,6 +81,12 @@
           <span class="hud-label" data-i18n="hud.ammo">Ammo</span>
           <output id="hud-ammo" class="hud-value">0 / 0</output>
         </li>
+        <li class="hud-item" id="hud-energy-item" hidden>
+          <img src="assets/images/branding/hud-player-nose-beam.svg" alt="" width="20" height="20">
+          <label class="hud-label" for="hud-energy-meter" data-i18n="hud.energy">Energy</label>
+          <meter id="hud-energy-meter" class="hud-meter" min="0" max="50" value="50"></meter>
+          <output id="hud-energy" class="hud-value" for="hud-energy-meter">50 / 50</output>
+        </li>
         <li class="hud-item" id="hud-combo-item" hidden>
           <span class="hud-label" data-i18n="hud.combo">Combo</span>
           <output id="hud-combo" class="hud-value">0</output>
@@ -106,6 +112,12 @@
         <li class="power" id="power-ionPulse" data-status="locked">
           <img src="assets/images/branding/hud-player-ion-pulse.svg" alt="" width="24" height="24">
           <span data-i18n="hud.ionPulse">Ion Pulse</span>
+          <span class="power-status"></span>
+        </li>
+        <li class="power" id="power-noseBeam" data-status="ready" hidden>
+          <img src="assets/images/branding/hud-player-nose-beam.svg" alt="" width="24" height="24">
+          <label for="hud-heat" data-i18n="hud.noseBeam">Nose Beam</label>
+          <meter id="hud-heat" class="hud-meter" min="0" max="1" value="0"></meter>
           <span class="power-status"></span>
         </li>
         <li class="power" id="power-endless" data-status="locked" hidden>
@@ -147,6 +159,9 @@
             </button>
             <button type="button" class="touch-button" id="touch-fire" aria-label="Fire StarBlaster" data-i18n-label="touch.fire" hidden>
               <img src="assets/images/branding/hud-player-star-blaster.svg" alt="" width="28" height="28">
+            </button>
+            <button type="button" class="touch-button" id="touch-beam" aria-label="Fire Nose Beam" data-i18n-label="touch.beam" hidden>
+              <img src="assets/images/branding/hud-player-nose-beam.svg" alt="" width="28" height="28">
             </button>
           </div>
         </div>
@@ -295,6 +310,7 @@
           <li data-i18n="rules.bosses">On boss levels collect Azure Bombs to damage the boss. A glowing core doubles the damage.</li>
           <li data-i18n="rules.powers">Shield (Q) and Ion Pulse (E) unlock by defeating bosses.</li>
           <li data-i18n="rules.blaster">From level 61 you may find the StarBlaster. Hold Space to fire; bullets are limited.</li>
+          <li data-i18n="rules.beam">In Endless Mode hold F to fire the Nose Beam. It uses energy, cools down after each sweep and may overheat.</li>
         </ul>
         <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0). Font: Press Start 2P (SIL OFL 1.1).</p>
         <form method="dialog" class="modal-actions">

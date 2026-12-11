@@ -27,6 +27,11 @@
   border-color: var(--focus);
 }
 
+.power[data-status="overheated"] {
+  border-color: var(--danger);
+  border-style: dashed;
+}
+
 .power[data-status="active"] {
   border-color: var(--accent);
   background: var(--surface-2);

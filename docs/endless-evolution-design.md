@@ -370,10 +370,20 @@ Implemented in v0.13.0, with these differences from the plan:
 
 ### 10.5 Phase 5: energy and Nose Beam
 
-- Cosmic Horror reward `energyStorage`; reactor; Battery Pack and
-  BatteryBank.
-- `js/modules/weapons/nose-beam.ts`: hold to fire, heat, overheat lock,
-  Dual Laser; HUD energy and heat bar; laser sounds.
+Implemented in v0.14.0, with these differences from the plan:
+
+- `js/modules/weapons/energy-cell.ts`: the cell, Battery Pack, BatteryBank,
+  kill scrap and the reactor. The reactor charges only between sweeps, so
+  an empty cell really ends a sweep.
+- `js/modules/weapons/nose-beam.ts`: the `noseBeam` system (ready, firing,
+  cooldown, locked). Damage scales with the share of the energy the beam
+  got; it hits enemies and bosses but not projectiles.
+- Mastery counter `beamEnergy`; Dual Laser is a stat-free milestone in the
+  track registry. The Hangar shows the beam with "-" for the campaign.
+- Hangar profile version 3 stores the largest energy cell.
+- Input action `beam` (default F, gamepad Y or left trigger, touch beam
+  button). Laser sounds reuse existing samples; the hold-to-fire toggle
+  for accessibility (Section 11) remains for phase 7.
 
 ### 10.6 Phase 6 and 7
 

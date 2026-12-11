@@ -38,6 +38,8 @@ const COLLECT_SOUND: Readonly<Record<CollectableKind, SoundId>> = {
   weldingSet: 'collectable-life',
   hullPlate: 'player-powerup',
   shieldUpgrade: 'player-powerup',
+  batteryPack: 'player-collect-star',
+  batteryBank: 'collectable-life',
 };
 
 /** A combo chime plays each time the combo reaches a multiple of this. */
@@ -99,8 +101,13 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
     events.on('mastery:badge', () => {
       audio.play('combo-up');
     }),
-    events.on('weapon:fired', () => {
-      audio.play('enemy-shoot', { volume: 0.45, rate: 1.6 });
+    events.on('weapon:fired', (e) => {
+      if (e.weapon === 'noseBeam') audio.play('enemy-laser', { volume: 0.5, rate: 1.3 });
+      else audio.play('enemy-shoot', { volume: 0.45, rate: 1.6 });
+    }),
+    events.on('beam:changed', (e) => {
+      if (e.overheated) audio.play('star-power-end', { volume: 0.7 });
+      else if (e.status === 'ready') audio.play('power-up-ready', { volume: 0.4 });
     }),
     events.on('shot:deflected', () => {
       audio.play('shield-block', { volume: 0.35, rate: 1.8 });

@@ -7,6 +7,8 @@ const PAD_DEAD_ZONE = 0.2;
 const BUTTON_A = 0;
 const BUTTON_B = 1;
 const BUTTON_X = 2;
+const BUTTON_Y = 3;
+const BUTTON_LEFT_TRIGGER = 6;
 const BUTTON_RIGHT_TRIGGER = 7;
 const BUTTON_START = 9;
 
@@ -66,5 +68,6 @@ export function readSnapshot(keyboard: KeyboardInput, touch: TouchInput | null, 
   const ion = keyboard.takeEdge('ion') || (touch?.takeIon() ?? false) || pad.take(BUTTON_B);
   const fire =
     keyboard.held('fire') || (touch?.fireHeld ?? false) || pad.held(BUTTON_X) || pad.held(BUTTON_RIGHT_TRIGGER);
-  return { moveX: x, moveY: y, shieldPressed: shield, ionPressed: ion, fireHeld: fire };
+  const beam = keyboard.held('beam') || (touch?.beamHeld ?? false) || pad.held(BUTTON_Y) || pad.held(BUTTON_LEFT_TRIGGER);
+  return { moveX: x, moveY: y, shieldPressed: shield, ionPressed: ion, fireHeld: fire, beamHeld: beam };
 }

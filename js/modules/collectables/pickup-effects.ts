@@ -8,6 +8,7 @@ import type { CollectableKind } from '../config/schemas.ts';
 import { damageBoss } from '../combat/damage.ts';
 import { repairHull, upgradeHull, upgradeShield } from '../combat/health-pool.ts';
 import { cancelAttack } from '../enemies/attacks.ts';
+import { addEnergy, growEnergy } from '../weapons/energy-cell.ts';
 import { addBullets, equipBlaster, growMagazine } from '../weapons/magazine.ts';
 import { startPurpleWave } from './purple-wave.ts';
 import type { CollectableState, HealthPool, World } from '../world/types.ts';
@@ -110,6 +111,20 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
     combo: false,
     apply: (world) => {
       addBullets(world, world.config.endless.collectables.bulletPack.amount ?? 1);
+      return 0;
+    },
+  },
+  batteryPack: {
+    combo: false,
+    apply: (world) => {
+      addEnergy(world, world.config.endless.collectables.batteryPack.amount ?? 1);
+      return 0;
+    },
+  },
+  batteryBank: {
+    combo: false,
+    apply: (world) => {
+      growEnergy(world);
       return 0;
     },
   },

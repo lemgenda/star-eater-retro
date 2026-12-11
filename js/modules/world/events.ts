@@ -6,9 +6,9 @@ import type {
   RewardId,
 } from '../config/schemas.ts';
 import type { Vec2 } from '../core/vec2.ts';
-import type { ChosenAttack, EntityId, FlowPhase, PowerStatus } from './types.ts';
+import type { ChosenAttack, EntityId, FlowPhase, NoseBeamStatus, PowerStatus } from './types.ts';
 
-export type KillCause = 'starPower' | 'purpleStar' | 'ionPulse' | 'shield' | 'starBlaster';
+export type KillCause = 'starPower' | 'purpleStar' | 'ionPulse' | 'shield' | 'starBlaster' | 'noseBeam';
 export type PowerUpId = 'shield' | 'ionPulse' | 'starPower' | 'radar';
 export type HitSource = 'contact' | 'projectile' | 'beam' | 'hazard' | 'boss';
 
@@ -47,11 +47,14 @@ export interface GameEvents {
   'freeze:started': { duration: number };
   'ion:fired': { radius: number };
   'weapon:unlocked': { weapon: 'starBlaster' };
-  'weapon:fired': { weapon: 'starBlaster'; pos: Vec2; angle: number };
+  'weapon:fired': { weapon: 'starBlaster' | 'noseBeam'; pos: Vec2; angle: number };
   'shot:deflected': { pos: Vec2 };
   'mastery:badge': { track: string; badge: string };
-  'scrap:collected': { kind: 'bullet'; from: Vec2 };
+  'scrap:collected': { kind: 'bullet' | 'energy'; from: Vec2 };
   'ammo:changed': { bullets: number; capacity: number };
+  'energy:changed': { energy: number; capacity: number };
+  /** Nose Beam cycle changes; `overheated` when a sweep ends in a lock. */
+  'beam:changed': { status: NoseBeamStatus; overheated: boolean };
   'boss:intro': { boss: BossId; mini: boolean };
   'boss:damaged': { boss: BossId; hp: number; max: number; amount: number };
   'boss:phase': { boss: BossId; phase: 1 | 2 | 3 };

@@ -311,7 +311,14 @@ describe('input', () => {
     const shieldCode = DEFAULT_BINDINGS.shield[0] ?? '';
     key('keydown', shieldCode);
     key('keydown', shieldCode, true);
-    expect(readSnapshot(kb, null, pad)).toEqual({ moveX: 1, moveY: -1, shieldPressed: true, ionPressed: false, fireHeld: false });
+    expect(readSnapshot(kb, null, pad)).toEqual({
+      moveX: 1,
+      moveY: -1,
+      shieldPressed: true,
+      ionPressed: false,
+      fireHeld: false,
+      beamHeld: false,
+    });
     expect(readSnapshot(kb, null, pad).shieldPressed).toBe(false);
     key('keydown', DEFAULT_BINDINGS.fire[0] ?? '');
     expect(readSnapshot(kb, null, pad).fireHeld).toBe(true);
@@ -346,6 +353,7 @@ describe('input', () => {
       shield: byId('touch-shield', HTMLButtonElement),
       ion: byId('touch-ion', HTMLButtonElement),
       fire: byId('touch-fire', HTMLButtonElement),
+      beam: byId('touch-beam', HTMLButtonElement),
     });
     const pointer = (type: string, x: number, y: number): void => {
       const event = new MouseEvent(type, { clientX: x, clientY: y });

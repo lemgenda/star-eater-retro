@@ -24,6 +24,8 @@ export const COLLECTABLE_COLORS: Readonly<Record<CollectableKind, string>> = {
   weldingSet: '#7fffd4',
   hullPlate: '#b0c4de',
   shieldUpgrade: '#66ccff',
+  batteryPack: '#ff7ae0',
+  batteryBank: '#d65cff',
 };
 
 const POP_TIME = 0.35;

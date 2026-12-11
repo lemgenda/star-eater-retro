@@ -14,6 +14,8 @@ describe('pickup effect registry', () => {
       'bullet',
       'ammoStorage',
       'bulletPack',
+      'batteryPack',
+      'batteryBank',
       'weldingSet',
       'hullPlate',
       'shieldUpgrade',

@@ -7,6 +7,8 @@ import { freeEnemyResources, queuePopulation } from '../enemies/director.ts';
 import { REWARD_IDS } from '../config/schemas.ts';
 import { grantReward } from '../powerups/powerup-system.ts';
 import { sectorCleared } from '../endless/sector-flow.ts';
+import { restoreStoredEnergy } from '../weapons/energy-cell.ts';
+import { resetBeam } from '../weapons/nose-beam.ts';
 import { fitHull } from '../endless/survival.ts';
 import { equipBlaster, restoreStoredMagazine } from '../weapons/magazine.ts';
 import { clearArena, newPower, newSpawnTable } from '../world/world.ts';
@@ -69,6 +71,7 @@ export function enterEndless(world: World): void {
   for (const reward of REWARD_IDS) grantReward(world, reward);
   if (!world.run.arsenal.blaster) equipBlaster(world);
   restoreStoredMagazine(world);
+  restoreStoredEnergy(world);
   fitHull(world);
   world.run.spawnTable = newSpawnTable(world.config, 'endless');
   world.run.mode = 'endless';
@@ -94,6 +97,8 @@ export function continueFromCheckpoint(world: World): void {
   run.plan = planLevel(world.config, cp.level, world.rng);
   const p = world.player;
   fitHull(world);
+  restoreStoredEnergy(world);
+  resetBeam(run.arsenal.beam);
   p.starPower = 0;
   p.invulnerable = 0;
   p.pos = { x: world.config.rules.arena.width / 2, y: world.config.rules.arena.height / 2 };

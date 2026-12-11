@@ -7,6 +7,7 @@
 import { lerp } from '../core/math.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { beamEnd, isBeamLive, isHazardLive } from '../combat/spawn.ts';
+import { beamSegments } from '../weapons/nose-beam.ts';
 import { isShielded } from '../combat/damage.ts';
 import { bossDef } from '../config/game-config.ts';
 import { turnToward, wrapAngle } from '../core/math.ts';
@@ -114,6 +115,7 @@ export class Renderer {
     this.#wrecks(world);
     this.#projectiles(world, at);
     this.#playerShots(world);
+    this.#noseBeam(world);
     this.#purpleWaves(world);
     this.#player(world, at(world.player));
     this.#fx();
@@ -449,6 +451,31 @@ export class Renderer {
       ctx.stroke();
       ctx.strokeStyle = '#fff6c8';
       ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /** Nose Beam and Dual Laser wing beams: a steady magenta glow with a white core, never flashing. */
+  #noseBeam(world: World): void {
+    const segments = beamSegments(world);
+    if (segments.length === 0) return;
+    const ctx = this.#ctx;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    for (const s of segments) {
+      ctx.beginPath();
+      ctx.moveTo(s.from.x, s.from.y);
+      ctx.lineTo(s.to.x, s.to.y);
+      ctx.strokeStyle = 'rgba(255, 79, 216, 0.45)';
+      ctx.lineWidth = s.width + 8;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255, 79, 216, 0.9)';
+      ctx.lineWidth = s.width;
+      ctx.stroke();
+      ctx.strokeStyle = '#fff0fb';
+      ctx.lineWidth = Math.max(2, s.width / 3);
       ctx.stroke();
     }
     ctx.restore();

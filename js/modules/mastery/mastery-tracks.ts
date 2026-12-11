@@ -14,16 +14,39 @@ export interface MasteryTrackRef {
   readonly stat: string;
   readonly counter: MasteryCounter;
   readonly track: MasteryTrack;
+  /** Whether the weapon exists in the campaign (at its start values). */
+  readonly inCampaign: boolean;
+}
+
+/** A badge for reaching a number of uses that grows no stat (Dual Laser). */
+export interface MasteryMilestone {
+  readonly id: string;
+  readonly badge: string;
+  readonly milestone: number;
 }
 
 interface MasterySource {
   readonly owner: string;
+  readonly inCampaign: boolean;
   readonly tracks: (config: GameConfig) => Readonly<Record<string, MasteryTrack>>;
+  readonly milestones: (config: GameConfig) => readonly Omit<MasteryMilestone, 'id'>[];
 }
 
 const SOURCES: Readonly<Record<MasteryCounter, MasterySource>> = {
-  blasterShots: { owner: 'starBlaster', tracks: (c) => c.arsenal.starBlaster.stats },
+  blasterShots: { owner: 'starBlaster', inCampaign: true, tracks: (c) => c.arsenal.starBlaster.stats, milestones: () => [] },
+  beamEnergy: {
+    owner: 'noseBeam',
+    inCampaign: false,
+    tracks: (c) => c.arsenal.noseBeam.stats,
+    milestones: (c) => [c.arsenal.noseBeam.dualLaser],
+  },
 };
+
+/** The stat-free milestones fed by one counter. */
+export function milestonesFor(config: GameConfig, counter: MasteryCounter): MasteryMilestone[] {
+  const source = SOURCES[counter];
+  return source.milestones(config).map((m) => ({ ...m, id: `${source.owner}.${m.badge}` }));
+}
 
 /** The tracks fed by one counter. */
 export function tracksFor(config: GameConfig, counter: MasteryCounter): MasteryTrackRef[] {
@@ -34,6 +57,7 @@ export function tracksFor(config: GameConfig, counter: MasteryCounter): MasteryT
     stat,
     counter,
     track,
+    inCampaign: source.inCampaign,
   }));
 }
 

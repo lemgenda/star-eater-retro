@@ -27,3 +27,43 @@ export function blasterStats(world: World): BlasterStats {
     damage: Math.round(value(s.damage)),
   };
 }
+
+export interface BeamStats {
+  readonly range: number;
+  readonly width: number;
+  readonly energyUse: number;
+  readonly overheatChance: number;
+  readonly duration: number;
+  readonly cooldown: number;
+  readonly damagePerSecond: number;
+}
+
+/** Current Nose Beam stats from the `beamEnergy` counter; the beam fires only in Endless Mode. */
+export function beamStats(world: World): BeamStats {
+  const s = world.config.arsenal.noseBeam.stats;
+  const uses = world.run.mastery.counters.beamEnergy;
+  const value = (track: MasteryTrack): number => masteryValue(track, uses, world.config.arsenal.masteryExponent);
+  return {
+    range: value(s.range),
+    width: value(s.width),
+    energyUse: value(s.energyUse),
+    overheatChance: value(s.overheatChance),
+    duration: value(s.duration),
+    cooldown: value(s.cooldown),
+    damagePerSecond: value(s.damagePerSecond),
+  };
+}
+
+/** Dual Laser wing beams always fire at the best value of every track (design 4.2). */
+export function wingBeamStats(world: World): BeamStats {
+  const s = world.config.arsenal.noseBeam.stats;
+  return {
+    range: s.range.best,
+    width: s.width.best,
+    energyUse: s.energyUse.best,
+    overheatChance: s.overheatChance.best,
+    duration: s.duration.best,
+    cooldown: s.cooldown.best,
+    damagePerSecond: s.damagePerSecond.best,
+  };
+}

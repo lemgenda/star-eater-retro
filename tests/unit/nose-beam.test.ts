@@ -1,0 +1,161 @@
+import { describe, expect, it, vi } from 'vitest';
+import { collect, spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
+import { isEligible } from '../../js/modules/collectables/spawn-table.ts';
+import { killEnemy } from '../../js/modules/combat/damage.ts';
+import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
+import { recordUse } from '../../js/modules/mastery/mastery-tracker.ts';
+import { grantReward } from '../../js/modules/powerups/powerup-system.ts';
+import { campaignEnd } from '../../js/modules/progression/level-planner.ts';
+import { addEnergy, runReactor } from '../../js/modules/weapons/energy-cell.ts';
+import { beamSegments, hasNoseBeam, noseBeamSystem } from '../../js/modules/weapons/nose-beam.ts';
+import { beamStats } from '../../js/modules/weapons/weapon-stats.ts';
+import { NO_INPUT, type EnemyState, type World } from '../../js/modules/world/types.ts';
+import { config, newWorld } from '../helpers/world.ts';
+
+const beamRules = config().arsenal.noseBeam;
+const ENDLESS_START = campaignEnd(config()) + 1;
+
+function endlessWorld(): World {
+  const w = newWorld({ mode: 'endless', startLevel: ENDLESS_START });
+  w.flow.phase = 'active';
+  w.enemies = [];
+  return w;
+}
+
+const hold = (w: World, held: boolean): void => {
+  w.input = { ...NO_INPUT, beamHeld: held };
+};
+
+/** An enemy straight ahead of the ship's nose. */
+function enemyAhead(w: World, distance: number): EnemyState {
+  const def = w.config.enemiesByIndex[0];
+  if (def === undefined) throw new Error('no enemies');
+  const p = w.player;
+  const pos = { x: p.pos.x + Math.cos(p.facing) * distance, y: p.pos.y + Math.sin(p.facing) * distance };
+  const enemy = createEnemy(w, def, pos, w.run.plan.scaling, false);
+  enemy.spawning = 0;
+  return enemy;
+}
+
+describe('energy cell (design Sections 2.2 and 3.1)', () => {
+  it('comes with the Cosmic Horror as a full cell of 50', () => {
+    const w = newWorld({ startLevel: 75 });
+    expect(w.run.arsenal.energyCapacity).toBe(0);
+    grantReward(w, 'energyStorage');
+    expect(w.run.arsenal).toMatchObject({ energy: 50, energyCapacity: 50 });
+  });
+
+  it('starts every Endless run full and the beam is armed; never in the campaign', () => {
+    expect(endlessWorld().run.arsenal).toMatchObject({ energy: 50, energyCapacity: 50 });
+    expect(hasNoseBeam(endlessWorld())).toBe(true);
+    expect(hasNoseBeam(newWorld({ startLevel: 70 }))).toBe(false);
+  });
+
+  it('regenerates 2 energy per second from the reactor, up to the capacity', () => {
+    const w = endlessWorld();
+    w.run.arsenal.energy = 0;
+    runReactor(w, 3);
+    expect(w.run.arsenal.energy).toBeCloseTo(6);
+    runReactor(w, 100);
+    expect(w.run.arsenal.energy).toBe(50);
+  });
+
+  it('fills from Battery Packs and grows with BatteryBanks', () => {
+    const w = endlessWorld();
+    w.run.arsenal.energy = 0;
+    collect(w, spawnCollectable(w, 'batteryPack', { x: 100, y: 100 }));
+    expect(w.run.arsenal.energy).toBe(50);
+    collect(w, spawnCollectable(w, 'batteryBank', { x: 100, y: 100 }));
+    expect(w.run.arsenal.energyCapacity).toBe(100);
+  });
+
+  it('offers a Battery Pack only while the cell has room', () => {
+    const w = endlessWorld();
+    w.run.spawnTable.clocks.batteryPack = { sinceSpawn: 1e6, misses: 0 };
+    expect(isEligible(w, 'batteryPack')).toBe(false);
+    w.run.arsenal.energy = 10;
+    expect(isEligible(w, 'batteryPack')).toBe(true);
+  });
+
+  it('drops 5 energy scrap from kills', () => {
+    const w = endlessWorld();
+    w.run.arsenal.energy = 0;
+    vi.spyOn(w.rng, 'chance').mockReturnValue(true);
+    killEnemy(w, enemyAhead(w, 100), 'noseBeam');
+    expect(w.run.arsenal.energy).toBe(5);
+  });
+});
+
+describe('Nose Beam (design Section 4.2)', () => {
+  it('starts at the base stats', () => {
+    expect(beamStats(endlessWorld())).toMatchObject({ range: 300, width: 6, energyUse: 10, duration: 2, cooldown: 8, damagePerSecond: 30 });
+  });
+
+  it('fires while held, burns enemies in its path and draws energy', () => {
+    const w = endlessWorld();
+    const near = enemyAhead(w, 150);
+    const far = enemyAhead(w, 500);
+    const hp = near.hp;
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    expect(w.run.arsenal.beam.status).toBe('firing');
+    noseBeamSystem.update(w, 0.1);
+    expect(near.hp).toBeCloseTo(hp - 3);
+    expect(far.hp).toBe(hp);
+    expect(w.run.arsenal.energy).toBeCloseTo(49);
+    expect(w.run.mastery.counters.beamEnergy).toBeCloseTo(1);
+  });
+
+  it('cools down after release, or after the full sweep', () => {
+    const w = endlessWorld();
+    vi.spyOn(w.rng, 'chance').mockReturnValue(false);
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    hold(w, false);
+    noseBeamSystem.update(w, 0.1);
+    expect(w.run.arsenal.beam).toMatchObject({ status: 'cooldown', timer: 8 });
+    noseBeamSystem.update(w, 8);
+    expect(w.run.arsenal.beam.status).toBe('ready');
+    hold(w, true);
+    for (let i = 0; i < 25; i++) noseBeamSystem.update(w, 0.1);
+    expect(w.run.arsenal.beam.status).toBe('cooldown');
+  });
+
+  it('locks for three cooldowns after an overheat', () => {
+    const w = endlessWorld();
+    vi.spyOn(w.rng, 'chance').mockReturnValue(true);
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    hold(w, false);
+    noseBeamSystem.update(w, 0.1);
+    expect(w.run.arsenal.beam).toMatchObject({ status: 'locked', timer: 8 * beamRules.overheatLock });
+  });
+
+  it('stops when the energy runs out and never fires in the campaign', () => {
+    const w = endlessWorld();
+    w.run.arsenal.energy = 0.5;
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    noseBeamSystem.update(w, 0.1);
+    noseBeamSystem.update(w, 0.1);
+    expect(w.run.arsenal.beam.status).not.toBe('firing');
+    const c = newWorld({ startLevel: 75 });
+    c.flow.phase = 'active';
+    grantReward(c, 'energyStorage');
+    hold(c, true);
+    noseBeamSystem.update(c, 0.1);
+    expect(c.run.arsenal.beam.status).toBe('ready');
+  });
+
+  it('adds two wing beams with the Dual Laser badge', () => {
+    const w = endlessWorld();
+    recordUse(w, 'beamEnergy', beamRules.dualLaser.milestone);
+    expect(w.run.mastery.badges.has('DualLaser')).toBe(true);
+    addEnergy(w, 50);
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    const beams = beamSegments(w);
+    expect(beams).toHaveLength(3);
+    expect(beams[1]?.width).toBe(beamRules.stats.width.best);
+  });
+});

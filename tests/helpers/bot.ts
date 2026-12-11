@@ -83,5 +83,5 @@ export function botInput(world: World): InputSnapshot {
     }
   }
   const threatened = danger(world, p.pos) > 200;
-  return { moveX: best.x, moveY: best.y, shieldPressed: threatened, ionPressed: threatened, fireHeld: enemyAhead(world) };
+  return { moveX: best.x, moveY: best.y, shieldPressed: threatened, ionPressed: threatened, fireHeld: enemyAhead(world), beamHeld: false };
 }

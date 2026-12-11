@@ -2,8 +2,8 @@
  * The two spawn tables as the game runs them, derived once from the data
  * files: the campaign table from data/game.json and the Endless table from
  * data/endless.json (design Section 9), whose items take their cooldown and
- * recovery from the rarity table. An Endless item whose collectable does
- * not exist yet (energy, phase 5) is left out until it does.
+ * recovery from the rarity table. An Endless item without a collectable
+ * kind is left out.
  */
 import type { EndlessRules } from './endless-schema.ts';
 import { COLLECTABLE_KINDS, SPAWN_TABLE_KINDS, type CollectableKind, type GameRules } from './schemas.ts';

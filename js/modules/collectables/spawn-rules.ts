@@ -6,6 +6,7 @@
  */
 import { canRepairHull, canUpgradeHull, canUpgradeShield } from '../combat/health-pool.ts';
 import type { CollectableKind } from '../config/schemas.ts';
+import { canGrowEnergy, isEnergyFull } from '../weapons/energy-cell.ts';
 import { canGrowMagazine, isMagazineFull } from '../weapons/magazine.ts';
 import type { World } from '../world/types.ts';
 
@@ -31,6 +32,12 @@ export const magazineHasRoom: SpawnRule = (world) => world.run.arsenal.capacity 
 /** Ammo Storage only helps below the maximum magazine. */
 export const magazineCanGrow: SpawnRule = (world) => canGrowMagazine(world);
 
+/** A Battery Pack only helps while the energy cell has room. */
+export const energyHasRoom: SpawnRule = (world) => world.run.arsenal.energyCapacity > 0 && !isEnergyFull(world);
+
+/** A BatteryBank only helps below the maximum cell. */
+export const energyCanGrow: SpawnRule = (world) => canGrowEnergy(world);
+
 /** A Welding Set only helps a damaged hull. */
 export const hullDamaged: SpawnRule = (world) => world.player.health !== null && canRepairHull(world.player.health);
 
@@ -47,6 +54,8 @@ export const KIND_SPAWN_RULES: Readonly<Partial<Record<CollectableKind, readonly
   bullet: [magazineHasRoom],
   bulletPack: [magazineHasRoom],
   ammoStorage: [magazineCanGrow],
+  batteryPack: [energyHasRoom],
+  batteryBank: [energyCanGrow],
   weldingSet: [hullDamaged],
   hullPlate: [hullCanGrow],
   shieldUpgrade: [shieldCanGrow],

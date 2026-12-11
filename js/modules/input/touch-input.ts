@@ -1,4 +1,4 @@
-/** Touch source: virtual stick, two power buttons and a held fire button (guide 8.2). */
+/** Touch source: virtual stick, two power buttons and held fire and beam buttons (guide 8.2). */
 const DEAD_ZONE = 0.15;
 const STICK_RADIUS = 60;
 
@@ -8,6 +8,28 @@ export interface TouchElements {
   readonly shield: HTMLButtonElement;
   readonly ion: HTMLButtonElement;
   readonly fire: HTMLButtonElement;
+  readonly beam: HTMLButtonElement;
+}
+
+/** A button that counts as held while its pointer is down. */
+class HeldButton {
+  #pointer: number | null = null;
+
+  constructor(el: HTMLButtonElement) {
+    el.addEventListener('pointerdown', (event) => {
+      this.#pointer = event.pointerId;
+      el.setPointerCapture(event.pointerId);
+    });
+    const release = (event: PointerEvent): void => {
+      if (event.pointerId === this.#pointer) this.#pointer = null;
+    };
+    el.addEventListener('pointerup', release);
+    el.addEventListener('pointercancel', release);
+  }
+
+  get held(): boolean {
+    return this.#pointer !== null;
+  }
 }
 
 export class TouchInput {
@@ -16,7 +38,8 @@ export class TouchInput {
   #move = { x: 0, y: 0 };
   #shield = false;
   #ion = false;
-  #fire: number | null = null;
+  readonly #fire: HeldButton;
+  readonly #beam: HeldButton;
   readonly #els: TouchElements;
 
   constructor(els: TouchElements) {
@@ -31,20 +54,18 @@ export class TouchInput {
     els.ion.addEventListener('click', () => {
       this.#ion = true;
     });
-    els.fire.addEventListener('pointerdown', (event) => {
-      this.#fire = event.pointerId;
-      els.fire.setPointerCapture(event.pointerId);
-    });
-    const release = (event: PointerEvent): void => {
-      if (event.pointerId === this.#fire) this.#fire = null;
-    };
-    els.fire.addEventListener('pointerup', release);
-    els.fire.addEventListener('pointercancel', release);
+    this.#fire = new HeldButton(els.fire);
+    this.#beam = new HeldButton(els.beam);
   }
 
   /** Whether the fire button is held down. */
   get fireHeld(): boolean {
-    return this.#fire !== null;
+    return this.#fire.held;
+  }
+
+  /** Whether the beam button is held down. */
+  get beamHeld(): boolean {
+    return this.#beam.held;
   }
 
   readonly #onDown = (event: PointerEvent): void => {

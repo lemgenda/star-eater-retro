@@ -51,11 +51,21 @@ function passedRewards(config: GameConfig, opts: NewRunOptions): RewardId[] {
 /**
  * A magazine starts full when the gun comes with it; otherwise it starts
  * empty. `stored` is the hangar's magazine, restored in Endless Mode.
+ * `storedEnergy` is the hangar's energy cell for an Endless run, or null
+ * for a run without the cell; the cell starts full.
  */
-export function newArsenal(config: GameConfig, armed: boolean, hasMagazine: boolean, stored = 0): ArsenalState {
+export function newArsenal(
+  config: GameConfig,
+  armed: boolean,
+  hasMagazine: boolean,
+  stored = 0,
+  storedEnergy: number | null = null,
+): ArsenalState {
   const m = config.arsenal.starBlaster.magazine;
   const base = armed || hasMagazine ? m.unlockCapacity : 0;
   const capacity = armed ? Math.max(base, Math.min(m.maxCapacity, stored)) : base;
+  const e = config.arsenal.noseBeam.energy;
+  const energy = storedEnergy === null ? 0 : Math.max(e.unlockCapacity, Math.min(e.maxCapacity, storedEnergy));
   return {
     blaster: armed,
     bullets: armed ? capacity : 0,
@@ -63,6 +73,9 @@ export function newArsenal(config: GameConfig, armed: boolean, hasMagazine: bool
     cooldown: 0,
     shotsFired: 0,
     fabricator: 0,
+    energy,
+    energyCapacity: energy,
+    beam: { status: 'ready', timer: 0, dual: false },
     unlockRolled: 0,
     unlockTimer: null,
   };
@@ -156,6 +169,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
         endless || (opts.armed ?? false),
         unlocks.has('ammoStorage'),
         endless ? hangar.magazineCapacity : 0,
+        endless ? hangar.energyCapacity : null,
       ),
       streak: 0,
       purpleDue: 0,

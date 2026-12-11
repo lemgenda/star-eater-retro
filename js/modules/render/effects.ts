@@ -167,7 +167,7 @@ export class Effects {
         if (e.score > 0) this.popup(e.pos, `+${e.score}`);
       }),
       events.on('weapon:fired', (e) => {
-        this.burst(e.pos, '#ffd23f', 3, 90, 2);
+        this.burst(e.pos, e.weapon === 'noseBeam' ? '#ff4fd8' : '#ffd23f', 3, 90, 2);
       }),
       events.on('mastery:badge', (e) => {
         const at = playerPos();
