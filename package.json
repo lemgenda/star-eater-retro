@@ -1,6 +1,6 @@
 {
   "name": "star-eater-retro",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "description": "Retro arcade space survival and star collection game.",
   "license": "UNLICENSED",
@@ -16,7 +16,7 @@
     "lint": "eslint . --max-warnings 0",
     "lint:css": "stylelint \"css/**/*.css\" --max-warnings 0",
     "lint:md": "markdownlint-cli2 README.md \"docs/**/*.md\"",
-    "validate:html": "html-validate index.html manual.html src/docs/game-spec.html",
+    "validate:html": "html-validate index.html manual.html manual-hr.html src/docs/game-spec.html src/docs/game-spec-hr.html",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",

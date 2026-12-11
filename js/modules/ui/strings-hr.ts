@@ -115,7 +115,7 @@ export const stringsHr = {
   'announce.phase': 'Faza bossa {phase}',
   'announce.lifeLost': 'Izgubljen život, preostalo {lives}',
   'announce.lifeGained': 'Dodatni život, ukupno {lives}',
-  'announce.unlocked': 'Otkljucano: {power}',
+  'announce.unlocked': 'Otključano: {power}',
   'announce.cleared': 'Razina prijeđena',
   'announce.gameOver': 'Kraj igre',
   'announce.victory': 'Pobjeda',
@@ -134,4 +134,6 @@ export const stringsHr = {
   'error.config': 'Podaci igre se nisu učitali. Osvježi stranicu.',
   'footer.manual': 'Priručnik',
   'footer.spec': 'Specifikacija igre',
+  'link.manual': 'manual-hr.html',
+  'link.spec': 'src/docs/game-spec-hr.html',
 } as const satisfies Record<keyof typeof stringsEn, string>;

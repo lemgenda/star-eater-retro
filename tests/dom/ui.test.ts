@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { EventBus } from '../../js/modules/core/event-bus.ts';
@@ -71,7 +71,20 @@ describe('static text', () => {
     expect(document.querySelector('[data-i18n="nav.skip"]')?.textContent).toBe('Preskoči na igru');
   });
 
-  it('throws a typed error for a missing element', () => {
+  it('points the manual and specification links at the page in the chosen language', () => {
+    const hrefs = (): string[] =>
+      [...document.querySelectorAll<HTMLAnchorElement>('a[data-i18n-href]')].map((a) => a.getAttribute('href') ?? '');
+    applyStaticText();
+    expect(hrefs()).toEqual(['manual.html', 'src/docs/game-spec.html', 'manual.html']);
+    setLocale('hr');
+    applyStaticText();
+    expect(hrefs()).toEqual(['manual-hr.html', 'src/docs/game-spec-hr.html', 'manual-hr.html']);
+    for (const href of [...hrefs(), 'manual.html', 'src/docs/game-spec.html']) {
+      expect(existsSync(join(process.cwd(), href)), href).toBe(true);
+    }
+  });
+
+    it('throws a typed error for a missing element', () => {
     expect(() => byId('nope', HTMLElement)).toThrow(MissingElementError);
     expect(() => byId('arena', HTMLButtonElement)).toThrow(MissingElementError);
   });

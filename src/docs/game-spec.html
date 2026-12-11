@@ -7,6 +7,8 @@
     <meta name="description" content="Technical specification of Star Eater Retro: architecture, rules, enemies, level progression, bosses, Endless Mode, leaderboard API, fairness invariants and testing.">
     <meta name="theme-color" content="#05060f">
     <link rel="icon" href="../../assets/images/branding/logo.svg" type="image/svg+xml">
+    <link rel="alternate" hreflang="en" href="game-spec.html">
+    <link rel="alternate" hreflang="hr" href="game-spec-hr.html">
     <link rel="stylesheet" href="../../css/docs.css">
   </head>
   <body>
@@ -15,7 +17,7 @@
       <img src="../../assets/images/branding/logo.svg" alt="" width="40" height="40">
       <div>
         <h1>Star Eater Retro: game specification</h1>
-        <p>Updated 2026-12-10. <a href="../../index.html">Play the game</a> | <a href="../../manual.html">Player manual</a></p>
+        <p>Updated 2026-12-11. <a href="../../index.html">Play the game</a> | <a href="../../manual.html">Player manual</a> | <a href="game-spec-hr.html" hreflang="hr" lang="hr">Hrvatski</a></p>
       </div>
     </header>
     <div class="doc-shell">
@@ -39,7 +41,7 @@
 <li><strong>Zod 4</strong> schemas are the single source of truth for data files, settings, storage and the leaderboard API.</li>
 <li><strong>Fixed 60 Hz timestep</strong> with render interpolation, a seeded mulberry32 random generator and a typed event bus. The simulation never touches the DOM, <code>Math.random</code> or the clock, so a seed replays a run exactly.</li>
 <li><strong>Systems</strong> run in this order every tick: level flow, player, power-ups, director, collectables, enemies, bosses, projectiles, collisions, progression, clean-up.</li>
-<li><strong>Audio</strong> is synthesised with Web Audio, because the shipped sound files are empty placeholders.</li>
+<li><strong>Audio:</strong> 25 recorded sound effects (Opus, AAC or MP3, chosen by browser support) with synthesised fallbacks, and a soundtrack synthesised with Web Audio.</li>
 <li><strong>Font:</strong> self-hosted Press Start 2P (WOFF2 latin and latin-ext, TTF fallback) with a metric-matched local fallback.</li>
 </ul>
 <div class="table-wrap"><table><caption>Source layout</caption><thead><tr><th scope="col">Folder</th><th scope="col">Responsibility</th></tr></thead><tbody>
@@ -101,8 +103,8 @@
 </tbody></table></div>
 </section>
 <section id="music" aria-labelledby="music-h"><h2 id="music-h">10. Music</h2>
-<p>One original electro synth-pop theme in A minor (a 16-bar loop of 16th-note steps: Am, F, G, then Dm, Am, F, G, Am) is arranged into a variant for each context. The score is data (<code>data/music.json</code>) played by a look-ahead step sequencer on Web Audio, so loops are seamless and no audio files are needed. A Web Worker metronome keeps the scheduler fed when page timers are throttled. Boss phases 2 and 3 add intensity layers. The theme loops without a break until a boss arrives and returns after it. Sound effects are 25 recordings (Opus, AAC or MP3, including the engine loop) and 15 synthesised sounds, each recording with a synthesised fallback; pausing suspends all audio.</p>
-<div class="table-wrap"><table><caption>Music variants from data/music.json</caption><thead><tr><th scope="col">Variant</th><th scope="col">Plays on</th><th scope="col">BPM</th><th scope="col">Key</th><th scope="col">Layers</th><th scope="col">Signature</th></tr></thead><tbody><tr><th scope="row"><code>level</code></th><td>Levels 1 to 74</td><td class="num">120</td><td>A minor</td><td class="num">1</td><td>Sequencer bass, string pad, pluck arpeggio, vocoder-like lead, electronic drums</td></tr><tr><th scope="row"><code>endless</code></th><td>Endless levels</td><td class="num">126</td><td>D minor</td><td class="num">1</td><td>Octave bass, 16th hats, computer bleeps, reworked melody</td></tr><tr><th scope="row"><code>victory</code></th><td>Victory screen</td><td class="num">112</td><td>A minor</td><td class="num">1</td><td>Bright square lead over kick, bass, pad and arpeggio</td></tr><tr><th scope="row"><code>boss.meteorCommander</code></th><td>Meteor Commander (level 15)</td><td class="num">128</td><td>A minor</td><td class="num">3</td><td>Falling meteor sweeps</td></tr><tr><th scope="row"><code>boss.skullReaper</code></th><td>Skull Reaper (level 30)</td><td class="num">134</td><td>B flat minor</td><td class="num">3</td><td>Eerie detuned bell counter-melody</td></tr><tr><th scope="row"><code>boss.theMachine</code></th><td>The Machine (level 45)</td><td class="num">140</td><td>B minor</td><td class="num">3</td><td>Laser zaps and a robotic vibrato lead</td></tr><tr><th scope="row"><code>boss.biohazardTitan</code></th><td>Biohazard Titan (level 60)</td><td class="num">146</td><td>C minor</td><td class="num">3</td><td>Acid bassline with a resonant swept filter</td></tr><tr><th scope="row"><code>boss.cosmicHorror</code></th><td>Cosmic Horror (level 75)</td><td class="num">154</td><td>G minor</td><td class="num">3</td><td>Detuned saw drone, breakbeat, noise riser, saw lead</td></tr></tbody></table></div>
+<p>One original electro synth-pop theme in A minor (a 16-bar loop of 16th-note steps: Am, F, G, then Dm, Am, F, G, Am) is arranged into a variant for each context. The score is data (<code>data/music.json</code>) played by a look-ahead step sequencer on Web Audio, so loops are seamless and no audio files are needed. A Web Worker metronome keeps the scheduler fed when page timers are throttled. Boss phases 2 and 3 add intensity layers. The theme loops without a break until a boss arrives and returns after it; the title screen and its dialogs play it too, High scores plays the winner theme, and Game Over plays a gloomy variant until the run continues or ends. Sound effects are 25 recordings (Opus, AAC or MP3, including the engine loop) and 15 synthesised sounds, each recording with a synthesised fallback. Pausing, or hiding the page on any screen, suspends all audio.</p>
+<div class="table-wrap"><table><caption>Music variants from data/music.json</caption><thead><tr><th scope="col">Variant</th><th scope="col">Plays on</th><th scope="col">BPM</th><th scope="col">Key</th><th scope="col">Layers</th><th scope="col">Signature</th></tr></thead><tbody><tr><th scope="row"><code>level</code></th><td>Levels 1 to 74, title screen</td><td class="num">120</td><td>A minor</td><td class="num">1</td><td>Sequencer bass, string pad, pluck arpeggio, vocoder-like lead, electronic drums</td></tr><tr><th scope="row"><code>endless</code></th><td>Endless levels</td><td class="num">126</td><td>D minor</td><td class="num">1</td><td>Octave bass, 16th hats, computer bleeps, reworked melody</td></tr><tr><th scope="row"><code>victory</code></th><td>Victory, High scores</td><td class="num">112</td><td>A minor</td><td class="num">1</td><td>Bright square lead over kick, bass, pad and arpeggio</td></tr><tr><th scope="row"><code>gameOver</code></th><td>Game Over window</td><td class="num">66</td><td>F sharp minor</td><td class="num">1</td><td>Slow triangle lead, dark pads, low drone, heartbeat thump</td></tr><tr><th scope="row"><code>boss.meteorCommander</code></th><td>Meteor Commander (level 15)</td><td class="num">128</td><td>A minor</td><td class="num">3</td><td>Falling meteor sweeps</td></tr><tr><th scope="row"><code>boss.skullReaper</code></th><td>Skull Reaper (level 30)</td><td class="num">134</td><td>B flat minor</td><td class="num">3</td><td>Eerie detuned bell counter-melody</td></tr><tr><th scope="row"><code>boss.theMachine</code></th><td>The Machine (level 45)</td><td class="num">140</td><td>B minor</td><td class="num">3</td><td>Laser zaps and a robotic vibrato lead</td></tr><tr><th scope="row"><code>boss.biohazardTitan</code></th><td>Biohazard Titan (level 60)</td><td class="num">146</td><td>C minor</td><td class="num">3</td><td>Acid bassline with a resonant swept filter</td></tr><tr><th scope="row"><code>boss.cosmicHorror</code></th><td>Cosmic Horror (level 75)</td><td class="num">154</td><td>G minor</td><td class="num">3</td><td>Detuned saw drone, breakbeat, noise riser, saw lead</td></tr></tbody></table></div>
 </section>
 <section id="a11y" aria-labelledby="a11y-h"><h2 id="a11y-h">11. Accessibility</h2>
 <ul>
@@ -110,7 +112,7 @@
 <li>HUD values are labelled text; a polite live region announces events at most every 500 ms.</li>
 <li>Telegraphs use shape and pattern as well as colour; enemy variants carry pips.</li>
 <li>Remappable keys, keyboard, touch and gamepad input, reduced motion, a readable font option, and a switch for control inversion.</li>
-<li>Pauses on tab switch or loss of focus.</li>
+<li>Pauses on tab switch or loss of focus; audio is suspended while the page is hidden.</li>
 </ul>
 </section>
 <section id="testing" aria-labelledby="testing-h"><h2 id="testing-h">12. Testing and quality</h2>

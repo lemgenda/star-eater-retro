@@ -24,6 +24,11 @@ export function applyStaticText(root: ParentNode = document): void {
     const key = node.dataset['i18nLabel'] ?? '';
     if (isStringKey(key)) node.setAttribute('aria-label', t(key));
   }
+  // Links to pages that exist per language (manual, specification).
+  for (const node of root.querySelectorAll<HTMLAnchorElement>('a[data-i18n-href]')) {
+    const key = node.dataset['i18nHref'] ?? '';
+    if (isStringKey(key)) node.setAttribute('href', t(key));
+  }
 }
 
 export function setText(node: HTMLElement, text: string): void {

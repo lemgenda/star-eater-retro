@@ -23,6 +23,40 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.7.1] - 2026-12-11
+
+#### Features & Architecture (v0.7.1)
+
+- **[FEAT] Docs: Croatian Manual and Specification** (`manual-hr.html`,
+  `src/docs/game-spec-hr.html`, `js/modules/ui/dom.ts`)
+  - **Mechanism**: Full Croatian translations of the player manual and the
+    game specification, using the in-game Croatian names. Links marked
+    `data-i18n-href` take their target from the string table, so
+    `applyStaticText` points them at the page in the chosen language.
+  - **Control Planes**: Footer links `footer.manual` and `footer.spec`, and
+    the intro button `intro.manual`; each doc page links to the other
+    language (`English` / `Hrvatski`) and declares `hreflang` alternates.
+  - **Invariants & Config**: String keys `link.manual` and `link.spec`
+    (parity enforced by the type check). Both new pages are Vite inputs
+    and covered by `npm run validate:html`.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.7.1)
+
+- **[PATHOLOGY-NEW] Docs Links Opened English Pages in Croatian**
+  (`index.html`)
+  - **Symptom / Recognition**: With the language set to Croatian, Manual,
+    Game specification and Full manual opened English pages.
+  - **Root Cause**: The links were static `href`s to the only (English)
+    versions; no Croatian pages existed.
+  - **Remediation**: Croatian pages plus per-language `href`s as above. The
+    English pages were also brought up to date: the specification no longer
+    calls the sound files placeholders, and both pages describe the Game
+    Over theme and silence while the page is hidden. Fixed the Croatian
+    string `announce.unlocked` (`Otkljucano` to `Otključano`).
+  - **Verification**: `tests/dom/ui.test.ts` (links switch with the
+    language, and every target file exists); browser check of all links.
+
 ### [v0.7.0] - 2026-12-11
 
 #### Features & Architecture (v0.7.0)

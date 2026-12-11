@@ -52,6 +52,8 @@ export default defineConfig(({ mode }) => ({
         main: resolve(root, 'index.html'),
         manual: resolve(root, 'manual.html'),
         spec: resolve(root, 'src/docs/game-spec.html'),
+        manualHr: resolve(root, 'manual-hr.html'),
+        specHr: resolve(root, 'src/docs/game-spec-hr.html'),
       },
       output: {
         entryFileNames: 'js/[name]-[hash].js',

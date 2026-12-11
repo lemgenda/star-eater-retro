@@ -132,6 +132,8 @@ export const stringsEn = {
   'error.config': 'The game data failed to load. Please reload the page.',
   'footer.manual': 'Manual',
   'footer.spec': 'Game specification',
+  'link.manual': 'manual.html',
+  'link.spec': 'src/docs/game-spec.html',
 } as const;
 
 export type StringKey = keyof typeof stringsEn;
