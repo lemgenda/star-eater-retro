@@ -35,10 +35,14 @@ export interface StartOptions {
   readonly assist: boolean;
   readonly name: string;
   readonly options: SimulationOptions;
+  /** Dev-only start level; makes the run a practice run. */
+  readonly startLevel?: number;
 }
 
 export class GameSession {
   readonly fsm = new StateMachine<SessionState>('title', TRANSITIONS);
+  /** Invincible or level-skipping dev runs are never ranked or saved. */
+  #practice = false;
   #world: World | null = null;
   #ticket: RunTicket | null = null;
   #name = '';
@@ -69,13 +73,20 @@ export class GameSession {
     this.#ticket = started.ticket;
     this.#name = opts.name;
     this.#detach?.();
-    const world = startRun(this.#config, { seed: started.seed, mode: opts.mode, assist: opts.assist, options: opts.options });
+    this.#practice = opts.options.invincible === true || opts.startLevel !== undefined;
+    const world = startRun(this.#config, {
+      seed: started.seed,
+      mode: opts.mode,
+      assist: opts.assist,
+      options: opts.options,
+      ...(opts.startLevel === undefined ? {} : { startLevel: opts.startLevel }),
+    });
     this.#world = world;
     this.#detach = this.#hooks.attach(world);
     world.events.on('game:over', (e) => {
       if (this.fsm.state !== 'playing') return;
       this.fsm.transition('over');
-      if (this.#ticket !== null && world.options.invincible !== true) {
+      if (this.#ticket !== null && !this.#practice) {
         this.#leaderboard.savePending(this.#ticket, this.finishedRun(false));
       }
       this.#hooks.gameOver(world, e.canContinue);
@@ -137,7 +148,7 @@ export class GameSession {
   async finish(victory: boolean): Promise<SubmitOutcome> {
     const finished = this.finishedRun(victory);
     const world = this.#world;
-    if (world?.options.invincible === true) {
+    if (this.#practice) {
       this.#ticket = null;
       return { status: 'practice', localRank: null };
     }

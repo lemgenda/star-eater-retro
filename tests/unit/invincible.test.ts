@@ -17,6 +17,15 @@ describe('dev options', () => {
     expect(readDevOptions('', true).invincible).toBe(false);
     expect(readDevOptions('?invincible', false).invincible).toBe(false);
   });
+
+  it('honours ?level=N from 1 to 75 only on the dev server', () => {
+    expect(readDevOptions('?level=15', true).startLevel).toBe(15);
+    expect(readDevOptions('?level=75&invincible', true)).toEqual({ invincible: true, startLevel: 75 });
+    for (const bad of ['?level=0', '?level=76', '?level=2.5', '?level=x', '']) {
+      expect(readDevOptions(bad, true).startLevel).toBeNull();
+    }
+    expect(readDevOptions('?level=15', false).startLevel).toBeNull();
+  });
 });
 
 describe('invincible player', () => {
@@ -53,6 +62,21 @@ describe('invincible player', () => {
     const world = session.world;
     if (world === null) throw new Error('expected a world');
     world.run.score = 99999;
+    const outcome = await session.finish(true);
+    expect(outcome).toEqual({ status: 'practice', localRank: null });
+    expect(loadHighScores(storage)).toEqual([]);
+    expect(loadMeta(storage).endlessUnlocked).toBe(false);
+  });
+
+  it('treats a dev start level as a practice run too', async () => {
+    const storage = new VersionedStorage(new MemoryStore());
+    const session = new GameSession(config(), new LeaderboardService(new OfflineLeaderboard(), storage), storage, {
+      attach: () => () => undefined,
+      gameOver: () => undefined,
+      victory: () => undefined,
+    });
+    await session.start({ mode: 'campaign', assist: false, name: 'Tester', options: { disableInversion: false }, startLevel: 75 });
+    expect(session.world?.run.level).toBe(75);
     const outcome = await session.finish(true);
     expect(outcome).toEqual({ status: 'practice', localRank: null });
     expect(loadHighScores(storage)).toEqual([]);

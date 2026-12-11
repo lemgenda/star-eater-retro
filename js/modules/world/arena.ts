@@ -18,10 +18,6 @@ export function clampToArena(rules: GameRules, pos: Vec2, radius: number): { pos
 export const insideArena = (rules: GameRules, pos: Vec2, pad = 0): boolean =>
   pos.x >= -pad && pos.y >= -pad && pos.x <= rules.arena.width + pad && pos.y <= rules.arena.height + pad;
 
-/** Distance from `pos` to the nearest wall. */
-export const wallDistance = (rules: GameRules, pos: Vec2): number =>
-  Math.min(pos.x, pos.y, rules.arena.width - pos.x, rules.arena.height - pos.y);
-
 const MAX_TRIES = 64;
 
 /**

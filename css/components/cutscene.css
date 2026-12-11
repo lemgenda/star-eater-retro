@@ -1,0 +1,312 @@
+/*
+ * Boss cutscenes over the arena. data-scene="intro" plays while the boss
+ * swoops in (letterbox bars, hazard stripes, glitching name); "defeat" plays
+ * while it tumbles and explodes (name shatters, reward glows). The scene
+ * length comes from --scene-duration, set from the level flow timings.
+ * Blinks stay at 2 per second. Reduced motion shows the text without motion.
+ */
+.cutscene {
+  --scene-duration: 2.5s;
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 0.75rem;
+  text-align: center;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.cutscene[data-scene="intro"],
+.cutscene[data-scene="defeat"] {
+  visibility: visible;
+}
+
+.cutscene-bar {
+  position: absolute;
+  inset-inline: 0;
+  height: 12%;
+  background: #000;
+  scale: 1 0;
+}
+
+.cutscene-bar-top {
+  inset-block-start: 0;
+  transform-origin: top;
+}
+
+.cutscene-bar-bottom {
+  inset-block-end: 0;
+  transform-origin: bottom;
+}
+
+.cutscene-stripes {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 22%;
+  height: 1.25rem;
+  background: repeating-linear-gradient(-45deg, #fc3 0 14px, #05060f 14px 28px);
+  opacity: 0;
+}
+
+.cutscene-kicker,
+.cutscene-title,
+.cutscene-sub {
+  position: relative;
+  margin: 0;
+  opacity: 0;
+}
+
+.cutscene-kicker {
+  color: #f35;
+  font-size: clamp(0.75rem, 2vw, 1.1rem);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+.cutscene-title {
+  color: #fff;
+  font-size: clamp(1.25rem, 5vw, 3rem);
+  text-shadow:
+    3px 0 #f35,
+    -3px 0 #00e5ff,
+    0 0 18px rgb(255 255 255 / 60%);
+}
+
+.cutscene-sub {
+  color: var(--accent);
+  font-size: clamp(0.625rem, 1.6vw, 0.9rem);
+  text-shadow: 0 0 12px rgb(255 215 0 / 70%);
+}
+
+.cutscene[data-scene="defeat"] .cutscene-kicker {
+  color: var(--accent);
+}
+
+/* Reduced motion: the text holds still for the scene. */
+.cutscene[data-scene="intro"] :is(.cutscene-kicker, .cutscene-title, .cutscene-sub),
+.cutscene[data-scene="defeat"] :is(.cutscene-kicker, .cutscene-title, .cutscene-sub) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduced-motion) .cutscene[data-scene="intro"] .cutscene-bar,
+  body:not(.reduced-motion) .cutscene[data-scene="defeat"] .cutscene-bar {
+    animation: scene-bars var(--scene-duration) ease-in-out both;
+  }
+
+  body:not(.reduced-motion) .cutscene[data-scene="intro"] .cutscene-stripes {
+    animation: scene-stripes var(--scene-duration) linear both;
+  }
+
+  body:not(.reduced-motion) .cutscene[data-scene="intro"] .cutscene-kicker {
+    animation: scene-warning var(--scene-duration) steps(1, end) both;
+  }
+
+  body:not(.reduced-motion) .cutscene[data-scene="intro"] .cutscene-title {
+    animation: scene-glitch-in var(--scene-duration) ease-out both;
+  }
+
+  body:not(.reduced-motion) .cutscene[data-scene="intro"] .cutscene-sub {
+    animation: scene-rise var(--scene-duration) ease-out both;
+  }
+
+  body:not(.reduced-motion) .cutscene[data-scene="defeat"] .cutscene-kicker {
+    animation: scene-late-pop var(--scene-duration) ease-out both;
+  }
+
+  body:not(.reduced-motion) .cutscene[data-scene="defeat"] .cutscene-title {
+    animation: scene-shatter var(--scene-duration) ease-in both;
+  }
+
+  body:not(.reduced-motion) .cutscene[data-scene="defeat"] .cutscene-sub {
+    animation: scene-reward var(--scene-duration) ease-out both;
+  }
+}
+
+@keyframes scene-bars {
+  0% {
+    scale: 1 0;
+  }
+
+  12%,
+  86% {
+    scale: 1 1;
+  }
+
+  100% {
+    scale: 1 0;
+  }
+}
+
+@keyframes scene-stripes {
+  0% {
+    opacity: 0;
+    background-position: 0 0;
+  }
+
+  10%,
+  80% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    background-position: 280px 0;
+  }
+}
+
+/* Two blinks in the first second: 2 per second at most. */
+@keyframes scene-warning {
+  0% {
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  20% {
+    opacity: 0;
+  }
+
+  28% {
+    opacity: 1;
+  }
+
+  40%,
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scene-glitch-in {
+  0%,
+  18% {
+    opacity: 0;
+    scale: 2.4;
+    filter: blur(8px);
+    letter-spacing: 0.6em;
+  }
+
+  32% {
+    opacity: 1;
+    scale: 0.94;
+    filter: blur(0);
+    letter-spacing: 0.08em;
+  }
+
+  36% {
+    translate: -6px 0;
+  }
+
+  40% {
+    translate: 4px 0;
+  }
+
+  44%,
+  85% {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    letter-spacing: 0.08em;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 1.1;
+  }
+}
+
+@keyframes scene-rise {
+  0%,
+  40% {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  52%,
+  85% {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* The name appears as the wreck blows apart (about 60 percent in). */
+@keyframes scene-shatter {
+  0%,
+  55% {
+    opacity: 0;
+    scale: 0.6;
+  }
+
+  62% {
+    opacity: 1;
+    scale: 1.15;
+    letter-spacing: 0.1em;
+    filter: blur(0);
+  }
+
+  82% {
+    opacity: 1;
+    scale: 1;
+    letter-spacing: 0.2em;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 1.3;
+    letter-spacing: 0.9em;
+    filter: blur(6px);
+  }
+}
+
+@keyframes scene-late-pop {
+  0%,
+  58% {
+    opacity: 0;
+  }
+
+  64%,
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scene-reward {
+  0%,
+  68% {
+    opacity: 0;
+    translate: 0 10px;
+    text-shadow: 0 0 0 rgb(255 215 0 / 0%);
+  }
+
+  78%,
+  92% {
+    opacity: 1;
+    translate: 0 0;
+    text-shadow: 0 0 18px rgb(255 215 0 / 90%);
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.cutscene.is-paused,
+.cutscene.is-paused * {
+  animation-play-state: paused;
+}

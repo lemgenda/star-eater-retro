@@ -1,0 +1,82 @@
+import { describe, expect, it } from 'vitest';
+import { Effects, WRECK_TIME } from '../../js/modules/render/effects.ts';
+import { Exhaust, flameColor, type ExhaustSource } from '../../js/modules/render/exhaust.ts';
+
+const source = (thrust: number): ExhaustSource => ({
+  pos: { x: 100, y: 100 },
+  vel: { x: 50, y: 0 },
+  facing: 0,
+  thrust,
+  nozzle: 20,
+  gravity: { x: 0, y: 40 },
+});
+
+describe('thruster flame', () => {
+  it('emits nothing without thrust', () => {
+    const e = new Exhaust();
+    e.update(source(0), 0.1);
+    expect(e.particles).toHaveLength(0);
+  });
+
+  it('puffs on ignition and keeps burning in proportion to thrust', () => {
+    const full = new Exhaust();
+    const half = new Exhaust();
+    full.update(source(1), 1 / 60);
+    expect(full.particles.length).toBeGreaterThan(10);
+    for (let i = 0; i < 30; i++) {
+      full.update(source(1), 1 / 60);
+      half.update(source(0.5), 1 / 60);
+    }
+    expect(full.particles.length).toBeGreaterThan(half.particles.length);
+  });
+
+  it('leaves the nozzle behind the ship, carrying the ship velocity backward', () => {
+    const e = new Exhaust();
+    e.update(source(1), 1 / 120);
+    for (const p of e.particles) {
+      expect(p.x).toBeLessThan(100);
+      expect(p.vx).toBeLessThan(50);
+    }
+  });
+
+  it('cools from white to red and burns out', () => {
+    expect(flameColor(1)).toBe('#fff6c8');
+    expect(flameColor(0.1)).toBe('#d6332a');
+    const e = new Exhaust();
+    e.update(source(1), 1 / 60);
+    e.update(null, 1);
+    expect(e.particles).toHaveLength(0);
+  });
+
+  it('thins the flame under reduced motion', () => {
+    const calm = new Exhaust();
+    calm.reducedMotion = true;
+    const full = new Exhaust();
+    calm.update(source(1), 1 / 60);
+    full.update(source(1), 1 / 60);
+    expect(calm.particles.length).toBeLessThan(full.particles.length);
+  });
+});
+
+describe('boss death sequence', () => {
+  it('tumbles a wreck, chains blasts, then fires one flash at the end', () => {
+    const fx = new Effects();
+    fx.bossDeath('skullReaper', { x: 640, y: 300 }, 120);
+    expect(fx.wrecks).toHaveLength(1);
+    let flashes = 0;
+    let last = 0;
+    for (let t = 0; t < WRECK_TIME + 1; t += 1 / 60) {
+      fx.update(1 / 60);
+      if (fx.flash > last + 0.5) flashes += 1;
+      last = fx.flash;
+    }
+    expect(flashes).toBe(1);
+    expect(fx.wrecks).toHaveLength(0);
+  });
+
+  it('rings out a Blue Star pickup', () => {
+    const fx = new Effects();
+    fx.starPowerBurst({ x: 10, y: 10 });
+    expect(fx.rings.length).toBe(2);
+  });
+});

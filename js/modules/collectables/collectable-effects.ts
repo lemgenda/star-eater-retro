@@ -1,10 +1,11 @@
 /** Pickup effects (spec 7.3) and the shared collectable factory. */
 import type { CollectableKind } from '../config/schemas.ts';
 import type { Vec2 } from '../core/vec2.ts';
-import { damageBoss, killEnemy } from '../combat/damage.ts';
+import { damageBoss } from '../combat/damage.ts';
 import { cancelAttack } from '../enemies/attacks.ts';
 import { addScore, registerComboPickup } from '../progression/scoring.ts';
 import { allocateId } from '../world/world.ts';
+import { startPurpleWave } from './purple-wave.ts';
 import { isSpawnTableKind, markAppeared } from './spawn-clock.ts';
 import type { CollectableState, World } from '../world/types.ts';
 
@@ -43,18 +44,6 @@ export function applyFreeze(world: World): void {
   world.events.enqueue('freeze:started', { duration: f.duration });
 }
 
-export function applyPurple(world: World): number {
-  let cleared = 0;
-  for (const enemy of world.enemies) {
-    if (enemy.dead || enemy.spawning > 0) continue;
-    killEnemy(world, enemy, 'purpleStar');
-    cleared += 1;
-  }
-  for (const proj of world.projectiles) proj.dead = true;
-  world.director.respawnPause = world.config.rules.powerups.purple.respawnPause;
-  return cleared;
-}
-
 /** Apply the pickup effect and scoring; marks the item dead. */
 export function collect(world: World, item: CollectableState): void {
   if (item.dead) return;
@@ -77,7 +66,7 @@ export function collect(world: World, item: CollectableState): void {
       world.events.enqueue('powerup:changed', { id: 'starPower', status: 'active' });
       break;
     case 'purpleStar':
-      score = applyPurple(world) * s.purplePerEnemy;
+      startPurpleWave(world, item.pos);
       break;
     case 'redRocket':
       if (p.lives < world.config.rules.player.maxLives) {

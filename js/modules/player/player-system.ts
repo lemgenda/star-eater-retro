@@ -1,26 +1,57 @@
-/** Player movement and personal timers (spec Section 5). */
-import { approachFactor, lerp, wrapAngle } from '../core/math.ts';
-import { clampToArena, wallDistance } from '../world/arena.ts';
+/**
+ * Player flight model and personal timers. The stick sets a heading: the
+ * ship turns toward it at `physics.turnRate` and its thruster pushes along
+ * the nose, scaled by how well the nose is aligned, so a turn while
+ * burning carves an arc. Velocity carries over between ticks (inertia),
+ * bleeds off through drag (stronger with the stick released: the inertial
+ * dampers), gravity pulls constantly, and walls bounce the ship back.
+ */
+import { turnToward, wrapAngle } from '../core/math.ts';
+import { clampToArena } from '../world/arena.ts';
 import type { System, World } from '../world/types.ts';
 
-export function desiredVelocity(world: World): { x: number; y: number } {
+/** The stick as a thrust command: length at most 1, mirrored while warped. */
+export function thrustCommand(world: World): { x: number; y: number } {
   const input = world.input;
-  let x = input.moveX;
-  let y = input.moveY;
-  if (world.player.warped > 0 && !world.options.disableInversion) {
-    x = -x;
-    y = -y;
-  }
+  const flip = world.player.warped > 0 && !world.options.disableInversion ? -1 : 1;
+  const x = input.moveX * flip;
+  const y = input.moveY * flip;
   const len = Math.hypot(x, y);
+  return len > 1 ? { x: x / len, y: y / len } : { x, y };
+}
+
+/** Advance heading, thrust and velocity by one tick; returns the new velocity. */
+export function fly(world: World, dt: number): { x: number; y: number } {
+  const p = world.player;
+  const physics = world.config.rules.physics;
+  const command = thrustCommand(world);
+  const amount = Math.min(1, Math.hypot(command.x, command.y));
+  if (amount > 0) {
+    const want = Math.atan2(command.y, command.x);
+    p.facing = wrapAngle(turnToward(p.facing, want, physics.turnRate * dt));
+    p.thrust = amount * Math.max(0, Math.cos(wrapAngle(want - p.facing)));
+  } else {
+    p.thrust = 0;
+  }
+  const push = p.thrust * physics.thrust;
+  let vx = p.vel.x + (Math.cos(p.facing) * push + physics.gravity.x) * dt;
+  let vy = p.vel.y + (Math.sin(p.facing) * push + physics.gravity.y) * dt;
+  const keep = Math.max(0, 1 - (amount > 0 ? physics.drag : physics.brakeDrag) * dt);
+  vx *= keep;
+  vy *= keep;
+  const speed = Math.hypot(vx, vy);
   const max = world.config.rules.player.maxSpeed;
-  return len > 1 ? { x: (x / len) * max, y: (y / len) * max } : { x: x * max, y: y * max };
+  if (speed > max) {
+    vx *= max / speed;
+    vy *= max / speed;
+  }
+  return { x: vx, y: vy };
 }
 
 export const playerSystem: System = {
   id: 'player',
   update(world, dt) {
     const p = world.player;
-    const rules = world.config.rules.player;
     p.invulnerable = Math.max(0, p.invulnerable - dt);
     p.starPower = Math.max(0, p.starPower - dt);
     p.glow = Math.max(0, p.glow - dt);
@@ -29,22 +60,15 @@ export const playerSystem: System = {
     const phase = world.flow.phase;
     if (phase === 'gameOver' || phase === 'victory') {
       p.vel = { x: 0, y: 0 };
+      p.thrust = 0;
       return;
     }
-    const target = desiredVelocity(world);
-    const moving = target.x !== 0 || target.y !== 0;
-    const nearWall = wallDistance(world.config.rules, p.pos) < rules.wallSlowZone;
-    const tau = moving ? rules.accelTau : nearWall ? rules.wallDecelTau : rules.decelTau;
-    const k = approachFactor(dt, tau);
-    p.vel = { x: lerp(p.vel.x, target.x, k), y: lerp(p.vel.y, target.y, k) };
-    const next = { x: p.pos.x + p.vel.x * dt, y: p.pos.y + p.vel.y * dt };
-    const clamped = clampToArena(world.config.rules, next, rules.hurtRadius);
-    if (clamped.hitX) p.vel = { x: 0, y: p.vel.y };
-    if (clamped.hitY) p.vel = { x: p.vel.x, y: 0 };
+    const vel = fly(world, dt);
+    const next = { x: p.pos.x + vel.x * dt, y: p.pos.y + vel.y * dt };
+    const rules = world.config.rules;
+    const clamped = clampToArena(rules, next, rules.player.hurtRadius);
+    const bounce = rules.physics.wallBounce;
+    p.vel = { x: clamped.hitX ? -vel.x * bounce : vel.x, y: clamped.hitY ? -vel.y * bounce : vel.y };
     p.pos = clamped.pos;
-    if (Math.hypot(p.vel.x, p.vel.y) > 10) {
-      const targetAngle = Math.atan2(p.vel.y, p.vel.x);
-      p.facing = wrapAngle(p.facing + wrapAngle(targetAngle - p.facing) * rules.facingSmoothing);
-    }
   },
 };

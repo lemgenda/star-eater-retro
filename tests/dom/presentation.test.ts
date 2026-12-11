@@ -111,7 +111,7 @@ describe('audio director', () => {
     events.emit('boss:phase', { boss: 'theMachine', phase: 3 });
     expect(audio.music).toEqual(['level', 'endless', 'boss.theMachine']);
     expect(audio.intensity).toEqual([0, 1, 2]);
-    events.emit('boss:defeated', { boss: 'theMachine', reward: null, score: 1 });
+    events.emit('boss:defeated', { boss: 'theMachine', reward: null, score: 1, pos: { x: 640, y: 360 }, size: 120 });
     expect(audio.music.at(-1)).toBe('endless');
   });
 
@@ -127,7 +127,7 @@ describe('audio director', () => {
     events.emit('player:died', { score: 1, level: 3 });
     expect(new Set(audio.music)).toEqual(new Set(['level']));
     events.emit('boss:intro', { boss: 'skullReaper', mini: false });
-    events.emit('boss:defeated', { boss: 'skullReaper', reward: null, score: 1 });
+    events.emit('boss:defeated', { boss: 'skullReaper', reward: null, score: 1, pos: { x: 640, y: 360 }, size: 120 });
     expect(audio.music.slice(-2)).toEqual(['boss.skullReaper', 'level']);
   });
 

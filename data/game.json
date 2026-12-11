@@ -1,16 +1,19 @@
 {
   "arena": { "width": 1280, "height": 720, "wallMargin": 4, "spawnWallMargin": 80 },
   "spawnSafety": { "enemy": 300, "goldStar": 150, "bomb": 120, "bombFromBoss": 160 },
+  "physics": {
+    "thrust": 1500,
+    "turnRate": 9,
+    "drag": 1.2,
+    "brakeDrag": 3.5,
+    "gravity": { "x": 0, "y": 40 },
+    "wallBounce": 0.35
+  },
   "player": {
     "size": 48,
     "hurtRadius": 16,
     "pickupRadius": 28,
     "maxSpeed": 300,
-    "accelTau": 0.08,
-    "decelTau": 0.1,
-    "wallDecelTau": 0.05,
-    "wallSlowZone": 40,
-    "facingSmoothing": 0.2,
     "startLives": 3,
     "maxLives": 9,
     "invulnerability": 2.0,
@@ -98,7 +101,7 @@
       "pingInterval": 2
     },
     "freeze": { "duration": 3, "bossSlow": 0.5 },
-    "purple": { "respawnPause": 3 }
+    "purple": { "waveSpeed": 1100, "respawnPause": 3 }
   },
   "bossRules": {
     "phase2": 0.66,

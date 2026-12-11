@@ -133,7 +133,7 @@ function defeatBosses(world: World): void {
       run.bossesDefeated += 1;
     }
     dropAt = boss.pos;
-    world.events.enqueue('boss:defeated', { boss: boss.def.id, reward, score });
+    world.events.enqueue('boss:defeated', { boss: boss.def.id, reward, score, pos: { ...boss.pos }, size: boss.def.size });
   }
   spawnCollectable(world, 'redRocket', dropAt);
   setPhase(world, 'bossDefeat', world.config.rules.levelFlow.bossDefeat);

@@ -3,3 +3,6 @@
 @import url("components/touch-controls.css") layer(components);
 @import url("components/scores.css") layer(components);
 @import url("components/settings.css") layer(components);
+@import url("components/starfield.css") layer(components);
+@import url("components/cutscene.css") layer(components);
+@import url("components/endings.css") layer(components);

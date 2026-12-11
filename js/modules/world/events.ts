@@ -49,7 +49,7 @@ export interface GameEvents {
   'boss:phase': { boss: BossId; phase: 1 | 2 | 3 };
   'boss:attack': { boss: BossId; attack: BossAttackId };
   'boss:vulnerable': { boss: BossId; duration: number };
-  'boss:defeated': { boss: BossId; reward: RewardId | null; score: number };
+  'boss:defeated': { boss: BossId; reward: RewardId | null; score: number; pos: Vec2; size: number };
   'warp:countdown': { seconds: number };
   'score:changed': { score: number; delta: number };
   'combo:changed': { combo: number };

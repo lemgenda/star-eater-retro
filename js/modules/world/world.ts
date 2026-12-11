@@ -68,6 +68,7 @@ function newPlayer(config: GameConfig, lives: number): PlayerState {
     prev: { ...center },
     vel: { x: 0, y: 0 },
     facing: -Math.PI / 2,
+    thrust: 0,
     lives,
     invulnerable: 0,
     starPower: 0,
@@ -134,6 +135,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
     hazards: [],
     collectables: [],
     eyes: [],
+    purpleWaves: [],
     bosses: [],
     director: {
       maxTokens: 1,
@@ -159,6 +161,7 @@ export function clearArena(world: World): void {
   world.hazards.length = 0;
   world.collectables.length = 0;
   world.eyes.length = 0;
+  world.purpleWaves.length = 0;
   world.bosses.length = 0;
   world.director.tokensInUse = 0;
   world.director.releases.length = 0;

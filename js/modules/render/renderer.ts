@@ -8,14 +8,18 @@ import { lerp } from '../core/math.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { beamEnd, isBeamLive, isHazardLive } from '../combat/spawn.ts';
 import { isShielded } from '../combat/damage.ts';
-import type { BeamState, Body, HazardState, World } from '../world/types.ts';
+import { bossDef } from '../config/game-config.ts';
+import { turnToward, wrapAngle } from '../core/math.ts';
+import type { BeamState, Body, BossState, EntityId, HazardState, World } from '../world/types.ts';
 import type { Effects } from './effects.ts';
+import { Exhaust, type ExhaustSource } from './exhaust.ts';
+import { PlayerPainter } from './player-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
-const PLAYER_COLOR = '#daa520';
 const TELEGRAPH = '#ffcc33';
+/** Radians per second a boss's facing can turn toward its motion. */
+const BOSS_TURN_RATE = 4;
 const DANGER = '#ff3355';
-const BG = '#05060f';
 
 const COLLECTABLE_COLORS = {
   goldStar: '#ffd700',
@@ -34,22 +38,26 @@ const PROJECTILE_COLORS = {
   missile: '#ff4d6d',
 } as const;
 
-interface Star {
-  x: number;
-  y: number;
-  r: number;
-  speed: number;
-}
-
 export class Renderer {
   readonly #canvas: HTMLCanvasElement;
   readonly #ctx: CanvasRenderingContext2D;
   readonly #sprites: SpriteCache;
   readonly #effects: Effects;
-  readonly #stars: Star[];
+  readonly #exhaust = new Exhaust();
+  readonly #painter: PlayerPainter;
+  readonly #bossHeadings = new Map<EntityId, { heading: number; last: Vec2 }>();
   readonly #observer: ResizeObserver;
   #time = 0;
-  reducedMotion = false;
+  #reducedMotion = false;
+
+  get reducedMotion(): boolean {
+    return this.#reducedMotion;
+  }
+
+  set reducedMotion(value: boolean) {
+    this.#reducedMotion = value;
+    this.#exhaust.reducedMotion = value;
+  }
 
   constructor(canvas: HTMLCanvasElement, sprites: SpriteCache, effects: Effects) {
     const ctx = canvas.getContext('2d');
@@ -58,12 +66,7 @@ export class Renderer {
     this.#ctx = ctx;
     this.#sprites = sprites;
     this.#effects = effects;
-    this.#stars = Array.from({ length: 90 }, () => ({
-      x: Math.random() * 1280,
-      y: Math.random() * 720,
-      r: Math.random() * 1.5 + 0.3,
-      speed: Math.random() * 12 + 4,
-    }));
+    this.#painter = new PlayerPainter(sprites, this.#exhaust);
     this.#observer = new ResizeObserver(() => {
       this.#resize();
     });
@@ -89,32 +92,42 @@ export class Renderer {
     const w = world?.config.rules.arena.width ?? 1280;
     const h = world?.config.rules.arena.height ?? 720;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = BG;
-    ctx.fillRect(0, 0, this.#canvas.width, this.#canvas.height);
+    ctx.clearRect(0, 0, this.#canvas.width, this.#canvas.height);
     const s = Math.min(this.#canvas.width / w, this.#canvas.height / h);
     const ox = (this.#canvas.width - w * s) / 2;
     const oy = (this.#canvas.height - h * s) / 2;
     let sx = 0;
     let sy = 0;
-    if (this.#effects.shake > 0 && !this.reducedMotion) {
+    if (this.#effects.shake > 0 && !this.#reducedMotion) {
       sx = (Math.random() * 2 - 1) * 10 * this.#effects.shake;
       sy = (Math.random() * 2 - 1) * 10 * this.#effects.shake;
     }
     ctx.setTransform(s, 0, 0, s, ox + sx * s, oy + sy * s);
-    this.#background(w, h, frameDt);
-    if (world === null) return;
+    this.#background(w, h);
+    if (world === null) {
+      this.#exhaust.clear();
+      this.#painter.reset();
+      return;
+    }
+    if (frameDt > 0) this.#exhaust.update(this.#exhaustSource(world, alpha), frameDt);
     const at = (b: Body): Vec2 => ({ x: lerp(b.prev.x, b.pos.x, alpha), y: lerp(b.prev.y, b.pos.y, alpha) });
     for (const hz of world.hazards) this.#hazard(hz, world);
     for (const beam of world.beams) this.#beam(beam);
     this.#radar(world);
     this.#collectables(world);
     this.#enemies(world, at);
-    this.#bosses(world, at);
+    this.#bosses(world, at, frameDt);
+    this.#wrecks(world);
     this.#projectiles(world, at);
+    this.#purpleWaves(world);
     this.#player(world, at(world.player));
     this.#fx();
     if (this.#effects.hitTint > 0) {
       ctx.fillStyle = `rgba(255, 40, 60, ${0.18 * this.#effects.hitTint})`;
+      ctx.fillRect(0, 0, w, h);
+    }
+    if (this.#effects.flash > 0) {
+      ctx.fillStyle = `rgba(255, 255, 255, ${0.55 * this.#effects.flash})`;
       ctx.fillRect(0, 0, w, h);
     }
     if (world.player.warped > 0) {
@@ -124,7 +137,21 @@ export class Renderer {
     }
   }
 
-  #background(w: number, h: number, dt: number): void {
+  #exhaustSource(world: World, alpha: number): ExhaustSource | null {
+    const pl = world.player;
+    if (pl.lives <= 0 || world.flow.phase === 'gameOver' || world.flow.phase === 'victory') return null;
+    return {
+      pos: { x: lerp(pl.prev.x, pl.pos.x, alpha), y: lerp(pl.prev.y, pl.pos.y, alpha) },
+      vel: pl.vel,
+      facing: pl.facing,
+      thrust: pl.thrust,
+      nozzle: world.config.rules.player.size * 0.42,
+      gravity: world.config.rules.physics.gravity,
+    };
+  }
+
+  /** The grid only: the starfield is CSS layers behind the transparent canvas. */
+  #background(w: number, h: number): void {
     const ctx = this.#ctx;
     ctx.strokeStyle = 'rgba(80, 90, 160, 0.12)';
     ctx.lineWidth = 1;
@@ -139,11 +166,6 @@ export class Renderer {
       ctx.moveTo(0, y);
       ctx.lineTo(w, y);
       ctx.stroke();
-    }
-    ctx.fillStyle = '#c8d0ff';
-    for (const star of this.#stars) {
-      if (!this.reducedMotion) star.y = (star.y + star.speed * dt) % h;
-      ctx.fillRect(star.x, star.y, star.r, star.r);
     }
   }
 
@@ -334,11 +356,42 @@ export class Renderer {
     }
   }
 
-  #bosses(world: World, at: (b: Body) => Vec2): void {
+  /** Where a boss is drawn: during its intro it swoops in from above the arena. */
+  #bossDrawPos(world: World, b: BossState, p: Vec2): Vec2 {
+    if (world.flow.phase !== 'bossIntro' || this.#reducedMotion) return p;
+    const total = world.config.rules.levelFlow.bossIntro;
+    const t = Math.min(1, Math.max(0, 1 - world.flow.timer / total));
+    const e = 1 - (1 - t) ** 3;
+    const startY = -b.def.size;
+    return { x: p.x + Math.sin(t * Math.PI) * 60, y: startY + (p.y - startY) * e };
+  }
+
+  /**
+   * Smoothed facing from on-screen motion. A boss sprite faces down the
+   * screen (toward the player) at rest, so its bottom edge leads.
+   */
+  #bossHeading(b: BossState, p: Vec2, dt: number): number {
+    const entry = this.#bossHeadings.get(b.id);
+    if (entry === undefined) {
+      this.#bossHeadings.set(b.id, { heading: Math.PI / 2, last: { ...p } });
+      return 0;
+    }
+    const dx = p.x - entry.last.x;
+    const dy = p.y - entry.last.y;
+    if (dt > 0 && Math.hypot(dx, dy) / dt > 12) {
+      entry.heading = wrapAngle(turnToward(entry.heading, Math.atan2(dy, dx), BOSS_TURN_RATE * dt));
+    }
+    entry.last = { ...p };
+    return entry.heading - Math.PI / 2;
+  }
+
+  #bosses(world: World, at: (b: Body) => Vec2, dt: number): void {
     const ctx = this.#ctx;
+    if (world.bosses.length === 0) this.#bossHeadings.clear();
     for (const b of world.bosses) {
       if (b.dead) continue;
-      const p = at(b);
+      const p = this.#bossDrawPos(world, b, at(b));
+      const angle = this.#reducedMotion ? 0 : this.#bossHeading(b, p, dt);
       ctx.save();
       if (b.move.fade > 0) ctx.globalAlpha = 0.35;
       if (b.vulnerable > 0) {
@@ -353,13 +406,16 @@ export class Renderer {
       const colors = ['#20b2aa', '#c0c0c0', '#1e90ff', '#ff69b4'];
       const color = b.def.id === 'cosmicHorror' ? (colors[Math.floor(this.#time / 2) % colors.length] ?? b.def.color) : b.def.color;
       const sprite = this.#sprites.get(b.def.sprite, color, b.def.size);
-      if (sprite !== null) ctx.drawImage(sprite, p.x - b.def.size / 2, p.y - b.def.size / 2, b.def.size, b.def.size);
-      else this.#dot(p, b.def.size / 2, color);
+      ctx.translate(p.x, p.y);
+      ctx.rotate(angle);
+      if (sprite !== null) ctx.drawImage(sprite, -b.def.size / 2, -b.def.size / 2, b.def.size, b.def.size);
+      else this.#dot({ x: 0, y: 0 }, b.def.size / 2, color);
+      ctx.rotate(-angle);
       if (b.transition > 0) {
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, b.def.size * 0.6, 0, Math.PI * 2);
+        ctx.arc(0, 0, b.def.size * 0.6, 0, Math.PI * 2);
         ctx.stroke();
       }
       ctx.restore();
@@ -390,7 +446,6 @@ export class Renderer {
     const ctx = this.#ctx;
     const pl = world.player;
     const rules = world.config.rules;
-    const blinking = pl.sinceHit < rules.player.invulnerability && Math.floor(this.#time * 5) % 2 === 0;
     if (pl.lives <= 0) return;
     if (world.powers.ring !== null) {
       ctx.strokeStyle = '#ffffff';
@@ -399,43 +454,80 @@ export class Renderer {
       ctx.arc(p.x, p.y, world.powers.ring.radius, 0, Math.PI * 2);
       ctx.stroke();
     }
-    if (pl.starPower > 0 || pl.glow > 0) {
-      const g = ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, 40);
-      g.addColorStop(0, pl.starPower > 0 ? 'rgba(30,144,255,0.8)' : 'rgba(255,255,255,0.6)');
-      g.addColorStop(1, 'rgba(0,0,0,0)');
+    const blinking = pl.sinceHit < rules.player.invulnerability && Math.floor(this.#time * 5) % 2 === 0;
+    const frame = { ctx, time: this.#time, reducedMotion: this.#reducedMotion };
+    this.#painter.draw(frame, world, p, blinking);
+    if (isShielded(world)) {
+      const shield = world.powers.shield;
+      const left = shield.status === 'active' ? shield.remaining : Infinity;
+      this.#painter.shield(frame, p, rules.powerups.shield.radius, left);
+    }
+  }
+
+  #purpleWaves(world: World): void {
+    const ctx = this.#ctx;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const wave of world.purpleWaves) {
+      const { x, y } = wave.origin;
+      const r = wave.radius;
+      const fade = 1 - r / wave.maxRadius;
+      const inner = Math.max(0, r - 70);
+      const g = ctx.createRadialGradient(x, y, inner, x, y, r + 4);
+      g.addColorStop(0, 'rgba(199, 125, 255, 0)');
+      g.addColorStop(0.75, `rgba(199, 125, 255, ${0.35 + 0.3 * fade})`);
+      g.addColorStop(0.95, `rgba(255, 235, 255, ${0.8 * (0.4 + 0.6 * fade)})`);
+      g.addColorStop(1, 'rgba(255, 255, 255, 0)');
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, 40, 0, Math.PI * 2);
+      ctx.arc(x, y, r + 4, 0, Math.PI * 2);
       ctx.fill();
-    }
-    if (!blinking) {
-      const size = rules.player.size;
-      const sprite = this.#sprites.get('player-avatar', PLAYER_COLOR, size);
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(pl.facing);
-      if (sprite !== null) ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
-      else this.#dot({ x: 0, y: 0 }, rules.player.hurtRadius, PLAYER_COLOR);
-      ctx.restore();
-    }
-    if (isShielded(world)) {
-      const r = rules.powerups.shield.radius + Math.sin(this.#time * 6) * 2;
-      ctx.strokeStyle = '#32cd32';
+      ctx.strokeStyle = `rgba(255, 255, 255, ${0.5 + 0.5 * fade})`;
       ctx.lineWidth = 3;
-      ctx.fillStyle = 'rgba(50, 205, 50, 0.15)';
       ctx.beginPath();
-      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  #wrecks(world: World): void {
+    const ctx = this.#ctx;
+    for (const w of this.#effects.wrecks) {
+      const def = bossDef(world.config, w.boss);
+      const t = w.age / w.duration;
+      const size = w.size * (1 - 0.6 * t * t);
+      const hot = Math.floor(w.age * 5) % 2 === 0;
+      const sprite = this.#sprites.get(def.sprite, hot ? '#ffffff' : def.color, size);
+      ctx.save();
+      ctx.translate(w.x + (this.#reducedMotion ? 0 : (Math.random() - 0.5) * 6 * t), w.y);
+      ctx.rotate(this.#reducedMotion ? 0 : w.age * w.age * 4);
+      ctx.globalAlpha = 1 - t * 0.5;
+      if (sprite !== null) ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
+      else this.#dot({ x: 0, y: 0 }, size / 2, def.color);
+      ctx.restore();
     }
   }
 
   #fx(): void {
     const ctx = this.#ctx;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (const ring of this.#effects.rings) {
+      const t = 1 - ring.life / ring.max;
+      const eased = 1 - (1 - t) * (1 - t);
+      ctx.globalAlpha = 1 - t;
+      ctx.strokeStyle = ring.color;
+      ctx.lineWidth = ring.width * (1 - t * 0.6);
+      ctx.beginPath();
+      ctx.arc(ring.x, ring.y, ring.from + (ring.to - ring.from) * eased, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
     for (const pt of this.#effects.particles) {
       ctx.globalAlpha = Math.max(0, pt.life / pt.max);
       ctx.fillStyle = pt.color;
-      ctx.fillRect(pt.x - 2, pt.y - 2, 4, 4);
+      ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
     }
     ctx.globalAlpha = 1;
     ctx.font = '12px "Press Start 2P", monospace';

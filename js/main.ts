@@ -27,11 +27,13 @@ import { Effects } from './modules/render/effects.ts';
 import { Renderer } from './modules/render/renderer.ts';
 import { SpriteCache } from './modules/render/sprite-cache.ts';
 import { Announcer } from './modules/ui/announcer.ts';
+import { Cutscene } from './modules/ui/cutscene.ts';
 import { applyStaticText, byId, setText } from './modules/ui/dom.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
 import { pickLocale, setLocale, t } from './modules/ui/i18n.ts';
 import { ModalController } from './modules/ui/modal-controller.ts';
+import { Parallax } from './modules/ui/parallax.ts';
 import { SettingsModal } from './modules/ui/settings-modal.ts';
 import type { World } from './modules/world/types.ts';
 
@@ -68,6 +70,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   let settings: Settings = loadSettings(storage);
   const dev = readDevOptions(location.search, import.meta.env.DEV);
   if (dev.invincible) logger.info('dev.invincible', { ranked: false });
+  if (dev.startLevel !== null) logger.info('dev.startLevel', { level: dev.startLevel, ranked: false });
   const audio = new SynthAudio();
   unlockOnFirstGesture(audio, document);
   const url = import.meta.env.VITE_LEADERBOARD_URL ?? '';
@@ -79,6 +82,13 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const renderer = new Renderer(canvas, sprites, effects);
   const hud = new Hud();
   const announcer = new Announcer(byId('announcer', HTMLElement));
+  const cutscene = new Cutscene({
+    root: byId('cutscene', HTMLElement),
+    kicker: byId('cutscene-kicker', HTMLElement),
+    title: byId('cutscene-title', HTMLElement),
+    sub: byId('cutscene-sub', HTMLElement),
+  });
+  const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
   const scores = new HighScoreModal(leaderboard, () => loadHighScores(storage));
   const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
@@ -97,6 +107,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     renderer.reducedMotion = reduced;
     effects.reducedMotion = reduced;
     document.body.classList.toggle('readable-font', settings.readableFont);
+    document.body.classList.toggle('reduced-motion', reduced);
     muteButton.setAttribute('aria-pressed', String(settings.muted));
     muteButton.setAttribute('aria-label', t(settings.muted ? 'hud.unmute' : 'hud.mute'));
     muteIcon.src = settings.muted ? SOUND_OFF_ICON : SOUND_ON_ICON;
@@ -325,6 +336,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       assist: assistInput.checked,
       name,
       options: { disableInversion: settings.disableInversion, invincible: dev.invincible },
+      ...(dev.startLevel === null || choice === 'endless' ? {} : { startLevel: dev.startLevel }),
     });
   };
 
@@ -354,6 +366,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       const frozen = session.state !== 'playing';
       renderer.render(world, frozen ? 1 : alpha, frozen ? 0 : frameDt);
       audio.setThrust(frozen || world === null ? 0 : engineLevel(world));
+      cutscene.sync(world, frozen);
+      parallax.update(world);
       if (world !== null) hud.update(world);
     },
   });

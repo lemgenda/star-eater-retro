@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { bossDef } from '../../js/modules/config/game-config.ts';
 import { bossHp, createBoss, pickAttack } from '../../js/modules/bosses/boss-system.ts';
 import { collect, spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
+import { updatePurpleWaves } from '../../js/modules/collectables/purple-wave.ts';
 import { bossDamageAmount, damageBoss, resolvePlayerHit } from '../../js/modules/combat/damage.ts';
 import { spawnBeam, spawnProjectile } from '../../js/modules/combat/spawn.ts';
 import { Rng } from '../../js/modules/core/rng.ts';
@@ -153,13 +154,25 @@ describe('collectables', () => {
     expect(w.player.lives).toBe(9);
   });
 
-  it('a Purple Star clears every live enemy and projectile', () => {
+  it('a Purple Star wave destroys enemies as its front reaches them', () => {
     const w = activeWorld();
-    const enemies = [spawnEnemyOfType(w, 'rammer.teal', false), spawnEnemyOfType(w, 'rammer.teal', false)];
-    for (const e of enemies) e.spawning = 0;
-    collect(w, spawnCollectable(w, 'purpleStar', w.player.pos));
-    expect(enemies.every((e) => e.dead)).toBe(true);
+    const near = spawnEnemyOfType(w, 'rammer.teal', false);
+    const far = spawnEnemyOfType(w, 'rammer.teal', false);
+    near.spawning = 0;
+    far.spawning = 0;
+    near.pos = { x: 200, y: 360 };
+    far.pos = { x: 1200, y: 360 };
+    const origin = { x: 100, y: 360 };
+    collect(w, spawnCollectable(w, 'purpleStar', origin));
     expect(w.director.respawnPause).toBeGreaterThan(0);
+    expect(near.dead || far.dead).toBe(false);
+    const speed = w.config.rules.powerups.purple.waveSpeed;
+    updatePurpleWaves(w, 150 / speed);
+    expect(near.dead).toBe(true);
+    expect(far.dead).toBe(false);
+    updatePurpleWaves(w, 1200 / speed);
+    expect(far.dead).toBe(true);
+    expect(w.purpleWaves).toHaveLength(0);
   });
 
   it('a Green Star freezes enemies', () => {

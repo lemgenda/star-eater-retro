@@ -44,6 +44,8 @@ export interface Body {
 
 export interface PlayerState extends Body {
   facing: number;
+  /** Thruster output this tick, 0 to 1: drives the flame and engine sound. */
+  thrust: number;
   lives: number;
   invulnerable: number;
   starPower: number;
@@ -325,6 +327,13 @@ export interface IonRing {
   pulseId: number;
 }
 
+/** A Purple Star shock wave: destroys enemies and shots as its front reaches them. */
+export interface PurpleWave {
+  readonly origin: Vec2;
+  radius: number;
+  readonly maxRadius: number;
+}
+
 export interface PowerUps {
   shield: PowerState;
   ionPulse: PowerState;
@@ -375,6 +384,7 @@ export interface World {
   hazards: HazardState[];
   collectables: CollectableState[];
   eyes: EyeState[];
+  purpleWaves: PurpleWave[];
   bosses: BossState[];
   director: DirectorState;
   spawners: SpawnerState;

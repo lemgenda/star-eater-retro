@@ -1,0 +1,214 @@
+/*
+ * Parallax starfield behind the transparent arena canvas. Three star layers
+ * and a nebula sit at different depths: --px and --py (set from the ship's
+ * position, -1 to 1) shift nearer layers further, and each layer slowly
+ * drifts, twinkles, breathes in size and softens or sharpens its blur. The
+ * far layer also turns. Motion stops under reduced motion.
+ */
+.starfield {
+  --px: 0;
+  --py: 0;
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 120%, #10163a 0%, var(--bg) 60%);
+}
+
+.arena-canvas {
+  position: relative;
+}
+
+.nebula,
+.star-layer {
+  position: absolute;
+  inset: -12%;
+  will-change: transform, filter, opacity;
+}
+
+.nebula {
+  background:
+    radial-gradient(closest-side at 22% 30%, rgb(110 60 200 / 22%), transparent),
+    radial-gradient(closest-side at 78% 65%, rgb(30 110 220 / 18%), transparent),
+    radial-gradient(closest-side at 55% 85%, rgb(200 60 140 / 12%), transparent);
+  translate: calc(var(--px) * -4px) calc(var(--py) * -4px);
+}
+
+.star-layer {
+  background-repeat: repeat;
+}
+
+.star-layer::before,
+.star-layer::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-repeat: repeat;
+}
+
+.star-layer-far {
+  background-image:
+    radial-gradient(1px 1px at 12px 30px, #8f9bd8, transparent),
+    radial-gradient(1px 1px at 80px 140px, #b9c2ff, transparent),
+    radial-gradient(1px 1px at 170px 60px, #7d88c9, transparent),
+    radial-gradient(1px 1px at 230px 190px, #a7b0ef, transparent),
+    radial-gradient(1px 1px at 120px 210px, #8f9bd8, transparent);
+  background-size: 260px 240px;
+  opacity: 0.7;
+  translate: calc(var(--px) * -8px) calc(var(--py) * -8px);
+}
+
+.star-layer-far::before {
+  background-image:
+    radial-gradient(1px 1px at 40px 100px, #dfe4ff, transparent),
+    radial-gradient(1px 1px at 200px 20px, #dfe4ff, transparent);
+  background-size: 260px 240px;
+}
+
+.star-layer-mid {
+  background-image:
+    radial-gradient(1.5px 1.5px at 30px 50px, #c8d0ff, transparent),
+    radial-gradient(1.5px 1.5px at 150px 120px, #e6e9ff, transparent),
+    radial-gradient(1.5px 1.5px at 250px 30px, #aab4f5, transparent),
+    radial-gradient(1.5px 1.5px at 300px 260px, #c8d0ff, transparent);
+  background-size: 340px 300px;
+  opacity: 0.85;
+  translate: calc(var(--px) * -18px) calc(var(--py) * -18px);
+}
+
+.star-layer-mid::before {
+  background-image:
+    radial-gradient(2px 2px at 90px 220px, #fff3c8, transparent),
+    radial-gradient(2px 2px at 220px 180px, #c8f0ff, transparent);
+  background-size: 340px 300px;
+}
+
+.star-layer-near {
+  background-image:
+    radial-gradient(2px 2px at 60px 80px, #fff, transparent),
+    radial-gradient(2.5px 2.5px at 330px 210px, #e8ecff, transparent),
+    radial-gradient(2px 2px at 470px 40px, #ffe9b8, transparent);
+  background-size: 520px 380px;
+  translate: calc(var(--px) * -34px) calc(var(--py) * -34px);
+}
+
+.star-layer-near::before {
+  background-image:
+    radial-gradient(3px 3px at 200px 300px, rgb(255 255 255 / 90%), transparent),
+    radial-gradient(3px 3px at 420px 150px, rgb(190 230 255 / 90%), transparent);
+  background-size: 520px 380px;
+}
+
+.star-layer-near::after {
+  background-image: radial-gradient(1.5px 1.5px at 120px 260px, #fff, transparent);
+  background-size: 520px 380px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.reduced-motion) .nebula {
+    animation: nebula-breathe 38s ease-in-out infinite alternate;
+  }
+
+  body:not(.reduced-motion) .star-layer-far {
+    animation:
+      star-drift-far 140s linear infinite,
+      star-turn 420s linear infinite,
+      star-focus 23s ease-in-out infinite alternate;
+  }
+
+  body:not(.reduced-motion) .star-layer-mid {
+    animation:
+      star-drift-mid 80s linear infinite,
+      star-breathe 17s ease-in-out infinite alternate;
+  }
+
+  body:not(.reduced-motion) .star-layer-near {
+    animation:
+      star-drift-near 45s linear infinite,
+      star-focus 11s ease-in-out infinite alternate-reverse;
+  }
+
+  body:not(.reduced-motion) .star-layer::before {
+    animation: star-twinkle 3.7s ease-in-out infinite alternate;
+  }
+
+  body:not(.reduced-motion) .star-layer::after {
+    animation: star-twinkle 5.3s ease-in-out 1.2s infinite alternate-reverse;
+  }
+
+  body:not(.reduced-motion) .star-layer-mid::before {
+    animation-duration: 4.9s;
+    animation-delay: 0.7s;
+  }
+}
+
+@keyframes star-drift-far {
+  to {
+    background-position: -260px 240px;
+  }
+}
+
+@keyframes star-drift-mid {
+  to {
+    background-position: -340px 300px;
+  }
+}
+
+@keyframes star-drift-near {
+  to {
+    background-position: -520px 380px;
+  }
+}
+
+@keyframes star-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes star-breathe {
+  from {
+    scale: 1;
+    opacity: 0.75;
+  }
+
+  to {
+    scale: 1.04;
+    opacity: 0.95;
+  }
+}
+
+@keyframes star-focus {
+  from {
+    filter: blur(0) brightness(1);
+  }
+
+  to {
+    filter: blur(0.6px) brightness(1.35);
+  }
+}
+
+@keyframes star-twinkle {
+  from {
+    opacity: 0.15;
+    scale: 0.98;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1.02;
+  }
+}
+
+@keyframes nebula-breathe {
+  from {
+    opacity: 0.6;
+    filter: hue-rotate(0deg);
+  }
+
+  to {
+    opacity: 1;
+    filter: hue-rotate(35deg);
+  }
+}

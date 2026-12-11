@@ -5,6 +5,7 @@ import { safePoint, type Keepout } from '../world/arena.ts';
 import { newSpawners } from '../world/world.ts';
 import type { System, World } from '../world/types.ts';
 import { countOf, spawnCollectable } from './collectable-effects.ts';
+import { updatePurpleWaves } from './purple-wave.ts';
 import { updateSpawnTable } from './spawn-table.ts';
 
 export const goldCooldown = (world: World): number => {
@@ -147,6 +148,7 @@ export const collectableSystem: System = {
         world.events.enqueue('collectable:expired', { kind: item.kind });
       }
     }
+    updatePurpleWaves(world, dt);
     if (world.flow.phase === 'active') {
       updateGold(world, dt);
       if (world.run.plan.kind === 'normal') updateSpawnTable(world, dt, (kind) => {

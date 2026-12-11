@@ -23,6 +23,113 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.9.0] - 2026-12-11
+
+#### Features & Architecture (v0.9.0)
+
+- **[FEAT] Player: Thrust-and-Turn Flight Model**
+  (`js/modules/player/player-system.ts`)
+  - **Mechanism**: The stick sets a heading; the nose turns toward it at
+    `turnRate` and the thruster pushes along the nose with
+    $a = \text{thrust} \cdot |s| \cdot \max(0, \cos\Delta)$, where
+    $|s|$ is stick strength and $\Delta$ the remaining turn, so turning
+    while burning carves an arc. Velocity persists (inertia), decays by
+    `drag` (thrusting) or `brakeDrag` (stick released), gains `gravity`
+    every tick and is clamped to `player.maxSpeed`; walls reflect it
+    scaled by `wallBounce`. `PlayerState.thrust` (0 to 1) drives the
+    flame and the engine sound (`engineLevel`).
+  - **Control Planes**: Keyboard, touch stick and gamepad stick (unchanged
+    bindings).
+  - **Invariants & Config**: New `physics` block in `data/game.json`:
+    `thrust` 1500 px/s², `turnRate` 9 rad/s, `drag` 1.2/s, `brakeDrag`
+    3.5/s, `gravity` (0, 40) px/s², `wallBounce` 0.35. Removed
+    `accelTau`, `decelTau`, `wallDecelTau`, `wallSlowZone` and
+    `facingSmoothing`.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Render: Thruster Flame Particles** (`js/modules/render/exhaust.ts`)
+  - **Mechanism**: Particles leave the nozzle with the ship's velocity plus
+    an exhaust kick against the nose (160 per second at full thrust, an
+    ignition puff on lighting), then slow by drag and fall with
+    `physics.gravity`, cooling white, yellow, orange, red. A bright nozzle
+    cone scales with thrust.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: At most 400 particles; a quarter of the rate
+    under reduced motion.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Collectables: Purple Star Shock Wave**
+  (`js/modules/collectables/purple-wave.ts`)
+  - **Mechanism**: Collecting the star starts a `PurpleWave` at the pickup
+    that grows at `waveSpeed` until it reaches the farthest arena corner;
+    each live enemy is destroyed (`killEnemy` plus `purplePerEnemy`) and
+    each shot cleared when the front reaches it. Drawn as a glowing ring.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `powerups.purple.waveSpeed` 1100 px/s;
+    `respawnPause` unchanged. Waves clear with the arena.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Render: Shield, Star Power and Boss Visuals**
+  (`js/modules/render/player-painter.ts`, `js/modules/render/renderer.ts`,
+  `js/modules/render/effects.ts`)
+  - **Mechanism**: Neon shield with glow, two counter-rotating dashed rings
+    and a sweep; Star Power aura with turning rays, orbiting sparks and
+    afterimages, plus a double shock ring on pickup. Bosses swoop in from
+    above during `bossIntro` and turn to face their motion (bottom edge
+    leading, 4 rad/s). A defeated boss becomes a tumbling, shrinking wreck
+    with chained blasts for 1.8 s, then one big blast, shock rings and a
+    single white flash (`boss:defeated` now carries `pos` and `size`).
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: Expiry warnings blink at 2 Hz; reduced motion
+    stops rotation, swoop and flicker.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: CSS Starfield, Boss Cutscenes and Ending Scenes**
+  (`css/components/starfield.css`, `css/components/cutscene.css`,
+  `css/components/endings.css`, `js/modules/ui/cutscene.ts`,
+  `js/modules/ui/parallax.ts`)
+  - **Mechanism**: The canvas is now transparent over a CSS starfield of
+    three star layers and a nebula that drift, twinkle, breathe in size and
+    blur, the far layer turning; `--px` and `--py` from the ship's position
+    shift nearer layers further (parallax). A cutscene overlay plays
+    "Warning" and the glitching boss name during `bossIntro` and the
+    shattering name and unlocked power during `bossDefeat`, timed by
+    `--scene-duration` and frozen while paused. The End shows a star warp,
+    the ship in triumph, fireworks and then a red eye with an omen line;
+    Game Over shows a drifting wreck, rising embers and an epitaph.
+  - **Control Planes**: Settings `Reduce motion` (and the system setting)
+    adds `body.reduced-motion`, which stills every animation.
+  - **Invariants & Config**: New strings `scene.*`, `end.omen` and
+    `over.epitaph` in both languages. Overlays are `aria-hidden`; the
+    announcer still speaks boss events.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Dev: `?level=N` Start Level** (`js/modules/app/dev-options.ts`,
+  `js/modules/app/game-session.ts`)
+  - **Mechanism**: On the dev server, `?level=N` (1 to 75) starts the
+    campaign at level N, for reaching bosses and endings quickly.
+  - **Control Planes**: URL query on the dev server only.
+  - **Invariants & Config**: Like `?invincible`, it makes the run a
+    practice run: never ranked, saved or counted toward unlocks.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.9.0)
+
+- **[PATHOLOGY-NEW] Bot Fairness Under the New Flight Model**
+  (`tests/integration/simulation.test.ts`)
+  - **Symptom / Recognition**: Risk that inertia and turning would make
+    levels unclearable for the scripted bot.
+  - **Root Cause**: Movement changed from velocity easing to thrust,
+    turning and drag.
+  - **Remediation**: A fast `turnRate` (9 rad/s) and strong `brakeDrag`
+    (3.5/s) keep control tight. Over 560 single-level bot runs the clear
+    rate is 524 / 560, against 516 / 560 before the change; F11 passes on
+    all 72 levels.
+  - **Verification**: `tests/unit/flight.test.ts` (turn rate, aligned
+    thrust, inertia, gravity, top speed, wall bounce, warp mirroring,
+    engine level, schema), `tests/unit/visual-effects.test.ts`,
+    `tests/dom/cutscene.test.ts`, `tests/unit/combat.test.ts` (wave reach).
+
 ### [v0.8.0] - 2026-12-11
 
 #### Features & Architecture (v0.8.0)

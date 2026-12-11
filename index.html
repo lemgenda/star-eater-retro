@@ -102,7 +102,21 @@
         <span id="boss-hp-text" class="visually-hidden"></span>
       </div>
       <div class="arena">
+        <div class="starfield" id="starfield" aria-hidden="true">
+          <div class="nebula"></div>
+          <div class="star-layer star-layer-far"></div>
+          <div class="star-layer star-layer-mid"></div>
+          <div class="star-layer star-layer-near"></div>
+        </div>
         <canvas id="arena" class="arena-canvas" width="1280" height="720" role="img" aria-label="Game arena" data-i18n-label="arena.label"></canvas>
+        <div class="cutscene" id="cutscene" data-scene="none" aria-hidden="true">
+          <div class="cutscene-bar cutscene-bar-top"></div>
+          <div class="cutscene-bar cutscene-bar-bottom"></div>
+          <div class="cutscene-stripes"></div>
+          <p class="cutscene-kicker" id="cutscene-kicker"></p>
+          <p class="cutscene-title" id="cutscene-title"></p>
+          <p class="cutscene-sub" id="cutscene-sub"></p>
+        </div>
         <div class="touch-controls" id="touch-controls">
           <div class="touch-stick" id="touch-stick" role="presentation">
             <div class="touch-knob" id="touch-knob"></div>
@@ -167,9 +181,22 @@
       </form>
     </dialog>
 
-    <dialog id="dlg-over" class="modal" aria-labelledby="over-title">
+    <dialog id="dlg-over" class="modal modal-ending" aria-labelledby="over-title">
       <form method="dialog" class="modal-body">
-        <h2 id="over-title" data-i18n="over.heading">Game over</h2>
+        <div class="ending ending-fallen" aria-hidden="true">
+          <span class="ending-stars"></span>
+          <span class="fallen-ship"></span>
+            <span class="ember ember-1"></span>
+            <span class="ember ember-2"></span>
+            <span class="ember ember-3"></span>
+            <span class="ember ember-4"></span>
+            <span class="ember ember-5"></span>
+            <span class="ember ember-6"></span>
+            <span class="ember ember-7"></span>
+            <span class="ember ember-8"></span>
+        </div>
+        <h2 id="over-title" class="ending-title" data-i18n="over.heading">Game over</h2>
+        <p class="ending-line" data-i18n="over.epitaph">The StarEaters fell. Their light still drifts among the stars.</p>
         <p id="over-score"></p>
         <p id="over-level"></p>
         <p id="over-status" role="status"></p>
@@ -180,10 +207,22 @@
       </form>
     </dialog>
 
-    <dialog id="dlg-end" class="modal" aria-labelledby="end-title">
+    <dialog id="dlg-end" class="modal modal-ending" aria-labelledby="end-title">
       <form method="dialog" class="modal-body">
-        <h2 id="end-title" data-i18n="end.heading">The End</h2>
+        <div class="ending ending-victory" aria-hidden="true">
+          <span class="ending-stars"></span>
+          <span class="victory-ship"></span>
+            <span class="firework firework-1"></span>
+            <span class="firework firework-2"></span>
+            <span class="firework firework-3"></span>
+            <span class="firework firework-4"></span>
+            <span class="firework firework-5"></span>
+            <span class="firework firework-6"></span>
+          <span class="threat-eye"></span>
+        </div>
+        <h2 id="end-title" class="ending-title ending-title-victory" data-i18n="end.heading">The End</h2>
         <p data-i18n="end.body">The Cosmic Horror is defeated. Endless Mode is unlocked.</p>
+        <p class="ending-line ending-omen" data-i18n="end.omen">Far past the last star, something opens its eye.</p>
         <p id="end-score"></p>
         <p id="end-status" role="status"></p>
         <div class="modal-actions">
