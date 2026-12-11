@@ -23,6 +23,66 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.10.0] - 2026-12-11
+
+#### Features & Architecture (v0.10.0)
+
+- **[FEAT] Design: Endless Evolution Approved**
+  (`docs/endless-evolution-design.md`)
+  - **Mechanism**: Approved design for the StarBlaster teaser in levels 61
+    to 75 and an Endless Mode with shield and hull HP, the Nose Beam laser,
+    mastery growth and persistent upgrades, in seven implementation phases.
+    This release is phase 1.
+  - **Control Planes**: `None - Internal`.
+  - **Invariants & Config**: All eleven owner decisions recorded in its
+    Section 12, dated 2026-12-11.
+  - **Status**: `ACTIVE`
+- **[FEAT] Collectables: Pickup Effect Registry**
+  (`js/modules/collectables/pickup-effects.ts`)
+  - **Mechanism**: `PICKUP_EFFECTS` maps each `CollectableKind` to an effect
+    with `apply(world, item)` returning its score and a `combo` flag;
+    `collect` looks the effect up instead of switching on the kind.
+  - **Control Planes**: `None - Internal`.
+  - **Invariants & Config**: The `Record` type requires one effect per kind;
+    only the Red Rocket skips the combo (`tests/unit/registries.test.ts`).
+  - **Status**: `ACTIVE`
+- **[FEAT] Collectables: Spawn Eligibility Rules**
+  (`js/modules/collectables/spawn-rules.ts`)
+  - **Mechanism**: `isEligible` now passes `SHARED_SPAWN_RULES` (level,
+    cooldown, not pending, not on the field) and any `KIND_SPAWN_RULES`
+    for the kind, so new conditions are added as rules.
+  - **Control Planes**: `None - Internal`.
+  - **Invariants & Config**: Same four conditions as before; no kind rules
+    yet.
+  - **Status**: `ACTIVE`
+- **[FEAT] Combat: HP Counted in Tenths of a Hit** (`data/enemies.json`,
+  `data/bosses.json`, `data/game.json`, `data/progression.json`)
+  - **Mechanism**: Enemy HP, boss HP and `bombDamage` are multiplied by 10,
+    Ion Pulse damage becomes 10 and 20, and Endless extra HP is
+    `floor(e / hpEvery) * hpStep` with the new `hpStep` 10. Weapons that
+    deal fractional hits can now be expressed in whole HP.
+  - **Control Planes**: `None - Internal`.
+  - **Invariants & Config**: Hits per enemy (1 to 3), bombs per boss (20,
+    50, 50, 67, 100) and per mini-boss (6, 15, 15, 20, 30) are unchanged
+    (`tests/unit/combat.test.ts`).
+  - **Status**: `ACTIVE`
+- **[FEAT] Config: Arsenal and Endless Data Files**
+  (`data/arsenal.json`, `data/endless.json`,
+  `js/modules/config/arsenal-schema.ts`,
+  `js/modules/config/endless-schema.ts`)
+  - **Mechanism**: Zod-validated files holding the StarBlaster, Nose Beam,
+    Ion Pulse and Star Power mastery tracks (`start`, `best`, `milestone`,
+    `badge`), and the Endless shield, hull, damage, sector, drop, rarity,
+    collectable and perk rules. Loaded into `GameConfig.arsenal` and
+    `GameConfig.endless`; shared number shapes moved to
+    `schema-primitives.ts`.
+  - **Control Planes**: `None - Internal`.
+  - **Invariants & Config**: A track's `start` must differ from `best`; the
+    StarBlaster unlock window must end before the final boss level;
+    rarities are 1 to 8; perks are unique. Laser milestones are the owner's
+    values divided by 100.
+  - **Status**: `INACTIVE (Unwired)` until phases 2 to 7 read them.
+
 ### [v0.9.2] - 2026-12-11
 
 #### Features & Architecture (v0.9.2)

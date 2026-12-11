@@ -9,24 +9,13 @@
  * across levels.
  */
 import { SPAWN_TABLE_KINDS, type SpawnTableKind } from '../config/schemas.ts';
+import { passesSpawnRules } from './spawn-rules.ts';
 import type { World } from '../world/types.ts';
 
 const tableRules = (world: World) => world.config.rules.collectables.spawnTable;
 
-const isOnField = (world: World, kind: SpawnTableKind): boolean =>
-  world.collectables.some((c) => c.kind === kind && !c.dead);
-
-/** Whether an item takes part in this turn's roll. */
-export function isEligible(world: World, kind: SpawnTableKind): boolean {
-  const item = tableRules(world).items[kind];
-  const table = world.run.spawnTable;
-  return (
-    world.run.level >= item.fromLevel &&
-    table.clocks[kind].sinceSpawn >= item.cooldown &&
-    !table.pending.some((p) => p.kind === kind) &&
-    !isOnField(world, kind)
-  );
-}
+/** Whether an item takes part in this turn's roll (see spawn-rules.ts). */
+export const isEligible = (world: World, kind: SpawnTableKind): boolean => passesSpawnRules(world, kind);
 
 /** This turn's chance for an eligible item, capped at 1. */
 export function rollChance(world: World, kind: SpawnTableKind): number {

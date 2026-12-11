@@ -3,10 +3,7 @@
  * schema is the single definition of both validation and type.
  */
 import * as z from 'zod';
-
-const positive = z.number().positive();
-const nonNegative = z.number().nonnegative();
-const fraction = z.number().min(0).max(1);
+import { fraction, nonNegative, positive } from './schema-primitives.ts';
 const range = z.tuple([nonNegative, nonNegative]);
 
 // ---------------------------------------------------------------- enemies
@@ -321,6 +318,8 @@ export const progressionFileSchema = z.object({
     cooldownPerLevel: nonNegative,
     cooldownFloor: positive,
     hpEvery: z.int().min(1),
+    /** HP added each `hpEvery` levels; enemy HP is in tenths of a hit (one hit is 10). */
+    hpStep: z.int().min(1),
     tokens: z.int().min(1),
     tokensLate: z.int().min(1),
     tokensLateFrom: z.int().min(1),

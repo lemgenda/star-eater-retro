@@ -99,8 +99,19 @@ describe('bosses', () => {
   it('scales mini-boss HP to whole bombs', () => {
     const w = newWorld();
     const machine = bossDef(w.config, 'theMachine');
-    expect(bossHp(machine, false, 0.3)).toBe(100);
+    expect(bossHp(machine, false, 0.3)).toBe(1000);
     expect(bossHp(machine, true, 0.3) % machine.bombDamage).toBe(0);
+  });
+
+  it('keeps the number of hits per kill after the HP scale of 10', () => {
+    const w = newWorld();
+    for (const enemy of w.config.enemiesByIndex) expect([10, 20, 30]).toContain(enemy.hp);
+    const bombs = w.config.bossOrder.map((b) => Math.ceil(b.hp / b.bombDamage));
+    expect(bombs).toEqual([20, 50, 50, 67, 100]);
+    const mini = w.config.bossOrder.map((b) => bossHp(b, true, 0.3) / b.bombDamage);
+    expect(mini).toEqual([6, 15, 15, 20, 30]);
+    expect(w.config.rules.powerups.ionPulse.base.damage).toBe(10);
+    expect(w.config.rules.powerups.ionPulse.extended.damage).toBe(20);
   });
 
   it('doubles damage while vulnerable', () => {

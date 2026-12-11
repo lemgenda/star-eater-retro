@@ -1,0 +1,85 @@
+/**
+ * Schema for data/endless.json: the Endless Mode survival model (shield and
+ * hull), damage taken, sectors, scrap drops, the rarity table, Endless
+ * collectables and run perks (design: docs/endless-evolution-design.md,
+ * Sections 2, 5, 8 and 9).
+ */
+import * as z from 'zod';
+import { fraction, nonNegative, positive } from './schema-primitives.ts';
+
+const rarity = z.int().min(1).max(8);
+
+export const PERK_IDS = ['salvager', 'capacitor', 'plating', 'magnet', 'quartermaster'] as const;
+
+const rarityEntry = z.object({ cooldown: positive, recovery: positive });
+/** An Endless collectable: its rarity and, for consumables, the amount it gives. */
+const endlessItem = z.object({ rarity, amount: positive.optional() });
+
+export const endlessFileSchema = z.object({
+  shield: z
+    .object({
+      start: positive,
+      max: positive,
+      regen: positive,
+      regenDelay: nonNegative,
+      upgradeStep: positive,
+      regenStep: positive,
+      maxRegen: positive,
+    })
+    .refine((s) => s.max >= s.start && s.maxRegen >= s.regen, { error: 'maximum below start' }),
+  hull: z
+    .object({ start: positive, max: positive, plateStep: positive, weldRepair: positive })
+    .refine((h) => h.max >= h.start, { error: 'max below start' }),
+  damage: z
+    .object({
+      contact: positive,
+      contactGrace: nonNegative,
+      bullet: positive,
+      heavy: positive,
+      beamPerSecond: positive,
+      bossMin: positive,
+      bossMax: positive,
+      growthPerSector: nonNegative,
+    })
+    .refine((d) => d.bossMax >= d.bossMin, { error: 'bossMax below bossMin' }),
+  enemyHpGrowthPerSector: nonNegative,
+  /** Share of a boss's maximum HP one Azure Bomb removes. */
+  azureBombBossShare: fraction,
+  sector: z.object({ survivalFallback: positive }),
+  drops: z.object({
+    bullet: z.object({ chance: fraction, amount: z.int().min(1) }),
+    energy: z.object({ chance: fraction, amount: z.int().min(1) }),
+  }),
+  /** Kills without taking damage that award a Purple Star. */
+  purpleStreak: z.int().min(1),
+  spawnTable: z.object({ spawnTime: positive, maxSpawn: z.int().min(1) }),
+  /** Spawn cooldown and recovery per rarity; the owner set 1 to 4 and 7. */
+  rarities: z.object({
+    '1': rarityEntry,
+    '2': rarityEntry,
+    '3': rarityEntry,
+    '4': rarityEntry,
+    '5': rarityEntry,
+    '6': rarityEntry,
+    '7': rarityEntry,
+    '8': rarityEntry,
+  }),
+  collectables: z.object({
+    weldingSet: endlessItem,
+    bullet: endlessItem,
+    ammoStorage: endlessItem,
+    batteryPack: endlessItem,
+    bulletPack: endlessItem,
+    batteryBank: endlessItem,
+    hullPlate: endlessItem,
+    shieldUpgrade: endlessItem,
+  }),
+  perks: z.object({
+    choices: z.int().min(1),
+    list: z
+      .array(z.object({ id: z.enum(PERK_IDS), value: positive }))
+      .refine((l) => new Set(l.map((p) => p.id)).size === l.length, { error: 'duplicate perk' }),
+  }),
+});
+
+export type EndlessRules = z.infer<typeof endlessFileSchema>;

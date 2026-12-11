@@ -1,5 +1,7 @@
 import type * as z from 'zod';
+import arsenalJson from '../../../data/arsenal.json' with { type: 'json' };
 import bossesJson from '../../../data/bosses.json' with { type: 'json' };
+import endlessJson from '../../../data/endless.json' with { type: 'json' };
 import enemiesJson from '../../../data/enemies.json' with { type: 'json' };
 import gameJson from '../../../data/game.json' with { type: 'json' };
 import progressionJson from '../../../data/progression.json' with { type: 'json' };
@@ -15,6 +17,8 @@ import {
   type GameRules,
   type ProgressionDef,
 } from './schemas.ts';
+import { arsenalFileSchema, type ArsenalRules } from './arsenal-schema.ts';
+import { endlessFileSchema, type EndlessRules } from './endless-schema.ts';
 
 export class ConfigError extends Error {
   readonly issues: readonly string[];
@@ -33,6 +37,10 @@ export interface GameConfig {
   readonly bosses: ReadonlyMap<BossId, BossDef>;
   readonly bossOrder: readonly BossDef[];
   readonly progression: ProgressionDef;
+  /** Weapons and mastery tracks (data/arsenal.json). */
+  readonly arsenal: ArsenalRules;
+  /** Endless Mode survival rules (data/endless.json). */
+  readonly endless: EndlessRules;
 }
 
 export interface RawConfig {
@@ -40,6 +48,8 @@ export interface RawConfig {
   enemies: unknown;
   bosses: unknown;
   progression: unknown;
+  arsenal: unknown;
+  endless: unknown;
 }
 
 export const bundledRawConfig = (): RawConfig => ({
@@ -47,6 +57,8 @@ export const bundledRawConfig = (): RawConfig => ({
   enemies: enemiesJson,
   bosses: bossesJson,
   progression: progressionJson,
+  arsenal: arsenalJson,
+  endless: endlessJson,
 });
 
 function parse<T>(file: string, schema: z.ZodType<T>, value: unknown): T {
@@ -66,6 +78,8 @@ export function buildConfig(raw: RawConfig): GameConfig {
   const enemyList = parse('enemies.json', enemiesFileSchema, raw.enemies).enemies;
   const bossList = parse('bosses.json', bossesFileSchema, raw.bosses).bosses;
   const progression = parse('progression.json', progressionFileSchema, raw.progression);
+  const arsenal = parse('arsenal.json', arsenalFileSchema, raw.arsenal);
+  const endless = parse('endless.json', endlessFileSchema, raw.endless);
 
   const issues: string[] = [];
   const enemies = new Map(enemyList.map((e) => [e.id, e] as const));
@@ -100,6 +114,10 @@ export function buildConfig(raw: RawConfig): GameConfig {
   if (mixedSpan !== progression.mixed.counts.length) {
     issues.push('progression: mixed counts length mismatch');
   }
+  const unlock = arsenal.starBlaster.unlock;
+  if (unlock.toLevel >= progression.endless.startLevel - 1) {
+    issues.push('arsenal: StarBlaster unlock must end before the final boss level');
+  }
   if (issues.length > 0) throw new ConfigError('cross-reference', issues);
 
   return {
@@ -109,6 +127,8 @@ export function buildConfig(raw: RawConfig): GameConfig {
     bosses,
     bossOrder: [...bossList].sort((a, b) => a.level - b.level),
     progression,
+    arsenal,
+    endless,
   };
 }
 

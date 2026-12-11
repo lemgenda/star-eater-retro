@@ -90,8 +90,8 @@
       "bossKnockback": 100
     },
     "ionPulse": {
-      "base": { "radius": 225, "damage": 1, "cooldown": 25 },
-      "extended": { "radius": 300, "damage": 2, "cooldown": 20 },
+      "base": { "radius": 225, "damage": 10, "cooldown": 25 },
+      "extended": { "radius": 300, "damage": 20, "cooldown": 20 },
       "expandTime": 0.75,
       "glow": 3
     },

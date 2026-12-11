@@ -100,7 +100,7 @@ greenfield build that reuses the assets and the one audio module.
 | ID  | Topic                 | Conflict in drafts            | Decision       |
 | --- | --------------------- | ----------------------------- | -------------- |
 | C1  | Player damage model   | Lives vs damage 4, 8, 10      | Lives only     |
-| C2  | Enemy HP              | 1 to 30 HP, player has no gun | HP 1 to 3      |
+| C2  | Enemy HP              | 1 to 30 HP, player has no gun | 1 to 3 hits    |
 | C3  | Speed units           | 1.0-4.5 vs 50-225 px/s        | px/s, dt-based |
 | C4  | Shooter range         | 600 to 800 px band            | 200 to 380 px  |
 | C5  | 4-level tier counts   | 3,4,6,10 vs 3,4,7,10          | 3,4,6,10       |
@@ -147,6 +147,9 @@ Rationale for the decisions that change the drafts most:
 - **C26.** With 3 bombs per 5 s, a 500 HP boss takes over 14 minutes even at
   full collection. Each boss now has a `bombDamage` value (1, 1, 2, 3, 5) so
   the HP numbers from the GDD stay and fights land between 1 and 5 minutes.
+  Since v0.10.0 HP is counted in tenths of a hit, so these read 10, 10, 20,
+  30 and 50, with boss HP ten times the GDD numbers; bombs per boss are
+  unchanged.
 - **Owner decisions 2026-12-10.** Weaponless player, 9-life cap, English
   then Croatian UI, Endless-only continues, separate Assist boards
   (Section 19).
@@ -376,7 +379,7 @@ HUD icon names are truncated in the table; the files are
 ### 8.5 Ion Pulse
 
 - A ring expands from the player to 225 px over 0.75 s.
-- Each regular enemy the ring passes takes 1 damage (one hit per pulse).
+- Each regular enemy the ring passes takes 10 damage (one hit per pulse).
 - Enemy projectiles and missiles the ring passes are destroyed.
 - A boss the ring touches takes 3 x `bombDamage` and is pushed out of the
   ring radius.
@@ -390,7 +393,7 @@ HUD icon names are truncated in the table; the files are
 | Shield cooldown    | 30 s   | 25 s     |
 | Shield freeze      | 2 s    | 3 s      |
 | Ion Pulse radius   | 225 px | 300 px   |
-| Ion Pulse damage   | 1      | 2        |
+| Ion Pulse damage   | 10     | 20       |
 | Ion Pulse cooldown | 25 s   | 20 s     |
 | Radar warning      | 3 s    | 5 s      |
 
@@ -483,16 +486,17 @@ Windup --> Active (charge, volley or beam) --> Recover --> Idle
 ### 9.4 Stat tables
 
 Columns: HP, speed (px/s), size (px), points, movement, aim. Attack columns
-follow per archetype.
+follow per archetype. HP is counted in tenths of a hit (since v0.10.0): one
+hit removes 10 HP, so 10, 20 and 30 HP mean one, two and three hits.
 
 **Rammers** (attack: charge)
 
 | Variant | Lv    | HP  | Spd | Size | Pts | Move               | Aim       |
 | ------- | ----- | --- | --- | ---- | --- | ------------------ | --------- |
-| Teal    | 1-3   | 1   | 90  | 30   | 10  | wander             | current   |
-| Silver  | 4-6   | 2   | 80  | 32   | 12  | alternatingPursuit | lead      |
-| Blue    | 7-10  | 1   | 120 | 30   | 15  | pressurePursuit    | intercept |
-| Pink    | 11-14 | 1   | 140 | 30   | 18  | flank              | intBiased |
+| Teal    | 1-3   | 10  | 90  | 30   | 10  | wander             | current   |
+| Silver  | 4-6   | 20  | 80  | 32   | 12  | alternatingPursuit | lead      |
+| Blue    | 7-10  | 10  | 120 | 30   | 15  | pressurePursuit    | intercept |
+| Pink    | 11-14 | 10  | 140 | 30   | 18  | flank              | intBiased |
 
 | Variant | Windup | Charge spd | Distance | Steer   | Cooldown |
 | ------- | ------ | ---------- | -------- | ------- | -------- |
@@ -508,10 +512,10 @@ line along the charge direction.
 
 | Variant | Lv    | HP  | Spd | Size | Pts | Move        | Aim       |
 | ------- | ----- | --- | --- | ---- | --- | ----------- | --------- |
-| Teal    | 16-18 | 1   | 90  | 30   | 25  | strafe      | current   |
-| Silver  | 19-21 | 2   | 75  | 32   | 28  | orbit       | lead      |
-| Blue    | 22-25 | 1   | 110 | 30   | 32  | figureEight | intercept |
-| Pink    | 26-29 | 1   | 130 | 30   | 35  | flank       | intBiased |
+| Teal    | 16-18 | 10  | 90  | 30   | 25  | strafe      | current   |
+| Silver  | 19-21 | 20  | 75  | 32   | 28  | orbit       | lead      |
+| Blue    | 22-25 | 10  | 110 | 30   | 32  | figureEight | intercept |
+| Pink    | 26-29 | 10  | 130 | 30   | 35  | flank       | intBiased |
 
 | Variant | Band (px) | Shots | Spread | Proj spd | Windup | Cooldown |
 | ------- | --------- | ----- | ------ | -------- | ------ | -------- |
@@ -526,10 +530,10 @@ Projectile: `projectile-burst.svg`, radius 8 px, range 800 px.
 
 | Variant | Lv    | HP  | Spd | Size | Pts | Move              | Aim       |
 | ------- | ----- | --- | --- | ---- | --- | ----------------- | --------- |
-| Teal    | 31-33 | 1   | 70  | 30   | 40  | strafe            | current   |
-| Silver  | 34-36 | 2   | 60  | 32   | 45  | blindSpot         | lead      |
-| Blue    | 37-40 | 1   | 90  | 30   | 50  | interceptPosition | intercept |
-| Pink    | 41-44 | 1   | 110 | 30   | 55  | flank             | intBiased |
+| Teal    | 31-33 | 10  | 70  | 30   | 40  | strafe            | current   |
+| Silver  | 34-36 | 20  | 60  | 32   | 45  | blindSpot         | lead      |
+| Blue    | 37-40 | 10  | 90  | 30   | 50  | interceptPosition | intercept |
+| Pink    | 41-44 | 10  | 110 | 30   | 55  | flank             | intBiased |
 
 | Variant | Band (px) | Telegraph | Active | Sweep  | Track  | Cooldown |
 | ------- | --------- | --------- | ------ | ------ | ------ | -------- |
@@ -546,10 +550,10 @@ others track the player at the listed angular speed (Section 15, F3).
 
 | Variant | Lv    | HP  | Spd | Size | Pts | Move              | Burst % |
 | ------- | ----- | --- | --- | ---- | --- | ----------------- | ------- |
-| Teal    | 46-48 | 2   | 50  | 35   | 60  | pressurePursuit   | 70      |
-| Silver  | 49-51 | 3   | 40  | 37   | 65  | blindSpot         | 60      |
-| Blue    | 52-55 | 2   | 65  | 35   | 70  | interceptPosition | 40      |
-| Pink    | 56-59 | 2   | 90  | 35   | 75  | flank             | 30      |
+| Teal    | 46-48 | 20  | 50  | 35   | 60  | pressurePursuit   | 70      |
+| Silver  | 49-51 | 30  | 40  | 37   | 65  | blindSpot         | 60      |
+| Blue    | 52-55 | 20  | 65  | 35   | 70  | interceptPosition | 40      |
+| Pink    | 56-59 | 20  | 90  | 35   | 75  | flank             | 30      |
 
 A Destroyer uses the burst and beam parameters of the Shooter and Beam
 Shooter of the same variant, with one shared cooldown: Teal 3.6 s, Silver
@@ -694,13 +698,13 @@ Remaining collectables vanish at Clear without effect.
 - **Time-to-kill check.** At 50% bomb collection, each boss must be
   killable within 6 minutes by bombs alone (Section 15, F9).
 
-| Boss             | Lv  | HP  | Bomb dmg | Hits | Size | Reward         |
-| ---------------- | --- | --- | -------- | ---- | ---- | -------------- |
-| Meteor Commander | 15  | 20  | 1        | 20   | 96   | Radar          |
-| Skull Reaper     | 30  | 50  | 1        | 50   | 100  | Shield         |
-| The Machine      | 45  | 100 | 2        | 50   | 120  | Ion Pulse      |
-| Biohazard Titan  | 60  | 200 | 3        | 67   | 130  | Extended Power |
-| Cosmic Horror    | 75  | 500 | 5        | 100  | 160  | Endless Mode   |
+| Boss             | Lv  | HP   | Bomb dmg | Hits | Size | Reward         |
+| ---------------- | --- | ---- | -------- | ---- | ---- | -------------- |
+| Meteor Commander | 15  | 200  | 10       | 20   | 96   | Radar          |
+| Skull Reaper     | 30  | 500  | 10       | 50   | 100  | Shield         |
+| The Machine      | 45  | 1000 | 20       | 50   | 120  | Ion Pulse      |
+| Biohazard Titan  | 60  | 2000 | 30       | 67   | 130  | Extended Power |
+| Cosmic Horror    | 75  | 5000 | 50       | 100  | 160  | Endless Mode   |
 
 "Hits" is bombs needed without vulnerability windows.
 
@@ -811,7 +815,7 @@ Reality Warp (weight 0.5, never twice within 30 s).
 | Type pool           | All 16 types, weights rise with tier |
 | Speed multiplier    | `min(1.4, 1 + 0.008 * e)`            |
 | Cooldown multiplier | `max(0.65, 1 - 0.007 * e)`           |
-| Extra enemy HP      | `floor(e / 25)`                      |
+| Extra enemy HP      | `10 * floor(e / 25)`                 |
 | Attack tokens       | 5, then 6 from level 100             |
 | Kill score          | `points * (1 + 0.02 * e)`            |
 

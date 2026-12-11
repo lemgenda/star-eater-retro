@@ -42,6 +42,7 @@
     "cooldownPerLevel": 0.007,
     "cooldownFloor": 0.65,
     "hpEvery": 25,
+    "hpStep": 10,
     "tokens": 5,
     "tokensLate": 6,
     "tokensLateFrom": 100,

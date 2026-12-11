@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest';
+import { ConfigError, buildConfig, bundledRawConfig } from '../../js/modules/config/game-config.ts';
+
+const clone = <T>(value: T): T => structuredClone(value);
+
+describe('arsenal and endless data files', () => {
+  it('load with the approved design values', () => {
+    const cfg = buildConfig(bundledRawConfig());
+    const blaster = cfg.arsenal.starBlaster;
+    expect(blaster.unlock).toEqual({ fromLevel: 61, toLevel: 74, startChance: 0.1 });
+    expect(blaster.magazine).toEqual({ unlockCapacity: 20, storageStep: 20, maxCapacity: 1000 });
+    expect(Object.values(blaster.stats).map((t) => [t.milestone, t.badge])).toEqual([
+      [10000, 'UltraLongRange'],
+      [15000, 'FullBurst'],
+      [20000, 'SupersonicAmmo'],
+      [25000, 'StarCoreAmmo'],
+    ]);
+    // Owner values divided by 100 (decision 2), in the owner's order.
+    const beam = cfg.arsenal.noseBeam;
+    expect(Object.values(beam.stats).map((t) => t.milestone * 100)).toEqual([
+      500000, 650000, 900000, 1300000, 1900000, 2800000, 4000000,
+    ]);
+    expect(beam.dualLaser.milestone * 100).toBe(7500000);
+    expect(cfg.endless.collectables.shieldUpgrade.rarity).toBe(8);
+    expect(cfg.endless.rarities['4']).toEqual({ cooldown: 133, recovery: 4 });
+  });
+
+  it('keeps cooldown times recovery near 540 for every rarity', () => {
+    const { rarities } = buildConfig(bundledRawConfig()).endless;
+    for (const r of Object.values(rarities)) {
+      expect(r.cooldown * r.recovery).toBeGreaterThan(500);
+      expect(r.cooldown * r.recovery).toBeLessThan(600);
+    }
+  });
+
+  it('rejects a mastery track whose start equals its best', () => {
+    const raw = bundledRawConfig();
+    const arsenal = clone(raw.arsenal) as { starBlaster: { stats: { range: { best: number } } } };
+    arsenal.starBlaster.stats.range.best = 200;
+    expect(() => buildConfig({ ...raw, arsenal })).toThrow(ConfigError);
+  });
+
+  it('rejects an unlock window that reaches the final boss level', () => {
+    const raw = bundledRawConfig();
+    const arsenal = clone(raw.arsenal) as { starBlaster: { unlock: { toLevel: number } } };
+    arsenal.starBlaster.unlock.toLevel = 75;
+    expect(() => buildConfig({ ...raw, arsenal })).toThrow(/final boss level/);
+  });
+
+  it('rejects a rarity outside 1 to 8 and duplicate perks', () => {
+    const raw = bundledRawConfig();
+    const endless = clone(raw.endless) as {
+      collectables: { bullet: { rarity: number } };
+      perks: { list: { id: string; value: number }[] };
+    };
+    endless.collectables.bullet.rarity = 9;
+    expect(() => buildConfig({ ...raw, endless })).toThrow(ConfigError);
+    const dup = clone(raw.endless) as typeof endless;
+    dup.perks.list.push({ id: 'magnet', value: 1 });
+    expect(() => buildConfig({ ...raw, endless: dup })).toThrow(/duplicate perk/);
+  });
+});

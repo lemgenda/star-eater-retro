@@ -24,7 +24,7 @@ export function endlessScaling(config: GameConfig, level: number): LevelScaling 
   return {
     speed: Math.min(e.speedCap, 1 + e.speedPerLevel * n),
     cooldown: Math.max(e.cooldownFloor, 1 - e.cooldownPerLevel * n),
-    extraHp: Math.floor(n / e.hpEvery),
+    extraHp: Math.floor(n / e.hpEvery) * e.hpStep,
     points: 1 + e.scorePerLevel * n,
   };
 }

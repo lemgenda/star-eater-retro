@@ -799,8 +799,11 @@ are processed in a stable order (by entity id) for determinism.
   early; positions are validated again at spawn (hazards may have moved)
   and nudged to the nearest valid point if needed.
 - `combo-tracker.ts`: 3 s window, breaks on hit, emits `combo:changed`.
-- `collectable-effects.ts`: one handler per kind in a
-  `satisfies Record<CollectableKind, Effect>` registry.
+- `pickup-effects.ts`: one effect per kind in a
+  `Record<CollectableKind, PickupEffect>` registry; `collectable-effects.ts`
+  keeps the factory and `collect`.
+- `spawn-rules.ts`: eligibility rules for the spawn table, shared and per
+  kind, so new conditions never edit the table.
 
 ### 8.9 Power-ups
 
@@ -1182,7 +1185,7 @@ Example entries (values from the design spec).
 
 ```json
 {
-  "id": "meteorCommander", "level": 15, "hp": 20, "bombDamage": 1,
+  "id": "meteorCommander", "level": 15, "hp": 200, "bombDamage": 10,
   "size": 96, "reward": "radar", "enrageAfter": 180,
   "baseCooldown": 2.0, "score": 500,
   "movement": { "kind": "patrol", "speed": 70, "band": [0, 0.35] },

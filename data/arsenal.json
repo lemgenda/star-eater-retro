@@ -1,0 +1,40 @@
+{
+  "masteryExponent": 0.6,
+  "starBlaster": {
+    "unlock": { "fromLevel": 61, "toLevel": 74, "startChance": 0.1 },
+    "magazine": { "unlockCapacity": 20, "storageStep": 20, "maxCapacity": 1000 },
+    "fabricatorInterval": 2,
+    "stats": {
+      "range": { "start": 200, "best": 1470, "milestone": 10000, "badge": "UltraLongRange" },
+      "fireInterval": { "start": 1, "best": 0.1, "milestone": 15000, "badge": "FullBurst" },
+      "bulletSpeed": { "start": 400, "best": 1600, "milestone": 20000, "badge": "SupersonicAmmo" },
+      "damage": { "start": 10, "best": 40, "milestone": 25000, "badge": "StarCoreAmmo" }
+    }
+  },
+  "noseBeam": {
+    "energy": { "unlockCapacity": 50, "bankStep": 50, "maxCapacity": 5000, "reactorRegen": 2 },
+    "overheatLock": 3,
+    "stats": {
+      "range": { "start": 300, "best": 1470, "milestone": 5000, "badge": "LongBeam" },
+      "width": { "start": 6, "best": 24, "milestone": 6500, "badge": "WideBeam" },
+      "energyUse": { "start": 10, "best": 4, "milestone": 9000, "badge": "EnergyEfficient" },
+      "overheatChance": { "start": 0.25, "best": 0.03, "milestone": 13000, "badge": "HeatSink" },
+      "duration": { "start": 2, "best": 6, "milestone": 19000, "badge": "LongSweep" },
+      "cooldown": { "start": 8, "best": 2, "milestone": 28000, "badge": "HotThenNot" },
+      "damagePerSecond": { "start": 30, "best": 120, "milestone": 40000, "badge": "IntenseHeat" }
+    },
+    "dualLaser": { "milestone": 75000, "badge": "DualLaser" }
+  },
+  "ionPulse": {
+    "stats": {
+      "damage": { "start": 20, "best": 100, "milestone": 400 },
+      "radius": { "start": 225, "best": 400, "milestone": 250 }
+    }
+  },
+  "starPower": {
+    "stats": {
+      "damagePerSecond": { "start": 50, "best": 200, "milestone": 1200 },
+      "auraRadius": { "start": 24, "best": 60, "milestone": 800 }
+    }
+  }
+}

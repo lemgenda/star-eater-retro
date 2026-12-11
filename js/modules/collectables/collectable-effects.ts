@@ -1,11 +1,9 @@
-/** Pickup effects (spec 7.3) and the shared collectable factory. */
+/** The shared collectable factory and `collect`; effects live in pickup-effects.ts. */
 import type { CollectableKind } from '../config/schemas.ts';
 import type { Vec2 } from '../core/vec2.ts';
-import { damageBoss } from '../combat/damage.ts';
-import { cancelAttack } from '../enemies/attacks.ts';
 import { addScore, registerComboPickup } from '../progression/scoring.ts';
 import { allocateId } from '../world/world.ts';
-import { startPurpleWave } from './purple-wave.ts';
+import { PICKUP_EFFECTS } from './pickup-effects.ts';
 import { isSpawnTableKind, markAppeared } from './spawn-clock.ts';
 import type { CollectableState, World } from '../world/types.ts';
 
@@ -34,54 +32,13 @@ export function spawnCollectable(
 export const countOf = (world: World, kind: CollectableKind): number =>
   world.collectables.reduce((n, c) => n + (c.kind === kind && !c.dead ? 1 : 0), 0);
 
-export function applyFreeze(world: World): void {
-  const f = world.config.rules.powerups.freeze;
-  world.freeze = f.duration;
-  world.bossSlow = f.duration;
-  for (const enemy of world.enemies) {
-    if (!enemy.dead) cancelAttack(world, enemy);
-  }
-  world.events.enqueue('freeze:started', { duration: f.duration });
-}
-
 /** Apply the pickup effect and scoring; marks the item dead. */
 export function collect(world: World, item: CollectableState): void {
   if (item.dead) return;
   item.dead = true;
-  const s = world.config.rules.scoring;
-  const p = world.player;
-  let score = 0;
-  switch (item.kind) {
-    case 'goldStar':
-      world.run.progress += 1;
-      score = s.goldStar;
-      break;
-    case 'greenStar':
-      applyFreeze(world);
-      score = s.greenStar;
-      break;
-    case 'blueStar':
-      p.starPower = world.config.rules.powerups.starPower.duration;
-      score = s.blueStar;
-      world.events.enqueue('powerup:changed', { id: 'starPower', status: 'active' });
-      break;
-    case 'purpleStar':
-      startPurpleWave(world, item.pos);
-      break;
-    case 'redRocket':
-      if (p.lives < world.config.rules.player.maxLives) {
-        p.lives += 1;
-        world.events.enqueue('player:lifeGained', { lives: p.lives });
-      }
-      break;
-    case 'azureBomb': {
-      const boss = world.bosses.find((b) => !b.dead);
-      if (boss !== undefined) damageBoss(world, boss, 'bomb');
-      score = s.azureBomb;
-      break;
-    }
-  }
-  const comboBonus = item.kind === 'redRocket' ? 0 : registerComboPickup(world);
+  const effect = PICKUP_EFFECTS[item.kind];
+  const score = effect.apply(world, item);
+  const comboBonus = effect.combo ? registerComboPickup(world) : 0;
   addScore(world, score + comboBonus);
   world.events.enqueue('collectable:collected', {
     kind: item.kind,
