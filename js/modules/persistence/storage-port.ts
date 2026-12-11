@@ -8,6 +8,8 @@ export const STORAGE_KEYS = {
   meta: 'star-eater:v1:meta',
   pendingRuns: 'star-eater:v1:pending-runs',
   hangar: 'star-eater:v1:hangar',
+  /** Per account on this device: sync progress with the cloud, or keep it local. */
+  cloudSync: 'star-eater:v1:cloud-sync',
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

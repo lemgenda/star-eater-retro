@@ -28,7 +28,7 @@ export class AccountsError extends Error {
 }
 
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
-export type HttpMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE';
+export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 export class ApiTransport {
   readonly #base: string;

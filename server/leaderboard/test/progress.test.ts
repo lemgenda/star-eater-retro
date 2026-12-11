@@ -1,0 +1,136 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { errorResponseSchema, runTicketSchema, submitResultSchema } from '../../../shared/leaderboard-contract.ts';
+import { emptyProgress, progressSchema, resumeSchema, saveListSchema, type SaveWrite } from '../../../shared/progress-contract.ts';
+import { harness, type Harness } from './helpers/account-harness.ts';
+
+let h: Harness;
+
+const errorOf = async (res: Response): Promise<string> => errorResponseSchema.parse(await res.json()).error;
+const one = (query: string): unknown => h.db.raw.exec(query)[0]?.values[0]?.[0];
+
+async function newRun(mode: 'campaign' | 'endless' = 'campaign'): Promise<string> {
+  return runTicketSchema.parse(await (await h.call('POST', '/runs', { mode })).json()).runId;
+}
+
+/** A save at the start of level 16, after the first boss, 300 s into the run. */
+function saveBody(runId: string, revision = 0): SaveWrite {
+  return {
+    runId,
+    revision,
+    format: 1,
+    gameVer: '0.21.0',
+    facts: { mode: 'campaign', level: 16, score: 8_000, bosses: 1, durationS: 300, continues: 0 },
+    data: '{"level":16}',
+  };
+}
+
+beforeEach(async () => {
+  h = await harness();
+  await h.signUp('pilot@example.com', 'Pilot');
+});
+
+describe('cloud progress', () => {
+  it('merges devices and never lowers a value', async () => {
+    const first = emptyProgress();
+    first.hangar.counters.blasterShots = 500;
+    first.hangar.badges = ['blaster-1'];
+    first.meta.bestLevel = 20;
+    expect((await h.call('POST', '/me/progress', first)).status).toBe(200);
+    const second = emptyProgress();
+    second.hangar.counters.ionPulses = 7;
+    second.hangar.ship.hullMax = 30;
+    second.meta.bestLevel = 12;
+    const merged = progressSchema.parse(await (await h.call('POST', '/me/progress', second)).json());
+    expect(merged.hangar.counters).toMatchObject({ blasterShots: 500, ionPulses: 7 });
+    expect(merged.hangar.ship.hullMax).toBe(30);
+    expect(merged.meta.bestLevel).toBe(20);
+    expect(progressSchema.parse(await (await h.call('GET', '/me/progress')).json())).toEqual(merged);
+  });
+
+  it('makes the account an Ace once Endless is unlocked', async () => {
+    const progress = emptyProgress();
+    progress.meta.endlessUnlocked = true;
+    await h.call('POST', '/me/progress', progress);
+    expect(one("SELECT endless_unlocked FROM users WHERE nickname = 'Pilot'")).toBe(1);
+  });
+
+  it('refuses ship upgrades above the pool maximum', async () => {
+    const progress = emptyProgress();
+    progress.hangar.ship.hullMax = 10_000;
+    expect((await h.call('POST', '/me/progress', progress)).status).toBe(400);
+  });
+
+  it('needs a signed-in account', async () => {
+    h.cookie = '';
+    expect((await h.call('GET', '/me/progress')).status).toBe(401);
+  });
+});
+
+describe('autosaves', () => {
+  it('stores a plausible save, guards the revision and continues it as a new run', async () => {
+    const runId = await newRun();
+    h.deps.clock += 300_000;
+    const first = await h.call('PUT', '/me/saves/auto-campaign', saveBody(runId));
+    const firstBody: unknown = await first.json();
+    expect(firstBody).toEqual({ revision: 1 });
+    expect(await errorOf(await h.call('PUT', '/me/saves/auto-campaign', saveBody(runId)))).toBe('conflict');
+    expect((await h.call('PUT', '/me/saves/auto-campaign', saveBody(runId, 1))).status).toBe(200);
+    const list = saveListSchema.parse(await (await h.call('GET', '/me/saves')).json());
+    expect(list.saves).toMatchObject([{ slot: 'auto-campaign', revision: 2, level: 16, score: 8_000 }]);
+
+    const resumed = resumeSchema.parse(await (await h.call('POST', '/me/saves/auto-campaign/resume')).json());
+    expect(resumed.data).toBe('{"level":16}');
+    expect(one(`SELECT credit_s FROM runs WHERE id = '${resumed.ticket.runId}'`)).toBe(300);
+    // The continued run reports the save's play time plus its own, and one continue.
+    h.deps.clock += 60_000;
+    const submit = await h.call('POST', '/scores', {
+      runId: resumed.ticket.runId,
+      name: 'Pilot',
+      score: 9_000,
+      level: 17,
+      mode: 'campaign',
+      bosses: 1,
+      durationS: 355,
+      assist: false,
+      continues: 1,
+      victory: false,
+    });
+    expect(submit.status).toBe(201);
+    expect(submitResultSchema.parse(await submit.json()).accepted).toBe(true);
+    expect(one('SELECT user_id FROM scores') !== null).toBe(true);
+  });
+
+  it('rejects a save that claims more play time than the run had', async () => {
+    const runId = await newRun();
+    h.deps.clock += 60_000;
+    expect(await errorOf(await h.call('PUT', '/me/saves/auto-campaign', saveBody(runId)))).toBe('implausible');
+  });
+
+  it('rejects continues in a campaign run that loaded no save', async () => {
+    const runId = await newRun();
+    h.deps.clock += 300_000;
+    const body = saveBody(runId);
+    expect(await errorOf(await h.call('PUT', '/me/saves/auto-campaign', { ...body, facts: { ...body.facts, continues: 1 } }))).toBe(
+      'implausible',
+    );
+  });
+
+  it('keeps the Endless slot for Aces and runs for their owner', async () => {
+    const runId = await newRun('endless');
+    h.deps.clock += 300_000;
+    const endless = { ...saveBody(runId), facts: { ...saveBody(runId).facts, mode: 'endless' as const } };
+    expect((await h.call('PUT', '/me/saves/auto-endless', endless)).status).toBe(403);
+    const campaignRun = await newRun();
+    h.deps.clock += 300_000;
+    await h.call('PUT', '/me/saves/auto-campaign', saveBody(campaignRun));
+    const pilotCookie = h.cookie;
+    h.cookie = '';
+    await h.signUp('other@example.com', 'Other');
+    expect((await h.call('PUT', '/me/saves/auto-campaign', saveBody(campaignRun))).status).toBe(403);
+    h.cookie = pilotCookie;
+  });
+
+  it('answers 404 for an empty slot', async () => {
+    expect((await h.call('POST', '/me/saves/auto-campaign/resume')).status).toBe(404);
+  });
+});

@@ -214,6 +214,11 @@
           <button type="submit" value="campaign" class="button button-primary" id="intro-start" data-i18n="intro.start">Start campaign</button>
           <button type="submit" value="endless" class="button" id="intro-endless" hidden data-i18n="intro.endless">Start Endless</button>
         </div>
+        <div class="modal-actions" id="intro-saves" hidden>
+          <button type="submit" value="auto-campaign" class="button" id="intro-continue-campaign" hidden data-i18n="saves.continueCampaignShort">Continue campaign</button>
+          <button type="submit" value="auto-endless" class="button" id="intro-continue-endless" hidden data-i18n="saves.continueEndlessShort">Continue Endless</button>
+        </div>
+        <p class="form-error" id="intro-saves-error" role="alert"></p>
         <div class="modal-links">
           <button type="button" class="button button-small" id="intro-rules" data-i18n="intro.rules">How to play</button>
           <button type="button" class="button button-small" id="intro-scores" data-i18n="intro.scores">High scores</button>
@@ -691,6 +696,17 @@
         <p id="auth-message"></p>
         <div class="modal-actions">
           <button type="submit" class="button button-primary" data-i18n="auth.ok">OK</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-import" class="modal" aria-labelledby="import-title">
+      <form method="dialog" class="modal-body">
+        <h2 id="import-title" data-i18n="import.heading">Progress on this device</h2>
+        <p data-i18n="import.body">This device has hangar progress. Add it to your account? If not, this device keeps its own progress and does not sync with your account.</p>
+        <div class="modal-actions">
+          <button type="submit" value="yes" class="button button-primary" data-i18n="import.yes">Add to my account</button>
+          <button type="submit" value="no" class="button" data-i18n="import.no">Keep it on this device</button>
         </div>
       </form>
     </dialog>

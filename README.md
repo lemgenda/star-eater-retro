@@ -23,6 +23,87 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.21.0] - 2026-12-11
+
+#### Features & Architecture (v0.21.0)
+
+- **[FEAT] Accounts: Cloud Hangar and Meta Progress**
+  (`server/leaderboard/src/accounts/cloud-progress.ts`,
+  `server/leaderboard/src/routes/progress.ts`,
+  `shared/progress-contract.ts`)
+  - **Mechanism**: `mergeProgress` takes the larger value per mastery
+    counter, magazine, energy cell and ship upgrade, unites badges and
+    ORs the Endless unlock; every write is a merge, so two devices never
+    undo each other. An unlocked Endless sets `users.endless_unlocked`,
+    which makes the account an Ace.
+  - **Control Planes**: API `GET /v1/me/progress`,
+    `POST /v1/me/progress`.
+  - **Invariants & Config**: `MASTERY_COUNTERS` moved to
+    `shared/progress-contract.ts` (re-exported by `world/types.ts`);
+    `COUNTER_MAX`, `BADGES_MAX`, `CAPACITY_MAX`; ship upgrades bounded by
+    `data/endless.json` pool maximums; right `cloudProgress`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Client: One-Time Import and Progress Sync**
+  (`js/modules/accounts/cloud-sync.ts`,
+  `js/modules/ui/cloud-progress-view.ts`)
+  - **Mechanism**: The first sign-in on a device with local progress
+    asks once whether to add it to the account; the answer is stored per
+    account. Syncing devices merge on sign-in and whenever the title
+    screen returns, and write the merged result back locally.
+  - **Control Planes**: GUI `dlg-import`.
+  - **Invariants & Config**: storage key `star-eater:v1:cloud-sync`
+    (`sync` or `local` per account).
+  - **Status**: `ACTIVE`
+- **[FEAT] Saves: Autosaves and Continuing a Save**
+  (`js/modules/saves/run-snapshot.ts`, `js/modules/saves/autosaver.ts`,
+  `server/leaderboard/src/accounts/saves.ts`)
+  - **Mechanism**: When the level after a boss or mini-boss level starts
+    (after the perk choice), `GameSession` calls the `autosave` hook and
+    `captureRun` stores what carries between levels. The Worker checks
+    the save's facts like a finished run so far and guards the slot with
+    revisions. Continuing issues a new run ticket bound to the player
+    with the save's play time credited; `restoreRun` rebuilds the run
+    with the ticket's new seed and counts one continue.
+  - **Control Planes**: GUI `intro-continue-campaign`,
+    `intro-continue-endless`; API `GET /v1/me/saves`,
+    `PUT /v1/me/saves/:slot`, `POST /v1/me/saves/:slot/resume`.
+  - **Invariants & Config**: migration `0005_cloud_progress.sql`
+    (`runs.credit_s`, `runs.loads`, save facts); `SNAPSHOT_FORMAT` 1;
+    `SAVE_DATA_MAX` 65536; rights `campaignAutosave`, `endlessAutosave`;
+    `GAME_VERSION` from `package.json`.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.21.0)
+
+- **[BOUNDARY] Saves: Checked Like a Run, Never Trusted Blindly**
+  (`server/leaderboard/src/routes/progress.ts`)
+  - **Limitation**: A save must fit its run ticket: play time at most
+    the elapsed time plus credit, bosses matching the level, score within
+    `maxScore`. A campaign run may report continues only up to the saves
+    it loaded. Runs belong to the first account that saves them.
+  - **Enforcement**: 422 `implausible`; 403 `forbidden` for another
+    player's run or a slot outside the tier; 409 `conflict` on a stale
+    revision; 404 for an empty slot.
+- **[BOUNDARY] Accounts: Imported Progress Is Client-Claimed**
+  (`shared/progress-contract.ts`)
+  - **Limitation**: Hangar values and the Endless unlock come from the
+    device, as they always have locally; the Worker bounds them but
+    cannot prove them. Leaderboard scores stay checked separately.
+  - **Enforcement**: Zod bounds (400 `badRequest`) on every merge.
+- **[BOUNDARY] Saves: Manual Slots Not Yet Available**
+  (`shared/progress-contract.ts`)
+  - **Limitation**: Only `auto-campaign` and `auto-endless` are served;
+    the 5 manual slots and Save and Load Tokens arrive in phase F.
+  - **Enforcement**: Other slot names do not match a route (404).
+
+#### Terminology & Glossary (v0.21.0)
+
+- **[TERM] Credited play time**: Seconds a loaded save already proved,
+  stored as `runs.credit_s` and added to the ticket's elapsed time when
+  the continued run is checked.
+- **[TERM] Run snapshot**: The state that carries between levels,
+  captured at a level start by `captureRun` and stored as an autosave.
+
 ### [v0.20.0] - 2026-12-11
 
 #### Features & Architecture (v0.20.0)

@@ -7,6 +7,7 @@ import { createRun } from './routes/create-run.ts';
 import { getBoard } from './routes/get-board.ts';
 import * as mfa from './routes/mfa.ts';
 import * as profile from './routes/profile.ts';
+import * as progress from './routes/progress.ts';
 import * as staff from './routes/staff.ts';
 import { submitScore } from './routes/submit-score.ts';
 import { corsHeaders, withHeaders } from './services/cors.ts';
@@ -51,6 +52,11 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('DELETE', '/me/sessions/([0-9a-f]{16})', profile.deleteSession),
   accountRoute('GET', '/me/export', profile.exportData),
   accountRoute('GET', '/profiles/([^/]{1,64})', profile.getPublicProfile),
+  accountRoute('GET', '/me/progress', progress.getProgress),
+  accountRoute('POST', '/me/progress', progress.postProgress),
+  accountRoute('GET', '/me/saves', progress.getSaves),
+  accountRoute('PUT', '/me/saves/(auto-campaign|auto-endless)', progress.putSave),
+  accountRoute('POST', '/me/saves/(auto-campaign|auto-endless)/resume', progress.resumeSave),
   accountRoute('GET', '/me/mfa', mfa.status),
   accountRoute('POST', '/me/mfa/enrol', mfa.enrol),
   accountRoute('POST', '/me/mfa/confirm', mfa.confirm),

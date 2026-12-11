@@ -1,0 +1,162 @@
+/**
+ * Run snapshots for autosaves (docs/accounts-design.md, Section 6.3).
+ * A snapshot is taken at the start of a level, when no enemy, shot or
+ * pickup is on the field, so it holds only what carries between levels:
+ * score, rewards, arsenal, ship pools, perks, mastery and spawn clocks.
+ * Restoring builds a fresh world with a new seed (a continued run is a new
+ * run) and puts that state back.
+ */
+import * as z from 'zod';
+import { MASTERY_COUNTERS, type MasteryCounter } from '../../../shared/progress-contract.ts';
+import { PERK_IDS } from '../config/endless-schema.ts';
+import type { GameConfig } from '../config/game-config.ts';
+import { collectableKindSchema, rewardIdSchema } from '../config/schemas.ts';
+import { startLevel } from '../progression/level-flow.ts';
+import type { GameMode, HangarSnapshot, SimulationOptions, World } from '../world/types.ts';
+import { createWorld, newPower, newSpawnTable } from '../world/world.ts';
+
+/** Bump when the snapshot shape changes; older formats need a migration step. */
+export const SNAPSHOT_FORMAT = 1;
+
+const count = z.number().min(0);
+const modeSchema = z.enum(['campaign', 'endless']);
+
+export const runSnapshotSchema = z.object({
+  mode: modeSchema,
+  startMode: modeSchema,
+  assist: z.boolean(),
+  level: z.int().min(1),
+  maxLevel: z.int().min(1),
+  score: z.int().min(0),
+  bestScore: z.int().min(0),
+  bossesDefeated: z.int().min(0).max(5),
+  continues: z.int().min(0),
+  playTime: count,
+  unlocks: z.array(rewardIdSchema),
+  perks: z.partialRecord(z.enum(PERK_IDS), z.int().min(0)),
+  streak: z.int().min(0),
+  purpleDue: z.int().min(0),
+  sectorTime: count,
+  checkpoint: z.object({ level: z.int().min(1), score: z.int().min(0) }).nullable(),
+  arsenal: z.object({
+    blaster: z.boolean(),
+    bullets: z.int().min(0),
+    capacity: z.int().min(0),
+    energy: count,
+    energyCapacity: count,
+    fabricator: count,
+    unlockRolled: z.int().min(0),
+  }),
+  spawnTable: z.object({
+    turnTimer: count,
+    clocks: z.partialRecord(collectableKindSchema, z.object({ sinceSpawn: count, misses: z.int().min(0) })),
+  }),
+  mastery: z.object({
+    counters: z.object(Object.fromEntries(MASTERY_COUNTERS.map((c) => [c, count.default(0)])) as Record<MasteryCounter, z.ZodDefault<z.ZodNumber>>),
+    badges: z.array(z.string().max(32)),
+  }),
+  player: z.object({
+    lives: z.int().min(0),
+    starPower: count,
+    health: z
+      .object({ shield: count, shieldMax: count, shieldRegen: count, hull: count, hullMax: count })
+      .nullable(),
+  }),
+});
+
+export type RunSnapshot = z.infer<typeof runSnapshotSchema>;
+
+export function captureRun(world: World): RunSnapshot {
+  const { run, player } = world;
+  const a = run.arsenal;
+  const h = player.health;
+  return {
+    mode: run.mode,
+    startMode: run.startMode,
+    assist: run.assist,
+    level: run.level,
+    maxLevel: run.maxLevel,
+    score: run.score,
+    bestScore: run.bestScore,
+    bossesDefeated: run.bossesDefeated,
+    continues: run.continues,
+    playTime: run.playTime,
+    unlocks: [...run.unlocks],
+    perks: { ...run.perks },
+    streak: run.streak,
+    purpleDue: run.purpleDue,
+    sectorTime: run.sectorTime,
+    checkpoint: run.checkpoint === null ? null : { ...run.checkpoint },
+    arsenal: {
+      blaster: a.blaster,
+      bullets: a.bullets,
+      capacity: a.capacity,
+      energy: a.energy,
+      energyCapacity: a.energyCapacity,
+      fabricator: a.fabricator,
+      unlockRolled: a.unlockRolled,
+    },
+    spawnTable: {
+      turnTimer: run.spawnTable.turnTimer,
+      clocks: Object.fromEntries(Object.entries(run.spawnTable.clocks).map(([k, c]) => [k, { ...c }])),
+    },
+    mastery: { counters: { ...run.mastery.counters }, badges: [...run.mastery.badges] },
+    player: {
+      lives: player.lives,
+      starPower: player.starPower,
+      health: h === null ? null : { shield: h.shield, shieldMax: h.shieldMax, shieldRegen: h.shieldRegen, hull: h.hull, hullMax: h.hullMax },
+    },
+  };
+}
+
+export interface RestoreOptions {
+  readonly seed: number;
+  readonly options: SimulationOptions;
+  readonly hangar: HangarSnapshot;
+}
+
+/**
+ * A new world at the snapshot's level with its carried state. Loading a
+ * save counts as a continue (decision 4).
+ */
+export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreOptions): World {
+  const world = createWorld(config, {
+    seed: opts.seed,
+    mode: snap.startMode,
+    assist: snap.assist,
+    startLevel: snap.level,
+    options: opts.options,
+    hangar: opts.hangar,
+  });
+  const run = world.run;
+  const mode: GameMode = snap.mode;
+  run.mode = mode;
+  run.maxLevel = snap.maxLevel;
+  run.score = snap.score;
+  run.bestScore = snap.bestScore;
+  run.bossesDefeated = snap.bossesDefeated;
+  run.continues = snap.continues + 1;
+  run.playTime = snap.playTime;
+  run.unlocks = new Set(snap.unlocks);
+  run.perks = { ...snap.perks };
+  run.streak = snap.streak;
+  run.purpleDue = snap.purpleDue;
+  run.sectorTime = snap.sectorTime;
+  run.checkpoint = snap.checkpoint === null ? null : { ...snap.checkpoint };
+  run.arsenal = { ...run.arsenal, ...snap.arsenal, cooldown: 0, unlockTimer: null, beam: { status: 'ready', timer: 0, dual: false } };
+  const table = newSpawnTable(config, mode);
+  for (const [kind, clock] of Object.entries(snap.spawnTable.clocks)) {
+    const parsed = collectableKindSchema.safeParse(kind);
+    if (parsed.success && parsed.data in table.clocks) table.clocks[parsed.data] = { ...clock };
+  }
+  run.spawnTable = { ...table, turnTimer: snap.spawnTable.turnTimer };
+  run.mastery = { counters: { ...snap.mastery.counters }, badges: new Set(snap.mastery.badges) };
+  world.player.lives = snap.player.lives;
+  world.player.starPower = snap.player.starPower;
+  const h = snap.player.health;
+  world.player.health = h === null ? null : { ...h, calm: 0, contactGrace: 0 };
+  world.powers.shield = newPower(run.unlocks.has('shield'));
+  world.powers.ionPulse = newPower(run.unlocks.has('ionPulse'));
+  startLevel(world);
+  return world;
+}

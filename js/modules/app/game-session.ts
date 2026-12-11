@@ -12,6 +12,7 @@ import type { StoragePort } from '../persistence/storage-port.ts';
 import { canContinue, continueFromCheckpoint, enterEndless, jumpToLevel } from '../progression/level-flow.ts';
 import type { PerkId } from '../config/endless-schema.ts';
 import { choosePerk } from '../endless/perks.ts';
+import { restoreRun, type RunSnapshot } from '../saves/run-snapshot.ts';
 import { startRun, stepWorld } from '../simulation/simulation.ts';
 import type { GameMode, InputSnapshot, SimulationOptions, World } from '../world/types.ts';
 
@@ -34,6 +35,16 @@ export interface SessionHooks {
   victory(world: World): void;
   /** A mini-boss fell: show the offered run perks; play waits for `choosePerk`. */
   perkOffer(world: World, choices: readonly PerkId[]): void;
+  /** A boss level was cleared in a ranked run: the moment for an autosave (design Section 6.1). */
+  autosave?(world: World, ticket: RunTicket): void;
+}
+
+/** Continuing a cloud autosave: the new run's ticket and the stored snapshot. */
+export interface ResumeOptions {
+  readonly name: string;
+  readonly options: SimulationOptions;
+  readonly ticket: RunTicket;
+  readonly snapshot: RunSnapshot;
 }
 
 export interface StartOptions {
@@ -53,6 +64,8 @@ export class GameSession {
   #ticket: RunTicket | null = null;
   #name = '';
   #detach: (() => void) | null = null;
+  /** An autosave waits while a run perk is being chosen. */
+  #saveAfterPerk = false;
   readonly #config: GameConfig;
   readonly #leaderboard: LeaderboardService;
   readonly #storage: StoragePort;
@@ -88,8 +101,29 @@ export class GameSession {
       hangar: toSnapshot(loadProfile(this.#storage)),
       ...(opts.startLevel === undefined ? {} : this.#practiceStart(opts.startLevel)),
     });
+    this.#begin(world);
+  }
+
+  /** Continue a cloud autosave as a new ranked run (decision 4: it counts as a continue). */
+  resumeFrom(opts: ResumeOptions): void {
+    this.fsm.transition('starting');
+    this.#ticket = opts.ticket;
+    this.#name = opts.name;
+    this.#detach?.();
+    this.#practice = false;
+    const world = restoreRun(this.#config, opts.snapshot, {
+      seed: opts.ticket.seed,
+      options: opts.options,
+      hangar: toSnapshot(loadProfile(this.#storage)),
+    });
+    this.#begin(world);
+  }
+
+  #begin(world: World): void {
     this.#world = world;
+    this.#saveAfterPerk = false;
     this.#detach = this.#hooks.attach(world);
+    this.#watchBossLevels(world);
     for (const moment of ['level:cleared', 'boss:defeated', 'mastery:badge', 'game:over', 'game:victory'] as const) {
       world.events.on(moment, () => {
         this.#saveProfile(world);
@@ -138,7 +172,29 @@ export class GameSession {
   choosePerk(id: PerkId): void {
     const world = this.#world;
     if (world === null || this.fsm.state !== 'choosing') return;
-    if (choosePerk(world, id)) this.fsm.transition('playing');
+    if (!choosePerk(world, id)) return;
+    this.fsm.transition('playing');
+    if (this.#saveAfterPerk) this.#autosave(world);
+  }
+
+  /** A level that follows a cleared boss level starts with nothing on the field: save there. */
+  #watchBossLevels(world: World): void {
+    let bossLevel: number | null = null;
+    world.events.on('level:started', (e) => {
+      const cleared = bossLevel !== null && e.level > bossLevel;
+      bossLevel = e.isBoss ? e.level : null;
+      if (cleared) this.#autosave(world);
+    });
+  }
+
+  #autosave(world: World): void {
+    if (world.run.perkOffer !== null) {
+      this.#saveAfterPerk = true;
+      return;
+    }
+    this.#saveAfterPerk = false;
+    if (this.#practice || this.#ticket === null || world !== this.#world) return;
+    this.#hooks.autosave?.(world, this.#ticket);
   }
 
   continueRun(): void {

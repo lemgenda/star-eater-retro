@@ -36,6 +36,7 @@ import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
 import { AccountBar } from './modules/ui/account-bar.ts';
 import { AdminPlayTools } from './modules/ui/admin-play-tools.ts';
+import { CloudProgressView, isAutosaveSlot } from './modules/ui/cloud-progress-view.ts';
 import { LevelJumpInput, LEVEL_JUMP_PAUSE_MS } from './modules/input/level-jump.ts';
 import { pickLocale, setLocale, t } from './modules/ui/i18n.ts';
 import { ModalController } from './modules/ui/modal-controller.ts';
@@ -99,12 +100,25 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const modals = new ModalController();
   // Accounts share the leaderboard Worker; without one the game stays local only.
   const playTools = new AdminPlayTools();
+  let cloud: CloudProgressView | null = null;
   const accountBar =
     url === ''
       ? null
       : new AccountBar(url, modals, (me) => {
           playTools.setAvailable(me?.rights.includes('devTools') === true);
+          void cloud?.accountChanged(me);
         });
+  if (accountBar !== null) {
+    cloud = new CloudProgressView({
+      transport: accountBar.transport,
+      storage,
+      modals,
+      account: () => accountBar.account,
+      onMerged: () => {
+        byId('intro-endless', HTMLButtonElement).hidden = !loadMeta(storage).endlessUnlocked;
+      },
+    });
+  }
   const scores = new HighScoreModal(leaderboard, () => loadHighScores(storage));
   const hangar = new HangarModal(config, () => loadProfile(storage));
   const muteButton = byId('btn-mute', HTMLButtonElement);
@@ -116,6 +130,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     document.documentElement.lang = locale;
     applyStaticText();
     accountBar?.render();
+    cloud?.render();
     audio.setVolume('music', settings.musicVolume);
     audio.setVolume('sfx', settings.sfxVolume);
     audio.setMuted(settings.muted);
@@ -162,6 +177,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       void perkModal.choose(choices, world.run.perks).then((id) => {
         session.choosePerk(id);
       });
+    },
+    autosave(world, ticket) {
+      void cloud?.autosaver.save(world, ticket);
     },
   });
 
@@ -370,6 +388,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
 
   const showIntro = async (): Promise<void> => {
     audio.playMusic(MENU_THEME);
+    // A finished or abandoned run may have grown the hangar: merge it into the account.
+    void cloud?.sync.push();
     const choice = await waitForIntro();
     const admin = playTools.read();
     const invincible = dev.invincible || admin.invincible;
@@ -380,6 +400,18 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     changeSettings({ ...settings, playerName: parsed.success ? parsed.data : '', assist: assistInput.checked });
     keyboard.reset();
     byId('game', HTMLElement).focus();
+    if (isAutosaveSlot(choice)) {
+      const resumable = await cloud?.resume(choice);
+      if (resumable === undefined || resumable === null) {
+        setText(byId('intro-saves-error', HTMLElement), t('saves.resumeFailed'));
+        await showIntro();
+        return;
+      }
+      setText(byId('intro-saves-error', HTMLElement), '');
+      invincibleRun = false;
+      session.resumeFrom({ name, options: { disableInversion: settings.disableInversion }, ...resumable });
+      return;
+    }
     await session.start({
       mode: choice === 'endless' ? 'endless' : 'campaign',
       assist: assistInput.checked,

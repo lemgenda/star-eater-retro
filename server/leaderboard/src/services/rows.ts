@@ -10,6 +10,11 @@ export const runRowSchema = z.object({
   mode: gameModeSchema,
   issued_at: z.number().int(),
   status: z.enum(['open', 'submitted', 'expired']),
+  /** Play time a loaded save already proved (phase E); 0 for a fresh run. */
+  credit_s: z.number().int(),
+  /** Saves loaded along the way to this run. */
+  loads: z.number().int(),
+  user_id: z.string().nullable(),
 });
 
 export const scoreRowSchema = z.object({

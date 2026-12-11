@@ -16,7 +16,7 @@ export async function submitScore(request: Request, deps: Deps, hash: string | n
   await checkSubmitRate(deps.db, hash, deps.now());
   const ticket = await openTicket(deps, run.runId, run.mode);
   try {
-    validateSubmission(run, elapsedSeconds(deps, ticket));
+    validateSubmission(run, elapsedSeconds(deps, ticket), ticket.loads);
   } catch (error) {
     if (error instanceof HttpError) log('warning', 'score.rejected', { runId: run.runId, reason: error.reason });
     throw error;
@@ -26,10 +26,24 @@ export async function submitScore(request: Request, deps: Deps, hash: string | n
   const results = await deps.db.batch([
     deps.db
       .prepare(
-        'INSERT INTO scores (run_id, name, score, level, mode, bosses, duration_s, assist, continues, created_at, ruleset) ' +
-          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        'INSERT INTO scores (run_id, name, score, level, mode, bosses, duration_s, assist, continues, created_at, ruleset, user_id) ' +
+          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       )
-      .bind(run.runId, name, run.score, run.level, run.mode, run.bosses, run.durationS, run.assist ? 1 : 0, run.continues, now, SCORE_RULESET),
+      .bind(
+        run.runId,
+        name,
+        run.score,
+        run.level,
+        run.mode,
+        run.bosses,
+        run.durationS,
+        run.assist ? 1 : 0,
+        run.continues,
+        now,
+        SCORE_RULESET,
+        // A run bound to an account (by a save) keeps that link, so bans can hide its score.
+        ticket.user_id,
+      ),
     deps.db.prepare("UPDATE runs SET status = 'submitted' WHERE id = ? AND status = 'open'").bind(run.runId),
   ]);
   log('info', 'score.accepted', { runId: run.runId, score: run.score, statements: results.length });

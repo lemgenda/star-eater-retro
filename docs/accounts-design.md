@@ -1,8 +1,8 @@
 # Accounts, Roles, Saves and Statistics: Design
 
 Status: all owner decisions in Section 14 accepted on 2026-12-11. Phases
-A (foundations), B (sign-up and sign-in), C (profile) and D (staff tools)
-are built; see Section 15.
+A (foundations), B (sign-up and sign-in), C (profile), D (staff tools)
+and E (cloud progress) are built; see Section 15.
 
 ## 1. Abstract
 
@@ -347,7 +347,10 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `DELETE /me/sessions/:id`       | full       | Sign one device out         |
 | `GET /me/export`                | full       | Data export                 |
 | `DELETE /me`                    | full       | Delete the account          |
-| `GET, PUT /me/saves/:slot`      | tier       | Load and write saves        |
+| `GET, POST /me/progress`        | full       | Hangar and meta, merged     |
+| `GET /me/saves`                 | tier       | Autosave slots              |
+| `PUT /me/saves/:slot`           | tier       | Write an autosave           |
+| `POST /me/saves/:slot/resume`   | tier       | New run from a save         |
 | `POST /me/tokens/spend`         | Ace        | Spend a save or load token  |
 | `POST /me/stats`                | full       | Add stat deltas             |
 | `GET /profiles/:nickname`       | anyone     | Public profile              |
@@ -535,3 +538,32 @@ entry, like the Endless evolution.
   screen, and a typed level jump (digits, then Enter or a 1.2-second
   pause) during an invincible run. Such runs are practice runs, never
   ranked or saved.
+
+### 15.5 Phase E: cloud progress
+
+- Migration `0005_cloud_progress.sql`: `runs.credit_s` and `runs.loads`,
+  and the checked facts of each save (level, score, bosses, play time,
+  continues, loads) next to its snapshot.
+- Progress: `POST /me/progress` merges the hangar profile and campaign
+  meta, taking the larger value per counter and capacity and the union of
+  badges, and answers the result; ship upgrades are bounded by the pools'
+  maximums in `data/endless.json`. An unlocked Endless makes the account
+  an Ace. Mastery counters now live in `shared/progress-contract.ts` for
+  the game and the Worker.
+- Import: the first sign-in on a device with local progress asks once
+  whether to add it to the account. After a no, that device keeps its own
+  progress for the account and does not sync.
+- Autosaves: one slot per mode (`auto-campaign` for Pilots and up,
+  `auto-endless` for Aces), written when the level after a boss or
+  mini-boss level starts (after the perk choice). The snapshot holds what
+  carries between levels: score, rewards, arsenal, ship pools, perks,
+  mastery and spawn clocks. Every write is checked like a finished run so
+  far against the run ticket and names the revision it replaces (409 on
+  conflict).
+- Continuing: the title screen offers "continue from level N". The Worker
+  issues a new run ticket bound to the player, with the save's play time
+  credited, and the game rebuilds the run with a new seed; the load counts
+  as a continue (decision 4). A campaign run may report continues only up
+  to the saves it loaded. A run bound to an account keeps `user_id` on its
+  score, so bans hide it.
+- Manual slots and Save and Load Tokens remain for phase F.

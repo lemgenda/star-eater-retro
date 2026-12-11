@@ -1,0 +1,149 @@
+/**
+ * Cloud progress and autosave wire formats (docs/accounts-design.md,
+ * Sections 6 and 7.5, phase E). Shared by the game and the Worker so the
+ * two cannot drift.
+ */
+import * as z from 'zod';
+import endlessJson from '../data/endless.json' with { type: 'json' };
+import { gameModeSchema } from './leaderboard-contract.ts';
+
+/** Mastery counters kept in the hangar profile; the single list for client and Worker. */
+export const MASTERY_COUNTERS = ['blasterShots', 'beamEnergy', 'ionPulses', 'starPowerSeconds'] as const;
+export type MasteryCounter = (typeof MASTERY_COUNTERS)[number];
+
+/** Upper bound for one stored counter; far above any real play. */
+export const COUNTER_MAX = 1_000_000_000;
+export const BADGES_MAX = 64;
+/** Magazine and energy cell sizes are small integers in data/arsenal.json; this is a loose ceiling. */
+export const CAPACITY_MAX = 1000;
+
+const shield = endlessJson.shield;
+const hull = endlessJson.hull;
+
+/** Ship upgrades are bounded by the pools' own maximums (data/endless.json). */
+export const shipUpgradesWireSchema = z.object({
+  shieldMax: z.number().min(0).max(shield.max - shield.start),
+  shieldRegen: z.number().min(0).max(shield.maxRegen - shield.regen),
+  hullMax: z.number().min(0).max(hull.max - hull.start),
+});
+
+const counterSchema = z.int().min(0).max(COUNTER_MAX);
+
+export const hangarWireSchema = z.object({
+  counters: z.object(
+    Object.fromEntries(MASTERY_COUNTERS.map((c) => [c, counterSchema.default(0)])) as Record<MasteryCounter, z.ZodDefault<z.ZodInt>>,
+  ),
+  badges: z.array(z.string().min(1).max(32)).max(BADGES_MAX),
+  magazineCapacity: z.int().min(0).max(CAPACITY_MAX),
+  energyCapacity: z.int().min(0).max(CAPACITY_MAX),
+  ship: shipUpgradesWireSchema,
+});
+
+export const metaWireSchema = z.object({
+  endlessUnlocked: z.boolean(),
+  bestLevel: z.int().min(0).max(10_000),
+  bossesDefeated: z.int().min(0).max(5),
+});
+
+export type HangarWire = z.infer<typeof hangarWireSchema>;
+export type MetaWire = z.infer<typeof metaWireSchema>;
+
+/** Body of a progress merge and the merged answer. */
+export const progressSchema = z.object({ hangar: hangarWireSchema, meta: metaWireSchema });
+export type Progress = z.infer<typeof progressSchema>;
+
+const maxShip = (a: HangarWire['ship'], b: HangarWire['ship']): HangarWire['ship'] => ({
+  shieldMax: Math.max(a.shieldMax, b.shieldMax),
+  shieldRegen: Math.max(a.shieldRegen, b.shieldRegen),
+  hullMax: Math.max(a.hullMax, b.hullMax),
+});
+
+/** The larger value per counter and capacity, badges united: a merge never lowers anything. */
+export function mergeProgress(a: Progress, b: Progress): Progress {
+  return {
+    hangar: {
+      counters: Object.fromEntries(
+        MASTERY_COUNTERS.map((c) => [c, Math.max(a.hangar.counters[c], b.hangar.counters[c])]),
+      ) as Record<MasteryCounter, number>,
+      badges: [...new Set([...a.hangar.badges, ...b.hangar.badges])].slice(0, BADGES_MAX),
+      magazineCapacity: Math.max(a.hangar.magazineCapacity, b.hangar.magazineCapacity),
+      energyCapacity: Math.max(a.hangar.energyCapacity, b.hangar.energyCapacity),
+      ship: maxShip(a.hangar.ship, b.hangar.ship),
+    },
+    meta: {
+      endlessUnlocked: a.meta.endlessUnlocked || b.meta.endlessUnlocked,
+      bestLevel: Math.max(a.meta.bestLevel, b.meta.bestLevel),
+      bossesDefeated: Math.max(a.meta.bossesDefeated, b.meta.bossesDefeated),
+    },
+  };
+}
+
+export const emptyProgress = (): Progress => ({
+  hangar: {
+    counters: Object.fromEntries(MASTERY_COUNTERS.map((c) => [c, 0])) as Record<MasteryCounter, number>,
+    badges: [],
+    magazineCapacity: 0,
+    energyCapacity: 0,
+    ship: { shieldMax: 0, shieldRegen: 0, hullMax: 0 },
+  },
+  meta: { endlessUnlocked: false, bestLevel: 0, bossesDefeated: 0 },
+});
+
+/** Autosave slots of phase E; the 5 manual slots arrive with Save Tokens (phase F). */
+export const AUTOSAVE_SLOTS = ['auto-campaign', 'auto-endless'] as const;
+export type AutosaveSlot = (typeof AUTOSAVE_SLOTS)[number];
+export const autosaveSlotSchema = z.enum(AUTOSAVE_SLOTS);
+export const slotForMode = (mode: z.infer<typeof gameModeSchema>): AutosaveSlot => (mode === 'campaign' ? 'auto-campaign' : 'auto-endless');
+
+/** Largest stored save (design Section 6.3), matching the table's CHECK. */
+export const SAVE_DATA_MAX = 65_536;
+
+/** What the Worker checks of a save: the same facts a finished run reports. */
+export const saveFactsSchema = z.object({
+  mode: gameModeSchema,
+  level: z.int().min(1).max(10_000),
+  score: z.int().min(0).max(100_000_000),
+  bosses: z.int().min(0).max(5),
+  durationS: z.int().min(0).max(30 * 24 * 3600),
+  continues: z.int().min(0).max(10_000),
+});
+export type SaveFacts = z.infer<typeof saveFactsSchema>;
+
+export const saveWriteSchema = z.object({
+  runId: z.uuid(),
+  /** The revision this write replaces; 0 for an empty slot. */
+  revision: z.int().min(0),
+  format: z.int().min(1).max(1000),
+  gameVer: z.string().min(1).max(32),
+  facts: saveFactsSchema,
+  data: z.string().min(2).max(SAVE_DATA_MAX),
+});
+export type SaveWrite = z.infer<typeof saveWriteSchema>;
+
+export const saveSummarySchema = z.object({
+  slot: autosaveSlotSchema,
+  revision: z.int().min(1),
+  format: z.int(),
+  gameVer: z.string(),
+  level: z.int(),
+  score: z.int(),
+  savedAt: z.int(),
+});
+export type SaveSummary = z.infer<typeof saveSummarySchema>;
+
+export const saveListSchema = z.object({ saves: z.array(saveSummarySchema) });
+export const saveRevisionSchema = z.object({ revision: z.int().min(1) });
+
+/** Continuing a save: a fresh run ticket and the stored snapshot. */
+export const resumeSchema = z.object({
+  ticket: z.object({
+    runId: z.uuid(),
+    seed: z.int().min(0).max(0xffffffff),
+    mode: gameModeSchema,
+    issuedAt: z.int().nonnegative(),
+    expiresAt: z.int().nonnegative(),
+  }),
+  format: z.int(),
+  data: z.string(),
+});
+export type Resume = z.infer<typeof resumeSchema>;

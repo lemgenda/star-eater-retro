@@ -19,7 +19,10 @@ export async function issueTicket(deps: Deps, mode: GameModeWire, hash: string |
 
 /** Loads an open, unexpired ticket or throws the matching HTTP error. */
 export async function openTicket(deps: Deps, runId: string, mode: GameModeWire): Promise<RunRow> {
-  const raw = await deps.db.prepare('SELECT id, seed, mode, issued_at, status FROM runs WHERE id = ?').bind(runId).first();
+  const raw = await deps.db
+    .prepare('SELECT id, seed, mode, issued_at, status, credit_s, loads, user_id FROM runs WHERE id = ?')
+    .bind(runId)
+    .first();
   const row = raw === null ? null : runRowSchema.parse(raw);
   if (row === null) throw new HttpError(404, 'ticketInvalid', 'Unknown run');
   if (row.status === 'submitted') throw new HttpError(409, 'ticketUsed', 'Run already submitted');
@@ -30,5 +33,23 @@ export async function openTicket(deps: Deps, runId: string, mode: GameModeWire):
   return row;
 }
 
-/** Elapsed seconds since the ticket was issued, the ceiling for durationS. */
-export const elapsedSeconds = (deps: Deps, row: RunRow): number => Math.floor((deps.now() - row.issued_at) / 1000);
+/** Elapsed seconds since the ticket was issued plus the play time a loaded save proved: the ceiling for durationS. */
+export const elapsedSeconds = (deps: Deps, row: RunRow): number => Math.floor((deps.now() - row.issued_at) / 1000) + row.credit_s;
+
+/** A run continued from a save: credited play time, loads so far, bound to its player. */
+export async function issueResumeTicket(
+  deps: Deps,
+  mode: GameModeWire,
+  userId: string,
+  creditS: number,
+  loads: number,
+): Promise<RunTicket> {
+  const runId = deps.uuid();
+  const seed = deps.seed() >>> 0;
+  const issuedAt = deps.now();
+  await deps.db
+    .prepare('INSERT INTO runs (id, seed, mode, issued_at, user_id, credit_s, loads) VALUES (?, ?, ?, ?, ?, ?, ?)')
+    .bind(runId, seed, mode, issuedAt, userId, creditS, loads)
+    .run();
+  return { runId, seed, mode, issuedAt, expiresAt: issuedAt + TICKET_TTL_MS };
+}

@@ -6,6 +6,7 @@
 import type { Me } from '../../../shared/accounts-contract.ts';
 import { AccountsApi } from '../accounts/accounts-api.ts';
 import { StaffApi } from '../accounts/staff-api.ts';
+import type { ApiTransport } from '../accounts/api-transport.ts';
 import { takeAuthLink } from '../accounts/auth-link.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { AuthDialogs } from './auth-dialogs.ts';
@@ -28,6 +29,8 @@ export class AccountBar {
   readonly #dialogs: AuthDialogs;
   readonly #profile: ProfileDialog;
   #me: Me | null = null;
+  /** The account `onChange` last heard about, so a redraw alone does not repeat it. */
+  #notified: Me | null | undefined = undefined;
 
   /** `onChange` hears every sign-in and sign-out, for example to show admin play tools. */
   constructor(apiBase: string, modals: ModalController, onChange: (me: Me | null) => void = () => undefined) {
@@ -71,6 +74,11 @@ export class AccountBar {
     this.#bar.hidden = false;
   }
 
+  /** The HTTP layer, shared with the other account clients (session cookie). */
+  get transport(): ApiTransport {
+    return this.#api.transport;
+  }
+
   get account(): Me | null {
     return this.#me;
   }
@@ -95,6 +103,9 @@ export class AccountBar {
     this.#signOut.hidden = me === null;
     this.#profileButton.hidden = me === null;
     this.#staffButton.hidden = me?.rights.includes('moderate') !== true;
-    this.#onChange(me);
+    if (me !== this.#notified) {
+      this.#notified = me;
+      this.#onChange(me);
+    }
   }
 }
