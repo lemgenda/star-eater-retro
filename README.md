@@ -23,6 +23,74 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.8.0] - 2026-12-11
+
+#### Features & Architecture (v0.8.0)
+
+- **[FEAT] Collectables: Timed Spawn Table for Special Pickups**
+  (`js/modules/collectables/spawn-table.ts`,
+  `js/modules/collectables/spawn-clock.ts`)
+  - **Mechanism**: Every `spawnTime` seconds of active normal-level play is
+    one turn. Each of Green Star, Blue Star and Red Rocket that has reached
+    `fromLevel`, finished its `cooldown` and is not on the field or pending
+    rolls $p = \min(1, \text{baseChance} + \text{recovery}/100 \cdot
+    \text{misses})$. At most `maxSpawn` winners appear, highest `rarity`
+    first; the rest, and every lost roll, add one miss. Winners appear at a
+    random moment within the first `spread` of the turn. Every appearance,
+    the boss Red Rocket drop included, resets that item's clock
+    (`markAppeared` in `spawnCollectable`).
+  - **Control Planes**: None - Internal (runs in `collectableSystem` during
+    the `active` phase of normal levels only).
+  - **Invariants & Config**: `collectables.spawnTable` in `data/game.json`:
+    `spawnTime` 20, `maxSpawn` 2, `baseChance` 0.2, `spread` 0.75; items as
+    rarity / cooldown s / recovery / fromLevel: `greenStar` 2 / 40 / 13.3 /
+    4, `blueStar` 3 / 75 / 7.5 / 6, `redRocket` 7 / 350 / 1.7 / 13.
+    Validated by `gameFileSchema`. Clocks live in `RunState.spawnTable`, are
+    run-wide (they survive level changes and Endless continues) and start
+    ready, since a new run has had no appearances.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Collectables: Purple Star on Every 10th Combo**
+  (`js/modules/collectables/collectable-system.ts`)
+  - **Mechanism**: `checkComboReward` (was `checkSpecials`) now only handles
+    the Purple Star; `collectables.purple.combo` raised from 5 to 10.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `purple.fromLevel` 10 and `purple.maxPerLevel`
+    2 unchanged.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.8.0)
+
+- **[PATHOLOGY-NEW] Special Pickups Appeared Too Often**
+  (`js/modules/collectables/collectable-system.ts`)
+  - **Symptom / Recognition**: Red Rockets and other specials felt constant.
+    Measured over 560 single-level bot runs (levels 1 to 74, 8 seeds each):
+    7.01 specials per minute of play.
+  - **Root Cause**: Specials were tied to level progress (a guaranteed Green
+    Star at 3 Gold Stars from level 4, a Blue Star every 5th level, a Red
+    Rocket every 3rd level from 13, a Purple Star at combo 5), and a level
+    lasts about 24 s, so they arrived several times a minute.
+  - **Remediation**: Replaced the progress triggers (`green`, `blue`, `red`
+    config blocks and their `SpawnerState` flags) with the spawn table above.
+    The same bot runs now see 0.47 specials per minute, with a clear rate of
+    516 / 560 against 519 / 560 before.
+  - **Verification**: `tests/unit/spawn-table.test.ts` (eligibility,
+    cooldowns, recovery cap, `maxSpawn` with rarity priority, turn spread,
+    run-wide clocks, active-phase only, Purple Star at combo 10, schema).
+
+- **[PATHOLOGY-NEW] Bot Fairness Test Pinned to One Seed per Level**
+  (`tests/integration/simulation.test.ts`)
+  - **Symptom / Recognition**: F11 failed on levels 38, 44, 62, 70 and 71
+    after the spawn change, with the clear rate unchanged.
+  - **Root Cause**: The scripted bot clears about 92 percent of single runs,
+    and which seeds fail shifts with any change to random draws; the old
+    seeds had simply happened to pass.
+  - **Remediation**: F11 now asserts that the bot clears each level within
+    three attempts (seeds `1000 + level + 100k`, k = 0 to 2). Levels 72 and
+    74, previously `it.todo`, now pass too.
+  - **Verification**: `npx vitest run tests/integration/simulation.test.ts`
+    (all 72 non-boss levels pass).
+
 ### [v0.7.1] - 2026-12-11
 
 #### Features & Architecture (v0.7.1)

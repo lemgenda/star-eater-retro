@@ -54,10 +54,18 @@
     },
     "blinkLast": 3,
     "gold": { "base": 2.5, "perLevel": 0.05, "min": 0.5, "firstDelay": 1.0 },
-    "green": { "fromLevel": 4, "firstAt": 3, "secondAt": 7, "secondChance": 0.5 },
-    "blue": { "firstLevel": 6, "every": 5, "at": 4, "randomFrom": 16, "randomChance": 0.1 },
-    "purple": { "fromLevel": 10, "combo": 5, "maxPerLevel": 2 },
-    "red": { "firstLevel": 13, "every": 3, "at": 5 },
+    "purple": { "fromLevel": 10, "combo": 10, "maxPerLevel": 2 },
+    "spawnTable": {
+      "spawnTime": 20,
+      "maxSpawn": 2,
+      "baseChance": 0.2,
+      "spread": 0.75,
+      "items": {
+        "greenStar": { "rarity": 2, "cooldown": 40, "recovery": 13.3, "fromLevel": 4 },
+        "blueStar": { "rarity": 3, "cooldown": 75, "recovery": 7.5, "fromLevel": 6 },
+        "redRocket": { "rarity": 7, "cooldown": 350, "recovery": 1.7, "fromLevel": 13 }
+      }
+    },
     "boss": {
       "bombEvery": 5,
       "bombCount": 3,

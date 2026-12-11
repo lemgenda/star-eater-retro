@@ -350,6 +350,29 @@ export const COLLECTABLE_KINDS = [
 ] as const;
 export const collectableKindSchema = z.enum(COLLECTABLE_KINDS);
 
+/** Kinds rolled by the timed spawn table on normal levels. */
+export const SPAWN_TABLE_KINDS = ['greenStar', 'blueStar', 'redRocket'] as const;
+export type SpawnTableKind = (typeof SPAWN_TABLE_KINDS)[number];
+
+const spawnTableItem = z.object({
+  rarity: z.int().min(1),
+  cooldown: positive,
+  recovery: nonNegative,
+  fromLevel: z.int().min(1),
+});
+
+const spawnTableSchema = z.object({
+  spawnTime: positive,
+  maxSpawn: z.int().min(1),
+  baseChance: fraction,
+  spread: fraction,
+  items: z.object({
+    greenStar: spawnTableItem,
+    blueStar: spawnTableItem,
+    redRocket: spawnTableItem,
+  }),
+});
+
 const collectableDef = z.object({
   life: positive,
   max: z.int().min(1),
@@ -423,25 +446,12 @@ export const gameFileSchema = z.object({
     }),
     blinkLast: positive,
     gold: z.object({ base: positive, perLevel: nonNegative, min: positive, firstDelay: positive }),
-    green: z.object({
-      fromLevel: z.int().min(1),
-      firstAt: z.int().min(1),
-      secondAt: z.int().min(1),
-      secondChance: fraction,
-    }),
-    blue: z.object({
-      firstLevel: z.int().min(1),
-      every: z.int().min(1),
-      at: z.int().min(1),
-      randomFrom: z.int().min(1),
-      randomChance: fraction,
-    }),
     purple: z.object({
       fromLevel: z.int().min(1),
       combo: z.int().min(1),
       maxPerLevel: z.int().min(1),
     }),
-    red: z.object({ firstLevel: z.int().min(1), every: z.int().min(1), at: z.int().min(1) }),
+    spawnTable: spawnTableSchema,
     boss: z.object({
       bombEvery: positive,
       bombCount: z.int().min(1),

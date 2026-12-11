@@ -8,6 +8,7 @@ import type {
   BossDef,
   BossId,
   CollectableKind,
+  SpawnTableKind,
   EnemyDef,
   EnemyTypeId,
   RewardId,
@@ -261,6 +262,25 @@ export interface Checkpoint {
   readonly score: number;
 }
 
+/** One spawn table item's clock: active seconds since it last appeared and missed rolls since. */
+export interface SpawnClock {
+  sinceSpawn: number;
+  misses: number;
+}
+
+/** A roll winner waiting for its moment inside the current turn. */
+export interface PendingSpawn {
+  readonly kind: SpawnTableKind;
+  delay: number;
+}
+
+/** Run-wide state of the timed spawn table; survives level changes. */
+export interface SpawnTableState {
+  turnTimer: number;
+  clocks: Record<SpawnTableKind, SpawnClock>;
+  pending: PendingSpawn[];
+}
+
 export interface RunState {
   mode: GameMode;
   readonly startMode: GameMode;
@@ -275,6 +295,7 @@ export interface RunState {
   progress: number;
   hitThisLevel: boolean;
   purpleThisLevel: number;
+  spawnTable: SpawnTableState;
   unlocks: Set<RewardId>;
   bossesDefeated: number;
   checkpoint: Checkpoint | null;
@@ -327,11 +348,6 @@ export interface RadarWarning {
 
 export interface SpawnerState {
   goldTimer: number;
-  greenFirst: boolean;
-  greenSecond: boolean;
-  blueDone: boolean;
-  blueRoll: boolean;
-  redDone: boolean;
   bombTimer: number;
   bombBatch: Vec2[];
   bossGreenTimer: number;

@@ -12,7 +12,9 @@ import {
   type PlayerState,
   type PowerState,
   type SimulationOptions,
+  type SpawnClock,
   type SpawnerState,
+  type SpawnTableState,
   type World,
 } from './types.ts';
 
@@ -32,14 +34,24 @@ export const newPower = (unlocked: boolean): PowerState => ({
   buffered: 0,
 });
 
+/** A fresh run has had no appearances yet, so every item starts off cooldown. */
+export function newSpawnTable(config: GameConfig): SpawnTableState {
+  const t = config.rules.collectables.spawnTable;
+  const ready = (cooldown: number): SpawnClock => ({ sinceSpawn: cooldown, misses: 0 });
+  return {
+    turnTimer: t.spawnTime,
+    clocks: {
+      greenStar: ready(t.items.greenStar.cooldown),
+      blueStar: ready(t.items.blueStar.cooldown),
+      redRocket: ready(t.items.redRocket.cooldown),
+    },
+    pending: [],
+  };
+}
+
 export function newSpawners(): SpawnerState {
   return {
     goldTimer: 0,
-    greenFirst: false,
-    greenSecond: false,
-    blueDone: false,
-    blueRoll: false,
-    redDone: false,
     bombTimer: 0,
     bombBatch: [],
     bossGreenTimer: 0,
@@ -99,6 +111,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       progress: 0,
       hitThisLevel: false,
       purpleThisLevel: 0,
+      spawnTable: newSpawnTable(config),
       unlocks,
       bossesDefeated: endless ? config.bossOrder.length : 0,
       checkpoint,

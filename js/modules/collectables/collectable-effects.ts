@@ -5,6 +5,7 @@ import { damageBoss, killEnemy } from '../combat/damage.ts';
 import { cancelAttack } from '../enemies/attacks.ts';
 import { addScore, registerComboPickup } from '../progression/scoring.ts';
 import { allocateId } from '../world/world.ts';
+import { isSpawnTableKind, markAppeared } from './spawn-clock.ts';
 import type { CollectableState, World } from '../world/types.ts';
 
 export function spawnCollectable(
@@ -24,6 +25,7 @@ export function spawnCollectable(
     dead: false,
   };
   world.collectables.push(item);
+  if (isSpawnTableKind(kind)) markAppeared(world.run.spawnTable, kind);
   world.events.enqueue('collectable:spawned', { id: item.id, kind });
   return item;
 }

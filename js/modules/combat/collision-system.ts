@@ -1,6 +1,6 @@
 /** Narrow-phase collision and contact resolution (spec 8.7). */
 import { distPointSegment, distance } from '../core/vec2.ts';
-import { checkSpecials } from '../collectables/collectable-system.ts';
+import { checkComboReward } from '../collectables/collectable-system.ts';
 import { collect } from '../collectables/collectable-effects.ts';
 import { isEnemyHarmful } from '../enemies/enemy-system.ts';
 import type { HazardShape, System, World } from '../world/types.ts';
@@ -112,7 +112,7 @@ function pickups(world: World): void {
       collected = true;
     }
   }
-  if (collected) checkSpecials(world);
+  if (collected) checkComboReward(world);
 }
 
 export const collisionSystem: System = {

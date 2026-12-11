@@ -5,33 +5,21 @@ import { safePoint, type Keepout } from '../world/arena.ts';
 import { newSpawners } from '../world/world.ts';
 import type { System, World } from '../world/types.ts';
 import { countOf, spawnCollectable } from './collectable-effects.ts';
+import { updateSpawnTable } from './spawn-table.ts';
 
 export const goldCooldown = (world: World): number => {
   const g = world.config.rules.collectables.gold;
   return Math.max(g.min, g.base - g.perLevel * world.run.level);
 };
 
-export const isBlueLevel = (world: World, level: number): boolean => {
-  const b = world.config.rules.collectables.blue;
-  return level >= b.firstLevel && (level - b.firstLevel) % b.every === 0;
-};
-
-export const isRedLevel = (world: World, level: number): boolean => {
-  const r = world.config.rules.collectables.red;
-  return level >= r.firstLevel && (level - r.firstLevel) % r.every === 0;
-};
-
 /** Reset spawner state at level start. */
 export function resetSpawners(world: World): void {
   world.spawners = newSpawners();
   const c = world.config.rules.collectables;
-  const level = world.run.level;
   world.spawners.goldTimer = c.gold.firstDelay;
   world.spawners.bombTimer = c.boss.bombEvery;
   world.spawners.bossGreenTimer = c.boss.greenEvery;
   world.spawners.bossBlueTimer = c.boss.blueEvery;
-  world.spawners.blueRoll =
-    !isBlueLevel(world, level) && level >= c.blue.randomFrom && world.rng.chance(c.blue.randomChance);
 }
 
 function normalKeepouts(world: World, radius: number): Keepout[] {
@@ -43,36 +31,17 @@ function spawnAtSafePoint(world: World, kind: Parameters<typeof spawnCollectable
   spawnCollectable(world, kind, pos, life === undefined ? {} : { life });
 }
 
-/** Progress-driven specials; called whenever progress or combo changes. */
-export function checkSpecials(world: World): void {
-  const c = world.config.rules.collectables;
-  const s = world.spawners;
+/** Purple Star combo reward; called whenever progress or combo changes. */
+export function checkComboReward(world: World): void {
+  const c = world.config.rules.collectables.purple;
   const run = world.run;
   if (run.plan.kind !== 'normal' || world.flow.phase !== 'active') return;
-  if (run.level >= c.green.fromLevel) {
-    if (!s.greenFirst && run.progress >= c.green.firstAt) {
-      s.greenFirst = true;
-      spawnAtSafePoint(world, 'greenStar');
-    }
-    if (!s.greenSecond && run.progress >= c.green.secondAt) {
-      s.greenSecond = true;
-      if (world.rng.chance(c.green.secondChance)) spawnAtSafePoint(world, 'greenStar');
-    }
-  }
-  if (!s.blueDone && run.progress >= c.blue.at && (isBlueLevel(world, run.level) || s.blueRoll)) {
-    s.blueDone = true;
-    spawnAtSafePoint(world, 'blueStar');
-  }
-  if (!s.redDone && run.progress >= c.red.at && isRedLevel(world, run.level)) {
-    s.redDone = true;
-    spawnAtSafePoint(world, 'redRocket');
-  }
   if (
-    run.level >= c.purple.fromLevel &&
-    run.combo >= c.purple.combo &&
-    run.purpleThisLevel < c.purple.maxPerLevel &&
+    run.level >= c.fromLevel &&
+    run.combo >= c.combo &&
+    run.purpleThisLevel < c.maxPerLevel &&
     countOf(world, 'purpleStar') === 0 &&
-    run.combo % c.purple.combo === 0
+    run.combo % c.combo === 0
   ) {
     run.purpleThisLevel += 1;
     spawnAtSafePoint(world, 'purpleStar');
@@ -178,7 +147,12 @@ export const collectableSystem: System = {
         world.events.enqueue('collectable:expired', { kind: item.kind });
       }
     }
-    if (world.flow.phase === 'active') updateGold(world, dt);
+    if (world.flow.phase === 'active') {
+      updateGold(world, dt);
+      if (world.run.plan.kind === 'normal') updateSpawnTable(world, dt, (kind) => {
+          spawnAtSafePoint(world, kind);
+        });
+    }
     if (world.flow.phase === 'bossFight') updateBossSpawns(world, dt);
   },
 };
