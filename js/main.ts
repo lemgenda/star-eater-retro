@@ -171,6 +171,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     void modals.open(settingsModal.dialog, { dismissable: true });
   });
   document.addEventListener('visibilitychange', () => {
+    audio.setHidden(document.hidden);
     if (document.hidden) togglePause();
   });
   window.addEventListener('blur', togglePause);

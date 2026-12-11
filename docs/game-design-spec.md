@@ -1055,6 +1055,7 @@ loops are seamless and need no audio files.
 | `level`                | Levels 1-74       | 120 | A minor  | 1      |
 | `endless`              | Endless levels    | 126 | D minor  | 1      |
 | `victory`              | Victory           | 112 | A minor  | 1      |
+| `gameOver`             | Game Over dialog  | 66  | F# minor | 1      |
 | `boss.meteorCommander` | Boss 1 (level 15) | 128 | A minor  | 3      |
 | `boss.skullReaper`     | Boss 2 (level 30) | 134 | Bb minor | 3      |
 | `boss.theMachine`      | Boss 3 (level 45) | 140 | B minor  | 3      |
@@ -1076,13 +1077,19 @@ loops are seamless and need no audio files.
   zaps and a robotic vibrato lead (The Machine), an acid bassline with a
   resonant swept filter (Biohazard Titan), and a detuned saw drone,
   breakbeat, noise riser and saw lead (Cosmic Horror).
+- **Game Over:** a gloomy take on the theme at half speed, a minor third
+  lower: the melody on a soft, wavering triangle lead over dark, slowly
+  swelling pads and a low drone on the chord roots, with a slow heartbeat
+  thump in place of drums.
 - **Boss phases raise the intensity:** phase 2 adds layer 2 (pluck
   arpeggio with toms, the pad, the bass or the riser, by boss); phase 3
   adds layer 3 (crash cymbal every 4 bars and a snare roll into each
   4-bar phrase).
-- The level or Endless theme loops without stopping, across levels,
-  deaths, continues and Game Over, until a boss arrives; after the boss is
-  defeated (or the run ends during the fight) the theme returns. Music
+- The level or Endless theme loops without stopping, across levels and
+  deaths, until a boss arrives, and returns after the boss is defeated.
+  Game Over switches to `gameOver` while its dialog is open; continuing
+  starts the checkpoint level, whose intro brings back its theme (or the
+  boss's), and leaving returns to the menu theme. Music
   pauses with the game and follows the Music volume slider and Mute.
   Mini-bosses in Endless use their boss's variant.
 - **Menus:** the title screen and its dialogs (How to play, Settings) play
@@ -1090,6 +1097,10 @@ loops are seamless and need no audio files.
   browsers block audio until a gesture. High scores plays the `victory`
   (winner) theme while open, then returns to the theme that was playing.
   The pause menu, including Settings opened from it, is silent.
+- **Hidden page:** on any screen, all audio is suspended while the page is
+  hidden (another tab in front, window minimised) and resumes when it is
+  shown again, so a second open copy of the game never plays under the
+  one in use.
 - **Timing:** a Web Worker metronome drives the scheduler (falling back to
   a main-thread timer), so throttled timers on a busy or background page
   do not starve the music. If the browser suspends the audio engine while

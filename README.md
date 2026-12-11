@@ -48,6 +48,60 @@ leaderboard; without it the game plays offline with local high scores.
   - **Enforcement**: `readDevOptions` returns `invincible: false` outside
     dev; `GameSession.finish` short-circuits to `{ status: 'practice' }`.
 
+### [v0.6.2] - 2026-12-11
+
+#### Pathologies & Remediations (v0.6.2)
+
+- **[PATHOLOGY-NEW] Two Copies of the Theme Playing at Once**
+  (`js/modules/audio/synth-audio.ts`, `js/main.ts`)
+  - **Symptom / Recognition**: Music seemed not to stop or switch when a
+    modal opened, with two themes audible together. An audit logged every
+    scheduled note across 12 rapid High scores switches and found none
+    sounding past its switch, so the second theme came from another open
+    copy of the game.
+  - **Root Cause**: Audio was suspended only when the page was hidden during
+    play (`visibilitychange` paused the run). On the title and its dialogs
+    a hidden tab kept playing the menu theme indefinitely, under the copy
+    in use.
+  - **Remediation**: New `AudioPort.setHidden`, called from
+    `visibilitychange` on every screen; the context stays suspended while
+    paused or hidden and resumes only when both are cleared. Effects and
+    the engine loop are ignored while hidden, and `ContextKeeper` does not
+    revive a hidden page on a gesture.
+  - **Verification**: `tests/unit/session-audio.test.ts`; browser check of
+    suspend and resume on the title screen.
+- **[PATHOLOGY-NEW] Cut Queued Notes Fell Back to Unity Gain**
+  (`js/modules/audio/music/chip-voices.ts`)
+  - **Symptom / Recognition**: None audible in Chrome: offline renders of a
+    cut measured the same residual (30 to 45 dB below the music) before
+    and after. Hardening against the spec behaviour only.
+  - **Root Cause**: A theme switch cancels the automation of notes queued
+    up to 0.2 s ahead; with their `setValueAtTime(0, at)` gone, the spec
+    falls back to the `GainNode` default of 1.
+  - **Remediation**: Voice gains start at `value = 0`, and a note cut
+    before its start time is stopped at that start time.
+  - **Verification**: `tests/unit/chip-voices.test.ts` (fails without the
+    fix).
+
+### [v0.6.1] - 2026-12-11
+
+#### Features & Architecture (v0.6.1)
+
+- **[FEAT] Audio: Gloomy Game Over Theme** (`data/music.json`,
+  `js/modules/audio/audio-director.ts`)
+  - **Mechanism**: New `gameOver` variant: the theme's `vox` melody at
+    66 BPM, transposed -3 (F# minor), on a new `dirge` triangle lead, with
+    `padDark` pads, a `gloomDrone` part on the chord roots and a
+    `heartbeat` part (`thump` instrument) instead of drums. `game:over`
+    now plays `GAME_OVER_THEME` instead of returning to the level theme.
+  - **Control Planes**: None - Internal (plays while the Game Over dialog
+    `dlg-over` is open).
+  - **Invariants & Config**: `MUSIC_IDS` gains `gameOver`. Continuing runs
+    `startLevel`, whose `flow:phase` intro or `boss:intro` restores the
+    level, Endless or boss theme; leaving plays `MENU_THEME`. Offline
+    render: peak 0.31, -24.2 dB RMS (level theme -23.7 dB), 58.2 s loop.
+  - **Status**: `ACTIVE`
+
 ### [v0.6.0] - 2026-12-11
 
 #### Features & Architecture (v0.6.0)

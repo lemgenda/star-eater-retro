@@ -1,9 +1,9 @@
 /**
  * Web Audio implementation of AudioPort (guide D12). Effects play the recorded
  * samples in data/sounds.json, falling back to synthesised patches; music is
- * the chiptune score in data/music.json, played by MusicPlayer. Pausing
- * suspends the whole AudioContext, so every sound stops at once and resumes
- * exactly where it was.
+ * the chiptune score in data/music.json, played by MusicPlayer. Pausing,
+ * or hiding the page on any screen, suspends the whole AudioContext, so every
+ * sound stops at once and resumes exactly where it was.
  */
 import { errorContext, logger } from '../core/logger.ts';
 import type { AudioPort, Bus, MusicId, SoundId } from './audio-port.ts';
@@ -29,6 +29,7 @@ export class SynthAudio implements AudioPort {
   #volumes: Record<Bus, number> = { music: 0.5, sfx: 0.7 };
   #muted = false;
   #paused = false;
+  #hidden = false;
   #keeper: ContextKeeper | null = null;
   #effects: EffectPlayer | null = null;
   #bank: SampleBank | null = null;
@@ -48,13 +49,13 @@ export class SynthAudio implements AudioPort {
       }
       this.#build(new AudioContext());
     }
-    if (this.#paused || this.#ctx === null) return;
+    if (this.#silenced() || this.#ctx === null) return;
     await this.#resume(this.#ctx);
   }
 
   #build(ctx: AudioContext): void {
     this.#ctx = ctx;
-    this.#keeper = new ContextKeeper(ctx, () => this.#paused, typeof window === 'undefined' ? null : window);
+    this.#keeper = new ContextKeeper(ctx, () => this.#silenced(), typeof window === 'undefined' ? null : window);
     this.#master = ctx.createGain();
     this.#master.connect(ctx.destination);
     for (const bus of ['music', 'sfx'] as const) {
@@ -107,7 +108,7 @@ export class SynthAudio implements AudioPort {
   }
 
   play(id: SoundId, opts: { rate?: number; volume?: number } = {}): void {
-    if (this.#paused) return;
+    if (this.#silenced()) return;
     this.#effects?.play(id, opts);
   }
 
@@ -125,7 +126,7 @@ export class SynthAudio implements AudioPort {
   }
 
   setThrust(level: number): void {
-    if (this.#paused) return;
+    if (this.#silenced()) return;
     const file = gameSounds().thrust.file;
     this.#thrust?.set(level, this.#bank?.buffer(file) ?? null);
   }
@@ -133,9 +134,24 @@ export class SynthAudio implements AudioPort {
   setPaused(paused: boolean): void {
     if (this.#paused === paused) return;
     this.#paused = paused;
+    this.#applySilence();
+  }
+
+  setHidden(hidden: boolean): void {
+    if (this.#hidden === hidden) return;
+    this.#hidden = hidden;
+    this.#applySilence();
+  }
+
+  /** Paused or hidden: the context stays suspended until both are cleared. */
+  #silenced(): boolean {
+    return this.#paused || this.#hidden;
+  }
+
+  #applySilence(): void {
     const ctx = this.#ctx;
     if (ctx === null) return;
-    if (paused) void this.#suspend(ctx);
+    if (this.#silenced()) void this.#suspend(ctx);
     else this.#keeper?.revive();
   }
 
