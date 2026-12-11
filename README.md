@@ -23,6 +23,55 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.25.0] - 2026-12-11
+
+#### Features & Architecture (v0.25.0)
+
+- **[FEAT] Accounts: SMTP Mail from the Site's Own Mailbox**
+  (`server/leaderboard/src/accounts/smtp.ts`)
+  - **Mechanism**: `SmtpSender` implements the `EmailSender` port over
+    implicit TLS (`cloudflare:sockets`, port 465): EHLO, `AUTH PLAIN`,
+    MAIL FROM, RCPT TO, DATA, QUIT. Bodies are base64 UTF-8 and
+    non-ASCII subjects are RFC 2047 encoded words; header values lose
+    line breaks.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: vars `SMTP_HOST`, `SMTP_PORT` (default
+    `465`), `SMTP_USER`; secret `SMTP_PASSWORD`. SMTP is chosen over
+    Resend (`EMAIL_API_KEY`) when both are set.
+  - **Status**: `ACTIVE`
+- **[FEAT] Hosting: API under a Folder of the Game's Site**
+  (`server/leaderboard/src/services/api-path.ts`)
+  - **Mechanism**: `splitApiPath` strips everything up to the first
+    `/api` segment, so the Worker serves `/merry-fucking-xmas/api/v1/...`
+    as well as the workers.dev root. `cookiePath` scopes the session
+    cookie to that prefix instead of the whole site.
+  - **Control Planes**: API `https://lemgenda.hr/merry-fucking-xmas/api/v1`.
+  - **Invariants & Config**: `routes` in `wrangler.toml`
+    (`lemgenda.hr/merry-fucking-xmas/api/*`); `ALLOWED_ORIGINS` adds
+    `https://lemgenda.hr`; `APP_URL`, `EMAIL_FROM` set.
+  - **Status**: `ACTIVE`
+- **[FEAT] Hosting: cPanel Git Deployment**
+  (`.github/workflows/deploy-cpanel.yml`, `deploy/cpanel.yml`)
+  - **Mechanism**: on every push to `main` the workflow runs the checks,
+    builds with `SITE_API_URL` and commits `dist` plus `.cpanel.yml` to
+    the `deploy` branch; cPanel Git Version Control pulls it and copies
+    the files into `public_html/merry-fucking-xmas/` with `rsync`. A cron
+    job can run `update.sh` (`deploy/cpanel-update.sh`) to pull and
+    deploy each new build.
+  - **Control Planes**: GitHub variable `SITE_API_URL` | cPanel Git
+    Version Control **Deploy HEAD Commit**.
+  - **Invariants & Config**: the job is skipped while `SITE_API_URL` is
+    unset; the guide is `docs/hosting-lemgenda.md`.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.25.0)
+
+- **[BOUNDARY] Hosting: Worker Route Needs the Cloudflare Zone**
+  (`server/leaderboard/wrangler.toml`)
+  - **Limitation**: The route on `lemgenda.hr` only deploys once the
+    domain's DNS is active on Cloudflare; cPanel cannot run the Worker.
+  - **Enforcement**: `wrangler deploy` fails until the zone exists.
+
 ### [v0.24.0] - 2026-12-11
 
 #### Features & Architecture (v0.24.0)

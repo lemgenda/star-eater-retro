@@ -9,8 +9,14 @@ export interface Env {
   readonly APP_URL: string;
   /** Sender address, for example no-reply at the game's domain (decision 2). */
   readonly EMAIL_FROM: string;
-  /** Secret; while it is missing, account routes answer 503. */
+  /** Secret for the Resend provider. */
   readonly EMAIL_API_KEY?: string;
+  /** SMTP over implicit TLS, for example the site's cPanel mail host. */
+  readonly SMTP_HOST?: string;
+  readonly SMTP_PORT?: string;
+  readonly SMTP_USER?: string;
+  /** Secret; with SMTP_HOST it selects SMTP over Resend. Without either, account routes answer 503. */
+  readonly SMTP_PASSWORD?: string;
   /** Secret; encrypts staff TOTP secrets. Without it staff tools stay off. */
   readonly MFA_KEY?: string;
 }

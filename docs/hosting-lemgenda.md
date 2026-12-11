@@ -1,0 +1,116 @@
+# Hosting on lemgenda.hr
+
+The game is served by the cPanel site at
+`https://lemgenda.hr/merry-fucking-xmas/`. The API stays a Cloudflare
+Worker with its D1 database and answers on the same site at
+`https://lemgenda.hr/merry-fucking-xmas/api/`, so the session cookie is
+first-party (accounts decision 1). Mail goes out from the cPanel mailbox
+`star.eater@lemgenda.hr` over SMTP.
+
+Run every `npx wrangler` command from the `server/leaderboard` folder.
+
+## 1. What changes for the rest of lemgenda.hr
+
+- Only the DNS moves to Cloudflare. The website, the mailboxes and cPanel
+  stay at the host; Cloudflare passes requests through to them.
+- Cloudflare handles exactly one path itself:
+  `lemgenda.hr/merry-fucking-xmas/api/*`. Every other URL reaches the
+  cPanel site as before.
+- The game is copied only into `public_html/merry-fucking-xmas/`.
+- The session cookie is sent only to `/merry-fucking-xmas/api`, never to
+  the other pages of the site.
+- To undo everything, set the nameservers back at the registrar.
+
+## 2. Move the DNS to Cloudflare without downtime
+
+1. In cPanel, open **Zone Editor** and keep the list of records open.
+2. In Cloudflare, choose **Add a domain**, enter `lemgenda.hr` and pick
+   the Free plan. Cloudflare imports the records it finds.
+3. Compare both lists and add every record Cloudflare missed: `A`,
+   `AAAA`, `CNAME`, all `MX`, and every `TXT` (SPF, DKIM, DMARC), plus
+   `mail`, `webmail`, `cpanel`, `ftp` and `autodiscover` if they exist.
+4. Set the proxy status:
+   - proxied (orange): `lemgenda.hr` and `www` only;
+   - DNS only (grey): everything else, above all every mail record and
+     `mail.lemgenda.hr`. Mail must never be proxied.
+5. In cPanel **SSL/TLS Status**, check that `lemgenda.hr` has a valid
+   certificate. Then set Cloudflare **SSL/TLS** to **Full (strict)**.
+   Do not use Flexible: with the site's own HTTPS redirect it loops.
+6. At the registrar of `lemgenda.hr`, replace the nameservers with the
+   two Cloudflare shows. Both sides hold the same records, so the site
+   and mail keep working while the change spreads.
+7. Wait until Cloudflare marks the domain **Active**, then open the site
+   and send and receive a test mail.
+
+## 3. Mailbox for outgoing mail
+
+1. In cPanel **Email Accounts**, create `star.eater@lemgenda.hr` with a
+   long random password.
+2. Open **Connect Devices** for it and note the outgoing server for SSL
+   on port 465. If it is not `mail.lemgenda.hr`, put the shown host in
+   `SMTP_HOST` in `server/leaderboard/wrangler.toml`.
+3. In **Email Deliverability**, make sure SPF and DKIM are valid, and that
+   the same records exist in Cloudflare DNS.
+
+## 4. Worker
+
+1. Switch the Cloudflare account to Workers Paid (decision 5).
+2. Store the secrets; each command asks for the value:
+
+   ```text
+   npx wrangler secret put SMTP_PASSWORD
+   npx wrangler secret put MFA_KEY
+   ```
+
+   `SMTP_PASSWORD` is the mailbox password. `MFA_KEY` is made as in
+   `accounts-setup.md` section 5.
+3. Deploy with `npx wrangler deploy`, or merge to `main` (the
+   deploy-leaderboard workflow). The route in `wrangler.toml` needs the
+   domain active on Cloudflare, so deploy after section 2.
+4. Check that this answers with JSON:
+   `https://lemgenda.hr/merry-fucking-xmas/api/v1/boards/campaign`.
+
+## 5. Game files through cPanel Git Version Control
+
+cPanel only clones and copies; it cannot build the TypeScript game. The
+`deploy-cpanel` workflow builds it on every push to `main` and commits
+the result to the `deploy` branch, which cPanel pulls.
+
+1. On GitHub, open **Settings**, **Secrets and variables**, **Actions**,
+   **Variables**, and add `SITE_API_URL` with the value
+   `https://lemgenda.hr/merry-fucking-xmas/api`.
+2. In **Actions**, run **Build game for cPanel** once. It creates the
+   `deploy` branch.
+3. In cPanel **Git Version Control**, choose **Create**:
+   - Clone URL: `https://github.com/lemgenda/star-eater-retro.git`;
+   - Repository Path: `repositories/star-eater-retro` (outside
+     `public_html`).
+4. Under **Manage**, set the checked-out branch to `deploy`.
+5. Under **Pull or Deploy**, choose **Deploy HEAD Commit**. The
+   `.cpanel.yml` in the branch copies the files into
+   `public_html/merry-fucking-xmas/`.
+6. For later releases choose **Update from Remote**, then **Deploy HEAD
+   Commit**. To do this automatically, add a cPanel **Cron Job** every
+   15 minutes with this command. The script pulls the branch and copies
+   the files only when a new build arrived:
+
+   ```text
+   sh "$HOME/repositories/star-eater-retro/update.sh"
+   ```
+
+If the document root of `lemgenda.hr` is not `public_html`, change
+`DEPLOYPATH` in `deploy/cpanel.yml`.
+
+## 6. First admin
+
+1. Open the game, choose **Sign in**, then **Create account**, and finish
+   sign-up with the mailed link.
+2. Make the account admin by nickname. Pass this statement as the
+   `--command` value of `npx wrangler d1 execute leaderboard --remote`:
+
+   ```sql
+   UPDATE users SET role = 'admin' WHERE nickname = 'LemGenda'
+   ```
+
+3. Sign out and in again, open **Staff tools** and set up the
+   authenticator app.

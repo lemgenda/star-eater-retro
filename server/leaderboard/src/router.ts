@@ -14,6 +14,7 @@ import { submitScore } from './routes/submit-score.ts';
 import { corsHeaders, withHeaders } from './services/cors.ts';
 import { errorResponse, HttpError } from './services/http.ts';
 import { clientIp, ipHash } from './services/ip-hash.ts';
+import { splitApiPath } from './services/api-path.ts';
 import { log } from './services/log.ts';
 
 const BOARD_PATH = new RegExp(`^/${API_VERSION}/boards/([a-z-]+)$`);
@@ -87,14 +88,9 @@ function matchAccountRoute(method: string, path: string): { route: AccountRoute;
   return null;
 }
 
-/** The API also answers under the `api` prefix when routed on the game's own domain (decision 1). */
-const API_PREFIX = '/api';
-const apiPath = (pathname: string): string =>
-  pathname.startsWith(`${API_PREFIX}/`) ? pathname.slice(API_PREFIX.length) : pathname;
-
 async function route(request: Request, deps: Deps): Promise<Response> {
   const url = new URL(request.url);
-  const path = apiPath(url.pathname);
+  const { path } = splitApiPath(url.pathname);
   const account = matchAccountRoute(request.method, path);
   if (account !== null) {
     if (deps.accounts === null) throw new HttpError(503, 'unavailable', 'Accounts are not available yet');

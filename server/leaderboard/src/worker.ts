@@ -1,7 +1,9 @@
 /** Cloudflare Worker entry: binds the environment to the router and cron. */
 import { asSqlDatabase, type Env } from './bindings.ts';
 import { PwnedPasswords } from './accounts/breach.ts';
-import { ResendSender } from './accounts/email.ts';
+import { connect } from 'cloudflare:sockets';
+import { ResendSender, type EmailSender } from './accounts/email.ts';
+import { SmtpSender, type SmtpSocket } from './accounts/smtp.ts';
 import { PBKDF2_ITERATIONS } from './accounts/passwords.ts';
 import type { AccountDeps, Deps } from './env.ts';
 import { handle } from './router.ts';
@@ -11,12 +13,36 @@ import { log } from './services/log.ts';
 
 const fetcher = (input: string, init?: RequestInit): Promise<Response> => fetch(input, init);
 
+const SMTPS_PORT = 465;
+
+const dial = (host: string, port: number): SmtpSocket =>
+  connect({ hostname: host, port }, { secureTransport: 'on', allowHalfOpen: false });
+
+/** SMTP when its password is set, else Resend when its key is set, else none. */
+function emailSender(env: Env): EmailSender | null {
+  const password = env.SMTP_PASSWORD ?? '';
+  const host = env.SMTP_HOST ?? '';
+  if (password !== '' && host !== '') {
+    const port = Number(env.SMTP_PORT ?? '');
+    const config = {
+      host,
+      port: Number.isInteger(port) && port > 0 ? port : SMTPS_PORT,
+      user: env.SMTP_USER ?? env.EMAIL_FROM,
+      password,
+      from: env.EMAIL_FROM,
+    };
+    return new SmtpSender(config, dial, { now: () => Date.now(), uuid: () => crypto.randomUUID() });
+  }
+  const key = env.EMAIL_API_KEY ?? '';
+  return key === '' ? null : new ResendSender(key, env.EMAIL_FROM, fetcher);
+}
+
 /** Account services, or null until the email provider is configured. */
 function accounts(env: Env): AccountDeps | null {
-  const key = env.EMAIL_API_KEY ?? '';
-  if (key === '' || env.APP_URL === '' || env.EMAIL_FROM === '') return null;
+  const email = emailSender(env);
+  if (email === null || env.APP_URL === '' || env.EMAIL_FROM === '') return null;
   return {
-    email: new ResendSender(key, env.EMAIL_FROM, fetcher),
+    email,
     breach: new PwnedPasswords(fetcher),
     appUrl: env.APP_URL,
     passwordIterations: PBKDF2_ITERATIONS,

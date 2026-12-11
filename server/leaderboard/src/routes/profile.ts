@@ -44,6 +44,7 @@ import {
   type AuthContext,
 } from './account-context.ts';
 import { publicStatsOf } from './stats.ts';
+import { cookiePath } from '../services/api-path.ts';
 
 /** GET /me/profile */
 export async function getProfile(ctx: AuthContext): Promise<Response> {
@@ -134,7 +135,7 @@ export async function deleteSession(ctx: AuthContext): Promise<Response> {
   const { user, session } = await requireUser(ctx);
   const id = ctx.params[0] ?? '';
   if (!(await revokeSessionByPublicId(ctx.deps.db, user.id, id))) throw new HttpError(404, 'notFound', 'No such session');
-  if (publicSessionId(session.idHash) === id) return step('signedOut', 200, { 'set-cookie': clearedSessionCookie() });
+  if (publicSessionId(session.idHash) === id) return step('signedOut', 200, { 'set-cookie': clearedSessionCookie(cookiePath(ctx.request.url)) });
   return step('signedIn');
 }
 
@@ -157,7 +158,7 @@ export async function deleteAccount(ctx: AuthContext): Promise<Response> {
   await anonymiseAccount(ctx.deps.db, user.id, now);
   await audit(ctx.deps.db, user.id, 'self-delete', user.id, now);
   await ctx.accounts.email.send(noticeEmail(to, 'account-deleted', locale));
-  return step('signedOut', 200, { 'set-cookie': clearedSessionCookie() });
+  return step('signedOut', 200, { 'set-cookie': clearedSessionCookie(cookiePath(ctx.request.url)) });
 }
 
 /** GET /profiles/:nickname: private profiles show only the nickname. */

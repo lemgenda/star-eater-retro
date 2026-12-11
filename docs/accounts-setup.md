@@ -3,7 +3,9 @@
 These steps need the owner's accounts and cannot be done from the code.
 They follow the accepted decisions 1, 2 and 5 of `accounts-design.md`.
 Phase A works without them (nothing is exposed yet); phase B needs all
-three before sign-up can go live.
+three before sign-up can go live. The chosen setup on `lemgenda.hr`
+(cPanel site, Worker route, cPanel mailbox) is described step by step in
+`hosting-lemgenda.md`.
 
 ## 1. One site for the game and the API (decision 1)
 
@@ -23,9 +25,11 @@ Session cookies only work when the game page and the API share a site.
 
 ## 2. Email provider (decision 2)
 
-1. Create a Resend account and verify the domain. The Worker has a
-   Resend adapter; another provider needs a new `EmailSender` adapter in
-   `server/leaderboard/src/accounts/email.ts`.
+1. Either use a mailbox of the site's own mail host over SMTP (set
+   `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and the `SMTP_PASSWORD` secret,
+   adapter `server/leaderboard/src/accounts/smtp.ts`), or create a
+   Resend account and verify the domain (secret `EMAIL_API_KEY`). SMTP
+   wins when both are set.
 2. Add the SPF, DKIM and DMARC DNS records the provider shows.
 3. Use a sending address such as `no-reply@<domain>`, and set it as
    `EMAIL_FROM` in `server/leaderboard/wrangler.toml`.
@@ -37,7 +41,7 @@ Session cookies only work when the game page and the API share a site.
    npx wrangler secret put EMAIL_API_KEY
    ```
 
-Until `APP_URL`, `EMAIL_FROM` and the secret are all set, account routes
+Until `APP_URL`, `EMAIL_FROM` and a mail secret are all set, account routes
 answer 503 and the game shows "Accounts are not available yet".
 
 ## 3. Workers Paid plan (decision 5)

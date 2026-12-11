@@ -2,15 +2,25 @@ name = "star-eater-leaderboard"
 main = "src/worker.ts"
 compatibility_date = "2026-12-01"
 
+# The API answers on the game's own site, so the session cookie is
+# first-party (decision 1). Needs lemgenda.hr active on Cloudflare first.
+routes = [
+  { pattern = "lemgenda.hr/merry-fucking-xmas/api/*", zone_name = "lemgenda.hr" },
+]
+
 [vars]
-# Comma-separated list of origins allowed by CORS. Replace the first entry
-# with the GitHub Pages origin of the game (guide 8.19, one-time setup).
-ALLOWED_ORIGINS = "https://lemgenda.github.io,http://localhost:5173"
-# Accounts (docs/accounts-setup.md): the game URL for email links and the
-# sender address. Account routes stay off (503) until both are set and the
-# EMAIL_API_KEY secret exists.
-APP_URL = ""
-EMAIL_FROM = ""
+# Comma-separated list of origins allowed by CORS: the game on lemgenda.hr,
+# the GitHub Pages copy and the local dev server.
+ALLOWED_ORIGINS = "https://lemgenda.hr,https://lemgenda.github.io,http://localhost:5173"
+# Accounts (docs/hosting-lemgenda.md): the game URL for email links and the
+# sender. Account routes stay off (503) until the SMTP_PASSWORD secret
+# (or a Resend EMAIL_API_KEY) exists.
+APP_URL = "https://lemgenda.hr/merry-fucking-xmas/"
+EMAIL_FROM = "Star Eater Retro <star.eater@lemgenda.hr>"
+# The cPanel mailbox that sends the mail, over implicit TLS.
+SMTP_HOST = "mail.lemgenda.hr"
+SMTP_PORT = "465"
+SMTP_USER = "star.eater@lemgenda.hr"
 
 [[d1_databases]]
 binding = "DB"
@@ -23,5 +33,5 @@ migrations_dir = "migrations"
 crons = ["17 3 * * *"]
 
 # Secrets (never committed): npx wrangler secret put IP_HASH_SALT
-#                             npx wrangler secret put EMAIL_API_KEY
+#                             npx wrangler secret put SMTP_PASSWORD
 #                             npx wrangler secret put MFA_KEY
