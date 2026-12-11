@@ -165,113 +165,106 @@
   color: #ff7b88;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  body:not(.reduced-motion) .ending-victory .ending-stars {
-    animation: ending-warp 2.8s linear infinite;
-  }
-
-  body:not(.reduced-motion) .ending-fallen .ending-stars {
-    animation: ending-dim 9s ease-in-out infinite alternate;
-  }
-
-  body:not(.reduced-motion) .victory-ship {
-    animation: ending-triumph 6s ease-in-out infinite;
-  }
-
-  body:not(.reduced-motion) .fallen-ship {
-    animation: ending-drift 14s ease-in-out infinite alternate;
-  }
-
-  body:not(.reduced-motion) .firework {
-    animation: ending-firework 2.4s ease-out infinite;
-  }
-
-  body:not(.reduced-motion) .firework-2 {
-    animation-delay: 0.4s;
-  }
-
-  body:not(.reduced-motion) .firework-3 {
-    animation-delay: 0.9s;
-  }
-
-  body:not(.reduced-motion) .firework-4 {
-    animation-delay: 1.3s;
-  }
-
-  body:not(.reduced-motion) .firework-5 {
-    animation-delay: 1.7s;
-  }
-
-  body:not(.reduced-motion) .firework-6 {
-    animation-delay: 2.1s;
-  }
-
-  body:not(.reduced-motion) .threat-eye {
-    animation:
-      ending-eye-wake 1.5s ease-in 4.5s forwards,
-      ending-eye-blink 5s ease-in-out 6s infinite;
-  }
-
-  body:not(.reduced-motion) .ending-omen {
-    animation: ending-fade-in 1.5s ease-out 5s both;
-  }
-
-  body:not(.reduced-motion) .ending-title-victory {
-    animation: ending-glow 2.4s ease-in-out infinite alternate;
-  }
-
-  body:not(.reduced-motion) .ending-fallen ~ .ending-title {
-    animation: ending-fade-in 2s ease-out both;
-  }
-
-  body:not(.reduced-motion) .ending-fallen ~ .ending-line {
-    animation: ending-fade-in 2s ease-out 1.2s both;
-  }
-
-  body:not(.reduced-motion) .ember {
-    animation: ending-ember 5s ease-out infinite;
-  }
-
-  body:not(.reduced-motion) .ember:nth-child(odd) {
-    animation-duration: 6.5s;
-  }
-
-  body:not(.reduced-motion) .ember-2 {
-    animation-delay: 1.1s;
-  }
-
-  body:not(.reduced-motion) .ember-3 {
-    animation-delay: 2.6s;
-  }
-
-  body:not(.reduced-motion) .ember-4 {
-    animation-delay: 0.5s;
-  }
-
-  body:not(.reduced-motion) .ember-5 {
-    animation-delay: 3.4s;
-  }
-
-  body:not(.reduced-motion) .ember-6 {
-    animation-delay: 1.8s;
-  }
-
-  body:not(.reduced-motion) .ember-7 {
-    animation-delay: 4.1s;
-  }
-
-  body:not(.reduced-motion) .ember-8 {
-    animation-delay: 2.2s;
-  }
+body:not(.reduced-motion) .ending-victory .ending-stars {
+  animation: ending-warp 2.8s linear infinite;
 }
+
+body:not(.reduced-motion) .ending-fallen .ending-stars {
+  animation: ending-dim 9s ease-in-out infinite alternate;
+}
+
+body:not(.reduced-motion) .victory-ship {
+  animation: ending-triumph 6s ease-in-out infinite;
+}
+
+body:not(.reduced-motion) .fallen-ship {
+  animation: ending-drift 14s ease-in-out infinite alternate;
+}
+
+body:not(.reduced-motion) .firework {
+  animation: ending-firework 2.4s ease-out infinite;
+}
+
+body:not(.reduced-motion) .firework-2 {
+  animation-delay: 0.4s;
+}
+
+body:not(.reduced-motion) .firework-3 {
+  animation-delay: 0.9s;
+}
+
+body:not(.reduced-motion) .firework-4 {
+  animation-delay: 1.3s;
+}
+
+body:not(.reduced-motion) .firework-5 {
+  animation-delay: 1.7s;
+}
+
+body:not(.reduced-motion) .firework-6 {
+  animation-delay: 2.1s;
+}
+
+body:not(.reduced-motion) .threat-eye {
+  animation:
+    ending-eye-wake 1.5s ease-in 4.5s forwards,
+    ending-eye-blink 5s ease-in-out 6s infinite;
+}
+
+body:not(.reduced-motion) .ending-omen {
+  animation: ending-fade-in 1.5s ease-out 5s both;
+}
+
+body:not(.reduced-motion) .ending-title-victory {
+  animation: ending-glow 2.4s ease-in-out infinite alternate;
+}
+
+body:not(.reduced-motion) .ending-fallen ~ .ending-title {
+  animation: ending-fade-in 2s ease-out both;
+}
+
+body:not(.reduced-motion) .ending-fallen ~ .ending-line {
+  animation: ending-fade-in 2s ease-out 1.2s both;
+}
+
+body:not(.reduced-motion) .ember {
+  animation: ending-ember 5s ease-out infinite;
+}
+
+body:not(.reduced-motion) .ember:nth-child(odd) {
+  animation-duration: 6.5s;
+}
+
+body:not(.reduced-motion) .ember-2 {
+  animation-delay: 1.1s;
+}
+
+body:not(.reduced-motion) .ember-3 {
+  animation-delay: 2.6s;
+}
+
+body:not(.reduced-motion) .ember-4 {
+  animation-delay: 0.5s;
+}
+
+body:not(.reduced-motion) .ember-5 {
+  animation-delay: 3.4s;
+}
+
+body:not(.reduced-motion) .ember-6 {
+  animation-delay: 1.8s;
+}
+
+body:not(.reduced-motion) .ember-7 {
+  animation-delay: 4.1s;
+}
+
+body:not(.reduced-motion) .ember-8 {
+  animation-delay: 2.2s;
+}
+
 
 /* Without motion the eye is simply there, so the hint still reads. */
-@media (prefers-reduced-motion: reduce) {
-  .threat-eye {
-    opacity: 0.8;
-  }
-}
-
 body.reduced-motion .threat-eye {
   opacity: 0.8;
 }

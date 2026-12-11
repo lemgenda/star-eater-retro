@@ -1,8 +1,9 @@
 /**
  * Testing aids read from the page URL, honoured only by the dev server
  * (`import.meta.env.DEV`); production builds ignore them.
- * `?invincible` gives the player a permanent shield; `?level=N` starts the
- * campaign at level N (1 to 75), for reaching bosses and endings quickly.
+ * `?invincible` gives the player a permanent shield and starts at level
+ * 14, one level before the first boss; `?level=N` starts the campaign at
+ * level N (1 to 75) instead, for reaching any boss or ending quickly.
  * Either makes the run a practice run: never ranked or saved.
  */
 export interface DevOptions {
@@ -11,6 +12,8 @@ export interface DevOptions {
 }
 
 const MAX_LEVEL = 75;
+/** Where `?invincible` starts without `?level`: one level before the first boss. */
+export const INVINCIBLE_START_LEVEL = 14;
 
 function readLevel(params: URLSearchParams): number | null {
   const level = Number(params.get('level') ?? '');
@@ -20,5 +23,6 @@ function readLevel(params: URLSearchParams): number | null {
 export function readDevOptions(search: string, dev: boolean): DevOptions {
   if (!dev) return { invincible: false, startLevel: null };
   const params = new URLSearchParams(search);
-  return { invincible: params.has('invincible'), startLevel: readLevel(params) };
+  const invincible = params.has('invincible');
+  return { invincible, startLevel: readLevel(params) ?? (invincible ? INVINCIBLE_START_LEVEL : null) };
 }

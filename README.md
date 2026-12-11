@@ -23,6 +23,32 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.9.1] - 2026-12-11
+
+#### Features & Architecture (v0.9.1)
+
+- **[FEAT] Dev: `?invincible` Starts at Level 14**
+  (`js/modules/app/dev-options.ts`)
+  - **Mechanism**: Without `?level`, `readDevOptions` sets `startLevel` to
+    `INVINCIBLE_START_LEVEL` (14), one level before the first boss. An
+    explicit `?level=N` still wins.
+  - **Control Planes**: URL query on the dev server only.
+  - **Invariants & Config**: Still a practice run: never ranked or saved.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.9.1)
+
+- **[BOUNDARY] UI: Reduced Motion Is Opt-In Only** (`js/main.ts`,
+  `css/components/starfield.css`, `css/components/cutscene.css`,
+  `css/components/endings.css`)
+  - **Limitation**: The game no longer follows the system
+    `prefers-reduced-motion` setting; animation is part of play. The
+    documentation pages (`css/docs.css`) still follow it.
+  - **Enforcement**: Only the in-game `Reduce motion` setting (off by
+    default) adds `body.reduced-motion`, which still stills every CSS
+    animation, thins the flame and stops shake, so decorative motion can
+    always be stopped (WCAG 2.2.2).
+
 ### [v0.9.0] - 2026-12-11
 
 #### Features & Architecture (v0.9.0)

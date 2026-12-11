@@ -3,7 +3,7 @@
  * swoops in (letterbox bars, hazard stripes, glitching name); "defeat" plays
  * while it tumbles and explodes (name shatters, reward glows). The scene
  * length comes from --scene-duration, set from the level flow timings.
- * Blinks stay at 2 per second. Reduced motion shows the text without motion.
+ * Blinks stay at 2 per second. The Reduce motion setting shows the text without motion.
  */
 .cutscene {
   --scene-duration: 2.5s;
@@ -90,40 +90,39 @@
   opacity: 1;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  body:not(.reduced-motion) .cutscene[data-scene="intro"] .cutscene-bar,
-  body:not(.reduced-motion) .cutscene[data-scene="defeat"] .cutscene-bar {
-    animation: scene-bars var(--scene-duration) ease-in-out both;
-  }
-
-  body:not(.reduced-motion) .cutscene[data-scene="intro"] .cutscene-stripes {
-    animation: scene-stripes var(--scene-duration) linear both;
-  }
-
-  body:not(.reduced-motion) .cutscene[data-scene="intro"] .cutscene-kicker {
-    animation: scene-warning var(--scene-duration) steps(1, end) both;
-  }
-
-  body:not(.reduced-motion) .cutscene[data-scene="intro"] .cutscene-title {
-    animation: scene-glitch-in var(--scene-duration) ease-out both;
-  }
-
-  body:not(.reduced-motion) .cutscene[data-scene="intro"] .cutscene-sub {
-    animation: scene-rise var(--scene-duration) ease-out both;
-  }
-
-  body:not(.reduced-motion) .cutscene[data-scene="defeat"] .cutscene-kicker {
-    animation: scene-late-pop var(--scene-duration) ease-out both;
-  }
-
-  body:not(.reduced-motion) .cutscene[data-scene="defeat"] .cutscene-title {
-    animation: scene-shatter var(--scene-duration) ease-in both;
-  }
-
-  body:not(.reduced-motion) .cutscene[data-scene="defeat"] .cutscene-sub {
-    animation: scene-reward var(--scene-duration) ease-out both;
-  }
+body:not(.reduced-motion) .cutscene[data-scene="intro"] .cutscene-bar,
+body:not(.reduced-motion) .cutscene[data-scene="defeat"] .cutscene-bar {
+  animation: scene-bars var(--scene-duration) ease-in-out both;
 }
+
+body:not(.reduced-motion) .cutscene[data-scene="intro"] .cutscene-stripes {
+  animation: scene-stripes var(--scene-duration) linear both;
+}
+
+body:not(.reduced-motion) .cutscene[data-scene="intro"] .cutscene-kicker {
+  animation: scene-warning var(--scene-duration) steps(1, end) both;
+}
+
+body:not(.reduced-motion) .cutscene[data-scene="intro"] .cutscene-title {
+  animation: scene-glitch-in var(--scene-duration) ease-out both;
+}
+
+body:not(.reduced-motion) .cutscene[data-scene="intro"] .cutscene-sub {
+  animation: scene-rise var(--scene-duration) ease-out both;
+}
+
+body:not(.reduced-motion) .cutscene[data-scene="defeat"] .cutscene-kicker {
+  animation: scene-late-pop var(--scene-duration) ease-out both;
+}
+
+body:not(.reduced-motion) .cutscene[data-scene="defeat"] .cutscene-title {
+  animation: scene-shatter var(--scene-duration) ease-in both;
+}
+
+body:not(.reduced-motion) .cutscene[data-scene="defeat"] .cutscene-sub {
+  animation: scene-reward var(--scene-duration) ease-out both;
+}
+
 
 @keyframes scene-bars {
   0% {

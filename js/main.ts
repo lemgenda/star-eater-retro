@@ -91,7 +91,6 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
   const scores = new HighScoreModal(leaderboard, () => loadHighScores(storage));
-  const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
   const muteButton = byId('btn-mute', HTMLButtonElement);
   const muteIcon = byId('mute-icon', HTMLImageElement);
 
@@ -103,7 +102,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     audio.setVolume('music', settings.musicVolume);
     audio.setVolume('sfx', settings.sfxVolume);
     audio.setMuted(settings.muted);
-    const reduced = settings.reducedMotion || motionQuery.matches;
+    // Opt-in only: a game's motion is the point, so the system setting is not followed.
+    const reduced = settings.reducedMotion;
     renderer.reducedMotion = reduced;
     effects.reducedMotion = reduced;
     document.body.classList.toggle('readable-font', settings.readableFont);
@@ -118,7 +118,6 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     applySettings();
   };
   const settingsModal = new SettingsModal({ get: () => settings, change: changeSettings });
-  motionQuery.addEventListener('change', applySettings);
 
   const session = new GameSession(config, leaderboard, storage, {
     attach(world: World) {

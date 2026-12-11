@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readDevOptions } from '../../js/modules/app/dev-options.ts';
+import { INVINCIBLE_START_LEVEL, readDevOptions } from '../../js/modules/app/dev-options.ts';
 import { GameSession } from '../../js/modules/app/game-session.ts';
 import { isShielded, resolvePlayerHit } from '../../js/modules/combat/damage.ts';
 import { OfflineLeaderboard } from '../../js/modules/leaderboard/http-leaderboard.ts';
@@ -21,6 +21,8 @@ describe('dev options', () => {
   it('honours ?level=N from 1 to 75 only on the dev server', () => {
     expect(readDevOptions('?level=15', true).startLevel).toBe(15);
     expect(readDevOptions('?level=75&invincible', true)).toEqual({ invincible: true, startLevel: 75 });
+    expect(readDevOptions('?invincible', true).startLevel).toBe(INVINCIBLE_START_LEVEL);
+    expect(INVINCIBLE_START_LEVEL).toBe(14);
     for (const bad of ['?level=0', '?level=76', '?level=2.5', '?level=x', '']) {
       expect(readDevOptions(bad, true).startLevel).toBeNull();
     }
