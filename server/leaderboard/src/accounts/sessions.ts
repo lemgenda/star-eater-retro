@@ -4,6 +4,7 @@
  * sessions last 15 minutes and never slide. Rotation replaces the secret
  * on login and privilege change; revocation ends one or every session.
  */
+import * as z from 'zod';
 import { SESSION_TTL_MS, SETUP_SESSION_TTL_MS } from '../../../../shared/accounts-contract.ts';
 import type { SqlDatabase } from '../env.ts';
 import { sessionRowSchema } from '../services/rows.ts';
@@ -111,4 +112,46 @@ export function sessionSecretOf(cookieHeader: string | null): string | null {
     }
   }
   return null;
+}
+
+/** Length of the public session id: a prefix of the stored hash, never the cookie. */
+const PUBLIC_ID_LENGTH = 16;
+
+export const publicSessionId = (idHash: string): string => idHash.slice(0, PUBLIC_ID_LENGTH);
+
+export interface SessionListing {
+  readonly idHash: string;
+  readonly userAgent: string | null;
+  readonly createdAt: number;
+  readonly lastSeen: number;
+}
+
+const listingRowSchema = z.object({
+  id_hash: z.string(),
+  user_agent: z.string().nullable(),
+  created_at: z.number().int(),
+  last_seen: z.number().int(),
+});
+
+/** Live full sessions of one account, most recently used first. */
+export async function listSessions(db: SqlDatabase, userId: string, now: number): Promise<SessionListing[]> {
+  const { results } = await db
+    .prepare(
+      "SELECT id_hash, user_agent, created_at, last_seen FROM sessions WHERE user_id = ? AND kind = 'full' AND expires_at > ? ORDER BY last_seen DESC",
+    )
+    .bind(userId, now)
+    .all();
+  return results.map((row) => {
+    const r = listingRowSchema.parse(row);
+    return { idHash: r.id_hash, userAgent: r.user_agent, createdAt: r.created_at, lastSeen: r.last_seen };
+  });
+}
+
+/** End one of the account's own sessions by its public id; false when none matched. */
+export async function revokeSessionByPublicId(db: SqlDatabase, userId: string, publicId: string): Promise<boolean> {
+  const result = await db
+    .prepare('DELETE FROM sessions WHERE user_id = ? AND substr(id_hash, 1, ?) = ?')
+    .bind(userId, PUBLIC_ID_LENGTH, publicId)
+    .run();
+  return result.meta.changes > 0;
 }

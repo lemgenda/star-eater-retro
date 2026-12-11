@@ -86,7 +86,7 @@ export class AuthDialogs {
       );
       byId('setup-password', HTMLInputElement).value = '';
       this.#o.modals.close(this.#setup.dialog);
-      await this.#showMessage(t('auth.setupDone'));
+      await this.showMessage(t('auth.setupDone'));
       this.openSignIn();
     });
     this.#wire(this.#reset, async () => {
@@ -94,7 +94,7 @@ export class AuthDialogs {
       byId('reset-password', HTMLInputElement).value = '';
       this.#o.modals.close(this.#reset.dialog);
       this.#o.onAccount(null);
-      await this.#showMessage(t('auth.resetDone'));
+      await this.showMessage(t('auth.resetDone'));
       this.openSignIn();
     });
     byId('login-forgot', HTMLButtonElement).addEventListener('click', () => {
@@ -132,11 +132,16 @@ export class AuthDialogs {
         this.#open(this.#reset);
         return;
       }
+      if (link.purpose === 'email-change') {
+        await this.#o.api.confirmEmailChange(link.token);
+        await this.showMessage(t('profile.emailChanged'));
+        return;
+      }
       const result = await this.#o.api.useLink(link.purpose, link.token);
       if (typeof result === 'string') this.#open(this.#setup);
       else this.#o.onAccount(result);
     } catch (error) {
-      await this.#showMessage(authErrorText(error));
+      await this.showMessage(authErrorText(error));
     }
   }
 
@@ -165,10 +170,10 @@ export class AuthDialogs {
 
   #replaceWithMessage(p: FormParts, text: string): void {
     this.#o.modals.close(p.dialog);
-    void this.#showMessage(text);
+    void this.showMessage(text);
   }
 
-  #showMessage(text: string): Promise<string> {
+  showMessage(text: string): Promise<string> {
     setText(this.#messageText, text);
     return this.#o.modals.open(this.#message, { dismissable: true });
   }

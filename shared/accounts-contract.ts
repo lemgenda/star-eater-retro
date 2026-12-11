@@ -5,6 +5,7 @@
  * Free of DOM and Worker APIs.
  */
 import * as z from 'zod';
+import { COUNTRY_CODES } from './countries.ts';
 import { NAME_PATTERN } from './leaderboard-contract.ts';
 
 const MINUTE_MS = 60 * 1000;
@@ -161,3 +162,80 @@ export const meSchema = z.object({
 
 export type Me = z.infer<typeof meSchema>;
 export type NextStep = z.infer<typeof nextStepSchema>['next'];
+
+/** Largest avatar seed: avatars are generated from a 32-bit seed (decision 7). */
+export const AVATAR_SEED_MAX = 0xffff_ffff;
+export const avatarSeedSchema = z.int().min(0).max(AVATAR_SEED_MAX);
+
+/** GET /me/profile: the owner's own account and profile (design Section 9). */
+export const profileSchema = z.object({
+  nickname: z.string(),
+  email: z.string(),
+  tier: z.enum(TIERS),
+  avatarSeed: avatarSeedSchema,
+  country: z.enum(COUNTRY_CODES).nullable(),
+  locale: localeSchema,
+  public: z.boolean(),
+  joinedAt: z.int(),
+  /** When the nickname may change next; null when it may change now. */
+  nicknameChangeAt: z.int().nullable(),
+});
+
+/** PATCH /me/profile: any subset of the editable fields. */
+export const profileUpdateSchema = z
+  .object({
+    nickname: nicknameSchema,
+    avatarSeed: avatarSeedSchema,
+    country: z.enum(COUNTRY_CODES).nullable(),
+    locale: localeSchema,
+    public: z.boolean(),
+  })
+  .partial()
+  .refine((v) => Object.keys(v).length > 0, 'Nothing to change');
+
+/** POST /me/password: the current password is required again. */
+export const passwordChangeSchema = z.object({
+  current: z.string().min(1).max(PASSWORD_MAX),
+  next: passwordSchema,
+});
+
+/** POST /me/email: a confirmation link goes to the new address. */
+export const emailChangeRequestSchema = z.object({
+  email: emailSchema,
+  password: z.string().min(1).max(PASSWORD_MAX),
+  locale: localeSchema,
+});
+
+/** POST /auth/email-change: the link from the new address. */
+export const emailChangeConfirmSchema = z.object({ token: linkSecret });
+
+/** GET /me/sessions: signed-in devices; `id` is opaque and not the cookie. */
+export const sessionListSchema = z.object({
+  sessions: z.array(
+    z.object({
+      id: z.string(),
+      userAgent: z.string().nullable(),
+      createdAt: z.int(),
+      lastSeen: z.int(),
+      current: z.boolean(),
+    }),
+  ),
+});
+
+/** DELETE /me: the password confirms the deletion. */
+export const deleteAccountSchema = z.object({ password: z.string().min(1).max(PASSWORD_MAX) });
+
+/** GET /profiles/:nickname: private profiles show only the nickname. */
+export const publicProfileSchema = z.object({
+  nickname: z.string(),
+  public: z.boolean(),
+  tier: z.enum(TIERS).nullable(),
+  avatarSeed: avatarSeedSchema.nullable(),
+  country: z.enum(COUNTRY_CODES).nullable(),
+  joinedAt: z.int().nullable(),
+});
+
+export type Profile = z.infer<typeof profileSchema>;
+export type ProfileUpdate = z.infer<typeof profileUpdateSchema>;
+export type SessionInfo = z.infer<typeof sessionListSchema>['sessions'][number];
+export type PublicProfile = z.infer<typeof publicProfileSchema>;

@@ -12,6 +12,7 @@ export const AUDIT_ACTIONS = [
   'user-delete',
   'reset-sent',
   'score-hidden',
+  'self-delete',
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 

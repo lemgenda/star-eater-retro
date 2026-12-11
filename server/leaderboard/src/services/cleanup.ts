@@ -1,9 +1,11 @@
 /**
  * Daily cron: expire stale tickets, drop old unsubmitted runs, and delete
  * expired sessions, email links, old auth attempts and audit rows past
- * their retention (accounts design Section 7.4).
+ * their retention, and accounts deleted 30 days ago (accounts design
+ * Section 7.4).
  */
 import { TICKET_TTL_MS } from '../../../../shared/leaderboard-contract.ts';
+import { purgeDeletedAccounts } from '../accounts/account-deletion.ts';
 import type { SqlDatabase } from '../env.ts';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -16,6 +18,7 @@ export interface CleanupResult {
   readonly deleted: number;
   readonly sessions: number;
   readonly emailTokens: number;
+  readonly purgedAccounts: number;
 }
 
 export async function cleanup(db: SqlDatabase, now: number): Promise<CleanupResult> {
@@ -32,10 +35,12 @@ export async function cleanup(db: SqlDatabase, now: number): Promise<CleanupResu
   await db.prepare('DELETE FROM auth_attempts WHERE at < ?').bind(now - AUTH_ATTEMPTS_MS).run();
   await db.prepare('DELETE FROM audit_log WHERE created_at < ?').bind(now - AUDIT_MS).run();
   await db.prepare('DELETE FROM nickname_reservations WHERE until <= ?').bind(now).run();
+  const purgedAccounts = await purgeDeletedAccounts(db, now);
   return {
     expired: expired.meta.changes,
     deleted: deleted.meta.changes,
     sessions: sessions.meta.changes,
     emailTokens: emailTokens.meta.changes,
+    purgedAccounts,
   };
 }

@@ -23,6 +23,74 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.19.0] - 2026-12-11
+
+#### Features & Architecture (v0.19.0)
+
+- **[FEAT] Accounts: Profile, Password and Email Routes (Phase C)**
+  (`server/leaderboard/src/routes/profile.ts`,
+  `server/leaderboard/src/accounts/profiles.ts`)
+  - **Mechanism**: The owner reads and edits the profile; a nickname
+    change is allowed once per 30 days and reserves the old nickname for
+    30 days. Password changes need the current password and end other
+    sessions. Email changes send a link to the new address and notify the
+    old one after confirmation; a taken address gets no link but the same
+    202 answer. Re-entered passwords count towards the sign-in delay.
+  - **Control Planes**: API `GET, PATCH /v1/me/profile`,
+    `POST /v1/me/password`, `POST /v1/me/email`,
+    `POST /v1/auth/email-change`, `GET /v1/profiles/:nickname`.
+  - **Invariants & Config**: `NICKNAME_CHANGE_INTERVAL_MS`,
+    `NICKNAME_RESERVATION_MS`, `COUNTRY_CODES` in `shared/countries.ts`.
+  - **Status**: `ACTIVE` (answers 503 until accounts are configured)
+- **[FEAT] Accounts: Sessions List, Data Export and Deletion**
+  (`server/leaderboard/src/accounts/sessions.ts`,
+  `server/leaderboard/src/accounts/data-export.ts`,
+  `server/leaderboard/src/accounts/account-deletion.ts`)
+  - **Mechanism**: Devices are listed and revoked by a 16-character
+    public id (a prefix of the stored hash). Export returns every row
+    about the account without secrets or hashes. Deletion anonymises at
+    once: personal rows are removed, email and nickname cleared, scores
+    renamed `DeletedPilot`; the daily cron purges the account row after
+    30 days unless it authored a ban.
+  - **Control Planes**: API `GET /v1/me/sessions`,
+    `DELETE /v1/me/sessions/:id`, `GET /v1/me/export`, `DELETE /v1/me`.
+  - **Invariants & Config**: `PURGE_AFTER_MS` 30 days; audit action
+    `self-delete`; `CleanupResult.purgedAccounts`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Client: Profile Dialog and 8-bit Avatars**
+  (`js/modules/ui/profile-dialog.ts`, `js/modules/accounts/avatar.ts`,
+  `js/modules/ui/avatar-view.ts`)
+  - **Mechanism**: A mirrored 8x8 creature in two palette colours is
+    drawn from a 32-bit seed with the seeded `Rng`; reroll picks a new
+    seed. The dialog edits pilot details, password and email, lists
+    devices by short names such as "Firefox on Windows"
+    (`js/modules/accounts/device-name.ts`), downloads the export and
+    deletes the account behind a password and a confirmation tick.
+  - **Control Planes**: GUI `intro-profile`, `dlg-profile`, `dlg-delete`,
+    `profile-reroll`, `profile-export`, `profile-signout-all`.
+  - **Invariants & Config**: `AVATAR_SEED_MAX`; email links with
+    `#auth=email-change:<secret>` are confirmed on load.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.19.0)
+
+- **[BOUNDARY] Accounts: Admins Cannot Delete Themselves**
+  (`server/leaderboard/src/routes/profile.ts`)
+  - **Limitation**: An admin account must be demoted by another admin
+    before it can be deleted, so the last admin is never lost.
+  - **Enforcement**: HTTP 403 `forbidden` on `DELETE /v1/me`.
+- **[BOUNDARY] Accounts: Nickname Change Interval**
+  (`server/leaderboard/src/routes/profile.ts`)
+  - **Limitation**: One nickname change per 30 days.
+  - **Enforcement**: HTTP 429 `rateLimited` with `Retry-After`; the
+    client makes the field read-only and shows the next date.
+
+#### Terminology & Glossary (v0.19.0)
+
+- **[TERM] Public Session Id**: The first 16 hex characters of a
+  session's stored hash, used to list and revoke devices without exposing
+  the cookie.
+
 ### [v0.18.0] - 2026-12-11
 
 #### Features & Architecture (v0.18.0)

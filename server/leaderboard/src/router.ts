@@ -1,9 +1,11 @@
 /** Request dispatch: CORS gate, routes, and typed error mapping. */
 import { API_VERSION } from '../../../shared/leaderboard-contract.ts';
 import type { Deps } from './env.ts';
+import type { AuthContext } from './routes/account-context.ts';
 import * as auth from './routes/auth.ts';
 import { createRun } from './routes/create-run.ts';
 import { getBoard } from './routes/get-board.ts';
+import * as profile from './routes/profile.ts';
 import { submitScore } from './routes/submit-score.ts';
 import { corsHeaders, withHeaders } from './services/cors.ts';
 import { errorResponse, HttpError } from './services/http.ts';
@@ -12,19 +14,48 @@ import { log } from './services/log.ts';
 
 const BOARD_PATH = new RegExp(`^/${API_VERSION}/boards/([a-z-]+)$`);
 
-type AuthRoute = (ctx: auth.AuthContext) => Promise<Response>;
+interface AccountRoute {
+  readonly method: string;
+  readonly pattern: RegExp;
+  readonly handler: (ctx: AuthContext) => Promise<Response>;
+}
 
-const AUTH_ROUTES: Readonly<Record<string, AuthRoute>> = {
-  [`POST /${API_VERSION}/auth/register`]: auth.register,
-  [`POST /${API_VERSION}/auth/login-link`]: auth.loginLink,
-  [`POST /${API_VERSION}/auth/forgot`]: auth.forgot,
-  [`POST /${API_VERSION}/auth/link`]: auth.useLink,
-  [`POST /${API_VERSION}/auth/setup`]: auth.setup,
-  [`POST /${API_VERSION}/auth/login`]: auth.login,
-  [`POST /${API_VERSION}/auth/reset`]: auth.reset,
-  [`POST /${API_VERSION}/auth/logout`]: auth.logout,
-  [`GET /${API_VERSION}/me`]: auth.me,
-};
+/** Account routes; capture groups become `ctx.params`. */
+const accountRoute = (method: string, path: string, handler: AccountRoute['handler']): AccountRoute => ({
+  method,
+  pattern: new RegExp(`^/${API_VERSION}${path}$`),
+  handler,
+});
+
+const ACCOUNT_ROUTES: readonly AccountRoute[] = [
+  accountRoute('POST', '/auth/register', auth.register),
+  accountRoute('POST', '/auth/login-link', auth.loginLink),
+  accountRoute('POST', '/auth/forgot', auth.forgot),
+  accountRoute('POST', '/auth/link', auth.useLink),
+  accountRoute('POST', '/auth/setup', auth.setup),
+  accountRoute('POST', '/auth/login', auth.login),
+  accountRoute('POST', '/auth/reset', auth.reset),
+  accountRoute('POST', '/auth/logout', auth.logout),
+  accountRoute('POST', '/auth/email-change', auth.confirmEmailChange),
+  accountRoute('GET', '/me', auth.me),
+  accountRoute('DELETE', '/me', profile.deleteAccount),
+  accountRoute('GET', '/me/profile', profile.getProfile),
+  accountRoute('PATCH', '/me/profile', profile.patchProfile),
+  accountRoute('POST', '/me/password', profile.changePassword),
+  accountRoute('POST', '/me/email', profile.requestEmailChange),
+  accountRoute('GET', '/me/sessions', profile.getSessions),
+  accountRoute('DELETE', '/me/sessions/([0-9a-f]{16})', profile.deleteSession),
+  accountRoute('GET', '/me/export', profile.exportData),
+  accountRoute('GET', '/profiles/([^/]{1,64})', profile.getPublicProfile),
+];
+
+function matchAccountRoute(method: string, path: string): { route: AccountRoute; params: string[] } | null {
+  for (const route of ACCOUNT_ROUTES) {
+    const match = route.method === method ? route.pattern.exec(path) : null;
+    if (match !== null) return { route, params: match.slice(1) };
+  }
+  return null;
+}
 
 /** The API also answers under the `api` prefix when routed on the game's own domain (decision 1). */
 const API_PREFIX = '/api';
@@ -34,10 +65,11 @@ const apiPath = (pathname: string): string =>
 async function route(request: Request, deps: Deps): Promise<Response> {
   const url = new URL(request.url);
   const path = apiPath(url.pathname);
-  const authRoute = AUTH_ROUTES[`${request.method} ${path}`];
-  if (authRoute !== undefined) {
+  const account = matchAccountRoute(request.method, path);
+  if (account !== null) {
     if (deps.accounts === null) throw new HttpError(503, 'unavailable', 'Accounts are not available yet');
-    return authRoute({ deps, accounts: deps.accounts, clientHash: await ipHash(deps.salt, clientIp(request)), request });
+    const clientHash = await ipHash(deps.salt, clientIp(request));
+    return account.route.handler({ deps, accounts: deps.accounts, clientHash, request, params: account.params });
   }
   if (request.method === 'POST' && path === `/${API_VERSION}/runs`) {
     return createRun(request, deps, await ipHash(deps.salt, clientIp(request)));

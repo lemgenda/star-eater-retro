@@ -1,7 +1,8 @@
 # Accounts, Roles, Saves and Statistics: Design
 
 Status: all owner decisions in Section 14 accepted on 2026-12-11. Phases
-A (foundations) and B (sign-up and sign-in) are built; see Section 15.
+A (foundations), B (sign-up and sign-in) and C (profile) are built; see
+Section 15.
 
 ## 1. Abstract
 
@@ -337,7 +338,13 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `POST /auth/reset`              | anyone     | New password from a link    |
 | `POST /auth/logout`             | full       | End this or every session   |
 | `GET /me`                       | full       | Account, tier, rights       |
+| `GET /me/profile`               | full       | Own profile                 |
 | `PATCH /me/profile`             | full       | Profile and ship colours    |
+| `POST /me/password`             | full       | Change password             |
+| `POST /me/email`                | full       | Send an email-change link   |
+| `POST /auth/email-change`       | anyone     | Confirm a new address       |
+| `GET /me/sessions`              | full       | Signed-in devices           |
+| `DELETE /me/sessions/:id`       | full       | Sign one device out         |
 | `GET /me/export`                | full       | Data export                 |
 | `DELETE /me`                    | full       | Delete the account          |
 | `GET, PUT /me/saves/:slot`      | tier       | Load and write saves        |
@@ -467,3 +474,26 @@ entry, like the Endless evolution.
 - Client: sign-up, sign-in, forgot, setup, new-password and message
   dialogs, the account line on the title screen, EN and HR strings, and
   draft `legal.html` and `legal-hr.html` awaiting the owner's approval.
+
+### 15.3 Phase C: profile
+
+- Profile dialog from the title screen: avatar, nickname, tier, join
+  date and email; nickname (one change per 30 days, the old one reserved
+  for 30 days), avatar reroll, country (ISO codes in `shared/countries.ts`,
+  names from `Intl.DisplayNames`), email language and public or private.
+- Generated 8-bit avatars: a 32-bit seed draws a mirrored 8x8 creature in
+  two palette colours (`js/modules/accounts/avatar.ts`).
+- Change password (current password required; other sessions end; a
+  notice email without links) and change email (current password; a link
+  to the new address; the old one is told once it changes; a taken
+  address gets no link but the same answer).
+- Signed-in devices with "sign out" per device and everywhere; devices are
+  listed by a 16-character public id, never the cookie.
+- Export: every row about the account as JSON, without password, session,
+  link or email hashes.
+- Delete: password plus a confirmation tick. Personal rows go at once,
+  email and nickname are cleared, scores keep the name `DeletedPilot`,
+  and the daily cron removes the account row after 30 days. An admin
+  cannot delete their own account, which also protects the last admin.
+- Public profile by nickname: private profiles show only the nickname.
+- Re-entering a password counts towards the sign-in failure delay.

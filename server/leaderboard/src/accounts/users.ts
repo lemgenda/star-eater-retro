@@ -98,3 +98,14 @@ export async function completeSetup(db: SqlDatabase, userId: string, d: SetupDet
 export async function setPasswordHash(db: SqlDatabase, userId: string, passwordHash: string, now: number): Promise<void> {
   await db.prepare('UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?').bind(passwordHash, now, userId).run();
 }
+
+export async function changeEmail(db: SqlDatabase, userId: string, email: string, emailHash: string, now: number): Promise<void> {
+  await db
+    .prepare('UPDATE users SET email = ?, email_hash = ?, updated_at = ? WHERE id = ?')
+    .bind(email, emailHash, now, userId)
+    .run();
+}
+
+export async function findUserByNickname(db: SqlDatabase, nickname: string): Promise<UserRow | null> {
+  return parseUser(await db.prepare(`${SELECT_USER} WHERE u.nickname = ?`).bind(nickname).first());
+}

@@ -1,0 +1,55 @@
+/**
+ * Account deletion (design Sections 7.4 and 11). Deleting anonymises the
+ * account at once: personal rows go, the email and nickname are cleared,
+ * and leaderboard scores keep a neutral label. The daily cron removes the
+ * remaining account row after 30 days.
+ */
+import type { SqlDatabase } from '../env.ts';
+
+/** Board name shown for scores of deleted accounts (fits `NAME_PATTERN`). */
+export const DELETED_NAME = 'DeletedPilot';
+export const PURGE_AFTER_MS = 30 * 24 * 60 * 60 * 1000;
+
+/** Tables whose rows belong to one account and leave with it. */
+const PERSONAL_TABLES = [
+  'profiles',
+  'saves',
+  'stats',
+  'play_sessions',
+  'daily_logins',
+  'user_achievements',
+  'sessions',
+  'email_tokens',
+  'nickname_reservations',
+] as const;
+
+export async function anonymiseAccount(db: SqlDatabase, userId: string, now: number): Promise<void> {
+  await db.batch([
+    ...PERSONAL_TABLES.map((table) => db.prepare(`DELETE FROM ${table} WHERE user_id = ?`).bind(userId)),
+    db.prepare('UPDATE scores SET name = ? WHERE user_id = ?').bind(DELETED_NAME, userId),
+    db
+      .prepare(
+        "UPDATE users SET email = '', email_hash = ?, nickname = NULL, password_hash = NULL, nickname_changed_at = NULL, status = 'deleted', updated_at = ? WHERE id = ?",
+      )
+      .bind(`deleted:${userId}`, now, userId),
+  ]);
+}
+
+/** Accounts deleted 30 or more days ago, not named as a ban's author. */
+const PURGEABLE =
+  "SELECT id FROM users WHERE status = 'deleted' AND updated_at < ? AND id NOT IN (SELECT by_user FROM bans)";
+
+/** Remove what is left of old deleted accounts; returns how many went. */
+export async function purgeDeletedAccounts(db: SqlDatabase, now: number): Promise<number> {
+  const before = now - PURGE_AFTER_MS;
+  // Clear every reference first; the final delete is safe to repeat if it fails.
+  await db.batch([
+    db.prepare(`DELETE FROM consents WHERE user_id IN (${PURGEABLE})`).bind(before),
+    db.prepare(`DELETE FROM bans WHERE user_id IN (${PURGEABLE})`).bind(before),
+    db.prepare(`UPDATE scores SET user_id = NULL WHERE user_id IN (${PURGEABLE})`).bind(before),
+    db.prepare(`UPDATE runs SET user_id = NULL WHERE user_id IN (${PURGEABLE})`).bind(before),
+    db.prepare(`UPDATE audit_log SET actor_id = NULL WHERE actor_id IN (${PURGEABLE})`).bind(before),
+  ]);
+  const gone = await db.prepare(`DELETE FROM users WHERE id IN (${PURGEABLE})`).bind(before).run();
+  return gone.meta.changes;
+}

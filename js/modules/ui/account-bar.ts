@@ -9,6 +9,7 @@ import { takeAuthLink } from '../accounts/auth-link.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { AuthDialogs } from './auth-dialogs.ts';
 import { byId, setText } from './dom.ts';
+import { ProfileDialog } from './profile-dialog.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
 
@@ -17,8 +18,10 @@ export class AccountBar {
   readonly #label = byId('intro-account', HTMLElement);
   readonly #signIn = byId('intro-signin', HTMLButtonElement);
   readonly #signOut = byId('intro-signout', HTMLButtonElement);
+  readonly #profileButton = byId('intro-profile', HTMLButtonElement);
   readonly #api: AccountsApi;
   readonly #dialogs: AuthDialogs;
+  readonly #profile: ProfileDialog;
   #me: Me | null = null;
 
   constructor(apiBase: string, modals: ModalController) {
@@ -35,8 +38,24 @@ export class AccountBar {
     this.#signIn.addEventListener('click', () => {
       this.#dialogs.openSignIn();
     });
+    this.#profile = new ProfileDialog({
+      api: this.#api,
+      modals,
+      message: (text) => this.#dialogs.showMessage(text),
+      onSignedOut: () => {
+        this.#me = null;
+        this.render();
+      },
+      onRenamed: (nickname) => {
+        if (this.#me !== null) this.#me = { ...this.#me, nickname };
+        this.render();
+      },
+    });
     this.#signOut.addEventListener('click', () => {
       void this.#dialogs.signOut();
+    });
+    this.#profileButton.addEventListener('click', () => {
+      void this.#profile.open();
     });
     this.#bar.hidden = false;
   }
@@ -63,5 +82,6 @@ export class AccountBar {
     setText(this.#label, me === null ? '' : t('auth.signedInAs', { name: me.nickname, tier: t(`auth.tier.${me.tier}`) }));
     this.#signIn.hidden = me !== null;
     this.#signOut.hidden = me === null;
+    this.#profileButton.hidden = me === null;
   }
 }

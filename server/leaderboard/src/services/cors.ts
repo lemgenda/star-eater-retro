@@ -27,7 +27,7 @@ export function corsHeaders(request: Request, allowed: readonly string[]): Recor
   if (!allowed.includes(origin)) return null;
   return {
     'access-control-allow-origin': origin,
-    'access-control-allow-methods': 'GET, POST, OPTIONS',
+    'access-control-allow-methods': 'GET, POST, PATCH, DELETE, OPTIONS',
     'access-control-allow-headers': 'content-type',
     // Session cookies travel with requests from the allowed origins only.
     'access-control-allow-credentials': 'true',

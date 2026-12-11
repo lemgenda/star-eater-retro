@@ -3,20 +3,24 @@
  * stays in the fragment, so it never reaches a server log). The page reads
  * it once and removes it from the address bar and history.
  */
-export type AuthLinkPurpose = 'setup' | 'login' | 'reset';
+export const AUTH_LINK_PURPOSES = ['setup', 'login', 'reset', 'email-change'] as const;
+export type AuthLinkPurpose = (typeof AUTH_LINK_PURPOSES)[number];
 
 export interface AuthLink {
   readonly purpose: AuthLinkPurpose;
   readonly token: string;
 }
 
-const PATTERN = /^#auth=(setup|login|reset):([A-Za-z0-9_-]{43})$/;
+const PATTERN = /^#auth=([a-z-]+):([A-Za-z0-9_-]{43})$/;
+
+const isPurpose = (value: string | undefined): value is AuthLinkPurpose =>
+  AUTH_LINK_PURPOSES.some((p) => p === value);
 
 export function parseAuthLink(hash: string): AuthLink | null {
   const match = PATTERN.exec(hash);
   const purpose = match?.[1];
   const token = match?.[2];
-  if (token === undefined || (purpose !== 'setup' && purpose !== 'login' && purpose !== 'reset')) return null;
+  if (token === undefined || !isPurpose(purpose)) return null;
   return { purpose, token };
 }
 

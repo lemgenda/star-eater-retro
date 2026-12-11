@@ -5,92 +5,55 @@
  * every address.
  */
 import {
-  can,
+  emailChangeConfirmSchema,
   emailRequestSchema,
   linkRequestSchema,
   loginRequestSchema,
   logoutRequestSchema,
   registerRequestSchema,
   resetRequestSchema,
-  RIGHTS,
   setupRequestSchema,
-  tierOf,
-  type EmailTokenPurpose,
-  type Me,
-  type NextStep,
 } from '../../../../shared/accounts-contract.ts';
 import { checkEmailSend, checkLogin, recordAttempt } from '../accounts/auth-limits.ts';
-import { linkEmail, linkUrl, type MailLocale } from '../accounts/email-templates.ts';
-import { consumeEmailToken, issueEmailToken } from '../accounts/email-tokens.ts';
+import { noticeEmail } from '../accounts/email-templates.ts';
+import { consumeEmailToken } from '../accounts/email-tokens.ts';
 import { hashPassword, needsRehash, verifyPassword } from '../accounts/passwords.ts';
 import { sha256Hex } from '../accounts/secrets.ts';
 import {
   clearedSessionCookie,
   createSession,
-  readSession,
   revokeAllSessions,
   revokeSession,
   sessionCookie,
-  sessionSecretOf,
-  type Session,
 } from '../accounts/sessions.ts';
 import {
+  changeEmail,
   completeSetup,
   createPendingUser,
   findUserByEmailHash,
   getUser,
   nicknameAvailable,
   setPasswordHash,
-  type UserRow,
 } from '../accounts/users.ts';
-import type { AccountDeps, Deps } from '../env.ts';
-import { HttpError, json, readJson } from '../services/http.ts';
+import { HttpError, json } from '../services/http.ts';
 import { isBlocked } from '../services/name-filter.ts';
-
-export interface AuthContext {
-  readonly deps: Deps;
-  readonly accounts: AccountDeps;
-  readonly clientHash: string | null;
-  readonly request: Request;
-}
+import {
+  currentSession,
+  meOf,
+  parse,
+  rejectBreached,
+  requireUser,
+  sendLink,
+  step,
+  userAgent,
+  type AuthContext,
+} from './account-context.ts';
 
 /** A dummy hash verified when the address is unknown, so timing does not reveal it. */
 const dummyHash = (iterations: number): string =>
   `pbkdf2-sha256$${String(iterations)}$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`;
 
-async function parse<T>(request: Request, schema: { safeParse(v: unknown): { success: true; data: T } | { success: false } }): Promise<T> {
-  const parsed = schema.safeParse(await readJson(request));
-  if (!parsed.success) throw new HttpError(400, 'badRequest', 'Invalid request body');
-  return parsed.data;
-}
-
-const step = (next: NextStep, status = 200, headers: Record<string, string> = {}): Response => json({ next }, status, headers);
-
-const userAgent = (request: Request): string | null => request.headers.get('user-agent');
-
-export function meOf(user: UserRow): Me {
-  const tier = tierOf({ role: user.role, endlessUnlocked: user.endless_unlocked === 1 });
-  return {
-    nickname: user.nickname ?? '',
-    role: user.role,
-    tier,
-    rights: RIGHTS.filter((r) => can(tier, r)),
-    locale: user.locale ?? 'en',
-  };
-}
-
-async function currentSession(ctx: AuthContext): Promise<Session | null> {
-  const secret = sessionSecretOf(ctx.request.headers.get('cookie'));
-  return secret === null ? null : readSession(ctx.deps.db, secret, ctx.deps.now());
-}
-
-async function sendLink(ctx: AuthContext, user: UserRow, emailHash: string, purpose: EmailTokenPurpose, locale: MailLocale): Promise<void> {
-  const now = ctx.deps.now();
-  const secret = await issueEmailToken(ctx.deps.db, user.id, purpose, now);
-  await ctx.accounts.email.send(linkEmail(user.email, purpose, linkUrl(ctx.accounts.appUrl, purpose, secret), locale));
-  await recordAttempt(ctx.deps.db, emailHash, 'email-sent', now);
-  if (ctx.clientHash !== null) await recordAttempt(ctx.deps.db, ctx.clientHash, 'email-sent', now);
-}
+const linkInvalid = (): HttpError => new HttpError(400, 'linkInvalid', 'This link has expired or was already used');
 
 /** POST /auth/register: a setup link for a new address, a sign-in link for a known one. */
 export async function register(ctx: AuthContext): Promise<Response> {
@@ -104,8 +67,10 @@ export async function register(ctx: AuthContext): Promise<Response> {
     await createPendingUser(ctx.deps.db, id, body.email, emailHash, ['signup-link', 'terms', 'privacy', 'age-16'], now, ctx.clientHash);
     user = await getUser(ctx.deps.db, id);
   }
-  if (user?.status === 'pending') await sendLink(ctx, user, emailHash, 'setup', body.locale);
-  else if (user?.status === 'active') await sendLink(ctx, user, emailHash, 'login', body.locale);
+  if (user?.status === 'pending' || user?.status === 'active') {
+    const purpose = user.status === 'pending' ? 'setup' : 'login';
+    await sendLink(ctx, { userId: user.id, to: user.email, emailHash, purpose, locale: body.locale });
+  }
   return step('checkEmail', 202);
 }
 
@@ -124,7 +89,7 @@ async function sendIfActive(ctx: AuthContext, purpose: 'login' | 'reset'): Promi
   const emailHash = await sha256Hex(body.email);
   await checkEmailSend(ctx.deps.db, emailHash, ctx.clientHash, ctx.deps.now());
   const user = await findUserByEmailHash(ctx.deps.db, emailHash);
-  if (user?.status === 'active') await sendLink(ctx, user, emailHash, purpose, body.locale);
+  if (user?.status === 'active') await sendLink(ctx, { userId: user.id, to: user.email, emailHash, purpose, locale: body.locale });
   return step('checkEmail', 202);
 }
 
@@ -135,7 +100,7 @@ export async function useLink(ctx: AuthContext): Promise<Response> {
   const consumed = await consumeEmailToken(ctx.deps.db, body.token, body.purpose, now);
   const user = consumed === null ? null : await getUser(ctx.deps.db, consumed.userId);
   const wanted = body.purpose === 'setup' ? 'pending' : 'active';
-  if (user?.status !== wanted) throw new HttpError(400, 'linkInvalid', 'This link has expired or was already used');
+  if (user?.status !== wanted) throw linkInvalid();
   const kind = body.purpose === 'setup' ? 'setup' : 'full';
   const issued = await createSession(ctx.deps.db, user.id, kind, now, userAgent(ctx.request));
   const cookie = { 'set-cookie': sessionCookie(issued.secret, issued.session.expiresAt, now) };
@@ -153,9 +118,7 @@ export async function setup(ctx: AuthContext): Promise<Response> {
   if (!(await nicknameAvailable(ctx.deps.db, body.nickname, session.userId, now))) {
     throw new HttpError(409, 'conflict', 'That nickname is taken');
   }
-  if (await ctx.accounts.breach.isBreached(body.password)) {
-    throw new HttpError(400, 'weakPassword', 'This password appears in known data breaches');
-  }
+  await rejectBreached(ctx, body.password);
   const passwordHash = await hashPassword(body.password, ctx.accounts.passwordIterations);
   const avatarSeed = ctx.deps.seed();
   await completeSetup(
@@ -193,12 +156,10 @@ export async function login(ctx: AuthContext): Promise<Response> {
 export async function reset(ctx: AuthContext): Promise<Response> {
   const body = await parse(ctx.request, resetRequestSchema);
   const now = ctx.deps.now();
-  if (await ctx.accounts.breach.isBreached(body.password)) {
-    throw new HttpError(400, 'weakPassword', 'This password appears in known data breaches');
-  }
+  await rejectBreached(ctx, body.password);
   const consumed = await consumeEmailToken(ctx.deps.db, body.token, 'reset', now);
   const user = consumed === null ? null : await getUser(ctx.deps.db, consumed.userId);
-  if (user?.status !== 'active') throw new HttpError(400, 'linkInvalid', 'This link has expired or was already used');
+  if (user?.status !== 'active') throw linkInvalid();
   await setPasswordHash(ctx.deps.db, user.id, await hashPassword(body.password, ctx.accounts.passwordIterations), now);
   await revokeAllSessions(ctx.deps.db, user.id);
   return step('login', 200, { 'set-cookie': clearedSessionCookie() });
@@ -217,8 +178,20 @@ export async function logout(ctx: AuthContext): Promise<Response> {
 
 /** GET /me: the signed-in account, its tier and rights. */
 export async function me(ctx: AuthContext): Promise<Response> {
-  const session = await currentSession(ctx);
-  const user = session?.kind === 'full' ? await getUser(ctx.deps.db, session.userId) : null;
-  if (user?.status !== 'active') throw new HttpError(401, 'unauthorized', 'Not signed in');
-  return json(meOf(user));
+  return json(meOf((await requireUser(ctx)).user));
+}
+
+/** POST /auth/email-change: confirm a new address from its link; the old one is told. */
+export async function confirmEmailChange(ctx: AuthContext): Promise<Response> {
+  const body = await parse(ctx.request, emailChangeConfirmSchema);
+  const now = ctx.deps.now();
+  const consumed = await consumeEmailToken(ctx.deps.db, body.token, 'email-change', now);
+  const user = consumed === null ? null : await getUser(ctx.deps.db, consumed.userId);
+  const newEmail = consumed?.newEmail ?? null;
+  if (user?.status !== 'active' || newEmail === null) throw linkInvalid();
+  const newHash = await sha256Hex(newEmail);
+  if ((await findUserByEmailHash(ctx.deps.db, newHash)) !== null) throw new HttpError(409, 'conflict', 'That address already has an account');
+  await changeEmail(ctx.deps.db, user.id, newEmail, newHash, now);
+  await ctx.accounts.email.send(noticeEmail(user.email, 'email-changed', user.locale ?? 'en'));
+  return step('signedIn');
 }

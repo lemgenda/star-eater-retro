@@ -195,6 +195,7 @@
         <p class="account-bar" id="intro-account-bar" hidden>
           <span id="intro-account"></span>
           <button type="button" class="button button-small" id="intro-signin" data-i18n="auth.signin">Sign in</button>
+          <button type="button" class="button button-small" id="intro-profile" hidden data-i18n="auth.profile">Profile</button>
           <button type="button" class="button button-small" id="intro-signout" hidden data-i18n="auth.signout">Sign out</button>
         </p>
         <div class="modal-actions">
@@ -402,6 +403,124 @@
         <p class="form-error" id="reset-error" role="alert"></p>
         <div class="modal-actions">
           <button type="submit" class="button button-primary" data-i18n="reset.submit">Save password</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-profile" class="modal modal-wide" aria-labelledby="profile-title">
+      <div class="modal-body profile">
+        <div class="profile-head">
+          <span class="profile-avatar" id="profile-avatar"></span>
+          <div>
+            <h2 id="profile-title">Profile</h2>
+            <p class="note" id="profile-meta"></p>
+          </div>
+        </div>
+
+        <form class="auth-form" id="profile-form">
+          <h3 data-i18n="profile.details">Pilot details</h3>
+          <p class="field">
+            <label for="profile-nickname" data-i18n="setup.nickname">Nickname</label>
+            <input id="profile-nickname" name="nickname" type="text" required minlength="3" maxlength="12" autocomplete="nickname" spellcheck="false" aria-describedby="profile-nickname-hint">
+            <small id="profile-nickname-hint"></small>
+          </p>
+          <p class="field">
+            <button type="button" class="button button-small" id="profile-reroll" data-i18n="profile.reroll">New avatar</button>
+          </p>
+          <p class="field">
+            <label for="profile-country" data-i18n="profile.country">Country</label>
+            <select id="profile-country" name="country" autocomplete="country"></select>
+          </p>
+          <p class="field">
+            <label for="profile-locale" data-i18n="profile.locale">Email language</label>
+            <select id="profile-locale" name="locale">
+              <option value="en" lang="en">English</option>
+              <option value="hr" lang="hr">Hrvatski</option>
+            </select>
+          </p>
+          <p class="field field-check">
+            <input id="profile-public" name="public" type="checkbox">
+            <label for="profile-public" data-i18n="setup.public">Show my profile to other players</label>
+          </p>
+          <p class="form-error" id="profile-error" role="alert"></p>
+          <div class="modal-actions">
+            <button type="submit" class="button button-primary" data-i18n="profile.save">Save profile</button>
+          </div>
+        </form>
+
+        <form class="auth-form" id="password-form">
+          <h3 data-i18n="profile.passwordHeading">Change password</h3>
+          <p class="field">
+            <label for="password-current" data-i18n="profile.currentPassword">Current password</label>
+            <input id="password-current" name="current" type="password" required maxlength="128" autocomplete="current-password">
+          </p>
+          <p class="field">
+            <label for="password-next" data-i18n="profile.newPassword">New password</label>
+            <input id="password-next" name="next" type="password" required minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="password-next-hint">
+            <small id="password-next-hint" data-i18n="setup.passwordHint">At least 12 characters. A phrase of several words is easy to remember.</small>
+          </p>
+          <p class="form-error" id="password-error" role="alert"></p>
+          <div class="modal-actions">
+            <button type="submit" class="button" data-i18n="reset.submit">Save password</button>
+          </div>
+        </form>
+
+        <form class="auth-form" id="email-form">
+          <h3 data-i18n="profile.emailHeading">Change email</h3>
+          <p class="field">
+            <label for="email-new" data-i18n="profile.newEmail">New email</label>
+            <input id="email-new" name="email" type="email" required maxlength="254" autocomplete="email" spellcheck="false">
+          </p>
+          <p class="field">
+            <label for="email-password" data-i18n="profile.currentPassword">Current password</label>
+            <input id="email-password" name="password" type="password" required maxlength="128" autocomplete="current-password">
+          </p>
+          <p class="form-error" id="email-error" role="alert"></p>
+          <div class="modal-actions">
+            <button type="submit" class="button" data-i18n="signup.submit">Send link</button>
+          </div>
+        </form>
+
+        <section class="auth-form" aria-labelledby="devices-title">
+          <h3 id="devices-title" data-i18n="profile.devices">Signed-in devices</h3>
+          <ul class="session-list" id="profile-sessions"></ul>
+          <p class="form-error" id="devices-error" role="alert"></p>
+          <div class="modal-actions">
+            <button type="button" class="button" id="profile-signout-all" data-i18n="profile.signOutAll">Sign out everywhere</button>
+          </div>
+        </section>
+
+        <section class="auth-form" aria-labelledby="data-title">
+          <h3 id="data-title" data-i18n="profile.data">Your data</h3>
+          <p class="form-error" id="data-error" role="alert"></p>
+          <div class="modal-actions">
+            <button type="button" class="button" id="profile-export" data-i18n="profile.export">Download my data</button>
+            <button type="button" class="button button-danger" id="profile-delete" data-i18n="profile.delete">Delete account</button>
+          </div>
+        </section>
+
+        <div class="modal-actions">
+          <button type="button" class="button button-primary" id="profile-close" data-i18n="profile.close">Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-delete" class="modal" aria-labelledby="delete-title">
+      <form class="modal-body auth-form" id="delete-form">
+        <h2 id="delete-title" data-i18n="delete.heading">Delete your account?</h2>
+        <p data-i18n="delete.body">Your profile, saves, statistics and sign-ins are removed at once and cannot be restored. Leaderboard scores stay, shown as a deleted pilot.</p>
+        <p class="field">
+          <label for="delete-password" data-i18n="profile.currentPassword">Current password</label>
+          <input id="delete-password" name="password" type="password" required maxlength="128" autocomplete="current-password">
+        </p>
+        <p class="field field-check">
+          <input id="delete-confirm" name="confirm" type="checkbox" required>
+          <label for="delete-confirm" data-i18n="delete.confirm">I understand this cannot be undone.</label>
+        </p>
+        <p class="form-error" id="delete-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="submit" class="button button-danger" data-i18n="delete.submit">Delete my account</button>
+          <button type="button" class="button" id="delete-cancel" data-i18n="delete.cancel">Keep my account</button>
         </div>
       </form>
     </dialog>

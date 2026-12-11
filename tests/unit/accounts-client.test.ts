@@ -12,7 +12,8 @@ describe('parseAuthLink', () => {
 
   it('ignores anything else', () => {
     expect(parseAuthLink('')).toBeNull();
-    expect(parseAuthLink(`#auth=email-change:${SECRET}`)).toBeNull();
+    expect(parseAuthLink(`#auth=email-change:${SECRET}`)).toEqual({ purpose: 'email-change', token: SECRET });
+    expect(parseAuthLink(`#auth=admin:${SECRET}`)).toBeNull();
     expect(parseAuthLink(`#auth=login:${SECRET}x`)).toBeNull();
   });
 });

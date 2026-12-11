@@ -25,3 +25,67 @@
   align-items: center;
   color: var(--muted);
 }
+
+.profile h3 {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.profile .auth-form {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--muted);
+}
+
+.profile-head {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.profile-avatar {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+}
+
+.avatar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--muted);
+  border-radius: var(--radius);
+  image-rendering: pixelated;
+}
+
+.session-list {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.session-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.button-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.form-error[data-ok] {
+  color: var(--focus);
+}
+
+.profile .field > .button {
+  justify-self: start;
+}

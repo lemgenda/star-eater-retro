@@ -4,8 +4,20 @@
  * request includes credentials and the Worker decides what the player may
  * do.
  */
-import type * as z from 'zod';
-import { meSchema, nextStepSchema, type Me, type NextStep } from '../../../shared/accounts-contract.ts';
+import * as z from 'zod';
+import {
+  meSchema,
+  nextStepSchema,
+  profileSchema,
+  publicProfileSchema,
+  sessionListSchema,
+  type Me,
+  type NextStep,
+  type Profile,
+  type ProfileUpdate,
+  type PublicProfile,
+  type SessionInfo,
+} from '../../../shared/accounts-contract.ts';
 import { API_VERSION, errorResponseSchema, type ErrorCode } from '../../../shared/leaderboard-contract.ts';
 import { errorContext, logger } from '../core/logger.ts';
 
@@ -37,7 +49,7 @@ export class AccountsApi {
     this.#fetch = fetchImpl;
   }
 
-  async #request<T>(path: string, schema: z.ZodType<T>, body?: unknown): Promise<T> {
+  async #request<T>(path: string, schema: z.ZodType<T>, body?: unknown, method = body === undefined ? 'GET' : 'POST'): Promise<T> {
     const controller = new AbortController();
     const timer = setTimeout(() => {
       controller.abort();
@@ -45,7 +57,7 @@ export class AccountsApi {
     let response: Response;
     try {
       response = await this.#fetch(`${this.#base}/${API_VERSION}${path}`, {
-        method: body === undefined ? 'GET' : 'POST',
+        method,
         credentials: 'include',
         signal: controller.signal,
         headers: { 'content-type': 'application/json' },
@@ -78,8 +90,8 @@ export class AccountsApi {
     return parsed.data;
   }
 
-  async #step(path: string, body: unknown): Promise<NextStep> {
-    return (await this.#request(path, nextStepSchema, body)).next;
+  async #step(path: string, body: unknown, method = 'POST'): Promise<NextStep> {
+    return (await this.#request(path, nextStepSchema, body, method)).next;
   }
 
   register(email: string, locale: Locale): Promise<NextStep> {
@@ -124,5 +136,47 @@ export class AccountsApi {
       if (error instanceof AccountsError && (error.code === 'unauthorized' || error.code === 'unavailable')) return null;
       throw error;
     }
+  }
+
+  profile(): Promise<Profile> {
+    return this.#request('/me/profile', profileSchema);
+  }
+
+  updateProfile(update: ProfileUpdate): Promise<Profile> {
+    return this.#request('/me/profile', profileSchema, update, 'PATCH');
+  }
+
+  changePassword(current: string, next: string): Promise<NextStep> {
+    return this.#step('/me/password', { current, next });
+  }
+
+  requestEmailChange(email: string, password: string, locale: Locale): Promise<NextStep> {
+    return this.#step('/me/email', { email, password, locale });
+  }
+
+  confirmEmailChange(token: string): Promise<NextStep> {
+    return this.#step('/auth/email-change', { token });
+  }
+
+  async sessions(): Promise<SessionInfo[]> {
+    return (await this.#request('/me/sessions', sessionListSchema)).sessions;
+  }
+
+  endSession(id: string): Promise<NextStep> {
+    return this.#step(`/me/sessions/${encodeURIComponent(id)}`, undefined, 'DELETE');
+  }
+
+  /** The data export as pretty-printed JSON text, ready to save. */
+  async exportData(): Promise<string> {
+    const data = await this.#request('/me/export', z.record(z.string(), z.unknown()));
+    return JSON.stringify(data, null, 2);
+  }
+
+  deleteAccount(password: string): Promise<NextStep> {
+    return this.#step('/me', { password }, 'DELETE');
+  }
+
+  publicProfile(nickname: string): Promise<PublicProfile> {
+    return this.#request(`/profiles/${encodeURIComponent(nickname)}`, publicProfileSchema);
   }
 }

@@ -1,0 +1,153 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { profileSchema, publicProfileSchema, sessionListSchema } from '../../../shared/accounts-contract.ts';
+import { errorResponseSchema } from '../../../shared/leaderboard-contract.ts';
+import { DELETED_NAME, PURGE_AFTER_MS } from '../src/accounts/account-deletion.ts';
+import { cleanup } from '../src/services/cleanup.ts';
+import { BREACHED, harness, PASSWORD, type Harness } from './helpers/account-harness.ts';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+let h: Harness;
+
+beforeEach(async () => {
+  h = await harness();
+  await h.signUp();
+});
+
+const errorOf = async (res: Response): Promise<string> => errorResponseSchema.parse(await res.json()).error;
+const profile = async (): Promise<ReturnType<typeof profileSchema.parse>> =>
+  profileSchema.parse(await (await h.call('GET', '/me/profile')).json());
+const count = (sql: string): number => Number(h.db.raw.exec(sql)[0]?.values[0]?.[0]);
+
+describe('profile', () => {
+  it('shows the owner their account and edits it', async () => {
+    const before = await profile();
+    expect(before).toMatchObject({ nickname: 'StarAce', email: 'ace@example.com', tier: 'pilot', public: false, country: null });
+    const res = await h.call('PATCH', '/me/profile', { country: 'HR', locale: 'hr', public: true, avatarSeed: 77 });
+    expect(profileSchema.parse(await res.json())).toMatchObject({ country: 'HR', locale: 'hr', public: true, avatarSeed: 77 });
+  });
+
+  it('rejects unknown countries and empty edits', async () => {
+    expect((await h.call('PATCH', '/me/profile', { country: 'XX' })).status).toBe(400);
+    expect((await h.call('PATCH', '/me/profile', {})).status).toBe(400);
+  });
+
+  it('changes the nickname once per 30 days and reserves the old one', async () => {
+    const first = await h.call('PATCH', '/me/profile', { nickname: 'NovaAce' });
+    expect(profileSchema.parse(await first.json()).nicknameChangeAt).toBe(h.deps.clock + 30 * DAY_MS);
+    const again = await h.call('PATCH', '/me/profile', { nickname: 'Comet' });
+    expect(again.status).toBe(429);
+    h.cookie = '';
+    await h.signUp('two@example.com', 'Rival');
+    expect((await h.call('PATCH', '/me/profile', { nickname: 'starace' })).status).toBe(409);
+  });
+
+  it('needs a full session', async () => {
+    h.cookie = '';
+    expect(await errorOf(await h.call('GET', '/me/profile'))).toBe('unauthorized');
+  });
+});
+
+describe('password and email', () => {
+  it('changes the password, keeps this session and ends the others', async () => {
+    const mine = h.cookie;
+    await h.call('POST', '/auth/login', { email: 'ace@example.com', password: PASSWORD });
+    const other = h.cookie;
+    h.cookie = mine;
+    expect((await h.call('POST', '/me/password', { current: 'wrong one', next: 'a brand new passphrase' })).status).toBe(401);
+    expect(await errorOf(await h.call('POST', '/me/password', { current: PASSWORD, next: BREACHED }))).toBe('weakPassword');
+    expect((await h.call('POST', '/me/password', { current: PASSWORD, next: 'a brand new passphrase' })).status).toBe(200);
+    expect(h.outbox.sent.at(-1)?.subject).toContain('password was changed');
+    expect((await h.call('GET', '/me')).status).toBe(200);
+    h.cookie = other;
+    expect((await h.call('GET', '/me')).status).toBe(401);
+  });
+
+  it('moves to a new address only after its link is used, and tells the old one', async () => {
+    const res = await h.call('POST', '/me/email', { email: 'new@example.com', password: PASSWORD, locale: 'en' });
+    expect(res.status).toBe(202);
+    expect(h.outbox.sent.at(-1)?.to).toBe('new@example.com');
+    const { purpose, token } = h.outbox.lastLink();
+    expect(purpose).toBe('email-change');
+    expect((await profile()).email).toBe('ace@example.com');
+    expect((await h.call('POST', '/auth/email-change', { token })).status).toBe(200);
+    expect((await profile()).email).toBe('new@example.com');
+    expect(h.outbox.sent.at(-1)).toMatchObject({ to: 'ace@example.com' });
+    h.cookie = '';
+    expect((await h.call('POST', '/auth/login', { email: 'new@example.com', password: PASSWORD })).status).toBe(200);
+  });
+
+  it('gives no link for an address that already has an account', async () => {
+    const sent = h.outbox.sent.length;
+    h.cookie = '';
+    await h.signUp('taken@example.com', 'Taken');
+    const afterSignup = h.outbox.sent.length;
+    const res = await h.call('POST', '/me/email', { email: 'ace@example.com', password: PASSWORD, locale: 'en' });
+    expect(res.status).toBe(202);
+    expect(h.outbox.sent.length).toBe(afterSignup);
+    expect(afterSignup).toBeGreaterThan(sent);
+  });
+});
+
+describe('sessions', () => {
+  it('lists devices and signs one out', async () => {
+    const mine = h.cookie;
+    await h.call('POST', '/auth/login', { email: 'ace@example.com', password: PASSWORD });
+    h.cookie = mine;
+    const { sessions } = sessionListSchema.parse(await (await h.call('GET', '/me/sessions')).json());
+    expect(sessions).toHaveLength(2);
+    const other = sessions.find((s) => !s.current);
+    expect(other?.id).toMatch(/^[0-9a-f]{16}$/);
+    expect((await h.call('DELETE', `/me/sessions/${other?.id ?? ''}`)).status).toBe(200);
+    expect(sessionListSchema.parse(await (await h.call('GET', '/me/sessions')).json()).sessions).toHaveLength(1);
+    expect((await h.call('DELETE', '/me/sessions/0000000000000000')).status).toBe(404);
+  });
+});
+
+describe('export and deletion', () => {
+  it('exports the account without secrets', async () => {
+    const res = await h.call('GET', '/me/export');
+    expect(res.headers.get('content-disposition')).toContain('attachment');
+    const text = await res.text();
+    expect(text).toContain('ace@example.com');
+    expect(text).not.toContain('pbkdf2');
+    expect(text).not.toContain('email_hash');
+    expect(text).not.toContain('id_hash');
+  });
+
+  it('anonymises at once and removes the rest after 30 days', async () => {
+    expect((await h.call('DELETE', '/me', { password: 'wrong one' })).status).toBe(401);
+    const res = await h.call('DELETE', '/me', { password: PASSWORD });
+    expect(res.status).toBe(200);
+    expect(h.cookie).toBe('');
+    expect(h.outbox.sent.at(-1)).toMatchObject({ to: 'ace@example.com' });
+    expect(count("SELECT COUNT(*) FROM users WHERE status = 'deleted' AND email = '' AND nickname IS NULL")).toBe(1);
+    expect(count('SELECT COUNT(*) FROM profiles')).toBe(0);
+    expect(count('SELECT COUNT(*) FROM sessions')).toBe(0);
+    expect((await h.call('POST', '/auth/login', { email: 'ace@example.com', password: PASSWORD })).status).toBe(401);
+    // The address and nickname are free again for a new account.
+    await h.signUp('ace@example.com', 'NewAce');
+    await cleanup(h.db, h.deps.clock + PURGE_AFTER_MS + DAY_MS);
+    expect(count("SELECT COUNT(*) FROM users WHERE status = 'deleted'")).toBe(0);
+    expect(DELETED_NAME).toMatch(/^[A-Za-z0-9 _-]{1,12}$/);
+  });
+});
+
+describe('public profiles', () => {
+  it('shows a private profile as a nickname only', async () => {
+    const res = await h.call('GET', '/profiles/starace');
+    expect(publicProfileSchema.parse(await res.json())).toEqual({
+      nickname: 'StarAce',
+      public: false,
+      tier: null,
+      avatarSeed: null,
+      country: null,
+      joinedAt: null,
+    });
+    await h.call('PATCH', '/me/profile', { public: true, country: 'HR' });
+    h.cookie = '';
+    const shown = publicProfileSchema.parse(await (await h.call('GET', '/profiles/StarAce')).json());
+    expect(shown).toMatchObject({ public: true, tier: 'pilot', country: 'HR' });
+    expect((await h.call('GET', '/profiles/Nobody')).status).toBe(404);
+  });
+});
