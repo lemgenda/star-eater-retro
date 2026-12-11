@@ -1097,6 +1097,10 @@ loops are seamless and need no audio files.
   browsers block audio until a gesture. High scores plays the `victory`
   (winner) theme while open, then returns to the theme that was playing.
   The pause menu, including Settings opened from it, is silent.
+- **Hidden page:** on any screen, all audio is suspended while the page is
+  hidden (another tab in front, window minimised) and resumes when it is
+  shown again, so a second open copy of the game never plays under the
+  one in use.
 - **Timing:** a Web Worker metronome drives the scheduler (falling back to
   a main-thread timer), so throttled timers on a busy or background page
   do not starve the music. If the browser suspends the audio engine while

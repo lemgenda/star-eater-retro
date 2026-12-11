@@ -54,6 +54,10 @@ class RecordingAudio implements AudioPort {
   setPaused(paused: boolean): void {
     this.paused.push(paused);
   }
+  readonly hidden: boolean[] = [];
+  setHidden(hidden: boolean): void {
+    this.hidden.push(hidden);
+  }
   readonly thrust: number[] = [];
   setThrust(level: number): void {
     this.thrust.push(level);

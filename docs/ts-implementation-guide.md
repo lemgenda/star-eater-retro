@@ -875,6 +875,7 @@ export interface AudioPort {
   setMusicIntensity(level: number): void;  // boss phase - 1
   setThrust(level: number): void;     // engine loop, 0 to 1
   setPaused(paused: boolean): void;   // suspends every sound
+  setHidden(hidden: boolean): void;   // page hidden: also suspends
   setMuted(muted: boolean): void;
   setVolume(bus: Bus, value: number): void;
 }
@@ -899,6 +900,11 @@ export interface AudioPort {
   suspended while the game is not paused, retrying on the next gesture.
 - Pause suspends the `AudioContext`, so music, effects and the engine stop
   together and resume in place; `unlock()` does not resume while paused.
+  `setHidden` (from `visibilitychange`, on every screen) does the same;
+  the context resumes only when it is neither paused nor hidden.
+- A theme switch cuts every scheduled note: one already sounding fades
+  over 30 ms, one queued in the look-ahead window is dropped. Voice gains
+  start at 0, so a cut never falls back to a `GainNode`'s default of 1.
 - No sound before a user gesture: `unlock()` runs from the intro Start
   button.
 - `audio-director.ts` maps domain events to sounds and music (design spec

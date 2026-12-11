@@ -198,6 +198,23 @@ describe('SynthAudio', () => {
     expect(calls.at(-1)).toBe('resume');
   });
 
+  it('stays silent while the page is hidden, on any screen, until neither hidden nor paused', async () => {
+    const calls: string[] = [];
+    vi.stubGlobal('AudioContext', fakeAudioContext(calls));
+    const audio = new SynthAudio();
+    await audio.unlock();
+    audio.playMusic('level');
+    calls.length = 0;
+    audio.setHidden(true);
+    audio.play('ui-click');
+    expect(calls).toEqual(['suspend']);
+    audio.setPaused(true);
+    audio.setHidden(false);
+    expect(calls).not.toContain('resume');
+    audio.setPaused(false);
+    expect(calls.at(-1)).toBe('resume');
+  });
+
   it('keeps the synthesised effects when no recording format is playable or loads', async () => {
     const calls: string[] = [];
     vi.stubGlobal('AudioContext', fakeAudioContext(calls));

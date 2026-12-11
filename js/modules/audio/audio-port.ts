@@ -18,6 +18,8 @@ export interface AudioPort {
   setThrust(level: number): void;
   /** Silence everything (music and effects) while the game is paused. */
   setPaused(paused: boolean): void;
+  /** Silence everything while the page is hidden (another tab, minimised), on every screen. */
+  setHidden(hidden: boolean): void;
   setMuted(muted: boolean): void;
   setVolume(bus: Bus, value: number): void;
 }
@@ -30,6 +32,7 @@ export const silentAudio: AudioPort = {
   setMusicIntensity: () => undefined,
   setThrust: () => undefined,
   setPaused: () => undefined,
+  setHidden: () => undefined,
   setMuted: () => undefined,
   setVolume: () => undefined,
 };
