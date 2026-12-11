@@ -1,0 +1,40 @@
+/**
+ * @vitest-environment jsdom
+ */
+import { beforeEach, describe, expect, it } from 'vitest';
+import type { MyStats } from '../../shared/stats-contract.ts';
+import type { StatsApi } from '../../js/modules/accounts/stats-api.ts';
+import { byId } from '../../js/modules/ui/dom.ts';
+import { setLocale } from '../../js/modules/ui/i18n.ts';
+import { duration, StatsPanel } from '../../js/modules/ui/stats-panel.ts';
+import { loadIndexHtml } from '../helpers/dom-doubles.ts';
+
+const MINE: MyStats = {
+  stats: { 'kills.total': 42, 'time.active': 3720, 'shots.starBlaster': 10, 'hits.starBlaster': 9, 'bosses.skullReaper': 2 },
+  streak: { current: 3, best: 5 },
+  longestSessionS: 1800,
+  achievements: [{ id: 'firstBlood', earnedAt: 1, showcased: true }],
+};
+
+beforeEach(() => {
+  loadIndexHtml();
+  setLocale('en');
+});
+
+describe('stats panel', () => {
+  it('shows the numbers, masks hidden badges and limits the showcase', async () => {
+    const shown: string[][] = [];
+    const api = { mine: () => Promise.resolve(MINE), showcase: (ids: string[]) => Promise.resolve(void shown.push(ids)) } as unknown as StatsApi;
+    const panel = new StatsPanel(api);
+    await panel.load();
+    expect(duration(3720)).toBe('1 h 2 min');
+    expect(byId('stats-streak', HTMLElement).textContent).toBe('Daily streak: 3 days (best 5)');
+    expect(byId('stats-list', HTMLElement).textContent).toContain('90% of 10 shots');
+    const badges = byId('stats-badges', HTMLUListElement);
+    expect(badges.textContent).toContain('Hidden achievement');
+    expect(badges.textContent).not.toContain('Untouchable');
+    const first = badges.querySelector<HTMLInputElement>('input[value=firstBlood]');
+    expect(first?.checked).toBe(true);
+    expect(badges.querySelector<HTMLInputElement>('input[value=veteran]')?.disabled).toBe(true);
+  });
+});

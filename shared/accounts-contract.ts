@@ -5,6 +5,7 @@
  * Free of DOM and Worker APIs.
  */
 import * as z from 'zod';
+import { publicStatsSchema } from './stats-contract.ts';
 import { COUNTRY_CODES } from './countries.ts';
 import { NAME_PATTERN } from './leaderboard-contract.ts';
 
@@ -240,6 +241,8 @@ export const publicProfileSchema = z.object({
   avatarSeed: avatarSeedSchema.nullable(),
   country: z.enum(COUNTRY_CODES).nullable(),
   joinedAt: z.int().nullable(),
+  /** Kills, play time, bosses, streak and shown badges; null on a private profile. */
+  stats: publicStatsSchema.nullable(),
 });
 
 export type Profile = z.infer<typeof profileSchema>;

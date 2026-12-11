@@ -41,6 +41,7 @@ import {
   tierOfUser,
   type AuthContext,
 } from './account-context.ts';
+import { publicStatsOf } from './stats.ts';
 
 /** GET /me/profile */
 export async function getProfile(ctx: AuthContext): Promise<Response> {
@@ -165,6 +166,7 @@ export async function getPublicProfile(ctx: AuthContext): Promise<Response> {
     avatarSeed: shown ? row.avatar_seed : null,
     country: shown ? row.country : null,
     joinedAt: shown ? row.created_at : null,
+    stats: shown ? await publicStatsOf(ctx.deps.db, user.id, ctx.deps.now()) : null,
   };
   return json(profile);
 }

@@ -137,3 +137,54 @@
   width: 100%;
   text-align: start;
 }
+
+/* Statistics and achievements in the profile (accounts phase G). */
+.stats-panel {
+  margin-block-end: 1.5rem;
+}
+
+.stats-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.stats-list dd {
+  margin: 0;
+}
+
+.badge-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.badge-list label {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  grid-template-rows: auto auto;
+  gap: 0 0.5rem;
+  align-items: center;
+}
+
+.badge-list input,
+.badge-list img {
+  grid-row: span 2;
+}
+
+.badge-list img {
+  image-rendering: pixelated;
+}
+
+.badge-list small {
+  grid-column: 3;
+}
+
+.badge-locked img {
+  filter: grayscale(1);
+  opacity: 0.5;
+}

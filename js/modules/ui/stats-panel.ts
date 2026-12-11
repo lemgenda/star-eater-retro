@@ -1,0 +1,128 @@
+/**
+ * Statistics and achievements in the profile dialog (design Sections 8
+ * and 9, phase G): the daily streak, the main numbers, every achievement
+ * with its badge (hidden ones stay masked until earned), and the choice of
+ * up to 3 earned badges to show on the public profile.
+ */
+import { ACHIEVEMENTS, SHOWCASE_MAX, type MyStats } from '../../../shared/stats-contract.ts';
+import type { StatsApi } from '../accounts/stats-api.ts';
+import { errorContext, logger } from '../core/logger.ts';
+import { achievementDesc, achievementName } from './achievement-text.ts';
+import { byId, setText } from './dom.ts';
+import { t } from './i18n.ts';
+
+const badgeUrls = import.meta.glob<string>('../../../assets/images/design/achievement-*.svg', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const badgeUrl = (icon: string): string => badgeUrls[`../../../assets/images/design/${icon}.svg`] ?? '';
+
+/** Whole hours and minutes, for play time. */
+export function duration(seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  return t('stats.duration', { hours: Math.floor(minutes / 60), minutes: minutes % 60 });
+}
+
+/** The number rows of the panel: label and value, in order. */
+export function statRows(mine: MyStats): [string, string][] {
+  const s = mine.stats;
+  const shots = s['shots.starBlaster'] ?? 0;
+  const hits = s['hits.starBlaster'] ?? 0;
+  const bosses = Object.entries(s)
+    .filter(([k]) => k.startsWith('bosses.'))
+    .reduce((sum, [, v]) => sum + v, 0);
+  return [
+    [t('stats.kills'), String(s['kills.total'] ?? 0)],
+    [t('stats.time'), duration(s['time.active'] ?? 0)],
+    [t('stats.longest'), duration(mine.longestSessionS)],
+    [t('stats.accuracy'), shots === 0 ? t('stats.none') : t('stats.accuracyValue', { percent: Math.round((hits / shots) * 100), shots })],
+    [t('stats.bosses'), String(bosses)],
+    [t('stats.deaths'), String(s['deaths'] ?? 0)],
+    [t('stats.sectors'), String(s['sectors.cleared'] ?? 0)],
+  ];
+}
+
+export class StatsPanel {
+  readonly #api: StatsApi;
+  readonly #status = byId('stats-status', HTMLElement);
+  readonly #list = byId('stats-list', HTMLElement);
+  readonly #badges = byId('stats-badges', HTMLUListElement);
+  readonly #error = byId('stats-badges-error', HTMLElement);
+
+  constructor(api: StatsApi) {
+    this.#api = api;
+    this.#badges.addEventListener('change', (event) => {
+      if (event.target instanceof HTMLInputElement) void this.#saveShowcase(event.target);
+    });
+  }
+
+  /** Load and draw the account's statistics; failures show in the panel. */
+  async load(): Promise<void> {
+    setText(this.#status, t('stats.loading'));
+    setText(this.#error, '');
+    try {
+      this.render(await this.#api.mine());
+      setText(this.#status, '');
+    } catch (error) {
+      logger.warning('stats.loadFailed', errorContext(error));
+      setText(this.#status, t('stats.failed'));
+    }
+  }
+
+  render(mine: MyStats): void {
+    setText(byId('stats-streak', HTMLElement), t('stats.streak', { current: mine.streak.current, best: mine.streak.best }));
+    const rows = statRows(mine).flatMap(([label, value]) => {
+      const dt = document.createElement('dt');
+      dt.textContent = label;
+      const dd = document.createElement('dd');
+      dd.textContent = value;
+      return [dt, dd];
+    });
+    this.#list.replaceChildren(...rows);
+    const earned = new Map(mine.achievements.map((a) => [a.id, a]));
+    this.#badges.replaceChildren(
+      ...ACHIEVEMENTS.map((def) => {
+        const got = earned.get(def.id);
+        const masked = def.hidden && got === undefined;
+        const li = document.createElement('li');
+        li.className = got === undefined ? 'badge badge-locked' : 'badge';
+        const img = document.createElement('img');
+        img.src = badgeUrl(def.icon);
+        img.alt = '';
+        img.width = 32;
+        img.height = 32;
+        const label = document.createElement('label');
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.value = def.id;
+        box.disabled = got === undefined;
+        box.checked = got?.showcased === true;
+        const name = document.createElement('strong');
+        name.textContent = masked ? t('stats.hiddenBadge') : achievementName(def.id);
+        const desc = document.createElement('small');
+        desc.textContent = masked ? '' : achievementDesc(def.id);
+        label.append(box, img, name, desc);
+        li.append(label);
+        return li;
+      }),
+    );
+  }
+
+  async #saveShowcase(changed: HTMLInputElement): Promise<void> {
+    const ids = [...this.#badges.querySelectorAll<HTMLInputElement>('input:checked')].map((b) => b.value);
+    if (ids.length > SHOWCASE_MAX) {
+      changed.checked = false;
+      setText(this.#error, t('stats.showcaseTooMany'));
+      return;
+    }
+    try {
+      await this.#api.showcase(ids);
+      setText(this.#error, t('stats.showcaseSaved'));
+    } catch (error) {
+      logger.warning('stats.showcaseFailed', errorContext(error));
+      changed.checked = !changed.checked;
+      setText(this.#error, t('stats.showcaseFailed'));
+    }
+  }
+}

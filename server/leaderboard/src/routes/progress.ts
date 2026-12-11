@@ -24,13 +24,8 @@ import { HttpError, json } from '../services/http.ts';
 import { log } from '../services/log.ts';
 import { elapsedSeconds, issueResumeTicket, openTicket } from '../services/run-tickets.ts';
 import { validateSubmission } from '../services/score-validator.ts';
-import { parse, requireUser, tierOfUser, type AuthContext, type SignedIn } from './account-context.ts';
-
-async function requireRight(ctx: AuthContext, right: Right): Promise<SignedIn> {
-  const signedIn = await requireUser(ctx);
-  if (!can(tierOfUser(signedIn.user), right)) throw new HttpError(403, 'forbidden', 'Not allowed for this tier');
-  return signedIn;
-}
+import { parse, requireRight, tierOfUser, type AuthContext } from './account-context.ts';
+import { awardAchievements } from './stats.ts';
 
 const rightOfSlot = (slot: SaveSlot): Right => {
   if (isManualSlot(slot)) return 'saveTokens';
@@ -76,6 +71,7 @@ export async function postTokenGain(ctx: AuthContext): Promise<Response> {
     log('warning', 'token.gainRefused', { runId: body.runId, kind: body.kind, playS });
     throw new HttpError(422, 'implausible', 'No token gain allowed now');
   }
+  await awardAchievements(ctx.deps.db, user.id, ctx.deps.now());
   return json(await tokensOf(ctx.deps.db, user.id));
 }
 

@@ -3,7 +3,7 @@
  * the signed-in user, and sending a link email. Kept apart from the
  * routes so auth, profile and later admin routes depend on one module.
  */
-import { can, RIGHTS, tierOf, type EmailTokenPurpose, type Me, type NextStep } from '../../../../shared/accounts-contract.ts';
+import { can, RIGHTS, tierOf, type EmailTokenPurpose, type Me, type NextStep, type Right } from '../../../../shared/accounts-contract.ts';
 import { checkLogin, recordAttempt } from '../accounts/auth-limits.ts';
 import { linkEmail, linkUrl, type MailLocale } from '../accounts/email-templates.ts';
 import { issueEmailToken } from '../accounts/email-tokens.ts';
@@ -67,6 +67,13 @@ export async function requireUser(ctx: AuthContext): Promise<SignedIn> {
   const user = session?.kind === 'full' ? await getUser(ctx.deps.db, session.userId) : null;
   if (session === null || user?.status !== 'active') throw new HttpError(401, 'unauthorized', 'Not signed in');
   return { session, user };
+}
+
+/** A signed-in user whose tier has `right`; 403 otherwise. */
+export async function requireRight(ctx: AuthContext, right: Right): Promise<SignedIn> {
+  const signedIn = await requireUser(ctx);
+  if (!can(tierOfUser(signedIn.user), right)) throw new HttpError(403, 'forbidden', 'Not allowed for this tier');
+  return signedIn;
 }
 
 export interface LinkMail {

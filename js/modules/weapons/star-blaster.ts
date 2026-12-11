@@ -65,18 +65,21 @@ function hit(world: World, shot: PlayerShot): void {
     if (distance(enemy.pos, shot.pos) > r + enemy.def.size * 0.4) continue;
     damageEnemy(world, enemy, shot.damage, 'starBlaster');
     shot.dead = true;
+    world.events.enqueue('shot:hit', { target: 'enemy' });
     return;
   }
   for (const proj of world.projectiles) {
     if (proj.dead || distance(proj.pos, shot.pos) > r + proj.radius) continue;
     proj.dead = true;
     shot.dead = true;
+    world.events.enqueue('shot:hit', { target: 'projectile' });
     return;
   }
   for (const boss of world.bosses) {
     if (boss.dead || boss.move.fade > 0) continue;
     if (distance(boss.pos, shot.pos) > r + boss.def.size * 0.4) continue;
     shot.dead = true;
+    world.events.enqueue('shot:hit', { target: 'boss' });
     // Campaign bosses are immune (decision 4); Endless bosses take weapon damage (design 5.3).
     if (world.run.mode === 'endless') damageBossBy(world, boss, shot.damage);
     else world.events.enqueue('shot:deflected', { pos: { ...shot.pos } });

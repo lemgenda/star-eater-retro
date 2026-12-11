@@ -23,6 +23,77 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.23.0] - 2026-12-11
+
+#### Features & Architecture (v0.23.0)
+
+- **[FEAT] Accounts: Statistics with Plausibility Bounds**
+  (`shared/stats-contract.ts`, `server/leaderboard/src/accounts/stats.ts`,
+  `server/leaderboard/src/routes/stats.ts`)
+  - **Mechanism**: `STAT_FAMILIES` gives every stat a rate $r$; a report
+    with active time $t$ may add at most $r \cdot (t + 5)$ to each stat.
+    Each page load is a play session whose summed active time may not
+    exceed its wall time plus 10 s; the Worker adds `time.active` itself.
+  - **Control Planes**: API `POST /v1/me/stats`, `GET /v1/me/stats`.
+  - **Invariants & Config**: `KILL_CAUSES` moved to the shared contract
+    (re-exported by `world/events.ts`); `STAT_DELTA_KEYS_MAX = 64`;
+    migration `0007_stats.sql` (index on `play_sessions`); right
+    `profile`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Client: Stat Tracker**
+  (`js/modules/stats/stat-tracker.ts`, `js/modules/accounts/stats-api.ts`)
+  - **Mechanism**: Attached to every run, it sums game events and the
+    run's play time, beam energy and Star Power seconds, opens the play
+    session on the first run, and reports on level clear, boss defeat,
+    mastery badge, game over, victory and page hide (`keepalive`). A new
+    `shot:hit` event counts StarBlaster hits for accuracy.
+  - **Control Planes**: None - Internal (announces earned achievements).
+  - **Invariants & Config**: one session id per page load; reports only
+    for accounts with the `profile` right.
+  - **Status**: `ACTIVE`
+- **[FEAT] Accounts: Daily Streak and Achievements**
+  (`server/leaderboard/src/accounts/streak.ts`,
+  `server/leaderboard/src/accounts/achievements.ts`,
+  `data/achievements.json`)
+  - **Mechanism**: `touchStreak` counts a day in Europe/Zagreb on
+    sign-in or play; consecutive days extend it, a gap resets it, the
+    best is kept. `award` checks every achievement condition (stat,
+    ratio, streak, session, tokens) after stats, streak days and token
+    gains, so badges follow only from numbers the Worker accepted.
+  - **Control Planes**: GUI `stats-badges` in `dlg-profile` | API
+    `PUT /v1/me/achievements/showcase`.
+  - **Invariants & Config**: 14 achievements with 10 original 8-bit
+    badges (`achievement-*.svg`); `SHOWCASE_MAX = 3`;
+    `STREAK_TIME_ZONE = 'Europe/Zagreb'`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Profile: Statistics Panel and Public Stats**
+  (`js/modules/ui/stats-panel.ts`, `server/leaderboard/src/routes/profile.ts`)
+  - **Mechanism**: The profile dialog shows the streak, kills, play
+    time, longest session, accuracy, bosses, lives lost and sectors, and
+    every achievement with hidden ones masked until earned. Public
+    profiles add kills, play time, bosses, streak and shown badges.
+  - **Control Planes**: GUI `stats-list`, `stats-badges` | API
+    `GET /v1/profiles/:nickname` (`stats`, null when private).
+  - **Invariants & Config**: `publicProfileSchema.stats`.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.23.0)
+
+- **[BOUNDARY] Accounts: Stat Reports Bounded by Play Time**
+  (`server/leaderboard/src/accounts/stats.ts`)
+  - **Limitation**: Unknown stat keys, more than 64 keys, deltas above
+    the rate bound, a new session claiming more than 15 s, or more play
+    than wall time are refused; only earned badges can be shown.
+  - **Enforcement**: 400 `badRequest` for unknown keys or more than 3
+    badges; 422 `implausible` for bounds; 422 `badRequest` for an
+    unearned badge; 403 `forbidden` for another player's session.
+
+#### Terminology & Glossary (v0.23.0)
+
+- **[TERM] Play Session**: One page load of the game, identified by a
+  random id; its active time is bounded by its wall time and its length
+  feeds the Marathon achievement.
+
 ### [v0.22.0] - 2026-12-11
 
 #### Features & Architecture (v0.22.0)

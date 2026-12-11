@@ -1,0 +1,157 @@
+/**
+ * Sums a run's statistics while it is played (design Section 8.1) and
+ * reports them as deltas at the moments the hangar profile is saved today
+ * (level clear, boss defeated, badge, game over, victory) and on page
+ * hide. Active time is the run's own play time, so pauses and menus never
+ * count. One tracker lives per page load: its session id is what the
+ * Worker measures play sessions by.
+ */
+import type { StatsReport } from '../../../shared/stats-contract.ts';
+import { errorContext, logger } from '../core/logger.ts';
+import type { World } from '../world/types.ts';
+
+/** The Worker takes at most an hour of play per report. */
+const REPORT_MAX_S = 3600;
+
+export interface StatSink {
+  /** Whether the signed-in account keeps statistics; reports are dropped otherwise. */
+  enabled(): boolean;
+  /** Send a report; answers the achievements it earned. */
+  send(report: StatsReport, keepalive: boolean): Promise<string[]>;
+  /** Achievements a report earned, for the announcer. */
+  earned(ids: readonly string[]): void;
+}
+
+export class StatTracker {
+  readonly sessionId: string;
+  readonly #sink: StatSink;
+  #deltas = new Map<string, number>();
+  #world: World | null = null;
+  #lastPlay = 0;
+  #lastBeam = 0;
+  #lastStarPower = 0;
+  #opened = false;
+
+  constructor(sink: StatSink, sessionId: string = crypto.randomUUID()) {
+    this.#sink = sink;
+    this.sessionId = sessionId;
+  }
+
+  /** Follow a new run; answers the detacher. */
+  attach(world: World): () => void {
+    this.#world = world;
+    this.#lastPlay = world.run.playTime;
+    this.#lastBeam = world.run.mastery.counters.beamEnergy;
+    this.#lastStarPower = world.run.mastery.counters.starPowerSeconds;
+    this.#open();
+    const e = world.events;
+    const offs = [
+      e.on('enemy:killed', (ev) => {
+        this.add('kills.total');
+        this.add(`kills.${ev.cause}`);
+      }),
+      e.on('weapon:fired', (ev) => {
+        if (ev.weapon === 'starBlaster') this.add('shots.starBlaster');
+      }),
+      e.on('shot:hit', () => {
+        this.add('hits.starBlaster');
+      }),
+      e.on('ion:fired', () => {
+        this.add('skills.ionPulse');
+      }),
+      e.on('player:damaged', (ev) => {
+        this.add('damage.taken', ev.amount);
+      }),
+      e.on('player:hit', () => {
+        this.add('deaths');
+      }),
+      e.on('collectable:collected', (ev) => {
+        this.add(`pickups.${ev.kind}`);
+      }),
+      e.on('level:cleared', (ev) => {
+        this.add('levels.cleared');
+        if (world.run.mode === 'endless') {
+          this.add('sectors.cleared');
+          if (ev.noHit) this.add('sectors.flawless');
+        }
+        this.flushSoon();
+      }),
+      e.on('boss:defeated', (ev) => {
+        this.add(`bosses.${ev.boss}`);
+        this.flushSoon();
+      }),
+      e.on('mastery:badge', () => {
+        this.flushSoon();
+      }),
+      e.on('game:over', () => {
+        this.flushSoon();
+      }),
+      e.on('game:victory', () => {
+        if (world.run.startMode === 'campaign') this.add('wins.campaign');
+        this.flushSoon();
+      }),
+    ];
+    return () => {
+      this.flushSoon();
+      for (const off of offs) off();
+    };
+  }
+
+  add(key: string, amount = 1): void {
+    this.#deltas.set(key, (this.#deltas.get(key) ?? 0) + amount);
+  }
+
+  /** The report since the last one, or null when nothing happened. Exposed for tests. */
+  takeReport(): StatsReport | null {
+    const world = this.#world;
+    let activeS = 0;
+    if (world !== null) {
+      activeS = Math.min(REPORT_MAX_S, Math.floor(world.run.playTime - this.#lastPlay));
+      this.#lastPlay += activeS;
+      const beam = Math.floor(world.run.mastery.counters.beamEnergy - this.#lastBeam);
+      this.#lastBeam += beam;
+      if (beam > 0) this.add('energy.noseBeam', beam);
+      const power = Math.floor(world.run.mastery.counters.starPowerSeconds - this.#lastStarPower);
+      this.#lastStarPower += power;
+      if (power > 0) this.add('skills.starPowerSeconds', power);
+    }
+    const deltas: Record<string, number> = {};
+    for (const [key, value] of this.#deltas) {
+      const whole = Math.floor(value);
+      if (whole > 0) deltas[key] = whole;
+    }
+    this.#deltas = new Map();
+    if (activeS === 0 && Object.keys(deltas).length === 0) return null;
+    return { sessionId: this.sessionId, activeS, deltas };
+  }
+
+  /** Report on the next tick, after the event batch that triggered it. */
+  flushSoon(): void {
+    queueMicrotask(() => {
+      void this.flush(false);
+    });
+  }
+
+  /** Report now; `keepalive` lets the request outlive a closing page. */
+  async flush(keepalive: boolean): Promise<void> {
+    const report = this.takeReport();
+    if (report === null || !this.#sink.enabled()) return;
+    await this.#send(report, keepalive);
+  }
+
+  /** Open the play session at its start, so its wall time bounds later reports. */
+  #open(): void {
+    if (this.#opened || !this.#sink.enabled()) return;
+    this.#opened = true;
+    void this.#send({ sessionId: this.sessionId, activeS: 0, deltas: {} }, false);
+  }
+
+  async #send(report: StatsReport, keepalive: boolean): Promise<void> {
+    try {
+      const earned = await this.#sink.send(report, keepalive);
+      if (earned.length > 0) this.#sink.earned(earned);
+    } catch (error) {
+      logger.warning('stats.reportFailed', { activeS: report.activeS, ...errorContext(error) });
+    }
+  }
+}

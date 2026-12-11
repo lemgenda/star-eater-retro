@@ -2,8 +2,8 @@
 
 Status: all owner decisions in Section 14 accepted on 2026-12-11. Phases
 A (foundations), B (sign-up and sign-in), C (profile), D (staff tools),
-E (cloud progress) and F (save and load tokens) are built; see Section
-15.
+E (cloud progress), F (save and load tokens) and G (statistics) are
+built; see Section 15.
 
 ## 1. Abstract
 
@@ -353,7 +353,9 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `PUT /me/saves/:slot`           | tier       | Write a save                |
 | `POST /me/saves/:slot/resume`   | tier       | New run from a save         |
 | `POST /me/tokens/gain`          | Ace        | Report a token pickup       |
+| `GET /me/stats`                 | full       | Stats, streak, badges       |
 | `POST /me/stats`                | full       | Add stat deltas             |
+| `PUT /me/achievements/showcase` | full       | Badges shown on the profile |
 | `GET /profiles/:nickname`       | anyone     | Public profile              |
 | `GET /me/mfa`                   | staff      | Second factor state         |
 | `POST /me/mfa/enrol`            | staff      | Start authenticator setup   |
@@ -592,3 +594,29 @@ entry, like the Endless evolution.
 - Spending is a guarded decrement on `profiles`, so two devices never
   spend the same token. `GET /me/saves` answers the slots and the tokens
   (zero below Ace).
+
+### 15.7 Phase G: statistics, streak and achievements
+
+- Stats: `shared/stats-contract.ts` lists every stat family with its
+  most growth per second of active play. The game sums kills (per
+  cause), StarBlaster shots and hits, Nose Beam energy, Ion Pulses, Star
+  Power seconds, damage, lives lost, levels, sectors (and flawless
+  ones), campaign wins, pickups per kind and bosses per boss, and
+  reports deltas on level clear, boss defeat, mastery badge, game over,
+  victory and page hide. Active time is the run's own play time.
+- Plausibility: each page load is one play session. Its first report
+  opens it; later reports may claim only as much active time as wall
+  time has passed, and each delta at most `rate * (activeS + 5)`.
+  Longest session is the largest session's active time.
+- Streak: signing in (`GET /me/stats`) or reporting play counts the day
+  in Europe/Zagreb (decision 8); a missed day resets the streak and the
+  best is kept.
+- Achievements: `data/achievements.json` (validated in the shared
+  contract) with conditions over stats, accuracy ratios, the best
+  streak, the longest session or held tokens. The Worker awards them
+  after stats, a streak day or a token gain; each has an original
+  8-bit badge `assets/images/design/achievement-*.svg`.
+- Profile: the profile dialog shows the streak, the main numbers and
+  every achievement (hidden ones masked until earned) and saves up to 3
+  shown badges. A public profile adds kills, play time, bosses, the
+  streak and the shown badges.

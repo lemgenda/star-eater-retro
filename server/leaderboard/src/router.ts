@@ -8,6 +8,7 @@ import { getBoard } from './routes/get-board.ts';
 import * as mfa from './routes/mfa.ts';
 import * as profile from './routes/profile.ts';
 import * as progress from './routes/progress.ts';
+import * as stats from './routes/stats.ts';
 import * as staff from './routes/staff.ts';
 import { submitScore } from './routes/submit-score.ts';
 import { corsHeaders, withHeaders } from './services/cors.ts';
@@ -58,6 +59,9 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('PUT', '/me/saves/(auto-campaign|auto-endless|manual-[1-5])', progress.putSave),
   accountRoute('POST', '/me/saves/(auto-campaign|auto-endless|manual-[1-5])/resume', progress.resumeSave),
   accountRoute('POST', '/me/tokens/gain', progress.postTokenGain),
+  accountRoute('GET', '/me/stats', stats.getStats),
+  accountRoute('POST', '/me/stats', stats.postStats),
+  accountRoute('PUT', '/me/achievements/showcase', stats.putShowcase),
   accountRoute('GET', '/me/mfa', mfa.status),
   accountRoute('POST', '/me/mfa/enrol', mfa.enrol),
   accountRoute('POST', '/me/mfa/confirm', mfa.confirm),

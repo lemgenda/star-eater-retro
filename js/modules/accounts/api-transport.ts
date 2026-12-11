@@ -30,6 +30,11 @@ export class AccountsError extends Error {
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
+export interface RequestOptions {
+  /** Let the request outlive the page (a report sent on page hide). */
+  readonly keepalive?: boolean;
+}
+
 export class ApiTransport {
   readonly #base: string;
   readonly #fetch: FetchLike;
@@ -39,7 +44,13 @@ export class ApiTransport {
     this.#fetch = fetchImpl;
   }
 
-  async request<T>(path: string, schema: z.ZodType<T>, body?: unknown, method: HttpMethod = body === undefined ? 'GET' : 'POST'): Promise<T> {
+  async request<T>(
+    path: string,
+    schema: z.ZodType<T>,
+    body?: unknown,
+    method: HttpMethod = body === undefined ? 'GET' : 'POST',
+    options: RequestOptions = {},
+  ): Promise<T> {
     const controller = new AbortController();
     const timer = setTimeout(() => {
       controller.abort();
@@ -51,6 +62,7 @@ export class ApiTransport {
         credentials: 'include',
         signal: controller.signal,
         headers: { 'content-type': 'application/json' },
+        ...(options.keepalive === true ? { keepalive: true } : {}),
         ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       });
     } catch (error) {

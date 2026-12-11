@@ -38,6 +38,9 @@ import { AccountBar } from './modules/ui/account-bar.ts';
 import { AdminPlayTools } from './modules/ui/admin-play-tools.ts';
 import { CloudProgressView, isSaveSlot } from './modules/ui/cloud-progress-view.ts';
 import { slotNumber } from './modules/ui/save-slots-view.ts';
+import { StatsApi } from './modules/accounts/stats-api.ts';
+import { StatTracker } from './modules/stats/stat-tracker.ts';
+import { achievementName } from './modules/ui/achievement-text.ts';
 import { LevelJumpInput, LEVEL_JUMP_PAUSE_MS } from './modules/input/level-jump.ts';
 import { pickLocale, setLocale, t } from './modules/ui/i18n.ts';
 import { ModalController } from './modules/ui/modal-controller.ts';
@@ -120,6 +123,14 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       },
     });
   }
+  const statsApi = accountBar === null ? null : new StatsApi(accountBar.transport);
+  const stats = new StatTracker({
+    enabled: () => statsApi !== null && accountBar?.account?.rights.includes('profile') === true,
+    send: (report, keepalive) => statsApi?.report(report, keepalive) ?? Promise.resolve([]),
+    earned: (ids) => {
+      for (const id of ids) announcer.say(t('stats.earned', { name: achievementName(id) }));
+    },
+  });
   const scores = new HighScoreModal(leaderboard, () => loadHighScores(storage));
   const hangar = new HangarModal(config, () => loadProfile(storage));
   const muteButton = byId('btn-mute', HTMLButtonElement);
@@ -163,6 +174,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         effects.connect(world.events, () => world.player.pos),
         connectAudio(world.events, audio, { endlessStartLevel: config.progression.endless.startLevel }),
         announcer.connect(world.events),
+        stats.attach(world),
       ];
       return () => {
         for (const off of offs) off();
@@ -262,7 +274,10 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   });
   document.addEventListener('visibilitychange', () => {
     audio.setHidden(document.hidden);
-    if (document.hidden) togglePause();
+    if (document.hidden) {
+      togglePause();
+      void stats.flush(true);
+    }
   });
   window.addEventListener('blur', togglePause);
 

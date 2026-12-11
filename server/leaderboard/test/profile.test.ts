@@ -143,6 +143,7 @@ describe('public profiles', () => {
       avatarSeed: null,
       country: null,
       joinedAt: null,
+      stats: null,
     });
     await h.call('PATCH', '/me/profile', { public: true, country: 'HR' });
     h.cookie = '';

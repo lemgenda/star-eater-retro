@@ -10,7 +10,8 @@ import type { PerkId } from '../config/endless-schema.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { ChosenAttack, EntityId, FlowPhase, NoseBeamStatus, PowerStatus } from './types.ts';
 
-export type KillCause = 'starPower' | 'purpleStar' | 'ionPulse' | 'shield' | 'starBlaster' | 'noseBeam';
+export type { KillCause } from '../../../shared/stats-contract.ts';
+import type { KillCause } from '../../../shared/stats-contract.ts';
 export type PowerUpId = 'shield' | 'ionPulse' | 'starPower' | 'radar';
 export type HitSource = 'contact' | 'projectile' | 'beam' | 'hazard' | 'boss';
 
@@ -51,6 +52,8 @@ export interface GameEvents {
   'weapon:unlocked': { weapon: 'starBlaster' };
   'weapon:fired': { weapon: 'starBlaster' | 'noseBeam'; pos: Vec2; angle: number };
   'shot:deflected': { pos: Vec2 };
+  /** A StarBlaster shot hit something (accuracy statistics). */
+  'shot:hit': { target: 'enemy' | 'projectile' | 'boss' };
   'mastery:badge': { track: string; badge: string };
   /** A Save or Load Token was picked up; the account learns of it from the session. */
   'token:collected': { kind: TokenKind };

@@ -15,6 +15,8 @@ import { ProfileDialog } from './profile-dialog.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
 import { StaffPanel } from './staff-panel.ts';
+import { StatsPanel } from './stats-panel.ts';
+import { StatsApi } from '../accounts/stats-api.ts';
 
 export class AccountBar {
   readonly #bar = byId('intro-account-bar', HTMLElement);
@@ -37,6 +39,7 @@ export class AccountBar {
     this.#api = new AccountsApi(apiBase);
     this.#onChange = onChange;
     this.#staff = new StaffPanel(new StaffApi(this.#api.transport), modals);
+    const stats = new StatsPanel(new StatsApi(this.#api.transport));
     this.#dialogs = new AuthDialogs({
       api: this.#api,
       modals,
@@ -60,6 +63,9 @@ export class AccountBar {
       onRenamed: (nickname) => {
         if (this.#me !== null) this.#me = { ...this.#me, nickname };
         this.render();
+      },
+      onOpened: () => {
+        void stats.load();
       },
     });
     this.#signOut.addEventListener('click', () => {

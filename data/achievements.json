@@ -1,0 +1,18 @@
+{
+  "achievements": [
+    { "id": "firstBlood", "icon": "achievement-first-blood", "hidden": false, "condition": { "type": "stat", "key": "kills.total", "atLeast": 1 } },
+    { "id": "bossMeteorCommander", "icon": "achievement-boss-breaker", "hidden": false, "condition": { "type": "stat", "key": "bosses.meteorCommander", "atLeast": 1 } },
+    { "id": "bossSkullReaper", "icon": "achievement-boss-breaker", "hidden": false, "condition": { "type": "stat", "key": "bosses.skullReaper", "atLeast": 1 } },
+    { "id": "bossTheMachine", "icon": "achievement-boss-breaker", "hidden": false, "condition": { "type": "stat", "key": "bosses.theMachine", "atLeast": 1 } },
+    { "id": "bossBiohazardTitan", "icon": "achievement-boss-breaker", "hidden": false, "condition": { "type": "stat", "key": "bosses.biohazardTitan", "atLeast": 1 } },
+    { "id": "bossCosmicHorror", "icon": "achievement-boss-breaker", "hidden": false, "condition": { "type": "stat", "key": "bosses.cosmicHorror", "atLeast": 1 } },
+    { "id": "starHero", "icon": "achievement-star-hero", "hidden": false, "condition": { "type": "stat", "key": "wins.campaign", "atLeast": 1 } },
+    { "id": "sharpshooter", "icon": "achievement-sharpshooter", "hidden": false, "condition": { "type": "ratio", "hits": "hits.starBlaster", "shots": "shots.starBlaster", "atLeast": 0.9, "minShots": 500 } },
+    { "id": "beamMaster", "icon": "achievement-beam-master", "hidden": false, "condition": { "type": "stat", "key": "energy.noseBeam", "atLeast": 75000 } },
+    { "id": "marathon", "icon": "achievement-marathon", "hidden": false, "condition": { "type": "session", "atLeastS": 7200 } },
+    { "id": "regular", "icon": "achievement-regular", "hidden": false, "condition": { "type": "streak", "atLeast": 7 } },
+    { "id": "veteran", "icon": "achievement-veteran", "hidden": false, "condition": { "type": "streak", "atLeast": 30 } },
+    { "id": "untouchable", "icon": "achievement-untouchable", "hidden": true, "condition": { "type": "stat", "key": "sectors.flawless", "atLeast": 1 } },
+    { "id": "hoarder", "icon": "achievement-hoarder", "hidden": true, "condition": { "type": "tokens", "save": 5, "load": 5 } }
+  ]
+}

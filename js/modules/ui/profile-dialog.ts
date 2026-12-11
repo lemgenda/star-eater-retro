@@ -24,6 +24,8 @@ export interface ProfileDialogOptions {
   readonly onSignedOut: () => void;
   /** The nickname changed. */
   readonly onRenamed: (nickname: string) => void;
+  /** The dialog opened; the statistics panel loads then. */
+  readonly onOpened?: () => void;
 }
 
 const formatDate = (ms: number): string =>
@@ -90,6 +92,7 @@ export class ProfileDialog {
       return;
     }
     void this.#o.modals.open(this.dialog, { dismissable: true });
+    this.#o.onOpened?.();
   }
 
   #show(profile: Profile): void {
