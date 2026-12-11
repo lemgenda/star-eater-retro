@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { INVINCIBLE_START_LEVEL, readDevOptions } from '../../js/modules/app/dev-options.ts';
 import { GameSession } from '../../js/modules/app/game-session.ts';
+import { recordUse } from '../../js/modules/mastery/mastery-tracker.ts';
+import { loadProfile } from '../../js/modules/profile/hangar-profile.ts';
 import { isShielded, resolvePlayerHit } from '../../js/modules/combat/damage.ts';
 import { OfflineLeaderboard } from '../../js/modules/leaderboard/http-leaderboard.ts';
 import { LeaderboardService } from '../../js/modules/leaderboard/leaderboard-service.ts';
@@ -51,7 +53,7 @@ describe('invincible player', () => {
       expect(lowest, `level ${String(level)}`).toBe(3);
       expect(world.flow.phase).not.toBe('gameOver');
     }
-  });
+  }, 20_000); // Five full boss fights: about 4 s on an idle machine.
 
   it('keeps test runs off the leaderboard, local scores and unlock progress', async () => {
     const storage = new VersionedStorage(new MemoryStore());
@@ -68,6 +70,26 @@ describe('invincible player', () => {
     expect(outcome).toEqual({ status: 'practice', localRank: null });
     expect(loadHighScores(storage)).toEqual([]);
     expect(loadMeta(storage).endlessUnlocked).toBe(false);
+    recordUse(world, 'blasterShots', 500);
+    session.quitToTitle();
+    expect(loadProfile(storage).counters.blasterShots).toBe(0);
+  });
+
+  it('saves mastery from a ranked run to the hangar profile', async () => {
+    const storage = new VersionedStorage(new MemoryStore());
+    const session = new GameSession(config(), new LeaderboardService(new OfflineLeaderboard(), storage), storage, {
+      attach: () => () => undefined,
+      gameOver: () => undefined,
+      victory: () => undefined,
+    });
+    await session.start({ mode: 'campaign', assist: false, name: 'Tester', options: { disableInversion: false } });
+    const world = session.world;
+    if (world === null) throw new Error('expected a world');
+    recordUse(world, 'blasterShots', 500);
+    session.quitToTitle();
+    expect(loadProfile(storage).counters.blasterShots).toBe(500);
+    await session.start({ mode: 'campaign', assist: false, name: 'Tester', options: { disableInversion: false } });
+    expect(session.world?.run.mastery.counters.blasterShots).toBe(500);
   });
 
   it('treats a dev start level as a practice run too', async () => {

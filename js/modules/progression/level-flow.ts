@@ -6,7 +6,7 @@ import { resetSpawners } from '../collectables/collectable-system.ts';
 import { freeEnemyResources, queuePopulation } from '../enemies/director.ts';
 import { REWARD_IDS } from '../config/schemas.ts';
 import { grantReward } from '../powerups/powerup-system.ts';
-import { equipBlaster } from '../weapons/magazine.ts';
+import { equipBlaster, restoreStoredMagazine } from '../weapons/magazine.ts';
 import { clearArena, newPower, startingLives } from '../world/world.ts';
 import type { FlowPhase, System, World } from '../world/types.ts';
 import { campaignEnd, isMiniBossLevel, planLevel } from './level-planner.ts';
@@ -65,6 +65,7 @@ export function advanceLevel(world: World): void {
 export function enterEndless(world: World): void {
   for (const reward of REWARD_IDS) grantReward(world, reward);
   if (!world.run.arsenal.blaster) equipBlaster(world);
+  restoreStoredMagazine(world);
   world.run.mode = 'endless';
   world.run.level = campaignEnd(world.config) + 1;
   world.run.maxLevel = Math.max(world.run.maxLevel, world.run.level);

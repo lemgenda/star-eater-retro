@@ -8,6 +8,7 @@ import { distance, fromAngle, add, scale } from '../core/vec2.ts';
 import { damageEnemy } from '../combat/damage.ts';
 import { allocateId } from '../world/world.ts';
 import type { PlayerShot, System, World } from '../world/types.ts';
+import { recordUse } from '../mastery/mastery-tracker.ts';
 import { blasterStats } from './weapon-stats.ts';
 
 const firing = (world: World): boolean => world.flow.phase === 'active' || world.flow.phase === 'bossFight';
@@ -31,6 +32,7 @@ function fire(world: World): void {
   a.bullets -= 1;
   a.cooldown = stats.fireInterval;
   a.shotsFired += 1;
+  recordUse(world, 'blasterShots', 1);
   world.events.enqueue('weapon:fired', { weapon: 'starBlaster', pos: { ...nose }, angle: p.facing });
   world.events.enqueue('ammo:changed', { bullets: a.bullets, capacity: a.capacity });
 }

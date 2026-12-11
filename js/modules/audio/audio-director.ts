@@ -83,6 +83,9 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
       const sound: Record<typeof e.kind, SoundId> = { ram: 'enemy-ram', burst: 'enemy-shoot', beam: 'enemy-laser' };
       audio.play(sound[e.kind], { volume: e.kind === 'ram' ? 0.7 : 1 });
     }),
+    events.on('mastery:badge', () => {
+      audio.play('combo-up');
+    }),
     events.on('weapon:fired', () => {
       audio.play('enemy-shoot', { volume: 0.45, rate: 1.6 });
     }),

@@ -21,6 +21,7 @@ import { LeaderboardError } from './modules/leaderboard/leaderboard-port.ts';
 import { LeaderboardService, type SubmitOutcome } from './modules/leaderboard/leaderboard-service.ts';
 import { deviceBest, loadHighScores } from './modules/persistence/high-scores.ts';
 import { loadMeta } from './modules/persistence/meta-progress.ts';
+import { loadProfile } from './modules/profile/hangar-profile.ts';
 import { loadSettings, saveSettings, type Settings } from './modules/persistence/settings.ts';
 import { browserStorage } from './modules/persistence/storage-port.ts';
 import { Effects } from './modules/render/effects.ts';
@@ -29,6 +30,7 @@ import { SpriteCache } from './modules/render/sprite-cache.ts';
 import { Announcer } from './modules/ui/announcer.ts';
 import { Cutscene } from './modules/ui/cutscene.ts';
 import { applyStaticText, byId, setText } from './modules/ui/dom.ts';
+import { HangarModal } from './modules/ui/hangar-modal.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
 import { pickLocale, setLocale, t } from './modules/ui/i18n.ts';
@@ -91,6 +93,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
   const scores = new HighScoreModal(leaderboard, () => loadHighScores(storage));
+  const hangar = new HangarModal(config, () => loadProfile(storage));
   const muteButton = byId('btn-mute', HTMLButtonElement);
   const muteIcon = byId('mute-icon', HTMLImageElement);
 
@@ -299,6 +302,10 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   byId('intro-scores', HTMLButtonElement).addEventListener('click', () => {
     void playWhile(audio, WINNER_THEME, modals.open(scores.dialog, { dismissable: true }));
     void scores.show();
+  });
+  byId('intro-hangar', HTMLButtonElement).addEventListener('click', () => {
+    hangar.render();
+    openNested(hangar.dialog);
   });
   byId('intro-settings', HTMLButtonElement).addEventListener('click', () => {
     settingsModal.render();

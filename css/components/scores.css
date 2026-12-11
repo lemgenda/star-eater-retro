@@ -46,6 +46,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.badge-earned {
+  color: var(--accent);
+}
+
 .assist-mark {
   color: var(--muted);
   font-size: 0.625rem;

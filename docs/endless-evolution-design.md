@@ -328,12 +328,22 @@ Implemented in v0.11.0, with these differences from the plan:
 
 ### 10.3 Phase 3: mastery and profile
 
-- `js/modules/mastery/mastery-curve.ts` (Section 6 formula) and a mastery
-  system fed by events (`weapon:fired`, `energy:used`, `ion:pulsed`,
-  `starPower:tick`).
+Implemented in v0.12.0, with these differences from the plan:
+
+- `js/modules/mastery/`: `mastery-curve.ts` (Section 6 formula),
+  `mastery-tracks.ts` (a registry from use counter to tracks) and
+  `mastery-tracker.ts`. Uses are recorded where they happen
+  (`recordUse(world, 'blasterShots', 1)` per shot) rather than by an event
+  listener, because events flush after the tick and stats must see the
+  count at once. Only the StarBlaster counter exists so far; the Nose Beam
+  (phase 5), Ion Pulse and Star Power (phase 6) each add one registry
+  entry.
 - `js/modules/profile/hangar-profile.ts`: versioned, zod-validated, behind
-  a storage adapter; migrations for future versions.
-- Badge toasts and a Hangar screen listing every track.
+  the storage port, with a migration table. It also stores the largest
+  magazine, which Endless Mode restores full (Section 7).
+- Badges: an announcer line, a ring and label over the ship, and the
+  `combo-up` sound. Hangar screen on the start screen, one table per
+  weapon. Practice runs never feed the profile.
 
 ### 10.4 Phase 4: Endless survival
 

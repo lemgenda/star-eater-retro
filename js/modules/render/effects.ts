@@ -169,6 +169,11 @@ export class Effects {
       events.on('weapon:fired', (e) => {
         this.burst(e.pos, '#ffd23f', 3, 90, 2);
       }),
+      events.on('mastery:badge', (e) => {
+        const at = playerPos();
+        this.ring(at, '#ffd23f', 10, 90, 0.6, 5);
+        this.popup({ x: at.x, y: at.y - 30 }, e.badge);
+      }),
       events.on('shot:deflected', (e) => {
         this.burst(e.pos, '#cfe8ff', 5, 120, 2);
       }),

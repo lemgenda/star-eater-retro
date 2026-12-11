@@ -125,7 +125,7 @@ describe('fairness invariants (spec 17)', () => {
       expect(e.pos.x).toBeGreaterThanOrEqual(rules.arena.spawnWallMargin);
       expect(e.pos.y).toBeGreaterThanOrEqual(rules.arena.spawnWallMargin);
     }
-  });
+  }, 20_000); // A 10 000 spawn sweep: about 3 s on an idle machine.
 
   it('F2: every telegraph and windup lasts at least 0.4 s', () => {
     const min = config().rules.bossRules.minTelegraph;

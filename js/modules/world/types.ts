@@ -178,6 +178,24 @@ export interface PlayerShot {
   dead: boolean;
 }
 
+/** Use counters that feed mastery tracks (design Section 6). */
+export const MASTERY_COUNTERS = ['blasterShots'] as const;
+export type MasteryCounter = (typeof MASTERY_COUNTERS)[number];
+
+/** What a run takes from the hangar profile when it starts (design Section 7). */
+export interface HangarSnapshot {
+  readonly counters: Readonly<Record<MasteryCounter, number>>;
+  readonly badges: readonly string[];
+  /** Largest magazine reached; restored when Endless Mode starts. */
+  readonly magazineCapacity: number;
+}
+
+/** Live mastery: profile counters plus this run's uses, and badges earned. */
+export interface MasteryState {
+  counters: Record<MasteryCounter, number>;
+  badges: Set<string>;
+}
+
 /** Run state of the StarBlaster and its magazine (design Sections 3 and 4.1). */
 export interface ArsenalState {
   /** Whether the StarBlaster has been collected this run. */
@@ -329,6 +347,8 @@ export interface RunState {
   spawnTable: SpawnTableState;
   unlocks: Set<RewardId>;
   arsenal: ArsenalState;
+  readonly hangar: HangarSnapshot;
+  mastery: MasteryState;
   bossesDefeated: number;
   checkpoint: Checkpoint | null;
   continues: number;

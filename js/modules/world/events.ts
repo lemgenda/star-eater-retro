@@ -47,6 +47,7 @@ export interface GameEvents {
   'weapon:unlocked': { weapon: 'starBlaster' };
   'weapon:fired': { weapon: 'starBlaster'; pos: Vec2; angle: number };
   'shot:deflected': { pos: Vec2 };
+  'mastery:badge': { track: string; badge: string };
   'ammo:changed': { bullets: number; capacity: number };
   'boss:intro': { boss: BossId; mini: boolean };
   'boss:damaged': { boss: BossId; hp: number; max: number; amount: number };

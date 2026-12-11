@@ -23,6 +23,80 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.12.0] - 2026-12-11
+
+#### Features & Architecture (v0.12.0)
+
+- **[FEAT] Mastery: Shared Growth Curve and Track Registry**
+  (`js/modules/mastery/mastery-curve.ts`,
+  `js/modules/mastery/mastery-tracks.ts`,
+  `js/modules/mastery/mastery-tracker.ts`)
+  - **Mechanism**: Each stat follows
+    $s(n) = s_0 + (s_{\max} - s_0) \min(1, n / N)^{0.6}$. `tracksFor` maps a
+    use counter to its tracks; `recordUse` adds uses to
+    `RunState.mastery` and emits `mastery:badge` once per badge when a
+    milestone is crossed. Each StarBlaster shot records one
+    `blasterShots` use, in every mode.
+  - **Control Planes**: `None - Internal`.
+  - **Invariants & Config**: `arsenal.masteryExponent` (0.6) and the
+    `starBlaster.stats` tracks. `blasterStats` uses the curve in Endless
+    Mode only; the campaign keeps start values.
+  - **Status**: `ACTIVE`
+- **[FEAT] Persistence: Hangar Profile**
+  (`js/modules/profile/hangar-profile.ts`, `js/modules/app/game-session.ts`)
+  - **Mechanism**: Versioned profile (counters, badges, largest magazine)
+    under `star-eater:v1:hangar`, with a step-by-step `MIGRATIONS` table.
+    Runs start from its `HangarSnapshot`; `recordRun` merges a run with
+    per-field maxima after each cleared level, boss, badge, game over,
+    victory and quit. Endless Mode, and entering it from the campaign,
+    restores the stored magazine full.
+  - **Control Planes**: `None - Internal`.
+  - **Invariants & Config**: Values never go down; an invalid or newer
+    profile loads as empty with a `profile.invalid` or
+    `profile.newerVersion` warning; a missing counter loads as 0.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Hangar Screen and Badge Toasts**
+  (`js/modules/ui/hangar-modal.ts`, `index.html`)
+  - **Mechanism**: The start screen's Hangar button opens `dlg-hangar`, one
+    table per weapon with each stat's campaign value, current Endless
+    value, progress and badge. A badge plays `combo-up`, draws a ring and
+    label over the ship and is announced to screen readers.
+  - **Control Planes**: GUI `intro-hangar`, `dlg-hangar`.
+  - **Invariants & Config**: Strings `hangar.*`, `announce.badge` and
+    `rules.blaster` in EN and HR.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.12.0)
+
+- **[PATHOLOGY-NEW] Heavy Tests Over the Default 5 s Budget Under Load**
+  (`tests/unit/invincible.test.ts`, `tests/integration/simulation.test.ts`)
+  - **Symptom / Recognition**: `Test timed out in 5000ms` for "survives boss
+    fights from every act" and F1 in the full suite, also on the unchanged
+    v0.11.0 code.
+  - **Root Cause**: Five full boss fights and a 10 000 spawn sweep take 3
+    to 5 s on an idle machine, so parallel workers on a loaded machine
+    push them past Vitest's default.
+  - **Remediation**: Both tests declare a 20 s budget; their assertions are
+    unchanged.
+  - **Verification**: `npx vitest run` (all tests pass).
+
+#### Boundaries & Negative Constraints (v0.12.0)
+
+- **[BOUNDARY] Mastery: No Growth in the Campaign or From Practice Runs**
+  (`js/modules/weapons/weapon-stats.ts`, `js/modules/app/game-session.ts`)
+  - **Limitation**: Campaign stats never leave their start values, and
+    invincible or level-skipping runs never write the hangar profile.
+  - **Enforcement**: `blasterStats` reads the curve only when
+    `run.mode === 'endless'`; `#saveProfile` returns for practice runs
+    (`tests/unit/mastery.test.ts`, `tests/unit/invincible.test.ts`).
+
+#### Terminology & Glossary (v0.12.0)
+
+- **[TERM] Hangar Profile**: Device-local record of mastery counters,
+  badges and the largest magazine, kept between runs.
+- **[TERM] Mastery Track**: A stat that moves from `start` to `best` as its
+  use counter reaches `milestone`, with an optional badge.
+
 ### [v0.11.0] - 2026-12-11
 
 #### Features & Architecture (v0.11.0)

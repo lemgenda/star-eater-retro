@@ -816,6 +816,11 @@ are processed in a stable order (by entity id) for determinism.
 - Ion Pulse ring: track `radius(t)`; an enemy is hit once when
   `distance - enemy.radius <= radius(t)`; keep a per-pulse `Set<EntityId>`
   of already hit targets.
+- Mastery lives in `js/modules/mastery/` (since v0.12.0):
+  `mastery-curve.ts` is the Section 6 formula, `mastery-tracks.ts` maps
+  each use counter to its tracks (one entry per weapon or power), and
+  `mastery-tracker.ts` (`recordUse`) adds uses and emits `mastery:badge`.
+  `weapon-stats.ts` reads the curve in Endless Mode only.
 - Weapons live in `js/modules/weapons/` (since v0.11.0): `magazine.ts`
   changes bullets and capacity and emits `ammo:changed`;
   `blaster-unlock.ts` rolls the StarBlaster pickup once per level from 61
@@ -973,8 +978,15 @@ export interface StoragePort {
 ```
 
 - Keys: `star-eater:v1:high-scores`, `star-eater:v1:settings`,
-  `star-eater:v1:meta`. Values are wrapped as `{ v: 1, data }` with a
+  `star-eater:v1:meta`, `star-eater:v1:pending-runs` and, since v0.12.0,
+  `star-eater:v1:hangar`. Values are wrapped as `{ v: 1, data }` with a
   migration function per version.
+- `profile/hangar-profile.ts` holds the hangar profile (mastery counters,
+  badges, largest magazine) with its own `version` and a `MIGRATIONS`
+  table that lifts older versions one step at a time; a counter missing
+  from an older save loads as 0. `recordRun` merges a run without ever
+  lowering a value; `GameSession` calls it after each cleared level, boss,
+  badge, game over, victory and quit, and never for practice runs.
 - `local-storage-adapter.ts` catches `DOMException` (`QuotaExceededError`,
   `SecurityError` in private modes), logs a warning and falls back to
   `memory-storage-adapter.ts` for the session.

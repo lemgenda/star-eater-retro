@@ -7,6 +7,7 @@ export const STORAGE_KEYS = {
   settings: 'star-eater:v1:settings',
   meta: 'star-eater:v1:meta',
   pendingRuns: 'star-eater:v1:pending-runs',
+  hangar: 'star-eater:v1:hangar',
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

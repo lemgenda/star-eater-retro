@@ -7,6 +7,7 @@ import type { GameConfig } from '../config/game-config.ts';
 import { StateMachine } from '../core/state-machine.ts';
 import type { FinishedRun, LeaderboardService, SubmitOutcome } from '../leaderboard/leaderboard-service.ts';
 import { updateMeta } from '../persistence/meta-progress.ts';
+import { loadProfile, recordRun, toSnapshot } from '../profile/hangar-profile.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 import { canContinue, continueFromCheckpoint, enterEndless } from '../progression/level-flow.ts';
 import { startRun, stepWorld } from '../simulation/simulation.ts';
@@ -79,10 +80,16 @@ export class GameSession {
       mode: opts.mode,
       assist: opts.assist,
       options: opts.options,
+      hangar: toSnapshot(loadProfile(this.#storage)),
       ...(opts.startLevel === undefined ? {} : this.#practiceStart(opts.startLevel)),
     });
     this.#world = world;
     this.#detach = this.#hooks.attach(world);
+    for (const moment of ['level:cleared', 'boss:defeated', 'mastery:badge', 'game:over', 'game:victory'] as const) {
+      world.events.on(moment, () => {
+        this.#saveProfile(world);
+      });
+    }
     world.events.on('game:over', (e) => {
       if (this.fsm.state !== 'playing') return;
       this.fsm.transition('over');
@@ -170,7 +177,13 @@ export class GameSession {
     return { startLevel: level, practiceRewards: true, armed: level > this.#config.arsenal.starBlaster.unlock.toLevel };
   }
 
+  /** Practice runs (invincible, level skip) never feed the hangar. */
+  #saveProfile(world: World): void {
+    if (!this.#practice) recordRun(this.#storage, world);
+  }
+
   quitToTitle(): void {
+    if (this.#world !== null) this.#saveProfile(this.#world);
     this.#detach?.();
     this.#detach = null;
     this.#world = null;

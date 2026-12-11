@@ -42,6 +42,17 @@ export function addBullets(world: World, amount: number): void {
   changed(world);
 }
 
+/**
+ * Entering Endless Mode from the campaign: the hangar's larger magazine, if
+ * any, comes back, and the magazine starts full (design Section 7).
+ */
+export function restoreStoredMagazine(world: World): void {
+  const a = world.run.arsenal;
+  a.capacity = Math.max(a.capacity, Math.min(magazineRules(world).maxCapacity, world.run.hangar.magazineCapacity));
+  a.bullets = a.capacity;
+  changed(world);
+}
+
 /** The StarBlaster pickup: the gun, with a full magazine (decision 3). */
 export function equipBlaster(world: World): void {
   const a = world.run.arsenal;

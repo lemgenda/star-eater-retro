@@ -1,0 +1,33 @@
+/**
+ * Counts uses toward mastery and awards badges (design Section 6). Counters
+ * start from the hangar profile and grow in every mode; the campaign still
+ * uses base stats (Section 3.4).
+ */
+import { MASTERY_COUNTERS, type HangarSnapshot, type MasteryCounter, type MasteryState, type World } from '../world/types.ts';
+import { milestoneReached } from './mastery-curve.ts';
+import { tracksFor } from './mastery-tracks.ts';
+
+export const EMPTY_HANGAR: HangarSnapshot = {
+  counters: Object.fromEntries(MASTERY_COUNTERS.map((c) => [c, 0])) as Record<MasteryCounter, number>,
+  badges: [],
+  magazineCapacity: 0,
+};
+
+export const newMastery = (hangar: HangarSnapshot): MasteryState => ({
+  counters: { ...hangar.counters },
+  badges: new Set(hangar.badges),
+});
+
+/** Add `amount` uses to `counter`, awarding any badge whose milestone is crossed. */
+export function recordUse(world: World, counter: MasteryCounter, amount: number): void {
+  const m = world.run.mastery;
+  m.counters[counter] += amount;
+  const uses = m.counters[counter];
+  for (const ref of tracksFor(world.config, counter)) {
+    const badge = ref.track.badge;
+    if (badge === undefined || m.badges.has(badge)) continue;
+    if (!milestoneReached(ref.track, uses)) continue;
+    m.badges.add(badge);
+    world.events.enqueue('mastery:badge', { track: ref.id, badge });
+  }
+}

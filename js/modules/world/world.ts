@@ -3,6 +3,7 @@ import type { GameConfig } from '../config/game-config.ts';
 import { REWARD_IDS, type RewardId } from '../config/schemas.ts';
 import { EventBus } from '../core/event-bus.ts';
 import { Rng } from '../core/rng.ts';
+import { EMPTY_HANGAR, newMastery } from '../mastery/mastery-tracker.ts';
 import { planLevel } from '../progression/level-planner.ts';
 import type { GameEvents } from './events.ts';
 import {
@@ -10,6 +11,7 @@ import {
   type ArsenalState,
   type Checkpoint,
   type GameMode,
+  type HangarSnapshot,
   type PlayerState,
   type PowerState,
   type SimulationOptions,
@@ -32,6 +34,8 @@ export interface NewRunOptions {
   readonly practiceRewards?: boolean;
   /** Start with the StarBlaster and a full magazine (Endless, dev practice). */
   readonly armed?: boolean;
+  /** The hangar profile; a run without one starts from nothing. */
+  readonly hangar?: HangarSnapshot;
 }
 
 function passedRewards(config: GameConfig, opts: NewRunOptions): RewardId[] {
@@ -42,9 +46,14 @@ function passedRewards(config: GameConfig, opts: NewRunOptions): RewardId[] {
     .flatMap((b) => (b.bonusReward === undefined ? [b.reward] : [b.reward, b.bonusReward]));
 }
 
-/** A magazine starts full when the gun comes with it; otherwise it starts empty. */
-export function newArsenal(config: GameConfig, armed: boolean, hasMagazine: boolean): ArsenalState {
-  const capacity = armed || hasMagazine ? config.arsenal.starBlaster.magazine.unlockCapacity : 0;
+/**
+ * A magazine starts full when the gun comes with it; otherwise it starts
+ * empty. `stored` is the hangar's magazine, restored in Endless Mode.
+ */
+export function newArsenal(config: GameConfig, armed: boolean, hasMagazine: boolean, stored = 0): ArsenalState {
+  const m = config.arsenal.starBlaster.magazine;
+  const base = armed || hasMagazine ? m.unlockCapacity : 0;
+  const capacity = armed ? Math.max(base, Math.min(m.maxCapacity, stored)) : base;
   return {
     blaster: armed,
     bullets: armed ? capacity : 0,
@@ -121,6 +130,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
   const unlocks = new Set<RewardId>(endless ? REWARD_IDS : passedRewards(config, opts));
   const lives = startingLives(config, opts.assist);
   const checkpoint: Checkpoint | null = endless ? { level, score: 0 } : null;
+  const hangar = opts.hangar ?? EMPTY_HANGAR;
   return {
     config,
     rng,
@@ -145,7 +155,14 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       purpleThisLevel: 0,
       spawnTable: newSpawnTable(config),
       unlocks,
-      arsenal: newArsenal(config, endless || (opts.armed ?? false), unlocks.has('ammoStorage')),
+      arsenal: newArsenal(
+        config,
+        endless || (opts.armed ?? false),
+        unlocks.has('ammoStorage'),
+        endless ? hangar.magazineCapacity : 0,
+      ),
+      hangar,
+      mastery: newMastery(hangar),
       bossesDefeated: endless ? config.bossOrder.length : 0,
       checkpoint,
       continues: 0,
