@@ -231,9 +231,9 @@ describe('cleanup cron', () => {
     await ticket();
     await play();
     deps.clock += TICKET_TTL_MS + 1;
-    expect(await cleanup(db, deps.clock)).toEqual({ expired: 1, deleted: 0 });
+    expect(await cleanup(db, deps.clock)).toMatchObject({ expired: 1, deleted: 0 });
     deps.clock += 7 * 24 * 60 * 60 * 1000;
-    expect(await cleanup(db, deps.clock)).toEqual({ expired: 0, deleted: 1 });
+    expect(await cleanup(db, deps.clock)).toMatchObject({ expired: 0, deleted: 1 });
     expect(db.raw.exec('SELECT COUNT(*) FROM runs')[0]?.values[0]?.[0]).toBe(1);
   });
 });

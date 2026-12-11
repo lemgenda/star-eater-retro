@@ -23,6 +23,15 @@ export const scoreRowSchema = z.object({
   created_at: z.number().int(),
 });
 
+export const sessionRowSchema = z.object({
+  user_id: z.string(),
+  kind: z.enum(['setup', 'full']),
+  last_seen: z.number().int(),
+  expires_at: z.number().int(),
+});
+
+export const emailTokenRowSchema = z.object({ user_id: z.string(), new_email: z.string().nullable() });
+
 export type RunRow = z.infer<typeof runRowSchema>;
 export type ScoreRow = z.infer<typeof scoreRowSchema>;
 

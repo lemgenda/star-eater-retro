@@ -23,6 +23,61 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.17.0] - 2026-12-11
+
+#### Features & Architecture (v0.17.0)
+
+- **[FEAT] Docs: Accounts, Roles, Saves and Statistics Design**
+  (`docs/accounts-design.md`, `docs/accounts-setup.md`)
+  - **Mechanism**: Email accounts with one-time links, roles (Tourist,
+    Pilot, Ace, Moderator, Admin) enforced by the Worker, cloud autosaves
+    and token save slots, statistics, daily streaks, achievements and ship
+    colours, in phases A to H. All ten owner decisions accepted on
+    2026-12-11; owner setup steps listed separately.
+  - **Control Planes**: `None - Internal`.
+  - **Invariants & Config**: Decisions in design Section 14.
+  - **Status**: `ACTIVE`
+- **[FEAT] Accounts: Schema and Shared Contract (Phase A)**
+  (`server/leaderboard/migrations/0003_accounts.sql`,
+  `shared/accounts-contract.ts`)
+  - **Mechanism**: Adds users, consents, email tokens, sessions, profiles,
+    saves, stats, play sessions, daily logins, achievements, bans, audit
+    log, nickname reservations and auth attempts; `runs` and `scores` gain
+    `user_id`. The contract holds the email, nickname and password rules,
+    `tierOf` and the rights table `TIER_RIGHTS` with `can(tier, right)`.
+  - **Control Planes**: CLI `npx wrangler d1 migrations apply leaderboard`.
+  - **Invariants & Config**: `SESSION_TTL_MS` 30 days,
+    `EMAIL_LINK_TTL_MS` and `SETUP_SESSION_TTL_MS` 15 minutes,
+    `PASSWORD_MIN` 12, `TOKEN_MAX` 5.
+  - **Status**: `INACTIVE (Unwired)`
+- **[FEAT] Accounts: Worker Security Services (Phase A)**
+  (`server/leaderboard/src/accounts/`)
+  - **Mechanism**: 32-byte random secrets stored only as SHA-256;
+    PBKDF2-HMAC-SHA256 passwords at 600,000 iterations with
+    `needsRehash`; `__Host-session` cookies (`HttpOnly`, `Secure`,
+    `SameSite=Lax`) with sliding expiry, rotation and revoke-all;
+    single-use email links claimed atomically; append-only audit log.
+    The daily cron now clears expired sessions, links, auth attempts,
+    reservations and audit rows older than 2 years.
+  - **Control Planes**: `None - Internal` (routes arrive in phase B).
+  - **Invariants & Config**: `PBKDF2_ITERATIONS`, `SESSION_COOKIE`.
+  - **Status**: `INACTIVE (Unwired)`
+
+#### Boundaries & Negative Constraints (v0.17.0)
+
+- **[BOUNDARY] Accounts: Client-Reported Numbers Are Bounded, Not Proven**
+  (`docs/accounts-design.md`)
+  - **Limitation**: The game runs in the browser, so statistics, token
+    gains and saves can be forged; the server only caps and rate-bounds
+    them.
+  - **Enforcement**: Design Sections 2, 6.2 and 8.1 (per-key plausibility
+    bounds, `TOKEN_MAX`, monotonic counters).
+
+#### Terminology & Glossary (v0.17.0)
+
+- **[TERM] Tier**: Tourist, Pilot, Ace, Moderator or Admin, derived from
+  the account role and Endless progress by `tierOf`.
+
 ### [v0.16.0] - 2026-12-11
 
 #### Features & Architecture (v0.16.0)

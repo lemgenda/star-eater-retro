@@ -1,0 +1,442 @@
+# Accounts, Roles, Saves and Statistics: Design
+
+Status: all owner decisions in Section 14 accepted on 2026-12-11. Phase A
+(foundations) is in progress; see Section 15.
+
+## 1. Abstract
+
+Star Eater Retro today has no accounts. Players type a name, progress lives
+in the browser (`star-eater:v1:*` keys), and the shared leaderboard is a
+Cloudflare Worker with a D1 (SQLite) database that issues anonymous run
+tickets. This design adds email accounts with one-time login links,
+passwords, profiles, roles with server-enforced rights, cloud saves,
+statistics, achievements, daily streaks and ship colours, without breaking
+anonymous play.
+
+## 2. Current state and constraints
+
+| Area          | Today                                                |
+| ------------- | ---------------------------------------------------- |
+| Hosting       | Static site (GitHub Pages), Worker API on its origin |
+| Database      | D1: `runs` (tickets) and `scores`                    |
+| Identity      | None; a free-text name per score                     |
+| Progress      | Browser only: meta, hangar profile v3, settings      |
+| Anti-abuse    | IP hash (salted), 20 tickets and scores per hour     |
+| Game rules    | Run in the browser (client authoritative)            |
+
+Two constraints shape everything below:
+
+1. **The game runs in the browser.** The server never sees play, so any
+   number the client reports (kills, bullets, tokens earned) can be forged.
+   The server can only bound it: caps, plausibility per second of play,
+   monotonic counters, rate limits. Statistics and saves are therefore
+   "trusted enough for a hobby game", not proof. Leaderboard rules stay as
+   they are; accounts do not make scores more trustworthy by themselves.
+2. **Cross-site cookies are blocked** by Safari and, increasingly, Chrome.
+   A session cookie from a `workers.dev` API is third-party for a
+   `github.io` page and would fail. The game and the API must share one
+   site (Decision 1).
+
+## 3. Security principles
+
+- **Server decides rights.** The client hides what a role cannot do, but
+  every privileged action (saving, loading, spending tokens, admin tools,
+  ranked submission) is checked by the Worker against the session.
+- **Secrets are stored hashed.** Passwords with a slow KDF; login links,
+  reset links and session ids as SHA-256 of 32 random bytes, so a database
+  leak gives no usable token.
+- **No account enumeration.** Registration, login-link and reset requests
+  always answer "if the address is valid, we sent an email", with the same
+  timing.
+- **Short-lived, single-use links.** Login and reset links expire after
+  15 minutes and are consumed on first use.
+- **Sessions:** `HttpOnly; Secure; SameSite=Lax` cookie, 30-day sliding
+  expiry, rotated on login and privilege change, revocable per device.
+- **CSRF:** `SameSite=Lax` plus an `Origin` check on every state-changing
+  request (the Worker already has an origin allowlist).
+- **Rate limits** per IP hash and per email hash on every email-sending
+  and login route; progressive delay after failed passwords; no permanent
+  lockout (it lets attackers lock out victims).
+- **Least privilege for staff:** admins use a second factor (Decision 6);
+  every staff action is written to an append-only audit log.
+- **Data minimisation:** only what the features need; no real names, no
+  birth dates, no location.
+
+## 4. Identity flows
+
+### 4.1 Registration
+
+1. The form has one field, **email**, and one required checkbox:
+   "Send me a one-time sign-in link to finish creating my account." Below
+   it, links to the Terms and the Privacy Notice (Decision 9).
+2. Client validation: `type="email"`, `autocomplete="email"`, max 254
+   characters; the server validates again (syntax, length, normalised
+   lowercase domain) and records the consent with its text version.
+3. The server answers the same way whether or not the address exists. A
+   new address gets a **setup link**; an existing one gets a normal
+   sign-in link instead (no leak, no duplicate).
+
+### 4.2 Account setup (first login link)
+
+The link opens a setup page in a short "setup" session (15 minutes,
+cannot play ranked or save). The player must:
+
+- choose a **nickname** (the existing `NAME_PATTERN`, 3 to 12 characters,
+  unique case-insensitively, passed through the name filter);
+- set a **password** (at least 12 characters, no composition rules,
+  checked against a breached-password list: Decision 5);
+- optionally pick an **avatar**: an 8-bit avatar generated from a seed
+  the player can reroll (no uploads: Decision 7);
+- optionally fill **basic info**: country (from a list), preferred
+  language, and whether to show their profile publicly.
+
+Saving ends the setup session and sends the player to the login form,
+as requested, so the first real session starts from a password login.
+
+### 4.3 Login, forgot password, sign up
+
+- The login form: email, password, "Forgot password?", and a "Sign up"
+  link to the registration form.
+- "Forgot password?" asks for the email and sends a reset link (same
+  anti-enumeration answer). The link opens a set-new-password form;
+  success revokes every other session.
+- A login link ("email me a sign-in link") is offered as well, for
+  players who forget passwords often; it reuses the same token table.
+
+### 4.4 Other account actions
+
+- Change email: confirm the new address by link, notify the old one.
+- Change password: needs the current password; revokes other sessions.
+- Sessions list: device, last seen, "sign out everywhere".
+- Export my data (JSON) and delete my account (Section 11).
+
+## 5. Roles and rights
+
+Tourist is "not signed in". Pilot and Ace are the same role (`player`);
+the tier follows from progress (`endless_unlocked`), so it can never get
+out of step. Moderator is a suggested addition (Section 13).
+
+| Right                               | Tourist | Pilot | Ace  | Mod | Admin |
+| ----------------------------------- | ------- | ----- | ---- | --- | ----- |
+| Play campaign                       | yes     | yes   | yes  | yes | yes   |
+| Play Endless                        | no      | no    | yes  | yes | yes   |
+| Progress kept beyond this browser   | no      | yes   | yes  | yes | yes   |
+| Ship base colour                    | no      | yes   | yes  | yes | yes   |
+| Ship decal colour                   | no      | no    | yes  | yes | yes   |
+| Campaign autosave after a boss      | no      | yes   | yes  | yes | yes   |
+| Endless autosave after each boss    | no      | no    | yes  | yes | yes   |
+| Save and load tokens, 5 slots       | no      | no    | yes  | yes | yes   |
+| Profile, badges, statistics         | no      | yes   | yes  | yes | yes   |
+| Hide scores, ban, unban             | no      | no    | no   | yes | yes   |
+| Add, delete users, change roles     | no      | no    | no   | no  | yes   |
+| Send password reset to any user     | no      | no    | no   | no  | yes   |
+| Invincible mode and level jump      | no      | no    | no   | no  | yes   |
+
+Notes:
+
+- **Tourist** keeps today's behaviour: a nickname only, campaign only,
+  progress in this browser only. Today a Tourist who beats the campaign
+  unlocks Endless locally; under these rules Endless needs an account
+  (Decision 3), and on sign-up the browser's progress can be imported
+  once (Section 7.5).
+- **Admin tools** are unlocked by the session, not by URL flags. Today
+  `?invincible` and `?level=N` work only on the dev server; in production
+  they become admin rights. Invincible runs stay practice runs: never
+  ranked, never saved, never counted in statistics. Level jump: while
+  invincible, typing a level number and Enter (or a short pause) moves to
+  the start of that level.
+- **Banned** accounts can still play as Tourists in their browser but
+  cannot sign in; their scores are hidden.
+
+## 6. Saves
+
+### 6.1 Autosave
+
+- One autosave slot per mode (campaign, Endless) per account.
+- Pilot: the campaign autosaves after each completed boss level.
+- Ace: the campaign (re-runs) autosaves after each boss level, and
+  Endless after each boss and mini-boss encounter.
+- Continuing from the autosave is free and unlimited, on any device.
+- A continued run is a new leaderboard run that records the continue,
+  like Endless continues do today (Decision 4).
+
+### 6.2 Save and load tokens (Ace)
+
+- Two new Endless collectables, **Save Token** and **Load Token**,
+  rarity 5 (cooldown 190 s, recovery 2.8), eligible only while the
+  account holds fewer than 5 of that token.
+- Spending a Save Token writes the current run into one of **5 manual
+  slots** (overwriting with confirmation). Spending a Load Token restores
+  a slot. Tokens and slots belong to the account and persist.
+- The server enforces the cap of 5 per token, and accepts a token gain
+  only from a run with enough Endless play time for it (one token of
+  each kind per 190 s of play at most), so forged gains stay small.
+
+### 6.3 Save format and conflicts
+
+- A save is the serialisable world snapshot the game already needs for
+  checkpoints (run state, arsenal, health pool, perks, spawn clocks, RNG
+  state), stored as JSON with a `format` version and a size cap (64 KiB).
+- Each slot has a `revision`; writes send the revision they replace and
+  fail with 409 on conflict (two devices), so one device never silently
+  overwrites the other.
+- A save made on game version N loads only while its `format` is known;
+  older formats are migrated like the hangar profile.
+
+## 7. Database
+
+### 7.1 Overview
+
+All tables live in the same D1 database as the leaderboard (one Worker,
+one migration chain). Times are Unix milliseconds. Ids are UUIDs except
+where noted.
+
+### 7.2 Migration `0003_accounts.sql`
+
+The migration file `server/leaderboard/migrations/0003_accounts.sql` is
+the canonical schema. Its tables:
+
+| Table                   | Holds                                         |
+| ----------------------- | --------------------------------------------- |
+| `users`                 | email (and its hash), nickname, password hash |
+| `consents`              | what the player agreed to, text version, time |
+| `email_tokens`          | hashed single-use setup, login, reset links   |
+| `sessions`              | hashed session ids, kind, sliding expiry      |
+| `profiles`              | avatar, ship colours, hangar, meta, tokens    |
+| `saves`                 | autosave and 5 manual slots with revisions    |
+| `stats`                 | per-account counters as key-value rows        |
+| `play_sessions`         | active time per visit (longest session)       |
+| `daily_logins`          | current and best daily streak                 |
+| `user_achievements`     | earned badges and the 3 shown on the profile  |
+| `bans`                  | reason, author, expiry, lift time             |
+| `audit_log`             | every staff action                            |
+| `nickname_reservations` | released nicknames held for 30 days           |
+| `auth_attempts`         | failed logins and sent emails, for limits     |
+
+`runs` and `scores` gain a nullable `user_id`.
+
+### 7.3 Why statistics are key-value rows
+
+Weapons and skills keep growing (StarBlaster, Nose Beam, Ion Pulse, Star
+Power, and more later). A `stats (user_id, key, value)` table adds a new
+counter without a migration, mirrors the client's `MASTERY_COUNTERS`
+registry, and a key registry in `shared/` (single source of truth) lists
+the keys the server accepts with a per-second plausibility bound each.
+
+### 7.4 Retention
+
+- Expired email tokens and sessions: deleted by the existing daily cron.
+- Deleted accounts: anonymised at once (email, nickname cleared; scores
+  keep a "deleted pilot" label), rows removed after 30 days.
+- Audit log: kept 2 years.
+
+### 7.5 Import from the browser
+
+On first sign-in on a device that has local progress (meta, hangar
+profile), the game offers once to import it. The server takes the larger
+value per counter and capacity, so importing never lowers anything.
+
+## 8. Statistics, streaks and achievements
+
+### 8.1 Tracked per account
+
+| Key family                | Examples                                    |
+| ------------------------- | ------------------------------------------- |
+| Weapon use                | shots and hits per weapon, energy drawn     |
+| Skills                    | Ion Pulses fired, Star Power seconds        |
+| Kills                     | per weapon or cause, per enemy type, bosses |
+| Survival                  | damage taken, deaths, continues             |
+| Pickups                   | per collectable kind                        |
+| Progress                  | best level, sectors cleared, bosses beaten  |
+| Time                      | total active play, longest session          |
+
+Hit and miss ratio per weapon is `hits / shots`, so both are counted.
+Beams and auras have no misses; for them the profile shows damage dealt
+per energy unit or per second instead.
+
+The client sums events during play and sends deltas at the same moments
+the hangar profile is saved today (level clear, boss defeated, badge,
+game over), plus on page hide. The server adds deltas only within the
+plausibility bound for the reported active time.
+
+### 8.2 Daily login streak
+
+A day counts when the player signs in or plays at least one minute. The
+streak continues on consecutive days and resets after a missed day; the
+best streak is kept. The day boundary is a single time zone (Decision 8).
+
+### 8.3 Achievements
+
+- Defined in `data/achievements.json` (id, icon, condition over stats,
+  hidden or not), validated by Zod like the other data files.
+- Each has an original 8-bit SVG badge under
+  `assets/images/design/achievement-*.svg`.
+- The server awards them when the stats it accepts meet the condition,
+  so a forged client cannot award badges without forging stats too.
+- The player picks up to 3 earned badges to show on the profile.
+- Starter set: First Blood, Boss Breaker (each boss), StarHero (campaign
+  won), Sharpshooter (90% StarBlaster accuracy over 500 shots), Beam
+  Master (Dual Laser), Marathon (2 hours in one session), Regular
+  (7-day streak), Veteran (30-day streak), Untouchable (a sector with no
+  damage), Hoarder (5 save and 5 load tokens at once).
+
+## 9. Profile page
+
+- Header: avatar, nickname, tier (Pilot or Ace), up to 3 badges, joined
+  date, streak.
+- Statistics: kills, accuracy per weapon, time played, longest session,
+  best level and score per mode, mastery progress (the Hangar tables).
+- Edit form: nickname (with a change limit, Decision 10), avatar reroll,
+  ship colours, country, language, public or private, email, password,
+  sessions, export, delete.
+- Public profiles are reachable from the leaderboard by nickname;
+  private ones show only the nickname.
+
+## 10. Ship colours
+
+- The player ship is one tinted SVG today (`player-avatar`, gold
+  `#daa520`). A second sprite, `player-decal`, adds stripes and a nose
+  emblem tinted with the decal colour and drawn over the hull.
+- Colours come from a **curated palette** (about 12 base and 12 decal
+  colours), not a free picker. Each passes 3:1 contrast against the
+  arena background, and none matches an enemy colour, because colour
+  tells the player what an enemy is (colour acts). The palette lives in
+  `data/` with a test that checks both rules.
+- Pilot picks the base colour; Ace also picks the decal colour. Tourists
+  keep the gold ship. The choice is stored in the profile and cached in
+  the browser.
+
+## 11. Privacy and compliance (EU, GDPR)
+
+- **Lawful basis:** running the account is a contract; the sign-up link
+  is part of it. The checkbox records that the player asked for it, with
+  a versioned consent row. Marketing email, if ever wanted, needs its own
+  unticked checkbox.
+- **Age:** Croatia sets the digital consent age at 16. Sign-up asks the
+  player to confirm they are 16 or older, or has a parent consent flow
+  (Decision 9).
+- **Rights:** export (JSON of every row about the player), correction
+  (profile form), deletion (Section 7.4), and a contact address.
+- **Cookies:** only the strictly necessary session cookie, so no consent
+  banner is needed; no analytics or tracking cookies.
+- **Email content:** transactional only; links point to the game's own
+  domain; no tracking pixels.
+- A Privacy Notice and Terms page in English and Croatian, linked from
+  sign-up and the footer.
+
+## 12. API (Worker, `/v1`)
+
+| Method and path                 | Who        | Purpose                     |
+| ------------------------------- | ---------- | --------------------------- |
+| `POST /auth/register`           | anyone     | Email, consent, send link   |
+| `POST /auth/link`               | anyone     | Consume a setup, login link |
+| `POST /auth/setup`              | setup      | Nickname, password, profile |
+| `POST /auth/login`              | anyone     | Email and password          |
+| `POST /auth/forgot`             | anyone     | Send a reset link           |
+| `POST /auth/reset`              | anyone     | New password from a link    |
+| `POST /auth/logout`             | full       | End this or every session   |
+| `GET /me`                       | full       | Account, tier, rights       |
+| `PATCH /me/profile`             | full       | Profile and ship colours    |
+| `GET /me/export`                | full       | Data export                 |
+| `DELETE /me`                    | full       | Delete the account          |
+| `GET, PUT /me/saves/:slot`      | tier       | Load and write saves        |
+| `POST /me/tokens/spend`         | Ace        | Spend a save or load token  |
+| `POST /me/stats`                | full       | Add stat deltas             |
+| `GET /profiles/:nickname`       | anyone     | Public profile              |
+| `GET /admin/users`              | mod, admin | Search users                |
+| `POST /admin/users/:id/ban`     | mod, admin | Ban or unban                |
+| `POST /admin/users/:id/reset`   | admin      | Send a reset email          |
+| `PATCH /admin/users/:id`        | admin      | Role, status                |
+| `DELETE /admin/users/:id`       | admin      | Delete a user               |
+
+Request and response schemas go in `shared/accounts-contract.ts` (Zod),
+next to the leaderboard contract, so client and Worker cannot drift.
+
+## 13. Additions the request did not mention
+
+1. **Moderator role**: bans and score hiding without full admin power,
+   so the owner does not have to be the only moderator.
+2. **Admin second factor** (passkey or TOTP) and an **audit log** of
+   every staff action, visible to admins.
+3. **Ban details**: reason, optional expiry, lift action, and the
+   player's scores hidden while banned; an appeal contact address.
+4. **Nickname rules**: unique, filtered, limited changes, old nickname
+   reserved for 30 days so nobody can impersonate a known player.
+5. **Leaderboard link**: scores from signed-in players carry `user_id`
+   and show a verified mark; their nickname is the board name.
+6. **Session management**: device list and sign out everywhere.
+7. **Account deletion and export** (Section 11), required by GDPR.
+8. **Email change** with confirmation on both addresses.
+9. **Abuse limits** on every email-sending route, so the sign-up form
+   cannot be used to spam strangers.
+10. **Tourist import** of local progress on first sign-in.
+11. **Admin cannot rank**: admin tools mark runs as practice, so the
+    admin's own scores stay fair.
+12. **Last admin protection**: the last admin cannot demote or delete
+    themselves.
+
+## 14. Owner decisions
+
+**All ten recommendations were accepted on 2026-12-11.**
+
+1. **Hosting on one site.** Move the game and the API under one domain
+   (for example game on `stareater.example` and the Worker on
+   `/api` of the same domain, via Cloudflare Pages or a Worker route).
+   *Recommended:* yes, needed for session cookies. The alternative,
+   tokens in browser storage, is weaker against cross-site scripting.
+2. **Email provider.** Cloudflare Email Service, Resend or Postmark.
+   *Recommended:* Resend or Postmark (simple HTTPS API, good delivery),
+   with SPF, DKIM and DMARC on the domain.
+3. **Endless needs an account.** *Recommended:* yes, as requested; a
+   Tourist who wins the campaign is invited to sign up and keeps the
+   unlock through the import.
+4. **Continued runs on the leaderboard.** *Recommended:* a run continued
+   from an autosave or a token slot is ranked like today's Endless
+   continues (the `continues` column shows it); loading a manual slot
+   counts as a continue.
+5. **Password hashing and breach check.** Workers have no Argon2; PBKDF2
+   at OWASP strength (600,000 SHA-256 iterations) needs the Workers Paid
+   plan for CPU time. *Recommended:* Workers Paid with PBKDF2, plus the
+   Pwned Passwords range API (only a 5-character hash prefix leaves the
+   server).
+6. **Admin second factor.** *Recommended:* passkeys (WebAuthn), with
+   TOTP as a fallback.
+7. **Avatars.** *Recommended:* generated 8-bit avatars only, no uploads,
+   so there is nothing to moderate or store.
+8. **Day boundary for streaks.** *Recommended:* Europe/Zagreb midnight
+   for everyone (simple, fair, matches the owner's audience); the
+   alternative is each player's own time zone, which can be gamed by
+   changing it.
+9. **Age and legal pages.** *Recommended:* a "16 or older" confirmation
+   at sign-up, and owner-approved Terms and Privacy Notice texts (EN and
+   HR) before launch.
+10. **Nickname changes.** *Recommended:* one change per 30 days.
+
+## 15. Implementation phases
+
+Each phase is one pull request with tests, EN and HR docs and a changelog
+entry, like the Endless evolution.
+
+| Phase | Content                                                         |
+| ----- | --------------------------------------------------------------- |
+| A     | Same-site hosting, migration 0003, accounts contract, sessions  |
+| B     | Registration, setup, login, forgot password, email sending      |
+| C     | Profile page and form, avatars, sessions list, export, delete   |
+| D     | Roles and rights, admin and moderator panel, audit log, bans    |
+| E     | Cloud progress: hangar and meta sync, import, autosaves         |
+| F     | Save and Load Tokens, 5 slots, conflicts                        |
+| G     | Statistics, daily streak, achievements and badges               |
+| H     | Ship base and decal colours, curated palette                    |
+
+### 15.1 Phase A: foundations
+
+- Migration `0003_accounts.sql` (Section 7.2) and
+  `shared/accounts-contract.ts`: email, nickname and password rules,
+  roles, tiers and the rights table (Section 5) as one source for the
+  client and the Worker.
+- Worker services with no public route yet: secrets (random tokens,
+  SHA-256), PBKDF2 passwords, sessions (`__Host-session` cookie, sliding
+  expiry, rotation, revoke), single-use email tokens, the audit log, and
+  cleanup of expired tokens and sessions in the daily cron.
+- Owner steps for decisions 1, 2 and 5 (domain, email provider, Workers
+  Paid) are listed in `docs/accounts-setup.md`.

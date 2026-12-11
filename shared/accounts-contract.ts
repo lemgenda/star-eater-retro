@@ -1,0 +1,113 @@
+/**
+ * Accounts contract shared by the game client and the Worker
+ * (docs/accounts-design.md). One source for input rules, roles, tiers and
+ * rights, so the client never offers what the server will refuse.
+ * Free of DOM and Worker APIs.
+ */
+import * as z from 'zod';
+import { NAME_PATTERN } from './leaderboard-contract.ts';
+
+const MINUTE_MS = 60 * 1000;
+const DAY_MS = 24 * 60 * MINUTE_MS;
+
+/** Login, setup and reset links (design Section 3). */
+export const EMAIL_LINK_TTL_MS = 15 * MINUTE_MS;
+/** The setup session after the first link: long enough to fill the form. */
+export const SETUP_SESSION_TTL_MS = 15 * MINUTE_MS;
+/** Full sessions slide: each use extends them to this from now. */
+export const SESSION_TTL_MS = 30 * DAY_MS;
+/** Nickname changes (decision 10) and reservations (Section 13). */
+export const NICKNAME_CHANGE_INTERVAL_MS = 30 * DAY_MS;
+export const NICKNAME_RESERVATION_MS = 30 * DAY_MS;
+
+export const EMAIL_MAX = 254;
+export const NICKNAME_MIN = 3;
+export const PASSWORD_MIN = 12;
+export const PASSWORD_MAX = 128;
+/** Save and Load Tokens an Ace can hold, each (design Section 6.2). */
+export const TOKEN_MAX = 5;
+export const MANUAL_SLOTS = 5;
+/** Badges shown on a profile (design Section 8.3). */
+export const SHOWCASE_MAX = 3;
+
+/** Trimmed, lower-cased; the server hashes this form for lookups. */
+export const emailSchema = z
+  .string()
+  .transform((s) => s.trim().toLowerCase())
+  .pipe(z.email().max(EMAIL_MAX));
+
+/** The leaderboard name rules, at least 3 characters for accounts. */
+export const nicknameSchema = z
+  .string()
+  .transform((s) => s.trim().replace(/\s+/g, ' '))
+  .pipe(z.string().min(NICKNAME_MIN).regex(NAME_PATTERN));
+
+/** Length only, no composition rules (NIST SP 800-63B); breach checked on the server. */
+export const passwordSchema = z.string().min(PASSWORD_MIN).max(PASSWORD_MAX);
+
+export const ROLES = ['player', 'moderator', 'admin'] as const;
+export const roleSchema = z.enum(ROLES);
+export type Role = (typeof ROLES)[number];
+
+export const ACCOUNT_STATUSES = ['pending', 'active', 'banned', 'deleted'] as const;
+export type AccountStatus = (typeof ACCOUNT_STATUSES)[number];
+
+export const CONSENT_KINDS = ['signup-link', 'terms', 'privacy', 'age-16'] as const;
+export type ConsentKind = (typeof CONSENT_KINDS)[number];
+
+export const EMAIL_TOKEN_PURPOSES = ['setup', 'login', 'reset', 'email-change'] as const;
+export type EmailTokenPurpose = (typeof EMAIL_TOKEN_PURPOSES)[number];
+
+export const SAVE_SLOTS = ['auto-campaign', 'auto-endless', 'manual-1', 'manual-2', 'manual-3', 'manual-4', 'manual-5'] as const;
+export type SaveSlot = (typeof SAVE_SLOTS)[number];
+
+/**
+ * What a player is to the rights table. Tourists have no account; Pilot
+ * and Ace share the `player` role and differ only by progress, so the
+ * tier can never disagree with it (design Section 5).
+ */
+export const TIERS = ['tourist', 'pilot', 'ace', 'moderator', 'admin'] as const;
+export type Tier = (typeof TIERS)[number];
+
+export interface AccountFacts {
+  readonly role: Role;
+  readonly endlessUnlocked: boolean;
+}
+
+export function tierOf(account: AccountFacts | null): Tier {
+  if (account === null) return 'tourist';
+  if (account.role !== 'player') return account.role;
+  return account.endlessUnlocked ? 'ace' : 'pilot';
+}
+
+export const RIGHTS = [
+  'playCampaign',
+  'playEndless',
+  'cloudProgress',
+  'shipBaseColour',
+  'shipDecalColour',
+  'campaignAutosave',
+  'endlessAutosave',
+  'saveTokens',
+  'profile',
+  'moderate',
+  'manageUsers',
+  'sendResetToAny',
+  'devTools',
+] as const;
+export type Right = (typeof RIGHTS)[number];
+
+const PLAYER: readonly Right[] = ['playCampaign', 'cloudProgress', 'shipBaseColour', 'campaignAutosave', 'profile'];
+const ACE: readonly Right[] = [...PLAYER, 'playEndless', 'shipDecalColour', 'endlessAutosave', 'saveTokens'];
+const MODERATOR: readonly Right[] = [...ACE, 'moderate'];
+
+/** The rights table of design Section 5. */
+export const TIER_RIGHTS: Readonly<Record<Tier, ReadonlySet<Right>>> = {
+  tourist: new Set(['playCampaign']),
+  pilot: new Set(PLAYER),
+  ace: new Set(ACE),
+  moderator: new Set(MODERATOR),
+  admin: new Set(RIGHTS),
+};
+
+export const can = (tier: Tier, right: Right): boolean => TIER_RIGHTS[tier].has(right);
