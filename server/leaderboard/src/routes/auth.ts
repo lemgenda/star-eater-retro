@@ -15,6 +15,7 @@ import {
   setupRequestSchema,
 } from '../../../../shared/accounts-contract.ts';
 import { checkEmailSend, checkLogin, recordAttempt } from '../accounts/auth-limits.ts';
+import { activeBan, liftBan } from '../accounts/bans.ts';
 import { noticeEmail } from '../accounts/email-templates.ts';
 import { consumeEmailToken } from '../accounts/email-tokens.ts';
 import { hashPassword, needsRehash, verifyPassword } from '../accounts/passwords.ts';
@@ -29,10 +30,13 @@ import {
 import {
   changeEmail,
   completeSetup,
+  addConsents,
   createPendingUser,
   findUserByEmailHash,
   getUser,
+  hasConsents,
   nicknameAvailable,
+  SIGNUP_CONSENTS,
   setPasswordHash,
 } from '../accounts/users.ts';
 import { HttpError, json } from '../services/http.ts';
@@ -64,7 +68,7 @@ export async function register(ctx: AuthContext): Promise<Response> {
   let user = await findUserByEmailHash(ctx.deps.db, emailHash);
   if (user === null) {
     const id = ctx.deps.uuid();
-    await createPendingUser(ctx.deps.db, id, body.email, emailHash, ['signup-link', 'terms', 'privacy', 'age-16'], now, ctx.clientHash);
+    await createPendingUser(ctx.deps.db, id, body.email, emailHash, SIGNUP_CONSENTS, now, ctx.clientHash);
     user = await getUser(ctx.deps.db, id);
   }
   if (user?.status === 'pending' || user?.status === 'active') {
@@ -104,7 +108,7 @@ export async function useLink(ctx: AuthContext): Promise<Response> {
   const kind = body.purpose === 'setup' ? 'setup' : 'full';
   const issued = await createSession(ctx.deps.db, user.id, kind, now, userAgent(ctx.request));
   const cookie = { 'set-cookie': sessionCookie(issued.secret, issued.session.expiresAt, now) };
-  if (kind === 'setup') return step('setup', 200, cookie);
+  if (kind === 'setup') return json({ next: 'setup', needsConsent: !(await hasConsents(ctx.deps.db, user.id)) }, 200, cookie);
   return json(meOf(user), 200, cookie);
 }
 
@@ -114,6 +118,10 @@ export async function setup(ctx: AuthContext): Promise<Response> {
   if (session?.kind !== 'setup') throw new HttpError(401, 'unauthorized', 'Open the link from your email again');
   const body = await parse(ctx.request, setupRequestSchema);
   const now = ctx.deps.now();
+  const needsConsent = !(await hasConsents(ctx.deps.db, session.userId));
+  if (needsConsent && (body.consent !== true || body.age16 !== true)) {
+    throw new HttpError(400, 'badRequest', 'Confirm the sign-up consents');
+  }
   if (isBlocked(body.nickname)) throw new HttpError(400, 'nicknameRejected', 'Choose another nickname');
   if (!(await nicknameAvailable(ctx.deps.db, body.nickname, session.userId, now))) {
     throw new HttpError(409, 'conflict', 'That nickname is taken');
@@ -127,6 +135,7 @@ export async function setup(ctx: AuthContext): Promise<Response> {
     { nickname: body.nickname, passwordHash, locale: body.locale, public: body.public, avatarSeed },
     now,
   );
+  if (needsConsent) await addConsents(ctx.deps.db, session.userId, SIGNUP_CONSENTS, now, ctx.clientHash);
   await revokeSession(ctx.deps.db, session.idHash);
   return step('login', 200, { 'set-cookie': clearedSessionCookie() });
 }
@@ -139,11 +148,20 @@ export async function login(ctx: AuthContext): Promise<Response> {
   const keys = ctx.clientHash === null ? [emailHash] : [emailHash, ctx.clientHash];
   await checkLogin(ctx.deps.db, keys, now);
   const user = await findUserByEmailHash(ctx.deps.db, emailHash);
-  const stored = user?.status === 'active' ? user.password_hash : null;
+  const stored = user?.status === 'active' || user?.status === 'banned' ? user.password_hash : null;
   const ok = await verifyPassword(body.password, stored ?? dummyHash(ctx.accounts.passwordIterations));
   if (!ok || user === null || stored === null) {
     for (const key of keys) await recordAttempt(ctx.deps.db, key, 'login-failed', now);
     throw new HttpError(401, 'unauthorized', 'Wrong email or password');
+  }
+  if (user.status === 'banned') {
+    // Only a player who knows the password learns about the ban.
+    const ban = await activeBan(ctx.deps.db, user.id, now);
+    if (ban !== null) {
+      const wait = ban.expiresAt === null ? undefined : Math.ceil((ban.expiresAt - now) / 1000);
+      throw new HttpError(403, 'banned', ban.reason, wait);
+    }
+    await liftBan(ctx.deps.db, user.id, now);
   }
   if (needsRehash(stored, ctx.accounts.passwordIterations)) {
     await setPasswordHash(ctx.deps.db, user.id, await hashPassword(body.password, ctx.accounts.passwordIterations), now);

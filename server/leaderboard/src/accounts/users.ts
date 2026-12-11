@@ -57,6 +57,28 @@ export async function createPendingUser(
   ]);
 }
 
+export const SIGNUP_CONSENTS: readonly ConsentKind[] = ['signup-link', 'terms', 'privacy', 'age-16'];
+
+export async function hasConsents(db: SqlDatabase, userId: string): Promise<boolean> {
+  return countOf(await db.prepare('SELECT COUNT(*) AS n FROM consents WHERE user_id = ?').bind(userId).first()) > 0;
+}
+
+export async function addConsents(
+  db: SqlDatabase,
+  userId: string,
+  kinds: readonly ConsentKind[],
+  now: number,
+  clientHash: string | null,
+): Promise<void> {
+  await db.batch(
+    kinds.map((kind) =>
+      db
+        .prepare('INSERT INTO consents (user_id, kind, version, granted_at, ip_hash) VALUES (?, ?, ?, ?, ?)')
+        .bind(userId, kind, CONSENT_VERSION, now, clientHash),
+    ),
+  );
+}
+
 /** Free when no other account uses it and no other account holds it reserved. */
 export async function nicknameAvailable(db: SqlDatabase, nickname: string, userId: string, now: number): Promise<boolean> {
   const taken = countOf(

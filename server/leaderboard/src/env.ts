@@ -29,6 +29,8 @@ export interface AccountDeps {
   /** The game's public URL; email links point here. */
   readonly appUrl: string;
   readonly passwordIterations: number;
+  /** AES key (base64url, 32 bytes) for staff TOTP secrets; staff routes answer 503 without it. */
+  readonly mfaKey: string | null;
 }
 
 export interface Deps {

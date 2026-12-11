@@ -20,6 +20,7 @@ function accounts(env: Env): AccountDeps | null {
     breach: new PwnedPasswords(fetcher),
     appUrl: env.APP_URL,
     passwordIterations: PBKDF2_ITERATIONS,
+    mfaKey: env.MFA_KEY === undefined || env.MFA_KEY === '' ? null : env.MFA_KEY,
   };
 }
 

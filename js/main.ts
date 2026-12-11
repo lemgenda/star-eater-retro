@@ -35,6 +35,8 @@ import { HangarModal } from './modules/ui/hangar-modal.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
 import { AccountBar } from './modules/ui/account-bar.ts';
+import { AdminPlayTools } from './modules/ui/admin-play-tools.ts';
+import { LevelJumpInput, LEVEL_JUMP_PAUSE_MS } from './modules/input/level-jump.ts';
 import { pickLocale, setLocale, t } from './modules/ui/i18n.ts';
 import { ModalController } from './modules/ui/modal-controller.ts';
 import { Parallax } from './modules/ui/parallax.ts';
@@ -96,7 +98,13 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
   // Accounts share the leaderboard Worker; without one the game stays local only.
-  const accountBar = url === '' ? null : new AccountBar(url, modals);
+  const playTools = new AdminPlayTools();
+  const accountBar =
+    url === ''
+      ? null
+      : new AccountBar(url, modals, (me) => {
+          playTools.setAvailable(me?.rights.includes('devTools') === true);
+        });
   const scores = new HighScoreModal(leaderboard, () => loadHighScores(storage));
   const hangar = new HangarModal(config, () => loadProfile(storage));
   const muteButton = byId('btn-mute', HTMLButtonElement);
@@ -182,6 +190,21 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       if (action === 'pause') togglePause();
       if (action === 'mute' && settings.singleKeyShortcuts) toggleMute();
     },
+  });
+  let invincibleRun = false;
+  // Admin level jump: typed digits in an invincible practice run (the session refuses otherwise).
+  const levelJump = new LevelJumpInput();
+  const jump = (level: number | null): void => {
+    if (level !== null && session.jumpToLevel(level)) announcer.say(t('admin.jumped', { level }));
+  };
+  window.addEventListener('keydown', (event) => {
+    if (!invincibleRun || session.state !== 'playing' || modals.anyOpen || event.repeat) return;
+    jump(levelJump.key(event.key, performance.now()));
+    if (levelJump.pending !== '') {
+      setTimeout(() => {
+        jump(levelJump.tick(performance.now()));
+      }, LEVEL_JUMP_PAUSE_MS);
+    }
   });
   const touch = new TouchInput({
     stick: byId('touch-stick', HTMLElement),
@@ -348,6 +371,10 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const showIntro = async (): Promise<void> => {
     audio.playMusic(MENU_THEME);
     const choice = await waitForIntro();
+    const admin = playTools.read();
+    const invincible = dev.invincible || admin.invincible;
+    invincibleRun = invincible;
+    const startLevel = admin.startLevel ?? dev.startLevel;
     const parsed = playerNameSchema.safeParse(nameInput.value);
     const name = parsed.success ? parsed.data : fallbackName();
     changeSettings({ ...settings, playerName: parsed.success ? parsed.data : '', assist: assistInput.checked });
@@ -357,8 +384,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       mode: choice === 'endless' ? 'endless' : 'campaign',
       assist: assistInput.checked,
       name,
-      options: { disableInversion: settings.disableInversion, invincible: dev.invincible },
-      ...(dev.startLevel === null || choice === 'endless' ? {} : { startLevel: dev.startLevel }),
+      options: { disableInversion: settings.disableInversion, invincible },
+      ...(startLevel === null || choice === 'endless' ? {} : { startLevel }),
     });
   };
 

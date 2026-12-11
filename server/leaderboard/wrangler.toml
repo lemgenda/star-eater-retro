@@ -24,3 +24,4 @@ crons = ["17 3 * * *"]
 
 # Secrets (never committed): npx wrangler secret put IP_HASH_SALT
 #                             npx wrangler secret put EMAIL_API_KEY
+#                             npx wrangler secret put MFA_KEY

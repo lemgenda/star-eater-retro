@@ -71,6 +71,27 @@ export function advanceLevel(world: World): void {
   startLevel(world);
 }
 
+/** Highest level an invincible Endless test run may jump to. */
+export const ENDLESS_JUMP_SPAN = 900;
+
+/**
+ * Admin level jump (accounts design Section 5): only in an invincible
+ * practice run, to the start of a campaign level or an Endless level.
+ * Returns false and changes nothing when the jump is not allowed.
+ */
+export function jumpToLevel(world: World, level: number): boolean {
+  if (world.options.invincible !== true || !isRunning(world)) return false;
+  const endlessStart = world.config.progression.endless.startLevel;
+  const [min, max] = world.run.mode === 'campaign' ? [1, campaignEnd(world.config)] : [endlessStart, endlessStart + ENDLESS_JUMP_SPAN];
+  if (!Number.isInteger(level) || level < min || level > max) return false;
+  const run = world.run;
+  run.level = level;
+  run.maxLevel = Math.max(run.maxLevel, level);
+  run.plan = planLevel(world.config, level, world.rng);
+  startLevel(world);
+  return true;
+}
+
 /** Victory -> Endless (spec 13): all power-ups, level 76 checkpoint. */
 export function enterEndless(world: World): void {
   for (const reward of REWARD_IDS) grantReward(world, reward);

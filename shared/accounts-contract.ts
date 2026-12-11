@@ -136,6 +136,9 @@ export const linkRequestSchema = z.object({ purpose: z.enum(['setup', 'login']),
 
 /** POST /auth/setup: first-time account details (design Section 4.2). */
 export const setupRequestSchema = z.object({
+  /** Required only for accounts an admin invited, which have no sign-up consents yet. */
+  consent: z.literal(true).optional(),
+  age16: z.literal(true).optional(),
   nickname: nicknameSchema,
   password: passwordSchema,
   locale: localeSchema,
@@ -149,7 +152,11 @@ export const resetRequestSchema = z.object({ token: linkSecret, password: passwo
 export const logoutRequestSchema = z.object({ everywhere: z.boolean() });
 
 /** What the client should show next after an auth step. */
-export const nextStepSchema = z.object({ next: z.enum(['checkEmail', 'setup', 'login', 'signedIn', 'signedOut']) });
+export const nextStepSchema = z.object({
+  next: z.enum(['checkEmail', 'setup', 'login', 'signedIn', 'signedOut']),
+  /** With `setup`: the account was invited and must still give the sign-up consents. */
+  needsConsent: z.boolean().optional(),
+});
 
 /** GET /me and the body of a successful sign-in. */
 export const meSchema = z.object({
@@ -239,3 +246,89 @@ export type Profile = z.infer<typeof profileSchema>;
 export type ProfileUpdate = z.infer<typeof profileUpdateSchema>;
 export type SessionInfo = z.infer<typeof sessionListSchema>['sessions'][number];
 export type PublicProfile = z.infer<typeof publicProfileSchema>;
+
+/** Ban reasons are shown to the player, so they stay short and plain. */
+export const BAN_REASON_MAX = 200;
+/** Longest timed ban; longer means permanent. */
+export const BAN_DAYS_MAX = 365;
+
+/** GET /me/mfa: the staff second factor (decision 6). */
+export const mfaStatusSchema = z.object({
+  state: z.enum(['none', 'pending', 'enrolled']),
+  /** This session passed the second factor. */
+  verified: z.boolean(),
+});
+
+/** POST /me/mfa/enrol: the password again; answers the secret to add to an app. */
+export const mfaEnrolRequestSchema = z.object({ password: z.string().min(1).max(PASSWORD_MAX) });
+export const mfaEnrolSchema = z.object({ secret: z.string(), uri: z.string() });
+
+/** POST /me/mfa/confirm and /me/mfa/verify: a 6-digit code or a recovery code. */
+export const mfaCodeSchema = z.union([
+  z.object({ code: z.string().regex(/^\d{6}$/) }),
+  z.object({ recoveryCode: z.string().min(8).max(32) }),
+]);
+export const recoveryCodesSchema = z.object({ recoveryCodes: z.array(z.string()) });
+
+const isoTime = z.int();
+
+/** One row of the staff user search. */
+export const staffUserSchema = z.object({
+  id: z.string(),
+  nickname: z.string().nullable(),
+  role: roleSchema,
+  tier: z.enum(TIERS),
+  status: z.enum(ACCOUNT_STATUSES),
+  createdAt: isoTime,
+});
+
+export const staffUserListSchema = z.object({ users: z.array(staffUserSchema) });
+
+/** GET /admin/users/:id */
+export const staffUserDetailSchema = staffUserSchema.extend({
+  /** Shown to admins only. */
+  email: z.string().nullable(),
+  ban: z.object({ reason: z.string(), createdAt: isoTime, expiresAt: isoTime.nullable() }).nullable(),
+  bans: z.array(
+    z.object({ reason: z.string(), by: z.string().nullable(), createdAt: isoTime, expiresAt: isoTime.nullable(), liftedAt: isoTime.nullable() }),
+  ),
+  scores: z.array(
+    z.object({
+      id: z.int(),
+      name: z.string(),
+      score: z.int(),
+      level: z.int(),
+      mode: z.enum(['campaign', 'endless']),
+      hidden: z.int(),
+      createdAt: isoTime,
+    }),
+  ),
+});
+
+/** POST /admin/users/:id/ban: no `days` means a permanent ban. */
+export const banRequestSchema = z.object({
+  reason: z.string().trim().min(3).max(BAN_REASON_MAX),
+  days: z.int().min(1).max(BAN_DAYS_MAX).nullable(),
+});
+
+export const hideScoreRequestSchema = z.object({ hidden: z.boolean() });
+export const roleChangeSchema = z.object({ role: roleSchema });
+export const inviteRequestSchema = z.object({ email: emailSchema, locale: localeSchema });
+
+/** GET /admin/audit */
+export const auditListSchema = z.object({
+  entries: z.array(
+    z.object({
+      action: z.string(),
+      actor: z.string().nullable(),
+      target: z.string().nullable(),
+      detail: z.string().nullable(),
+      createdAt: isoTime,
+    }),
+  ),
+});
+
+export type MfaStatus = z.infer<typeof mfaStatusSchema>;
+export type StaffUser = z.infer<typeof staffUserSchema>;
+export type StaffUserDetail = z.infer<typeof staffUserDetailSchema>;
+export type AuditEntry = z.infer<typeof auditListSchema>['entries'][number];

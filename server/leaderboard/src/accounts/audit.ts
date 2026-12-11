@@ -13,6 +13,10 @@ export const AUDIT_ACTIONS = [
   'reset-sent',
   'score-hidden',
   'self-delete',
+  'user-invite',
+  'score-shown',
+  'mfa-enrolled',
+  'mfa-cleared',
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 

@@ -21,6 +21,8 @@ const PERSONAL_TABLES = [
   'sessions',
   'email_tokens',
   'nickname_reservations',
+  'staff_mfa',
+  'mfa_recovery',
 ] as const;
 
 export async function anonymiseAccount(db: SqlDatabase, userId: string, now: number): Promise<void> {

@@ -12,6 +12,8 @@ import { freshDb, testDeps, type FakeD1, type TestDeps } from './sql-fake.ts';
 export const ORIGIN = 'https://game.example';
 export const PASSWORD = 'correct horse battery staple';
 export const BREACHED = 'password1234567';
+/** A fixed 32-byte test key (base64url), never used outside tests. */
+export const MFA_TEST_KEY = 'AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8';
 
 export class Outbox implements EmailSender {
   readonly sent: EmailMessage[] = [];
@@ -47,6 +49,7 @@ export async function harness(): Promise<Harness> {
       breach: { isBreached: (p: string) => Promise.resolve(p === BREACHED) },
       appUrl: `${ORIGIN}/`,
       passwordIterations: 1000,
+      mfaKey: MFA_TEST_KEY,
     },
   });
   const h: Harness = {

@@ -11,6 +11,8 @@ export interface Env {
   readonly EMAIL_FROM: string;
   /** Secret; while it is missing, account routes answer 503. */
   readonly EMAIL_API_KEY?: string;
+  /** Secret; encrypts staff TOTP secrets. Without it staff tools stay off. */
+  readonly MFA_KEY?: string;
 }
 
 /** Compile-time proof that D1 fits the port the services depend on. */

@@ -9,7 +9,7 @@ import type { FinishedRun, LeaderboardService, SubmitOutcome } from '../leaderbo
 import { updateMeta } from '../persistence/meta-progress.ts';
 import { loadProfile, recordRun, toSnapshot } from '../profile/hangar-profile.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
-import { canContinue, continueFromCheckpoint, enterEndless } from '../progression/level-flow.ts';
+import { canContinue, continueFromCheckpoint, enterEndless, jumpToLevel } from '../progression/level-flow.ts';
 import type { PerkId } from '../config/endless-schema.ts';
 import { choosePerk } from '../endless/perks.ts';
 import { startRun, stepWorld } from '../simulation/simulation.ts';
@@ -118,6 +118,12 @@ export class GameSession {
 
   step(input: InputSnapshot, dt: number): void {
     if (this.fsm.state === 'playing' && this.#world !== null) stepWorld(this.#world, input, dt);
+  }
+
+  /** Admin level jump in an invincible practice run; false when not allowed now. */
+  jumpToLevel(level: number): boolean {
+    if (this.fsm.state !== 'playing' || this.#world === null || !this.#practice) return false;
+    return jumpToLevel(this.#world, level);
   }
 
   pause(): void {

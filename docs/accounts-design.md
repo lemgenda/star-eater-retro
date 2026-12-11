@@ -1,8 +1,8 @@
 # Accounts, Roles, Saves and Statistics: Design
 
 Status: all owner decisions in Section 14 accepted on 2026-12-11. Phases
-A (foundations), B (sign-up and sign-in) and C (profile) are built; see
-Section 15.
+A (foundations), B (sign-up and sign-in), C (profile) and D (staff tools)
+are built; see Section 15.
 
 ## 1. Abstract
 
@@ -351,11 +351,21 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `POST /me/tokens/spend`         | Ace        | Spend a save or load token  |
 | `POST /me/stats`                | full       | Add stat deltas             |
 | `GET /profiles/:nickname`       | anyone     | Public profile              |
+| `GET /me/mfa`                   | staff      | Second factor state         |
+| `POST /me/mfa/enrol`            | staff      | Start authenticator setup   |
+| `POST /me/mfa/confirm`          | staff      | First code, recovery codes  |
+| `POST /me/mfa/verify`           | staff      | Unlock this session         |
 | `GET /admin/users`              | mod, admin | Search users                |
-| `POST /admin/users/:id/ban`     | mod, admin | Ban or unban                |
+| `GET /admin/users/:id`          | mod, admin | User, bans, recent scores   |
+| `POST /admin/users/:id/ban`     | mod, admin | Ban with reason and expiry  |
+| `POST /admin/users/:id/unban`   | mod, admin | Lift a ban                  |
+| `POST /admin/scores/:id/hide`   | mod, admin | Hide or show one score      |
+| `POST /admin/users`             | admin      | Invite by email             |
 | `POST /admin/users/:id/reset`   | admin      | Send a reset email          |
-| `PATCH /admin/users/:id`        | admin      | Role, status                |
+| `PATCH /admin/users/:id`        | admin      | Change the role             |
 | `DELETE /admin/users/:id`       | admin      | Delete a user               |
+| `DELETE /admin/users/:id/mfa`   | admin      | Reset a lost second factor  |
+| `GET /admin/audit`              | admin      | Latest 100 audit entries    |
 
 Request and response schemas go in `shared/accounts-contract.ts` (Zod),
 next to the leaderboard contract, so client and Worker cannot drift.
@@ -497,3 +507,31 @@ entry, like the Endless evolution.
   cannot delete their own account, which also protects the last admin.
 - Public profile by nickname: private profiles show only the nickname.
 - Re-entering a password counts towards the sign-in failure delay.
+
+### 15.4 Phase D: staff tools
+
+- Migration `0004_staff.sql`: `staff_mfa`, `mfa_recovery` and
+  `sessions.mfa_at`. Every `/admin` route needs the right (Section 5)
+  and a session that passed the second factor, else 401 `mfaRequired`.
+- Second factor (decision 6): TOTP (RFC 6238, SHA-1, 6 digits, 30-second
+  steps, one step of drift) with 8 single-use recovery codes. The secret
+  is stored encrypted with AES-GCM under the `MFA_KEY` Worker secret; a
+  code step is used once. Staff routes answer 503 while `MFA_KEY` is
+  unset. Passkeys (WebAuthn) are a later addition.
+- Bans: reason (3 to 200 characters) and 1 to 365 days or permanent.
+  A ban ends every session and hides the player's shown scores; lifting
+  it, by hand or by the daily cron after expiry, shows only those again.
+  A banned player who signs in with the right password sees the reason
+  and end date; a wrong password gets the usual answer.
+- Moderators act on players only; admins also on moderators, never on
+  another admin or themselves. Nobody changes their own role, so the
+  last admin always stays. A role change ends the target's sessions;
+  a demotion to player removes the second factor.
+- Admins invite by email (a setup link; the invitee gives the sign-up
+  consents in the setup form), send reset links, delete non-admin
+  accounts, reset a lost second factor and read the audit log. Every
+  staff action is audited.
+- Admin test runs: invincible mode and a start level on the title
+  screen, and a typed level jump (digits, then Enter or a 1.2-second
+  pause) during an invincible run. Such runs are practice runs, never
+  ranked or saved.

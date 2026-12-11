@@ -56,7 +56,31 @@ merged:
 npx wrangler d1 migrations apply leaderboard --remote
 ```
 
-## 5. Legal texts (decision 9)
+Phase D adds migration `0004_staff.sql`; the same command applies it.
+
+## 5. Staff tools (phase D)
+
+Staff tools need a key that encrypts the authenticator secrets. Create
+32 random bytes in base64url and store them as a Worker secret:
+
+```text
+node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
+npx wrangler secret put MFA_KEY
+```
+
+Make the first admin by hand once their account exists, then sign in
+and open Staff tools to set up the authenticator app. Pass this statement,
+with the real nickname, as the `--command` value of
+`npx wrangler d1 execute leaderboard --remote`:
+
+```sql
+UPDATE users SET role = 'admin' WHERE nickname = 'YourNickname'
+```
+
+Later admins and moderators are promoted from the staff panel. Keep the
+recovery codes offline; another admin can reset a lost second factor.
+
+## 6. Legal texts (decision 9)
 
 Approve the Terms and the Privacy Notice in English and Croatian before
 phase B goes live. Drafts are in `legal.html` and `legal-hr.html`: add the

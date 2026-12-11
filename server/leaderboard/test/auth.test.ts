@@ -47,6 +47,7 @@ beforeEach(async () => {
       breach: { isBreached: (p: string) => Promise.resolve(breached.has(p)) },
       appUrl: APP,
       passwordIterations: 1000,
+      mfaKey: null,
     },
   });
   cookie = '';

@@ -5,6 +5,7 @@
  */
 import type { Me } from '../../../shared/accounts-contract.ts';
 import { AccountsApi } from '../accounts/accounts-api.ts';
+import { StaffApi } from '../accounts/staff-api.ts';
 import { takeAuthLink } from '../accounts/auth-link.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { AuthDialogs } from './auth-dialogs.ts';
@@ -12,6 +13,7 @@ import { byId, setText } from './dom.ts';
 import { ProfileDialog } from './profile-dialog.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
+import { StaffPanel } from './staff-panel.ts';
 
 export class AccountBar {
   readonly #bar = byId('intro-account-bar', HTMLElement);
@@ -19,13 +21,19 @@ export class AccountBar {
   readonly #signIn = byId('intro-signin', HTMLButtonElement);
   readonly #signOut = byId('intro-signout', HTMLButtonElement);
   readonly #profileButton = byId('intro-profile', HTMLButtonElement);
+  readonly #staffButton = byId('intro-staff', HTMLButtonElement);
   readonly #api: AccountsApi;
+  readonly #staff: StaffPanel;
+  readonly #onChange: (me: Me | null) => void;
   readonly #dialogs: AuthDialogs;
   readonly #profile: ProfileDialog;
   #me: Me | null = null;
 
-  constructor(apiBase: string, modals: ModalController) {
+  /** `onChange` hears every sign-in and sign-out, for example to show admin play tools. */
+  constructor(apiBase: string, modals: ModalController, onChange: (me: Me | null) => void = () => undefined) {
     this.#api = new AccountsApi(apiBase);
+    this.#onChange = onChange;
+    this.#staff = new StaffPanel(new StaffApi(this.#api.transport), modals);
     this.#dialogs = new AuthDialogs({
       api: this.#api,
       modals,
@@ -57,6 +65,9 @@ export class AccountBar {
     this.#profileButton.addEventListener('click', () => {
       void this.#profile.open();
     });
+    this.#staffButton.addEventListener('click', () => {
+      if (this.#me !== null) void this.#staff.open(this.#me);
+    });
     this.#bar.hidden = false;
   }
 
@@ -83,5 +94,7 @@ export class AccountBar {
     this.#signIn.hidden = me !== null;
     this.#signOut.hidden = me === null;
     this.#profileButton.hidden = me === null;
+    this.#staffButton.hidden = me?.rights.includes('moderate') !== true;
+    this.#onChange(me);
   }
 }

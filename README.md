@@ -23,6 +23,113 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.20.0] - 2026-12-11
+
+#### Features & Architecture (v0.20.0)
+
+- **[FEAT] Accounts: Staff Second Factor (TOTP and Recovery Codes)**
+  (`server/leaderboard/src/accounts/totp.ts`,
+  `server/leaderboard/src/accounts/mfa.ts`,
+  `server/leaderboard/src/routes/mfa.ts`)
+  - **Mechanism**: RFC 6238 codes (HMAC-SHA1, 6 digits, 30-second
+    steps, one step of drift); a used step is stored and never accepted
+    again. The 20-byte secret is encrypted with AES-GCM under `MFA_KEY`.
+    Confirming enrolment returns 8 single-use recovery codes, stored as
+    SHA-256 hashes. A verified session gets `sessions.mfa_at`; wrong codes
+    count towards the sign-in delay.
+  - **Control Planes**: API `GET /v1/me/mfa`, `POST /v1/me/mfa/enrol`,
+    `POST /v1/me/mfa/confirm`, `POST /v1/me/mfa/verify`; GUI
+    `staff-mfa`.
+  - **Invariants & Config**: Worker secret `MFA_KEY` (32 bytes,
+    base64url); migration `0004_staff.sql` (`staff_mfa`, `mfa_recovery`,
+    `sessions.mfa_at`); audit actions `mfa-enrolled`, `mfa-cleared`.
+  - **Status**: `ACTIVE` (answers 503 until `MFA_KEY` is set)
+- **[FEAT] Accounts: Bans with Reason, Expiry and Lift**
+  (`server/leaderboard/src/accounts/bans.ts`,
+  `server/leaderboard/src/routes/staff.ts`)
+  - **Mechanism**: A ban records the reason and an optional end date,
+    ends every session and hides shown scores with `hidden = 2`. Lifting,
+    by hand or by the daily cron after expiry, shows only those scores
+    again. Sign-in with the right password answers 403 `banned` with the
+    reason and `retryAfter` seconds.
+  - **Control Planes**: API `POST /v1/admin/users/:id/ban`,
+    `POST /v1/admin/users/:id/unban`; GUI `staff-ban-form`,
+    `staff-unban`.
+  - **Invariants & Config**: `BAN_REASON_MAX` 200, `BAN_DAYS_MAX` 365;
+    `HIDDEN_BY_MODERATOR` 1, `HIDDEN_BY_BAN` 2;
+    `CleanupResult.liftedBans`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Accounts: Staff Panel and Admin Routes**
+  (`server/leaderboard/src/routes/staff.ts`,
+  `server/leaderboard/src/accounts/staff-queries.ts`,
+  `js/modules/ui/staff-panel.ts`, `js/modules/accounts/staff-api.ts`)
+  - **Mechanism**: Moderators search by nickname prefix, open a user's
+    bans and recent scores, ban, unban and hide or show single scores.
+    Admins also search by exact email, change roles (the target's
+    sessions end), invite by email, send reset links, delete non-admin
+    accounts, reset a lost second factor and read the latest 100 audit
+    entries. Every action is audited.
+  - **Control Planes**: GUI `intro-staff`, `dlg-staff`; API
+    `GET, POST /v1/admin/users`, `GET, PATCH, DELETE /v1/admin/users/:id`,
+    `POST /v1/admin/users/:id/reset`, `DELETE /v1/admin/users/:id/mfa`,
+    `POST /v1/admin/scores/:id/hide`, `GET /v1/admin/audit`.
+  - **Invariants & Config**: rights `moderate`, `manageUsers`,
+    `sendResetToAny` from the shared rights table; `STAFF_LIST_MAX` 50,
+    `AUDIT_LIST_MAX` 100.
+  - **Status**: `ACTIVE`
+- **[FEAT] Accounts: Invited Accounts Give Consent at Setup**
+  (`server/leaderboard/src/routes/auth.ts`, `js/modules/ui/auth-dialogs.ts`)
+  - **Mechanism**: A setup link for an account without consents answers
+    `needsConsent: true`; the setup form then shows the Terms and 16+
+    ticks, and the Worker refuses setup without them.
+  - **Control Planes**: GUI `setup-consents`; API `POST /v1/auth/link`,
+    `POST /v1/auth/setup`.
+  - **Invariants & Config**: `SIGNUP_CONSENTS`, `CONSENT_VERSION`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Game: Admin Test Runs and Level Jump**
+  (`js/modules/ui/admin-play-tools.ts`, `js/modules/input/level-jump.ts`,
+  `js/modules/progression/level-flow.ts`)
+  - **Mechanism**: Accounts with `devTools` see invincible mode and a
+    start level on the title screen. During an invincible run, typed
+    digits followed by Enter or a 1.2-second pause call `jumpToLevel`,
+    which plans and starts that level within the run's mode.
+  - **Control Planes**: GUI `intro-admin`, `admin-invincible`,
+    `admin-level`; keyboard digits and Enter while playing.
+  - **Invariants & Config**: `LEVEL_JUMP_PAUSE_MS` 1200;
+    `ENDLESS_JUMP_SPAN` 900; campaign jumps 1 to `campaignEnd`.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.20.0)
+
+- **[BOUNDARY] Accounts: Staff Routes Need a Verified Second Factor**
+  (`server/leaderboard/src/routes/staff-guard.ts`)
+  - **Limitation**: No `/admin` route runs for a session that has not
+    passed TOTP or a recovery code. Passkeys (WebAuthn) are not
+    supported yet.
+  - **Enforcement**: 401 `mfaRequired`; 403 `forbidden` without the
+    right; 503 `unavailable` while `MFA_KEY` is unset.
+- **[BOUNDARY] Accounts: Staff Rank Rules**
+  (`server/leaderboard/src/routes/staff.ts`)
+  - **Limitation**: Moderators act on players only; admins also on
+    moderators. Nobody acts on an admin or on their own account, so the
+    last admin can never be demoted or deleted.
+  - **Enforcement**: 403 `forbidden`; 409 `conflict` for a ban on a
+    non-active account or an unban of an unbanned one.
+- **[BOUNDARY] Game: Admin Test Runs Are Never Ranked**
+  (`js/modules/app/game-session.ts`)
+  - **Limitation**: Invincible and start-level runs are practice runs;
+    they are never submitted or saved. The options are hidden in the
+    client for accounts without `devTools`; the Worker does not see them.
+  - **Enforcement**: `GameSession` marks the run practice and skips the
+    leaderboard; `jumpToLevel` returns false outside invincible runs.
+
+#### Terminology & Glossary (v0.20.0)
+
+- **[TERM] Verified session**: A session whose `mfa_at` is set after a
+  TOTP or recovery code; required for every staff route.
+- **[TERM] Ban-hidden score**: A score with `hidden = 2`, hidden by a
+  ban and shown again only when that ban is lifted.
+
 ### [v0.19.0] - 2026-12-11
 
 #### Features & Architecture (v0.19.0)

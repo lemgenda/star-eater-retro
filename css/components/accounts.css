@@ -89,3 +89,37 @@
 .profile .field > .button {
   justify-self: start;
 }
+
+/* Staff panel (phase D) */
+.staff-results,
+.recovery-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recovery-list {
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+}
+
+.mfa-secret code,
+.recovery-list code {
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  overflow-wrap: anywhere;
+}
+
+.staff .staff-results .button {
+  text-align: start;
+}
+
+.admin-tools {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid currentcolor;
+  border-radius: 0.5rem;
+}

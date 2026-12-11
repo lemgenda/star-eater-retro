@@ -100,6 +100,8 @@ export const ERROR_CODES = [
   'nicknameRejected',
   'linkInvalid',
   'unavailable',
+  'banned',
+  'mfaRequired',
 ] as const;
 
 export const errorResponseSchema = z.object({

@@ -5,7 +5,9 @@ import type { AuthContext } from './routes/account-context.ts';
 import * as auth from './routes/auth.ts';
 import { createRun } from './routes/create-run.ts';
 import { getBoard } from './routes/get-board.ts';
+import * as mfa from './routes/mfa.ts';
 import * as profile from './routes/profile.ts';
+import * as staff from './routes/staff.ts';
 import { submitScore } from './routes/submit-score.ts';
 import { corsHeaders, withHeaders } from './services/cors.ts';
 import { errorResponse, HttpError } from './services/http.ts';
@@ -19,6 +21,8 @@ interface AccountRoute {
   readonly pattern: RegExp;
   readonly handler: (ctx: AuthContext) => Promise<Response>;
 }
+
+const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
 
 /** Account routes; capture groups become `ctx.params`. */
 const accountRoute = (method: string, path: string, handler: AccountRoute['handler']): AccountRoute => ({
@@ -47,6 +51,21 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('DELETE', '/me/sessions/([0-9a-f]{16})', profile.deleteSession),
   accountRoute('GET', '/me/export', profile.exportData),
   accountRoute('GET', '/profiles/([^/]{1,64})', profile.getPublicProfile),
+  accountRoute('GET', '/me/mfa', mfa.status),
+  accountRoute('POST', '/me/mfa/enrol', mfa.enrol),
+  accountRoute('POST', '/me/mfa/confirm', mfa.confirm),
+  accountRoute('POST', '/me/mfa/verify', mfa.verify),
+  accountRoute('GET', '/admin/users', staff.listUsers),
+  accountRoute('POST', '/admin/users', staff.invite),
+  accountRoute('GET', `/admin/users/(${UUID})`, staff.userDetail),
+  accountRoute('PATCH', `/admin/users/(${UUID})`, staff.changeRole),
+  accountRoute('DELETE', `/admin/users/(${UUID})`, staff.deleteUser),
+  accountRoute('POST', `/admin/users/(${UUID})/ban`, staff.ban),
+  accountRoute('POST', `/admin/users/(${UUID})/unban`, staff.unban),
+  accountRoute('POST', `/admin/users/(${UUID})/reset`, staff.sendReset),
+  accountRoute('DELETE', `/admin/users/(${UUID})/mfa`, staff.resetMfa),
+  accountRoute('POST', '/admin/scores/([0-9]{1,15})/hide', staff.hideScore),
+  accountRoute('GET', '/admin/audit', staff.auditLog),
 ];
 
 function matchAccountRoute(method: string, path: string): { route: AccountRoute; params: string[] } | null {

@@ -9,7 +9,7 @@ import { AccountsApi, AccountsError, type AccountsErrorCode, type Locale } from 
 import type { AuthLink } from '../accounts/auth-link.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { byId, setText } from './dom.ts';
-import { t } from './i18n.ts';
+import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
 import type { StringKey } from './strings-en.ts';
 
@@ -33,6 +33,16 @@ const parts = (name: string): FormParts => ({
   error: byId(`${name}-error`, HTMLElement),
 });
 
+/** A ban notice with its reason and, for a timed ban, the end date. */
+function banText(error: AccountsError): string {
+  const reason = error.reason ?? '';
+  if (error.retryAfter === null) return t('auth.error.bannedForever', { reason });
+  const until = new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium', timeStyle: 'short' }).format(
+    new Date(Date.now() + error.retryAfter * 1000),
+  );
+  return t('auth.error.banned', { reason, date: until });
+}
+
 /** Error codes with their own message; every other code reads as a generic failure. */
 const ERROR_TEXT: Partial<Record<AccountsErrorCode, StringKey>> = {
   unauthorized: 'auth.error.unauthorized',
@@ -43,10 +53,12 @@ const ERROR_TEXT: Partial<Record<AccountsErrorCode, StringKey>> = {
   rateLimited: 'auth.error.rateLimited',
   unavailable: 'auth.error.unavailable',
   offline: 'auth.error.offline',
+  mfaRequired: 'auth.error.mfaRequired',
 };
 
 export function authErrorText(error: unknown): string {
   if (!(error instanceof AccountsError)) return t('auth.error.other');
+  if (error.code === 'banned') return banText(error);
   return t(ERROR_TEXT[error.code] ?? 'auth.error.other', { seconds: error.retryAfter ?? 60 });
 }
 
@@ -83,6 +95,7 @@ export class AuthDialogs {
         this.#value('setup-password'),
         this.#o.locale(),
         byId('setup-public', HTMLInputElement).checked,
+        !byId('setup-consents', HTMLElement).hidden,
       );
       byId('setup-password', HTMLInputElement).value = '';
       this.#o.modals.close(this.#setup.dialog);
@@ -138,7 +151,7 @@ export class AuthDialogs {
         return;
       }
       const result = await this.#o.api.useLink(link.purpose, link.token);
-      if (typeof result === 'string') this.#open(this.#setup);
+      if ('needsConsent' in result) this.#openSetup(result.needsConsent);
       else this.#o.onAccount(result);
     } catch (error) {
       await this.showMessage(authErrorText(error));
@@ -152,6 +165,13 @@ export class AuthDialogs {
       logger.warning('accounts.signOutFailed', errorContext(error));
     }
     this.#o.onAccount(null);
+  }
+
+  /** Invited accounts confirm the sign-up consents in the setup form. */
+  #openSetup(needsConsent: boolean): void {
+    byId('setup-consents', HTMLElement).hidden = !needsConsent;
+    for (const id of ['setup-consent', 'setup-age']) byId(id, HTMLInputElement).required = needsConsent;
+    this.#open(this.#setup);
   }
 
   #value(id: string): string {
