@@ -208,18 +208,11 @@ describe('music player', () => {
     expect(player.intensity).toBe(0);
   });
 
-  it('pauses, resumes and stops', () => {
+  it('stops', () => {
     const { sink, player, advance } = setup();
     player.play('endless');
     advance(1);
-    player.setPaused(true);
-    player.setPaused(true);
-    const held = sink.notes.length;
-    advance(1);
-    expect(sink.notes.length).toBe(held);
-    player.setPaused(false);
-    advance(1);
-    expect(sink.notes.length).toBeGreaterThan(held);
+    expect(sink.notes.length).toBeGreaterThan(0);
     player.dispose();
     const stopped = sink.notes.length;
     advance(1);

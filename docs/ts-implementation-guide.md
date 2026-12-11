@@ -864,34 +864,42 @@ Radar becomes `passive`, Shield and Ion Pulse become `ready`.
 
 ### 8.12 Audio
 
-Port of `src/js/audio.js` to:
+Port of `src/js/audio.js` to Web Audio, without Howler:
 
 ```ts
 // audio/audio-port.ts
-export type SoundId = (typeof SOUND_IDS)[number];
-export type Bus = 'music' | 'sfx' | 'ui';
 export interface AudioPort {
-  unlock(): Promise<void>;           // call from the Start click
+  unlock(): Promise<void>;            // call from the Start click
   play(id: SoundId, opts?: { rate?: number; volume?: number }): void;
-  loop(id: SoundId): void;
-  stop(id: SoundId): void;
-  crossfadeMusic(id: SoundId, seconds: number): void;
-  setMuted(muted: boolean): void;    // own state; no Howler internals
+  playMusic(id: MusicId | null): void;
+  setMusicIntensity(level: number): void;  // boss phase - 1
+  setThrust(level: number): void;     // engine loop, 0 to 1
+  setPaused(paused: boolean): void;   // suspends every sound
+  setMuted(muted: boolean): void;
   setVolume(bus: Bus, value: number): void;
 }
 ```
 
-- `howler-audio.ts` builds each `Howl` with the format ladder required by
-  the `web-frontend` skill: `[<id>.opus, <id>.m4a, <id>.mp3]` (Opus in a
-  WebM or Ogg container, AAC in MP4, MP3 mandatory).
-- `onloaderror` and `onplayerror` log a warning and mark the sound
-  unavailable; the game keeps running. This matters now because every
-  current sound file is 0 bytes.
+- `SOUND_IDS` and `MUSIC_IDS` live in `config/schemas.ts`.
+  `data/sounds.json` maps sound ids to recordings with a level-matching
+  gain, an optional `maxSeconds` cut and `maxVoices`, plus the format
+  ladder required by the `web-frontend` skill: Opus, AAC in MP4, MP3.
+- `sfx/sample-bank.ts` bundles the files with `import.meta.glob`, checks
+  every recording exists in every format, picks the first format
+  `canPlayType` accepts and decodes them; a failed file logs
+  `audio.sampleFailed` and the game keeps running.
+- `sfx/effect-player.ts` plays the recording, or the synthesised patch from
+  `sfx/patches.ts` while it loads or when there is no recording. It caps
+  32 voices, drops restarts within 30 ms and fades out the oldest copy
+  past `maxVoices`. `sfx/thrust-loop.ts` loops the engine recording at a
+  level and pitch set from the ship's speed each frame.
+- Music: `music/` (design spec Section 17.1).
+- Pause suspends the `AudioContext`, so music, effects and the engine stop
+  together and resume in place; `unlock()` does not resume while paused.
 - No sound before a user gesture: `unlock()` runs from the intro Start
   button.
-- `audio-director.ts` maps domain events to sounds (design spec Section 17)
-  and limits concurrency (at most 4 instances per SFX, oldest stopped).
-- Remove: emoji comments, hard-coded paths, `Howler._muted`.
+- `audio-director.ts` maps domain events to sounds and music (design spec
+  Section 17).
 
 ### 8.13 Rendering
 
@@ -1362,10 +1370,10 @@ following ways. Each is deliberate; revisit them only with a reason.
 |                 |                         | allocation hot spot was measured |
 | Movement        | Separate integrate step | Each system integrates its own   |
 |                 |                         | entities; order stays fixed      |
-| Audio (D12)     | Howler with files       | Web Audio synthesiser: local     |
-|                 |                         | files were 0 bytes; 25 recorded  |
-|                 |                         | MP3s now in `assets/audio/`,     |
-|                 |                         | not yet wired                    |
+| Audio (D12)     | Howler with files       | Web Audio: 25 recordings (Opus,  |
+|                 |                         | AAC, MP3) via `data/sounds.json` |
+|                 |                         | with synthesised fallback and 15 |
+|                 |                         | synthesised-only sounds          |
 | Music           | Looping music files     | Chiptune score in                |
 |                 |                         | `data/music.json`, played by a   |
 |                 |                         | look-ahead sequencer (spec 17.1) |

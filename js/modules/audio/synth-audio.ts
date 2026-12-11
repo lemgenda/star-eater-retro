@@ -1,74 +1,42 @@
 /**
- * Web Audio synthesiser implementing AudioPort (guide D12): every effect is a
- * short procedural patch; music is the chiptune score in data/music.json,
- * played by MusicPlayer.
+ * Web Audio implementation of AudioPort (guide D12). Effects play the recorded
+ * samples in data/sounds.json, falling back to synthesised patches; music is
+ * the chiptune score in data/music.json, played by MusicPlayer. Pausing
+ * suspends the whole AudioContext, so every sound stops at once and resumes
+ * exactly where it was.
  */
 import { errorContext, logger } from '../core/logger.ts';
 import type { AudioPort, Bus, MusicId, SoundId } from './audio-port.ts';
 import { ChipVoices } from './music/chip-voices.ts';
 import { MusicPlayer } from './music/music-player.ts';
 import { gameScore } from './music/score.ts';
-
-interface Patch {
-  readonly wave: OscillatorType | 'noise';
-  readonly from: number;
-  readonly to: number;
-  readonly duration: number;
-  readonly gain: number;
-}
-
-const PATCHES: Readonly<Record<SoundId, readonly Patch[]>> = {
-  'player-collect-star': [{ wave: 'square', from: 880, to: 1320, duration: 0.09, gain: 0.25 }],
-  'collectable-freeze': [{ wave: 'triangle', from: 1600, to: 400, duration: 0.4, gain: 0.3 }],
-  'player-powerup': [
-    { wave: 'square', from: 440, to: 880, duration: 0.15, gain: 0.25 },
-    { wave: 'square', from: 660, to: 1320, duration: 0.25, gain: 0.2 },
-  ],
-  'collectable-purple': [{ wave: 'noise', from: 0, to: 0, duration: 0.5, gain: 0.35 }],
-  'collectable-life': [{ wave: 'triangle', from: 523, to: 1046, duration: 0.3, gain: 0.3 }],
-  'boss-hit': [{ wave: 'sawtooth', from: 220, to: 110, duration: 0.18, gain: 0.3 }],
-  'player-hit': [{ wave: 'sawtooth', from: 300, to: 80, duration: 0.3, gain: 0.35 }],
-  'player-die': [{ wave: 'noise', from: 0, to: 0, duration: 0.8, gain: 0.4 }],
-  'enemy-spawn': [{ wave: 'sine', from: 200, to: 600, duration: 0.25, gain: 0.15 }],
-  'enemy-shoot': [{ wave: 'square', from: 700, to: 300, duration: 0.08, gain: 0.12 }],
-  'enemy-laser': [{ wave: 'sawtooth', from: 160, to: 150, duration: 0.5, gain: 0.1 }],
-  'enemy-die': [{ wave: 'noise', from: 0, to: 0, duration: 0.2, gain: 0.25 }],
-  'power-up-shield': [{ wave: 'sine', from: 300, to: 900, duration: 0.35, gain: 0.25 }],
-  'power-up-ion-pulse': [{ wave: 'sawtooth', from: 1200, to: 100, duration: 0.6, gain: 0.3 }],
-  'power-up-radar': [{ wave: 'sine', from: 1400, to: 1400, duration: 0.12, gain: 0.15 }],
-  'boss-intro': [{ wave: 'sawtooth', from: 55, to: 110, duration: 1.2, gain: 0.35 }],
-  'boss-laser-charge': [{ wave: 'sine', from: 100, to: 800, duration: 0.8, gain: 0.2 }],
-  'boss-laser-fire': [{ wave: 'sawtooth', from: 400, to: 380, duration: 0.6, gain: 0.2 }],
-  'boss-meteor': [{ wave: 'noise', from: 0, to: 0, duration: 0.35, gain: 0.25 }],
-  'boss-spread-fire': [{ wave: 'square', from: 500, to: 200, duration: 0.2, gain: 0.2 }],
-  'boss-toxic-release': [{ wave: 'noise', from: 0, to: 0, duration: 0.6, gain: 0.2 }],
-  'boss-explode': [
-    { wave: 'noise', from: 0, to: 0, duration: 1.5, gain: 0.45 },
-    { wave: 'sawtooth', from: 120, to: 30, duration: 1.5, gain: 0.3 },
-  ],
-  'ui-level-up': [
-    { wave: 'square', from: 523, to: 523, duration: 0.12, gain: 0.2 },
-    { wave: 'square', from: 784, to: 784, duration: 0.25, gain: 0.2 },
-  ],
-  'ui-game-over': [{ wave: 'triangle', from: 440, to: 110, duration: 1.2, gain: 0.3 }],
-  'ui-click': [{ wave: 'square', from: 1000, to: 1000, duration: 0.03, gain: 0.1 }],
-};
+import { EffectPlayer } from './sfx/effect-player.ts';
+import { gameSounds, pickExtension, SampleBank } from './sfx/sample-bank.ts';
+import { ThrustLoop } from './sfx/thrust-loop.ts';
 
 /** Headroom for the music mix before the music volume bus. */
 const MUSIC_LEVEL = 0.6;
 
-const MAX_VOICES = 24;
+const canPlayType = (mime: string): boolean =>
+  typeof document !== 'undefined' && document.createElement('audio').canPlayType(mime) !== '';
 
 export class SynthAudio implements AudioPort {
+  readonly #canPlay: (mime: string) => boolean;
   #ctx: AudioContext | null = null;
   #master: GainNode | null = null;
   #buses: Partial<Record<Bus, GainNode>> = {};
   #volumes: Record<Bus, number> = { music: 0.5, sfx: 0.7 };
   #muted = false;
-  #noise: AudioBuffer | null = null;
-  #voices = 0;
+  #paused = false;
+  #effects: EffectPlayer | null = null;
+  #bank: SampleBank | null = null;
+  #thrust: ThrustLoop | null = null;
   #music: MusicPlayer | null = null;
   #wanted: MusicId | null = null;
+
+  constructor(canPlay: (mime: string) => boolean = canPlayType) {
+    this.#canPlay = canPlay;
+  }
 
   async unlock(): Promise<void> {
     if (this.#ctx === null) {
@@ -76,83 +44,68 @@ export class SynthAudio implements AudioPort {
         logger.warning('audio.unsupported');
         return;
       }
-      const ctx = new AudioContext();
-      this.#ctx = ctx;
-      this.#master = ctx.createGain();
-      this.#master.connect(ctx.destination);
-      for (const bus of ['music', 'sfx'] as const) {
-        const g = ctx.createGain();
-        g.gain.value = this.#volumes[bus];
-        g.connect(this.#master);
-        this.#buses[bus] = g;
-      }
-      this.#applyMute();
-      this.#noise = this.#makeNoise(ctx);
-      const musicIn = ctx.createGain();
-      musicIn.gain.value = MUSIC_LEVEL;
-      const musicBus = this.#buses.music;
-      if (musicBus !== undefined) musicIn.connect(musicBus);
-      this.#music = new MusicPlayer(ctx, new ChipVoices(ctx, musicIn), gameScore());
-      this.#music.play(this.#wanted);
+      this.#build(new AudioContext());
     }
+    if (this.#paused || this.#ctx === null) return;
+    await this.#resume(this.#ctx);
+  }
+
+  #build(ctx: AudioContext): void {
+    this.#ctx = ctx;
+    this.#master = ctx.createGain();
+    this.#master.connect(ctx.destination);
+    for (const bus of ['music', 'sfx'] as const) {
+      const g = ctx.createGain();
+      g.gain.value = this.#volumes[bus];
+      g.connect(this.#master);
+      this.#buses[bus] = g;
+    }
+    this.#applyMute();
+    const sfx = this.#buses.sfx ?? this.#master;
+    const sounds = gameSounds();
+    const ext = pickExtension(sounds, this.#canPlay);
+    if (ext === null) {
+      logger.warning('audio.noSampleFormat');
+    } else {
+      this.#bank = new SampleBank(ctx, sounds);
+      void this.#bank.load(ext).then((loaded) => {
+        logger.info('audio.samplesLoaded', { loaded, ext });
+      });
+    }
+    this.#effects = new EffectPlayer(ctx, sfx, this.#bank, sounds.fadeOut);
+    this.#thrust = new ThrustLoop(ctx, sfx, sounds.thrust.gain);
+    const musicIn = ctx.createGain();
+    musicIn.gain.value = MUSIC_LEVEL;
+    musicIn.connect(this.#buses.music ?? this.#master);
+    this.#music = new MusicPlayer(ctx, new ChipVoices(ctx, musicIn), gameScore());
+    this.#music.play(this.#wanted);
+  }
+
+  async #resume(ctx: AudioContext): Promise<void> {
     try {
-      await this.#ctx.resume();
+      await ctx.resume();
     } catch (error) {
       if (!(error instanceof DOMException)) throw error;
       logger.warning('audio.resumeFailed', errorContext(error));
     }
   }
 
-  #makeNoise(ctx: AudioContext): AudioBuffer {
-    const buffer = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-    return buffer;
+  async #suspend(ctx: AudioContext): Promise<void> {
+    try {
+      await ctx.suspend();
+    } catch (error) {
+      if (!(error instanceof DOMException)) throw error;
+      logger.warning('audio.suspendFailed', errorContext(error));
+    }
   }
 
   #applyMute(): void {
     if (this.#master !== null) this.#master.gain.value = this.#muted ? 0 : 1;
   }
 
-  #voice(patch: Patch, bus: Bus, rate: number, volume: number, at: number): void {
-    const ctx = this.#ctx;
-    const out = this.#buses[bus];
-    if (ctx === null || out === undefined || this.#voices >= MAX_VOICES) return;
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(patch.gain * volume, at);
-    gain.gain.exponentialRampToValueAtTime(0.001, at + patch.duration);
-    gain.connect(out);
-    let source: AudioScheduledSourceNode;
-    if (patch.wave === 'noise') {
-      const node = ctx.createBufferSource();
-      node.buffer = this.#noise;
-      node.playbackRate.value = rate;
-      source = node;
-    } else {
-      const osc = ctx.createOscillator();
-      osc.type = patch.wave;
-      osc.frequency.setValueAtTime(patch.from * rate, at);
-      osc.frequency.exponentialRampToValueAtTime(Math.max(20, patch.to * rate), at + patch.duration);
-      source = osc;
-    }
-    source.connect(gain);
-    this.#voices += 1;
-    source.addEventListener('ended', () => {
-      this.#voices -= 1;
-      gain.disconnect();
-    });
-    source.start(at);
-    source.stop(at + patch.duration + 0.02);
-  }
-
   play(id: SoundId, opts: { rate?: number; volume?: number } = {}): void {
-    const ctx = this.#ctx;
-    if (ctx === null) return;
-    let at = ctx.currentTime;
-    for (const patch of PATCHES[id]) {
-      this.#voice(patch, 'sfx', opts.rate ?? 1, opts.volume ?? 1, at);
-      at += patch.duration * 0.6;
-    }
+    if (this.#paused) return;
+    this.#effects?.play(id, opts);
   }
 
   playMusic(id: MusicId | null): void {
@@ -164,8 +117,18 @@ export class SynthAudio implements AudioPort {
     this.#music?.setIntensity(level);
   }
 
-  setMusicPaused(paused: boolean): void {
-    this.#music?.setPaused(paused);
+  setThrust(level: number): void {
+    if (this.#paused) return;
+    const file = gameSounds().thrust.file;
+    this.#thrust?.set(level, this.#bank?.buffer(file) ?? null);
+  }
+
+  setPaused(paused: boolean): void {
+    if (this.#paused === paused) return;
+    this.#paused = paused;
+    const ctx = this.#ctx;
+    if (ctx === null) return;
+    void (paused ? this.#suspend(ctx) : this.#resume(ctx));
   }
 
   setMuted(muted: boolean): void {

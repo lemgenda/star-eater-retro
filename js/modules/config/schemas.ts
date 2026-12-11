@@ -514,6 +514,69 @@ export const gameFileSchema = z.object({
   }),
 });
 
+// ---------------------------------------------------------------- sound effects
+
+/** Sound effect ids (design spec Section 17). */
+export const SOUND_IDS = [
+  'player-collect-star',
+  'collectable-freeze',
+  'player-powerup',
+  'collectable-purple',
+  'collectable-life',
+  'collectable-bomb',
+  'collectable-expire',
+  'combo-up',
+  'boss-hit',
+  'player-hit',
+  'player-die',
+  'shield-block',
+  'enemy-spawn',
+  'enemy-ram',
+  'enemy-shoot',
+  'enemy-laser',
+  'enemy-die',
+  'enemy-frozen',
+  'power-up-shield',
+  'power-up-ion-pulse',
+  'power-up-radar',
+  'power-up-ready',
+  'star-power-end',
+  'boss-intro',
+  'boss-laser-charge',
+  'boss-laser-fire',
+  'boss-meteor',
+  'boss-spread-fire',
+  'boss-toxic-release',
+  'boss-summon',
+  'boss-phase',
+  'boss-vulnerable',
+  'boss-explode',
+  'ui-level-up',
+  'ui-unlock',
+  'ui-checkpoint',
+  'boss-warp',
+  'ui-game-over',
+  'ui-click',
+] as const;
+export const soundIdSchema = z.enum(SOUND_IDS);
+
+const audioFileName = z.string().regex(/^[a-z0-9-]+$/);
+
+export const sampleSchema = z.object({
+  file: audioFileName,
+  gain: z.number().positive().max(4),
+  maxSeconds: positive.optional(),
+  maxVoices: z.int().min(1).max(8).optional(),
+});
+
+export const soundsFileSchema = z.object({
+  /** Format ladder, best first: the first one the browser can play is used. */
+  ladder: z.array(z.object({ ext: z.string().regex(/^[a-z0-9]+$/), mime: z.string().min(1) })).min(1),
+  fadeOut: positive,
+  samples: z.partialRecord(soundIdSchema, sampleSchema),
+  thrust: z.object({ file: audioFileName, gain: z.number().positive().max(4) }),
+});
+
 // ---------------------------------------------------------------- music
 
 /** Music variants: one per context (data/music.json). */
@@ -597,3 +660,6 @@ export type InstrumentDef = z.infer<typeof instrumentSchema>;
 export type PartDef = z.infer<typeof partSchema>;
 export type MusicVariant = z.infer<typeof musicVariantSchema>;
 export type MusicFile = z.infer<typeof musicFileSchema>;
+export type SoundId = z.infer<typeof soundIdSchema>;
+export type SampleDef = z.infer<typeof sampleSchema>;
+export type SoundsFile = z.infer<typeof soundsFileSchema>;

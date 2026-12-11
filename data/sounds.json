@@ -1,0 +1,35 @@
+{
+  "ladder": [
+    {"ext": "opus", "mime": "audio/ogg; codecs=opus"},
+    {"ext": "m4a", "mime": "audio/mp4; codecs=mp4a.40.2"},
+    {"ext": "mp3", "mime": "audio/mpeg"}
+  ],
+  "fadeOut": 0.08,
+  "samples": {
+    "player-collect-star": {"file": "collectable-gold-star", "gain": 0.73, "maxSeconds": 0.9, "maxVoices": 3},
+    "collectable-freeze": {"file": "collectable-green-star", "gain": 0.6, "maxSeconds": 2.0},
+    "player-powerup": {"file": "collectable-blue-star", "gain": 0.38},
+    "collectable-purple": {"file": "collectable-purple-star", "gain": 0.69, "maxSeconds": 2.2},
+    "collectable-life": {"file": "collectable-life", "gain": 1.68},
+    "collectable-bomb": {"file": "collectable-bomb", "gain": 0.79, "maxSeconds": 1.6, "maxVoices": 2},
+    "boss-hit": {"file": "boss-hit", "gain": 0.46, "maxVoices": 3},
+    "player-hit": {"file": "player-hit", "gain": 0.75},
+    "player-die": {"file": "player-die", "gain": 1.0, "maxSeconds": 4.0},
+    "enemy-shoot": {"file": "enemy-shoot", "gain": 0.49, "maxSeconds": 0.6, "maxVoices": 3},
+    "enemy-laser": {"file": "enemy-laser", "gain": 0.19, "maxVoices": 2},
+    "enemy-die": {"file": "enemy-die", "gain": 0.21, "maxVoices": 4},
+    "enemy-frozen": {"file": "enemy-frozen", "gain": 0.46, "maxSeconds": 1.2, "maxVoices": 2},
+    "power-up-shield": {"file": "power-up-shield", "gain": 1.32, "maxSeconds": 3.0},
+    "power-up-ion-pulse": {"file": "power-up-ion-pulse", "gain": 0.9, "maxSeconds": 2.5},
+    "power-up-radar": {"file": "power-up-radar", "gain": 0.55, "maxSeconds": 1.2},
+    "boss-intro": {"file": "boss-intro", "gain": 1.5, "maxSeconds": 3.5},
+    "boss-laser-fire": {"file": "boss-laser-fire", "gain": 0.58, "maxVoices": 2},
+    "boss-meteor": {"file": "boss-meteor", "gain": 0.43, "maxVoices": 2},
+    "boss-spread-fire": {"file": "boss-spread-fire", "gain": 0.45, "maxSeconds": 1.4, "maxVoices": 2},
+    "boss-summon": {"file": "boss-spawn-release", "gain": 2.16},
+    "boss-explode": {"file": "boss-die", "gain": 0.62},
+    "ui-game-over": {"file": "ui-game-over", "gain": 1.7},
+    "ui-click": {"file": "ui-click", "gain": 0.77, "maxVoices": 2}
+  },
+  "thrust": {"file": "player-thrust", "gain": 0.18}
+}

@@ -44,8 +44,12 @@ class RecordingAudio implements AudioPort {
     this.intensity.push(level);
   }
   readonly paused: boolean[] = [];
-  setMusicPaused(paused: boolean): void {
+  setPaused(paused: boolean): void {
     this.paused.push(paused);
+  }
+  readonly thrust: number[] = [];
+  setThrust(level: number): void {
+    this.thrust.push(level);
   }
   readonly settings: string[] = [];
   setMuted(muted: boolean): void {
@@ -80,8 +84,9 @@ describe('audio director', () => {
     }
     events.emit('game:over', { score: 1, level: 1, canContinue: false });
     events.emit('game:victory', { score: 1 });
-    expect(new Set(audio.sounds).size).toBeGreaterThanOrEqual(6);
-    expect(audio.music).toEqual([null, 'victory']);
+    expect(new Set(audio.sounds).size).toBe(7);
+    expect(audio.sounds).toContain('collectable-bomb');
+    expect(audio.music).toEqual(['level', 'victory']);
   });
 
   it('picks the music variant for levels, Endless, bosses and boss phases', () => {
@@ -95,6 +100,81 @@ describe('audio director', () => {
     events.emit('boss:phase', { boss: 'theMachine', phase: 3 });
     expect(audio.music).toEqual(['level', 'endless', 'boss.theMachine']);
     expect(audio.intensity).toEqual([0, 1, 2]);
+    events.emit('boss:defeated', { boss: 'theMachine', reward: null, score: 1 });
+    expect(audio.music.at(-1)).toBe('endless');
+  });
+
+  it('keeps the theme looping until a boss and returns to it after', () => {
+    const audio = new RecordingAudio();
+    const events = new EventBus<GameEvents>();
+    connectAudio(events, audio, { endlessStartLevel: 76 });
+    for (const level of [1, 2, 3]) {
+      events.emit('flow:phase', { phase: 'intro', level });
+      events.emit('flow:phase', { phase: 'active', level });
+      events.emit('level:cleared', { level, bonus: 0, noHit: true });
+    }
+    events.emit('player:died', { score: 1, level: 3 });
+    events.emit('game:over', { score: 1, level: 3, canContinue: true });
+    expect(new Set(audio.music)).toEqual(new Set(['level']));
+    events.emit('boss:intro', { boss: 'skullReaper', mini: false });
+    events.emit('game:over', { score: 1, level: 30, canContinue: true });
+    expect(audio.music.slice(-2)).toEqual(['boss.skullReaper', 'level']);
+  });
+
+  it('gives every gameplay moment its own sound', () => {
+    const audio = new RecordingAudio();
+    const events = new EventBus<GameEvents>();
+    connectAudio(events, audio, { endlessStartLevel: 76 });
+    const pos = { x: 0, y: 0 };
+    events.emit('collectable:expired', { kind: 'goldStar' });
+    for (const combo of [4, 5, 6, 0]) events.emit('combo:changed', { combo });
+    events.emit('freeze:started', { duration: 3 });
+    events.emit('player:hit', { livesLeft: 2, source: 'beam' });
+    events.emit('player:absorbed', { source: 'contact' });
+    events.emit('enemy:spawning', { id: 1, type: 'rammer.teal', pos });
+    for (const kind of ['ram', 'burst', 'beam'] as const) events.emit('enemy:attackStarted', { id: 1, kind });
+    events.emit('enemy:killed', { id: 1, type: 'rammer.teal', points: 1, cause: 'starPower', pos });
+    events.emit('powerup:changed', { id: 'shield', status: 'ready' });
+    events.emit('powerup:changed', { id: 'shield', status: 'active' });
+    events.emit('powerup:changed', { id: 'shield', status: 'cooldown' });
+    events.emit('powerup:changed', { id: 'shield', status: 'ready' });
+    events.emit('powerup:changed', { id: 'starPower', status: 'active' });
+    events.emit('powerup:changed', { id: 'starPower', status: 'ready' });
+    events.emit('powerup:unlocked', { id: 'radar' });
+    events.emit('ion:fired', { radius: 100 });
+    events.emit('radar:ping', { positions: [], lead: 1 });
+    events.emit('boss:damaged', { boss: 'cosmicHorror', hp: 9, max: 10, amount: 1 });
+    events.emit('boss:attack', { boss: 'cosmicHorror', attack: 'summon' });
+    events.emit('boss:attack', { boss: 'cosmicHorror', attack: 'realityWarp' });
+    events.emit('warp:countdown', { seconds: 3 });
+    events.emit('boss:phase', { boss: 'cosmicHorror', phase: 1 });
+    events.emit('boss:phase', { boss: 'cosmicHorror', phase: 2 });
+    events.emit('boss:vulnerable', { boss: 'cosmicHorror', duration: 2 });
+    events.emit('checkpoint:reached', { level: 16, score: 1 });
+    expect(audio.sounds).toEqual([
+      'collectable-expire',
+      'combo-up',
+      'enemy-frozen',
+      'player-hit',
+      'shield-block',
+      'enemy-spawn',
+      'enemy-ram',
+      'enemy-shoot',
+      'enemy-laser',
+      'enemy-die',
+      'power-up-shield',
+      'power-up-ready',
+      'star-power-end',
+      'ui-unlock',
+      'power-up-ion-pulse',
+      'power-up-radar',
+      'boss-hit',
+      'boss-summon',
+      'boss-warp',
+      'boss-phase',
+      'boss-vulnerable',
+      'ui-checkpoint',
+    ]);
   });
 });
 

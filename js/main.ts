@@ -6,6 +6,7 @@ import '../css/main.css';
 import { playerNameSchema } from '../shared/leaderboard-contract.ts';
 import { GameSession } from './modules/app/game-session.ts';
 import { connectAudio } from './modules/audio/audio-director.ts';
+import { engineLevel } from './modules/audio/engine-level.ts';
 import { SynthAudio } from './modules/audio/synth-audio.ts';
 import { ConfigError, loadConfig, type GameConfig } from './modules/config/game-config.ts';
 import { startLoop } from './modules/core/game-loop.ts';
@@ -127,11 +128,10 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const togglePause = (): void => {
     if (session.state !== 'playing') return;
     session.pause();
-    audio.setMusicPaused(true);
+    audio.setPaused(true);
     void modals.open(byId('dlg-pause', HTMLDialogElement), { dismissable: true }).then((choice) => {
-      audio.setMusicPaused(false);
+      audio.setPaused(false);
       if (choice === 'quit') {
-        audio.playMusic(null);
         session.quitToTitle();
         void showIntro();
       } else {
@@ -344,6 +344,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       const world = session.world;
       const frozen = session.state !== 'playing';
       renderer.render(world, frozen ? 1 : alpha, frozen ? 0 : frameDt);
+      audio.setThrust(frozen || world === null ? 0 : engineLevel(world));
       if (world !== null) hud.update(world);
     },
   });

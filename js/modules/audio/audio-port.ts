@@ -1,37 +1,8 @@
-/** Audio port (guide 8.12). The sound ids follow design spec Section 17. */
-import type { MusicId } from '../config/schemas.ts';
+/** Audio port (guide 8.12). Sound and music ids live in config/schemas.ts. */
+import type { MusicId, SoundId } from '../config/schemas.ts';
 
-export { MUSIC_IDS, type MusicId } from '../config/schemas.ts';
+export { MUSIC_IDS, SOUND_IDS, type MusicId, type SoundId } from '../config/schemas.ts';
 
-export const SOUND_IDS = [
-  'player-collect-star',
-  'collectable-freeze',
-  'player-powerup',
-  'collectable-purple',
-  'collectable-life',
-  'boss-hit',
-  'player-hit',
-  'player-die',
-  'enemy-spawn',
-  'enemy-shoot',
-  'enemy-laser',
-  'enemy-die',
-  'power-up-shield',
-  'power-up-ion-pulse',
-  'power-up-radar',
-  'boss-intro',
-  'boss-laser-charge',
-  'boss-laser-fire',
-  'boss-meteor',
-  'boss-spread-fire',
-  'boss-toxic-release',
-  'boss-explode',
-  'ui-level-up',
-  'ui-game-over',
-  'ui-click',
-] as const;
-
-export type SoundId = (typeof SOUND_IDS)[number];
 export type Bus = 'music' | 'sfx';
 
 export interface AudioPort {
@@ -41,8 +12,10 @@ export interface AudioPort {
   playMusic(id: MusicId | null): void;
   /** Boss phase intensity: 0 for phase 1, up to 2 for phase 3. */
   setMusicIntensity(level: number): void;
-  /** Hold the music while the game is paused. */
-  setMusicPaused(paused: boolean): void;
+  /** Engine loop level, 0 (silent) to 1 (full speed). */
+  setThrust(level: number): void;
+  /** Silence everything (music and effects) while the game is paused. */
+  setPaused(paused: boolean): void;
   setMuted(muted: boolean): void;
   setVolume(bus: Bus, value: number): void;
 }
@@ -52,7 +25,8 @@ export const silentAudio: AudioPort = {
   play: () => undefined,
   playMusic: () => undefined,
   setMusicIntensity: () => undefined,
-  setMusicPaused: () => undefined,
+  setThrust: () => undefined,
+  setPaused: () => undefined,
   setMuted: () => undefined,
   setVolume: () => undefined,
 };

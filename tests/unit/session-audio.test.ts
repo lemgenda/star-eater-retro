@@ -9,6 +9,7 @@ import { loadMeta } from '../../js/modules/persistence/meta-progress.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 import { NO_INPUT, type World } from '../../js/modules/world/types.ts';
 import { config } from '../helpers/world.ts';
+import { logRecords } from '../setup.ts';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -119,7 +120,15 @@ function fakeAudioContext(calls: string[]): unknown {
     createBiquadFilter = (): unknown => node('filter');
     createPeriodicWave = (): unknown => ({});
     createBuffer = (): unknown => ({ getChannelData: () => new Float32Array(8000) });
-    resume = (): Promise<void> => Promise.resolve();
+    decodeAudioData = (): Promise<unknown> => Promise.resolve({ duration: 3 });
+    resume = (): Promise<void> => {
+      calls.push('resume');
+      return Promise.resolve();
+    };
+    suspend = (): Promise<void> => {
+      calls.push('suspend');
+      return Promise.resolve();
+    };
   };
 }
 
@@ -150,11 +159,58 @@ describe('SynthAudio', () => {
     vi.advanceTimersByTime(2000);
     const played = calls.length;
     expect(played).toBeGreaterThan(0);
-    audio.setMusicPaused(true);
     audio.playMusic(null);
     vi.advanceTimersByTime(2000);
     expect(calls.length).toBe(played);
-    audio.setMusicPaused(false);
+  });
+
+  it('plays recordings once loaded, loops the engine and silences everything on pause', async () => {
+    const calls: string[] = [];
+    vi.stubGlobal('AudioContext', fakeAudioContext(calls));
+    vi.stubGlobal('fetch', () => Promise.resolve(new Response(new ArrayBuffer(8))));
+    const audio = new SynthAudio((mime) => mime.includes('opus'));
+    await audio.unlock();
+    audio.play('enemy-die');
+    expect(calls.filter((c) => c === 'noise.start')).toHaveLength(1);
+    await vi.waitFor(() => {
+      calls.length = 0;
+      audio.play('ui-click');
+      expect(calls.filter((c) => c === 'osc.start')).toHaveLength(0);
+    });
+    calls.length = 0;
+    for (let i = 0; i < 5; i++) audio.play('collectable-bomb');
+    audio.play('player-die');
+    expect(calls.filter((c) => c === 'noise.start')).toHaveLength(2);
+    audio.setThrust(0.8);
+    audio.setThrust(0.2);
+    expect(calls.filter((c) => c === 'noise.start')).toHaveLength(3);
+    audio.setPaused(true);
+    audio.setPaused(true);
+    audio.play('enemy-die');
+    audio.setThrust(1);
+    await audio.unlock();
+    expect(calls.filter((c) => c === 'suspend')).toHaveLength(1);
+    expect(calls.filter((c) => c === 'noise.start')).toHaveLength(3);
+    expect(calls).not.toContain('resume');
+    audio.setPaused(false);
+    expect(calls.at(-1)).toBe('resume');
+  });
+
+  it('keeps the synthesised effects when no recording format is playable or loads', async () => {
+    const calls: string[] = [];
+    vi.stubGlobal('AudioContext', fakeAudioContext(calls));
+    vi.stubGlobal('fetch', () => Promise.resolve(new Response(null, { status: 404 })));
+    const audio = new SynthAudio((mime) => mime === 'audio/mpeg');
+    await audio.unlock();
+    await vi.waitFor(() => {
+      expect(logRecords.some((r) => r.event === 'audio.sampleFailed')).toBe(true);
+    });
+    audio.play('ui-click');
+    expect(calls).toContain('osc.start');
+    const none = new SynthAudio(() => false);
+    await none.unlock();
+    none.play('ui-click');
+    expect(logRecords.some((r) => r.event === 'audio.noSampleFormat')).toBe(true);
   });
 
   it('degrades to silence where Web Audio is missing', async () => {
@@ -164,7 +220,9 @@ describe('SynthAudio', () => {
     audio.play('ui-click');
     audio.playMusic('level');
     audio.setMusicIntensity(1);
-    audio.setMusicPaused(true);
+    audio.setThrust(1);
+    audio.setPaused(true);
+    audio.setPaused(false);
   });
 
   it('starts music requested before the first user gesture once unlocked', async () => {

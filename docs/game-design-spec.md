@@ -972,42 +972,67 @@ Accessibility rules win over every other design rule.
 
 ## 17. Feedback map (audio and visual)
 
-Existing files (currently 0 bytes, must be produced) and new files needed.
+Recordings play from `assets/audio/design/` (Opus, then AAC, then MP3,
+whichever the browser plays first). Every sound also has a synthesised
+patch, used for the sounds marked `*` (no recording) and as a fallback
+while a recording loads or if it fails to load.
 
-| Event               | Sound file             | Visual                       |
-| ------------------- | ---------------------- | ---------------------------- |
-| Player thrust       | player-thrust          | Flame trail                  |
-| Gold Star pickup    | player-collect-star    | Burst, popup, pitch by combo |
-| Green Star pickup   | collectable-freeze*    | Ice tint on enemies          |
-| Blue Star pickup    | player-powerup         | Blue glow                    |
-| Purple Star pickup  | collectable-purple*    | Shockwave, mass explosion    |
-| Red Rocket pickup   | collectable-life*      | Life icon pulse              |
-| Azure Bomb pickup   | boss-hit               | Bolt to boss, HP bar shake   |
-| Player hit          | player-hit             | Red tint, shake, blink       |
-| Player death        | player-die             | Explosion                    |
-| Enemy spawn         | enemy-spawn            | Portal                       |
-| Enemy shot          | enemy-shoot            | Muzzle flash                 |
-| Enemy beam          | enemy-laser (loop)     | Beam                         |
-| Enemy killed        | enemy-die              | Explosion, popup             |
-| Shield on           | power-up-shield*       | Bubble                       |
-| Ion Pulse           | power-up-ion-pulse*    | Expanding ring               |
-| Radar ping          | power-up-radar*        | Concentric circles           |
-| Boss intro          | boss-intro             | Name card                    |
-| Boss attacks        | see note 1             | Telegraphs                   |
-| Boss phase / defeat | boss-hit, boss-explode | Shake, multi-explosion       |
-| Level up            | ui-level-up            | Banner                       |
-| Game over           | ui-game-over           | Modal                        |
-| UI click            | ui-click               | -                            |
-| Music               | see note 2             | -                            |
+| Event                 | Sound                | Visual              |
+| --------------------- | -------------------- | ------------------- |
+| Player thrust         | player-thrust (loop) | Flame trail         |
+| Gold Star pickup      | player-collect-star  | Burst, popup        |
+| Combo at 5, 10, 15... | combo-up*            | Combo counter       |
+| Green Star pickup     | collectable-freeze   | Ice tint on enemies |
+| Enemies freeze        | enemy-frozen         | Ice tint            |
+| Blue Star pickup      | player-powerup       | Blue glow           |
+| Star Power runs out   | star-power-end*      | Glow ends           |
+| Purple Star pickup    | collectable-purple   | Shockwave           |
+| Red Rocket pickup     | collectable-life     | Life icon pulse     |
+| Azure Bomb pickup     | collectable-bomb     | Bolt to boss        |
+| Collectable expires   | collectable-expire*  | Fade                |
+| Player hit            | player-hit           | Red tint, shake     |
+| Shield absorbs a hit  | shield-block*        | Bubble flash        |
+| Player death          | player-die           | Explosion           |
+| Enemy spawn           | enemy-spawn*         | Portal              |
+| Enemy ram charge      | enemy-ram*           | Charge streak       |
+| Enemy shot            | enemy-shoot          | Muzzle flash        |
+| Enemy beam            | enemy-laser          | Beam                |
+| Enemy killed          | enemy-die            | Explosion, popup    |
+| Shield on             | power-up-shield      | Bubble              |
+| Shield or Ion ready   | power-up-ready*      | Button lights       |
+| Ion Pulse             | power-up-ion-pulse   | Expanding ring      |
+| Radar ping            | power-up-radar       | Concentric circles  |
+| Reward unlocked       | ui-unlock*           | Banner              |
+| Boss intro            | boss-intro           | Name card           |
+| Boss damaged          | boss-hit             | HP bar shake        |
+| Boss attacks          | see note 1           | Telegraphs          |
+| Reality Warp warning  | boss-warp*           | Countdown           |
+| Boss phase 2 and 3    | boss-phase*          | Shake               |
+| Boss vulnerable       | boss-vulnerable*     | Glow                |
+| Boss defeat           | boss-explode         | Multi-explosion     |
+| Checkpoint            | ui-checkpoint*       | Banner              |
+| Level up              | ui-level-up*         | Banner              |
+| Game over             | ui-game-over         | Modal               |
+| UI click              | ui-click             | -                   |
+| Music                 | see note 2           | -                   |
 
-Note 1: `boss-laser-charge`, `boss-laser-fire`, `boss-meteor`,
-`boss-spread-fire` and `boss-toxic-release`, chosen per attack.
+Note 1: `boss-meteor` (Meteor Spread, Big Meteor), `boss-laser-charge`
+(Orbital Strike, Rotating Lasers, Cosmic Ray, Void Blast, Black Hole),
+`boss-laser-fire` (Laser Grid, Reaper Sweep, Tentacle Whip),
+`boss-spread-fire` (Skull Barrage, Death Spiral, Missile Barrage),
+`boss-toxic-release` (Toxic Clouds, Acid Rain) and `boss-summon` (Summon).
 
 Note 2: the synthesised chiptune score, Section 17.1.
 
-Files marked `*` do not exist yet. The audio guide draft contains prompts
-for most of them. Every sound ships as Opus, AAC and MP3 (implementation
-guide, Section 8.12).
+Mixing rules: each recording is level-matched in `data/sounds.json` (gain),
+may be cut short with a fade (`maxSeconds`) and limits how many copies
+overlap (`maxVoices`; the oldest fades out). The same sound cannot restart
+within 30 ms, and at most 32 effect voices play at once. The engine loop's
+level and pitch follow the ship's speed.
+
+Pausing (button, P, Escape, losing focus or hiding the tab) suspends the
+whole audio engine: music, effects and the engine loop stop at once and
+resume where they were.
 
 Sprites missing for new projectiles (skull, missile, acid drop, toxic cloud,
 eye) and the `contact-ram-charge` and `beam-basic-beam` icons referenced in
@@ -1048,8 +1073,11 @@ audio files.
 - **Boss phases raise the intensity:** phase 2 adds layer 2 (arpeggio, and
   for some bosses bass or the riser); phase 3 adds layer 3 (crash cymbal
   every 4 bars and a snare roll into each 4-bar phrase).
-- Music pauses with the game, stops at Game Over and follows the Music
-  volume slider and Mute. Mini-bosses in Endless use their boss's variant.
+- The level or Endless theme loops without stopping, across levels,
+  deaths, continues and Game Over, until a boss arrives; after the boss is
+  defeated (or the run ends during the fight) the theme returns. Music
+  pauses with the game and follows the Music volume slider and Mute.
+  Mini-bosses in Endless use their boss's variant.
 - Mix: peaks stay below 0.7 of full scale at the default music volume;
   loudness rises from about -23 dB (levels) to -19 dB (Cosmic Horror).
 

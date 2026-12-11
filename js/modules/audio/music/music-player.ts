@@ -1,7 +1,8 @@
 /**
  * Look-ahead step sequencer: a coarse timer schedules notes slightly ahead
  * on the AudioContext clock, so loops stay sample-accurate even when the
- * main thread is busy. Owns which variant plays, its intensity and pausing.
+ * main thread is busy. Owns which variant plays and its intensity; pausing
+ * suspends the AudioContext, which freezes this clock too.
  */
 import type { MusicId } from '../../config/schemas.ts';
 import type { NoteSink, VoiceHandle } from './chip-voices.ts';
@@ -22,7 +23,6 @@ export class MusicPlayer {
   #step = 0;
   #nextTime = 0;
   #intensity = 0;
-  #paused = false;
   #timer: ReturnType<typeof setInterval> | null = null;
   readonly #live = new Set<{ handle: VoiceHandle; end: number }>();
 
@@ -54,17 +54,10 @@ export class MusicPlayer {
     this.#intensity = Math.max(0, Math.min(max, Math.trunc(level)));
   }
 
-  setPaused(paused: boolean): void {
-    if (this.#paused === paused) return;
-    this.#paused = paused;
-    if (paused) this.#cutAll();
-    this.#restart();
-  }
-
   #restart(): void {
     if (this.#timer !== null) clearInterval(this.#timer);
     this.#timer = null;
-    if (this.#variant === null || this.#paused) return;
+    if (this.#variant === null) return;
     this.#nextTime = this.#ctx.currentTime + START_DELAY_S;
     this.#tick();
     this.#timer = setInterval(() => {

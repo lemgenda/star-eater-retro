@@ -23,6 +23,70 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.5.0] - 2026-12-11
+
+#### Features & Architecture (v0.5.0)
+
+- **[FEAT] Audio: Recorded Effects With Synthesised Fallback**
+  (`data/sounds.json`, `js/modules/audio/sfx/`)
+  - **Mechanism**: `SampleBank` bundles the 25 recordings with
+    `import.meta.glob`, picks the first ladder rung `canPlayType` accepts
+    (Opus 96 kbps, AAC 128 kbps, MP3) and decodes them; `EffectPlayer` plays
+    the buffer, or the `PATCHES` recipe while it loads or when a sound has
+    no recording. Gains level each recording to -25, -20 or -17 dB mean by
+    role, capped 0.9 dB below full scale.
+  - **Control Planes**: GUI `set-sfx` (volume), `set-muted`.
+  - **Invariants & Config**: `soundsFileSchema` plus `compileSounds` reject
+    unknown sound ids and any recording missing from a ladder format. Per
+    sample `gain`, `maxSeconds` (fade cut) and `maxVoices` (oldest copy
+    fades); 32 voices at most, no restart within 30 ms.
+  - **Status**: `ACTIVE`
+- **[FEAT] Audio: Full Event Coverage and Engine Loop**
+  (`js/modules/audio/audio-director.ts`,
+  `js/modules/audio/sfx/thrust-loop.ts`)
+  - **Mechanism**: 39 sound ids; new cues for combo milestones (every 5),
+    collectable expiry, freeze, shield absorbs, enemy ram charge,
+    Shield or Ion Pulse ready, Star Power end, reward unlock, boss damage,
+    summon, Reality Warp warning, phase change, vulnerable window and
+    checkpoints. Azure Bomb now plays `collectable-bomb`. `ThrustLoop`
+    loops `player-thrust`, level and pitch from `engineLevel` (speed over
+    `maxSpeed`) each frame.
+  - **Control Planes**: None - Internal
+  - **Invariants & Config**: `SOUND_IDS` in `schemas.ts`; boss attack to
+    sound table `BOSS_ATTACK_SOUND`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Music: Theme Loops Until the Boss**
+  (`js/modules/audio/audio-director.ts`)
+  - **Mechanism**: The level or Endless theme no longer stops at Game Over
+    or on quitting; `boss:defeated` and a Game Over during a fight switch
+    back to it.
+  - **Control Planes**: None - Internal
+  - **Invariants & Config**: `MusicContext.endlessStartLevel`.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.5.0)
+
+- **[PATHOLOGY-NEW] Sound Effects Kept Playing While Paused**
+  (`js/modules/audio/synth-audio.ts`, `js/main.ts`)
+  - **Symptom / Recognition**: Effect tails (explosions, Ion Pulse) rang on
+    after the pause dialog opened.
+  - **Root Cause**: Pausing only held the music sequencer
+    (`setMusicPaused`); effect voices were scheduled on the running
+    `AudioContext`.
+  - **Remediation**: `AudioPort.setPaused` suspends the `AudioContext`, so
+    music, effects and the engine loop stop together and resume in place;
+    `play`, `setThrust` and `unlock` do nothing while paused.
+  - **Verification**: `tests/unit/session-audio.test.ts`
+
+#### Boundaries & Negative Constraints (v0.5.0)
+
+- **[BOUNDARY] Audio: Recordings Need a Playable Format**
+  (`js/modules/audio/sfx/sample-bank.ts`)
+  - **Limitation**: A browser that plays none of Opus, AAC or MP3 gets
+    synthesised effects only.
+  - **Enforcement**: Logs `audio.noSampleFormat`; a file that fails to
+    fetch or decode logs `audio.sampleFailed` and keeps its patch.
+
 ### [v0.4.0] - 2026-12-11
 
 #### Features & Architecture (v0.4.0)

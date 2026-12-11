@@ -6,6 +6,7 @@ import { defineConfig } from 'vitest/config';
 const assetDir = (name: string): string => {
   if (name.endsWith('.css')) return 'css';
   if (/\.(?:woff2|ttf|otf)$/.test(name)) return 'assets/fonts';
+  if (/\.(?:opus|m4a|mp3)$/.test(name)) return 'assets/audio/design';
   if (/^(?:hud-|favicon|icon-|apple-touch)/.test(name)) {
     return 'assets/images/branding';
   }
