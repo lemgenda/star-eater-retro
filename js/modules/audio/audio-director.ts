@@ -3,7 +3,7 @@ import type { BossAttackId, CollectableKind } from '../config/schemas.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { GameEvents, PowerUpId } from '../world/events.ts';
 import type { PowerStatus } from '../world/types.ts';
-import type { AudioPort, SoundId } from './audio-port.ts';
+import type { AudioPort, MusicId, SoundId } from './audio-port.ts';
 
 const BOSS_ATTACK_SOUND: Readonly<Partial<Record<BossAttackId, SoundId>>> = {
   meteorSpread: 'boss-meteor',
@@ -40,6 +40,9 @@ export interface MusicContext {
   /** First Endless level; level intros from here on play the Endless theme. */
   readonly endlessStartLevel: number;
 }
+
+/** Played from Game Over until the run continues or returns to the title. */
+export const GAME_OVER_THEME: MusicId = 'gameOver';
 
 export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, music: MusicContext): () => void {
   let level = 1;
@@ -130,7 +133,9 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
     }),
     events.on('game:over', () => {
       audio.play('ui-game-over');
-      theme();
+      // Gloomy theme while the death dialog is open; a continue starts the
+      // checkpoint level (its intro restores the theme), quitting the menu.
+      audio.playMusic(GAME_OVER_THEME);
     }),
     events.on('game:victory', () => {
       audio.playMusic('victory');

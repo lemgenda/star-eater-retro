@@ -93,7 +93,7 @@ describe('audio director', () => {
     events.emit('game:victory', { score: 1 });
     expect(new Set(audio.sounds).size).toBe(7);
     expect(audio.sounds).toContain('collectable-bomb');
-    expect(audio.music).toEqual(['level', 'victory']);
+    expect(audio.music).toEqual(['gameOver', 'victory']);
   });
 
   it('picks the music variant for levels, Endless, bosses and boss phases', () => {
@@ -121,11 +121,23 @@ describe('audio director', () => {
       events.emit('level:cleared', { level, bonus: 0, noHit: true });
     }
     events.emit('player:died', { score: 1, level: 3 });
-    events.emit('game:over', { score: 1, level: 3, canContinue: true });
     expect(new Set(audio.music)).toEqual(new Set(['level']));
     events.emit('boss:intro', { boss: 'skullReaper', mini: false });
-    events.emit('game:over', { score: 1, level: 30, canContinue: true });
+    events.emit('boss:defeated', { boss: 'skullReaper', reward: null, score: 1 });
     expect(audio.music.slice(-2)).toEqual(['boss.skullReaper', 'level']);
+  });
+
+  it('plays the gloomy theme from Game Over until the run continues', () => {
+    const audio = new RecordingAudio();
+    const events = new EventBus<GameEvents>();
+    connectAudio(events, audio, { endlessStartLevel: 76 });
+    events.emit('flow:phase', { phase: 'intro', level: 80 });
+    events.emit('boss:intro', { boss: 'skullReaper', mini: true });
+    events.emit('game:over', { score: 1, level: 80, canContinue: true });
+    expect(audio.currentMusic).toBe('gameOver');
+    expect(audio.sounds).toContain('ui-game-over');
+    events.emit('flow:phase', { phase: 'intro', level: 78 });
+    expect(audio.music.slice(-3)).toEqual(['boss.skullReaper', 'gameOver', 'endless']);
   });
 
   it('gives every gameplay moment its own sound', () => {

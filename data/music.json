@@ -21,7 +21,11 @@
     "zap": {"wave": "sawtooth", "pitchDrop": {"ratio": 4, "time": 0.06}, "filter": {"type": "lowpass", "hz": 4000, "q": 2}, "gain": 0.24, "attack": 0.001, "decay": 0.08, "sustain": 0, "release": 0.02},
     "acid": {"wave": "sawtooth", "filter": {"type": "lowpass", "hz": 2600, "q": 14, "toHz": 280, "time": 0.13}, "gain": 0.2, "attack": 0.002, "decay": 0.12, "sustain": 0.35, "release": 0.04},
     "drone": {"wave": "sawtooth", "unison": 16, "filter": {"type": "lowpass", "hz": 520, "q": 3}, "gain": 0.12, "attack": 0.3, "decay": 0.2, "sustain": 1, "release": 0.3},
-    "riser": {"wave": "noise", "filter": {"type": "highpass", "hz": 300, "q": 1, "toHz": 7000, "time": 1.2}, "gain": 0.22, "attack": 1.2, "decay": 0.01, "sustain": 1, "release": 0.05}
+    "riser": {"wave": "noise", "filter": {"type": "highpass", "hz": 300, "q": 1, "toHz": 7000, "time": 1.2}, "gain": 0.22, "attack": 1.2, "decay": 0.01, "sustain": 1, "release": 0.05},
+    "padDark": {"wave": "sawtooth", "unison": 10, "filter": {"type": "lowpass", "hz": 700, "q": 0.7}, "gain": 0.055, "attack": 0.8, "decay": 0.6, "sustain": 0.85, "release": 1.4},
+    "dirge": {"wave": "triangle", "unison": 6, "vibrato": {"rate": 4.2, "cents": 16}, "filter": {"type": "lowpass", "hz": 1000, "q": 1}, "gain": 0.2, "attack": 0.12, "decay": 0.3, "sustain": 0.75, "release": 0.8},
+    "gloomDrone": {"wave": "triangle", "unison": 4, "filter": {"type": "lowpass", "hz": 320, "q": 2}, "gain": 0.16, "attack": 1, "decay": 0.5, "sustain": 1, "release": 1.5},
+    "thump": {"wave": "sine", "fixedHz": 48, "pitchDrop": {"ratio": 1.8, "time": 0.06}, "gain": 0.5, "attack": 0.002, "decay": 0.3, "sustain": 0, "release": 0.05}
   },
   "parts": {
     "kick": {"instrument": "kick", "bars": ["x . . ."]},
@@ -300,7 +304,29 @@
         "- - - - - - - - - - - - - - - -"
       ]
     },
-    "riser": {"instrument": "riser", "bars": [".", ".", ".", "x . . . . . . . . . . . . . . ."]}
+    "riser": {"instrument": "riser", "bars": [".", ".", ".", "x . . . . . . . . . . . . . . ."]},
+    "heartbeat": {"instrument": "thump", "bars": ["X . x . . . . . . . . . . . . ."]},
+    "gloomDrone": {
+      "instrument": "gloomDrone",
+      "bars": [
+        "A2 - - - - - - - - - - - - - - -",
+        "- - - - - - - - - - - - - - - -",
+        "- - - - - - - - - - - - - - - -",
+        "- - - - - - - - - - - - - - - -",
+        "F2 - - - - - - - - - - - - - - -",
+        "- - - - - - - - - - - - - - - -",
+        "G2 - - - - - - - - - - - - - - -",
+        "- - - - - - - - - - - - - - - -",
+        "D2 - - - - - - - - - - - - - - -",
+        "- - - - - - - - - - - - - - - -",
+        "A2 - - - - - - - - - - - - - - -",
+        "- - - - - - - - - - - - - - - -",
+        "F2 - - - - - - - - - - - - - - -",
+        "G2 - - - - - - - - - - - - - - -",
+        "A2 - - - - - - - - - - - - - - -",
+        "- - - - - - - - - - - - - - - -"
+      ]
+    }
   },
   "variants": {
     "level": {"bpm": 120, "transpose": 0, "layers": [["kick", "snare", "hat", "clank", "toms", "seqBass", "pad1", "pad2", "pad3", "pluck", "vox"]]},
@@ -310,6 +336,7 @@
     "boss.skullReaper": {"bpm": 134, "transpose": 1, "layers": [["kick", "snare", "hat16", "clank", "seqBass", "pad1", "pad2", "pad3", "vox", "reaperBell"], ["pluck", "toms"], ["crash", "snareRoll"]]},
     "boss.theMachine": {"bpm": 140, "transpose": 2, "layers": [["kick", "snare", "hat16", "clank", "seqBass", "vox", "machineZap"], ["pluck", "toms", "pad1", "pad2", "pad3"], ["crash", "snareRoll"]], "instruments": {"vox": "leadRobot"}},
     "boss.biohazardTitan": {"bpm": 146, "transpose": 3, "layers": [["kick", "snare", "hat16", "clank", "acid", "vox"], ["pluck", "seqBass"], ["crash", "snareRoll", "toms"]]},
-    "boss.cosmicHorror": {"bpm": 154, "transpose": -2, "layers": [["kickBreak", "snareBreak", "hat16", "seqBass", "vox", "voidDrone"], ["pluck", "riser"], ["crash", "snareRoll", "kick"]], "instruments": {"vox": "leadSaw"}}
+    "boss.cosmicHorror": {"bpm": 154, "transpose": -2, "layers": [["kickBreak", "snareBreak", "hat16", "seqBass", "vox", "voidDrone"], ["pluck", "riser"], ["crash", "snareRoll", "kick"]], "instruments": {"vox": "leadSaw"}},
+    "gameOver": {"bpm": 66, "transpose": -3, "layers": [["heartbeat", "gloomDrone", "pad1", "pad2", "pad3", "vox"]], "instruments": {"pad1": "padDark", "pad2": "padDark", "pad3": "padDark", "vox": "dirge"}}
   }
 }
