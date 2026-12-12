@@ -4,9 +4,13 @@
 # branch as .cpanel.yml. It only writes inside the game's folder, so the
 # rest of the site is untouched. The host has no rsync, so the folder is
 # emptied and the build copied in with tar, leaving out the git files.
+# tar also copies the private mode of the repository folder onto the game
+# folder, so the modes are set afterwards for the web server to read.
 deployment:
   tasks:
     - export DEPLOYPATH="$HOME/public_html/merry-fucking-xmas"
     - mkdir -p "$DEPLOYPATH"
     - find "$DEPLOYPATH" -mindepth 1 -delete
     - tar --exclude=./.git --exclude=./.cpanel.yml --exclude=./update.sh -cf - . | tar -xf - -C "$DEPLOYPATH"
+    - find "$DEPLOYPATH" -type d -exec chmod 755 {} +
+    - find "$DEPLOYPATH" -type f -exec chmod 644 {} +
