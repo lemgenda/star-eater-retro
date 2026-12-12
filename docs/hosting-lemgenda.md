@@ -9,6 +9,10 @@ first-party (accounts decision 1). Mail goes out from the cPanel mailbox
 
 Run every `npx wrangler` command from the `server/leaderboard` folder.
 
+The site redirects `lemgenda.hr` to `www.lemgenda.hr`, so the game runs
+on `https://www.lemgenda.hr/merry-fucking-xmas/`. Both hosts are allowed
+in `ALLOWED_ORIGINS`; both are one site, so the session cookie works.
+
 ## 1. What changes for the rest of lemgenda.hr
 
 - Only the DNS moves to Cloudflare. The website, the mailboxes and cPanel

@@ -23,6 +23,26 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.26.1] - 2026-12-12
+
+#### Pathologies & Remediations (v0.26.1)
+
+- **[PATHOLOGY-NEW] Game on www Refused by the API**
+  (`server/leaderboard/wrangler.toml`)
+  - **Symptom / Recognition**: `https://lemgenda.hr/merry-fucking-xmas/`
+    answers 301 to `https://www.lemgenda.hr/merry-fucking-xmas/`, so the
+    page's origin is `https://www.lemgenda.hr`; the API then answers 403
+    `forbidden` "Origin not allowed".
+  - **Root Cause**: `ALLOWED_ORIGINS` listed only `https://lemgenda.hr`,
+    and `APP_URL` pointed email links at the host that redirects.
+  - **Remediation**: `ALLOWED_ORIGINS` adds `https://www.lemgenda.hr`;
+    `APP_URL` is `https://www.lemgenda.hr/merry-fucking-xmas/`. Both hosts
+    are the same site, so the `SameSite=Lax` session cookie of
+    `lemgenda.hr` still travels with the API calls.
+  - **Verification**: `curl -I https://lemgenda.hr/merry-fucking-xmas/`
+    shows the redirect; `server/leaderboard/test/worker.test.ts` covers
+    the origin list parsing.
+
 ### [v0.26.0] - 2026-12-12
 
 #### Features & Architecture (v0.26.0)

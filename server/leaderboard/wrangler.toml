@@ -9,13 +9,14 @@ routes = [
 ]
 
 [vars]
-# Comma-separated list of origins allowed by CORS: the game on lemgenda.hr,
-# the GitHub Pages copy and the local dev server.
-ALLOWED_ORIGINS = "https://lemgenda.hr,https://lemgenda.github.io,http://localhost:5173"
+# Comma-separated list of origins allowed by CORS: the game on lemgenda.hr
+# (the site redirects to www, so both), the GitHub Pages copy and the local
+# dev server.
+ALLOWED_ORIGINS = "https://www.lemgenda.hr,https://lemgenda.hr,https://lemgenda.github.io,http://localhost:5173"
 # Accounts (docs/hosting-lemgenda.md): the game URL for email links and the
 # sender. Account routes stay off (503) until the SMTP_PASSWORD secret
 # (or a Resend EMAIL_API_KEY) exists.
-APP_URL = "https://lemgenda.hr/merry-fucking-xmas/"
+APP_URL = "https://www.lemgenda.hr/merry-fucking-xmas/"
 EMAIL_FROM = "Star Eater Retro <star.eater@lemgenda.hr>"
 # The cPanel mailbox that sends the mail, over implicit TLS.
 SMTP_HOST = "mail.lemgenda.hr"
