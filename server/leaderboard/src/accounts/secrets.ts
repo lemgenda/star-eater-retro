@@ -3,20 +3,13 @@
  * 32 random bytes in base64url; only its SHA-256 hex digest is stored, so
  * a database leak yields nothing usable.
  */
+import { base64url } from '../../../../shared/base64url.ts';
+
+export { base64url, fromBase64url } from '../../../../shared/base64url.ts';
+
 const SECRET_BYTES = 32;
 
 const toHex = (bytes: Uint8Array): string => [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
-
-export function base64url(bytes: Uint8Array): string {
-  let binary = '';
-  for (const b of bytes) binary += String.fromCharCode(b);
-  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-
-export function fromBase64url(text: string): Uint8Array<ArrayBuffer> {
-  const padded = text.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(text.length / 4) * 4, '=');
-  return Uint8Array.from(atob(padded), (c) => c.charCodeAt(0));
-}
 
 /** A fresh secret for a link or a session cookie. */
 export const newSecret = (): string => base64url(crypto.getRandomValues(new Uint8Array(SECRET_BYTES)));

@@ -23,6 +23,56 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.26.0] - 2026-12-12
+
+#### Features & Architecture (v0.26.0)
+
+- **[FEAT] Accounts: Password Proofs Made in the Browser**
+  (`shared/password-proof.ts`,
+  `js/modules/accounts/password-proof-client.ts`)
+  - **Mechanism**: the browser fetches the account salt and derives
+    $\text{proof} = \text{PBKDF2-SHA256}(\text{password}, \text{salt},
+    600\,000)$, 32 bytes in base64url; every password field of every
+    route carries the proof instead of the password. `PasswordProver`
+    also applies the 12 to 128 character rule and the Pwned Passwords
+    range check (5-character SHA-1 prefix, padding on) before sending.
+  - **Control Planes**: API `POST /v1/auth/salt` (body `{email}`,
+    `{token}` or `{}` with a session) | GUI `setup-password`,
+    `reset-password`, `password-next`.
+  - **Invariants & Config**: `PROOF_ITERATIONS = 600_000`;
+    `passwordProofSchema` (43 base64url characters) in every request
+    schema; CSP `connect-src` adds `https://api.pwnedpasswords.com`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Accounts: Cheap Storage Hash and Per-Account Salt**
+  (`server/leaderboard/src/accounts/passwords.ts`,
+  `server/leaderboard/migrations/0008_password_salt.sql`)
+  - **Mechanism**: the Worker stores PBKDF2-SHA256 of the proof at 1,000
+    iterations with its own random salt, within the Workers Free 10 ms CPU
+    limit. `users.password_salt` is made on the first salt request and
+    does not depend on the email; an unknown email gets an HMAC-derived
+    salt of the same shape.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `PBKDF2_ITERATIONS = 1_000`; migration 0008
+    clears hashes made from raw passwords. The server breach checker
+    (`breach.ts`) is removed.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.26.0)
+
+- **[BOUNDARY] Accounts: Raw Passwords Are Refused**
+  (`shared/accounts-contract.ts`)
+  - **Limitation**: The Worker accepts only proofs; it cannot enforce the
+    length or breach rules itself, which a modified client may skip.
+  - **Enforcement**: 400 `badRequest` for any password field that is not
+    43 base64url characters; the browser answers `passwordLength` or
+    `weakPassword` before sending.
+
+#### Terminology & Glossary (v0.26.0)
+
+- **[TERM] Password proof**: the browser's 600,000-iteration PBKDF2 of a
+  password over the account salt; the only form of a password the Worker
+  ever receives.
+
 ### [v0.25.0] - 2026-12-11
 
 #### Features & Architecture (v0.25.0)

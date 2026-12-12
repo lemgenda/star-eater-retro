@@ -36,7 +36,6 @@ import { isBlocked } from '../services/name-filter.ts';
 import {
   confirmPassword,
   parse,
-  rejectBreached,
   requireUser,
   sendLink,
   step,
@@ -95,7 +94,6 @@ export async function changePassword(ctx: AuthContext): Promise<Response> {
   const { user, session } = await requireUser(ctx);
   const body = await parse(ctx.request, passwordChangeSchema);
   await confirmPassword(ctx, user, body.current);
-  await rejectBreached(ctx, body.next);
   const now = ctx.deps.now();
   await setPasswordHash(ctx.deps.db, user.id, await hashPassword(body.next, ctx.accounts.passwordIterations), now);
   await revokeAllSessions(ctx.deps.db, user.id, session.idHash);

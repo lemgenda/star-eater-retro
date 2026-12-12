@@ -1,8 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { meSchema, nextStepSchema } from '../../../shared/accounts-contract.ts';
+import { meSchema, nextStepSchema, saltSchema } from '../../../shared/accounts-contract.ts';
 import { errorResponseSchema } from '../../../shared/leaderboard-contract.ts';
 import { EMAILS_PER_ADDRESS_HOUR, FREE_LOGIN_FAILURES, loginDelaySeconds } from '../src/accounts/auth-limits.ts';
-import { PwnedPasswords } from '../src/accounts/breach.ts';
 import type { EmailMessage, EmailSender } from '../src/accounts/email.ts';
 import { linkEmail, linkUrl } from '../src/accounts/email-templates.ts';
 import { SESSION_COOKIE } from '../src/accounts/sessions.ts';
@@ -12,7 +11,8 @@ import { freshDb, testDeps, type FakeD1, type TestDeps } from './helpers/sql-fak
 const ORIGIN = 'https://game.example';
 const BASE = 'https://game.example/api/v1';
 const APP = 'https://game.example/';
-const PASSWORD = 'correct horse battery staple';
+const PASSWORD = 'correct-horse-battery-staple-proof---------';
+const WRONG = 'not-the-password-proof---------------------';
 
 class Outbox implements EmailSender {
   readonly sent: EmailMessage[] = [];
@@ -30,8 +30,6 @@ class Outbox implements EmailSender {
   }
 }
 
-const breached = new Set(['password1234567']);
-
 let db: FakeD1;
 let deps: TestDeps;
 let outbox: Outbox;
@@ -44,7 +42,6 @@ beforeEach(async () => {
   deps = Object.assign(testDeps(db), {
     accounts: {
       email: outbox,
-      breach: { isBreached: (p: string) => Promise.resolve(breached.has(p)) },
       appUrl: APP,
       passwordIterations: 1000,
       mfaKey: null,
@@ -109,14 +106,14 @@ describe('registration and setup', () => {
     expect(await errorOf(await call('/auth/link', { purpose: 'setup', token }))).toBe('linkInvalid');
   });
 
-  it('rejects taken, blocked and breached choices, then signs the player out', async () => {
+  it('rejects taken and blocked choices, then signs the player out', async () => {
     await signUp('one@example.com', 'StarAce');
     await register('two@example.com');
     await call('/auth/link', { purpose: 'setup', token: outbox.lastLink().token });
     const taken = await call('/auth/setup', { nickname: 'starace', password: PASSWORD, locale: 'hr', public: true });
     expect(taken.status).toBe(409);
-    const weak = await call('/auth/setup', { nickname: 'Comet', password: 'password1234567', locale: 'hr', public: true });
-    expect(await errorOf(weak)).toBe('weakPassword');
+    const raw = await call('/auth/setup', { nickname: 'Comet', password: 'a plain password', locale: 'hr', public: true });
+    expect(raw.status).toBe(400);
     const ok = await call('/auth/setup', { nickname: 'Comet', password: PASSWORD, locale: 'hr', public: true });
     expect(await nextOf(ok)).toBe('login');
     expect(cookie).toBe('');
@@ -142,7 +139,7 @@ describe('login, me and logout', () => {
 
   it('gives one answer for a wrong password and an unknown address', async () => {
     await signUp();
-    const wrong = await call('/auth/login', { email: 'ace@example.com', password: 'not the password' });
+    const wrong = await call('/auth/login', { email: 'ace@example.com', password: WRONG });
     const unknown = await call('/auth/login', { email: 'nobody@example.com', password: PASSWORD });
     expect(wrong.status).toBe(401);
     expect(unknown.status).toBe(401);
@@ -152,7 +149,7 @@ describe('login, me and logout', () => {
   it('slows down repeated failures without locking the account for good', async () => {
     await signUp();
     for (let i = 0; i < FREE_LOGIN_FAILURES; i++) {
-      await call('/auth/login', { email: 'ace@example.com', password: 'not the password' });
+      await call('/auth/login', { email: 'ace@example.com', password: WRONG });
     }
     const blocked = await call('/auth/login', { email: 'ace@example.com', password: PASSWORD });
     expect(blocked.status).toBe(429);
@@ -194,13 +191,45 @@ describe('forgot and reset', () => {
     await call('/auth/login', { email: 'ace@example.com', password: PASSWORD });
     const oldSession = cookie;
     await call('/auth/forgot', { email: 'ace@example.com', locale: 'en' });
-    const next = 'a brand new passphrase';
+    const next = WRONG.replace('not', 'new');
     expect(await nextOf(await call('/auth/reset', { token: outbox.lastLink().token, password: next }))).toBe('login');
     cookie = oldSession;
     expect((await call('/me')).status).toBe(401);
     cookie = '';
     expect((await call('/auth/login', { email: 'ace@example.com', password: PASSWORD })).status).toBe(401);
     expect((await call('/auth/login', { email: 'ace@example.com', password: next })).status).toBe(200);
+  });
+});
+
+describe('password salt', () => {
+  const saltOf = async (body: object): Promise<string> => {
+    const res = await call('/auth/salt', body);
+    expect(res.status).toBe(200);
+    return saltSchema.parse(await res.json()).salt;
+  };
+
+  it('gives one stable salt per account, and a stable made-up one for unknown addresses', async () => {
+    await signUp();
+    const known = await saltOf({ email: 'ace@example.com' });
+    expect(await saltOf({ email: 'ACE@example.com ' })).toBe(known);
+    const unknown = await saltOf({ email: 'nobody@example.com' });
+    expect(unknown).toMatch(/^[A-Za-z0-9_-]{22}$/);
+    expect(await saltOf({ email: 'nobody@example.com' })).toBe(unknown);
+    expect(unknown).not.toBe(known);
+  });
+
+  it('finds the salt by session and by reset link without using the link up', async () => {
+    await signUp();
+    const known = await saltOf({ email: 'ace@example.com' });
+    await call('/auth/login', { email: 'ace@example.com', password: PASSWORD });
+    expect(await saltOf({})).toBe(known);
+    cookie = '';
+    expect((await call('/auth/salt', {})).status).toBe(401);
+    await call('/auth/forgot', { email: 'ace@example.com', locale: 'en' });
+    const token = outbox.lastLink().token;
+    expect(await saltOf({ token })).toBe(known);
+    expect(await nextOf(await call('/auth/reset', { token, password: PASSWORD }))).toBe('login');
+    expect((await call('/auth/salt', { token })).status).toBe(400);
   });
 });
 
@@ -226,26 +255,10 @@ describe('abuse limits and availability', () => {
   });
 });
 
-describe('email and breach adapters', () => {
+describe('email links', () => {
   it('puts the secret in the link fragment', () => {
     const url = linkUrl('https://game.example/index.html#old', 'reset', 'S'.repeat(43));
     expect(url).toBe(`https://game.example/index.html#auth=reset:${'S'.repeat(43)}`);
     expect(linkEmail('a@b.co', 'setup', url, 'hr').text).toContain(url);
-  });
-
-  it('sends only a 5-character hash prefix and matches the suffix', async () => {
-    const asked: string[] = [];
-    // SHA-1 of "password" is 5BAA61E4C9B93F3F0682250B6CF8331B7EE68FD8.
-    const checker = new PwnedPasswords((url) => {
-      asked.push(url);
-      return Promise.resolve(new Response('1E4C9B93F3F0682250B6CF8331B7EE68FD8:3\r\n0000000000000000000000000000000000:0'));
-    });
-    expect(await checker.isBreached('password')).toBe(true);
-    expect(asked).toEqual(['https://api.pwnedpasswords.com/range/5BAA6']);
-  });
-
-  it('skips the check when the service is unreachable', async () => {
-    const checker = new PwnedPasswords(() => Promise.reject(new TypeError('network down')));
-    expect(await checker.isBreached('password')).toBe(false);
   });
 });

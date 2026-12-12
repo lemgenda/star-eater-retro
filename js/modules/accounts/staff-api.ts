@@ -18,6 +18,7 @@ import {
   type StaffUserDetail,
 } from '../../../shared/accounts-contract.ts';
 import type { ApiTransport } from './api-transport.ts';
+import type { PasswordProver } from './password-proof-client.ts';
 import type { Locale } from './accounts-api.ts';
 
 export type SecondFactor = { readonly code: string } | { readonly recoveryCode: string };
@@ -26,17 +27,19 @@ const user = (id: string): string => `/admin/users/${encodeURIComponent(id)}`;
 
 export class StaffApi {
   readonly #t: ApiTransport;
+  readonly #prover: PasswordProver;
 
-  constructor(transport: ApiTransport) {
+  constructor(transport: ApiTransport, prover: PasswordProver) {
     this.#t = transport;
+    this.#prover = prover;
   }
 
   mfaStatus(): Promise<MfaStatus> {
     return this.#t.request('/me/mfa', mfaStatusSchema);
   }
 
-  enrol(password: string): Promise<z.infer<typeof mfaEnrolSchema>> {
-    return this.#t.request('/me/mfa/enrol', mfaEnrolSchema, { password });
+  async enrol(password: string): Promise<z.infer<typeof mfaEnrolSchema>> {
+    return this.#t.request('/me/mfa/enrol', mfaEnrolSchema, { password: await this.#prover.proof(password, {}) });
   }
 
   async confirm(code: string): Promise<string[]> {

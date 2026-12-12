@@ -3,7 +3,8 @@
 Status: all owner decisions in Section 14 accepted on 2026-12-11. Phases
 A (foundations), B (sign-up and sign-in), C (profile), D (staff tools),
 E (cloud progress), F (save and load tokens), G (statistics) and H
-(ship colours) are built; see Section 15.
+(ship colours) are built; see Section 15. Decision 5 was revised on
+2026-12-12 so the Worker fits the Workers Free plan (Section 15.9).
 
 ## 1. Abstract
 
@@ -422,7 +423,8 @@ next to the leaderboard contract, so client and Worker cannot drift.
    at OWASP strength (600,000 SHA-256 iterations) needs the Workers Paid
    plan for CPU time. *Recommended:* Workers Paid with PBKDF2, plus the
    Pwned Passwords range API (only a 5-character hash prefix leaves the
-   server).
+   server). *Revised 2026-12-12:* the owner keeps Workers Free, so the
+   stretching moved to the browser (Section 15.9).
 6. **Admin second factor.** *Recommended:* passkeys (WebAuthn), with
    TOTP as a fallback.
 7. **Avatars.** *Recommended:* generated 8-bit avatars only, no uploads,
@@ -639,3 +641,19 @@ entry, like the Endless evolution.
   save; signed out, the ship is gold.
 - The profile form has radio swatches with colour names and a live
   preview; the decal row stays disabled below Ace.
+
+### 15.9 Revision: password proofs for Workers Free
+
+- The browser fetches the account's salt from `POST /auth/salt` (by
+  email, reset link or session; an unknown email gets a stable made-up
+  salt), runs PBKDF2-HMAC-SHA256 at 600,000 iterations and sends only
+  the 32-byte result, the proof (`shared/password-proof.ts`).
+- The Worker stores `pbkdf2-sha256$1000$salt$hash` of the proof, which
+  fits the 10 ms CPU limit of Workers Free. A stolen database still
+  costs the full 600,000 iterations per guess, per account.
+- The salt is per account (`users.password_salt`, migration 0008) and
+  independent of the email, so an email change keeps the password.
+  Migration 0008 clears hashes made from raw passwords.
+- The length rule and the Pwned Passwords check run in the browser; the
+  page connects to `api.pwnedpasswords.com` with a 5-character prefix
+  of the password's SHA-1.

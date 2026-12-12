@@ -19,6 +19,7 @@ import {
   type SessionInfo,
 } from '../../../shared/accounts-contract.ts';
 import { AccountsError, ApiTransport, type FetchLike, type HttpMethod } from './api-transport.ts';
+import { PasswordProver, type BreachChecker } from './password-proof-client.ts';
 
 export { AccountsError, type AccountsErrorCode, type FetchLike } from './api-transport.ts';
 
@@ -30,11 +31,23 @@ export interface SetupStep {
   readonly needsConsent: boolean;
 }
 
+/**
+ * Passwords never leave the browser: every route that takes one gets the
+ * proof from `PasswordProver` instead, and new passwords are checked here.
+ */
 export class AccountsApi {
   readonly transport: ApiTransport;
+  readonly #prover: PasswordProver;
 
-  constructor(baseUrl: string, fetchImpl?: FetchLike) {
+  /** `breach` and `proofIterations` are for tests. */
+  constructor(baseUrl: string, fetchImpl?: FetchLike, breach?: BreachChecker, proofIterations?: number) {
     this.transport = new ApiTransport(baseUrl, fetchImpl);
+    this.#prover = new PasswordProver(this.transport, breach, proofIterations);
+  }
+
+  /** The password proof for the staff client, which shares this session. */
+  get prover(): PasswordProver {
+    return this.#prover;
   }
 
   #request<T>(path: string, schema: z.ZodType<T>, body?: unknown, method?: HttpMethod): Promise<T> {
@@ -65,17 +78,22 @@ export class AccountsApi {
   }
 
   /** `consented` is sent only for invited accounts, which give the sign-up consents here. */
-  setup(nickname: string, password: string, locale: Locale, isPublic: boolean, consented = false): Promise<NextStep> {
+  async setup(nickname: string, password: string, locale: Locale, isPublic: boolean, consented = false): Promise<NextStep> {
+    await this.#prover.checkNew(password);
     const consents = consented ? { consent: true, age16: true } : {};
-    return this.#step('/auth/setup', { nickname, password, locale, public: isPublic, ...consents });
+    const proof = await this.#prover.proof(password, {});
+    return this.#step('/auth/setup', { nickname, password: proof, locale, public: isPublic, ...consents });
   }
 
-  login(email: string, password: string): Promise<Me> {
-    return this.#request('/auth/login', meSchema, { email, password });
+  async login(email: string, password: string): Promise<Me> {
+    const proof = await this.#prover.proof(password, { email });
+    return this.#request('/auth/login', meSchema, { email, password: proof });
   }
 
-  reset(token: string, password: string): Promise<NextStep> {
-    return this.#step('/auth/reset', { token, password });
+  async reset(token: string, password: string): Promise<NextStep> {
+    await this.#prover.checkNew(password);
+    const proof = await this.#prover.proof(password, { token });
+    return this.#step('/auth/reset', { token, password: proof });
   }
 
   logout(everywhere: boolean): Promise<NextStep> {
@@ -100,12 +118,14 @@ export class AccountsApi {
     return this.#request('/me/profile', profileSchema, update, 'PATCH');
   }
 
-  changePassword(current: string, next: string): Promise<NextStep> {
-    return this.#step('/me/password', { current, next });
+  async changePassword(current: string, next: string): Promise<NextStep> {
+    await this.#prover.checkNew(next);
+    const [currentProof, nextProof] = [await this.#prover.proof(current, {}), await this.#prover.proof(next, {})];
+    return this.#step('/me/password', { current: currentProof, next: nextProof });
   }
 
-  requestEmailChange(email: string, password: string, locale: Locale): Promise<NextStep> {
-    return this.#step('/me/email', { email, password, locale });
+  async requestEmailChange(email: string, password: string, locale: Locale): Promise<NextStep> {
+    return this.#step('/me/email', { email, password: await this.#prover.proof(password, {}), locale });
   }
 
   confirmEmailChange(token: string): Promise<NextStep> {
@@ -126,8 +146,8 @@ export class AccountsApi {
     return JSON.stringify(data, null, 2);
   }
 
-  deleteAccount(password: string): Promise<NextStep> {
-    return this.#step('/me', { password }, 'DELETE');
+  async deleteAccount(password: string): Promise<NextStep> {
+    return this.#step('/me', { password: await this.#prover.proof(password, {}) }, 'DELETE');
   }
 
   publicProfile(nickname: string): Promise<PublicProfile> {

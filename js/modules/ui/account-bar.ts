@@ -49,7 +49,7 @@ export class AccountBar {
     this.#api = new AccountsApi(apiBase);
     this.#onChange = onChange;
     this.#onProfile = onProfile;
-    this.#staff = new StaffPanel(new StaffApi(this.#api.transport), modals);
+    this.#staff = new StaffPanel(new StaffApi(this.#api.transport, this.#api.prover), modals);
     const stats = new StatsPanel(new StatsApi(this.#api.transport));
     this.#dialogs = new AuthDialogs({
       api: this.#api,

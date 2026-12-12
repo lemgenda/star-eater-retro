@@ -9,6 +9,7 @@ import { shipBaseSchema, shipDecalSchema } from './ship-colours.ts';
 import { publicStatsSchema } from './stats-contract.ts';
 import { COUNTRY_CODES } from './countries.ts';
 import { NAME_PATTERN } from './leaderboard-contract.ts';
+import { passwordProofSchema, passwordSaltSchema } from './password-proof.ts';
 
 const MINUTE_MS = 60 * 1000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
@@ -45,7 +46,10 @@ export const nicknameSchema = z
   .transform((s) => s.trim().replace(/\s+/g, ' '))
   .pipe(z.string().min(NICKNAME_MIN).regex(NAME_PATTERN));
 
-/** Length only, no composition rules (NIST SP 800-63B); breach checked on the server. */
+/**
+ * Length only, no composition rules (NIST SP 800-63B). Checked in the
+ * browser with the breach check, since the Worker only sees the proof.
+ */
 export const passwordSchema = z.string().min(PASSWORD_MIN).max(PASSWORD_MAX);
 
 export const ROLES = ['player', 'moderator', 'admin'] as const;
@@ -142,14 +146,22 @@ export const setupRequestSchema = z.object({
   consent: z.literal(true).optional(),
   age16: z.literal(true).optional(),
   nickname: nicknameSchema,
-  password: passwordSchema,
+  password: passwordProofSchema,
   locale: localeSchema,
   public: z.boolean(),
 });
 
-export const loginRequestSchema = z.object({ email: emailSchema, password: z.string().min(1).max(PASSWORD_MAX) });
+export const loginRequestSchema = z.object({ email: emailSchema, password: passwordProofSchema });
 
-export const resetRequestSchema = z.object({ token: linkSecret, password: passwordSchema });
+export const resetRequestSchema = z.object({ token: linkSecret, password: passwordProofSchema });
+
+/**
+ * POST /auth/salt: the account's password salt, found by email (sign-in),
+ * by reset link, or by the current session. An unknown email gets a stable
+ * made-up salt, so the answer does not reveal which addresses exist.
+ */
+export const saltRequestSchema = z.object({ email: emailSchema.optional(), token: linkSecret.optional() });
+export const saltSchema = z.object({ salt: passwordSaltSchema });
 
 export const logoutRequestSchema = z.object({ everywhere: z.boolean() });
 
@@ -209,14 +221,14 @@ export const profileUpdateSchema = z
 
 /** POST /me/password: the current password is required again. */
 export const passwordChangeSchema = z.object({
-  current: z.string().min(1).max(PASSWORD_MAX),
-  next: passwordSchema,
+  current: passwordProofSchema,
+  next: passwordProofSchema,
 });
 
 /** POST /me/email: a confirmation link goes to the new address. */
 export const emailChangeRequestSchema = z.object({
   email: emailSchema,
-  password: z.string().min(1).max(PASSWORD_MAX),
+  password: passwordProofSchema,
   locale: localeSchema,
 });
 
@@ -237,7 +249,7 @@ export const sessionListSchema = z.object({
 });
 
 /** DELETE /me: the password confirms the deletion. */
-export const deleteAccountSchema = z.object({ password: z.string().min(1).max(PASSWORD_MAX) });
+export const deleteAccountSchema = z.object({ password: passwordProofSchema });
 
 /** GET /profiles/:nickname: private profiles show only the nickname. */
 export const publicProfileSchema = z.object({
@@ -269,7 +281,7 @@ export const mfaStatusSchema = z.object({
 });
 
 /** POST /me/mfa/enrol: the password again; answers the secret to add to an app. */
-export const mfaEnrolRequestSchema = z.object({ password: z.string().min(1).max(PASSWORD_MAX) });
+export const mfaEnrolRequestSchema = z.object({ password: passwordProofSchema });
 export const mfaEnrolSchema = z.object({ secret: z.string(), uri: z.string() });
 
 /** POST /me/mfa/confirm and /me/mfa/verify: a 6-digit code or a recovery code. */

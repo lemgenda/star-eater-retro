@@ -42,6 +42,7 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('POST', '/auth/setup', auth.setup),
   accountRoute('POST', '/auth/login', auth.login),
   accountRoute('POST', '/auth/reset', auth.reset),
+  accountRoute('POST', '/auth/salt', auth.salt),
   accountRoute('POST', '/auth/logout', auth.logout),
   accountRoute('POST', '/auth/email-change', auth.confirmEmailChange),
   accountRoute('GET', '/me', auth.me),

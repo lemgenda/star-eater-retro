@@ -31,6 +31,21 @@ export async function issueEmailToken(
   return secret;
 }
 
+/** The account behind a live link, without using it up (the reset form's salt). */
+export async function peekEmailToken(
+  db: SqlDatabase,
+  secret: string,
+  purpose: EmailTokenPurpose,
+  now: number,
+): Promise<string | null> {
+  const row = await db
+    .prepare('SELECT user_id FROM email_tokens WHERE token_hash = ? AND purpose = ? AND used_at IS NULL AND expires_at > ?')
+    .bind(await sha256Hex(secret), purpose, now)
+    .first();
+  const userId = row?.['user_id'];
+  return typeof userId === 'string' ? userId : null;
+}
+
 /** Use a link once; null when unknown, used, expired or for another purpose. */
 export async function consumeEmailToken(
   db: SqlDatabase,

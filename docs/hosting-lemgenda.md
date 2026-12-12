@@ -54,8 +54,15 @@ Run every `npx wrangler` command from the `server/leaderboard` folder.
 
 ## 4. Worker
 
-1. Switch the Cloudflare account to Workers Paid (decision 5).
-2. Store the secrets; each command asks for the value:
+1. The Workers Free plan is enough: the browser does the costly
+   password stretching (`accounts-design.md` Section 15.9).
+2. Apply the database migrations:
+
+   ```text
+   npx wrangler d1 migrations apply leaderboard --remote
+   ```
+
+3. Store the secrets; each command asks for the value:
 
    ```text
    npx wrangler secret put SMTP_PASSWORD
@@ -64,10 +71,10 @@ Run every `npx wrangler` command from the `server/leaderboard` folder.
 
    `SMTP_PASSWORD` is the mailbox password. `MFA_KEY` is made as in
    `accounts-setup.md` section 5.
-3. Deploy with `npx wrangler deploy`, or merge to `main` (the
+4. Deploy with `npx wrangler deploy`, or merge to `main` (the
    deploy-leaderboard workflow). The route in `wrangler.toml` needs the
    domain active on Cloudflare, so deploy after section 2.
-4. Check that this answers with JSON:
+5. Check that this answers with JSON:
    `https://lemgenda.hr/merry-fucking-xmas/api/v1/boards/campaign`.
 
 ## 5. Game files through cPanel Git Version Control

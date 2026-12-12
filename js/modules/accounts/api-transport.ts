@@ -10,7 +10,8 @@ import { errorContext, logger } from '../core/logger.ts';
 
 const TIMEOUT_MS = 10_000;
 
-export type AccountsErrorCode = ErrorCode | 'offline' | 'invalid';
+/** Worker codes, plus the browser's own: offline, an invalid answer, a password of the wrong length. */
+export type AccountsErrorCode = ErrorCode | 'offline' | 'invalid' | 'passwordLength';
 
 export class AccountsError extends Error {
   readonly code: AccountsErrorCode;

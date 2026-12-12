@@ -1,6 +1,5 @@
 /** Cloudflare Worker entry: binds the environment to the router and cron. */
 import { asSqlDatabase, type Env } from './bindings.ts';
-import { PwnedPasswords } from './accounts/breach.ts';
 import { connect } from 'cloudflare:sockets';
 import { ResendSender, type EmailSender } from './accounts/email.ts';
 import { SmtpSender, type SmtpSocket } from './accounts/smtp.ts';
@@ -43,7 +42,6 @@ function accounts(env: Env): AccountDeps | null {
   if (email === null || env.APP_URL === '' || env.EMAIL_FROM === '') return null;
   return {
     email,
-    breach: new PwnedPasswords(fetcher),
     appUrl: env.APP_URL,
     passwordIterations: PBKDF2_ITERATIONS,
     mfaKey: env.MFA_KEY === undefined || env.MFA_KEY === '' ? null : env.MFA_KEY,

@@ -438,6 +438,7 @@ export const stringsEn = {
   'auth.error.unauthorized': 'Wrong email or password.',
   'auth.error.conflict': 'That nickname is taken. Choose another.',
   'auth.error.weakPassword': 'This password appears in known data breaches. Choose another.',
+  'auth.error.passwordLength': 'Use a password of 12 to 128 characters.',
   'auth.error.nicknameRejected': 'That nickname is not allowed. Choose another.',
   'auth.error.linkInvalid': 'This link has expired or was already used. Ask for a new one.',
   'auth.error.rateLimited': 'Too many attempts. Try again in {seconds} seconds.',

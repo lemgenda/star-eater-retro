@@ -6,7 +6,9 @@ import {
   ACCOUNT_STATUSES,
   type ConsentKind,
 } from '../../../../shared/accounts-contract.ts';
+import { PASSWORD_SALT_BYTES } from '../../../../shared/password-proof.ts';
 import type { SqlDatabase } from '../env.ts';
+import { base64url } from './secrets.ts';
 import { countOf } from '../services/rows.ts';
 
 export const userRowSchema = z.object({
@@ -130,4 +132,16 @@ export async function changeEmail(db: SqlDatabase, userId: string, email: string
 
 export async function findUserByNickname(db: SqlDatabase, nickname: string): Promise<UserRow | null> {
   return parseUser(await db.prepare(`${SELECT_USER} WHERE u.nickname = ?`).bind(nickname).first());
+}
+
+/**
+ * The account's password salt for the browser's proof, made on first
+ * request; it never changes, so a new email keeps the same password.
+ */
+export async function passwordSalt(db: SqlDatabase, userId: string): Promise<string> {
+  const fresh = base64url(crypto.getRandomValues(new Uint8Array(PASSWORD_SALT_BYTES)));
+  await db.prepare('UPDATE users SET password_salt = ? WHERE id = ? AND password_salt IS NULL').bind(fresh, userId).run();
+  const row = await db.prepare('SELECT password_salt FROM users WHERE id = ?').bind(userId).first();
+  const salt = row?.['password_salt'];
+  return typeof salt === 'string' ? salt : fresh;
 }

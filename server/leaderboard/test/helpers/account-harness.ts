@@ -10,8 +10,10 @@ import { handle } from '../../src/router.ts';
 import { freshDb, testDeps, type FakeD1, type TestDeps } from './sql-fake.ts';
 
 export const ORIGIN = 'https://game.example';
-export const PASSWORD = 'correct horse battery staple';
-export const BREACHED = 'password1234567';
+/** Password proofs as the browser sends them (43 base64url characters). */
+export const PASSWORD = 'correct-horse-battery-staple-proof---------';
+export const WRONG_PASSWORD = 'not-the-password-proof---------------------';
+export const NEW_PASSWORD = 'a-brand-new-passphrase-proof---------------';
 /** A fixed 32-byte test key (base64url), never used outside tests. */
 export const MFA_TEST_KEY = 'AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8';
 
@@ -46,7 +48,6 @@ export async function harness(): Promise<Harness> {
   const deps = Object.assign(testDeps(db), {
     accounts: {
       email: outbox,
-      breach: { isBreached: (p: string) => Promise.resolve(p === BREACHED) },
       appUrl: `${ORIGIN}/`,
       passwordIterations: 1000,
       mfaKey: MFA_TEST_KEY,

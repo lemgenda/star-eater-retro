@@ -44,12 +44,13 @@ Session cookies only work when the game page and the API share a site.
 Until `APP_URL`, `EMAIL_FROM` and a mail secret are all set, account routes
 answer 503 and the game shows "Accounts are not available yet".
 
-## 3. Workers Paid plan (decision 5)
+## 3. Workers plan (decision 5)
 
-PBKDF2 at 600,000 iterations needs more CPU time per request than the
-free plan allows (10 ms). Switch the account to Workers Paid before
-phase B goes live. No code change is needed; the iteration count is
-`PBKDF2_ITERATIONS` in `server/leaderboard/src/accounts/passwords.ts`.
+Workers Free is enough. The browser stretches passwords at 600,000
+PBKDF2 iterations (`PROOF_ITERATIONS` in `shared/password-proof.ts`);
+the Worker stores a 1,000-iteration hash of the result
+(`PBKDF2_ITERATIONS` in `server/leaderboard/src/accounts/passwords.ts`),
+which stays within the free plan's 10 ms of CPU time.
 
 ## 4. Database migration
 

@@ -12,14 +12,16 @@ import {
   logoutRequestSchema,
   registerRequestSchema,
   resetRequestSchema,
+  saltRequestSchema,
   setupRequestSchema,
 } from '../../../../shared/accounts-contract.ts';
 import { checkEmailSend, checkLogin, recordAttempt } from '../accounts/auth-limits.ts';
 import { activeBan, liftBan } from '../accounts/bans.ts';
 import { noticeEmail } from '../accounts/email-templates.ts';
-import { consumeEmailToken } from '../accounts/email-tokens.ts';
+import { consumeEmailToken, peekEmailToken } from '../accounts/email-tokens.ts';
 import { hashPassword, needsRehash, verifyPassword } from '../accounts/passwords.ts';
-import { sha256Hex } from '../accounts/secrets.ts';
+import { base64url, sha256Hex } from '../accounts/secrets.ts';
+import { PASSWORD_SALT_BYTES } from '../../../../shared/password-proof.ts';
 import {
   clearedSessionCookie,
   createSession,
@@ -36,6 +38,7 @@ import {
   getUser,
   hasConsents,
   nicknameAvailable,
+  passwordSalt,
   SIGNUP_CONSENTS,
   setPasswordHash,
 } from '../accounts/users.ts';
@@ -45,7 +48,6 @@ import {
   currentSession,
   meOf,
   parse,
-  rejectBreached,
   requireUser,
   sendLink,
   step,
@@ -127,7 +129,6 @@ export async function setup(ctx: AuthContext): Promise<Response> {
   if (!(await nicknameAvailable(ctx.deps.db, body.nickname, session.userId, now))) {
     throw new HttpError(409, 'conflict', 'That nickname is taken');
   }
-  await rejectBreached(ctx, body.password);
   const passwordHash = await hashPassword(body.password, ctx.accounts.passwordIterations);
   const avatarSeed = ctx.deps.seed();
   await completeSetup(
@@ -175,13 +176,38 @@ export async function login(ctx: AuthContext): Promise<Response> {
 export async function reset(ctx: AuthContext): Promise<Response> {
   const body = await parse(ctx.request, resetRequestSchema);
   const now = ctx.deps.now();
-  await rejectBreached(ctx, body.password);
   const consumed = await consumeEmailToken(ctx.deps.db, body.token, 'reset', now);
   const user = consumed === null ? null : await getUser(ctx.deps.db, consumed.userId);
   if (user?.status !== 'active') throw linkInvalid();
   await setPasswordHash(ctx.deps.db, user.id, await hashPassword(body.password, ctx.accounts.passwordIterations), now);
   await revokeAllSessions(ctx.deps.db, user.id);
   return step('login', 200, { 'set-cookie': clearedSessionCookie(cookiePath(ctx.request.url)) });
+}
+
+/** POST /auth/salt: the password salt for the browser's proof (see the contract). */
+export async function salt(ctx: AuthContext): Promise<Response> {
+  const body = await parse(ctx.request, saltRequestSchema);
+  const now = ctx.deps.now();
+  let userId: string | null;
+  if (body.email !== undefined) {
+    const user = await findUserByEmailHash(ctx.deps.db, await sha256Hex(body.email));
+    if (user === null) return json({ salt: await madeUpSalt(ctx.deps.salt, body.email) });
+    userId = user.id;
+  } else if (body.token === undefined) {
+    userId = (await currentSession(ctx))?.userId ?? null;
+    if (userId === null) throw new HttpError(401, 'unauthorized', 'Not signed in');
+  } else {
+    userId = await peekEmailToken(ctx.deps.db, body.token, 'reset', now);
+    if (userId === null) throw linkInvalid();
+  }
+  return json({ salt: await passwordSalt(ctx.deps.db, userId) });
+}
+
+/** A stable salt for an unknown address, shaped like a real one. */
+async function madeUpSalt(key: string, email: string): Promise<string> {
+  const hmac = await crypto.subtle.importKey('raw', new TextEncoder().encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const mac = await crypto.subtle.sign('HMAC', hmac, new TextEncoder().encode(`password-salt:${email}`));
+  return base64url(new Uint8Array(mac).slice(0, PASSWORD_SALT_BYTES));
 }
 
 /** POST /auth/logout: this device, or every device. */

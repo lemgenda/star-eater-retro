@@ -440,6 +440,7 @@ export const stringsHr = {
   'auth.error.unauthorized': 'Pogrešan email ili lozinka.',
   'auth.error.conflict': 'Taj nadimak je zauzet. Odaberi drugi.',
   'auth.error.weakPassword': 'Ova lozinka se pojavljuje u poznatim curenjima podataka. Odaberi drugu.',
+  'auth.error.passwordLength': 'Lozinka mora imati od 12 do 128 znakova.',
   'auth.error.nicknameRejected': 'Taj nadimak nije dopušten. Odaberi drugi.',
   'auth.error.linkInvalid': 'Ova poveznica je istekla ili je već iskorištena. Zatraži novu.',
   'auth.error.rateLimited': 'Previše pokušaja. Pokušaj ponovno za {seconds} sekundi.',

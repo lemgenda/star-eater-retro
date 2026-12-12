@@ -1,4 +1,3 @@
-import type { BreachChecker } from './accounts/breach.ts';
 import type { EmailSender } from './accounts/email.ts';
 
 /**
@@ -25,7 +24,6 @@ export interface SqlDatabase {
 /** Account services; null when the Worker has no email provider configured. */
 export interface AccountDeps {
   readonly email: EmailSender;
-  readonly breach: BreachChecker;
   /** The game's public URL; email links point here. */
   readonly appUrl: string;
   readonly passwordIterations: number;

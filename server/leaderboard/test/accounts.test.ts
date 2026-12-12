@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+import { PROOF_ITERATIONS, passwordProof } from '../../../shared/password-proof.ts';
 import {
   can,
   EMAIL_LINK_TTL_MS,
@@ -27,7 +28,7 @@ import {
 import { cleanup } from '../src/services/cleanup.ts';
 import { freshDb, testDeps, type FakeD1, type TestDeps } from './helpers/sql-fake.ts';
 
-const FAST = 1000;
+const FAST = 10;
 const USER = 'user-1';
 
 let db: FakeD1;
@@ -113,14 +114,16 @@ describe('secrets', () => {
 describe('passwords (decision 5)', () => {
   it('verifies the right password only, and salts every hash', async () => {
     const stored = await hashPassword('correct horse battery', FAST);
-    expect(stored).toMatch(/^pbkdf2-sha256\$1000\$[A-Za-z0-9_-]+\$[A-Za-z0-9_-]+$/);
+    expect(stored).toMatch(/^pbkdf2-sha256\$10\$[A-Za-z0-9_-]+\$[A-Za-z0-9_-]+$/);
     expect(await verifyPassword('correct horse battery', stored)).toBe(true);
     expect(await verifyPassword('correct horse batterz', stored)).toBe(false);
     expect(await hashPassword('correct horse battery', FAST)).not.toBe(stored);
   });
 
-  it('uses OWASP strength by default and flags weaker hashes for rehash', async () => {
-    expect(PBKDF2_ITERATIONS).toBeGreaterThanOrEqual(600_000);
+  it('stretches at OWASP strength in the browser and flags weaker stored hashes for rehash', async () => {
+    expect(PROOF_ITERATIONS).toBeGreaterThanOrEqual(600_000);
+    // The Worker's own rounds stay small enough for the Workers Free CPU limit.
+    expect(PBKDF2_ITERATIONS).toBeLessThanOrEqual(10_000);
     expect(needsRehash(await hashPassword('correct horse battery', FAST))).toBe(true);
     expect(needsRehash(`pbkdf2-sha256$${String(PBKDF2_ITERATIONS)}$c2FsdA$aGFzaA`)).toBe(false);
   });
@@ -128,6 +131,17 @@ describe('passwords (decision 5)', () => {
   it('rejects unreadable stored hashes', async () => {
     expect(await verifyPassword('anything at all', 'md5$abc')).toBe(false);
     expect(needsRehash('garbage')).toBe(true);
+  });
+});
+
+describe('password proofs', () => {
+  it('derives the same 43-character proof from the same password and salt', async () => {
+    const salt = 'AAECAwQFBgcICQoLDA0ODw';
+    const proof = await passwordProof('correct horse battery', salt, 1000);
+    expect(proof).toMatch(/^[A-Za-z0-9_-]{43}$/);
+    expect(await passwordProof('correct horse battery', salt, 1000)).toBe(proof);
+    expect(await passwordProof('correct horse battery', 'AAECAwQFBgcICQoLDA0OEA', 1000)).not.toBe(proof);
+    expect(await passwordProof('correct horse batterz', salt, 1000)).not.toBe(proof);
   });
 });
 

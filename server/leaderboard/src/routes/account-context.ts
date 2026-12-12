@@ -94,12 +94,6 @@ export async function sendLink(ctx: AuthContext, mail: LinkMail): Promise<void> 
   if (ctx.clientHash !== null) await recordAttempt(ctx.deps.db, ctx.clientHash, 'email-sent', now);
 }
 
-export async function rejectBreached(ctx: AuthContext, password: string): Promise<void> {
-  if (await ctx.accounts.breach.isBreached(password)) {
-    throw new HttpError(400, 'weakPassword', 'This password appears in known data breaches');
-  }
-}
-
 /**
  * Re-check the signed-in player's password before a sensitive change.
  * Failures count towards the same delay as sign-in failures.

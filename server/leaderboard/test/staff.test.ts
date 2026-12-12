@@ -10,7 +10,7 @@ import {
 import { errorResponseSchema } from '../../../shared/leaderboard-contract.ts';
 import { fromBase32, stepAt, totpCode } from '../src/accounts/totp.ts';
 import { cleanup } from '../src/services/cleanup.ts';
-import { harness, PASSWORD, type Harness } from './helpers/account-harness.ts';
+import { harness, PASSWORD, WRONG_PASSWORD, type Harness } from './helpers/account-harness.ts';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -100,7 +100,7 @@ describe('moderation', () => {
     const blocked = await h.call('POST', '/auth/login', { email: 'player@example.com', password: PASSWORD });
     expect(blocked.status).toBe(403);
     expect(errorResponseSchema.parse(await blocked.json())).toMatchObject({ error: 'banned', reason: 'Cheating on the board', retryAfter: 7 * 24 * 3600 });
-    const wrong = await h.call('POST', '/auth/login', { email: 'player@example.com', password: 'not the password' });
+    const wrong = await h.call('POST', '/auth/login', { email: 'player@example.com', password: WRONG_PASSWORD });
     expect(await errorOf(wrong)).toBe('unauthorized');
     await cleanup(h.db, h.deps.clock + 8 * DAY_MS);
     expect(one(`SELECT status FROM users WHERE id = '${id}'`)).toBe('active');

@@ -3,7 +3,7 @@ import { profileSchema, publicProfileSchema, sessionListSchema } from '../../../
 import { errorResponseSchema } from '../../../shared/leaderboard-contract.ts';
 import { DELETED_NAME, PURGE_AFTER_MS } from '../src/accounts/account-deletion.ts';
 import { cleanup } from '../src/services/cleanup.ts';
-import { BREACHED, harness, PASSWORD, type Harness } from './helpers/account-harness.ts';
+import { harness, NEW_PASSWORD, PASSWORD, WRONG_PASSWORD, type Harness } from './helpers/account-harness.ts';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -54,9 +54,8 @@ describe('password and email', () => {
     await h.call('POST', '/auth/login', { email: 'ace@example.com', password: PASSWORD });
     const other = h.cookie;
     h.cookie = mine;
-    expect((await h.call('POST', '/me/password', { current: 'wrong one', next: 'a brand new passphrase' })).status).toBe(401);
-    expect(await errorOf(await h.call('POST', '/me/password', { current: PASSWORD, next: BREACHED }))).toBe('weakPassword');
-    expect((await h.call('POST', '/me/password', { current: PASSWORD, next: 'a brand new passphrase' })).status).toBe(200);
+    expect((await h.call('POST', '/me/password', { current: WRONG_PASSWORD, next: NEW_PASSWORD })).status).toBe(401);
+    expect((await h.call('POST', '/me/password', { current: PASSWORD, next: NEW_PASSWORD })).status).toBe(200);
     expect(h.outbox.sent.at(-1)?.subject).toContain('password was changed');
     expect((await h.call('GET', '/me')).status).toBe(200);
     h.cookie = other;
@@ -116,7 +115,7 @@ describe('export and deletion', () => {
   });
 
   it('anonymises at once and removes the rest after 30 days', async () => {
-    expect((await h.call('DELETE', '/me', { password: 'wrong one' })).status).toBe(401);
+    expect((await h.call('DELETE', '/me', { password: WRONG_PASSWORD })).status).toBe(401);
     const res = await h.call('DELETE', '/me', { password: PASSWORD });
     expect(res.status).toBe(200);
     expect(h.cookie).toBe('');

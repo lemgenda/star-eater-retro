@@ -1,12 +1,14 @@
 /**
- * Password hashing (decision 5): PBKDF2-HMAC-SHA256 with a 16-byte random
- * salt at OWASP strength. Stored as `pbkdf2-sha256$<iterations>$<salt>$<hash>`
- * (base64url), so the iteration count can rise later: `needsRehash` tells
- * the login route to re-hash with the current strength.
+ * Storage hash of a password proof (decision 5, revised in v0.26.0): the
+ * browser already stretched the password at OWASP strength
+ * (`shared/password-proof.ts`), so the Worker adds a 16-byte random salt
+ * and a few PBKDF2-HMAC-SHA256 rounds, within the Workers Free CPU limit.
+ * Stored as `pbkdf2-sha256$<iterations>$<salt>$<hash>` (base64url), so the
+ * count can rise later: `needsRehash` tells the login route to re-hash.
  */
 import { base64url, fromBase64url, timingSafeEqual } from './secrets.ts';
 
-export const PBKDF2_ITERATIONS = 600_000;
+export const PBKDF2_ITERATIONS = 1_000;
 const SALT_BYTES = 16;
 const KEY_BITS = 256;
 const SCHEME = 'pbkdf2-sha256';
