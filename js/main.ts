@@ -35,6 +35,7 @@ import { HangarModal } from './modules/ui/hangar-modal.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
 import { AccountBar } from './modules/ui/account-bar.ts';
+import { IntroName } from './modules/ui/intro-name.ts';
 import { AdminPlayTools } from './modules/ui/admin-play-tools.ts';
 import { CloudProgressView, isSaveSlot } from './modules/ui/cloud-progress-view.ts';
 import { slotNumber } from './modules/ui/save-slots-view.ts';
@@ -107,6 +108,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   // Accounts share the leaderboard Worker; without one the game stays local only.
   const playTools = new AdminPlayTools();
   let cloud: CloudProgressView | null = null;
+  let introName: IntroName | null = null;
   const accountBar =
     url === ''
       ? null
@@ -116,6 +118,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
           (me) => {
             playTools.setAvailable(me?.rights.includes('devTools') === true);
             void cloud?.accountChanged(me);
+            introName?.sync();
           },
           (profile) => {
             saveShipLook(storage, profile);
@@ -153,6 +156,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     applyStaticText();
     accountBar?.render();
     cloud?.render();
+    introName?.sync();
     audio.setVolume('music', settings.musicVolume);
     audio.setVolume('sfx', settings.sfxVolume);
     audio.setMuted(settings.muted);
@@ -378,6 +382,13 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   };
 
   const nameInput = byId('intro-name', HTMLInputElement);
+  const introNameField = new IntroName(
+    nameInput,
+    byId('intro-name-hint', HTMLElement),
+    () => accountBar?.account ?? null,
+    () => settings.playerName,
+  );
+  introName = introNameField;
   const assistInput = byId('intro-assist', HTMLInputElement);
   const introForm = byId('intro-form', HTMLFormElement);
   introForm.addEventListener('submit', (event) => {
@@ -415,7 +426,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
 
   const waitForIntro = (): Promise<string> => {
     byId('intro-endless', HTMLButtonElement).hidden = !loadMeta(storage).endlessUnlocked;
-    nameInput.value = settings.playerName;
+    introNameField.sync();
     assistInput.checked = settings.assist;
     if (intro.open) {
       return new Promise((resolve) => {
@@ -442,7 +453,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     const startLevel = admin.startLevel ?? dev.startLevel;
     const parsed = playerNameSchema.safeParse(nameInput.value);
     const name = parsed.success ? parsed.data : fallbackName();
-    changeSettings({ ...settings, playerName: parsed.success ? parsed.data : '', assist: assistInput.checked });
+    // The nickname is not a guest name: keep the saved one for when the player signs out.
+    const playerName = introNameField.locked ? settings.playerName : parsed.success ? parsed.data : '';
+    changeSettings({ ...settings, playerName, assist: assistInput.checked });
     keyboard.reset();
     byId('game', HTMLElement).focus();
     if (isSaveSlot(choice)) {

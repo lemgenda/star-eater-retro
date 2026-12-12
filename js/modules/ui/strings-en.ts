@@ -40,6 +40,7 @@ export const stringsEn = {
   'intro.body': 'Collect 10 Gold Stars to clear each level. Every 15th level is a boss. Beat a boss to unlock a power-up.',
   'intro.name': 'Pilot name',
   'intro.nameHint': '1 to 12 letters, digits, spaces, - or _',
+  'intro.nameAccount': 'Your nickname. Change it in your profile.',
   'intro.assist': 'Assist mode (slower game, 2 extra lives, separate boards)',
   'intro.public': 'Names and scores on the shared leaderboard are public.',
   'intro.start': 'Start campaign',

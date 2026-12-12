@@ -323,6 +323,12 @@
     background: var(--bg);
   }
 
+  /* The signed-in nickname: shown, not typed (js/modules/ui/intro-name.ts). */
+  .field input[type="text"]:read-only {
+    border-style: dashed;
+    cursor: default;
+  }
+
   .field-check {
     grid-template-columns: auto 1fr;
     align-items: center;

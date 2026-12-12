@@ -23,6 +23,23 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.26.6] - 2026-12-12
+
+#### Features & Architecture (v0.26.6)
+
+- **[FEAT] Title Screen: Signed-in Pilots Fly Under Their Nickname**
+  (`js/modules/ui/intro-name.ts`)
+  - **Mechanism**: `introNameState` picks the account's nickname when a
+    player is signed in, else the saved guest name. `IntroName.sync` fills
+    `#intro-name`, makes it read-only for an account and swaps the hint to
+    `intro.nameAccount`. It runs when the title screen opens, when the
+    account changes and when the language changes.
+  - **Control Planes**: GUI `#intro-name`, `#intro-name-hint`.
+  - **Invariants & Config**: the saved `playerName` setting is not
+    overwritten by the nickname, so a guest name returns after sign-out.
+    New EN and HR string `intro.nameAccount`.
+  - **Status**: `ACTIVE`
+
 ### [v0.26.5] - 2026-12-12
 
 #### Pathologies & Remediations (v0.26.5)

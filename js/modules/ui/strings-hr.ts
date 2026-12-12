@@ -42,6 +42,7 @@ export const stringsHr = {
   'intro.body': 'Skupi 10 zlatnih zvijezda za prelazak razine. Svaka 15. razina je boss. Pobijedi bossa i otključaj novu moć.',
   'intro.name': 'Ime pilota',
   'intro.nameHint': '1 do 12 slova, brojki, razmaka, - ili _',
+  'intro.nameAccount': 'Tvoj nadimak. Mijenja se u profilu.',
   'intro.assist': 'Način pomoći (sporija igra, 2 dodatna života, zasebne ljestvice)',
   'intro.public': 'Imena i rezultati na zajedničkoj ljestvici su javni.',
   'intro.start': 'Pokreni kampanju',
