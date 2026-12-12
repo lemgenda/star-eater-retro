@@ -1,0 +1,1 @@
+let e=null;self.addEventListener(`message`,t=>{e!==null&&clearInterval(e),e=null,t.data>0&&(e=setInterval(()=>{self.postMessage(`tick`)},t.data))});

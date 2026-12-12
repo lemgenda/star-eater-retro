@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Star Eater Retro: game specification</title>
+    <meta name="description" content="Technical specification of Star Eater Retro: architecture, rules, enemies, level progression, bosses, Endless Mode, leaderboard API, fairness invariants and testing.">
+    <meta name="theme-color" content="#05060f">
+    <link rel="icon" href="../../assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
+    <link rel="alternate" hreflang="en" href="../../assets/images/design/game-spec-Dcxc5ery.html">
+    <link rel="alternate" hreflang="hr" href="../../assets/images/design/game-spec-hr-g49T9ns8.html">
+    <link rel="stylesheet" crossorigin href="../../css/docs-CuoNLUw4.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to the content</a>
+    <header class="doc-header">
+      <img src="../../assets/images/design/logo-B210wa-0.svg" alt="" width="40" height="40">
+      <div>
+        <h1>Star Eater Retro: game specification</h1>
+        <p>Updated 2026-12-11. <a href="../../index.html">Play the game</a> | <a href="../../manual.html">Player manual</a> | <a href="game-spec-hr.html" hreflang="hr" lang="hr">Hrvatski</a></p>
+      </div>
+    </header>
+    <div class="doc-shell">
+      <nav class="toc-sidebar" aria-labelledby="toc-title">
+        <h2 id="toc-title">Contents</h2>
+        <ol><li><a href="#overview">1. Overview</a></li><li><a href="#tech">2. Technology and architecture</a></li><li><a href="#rules">3. Core rules</a></li><li><a href="#enemies">4. Enemies</a></li><li><a href="#levels">5. Level progression</a></li><li><a href="#bosses">6. Bosses</a></li><li><a href="#endless">7. Endless Mode</a></li><li><a href="#leaderboard">8. Shared leaderboard</a></li><li><a href="#fairness">9. Fairness invariants</a></li><li><a href="#music">10. Music</a></li><li><a href="#a11y">11. Accessibility</a></li><li><a href="#testing">12. Testing and quality</a></li></ol>
+      </nav>
+      <main id="content" class="doc-main" tabindex="-1">
+<section id="overview" aria-labelledby="overview-h"><h2 id="overview-h">1. Overview</h2>
+<p>This page summarises the game as implemented. The full design is in <code>docs/game-design-spec.md</code>, and the engineering plan is in <code>docs/ts-implementation-guide.md</code>. All numbers on this page are generated from the data files in <code>data/</code>, which the game validates at start-up.</p>
+<ul>
+<li><strong>Genre:</strong> arena survival. Collect stars, dodge telegraphed attacks; from level 61 a limited-ammo gun, the StarBlaster.</li>
+<li><strong>Structure:</strong> 75 campaign levels, a boss every 15 levels, then Endless Mode from level 76.</li>
+<li><strong>Platform:</strong> static site on GitHub Pages; optional shared leaderboard on a Cloudflare Worker with D1.</li>
+<li><strong>Languages:</strong> English first, Croatian second.</li>
+</ul>
+</section>
+<section id="tech" aria-labelledby="tech-h"><h2 id="tech-h">2. Technology and architecture</h2>
+<ul>
+<li><strong>TypeScript 6</strong> in strict mode, bundled by <strong>Vite 8</strong>. No UI framework: native <code>dialog</code>, forms and Canvas 2D.</li>
+<li><strong>Zod 4</strong> schemas are the single source of truth for data files, settings, storage and the leaderboard API.</li>
+<li><strong>Fixed 60 Hz timestep</strong> with render interpolation, a seeded mulberry32 random generator and a typed event bus. The simulation never touches the DOM, <code>Math.random</code> or the clock, so a seed replays a run exactly.</li>
+<li><strong>Systems</strong> run in this order every tick: level flow, player, power-ups, director, collectables, enemies, bosses, projectiles, collisions, progression, clean-up.</li>
+<li><strong>Audio:</strong> 25 recorded sound effects (Opus, AAC or MP3, chosen by browser support) with synthesised fallbacks, and a soundtrack synthesised with Web Audio.</li>
+<li><strong>Font:</strong> self-hosted Press Start 2P (WOFF2 latin and latin-ext, TTF fallback) with a metric-matched local fallback.</li>
+</ul>
+<div class="table-wrap"><table><caption>Source layout</caption><thead><tr><th scope="col">Folder</th><th scope="col">Responsibility</th></tr></thead><tbody>
+<tr><th scope="row"><code>js/modules/core</code></th><td>Vectors, maths, random generator, event bus, state machine, game loop, logger</td></tr>
+<tr><th scope="row"><code>js/modules/config</code></th><td>Zod schemas and the validated, cross-checked game configuration</td></tr>
+<tr><th scope="row"><code>js/modules/world</code>, <code>simulation</code></th><td>Plain-data world state, events and the tick</td></tr>
+<tr><th scope="row"><code>js/modules/player</code>, <code>enemies</code>, <code>bosses</code>, <code>combat</code>, <code>collectables</code>, <code>powerups</code>, <code>progression</code></th><td>Gameplay systems</td></tr>
+<tr><th scope="row"><code>js/modules/render</code>, <code>audio</code>, <code>input</code>, <code>ui</code></th><td>Presentation and input, driven by events</td></tr>
+<tr><th scope="row"><code>js/modules/persistence</code>, <code>leaderboard</code></th><td>Versioned local storage and the leaderboard client</td></tr>
+<tr><th scope="row"><code>shared/</code></th><td>Leaderboard wire contract and score bounds, used by client and server</td></tr>
+<tr><th scope="row"><code>server/leaderboard</code></th><td>Cloudflare Worker, D1 migrations and cron clean-up</td></tr>
+</tbody></table></div>
+</section>
+<section id="rules" aria-labelledby="rules-h"><h2 id="rules-h">3. Core rules</h2><div class="table-wrap"><table><caption>Rule values from data/game.json</caption><thead><tr><th scope="col">Rule</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Arena</th><td>1280 x 720 px, scaled to fit</td></tr><tr><th scope="row">Player flight</th><td>top speed 300 px/s; the stick sets a heading, the nose turns toward it at 9 rad/s and the thruster pushes 1500 px/s<sup>2</sup> along the nose, scaled by the cosine of the remaining turn; drag 1.2/s while thrusting, 3.5/s with the stick released; gravity (0, 40) px/s<sup>2</sup>; walls return 35 percent of the speed; hurt radius 16 px, pickup radius 28 px</td></tr><tr><th scope="row">Lives</th><td>start 3, maximum 9, Assist +2</td></tr><tr><th scope="row">After a hit</th><td>2.0 s invulnerable; enemy shots within 120 px removed</td></tr><tr><th scope="row">Input buffer</th><td>0.15 s</td></tr><tr><th scope="row">Assist speed</th><td>x0.8 simulation speed</td></tr><tr><th scope="row">Level goal</th><td>10 Gold Stars; intro 1.5 s, clear 2.0 s, boss intro 2.5 s</td></tr><tr><th scope="row">Spawn safety</th><td>enemies 300 px from the player, Gold Stars 150 px</td></tr><tr><th scope="row">Combo</th><td>3.0 s window, bonus from 5</td></tr><tr><th scope="row">Spawn table</th><td>Green Star, Blue Star and Red Rocket on normal levels: one turn every 20 s of active play, at most 2 appear per turn (rarest first), each at a random moment in the first 75 percent of the turn. An item that has reached its level and finished its cooldown rolls 20 percent plus its recovery in percentage points per missed roll; every appearance, boss drops included, restarts its cooldown. Clocks are run-wide and start ready. Rarity, cooldown, recovery, first level: Green 2, 40 s, 13.3, 4; Blue 3, 75 s, 7.5, 6; Red 7, 350 s, 1.7, 13</td></tr><tr><th scope="row">Purple Star</th><td>every 10th combo from level 10, at most 2 per level; its shock wave spreads from the pickup at 1100 px/s until it covers the arena, destroying each enemy and shot as the front reaches it</td></tr><tr><th scope="row">Projectile cap</th><td>160 enemy projectiles</td></tr></tbody></table></div>
+<h3>StarBlaster (data/arsenal.json)</h3>
+<ul>
+<li>Biohazard Titan grants an empty magazine of 20 (<code>bonusReward: ammoStorage</code>) on top of Extended Power.</li>
+<li>Unlock: one roll per normal campaign level from 61 to 74 until collected; p(L) = 0.1 + 0.9 (L - 61) / 13. On success the pickup appears 3 to 12 s of active play into the level and arrives with a full magazine.</li>
+<li>Campaign stats: range 200 px, 1 shot per second, bullet speed 400 px/s plus ship velocity, damage 10 HP; at most 24 shots in flight.</li>
+<li>A shot destroys one regular enemy (10 HP) or any enemy projectile. Bosses are immune: the shot stops on them.</li>
+<li>Bullet (rarity 4, +1, from level 61, while the magazine has room); Ammo Storage (rarity 6, +20 capacity up to 1000, from level 61).</li>
+<li>Endless Mode always starts armed with a full magazine.</li>
+</ul>
+<h3>Energy and Nose Beam (data/arsenal.json)</h3>
+<ul>
+<li>The Cosmic Horror grants a full energy cell of 50 (<code>bonusReward: energyStorage</code>). Every Endless run starts with the cell of 50 or the hangar's larger one, full; a continue refills it.</li>
+<li>Reactor: 2 energy/s between sweeps while the cell has room. Kill scrap: 5 energy with 30% chance.</li>
+<li>Nose Beam, Endless Mode only, hold <kbd>F</kbd> (gamepad Y or left trigger, touch beam button): a sweep fires along the nose while held, up to its duration and while energy lasts, then cooldown; at the end of each sweep an overheat roll locks it for 3 cooldowns. It damages every enemy and boss whose body touches the beam, scaled by the share of the energy it got.</li>
+<li>Tracks share the counter <code>beamEnergy</code> (energy drawn): range 300 to 1470 px (LongBeam at 5000), width 6 to 24 px (WideBeam at 6500), energy use 10 to 4/s (EnergyEfficient at 9000), overheat 25% to 3% (HeatSink at 13 000), duration 2 to 6 s (LongSweep at 19 000), cooldown 8 to 2 s (HotThenNot at 28 000), damage 30 to 120/s (IntenseHeat at 40 000). DualLaser at 75 000 adds two wing beams at the best values, each drawing energy.</li>
+</ul>
+<h3>Ion Pulse and Star Power growth (data/arsenal.json)</h3>
+<ul>
+<li>Counters <code>ionPulses</code> (pulses fired) and <code>starPowerSeconds</code> (active seconds) grow in every mode; values grow in Endless Mode only.</li>
+<li>Ion Pulse in Endless: radius 225 to 400 px (milestone 250), damage 20 to 100 (milestone 400), never below the campaign value it replaces (extended: 300 px, 20). Endless bosses take the pulse damage instead of fixed hits.</li>
+<li>Star Power in Endless: no instant kill on contact and no boss knockback; an aura burns every enemy and boss within its radius plus their body, at 50 to 200 damage per second (milestone 1200) in 24 to 60 px (milestone 800). The tick burns at the stats earned before it.</li>
+</ul>
+<h3>Run perks (data/endless.json)</h3>
+<ul>
+<li>Leaving a mini-boss sector offers <code>perks.choices</code> (3) distinct perks drawn with the run's seeded generator; the session enters the <code>choosing</code> state and the simulation does not step until one is taken. Perks stack per pick, last through continues and are not saved.</li>
+<li>Salvager: bullet and energy scrap chances times 1 + 0.5 per pick (capped at 1). Capacitor: reactor times 1 + 0.5. Plating: shield regeneration times 1 + 0.25. Magnet: pickup radius times 1 + 0.5. Quartermaster: items marked <code>consumable</code> (Welding Set, Bullet, Battery Pack, Bullet Pack) roll one rarity lower per pick, down to 1, with that rarity's cooldown and recovery.</li>
+<li>Balance guard: <code>tests/unit/balance.test.ts</code> derives milestone hours, pickup income, upgrade grind lengths and hits to death from the data files.</li>
+</ul>
+<h3>Mastery and hangar profile</h3>
+<ul>
+<li>Every stat that grows follows s(n) = start + (best - start) min(1, n / N)^0.6, with n uses and the milestone N (<code>masteryExponent</code>).</li>
+<li>StarBlaster tracks share the counter <code>blasterShots</code>: range 200 to 1470 px (badge UltraLongRange at 10 000), time between shots 1 to 0.1 s (FullBurst at 15 000), bullet speed 400 to 1600 px/s (SupersonicAmmo at 20 000), damage 10 to 40 HP (StarCoreAmmo at 25 000).</li>
+<li>Shots count in every mode; the campaign uses start values, Endless Mode the curve.</li>
+<li>The hangar profile (<code>star-eater:v1:hangar</code>, version 3) keeps counters, badges, the largest magazine, the largest energy cell and ship upgrades (shield max, shield regeneration, hull max); it never goes down. Version 2 saves migrate with no energy cell. Version 1 saves migrate with no ship upgrades. It is saved after each cleared level, boss, badge, game over, victory and quit; practice runs are not saved. Endless Mode restores the stored magazine, full.</li>
+</ul>
+</section>
+<section id="enemies" aria-labelledby="enemies-h"><h2 id="enemies-h">4. Enemies</h2><p>HP is counted in tenths of a hit: a basic Ion Pulse hit removes 10 HP, so an enemy with 20 HP takes two hits.</p><div class="table-wrap"><table><caption>Enemy stats from data/enemies.json</caption><thead><tr><th scope="col">Enemy</th><th scope="col">First level</th><th scope="col">HP</th><th scope="col">Points</th><th scope="col">Attack</th><th scope="col">Movement</th><th scope="col">Speed (px/s)</th><th scope="col">Cooldown (s)</th><th scope="col">Pips</th></tr></thead><tbody><tr><th scope="row">Rammer, <span class="swatch swatch-teal"></span>Teal</th><td class="num">1</td><td class="num">10</td><td class="num">10</td><td>Ram: winds up, then charges in a line</td><td>wanders, then charges</td><td class="num">90</td><td class="num">5.0</td><td class="num">1</td></tr><tr><th scope="row">Shooter, <span class="swatch swatch-teal"></span>Teal</th><td class="num">4</td><td class="num">10</td><td class="num">25</td><td>Shoots a burst of bullets</td><td>strafes across the arena</td><td class="num">90</td><td class="num">4.5</td><td class="num">1</td></tr><tr><th scope="row">Beam Shooter, <span class="swatch swatch-teal"></span>Teal</th><td class="num">7</td><td class="num">10</td><td class="num">40</td><td>Fires a telegraphed laser beam</td><td>strafes across the arena</td><td class="num">70</td><td class="num">4.2</td><td class="num">1</td></tr><tr><th scope="row">Destroyer, <span class="swatch swatch-teal"></span>Teal</th><td class="num">11</td><td class="num">20</td><td class="num">60</td><td>Alternates bullet bursts and laser beams</td><td>keeps steady pressure on you</td><td class="num">50</td><td class="num">3.6</td><td class="num">1</td></tr><tr><th scope="row">Rammer, <span class="swatch swatch-silver"></span>Silver</th><td class="num">16</td><td class="num">20</td><td class="num">12</td><td>Ram: winds up, then charges in a line</td><td>alternates between chasing and pausing</td><td class="num">80</td><td class="num">6.0</td><td class="num">2</td></tr><tr><th scope="row">Shooter, <span class="swatch swatch-silver"></span>Silver</th><td class="num">19</td><td class="num">20</td><td class="num">28</td><td>Shoots a burst of bullets</td><td>orbits around you</td><td class="num">75</td><td class="num">4.5</td><td class="num">2</td></tr><tr><th scope="row">Beam Shooter, <span class="swatch swatch-silver"></span>Silver</th><td class="num">22</td><td class="num">20</td><td class="num">45</td><td>Fires a telegraphed laser beam</td><td>tries to stay behind you</td><td class="num">60</td><td class="num">5.0</td><td class="num">2</td></tr><tr><th scope="row">Destroyer, <span class="swatch swatch-silver"></span>Silver</th><td class="num">26</td><td class="num">30</td><td class="num">65</td><td>Alternates bullet bursts and laser beams</td><td>tries to stay behind you</td><td class="num">40</td><td class="num">4.5</td><td class="num">2</td></tr><tr><th scope="row">Rammer, <span class="swatch swatch-blue"></span>Blue</th><td class="num">31</td><td class="num">10</td><td class="num">15</td><td>Ram: winds up, then charges in a line</td><td>keeps steady pressure on you</td><td class="num">120</td><td class="num">3.5</td><td class="num">3</td></tr><tr><th scope="row">Shooter, <span class="swatch swatch-blue"></span>Blue</th><td class="num">34</td><td class="num">10</td><td class="num">32</td><td>Shoots a burst of bullets</td><td>flies figure-eight patterns</td><td class="num">110</td><td class="num">2.6</td><td class="num">3</td></tr><tr><th scope="row">Beam Shooter, <span class="swatch swatch-blue"></span>Blue</th><td class="num">37</td><td class="num">10</td><td class="num">50</td><td>Fires a telegraphed laser beam</td><td>moves to where you are going</td><td class="num">90</td><td class="num">3.0</td><td class="num">3</td></tr><tr><th scope="row">Destroyer, <span class="swatch swatch-blue"></span>Blue</th><td class="num">41</td><td class="num">20</td><td class="num">70</td><td>Alternates bullet bursts and laser beams</td><td>moves to where you are going</td><td class="num">65</td><td class="num">2.6</td><td class="num">3</td></tr><tr><th scope="row">Rammer, <span class="swatch swatch-pink"></span>Pink</th><td class="num">46</td><td class="num">10</td><td class="num">18</td><td>Ram: winds up, then charges in a line</td><td>circles to your side before attacking</td><td class="num">140</td><td class="num">2.0</td><td class="num">4</td></tr><tr><th scope="row">Shooter, <span class="swatch swatch-pink"></span>Pink</th><td class="num">49</td><td class="num">10</td><td class="num">35</td><td>Shoots a burst of bullets</td><td>circles to your side before attacking</td><td class="num">130</td><td class="num">1.8</td><td class="num">4</td></tr><tr><th scope="row">Beam Shooter, <span class="swatch swatch-pink"></span>Pink</th><td class="num">52</td><td class="num">10</td><td class="num">55</td><td>Fires a telegraphed laser beam</td><td>circles to your side before attacking</td><td class="num">110</td><td class="num">2.2</td><td class="num">4</td></tr><tr><th scope="row">Destroyer, <span class="swatch swatch-pink"></span>Pink</th><td class="num">56</td><td class="num">20</td><td class="num">75</td><td>Alternates bullet bursts and laser beams</td><td>circles to your side before attacking</td><td class="num">90</td><td class="num">1.8</td><td class="num">4</td></tr></tbody></table></div></section>
+<section id="levels" aria-labelledby="levels-h"><h2 id="levels-h">5. Level progression</h2>
+<p>The campaign runs in four colour acts; each act introduces Rammer, Shooter, Beam Shooter and Destroyer in that order. At least 70% of each tier's population is its new type; the rest cycles through the 4 types introduced just before it. The enemy index (1 to 16) is this introduction order.</p>
+<div class="table-wrap"><table><caption>Levels 1 to 75</caption><thead><tr><th scope="col">Levels</th><th scope="col">Content</th><th scope="col">Enemies per level</th><th scope="col">Attack tokens</th></tr></thead><tbody><tr><th scope="row">1 to 3</th><td>New: Rammer Teal</td><td>3, 6, 10</td><td class="num">2</td></tr><tr><th scope="row">4 to 6</th><td>New: Shooter Teal</td><td>3, 6, 10</td><td class="num">2</td></tr><tr><th scope="row">7 to 10</th><td>New: Beam Shooter Teal</td><td>3, 4, 6, 10</td><td class="num">2</td></tr><tr><th scope="row">11 to 14</th><td>New: Destroyer Teal</td><td>3, 4, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">15</th><td>Boss: Meteor Commander</td><td>-</td><td class="num">1</td></tr><tr><th scope="row">16 to 18</th><td>New: Rammer Silver</td><td>3, 6, 10</td><td class="num">2</td></tr><tr><th scope="row">19 to 21</th><td>New: Shooter Silver</td><td>3, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">22 to 25</th><td>New: Beam Shooter Silver</td><td>3, 4, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">26 to 29</th><td>New: Destroyer Silver</td><td>3, 4, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">30</th><td>Boss: Skull Reaper</td><td>-</td><td class="num">1</td></tr><tr><th scope="row">31 to 33</th><td>New: Rammer Blue</td><td>3, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">34 to 36</th><td>New: Shooter Blue</td><td>3, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">37 to 40</th><td>New: Beam Shooter Blue</td><td>3, 4, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">41 to 44</th><td>New: Destroyer Blue</td><td>3, 4, 6, 10</td><td class="num">4</td></tr><tr><th scope="row">45</th><td>Boss: The Machine</td><td>-</td><td class="num">1</td></tr><tr><th scope="row">46 to 48</th><td>New: Rammer Pink</td><td>3, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">49 to 51</th><td>New: Shooter Pink</td><td>3, 6, 10</td><td class="num">4</td></tr><tr><th scope="row">52 to 55</th><td>New: Beam Shooter Pink</td><td>3, 4, 5, 7</td><td class="num">3</td></tr><tr><th scope="row">56 to 59</th><td>New: Destroyer Pink</td><td>3, 4, 6, 8</td><td class="num">3</td></tr><tr><th scope="row">60</th><td>Boss: Biohazard Titan</td><td>-</td><td class="num">1</td></tr><tr><th scope="row">61 to 74</th><td>Mixed: all types weighted toward later ones</td><td>6 to 16</td><td class="num">4</td></tr><tr><th scope="row">75</th><td>Boss: Cosmic Horror</td><td>-</td><td class="num">1</td></tr></tbody></table></div>
+</section>
+<section id="bosses" aria-labelledby="bosses-h"><h2 id="bosses-h">6. Bosses</h2>
+<p>Phases change at 66% and 33% health with a 1.5 s transition. Telegraphs never drop below 0.4 s. No attack repeats three times in a row. Vulnerability doubles damage.</p>
+<div class="table-wrap"><table><caption>Bosses from data/bosses.json</caption><thead><tr><th scope="col">Boss</th><th scope="col">Level</th><th scope="col">HP</th><th scope="col">Bomb damage</th><th scope="col">Reward</th><th scope="col">Attacks per phase</th></tr></thead><tbody><tr><th scope="row">Meteor Commander</th><td class="num">15</td><td class="num">200</td><td class="num">10</td><td>Radar</td><td>1: meteorSpread, orbitalStrike<br>2: meteorSpread, orbitalStrike, bigMeteor<br>3: meteorSpread, orbitalStrike, bigMeteor</td></tr><tr><th scope="row">Skull Reaper</th><td class="num">30</td><td class="num">500</td><td class="num">10</td><td>Shield</td><td>1: skullBarrage, reaperSweep<br>2: skullBarrage, reaperSweep, deathSpiral<br>3: skullBarrage, reaperSweep, deathSpiral</td></tr><tr><th scope="row">The Machine</th><td class="num">45</td><td class="num">1000</td><td class="num">20</td><td>Ion Pulse</td><td>1: rotatingLasers, missileBarrage<br>2: rotatingLasers, missileBarrage, laserGrid<br>3: rotatingLasers, missileBarrage, laserGrid</td></tr><tr><th scope="row">Biohazard Titan</th><td class="num">60</td><td class="num">2000</td><td class="num">30</td><td>Extended Power + Ammo Storage</td><td>1: summon, toxicClouds, acidRain<br>2: summon, toxicClouds, acidRain<br>3: summon, toxicClouds, acidRain</td></tr><tr><th scope="row">Cosmic Horror</th><td class="num">75</td><td class="num">5000</td><td class="num">50</td><td>Endless Mode</td><td>1: tentacleWhip, cosmicRay, voidBlast<br>2: tentacleWhip, cosmicRay, voidBlast, meteorSpread, blackHole, summon<br>3: tentacleWhip, cosmicRay, voidBlast, meteorSpread, blackHole, summon, skullBarrage, realityWarp</td></tr></tbody></table></div>
+</section>
+<section id="endless" aria-labelledby="endless-h"><h2 id="endless-h">7. Endless Mode</h2>
+<ul>
+<li>Starts at level 76 with every power-up and the StarBlaster. Let e = level - 75.</li>
+<li>Population min(16, 8 + floor((e - 1) / 4)); speed x min(1.4, 1 + 0.008 e); cooldown x max(0.65, 1 - 0.007 e); enemy HP x (1 + 0.04 e) (<code>enemyHpGrowthPerSector</code>); kill points x (1 + 0.02 e).</li>
+<li>Survival (<code>data/endless.json</code>): no lives. Shield 100 (max 500, regenerates 4/s after 3 s without damage), hull 100 (max 500, never regenerates). Damage drains the shield, then the hull; hull 0 is game over. The Shield power-up and invulnerability still block everything.</li>
+<li>Damage at sector 1, x (1 + 0.01 (e - 1)): contact 25 with a 0.5 s grace, bullet 10, meteor, big meteor or missile 20, any boss projectile 20, boss contact 50, beams and hazards 30/s.</li>
+<li>Sectors: a normal level clears at 2 kills per enemy in its wave, or after 90 s of active play; no Gold Stars and no star combo. Score: kill points, the level clear bonus and the no-hit bonus.</li>
+<li>Kills: scrap bullet 50% while the magazine has room; a Purple Star per 25 kills without damage. Ammo Fabricator: 1 bullet every 2 s while the magazine has room.</li>
+<li>Bosses take StarBlaster damage in Endless; an Azure Bomb removes 10% of max HP. Bosses drop a Welding Set instead of a Red Rocket.</li>
+<li>Endless spawn table (15 s turns, at most 3 winners, cooldown and recovery by rarity): Green Star 2, Blue Star 3, Welding Set 3 (+30 hull), Bullet 4 (+1), Ammo Storage 6, Bullet Pack 7 (+5), Battery Pack 6 (+50 energy), BatteryBank 7 (+50 energy capacity, up to 5000), Hull Plate 7 (+10 hull max), Shield Upgrade 8 (+10 shield max, +0.4/s), Save Token 5 and Load Token 5 (signed-in Aces only, while the account holds fewer than 5; the Worker accepts one gain of each per 190 s of run play time). No Red Rocket. An item rolls only when it can help.</li>
+<li>Mini-bosses every 15 levels from 90 at 30% HP; random from 106; 20% chance of two from 120.</li>
+<li>Checkpoints at level 76 and after each cleared mini-boss level. Continues only exist in Endless; the campaign has none. A continue refits a full shield and hull.</li>
+</ul>
+</section>
+<section id="leaderboard" aria-labelledby="leaderboard-h"><h2 id="leaderboard-h">8. Shared leaderboard</h2>
+<p>The game asks the Worker for a run ticket when a run starts and submits the result when it ends. Without a configured Worker URL the game plays fully offline with local high scores.</p>
+<div class="table-wrap"><table><caption>Leaderboard API (version v1)</caption><thead><tr><th scope="col">Route</th><th scope="col">Purpose</th><th scope="col">Errors</th></tr></thead><tbody>
+<tr><th scope="row"><code>POST /v1/runs</code></th><td>Issue a run ticket: id, seed, mode, valid 24 h</td><td>400, 429</td></tr>
+<tr><th scope="row"><code>POST /v1/scores</code></th><td>Submit a finished run once per ticket; returns all-time and weekly rank</td><td>400, 404, 409, 410, 422, 429</td></tr>
+<tr><th scope="row"><code>GET /v1/boards/:board?limit=N</code></th><td>Read campaign, endless, weekly-campaign, weekly-endless, assist-campaign or assist-endless (limit 1 to 100, cached 30 s)</td><td>400, 404</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Plausibility:</strong> bosses beaten must match the level, play time must reach 12 s per level and 30 s per boss and cannot exceed the ticket's age, and the score must stay under a ceiling derived from the data files. Continues are only valid after reaching Endless.</li>
+<li><strong>Rulesets:</strong> each stored score records its rules version (<code>SCORE_RULESET</code>, currently 2). Endless boards list only ruleset 2, because lives-based Endless scores are not comparable; campaign boards list every ruleset.</li>
+<li><strong>Abuse limits:</strong> 20 tickets and 20 submissions per hour per client; client addresses are stored only as salted SHA-256 hashes; CORS allows only the configured origins.</li>
+<li><strong>Names:</strong> 1 to 12 letters, digits, spaces, <code>-</code> or <code>_</code>; blocked words (with digit swaps and diacritics normalised) become a numbered pilot name.</li>
+<li><strong>Retention:</strong> a daily cron expires stale tickets and deletes unsubmitted runs after 7 days.</li>
+</ul>
+</section>
+<section id="fairness" aria-labelledby="fairness-h"><h2 id="fairness-h">9. Fairness invariants</h2>
+<div class="table-wrap"><table><caption>Invariants and how the test suite checks them</caption><thead><tr><th scope="col">Id</th><th scope="col">Invariant</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><th scope="row">F1</th><td>Enemy spawns keep 300 px from the player over 10 000 spawns</td><td>Passing</td></tr>
+<tr><th scope="row">F2</th><td>Every telegraph and windup lasts at least 0.4 s</td><td>Passing</td></tr>
+<tr><th scope="row">F3</th><td>Beam track speed at most 0.9 x player speed / beam length; the Cosmic Ray is exempt but must be outrun within 400 px of the boss</td><td>Passing</td></tr>
+<tr><th scope="row">F4</th><td>Homing projectiles are slower than the player</td><td>Passing</td></tr>
+<tr><th scope="row">F5</th><td>Gravity pull is at most half the player speed</td><td>Passing</td></tr>
+<tr><th scope="row">F6</th><td>Sweeps, grids and lanes leave a gap of at least 96 px</td><td>Passing</td></tr>
+<tr><th scope="row">F7</th><td>No two lives lost within 2.0 s; a beam that costs a life discharges</td><td>Passing</td></tr>
+<tr><th scope="row">F8</th><td>Attacking enemies never exceed the level's attack tokens</td><td>Passing</td></tr>
+<tr><th scope="row">F9</th><td>Every boss can be beaten by bombs alone within 360 s</td><td>Passing</td></tr>
+<tr><th scope="row">F10</th><td>Enemy projectiles stay below the cap</td><td>Passing</td></tr>
+<tr><th scope="row">F11</th><td>The scripted bot clears every level 1 to 74</td><td>All 70 normal levels, each within ten seeded attempts</td></tr>
+</tbody></table></div>
+</section>
+<section id="music" aria-labelledby="music-h"><h2 id="music-h">10. Music</h2>
+<p>One original electro synth-pop theme in A minor (a 16-bar loop of 16th-note steps: Am, F, G, then Dm, Am, F, G, Am) is arranged into a variant for each context. The score is data (<code>data/music.json</code>) played by a look-ahead step sequencer on Web Audio, so loops are seamless and no audio files are needed. A Web Worker metronome keeps the scheduler fed when page timers are throttled. Boss phases 2 and 3 add intensity layers. The theme loops without a break until a boss arrives and returns after it; the title screen and its dialogs play it too, High scores plays the winner theme, and Game Over plays a gloomy variant until the run continues or ends. Sound effects are 25 recordings (Opus, AAC or MP3, including the engine loop) and 15 synthesised sounds, each recording with a synthesised fallback. Pausing, or hiding the page on any screen, suspends all audio.</p>
+<div class="table-wrap"><table><caption>Music variants from data/music.json</caption><thead><tr><th scope="col">Variant</th><th scope="col">Plays on</th><th scope="col">BPM</th><th scope="col">Key</th><th scope="col">Layers</th><th scope="col">Signature</th></tr></thead><tbody><tr><th scope="row"><code>level</code></th><td>Levels 1 to 74, title screen</td><td class="num">120</td><td>A minor</td><td class="num">1</td><td>Sequencer bass, string pad, pluck arpeggio, vocoder-like lead, electronic drums</td></tr><tr><th scope="row"><code>endless</code></th><td>Endless levels</td><td class="num">126</td><td>D minor</td><td class="num">1</td><td>Octave bass, 16th hats, computer bleeps, reworked melody</td></tr><tr><th scope="row"><code>victory</code></th><td>Victory, High scores</td><td class="num">112</td><td>A minor</td><td class="num">1</td><td>Bright square lead over kick, bass, pad and arpeggio</td></tr><tr><th scope="row"><code>gameOver</code></th><td>Game Over window</td><td class="num">66</td><td>F sharp minor</td><td class="num">1</td><td>Slow triangle lead, dark pads, low drone, heartbeat thump</td></tr><tr><th scope="row"><code>boss.meteorCommander</code></th><td>Meteor Commander (level 15)</td><td class="num">128</td><td>A minor</td><td class="num">3</td><td>Falling meteor sweeps</td></tr><tr><th scope="row"><code>boss.skullReaper</code></th><td>Skull Reaper (level 30)</td><td class="num">134</td><td>B flat minor</td><td class="num">3</td><td>Eerie detuned bell counter-melody</td></tr><tr><th scope="row"><code>boss.theMachine</code></th><td>The Machine (level 45)</td><td class="num">140</td><td>B minor</td><td class="num">3</td><td>Laser zaps and a robotic vibrato lead</td></tr><tr><th scope="row"><code>boss.biohazardTitan</code></th><td>Biohazard Titan (level 60)</td><td class="num">146</td><td>C minor</td><td class="num">3</td><td>Acid bassline with a resonant swept filter</td></tr><tr><th scope="row"><code>boss.cosmicHorror</code></th><td>Cosmic Horror (level 75)</td><td class="num">154</td><td>G minor</td><td class="num">3</td><td>Detuned saw drone, breakbeat, noise riser, saw lead</td></tr></tbody></table></div>
+</section>
+<section id="a11y" aria-labelledby="a11y-h"><h2 id="a11y-h">11. Accessibility</h2>
+<ul>
+<li>Every dialog is a native modal <code>dialog</code> with focus return; Escape closes only dialogs that do not need an explicit choice.</li>
+<li>HUD values are labelled text; a polite live region announces events at most every 500 ms.</li>
+<li>Telegraphs use shape and pattern as well as colour; enemy variants carry pips.</li>
+<li>The hold toggle setting (<code>holdToggle</code>, off by default; older saves load with it off) turns the held fire and beam inputs into press-to-start, press-to-stop latches (<code>js/modules/input/hold-toggle.ts</code>).</li>
+<li>The Reduce motion setting (off by default; the system setting is not followed, since motion is the game) stills the CSS starfield, the pickup float and sway, boss cutscenes and ending scenes, thins the thruster flame and stops shake. Blinks and warnings stay at 2 per second, and a boss defeat fires one flash.</li>
+<li>Remappable keys, keyboard, touch and gamepad input, reduced motion, a readable font option, and a switch for control inversion.</li>
+<li>Pauses on tab switch or loss of focus; audio is suspended while the page is hidden.</li>
+</ul>
+</section>
+<section id="testing" aria-labelledby="testing-h"><h2 id="testing-h">12. Testing and quality</h2>
+<ul>
+<li><strong>Vitest</strong> unit, integration and DOM tests (jsdom) cover the core, configuration, progression, combat, collectables, power-ups, bosses, persistence, i18n parity, the leaderboard client, the Worker and an end-to-end client to Worker run on an in-memory SQLite database (sql.js) using the real migrations.</li>
+<li>Headless simulation tests check determinism and the fairness invariants with a scripted bot.</li>
+<li>Line coverage threshold 80%.</li>
+<li><code>npm run check</code> runs the type checker, ESLint (strict type-checked, zero warnings), Stylelint, html-validate and the tests. CI runs it on every pull request.</li>
+</ul>
+</section>
+
+      </main>
+    </div>
+    <footer class="doc-footer">
+      <p>Star Eater Retro. Font: Press Start 2P (SIL Open Font License). Icons: Font Awesome Free (CC BY 4.0).</p>
+    </footer>
+  </body>
+</html>

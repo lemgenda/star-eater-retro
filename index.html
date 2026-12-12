@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://lemgenda.hr; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>Star Eater Retro: retro arcade space survival game</title>
+    <meta name="description" content="Star Eater Retro is a free browser arcade game: collect gold stars, dodge enemy fire, defeat five bosses and climb the shared leaderboard.">
+    <meta name="theme-color" content="#05060f">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Star Eater Retro">
+    <meta property="og:description" content="Collect the stars. Dodge everything else. A retro arcade game with five bosses and an endless mode.">
+    <meta property="og:image" content="./assets/images/branding/icon-512-DnmGVjEh.png">
+    <link rel="icon" href="./assets/images/branding/favicon-mVtXhaAo.ico" sizes="any">
+    <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-SPWj_A93.png">
+    <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
+    <script type="module" crossorigin src="./js/main-BIwwNzv8.js"></script>
+    <link rel="stylesheet" crossorigin href="./css/main-azQGg-JQ.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#game" data-i18n="nav.skip">Skip to the game</a>
+    <header class="topbar">
+      <h1 class="brand">
+        <img src="./assets/images/design/logo-B210wa-0.svg" alt="" width="32" height="32">
+        <span data-i18n="app.title">Star Eater Retro</span>
+      </h1>
+      <p class="topbar-best">
+        <img src="./assets/images/branding/hud-top-highscore-DK-b7LxF.svg" alt="" width="20" height="20">
+        <span data-i18n="hud.best">Best</span>:
+        <span id="global-best" data-i18n="hud.bestNone">No scores yet</span>
+      </p>
+      <nav class="topbar-actions" aria-label="Game controls">
+        <button type="button" id="btn-pause" class="icon-button" aria-label="Pause" data-i18n-label="hud.pause">
+          <img src="./assets/images/branding/hud-controls-pause-D662u-DA.svg" alt="" width="24" height="24">
+        </button>
+        <button type="button" id="btn-mute" class="icon-button" aria-label="Mute" aria-pressed="false" data-i18n-label="hud.mute">
+          <img id="mute-icon" src="./assets/images/branding/hud-controls-sound-on-CA68SY9n.svg" alt="" width="24" height="24">
+        </button>
+      </nav>
+    </header>
+
+    <main id="game" class="game" tabindex="-1">
+      <h2 class="visually-hidden" data-i18n="arena.label">Game arena</h2>
+      <h3 class="visually-hidden" data-i18n="hud.status">Status</h3>
+      <ul class="hud">
+        <li class="hud-item">
+          <img src="./assets/images/branding/hud-player-score-CIJzBxsU.svg" alt="" width="20" height="20">
+          <span class="hud-label" data-i18n="hud.score">Score</span>
+          <output id="hud-score" class="hud-value">0</output>
+        </li>
+        <li class="hud-item">
+          <img src="./assets/images/branding/hud-player-level-DJGBVltD.svg" alt="" width="20" height="20">
+          <span class="hud-label" data-i18n="hud.level">Level</span>
+          <output id="hud-level" class="hud-value">1</output>
+        </li>
+        <li class="hud-item" id="hud-lives-item">
+          <img src="./assets/images/branding/hud-player-life-DYtYGW8d.svg" alt="" width="20" height="20">
+          <span class="hud-label" data-i18n="hud.lives">Lives</span>
+          <output id="hud-lives" class="hud-value">3</output>
+        </li>
+        <li class="hud-item" id="hud-shield-item" hidden>
+          <img src="./assets/images/branding/hud-player-shield-Cq-NcKWs.svg" alt="" width="20" height="20">
+          <label class="hud-label" for="hud-shield-meter" data-i18n="hud.shieldPool">Shield</label>
+          <meter id="hud-shield-meter" class="hud-meter" data-pool="shield" min="0" max="100" value="100"></meter>
+          <output id="hud-shield" class="hud-value" for="hud-shield-meter">100 / 100</output>
+        </li>
+        <li class="hud-item" id="hud-hull-item" hidden>
+          <img src="./assets/images/branding/hud-player-life-DYtYGW8d.svg" alt="" width="20" height="20">
+          <label class="hud-label" for="hud-hull-meter" data-i18n="hud.hull">Hull</label>
+          <meter id="hud-hull-meter" class="hud-meter" data-pool="hull" min="0" max="100" value="100"></meter>
+          <output id="hud-hull" class="hud-value" for="hud-hull-meter">100 / 100</output>
+        </li>
+        <li class="hud-item">
+          <img src="./assets/images/branding/hud-top-star-BRngGWlA.svg" alt="" width="20" height="20">
+          <span class="hud-label" id="hud-stars-label" data-i18n="hud.stars">Stars</span>
+          <output id="hud-stars" class="hud-value">0 / 10</output>
+        </li>
+        <li class="hud-item" id="hud-ammo-item" hidden>
+          <img src="./assets/images/branding/hud-player-ammo-BQH4brFf.svg" alt="" width="20" height="20">
+          <span class="hud-label" data-i18n="hud.ammo">Ammo</span>
+          <output id="hud-ammo" class="hud-value">0 / 0</output>
+        </li>
+        <li class="hud-item" id="hud-energy-item" hidden>
+          <img src="./assets/images/branding/hud-player-nose-beam-HISz4wmI.svg" alt="" width="20" height="20">
+          <label class="hud-label" for="hud-energy-meter" data-i18n="hud.energy">Energy</label>
+          <meter id="hud-energy-meter" class="hud-meter" min="0" max="50" value="50"></meter>
+          <output id="hud-energy" class="hud-value" for="hud-energy-meter">50 / 50</output>
+        </li>
+        <li class="hud-item" id="hud-combo-item" hidden>
+          <span class="hud-label" data-i18n="hud.combo">Combo</span>
+          <output id="hud-combo" class="hud-value">0</output>
+        </li>
+      </ul>
+      <h3 class="visually-hidden" data-i18n="hud.powers">Power-ups</h3>
+      <ul class="powers">
+        <li class="power" id="power-starPower" data-status="ready" hidden>
+          <img src="./assets/images/branding/hud-player-star-power-B-a595Oj.svg" alt="" width="24" height="24">
+          <span data-i18n="hud.starPower">Star Power</span>
+          <span class="power-status"></span>
+        </li>
+        <li class="power" id="power-radar" data-status="locked">
+          <img src="./assets/images/branding/hud-player-radar-DWD1y9XO.svg" alt="" width="24" height="24">
+          <span data-i18n="hud.radar">Radar</span>
+          <span class="power-status"></span>
+        </li>
+        <li class="power" id="power-shield" data-status="locked">
+          <img src="./assets/images/branding/hud-player-shield-Cq-NcKWs.svg" alt="" width="24" height="24">
+          <span data-i18n="hud.shield">Shield</span>
+          <span class="power-status"></span>
+        </li>
+        <li class="power" id="power-ionPulse" data-status="locked">
+          <img src="./assets/images/branding/hud-player-ion-pulse-BMfLEWaE.svg" alt="" width="24" height="24">
+          <span data-i18n="hud.ionPulse">Ion Pulse</span>
+          <span class="power-status"></span>
+        </li>
+        <li class="power" id="power-noseBeam" data-status="ready" hidden>
+          <img src="./assets/images/branding/hud-player-nose-beam-HISz4wmI.svg" alt="" width="24" height="24">
+          <label for="hud-heat" data-i18n="hud.noseBeam">Nose Beam</label>
+          <meter id="hud-heat" class="hud-meter" min="0" max="1" value="0"></meter>
+          <span class="power-status"></span>
+        </li>
+        <li class="power" id="power-endless" data-status="locked" hidden>
+          <img src="./assets/images/branding/hud-player-endless-mode-D-lKffRK.svg" alt="" width="24" height="24">
+          <span data-i18n="hud.endless">Endless</span>
+        </li>
+      </ul>
+      <div class="boss-bar" id="boss-bar-wrap" hidden>
+        <label for="boss-bar" id="boss-name" class="boss-name">Boss</label>
+        <progress id="boss-bar" class="boss-progress" max="100" value="100" aria-describedby="boss-hp-text"></progress>
+        <span id="boss-hp-text" class="visually-hidden"></span>
+      </div>
+      <div class="arena">
+        <div class="starfield" id="starfield" aria-hidden="true">
+          <div class="nebula"></div>
+          <div class="star-layer star-layer-far"></div>
+          <div class="star-layer star-layer-mid"></div>
+          <div class="star-layer star-layer-near"></div>
+        </div>
+        <canvas id="arena" class="arena-canvas" width="1280" height="720" role="img" aria-label="Game arena" data-i18n-label="arena.label"></canvas>
+        <div class="cutscene" id="cutscene" data-scene="none" aria-hidden="true">
+          <div class="cutscene-bar cutscene-bar-top"></div>
+          <div class="cutscene-bar cutscene-bar-bottom"></div>
+          <div class="cutscene-stripes"></div>
+          <p class="cutscene-kicker" id="cutscene-kicker"></p>
+          <p class="cutscene-title" id="cutscene-title"></p>
+          <p class="cutscene-sub" id="cutscene-sub"></p>
+        </div>
+        <div class="touch-controls" id="touch-controls">
+          <div class="touch-stick" id="touch-stick" role="presentation">
+            <div class="touch-knob" id="touch-knob"></div>
+          </div>
+          <div class="touch-buttons">
+            <button type="button" class="touch-button" id="touch-shield" aria-label="Activate shield" data-i18n-label="touch.shield">
+              <img src="./assets/images/branding/hud-player-shield-Cq-NcKWs.svg" alt="" width="28" height="28">
+            </button>
+            <button type="button" class="touch-button" id="touch-ion" aria-label="Fire Ion Pulse" data-i18n-label="touch.ion">
+              <img src="./assets/images/branding/hud-player-ion-pulse-BMfLEWaE.svg" alt="" width="28" height="28">
+            </button>
+            <button type="button" class="touch-button" id="touch-fire" aria-label="Fire StarBlaster" data-i18n-label="touch.fire" hidden>
+              <img src="./assets/images/branding/hud-player-star-blaster-D84nJIGe.svg" alt="" width="28" height="28">
+            </button>
+            <button type="button" class="touch-button" id="touch-beam" aria-label="Fire Nose Beam" data-i18n-label="touch.beam" hidden>
+              <img src="./assets/images/branding/hud-player-nose-beam-HISz4wmI.svg" alt="" width="28" height="28">
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <a href="manual.html" data-i18n="footer.manual" data-i18n-href="link.manual">Manual</a>
+        <span aria-hidden="true">|</span>
+        <a href="src/docs/game-spec.html" data-i18n="footer.spec" data-i18n-href="link.spec">Game specification</a>
+      </p>
+      <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0). Font: Press Start 2P (SIL OFL 1.1).</p>
+    </footer>
+
+    <dialog id="dlg-intro" class="modal" aria-labelledby="intro-title">
+      <form method="dialog" class="modal-body" id="intro-form">
+        <h2 id="intro-title" data-i18n="intro.heading">Ready, pilot?</h2>
+        <p data-i18n="intro.body">Collect 10 Gold Stars to clear each level. Every 15th level is a boss. Beat a boss to unlock a power-up.</p>
+        <p class="field">
+          <label for="intro-name" data-i18n="intro.name">Pilot name</label>
+          <input id="intro-name" name="name" type="text" maxlength="12" autocomplete="nickname" aria-describedby="intro-name-hint" spellcheck="false">
+          <small id="intro-name-hint" data-i18n="intro.nameHint">1 to 12 letters, digits, spaces, - or _</small>
+        </p>
+        <p class="field field-check">
+          <input id="intro-assist" name="assist" type="checkbox">
+          <label for="intro-assist" data-i18n="intro.assist">Assist mode (slower game, 2 extra lives, separate boards)</label>
+        </p>
+        <fieldset class="admin-tools" id="intro-admin" hidden>
+          <legend data-i18n="admin.legend">Admin test run (never ranked or saved)</legend>
+          <p class="field field-check">
+            <input id="admin-invincible" name="invincible" type="checkbox">
+            <label for="admin-invincible" data-i18n="admin.invincible">Invincible; type a level number and Enter to jump while playing</label>
+          </p>
+          <p class="field">
+            <label for="admin-level" data-i18n="admin.level">Start at level (empty for normal start)</label>
+            <input id="admin-level" name="level" type="number" min="1" max="75" step="1">
+          </p>
+        </fieldset>
+        <p class="note" data-i18n="intro.public">Names and scores on the shared leaderboard are public.</p>
+        <p class="account-bar" id="intro-account-bar" hidden>
+          <span id="intro-account"></span>
+          <button type="button" class="button button-small" id="intro-signin" data-i18n="auth.signin">Sign in</button>
+          <button type="button" class="button button-small" id="intro-profile" hidden data-i18n="auth.profile">Profile</button>
+          <button type="button" class="button button-small" id="intro-staff" hidden data-i18n="staff.open">Staff tools</button>
+          <button type="button" class="button button-small" id="intro-signout" hidden data-i18n="auth.signout">Sign out</button>
+        </p>
+        <div class="modal-actions">
+          <button type="submit" value="campaign" class="button button-primary" id="intro-start" data-i18n="intro.start">Start campaign</button>
+          <button type="submit" value="endless" class="button" id="intro-endless" hidden data-i18n="intro.endless">Start Endless</button>
+        </div>
+        <div class="modal-actions" id="intro-saves" hidden>
+          <button type="submit" value="auto-campaign" class="button" id="intro-continue-campaign" hidden data-i18n="saves.continueCampaignShort">Continue campaign</button>
+          <button type="submit" value="auto-endless" class="button" id="intro-continue-endless" hidden data-i18n="saves.continueEndlessShort">Continue Endless</button>
+          <button type="button" class="button" id="intro-load" hidden data-i18n="slots.loadButton">Load game</button>
+        </div>
+        <p class="form-error" id="intro-saves-error" role="alert"></p>
+        <div class="modal-links">
+          <button type="button" class="button button-small" id="intro-rules" data-i18n="intro.rules">How to play</button>
+          <button type="button" class="button button-small" id="intro-scores" data-i18n="intro.scores">High scores</button>
+          <button type="button" class="button button-small" id="intro-settings" data-i18n="intro.settings">Settings</button>
+          <button type="button" class="button button-small" id="intro-hangar" data-i18n="intro.hangar">Hangar</button>
+          <a class="button button-small" href="manual.html" data-i18n="intro.manual" data-i18n-href="link.manual">Full manual</a>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-pause" class="modal" aria-labelledby="pause-title">
+      <form method="dialog" class="modal-body">
+        <h2 id="pause-title" data-i18n="pause.heading">Paused</h2>
+        <div class="modal-actions">
+          <button type="submit" value="resume" class="button button-primary" data-i18n="pause.resume">Resume</button>
+          <button type="button" class="button" id="pause-save" hidden data-i18n="slots.saveButton">Save game</button>
+          <button type="button" class="button" id="pause-settings" data-i18n="intro.settings">Settings</button>
+          <button type="submit" value="quit" class="button" data-i18n="pause.quit">Quit to title</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-over" class="modal modal-ending" aria-labelledby="over-title">
+      <form method="dialog" class="modal-body">
+        <div class="ending ending-fallen" aria-hidden="true">
+          <span class="ending-stars"></span>
+          <span class="fallen-ship"></span>
+            <span class="ember ember-1"></span>
+            <span class="ember ember-2"></span>
+            <span class="ember ember-3"></span>
+            <span class="ember ember-4"></span>
+            <span class="ember ember-5"></span>
+            <span class="ember ember-6"></span>
+            <span class="ember ember-7"></span>
+            <span class="ember ember-8"></span>
+        </div>
+        <h2 id="over-title" class="ending-title" data-i18n="over.heading">Game over</h2>
+        <p class="ending-line" data-i18n="over.epitaph">The StarEaters fell. Their light still drifts among the stars.</p>
+        <p id="over-score"></p>
+        <p id="over-level"></p>
+        <p id="over-status" role="status"></p>
+        <div class="modal-actions">
+          <button type="submit" value="continue" class="button button-primary" id="over-continue" hidden>Continue</button>
+          <button type="submit" value="finish" class="button" id="over-finish" data-i18n="over.again">Play again</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-end" class="modal modal-ending" aria-labelledby="end-title">
+      <form method="dialog" class="modal-body">
+        <div class="ending ending-victory" aria-hidden="true">
+          <span class="ending-stars"></span>
+          <span class="victory-ship"></span>
+            <span class="firework firework-1"></span>
+            <span class="firework firework-2"></span>
+            <span class="firework firework-3"></span>
+            <span class="firework firework-4"></span>
+            <span class="firework firework-5"></span>
+            <span class="firework firework-6"></span>
+          <span class="threat-eye"></span>
+        </div>
+        <h2 id="end-title" class="ending-title ending-title-victory" data-i18n="end.heading">The End</h2>
+        <p data-i18n="end.body">The Cosmic Horror is defeated. Endless Mode is unlocked.</p>
+        <p class="ending-line ending-omen" data-i18n="end.omen">Far past the last star, something opens its eye.</p>
+        <p id="end-score"></p>
+        <p id="end-status" role="status"></p>
+        <div class="modal-actions">
+          <button type="submit" value="endless" class="button button-primary" data-i18n="end.endless">Continue into Endless</button>
+          <button type="submit" value="restart" class="button" data-i18n="end.restart">Restart campaign</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-scores" class="modal modal-wide" aria-labelledby="scores-title">
+      <div class="modal-body">
+        <h2 id="scores-title" data-i18n="scores.heading">High scores</h2>
+        <div class="tabs" role="tablist" aria-label="Boards">
+          <button type="button" role="tab" class="tab" id="tab-campaign" aria-controls="scores-panel" aria-selected="true" data-board="campaign" data-i18n="scores.campaign">Campaign</button>
+          <button type="button" role="tab" class="tab" id="tab-endless" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="endless" data-i18n="scores.endless">Endless</button>
+          <button type="button" role="tab" class="tab" id="tab-weekly" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="weekly" data-i18n="scores.weekly">Weekly</button>
+          <button type="button" role="tab" class="tab" id="tab-assist" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="assist" data-i18n="scores.assist">Assist</button>
+          <button type="button" role="tab" class="tab" id="tab-device" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="device" data-i18n="scores.device">This device</button>
+        </div>
+        <div id="scores-panel" role="tabpanel" aria-labelledby="tab-campaign" tabindex="0">
+          <p id="scores-status" role="status"></p>
+          <div id="scores-tables"></div>
+        </div>
+        <form method="dialog" class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="settings.close">Close</button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-hangar" class="modal modal-wide" aria-labelledby="hangar-title">
+      <div class="modal-body">
+        <h2 id="hangar-title" data-i18n="hangar.heading">Hangar</h2>
+        <p data-i18n="hangar.note">Weapons grow with use. The campaign always uses the starting values; Endless Mode uses what you have earned.</p>
+        <p id="hangar-summary"></p>
+        <div id="hangar-tables"></div>
+        <form method="dialog" class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="settings.close">Close</button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-signup" class="modal" aria-labelledby="signup-title">
+      <form class="modal-body auth-form" id="signup-form">
+        <h2 id="signup-title" data-i18n="signup.heading">Create an account</h2>
+        <p class="field">
+          <label for="signup-email" data-i18n="auth.email">Email</label>
+          <input id="signup-email" name="email" type="email" required maxlength="254" autocomplete="email" spellcheck="false">
+        </p>
+        <p class="field field-check">
+          <input id="signup-consent" name="consent" type="checkbox" required>
+          <label for="signup-consent" data-i18n="signup.consent">Send me a one-time sign-in link to finish creating my account.</label>
+        </p>
+        <p class="field field-check">
+          <input id="signup-age" name="age16" type="checkbox" required>
+          <label for="signup-age" data-i18n="signup.age">I am 16 or older.</label>
+        </p>
+        <p class="note"><a href="legal.html" data-i18n="signup.legal" data-i18n-href="link.legal">Terms and Privacy Notice</a></p>
+        <p class="form-error" id="signup-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="signup.submit">Send link</button>
+          <button type="button" class="button button-small" id="signup-login" data-i18n="signup.haveAccount">I have an account</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-login" class="modal" aria-labelledby="login-title">
+      <form class="modal-body auth-form" id="login-form">
+        <h2 id="login-title" data-i18n="login.heading">Sign in</h2>
+        <p class="field">
+          <label for="login-email" data-i18n="auth.email">Email</label>
+          <input id="login-email" name="email" type="email" required maxlength="254" autocomplete="username" spellcheck="false">
+        </p>
+        <p class="field">
+          <label for="login-password" data-i18n="auth.password">Password</label>
+          <input id="login-password" name="password" type="password" required maxlength="128" autocomplete="current-password">
+        </p>
+        <p class="form-error" id="login-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="login.submit">Sign in</button>
+        </div>
+        <div class="modal-links">
+          <button type="button" class="button button-small" id="login-forgot" data-i18n="login.forgot">Forgot password?</button>
+          <button type="button" class="button button-small" id="login-link" data-i18n="login.link">Email me a sign-in link</button>
+          <button type="button" class="button button-small" id="login-signup" data-i18n="login.signup">Sign up</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-forgot" class="modal" aria-labelledby="forgot-title">
+      <form class="modal-body auth-form" id="forgot-form">
+        <h2 id="forgot-title" data-i18n="forgot.heading">Reset your password</h2>
+        <p data-i18n="forgot.body">Enter your email and we will send a link to set a new password.</p>
+        <p class="field">
+          <label for="forgot-email" data-i18n="auth.email">Email</label>
+          <input id="forgot-email" name="email" type="email" required maxlength="254" autocomplete="email" spellcheck="false">
+        </p>
+        <p class="form-error" id="forgot-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="signup.submit">Send link</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-setup" class="modal" aria-labelledby="setup-title">
+      <form class="modal-body auth-form" id="setup-form">
+        <h2 id="setup-title" data-i18n="setup.heading">Finish your account</h2>
+        <p class="field">
+          <label for="setup-nickname" data-i18n="setup.nickname">Nickname</label>
+          <input id="setup-nickname" name="nickname" type="text" required minlength="3" maxlength="12" autocomplete="nickname" spellcheck="false" aria-describedby="setup-nickname-hint">
+          <small id="setup-nickname-hint" data-i18n="setup.nicknameHint">3 to 12 letters, digits, spaces, - or _</small>
+        </p>
+        <p class="field">
+          <label for="setup-password" data-i18n="auth.password">Password</label>
+          <input id="setup-password" name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="setup-password-hint">
+          <small id="setup-password-hint" data-i18n="setup.passwordHint">At least 12 characters. A phrase of several words is easy to remember.</small>
+        </p>
+        <p class="field field-check">
+          <input id="setup-public" name="public" type="checkbox">
+          <label for="setup-public" data-i18n="setup.public">Show my profile to other players</label>
+        </p>
+        <div id="setup-consents" hidden>
+          <p class="field field-check">
+            <input id="setup-consent" name="consent" type="checkbox">
+            <label for="setup-consent" data-i18n="setup.consent">I accept the Terms and the Privacy Notice.</label>
+          </p>
+          <p class="field field-check">
+            <input id="setup-age" name="age16" type="checkbox">
+            <label for="setup-age" data-i18n="signup.age">I am 16 or older.</label>
+          </p>
+          <p class="note"><a href="legal.html" data-i18n="signup.legal" data-i18n-href="link.legal">Terms and Privacy Notice</a></p>
+        </div>
+        <p class="form-error" id="setup-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="setup.submit">Save and continue</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-reset" class="modal" aria-labelledby="reset-title">
+      <form class="modal-body auth-form" id="reset-form">
+        <h2 id="reset-title" data-i18n="reset.heading">Set a new password</h2>
+        <p class="field">
+          <label for="reset-password" data-i18n="auth.password">Password</label>
+          <input id="reset-password" name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="reset-password-hint">
+          <small id="reset-password-hint" data-i18n="setup.passwordHint">At least 12 characters. A phrase of several words is easy to remember.</small>
+        </p>
+        <p class="form-error" id="reset-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="reset.submit">Save password</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-profile" class="modal modal-wide" aria-labelledby="profile-title">
+      <div class="modal-body profile">
+        <div class="profile-head">
+          <span class="profile-avatar" id="profile-avatar"></span>
+          <div>
+            <h2 id="profile-title">Profile</h2>
+            <p class="note" id="profile-meta"></p>
+          </div>
+        </div>
+
+        <section class="stats-panel" aria-labelledby="stats-title">
+          <h3 id="stats-title" data-i18n="stats.heading">Statistics</h3>
+          <p class="note" id="stats-status" role="status"></p>
+          <p id="stats-streak"></p>
+          <dl class="stats-list" id="stats-list"></dl>
+          <h3 data-i18n="stats.badgesHeading">Achievements</h3>
+          <p class="note" data-i18n="stats.badgesNote">Choose up to 3 earned badges to show on your profile.</p>
+          <ul class="badge-list" id="stats-badges"></ul>
+          <p class="form-error" id="stats-badges-error" role="status"></p>
+        </section>
+
+        <form class="auth-form" id="profile-form">
+          <h3 data-i18n="profile.details">Pilot details</h3>
+          <p class="field">
+            <label for="profile-nickname" data-i18n="setup.nickname">Nickname</label>
+            <input id="profile-nickname" name="nickname" type="text" required minlength="3" maxlength="12" autocomplete="nickname" spellcheck="false" aria-describedby="profile-nickname-hint">
+            <small id="profile-nickname-hint"></small>
+          </p>
+          <p class="field">
+            <button type="button" class="button button-small" id="profile-reroll" data-i18n="profile.reroll">New avatar</button>
+          </p>
+          <p class="field">
+            <label for="profile-country" data-i18n="profile.country">Country</label>
+            <select id="profile-country" name="country" autocomplete="country"></select>
+          </p>
+          <p class="field">
+            <label for="profile-locale" data-i18n="profile.locale">Email language</label>
+            <select id="profile-locale" name="locale">
+              <option value="en" lang="en">English</option>
+              <option value="hr" lang="hr">Hrvatski</option>
+            </select>
+          </p>
+          <fieldset class="ship-colours" id="profile-ship">
+            <legend data-i18n="ship.heading">Ship colours</legend>
+            <span class="ship-preview" id="ship-preview" aria-hidden="true"><span class="ship-preview-hull"></span><span class="ship-preview-decal"></span></span>
+            <p id="ship-base-label" data-i18n="ship.base">Base colour</p>
+            <div class="swatches" id="ship-base" role="radiogroup" aria-labelledby="ship-base-label"></div>
+            <p id="ship-decal-label" data-i18n="ship.decal">Decal colour</p>
+            <div class="swatches" id="ship-decal" role="radiogroup" aria-labelledby="ship-decal-label"></div>
+            <p class="note" id="ship-note"></p>
+          </fieldset>
+          <p class="field field-check">
+            <input id="profile-public" name="public" type="checkbox">
+            <label for="profile-public" data-i18n="setup.public">Show my profile to other players</label>
+          </p>
+          <p class="form-error" id="profile-error" role="alert"></p>
+          <div class="modal-actions">
+            <button type="submit" class="button button-primary" data-i18n="profile.save">Save profile</button>
+          </div>
+        </form>
+
+        <form class="auth-form" id="password-form">
+          <h3 data-i18n="profile.passwordHeading">Change password</h3>
+          <p class="field">
+            <label for="password-current" data-i18n="profile.currentPassword">Current password</label>
+            <input id="password-current" name="current" type="password" required maxlength="128" autocomplete="current-password">
+          </p>
+          <p class="field">
+            <label for="password-next" data-i18n="profile.newPassword">New password</label>
+            <input id="password-next" name="next" type="password" required minlength="12" maxlength="128" autocomplete="new-password" aria-describedby="password-next-hint">
+            <small id="password-next-hint" data-i18n="setup.passwordHint">At least 12 characters. A phrase of several words is easy to remember.</small>
+          </p>
+          <p class="form-error" id="password-error" role="alert"></p>
+          <div class="modal-actions">
+            <button type="submit" class="button" data-i18n="reset.submit">Save password</button>
+          </div>
+        </form>
+
+        <form class="auth-form" id="email-form">
+          <h3 data-i18n="profile.emailHeading">Change email</h3>
+          <p class="field">
+            <label for="email-new" data-i18n="profile.newEmail">New email</label>
+            <input id="email-new" name="email" type="email" required maxlength="254" autocomplete="email" spellcheck="false">
+          </p>
+          <p class="field">
+            <label for="email-password" data-i18n="profile.currentPassword">Current password</label>
+            <input id="email-password" name="password" type="password" required maxlength="128" autocomplete="current-password">
+          </p>
+          <p class="form-error" id="email-error" role="alert"></p>
+          <div class="modal-actions">
+            <button type="submit" class="button" data-i18n="signup.submit">Send link</button>
+          </div>
+        </form>
+
+        <section class="auth-form" aria-labelledby="devices-title">
+          <h3 id="devices-title" data-i18n="profile.devices">Signed-in devices</h3>
+          <ul class="session-list" id="profile-sessions"></ul>
+          <p class="form-error" id="devices-error" role="alert"></p>
+          <div class="modal-actions">
+            <button type="button" class="button" id="profile-signout-all" data-i18n="profile.signOutAll">Sign out everywhere</button>
+          </div>
+        </section>
+
+        <section class="auth-form" aria-labelledby="data-title">
+          <h3 id="data-title" data-i18n="profile.data">Your data</h3>
+          <p class="form-error" id="data-error" role="alert"></p>
+          <div class="modal-actions">
+            <button type="button" class="button" id="profile-export" data-i18n="profile.export">Download my data</button>
+            <button type="button" class="button button-danger" id="profile-delete" data-i18n="profile.delete">Delete account</button>
+          </div>
+        </section>
+
+        <div class="modal-actions">
+          <button type="button" class="button button-primary" id="profile-close" data-i18n="profile.close">Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-staff" class="modal modal-wide" aria-labelledby="staff-title">
+      <div class="modal-body profile staff">
+        <h2 id="staff-title" data-i18n="staff.heading">Staff tools</h2>
+
+        <section class="auth-form" id="staff-mfa" aria-labelledby="mfa-title">
+          <h3 id="mfa-title" data-i18n="mfa.heading">Second factor</h3>
+          <form class="auth-form-inner" id="mfa-enrol-form" hidden>
+            <p data-i18n="mfa.enrolBody">Staff tools need an authenticator app. Confirm your password to get a setup key.</p>
+            <p class="field">
+              <label for="mfa-password" data-i18n="profile.currentPassword">Current password</label>
+              <input id="mfa-password" name="password" type="password" required maxlength="128" autocomplete="current-password">
+            </p>
+            <div class="modal-actions">
+              <button type="submit" class="button" data-i18n="mfa.start">Get setup key</button>
+            </div>
+          </form>
+          <form class="auth-form-inner" id="mfa-confirm-form" hidden>
+            <p data-i18n="mfa.keyBody">Add this key to your authenticator app, then type the 6-digit code it shows.</p>
+            <p class="mfa-secret"><code id="mfa-secret"></code></p>
+            <p><a id="mfa-uri" href="#staff-title" data-i18n="mfa.openApp">Open in an authenticator app</a></p>
+            <p class="field">
+              <label for="mfa-confirm-code" data-i18n="mfa.code">6-digit code</label>
+              <input id="mfa-confirm-code" name="code" type="text" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code">
+            </p>
+            <div class="modal-actions">
+              <button type="submit" class="button button-primary" data-i18n="mfa.confirm">Confirm</button>
+            </div>
+          </form>
+          <div id="mfa-recovery" hidden>
+            <p data-i18n="mfa.recoveryBody">Save these recovery codes somewhere safe. Each one works once if you lose your authenticator. They are shown only now.</p>
+            <ul class="recovery-list" id="mfa-recovery-list"></ul>
+          </div>
+          <form class="auth-form-inner" id="mfa-verify-form" hidden>
+            <p class="field">
+              <label for="mfa-verify-code" data-i18n="mfa.codeOrRecovery">6-digit code or a recovery code</label>
+              <input id="mfa-verify-code" name="code" type="text" required minlength="6" maxlength="32" autocomplete="one-time-code" spellcheck="false">
+            </p>
+            <div class="modal-actions">
+              <button type="submit" class="button button-primary" data-i18n="mfa.unlock">Unlock staff tools</button>
+            </div>
+          </form>
+          <p class="form-error" id="mfa-error" role="alert"></p>
+        </section>
+
+        <div id="staff-tools" hidden>
+          <form class="auth-form" id="staff-search-form" role="search">
+            <h3 data-i18n="staff.users">Players</h3>
+            <p class="field">
+              <label for="staff-query" data-i18n="staff.query">Nickname starts with (admins: or an exact email)</label>
+              <input id="staff-query" name="q" type="search" maxlength="64" spellcheck="false">
+            </p>
+            <div class="modal-actions">
+              <button type="submit" class="button" data-i18n="staff.search">Search</button>
+            </div>
+            <ul class="staff-results" id="staff-results"></ul>
+            <p class="form-error" id="staff-search-error" role="alert"></p>
+          </form>
+
+          <section class="auth-form" id="staff-detail" aria-labelledby="staff-detail-title" hidden>
+            <h3 id="staff-detail-title" data-i18n="staff.player">Player</h3>
+            <p class="note" id="staff-detail-meta"></p>
+            <p id="staff-detail-ban"></p>
+            <form class="auth-form-inner" id="staff-ban-form">
+              <p class="field">
+                <label for="staff-ban-reason" data-i18n="staff.banReason">Ban reason (shown to the player)</label>
+                <input id="staff-ban-reason" name="reason" type="text" required minlength="3" maxlength="200">
+              </p>
+              <p class="field">
+                <label for="staff-ban-days" data-i18n="staff.banDays">Days (empty for a permanent ban)</label>
+                <input id="staff-ban-days" name="days" type="number" min="1" max="365" step="1">
+              </p>
+              <div class="modal-actions">
+                <button type="submit" class="button button-danger" data-i18n="staff.ban">Ban</button>
+              </div>
+            </form>
+            <div class="modal-actions">
+              <button type="button" class="button" id="staff-unban" data-i18n="staff.unban">Lift ban</button>
+            </div>
+            <form class="auth-form-inner" id="staff-role-form" data-admin>
+              <p class="field">
+                <label for="staff-role" data-i18n="staff.role">Role</label>
+                <select id="staff-role" name="role">
+                  <option value="player" data-i18n="staff.rolePlayer">Player</option>
+                  <option value="moderator" data-i18n="auth.tier.moderator">Moderator</option>
+                  <option value="admin" data-i18n="auth.tier.admin">Admin</option>
+                </select>
+              </p>
+              <div class="modal-actions">
+                <button type="submit" class="button" data-i18n="staff.setRole">Change role</button>
+              </div>
+            </form>
+            <div class="modal-actions" data-admin>
+              <button type="button" class="button" id="staff-reset" data-i18n="staff.sendReset">Email a password reset link</button>
+              <button type="button" class="button" id="staff-reset-mfa" data-i18n="staff.resetMfa">Reset second factor</button>
+            </div>
+            <form class="auth-form-inner" id="staff-delete-form" data-admin>
+              <p class="field field-check">
+                <input id="staff-delete-confirm" name="confirm" type="checkbox" required>
+                <label for="staff-delete-confirm" data-i18n="staff.deleteConfirm">Delete this account; this cannot be undone.</label>
+              </p>
+              <div class="modal-actions">
+                <button type="submit" class="button button-danger" data-i18n="staff.delete">Delete account</button>
+              </div>
+            </form>
+            <h3 data-i18n="staff.scores">Recent scores</h3>
+            <ul class="session-list" id="staff-scores"></ul>
+            <p class="form-error" id="staff-detail-error" role="alert"></p>
+          </section>
+
+          <form class="auth-form" id="staff-invite-form" data-admin>
+            <h3 data-i18n="staff.invite">Invite a player</h3>
+            <p class="field">
+              <label for="staff-invite-email" data-i18n="auth.email">Email</label>
+              <input id="staff-invite-email" name="email" type="email" required maxlength="254" spellcheck="false">
+            </p>
+            <div class="modal-actions">
+              <button type="submit" class="button" data-i18n="staff.sendInvite">Send invitation</button>
+            </div>
+            <p class="form-error" id="staff-invite-error" role="alert"></p>
+          </form>
+
+          <section class="auth-form" aria-labelledby="staff-audit-title" data-admin>
+            <h3 id="staff-audit-title" data-i18n="staff.audit">Audit log</h3>
+            <div class="modal-actions">
+              <button type="button" class="button" id="staff-audit-load" data-i18n="staff.auditLoad">Show latest actions</button>
+            </div>
+            <ul class="session-list" id="staff-audit"></ul>
+            <p class="form-error" id="staff-audit-error" role="alert"></p>
+          </section>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="button button-primary" id="staff-close" data-i18n="profile.close">Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-delete" class="modal" aria-labelledby="delete-title">
+      <form class="modal-body auth-form" id="delete-form">
+        <h2 id="delete-title" data-i18n="delete.heading">Delete your account?</h2>
+        <p data-i18n="delete.body">Your profile, saves, statistics and sign-ins are removed at once and cannot be restored. Leaderboard scores stay, shown as a deleted pilot.</p>
+        <p class="field">
+          <label for="delete-password" data-i18n="profile.currentPassword">Current password</label>
+          <input id="delete-password" name="password" type="password" required maxlength="128" autocomplete="current-password">
+        </p>
+        <p class="field field-check">
+          <input id="delete-confirm" name="confirm" type="checkbox" required>
+          <label for="delete-confirm" data-i18n="delete.confirm">I understand this cannot be undone.</label>
+        </p>
+        <p class="form-error" id="delete-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="submit" class="button button-danger" data-i18n="delete.submit">Delete my account</button>
+          <button type="button" class="button" id="delete-cancel" data-i18n="delete.cancel">Keep my account</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-auth-message" class="modal" aria-labelledby="auth-message-title">
+      <form method="dialog" class="modal-body">
+        <h2 id="auth-message-title" data-i18n="auth.messageHeading">Account</h2>
+        <p id="auth-message"></p>
+        <div class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="auth.ok">OK</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-import" class="modal" aria-labelledby="import-title">
+      <form method="dialog" class="modal-body">
+        <h2 id="import-title" data-i18n="import.heading">Progress on this device</h2>
+        <p data-i18n="import.body">This device has hangar progress. Add it to your account? If not, this device keeps its own progress and does not sync with your account.</p>
+        <div class="modal-actions">
+          <button type="submit" value="yes" class="button button-primary" data-i18n="import.yes">Add to my account</button>
+          <button type="submit" value="no" class="button" data-i18n="import.no">Keep it on this device</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-slots" class="modal" aria-labelledby="slots-title">
+      <form method="dialog" class="modal-body">
+        <h2 id="slots-title" data-i18n="slots.saveHeading">Save game</h2>
+        <p id="slots-note" data-i18n="slots.saveNote">Saving stores this run as it was when the current level started. It costs one Save Token.</p>
+        <p id="slots-tokens"></p>
+        <ol class="slot-list">
+          <li><button type="submit" value="manual-1" class="button slot-button" id="slot-manual-1">Slot 1</button></li>
+          <li><button type="submit" value="manual-2" class="button slot-button" id="slot-manual-2">Slot 2</button></li>
+          <li><button type="submit" value="manual-3" class="button slot-button" id="slot-manual-3">Slot 3</button></li>
+          <li><button type="submit" value="manual-4" class="button slot-button" id="slot-manual-4">Slot 4</button></li>
+          <li><button type="submit" value="manual-5" class="button slot-button" id="slot-manual-5">Slot 5</button></li>
+        </ol>
+        <p class="form-error" id="slots-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="submit" value="cancel" class="button" data-i18n="slots.cancel">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-overwrite" class="modal" aria-labelledby="overwrite-title">
+      <form method="dialog" class="modal-body">
+        <h2 id="overwrite-title" data-i18n="slots.overwriteHeading">Overwrite this save?</h2>
+        <p id="overwrite-body"></p>
+        <div class="modal-actions">
+          <button type="submit" value="no" class="button button-primary" data-i18n="slots.overwriteNo">Keep it</button>
+          <button type="submit" value="yes" class="button" data-i18n="slots.overwriteYes">Overwrite</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-perk" class="modal" aria-labelledby="perk-title">
+      <div class="modal-body">
+        <h2 id="perk-title" data-i18n="perk.heading">Choose a perk</h2>
+        <p data-i18n="perk.note">The mini-boss is down. Pick one perk for the rest of this run.</p>
+        <div id="perk-choices" class="perk-choices"></div>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-rules" class="modal" aria-labelledby="rules-title">
+      <div class="modal-body readable">
+        <h2 id="rules-title" data-i18n="rules.heading">How to play</h2>
+        <ul class="rules-list">
+          <li data-i18n="rules.move">Move with W A S D or the arrow keys.</li>
+          <li data-i18n="rules.goal">Collect 10 Gold Stars to clear a level. Avoid enemies, shots, beams and hazards.</li>
+          <li data-i18n="rules.specials">Green Star freezes enemies. Blue Star gives Star Power. Purple Star clears the screen. Red Rocket adds a life.</li>
+          <li data-i18n="rules.bosses">On boss levels collect Azure Bombs to damage the boss. A glowing core doubles the damage.</li>
+          <li data-i18n="rules.powers">Shield (Q) and Ion Pulse (E) unlock by defeating bosses.</li>
+          <li data-i18n="rules.blaster">From level 61 you may find the StarBlaster. Hold Space to fire; bullets are limited.</li>
+          <li data-i18n="rules.beam">In Endless Mode hold F to fire the Nose Beam. It uses energy, cools down after each sweep and may overheat.</li>
+        </ul>
+        <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0). Font: Press Start 2P (SIL OFL 1.1).</p>
+        <form method="dialog" class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="settings.close">Close</button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-settings" class="modal modal-wide" aria-labelledby="settings-title">
+      <form method="dialog" class="modal-body" id="settings-form">
+        <h2 id="settings-title" data-i18n="settings.heading">Settings</h2>
+        <p class="field">
+          <label for="set-locale" data-i18n="settings.language">Language</label>
+          <select id="set-locale" name="locale">
+            <option value="en">English</option>
+            <option value="hr" lang="hr">Hrvatski</option>
+          </select>
+        </p>
+        <p class="field">
+          <label for="set-music" data-i18n="settings.music">Music volume</label>
+          <input id="set-music" name="music" type="range" min="0" max="100" step="5">
+        </p>
+        <p class="field">
+          <label for="set-sfx" data-i18n="settings.sfx">Sound effects volume</label>
+          <input id="set-sfx" name="sfx" type="range" min="0" max="100" step="5">
+        </p>
+        <p class="field field-check">
+          <input id="set-muted" name="muted" type="checkbox">
+          <label for="set-muted" data-i18n="settings.muted">Mute all sound</label>
+        </p>
+        <p class="field field-check">
+          <input id="set-motion" name="motion" type="checkbox">
+          <label for="set-motion" data-i18n="settings.reducedMotion">Reduce motion</label>
+        </p>
+        <p class="field field-check">
+          <input id="set-hold-toggle" name="holdToggle" type="checkbox">
+          <label for="set-hold-toggle" data-i18n="settings.holdToggle">Press to start and stop firing (instead of holding)</label>
+        </p>
+        <p class="field field-check">
+          <input id="set-inversion" name="inversion" type="checkbox">
+          <label for="set-inversion" data-i18n="settings.disableInversion">Disable control inversion</label>
+        </p>
+        <p class="field field-check">
+          <input id="set-font" name="font" type="checkbox">
+          <label for="set-font" data-i18n="settings.readableFont">Readable font for long texts</label>
+        </p>
+        <p class="field field-check">
+          <input id="set-single" name="single" type="checkbox">
+          <label for="set-single" data-i18n="settings.singleKey">Single-key shortcuts</label>
+        </p>
+        <fieldset class="keys">
+          <legend data-i18n="settings.keys">Key bindings</legend>
+          <table class="keys-table">
+            <tbody id="keys-body"></tbody>
+          </table>
+          <button type="button" class="button button-small" id="keys-reset" data-i18n="settings.reset">Reset keys</button>
+        </fieldset>
+        <div class="modal-actions">
+          <button type="submit" class="button button-primary" data-i18n="settings.close">Close</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-error" class="modal" aria-labelledby="error-title">
+      <div class="modal-body">
+        <h2 id="error-title">Error</h2>
+        <p id="error-text" data-i18n="error.config">The game data failed to load. Please reload the page.</p>
+      </div>
+    </dialog>
+  </body>
+</html>

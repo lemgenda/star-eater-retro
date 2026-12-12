@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Star Eater Retro</title>
+  <style>
+    .star { fill: #b8860b; }
+    .core { fill: #05060f; }
+    @media (prefers-color-scheme: dark) {
+      .star { fill: #ffd700; }
+      .core { fill: #05060f; }
+    }
+  </style>
+  <path class="star" d="M32 4 39.6 22.5 59.6 24.1 44.4 37.1 49.1 56.6 32 46.1 14.9 56.6 19.6 37.1 4.4 24.1 24.4 22.5Z"/>
+  <path class="core" d="M32 24 37 33 32 40 27 33Z"/>
+</svg>

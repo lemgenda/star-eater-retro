@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Star Eater Retro: specifikacija igre</title>
+    <meta name="description" content="Tehnička specifikacija igre Star Eater Retro: arhitektura, pravila, neprijatelji, napredovanje kroz razine, bossovi, beskonačni način, API ljestvice, invarijante poštene igre i testiranje.">
+    <meta name="theme-color" content="#05060f">
+    <link rel="icon" href="../../assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
+    <link rel="alternate" hreflang="en" href="../../assets/images/design/game-spec-Dcxc5ery.html">
+    <link rel="alternate" hreflang="hr" href="../../assets/images/design/game-spec-hr-g49T9ns8.html">
+    <link rel="stylesheet" crossorigin href="../../css/docs-CuoNLUw4.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Preskoči na sadržaj</a>
+    <header class="doc-header">
+      <img src="../../assets/images/design/logo-B210wa-0.svg" alt="" width="40" height="40">
+      <div>
+        <h1>Star Eater Retro: specifikacija igre</h1>
+        <p>Ažurirano 2026-12-11. <a href="../../index.html">Igraj</a> | <a href="../../manual-hr.html">Priručnik za igrače</a> | <a href="game-spec.html" hreflang="en" lang="en">English</a></p>
+      </div>
+    </header>
+    <div class="doc-shell">
+      <nav class="toc-sidebar" aria-labelledby="toc-title">
+        <h2 id="toc-title">Sadržaj</h2>
+        <ol><li><a href="#overview">1. Pregled</a></li><li><a href="#tech">2. Tehnologija i arhitektura</a></li><li><a href="#rules">3. Osnovna pravila</a></li><li><a href="#enemies">4. Neprijatelji</a></li><li><a href="#levels">5. Napredovanje kroz razine</a></li><li><a href="#bosses">6. Bossovi</a></li><li><a href="#endless">7. Beskonačni način</a></li><li><a href="#leaderboard">8. Zajednička ljestvica</a></li><li><a href="#fairness">9. Invarijante poštene igre</a></li><li><a href="#music">10. Glazba</a></li><li><a href="#a11y">11. Pristupačnost</a></li><li><a href="#testing">12. Testiranje i kvaliteta</a></li></ol>
+      </nav>
+      <main id="content" class="doc-main" tabindex="-1">
+<section id="overview" aria-labelledby="overview-h"><h2 id="overview-h">1. Pregled</h2>
+<p>Ova stranica sažima igru kakva je izvedena. Cjeloviti dizajn je u <code>docs/game-design-spec.md</code>, a inženjerski plan u <code>docs/ts-implementation-guide.md</code> (oba na engleskom). Svi brojevi na ovoj stranici dolaze iz podatkovnih datoteka u <code>data/</code>, koje igra provjerava pri pokretanju.</p>
+<ul>
+<li><strong>Žanr:</strong> preživljavanje u areni. Skupljaj zvijezde, izbjegavaj najavljene napade; od razine 61 puška s ograničenom municijom, StarBlaster.</li>
+<li><strong>Struktura:</strong> 75 razina kampanje, boss svakih 15 razina, a zatim beskonačni način od razine 76.</li>
+<li><strong>Platforma:</strong> statična stranica na GitHub Pages; neobavezna zajednička ljestvica na Cloudflare Workeru s bazom D1.</li>
+<li><strong>Jezici:</strong> engleski kao prvi, hrvatski kao drugi.</li>
+</ul>
+</section>
+<section id="tech" aria-labelledby="tech-h"><h2 id="tech-h">2. Tehnologija i arhitektura</h2>
+<ul>
+<li><strong>TypeScript 6</strong> u strogom načinu, spakiran alatom <strong>Vite 8</strong>. Bez UI okvira: izvorni <code>dialog</code>, obrasci i Canvas 2D.</li>
+<li><strong>Zod 4</strong> sheme jedini su izvor istine za podatkovne datoteke, postavke, pohranu i API ljestvice.</li>
+<li><strong>Fiksni korak od 60 Hz</strong> s interpolacijom prikaza, mulberry32 generatorom slučajnih brojeva sa sjemenom i tipiziranom sabirnicom događaja. Simulacija nikad ne dira DOM, <code>Math.random</code> ni sat, pa isto sjeme točno ponavlja igru.</li>
+<li><strong>Sustavi</strong> se u svakom koraku izvode ovim redom: tijek razine, igrač, moći, redatelj, predmeti, neprijatelji, bossovi, projektili, sudari, napredovanje, čišćenje.</li>
+<li><strong>Zvuk:</strong> 25 snimljenih zvučnih efekata (Opus, AAC ili MP3, prema podršci preglednika) sa sintetiziranim zamjenama i glazba sintetizirana pomoću Web Audio.</li>
+<li><strong>Font:</strong> vlastito posluživan Press Start 2P (WOFF2 latin i latin-ext, TTF zamjena) s lokalnom zamjenom usklađenih mjera.</li>
+</ul>
+<div class="table-wrap"><table><caption>Raspored izvornog koda</caption><thead><tr><th scope="col">Mapa</th><th scope="col">Odgovornost</th></tr></thead><tbody>
+<tr><th scope="row"><code>js/modules/core</code></th><td>Vektori, matematika, generator slučajnih brojeva, sabirnica događaja, konačni automat, petlja igre, zapisnik</td></tr>
+<tr><th scope="row"><code>js/modules/config</code></th><td>Zod sheme i provjerena, međusobno usklađena konfiguracija igre</td></tr>
+<tr><th scope="row"><code>js/modules/world</code>, <code>simulation</code></th><td>Stanje svijeta kao čisti podaci, događaji i korak simulacije</td></tr>
+<tr><th scope="row"><code>js/modules/player</code>, <code>enemies</code>, <code>bosses</code>, <code>combat</code>, <code>collectables</code>, <code>powerups</code>, <code>progression</code></th><td>Sustavi igranja</td></tr>
+<tr><th scope="row"><code>js/modules/render</code>, <code>audio</code>, <code>input</code>, <code>ui</code></th><td>Prikaz i unos, pokretani događajima</td></tr>
+<tr><th scope="row"><code>js/modules/persistence</code>, <code>leaderboard</code></th><td>Verzionirana lokalna pohrana i klijent ljestvice</td></tr>
+<tr><th scope="row"><code>shared/</code></th><td>Ugovor komunikacije ljestvice i granice bodova, zajednički klijentu i poslužitelju</td></tr>
+<tr><th scope="row"><code>server/leaderboard</code></th><td>Cloudflare Worker, D1 migracije i cron čišćenje</td></tr>
+</tbody></table></div>
+</section>
+<section id="rules" aria-labelledby="rules-h"><h2 id="rules-h">3. Osnovna pravila</h2><div class="table-wrap"><table><caption>Vrijednosti pravila iz data/game.json</caption><thead><tr><th scope="col">Pravilo</th><th scope="col">Vrijednost</th></tr></thead><tbody><tr><th scope="row">Arena</th><td>1280 x 720 px, skalirano da stane</td></tr><tr><th scope="row">Let igrača</th><td>najveća brzina 300 px/s; palica zadaje smjer, nos se okreće prema njemu brzinom 9 rad/s, a potisnik gura 1500 px/s<sup>2</sup> prema nosu, umnoženo kosinusom preostalog okreta; otpor 1,2/s uz potisak, 3,5/s s puštenom palicom; gravitacija (0, 40) px/s<sup>2</sup>; zidovi vraćaju 35 posto brzine; polumjer ranjivosti 16 px, polumjer skupljanja 28 px</td></tr><tr><th scope="row">Životi</th><td>na početku 3, najviše 9, način pomoći +2</td></tr><tr><th scope="row">Nakon pogotka</th><td>2,0 s neranjivosti; uklanjaju se neprijateljski hici unutar 120 px</td></tr><tr><th scope="row">Međuspremnik unosa</th><td>0,15 s</td></tr><tr><th scope="row">Brzina u načinu pomoći</th><td>x0,8 brzine simulacije</td></tr><tr><th scope="row">Cilj razine</th><td>10 zlatnih zvijezda; uvod 1,5 s, završetak 2,0 s, uvod bossa 2,5 s</td></tr><tr><th scope="row">Sigurnost pojavljivanja</th><td>neprijatelji 300 px od igrača, zlatne zvijezde 150 px</td></tr><tr><th scope="row">Niz</th><td>prozor od 3,0 s, bonus od 5</td></tr><tr><th scope="row">Tablica pojavljivanja</th><td>Zelena zvijezda, plava zvijezda i crvena raketa na običnim razinama: jedan krug svakih 20 s aktivne igre, najviše 2 pojavljivanja po krugu (najrjeđe prvo), svako u nasumičnom trenutku unutar prvih 75 posto kruga. Predmet koji je dosegao svoju razinu i odčekao vrijeme čekanja ima šansu od 20 posto plus svoj oporavak u postotnim bodovima za svako promašeno bacanje; svako pojavljivanje, uključujući ono nakon bossa, ponovno pokreće vrijeme čekanja. Satovi traju kroz cijelu igru i počinju spremni. Rijetkost, vrijeme čekanja, oporavak, prva razina: zelena 2, 40 s, 13,3, 4; plava 3, 75 s, 7,5, 6; crvena 7, 350 s, 1,7, 13</td></tr><tr><th scope="row">Ljubičasta zvijezda</th><td>na svaki 10. niz od razine 10, najviše 2 po razini; njezin udarni val širi se od mjesta skupljanja brzinom 1100 px/s dok ne prekrije arenu i uništava svakog neprijatelja i hitac kad do njega stigne</td></tr><tr><th scope="row">Ograničenje projektila</th><td>160 neprijateljskih projektila</td></tr></tbody></table></div>
+<h3>StarBlaster (data/arsenal.json)</h3>
+<ul>
+<li>Biohazard titan uz Pojačanu moć daje prazan spremnik od 20 (<code>bonusReward: ammoStorage</code>).</li>
+<li>Otključavanje: jedno bacanje po običnoj razini kampanje od 61 do 74 dok se ne pokupi; p(L) = 0,1 + 0,9 (L - 61) / 13. Ako uspije, predmet se pojavi nakon 3 do 12 s aktivne igre i donosi pun spremnik.</li>
+<li>Vrijednosti u kampanji: domet 200 px, 1 hitac u sekundi, brzina metka 400 px/s plus brzina broda, šteta 10 HP; najviše 24 hica u letu.</li>
+<li>Hitac uništava jednog običnog neprijatelja (10 HP) ili bilo koji neprijateljski projektil. Bossovi su otporni: hitac se na njima zaustavi.</li>
+<li>Metak (rijetkost 4, +1, od razine 61, dok u spremniku ima mjesta); spremnik municije (rijetkost 6, +20 kapaciteta do 1000, od razine 61).</li>
+<li>Beskonačni način uvijek počinje s puškom i punim spremnikom.</li>
+</ul>
+<h3>Energija i nosna zraka (data/arsenal.json)</h3>
+<ul>
+<li>Cosmic Horror daje punu ćeliju energije od 50 (<code>bonusReward: energyStorage</code>). Svaka igra u beskonačnom načinu počinje s ćelijom od 50 ili većom iz hangara, punom; nastavak je ponovno puni.</li>
+<li>Reaktor: 2 energije/s između zamaha dok u ćeliji ima mjesta. Olupine: 5 energije uz 30% šanse.</li>
+<li>Nosna zraka, samo u beskonačnom načinu, drži <kbd>F</kbd> (kontroler Y ili lijevi okidač, gumb zrake na dodirnom zaslonu): zamah puca duž nosa dok je pritisnuto, najviše do trajanja i dok ima energije, zatim hlađenje; na kraju svakog zamaha bacanje za pregrijavanje zaključava je na 3 hlađenja. Šteti svakom neprijatelju i bossu čije tijelo dodiruje zraku, razmjerno udjelu energije koji je dobila.</li>
+<li>Svojstva dijele brojač <code>beamEnergy</code> (potrošena energija): domet 300 do 1470 px (LongBeam na 5000), širina 6 do 24 px (WideBeam na 6500), potrošnja 10 do 4/s (EnergyEfficient na 9000), pregrijavanje 25% do 3% (HeatSink na 13 000), trajanje 2 do 6 s (LongSweep na 19 000), hlađenje 8 do 2 s (HotThenNot na 28 000), šteta 30 do 120/s (IntenseHeat na 40 000). DualLaser na 75 000 dodaje dvije krilne zrake s najboljim vrijednostima; svaka troši energiju.</li>
+</ul>
+<h3>Rast ionskog pulsa i zvjezdane moći (data/arsenal.json)</h3>
+<ul>
+<li>Brojači <code>ionPulses</code> (ispaljeni pulsevi) i <code>starPowerSeconds</code> (aktivne sekunde) rastu u svim načinima; vrijednosti rastu samo u beskonačnom načinu.</li>
+<li>Ionski puls u beskonačnom načinu: polumjer 225 do 400 px (prekretnica 250), šteta 20 do 100 (prekretnica 400), nikad ispod vrijednosti kampanje koju zamjenjuje (pojačano: 300 px, 20). Bossovi u beskonačnom načinu primaju štetu pulsa umjesto fiksnih pogodaka.</li>
+<li>Zvjezdana moć u beskonačnom načinu: nema trenutnog uništenja dodirom ni odbijanja od bossa; aura prži svakog neprijatelja i bossa unutar svog polumjera uvećanog za njihovo tijelo, sa 50 do 200 štete u sekundi (prekretnica 1200) u 24 do 60 px (prekretnica 800). Takt prži sa svojstvima zarađenima prije njega.</li>
+</ul>
+<h3>Pogodnosti igre (data/endless.json)</h3>
+<ul>
+<li>Izlazak iz sektora mini-bossa nudi <code>perks.choices</code> (3) različite pogodnosti izvučene generatorom igre sa sjemenom; sesija ulazi u stanje <code>choosing</code> i simulacija ne napreduje dok se jedna ne odabere. Pogodnosti se zbrajaju po odabiru, traju kroz nastavke i ne spremaju se.</li>
+<li>Skupljač olupina: šanse za olupine metaka i energije puta 1 + 0,5 po odabiru (najviše 1). Kondenzator: reaktor puta 1 + 0,5. Oplata: punjenje štita puta 1 + 0,25. Magnet: polumjer skupljanja puta 1 + 0,5. Intendant: predmeti označeni s <code>consumable</code> (komplet za zavarivanje, metak, baterija, paket metaka) bacaju se jedan stupanj rjeđosti niže po odabiru, najniže 1, s vremenom čekanja i oporavkom te rjeđosti.</li>
+<li>Zaštita ravnoteže: <code>tests/unit/balance.test.ts</code> iz podatkovnih datoteka izvodi sate do prekretnica, prihod od predmeta, trajanje nadogradnji i pogotke do uništenja.</li>
+</ul>
+<h3>Majstorstvo i profil hangara</h3>
+<ul>
+<li>Svako svojstvo koje raste slijedi s(n) = početak + (najbolje - početak) min(1, n / N)^0,6, uz n uporaba i prekretnicu N (<code>masteryExponent</code>).</li>
+<li>Staze StarBlastera dijele brojač <code>blasterShots</code>: domet 200 do 1470 px (badge UltraLongRange na 10 000), vrijeme između hitaca 1 do 0,1 s (FullBurst na 15 000), brzina metka 400 do 1600 px/s (SupersonicAmmo na 20 000), šteta 10 do 40 HP (StarCoreAmmo na 25 000).</li>
+<li>Hici se broje u svakom načinu; kampanja koristi početne vrijednosti, beskonačni način krivulju.</li>
+<li>Profil hangara (<code>star-eater:v1:hangar</code>, verzija 3) čuva brojače, badgeve, najveći spremnik, najveću ćeliju energije i nadogradnje broda (najveći štit, punjenje štita, najveći trup); nikad ne pada. Spremanja verzije 2 prelaze bez ćelije energije. Spremanja verzije 1 prelaze bez nadogradnji broda. Sprema se nakon svake prijeđene razine, bossa, badgea, kraja igre, pobjede i izlaska; igre za vježbu se ne spremaju. Beskonačni način vraća spremljeni spremnik, pun.</li>
+</ul>
+</section>
+<section id="enemies" aria-labelledby="enemies-h"><h2 id="enemies-h">4. Neprijatelji</h2><p>HP se broji u desetinama pogotka: osnovni pogodak Ion Pulsea skida 10 HP, pa neprijatelj s 20 HP treba dva pogotka.</p><div class="table-wrap"><table><caption>Svojstva neprijatelja iz data/enemies.json</caption><thead><tr><th scope="col">Neprijatelj</th><th scope="col">Prva razina</th><th scope="col">Zdravlje</th><th scope="col">Bodovi</th><th scope="col">Napad</th><th scope="col">Kretanje</th><th scope="col">Brzina (px/s)</th><th scope="col">Punjenje (s)</th><th scope="col">Točkice</th></tr></thead><tbody><tr><th scope="row">Nabijač, <span class="swatch swatch-teal"></span>tirkizni</th><td class="num">1</td><td class="num">10</td><td class="num">10</td><td>Nabijanje: zaleti se pa juri u ravnoj crti</td><td>luta, pa juriša</td><td class="num">90</td><td class="num">5,0</td><td class="num">1</td></tr><tr><th scope="row">Strijelac, <span class="swatch swatch-teal"></span>tirkizni</th><td class="num">4</td><td class="num">10</td><td class="num">25</td><td>Ispaljuje rafal metaka</td><td>prelijeće arenu bočno</td><td class="num">90</td><td class="num">4,5</td><td class="num">1</td></tr><tr><th scope="row">Laserski strijelac, <span class="swatch swatch-teal"></span>tirkizni</th><td class="num">7</td><td class="num">10</td><td class="num">40</td><td>Ispaljuje najavljenu lasersku zraku</td><td>prelijeće arenu bočno</td><td class="num">70</td><td class="num">4,2</td><td class="num">1</td></tr><tr><th scope="row">Razarač, <span class="swatch swatch-teal"></span>tirkizni</th><td class="num">11</td><td class="num">20</td><td class="num">60</td><td>Izmjenjuje rafale metaka i laserske zrake</td><td>stalno te pritišće</td><td class="num">50</td><td class="num">3,6</td><td class="num">1</td></tr><tr><th scope="row">Nabijač, <span class="swatch swatch-silver"></span>srebrni</th><td class="num">16</td><td class="num">20</td><td class="num">12</td><td>Nabijanje: zaleti se pa juri u ravnoj crti</td><td>izmjenjuje potjeru i zastoje</td><td class="num">80</td><td class="num">6,0</td><td class="num">2</td></tr><tr><th scope="row">Strijelac, <span class="swatch swatch-silver"></span>srebrni</th><td class="num">19</td><td class="num">20</td><td class="num">28</td><td>Ispaljuje rafal metaka</td><td>kruži oko tebe</td><td class="num">75</td><td class="num">4,5</td><td class="num">2</td></tr><tr><th scope="row">Laserski strijelac, <span class="swatch swatch-silver"></span>srebrni</th><td class="num">22</td><td class="num">20</td><td class="num">45</td><td>Ispaljuje najavljenu lasersku zraku</td><td>pokušava ostati iza tebe</td><td class="num">60</td><td class="num">5,0</td><td class="num">2</td></tr><tr><th scope="row">Razarač, <span class="swatch swatch-silver"></span>srebrni</th><td class="num">26</td><td class="num">30</td><td class="num">65</td><td>Izmjenjuje rafale metaka i laserske zrake</td><td>pokušava ostati iza tebe</td><td class="num">40</td><td class="num">4,5</td><td class="num">2</td></tr><tr><th scope="row">Nabijač, <span class="swatch swatch-blue"></span>plavi</th><td class="num">31</td><td class="num">10</td><td class="num">15</td><td>Nabijanje: zaleti se pa juri u ravnoj crti</td><td>stalno te pritišće</td><td class="num">120</td><td class="num">3,5</td><td class="num">3</td></tr><tr><th scope="row">Strijelac, <span class="swatch swatch-blue"></span>plavi</th><td class="num">34</td><td class="num">10</td><td class="num">32</td><td>Ispaljuje rafal metaka</td><td>leti u osmicama</td><td class="num">110</td><td class="num">2,6</td><td class="num">3</td></tr><tr><th scope="row">Laserski strijelac, <span class="swatch swatch-blue"></span>plavi</th><td class="num">37</td><td class="num">10</td><td class="num">50</td><td>Ispaljuje najavljenu lasersku zraku</td><td>ide onamo kamo ti ideš</td><td class="num">90</td><td class="num">3,0</td><td class="num">3</td></tr><tr><th scope="row">Razarač, <span class="swatch swatch-blue"></span>plavi</th><td class="num">41</td><td class="num">20</td><td class="num">70</td><td>Izmjenjuje rafale metaka i laserske zrake</td><td>ide onamo kamo ti ideš</td><td class="num">65</td><td class="num">2,6</td><td class="num">3</td></tr><tr><th scope="row">Nabijač, <span class="swatch swatch-pink"></span>ružičasti</th><td class="num">46</td><td class="num">10</td><td class="num">18</td><td>Nabijanje: zaleti se pa juri u ravnoj crti</td><td>obiđe ti u bok prije napada</td><td class="num">140</td><td class="num">2,0</td><td class="num">4</td></tr><tr><th scope="row">Strijelac, <span class="swatch swatch-pink"></span>ružičasti</th><td class="num">49</td><td class="num">10</td><td class="num">35</td><td>Ispaljuje rafal metaka</td><td>obiđe ti u bok prije napada</td><td class="num">130</td><td class="num">1,8</td><td class="num">4</td></tr><tr><th scope="row">Laserski strijelac, <span class="swatch swatch-pink"></span>ružičasti</th><td class="num">52</td><td class="num">10</td><td class="num">55</td><td>Ispaljuje najavljenu lasersku zraku</td><td>obiđe ti u bok prije napada</td><td class="num">110</td><td class="num">2,2</td><td class="num">4</td></tr><tr><th scope="row">Razarač, <span class="swatch swatch-pink"></span>ružičasti</th><td class="num">56</td><td class="num">20</td><td class="num">75</td><td>Izmjenjuje rafale metaka i laserske zrake</td><td>obiđe ti u bok prije napada</td><td class="num">90</td><td class="num">1,8</td><td class="num">4</td></tr></tbody></table></div></section>
+<section id="levels" aria-labelledby="levels-h"><h2 id="levels-h">5. Napredovanje kroz razine</h2>
+<p>Kampanja teče u četiri čina po bojama; svaki čin tim redom uvodi nabijača, strijelca, laserskog strijelca i razarača. Najmanje 70% populacije svake razine čini njezina nova vrsta; ostatak se izmjenjuje među 4 vrste uvedene neposredno prije nje. Indeks neprijatelja (1 do 16) je taj redoslijed uvođenja.</p>
+<div class="table-wrap"><table><caption>Razine 1 do 75</caption><thead><tr><th scope="col">Razine</th><th scope="col">Sadržaj</th><th scope="col">Neprijatelja po razini</th><th scope="col">Žetoni napada</th></tr></thead><tbody><tr><th scope="row">1 do 3</th><td>Novo: tirkizni nabijač</td><td>3, 6, 10</td><td class="num">2</td></tr><tr><th scope="row">4 do 6</th><td>Novo: tirkizni strijelac</td><td>3, 6, 10</td><td class="num">2</td></tr><tr><th scope="row">7 do 10</th><td>Novo: tirkizni laserski strijelac</td><td>3, 4, 6, 10</td><td class="num">2</td></tr><tr><th scope="row">11 do 14</th><td>Novo: tirkizni razarač</td><td>3, 4, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">15</th><td>Boss: Zapovjednik meteora</td><td>-</td><td class="num">1</td></tr><tr><th scope="row">16 do 18</th><td>Novo: srebrni nabijač</td><td>3, 6, 10</td><td class="num">2</td></tr><tr><th scope="row">19 do 21</th><td>Novo: srebrni strijelac</td><td>3, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">22 do 25</th><td>Novo: srebrni laserski strijelac</td><td>3, 4, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">26 do 29</th><td>Novo: srebrni razarač</td><td>3, 4, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">30</th><td>Boss: Kosac lubanja</td><td>-</td><td class="num">1</td></tr><tr><th scope="row">31 do 33</th><td>Novo: plavi nabijač</td><td>3, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">34 do 36</th><td>Novo: plavi strijelac</td><td>3, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">37 do 40</th><td>Novo: plavi laserski strijelac</td><td>3, 4, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">41 do 44</th><td>Novo: plavi razarač</td><td>3, 4, 6, 10</td><td class="num">4</td></tr><tr><th scope="row">45</th><td>Boss: Stroj</td><td>-</td><td class="num">1</td></tr><tr><th scope="row">46 do 48</th><td>Novo: ružičasti nabijač</td><td>3, 6, 10</td><td class="num">3</td></tr><tr><th scope="row">49 do 51</th><td>Novo: ružičasti strijelac</td><td>3, 6, 10</td><td class="num">4</td></tr><tr><th scope="row">52 do 55</th><td>Novo: ružičasti laserski strijelac</td><td>3, 4, 5, 7</td><td class="num">3</td></tr><tr><th scope="row">56 do 59</th><td>Novo: ružičasti razarač</td><td>3, 4, 6, 8</td><td class="num">3</td></tr><tr><th scope="row">60</th><td>Boss: Biohazard titan</td><td>-</td><td class="num">1</td></tr><tr><th scope="row">61 do 74</th><td>Mješovito: sve vrste, s naglaskom na kasnije</td><td>6 do 16</td><td class="num">4</td></tr><tr><th scope="row">75</th><td>Boss: Kozmički užas</td><td>-</td><td class="num">1</td></tr></tbody></table></div>
+</section>
+<section id="bosses" aria-labelledby="bosses-h"><h2 id="bosses-h">6. Bossovi</h2>
+<p>Faze se mijenjaju na 66% i 33% zdravlja, uz prijelaz od 1,5 s. Najave nikad ne traju kraće od 0,4 s. Nijedan napad se ne ponavlja tri puta zaredom. Ranjivost udvostručuje štetu.</p>
+<div class="table-wrap"><table><caption>Bossovi iz data/bosses.json</caption><thead><tr><th scope="col">Boss</th><th scope="col">Razina</th><th scope="col">Zdravlje</th><th scope="col">Šteta bombe</th><th scope="col">Nagrada</th><th scope="col">Napadi po fazi</th></tr></thead><tbody><tr><th scope="row">Zapovjednik meteora</th><td class="num">15</td><td class="num">200</td><td class="num">10</td><td>Radar</td><td>1: meteorSpread, orbitalStrike<br>2: meteorSpread, orbitalStrike, bigMeteor<br>3: meteorSpread, orbitalStrike, bigMeteor</td></tr><tr><th scope="row">Kosac lubanja</th><td class="num">30</td><td class="num">500</td><td class="num">10</td><td>Štit</td><td>1: skullBarrage, reaperSweep<br>2: skullBarrage, reaperSweep, deathSpiral<br>3: skullBarrage, reaperSweep, deathSpiral</td></tr><tr><th scope="row">Stroj</th><td class="num">45</td><td class="num">1000</td><td class="num">20</td><td>Ionski puls</td><td>1: rotatingLasers, missileBarrage<br>2: rotatingLasers, missileBarrage, laserGrid<br>3: rotatingLasers, missileBarrage, laserGrid</td></tr><tr><th scope="row">Biohazard titan</th><td class="num">60</td><td class="num">2000</td><td class="num">30</td><td>Pojačana moć + spremnik municije</td><td>1: summon, toxicClouds, acidRain<br>2: summon, toxicClouds, acidRain<br>3: summon, toxicClouds, acidRain</td></tr><tr><th scope="row">Kozmički užas</th><td class="num">75</td><td class="num">5000</td><td class="num">50</td><td>Beskonačni način</td><td>1: tentacleWhip, cosmicRay, voidBlast<br>2: tentacleWhip, cosmicRay, voidBlast, meteorSpread, blackHole, summon<br>3: tentacleWhip, cosmicRay, voidBlast, meteorSpread, blackHole, summon, skullBarrage, realityWarp</td></tr></tbody></table></div>
+</section>
+<section id="endless" aria-labelledby="endless-h"><h2 id="endless-h">7. Beskonačni način</h2>
+<ul>
+<li>Počinje na razini 76 sa svim moćima i StarBlasterom. Neka je e = razina - 75.</li>
+<li>Populacija min(16, 8 + floor((e - 1) / 4)); brzina x min(1,4, 1 + 0,008 e); punjenje x max(0,65, 1 - 0,007 e); zdravlje neprijatelja x (1 + 0,04 e) (<code>enemyHpGrowthPerSector</code>); bodovi za uništenje x (1 + 0,02 e).</li>
+<li>Preživljavanje (<code>data/endless.json</code>): nema života. Štit 100 (najviše 500, puni se 4/s nakon 3 s bez štete), trup 100 (najviše 500, nikad se ne puni). Šteta troši štit, zatim trup; trup 0 znači kraj igre. Moć štita i neranjivost i dalje blokiraju sve.</li>
+<li>Šteta u sektoru 1, x (1 + 0,01 (e - 1)): dodir 25 uz 0,5 s zaštite, metak 10, meteor, veliki meteor ili projektil 20, bilo koji projektil bossa 20, dodir bossa 50, zrake i opasnosti 30/s.</li>
+<li>Sektori: normalna razina završava na 2 uništenja po neprijatelju u valu ili nakon 90 s aktivne igre; nema zlatnih zvijezda ni niza zvijezda. Bodovi: uništenja, bonus za prijeđenu razinu i bonus bez pogotka.</li>
+<li>Uništenja: metak iz olupine 50% dok u spremniku ima mjesta; ljubičasta zvijezda za 25 uništenja bez štete. Tvornica municije: 1 metak svake 2 s dok u spremniku ima mjesta.</li>
+<li>Bossovi u beskonačnom načinu primaju štetu StarBlastera; azurna bomba oduzima 10% najvećeg zdravlja. Bossovi ispuštaju komplet za zavarivanje umjesto crvene rakete.</li>
+<li>Tablica pojavljivanja (potezi od 15 s, najviše 3 dobitnika, punjenje i oporavak po rijetkosti): zelena zvijezda 2, plava zvijezda 3, komplet za zavarivanje 3 (+30 trupa), metak 4 (+1), spremnik municije 6, paket metaka 7 (+5), baterija 6 (+50 energije), banka baterija 7 (+50 kapaciteta energije, do 5000), oplata trupa 7 (+10 najvećeg trupa), nadogradnja štita 8 (+10 najvećeg štita, +0,4/s), Save token 5 i Load token 5 (samo prijavljeni asovi, dok račun ima manje od 5; Worker prihvaća jedan dobitak svake vrste na 190 s igre). Nema crvene rakete. Predmet se izvlači samo kad može pomoći.</li>
+<li>Mini-bossovi svakih 15 razina od 90, s 30% zdravlja; nasumični od 106; 20% šanse za dva od 120.</li>
+<li>Kontrolne točke na razini 76 i nakon svake prijeđene razine s mini-bossom. Nastavci postoje samo u beskonačnom načinu; kampanja ih nema. Nastavak vraća pun štit i trup.</li>
+</ul>
+</section>
+<section id="leaderboard" aria-labelledby="leaderboard-h"><h2 id="leaderboard-h">8. Zajednička ljestvica</h2>
+<p>Igra na početku igre traži od Workera kartu igre, a po završetku šalje rezultat. Bez podešenog URL-a Workera igra radi potpuno bez mreže, s lokalnim najboljim rezultatima.</p>
+<div class="table-wrap"><table><caption>API ljestvice (verzija v1)</caption><thead><tr><th scope="col">Ruta</th><th scope="col">Namjena</th><th scope="col">Pogreške</th></tr></thead><tbody>
+<tr><th scope="row"><code>POST /v1/runs</code></th><td>Izdaje kartu igre: id, sjeme, način, vrijedi 24 h</td><td>400, 429</td></tr>
+<tr><th scope="row"><code>POST /v1/scores</code></th><td>Šalje završenu igru jednom po karti; vraća sveukupni i tjedni poredak</td><td>400, 404, 409, 410, 422, 429</td></tr>
+<tr><th scope="row"><code>GET /v1/boards/:board?limit=N</code></th><td>Čita campaign, endless, weekly-campaign, weekly-endless, assist-campaign ili assist-endless (limit 1 do 100, predmemorija 30 s)</td><td>400, 404</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Uvjerljivost:</strong> broj pobijeđenih bossova mora odgovarati razini, vrijeme igre mora biti barem 12 s po razini i 30 s po bossu i ne smije premašiti starost karte, a bodovi moraju ostati ispod gornje granice izvedene iz podatkovnih datoteka. Nastavci vrijede samo nakon dolaska u beskonačni način.</li>
+<li><strong>Pravila:</strong> svaki spremljeni rezultat bilježi verziju pravila (<code>SCORE_RULESET</code>, trenutno 2). Ljestvice beskonačnog načina prikazuju samo pravila 2, jer rezultati beskonačnog načina sa životima nisu usporedivi; ljestvice kampanje prikazuju sve verzije.</li>
+<li><strong>Ograničenja zlouporabe:</strong> 20 karata i 20 slanja na sat po klijentu; adrese klijenata pohranjuju se samo kao SHA-256 sažeci sa soli; CORS dopušta samo podešena izvorišta.</li>
+<li><strong>Imena:</strong> 1 do 12 slova, brojki, razmaka, <code>-</code> ili <code>_</code>; blokirane riječi (uz normalizirane zamjene brojkama i dijakritike) postaju numerirano ime pilota.</li>
+<li><strong>Zadržavanje:</strong> dnevni cron poništava zastarjele karte i nakon 7 dana briše neposlane igre.</li>
+</ul>
+</section>
+<section id="fairness" aria-labelledby="fairness-h"><h2 id="fairness-h">9. Invarijante poštene igre</h2>
+<div class="table-wrap"><table><caption>Invarijante i kako ih testovi provjeravaju</caption><thead><tr><th scope="col">Oznaka</th><th scope="col">Invarijanta</th><th scope="col">Stanje</th></tr></thead><tbody>
+<tr><th scope="row">F1</th><td>Neprijatelji se pojavljuju najmanje 300 px od igrača kroz 10 000 pojavljivanja</td><td>Prolazi</td></tr>
+<tr><th scope="row">F2</th><td>Svaka najava i zalet traju najmanje 0,4 s</td><td>Prolazi</td></tr>
+<tr><th scope="row">F3</th><td>Brzina praćenja zrake najviše je 0,9 x brzina igrača / duljina zrake; kozmička zraka je izuzeta, ali joj se mora moći pobjeći unutar 400 px od bossa</td><td>Prolazi</td></tr>
+<tr><th scope="row">F4</th><td>Navođeni projektili sporiji su od igrača</td><td>Prolazi</td></tr>
+<tr><th scope="row">F5</th><td>Gravitacijsko privlačenje najviše je pola brzine igrača</td><td>Prolazi</td></tr>
+<tr><th scope="row">F6</th><td>Zamasi, mreže i trake ostavljaju procjep od najmanje 96 px</td><td>Prolazi</td></tr>
+<tr><th scope="row">F7</th><td>Nikad dva izgubljena života unutar 2,0 s; zraka koja oduzme život se gasi</td><td>Prolazi</td></tr>
+<tr><th scope="row">F8</th><td>Neprijatelja koji napadaju nikad nema više od žetona napada razine</td><td>Prolazi</td></tr>
+<tr><th scope="row">F9</th><td>Svakog bossa moguće je pobijediti samo bombama unutar 360 s</td><td>Prolazi</td></tr>
+<tr><th scope="row">F10</th><td>Neprijateljski projektili ostaju ispod ograničenja</td><td>Prolazi</td></tr>
+<tr><th scope="row">F11</th><td>Skriptirani bot prelazi svaku razinu od 1 do 74</td><td>Svih 70 običnih razina, svaka unutar deset pokušaja sa zadanim sjemenom</td></tr>
+</tbody></table></div>
+</section>
+<section id="music" aria-labelledby="music-h"><h2 id="music-h">10. Glazba</h2>
+<p>Jedna izvorna elektro synth-pop tema u a-molu (petlja od 16 taktova u šesnaestinkama: Am, F, G, zatim Dm, Am, F, G, Am) aranžirana je u verziju za svaki kontekst. Partitura su podaci (<code>data/music.json</code>) koje izvodi sekvencer s predviđanjem na Web Audio, pa su petlje besprijekorne i nisu potrebne zvučne datoteke. Metronom u Web Workeru hrani raspoređivač i kad su mjerači vremena stranice usporeni. Faze bossa 2 i 3 dodaju slojeve intenziteta. Tema se vrti bez prekida dok ne stigne boss i vraća se nakon njega; svira i na naslovnom ekranu i njegovim prozorima, Najbolji rezultati sviraju pobjedničku temu, a Kraj igre svira sumornu verziju dok se igra ne nastavi ili završi. Zvučni efekti su 25 snimki (Opus, AAC ili MP3, uključujući petlju motora) i 15 sintetiziranih zvukova, a svaka snimka ima sintetiziranu zamjenu. Pauza ili skrivanje stranice na bilo kojem ekranu zaustavlja sav zvuk.</p>
+<div class="table-wrap"><table><caption>Glazbene verzije iz data/music.json</caption><thead><tr><th scope="col">Verzija</th><th scope="col">Svira</th><th scope="col">BPM</th><th scope="col">Tonalitet</th><th scope="col">Slojevi</th><th scope="col">Prepoznatljivi zvuk</th></tr></thead><tbody><tr><th scope="row"><code>level</code></th><td>Razine 1 do 74, naslovni ekran</td><td class="num">120</td><td>a-mol</td><td class="num">1</td><td>Sekvencerski bas, gudački pad, arpeggio trzalice, vokoderski glavni glas, elektronički bubnjevi</td></tr><tr><th scope="row"><code>endless</code></th><td>Beskonačne razine</td><td class="num">126</td><td>d-mol</td><td class="num">1</td><td>Oktavni bas, hi-hat u šesnaestinkama, računalni zvučni signali, preoblikovana melodija</td></tr><tr><th scope="row"><code>victory</code></th><td>Pobjeda, Najbolji rezultati</td><td class="num">112</td><td>a-mol</td><td class="num">1</td><td>Svijetli kvadratni glavni glas preko bubnja, basa, pada i arpeggia</td></tr><tr><th scope="row"><code>gameOver</code></th><td>Prozor Kraj igre</td><td class="num">66</td><td>fis-mol</td><td class="num">1</td><td>Spori trokutasti glavni glas, tamni padovi, duboki bordun, otkucaji srca</td></tr><tr><th scope="row"><code>boss.meteorCommander</code></th><td>Zapovjednik meteora (razina 15)</td><td class="num">128</td><td>a-mol</td><td class="num">3</td><td>Padajući zvukovi meteora</td></tr><tr><th scope="row"><code>boss.skullReaper</code></th><td>Kosac lubanja (razina 30)</td><td class="num">134</td><td>b-mol</td><td class="num">3</td><td>Jeziva razgođena zvonolika kontramelodija</td></tr><tr><th scope="row"><code>boss.theMachine</code></th><td>Stroj (razina 45)</td><td class="num">140</td><td>h-mol</td><td class="num">3</td><td>Laserski udari i robotski glavni glas s vibratom</td></tr><tr><th scope="row"><code>boss.biohazardTitan</code></th><td>Biohazard titan (razina 60)</td><td class="num">146</td><td>c-mol</td><td class="num">3</td><td>Acid bas linija s rezonantnim pomičnim filtrom</td></tr><tr><th scope="row"><code>boss.cosmicHorror</code></th><td>Kozmički užas (razina 75)</td><td class="num">154</td><td>g-mol</td><td class="num">3</td><td>Razgođeni pilasti bordun, breakbeat, šumni uzlaz, pilasti glavni glas</td></tr></tbody></table></div>
+</section>
+<section id="a11y" aria-labelledby="a11y-h"><h2 id="a11y-h">11. Pristupačnost</h2>
+<ul>
+<li>Svaki prozor je izvorni modalni <code>dialog</code> s vraćanjem fokusa; Escape zatvara samo prozore koji ne traže izričit odabir.</li>
+<li>Vrijednosti na ekranu su označeni tekst; pristojna živa regija najavljuje događaje najviše svakih 500 ms.</li>
+<li>Najave uz boju koriste i oblik i uzorak; verzije neprijatelja imaju točkice.</li>
+<li>Postavka pritiska za pucanje (<code>holdToggle</code>, isključena prema zadanim postavkama; starija spremanja učitavaju se s njom isključenom) pretvara držanje pucanja i zrake u zasun koji se pokreće i zaustavlja pritiskom (<code>js/modules/input/hold-toggle.ts</code>).</li>
+<li>Postavka Smanji kretanje (isključena prema zadanim postavkama; postavka sustava se ne prati, jer je kretanje bit igre) umiruje CSS zvjezdano nebo, lebdenje i njihanje predmeta, scene bossova i završne scene, smanjuje plamen potisnika i zaustavlja tresenje. Treptanja i upozorenja ostaju na 2 u sekundi, a poraz bossa daje jedan bljesak.</li>
+<li>Promjenjive tipke, unos tipkovnicom, dodirom i gamepadom, smanjeno kretanje, opcija čitljivijeg fonta i prekidač za obrtanje kontrola.</li>
+<li>Pauzira se pri promjeni kartice ili gubitku fokusa; zvuk je zaustavljen dok je stranica skrivena.</li>
+</ul>
+</section>
+<section id="testing" aria-labelledby="testing-h"><h2 id="testing-h">12. Testiranje i kvaliteta</h2>
+<ul>
+<li><strong>Vitest</strong> jedinični, integracijski i DOM testovi (jsdom) pokrivaju jezgru, konfiguraciju, napredovanje, borbu, predmete, moći, bossove, pohranu, usklađenost prijevoda, klijent ljestvice, Worker i cjeloviti prolaz od klijenta do Workera na SQLite bazi u memoriji (sql.js) sa stvarnim migracijama.</li>
+<li>Simulacijski testovi bez prikaza provjeravaju determinizam i invarijante poštene igre pomoću skriptiranog bota.</li>
+<li>Prag pokrivenosti linija 80%.</li>
+<li><code>npm run check</code> pokreće provjeru tipova, ESLint (strogo, s provjerom tipova, nula upozorenja), Stylelint, html-validate i testove. CI ga pokreće na svakom pull requestu.</li>
+</ul>
+</section>
+
+      </main>
+    </div>
+    <footer class="doc-footer">
+      <p>Star Eater Retro. Font: Press Start 2P (SIL Open Font License). Ikone: Font Awesome Free (CC BY 4.0).</p>
+    </footer>
+  </body>
+</html>
