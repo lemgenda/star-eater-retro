@@ -2,9 +2,11 @@
 # cPanel Git Version Control deployment (docs/hosting-lemgenda.md). The
 # workflow deploy-cpanel.yml copies this file to the root of the `deploy`
 # branch as .cpanel.yml. It only writes inside the game's folder, so the
-# rest of the site is untouched.
+# rest of the site is untouched. The host has no rsync, so the folder is
+# emptied and the build copied in with tar, leaving out the git files.
 deployment:
   tasks:
-    - export DEPLOYPATH="$HOME/public_html/merry-fucking-xmas/"
+    - export DEPLOYPATH="$HOME/public_html/merry-fucking-xmas"
     - mkdir -p "$DEPLOYPATH"
-    - rsync -a --delete --exclude=.git --exclude=.cpanel.yml --exclude=update.sh ./ "$DEPLOYPATH"
+    - find "$DEPLOYPATH" -mindepth 1 -delete
+    - tar --exclude=./.git --exclude=./.cpanel.yml --exclude=./update.sh -cf - . | tar -xf - -C "$DEPLOYPATH"

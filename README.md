@@ -23,6 +23,22 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.26.3] - 2026-12-12
+
+#### Pathologies & Remediations (v0.26.3)
+
+- **[PATHOLOGY-NEW] cPanel Deployment Fails Without rsync**
+  (`deploy/cpanel.yml`)
+  - **Symptom / Recognition**: the deployment log
+    (`~/.cpanel/logs/*_git_deploy.log`) shows `rsync: command not found`,
+    exit code 127, and the game folder stays empty.
+  - **Root Cause**: the hosting server has no `rsync`.
+  - **Remediation**: the task empties the game folder with
+    `find -mindepth 1 -delete` and copies the build with a `tar` pipe that
+    leaves out `.git`, `.cpanel.yml` and `update.sh`.
+  - **Verification**: a cPanel **Deploy HEAD Commit** fills
+    `public_html/merry-fucking-xmas/`.
+
 ### [v0.26.2] - 2026-12-12
 
 #### Pathologies & Remediations (v0.26.2)
@@ -143,7 +159,7 @@ leaderboard; without it the game plays offline with local high scores.
   - **Mechanism**: on every push to `main` the workflow runs the checks,
     builds with `SITE_API_URL` and commits `dist` plus `.cpanel.yml` to
     the `deploy` branch; cPanel Git Version Control pulls it and copies
-    the files into `public_html/merry-fucking-xmas/` with `rsync`. A cron
+    the files into `public_html/merry-fucking-xmas/` (with `tar`). A cron
     job can run `update.sh` (`deploy/cpanel-update.sh`) to pull and
     deploy each new build.
   - **Control Planes**: GitHub variable `SITE_API_URL` | cPanel Git
