@@ -1,0 +1,7 @@
+# The game folder on the cPanel site (docs/hosting-lemgenda.md). The site's
+# own .htaccess strips ".html" from addresses; its rules would also apply
+# here and send index.html into a redirect loop, so this folder turns
+# rewriting off and serves its files as they are.
+RewriteEngine Off
+DirectoryIndex index.html
+Options -Indexes
