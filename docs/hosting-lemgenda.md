@@ -112,6 +112,10 @@ the result to the `deploy` branch, which cPanel pulls.
 If the document root of `lemgenda.hr` is not `public_html`, change
 `DEPLOYPATH` in `deploy/cpanel.yml`.
 
+The build also carries a `.htaccess` (`deploy/htaccess`) for the game
+folder: the site's own rules strip `.html` from addresses, which would
+loop on `index.html`, so the folder turns rewriting off.
+
 ## 6. First admin
 
 1. Open the game, choose **Sign in**, then **Create account**, and finish

@@ -23,6 +23,24 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.26.2] - 2026-12-12
+
+#### Pathologies & Remediations (v0.26.2)
+
+- **[PATHOLOGY-NEW] Site Rewrite Rules Loop on the Game's index.html**
+  (`deploy/htaccess`, `.github/workflows/deploy-cpanel.yml`)
+  - **Symptom / Recognition**: `/merry-fucking-xmas/index.html` answers
+    301 to `/merry-fucking-xmas/index`, which answers 301 back to
+    `index.html`; the folder itself shows the site's 403 page.
+  - **Root Cause**: the `.htaccess` of the main `lemgenda.hr` site strips
+    `.html` from addresses, and Apache applies it to every subfolder,
+    including the game's.
+  - **Remediation**: the deploy branch now carries `.htaccess` for the
+    game folder with `RewriteEngine Off`, `DirectoryIndex index.html` and
+    `Options -Indexes`; `rsync` copies it with the build.
+  - **Verification**: after deploy, `curl -I` on
+    `https://www.lemgenda.hr/merry-fucking-xmas/` answers 200.
+
 ### [v0.26.1] - 2026-12-12
 
 #### Pathologies & Remediations (v0.26.1)
