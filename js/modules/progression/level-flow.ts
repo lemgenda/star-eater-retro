@@ -71,16 +71,16 @@ export function advanceLevel(world: World): void {
   startLevel(world);
 }
 
-/** Highest level an invincible Endless test run may jump to. */
+/** Highest level an Endless warp test run may jump to. */
 export const ENDLESS_JUMP_SPAN = 900;
 
 /**
- * Admin level jump (accounts design Section 5): only in an invincible
- * practice run, to the start of a campaign level or an Endless level.
+ * Admin warp (accounts design Section 5): only in a warp practice run, to
+ * the start of a campaign level or an Endless level.
  * Returns false and changes nothing when the jump is not allowed.
  */
 export function jumpToLevel(world: World, level: number): boolean {
-  if (world.options.invincible !== true || !isRunning(world)) return false;
+  if (world.options.warp !== true || !isRunning(world)) return false;
   const endlessStart = world.config.progression.endless.startLevel;
   const [min, max] = world.run.mode === 'campaign' ? [1, campaignEnd(world.config)] : [endlessStart, endlessStart + ENDLESS_JUMP_SPAN];
   if (!Number.isInteger(level) || level < min || level > max) return false;

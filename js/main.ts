@@ -23,7 +23,7 @@ import { LeaderboardService, type SubmitOutcome } from './modules/leaderboard/le
 import { deviceBest, loadHighScores } from './modules/persistence/high-scores.ts';
 import { loadMeta } from './modules/persistence/meta-progress.ts';
 import { loadProfile } from './modules/profile/hangar-profile.ts';
-import { loadSettings, saveSettings, type Settings } from './modules/persistence/settings.ts';
+import { NO_ADMIN_PLAY, loadSettings, saveSettings, type Settings } from './modules/persistence/settings.ts';
 import { browserStorage } from './modules/persistence/storage-port.ts';
 import { Effects } from './modules/render/effects.ts';
 import { Renderer } from './modules/render/renderer.ts';
@@ -36,14 +36,12 @@ import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
 import { AccountBar } from './modules/ui/account-bar.ts';
 import { IntroName } from './modules/ui/intro-name.ts';
-import { AdminPlayTools } from './modules/ui/admin-play-tools.ts';
 import { CloudProgressView, isSaveSlot } from './modules/ui/cloud-progress-view.ts';
 import { slotNumber } from './modules/ui/save-slots-view.ts';
 import { StatsApi } from './modules/accounts/stats-api.ts';
 import { loadShipLook, saveShipLook } from './modules/accounts/ship-look.ts';
 import { StatTracker } from './modules/stats/stat-tracker.ts';
 import { achievementName } from './modules/ui/achievement-text.ts';
-import { LevelJumpInput, LEVEL_JUMP_PAUSE_MS } from './modules/input/level-jump.ts';
 import { pickLocale, setLocale, t } from './modules/ui/i18n.ts';
 import { ModalController } from './modules/ui/modal-controller.ts';
 import { Parallax } from './modules/ui/parallax.ts';
@@ -106,7 +104,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
   // Accounts share the leaderboard Worker; without one the game stays local only.
-  const playTools = new AdminPlayTools();
+  // Admin test options live in Settings; they count only for accounts with the devTools right.
+  let adminAvailable = false;
   let cloud: CloudProgressView | null = null;
   let introName: IntroName | null = null;
   const accountBar =
@@ -116,7 +115,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
           url,
           modals,
           (me) => {
-            playTools.setAvailable(me?.rights.includes('devTools') === true);
+            adminAvailable = me?.rights.includes('devTools') === true;
             void cloud?.accountChanged(me);
             introName?.sync();
           },
@@ -175,7 +174,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     saveSettings(storage, settings);
     applySettings();
   };
-  const settingsModal = new SettingsModal({ get: () => settings, change: changeSettings });
+  const settingsModal = new SettingsModal({ get: () => settings, change: changeSettings, admin: () => adminAvailable });
   const perkModal = new PerkModal(config, modals);
 
   const session = new GameSession(config, leaderboard, storage, {
@@ -248,28 +247,32 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   };
 
   const keyboard = new KeyboardInput(window, {
-    bindings: () => settings.bindings,
+    // The warp key is an admin tool: for everyone else it stays unbound.
+    bindings: () => (adminAvailable ? settings.bindings : { ...settings.bindings, warp: ['', ''] }),
     enabled: () => session.state === 'playing' && !modals.anyOpen,
     onAction: (action) => {
       if (action === 'pause') togglePause();
       if (action === 'mute' && settings.singleKeyShortcuts) toggleMute();
+      if (action === 'warp') void openWarp();
     },
   });
-  let invincibleRun = false;
-  // Admin level jump: typed digits in an invincible practice run (the session refuses otherwise).
-  const levelJump = new LevelJumpInput();
-  const jump = (level: number | null): void => {
-    if (level !== null && session.jumpToLevel(level)) announcer.say(t('admin.jumped', { level }));
+  let warpRun = false;
+  // Admin warp: the warp key pauses the run and asks for a level (the session refuses outside a warp run).
+  const warpDialog = byId('dlg-warp', HTMLDialogElement);
+  const warpLevel = byId('warp-level', HTMLInputElement);
+  const openWarp = async (): Promise<void> => {
+    if (!warpRun || session.state !== 'playing') return;
+    session.pause();
+    audio.setPaused(true);
+    warpLevel.value = '';
+    const choice = await modals.open(warpDialog, { dismissable: true });
+    audio.setPaused(false);
+    session.resume();
+    if (choice !== 'warp') return;
+    const level = warpLevel.valueAsNumber;
+    if (session.jumpToLevel(level)) announcer.say(t('admin.jumped', { level }));
+    else announcer.say(t('warp.refused', { level: warpLevel.value }));
   };
-  window.addEventListener('keydown', (event) => {
-    if (!invincibleRun || session.state !== 'playing' || modals.anyOpen || event.repeat) return;
-    jump(levelJump.key(event.key, performance.now()));
-    if (levelJump.pending !== '') {
-      setTimeout(() => {
-        jump(levelJump.tick(performance.now()));
-      }, LEVEL_JUMP_PAUSE_MS);
-    }
-  });
   const touch = new TouchInput({
     stick: byId('touch-stick', HTMLElement),
     knob: byId('touch-knob', HTMLElement),
@@ -447,10 +450,12 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     // A finished or abandoned run may have grown the hangar: merge it into the account.
     void cloud?.sync.push();
     const choice = await waitForIntro();
-    const admin = playTools.read();
-    const invincible = dev.invincible || admin.invincible;
-    invincibleRun = invincible;
-    const startLevel = admin.startLevel ?? dev.startLevel;
+    const admin = adminAvailable ? settings.adminPlay : NO_ADMIN_PLAY;
+    const invincible = dev.invincible || admin.indestructible;
+    // The dev ?invincible run has always allowed level jumps.
+    const warp = dev.invincible || admin.warp;
+    warpRun = warp;
+    const startLevel = dev.startLevel;
     const parsed = playerNameSchema.safeParse(nameInput.value);
     const name = parsed.success ? parsed.data : fallbackName();
     // The nickname is not a guest name: keep the saved one for when the player signs out.
@@ -466,7 +471,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         return;
       }
       setText(byId('intro-saves-error', HTMLElement), '');
-      invincibleRun = false;
+      warpRun = false;
       session.resumeFrom({ name, options: { disableInversion: settings.disableInversion }, ...resumable });
       return;
     }
@@ -475,7 +480,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       mode: choice === 'endless' ? 'endless' : 'campaign',
       assist: assistInput.checked,
       name,
-      options: { disableInversion: settings.disableInversion, invincible },
+      options: { disableInversion: settings.disableInversion, invincible, warp, killerRam: admin.killerRam },
       ...(startLevel === null || choice === 'endless' ? {} : { startLevel }),
       ...(tokens === undefined ? {} : { tokens }),
     });

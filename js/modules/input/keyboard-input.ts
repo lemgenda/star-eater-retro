@@ -4,7 +4,7 @@ import type { Action } from '../persistence/settings.ts';
 export interface KeyboardOptions {
   bindings: () => Readonly<Record<Action, readonly string[]>>;
   enabled: () => boolean;
-  onAction: (action: 'pause' | 'mute') => void;
+  onAction: (action: 'pause' | 'mute' | 'warp') => void;
 }
 
 export class KeyboardInput {
@@ -36,7 +36,7 @@ export class KeyboardInput {
     event.preventDefault();
     if (!event.repeat && !this.#down.has(event.code)) this.#edges.add(action);
     this.#down.add(event.code);
-    if (!event.repeat && (action === 'pause' || action === 'mute')) this.#options.onAction(action);
+    if (!event.repeat && (action === 'pause' || action === 'mute' || action === 'warp')) this.#options.onAction(action);
   };
 
   readonly #onUp = (event: Event): void => {

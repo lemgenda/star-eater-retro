@@ -1,11 +1,38 @@
-/** Settings form: audio, accessibility, language and key remapping. */
-import { ACTIONS, DEFAULT_BINDINGS, type Action, type Settings } from '../persistence/settings.ts';
+/** Settings form: audio, accessibility, language, key remapping and admin test options. */
+import {
+  ACTIONS,
+  ADMIN_ACTIONS,
+  KEY_SETS,
+  SINGLE_KEY_ACTIONS,
+  defaultBindings,
+  type Action,
+  type Settings,
+} from '../persistence/settings.ts';
 import { byId, make, setText } from './dom.ts';
 import { t } from './i18n.ts';
 
 export interface SettingsModalOptions {
   get(): Settings;
   change(next: Settings): void;
+  /** True for accounts with the `devTools` right: shows the admin options and admin keys. */
+  admin(): boolean;
+}
+
+interface Slot {
+  readonly action: Action;
+  readonly set: number;
+}
+
+/** Binds `code` to one slot and frees it from every other slot, so no key does two things. */
+export function rebind(bindings: Settings['bindings'], slot: Slot, code: string): Settings['bindings'] {
+  const next = { ...bindings };
+  for (const action of ACTIONS) {
+    const pair = next[action];
+    next[action] = [pair[0] === code ? '' : pair[0], pair[1] === code ? '' : pair[1]];
+  }
+  const [first, second] = next[slot.action];
+  next[slot.action] = slot.set === 0 ? [code, second] : [first, code];
+  return next;
 }
 
 export class SettingsModal {
@@ -19,9 +46,13 @@ export class SettingsModal {
   readonly #font = byId('set-font', HTMLInputElement);
   readonly #single = byId('set-single', HTMLInputElement);
   readonly #holdToggle = byId('set-hold-toggle', HTMLInputElement);
+  readonly #adminTools = byId('set-admin', HTMLFieldSetElement);
+  readonly #indestructible = byId('set-admin-indestructible', HTMLInputElement);
+  readonly #warp = byId('set-admin-warp', HTMLInputElement);
+  readonly #killerRam = byId('set-admin-ram', HTMLInputElement);
   readonly #keys = byId('keys-body', HTMLElement);
   readonly #options: SettingsModalOptions;
-  #listening: Action | null = null;
+  #listening: Slot | null = null;
 
   constructor(options: SettingsModalOptions) {
     this.#options = options;
@@ -33,8 +64,7 @@ export class SettingsModal {
       this.#commit();
     });
     byId('keys-reset', HTMLButtonElement).addEventListener('click', () => {
-      const s = this.#options.get();
-      this.#options.change({ ...s, bindings: Object.fromEntries(ACTIONS.map((a) => [a, [...DEFAULT_BINDINGS[a]]])) as Settings['bindings'] });
+      this.#options.change({ ...this.#options.get(), bindings: defaultBindings() });
       this.render();
     });
     this.dialog.addEventListener('keydown', (event) => {
@@ -43,17 +73,14 @@ export class SettingsModal {
   }
 
   #capture(event: KeyboardEvent): void {
-    const action = this.#listening;
-    if (action === null) return;
+    const slot = this.#listening;
+    if (slot === null) return;
     event.preventDefault();
     event.stopPropagation();
     this.#listening = null;
     if (event.code !== 'Escape') {
       const s = this.#options.get();
-      const bindings = { ...s.bindings };
-      for (const a of ACTIONS) bindings[a] = bindings[a].filter((c) => c !== event.code);
-      bindings[action] = [event.code, ...bindings[action].slice(0, 1)];
-      this.#options.change({ ...s, bindings });
+      this.#options.change({ ...s, bindings: rebind(s.bindings, slot, event.code) });
     }
     this.render();
   }
@@ -73,12 +100,16 @@ export class SettingsModal {
       readableFont: this.#font.checked,
       singleKeyShortcuts: this.#single.checked,
       holdToggle: this.#holdToggle.checked,
+      adminPlay: this.#options.admin()
+        ? { indestructible: this.#indestructible.checked, warp: this.#warp.checked, killerRam: this.#killerRam.checked }
+        : s.adminPlay,
     });
     if (relabel) this.render();
   }
 
   render(): void {
     const s = this.#options.get();
+    const admin = this.#options.admin();
     this.#locale.value = s.locale ?? 'en';
     this.#music.value = String(Math.round(s.musicVolume * 100));
     this.#sfx.value = String(Math.round(s.sfxVolume * 100));
@@ -88,24 +119,38 @@ export class SettingsModal {
     this.#font.checked = s.readableFont;
     this.#single.checked = s.singleKeyShortcuts;
     this.#holdToggle.checked = s.holdToggle;
+    this.#adminTools.hidden = !admin;
+    this.#indestructible.checked = s.adminPlay.indestructible;
+    this.#warp.checked = s.adminPlay.warp;
+    this.#killerRam.checked = s.adminPlay.killerRam;
     this.#keys.replaceChildren();
     for (const action of ACTIONS) {
+      if (ADMIN_ACTIONS.has(action) && !admin) continue;
       const row = make('tr');
       const th = make('th', t(`action.${action}`));
       th.scope = 'row';
-      const keys = make('td');
-      for (const code of s.bindings[action]) keys.append(make('span', code, 'key-code'), ' ');
-      const cell = make('td');
-      const button = make('button', this.#listening === action ? t('settings.pressKey') : t('settings.rebind'), 'button button-small');
-      button.type = 'button';
-      button.setAttribute('aria-label', `${t('settings.rebind')}: ${t(`action.${action}`)}`);
-      button.addEventListener('click', () => {
-        this.#listening = action;
-        setText(button, t('settings.pressKey'));
-      });
-      cell.append(button);
-      row.append(th, keys, cell);
+      row.append(th);
+      for (let set = 0; set < KEY_SETS; set++) row.append(this.#slotCell(action, set, s.bindings[action][set] ?? ''));
       this.#keys.append(row);
     }
+  }
+
+  #slotCell(action: Action, set: number, code: string): HTMLTableCellElement {
+    const cell = make('td');
+    if (set > 0 && SINGLE_KEY_ACTIONS.has(action)) {
+      cell.append(make('span', '-', 'key-none'));
+      return cell;
+    }
+    const listening = this.#listening?.action === action && this.#listening.set === set;
+    const label = listening ? t('settings.pressKey') : code === '' ? t('settings.unbound') : code;
+    const button = make('button', label, 'button button-small key-slot');
+    button.type = 'button';
+    button.setAttribute('aria-label', t('settings.rebindSlot', { action: t(`action.${action}`), set: set + 1 }));
+    button.addEventListener('click', () => {
+      this.#listening = { action, set };
+      setText(button, t('settings.pressKey'));
+    });
+    cell.append(button);
+    return cell;
   }
 }

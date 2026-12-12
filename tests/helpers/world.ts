@@ -18,6 +18,8 @@ export interface WorldOptions {
   readonly startLevel?: number;
   readonly disableInversion?: boolean;
   readonly invincible?: boolean;
+  readonly warp?: boolean;
+  readonly killerRam?: boolean;
 }
 
 export function newWorld(o: WorldOptions = {}): World {
@@ -26,7 +28,12 @@ export function newWorld(o: WorldOptions = {}): World {
     mode: o.mode ?? 'campaign',
     assist: o.assist ?? false,
     ...(o.startLevel === undefined ? {} : { startLevel: o.startLevel }),
-    options: { disableInversion: o.disableInversion ?? false, invincible: o.invincible ?? false },
+    options: {
+      disableInversion: o.disableInversion ?? false,
+      invincible: o.invincible ?? false,
+      warp: o.warp ?? false,
+      killerRam: o.killerRam ?? false,
+    },
   });
 }
 

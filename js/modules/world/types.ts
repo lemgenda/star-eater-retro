@@ -514,8 +514,12 @@ export interface World {
 
 export interface SimulationOptions {
   readonly disableInversion: boolean;
-  /** Testing aid: the player is permanently shielded (dev builds only, never ranked). */
+  /** Testing aid: the player is permanently shielded (admin or dev builds only, never ranked). */
   readonly invincible?: boolean;
+  /** Admin testing aid: the warp key may jump to any level of the run (never ranked). */
+  readonly warp?: boolean;
+  /** Admin testing aid: ramming an enemy or a boss destroys it (never ranked). */
+  readonly killerRam?: boolean;
 }
 
 export interface System {

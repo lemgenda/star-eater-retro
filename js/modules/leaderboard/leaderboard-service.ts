@@ -33,7 +33,7 @@ export type SubmitOutcome =
   | { status: 'pending'; localRank: number | null }
   | { status: 'offline'; localRank: number | null }
   | { status: 'rejected'; reason: string; localRank: number | null }
-  /** Test run (invincible): nothing is submitted or saved. */
+  /** Test run (admin or dev testing aids): nothing is submitted or saved. */
   | { status: 'practice'; localRank: null };
 
 export interface FinishedRun {

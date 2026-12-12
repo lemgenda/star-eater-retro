@@ -4,7 +4,7 @@ import { checkComboReward } from '../collectables/collectable-system.ts';
 import { collect } from '../collectables/collectable-effects.ts';
 import { isEnemyHarmful } from '../enemies/enemy-system.ts';
 import type { HazardShape, System, World } from '../world/types.ts';
-import { damageBoss, isShielded, knockPlayer, resolvePlayerHit } from './damage.ts';
+import { damageBoss, isShielded, killEnemy, knockPlayer, ramBoss, resolvePlayerHit } from './damage.ts';
 import { beamEnd, isBeamLive, isHazardLive } from './spawn.ts';
 import { hitDamage, projectileDamageKind } from '../endless/endless-damage.ts';
 import { perkBonus } from '../endless/perks.ts';
@@ -38,9 +38,10 @@ function enemyContacts(world: World): void {
   const r = contactRadius(world);
   for (const enemy of world.enemies) {
     if (!isEnemyHarmful(world, enemy)) continue;
-    if (distance(enemy.pos, p.pos) <= r + enemy.def.size * 0.4) {
-      resolvePlayerHit(world, 'contact', enemy, hitDamage(world, 'contact', 0));
-    }
+    if (distance(enemy.pos, p.pos) > r + enemy.def.size * 0.4) continue;
+    // Admin Killer Ram: the body blow destroys the enemy and spares the ship.
+    if (world.options.killerRam === true) killEnemy(world, enemy, 'shield');
+    else resolvePlayerHit(world, 'contact', enemy, hitDamage(world, 'contact', 0));
   }
 }
 
@@ -87,7 +88,9 @@ function bossContacts(world: World): void {
   for (const boss of world.bosses) {
     if (boss.dead || boss.move.fade > 0) continue;
     if (distance(boss.pos, p.pos) > r + boss.def.size * 0.4) continue;
-    if (p.starPower > 0 && world.run.mode === 'endless') {
+    if (world.options.killerRam === true) {
+      ramBoss(world, boss);
+    } else if (p.starPower > 0 && world.run.mode === 'endless') {
       // The Star Power aura burns Endless bosses over time (design 4.3).
       continue;
     } else if (p.starPower > 0) {

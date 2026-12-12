@@ -21,6 +21,12 @@ export class StaffMfaView {
   readonly #verify = byId('mfa-verify-form', HTMLFormElement);
   readonly #recovery = byId('mfa-recovery', HTMLElement);
   readonly #error = byId('mfa-error', HTMLElement);
+  /** Each step's submit button sits in the dialog's bottom row, beside Close. */
+  readonly #submits = new Map<HTMLElement, HTMLButtonElement>([
+    [this.#enrol, byId('mfa-enrol-submit', HTMLButtonElement)],
+    [this.#confirm, byId('mfa-confirm-submit', HTMLButtonElement)],
+    [this.#verify, byId('mfa-verify-submit', HTMLButtonElement)],
+  ]);
 
   constructor(api: StaffApi, onUnlocked: () => void) {
     this.#api = api;
@@ -55,7 +61,7 @@ export class StaffMfaView {
       const value = input.value.replace(/\s/g, '');
       await this.#api.verify(SIX_DIGITS.test(value) ? { code: value } : { recoveryCode: value });
       input.value = '';
-      this.#section.hidden = true;
+      this.#hide();
       this.#onUnlocked();
     });
   }
@@ -65,7 +71,7 @@ export class StaffMfaView {
     setText(this.#error, '');
     const status = await this.#api.mfaStatus();
     if (status.state === 'enrolled' && status.verified) {
-      this.#section.hidden = true;
+      this.#hide();
       return true;
     }
     this.#section.hidden = false;
@@ -75,6 +81,12 @@ export class StaffMfaView {
 
   #show(part: HTMLElement): void {
     for (const p of [this.#enrol, this.#confirm, this.#verify, this.#recovery]) p.hidden = p !== part;
+    for (const [form, button] of this.#submits) button.hidden = form !== part;
+  }
+
+  #hide(): void {
+    this.#section.hidden = true;
+    for (const button of this.#submits.values()) button.hidden = true;
   }
 
   #on(form: HTMLFormElement, action: () => Promise<void>): void {

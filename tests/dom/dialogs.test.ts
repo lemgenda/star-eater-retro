@@ -53,6 +53,7 @@ describe('SettingsModal', () => {
       change: (next) => {
         settings = next;
       },
+      admin: () => false,
     });
     modal.render();
     const rows = byId('keys-body', HTMLElement).querySelectorAll('tr');
@@ -72,8 +73,45 @@ describe('SettingsModal', () => {
     modal.dialog.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyI', bubbles: true }));
     expect(settings.bindings.up[0]).toBe('KeyI');
 
+    // Set 2 is its own slot; a key taken from another action leaves that slot empty.
+    const downSet2 = rows[1]?.querySelectorAll('button')[1];
+    downSet2?.click();
+    modal.dialog.dispatchEvent(new KeyboardEvent('keydown', { code: 'ArrowUp', bubbles: true }));
+    expect(settings.bindings.down).toEqual(['KeyS', 'ArrowUp']);
+    expect(settings.bindings.up).toEqual(['KeyI', '']);
+
     byId('keys-reset', HTMLButtonElement).click();
     expect(settings.bindings.up).toEqual(defaultSettings().bindings.up);
+  });
+
+  it('shows the admin options and the warp key only to admins', () => {
+    let settings: Settings = defaultSettings();
+    let admin = false;
+    const modal = new SettingsModal({
+      get: () => settings,
+      change: (next) => {
+        settings = next;
+      },
+      admin: () => admin,
+    });
+    modal.render();
+    expect(byId('set-admin', HTMLFieldSetElement).hidden).toBe(true);
+    expect(byId('keys-body', HTMLElement).textContent).not.toContain('Warp');
+    admin = true;
+    modal.render();
+    expect(byId('set-admin', HTMLFieldSetElement).hidden).toBe(false);
+    expect(byId('keys-body', HTMLElement).querySelectorAll('tr').length).toBe(11);
+    byId('set-admin-ram', HTMLInputElement).checked = true;
+    byId('settings-form', HTMLFormElement).dispatchEvent(new Event('change'));
+    expect(settings.adminPlay).toEqual({ indestructible: false, warp: false, killerRam: true });
+  });
+
+  it('gives mute a single key', () => {
+    const settings: Settings = defaultSettings();
+    const modal = new SettingsModal({ get: () => settings, change: () => undefined, admin: () => false });
+    modal.render();
+    const muteRow = [...byId('keys-body', HTMLElement).querySelectorAll('tr')].at(-1);
+    expect(muteRow?.querySelectorAll('button').length).toBe(1);
   });
 
   it('relabels the key table when the language changes', () => {
@@ -84,6 +122,7 @@ describe('SettingsModal', () => {
         settings = next;
         setLocale(next.locale === 'hr' ? 'hr' : 'en');
       },
+      admin: () => false,
     });
     modal.render();
     const before = byId('keys-body', HTMLElement).textContent;

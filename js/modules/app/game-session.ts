@@ -17,6 +17,10 @@ import { captureRun, restoreRun, type RunSnapshot } from '../saves/run-snapshot.
 import { startRun, stepWorld } from '../simulation/simulation.ts';
 import type { GameMode, InputSnapshot, SimulationOptions, World } from '../world/types.ts';
 
+/** Any admin or dev testing aid makes a practice run: never ranked, saved or fed to the hangar. */
+export const isPracticeRun = (options: SimulationOptions): boolean =>
+  options.invincible === true || options.warp === true || options.killerRam === true;
+
 export type SessionState = 'title' | 'starting' | 'playing' | 'paused' | 'choosing' | 'over' | 'victory';
 
 const TRANSITIONS: Readonly<Record<SessionState, readonly SessionState[]>> = {
@@ -107,7 +111,7 @@ export class GameSession {
     this.#ticket = started.ticket;
     this.#name = opts.name;
     this.#detach?.();
-    this.#practice = opts.options.invincible === true || opts.startLevel !== undefined;
+    this.#practice = isPracticeRun(opts.options) || opts.startLevel !== undefined;
     const world = startRun(this.#config, {
       seed: started.seed,
       mode: opts.mode,
@@ -175,7 +179,7 @@ export class GameSession {
     if (this.fsm.state === 'playing' && this.#world !== null) stepWorld(this.#world, input, dt);
   }
 
-  /** Admin level jump in an invincible practice run; false when not allowed now. */
+  /** Admin warp in a warp practice run; false when not allowed now. */
   jumpToLevel(level: number): boolean {
     if (this.fsm.state !== 'playing' || this.#world === null || !this.#practice) return false;
     return jumpToLevel(this.#world, level);

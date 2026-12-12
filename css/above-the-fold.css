@@ -315,6 +315,7 @@
   }
 
   .field input[type="text"],
+  .field input[type="number"],
   .field select {
     min-height: 44px;
     padding: 0.5rem;

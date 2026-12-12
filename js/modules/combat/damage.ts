@@ -11,6 +11,17 @@ import type { BossState, EnemyState, World } from '../world/types.ts';
 export const isShielded = (world: World): boolean =>
   world.powers.shield.status === 'active' || world.options.invincible === true;
 
+/**
+ * Admin Killer Ram: touching a boss ends it at once, even mid-transition.
+ * The boss system marks it dead on its next update.
+ */
+export function ramBoss(world: World, boss: BossState): void {
+  if (boss.dead || boss.hp <= 0) return;
+  const amount = boss.hp;
+  boss.hp = 0;
+  world.events.enqueue('boss:damaged', { boss: boss.def.id, hp: 0, max: boss.maxHp, amount });
+}
+
 export type HitOutcome = 'killedEnemy' | 'ignored' | 'absorbed' | 'invulnerable' | 'lifeLost' | 'damaged';
 
 /** Push the player `distance` px away from `from`, clamped to the arena. */

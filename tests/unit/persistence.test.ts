@@ -82,10 +82,27 @@ describe('settings and meta progress', () => {
     expect(loadSettings(store).locale).toBe('hr');
   });
 
-  it('binds every action with no key shared between actions', () => {
-    const codes = ACTIONS.flatMap((a) => DEFAULT_BINDINGS[a]);
+  it('binds every action in both key sets, no key shared, mute once', () => {
+    const codes = ACTIONS.flatMap((a) => DEFAULT_BINDINGS[a]).filter((c) => c !== '');
     expect(new Set(codes).size).toBe(codes.length);
-    for (const a of ACTIONS) expect(DEFAULT_BINDINGS[a].length).toBeGreaterThan(0);
+    for (const a of ACTIONS) {
+      expect(DEFAULT_BINDINGS[a][0]).not.toBe('');
+      expect(DEFAULT_BINDINGS[a][1] === '').toBe(a === 'mute');
+    }
+  });
+
+  it('turns saved keys into one per set', () => {
+    const store = new VersionedStorage(new MemoryStore());
+    const old = defaultSettings();
+    store.write(STORAGE_KEYS.settings, {
+      ...old,
+      bindings: { ...old.bindings, shield: ['KeyQ'], pause: ['KeyP', 'Escape', 'Backspace'], mute: ['KeyM', 'KeyN'] },
+    });
+    const loaded = loadSettings(store);
+    expect(loaded.bindings.shield).toEqual(['KeyQ', DEFAULT_BINDINGS.shield[1]]);
+    expect(loaded.bindings.pause).toEqual(['KeyP', 'Escape']);
+    expect(loaded.bindings.mute).toEqual(['KeyM', '']);
+    expect(loaded.adminPlay).toEqual({ indestructible: false, warp: false, killerRam: false });
   });
 
   it('only ever raises meta progress', () => {

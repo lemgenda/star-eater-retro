@@ -198,6 +198,6 @@ describe('run starts', () => {
     store.write(STORAGE_KEYS.settings, { ...old, muted: true, bindings });
     const loaded = loadSettings(store);
     expect(loaded.muted).toBe(true);
-    expect(loaded.bindings.fire).toEqual(['Space']);
+    expect(loaded.bindings.fire).toEqual(['Space', 'ControlRight']);
   });
 });

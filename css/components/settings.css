@@ -15,6 +15,15 @@
   text-align: start;
 }
 
+.key-slot {
+  min-width: 7rem;
+  justify-content: center;
+}
+
+.key-none {
+  color: var(--muted);
+}
+
 .key-code {
   display: inline-block;
   min-width: 5rem;

@@ -23,6 +23,72 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.27.0] - 2026-12-12
+
+#### Features & Architecture (v0.27.0)
+
+- **[FEAT] Settings: Admin Test Options Moved from the Title Screen**
+  (`js/modules/ui/settings-modal.ts`, `js/main.ts`)
+  - **Mechanism**: the Settings dialog gains `#set-admin` with
+    Indestructible (permanent shield, `invincible`), Warp (`warp`) and
+    Killer Ram (`killerRam`), stored in `Settings.adminPlay`. They are read
+    at run start only when the account has the `devTools` right; any of
+    them makes a practice run (`isPracticeRun`). The start-level field and
+    `AdminPlayTools` are removed.
+  - **Control Planes**: GUI `#set-admin-indestructible`, `#set-admin-warp`,
+    `#set-admin-ram`.
+  - **Invariants & Config**: practice runs are never ranked, saved or fed
+    to the hangar. Dev URL flags `?invincible` and `?level=N` still work
+    on the dev server.
+  - **Status**: `ACTIVE`
+- **[FEAT] Gameplay: Warp Key and Level Box**
+  (`js/main.ts`, `js/modules/progression/level-flow.ts`)
+  - **Mechanism**: the `warp` action (`KeyR`, `Quote`) pauses a warp run
+    and opens `#dlg-warp`; the typed level goes to `jumpToLevel`, which now
+    requires `options.warp`. It replaces the typed-digits `LevelJumpInput`.
+  - **Control Planes**: GUI `#dlg-warp`, `#warp-level`.
+  - **Invariants & Config**: campaign levels 1 to the campaign end;
+    Endless from its start level to `ENDLESS_JUMP_SPAN` above it.
+  - **Status**: `ACTIVE`
+- **[FEAT] Combat: Killer Ram** (`js/modules/combat/collision-system.ts`)
+  - **Mechanism**: with `options.killerRam`, enemy contact calls
+    `killEnemy` and boss contact calls `ramBoss` (HP to 0, even in a phase
+    transition); the ship takes no hit.
+  - **Control Planes**: GUI `#set-admin-ram`.
+  - **Invariants & Config**: none beyond the practice-run rule.
+  - **Status**: `ACTIVE`
+- **[FEAT] Input: Two Full Key Sets** (`js/modules/persistence/settings.ts`)
+  - **Mechanism**: every action has a `KeyPair`, set 1 around WASD
+    (`W A S D`, `Q`, `E`, `Space`, `F`, `Escape`, `R`) and set 2 around the
+    arrows (arrows, `/`, `.`, right `Ctrl`, right `Shift`, `Enter`, `'`).
+    `rebind` moves a key to one slot and empties any other slot that held
+    it. Mute has one key (`M`).
+  - **Control Planes**: GUI `#keys-body` with Set 1 and Set 2 columns.
+  - **Invariants & Config**: saved bindings load as pairs; a missing slot
+    takes its default and a third saved key is dropped.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.27.0)
+
+- **[BOUNDARY] Settings: Admin Options and Warp Key Are Admin-Only**
+  (`js/modules/ui/settings-modal.ts`, `js/main.ts`)
+  - **Limitation**: without the `devTools` right the admin fieldset and the
+    warp row are hidden, the warp key is unbound and `adminPlay` is ignored.
+  - **Enforcement**: `SettingsModal` options `admin()`; `main.ts` passes
+    `NO_ADMIN_PLAY` and blanks `warp` in the keyboard bindings.
+
+#### Pathologies & Remediations (v0.27.0)
+
+- **[PATHOLOGY-NEW] Staff Second-Factor Buttons Stacked**
+  (`index.html`, `js/modules/ui/staff-mfa-view.ts`)
+  - **Symptom / Recognition**: **Confirm** and **Close** sat on separate
+    rows in the staff dialog.
+  - **Root Cause**: each step's submit button lived in its own form's
+    action row, apart from the dialog's Close row.
+  - **Remediation**: the submit buttons moved into the bottom row with a
+    `form` attribute; `StaffMfaView` shows the one for the current step.
+  - **Verification**: browser check of the staff dialog.
+
 ### [v0.26.6] - 2026-12-12
 
 #### Features & Architecture (v0.26.6)

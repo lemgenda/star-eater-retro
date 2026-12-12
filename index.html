@@ -191,17 +191,6 @@
           <input id="intro-assist" name="assist" type="checkbox">
           <label for="intro-assist" data-i18n="intro.assist">Assist mode (slower game, 2 extra lives, separate boards)</label>
         </p>
-        <fieldset class="admin-tools" id="intro-admin" hidden>
-          <legend data-i18n="admin.legend">Admin test run (never ranked or saved)</legend>
-          <p class="field field-check">
-            <input id="admin-invincible" name="invincible" type="checkbox">
-            <label for="admin-invincible" data-i18n="admin.invincible">Invincible; type a level number and Enter to jump while playing</label>
-          </p>
-          <p class="field">
-            <label for="admin-level" data-i18n="admin.level">Start at level (empty for normal start)</label>
-            <input id="admin-level" name="level" type="number" min="1" max="75" step="1">
-          </p>
-        </fieldset>
         <p class="note" data-i18n="intro.public">Names and scores on the shared leaderboard are public.</p>
         <p class="account-bar" id="intro-account-bar" hidden>
           <span id="intro-account"></span>
@@ -238,6 +227,21 @@
           <button type="button" class="button" id="pause-save" hidden data-i18n="slots.saveButton">Save game</button>
           <button type="button" class="button" id="pause-settings" data-i18n="intro.settings">Settings</button>
           <button type="submit" value="quit" class="button" data-i18n="pause.quit">Quit to title</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-warp" class="modal" aria-labelledby="warp-title">
+      <form method="dialog" class="modal-body" id="warp-form">
+        <h2 id="warp-title" data-i18n="warp.heading">Warp</h2>
+        <p class="field">
+          <label for="warp-level" data-i18n="warp.level">Level to jump to</label>
+          <input id="warp-level" name="level" type="number" min="1" step="1" inputmode="numeric" required>
+        </p>
+        <p class="form-error" id="warp-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="submit" value="warp" class="button button-primary" data-i18n="warp.go">Warp</button>
+          <button type="submit" value="cancel" class="button" formnovalidate data-i18n="warp.cancel">Cancel</button>
         </div>
       </form>
     </dialog>
@@ -567,9 +571,6 @@
               <label for="mfa-password" data-i18n="profile.currentPassword">Current password</label>
               <input id="mfa-password" name="password" type="password" required maxlength="128" autocomplete="current-password">
             </p>
-            <div class="modal-actions">
-              <button type="submit" class="button" data-i18n="mfa.start">Get setup key</button>
-            </div>
           </form>
           <form class="auth-form-inner" id="mfa-confirm-form" hidden>
             <p data-i18n="mfa.keyBody">Add this key to your authenticator app, then type the 6-digit code it shows.</p>
@@ -579,9 +580,6 @@
               <label for="mfa-confirm-code" data-i18n="mfa.code">6-digit code</label>
               <input id="mfa-confirm-code" name="code" type="text" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code">
             </p>
-            <div class="modal-actions">
-              <button type="submit" class="button button-primary" data-i18n="mfa.confirm">Confirm</button>
-            </div>
           </form>
           <div id="mfa-recovery" hidden>
             <p data-i18n="mfa.recoveryBody">Save these recovery codes somewhere safe. Each one works once if you lose your authenticator. They are shown only now.</p>
@@ -592,9 +590,6 @@
               <label for="mfa-verify-code" data-i18n="mfa.codeOrRecovery">6-digit code or a recovery code</label>
               <input id="mfa-verify-code" name="code" type="text" required minlength="6" maxlength="32" autocomplete="one-time-code" spellcheck="false">
             </p>
-            <div class="modal-actions">
-              <button type="submit" class="button button-primary" data-i18n="mfa.unlock">Unlock staff tools</button>
-            </div>
           </form>
           <p class="form-error" id="mfa-error" role="alert"></p>
         </section>
@@ -687,7 +682,10 @@
         </div>
 
         <div class="modal-actions">
-          <button type="button" class="button button-primary" id="staff-close" data-i18n="profile.close">Close</button>
+          <button type="submit" form="mfa-enrol-form" class="button button-primary" id="mfa-enrol-submit" hidden data-i18n="mfa.start">Get setup key</button>
+          <button type="submit" form="mfa-confirm-form" class="button button-primary" id="mfa-confirm-submit" hidden data-i18n="mfa.confirm">Confirm</button>
+          <button type="submit" form="mfa-verify-form" class="button button-primary" id="mfa-verify-submit" hidden data-i18n="mfa.unlock">Unlock staff tools</button>
+          <button type="button" class="button" id="staff-close" data-i18n="profile.close">Close</button>
         </div>
       </div>
     </dialog>
@@ -832,9 +830,32 @@
           <input id="set-single" name="single" type="checkbox">
           <label for="set-single" data-i18n="settings.singleKey">Single-key shortcuts</label>
         </p>
+        <fieldset class="admin-tools" id="set-admin" hidden>
+          <legend data-i18n="admin.legend">Admin test run (never ranked or saved)</legend>
+          <p class="field field-check">
+            <input id="set-admin-indestructible" name="indestructible" type="checkbox">
+            <label for="set-admin-indestructible" data-i18n="admin.indestructible">Indestructible: a permanent shield</label>
+          </p>
+          <p class="field field-check">
+            <input id="set-admin-warp" name="warp" type="checkbox">
+            <label for="set-admin-warp" data-i18n="admin.warp">Warp: press the warp key in a run and type a level to jump there</label>
+          </p>
+          <p class="field field-check">
+            <input id="set-admin-ram" name="killerRam" type="checkbox">
+            <label for="set-admin-ram" data-i18n="admin.killerRam">Killer Ram: ramming an enemy or a boss destroys it</label>
+          </p>
+          <p class="note" data-i18n="admin.nextRun">Changes apply from the next run.</p>
+        </fieldset>
         <fieldset class="keys">
           <legend data-i18n="settings.keys">Key bindings</legend>
           <table class="keys-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="settings.keysAction">Action</th>
+                <th scope="col" data-i18n="settings.keysSet1">Set 1 (WASD)</th>
+                <th scope="col" data-i18n="settings.keysSet2">Set 2 (arrows)</th>
+              </tr>
+            </thead>
             <tbody id="keys-body"></tbody>
           </table>
           <button type="button" class="button button-small" id="keys-reset" data-i18n="settings.reset">Reset keys</button>

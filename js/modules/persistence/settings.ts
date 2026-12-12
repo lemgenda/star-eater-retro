@@ -2,32 +2,65 @@
 import * as z from 'zod';
 import { STORAGE_KEYS, type StoragePort } from './storage-port.ts';
 
-export const ACTIONS = ['up', 'down', 'left', 'right', 'shield', 'ion', 'fire', 'beam', 'pause', 'mute'] as const;
+export const ACTIONS = ['up', 'down', 'left', 'right', 'shield', 'ion', 'fire', 'beam', 'pause', 'warp', 'mute'] as const;
 export type Action = (typeof ACTIONS)[number];
 
-export const DEFAULT_BINDINGS: Readonly<Record<Action, readonly string[]>> = {
+/** Two key sets: one for the left hand around WASD, one for the right around the arrows. */
+export const KEY_SETS = 2;
+/** Each action's keys, one per set; '' leaves a set without a key. */
+export type KeyPair = readonly [string, string];
+
+/** Actions with one key only: the set 2 slot stays empty. */
+export const SINGLE_KEY_ACTIONS: ReadonlySet<Action> = new Set<Action>(['mute']);
+/** Actions shown and bound only for accounts with the `devTools` right. */
+export const ADMIN_ACTIONS: ReadonlySet<Action> = new Set<Action>(['warp']);
+
+export const DEFAULT_BINDINGS: Readonly<Record<Action, KeyPair>> = {
   up: ['KeyW', 'ArrowUp'],
   down: ['KeyS', 'ArrowDown'],
   left: ['KeyA', 'ArrowLeft'],
   right: ['KeyD', 'ArrowRight'],
-  shield: ['KeyQ'],
-  ion: ['KeyE'],
-  fire: ['Space'],
-  beam: ['KeyF'],
-  pause: ['KeyP', 'Escape'],
-  mute: ['KeyM'],
+  shield: ['KeyQ', 'Slash'],
+  ion: ['KeyE', 'Period'],
+  fire: ['Space', 'ControlRight'],
+  beam: ['KeyF', 'ShiftRight'],
+  pause: ['Escape', 'Enter'],
+  warp: ['KeyR', 'Quote'],
+  mute: ['KeyM', ''],
 };
 
+/** A fresh bindings record; the pairs are read-only, so they may be shared. */
+export const defaultBindings = (): Record<Action, KeyPair> => ({ ...DEFAULT_BINDINGS });
+
 const volume = z.number().min(0).max(1);
-/** Settings saved before an action existed get its default keys. */
+/**
+ * Saved keys become one per set. Settings saved before an action or a set
+ * existed get the default for the missing slot.
+ */
 const binding = (action: Action) =>
   z
     .array(z.string().max(32))
     .max(3)
-    .default(() => [...DEFAULT_BINDINGS[action]]);
+    .default(() => [...DEFAULT_BINDINGS[action]])
+    .transform((codes): KeyPair => {
+      const fallback = DEFAULT_BINDINGS[action];
+      return [codes[0] ?? fallback[0], SINGLE_KEY_ACTIONS.has(action) ? '' : (codes[1] ?? fallback[1])];
+    });
 const bindings = z.object(
   Object.fromEntries(ACTIONS.map((a) => [a, binding(a)])) as Record<Action, ReturnType<typeof binding>>,
 );
+
+/** Admin test-run options (accounts design Section 5); honoured only with the `devTools` right. */
+const adminPlaySchema = z.object({
+  /** Permanent shield. */
+  indestructible: z.boolean(),
+  /** The warp key opens a box to type a level and jump there. */
+  warp: z.boolean(),
+  /** Touching an enemy or a boss destroys it. */
+  killerRam: z.boolean(),
+});
+export type AdminPlay = z.infer<typeof adminPlaySchema>;
+export const NO_ADMIN_PLAY: AdminPlay = { indestructible: false, warp: false, killerRam: false };
 
 export const settingsSchema = z.object({
   locale: z.enum(['en', 'hr']).nullable(),
@@ -43,6 +76,7 @@ export const settingsSchema = z.object({
   assist: z.boolean(),
   playerName: z.string().max(12),
   bindings,
+  adminPlay: adminPlaySchema.default(() => ({ ...NO_ADMIN_PLAY })),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -59,7 +93,8 @@ export const defaultSettings = (): Settings => ({
   holdToggle: false,
   assist: false,
   playerName: '',
-  bindings: Object.fromEntries(ACTIONS.map((a) => [a, [...DEFAULT_BINDINGS[a]]])) as Record<Action, string[]>,
+  bindings: defaultBindings(),
+  adminPlay: { ...NO_ADMIN_PLAY },
 });
 
 export function loadSettings(storage: StoragePort): Settings {

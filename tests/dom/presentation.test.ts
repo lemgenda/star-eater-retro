@@ -308,7 +308,7 @@ describe('input', () => {
     const pad = new GamepadInput();
     key('keydown', 'KeyD');
     key('keydown', 'KeyW');
-    const shieldCode = DEFAULT_BINDINGS.shield[0] ?? '';
+    const shieldCode = DEFAULT_BINDINGS.shield[0];
     key('keydown', shieldCode);
     key('keydown', shieldCode, true);
     expect(readSnapshot(kb, null, pad)).toEqual({
@@ -320,13 +320,13 @@ describe('input', () => {
       beamHeld: false,
     });
     expect(readSnapshot(kb, null, pad).shieldPressed).toBe(false);
-    key('keydown', DEFAULT_BINDINGS.fire[0] ?? '');
+    key('keydown', DEFAULT_BINDINGS.fire[0]);
     expect(readSnapshot(kb, null, pad).fireHeld).toBe(true);
-    key('keyup', DEFAULT_BINDINGS.fire[0] ?? '');
+    key('keyup', DEFAULT_BINDINGS.fire[0]);
     expect(readSnapshot(kb, null, pad).fireHeld).toBe(false);
     key('keyup', 'KeyD');
     expect(readSnapshot(kb, null, pad).moveX).toBe(0);
-    key('keydown', DEFAULT_BINDINGS.pause[0] ?? '');
+    key('keydown', DEFAULT_BINDINGS.pause[0]);
     expect(actions).toEqual(['pause']);
     window.dispatchEvent(new Event('blur'));
     expect(kb.held('up')).toBe(false);
@@ -336,7 +336,7 @@ describe('input', () => {
   it('ignores keys while disabled', () => {
     const { kb, actions } = keyboard(false);
     key('keydown', 'KeyD');
-    key('keydown', DEFAULT_BINDINGS.pause[0] ?? '');
+    key('keydown', DEFAULT_BINDINGS.pause[0]);
     expect(kb.held('right')).toBe(false);
     expect(actions).toEqual([]);
     kb.reset();

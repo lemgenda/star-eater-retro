@@ -133,7 +133,7 @@ out of step. Moderator is a suggested addition (Section 13).
 | Hide scores, ban, unban             | no      | no    | no   | yes | yes   |
 | Add, delete users, change roles     | no      | no    | no   | no  | yes   |
 | Send password reset to any user     | no      | no    | no   | no  | yes   |
-| Invincible mode and level jump      | no      | no    | no   | no  | yes   |
+| Indestructible, Warp, Killer Ram    | no      | no    | no   | no  | yes   |
 
 Notes:
 
@@ -144,10 +144,12 @@ Notes:
   once (Section 7.5).
 - **Admin tools** are unlocked by the session, not by URL flags. Today
   `?invincible` and `?level=N` work only on the dev server; in production
-  they become admin rights. Invincible runs stay practice runs: never
-  ranked, never saved, never counted in statistics. Level jump: while
-  invincible, typing a level number and Enter (or a short pause) moves to
-  the start of that level.
+  they become admin rights, set in **Settings**: Indestructible (a
+  permanent shield), Warp (the warp key, `R` or `'`, opens a box for a
+  level number and jumps to the start of that level) and Killer Ram
+  (ramming an enemy or a boss destroys it). Any of them makes a practice
+  run: never ranked, never saved, never counted in statistics. Only
+  accounts with the `devTools` right see these options and the warp key.
 - **Banned** accounts can still play as Tourists in their browser but
   cannot sign in; their scores are hidden.
 
@@ -539,10 +541,9 @@ entry, like the Endless evolution.
   consents in the setup form), send reset links, delete non-admin
   accounts, reset a lost second factor and read the audit log. Every
   staff action is audited.
-- Admin test runs: invincible mode and a start level on the title
-  screen, and a typed level jump (digits, then Enter or a 1.2-second
-  pause) during an invincible run. Such runs are practice runs, never
-  ranked or saved.
+- Admin test runs: Indestructible, Warp and Killer Ram in the Settings
+  dialog, applied from the next run. Warp's key opens a level box during
+  the run. Such runs are practice runs, never ranked or saved.
 
 ### 15.5 Phase E: cloud progress
 
