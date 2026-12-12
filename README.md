@@ -23,6 +23,23 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.26.4] - 2026-12-12
+
+#### Pathologies & Remediations (v0.26.4)
+
+- **[PATHOLOGY-NEW] Game Folder Unreadable After the tar Copy**
+  (`deploy/cpanel.yml`)
+  - **Symptom / Recognition**: 403 "Server unable to read htaccess file,
+    denying access to be safe" on `/merry-fucking-xmas/` right after a
+    successful deployment.
+  - **Root Cause**: extracting the `.` entry of the archive gives the
+    game folder the mode of the repository folder, which cPanel keeps
+    private, so the web server cannot enter it.
+  - **Remediation**: after the copy, directories get mode 755 and files
+    mode 644.
+  - **Verification**: `curl -I https://www.lemgenda.hr/merry-fucking-xmas/`
+    answers 200 after the next deployment.
+
 ### [v0.26.3] - 2026-12-12
 
 #### Pathologies & Remediations (v0.26.3)
