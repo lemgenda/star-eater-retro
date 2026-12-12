@@ -23,6 +23,22 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.26.5] - 2026-12-12
+
+#### Pathologies & Remediations (v0.26.5)
+
+- **[PATHOLOGY-NEW] Setup Link Session Dropped by the Browser**
+  (`server/leaderboard/src/accounts/sessions.ts`)
+  - **Symptom / Recognition**: after opening the setup link,
+    **Save and continue** answers 401 `unauthorized` ("Wrong email or
+    password" in the game), and signing in never sticks.
+  - **Root Cause**: v0.25.0 narrowed the cookie's `Path` to
+    `/merry-fucking-xmas/api`, but a `__Host-` cookie must have `Path=/`,
+    so browsers silently refused to store `__Host-session`.
+  - **Remediation**: `sessionCookie` and `clearedSessionCookie` always
+    send `Path=/`; `cookiePath` is removed.
+  - **Verification**: `server/leaderboard/test/sessions-cookie.test.ts`.
+
 ### [v0.26.4] - 2026-12-12
 
 #### Pathologies & Remediations (v0.26.4)
@@ -164,8 +180,7 @@ leaderboard; without it the game plays offline with local high scores.
   (`server/leaderboard/src/services/api-path.ts`)
   - **Mechanism**: `splitApiPath` strips everything up to the first
     `/api` segment, so the Worker serves `/merry-fucking-xmas/api/v1/...`
-    as well as the workers.dev root. `cookiePath` scopes the session
-    cookie to that prefix instead of the whole site.
+    as well as the workers.dev root.
   - **Control Planes**: API `https://lemgenda.hr/merry-fucking-xmas/api/v1`.
   - **Invariants & Config**: `routes` in `wrangler.toml`
     (`lemgenda.hr/merry-fucking-xmas/api/*`); `ALLOWED_ORIGINS` adds

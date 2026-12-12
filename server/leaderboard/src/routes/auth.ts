@@ -54,7 +54,6 @@ import {
   userAgent,
   type AuthContext,
 } from './account-context.ts';
-import { cookiePath } from '../services/api-path.ts';
 
 /** A dummy hash verified when the address is unknown, so timing does not reveal it. */
 const dummyHash = (iterations: number): string =>
@@ -110,7 +109,7 @@ export async function useLink(ctx: AuthContext): Promise<Response> {
   if (user?.status !== wanted) throw linkInvalid();
   const kind = body.purpose === 'setup' ? 'setup' : 'full';
   const issued = await createSession(ctx.deps.db, user.id, kind, now, userAgent(ctx.request));
-  const cookie = { 'set-cookie': sessionCookie(issued.secret, issued.session.expiresAt, now, cookiePath(ctx.request.url)) };
+  const cookie = { 'set-cookie': sessionCookie(issued.secret, issued.session.expiresAt, now) };
   if (kind === 'setup') return json({ next: 'setup', needsConsent: !(await hasConsents(ctx.deps.db, user.id)) }, 200, cookie);
   return json(meOf(user), 200, cookie);
 }
@@ -139,7 +138,7 @@ export async function setup(ctx: AuthContext): Promise<Response> {
   );
   if (needsConsent) await addConsents(ctx.deps.db, session.userId, SIGNUP_CONSENTS, now, ctx.clientHash);
   await revokeSession(ctx.deps.db, session.idHash);
-  return step('login', 200, { 'set-cookie': clearedSessionCookie(cookiePath(ctx.request.url)) });
+  return step('login', 200, { 'set-cookie': clearedSessionCookie() });
 }
 
 /** POST /auth/login: email and password. */
@@ -169,7 +168,7 @@ export async function login(ctx: AuthContext): Promise<Response> {
     await setPasswordHash(ctx.deps.db, user.id, await hashPassword(body.password, ctx.accounts.passwordIterations), now);
   }
   const issued = await createSession(ctx.deps.db, user.id, 'full', now, userAgent(ctx.request));
-  return json(meOf(user), 200, { 'set-cookie': sessionCookie(issued.secret, issued.session.expiresAt, now, cookiePath(ctx.request.url)) });
+  return json(meOf(user), 200, { 'set-cookie': sessionCookie(issued.secret, issued.session.expiresAt, now) });
 }
 
 /** POST /auth/reset: a new password from a reset link; every session ends. */
@@ -181,7 +180,7 @@ export async function reset(ctx: AuthContext): Promise<Response> {
   if (user?.status !== 'active') throw linkInvalid();
   await setPasswordHash(ctx.deps.db, user.id, await hashPassword(body.password, ctx.accounts.passwordIterations), now);
   await revokeAllSessions(ctx.deps.db, user.id);
-  return step('login', 200, { 'set-cookie': clearedSessionCookie(cookiePath(ctx.request.url)) });
+  return step('login', 200, { 'set-cookie': clearedSessionCookie() });
 }
 
 /** POST /auth/salt: the password salt for the browser's proof (see the contract). */
@@ -218,7 +217,7 @@ export async function logout(ctx: AuthContext): Promise<Response> {
     if (body.everywhere) await revokeAllSessions(ctx.deps.db, session.userId);
     else await revokeSession(ctx.deps.db, session.idHash);
   }
-  return step('signedOut', 200, { 'set-cookie': clearedSessionCookie(cookiePath(ctx.request.url)) });
+  return step('signedOut', 200, { 'set-cookie': clearedSessionCookie() });
 }
 
 /** GET /me: the signed-in account, its tier and rights. */

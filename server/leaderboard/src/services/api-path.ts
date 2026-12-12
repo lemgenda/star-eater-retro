@@ -16,9 +16,3 @@ export function splitApiPath(pathname: string): ApiPath {
   const base = API_BASE.exec(pathname)?.[1];
   return base === undefined ? { base: '', path: pathname } : { base, path: pathname.slice(base.length) };
 }
-
-/** The session cookie's `Path`: only API requests carry it, not the rest of the site. */
-export function cookiePath(url: string): string {
-  const { base } = splitApiPath(new URL(url).pathname);
-  return base === '' ? '/' : base;
-}

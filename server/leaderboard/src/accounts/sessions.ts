@@ -94,16 +94,17 @@ export async function rotateSession(
 }
 
 /**
- * `Set-Cookie` for a session: host-only, HTTPS-only, invisible to scripts,
- * and sent only to the API's path (`cookiePath`), not the whole site.
+ * `Set-Cookie` for a session: host-only, HTTPS-only, invisible to scripts.
+ * The `__Host-` prefix makes browsers drop the cookie unless its `Path` is
+ * `/`, so the path is never narrowed to the API's folder.
  */
-export function sessionCookie(secret: string, expiresAt: number, now: number, path = '/'): string {
+export function sessionCookie(secret: string, expiresAt: number, now: number): string {
   const maxAge = Math.max(0, Math.floor((expiresAt - now) / 1000));
-  return `${SESSION_COOKIE}=${secret}; Path=${path}; Max-Age=${String(maxAge)}; HttpOnly; Secure; SameSite=Lax`;
+  return `${SESSION_COOKIE}=${secret}; Path=/; Max-Age=${String(maxAge)}; HttpOnly; Secure; SameSite=Lax`;
 }
 
-export const clearedSessionCookie = (path = '/'): string =>
-  `${SESSION_COOKIE}=; Path=${path}; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
+export const clearedSessionCookie = (): string =>
+  `${SESSION_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
 
 /** The session secret from a `Cookie` header, if present. */
 export function sessionSecretOf(cookieHeader: string | null): string | null {

@@ -114,12 +114,10 @@ describe('SMTP message', () => {
 });
 
 describe('API path', async () => {
-  const { cookiePath, splitApiPath } = await import('../src/services/api-path.ts');
+  const { splitApiPath } = await import('../src/services/api-path.ts');
   it('finds the API under a folder of the site, or at the host root', () => {
     expect(splitApiPath('/merry-fucking-xmas/api/v1/me')).toEqual({ base: '/merry-fucking-xmas/api', path: '/v1/me' });
     expect(splitApiPath('/api/v1/me')).toEqual({ base: '/api', path: '/v1/me' });
     expect(splitApiPath('/v1/me')).toEqual({ base: '', path: '/v1/me' });
-    expect(cookiePath('https://example.com/merry-fucking-xmas/api/v1/auth/login')).toBe('/merry-fucking-xmas/api');
-    expect(cookiePath('https://x.workers.dev/v1/auth/login')).toBe('/');
   });
 });
