@@ -34,6 +34,68 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.44.0] - 2026-12-13
+
+#### Features & Architecture (v0.44.0)
+
+- **[FEAT] Combat: One Damage Resolution for Endless, Prompt Pack Stage 5**
+  (`js/modules/combat/health-pool.ts`,
+  `js/modules/endless/endless-damage.ts`, `js/modules/combat/damage.ts`,
+  `js/modules/combat/collision-system.ts`)
+  - **Mechanism**: `resolveDamage(pool, amount, guard)` applies the seven
+    rules of spec 20.4 in order: an inactive or depleted shield neither
+    absorbs nor repairs; a hit below the Shield Generator absorption `DA`
+    goes to the hull; otherwise `DA` is absorbed and the rest goes to the
+    shield; a rest the shield takes whole (zero included) repairs the hull
+    by the Shield Generator level `L`, capped at the hull maximum; an
+    overflow reaches the hull with no repair; Armour Plating then reduces
+    hull damage once, and a hit costs at least 1. `takeDamage` is the one
+    path to it for contact, bullets, heavy shots, beams, hazards, boss
+    shots and boss contact; `damageGuard(world, scale)` reads `DA` from the
+    `shieldGenerators` value, `L` from its level and the reduction from the
+    `armourPlating` value. `drainPool` is removed.
+  - **Control Planes**: the Shield power-up key binding (`shield`, key Q).
+  - **Invariants & Config**: beams and hazards deal damage per second and
+    pass `scale = dt`, so absorption, repair, armour and the 1-point
+    minimum apply per second of exposure: a 30/s beam against 9 armour
+    costs 21 hull per second. A-01 holds as written: the smallest hit (a
+    bullet, 10) is never below `DA` (10 at most).
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Endless: Shield Works Only With the Shield Power-Up (O-01)**
+  (`js/modules/combat/damage.ts`, `js/modules/endless/survival.ts`,
+  `data/endless.json`, `js/modules/config/endless-schema.ts`)
+  - **Mechanism**: the shield pool absorbs only while the Shield power-up
+    is `active` and regenerates (with the Shield Booster perk) only while
+    it is in `cooldown`; with the power-up ready or recharging, hits go to
+    the hull. `shieldBlocks(world)` keeps the outright block for the
+    campaign and the invincible option; in Endless the active power-up
+    still knocks enemies back and freezes them, and pushes the ship off a
+    boss while the blow goes through the shield.
+  - **Control Planes**: the Shield power-up key binding (`shield`).
+  - **Invariants & Config**: `shield.regenDelay` and `HealthPool.calm` are
+    removed; `regenPool(pool, dt, recharging, rate)`. The campaign rule
+    (one life per hit) is unchanged.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.44.0)
+
+- **[BOUNDARY] Tests: Damage Rule Boundaries**
+  (`tests/unit/damage-resolution.test.ts`)
+  - **Limitation**: covers D just below, equal to and above `DA`, exact
+    absorption, overflow by 1, zero remainder, inactive and depleted
+    shields, the repair cap, armour after the shield, per-second scaling,
+    every damage source, the cooldown recharge and the campaign's
+    one-life-per-hit rule (22 tests).
+  - **Enforcement**: Vitest; the fairness suite F1 to F11 in
+    `tests/integration/simulation.test.ts` stays green.
+
+#### Terminology & Glossary (v0.44.0)
+
+- **[TERM] Damage guard**: what stands between a hit and the hull (shield
+  state, `DA`, `L`, armour and the per-second scale), built by
+  `damageGuard` in `js/modules/endless/endless-damage.ts`.
+
 ### [v0.43.0] - 2026-12-13
 
 #### Features & Architecture (v0.43.0)

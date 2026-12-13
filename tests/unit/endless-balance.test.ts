@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { PerkId } from '../../js/modules/config/endless-schema.ts';
-import { drainPool } from '../../js/modules/combat/health-pool.ts';
+import { resolveDamage } from '../../js/modules/combat/health-pool.ts';
 import { STEP } from '../../js/modules/core/game-loop.ts';
 import { choosePerk, offerPerks } from '../../js/modules/endless/perks.ts';
 import { campaignEnd, endlessScaling, enemyHpScale } from '../../js/modules/progression/level-planner.ts';
@@ -99,7 +99,7 @@ describe('E-05: the Endless boss drop helps', () => {
   it('drops a Welding Set while the hull is damaged', () => {
     const w = miniBossFight(e.miniBossFirst);
     const pool = poolOf(w);
-    drainPool(pool, pool.shield + 30);
+    resolveDamage(pool, 30, { shieldActive: false, absorption: 0, repair: 0, armour: 0, scale: 1 });
     expect(dropAfterKill(w)).toContain('weldingSet');
   });
 });

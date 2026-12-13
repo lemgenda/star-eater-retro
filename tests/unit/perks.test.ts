@@ -90,11 +90,11 @@ describe('run perks (design Section 8)', () => {
     const pool = w.player.health;
     if (pool === null) throw new Error('no pool');
     pool.shield = 0;
-    pool.calm = 100;
+    w.powers.shield.status = 'cooldown';
     w.run.perks.plating = 1;
     survivalSystem.update(w, 1);
     const plain = { ...pool, shield: 0 };
-    regenPool(plain, 1, 0);
+    regenPool(plain, 1, true);
     expect(pool.shield).toBeCloseTo(plain.shield * 1.25);
   });
 

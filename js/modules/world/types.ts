@@ -67,12 +67,10 @@ export interface PlayerState extends Body {
 export interface HealthPool {
   shield: number;
   shieldMax: number;
-  /** Shield points regained per second once calm. */
+  /** Shield points regained per second while the Shield power-up recharges. */
   shieldRegen: number;
   hull: number;
   hullMax: number;
-  /** Seconds since damage was last taken. */
-  calm: number;
   /** Seconds during which further body contact does no damage. */
   contactGrace: number;
 }

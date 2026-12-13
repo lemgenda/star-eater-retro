@@ -12,7 +12,6 @@
     "start": 100,
     "max": 500,
     "regen": 4,
-    "regenDelay": 3,
     "upgradeStep": 10,
     "regenStep": 0.4,
     "maxRegen": 20,

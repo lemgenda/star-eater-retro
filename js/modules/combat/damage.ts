@@ -13,6 +13,15 @@ export const isShielded = (world: World): boolean =>
   world.powers.shield.status === 'active' || world.options.invincible === true;
 
 /**
+ * Whether the Shield power-up blocks a hit outright: always in the
+ * campaign and with the invincible option. In Endless the power-up
+ * switches the shield pool on instead, and the hit goes through damage
+ * resolution (owner, O-01; spec 20.4).
+ */
+export const shieldBlocks = (world: World): boolean =>
+  world.options.invincible === true || (world.powers.shield.status === 'active' && world.player.health === null);
+
+/**
  * Admin Killer Ram: touching a boss ends it at once, even mid-transition.
  * The boss system marks it dead on its next update.
  */
@@ -86,7 +95,7 @@ function loseLife(world: World, source: HitSource): void {
  * regular enemy body (Star Power kills it, the Shield freezes it). In
  * Endless Mode `damage` drains the shield and hull instead of a life.
  */
-export function resolvePlayerHit(world: World, source: HitSource, enemy: EnemyState | null, damage = 0): HitOutcome {
+export function resolvePlayerHit(world: World, source: HitSource, enemy: EnemyState | null, damage = 0, scale = 1): HitOutcome {
   const p = world.player;
   const powers = world.config.rules.powerups;
   if (p.starPower > 0) {
@@ -97,17 +106,17 @@ export function resolvePlayerHit(world: World, source: HitSource, enemy: EnemySt
     }
     return 'ignored';
   }
-  if (isShielded(world)) {
-    if (enemy !== null) {
-      knockEnemy(world, enemy, p.pos, powers.shield.knockback);
-      const stats = world.run.unlocks.has('extendedPower') ? powers.shield.extended : powers.shield.base;
-      enemy.frozen = Math.max(enemy.frozen, stats.freeze);
-    }
+  if (isShielded(world) && enemy !== null) {
+    knockEnemy(world, enemy, p.pos, powers.shield.knockback);
+    const stats = world.run.unlocks.has('extendedPower') ? powers.shield.extended : powers.shield.base;
+    enemy.frozen = Math.max(enemy.frozen, stats.freeze);
+  }
+  if (shieldBlocks(world)) {
     world.events.enqueue('player:absorbed', { source });
     return 'absorbed';
   }
   if (p.invulnerable > 0) return 'invulnerable';
-  if (p.health !== null) return takeDamage(world, source, damage);
+  if (p.health !== null) return takeDamage(world, source, damage, scale);
   loseLife(world, source);
   return 'lifeLost';
 }

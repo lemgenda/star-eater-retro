@@ -4,7 +4,7 @@ import { checkComboReward } from '../collectables/collectable-system.ts';
 import { collect } from '../collectables/collectable-effects.ts';
 import { isEnemyHarmful } from '../enemies/enemy-system.ts';
 import type { HazardShape, System, World } from '../world/types.ts';
-import { damageBoss, isShielded, killEnemy, knockPlayer, ramBoss, resolvePlayerHit } from './damage.ts';
+import { damageBoss, isShielded, killEnemy, knockPlayer, ramBoss, resolvePlayerHit, shieldBlocks } from './damage.ts';
 import { beamEnd, isBeamLive, isHazardLive } from './spawn.ts';
 import { hitDamage, projectileDamageKind } from '../endless/endless-damage.ts';
 import { perkBonus } from '../endless/perks.ts';
@@ -47,7 +47,7 @@ function enemyContacts(world: World): void {
 
 function projectileContacts(world: World): void {
   const p = world.player;
-  const shielded = isShielded(world);
+  const shielded = shieldBlocks(world);
   const r = contactRadius(world);
   for (const proj of world.projectiles) {
     if (proj.dead || distance(proj.pos, p.pos) > r + proj.radius) continue;
@@ -71,13 +71,13 @@ function beamAndHazardContacts(world: World, dt: number): void {
     // outlast the invulnerability and take a second life. Rotating laser arms
     // are arena structure and keep turning.
     // In Endless Mode beams burn per second instead (design 5.2).
-    if (resolvePlayerHit(world, 'beam', null, hitDamage(world, 'beam', dt)) === 'lifeLost' && beam.kind !== 'rotLaser') {
+    if (resolvePlayerHit(world, 'beam', null, hitDamage(world, 'beam', dt), dt) === 'lifeLost' && beam.kind !== 'rotLaser') {
       beam.dead = true;
     }
   }
   for (const hazard of world.hazards) {
     if (hazard.dead || !isHazardLive(hazard) || hazard.kind === 'blackHole') continue;
-    if (shapeHits(hazard.shape, p.pos.x, p.pos.y, r)) resolvePlayerHit(world, 'hazard', null, hitDamage(world, 'beam', dt));
+    if (shapeHits(hazard.shape, p.pos.x, p.pos.y, r)) resolvePlayerHit(world, 'hazard', null, hitDamage(world, 'beam', dt), dt);
   }
 }
 
@@ -98,9 +98,13 @@ function bossContacts(world: World): void {
       p.starPower = 0;
       world.events.enqueue('powerup:changed', { id: 'starPower', status: 'ready' });
       knockPlayer(world, boss.pos, rules.powerups.starPower.bossKnockback);
-    } else if (isShielded(world)) {
+    } else if (shieldBlocks(world)) {
       knockPlayer(world, boss.pos, rules.powerups.shield.bossKnockback);
       world.events.enqueue('player:absorbed', { source: 'boss' });
+    } else if (isShielded(world)) {
+      // Endless: the shield bubble pushes the ship off, and the blow goes through the shield (O-01).
+      knockPlayer(world, boss.pos, rules.powerups.shield.bossKnockback);
+      resolvePlayerHit(world, 'boss', null, hitDamage(world, 'bossContact', 0));
     } else {
       const outcome = resolvePlayerHit(world, 'boss', null, hitDamage(world, 'bossContact', 0));
       if (outcome === 'lifeLost' || outcome === 'damaged') knockPlayer(world, boss.pos, rules.bossRules.contactKnockback);

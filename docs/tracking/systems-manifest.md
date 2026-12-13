@@ -163,7 +163,12 @@ late types dominate.
 
 ### 2.3 Damage Taken
 
-`data/endless.json` `damage`; shield first, then hull.
+`data/endless.json` `damage`. Since v0.44.0 every source goes through
+`resolveDamage` (spec 20.4): the shield absorbs only while the Shield
+power-up is active, the Shield Generators absorb `DA` and repair the
+hull by their level when the shield takes a hit whole, and Armour
+Plating reduces hull damage once, with at least 1 per hit. Beams and
+hazards apply these per second.
 
 | Source       | Base     | Notes                        |
 | ------------ | -------- | ---------------------------- |
@@ -279,14 +284,14 @@ is added there and to `legal.html` and `legal-hr.html`.
 Added 2026-12-13 by Stage 1 of `docs/modular-ship-prompt-pack.md`.
 Rules: `docs/game-design-spec.md`, Section 20.
 
-### 4.1 Damage Resolution (Planned, Endless)
+### 4.1 Damage Resolution (Built, Endless)
 
-One function for every source in Section 2.3. Order: Shield Generator
-absorption `DA` (a hit below `DA` bypasses the shield, A-01), then the
-shield HP, then Armour Plating once, with at least 1 hull damage per
-hit. A hit the shield takes whole repairs the hull by the Shield
-Generator level. Confirmed by the owner (O-01): the shield absorbs only
-while the Shield power-up is active, which ends today's always-on pool.
+Built in v0.44.0; see Section 2.3. One function for every source.
+Order: Shield Generator absorption `DA` (a hit below `DA` bypasses the
+shield, A-01), then the shield HP, then Armour Plating once, with at
+least 1 hull damage per hit. A hit the shield takes whole repairs the
+hull by the Shield Generator level. The shield absorbs only while the
+Shield power-up is active and regenerates during its cooldown (O-01).
 
 ### 4.2 One Endless Run (Partly Built)
 

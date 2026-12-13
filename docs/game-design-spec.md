@@ -881,6 +881,12 @@ Mini-bosses every 15 levels (90, 105, 120, ...):
   beaten mini-boss offer up to 3 perks below their `maxPicks` in
   `data/endless.json` (Salvager 5, Quartermaster 6, the others 4); with
   every perk at its cap, nothing is offered (v0.33.0).
+- **Survival (v0.44.0).** No lives: a shield and a hull. The Shield
+  power-up (key Q) switches the shield on: while it is active the shield
+  absorbs hits by the rules of Section 20.4, and while it recharges the
+  shield regenerates. With the power-up ready or recharging, hits go to
+  the hull. Armour Plating and Shield Generators (Section 20.3) act on
+  every hit. A destroyed hull ends the run.
 
 ### 13.1 Endless checkpoints
 
@@ -1438,6 +1444,31 @@ HP and `L` the Shield Generator level.
    the shield, and the hull loses at least 1 point per hit (D-05).
 
 The campaign keeps its rule: any hit costs one life (Section 5.3).
+
+Implementation notes (v0.44.0, Stage 5):
+
+- `resolveDamage` in `js/modules/combat/health-pool.ts` applies the
+  seven rules; `takeDamage` in `js/modules/endless/endless-damage.ts` is
+  the one path to it, for contact, bullets, heavy shots, beams, hazards,
+  boss shots and boss contact. `damageGuard` reads `DA` from the Shield
+  Generators value (1 to 10), `L` from their level (0 to 10) and the
+  reduction from Armour Plating (0 to 9).
+- In Endless the Shield power-up no longer blocks hits outright
+  (`shieldBlocks`): it still knocks enemies back and freezes them on
+  contact, and pushes the ship off a boss, while the blow goes through
+  the shield. The campaign and the invincible option still block
+  everything.
+- The shield regenerates at its rate (and the Shield Booster perk) only
+  while the power-up is in its cooldown; `shield.regenDelay` and the
+  calm timer are gone (O-01).
+- Beams and hazards deal damage per second, a few hundredths of a point
+  per tick. Their absorption, repair, armour and 1-point minimum apply
+  per second of exposure (`scale = dt`), so a 30/s beam against 9 armour
+  costs 21 hull per second, not the 60 a per-tick minimum would.
+- A-01 holds as written: with today's numbers no hit is below `DA`. The
+  smallest hit is a bullet's 10 against `DA` 10 at most, and beams and
+  hazards (30/s) are compared per second, so rule 2 never triggers with
+  today's data. The fairness suite (F1 to F11) stays green.
 
 ### 20.5 Weapon tracks
 

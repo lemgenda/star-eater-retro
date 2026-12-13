@@ -67,7 +67,6 @@ export const endlessFileSchema = z.object({
       start: positive,
       max: positive,
       regen: positive,
-      regenDelay: nonNegative,
       upgradeStep: positive,
       regenStep: positive,
       maxRegen: positive,

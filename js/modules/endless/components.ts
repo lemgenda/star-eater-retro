@@ -4,8 +4,8 @@
  * rarity ranges and collectables come from `components` in
  * data/endless.json; nothing here holds a tuning number.
  *
- * Effects of Armour Plating and Shield Generators belong to damage
- * resolution (spec 20.4, Stage 5); here they are levels only.
+ * Armour Plating and Shield Generators act in damage resolution
+ * (`takeDamage` in endless-damage.ts, spec 20.4).
  */
 import { COMPONENT_IDS, type ComponentId, type EndlessRules } from '../config/endless-schema.ts';
 import type { CollectableKind } from '../config/schemas.ts';
@@ -48,7 +48,7 @@ export function levelFor(def: ComponentDef, value: number): number {
 
 const def = (world: World, id: ComponentId): ComponentDef => world.config.endless.components[id];
 
-const componentLevel = (world: World, id: ComponentId): number => world.run.components[id];
+export const componentLevel = (world: World, id: ComponentId): number => world.run.components[id];
 
 export const componentValue = (world: World, id: ComponentId): number => valueAt(def(world, id), componentLevel(world, id));
 

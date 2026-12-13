@@ -37,7 +37,7 @@ export const survivalSystem: System = {
   update(world, dt) {
     const pool = world.player.health;
     if (pool === null || world.run.mode !== 'endless' || !playing(world)) return;
-    regenPool(pool, dt, world.config.endless.shield.regenDelay, 1 + perkBonus(world, 'plating'));
+    regenPool(pool, dt, world.powers.shield.status === 'cooldown', 1 + perkBonus(world, 'plating'));
     if (world.flow.phase === 'active') world.run.sectorTime += dt;
     const a = world.run.arsenal;
     if (!a.blaster || isMagazineFull(world)) {

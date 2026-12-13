@@ -170,8 +170,9 @@ the best value of every beam track (`wingBeamStats`).
 | `weldingSet`    | Repairs 30 hull          | hull max  | run         |
 | `starEnergy`    | Restores 50 shield       | max       | run         |
 
-- Start values: shield 100 regenerating 4/s after 3 s without damage;
-  hull 100, which never regenerates.
+- Start values: shield 100, which absorbs only while the Shield
+  power-up is active and regenerates 4/s during its cooldown (v0.44.0,
+  O-01); hull 100, which never regenerates.
 - Since v0.43.0 neither `hullPlate` nor `shieldUpgrade` spawns (P-15):
   the hull grows through Structural Integrity (Section 2.6). Their
   effects stay registered, so an old hangar value still loads.
@@ -204,8 +205,8 @@ Endless run snapshot (format 2) and reset with a new run.
 | Component id           | Value per level              | Steps | Rarity  |
 | ---------------------- | ---------------------------- | ----- | ------- |
 | `structuralIntegrity`  | Hull max 100 to 1,000 HP     | 10    | 4 to 12 |
-| `armourPlating`        | 0 to 9 (damage from Stage 5) | 10    | 6 to 15 |
-| `shieldGenerators`     | DA 1 to 10 (from Stage 5)    | 10    | 5 to 15 |
+| `armourPlating`        | Hull damage -0 to -9, min 1  | 10    | 6 to 15 |
+| `shieldGenerators`     | DA 1 to 10, repair = level   | 10    | 5 to 15 |
 | `maneuveringThrusters` | Drift cut 0 to 50 %          | 10    | 6 to 15 |
 | `ammoMagazine`         | Magazine 50 to 1,000         | 20    | 3 to 12 |
 | `energyCell`           | Energy cell 50 to 5,000      | 100   | 4 to 15 |
@@ -260,8 +261,8 @@ capacities and counters are retired.
 
 ### 3.1 Collectable Components (Built)
 
-Built in v0.43.0; see Section 2.6. What remains planned is the damage
-effect of `armourPlating` and `shieldGenerators` (Stage 5).
+Built in v0.43.0; see Section 2.6. The damage effects of
+`armourPlating` and `shieldGenerators` followed in v0.44.0.
 
 ### 3.2 Mastery Components (Planned)
 
