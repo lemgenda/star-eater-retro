@@ -6,6 +6,7 @@
  */
 import * as z from 'zod';
 import achievementsJson from '../data/achievements.json' with { type: 'json' };
+import { gameModeSchema } from './leaderboard-contract.ts';
 
 /** What can destroy an enemy; the single list for the game's kill events and the stat keys. */
 export const KILL_CAUSES = ['starPower', 'purpleStar', 'ionPulse', 'shield', 'starBlaster', 'noseBeam'] as const;
@@ -41,13 +42,28 @@ const STAT_FAMILIES: readonly StatFamily[] = [
   { key: 'wins.campaign', rate: 1, named: false },
   { key: 'pickups', rate: 5, named: true },
   { key: 'bosses', rate: 1, named: true },
+  // Per mode (audit finding S-06): `<mode>.<family>.<kind>`, so Campaign and
+  // Endless can be told apart. The unprefixed families above stay, for the
+  // achievements and for game versions that send only them.
+  ...gameModeSchema.options.flatMap((mode) => [
+    { key: `${mode}.pickups`, rate: 5, named: true },
+    { key: `${mode}.spawns`, rate: 5, named: true },
+    { key: `${mode}.expired`, rate: 5, named: true },
+    { key: `${mode}.removed`, rate: 10, named: true },
+  ]),
+  { key: 'endless.perks', rate: 1, named: true },
 ];
+
+/** The per-mode stat key of a collectable event (`spawns`, `pickups`, `expired` or `removed`). */
+export const modeStatKey = (mode: z.infer<typeof gameModeSchema>, family: 'spawns' | 'pickups' | 'expired' | 'removed', kind: string): string =>
+  `${mode}.${family}.${kind}`;
 
 /** Active time is added by the Worker from `activeS`, never sent as a delta. */
 export const ACTIVE_TIME_KEY = 'time.active';
 /** Slack for events that land just before a flush. */
 export const STAT_BURST_S = 5;
-const STAT_DELTA_KEYS_MAX = 64;
+/** Keys in one report: the per-mode families can add four keys per collectable kind. */
+const STAT_DELTA_KEYS_MAX = 160;
 const STAT_VALUE_MAX = 1_000_000_000;
 
 /** The rate for a stat key, or null when the Worker does not accept it. */

@@ -14,7 +14,7 @@ import { resetBeam } from '../weapons/nose-beam.ts';
 import { fitHull } from '../endless/survival.ts';
 import { equipBlaster, restoreStoredMagazine } from '../weapons/magazine.ts';
 import { clearArena, newPower, newSpawnTable } from '../world/world.ts';
-import type { FlowPhase, System, World } from '../world/types.ts';
+import type { CollectableState, FlowPhase, System, World } from '../world/types.ts';
 import { campaignEnd, isMiniBossLevel, planLevel } from './level-planner.ts';
 import { addScore, levelClearBonus, updateCombo } from './scoring.ts';
 
@@ -159,13 +159,22 @@ function dissolveEnemies(world: World): void {
   for (const h of world.hazards) h.dead = true;
 }
 
+/** Take the matching live collectables off the field uncollected, and say so. */
+function removeCollectables(world: World, which: (item: CollectableState) => boolean): void {
+  for (const item of world.collectables) {
+    if (item.dead || !which(item)) continue;
+    item.dead = true;
+    world.events.enqueue('collectable:removed', { kind: item.kind });
+  }
+}
+
 function clearLevel(world: World): void {
   const run = world.run;
   const noHit = !run.hitThisLevel;
   const bonus = levelClearBonus(world, run.level, noHit);
   dissolveEnemies(world);
   sweepCollectables(world);
-  for (const c of world.collectables) c.dead = true;
+  removeCollectables(world, () => true);
   addScore(world, bonus);
   world.events.enqueue('level:cleared', { level: run.level, bonus, noHit });
   setPhase(world, 'clear', world.config.rules.levelFlow.clear);
@@ -175,7 +184,7 @@ function defeatBosses(world: World): void {
   const run = world.run;
   const share = world.config.rules.scoring.bossNoHitShare;
   dissolveEnemies(world);
-  for (const c of world.collectables) if (c.kind === 'azureBomb') c.dead = true;
+  removeCollectables(world, (c) => c.kind === 'azureBomb');
   let dropAt = { x: world.config.rules.arena.width / 2, y: world.config.rules.arena.height / 2 };
   for (const boss of world.bosses) {
     const score = boss.def.score + (run.hitThisLevel ? 0 : Math.round(boss.def.score * share));

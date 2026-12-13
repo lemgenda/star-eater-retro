@@ -608,9 +608,12 @@ entry, like the Endless evolution.
   most growth per second of active play. The game sums kills (per
   cause), StarBlaster shots and hits, Nose Beam energy, Ion Pulses, Star
   Power seconds, damage, lives lost, levels, sectors (and flawless
-  ones), campaign wins, pickups per kind and bosses per boss, and
-  reports deltas on level clear, boss defeat, mastery badge, game over,
-  victory and page hide. Active time is the run's own play time.
+  ones), campaign wins, pickups per kind and bosses per boss, and, per
+  mode, collectables spawned, collected, expired and removed and perks
+  picked (v0.34.0; the unprefixed keys stay for the achievements and
+  older game versions). It reports deltas on level clear, boss defeat,
+  mastery badge, game over, victory and page hide. Active time is the
+  run's own play time.
 - Plausibility: each page load is one play session. Its first report
   opens it; later reports may claim only as much active time as wall
   time has passed, and each delta at most `rate * (activeS + 5)`.

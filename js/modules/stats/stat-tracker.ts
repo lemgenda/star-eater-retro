@@ -6,7 +6,7 @@
  * count. One tracker lives per page load: its session id is what the
  * Worker measures play sessions by.
  */
-import type { StatsReport } from '../../../shared/stats-contract.ts';
+import { modeStatKey, type StatsReport } from '../../../shared/stats-contract.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { World } from '../world/types.ts';
 import { detach } from '../core/detach.ts';
@@ -66,8 +66,21 @@ export class StatTracker {
       e.on('player:hit', () => {
         this.add('deaths');
       }),
+      e.on('collectable:spawned', (ev) => {
+        this.add(modeStatKey(world.run.mode, 'spawns', ev.kind));
+      }),
       e.on('collectable:collected', (ev) => {
         this.add(`pickups.${ev.kind}`);
+        this.add(modeStatKey(world.run.mode, 'pickups', ev.kind));
+      }),
+      e.on('collectable:expired', (ev) => {
+        this.add(modeStatKey(world.run.mode, 'expired', ev.kind));
+      }),
+      e.on('collectable:removed', (ev) => {
+        this.add(modeStatKey(world.run.mode, 'removed', ev.kind));
+      }),
+      e.on('perk:chosen', (ev) => {
+        this.add(`endless.perks.${ev.perk}`);
       }),
       e.on('level:cleared', (ev) => {
         this.add('levels.cleared');

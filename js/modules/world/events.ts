@@ -43,6 +43,8 @@ export interface GameEvents {
     pos: Vec2;
   };
   'collectable:expired': { kind: CollectableKind };
+  /** Taken off the field uncollected by a clear or a boss defeat (Gold Stars, Azure Bombs). */
+  'collectable:removed': { kind: CollectableKind };
   'powerup:changed': { id: PowerUpId; status: PowerStatus | 'passive' };
   'powerup:unlocked': { id: RewardId };
   'radar:ping': { positions: readonly Vec2[]; lead: number };

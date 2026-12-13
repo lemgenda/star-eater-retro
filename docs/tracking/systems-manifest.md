@@ -123,16 +123,17 @@ every level 1 to 74 and the planning bot beats level 75.
 | Active seconds per level        | Pacing (measured 18 s to 24 s)   | No  |
 | Lives lost per level and boss   | Difficulty spikes                | No  |
 | Lives on entering each boss     | Boss readiness                   | No  |
-| Purple Stars spawned, collected | C-01                             | No  |
-| Pickups removed by a clear      | C-04                             | No  |
+| Purple Stars spawned, collected | C-01                             | Yes |
+| Pickups removed by a clear      | C-04                             | Yes |
 | StarBlaster unlock level        | Teaser timing (expected near 64) | No  |
 | Boss time to kill, bombs missed | Boss tuning, F9                  | No  |
 | Assist share of runs            | Accessibility uptake             | No  |
 | Pickups per kind                | Item economy                     | Yes |
 | Kills per cause                 | Power usefulness                 | Yes |
 
-**Now** says whether `shared/stats-contract.ts` records it today; none
-of the recorded stats is split by mode (audit finding S-06).
+**Now** says whether `shared/stats-contract.ts` records it today. Since
+v0.34.0 collectable spawns, pickups, expiries and removals are recorded
+per mode (audit finding S-06).
 
 ## 2. Endless
 
@@ -210,7 +211,7 @@ Every field is a running maximum; practice runs never write it.
 | Seconds per sector               | Pacing (measured about 68 s) | No   |
 | Sectors cleared by quota vs time | E-04 endgame shape           | No   |
 | Damage taken per sector          | Difficulty curve             | Part |
-| Perks offered and picked         | E-01, E-02                   | No   |
+| Perks offered and picked         | E-01, E-02                   | Part |
 | Upgrades collected per hour      | Grind length                 | No   |
 | Mastery uses per hour per track  | Milestone pacing             | Part |
 | Continues per run                | E-06                         | Yes  |
@@ -247,7 +248,12 @@ kill causes, `shots.starBlaster`, `hits.starBlaster`, `energy.noseBeam`,
 `skills.ionPulse`, `skills.starPowerSeconds`, `damage.taken`, `deaths`,
 `levels.cleared`, `sectors.cleared`, `sectors.flawless`,
 `wins.campaign`, `pickups.<kind>`, `bosses.<id>` and `time.active`.
-Each has a per-second rate limit checked by the Worker.
+Per mode (`campaign` or `endless`): `<mode>.spawns.<kind>`,
+`<mode>.pickups.<kind>`, `<mode>.expired.<kind>` and
+`<mode>.removed.<kind>` (taken off the field uncollected by a clear or a
+boss defeat), plus `endless.perks.<perk>` per pick. Each has a
+per-second rate limit checked by the Worker; a report holds at most 160
+keys.
 
 ### 3.3 Boards, Saves and Tokens
 

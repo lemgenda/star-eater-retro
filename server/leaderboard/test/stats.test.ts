@@ -31,6 +31,17 @@ describe('stat reports', () => {
     expect(mine.achievements.map((a) => a.id)).toEqual(['firstBlood']);
   });
 
+  it('keeps the per-mode collectable and perk stats apart', async () => {
+    await report(10, { 'pickups.greenStar': 2, 'campaign.pickups.greenStar': 1, 'endless.pickups.greenStar': 1, 'endless.perks.magnet': 1 });
+    expect((await myStats()).stats).toMatchObject({
+      'pickups.greenStar': 2,
+      'campaign.pickups.greenStar': 1,
+      'endless.pickups.greenStar': 1,
+      'endless.perks.magnet': 1,
+    });
+    expect((await report(10, { 'arcade.pickups.greenStar': 1 })).status).toBe(400);
+  });
+
   it('refuses unknown stats, more than the rate allows, and more play than time passed', async () => {
     expect((await report(10, { 'cheats.used': 1 })).status).toBe(400);
     expect(await errorOf(await report(10, { 'wins.campaign': 50 }))).toBe('implausible');

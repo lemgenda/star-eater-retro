@@ -205,9 +205,11 @@ Mini-bosses are the only perk source: levels 90, 105, 120 and so on.
 - Quartermaster, a perk, makes exactly these items commoner.
 - **Measured:** Battery Packs appeared 3 times in 85 minutes, because
   the reactor keeps the cell full and the spawn rule then blocks them.
-**Status:** open. Packs filling 25 % of capacity would bring 1.75 times
-the fabricator income at a 1,000 magazine, against the accepted design
-limit of 5 % (`tests/unit/balance.test.ts`); the owner decides.
+**Status:** closed in v0.34.0, kept as designed. Packs filling 25 % of
+capacity would bring 1.75 times the fabricator income at a 1,000
+magazine, against the accepted design limit of 5 %
+(`tests/unit/balance.test.ts`); the owner kept the fixed amounts so the
+gun milestones stay hours of play.
 
 #### E-04 Difficulty grows without bound, the ship does not (Medium)
 
@@ -230,8 +232,9 @@ An Endless game over always offers a continue from the last checkpoint
 with the run's perks, mastery and upgrades kept. The submitted run
 records `continues`, and the board stores it, but boards rank by score
 alone (`ORDER BY score DESC` in `services/boards.ts`).
-**Status:** the board already shows each run's continues (API,
-scores dialog and manual); a ranking change is the owner's choice.
+**Status:** closed in v0.34.0, kept as designed. The board already shows
+each run's continues (API, scores dialog and manual); the owner kept the
+ranking by score.
 
 #### E-07 Mini-bosses do not scale with the sector (Low)
 
@@ -294,6 +297,8 @@ Stats keys (`pickups.<kind>`, `kills.<cause>`, ...) have no mode, so
 Campaign and Endless cannot be tracked apart, and nothing records
 spawns, expiries, removals or perk picks. The manifests define what to
 track; the contract needs the mode before the numbers are useful.
+**Status:** fixed in v0.34.0 (`tests/unit/stats.test.ts`,
+`server/leaderboard/test/stats.test.ts`).
 
 #### S-07 The Worker's token rate copies a data value (Low)
 
@@ -352,26 +357,27 @@ the game use it, scale mini-boss HP, and fix the rest as proposed.
    check counts as a miss.
 6. **E-07** (moved from Phase 3). Mini-boss HP grows with the level.
 
-### Phase 3: Endless Balance - Done in v0.33.0, Two Items Open
+### Phase 3: Endless Balance - Done in v0.33.0 and v0.34.0
 
 The owner accepted the recommendations on 2026-12-13.
 
 1. **E-02.** Done: `maxPicks` per perk in `endless.json` (Salvager 5,
    Quartermaster 6, the others 4); `offerPerks` skips capped perks.
-2. **E-03.** Open: see the status under E-03.
+2. **E-03.** Kept as designed (v0.34.0): fixed pack amounts.
 3. **E-01.** Done: `perks.atStart` offers a choice in the level 76 intro.
 4. **E-04.** Done: `enemyHpGrowthLate` halves HP growth after sector 50.
 5. **E-05.** Done: a Welding Set only while the hull is damaged,
    otherwise a Bullet Pack.
 6. **E-07.** Done: mini-boss cooldowns follow the enemy cooldown curve.
-7. **E-06.** Open: continues are already on the board; ranking stays
-   by score unless the owner chooses otherwise.
+7. **E-06.** Kept as designed (v0.34.0): continues are on the board,
+   ranking stays by score.
 
-### Phase 4: Tracking (Medium)
+### Phase 4: Tracking (Medium) - Done in v0.34.0
 
-1. **S-06.** Add a mode to the stats keys (`campaign.pickups.<kind>`,
-   `endless.pickups.<kind>`) and new families for `spawns`, `expired`,
-   `removed` and `perks`, with Worker rate limits in the same contract.
+1. **S-06.** Done: `<mode>.spawns`, `<mode>.pickups`, `<mode>.expired`
+   and `<mode>.removed` per kind and `endless.perks` per perk, with
+   Worker rate limits in `shared/stats-contract.ts`; the old keys stay,
+   so the change is backward compatible.
 2. Keep the manifests and their test current (`README.md` here).
 
 ### Owner Actions Outside the Code

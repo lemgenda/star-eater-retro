@@ -34,6 +34,52 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.34.0] - 2026-12-13
+
+#### Features & Architecture (v0.34.0)
+
+- **[FEAT] Stats: Collectables and Perks per Game Mode**
+  (`shared/stats-contract.ts`, `js/modules/stats/stat-tracker.ts`,
+  `js/modules/progression/level-flow.ts`, `js/modules/world/events.ts`)
+  - **Mechanism**: the tracker adds `<mode>.spawns.<kind>`,
+    `<mode>.pickups.<kind>`, `<mode>.expired.<kind>` and
+    `<mode>.removed.<kind>` from the collectable events, and
+    `endless.perks.<perk>` from `perk:chosen`. A new
+    `collectable:removed` event marks Gold Stars and Azure Bombs that a
+    clear or a boss defeat takes off the field uncollected
+    (`removeCollectables`).
+  - **Control Planes**: `POST /me/stats`, `GET /me/stats`.
+  - **Invariants & Config**: the families come from
+    `gameModeSchema.options`; rates 5 per second (10 for `removed`, 1 for
+    perks); a report may hold 160 keys (was 64). The unprefixed keys
+    stay, so the achievements and deployed game versions are unaffected
+    and no `API_VERSION` change is needed.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.34.0)
+
+- **[PATHOLOGY-NEW] Statistics Could Not Be Split by Mode**
+  (`shared/stats-contract.ts`)
+  - **Symptom / Recognition**: Campaign and Endless pickups shared one
+    key, and spawns, expiries, removals and perk picks were not recorded
+    (audit finding S-06).
+  - **Root Cause**: the stat families had no mode.
+  - **Remediation**: the per-mode families (above).
+  - **Verification**: `tests/unit/stats.test.ts`, "splits collectable
+    events and perk picks by mode" and "counts the Gold Stars a level
+    clear takes off the field"; `server/leaderboard/test/stats.test.ts`,
+    "keeps the per-mode collectable and perk stats apart".
+
+#### Boundaries & Negative Constraints (v0.34.0)
+
+- **[BOUNDARY] Endless: Fixed Pack Amounts and Score Ranking Kept**
+  (`tests/unit/balance.test.ts`, `server/leaderboard/src/services/boards.ts`)
+  - **Limitation**: on the owner's choice, E-03 keeps fixed pack amounts
+    (the fabricator-income limit of 5 % holds) and E-06 keeps ranking by
+    score, with continues shown on the board.
+  - **Enforcement**: "pickups alone stay top-ups: under 5 percent of the
+    fabricator income"; `ORDER BY score DESC, created_at ASC`.
+
 ### [v0.33.0] - 2026-12-13
 
 #### Features & Architecture (v0.33.0)
