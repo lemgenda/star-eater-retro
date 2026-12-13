@@ -76,6 +76,8 @@ const settingsSchema = z.object({
   singleKeyShortcuts: z.boolean(),
   /** Press to start and stop hold-to-fire weapons; defaults off for older saves. */
   holdToggle: z.boolean().default(false),
+  /** Phones and tablets: fullscreen and landscape while a run is on; defaults on for older saves. */
+  landscapeLock: z.boolean().default(true),
   assist: z.boolean(),
   playerName: z.string().max(NAME_MAX),
   bindings,
@@ -94,6 +96,7 @@ export const defaultSettings = (): Settings => ({
   readableFont: false,
   singleKeyShortcuts: true,
   holdToggle: false,
+  landscapeLock: true,
   assist: false,
   playerName: '',
   bindings: defaultBindings(),

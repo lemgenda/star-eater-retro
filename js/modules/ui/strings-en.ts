@@ -153,6 +153,8 @@ export const stringsEn = {
   'settings.sfx': 'Sound effects volume',
   'settings.muted': 'Mute all sound',
   'settings.holdToggle': 'Press to start and stop firing (instead of holding)',
+  'pause.rotate': 'Turn your device sideways to keep playing.',
+  'settings.landscapeLock': 'Fullscreen and landscape during play (phones and tablets)',
   'settings.reducedMotion': 'Reduce motion',
   'settings.disableInversion': 'Disable control inversion',
   'settings.readableFont': 'Readable font for long texts',

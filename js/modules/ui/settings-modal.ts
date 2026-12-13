@@ -46,6 +46,7 @@ export class SettingsModal {
   readonly #font = byId('set-font', HTMLInputElement);
   readonly #single = byId('set-single', HTMLInputElement);
   readonly #holdToggle = byId('set-hold-toggle', HTMLInputElement);
+  readonly #landscape = byId('set-landscape', HTMLInputElement);
   readonly #adminTools = byId('set-admin', HTMLFieldSetElement);
   readonly #indestructible = byId('set-admin-indestructible', HTMLInputElement);
   readonly #warp = byId('set-admin-warp', HTMLInputElement);
@@ -100,6 +101,7 @@ export class SettingsModal {
       readableFont: this.#font.checked,
       singleKeyShortcuts: this.#single.checked,
       holdToggle: this.#holdToggle.checked,
+      landscapeLock: this.#landscape.checked,
       adminPlay: this.#options.admin()
         ? { indestructible: this.#indestructible.checked, warp: this.#warp.checked, killerRam: this.#killerRam.checked }
         : s.adminPlay,
@@ -119,6 +121,7 @@ export class SettingsModal {
     this.#font.checked = s.readableFont;
     this.#single.checked = s.singleKeyShortcuts;
     this.#holdToggle.checked = s.holdToggle;
+    this.#landscape.checked = s.landscapeLock;
     this.#adminTools.hidden = !admin;
     this.#indestructible.checked = s.adminPlay.indestructible;
     this.#warp.checked = s.adminPlay.warp;

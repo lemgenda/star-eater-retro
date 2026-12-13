@@ -155,6 +155,8 @@ export const stringsHr = {
   'settings.sfx': 'Glasnoća efekata',
   'settings.muted': 'Utišaj sav zvuk',
   'settings.holdToggle': 'Pritisak pokreće i zaustavlja pucanje (umjesto držanja)',
+  'pause.rotate': 'Okreni uređaj vodoravno za nastavak igre.',
+  'settings.landscapeLock': 'Cijeli zaslon i vodoravni položaj tijekom igre (mobiteli i tableti)',
   'settings.reducedMotion': 'Smanji kretanje',
   'settings.disableInversion': 'Isključi obrtanje kontrola',
   'settings.readableFont': 'Čitljiviji font za duge tekstove',

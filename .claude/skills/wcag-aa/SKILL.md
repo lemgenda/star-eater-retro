@@ -43,6 +43,11 @@ and do not copy the gap into new pages.
   `prefers-reduced-motion` (only `css/docs.css` does): animation is core
   to the feel of an arcade game, and the setting gives players the choice.
   Do not force motion off or tie it to the system preference.
+- **Orientation (1.3.4).** On phones and tablets a run goes fullscreen
+  and locks landscape (`app/landscape-play.ts`); menus and documents
+  never lock, and the `landscapeLock` setting turns the lock off for
+  players who need portrait. Keep that setting. The compact play layout
+  hides HUD labels visually only: they stay in the accessibility tree.
 - **Label in name (2.5.3).** Visible text starts every accessible name;
   key-binding buttons use `settings.rebindSlot`, which begins with the key.
 - **Checks.** `tests/dom/a11y.test.ts` runs axe-core (WCAG 2.2 A and AA)

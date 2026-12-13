@@ -38,6 +38,7 @@ import { showFatal } from './modules/ui/fatal-error.ts';
 import { HangarModal } from './modules/ui/hangar-modal.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
+import { browserScreen, LandscapePlay } from './modules/app/landscape-play.ts';
 import { AccountBar } from './modules/ui/account-bar.ts';
 import { IntroName } from './modules/ui/intro-name.ts';
 import { CloudProgressView, isSaveSlot } from './modules/ui/cloud-progress-view.ts';
@@ -223,10 +224,23 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         session.quitToTitle();
         detach(showIntro(), 'intro.showRejected');
       } else {
+        // Resume is a tap: the moment the browser allows fullscreen again.
+        if (landscape.active) detach(landscape.enter(), 'play.enterRejected');
         session.resume();
       }
     }), 'pause.dialogRejected');
   };
+  const landscape = new LandscapePlay({
+    root: document.documentElement,
+    screen: browserScreen,
+    touch: window.matchMedia('(pointer: coarse)'),
+    portrait: window.matchMedia('(orientation: portrait)'),
+    lockEnabled: () => settings.landscapeLock,
+    pause: togglePause,
+  });
+  session.fsm.onChange((_from, to) => {
+    if (to === 'title') detach(landscape.leave(), 'play.leaveRejected');
+  });
   const toggleMute = (): void => {
     changeSettings({ ...settings, muted: !settings.muted });
   };
@@ -304,6 +318,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     }
     nameInput.setCustomValidity('');
     detach(audio.unlock(), 'audio.unlockRejected');
+    // The start tap is the moment the browser allows fullscreen and the lock.
+    detach(landscape.enter(), 'play.enterRejected');
   });
   nameInput.addEventListener('input', () => {
     nameInput.setCustomValidity('');
