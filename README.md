@@ -23,6 +23,41 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.27.1] - 2026-12-13
+
+#### Features & Architecture (v0.27.1)
+
+- **[FEAT] Tests: Account, Staff and Save Dialogs Covered in jsdom**
+  (`tests/dom/account-dialogs.test.ts`, `tests/dom/staff-panel.test.ts`,
+  `tests/dom/save-slots.test.ts`, `tests/dom/hangar-perks.test.ts`)
+  - **Mechanism**: the new helper `tests/helpers/fake-backend.ts`
+    (`FakeBackend`) answers the Worker routes by method and path, records
+    every request and hands the real `AccountsApi`, `StaffApi` and
+    `ProgressApi` its `fetch`. The tests drive `AuthDialogs`,
+    `ProfileDialog`, `AccountBar`, `StaffPanel`, `StaffMfaView`,
+    `CloudProgressView`, `SaveSlotsView`, `HangarModal` and `PerkModal`
+    through the real `index.html` with form submits and button clicks.
+  - **Control Planes**: CLI `npm run test:coverage`.
+  - **Invariants & Config**: 44 new tests (601 in total). Line coverage
+    rises from 77.52% (5654/7293) to 87.74% (6399/7293), above the
+    `thresholds: { lines: 80 }` in `vite.config.ts`, which is unchanged.
+    No coverage-ignore comments were added. `auth-dialogs.ts`,
+    `profile-dialog.ts`, `staff-panel.ts`, `staff-mfa-view.ts`,
+    `save-slots-view.ts`, `hangar-modal.ts`, `perk-modal.ts`,
+    `ship-colour-picker.ts`, `avatar-view.ts` and `staff-api.ts` go from
+    0% to 100% of lines; `cloud-progress-view.ts` reaches 96% and
+    `account-bar.ts` 83%.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] CI: Coverage Threshold Enforced** (`.github/workflows/ci.yml`)
+  - **Mechanism**: the `check` job runs `npm run test:coverage` after
+    `npm run check`, so a change that drops line coverage under 80% fails
+    the build.
+  - **Control Planes**: CLI `npm run test:coverage`.
+  - **Invariants & Config**: `test.coverage` in `vite.config.ts` (v8
+    provider, `js/`, `shared/` and `server/leaderboard/src/`).
+  - **Status**: `ACTIVE`
+
 ### [v0.27.0] - 2026-12-12
 
 #### Features & Architecture (v0.27.0)
