@@ -90,7 +90,13 @@ the result to the `deploy` branch, which cPanel pulls.
 
 1. On GitHub, open **Settings**, **Secrets and variables**, **Actions**,
    **Variables**, and add `SITE_API_URL` with the value
-   `https://lemgenda.hr/merry-fucking-xmas/api`.
+   `https://lemgenda.hr/merry-fucking-xmas/api`, and `SITE_URL` with
+   `https://lemgenda.hr/merry-fucking-xmas/`. Both deploy workflows build
+   with `SITE_URL`, so the canonical, `hreflang` and Open Graph URLs of the
+   GitHub Pages copy also point at this site, and `sitemap.xml` lists its
+   pages. Submit that sitemap in Google Search Console and Bing Webmaster
+   Tools. A `robots.txt` only works at the domain root, so it belongs to
+   the host, not to this build.
 2. In **Actions**, run **Build game for cPanel** once. It creates the
    `deploy` branch.
 3. In cPanel **Git Version Control**, choose **Create**:

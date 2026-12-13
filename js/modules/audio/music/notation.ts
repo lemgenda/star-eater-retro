@@ -35,7 +35,7 @@ export function parseNote(name: string): number {
 
 export const midiToHz = (midi: number): number => 440 * 2 ** ((midi - 69) / 12);
 
-export function parseToken(text: string): Token {
+function parseToken(text: string): Token {
   if (text === '.') return { kind: 'rest' };
   if (text === '-') return { kind: 'hold' };
   if (text === 'x' || text === 'X') return { kind: 'hit', accent: text === 'X' };

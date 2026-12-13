@@ -23,10 +23,10 @@ profile before claiming any AAA criterion.
   from the intro dialog and the page footer (3.3.5).
 - **Not achievable by design:** the run itself is timed and real-time
   (2.2.3 No Timing). Say so in an audit; do not mark it as met.
-- **Known gap:** the white boss-defeat flash (`render/effects.ts`, drawn
-  in `render/renderer.ts`) fires once per defeat and ignores the
-  reduced-motion setting. One flash stays within 2.3.1, but 2.3.2 and
-  2.3.3 want it reduced or removed when reduced motion is on.
+- **Flash:** the white boss-defeat flash fires once per defeat (within
+  2.3.1); with reduced motion on, `flashAlpha` in `render/renderer.ts`
+  softens it from 55 % to 15 % opacity (2.3.3). Reduced motion stays
+  opt-in: never force it or follow the system preference.
 - **Documents** (`manual`, `src/docs/game-spec`, `legal`, EN and HR) can
   meet AAA text rules: keep their reading level plain, give section
   headings to every topic, and keep the table of contents in

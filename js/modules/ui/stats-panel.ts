@@ -26,7 +26,7 @@ export function duration(seconds: number): string {
 }
 
 /** The number rows of the panel: label and value, in order. */
-export function statRows(mine: MyStats): [string, string][] {
+function statRows(mine: MyStats): [string, string][] {
   const s = mine.stats;
   const shots = s['shots.starBlaster'] ?? 0;
   const hits = s['hits.starBlaster'] ?? 0;

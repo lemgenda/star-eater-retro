@@ -36,13 +36,23 @@ and do not copy the gap into new pages.
 - **Status codes and redirects** belong to the hosts, not to this
   repository, except `deploy/` files for cPanel.
 
-Known gaps against this skill:
+- **Build-time metadata.** `tooling/site-meta.ts` reads `VITE_SITE_URL`
+  (the deploy workflows pass the `SITE_URL` repository variable). With it,
+  the build makes `canonical`, `hreflang` (with `x-default` on the English
+  page), `og:image` and `og:url` absolute and writes `sitemap.xml` of
+  every page without `noindex`. Without it the links stay relative and no
+  sitemap is built. `tests/unit/site-meta.test.ts` covers it.
+- **Title.** The game page title is localised (`page.title` string key).
 
-- No `robots.txt`, `sitemap.xml` or `<link rel="canonical">` (Sections 2
-  and 8).
-- `og:image` and the `hreflang` alternates are relative URLs; Open Graph
-  and `hreflang` expect absolute ones (Sections 4 and 7).
-- No structured data (`application/ld+json`) on any page (Section 7).
+Known gaps and limits against this skill:
+
+- No `robots.txt` (Section 2): both hosts serve the site from a subfolder,
+  and crawlers read `robots.txt` only at a host root. Submit the sitemap
+  in Search Console instead (`docs/hosting-lemgenda.md`).
+- No structured data (`application/ld+json`) (Section 7): the CSP allows
+  `script-src 'self'` only, and the W3C checker reports every inline
+  script, data blocks included, so the W3C gate would fail. Adding it
+  needs an external-file approach or a CSP decision by the owner.
 
 Apply these rules whenever you create or modify a web page. AI-built sites lack
 a CMS or plugin that handles SEO basics in the background, so these rules must

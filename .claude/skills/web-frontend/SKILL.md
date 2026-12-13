@@ -31,8 +31,8 @@ not copied.
   pinned `typescript` and the `target` in `tsconfig.json` accept.
 - **Pages.** `index.html` (the game), `manual.html`, `legal.html` and
   `src/docs/game-spec.html`, each with a Croatian `-hr` twin; all are Vite
-  inputs in `vite.config.ts`. The game draws on a `<canvas>`; the HUD,
-  dialogs and touch controls are HTML.
+  inputs through `PAGES` in `tooling/pages.ts`. The game draws on a
+  `<canvas>`; the HUD, dialogs and touch controls are HTML.
 - **Folders** follow Section 2: `css/components/<component>.css`,
   `js/modules/<area>/<module>.ts`, `assets/{fonts,images,audio}`. There is
   no `video/` and no gallery.
@@ -51,8 +51,11 @@ not copied.
   (Section 10), frameworks. Apply those sections only if they are added.
 - **Logging.** Shipped code never calls `console` except through the
   structured logger (`js/modules/core/logger.ts`).
-- **Gates.** `npm run check` (tsc, ESLint, stylelint, html-validate,
-  Vitest) and `npm run build` stand in for the validators of Section 14.
+- **Gates.** `npm run validate:all` runs the validators of Section 14:
+  tsc, ESLint, knip, stylelint, html-validate, Vitest with axe and a text
+  hygiene scan, coverage, the build, the W3C Nu checker on every built
+  page and stylesheet, and a Chromium run for runtime errors and broken
+  links (`full-project-validation` skill).
 
 Known gaps against this skill:
 
@@ -60,7 +63,6 @@ Known gaps against this skill:
   or a sprite (Section 8.3).
 - `assets/images/branding/logo.svg` has no dark-mode variant and no
   `currentColor` fallback (Section 8.2).
-- `README.md` does not declare supported browsers (Section 5.1).
 
 Apply these rules to every web page, component, stylesheet, or script from the
 first version onward. This skill covers implementation. It does not replace the

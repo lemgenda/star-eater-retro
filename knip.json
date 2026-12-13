@@ -1,0 +1,22 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "js/above-the-fold.ts",
+    "js/modules/audio/music/tick-worker.ts",
+    "server/leaderboard/src/worker.ts",
+    "scripts/*.ts",
+    "tests/**/*.test.ts",
+    "server/leaderboard/test/**/*.test.ts"
+  ],
+  "project": [
+    "js/**/*.ts",
+    "shared/**/*.ts",
+    "tooling/**/*.ts",
+    "scripts/**/*.ts",
+    "server/leaderboard/src/**/*.ts",
+    "server/leaderboard/test/**/*.ts",
+    "tests/**/*.ts"
+  ],
+  "ignoreDependencies": ["vnu-jar"],
+  "ignoreBinaries": ["java"]
+}

@@ -57,7 +57,7 @@ function passedRewards(config: GameConfig, opts: NewRunOptions): RewardId[] {
  * `storedEnergy` is the hangar's energy cell for an Endless run, or null
  * for a run without the cell; the cell starts full.
  */
-export function newArsenal(
+function newArsenal(
   config: GameConfig,
   armed: boolean,
   hasMagazine: boolean,
@@ -83,7 +83,6 @@ export function newArsenal(
     unlockTimer: null,
   };
 }
-
 
 export const newPower = (unlocked: boolean): PowerState => ({
   status: unlocked ? 'ready' : 'locked',
@@ -130,7 +129,7 @@ function newPlayer(config: GameConfig, lives: number, health: HealthPool | null)
   };
 }
 
-export function startingLives(config: GameConfig, assist: boolean): number {
+function startingLives(config: GameConfig, assist: boolean): number {
   const p = config.rules.player;
   return Math.min(p.maxLives, p.startLives + (assist ? p.assistLives : 0));
 }

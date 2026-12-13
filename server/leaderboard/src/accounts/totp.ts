@@ -3,10 +3,10 @@
  * (decision 6): HMAC-SHA1, 30-second steps, 6 digits, the format every
  * authenticator app reads. Pure functions over Web Crypto.
  */
-export const TOTP_STEP_S = 30;
-export const TOTP_DIGITS = 6;
+const TOTP_STEP_S = 30;
+const TOTP_DIGITS = 6;
 /** Steps accepted either side of now, for clock drift. */
-export const TOTP_WINDOW = 1;
+const TOTP_WINDOW = 1;
 export const TOTP_SECRET_BYTES = 20;
 
 const BASE32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';

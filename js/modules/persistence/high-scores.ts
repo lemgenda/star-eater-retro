@@ -6,7 +6,7 @@ import type { StoragePort } from './storage-port.ts';
 
 export const LOCAL_LIMIT = 10;
 
-export const localScoreSchema = z.object({
+const localScoreSchema = z.object({
   name: z.string().max(NAME_MAX),
   score: z.int().min(0),
   level: z.int().min(1),

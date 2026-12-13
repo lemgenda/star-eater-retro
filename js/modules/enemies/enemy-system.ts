@@ -4,7 +4,7 @@ import type { EnemyState, System, World } from '../world/types.ts';
 import { updateAttack } from './attacks.ts';
 import { movementStrategies } from './movement.ts';
 
-export const isEnemyFrozen = (world: World, enemy: EnemyState): boolean =>
+const isEnemyFrozen = (world: World, enemy: EnemyState): boolean =>
   enemy.frozen > 0 || world.freeze > 0;
 
 /** Harmless while spawning or frozen (spec 7.3, 9.5). */

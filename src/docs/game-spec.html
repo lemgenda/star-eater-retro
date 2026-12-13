@@ -9,6 +9,8 @@
     <link rel="icon" href="../../assets/images/branding/logo.svg" type="image/svg+xml">
     <link rel="alternate" hreflang="en" href="game-spec.html">
     <link rel="alternate" hreflang="hr" href="game-spec-hr.html">
+    <link rel="alternate" hreflang="x-default" href="game-spec.html">
+    <link rel="canonical" href="game-spec.html">
     <link rel="stylesheet" href="../../css/docs.css">
   </head>
   <body>
@@ -155,7 +157,7 @@
 <li>HUD values are labelled text; a polite live region announces events at most every 500 ms.</li>
 <li>Telegraphs use shape and pattern as well as colour; enemy variants carry pips.</li>
 <li>The hold toggle setting (<code>holdToggle</code>, off by default; older saves load with it off) turns the held fire and beam inputs into press-to-start, press-to-stop latches (<code>js/modules/input/hold-toggle.ts</code>).</li>
-<li>The Reduce motion setting (off by default; the system setting is not followed, since motion is the game) stills the CSS starfield, the pickup float and sway, boss cutscenes and ending scenes, thins the thruster flame and stops shake. Blinks and warnings stay at 2 per second, and a boss defeat fires one flash.</li>
+<li>The Reduce motion setting (off by default; the system setting is not followed, since motion is the game) stills the CSS starfield, the pickup float and sway, boss cutscenes and ending scenes, thins the thruster flame and stops shake. Blinks and warnings stay at 2 per second, and a boss defeat fires one white flash, which Reduce motion softens to a faint glow (15 % instead of 55 % opacity).</li>
 <li>Remappable keys, keyboard, touch and gamepad input, reduced motion, a readable font option, and a switch for control inversion.</li>
 <li>Pauses on tab switch or loss of focus; audio is suspended while the page is hidden.</li>
 </ul>

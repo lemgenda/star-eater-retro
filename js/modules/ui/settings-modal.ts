@@ -24,7 +24,7 @@ interface Slot {
 }
 
 /** Binds `code` to one slot and frees it from every other slot, so no key does two things. */
-export function rebind(bindings: Settings['bindings'], slot: Slot, code: string): Settings['bindings'] {
+function rebind(bindings: Settings['bindings'], slot: Slot, code: string): Settings['bindings'] {
   const next = { ...bindings };
   for (const action of ACTIONS) {
     const pair = next[action];
@@ -145,10 +145,15 @@ export class SettingsModal {
     const label = listening ? t('settings.pressKey') : code === '' ? t('settings.unbound') : code;
     const button = make('button', label, 'button button-small key-slot');
     button.type = 'button';
-    button.setAttribute('aria-label', t('settings.rebindSlot', { action: t(`action.${action}`), set: set + 1 }));
+    // WCAG 2.5.3: the accessible name starts with the visible text.
+    const show = (text: string): void => {
+      setText(button, text);
+      button.setAttribute('aria-label', t('settings.rebindSlot', { key: text, action: t(`action.${action}`), set: set + 1 }));
+    };
+    show(label);
     button.addEventListener('click', () => {
       this.#listening = { action, set };
-      setText(button, t('settings.pressKey'));
+      show(t('settings.pressKey'));
     });
     cell.append(button);
     return cell;

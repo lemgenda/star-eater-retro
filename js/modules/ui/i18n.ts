@@ -3,7 +3,6 @@ import type { Locale } from '../../../shared/locales.ts';
 import { stringsEn, type StringKey } from './strings-en.ts';
 import { stringsHr } from './strings-hr.ts';
 
-
 const tables: Record<Locale, Record<StringKey, string>> = { en: stringsEn, hr: stringsHr };
 
 let current: Locale = 'en';

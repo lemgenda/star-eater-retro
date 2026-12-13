@@ -25,8 +25,8 @@ export const SESSION_TTL_MS = 30 * DAY_MS;
 export const NICKNAME_CHANGE_INTERVAL_MS = 30 * DAY_MS;
 export const NICKNAME_RESERVATION_MS = 30 * DAY_MS;
 
-export const EMAIL_MAX = 254;
-export const NICKNAME_MIN = 3;
+const EMAIL_MAX = 254;
+const NICKNAME_MIN = 3;
 export const PASSWORD_MIN = 12;
 export const PASSWORD_MAX = 128;
 
@@ -49,16 +49,14 @@ export const nicknameSchema = z
 export const passwordSchema = z.string().min(PASSWORD_MIN).max(PASSWORD_MAX);
 
 export const ROLES = ['player', 'moderator', 'admin'] as const;
-export const roleSchema = z.enum(ROLES);
+const roleSchema = z.enum(ROLES);
 export type Role = (typeof ROLES)[number];
 
 export const ACCOUNT_STATUSES = ['pending', 'active', 'banned', 'deleted'] as const;
 
-export const CONSENT_KINDS = ['signup-link', 'terms', 'privacy', 'age-16'] as const;
-export type ConsentKind = (typeof CONSENT_KINDS)[number];
+export type ConsentKind = 'signup-link' | 'terms' | 'privacy' | 'age-16';
 
-export const EMAIL_TOKEN_PURPOSES = ['setup', 'login', 'reset', 'email-change'] as const;
-export type EmailTokenPurpose = (typeof EMAIL_TOKEN_PURPOSES)[number];
+export type EmailTokenPurpose = 'setup' | 'login' | 'reset' | 'email-change';
 
 /**
  * What a player is to the rights table. Tourists have no account; Pilot
@@ -101,7 +99,7 @@ const ACE: readonly Right[] = [...PLAYER, 'playEndless', 'shipDecalColour', 'end
 const MODERATOR: readonly Right[] = [...ACE, 'moderate'];
 
 /** The rights table of design Section 5. */
-export const TIER_RIGHTS: Readonly<Record<Tier, ReadonlySet<Right>>> = {
+const TIER_RIGHTS: Readonly<Record<Tier, ReadonlySet<Right>>> = {
   tourist: new Set(['playCampaign']),
   pilot: new Set(PLAYER),
   ace: new Set(ACE),
@@ -114,7 +112,7 @@ export const can = (tier: Tier, right: Right): boolean => TIER_RIGHTS[tier].has(
 /** Version of the sign-up consent texts recorded with each consent row. */
 export const CONSENT_VERSION = '2026-12-11';
 
-export const localeSchema = z.enum(LOCALES);
+const localeSchema = z.enum(LOCALES);
 
 /** POST /auth/register: the email and the two required confirmations. */
 export const registerRequestSchema = z.object({
@@ -178,7 +176,7 @@ export type NextStep = z.infer<typeof nextStepSchema>['next'];
 
 /** Largest avatar seed: avatars are generated from a 32-bit seed (decision 7). */
 export const AVATAR_SEED_MAX = 0xffff_ffff;
-export const avatarSeedSchema = z.int().min(0).max(AVATAR_SEED_MAX);
+const avatarSeedSchema = z.int().min(0).max(AVATAR_SEED_MAX);
 
 /** GET /me/profile: the owner's own account and profile (design Section 9). */
 export const profileSchema = z.object({
@@ -261,9 +259,9 @@ export type SessionInfo = z.infer<typeof sessionListSchema>['sessions'][number];
 export type PublicProfile = z.infer<typeof publicProfileSchema>;
 
 /** Ban reasons are shown to the player, so they stay short and plain. */
-export const BAN_REASON_MAX = 200;
+const BAN_REASON_MAX = 200;
 /** Longest timed ban; longer means permanent. */
-export const BAN_DAYS_MAX = 365;
+const BAN_DAYS_MAX = 365;
 
 /** GET /me/mfa: the staff second factor (decision 6). */
 export const mfaStatusSchema = z.object({
@@ -286,7 +284,7 @@ export const recoveryCodesSchema = z.object({ recoveryCodes: z.array(z.string())
 const isoTime = z.int();
 
 /** One row of the staff user search. */
-export const staffUserSchema = z.object({
+const staffUserSchema = z.object({
   id: z.string(),
   nickname: z.string().nullable(),
   role: roleSchema,

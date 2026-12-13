@@ -55,14 +55,14 @@ export function createBoss(world: World, def: BossDef, mini: boolean, slot: numb
   return boss;
 }
 
-export function currentPhase(boss: BossState): PhaseDef {
+function currentPhase(boss: BossState): PhaseDef {
   const [p1, p2, p3] = boss.def.phases;
   return boss.phase === 1 ? p1 : boss.phase === 2 ? p2 : p3;
 }
 
 const enraged = (boss: BossState): boolean => boss.fightTime >= boss.def.enrageAfter;
 
-export function attackCooldown(world: World, boss: BossState): number {
+function attackCooldown(world: World, boss: BossState): number {
   const r = world.config.rules.bossRules;
   return (boss.def.baseCooldown * currentPhase(boss).cooldownScale * (enraged(boss) ? r.enrageScale : 1)) / boss.cooldownDivisor;
 }

@@ -1,7 +1,6 @@
 /** Audio port (guide 8.12). Sound and music ids live in config/schemas.ts. */
 import type { MusicId, SoundId } from '../config/schemas.ts';
 
-
 export type Bus = 'music' | 'sfx';
 
 export interface AudioPort {

@@ -18,7 +18,7 @@ export interface FrameScheduler {
   now(): number;
 }
 
-export const browserScheduler: FrameScheduler = {
+const browserScheduler: FrameScheduler = {
   request: (callback) => requestAnimationFrame(callback),
   cancel: (handle) => {
     cancelAnimationFrame(handle);

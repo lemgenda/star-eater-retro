@@ -32,6 +32,7 @@ jobs:
       - run: npm run build
         env:
           VITE_LEADERBOARD_URL: ${{ vars.SITE_API_URL }}
+          VITE_SITE_URL: ${{ vars.SITE_URL }}
       - name: Commit the build to the deploy branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

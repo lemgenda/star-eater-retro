@@ -127,7 +127,7 @@ function enterActive(world: World, enemy: EnemyState): void {
   }
 }
 
-export function enterRecover(world: World, enemy: EnemyState): void {
+function enterRecover(world: World, enemy: EnemyState): void {
   const atk = enemy.attack;
   atk.phase = 'recover';
   atk.timer = RECOVER_TIME;

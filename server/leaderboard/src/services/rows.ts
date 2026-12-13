@@ -2,7 +2,7 @@
 import * as z from 'zod';
 import { gameModeSchema } from '../../../../shared/leaderboard-contract.ts';
 
-export const countRowSchema = z.object({ n: z.number().int().nonnegative() });
+const countRowSchema = z.object({ n: z.number().int().nonnegative() });
 
 export const runRowSchema = z.object({
   id: z.string(),

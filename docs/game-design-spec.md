@@ -965,10 +965,14 @@ Accessibility rules win over every other design rule.
 - **Pause anywhere.** P, Escape or the HUD button. Auto-pause on tab hide or
   window blur.
 - **Flashing.** Nothing flashes more than 3 times per second. Blinks in this
-  document are 2 to 2.5 Hz. No full-screen flashes.
-- **Reduced motion.** Honour `prefers-reduced-motion` and a settings toggle:
-  no screen shake, no parallax, particle count / 4, Reality Warp distortion
-  replaced by a static border tint.
+  document are 2 to 2.5 Hz. The only full-screen flash is one white flash
+  (55 % opacity, fading in 0.4 s) when a boss is destroyed, at most once
+  per fight.
+- **Reduced motion.** A settings toggle, off by default: motion is part of
+  the game's feel, so the system `prefers-reduced-motion` setting is not
+  followed and nothing is reduced unless the player asks. When on: no
+  screen shake, no parallax, particle count / 4, the boss-defeat flash at
+  15 % opacity, Reality Warp distortion replaced by a static border tint.
 - **Disable control inversion.** Setting, off by default; when on, Reality
   Warp never inverts controls.
 - **Colour independence.** Variant pips, hazard patterns (dashes, hatching)

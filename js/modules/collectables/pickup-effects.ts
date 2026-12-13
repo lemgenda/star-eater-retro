@@ -21,7 +21,7 @@ export interface PickupEffect {
   readonly combo: boolean;
 }
 
-export function applyFreeze(world: World): void {
+function applyFreeze(world: World): void {
   const f = world.config.rules.powerups.freeze;
   world.freeze = f.duration;
   world.bossSlow = f.duration;

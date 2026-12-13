@@ -4,7 +4,7 @@ import { checkRun, startLevelFor } from '../../../../shared/score-bounds.ts';
 import { HttpError } from './http.ts';
 
 /** Seconds of clock skew tolerated between client play time and the ticket. */
-export const DURATION_SLACK_S = 5;
+const DURATION_SLACK_S = 5;
 
 /** What a finished run or a save claims; a save is never a victory. */
 export interface ClaimedRun {

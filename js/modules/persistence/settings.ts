@@ -65,7 +65,7 @@ const adminPlaySchema = z.object({
 export type AdminPlay = z.infer<typeof adminPlaySchema>;
 export const NO_ADMIN_PLAY: AdminPlay = { indestructible: false, warp: false, killerRam: false };
 
-export const settingsSchema = z.object({
+const settingsSchema = z.object({
   locale: z.enum(LOCALES).nullable(),
   musicVolume: volume,
   sfxVolume: volume,

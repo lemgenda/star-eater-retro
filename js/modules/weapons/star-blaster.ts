@@ -39,7 +39,7 @@ function fire(world: World): void {
 }
 
 /** Whether a shot may leave this tick. */
-export function canFire(world: World): boolean {
+function canFire(world: World): boolean {
   const a = world.run.arsenal;
   const live = world.playerShots.reduce((n, s) => n + (s.dead ? 0 : 1), 0);
   return (
@@ -87,7 +87,7 @@ function hit(world: World, shot: PlayerShot): void {
   }
 }
 
-export function updateShots(world: World, dt: number): void {
+function updateShots(world: World, dt: number): void {
   for (const shot of world.playerShots) {
     if (shot.dead) continue;
     shot.pos = add(shot.pos, scale(shot.vel, dt));

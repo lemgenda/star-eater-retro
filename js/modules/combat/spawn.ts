@@ -26,7 +26,7 @@ export interface ProjectileSpec {
 
 const DEFAULT_LIFE = 8;
 
-export function projectileRadius(world: World, kind: ProjectileKind): number {
+function projectileRadius(world: World, kind: ProjectileKind): number {
   const p = world.config.rules.projectiles;
   return {
     burst: p.burstRadius,

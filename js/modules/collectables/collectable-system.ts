@@ -9,7 +9,7 @@ import { updatePurpleWaves } from './purple-wave.ts';
 import { updateSpawnTable } from './spawn-table.ts';
 import { updateBlasterUnlock } from '../weapons/blaster-unlock.ts';
 
-export const goldCooldown = (world: World): number => {
+const goldCooldown = (world: World): number => {
   const g = world.config.rules.collectables.gold;
   return Math.max(g.min, g.base - g.perLevel * world.run.level);
 };
@@ -82,7 +82,7 @@ function chooseBombBatch(world: World): Vec2[] {
   return batch;
 }
 
-export const radarWarning = (world: World): number => {
+const radarWarning = (world: World): number => {
   const r = world.config.rules.powerups.radar;
   return world.run.unlocks.has('extendedPower') ? r.extended.warning : r.base.warning;
 };

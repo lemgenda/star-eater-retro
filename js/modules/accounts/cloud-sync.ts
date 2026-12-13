@@ -26,7 +26,7 @@ export function localProgress(storage: StoragePort): Progress {
   return progressSchema.parse({ hangar, meta: loadMeta(storage) });
 }
 
-export function writeLocalProgress(storage: StoragePort, progress: Progress): void {
+function writeLocalProgress(storage: StoragePort, progress: Progress): void {
   storage.write(STORAGE_KEYS.hangar, { version: PROFILE_VERSION, ...progress.hangar });
   storage.write(STORAGE_KEYS.meta, progress.meta);
 }

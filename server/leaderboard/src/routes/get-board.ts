@@ -4,9 +4,9 @@ import type { Deps } from '../env.ts';
 import { readBoard } from '../services/boards.ts';
 import { HttpError, json } from '../services/http.ts';
 
-export const DEFAULT_LIMIT = 10;
+const DEFAULT_LIMIT = 10;
 
-export function parseLimit(raw: string | null): number {
+function parseLimit(raw: string | null): number {
   if (raw === null) return DEFAULT_LIMIT;
   const n = Number(raw);
   if (!Number.isInteger(n) || n < 1 || n > BOARD_LIMIT_MAX) throw new HttpError(400, 'badRequest', `limit must be 1 to ${BOARD_LIMIT_MAX}`);

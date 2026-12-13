@@ -54,7 +54,7 @@ export interface MusicContext {
 }
 
 /** Played from Game Over until the run continues or returns to the title. */
-export const GAME_OVER_THEME: MusicId = 'gameOver';
+const GAME_OVER_THEME: MusicId = 'gameOver';
 
 export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, music: MusicContext): () => void {
   let level = 1;

@@ -5,8 +5,8 @@ import type { SqlDatabase } from '../env.ts';
 import { countOf } from '../services/rows.ts';
 import { HIDDEN_BY_MODERATOR } from './bans.ts';
 
-export const STAFF_LIST_MAX = 50;
-export const AUDIT_LIST_MAX = 100;
+const STAFF_LIST_MAX = 50;
+const AUDIT_LIST_MAX = 100;
 
 const listRowSchema = z.object({
   id: z.string(),

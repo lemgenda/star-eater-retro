@@ -4,21 +4,19 @@
  */
 import type { SqlDatabase } from '../env.ts';
 
-export const AUDIT_ACTIONS = [
-  'ban',
-  'unban',
-  'role-change',
-  'status-change',
-  'user-delete',
-  'reset-sent',
-  'score-hidden',
-  'self-delete',
-  'user-invite',
-  'score-shown',
-  'mfa-enrolled',
-  'mfa-cleared',
-] as const;
-export type AuditAction = (typeof AUDIT_ACTIONS)[number];
+export type AuditAction =
+  | 'ban'
+  | 'unban'
+  | 'role-change'
+  | 'status-change'
+  | 'user-delete'
+  | 'reset-sent'
+  | 'score-hidden'
+  | 'self-delete'
+  | 'user-invite'
+  | 'score-shown'
+  | 'mfa-enrolled'
+  | 'mfa-cleared';
 
 export async function audit(
   db: SqlDatabase,

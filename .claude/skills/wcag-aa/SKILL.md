@@ -38,15 +38,18 @@ and do not copy the gap into new pages.
 - **Colour.** Contrast of the ship colours is tested in
   `tests/unit/ship-colours.test.ts`; extend that kind of test rather than
   checking by eye.
-- **Checks.** `npm run check` runs html-validate and the DOM tests under
-  `tests/dom/`; there is no automated axe run, so a change to markup is
-  also checked by hand with a keyboard and a screen reader.
-
-Known gaps against this skill:
-
-- Reduced motion is an opt-in setting: the game does not read
-  `prefers-reduced-motion` (only `css/docs.css` does). Keep the setting,
-  and treat following the system preference as the open item.
+- **Motion is part of the game.** Reduced motion is an opt-in setting,
+  off by default, and the game deliberately does not follow
+  `prefers-reduced-motion` (only `css/docs.css` does): animation is core
+  to the feel of an arcade game, and the setting gives players the choice.
+  Do not force motion off or tie it to the system preference.
+- **Label in name (2.5.3).** Visible text starts every accessible name;
+  key-binding buttons use `settings.rebindSlot`, which begins with the key.
+- **Checks.** `tests/dom/a11y.test.ts` runs axe-core (WCAG 2.2 A and AA)
+  on every page and on the game with every dialog open, in both languages;
+  `npm run validate:browser` repeats it in Chromium with colour contrast
+  and while playing and paused (`full-project-validation` skill). Keyboard
+  and screen-reader checks are still made by hand.
 
 When creating or modifying a web page, apply these rules from the first version
 onward. The target is **WCAG 2.2 Level AA**: satisfy all applicable and testable

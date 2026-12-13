@@ -9,19 +9,202 @@ Design and implementation documents:
 
 ## Development
 
-Requires Node 22.13 or later.
+Requires Node 22.18 or later, and Java 11 or later for the W3C gate.
 
 ```sh
 npm install
-npm run dev      # local server on http://localhost:5173
-npm run check    # typecheck, lint, stylelint, html-validate, tests
-npm run build    # static site in dist/
+npm run dev             # local server on http://localhost:5173
+npm run check           # typecheck, eslint, knip, stylelint, html-validate, tests
+npm run test:coverage   # tests with the 80 % line coverage gate
+npm run lint:md         # markdownlint
+npm run build           # static site in dist/
+npm run validate:w3c    # W3C Nu checker on the built pages and CSS
 ```
 
 Set `VITE_LEADERBOARD_URL` to the Worker origin to enable the shared
 leaderboard; without it the game plays offline with local high scores.
+Set `VITE_SITE_URL` to the public URL of the site folder to make the
+canonical, `hreflang` and Open Graph URLs absolute and to write
+`sitemap.xml`.
+
+Supported browsers: the current and previous major versions of Chrome,
+Edge, Firefox and Safari (desktop, iOS and Android). The build targets
+ES2024; play needs Canvas 2D, the Web Audio API, `<dialog>` and CSS
+cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
+
+### [v0.28.0] - 2026-12-13
+
+#### Features & Architecture (v0.28.0)
+
+- **[FEAT] Build: One Validation Command and Workflow**
+  (`package.json`, `.github/workflows/full-validation.yml`,
+  `.github/workflows/ci.yml`, `.claude/rules/validation.md`,
+  `.claude/skills/full-project-validation/SKILL.md`)
+  - **Mechanism**: `npm run validate:all` runs `npm audit`, `check`,
+    `test:coverage`, `lint:md`, `build`, `validate:w3c` and
+    `validate:browser` in order. `full-validation.yml` runs it with
+    Node 22, Java 21 and Playwright Chromium; `ci.yml` calls it on every
+    push except to `main` and on pull requests, and it also runs weekly
+    and on demand. The rule makes it the commit gate; the skill explains
+    each gate and how to read a failure.
+  - **Control Planes**: None - Internal (CI and agents).
+  - **Invariants & Config**: Node `>=22.18.0` (runs `scripts/*.ts`
+    directly); Java 11 or later for the W3C gate.
+  - **Status**: `ACTIVE`
+- **[FEAT] Build: W3C and Browser Gates**
+  (`scripts/validate-w3c.ts`, `scripts/validate-browser.ts`,
+  `vite.config.ts`)
+  - **Mechanism**: `validate:w3c` serves `dist/` with `vite preview` and
+    checks every built page and stylesheet with the W3C Nu checker
+    (`vnu-jar`) under `--Werror`. `validate:browser` loads every page in
+    Chromium, fails on console errors and warnings, page errors, failed
+    requests, HTTP errors and broken same-site links, plays the game in
+    English and Croatian (intro dialogs, a run, pause, quit) and runs axe
+    with colour contrast on each state. `appType: 'mpa'` makes a missing
+    file a 404 instead of `index.html`, so link checks cannot pass
+    falsely.
+  - **Control Planes**: None - Internal (validation).
+  - **Invariants & Config**: devDependencies `vnu-jar` 26.12.12,
+    `playwright` 1.63.0, `axe-core` 4.14.1, pinned.
+  - **Status**: `ACTIVE`
+- **[FEAT] Tests: Text Hygiene, Accessibility and Coverage**
+  (`tests/unit/text-hygiene.test.ts`, `tests/dom/a11y.test.ts`,
+  `tests/dom/app-views.test.ts`, `tests/unit/api-routes.test.ts`,
+  `tests/unit/logger.test.ts`, `tests/dom/ship-colour-picker.test.ts`,
+  `tests/dom/save-slots-view.test.ts`, `tests/unit/site-meta.test.ts`)
+  - **Mechanism**: every tracked text file is scanned for emoji, mojibake,
+    control characters, byte order marks, CRLF, raw combining marks and
+    non-NFC text. axe-core (WCAG 2.2 A and AA) runs on every page and on
+    the game with every dialog open, in both languages. New tests cover
+    the run-end dialogs, best-score badge, warp prompt, settings
+    presenter, every accounts, progress and staff API route, the logger,
+    the ship colour picker and the save slots.
+  - **Control Planes**: None - Internal (tests).
+  - **Invariants & Config**: line coverage 80.99 % against the unchanged
+    80 % threshold; `test:coverage` is now a CI gate.
+  - **Status**: `ACTIVE`
+- **[FEAT] Build: Unused Code Gate**
+  (`knip.json`, `package.json`, `js/`, `shared/`, `server/leaderboard/`)
+  - **Mechanism**: `npm run lint:unused` (knip, part of `check`) fails on
+    unused files, exports and dependencies. 155 exports that nothing
+    imported lost their `export`; `AUDIT_ACTIONS`, `CONSENT_KINDS` and the
+    email token purposes became plain union types.
+  - **Control Planes**: None - Internal (lint).
+  - **Invariants & Config**: `tsconfig.json` includes `scripts` and
+    `tooling`, so both are type-checked and linted.
+  - **Status**: `ACTIVE`
+- **[FEAT] Site: Build-Time SEO Metadata**
+  (`tooling/site-meta.ts`, `tooling/pages.ts`, `vite.config.ts`,
+  `index.html`, `manual(-hr).html`, `legal(-hr).html`,
+  `src/docs/game-spec(-hr).html`, `.github/workflows/deploy-*.yml`)
+  - **Mechanism**: every indexable page has a self `canonical`; the
+    English pages carry `hreflang="x-default"`. With `VITE_SITE_URL` set,
+    the build makes `canonical`, `hreflang`, `og:image` and `og:url`
+    absolute and writes `sitemap.xml` of the pages without `noindex`. The
+    game page title is localised (`page.title`). `PAGES` in
+    `tooling/pages.ts` is the one list of build inputs.
+  - **Control Planes**: GitHub repository variable `SITE_URL`
+    (`docs/hosting-lemgenda.md`).
+  - **Invariants & Config**: `VITE_SITE_URL` must be `https` and is
+    normalised to end in `/`; without it the build stays relative.
+  - **Status**: `ACTIVE`
+- **[FEAT] Accessibility: Boss Flash Softened Under Reduced Motion**
+  (`js/modules/render/renderer.ts`, `manual(-hr).html`,
+  `src/docs/game-spec(-hr).html`, `docs/game-design-spec.md`)
+  - **Mechanism**: `flashAlpha` draws the boss-defeat flash at 55 %
+    opacity, or 15 % when the player turns reduced motion on. Reduced
+    motion stays an opt-in setting, off by default; the game does not
+    follow `prefers-reduced-motion`, because motion is part of its feel.
+  - **Control Planes**: Settings, reduced motion.
+  - **Invariants & Config**: none.
+  - **Status**: `ACTIVE`
+- **[FEAT] Repository: Ignore List and Supported Browsers**
+  (`.gitignore`, `README.md`, `CLAUDE.md`)
+  - **Mechanism**: `.gitignore` lists only what this project makes
+    (`node_modules`, `dist`, `coverage`, env files, logs, `.wrangler`);
+    the stale `/build` entry had hidden the new `tooling/` folder. The
+    README declares the supported browsers. `CLAUDE.md` maps `tooling/`
+    and `scripts/` and documents `validate:all`.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: none.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.28.0)
+
+- **[PATHOLOGY-NEW] Raw Combining Marks in the Name Filter**
+  (`server/leaderboard/src/services/name-filter.ts`)
+  - **Symptom / Recognition**: the accent-stripping regex held literal
+    combining characters, which render on top of the bracket before them
+    and break in editors and diffs.
+  - **Root Cause**: the range was typed as characters, not escapes.
+  - **Remediation**: `/[\u0300-\u036f]/g`.
+  - **Verification**: `tests/unit/text-hygiene.test.ts` failed on the old
+    file and passes now; the name-filter tests pass unchanged.
+- **[PATHOLOGY-NEW] Build Copied the HTML Pages as Assets**
+  (`tooling/site-meta.ts`)
+  - **Symptom / Recognition**: `dist/assets/images/design/` held copies
+    of the manual and specification pages, and the built `hreflang` links
+    pointed at those copies.
+  - **Root Cause**: Vite treats `<link href>` as an asset reference.
+  - **Remediation**: a plugin marks alternate and canonical links
+    `vite-ignore`, then tidies the output.
+  - **Verification**: the build has no HTML under `assets/`;
+    `validate:browser` checks every link on every page.
+- **[PATHOLOGY-NEW] Key Buttons Failed Label in Name**
+  (`js/modules/ui/settings-modal.ts`, `strings-en.ts`, `strings-hr.ts`)
+  - **Symptom / Recognition**: axe in Chromium reported WCAG 2.5.3: the
+    key-binding buttons showed the key but their accessible name did not
+    start with it, so speech-input users could not say what they saw.
+  - **Root Cause**: the `aria-label` put the action first.
+  - **Remediation**: `settings.rebindSlot` starts with `{key}`, also in
+    the "Press a key" state.
+  - **Verification**: a new test in `tests/dom/dialogs.test.ts` fails on
+    the old code; `validate:browser` reports no violations.
+- **[PATHOLOGY-NEW] Game Page Title Stayed English**
+  (`index.html`, `strings-en.ts`, `strings-hr.ts`)
+  - **Symptom / Recognition**: in Croatian the tab title stayed English.
+  - **Root Cause**: `<title>` had no `data-i18n` key.
+  - **Remediation**: `<title data-i18n="page.title">` with both strings.
+  - **Verification**: `tests/dom/app-views.test.ts` checks the title in
+    both languages.
+- **[PATHOLOGY-NEW] W3C Error in the Endings Mask**
+  (`css/components/endings.css`)
+  - **Symptom / Recognition**: the W3C CSS checker rejected the `mask`
+    shorthand.
+  - **Root Cause**: the checker does not parse that `mask` shorthand.
+  - **Remediation**: the `mask-image`, `mask-position`, `mask-size` and
+    `mask-repeat` longhands; the rendering is unchanged.
+  - **Verification**: `npm run validate:w3c` passes with `--Werror`.
+
+#### Boundaries & Negative Constraints (v0.28.0)
+
+- **[BOUNDARY] Tests: Level 75 Boss Still Not Cleared by the Bot**
+  (`tests/integration/simulation.test.ts`, `tests/helpers/bot.ts`)
+  - **Limitation**: over seeds 2075 to 6075, 27 of 45 hits are the
+    Cosmic Ray on the frame it goes live, with the ship 270 to 740 px from
+    the boss. Orbit tactics (fixed turn per ray, momentum and wall aware,
+    orbits of 200 to 280 px) still left 700 to 3400 of 5000 HP, so the
+    bot changes were not kept. Passing needs a planning bot, not a
+    weaker level.
+  - **Enforcement**: the `it.todo` stays with the measured reason.
+- **[BOUNDARY] Site: No Structured Data**
+  (`index.html`)
+  - **Limitation**: the W3C checker reports every inline script against
+    `script-src 'self'`, JSON-LD data blocks and hashed scripts included,
+    so JSON-LD would fail the W3C gate.
+  - **Enforcement**: no inline scripts; the owner may decide otherwise.
+- **[BOUNDARY] Site: No robots.txt**
+  (`tooling/site-meta.ts`)
+  - **Limitation**: both hosts serve the site from a subfolder, and
+    crawlers read `robots.txt` only at a host root.
+  - **Enforcement**: the sitemap is submitted in Search Console instead.
+- **[BOUNDARY] Build: Coverage Gate Met**
+  (`vite.config.ts`)
+  - **Limitation**: the v0.27.2 coverage boundary is closed: 80.99 % of
+    lines against the 80 % threshold, now enforced in CI.
+  - **Enforcement**: `validate:all`.
 
 ### [v0.27.2] - 2026-12-13
 

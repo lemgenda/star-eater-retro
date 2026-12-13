@@ -25,7 +25,7 @@ interface StatFamily {
  * Every stat the Worker accepts. Sums only; the plausibility bound for a
  * delta is `rate * (activeS + STAT_BURST_S)`.
  */
-export const STAT_FAMILIES: readonly StatFamily[] = [
+const STAT_FAMILIES: readonly StatFamily[] = [
   { key: 'kills.total', rate: 30, named: false },
   ...KILL_CAUSES.map((c) => ({ key: `kills.${c}`, rate: 30, named: false })),
   { key: 'shots.starBlaster', rate: 15, named: false },
@@ -47,8 +47,8 @@ export const STAT_FAMILIES: readonly StatFamily[] = [
 export const ACTIVE_TIME_KEY = 'time.active';
 /** Slack for events that land just before a flush. */
 export const STAT_BURST_S = 5;
-export const STAT_DELTA_KEYS_MAX = 64;
-export const STAT_VALUE_MAX = 1_000_000_000;
+const STAT_DELTA_KEYS_MAX = 64;
+const STAT_VALUE_MAX = 1_000_000_000;
 
 /** The rate for a stat key, or null when the Worker does not accept it. */
 export function statRate(key: string): number | null {
@@ -81,7 +81,7 @@ const conditionSchema = z.discriminatedUnion('type', [
 ]);
 export type AchievementCondition = z.infer<typeof conditionSchema>;
 
-export const achievementDefSchema = z.object({
+const achievementDefSchema = z.object({
   id: z.string().regex(NAME),
   icon: z.string().regex(/^achievement-[a-z-]+$/u),
   hidden: z.boolean(),
@@ -89,7 +89,7 @@ export const achievementDefSchema = z.object({
 });
 export type AchievementDef = z.infer<typeof achievementDefSchema>;
 
-export const achievementsFileSchema = z.object({
+const achievementsFileSchema = z.object({
   achievements: z
     .array(achievementDefSchema)
     .refine((l) => new Set(l.map((a) => a.id)).size === l.length, { error: 'duplicate achievement' })
@@ -102,10 +102,10 @@ export const achievementsFileSchema = z.object({
 export const ACHIEVEMENTS: readonly AchievementDef[] = achievementsFileSchema.parse(achievementsJson).achievements;
 export const SHOWCASE_MAX = 3;
 
-export const streakSchema = z.object({ current: z.int().min(0), best: z.int().min(0) });
+const streakSchema = z.object({ current: z.int().min(0), best: z.int().min(0) });
 export type Streak = z.infer<typeof streakSchema>;
 
-export const earnedSchema = z.object({ id: z.string(), earnedAt: z.int(), showcased: z.boolean() });
+const earnedSchema = z.object({ id: z.string(), earnedAt: z.int(), showcased: z.boolean() });
 export type Earned = z.infer<typeof earnedSchema>;
 
 /** POST /me/stats answers the achievements this report earned. */

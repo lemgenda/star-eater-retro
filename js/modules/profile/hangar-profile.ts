@@ -23,7 +23,7 @@ const counters = z.object(
   >,
 );
 
-export const hangarProfileSchema = z.object({
+const hangarProfileSchema = z.object({
   version: z.literal(PROFILE_VERSION),
   counters,
   badges: z.array(z.string().max(32)).max(64),

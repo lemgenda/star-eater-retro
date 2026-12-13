@@ -23,6 +23,8 @@
     "js",
     "shared",
     "tests",
+    "scripts",
+    "tooling",
     "vite.config.ts",
     "eslint.config.ts"
   ]

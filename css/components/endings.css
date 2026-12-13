@@ -37,7 +37,10 @@
   width: 3rem;
   height: 3rem;
   background: var(--accent);
-  mask: url("../../assets/images/design/player-avatar.svg") center / contain no-repeat;
+  mask-image: url("../../assets/images/design/player-avatar.svg");
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
 }
 
 .victory-ship {

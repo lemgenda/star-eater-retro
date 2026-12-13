@@ -16,7 +16,7 @@ export interface AttackContext {
   tele(seconds: number): number;
 }
 
-export interface BossAttackStrategy<K extends BossAttackId> {
+interface BossAttackStrategy<K extends BossAttackId> {
   start(world: World, boss: BossState, params: BossAttackParams<K>, ctx: AttackContext): number;
   step?(world: World, boss: BossState, params: BossAttackParams<K>, run: BossAttackRun, dt: number, ctx: AttackContext): void;
 }
@@ -46,7 +46,7 @@ function ring(world: World, boss: BossState, kind: 'meteor' | 'skull', count: nu
   }
 }
 
-export const bossAttacks = {
+const bossAttacks = {
   meteorSpread: {
     start: (_w, _b, _p, ctx) => ctx.tele(SPREAD_GLOW),
     step(world, boss, p, run, _dt, ctx) {

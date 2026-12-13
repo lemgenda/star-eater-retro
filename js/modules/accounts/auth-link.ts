@@ -3,8 +3,8 @@
  * stays in the fragment, so it never reaches a server log). The page reads
  * it once and removes it from the address bar and history.
  */
-export const AUTH_LINK_PURPOSES = ['setup', 'login', 'reset', 'email-change'] as const;
-export type AuthLinkPurpose = (typeof AUTH_LINK_PURPOSES)[number];
+const AUTH_LINK_PURPOSES = ['setup', 'login', 'reset', 'email-change'] as const;
+type AuthLinkPurpose = (typeof AUTH_LINK_PURPOSES)[number];
 
 export interface AuthLink {
   readonly purpose: AuthLinkPurpose;

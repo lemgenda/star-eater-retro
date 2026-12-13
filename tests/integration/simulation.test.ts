@@ -259,6 +259,11 @@ describe('boss fights played by the bot', () => {
   // A bot limitation, not a game one: the ray is dodgeable (see the F3
   // exemption tests), but this greedy bot cannot both circle inside the
   // 400 px outrun ring and fetch the bombs that hurt the boss, so it runs
-  // out of lives with 900 to 2900 of 5000 HP left: see the README changelog.
+  // out of lives with 900 to 2900 of 5000 HP left. Measured again in
+  // v0.28.0 over seeds 2075 to 6075: 27 of 45 hits are the Cosmic Ray on
+  // the frame it goes live, with the ship 270 to 740 px from the boss.
+  // An orbit tactic (fixed turn per ray, momentum and wall aware, orbits
+  // of 200 to 280 px) still left 700 to 3400 HP: passing needs a planning
+  // bot, not a weaker level (see the README changelog).
   it.todo('level 75 boss (Cosmic Horror) is defeated by the bot');
 });

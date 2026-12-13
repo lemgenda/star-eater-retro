@@ -29,7 +29,7 @@ export function normalise(name: string): string {
     .toLowerCase()
     .replace(/[013457@$]/g, (c) => SWAPS[c] ?? c)
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z]/g, '');
 }
 
@@ -38,7 +38,7 @@ export const isBlocked = (name: string): boolean => {
   return BLOCKLIST.some((word) => n.includes(word));
 };
 
-export const replacementName = (seed: number): string => `PILOT${String(seed % 10000).padStart(4, '0')}`;
+const replacementName = (seed: number): string => `PILOT${String(seed % 10000).padStart(4, '0')}`;
 
 /** Returns the stored name: the trimmed input, or a replacement. */
 export function filterName(name: string, seed: number): string {

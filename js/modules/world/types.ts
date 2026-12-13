@@ -84,10 +84,10 @@ export interface ShipUpgrades {
   readonly hullMax: number;
 }
 
-export type AttackPhase = 'idle' | 'windup' | 'active' | 'recover';
+type AttackPhase = 'idle' | 'windup' | 'active' | 'recover';
 export type ChosenAttack = 'ram' | 'burst' | 'beam';
 
-export interface EnemyAttackState {
+interface EnemyAttackState {
   phase: AttackPhase;
   timer: number;
   cooldown: number;
@@ -99,7 +99,7 @@ export interface EnemyAttackState {
   beamId: EntityId | null;
 }
 
-export interface EnemyBrain {
+interface EnemyBrain {
   timer: number;
   heading: number;
   toggle: boolean;
@@ -272,7 +272,7 @@ export interface CollectableState {
   dead: boolean;
 }
 
-export interface EyeState {
+interface EyeState {
   readonly id: EntityId;
   readonly boss: EntityId;
   pos: Vec2;
@@ -289,7 +289,7 @@ export interface BossAttackRun {
   spin: number;
 }
 
-export interface BossMoveState {
+interface BossMoveState {
   target: Vec2 | null;
   rest: number;
   anchor: number;
@@ -330,7 +330,7 @@ export type FlowPhase =
   | 'gameOver'
   | 'victory';
 
-export interface SpawnRequest {
+interface SpawnRequest {
   readonly type: EnemyTypeId;
   delay: number;
 }
@@ -369,7 +369,7 @@ export interface SpawnClock {
 }
 
 /** A roll winner waiting for its moment inside the current turn. */
-export interface PendingSpawn {
+interface PendingSpawn {
   readonly kind: CollectableKind;
   delay: number;
 }
@@ -382,7 +382,7 @@ export interface SpawnTableState {
   pending: PendingSpawn[];
 }
 
-export interface RunState {
+interface RunState {
   mode: GameMode;
   readonly startMode: GameMode;
   assist: boolean;
@@ -425,7 +425,7 @@ export interface RunState {
   plan: LevelPlan;
 }
 
-export interface FlowState {
+interface FlowState {
   phase: FlowPhase;
   timer: number;
 }
@@ -438,7 +438,7 @@ export interface PowerState {
   buffered: number;
 }
 
-export interface IonRing {
+interface IonRing {
   radius: number;
   maxRadius: number;
   age: number;
@@ -446,20 +446,20 @@ export interface IonRing {
 }
 
 /** A Purple Star shock wave: destroys enemies and shots as its front reaches them. */
-export interface PurpleWave {
+interface PurpleWave {
   readonly origin: Vec2;
   radius: number;
   readonly maxRadius: number;
 }
 
-export interface PowerUps {
+interface PowerUps {
   shield: PowerState;
   ionPulse: PowerState;
   ring: IonRing | null;
   pulseCounter: number;
 }
 
-export interface DirectorState {
+interface DirectorState {
   maxTokens: number;
   tokensInUse: number;
   releases: { enemy: EntityId; timer: number }[];
@@ -468,7 +468,7 @@ export interface DirectorState {
   respawnPause: number;
 }
 
-export interface RadarWarning {
+interface RadarWarning {
   pos: Vec2;
   timer: number;
 }

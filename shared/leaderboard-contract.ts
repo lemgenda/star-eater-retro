@@ -18,7 +18,7 @@ export const SCORE_RULESET = 2;
 
 export const gameModeSchema = z.enum(['campaign', 'endless']);
 
-export const BOARD_IDS = [
+const BOARD_IDS = [
   'campaign',
   'endless',
   'weekly-campaign',
@@ -67,7 +67,7 @@ export const submitResultSchema = z.object({
   weeklyRank: z.int().min(1).nullable(),
 });
 
-export const boardEntrySchema = z.object({
+const boardEntrySchema = z.object({
   rank: z.int().min(1),
   name: z.string(),
   score: z.int().min(0),
@@ -84,7 +84,7 @@ export const boardResponseSchema = z.object({
   entries: z.array(boardEntrySchema).max(BOARD_LIMIT_MAX),
 });
 
-export const ERROR_CODES = [
+const ERROR_CODES = [
   'badRequest',
   'ticketInvalid',
   'ticketExpired',

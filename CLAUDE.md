@@ -27,24 +27,31 @@ task workflows live in `.claude/skills/`.
 | `tests/{unit,dom,integration,helpers}/` | Vitest suites for the game |
 | `docs/` | Design spec, accounts design, hosting and setup guides |
 | `deploy/`, `.github/workflows/` | cPanel deploy files; CI and deploy jobs |
+| `tooling/` | Build helpers: page list, SEO metadata and sitemap |
+| `scripts/` | Validation scripts: W3C checker, browser gate |
 
 Stack: TypeScript 6 (strict), Vite 8, Vitest 4, zod 4, ESLint 10 with
 `typescript-eslint` strict type-checked rules, stylelint, html-validate,
-markdownlint-cli2. Node 22.13 or later.
+markdownlint-cli2, knip, the W3C Nu checker, axe-core and Playwright. Node
+22.18 or later (runs `scripts/*.ts` directly); Java 11 or later for the W3C
+gate.
 
 ## Commands
 
 ```sh
-npm run check     # typecheck, eslint, stylelint, html-validate, vitest
-npm run lint:md   # markdownlint: README, docs and agent instructions
-npm run build     # typecheck, then the static site in dist/
+npm run check          # types, eslint, knip, stylelint, html-validate, vitest
+npm run lint:md        # markdownlint: README, docs and agent instructions
+npm run build          # typecheck, then the static site in dist/
+npm run validate:all   # every gate, in order (the commit gate)
 ```
 
-CI (`.github/workflows/ci.yml`) runs `npm audit`, `check`, `lint:md` and
-`build` on every push except to `main`; every deploy workflow runs `check`
-first. Run all four before every commit; all must pass with zero errors
-and zero warnings. `npm run test:coverage` enforces the 80 % line
-threshold in `vite.config.ts` but is not yet in CI (see the changelog).
+`validate:all` runs `npm audit`, `check`, `test:coverage` (80 % lines),
+`lint:md`, `build`, `validate:w3c` and `validate:browser`. CI runs it on
+every push except to `main` and on pull requests, through
+`.github/workflows/full-validation.yml`; every deploy workflow runs
+`check` first. Run it before every commit; every gate must pass with zero
+errors and zero warnings. See `.claude/rules/validation.md` and the
+`full-project-validation` skill.
 
 ## Absolute Prohibitions
 

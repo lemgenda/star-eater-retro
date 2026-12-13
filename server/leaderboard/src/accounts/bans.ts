@@ -8,7 +8,7 @@ import type { SqlDatabase } from '../env.ts';
 
 /** `scores.hidden`: 0 shown, 1 hidden by a moderator, 2 hidden by a ban. */
 export const HIDDEN_BY_MODERATOR = 1;
-export const HIDDEN_BY_BAN = 2;
+const HIDDEN_BY_BAN = 2;
 
 export interface ActiveBan {
   readonly reason: string;
