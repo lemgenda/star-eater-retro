@@ -1,8 +1,8 @@
 /**
  * Search metadata for the built pages (seo skill, sections 2, 4 and 7).
  *
- * - `<link rel="alternate">` and `<link rel="canonical">` name pages, not
- *   assets: they are marked `vite-ignore` so Vite does not copy the raw
+ * - `<link rel="alternate">`, `<link rel="canonical">` and the microdata
+ *   `<link itemprop="url">` name pages, not assets: they are marked `vite-ignore` so Vite does not copy the raw
  *   source page into `assets/` and point the link at that copy.
  * - With `VITE_SITE_URL` set (the public URL of the site folder, ending in
  *   a slash), those links and `og:image` become absolute, as `hreflang`,
@@ -16,7 +16,7 @@
  */
 import type { Plugin } from 'vite';
 
-const PAGE_LINK = /<link\b(?=[^>]*\brel="(?:alternate|canonical)")[^>]*>/g;
+const PAGE_LINK = /<link\b(?=[^>]*\b(?:rel="(?:alternate|canonical)"|itemprop="url"))[^>]*>/g;
 const HREF = /\bhref="([^"]*)"/;
 const OG_IMAGE = /(<meta\b(?=[^>]*\bproperty="og:image")[^>]*\bcontent=")([^"]*)(")/g;
 const OG_TYPE = /<meta\b[^>]*\bproperty="og:type"[^>]*>/;

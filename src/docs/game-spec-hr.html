@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hr">
+<html lang="hr" itemscope itemtype="https://schema.org/TechArticle">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,7 @@
     <link rel="alternate" hreflang="hr" href="game-spec-hr.html">
     <link rel="alternate" hreflang="x-default" href="game-spec.html">
     <link rel="canonical" href="game-spec-hr.html">
+    <meta itemprop="inLanguage" content="hr">
     <link rel="stylesheet" href="../../css/docs.css">
   </head>
   <body>
@@ -18,8 +19,8 @@
     <header class="doc-header">
       <img src="../../assets/images/branding/logo.svg" alt="" width="40" height="40">
       <div>
-        <h1>Star Eater Retro: specifikacija igre</h1>
-        <p>Ažurirano 2026-12-11. <a href="../../index.html">Igraj</a> | <a href="../../manual-hr.html">Priručnik za igrače</a> | <a href="game-spec.html" hreflang="en" lang="en">English</a></p>
+        <h1 itemprop="headline">Star Eater Retro: specifikacija igre</h1>
+        <p>Ažurirano <time itemprop="dateModified" datetime="2026-12-13">2026-12-13</time>. <a href="../../index.html">Igraj</a> | <a href="../../manual-hr.html">Priručnik za igrače</a> | <a href="game-spec.html" hreflang="en" lang="en">English</a></p>
       </div>
     </header>
     <div class="doc-shell">
@@ -165,7 +166,7 @@
 <section id="testing" aria-labelledby="testing-h"><h2 id="testing-h">12. Testiranje i kvaliteta</h2>
 <ul>
 <li><strong>Vitest</strong> jedinični, integracijski i DOM testovi (jsdom) pokrivaju jezgru, konfiguraciju, napredovanje, borbu, predmete, moći, bossove, pohranu, usklađenost prijevoda, klijent ljestvice, Worker i cjeloviti prolaz od klijenta do Workera na SQLite bazi u memoriji (sql.js) sa stvarnim migracijama.</li>
-<li>Simulacijski testovi bez prikaza provjeravaju determinizam i invarijante poštene igre pomoću skriptiranog bota.</li>
+<li>Simulacijski testovi bez prikaza provjeravaju determinizam i invarijante poštene igre pomoću skriptiranog bota; bot koji planira, a vidi samo ono što vidi i igrač, pobjeđuje bossa na razini 75.</li>
 <li>Prag pokrivenosti linija 80%.</li>
 <li><code>npm run check</code> pokreće provjeru tipova, ESLint (strogo, s provjerom tipova, nula upozorenja), Stylelint, html-validate i testove. CI ga pokreće na svakom pull requestu.</li>
 </ul>

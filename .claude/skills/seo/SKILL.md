@@ -44,15 +44,17 @@ and do not copy the gap into new pages.
   sitemap is built. `tests/unit/site-meta.test.ts` covers it.
 - **Title.** The game page title is localised (`page.title` string key).
 
-Known gaps and limits against this skill:
+Limits against this skill, by design:
 
-- No `robots.txt` (Section 2): both hosts serve the site from a subfolder,
-  and crawlers read `robots.txt` only at a host root. Submit the sitemap
-  in Search Console instead (`docs/hosting-lemgenda.md`).
-- No structured data (`application/ld+json`) (Section 7): the CSP allows
-  `script-src 'self'` only, and the W3C checker reports every inline
-  script, data blocks included, so the W3C gate would fail. Adding it
-  needs an external-file approach or a CSP decision by the owner.
+- `robots.txt` (Section 2) is not part of this build: both hosts serve
+  the site from a subfolder, and crawlers read `robots.txt` only at a host
+  root. The owner adds the `Sitemap:` line to the main site's
+  `robots.txt` (`docs/hosting-lemgenda.md`).
+- Structured data (Section 4) is schema.org microdata on the pages' own
+  elements, not JSON-LD: the CSP allows `script-src 'self'` only and the
+  W3C checker reports every inline script, data blocks included.
+  `index.html` is a `VideoGame`; the manual and specification pages are
+  `TechArticle`s. `tests/dom/structured-data.test.ts` covers them.
 
 Apply these rules whenever you create or modify a web page. AI-built sites lack
 a CMS or plugin that handles SEO basics in the background, so these rules must

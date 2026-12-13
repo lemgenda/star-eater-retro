@@ -958,6 +958,13 @@ staying within 400 px of the boss, which a test must show. It turns at that
 same rate during its telegraph too, never snapping onto the ship, so a
 pilot circling inside 400 px is already clear when it goes live.
 
+The level 75 boss needs about 100 bombs while the ship stays near it, more
+than the scripted bot gathers alone. A planning test bot
+(`tests/helpers/planner-bot.ts`) defeats it within three seeded attempts:
+it rehearses a few moves on copies of the world whose random stream is
+reseeded, so it plans only with what a player sees, never with the boss's
+future random choices.
+
 ## 16. Accessibility requirements
 
 Accessibility rules win over every other design rule.

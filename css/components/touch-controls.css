@@ -46,3 +46,46 @@
     background: rgb(16 19 42 / 80%);
   }
 }
+
+/*
+ * Portrait phones: the 16:9 arena is only about 170 px tall, so controls
+ * laid over it would hide most of the play field under the thumbs. They
+ * sit below the arena instead; the starfield and cutscene keep their own
+ * clipping now that the arena lets the controls show outside it.
+ */
+@media (pointer: coarse) and (orientation: portrait) {
+  .arena {
+    margin-block-end: calc(120px + 1rem);
+    overflow: visible;
+  }
+
+  .cutscene {
+    overflow: hidden;
+  }
+
+  .touch-controls {
+    inset: calc(100% + 0.5rem) 0 auto;
+    padding: 0 0.5rem;
+  }
+}
+
+/* Short portrait screens (iPhone SE class): a smaller stick still fits. */
+@media (pointer: coarse) and (orientation: portrait) and (height <= 640px) {
+  .arena {
+    margin-block-end: calc(100px + 1rem);
+  }
+
+  .touch-stick {
+    width: 100px;
+    height: 100px;
+  }
+
+  .touch-knob {
+    inset: 29px;
+  }
+
+  .touch-button {
+    width: 48px;
+    height: 48px;
+  }
+}

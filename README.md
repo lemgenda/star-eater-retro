@@ -34,6 +34,115 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.29.0] - 2026-12-13
+
+#### Features & Architecture (v0.29.0)
+
+- **[FEAT] Tests: Planning Bot Defeats the Level 75 Boss**
+  (`tests/helpers/planner-bot.ts`, `tests/helpers/bot.ts`,
+  `tests/integration/simulation.test.ts`)
+  - **Mechanism**: every 0.1 s the planning bot rehearses nine moves (the
+    scripted bot's and eight fixed directions) for 1.2 s on copies of the
+    world and keeps the one that loses no life and gathers the most
+    bombs. Each copy gets a reseeded random stream and a fresh event bus,
+    so the bot plans with what a player sees (positions, telegraphs,
+    timers), never with the boss's future random choices. The scripted
+    bot gains three tactics: it circles the boss close in while the Cosmic
+    Ray is out, keeping a 0.4 rad lead and spending only leftover speed on
+    closing in; it stays within the 300 px ring where the ray can be
+    outrun unless it can fetch a bomb and be back before the boss's next
+    attack; and it reads hazard depth and teleport anchors, so it always
+    has a way out of a void blast. The level 75 `it.todo` became a test
+    that passes within three seeded attempts (five seeds in six clear;
+    about 15 s per seed).
+  - **Control Planes**: None - Internal (tests).
+  - **Invariants & Config**: the level is unchanged; F1 to F11 still pass
+    with the scripted bot.
+  - **Status**: `ACTIVE`
+- **[FEAT] Site: Structured Data as Microdata**
+  (`index.html`, `manual(-hr).html`, `src/docs/game-spec(-hr).html`,
+  `tooling/site-meta.ts`, `tests/dom/structured-data.test.ts`)
+  - **Mechanism**: the game page is a schema.org `VideoGame` (name,
+    description, URL, image, genre, platform, both languages, free); the
+    manual and specification pages are `TechArticle`s (headline,
+    language, `dateModified`). Microdata lives on the pages' own elements,
+    so the CSP stays `script-src 'self'` and the W3C gate stays clean.
+    `link itemprop="url"` is treated like the canonical link: Vite leaves
+    it alone and the build makes it absolute.
+  - **Control Planes**: None - Internal (markup).
+  - **Invariants & Config**: none.
+  - **Status**: `ACTIVE`
+- **[FEAT] Hosting: Sitemap Line for the Main Site's robots.txt**
+  (`docs/hosting-lemgenda.md`)
+  - **Mechanism**: a new owner step adds
+    `Sitemap: https://lemgenda.hr/merry-fucking-xmas/sitemap.xml` to the
+    `robots.txt` at the domain root, the only place crawlers read it.
+  - **Control Planes**: cPanel File Manager (owner).
+  - **Invariants & Config**: no `Disallow` on the game's folder.
+  - **Status**: `ACTIVE`
+- **[FEAT] Layout: Phone Layout Fits the Arena and the Controls**
+  (`css/components/touch-controls.css`, `css/components/powers.css`,
+  `css/above-the-fold.css`, `manual(-hr).html`)
+  - **Mechanism**: on portrait phones the touch controls sit below the
+    arena instead of over it; power-up chips and the top bar are compact
+    under 30 rem; on portrait screens up to 640 px tall the stick is
+    100 px and the buttons 48 px, so an iPhone SE shows the arena and
+    every control at once. Landscape and tablets keep the overlay.
+  - **Control Planes**: None - Internal (layout).
+  - **Invariants & Config**: no horizontal scrolling at 320 px or 200 %
+    zoom; every target at least 24 px.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.29.0)
+
+- **[PATHOLOGY-NEW] HUD Values Spoken on Every Change**
+  (`index.html`, `tests/dom/a11y.test.ts`)
+  - **Symptom / Recognition**: Chromium's accessibility tree showed the
+    nine HUD `<output>` elements as polite live regions, so a screen
+    reader would read every score change in play, and each lost life twice
+    (HUD and announcer).
+  - **Root Cause**: `<output>` has the implicit role `status`, which is
+    live.
+  - **Remediation**: `aria-live="off"` on the HUD outputs; `#announcer`
+    stays the one voice for level, boss, life and game-over events.
+  - **Verification**: a new test in `tests/dom/a11y.test.ts` fails on the
+    old page and passes now; a browser run announced "Razina 1",
+    "Izgubljen život, preostalo 2" and "Kraj igre" in Croatian.
+- **[PATHOLOGY-NEW] Touch Controls Hid the Arena on Phones**
+  (`css/components/touch-controls.css`)
+  - **Symptom / Recognition**: on a 320 px phone the stick and buttons
+    covered most of the 300 x 167 px arena.
+  - **Root Cause**: the overlay layout was made for landscape screens.
+  - **Remediation**: controls below the arena in portrait (see FEAT).
+  - **Verification**: Playwright on iPhone SE, Pixel 7 and iPad Mini, in
+    both orientations: the stick and buttons sit below the arena in
+    portrait, the knob follows a touch drag, and nothing overflows.
+- **[PATHOLOGY-NEW] Stray Space in "Best :"**
+  (`index.html`)
+  - **Symptom / Recognition**: the top bar read "Best : No scores yet".
+  - **Root Cause**: the colon was its own flex item, so the bar's gap
+    came before it.
+  - **Remediation**: the label and its colon share one element.
+  - **Verification**: screenshots on phone and desktop.
+- **[PATHOLOGY-NEW] Footer Links Under 24 px Tall**
+  (`css/above-the-fold.css`)
+  - **Symptom / Recognition**: the footer links were 12 px tall.
+  - **Root Cause**: inline links with no padding.
+  - **Remediation**: `padding-block: 0.375rem` on inline-block links.
+  - **Verification**: the browser check found no target under 24 px.
+
+#### Boundaries & Negative Constraints (v0.29.0)
+
+- **[BOUNDARY] Accessibility: Checks Made Without Real Assistive Tools**
+  (`docs/`, `.claude/skills/full-project-validation/SKILL.md`)
+  - **Limitation**: keyboard, screen reader, phone and zoom checks ran in
+    Chromium through Playwright: keyboard focus and order, Chromium's
+    accessibility tree, the live region text, device emulation and a
+    640 x 400 viewport for 200 % zoom. No NVDA, VoiceOver or real
+    phone was used, and Safari was not tested.
+  - **Enforcement**: run the skill's manual checks on real devices before
+    a release.
+
 ### [v0.28.0] - 2026-12-13
 
 #### Features & Architecture (v0.28.0)

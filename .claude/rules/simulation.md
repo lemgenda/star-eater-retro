@@ -57,5 +57,8 @@ headless and fair; these folders are the ones `eslint.config.ts` lists in
 - Every threat must be avoidable by a player who reads its telegraph. A
   beam or hazard may not aim, snap or appear so that a hit cannot be
   dodged.
-- The scripted bot (`tests/helpers/bot.ts`) is a test tool. Improve it when
-  it fails a fair level; never weaken a level to suit it.
+- The scripted bot (`tests/helpers/bot.ts`) and the planning bot
+  (`tests/helpers/planner-bot.ts`, used for the level 75 boss) are test
+  tools. Improve them when they fail a fair level; never weaken a level to
+  suit them. The planning bot reseeds the random stream of every rehearsal,
+  so it never foresees random draws a player could not.

@@ -48,3 +48,17 @@ describe('accessibility (axe-core)', () => {
     expect(await violations()).toEqual([]);
   }, 30_000);
 });
+
+describe('screen reader announcements', () => {
+  // `<output>` is an implicit polite live region (role status). The HUD
+  // values change many times a second in play, so they stay silent and the
+  // `#announcer` region speaks the events a player must know about.
+  it('the HUD values are not live regions; the announcer is the one voice in play', () => {
+    load('index.html');
+    const hud = [...document.querySelectorAll('.hud output, .hud [role="status"], .hud [aria-live]')];
+    expect(hud.length).toBeGreaterThan(5);
+    for (const el of hud) expect(el.getAttribute('aria-live'), el.id).toBe('off');
+    const voices = [...document.querySelectorAll('main [aria-live]:not([aria-live="off"]), main [role="status"]:not([aria-live="off"]), main output:not([aria-live="off"])')];
+    expect(voices.map((el) => el.id)).toEqual(['announcer']);
+  });
+});

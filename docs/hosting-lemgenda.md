@@ -95,19 +95,29 @@ the result to the `deploy` branch, which cPanel pulls.
    with `SITE_URL`, so the canonical, `hreflang` and Open Graph URLs of the
    GitHub Pages copy also point at this site, and `sitemap.xml` lists its
    pages. Submit that sitemap in Google Search Console and Bing Webmaster
-   Tools. A `robots.txt` only works at the domain root, so it belongs to
-   the host, not to this build.
-2. In **Actions**, run **Build game for cPanel** once. It creates the
+   Tools.
+2. Crawlers read `robots.txt` only at the domain root, so it belongs to
+   the main site, not to this build. In cPanel **File Manager**, open
+   `public_html/robots.txt` (create it if it is missing, with the two
+   lines `User-agent: *` and `Allow: /`) and add this line, which may
+   point into the game's folder:
+
+   ```text
+   Sitemap: https://lemgenda.hr/merry-fucking-xmas/sitemap.xml
+   ```
+
+   Keep any `Disallow` lines off `/merry-fucking-xmas/`.
+3. In **Actions**, run **Build game for cPanel** once. It creates the
    `deploy` branch.
-3. In cPanel **Git Version Control**, choose **Create**:
+4. In cPanel **Git Version Control**, choose **Create**:
    - Clone URL: `https://github.com/lemgenda/star-eater-retro.git`;
    - Repository Path: `repositories/star-eater-retro` (outside
      `public_html`).
-4. Under **Manage**, set the checked-out branch to `deploy`.
-5. Under **Pull or Deploy**, choose **Deploy HEAD Commit**. The
+5. Under **Manage**, set the checked-out branch to `deploy`.
+6. Under **Pull or Deploy**, choose **Deploy HEAD Commit**. The
    `.cpanel.yml` in the branch copies the files into
    `public_html/merry-fucking-xmas/`.
-6. For later releases choose **Update from Remote**, then **Deploy HEAD
+7. For later releases choose **Update from Remote**, then **Deploy HEAD
    Commit**. To do this automatically, add a cPanel **Cron Job** every
    15 minutes with this command. The script pulls the branch and copies
    the files only when a new build arrived:

@@ -34,6 +34,13 @@ describe('absolutise', () => {
     );
   });
 
+  it('makes the microdata url absolute and leaves other microdata links alone', () => {
+    const html = '<link itemprop="url" href="./">\n<link itemprop="image" href="./assets/icon.png">';
+    expect(absolutise(html, new URL('index.html', site))).toBe(
+      ['<link itemprop="url" href="https://example.org/game/">', '<link itemprop="image" href="./assets/icon.png">'].join('\n'),
+    );
+  });
+
   it('makes og:image absolute and adds og:url after og:type', () => {
     const html = '<meta property="og:type" content="website">\n<meta property="og:image" content="./assets/icon.png">';
     expect(absolutise(html, new URL('index.html', site))).toBe(

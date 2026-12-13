@@ -17,6 +17,7 @@ import { spawnEnemyOfType } from '../../js/modules/enemies/director.ts';
 import { isRunning } from '../../js/modules/progression/level-flow.ts';
 import type { World } from '../../js/modules/world/types.ts';
 import { botInput } from '../helpers/bot.ts';
+import { plannedBotInput } from '../helpers/planner-bot.ts';
 import { config, newWorld, run, runUntil } from '../helpers/world.ts';
 
 /** Every numeric value stored under `key` anywhere in a JSON tree. */
@@ -256,14 +257,22 @@ describe('boss fights played by the bot', () => {
     expect(seen.size).toBeGreaterThanOrEqual(Math.min(2, scheduled.size));
   }, 60_000);
 
-  // A bot limitation, not a game one: the ray is dodgeable (see the F3
-  // exemption tests), but this greedy bot cannot both circle inside the
-  // 400 px outrun ring and fetch the bombs that hurt the boss, so it runs
-  // out of lives with 900 to 2900 of 5000 HP left. Measured again in
-  // v0.28.0 over seeds 2075 to 6075: 27 of 45 hits are the Cosmic Ray on
-  // the frame it goes live, with the ship 270 to 740 px from the boss.
-  // An orbit tactic (fixed turn per ray, momentum and wall aware, orbits
-  // of 200 to 280 px) still left 700 to 3400 HP: passing needs a planning
-  // bot, not a weaker level (see the README changelog).
-  it.todo('level 75 boss (Cosmic Horror) is defeated by the bot');
+  // The Cosmic Horror needs about 100 bombs while its ray, void blast and
+  // summons keep the ship near the boss (F3), more than the scripted bot
+  // manages alone. The planning bot rehearses a few moves on copies of the
+  // world with an unknown future (no foresight of random draws) and clears
+  // about five seeds in six, so three attempts keep a false failure rare.
+  it('level 75 boss (Cosmic Horror) is defeated by the planning bot within three attempts', () => {
+    const fight = (seed: number): boolean => {
+      const world = newWorld({ seed, startLevel: 75 });
+      world.player.lives = world.config.rules.player.maxLives;
+      let defeated = false;
+      world.events.on('boss:defeated', () => {
+        defeated = true;
+      });
+      runUntil(world, () => defeated || world.player.lives <= 0, 360, plannedBotInput);
+      return defeated;
+    };
+    expect([2075, 7075, 5075].some(fight)).toBe(true);
+  }, 240_000);
 });

@@ -66,6 +66,8 @@ Beyond unit and integration tests of the game and the Worker:
   gate, since jsdom has no layout.
 - `tests/integration/simulation.test.ts`: fairness invariants F1 to F11
   (`docs/game-design-spec.md`, section 15).
+- `tests/dom/structured-data.test.ts`: the schema.org microdata of every
+  indexable page.
 - `tests/unit/site-meta.test.ts`: absolute canonical, `hreflang`,
   Open Graph URLs and the sitemap (`tooling/site-meta.ts`).
 
@@ -75,7 +77,8 @@ Beyond unit and integration tests of the game and the Worker:
   every page over HTTP with `--Werror`, so warnings fail too; over
   `file:` the CSP's `'self'` never matches and every resource would be
   reported. Inline scripts, even JSON-LD data blocks, are reported against
-  `script-src 'self'` whatever their hash, so the pages carry none.
+  `script-src 'self'` whatever their hash, so the pages carry none:
+  structured data is microdata (`tests/dom/structured-data.test.ts`).
 - `scripts/validate-browser.ts` loads every built page in Chromium and
   fails on any console error or warning, page error, failed request, HTTP
   error or broken same-site link (`<a>` and `<link>`). It plays the game
@@ -118,9 +121,10 @@ until the owner decides.
 
 ## 7. Known Boundaries
 
-- The level 75 boss fight has no bot test (`it.todo` in
-  `tests/integration/simulation.test.ts`, with the measured reason); the
-  Cosmic Ray's fairness is covered by the F3 exemption tests instead.
+- The level 75 boss is played by the planning bot
+  (`tests/helpers/planner-bot.ts`, about 15 s a seed), the other bosses and
+  levels by the scripted bot. Improve a bot that fails a fair level; never
+  weaken the level.
 - `robots.txt` is not built: the site lives in a subfolder on both hosts,
   and crawlers read `robots.txt` only at a host root.
 - Canonical, `hreflang`, `og:url` and the sitemap are absolute only when

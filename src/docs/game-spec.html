@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" itemscope itemtype="https://schema.org/TechArticle">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,7 @@
     <link rel="alternate" hreflang="hr" href="game-spec-hr.html">
     <link rel="alternate" hreflang="x-default" href="game-spec.html">
     <link rel="canonical" href="game-spec.html">
+    <meta itemprop="inLanguage" content="en">
     <link rel="stylesheet" href="../../css/docs.css">
   </head>
   <body>
@@ -18,8 +19,8 @@
     <header class="doc-header">
       <img src="../../assets/images/branding/logo.svg" alt="" width="40" height="40">
       <div>
-        <h1>Star Eater Retro: game specification</h1>
-        <p>Updated 2026-12-11. <a href="../../index.html">Play the game</a> | <a href="../../manual.html">Player manual</a> | <a href="game-spec-hr.html" hreflang="hr" lang="hr">Hrvatski</a></p>
+        <h1 itemprop="headline">Star Eater Retro: game specification</h1>
+        <p>Updated <time itemprop="dateModified" datetime="2026-12-13">2026-12-13</time>. <a href="../../index.html">Play the game</a> | <a href="../../manual.html">Player manual</a> | <a href="game-spec-hr.html" hreflang="hr" lang="hr">Hrvatski</a></p>
       </div>
     </header>
     <div class="doc-shell">
@@ -165,7 +166,7 @@
 <section id="testing" aria-labelledby="testing-h"><h2 id="testing-h">12. Testing and quality</h2>
 <ul>
 <li><strong>Vitest</strong> unit, integration and DOM tests (jsdom) cover the core, configuration, progression, combat, collectables, power-ups, bosses, persistence, i18n parity, the leaderboard client, the Worker and an end-to-end client to Worker run on an in-memory SQLite database (sql.js) using the real migrations.</li>
-<li>Headless simulation tests check determinism and the fairness invariants with a scripted bot.</li>
+<li>Headless simulation tests check determinism and the fairness invariants with a scripted bot; a planning bot, which sees only what a player sees, defeats the level 75 boss.</li>
 <li>Line coverage threshold 80%.</li>
 <li><code>npm run check</code> runs the type checker, ESLint (strict type-checked, zero warnings), Stylelint, html-validate and the tests. CI runs it on every pull request.</li>
 </ul>
