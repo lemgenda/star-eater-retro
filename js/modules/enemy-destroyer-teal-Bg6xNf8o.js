@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/enemy-destroyer-blue-CNqTNL5o.webp`,import.meta.url).href;export{e as default};

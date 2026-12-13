@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/boss-the-machine-DXlUQmn3.webp`,import.meta.url).href;export{e as default};

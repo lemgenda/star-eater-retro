@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/player-decal-DEHXsUfB.webp`,import.meta.url).href;export{e as default};

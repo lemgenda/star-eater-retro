@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/boss-meteor-commander-DOIliixE.png`,import.meta.url).href;export{e as default};

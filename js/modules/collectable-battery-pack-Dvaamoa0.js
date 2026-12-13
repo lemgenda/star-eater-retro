@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/collectable-battery-pack-RGy9HO8l.webp`,import.meta.url).href;export{e as default};

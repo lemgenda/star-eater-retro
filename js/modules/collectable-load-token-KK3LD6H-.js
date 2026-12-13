@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/collectable-load-token-CDm67DCK.png`,import.meta.url).href;export{e as default};

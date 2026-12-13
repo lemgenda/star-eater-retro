@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/enemy-beam-shooter-blue-s2czSSSx.webp`,import.meta.url).href;export{e as default};

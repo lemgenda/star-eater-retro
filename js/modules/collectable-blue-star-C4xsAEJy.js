@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/collectable-blue-star-D6coDCBx.png`,import.meta.url).href;export{e as default};
