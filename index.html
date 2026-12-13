@@ -27,7 +27,7 @@
     <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-SPWj_A93.png">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-Djk9lIaV.js"></script>
+    <script type="module" crossorigin src="./js/main-DLUMHkHv.js"></script>
     <link rel="stylesheet" crossorigin href="./css/main-DrMVd8Iq.css">
   </head>
   <body>
@@ -226,6 +226,7 @@
         <div class="modal-actions">
           <button type="submit" value="campaign" class="button button-primary" id="intro-start" data-i18n="intro.start">Start campaign</button>
           <button type="submit" value="endless" class="button" id="intro-endless" hidden data-i18n="intro.endless">Start Endless</button>
+          <button type="button" class="button" id="intro-new-endless" hidden data-i18n="intro.newEndless">New Endless run</button>
         </div>
         <div class="modal-actions" id="intro-saves" hidden>
           <button type="submit" value="auto-campaign" class="button" id="intro-continue-campaign" hidden data-i18n="saves.continueCampaignShort">Continue campaign</button>
@@ -239,6 +240,21 @@
           <button type="button" class="button button-small" id="intro-settings" data-i18n="intro.settings">Settings</button>
           <button type="button" class="button button-small" id="intro-hangar" data-i18n="intro.hangar">Hangar</button>
           <a class="button button-small" href="manual.html" data-i18n="intro.manual" data-i18n-href="link.manual">Full manual</a>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-new-run" class="modal" aria-labelledby="new-run-title" aria-describedby="new-run-body">
+      <form method="dialog" class="modal-body">
+        <h2 id="new-run-title" data-i18n="newRun.heading">Start a new Endless run?</h2>
+        <p id="new-run-body" data-i18n="newRun.body">Your current Endless run ends for good and cannot be resumed.</p>
+        <ul>
+          <li data-i18n="newRun.reset">Reset: ship upgrades, capacities, weapon unlocks, perks and weapon mastery.</li>
+          <li data-i18n="newRun.kept">Kept: badges, achievements, statistics and scores.</li>
+        </ul>
+        <div class="modal-actions">
+          <button type="submit" value="cancel" class="button button-primary" id="new-run-cancel" autofocus data-i18n="newRun.cancel">Cancel</button>
+          <button type="submit" value="confirm" class="button" id="new-run-confirm" data-i18n="newRun.confirm">Start new run</button>
         </div>
       </form>
     </dialog>
@@ -347,7 +363,7 @@
     <dialog id="dlg-hangar" class="modal modal-wide" aria-labelledby="hangar-title">
       <div class="modal-body">
         <h2 id="hangar-title" data-i18n="hangar.heading">Hangar</h2>
-        <p data-i18n="hangar.note">Weapons grow with use. The campaign always uses the starting values; Endless Mode uses what you have earned.</p>
+        <p data-i18n="hangar.note">Weapons grow with use during your Endless run; a new run starts them over, and badges stay. The campaign always uses the starting values.</p>
         <p id="hangar-summary"></p>
         <div id="hangar-tables"></div>
         <form method="dialog" class="modal-actions">
