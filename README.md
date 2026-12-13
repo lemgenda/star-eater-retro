@@ -34,6 +34,53 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.30.0] - 2026-12-13
+
+#### Features & Architecture (v0.30.0)
+
+- **[FEAT] App: Landscape Fullscreen Play on Phones and Tablets**
+  (`js/modules/app/landscape-play.ts`, `js/main.ts`,
+  `js/modules/persistence/settings.ts`, `js/modules/ui/settings-modal.ts`,
+  `index.html`, `strings-en.ts`, `strings-hr.ts`)
+  - **Mechanism**: on a touch screen (`pointer: coarse`) the tap that
+    starts a run, or resumes one from the pause dialog, requests
+    fullscreen and locks the screen to landscape, the only moment
+    browsers allow both. Returning to the title gives the page and the
+    screen back. Where the lock is refused (iOS Safari), turning the
+    device upright mid-run pauses the game, and the pause dialog asks
+    the player to turn it back (`pause.rotate`). `LandscapePlay` takes
+    its screen APIs and media queries as injected ports.
+  - **Control Planes**: Settings, "Fullscreen and landscape during play
+    (phones and tablets)".
+  - **Invariants & Config**: `landscapeLock` defaults to `true`, also for
+    older saves (`z.boolean().default(true)`). The setting exists for
+    WCAG 1.3.4 Orientation: menus and documents never lock, and a player
+    who needs portrait can turn the lock off.
+  - **Status**: `ACTIVE`
+- **[FEAT] Layout: Compact Touch Play Layout**
+  (`css/components/touch-play.css`, `css/main.css`, `manual(-hr).html`,
+  `.claude/skills/wcag-aa/SKILL.md`)
+  - **Mechanism**: while `html[data-play="touch"]` is set, the HUD and
+    power-up rows show icons and values only (labels stay for screen
+    readers), the title, best score and footer are hidden, and Pause and
+    Sound float in the top-right corner. The arena takes the rest of the
+    height and keeps 16:9: 540 x 304 px on a Pixel 7 in landscape
+    (was 300 x 167 px in portrait), 1008 x 567 px on an iPad Mini.
+  - **Control Planes**: None - Internal (layout).
+  - **Invariants & Config**: desktop layout unchanged.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.30.0)
+
+- **[BOUNDARY] Layout: iOS Cannot Lock Orientation**
+  (`js/modules/app/landscape-play.ts`)
+  - **Limitation**: Safari on iPhone and iPad offers neither element
+    fullscreen on iPhone nor `screen.orientation.lock`, so the game
+    cannot hold landscape there; it pauses when turned upright instead.
+    The lock was verified in Chromium device emulation only.
+  - **Enforcement**: `tests/dom/landscape-play.test.ts` covers a refused
+    lock; check on a real phone before a release.
+
 ### [v0.29.0] - 2026-12-13
 
 #### Features & Architecture (v0.29.0)

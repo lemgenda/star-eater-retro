@@ -1,0 +1,83 @@
+/*
+ * Touch play (`html[data-play="touch"]`, set by app/landscape-play.ts while
+ * a run is on a phone or tablet): the arena gets the screen. The HUD shows
+ * icons and values only, with each label kept for screen readers; the
+ * title, best score and footer are hidden; pause and mute float in the
+ * top-right corner.
+ */
+.rotate-hint {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  html[data-play="touch"] .rotate-hint {
+    display: block;
+    color: var(--accent);
+  }
+}
+
+html[data-play="touch"] {
+  .brand,
+  .topbar-best,
+  .site-footer {
+    display: none;
+  }
+
+  .topbar {
+    position: fixed;
+    inset: 0.25rem 0.5rem auto auto;
+    z-index: 2;
+    padding: 0;
+    background: none;
+  }
+
+  .topbar-actions .icon-button {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0.25rem;
+  }
+
+  .game {
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    max-width: none;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .hud {
+    gap: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .hud-label,
+  .power > span,
+  .power > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .powers {
+    gap: 0.375rem;
+    margin-inline-end: calc(80px + 1rem);
+  }
+
+  .power {
+    padding: 0.125rem 0.25rem;
+  }
+
+  .boss-bar,
+  .arena {
+    grid-column: 1 / -1;
+  }
+
+  /* Height-bound in landscape: the width follows the 16:9 arena. */
+  .arena {
+    width: min(100%, (100dvh - 3.5rem) * 16 / 9);
+    max-height: none;
+  }
+}
