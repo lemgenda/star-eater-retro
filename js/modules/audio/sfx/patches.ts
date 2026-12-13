@@ -31,6 +31,7 @@ export const PATCHES: Readonly<Record<SoundId, readonly Patch[]>> = {
   'collectable-life': [tone('triangle', 523, 1046, 0.3, 0.3)],
   'collectable-bomb': [noise(0.25, 0.3), tone('sawtooth', 180, 60, 0.4, 0.3)],
   'collectable-expire': [tone('sine', 500, 250, 0.2, 0.1)],
+  'collectable-rare': [tone('triangle', 1568, 1568, 0.08, 0.18), tone('triangle', 2093, 2093, 0.16, 0.16)],
   'combo-up': [tone('square', 1046, 1568, 0.1, 0.16), tone('square', 1318, 1976, 0.12, 0.14)],
   'boss-hit': [tone('sawtooth', 220, 110, 0.18, 0.3)],
   'player-hit': [tone('sawtooth', 300, 80, 0.3, 0.35)],

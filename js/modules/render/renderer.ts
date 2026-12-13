@@ -4,6 +4,7 @@
  * Colour is never the only cue: telegraphs are dashed and hatched, enemy
  * variants carry pips.
  */
+import { drawFallbackRing, drawFlyers, drawRareMarkers } from './arena-cues.ts';
 import { lerp } from '../core/math.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { beamEnd, isBeamLive, isHazardLive } from '../combat/spawn.ts';
@@ -125,8 +126,12 @@ export class Renderer {
     this.#playerShots(world);
     this.#noseBeam(world);
     this.#purpleWaves(world);
-    this.#player(world, at(world.player));
+    const ship = at(world.player);
+    this.#player(world, ship);
     this.#fx();
+    drawFlyers(ctx, this.#effects.flyers, ship);
+    drawRareMarkers(ctx, world, this.#time, this.#reducedMotion);
+    drawFallbackRing(ctx, world, w, h);
     if (this.#effects.hitTint > 0) {
       ctx.fillStyle = `rgba(255, 40, 60, ${0.18 * this.#effects.hitTint})`;
       ctx.fillRect(0, 0, w, h);

@@ -183,9 +183,9 @@ describe('run notices', () => {
     const show = vi.fn();
     const say = vi.fn();
     const off = connectRunNotices(events, world, { show, say, keys: () => DEFAULT_BINDINGS, kept: () => true });
-    events.emit('collectable:collected', { kind: 'goldStar', score: 2, combo: 0, pos: { x: 0, y: 0 } });
+    events.emit('collectable:collected', { kind: 'goldStar', score: 2, combo: 0, pos: { x: 0, y: 0 }, swept: false });
     expect(show).not.toHaveBeenCalled();
-    events.emit('collectable:collected', { kind: 'shieldUpgrade', score: 0, combo: 0, pos: { x: 0, y: 0 } });
+    events.emit('collectable:collected', { kind: 'shieldUpgrade', score: 0, combo: 0, pos: { x: 0, y: 0 }, swept: false });
     events.emit('powerup:unlocked', { id: 'radar' });
     events.emit('weapon:unlocked', { weapon: 'starBlaster' });
     expect(show).toHaveBeenCalledTimes(3);

@@ -189,7 +189,10 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
           keys: () => settings.bindings,
           kept: () => !session.practice,
         }),
-        connectAudio(world.events, audio, { endlessStartLevel: config.progression.endless.startLevel }),
+        connectAudio(world.events, audio, {
+          endlessStartLevel: config.progression.endless.startLevel,
+          rareCue: config.rules.collectables.rareCue,
+        }),
         announcer.connect(world.events),
         stats.attach(world),
       ];

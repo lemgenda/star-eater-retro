@@ -99,7 +99,7 @@ describe('stat tracker', () => {
     runUntil(w, (x) => x.flow.phase === 'active', 10);
     t.takeReport();
     w.events.enqueue('collectable:spawned', { id: 1, kind: 'greenStar' });
-    w.events.enqueue('collectable:collected', { kind: 'greenStar', score: 1, combo: 1, pos: { x: 0, y: 0 } });
+    w.events.enqueue('collectable:collected', { kind: 'greenStar', score: 1, combo: 1, pos: { x: 0, y: 0 }, swept: false });
     w.events.enqueue('collectable:expired', { kind: 'blueStar' });
     w.events.enqueue('perk:chosen', { perk: 'magnet', count: 1 });
     w.events.flush();

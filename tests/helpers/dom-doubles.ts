@@ -2,6 +2,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { vi } from 'vitest';
+import type { AudioPort } from '../../js/modules/audio/audio-port.ts';
+import type { MusicId, SoundId } from '../../js/modules/config/schemas.ts';
 
 /** Load the real index.html body into the jsdom document. */
 export function loadIndexHtml(): void {
@@ -79,3 +81,46 @@ export function installCanvas(): RecordingContext {
 const calls = (rec: RecordingContext, name: string): void => {
   rec.calls.push(`ResizeObserver.${name}`);
 };
+
+/** An audio port that records what it was asked to play. */
+export class RecordingAudio implements AudioPort {
+  readonly sounds: SoundId[] = [];
+  readonly music: (MusicId | null)[] = [];
+  unlock(): Promise<void> {
+    this.unlocks += 1;
+    return Promise.resolve();
+  }
+  play(id: SoundId): void {
+    this.sounds.push(id);
+  }
+  playMusic(id: MusicId | null): void {
+    this.music.push(id);
+  }
+  get currentMusic(): MusicId | null {
+    return this.music.at(-1) ?? null;
+  }
+  unlocks = 0;
+  readonly intensity: number[] = [];
+  setMusicIntensity(level: number): void {
+    this.intensity.push(level);
+  }
+  readonly paused: boolean[] = [];
+  setPaused(paused: boolean): void {
+    this.paused.push(paused);
+  }
+  readonly hidden: boolean[] = [];
+  setHidden(hidden: boolean): void {
+    this.hidden.push(hidden);
+  }
+  readonly thrust: number[] = [];
+  setThrust(level: number): void {
+    this.thrust.push(level);
+  }
+  readonly settings: string[] = [];
+  setMuted(muted: boolean): void {
+    this.settings.push(`muted:${String(muted)}`);
+  }
+  setVolume(bus: string, value: number): void {
+    this.settings.push(`${bus}:${String(value)}`);
+  }
+}

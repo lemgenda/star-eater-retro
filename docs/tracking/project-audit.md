@@ -402,7 +402,7 @@ The owner accepted the recommendations on 2026-12-13.
 | 7    | Lives warning at one life, with the Assist hint    | S      |
 
 Done in v0.35.0: steps 1, 3, 5 and 7 (the reward and StarBlaster
-cards are notice cards over the arena).
+cards are notice cards over the arena). Done in v0.36.0: steps 2 and 4.
 
 1. **Combo meter.** The HUD shows the combo from 2; add a small
    `n / 10` progress toward the Purple Star from level 10. It turns the
@@ -436,7 +436,7 @@ cards are notice cards over the arena).
 | 6    | Continue dialog: checkpoint level and score it keeps | S      |
 | 7    | Sector fallback ring in the arena, not only the HUD  | S      |
 
-Done in v0.35.0: steps 1, 2, 3 and 6.
+Done in v0.35.0: steps 1, 2, 3 and 6. Done in v0.36.0: step 7.
 
 1. **Perk cards.** Show "Magnet x2: pickup reach +100 %" (the total
    after this pick) and leave out perks at their cap (E-02).

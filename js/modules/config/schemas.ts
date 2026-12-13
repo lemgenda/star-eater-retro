@@ -481,6 +481,8 @@ export const gameFileSchema = z.object({
       loadToken: collectableDef,
     }),
     blinkLast: positive,
+    /** Kinds that chime and get an arena-edge marker while on the field. */
+    rareCue: z.array(collectableKindSchema),
     gold: z.object({ base: positive, perLevel: nonNegative, min: positive, firstDelay: positive }),
     purple: z.object({
       fromLevel: z.int().min(1),
@@ -573,6 +575,7 @@ export const SOUND_IDS = [
   'collectable-bomb',
   'collectable-expire',
   'combo-up',
+  'collectable-rare',
   'boss-hit',
   'player-hit',
   'player-die',

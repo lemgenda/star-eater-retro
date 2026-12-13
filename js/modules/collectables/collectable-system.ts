@@ -72,7 +72,7 @@ export function sweepCollectables(world: World): void {
       item.dead = true;
       world.run.purpleDue += 1;
     } else {
-      collect(world, item);
+      collect(world, item, true);
     }
   }
   // Only a combo the sweep itself moved can earn a new reward.

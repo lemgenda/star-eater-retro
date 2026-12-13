@@ -33,8 +33,8 @@ export function spawnCollectable(
 export const countOf = (world: World, kind: CollectableKind): number =>
   world.collectables.reduce((n, c) => n + (c.kind === kind && !c.dead ? 1 : 0), 0);
 
-/** Apply the pickup effect and scoring; marks the item dead. */
-export function collect(world: World, item: CollectableState): void {
+/** Apply the pickup effect and scoring; marks the item dead. `swept` marks a clear's sweep. */
+export function collect(world: World, item: CollectableState, swept = false): void {
   if (item.dead) return;
   item.dead = true;
   const effect = PICKUP_EFFECTS[item.kind];
@@ -47,5 +47,6 @@ export function collect(world: World, item: CollectableState): void {
     score: score + comboBonus,
     combo: world.run.combo,
     pos: { ...item.pos },
+    swept,
   });
 }

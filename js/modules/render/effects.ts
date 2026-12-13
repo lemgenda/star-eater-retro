@@ -2,7 +2,7 @@
  * Presentation-only particles, shock rings, score popups, camera shake and
  * boss wrecks. Nothing here feeds back into the simulation.
  */
-import type { BossId } from '../config/schemas.ts';
+import type { BossId, CollectableKind } from '../config/schemas.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { GameEvents } from '../world/events.ts';
@@ -38,6 +38,17 @@ export interface ShockRing {
   readonly max: number;
 }
 
+/** A pickup the clear's sweep collected, flying from where it lay to the ship. */
+export interface Flyer {
+  readonly from: Vec2;
+  readonly color: string;
+  life: number;
+  readonly max: number;
+}
+
+/** Seconds a swept pickup takes to reach the ship. */
+export const FLY_TIME = 0.45;
+
 /** A defeated boss tumbling apart before the final blast. */
 export interface Wreck {
   readonly boss: BossId;
@@ -63,6 +74,7 @@ export class Effects {
   readonly popups: Popup[] = [];
   readonly rings: ShockRing[] = [];
   readonly wrecks: Wreck[] = [];
+  readonly flyers: Flyer[] = [];
   readonly #queue: Scheduled[] = [];
   shake = 0;
   hitTint = 0;
@@ -122,6 +134,25 @@ export class Effects {
     });
   }
 
+  /**
+   * A pickup the sweep collected flies to the ship and bursts there; with
+   * Reduce motion it bursts at the ship at once.
+   */
+  #sweptPickup(kind: CollectableKind, from: Vec2, score: number, playerPos: () => Vec2): void {
+    const color = COLLECTABLE_COLORS[kind];
+    const arrive = (): void => {
+      const at = playerPos();
+      this.burst(at, color, 8, 110);
+      if (score > 0) this.popup(at, `+${score}`);
+    };
+    if (this.reducedMotion) {
+      arrive();
+      return;
+    }
+    this.flyers.push({ from: { ...from }, color, life: FLY_TIME, max: FLY_TIME });
+    this.after(FLY_TIME, arrive);
+  }
+
   update(dt: number): void {
     for (const p of this.particles) {
       p.x += p.vx * dt;
@@ -133,6 +164,7 @@ export class Effects {
       p.life -= dt;
     }
     for (const r of this.rings) r.life -= dt;
+    for (const f of this.flyers) f.life -= dt;
     for (const w of this.wrecks) w.age += dt;
     for (const job of this.#queue) job.delay -= dt;
     const due = this.#queue.filter((j) => j.delay <= 0);
@@ -150,6 +182,7 @@ export class Effects {
     alive(this.particles);
     alive(this.popups);
     alive(this.rings);
+    alive(this.flyers);
     const wrecks = this.wrecks.filter((w) => w.age < w.duration);
     this.wrecks.length = 0;
     this.wrecks.push(...wrecks);
@@ -161,6 +194,10 @@ export class Effects {
   connect(events: EventBus<GameEvents>, playerPos: () => Vec2): () => void {
     const offs = [
       events.on('collectable:collected', (e) => {
+        if (e.swept) {
+          this.#sweptPickup(e.kind, e.pos, e.score, playerPos);
+          return;
+        }
         this.burst(e.pos, COLLECTABLE_COLORS[e.kind], 12, 140);
         if (e.kind === 'blueStar') this.starPowerBurst(e.pos);
         if (e.kind === 'purpleStar') this.ring(e.pos, '#ffffff', 4, 60, 0.3, 6);
@@ -206,6 +243,7 @@ export class Effects {
     this.popups.length = 0;
     this.rings.length = 0;
     this.wrecks.length = 0;
+    this.flyers.length = 0;
     this.#queue.length = 0;
     this.shake = 0;
     this.hitTint = 0;

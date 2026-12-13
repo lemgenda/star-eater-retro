@@ -41,6 +41,8 @@ export interface GameEvents {
     score: number;
     combo: number;
     pos: Vec2;
+    /** Collected by the sweep at a clear, not by touch: it flies to the ship. */
+    swept: boolean;
   };
   'collectable:expired': { kind: CollectableKind };
   /** Taken off the field uncollected by a clear or a boss defeat (Gold Stars, Azure Bombs). */

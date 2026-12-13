@@ -48,15 +48,17 @@ const COLLECT_SOUND: Readonly<Record<CollectableKind, SoundId>> = {
 /** A combo chime plays each time the combo reaches a multiple of this. */
 const COMBO_STEP = 5;
 
-export interface MusicContext {
+export interface AudioCues {
   /** First Endless level; level intros from here on play the Endless theme. */
   readonly endlessStartLevel: number;
+  /** Kinds that chime as they appear (`collectables.rareCue`). */
+  readonly rareCue: readonly CollectableKind[];
 }
 
 /** Played from Game Over until the run continues or returns to the title. */
 const GAME_OVER_THEME: MusicId = 'gameOver';
 
-export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, music: MusicContext): () => void {
+export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, music: AudioCues): () => void {
   let level = 1;
   const power = new Map<PowerUpId, PowerStatus | 'passive'>();
   const theme = (): void => {
@@ -66,6 +68,9 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
     events.on('collectable:collected', (e) => {
       const rate = e.kind === 'goldStar' ? 1 + Math.min(e.combo, 10) * 0.03 : 1;
       audio.play(COLLECT_SOUND[e.kind], { rate });
+    }),
+    events.on('collectable:spawned', (e) => {
+      if (music.rareCue.includes(e.kind)) audio.play('collectable-rare');
     }),
     events.on('collectable:expired', () => {
       audio.play('collectable-expire', { volume: 0.6 });

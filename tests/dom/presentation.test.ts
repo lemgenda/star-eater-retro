@@ -3,8 +3,6 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { connectAudio } from '../../js/modules/audio/audio-director.ts';
-import type { AudioPort } from '../../js/modules/audio/audio-port.ts';
-import type { MusicId, SoundId } from '../../js/modules/config/schemas.ts';
 import { MENU_THEME, playWhile, unlockOnFirstGesture, WINNER_THEME } from '../../js/modules/audio/menu-music.ts';
 import { EventBus } from '../../js/modules/core/event-bus.ts';
 import { GamepadInput, readSnapshot } from '../../js/modules/input/input-snapshot.ts';
@@ -17,7 +15,7 @@ import { SpriteCache, spriteNames } from '../../js/modules/render/sprite-cache.t
 import { byId } from '../../js/modules/ui/dom.ts';
 import type { GameEvents } from '../../js/modules/world/events.ts';
 import { botInput } from '../helpers/bot.ts';
-import { installCanvas, loadIndexHtml } from '../helpers/dom-doubles.ts';
+import { installCanvas, loadIndexHtml, RecordingAudio } from '../helpers/dom-doubles.ts';
 import { newWorld, run } from '../helpers/world.ts';
 import { logRecords } from '../setup.ts';
 
@@ -30,54 +28,13 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-class RecordingAudio implements AudioPort {
-  readonly sounds: SoundId[] = [];
-  readonly music: (MusicId | null)[] = [];
-  unlock(): Promise<void> {
-    this.unlocks += 1;
-    return Promise.resolve();
-  }
-  play(id: SoundId): void {
-    this.sounds.push(id);
-  }
-  playMusic(id: MusicId | null): void {
-    this.music.push(id);
-  }
-  get currentMusic(): MusicId | null {
-    return this.music.at(-1) ?? null;
-  }
-  unlocks = 0;
-  readonly intensity: number[] = [];
-  setMusicIntensity(level: number): void {
-    this.intensity.push(level);
-  }
-  readonly paused: boolean[] = [];
-  setPaused(paused: boolean): void {
-    this.paused.push(paused);
-  }
-  readonly hidden: boolean[] = [];
-  setHidden(hidden: boolean): void {
-    this.hidden.push(hidden);
-  }
-  readonly thrust: number[] = [];
-  setThrust(level: number): void {
-    this.thrust.push(level);
-  }
-  readonly settings: string[] = [];
-  setMuted(muted: boolean): void {
-    this.settings.push(`muted:${String(muted)}`);
-  }
-  setVolume(bus: string, value: number): void {
-    this.settings.push(`${bus}:${String(value)}`);
-  }
-}
 
 describe('audio director', () => {
   it('plays sounds and music for a real game session', () => {
     const audio = new RecordingAudio();
     const world = newWorld({ startLevel: 15, seed: 3 });
     world.player.lives = 9;
-    const off = connectAudio(world.events, audio, { endlessStartLevel: 76 });
+    const off = connectAudio(world.events, audio, { endlessStartLevel: 76, rareCue: [] });
     run(world, 40, botInput);
     expect(audio.sounds.length).toBeGreaterThan(0);
     expect(audio.music).toContain('boss.meteorCommander');
@@ -90,9 +47,9 @@ describe('audio director', () => {
   it('maps every collectable and outcome event', () => {
     const audio = new RecordingAudio();
     const events = new EventBus<GameEvents>();
-    connectAudio(events, audio, { endlessStartLevel: 76 });
+    connectAudio(events, audio, { endlessStartLevel: 76, rareCue: [] });
     for (const kind of ['goldStar', 'greenStar', 'blueStar', 'purpleStar', 'redRocket', 'azureBomb'] as const) {
-      events.emit('collectable:collected', { kind, score: 1, combo: 0, pos: { x: 0, y: 0 } });
+      events.emit('collectable:collected', { kind, score: 1, combo: 0, pos: { x: 0, y: 0 }, swept: false });
     }
     events.emit('game:over', { score: 1, level: 1, canContinue: false });
     events.emit('game:victory', { score: 1 });
@@ -104,7 +61,7 @@ describe('audio director', () => {
   it('picks the music variant for levels, Endless, bosses and boss phases', () => {
     const audio = new RecordingAudio();
     const events = new EventBus<GameEvents>();
-    connectAudio(events, audio, { endlessStartLevel: 76 });
+    connectAudio(events, audio, { endlessStartLevel: 76, rareCue: [] });
     events.emit('flow:phase', { phase: 'intro', level: 5 });
     events.emit('flow:phase', { phase: 'intro', level: 80 });
     events.emit('boss:intro', { boss: 'theMachine', mini: false });
@@ -119,7 +76,7 @@ describe('audio director', () => {
   it('keeps the theme looping until a boss and returns to it after', () => {
     const audio = new RecordingAudio();
     const events = new EventBus<GameEvents>();
-    connectAudio(events, audio, { endlessStartLevel: 76 });
+    connectAudio(events, audio, { endlessStartLevel: 76, rareCue: [] });
     for (const level of [1, 2, 3]) {
       events.emit('flow:phase', { phase: 'intro', level });
       events.emit('flow:phase', { phase: 'active', level });
@@ -135,7 +92,7 @@ describe('audio director', () => {
   it('plays the gloomy theme from Game Over until the run continues', () => {
     const audio = new RecordingAudio();
     const events = new EventBus<GameEvents>();
-    connectAudio(events, audio, { endlessStartLevel: 76 });
+    connectAudio(events, audio, { endlessStartLevel: 76, rareCue: [] });
     events.emit('flow:phase', { phase: 'intro', level: 80 });
     events.emit('boss:intro', { boss: 'skullReaper', mini: true });
     events.emit('game:over', { score: 1, level: 80, canContinue: true });
@@ -148,7 +105,7 @@ describe('audio director', () => {
   it('gives every gameplay moment its own sound', () => {
     const audio = new RecordingAudio();
     const events = new EventBus<GameEvents>();
-    connectAudio(events, audio, { endlessStartLevel: 76 });
+    connectAudio(events, audio, { endlessStartLevel: 76, rareCue: [] });
     const pos = { x: 0, y: 0 };
     events.emit('collectable:expired', { kind: 'goldStar' });
     for (const combo of [4, 5, 6, 0]) events.emit('combo:changed', { combo });

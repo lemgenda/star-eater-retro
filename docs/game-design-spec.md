@@ -291,7 +291,10 @@ Combo:
 
 Gold Stars run on their own spawner. All other collectables use schedules
 tied to level progress, which keeps them predictable and testable. A
-collectable blinks at 2 Hz in its last 3 s and fades out on expiry.
+collectable blinks at 2 Hz in its last 3 s and fades out on expiry. The
+kinds in `collectables.rareCue` (Red Rocket, Blue Star, StarBlaster) also
+chime when they appear and show a marker on the nearest arena edge while
+they are on the field.
 
 | Item         | Sprite                     | Life | Max | Effect             |
 | ------------ | -------------------------- | ---- | --- | ------------------ |
@@ -1051,6 +1054,9 @@ while a recording loads or if it fails to load.
 | Player thrust         | player-thrust (loop) | Flame trail         |
 | Gold Star pickup      | player-collect-star  | Burst, popup        |
 | Combo at 5, 10, 15... | combo-up*            | Combo counter       |
+| Rare pickup appears   | collectable-rare*    | Arena-edge marker   |
+| Clear sweep           | (pickup sound)       | Pickups fly to ship |
+| Endless sector timer  | -                    | Ring fills to 90 s  |
 | Green Star pickup     | collectable-freeze   | Ice tint on enemies |
 | Enemies freeze        | enemy-frozen         | Ice tint            |
 | Blue Star pickup      | player-powerup       | Blue glow           |

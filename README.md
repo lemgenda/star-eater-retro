@@ -34,6 +34,28 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.36.0] - 2026-12-13
+
+#### Features & Architecture (v0.36.0)
+
+- **[FEAT] UX: Rare Pickup Cue, Sweep Flight and Sector Fallback Ring**
+  (`js/modules/render/arena-cues.ts`, `js/modules/render/effects.ts`,
+  `js/modules/audio/audio-director.ts`, `data/game.json`)
+  - **Mechanism**: kinds in `collectables.rareCue` (Red Rocket, Blue
+    Star, StarBlaster) play the new synth sound `collectable-rare` when
+    they appear and get a blinking marker on the nearest arena edge.
+    `collectable:collected` gains `swept`, set by the clear's sweep; such
+    pickups fly to the ship (`Effects.flyers`, 0.45 s) and burst there.
+    In an Endless sector a thin line around the arena fills toward the
+    survival fallback (`fallbackShare`).
+  - **Control Planes**: the arena canvas and the effect sounds; the
+    Reduce motion setting skips the flight and keeps the markers lit.
+  - **Invariants & Config**: `rareCue` is validated as collectable kinds;
+    the cues only read the world. `RecordingAudio` moved to
+    `tests/helpers/dom-doubles.ts` for reuse. Project audit UX plans 6.1
+    steps 2 and 4 and 6.2 step 7.
+  - **Status**: `ACTIVE`
+
 ### [v0.35.0] - 2026-12-13
 
 #### Features & Architecture (v0.35.0)

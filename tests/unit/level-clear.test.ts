@@ -77,7 +77,12 @@ describe('clear sweep', () => {
     const w = activeWorld(13);
     const lives = w.player.lives;
     for (const kind of ['redRocket', 'blueStar', 'purpleStar', 'goldStar'] as const) spawnCollectable(w, kind, far(w));
+    const swept: boolean[] = [];
+    w.events.on('collectable:collected', (e) => {
+      if (e.kind === 'redRocket' || e.kind === 'blueStar') swept.push(e.swept);
+    });
     finishLevel(w);
+    expect(swept).toEqual([true, true]);
     expect(w.player.lives).toBe(lives + 1);
     expect(w.player.starPower).toBeGreaterThan(0);
     expect(w.run.purpleDue).toBe(1);
