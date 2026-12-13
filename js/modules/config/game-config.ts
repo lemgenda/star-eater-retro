@@ -16,6 +16,8 @@ import {
   type EnemyTypeId,
   type GameRules,
   type ProgressionDef,
+  type ProgressionFile,
+  type TierDef,
 } from './schemas.ts';
 import { arsenalFileSchema, type ArsenalRules } from './arsenal-schema.ts';
 import { endlessFileSchema, type EndlessRules } from './endless-schema.ts';
@@ -75,6 +77,41 @@ function parse<T>(file: string, schema: z.ZodType<T>, value: unknown): T {
   return result.data;
 }
 
+/**
+ * The showcase tiers with the levels their new type owns in enemies.json,
+ * checked against the tier data: tiers follow the introduction order, and
+ * each starts where the one before ended (past a boss level between
+ * them), up to the mixed band.
+ */
+function resolveTiers(
+  progression: ProgressionFile,
+  enemies: ReadonlyMap<EnemyTypeId, EnemyDef>,
+  issues: string[],
+): TierDef[] {
+  const bossLevels = new Set(progression.bossLevels.map((b) => b.level));
+  let next = 1;
+  const tiers = progression.tiers.flatMap((tier, i) => {
+    const def = enemies.get(tier.newType);
+    if (def === undefined) {
+      issues.push(`progression: unknown type ${tier.newType}`);
+      return [];
+    }
+    if (def.index !== i + 1) issues.push(`progression: tier ${tier.newType} out of introduction order`);
+    const [from, to] = def.levels;
+    if (bossLevels.has(next)) next += 1;
+    if (from !== next) issues.push(`enemies: ${def.id} levels start at ${from}, expected ${next}`);
+    const span = to - from + 1;
+    if (span !== tier.counts.length) {
+      issues.push(`progression: tier ${tier.newType} counts length ${tier.counts.length} != ${span}`);
+    }
+    next = to + 1;
+    return [{ ...tier, levels: def.levels }];
+  });
+  if (bossLevels.has(next)) next += 1;
+  if (next !== progression.mixed.levels[0]) issues.push(`progression: mixed band starts at ${progression.mixed.levels[0]}, expected ${next}`);
+  return tiers;
+}
+
 /** Validate all data files and their cross references. Throws ConfigError. */
 export function buildConfig(raw: RawConfig): GameConfig {
   const rules = parse('game.json', gameFileSchema, raw.game);
@@ -99,20 +136,7 @@ export function buildConfig(raw: RawConfig): GameConfig {
       issues.push(`progression: boss ${entry.boss} level mismatch`);
     }
   }
-  for (const tier of progression.tiers) {
-    const span = tier.levels[1] - tier.levels[0] + 1;
-    if (span !== tier.counts.length) {
-      issues.push(`progression: tier ${tier.newType} counts length ${tier.counts.length} != ${span}`);
-    }
-    if (enemies.get(tier.newType)?.attack === undefined) {
-      issues.push(`progression: unknown type ${tier.newType}`);
-    }
-  }
-  // Tiers introduce types in enemy index order (the introduction order).
-  progression.tiers.forEach((tier, i) => {
-    const index = enemies.get(tier.newType)?.index;
-    if (index !== i + 1) issues.push(`progression: tier ${tier.newType} out of introduction order`);
-  });
+  const tiers = resolveTiers(progression, enemies, issues);
   const mixedSpan = progression.mixed.levels[1] - progression.mixed.levels[0] + 1;
   if (mixedSpan !== progression.mixed.counts.length) {
     issues.push('progression: mixed counts length mismatch');
@@ -129,7 +153,7 @@ export function buildConfig(raw: RawConfig): GameConfig {
     enemiesByIndex: byIndex,
     bosses,
     bossOrder: [...bossList].sort((a, b) => a.level - b.level),
-    progression,
+    progression: { ...progression, tiers },
     arsenal,
     endless,
     spawnTables: buildSpawnTables(rules, endless),

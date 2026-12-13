@@ -12,7 +12,9 @@ boss and achievement id is listed here.
 ### 1.1 Level Plan
 
 `data/progression.json`, `js/modules/progression/level-planner.ts`. A
-tier introduces one type; at least 70 % of a level's population is the
+tier introduces one type, on the levels that type's `levels` give in
+`data/enemies.json` (the one home for them since v0.32.0, audit finding
+S-02); at least 70 % of a level's population is the
 new type, the rest cycles through the four types introduced before it.
 Attack tokens limit how many enemies may attack at once.
 
@@ -176,9 +178,11 @@ late types dominate.
 - Mini-boss levels: 90, then every 15 (105, 120, ...). Up to 105 the
   bosses come in campaign order; from 106 at random; from 120 a second
   boss joins with chance 0.2.
-- Mini-boss HP: 30 % of the campaign boss, rounded up to whole bombs;
-  attack cooldowns divided by 1.5. An Azure Bomb removes 10 % of max HP.
-  HP does not grow with the sector (audit finding E-07).
+- Mini-boss HP: 30 % of the campaign boss at level 90, times
+  `1 + 0.04 x (level - 90)` after it (the regular enemy rate,
+  `enemyHpGrowthPerSector`), rounded up to whole bombs; attack cooldowns
+  divided by 1.5. An Azure Bomb removes 10 % of max HP, so a bomb kill
+  still takes 10 bombs (v0.32.0, audit finding E-07).
 - A beaten mini-boss sets a checkpoint and offers a perk. A game over
   can continue from the last checkpoint without limit (audit finding
   E-06): score returns to the checkpoint score, the best score is kept,

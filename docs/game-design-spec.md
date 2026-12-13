@@ -310,7 +310,10 @@ collectable blinks at 2 Hz in its last 3 s and fades out on expiry.
 Revised 2026-12-13: the progress-based schedules of the first drafts were
 replaced by a timed spawn table (`data/game.json`
 `collectables.spawnTable`); `docs/tracking/spawns-manifest.md` lists every
-value and the measured intervals.
+value and the measured intervals. Revised again in v0.32.0: an item gives
+only its rarity and first level; its cooldown and recovery come from the
+one rarity table, `collectables.rarities`, which the Endless table uses
+too.
 
 - **Gold Star.** First spawn 1.0 s after the level intro. Then one spawn
   every `max(0.5, 2.5 - 0.05 x level)` seconds while fewer than 5 are on
@@ -857,7 +860,9 @@ Reality Warp (weight 0.5, never twice within 30 s).
 Mini-bosses every 15 levels (90, 105, 120, ...):
 
 - Order Boss 1 to Boss 5, then random from level 106.
-- HP 30% of normal (rounded up to whole bomb hits), cooldowns / 1.5.
+- HP 30% of normal at level 90, growing by `enemyHpGrowthPerSector` (4%
+  of that) per level after it, the rate regular Endless enemies grow at;
+  rounded up to whole bomb hits. Cooldowns / 1.5.
 - From level 120, 20% chance of two different mini-bosses at once.
 - Mini-bosses grant score only; no rewards.
 

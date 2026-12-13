@@ -274,6 +274,15 @@ Red Rocket (extra life) does not appear in Endless Mode. The Purple Star
 (shock wave) is awarded for a streak of 25 kills without taking damage
 instead of a star combo.
 
+Note, 2026-12-13 (v0.32.0): the code departs from this record on purpose
+in three places. The rarity table (Section 2) moved from
+`data/endless.json` to `collectables.rarities` in `data/game.json`, and
+the pickup amounts to `collectables.kinds` there, so the campaign and
+Endless read one table. A queued item that no longer helps when its delay
+ends does not appear and counts as a miss. A mini-boss's HP grows by the
+enemy rate of Section 5.3 for every level after the first mini-boss
+(audit finding E-07 in `docs/tracking/project-audit.md`).
+
 ## 10. Implementation plan
 
 Each phase is one pull request with tests, English and Croatian docs and a

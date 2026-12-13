@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ConfigError, buildConfig, bundledRawConfig } from '../../js/modules/config/game-config.ts';
+import { TOKEN_GAIN_SECONDS } from '../../shared/progress-contract.ts';
 
 const clone = <T>(value: T): T => structuredClone(value);
 
@@ -22,11 +23,17 @@ describe('arsenal and endless data files', () => {
     ]);
     expect(beam.dualLaser.milestone * 100).toBe(7500000);
     expect(cfg.endless.collectables.shieldUpgrade.rarity).toBe(8);
-    expect(cfg.endless.rarities['4']).toEqual({ cooldown: 133, recovery: 4 });
+    expect(cfg.rules.collectables.rarities['4']).toEqual({ cooldown: 133, recovery: 4 });
+  });
+
+  it('lets the Worker accept a token as often as the spawn table can place one', () => {
+    const items = buildConfig(bundledRawConfig()).spawnTables.endless.items;
+    expect(TOKEN_GAIN_SECONDS).toEqual({ save: items.saveToken?.cooldown, load: items.loadToken?.cooldown });
+    expect(TOKEN_GAIN_SECONDS.save).toBe(190);
   });
 
   it('keeps cooldown times recovery near 540 for every rarity', () => {
-    const { rarities } = buildConfig(bundledRawConfig()).endless;
+    const { rarities } = buildConfig(bundledRawConfig()).rules.collectables;
     for (const r of Object.values(rarities)) {
       expect(r.cooldown * r.recovery).toBeGreaterThan(500);
       expect(r.cooldown * r.recovery).toBeLessThan(600);

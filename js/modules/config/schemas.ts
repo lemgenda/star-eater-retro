@@ -3,7 +3,7 @@
  * schema is the single definition of both validation and type.
  */
 import * as z from 'zod';
-import { fraction, nonNegative, positive } from './schema-primitives.ts';
+import { fraction, nonNegative, positive, rarityLevel } from './schema-primitives.ts';
 const range = z.tuple([nonNegative, nonNegative]);
 
 // ---------------------------------------------------------------- enemies
@@ -83,6 +83,7 @@ const attackSchema = z.discriminatedUnion('kind', [
 const enemyDefSchema = z.object({
   id: enemyTypeIdSchema,
   index: z.int().min(1).max(16),
+  /** The campaign levels of this type's showcase tier (spec 11.1). */
   levels: z.tuple([z.int().min(1), z.int().min(1)]),
   hp: z.int().min(1),
   speed: positive,
@@ -289,8 +290,8 @@ export const bossesFileSchema = z.object({
 
 // ---------------------------------------------------------------- progression
 
+/** A showcase tier; its levels are the new type's `levels` in enemies.json. */
 const tierSchema = z.object({
-  levels: z.tuple([z.int().min(1), z.int().min(1)]),
   newType: enemyTypeIdSchema,
   counts: z.array(z.int().min(1)).min(1),
   tokens: z.int().min(1),
@@ -359,11 +360,23 @@ export const collectableKindSchema = z.enum(COLLECTABLE_KINDS);
 /** Kinds rolled by the timed spawn table on normal levels. */
 export const SPAWN_TABLE_KINDS = ['greenStar', 'blueStar', 'redRocket', 'bullet', 'ammoStorage'] as const;
 
+/** A campaign spawn table item: its cooldown and recovery come from its rarity. */
 const spawnTableItem = z.object({
-  rarity: z.int().min(1),
-  cooldown: positive,
-  recovery: nonNegative,
+  rarity: rarityLevel,
   fromLevel: z.int().min(1),
+});
+
+const rarityEntry = z.object({ cooldown: positive, recovery: positive });
+/** Spawn cooldown and recovery per rarity, shared by both spawn tables. */
+const rarityTableSchema = z.object({
+  '1': rarityEntry,
+  '2': rarityEntry,
+  '3': rarityEntry,
+  '4': rarityEntry,
+  '5': rarityEntry,
+  '6': rarityEntry,
+  '7': rarityEntry,
+  '8': rarityEntry,
 });
 
 const spawnTableSchema = z.object({
@@ -386,6 +399,8 @@ const collectableDef = z.object({
   radius: positive,
   sprite: z.string().min(1),
 });
+/** A pickup that adds an amount (bullets or energy) in both modes. */
+const amountCollectableDef = collectableDef.extend({ amount: z.int().min(1) });
 
 export const gameFileSchema = z.object({
   arena: z.object({
@@ -454,13 +469,13 @@ export const gameFileSchema = z.object({
       redRocket: collectableDef,
       azureBomb: collectableDef,
       starBlaster: collectableDef,
-      bullet: collectableDef,
+      bullet: amountCollectableDef,
       ammoStorage: collectableDef,
       weldingSet: collectableDef,
       hullPlate: collectableDef,
       shieldUpgrade: collectableDef,
-      bulletPack: collectableDef,
-      batteryPack: collectableDef,
+      bulletPack: amountCollectableDef,
+      batteryPack: amountCollectableDef,
       batteryBank: collectableDef,
       saveToken: collectableDef,
       loadToken: collectableDef,
@@ -472,6 +487,7 @@ export const gameFileSchema = z.object({
       combo: z.int().min(1),
       maxPerLevel: z.int().min(1),
     }),
+    rarities: rarityTableSchema,
     spawnTable: spawnTableSchema,
     boss: z.object({
       bombEvery: positive,
@@ -675,9 +691,12 @@ export type WeightedBossAttack = z.infer<typeof weightedBossAttackSchema>;
 export type BossAttackParams<K extends BossAttackId> = z.infer<(typeof p)[K]>;
 export type PhaseDef = z.infer<typeof phaseSchema>;
 export type BossDef = z.infer<typeof bossDefSchema>;
-export type TierDef = z.infer<typeof tierSchema>;
-export type ProgressionDef = z.infer<typeof progressionFileSchema>;
+/** A tier as the game uses it: the data plus the levels its new type owns. */
+export type TierDef = z.infer<typeof tierSchema> & { readonly levels: readonly [number, number] };
+export type ProgressionFile = z.infer<typeof progressionFileSchema>;
+export type ProgressionDef = Omit<ProgressionFile, 'tiers'> & { readonly tiers: readonly TierDef[] };
 export type GameRules = z.infer<typeof gameFileSchema>;
+export type RarityTable = z.infer<typeof rarityTableSchema>;
 export type CollectableKind = z.infer<typeof collectableKindSchema>;
 export type MusicId = z.infer<typeof musicIdSchema>;
 export type Wave = (typeof WAVES)[number];

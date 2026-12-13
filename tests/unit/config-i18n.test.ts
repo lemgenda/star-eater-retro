@@ -36,6 +36,17 @@ describe('config validation', () => {
     first.level = 16;
     expect(() => buildConfig({ ...raw, progression })).toThrow(/level mismatch/);
   });
+
+  it('takes tier levels from enemies.json and rejects a gap or overlap', () => {
+    const cfg = buildConfig(bundledRawConfig());
+    for (const tier of cfg.progression.tiers) expect(tier.levels).toEqual(cfg.enemies.get(tier.newType)?.levels);
+    const raw = bundledRawConfig();
+    const enemies = structuredClone(raw.enemies) as { enemies: { id: string; levels: [number, number] }[] };
+    const silver = enemies.enemies.find((e) => e.id === 'rammer.silver');
+    if (silver === undefined) throw new Error('fixture needs rammer.silver');
+    silver.levels = [4, 6];
+    expect(() => buildConfig({ ...raw, enemies })).toThrow(/rammer\.silver levels start at 4, expected 16/);
+  });
 });
 
 describe('i18n', () => {

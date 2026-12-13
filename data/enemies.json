@@ -30,8 +30,8 @@
       "id": "rammer.silver",
       "index": 5,
       "levels": [
-        4,
-        6
+        16,
+        18
       ],
       "hp": 20,
       "speed": 80,
@@ -56,8 +56,8 @@
       "id": "rammer.blue",
       "index": 9,
       "levels": [
-        7,
-        10
+        31,
+        33
       ],
       "hp": 10,
       "speed": 120,
@@ -82,8 +82,8 @@
       "id": "rammer.pink",
       "index": 13,
       "levels": [
-        11,
-        14
+        46,
+        48
       ],
       "hp": 10,
       "speed": 140,
@@ -108,8 +108,8 @@
       "id": "shooter.teal",
       "index": 2,
       "levels": [
-        16,
-        18
+        4,
+        6
       ],
       "hp": 10,
       "speed": 90,
@@ -168,8 +168,8 @@
       "id": "shooter.blue",
       "index": 10,
       "levels": [
-        22,
-        25
+        34,
+        36
       ],
       "hp": 10,
       "speed": 110,
@@ -198,8 +198,8 @@
       "id": "shooter.pink",
       "index": 14,
       "levels": [
-        26,
-        29
+        49,
+        51
       ],
       "hp": 10,
       "speed": 130,
@@ -228,8 +228,8 @@
       "id": "beamShooter.teal",
       "index": 3,
       "levels": [
-        31,
-        33
+        7,
+        10
       ],
       "hp": 10,
       "speed": 70,
@@ -260,8 +260,8 @@
       "id": "beamShooter.silver",
       "index": 7,
       "levels": [
-        34,
-        36
+        22,
+        25
       ],
       "hp": 20,
       "speed": 60,
@@ -324,8 +324,8 @@
       "id": "beamShooter.pink",
       "index": 15,
       "levels": [
-        41,
-        44
+        52,
+        55
       ],
       "hp": 10,
       "speed": 110,
@@ -356,8 +356,8 @@
       "id": "destroyer.teal",
       "index": 4,
       "levels": [
-        46,
-        48
+        11,
+        14
       ],
       "hp": 20,
       "speed": 50,
@@ -402,8 +402,8 @@
       "id": "destroyer.silver",
       "index": 8,
       "levels": [
-        49,
-        51
+        26,
+        29
       ],
       "hp": 30,
       "speed": 40,
@@ -448,8 +448,8 @@
       "id": "destroyer.blue",
       "index": 12,
       "levels": [
-        52,
-        55
+        41,
+        44
       ],
       "hp": 20,
       "speed": 65,

@@ -204,6 +204,6 @@ included, and stacks: the bonus is `value x picks`
 - **`quartermaster`:** affects only items marked `consumable` in
   `endless.json` (Welding Set, Bullet, Battery Pack, Bullet Pack); the
   rarity stops at 1, and the item takes that rarity's cooldown and
-  recovery. Picks needed to reach rarity 1: Welding Set 2, Bullet 3,
-  Battery Pack 5, Bullet Pack 6.
+  recovery from the shared rarity table in `game.json`. Picks needed to
+  reach rarity 1: Welding Set 2, Bullet 3, Battery Pack 5, Bullet Pack 6.
 - Offers do not filter saturated perks (audit finding E-02).

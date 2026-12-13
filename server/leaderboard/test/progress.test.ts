@@ -147,7 +147,7 @@ describe('save and load tokens', () => {
   const gain = (runId: string, kind: 'save' | 'load', playS: number): Promise<Response> =>
     h.call('POST', '/me/tokens/gain', { runId, mode: 'endless', kind, playS });
 
-  it('gains one token per 190 s of play and at most 5', async () => {
+  it('gains one token per spawn cooldown of play (190 s for rarity 5) and at most 5', async () => {
     ace();
     const runId = await newRun('endless');
     h.deps.clock += 2000_000;

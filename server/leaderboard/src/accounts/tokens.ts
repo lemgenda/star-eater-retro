@@ -1,7 +1,8 @@
 /**
  * Save and Load Tokens (design Section 6.2). The account holds at most
  * `TOKEN_MAX` of each (also a CHECK on the table); a run may add one of a
- * kind per `TOKEN_GAIN_SECONDS` of its play time. Spending is a guarded
+ * kind per `TOKEN_GAIN_SECONDS[kind]` of its play time (the token's spawn
+ * cooldown in the data). Spending is a guarded
  * decrement, so two devices can never spend the same token.
  */
 import * as z from 'zod';
@@ -23,7 +24,7 @@ export async function tokensOf(db: SqlDatabase, userId: string): Promise<TokenPu
 }
 
 /** Gains this run may still report for `kind`, given its proven play time. */
-const gainsAllowed = (playS: number): number => Math.floor(playS / TOKEN_GAIN_SECONDS);
+const gainsAllowed = (kind: TokenKind, playS: number): number => Math.floor(playS / TOKEN_GAIN_SECONDS[kind]);
 
 /**
  * Add one token from a run. False when the run has used up its gains for
@@ -33,7 +34,7 @@ export async function gainToken(db: SqlDatabase, userId: string, runId: string, 
   const c = COLUMN[kind];
   const counted = await db
     .prepare(`UPDATE runs SET ${c.gains} = ${c.gains} + 1 WHERE id = ? AND user_id = ? AND ${c.gains} < ?`)
-    .bind(runId, userId, gainsAllowed(playS))
+    .bind(runId, userId, gainsAllowed(kind, playS))
     .run();
   if (counted.meta.changes !== 1) return false;
   const added = await db

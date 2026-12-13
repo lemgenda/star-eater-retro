@@ -59,10 +59,10 @@ describe('economy: milestone hours (design Sections 2.1 and 2.2)', () => {
   });
 
   it('pickups alone stay top-ups: under 5 percent of the fabricator income', () => {
-    const c = cfg.endless.collectables;
+    const c = cfg.rules.collectables.kinds;
     const pickupsPerHour =
-      ((c.bullet.amount ?? 0) * HOUR) / appearanceInterval(item('bullet')) +
-      ((c.bulletPack.amount ?? 0) * HOUR) / appearanceInterval(item('bulletPack'));
+      (c.bullet.amount * HOUR) / appearanceInterval(item('bullet')) +
+      (c.bulletPack.amount * HOUR) / appearanceInterval(item('bulletPack'));
     expect(pickupsPerHour).toBeGreaterThan(0);
     expect(pickupsPerHour / fabricatorPerHour).toBeLessThan(0.05);
   });

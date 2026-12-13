@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { collect, spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
-import { isEligible, rollTurn } from '../../js/modules/collectables/spawn-table.ts';
+import { isEligible, rollTurn, updateSpawnTable } from '../../js/modules/collectables/spawn-table.ts';
 import { damageBoss, killEnemy, resolvePlayerHit } from '../../js/modules/combat/damage.ts';
 import { drainPool, newHealthPool, regenPool, upgradeShield } from '../../js/modules/combat/health-pool.ts';
 import { hitDamage, sectorOf } from '../../js/modules/endless/endless-damage.ts';
@@ -151,6 +151,22 @@ describe('Endless sectors and kills (design Section 5.4)', () => {
 });
 
 describe('Endless bosses (design Section 5.3)', () => {
+  it('keeps the first mini-boss as tuned and grows the later ones by the enemy rate', () => {
+    const e = config().progression.endless;
+    const hpAt = (level: number): number => {
+      const w = endlessWorld(level);
+      w.bosses = [];
+      return createBoss(w, bossDef(w.config, 'meteorCommander'), true, 0, 1).maxHp;
+    };
+    const def = bossDef(config(), 'meteorCommander');
+    const wholeBombs = (share: number): number => Math.ceil((def.hp * share) / def.bombDamage) * def.bombDamage;
+    expect(hpAt(e.miniBossFirst)).toBe(wholeBombs(e.miniBossHpScale));
+    const later = e.miniBossFirst + 10 * e.miniBossEvery;
+    expect(hpAt(later)).toBe(wholeBombs(e.miniBossHpScale * (1 + rules.enemyHpGrowthPerSector * 10 * e.miniBossEvery)));
+    expect(hpAt(later)).toBeGreaterThan(hpAt(e.miniBossFirst + e.miniBossEvery));
+    expect(hpAt(e.miniBossFirst + e.miniBossEvery)).toBeGreaterThan(hpAt(e.miniBossFirst));
+  });
+
   it('lose 10% of their maximum HP to an Azure Bomb', () => {
     const w = endlessWorld();
     const boss = createBoss(w, bossDef(w.config, 'meteorCommander'), true, 0, 1);
@@ -161,6 +177,23 @@ describe('Endless bosses (design Section 5.3)', () => {
 });
 
 describe('Endless spawn table and ship pickups (design Section 9)', () => {
+  it('drops a queued Welding Set that no longer helps and counts it as missed', () => {
+    const w = endlessWorld();
+    drainPool(poolOf(w), 150);
+    w.run.spawnTable.clocks.weldingSet = { sinceSpawn: 1e6, misses: 0 };
+    w.run.spawnTable.pending = [{ kind: 'weldingSet', delay: 1 }];
+    const pool = poolOf(w);
+    pool.hull = pool.hullMax;
+    const placed: string[] = [];
+    updateSpawnTable(w, 2, (kind) => placed.push(kind));
+    expect(placed).not.toContain('weldingSet');
+    expect(w.run.spawnTable.clocks.weldingSet.misses).toBe(1);
+    drainPool(pool, 150);
+    w.run.spawnTable.pending = [{ kind: 'weldingSet', delay: 1 }];
+    updateSpawnTable(w, 2, (kind) => placed.push(kind));
+    expect(placed).toContain('weldingSet');
+  });
+
   it('offers ship items only when they can help and never a Red Rocket', () => {
     const w = endlessWorld();
     w.run.spawnTable.clocks.weldingSet = { sinceSpawn: 1e6, misses: 0 };

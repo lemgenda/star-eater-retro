@@ -18,11 +18,22 @@ export function bossHp(def: BossDef, mini: boolean, scaleHp: number): number {
   return Math.ceil((def.hp * scaleHp) / def.bombDamage) * def.bombDamage;
 }
 
+/**
+ * A mini-boss's share of its campaign HP at `level`: `miniBossHpScale` at
+ * the first mini-boss, growing from there by `enemyHpGrowthPerSector` per
+ * sector, the rate regular Endless enemies grow at.
+ */
+export function miniBossHpScale(world: World, level: number): number {
+  const e = world.config.progression.endless;
+  const sectors = Math.max(0, level - e.miniBossFirst);
+  return e.miniBossHpScale * (1 + world.config.endless.enemyHpGrowthPerSector * sectors);
+}
+
 export function createBoss(world: World, def: BossDef, mini: boolean, slot: number, of: number): BossState {
   const e = world.config.progression.endless;
   const { width, height } = world.config.rules.arena;
   const pos = { x: (width * (slot + 1)) / (of + 1), y: height * 0.2 };
-  const hp = bossHp(def, mini, e.miniBossHpScale);
+  const hp = bossHp(def, mini, miniBossHpScale(world, world.run.level));
   const boss: BossState = {
     id: allocateId(world),
     def,

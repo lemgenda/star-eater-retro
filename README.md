@@ -34,6 +34,100 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.32.0] - 2026-12-13
+
+#### Features & Architecture (v0.32.0)
+
+- **[FEAT] Progression: Enemy Levels Drive the Showcase Tiers**
+  (`data/enemies.json`, `data/progression.json`,
+  `js/modules/config/game-config.ts`, `js/modules/config/schemas.ts`)
+  - **Mechanism**: each enemy's `levels` is the only home of its tier's
+    levels; `resolveTiers` joins them to the tier data at load and
+    rejects a tier out of introduction order, a gap or overlap between
+    tiers (a boss level may sit between two), a counts list of the wrong
+    length, and a last tier that does not lead into the mixed band.
+  - **Control Planes**: None - Internal (configuration).
+  - **Invariants & Config**: `progression.json` tiers lose `levels`;
+    `TierDef` and `ProgressionDef` are the resolved shapes.
+  - **Status**: `ACTIVE`
+- **[FEAT] Endless: Mini-Boss HP Grows with the Level**
+  (`js/modules/bosses/boss-system.ts`, `manual(-hr).html`,
+  `src/docs/game-spec(-hr).html`, `docs/game-design-spec.md`)
+  - **Mechanism**: `miniBossHpScale` gives `miniBossHpScale` (30 %) at
+    the first mini-boss (level 90) and grows it by
+    `enemyHpGrowthPerSector` (4 % of it) per level after, the regular
+    enemy rate; HP is still rounded up to whole bombs.
+  - **Control Planes**: None - Internal (simulation).
+  - **Invariants & Config**: no new data keys; an Azure Bomb still
+    removes 10 % of maximum HP.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.32.0)
+
+- **[PATHOLOGY-NEW] Enemy Introduction Levels Contradicted the Tiers**
+  (`data/enemies.json`)
+  - **Symptom / Recognition**: `levels` in 12 of 16 enemy entries named
+    the wrong tier (for example `rammer.silver` 4 to 6; it appears on
+    16 to 18), and no code read the field (audit finding S-02).
+  - **Root Cause**: the field kept an old archetype-first order after
+    the tiers in `progression.json` became the colour-act order.
+  - **Remediation**: the values follow the tiers, and the tiers now read
+    their levels from it, so there is one home.
+  - **Verification**: `tests/unit/config-i18n.test.ts`, "takes tier
+    levels from enemies.json and rejects a gap or overlap".
+- **[PATHOLOGY-NEW] Mini-Bosses Did Not Scale with the Sector**
+  (`js/modules/bosses/boss-system.ts`)
+  - **Symptom / Recognition**: every mini-boss had 30 % of its campaign
+    HP at any level, while regular enemies grew 4 % per sector (audit
+    finding E-07).
+  - **Root Cause**: `createBoss` passed the flat `miniBossHpScale`.
+  - **Remediation**: `miniBossHpScale(world, level)` (above).
+  - **Verification**: `tests/unit/survival.test.ts`, "keeps the first
+    mini-boss as tuned and grows the later ones by the enemy rate".
+- **[PATHOLOGY-NEW] A Queued Spawn Appeared After It Stopped Helping**
+  (`js/modules/collectables/spawn-table.ts`,
+  `js/modules/collectables/spawn-rules.ts`)
+  - **Symptom / Recognition**: a winner waits up to 15 s (11.25 s in
+    Endless) and could appear after the magazine filled or the hull was
+    repaired (audit finding S-05).
+  - **Root Cause**: eligibility ran only at the roll.
+  - **Remediation**: `stillHelps` re-checks "not on the field" and the
+    kind rules when the delay ends; a failed check counts as a miss and
+    leaves the cooldown untouched.
+  - **Verification**: `tests/unit/survival.test.ts`, "drops a queued
+    Welding Set that no longer helps and counts it as missed".
+- **[PATHOLOGY-NEW] The Worker's Token Rate Copied a Data Value**
+  (`shared/progress-contract.ts`,
+  `server/leaderboard/src/accounts/tokens.ts`)
+  - **Symptom / Recognition**: `TOKEN_GAIN_SECONDS = 190` repeated the
+    rarity 5 cooldown; moving a token to another rarity would have made
+    the Worker reject honest gains (audit finding S-07).
+  - **Root Cause**: a literal instead of a value derived from `data/`.
+  - **Remediation**: `TOKEN_GAIN_SECONDS` is a per-kind record read from
+    each token's rarity cooldown; the value stays 190 s, so the
+    deployed game and Worker agree and no API version changes.
+  - **Verification**: `tests/unit/arsenal-endless-config.test.ts`, "lets
+    the Worker accept a token as often as the spawn table can place
+    one".
+
+#### Terminology & Refactoring (v0.32.0)
+
+- **[TERM] Data: One Rarity Table and One Home for Pickup Amounts**
+  (`data/game.json`, `data/endless.json`,
+  `js/modules/config/spawn-tables.ts`,
+  `js/modules/collectables/spawn-item.ts`,
+  `js/modules/collectables/pickup-effects.ts`)
+  - **Change**: the rarity table moved from `endless.json` to
+    `collectables.rarities` in `game.json`; campaign spawn items give
+    only `rarity` and `fromLevel`, and `rarityItem` derives cooldown and
+    recovery for both tables and for Quartermaster (audit finding S-01).
+    The Bullet, Bullet Pack and Battery Pack amounts moved to
+    `collectables.kinds` in `game.json` and are required by the schema,
+    so the campaign no longer reads Endless data (audit finding C-05).
+  - **Impact**: no value changed. Docs: spec 7.1 and 13, the published
+    spec, the manuals, `docs/accounts-design.md`, a dated note in
+    `docs/endless-evolution-design.md`, and the tracking manifests.
+
 ### [v0.31.0] - 2026-12-13
 
 #### Features & Architecture (v0.31.0)

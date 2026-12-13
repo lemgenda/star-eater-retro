@@ -55,13 +55,13 @@
       "redRocket": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-red-rocket" },
       "azureBomb": { "life": 5, "max": 6, "radius": 16, "sprite": "collectable-azure-bomb" },
       "starBlaster": { "life": 12, "max": 1, "radius": 16, "sprite": "collectable-star-blaster" },
-      "bullet": { "life": 10, "max": 1, "radius": 12, "sprite": "collectable-bullet" },
+      "bullet": { "amount": 1, "life": 10, "max": 1, "radius": 12, "sprite": "collectable-bullet" },
       "ammoStorage": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-ammo-storage" },
       "weldingSet": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-welding-set" },
       "hullPlate": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-hull-plate" },
       "shieldUpgrade": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-shield-upgrade" },
-      "bulletPack": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-bullet-pack" },
-      "batteryPack": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-battery-pack" },
+      "bulletPack": { "amount": 5, "life": 10, "max": 1, "radius": 14, "sprite": "collectable-bullet-pack" },
+      "batteryPack": { "amount": 50, "life": 10, "max": 1, "radius": 14, "sprite": "collectable-battery-pack" },
       "batteryBank": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-battery-bank" },
       "saveToken": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-save-token" },
       "loadToken": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-load-token" }
@@ -69,17 +69,27 @@
     "blinkLast": 3,
     "gold": { "base": 2.5, "perLevel": 0.05, "min": 0.5, "firstDelay": 1.0 },
     "purple": { "fromLevel": 10, "combo": 10, "maxPerLevel": 2 },
+    "rarities": {
+      "1": { "cooldown": 17, "recovery": 30 },
+      "2": { "cooldown": 40, "recovery": 13.3 },
+      "3": { "cooldown": 75, "recovery": 7.5 },
+      "4": { "cooldown": 133, "recovery": 4 },
+      "5": { "cooldown": 190, "recovery": 2.8 },
+      "6": { "cooldown": 265, "recovery": 2 },
+      "7": { "cooldown": 350, "recovery": 1.7 },
+      "8": { "cooldown": 450, "recovery": 1.2 }
+    },
     "spawnTable": {
       "spawnTime": 20,
       "maxSpawn": 2,
       "baseChance": 0.2,
       "spread": 0.75,
       "items": {
-        "greenStar": { "rarity": 2, "cooldown": 40, "recovery": 13.3, "fromLevel": 4 },
-        "blueStar": { "rarity": 3, "cooldown": 75, "recovery": 7.5, "fromLevel": 6 },
-        "redRocket": { "rarity": 7, "cooldown": 350, "recovery": 1.7, "fromLevel": 13 },
-        "bullet": { "rarity": 4, "cooldown": 133, "recovery": 4, "fromLevel": 61 },
-        "ammoStorage": { "rarity": 6, "cooldown": 265, "recovery": 2, "fromLevel": 61 }
+        "greenStar": { "rarity": 2, "fromLevel": 4 },
+        "blueStar": { "rarity": 3, "fromLevel": 6 },
+        "redRocket": { "rarity": 7, "fromLevel": 13 },
+        "bullet": { "rarity": 4, "fromLevel": 61 },
+        "ammoStorage": { "rarity": 6, "fromLevel": 61 }
       }
     },
     "boss": {

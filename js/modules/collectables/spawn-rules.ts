@@ -71,6 +71,16 @@ const KIND_SPAWN_RULES: Readonly<Partial<Record<CollectableKind, readonly SpawnR
   loadToken: [tokenHasRoom],
 };
 
+/**
+ * Whether a queued winner may still appear when its delay runs out: none
+ * of its kind is on the field and its kind rules still hold (the magazine
+ * may have filled, or the hull been repaired, while it waited).
+ */
+export function stillHelps(world: World, kind: CollectableKind): boolean {
+  const extra = KIND_SPAWN_RULES[kind] ?? [];
+  return notOnField(world, kind) && extra.every((rule) => rule(world, kind));
+}
+
 export function passesSpawnRules(world: World, kind: CollectableKind): boolean {
   const extra = KIND_SPAWN_RULES[kind] ?? [];
   return SHARED_SPAWN_RULES.every((rule) => rule(world, kind)) && extra.every((rule) => rule(world, kind));

@@ -175,7 +175,10 @@ Notes:
   a slot. Tokens and slots belong to the account and persist.
 - The server enforces the cap of 5 per token, and accepts a token gain
   only from a run with enough Endless play time for it (one token of
-  each kind per 190 s of play at most), so forged gains stay small.
+  each kind per 190 s of play at most), so forged gains stay small. The
+  190 s is the token's spawn cooldown: `TOKEN_GAIN_SECONDS` in
+  `shared/progress-contract.ts` reads it from the token's rarity in the
+  data, so the two cannot drift.
 
 ### 6.3 Save format and conflicts
 
@@ -585,7 +588,8 @@ entry, like the Endless evolution.
   and only while the account holds fewer than 5 of that token
   (`world.run.tokens`). A pickup raises `token:collected`; the game
   reports it with `POST /me/tokens/gain`, and the Worker accepts at most
-  one gain of each kind per 190 s of the run's play time, capped by the
+  one gain of each kind per `TOKEN_GAIN_SECONDS` (the token's spawn
+  cooldown, 190 s) of the run's play time, capped by the
   ticket's elapsed time, and never above 5 held.
 - Manual slots: `manual-1` to `manual-5` for Aces. Every level start of
   a ranked run is a save point (after any perk choice). Save game in the

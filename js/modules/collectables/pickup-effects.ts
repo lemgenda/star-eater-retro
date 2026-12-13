@@ -105,7 +105,7 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   bullet: {
     combo: false,
     apply: (world) => {
-      addBullets(world, world.config.endless.collectables.bullet.amount ?? 1);
+      addBullets(world, world.config.rules.collectables.kinds.bullet.amount);
       return 0;
     },
   },
@@ -119,14 +119,14 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   bulletPack: {
     combo: false,
     apply: (world) => {
-      addBullets(world, world.config.endless.collectables.bulletPack.amount ?? 1);
+      addBullets(world, world.config.rules.collectables.kinds.bulletPack.amount);
       return 0;
     },
   },
   batteryPack: {
     combo: false,
     apply: (world) => {
-      addEnergy(world, world.config.endless.collectables.batteryPack.amount ?? 1);
+      addEnergy(world, world.config.rules.collectables.kinds.batteryPack.amount);
       return 0;
     },
   },

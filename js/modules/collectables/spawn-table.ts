@@ -6,11 +6,13 @@
  * percentage points per missed roll since it last appeared. At most
  * `maxSpawn` winners appear per turn, higher rarity first; the rest count
  * as missed. Winners appear at a random moment within the first `spread` of
- * the turn. The clocks are run-wide, so cooldowns carry across levels.
+ * the turn; a winner that no longer helps by then does not appear and
+ * counts as missed. The clocks are run-wide, so cooldowns carry across
+ * levels.
  */
 import type { CollectableKind } from '../config/schemas.ts';
 import type { SpawnTable } from '../config/spawn-tables.ts';
-import { passesSpawnRules } from './spawn-rules.ts';
+import { passesSpawnRules, stillHelps } from './spawn-rules.ts';
 import { spawnItem } from './spawn-item.ts';
 import type { World } from '../world/types.ts';
 
@@ -64,5 +66,8 @@ export function updateSpawnTable(world: World, dt: number, spawn: (kind: Collect
   for (const p of table.pending) p.delay -= dt;
   const due = table.pending.filter((p) => p.delay <= 0);
   table.pending = table.pending.filter((p) => p.delay > 0);
-  for (const p of due) spawn(p.kind);
+  for (const p of due) {
+    if (stillHelps(world, p.kind)) spawn(p.kind);
+    else miss(world, p.kind);
+  }
 }

@@ -5,6 +5,7 @@
  */
 import * as z from 'zod';
 import endlessJson from '../data/endless.json' with { type: 'json' };
+import gameJson from '../data/game.json' with { type: 'json' };
 import { gameModeSchema } from './leaderboard-contract.ts';
 
 /** Mastery counters kept in the hangar profile; the single list for client and Worker. */
@@ -103,10 +104,20 @@ export const isManualSlot = (slot: SaveSlot): slot is ManualSlot => slot.startsW
 
 /** Save and Load Tokens (design Section 6.2): at most this many of each. */
 export const TOKEN_MAX = 5;
-/** At most one token of each kind per this many seconds of play in a run. */
-export const TOKEN_GAIN_SECONDS = 190;
 const TOKEN_KINDS = ['save', 'load'] as const;
 export type TokenKind = (typeof TOKEN_KINDS)[number];
+
+type RarityKey = keyof typeof gameJson.collectables.rarities;
+/** The spawn cooldown of a token's rarity in the data: no token can appear more often. */
+const tokenCooldown = (rarity: number): number => gameJson.collectables.rarities[String(rarity) as RarityKey].cooldown;
+/**
+ * At most one token of each kind per this many seconds of play in a run:
+ * its spawn cooldown, from its rarity in data/endless.json.
+ */
+export const TOKEN_GAIN_SECONDS: Readonly<Record<TokenKind, number>> = {
+  save: tokenCooldown(endlessJson.collectables.saveToken.rarity),
+  load: tokenCooldown(endlessJson.collectables.loadToken.rarity),
+};
 
 export const tokenPurseSchema = z.object({ save: z.int().min(0).max(TOKEN_MAX), load: z.int().min(0).max(TOKEN_MAX) });
 export type TokenPurse = z.infer<typeof tokenPurseSchema>;

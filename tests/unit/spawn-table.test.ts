@@ -8,7 +8,8 @@ import type { SpawnClock, World } from '../../js/modules/world/types.ts';
 import { advanceLevel } from '../../js/modules/progression/level-flow.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
-const table = config().rules.collectables.spawnTable;
+const table = config().spawnTables.campaign;
+const blueCooldown = table.items.blueStar?.cooldown ?? Number.NaN;
 
 function clock(w: World, kind: CollectableKind): SpawnClock {
   const c = w.run.spawnTable.clocks[kind];
@@ -58,9 +59,9 @@ describe('spawn table eligibility', () => {
     const w = activeWorld(13);
     spawnCollectable(w, 'blueStar', { x: 100, y: 100 });
     w.collectables = [];
-    clock(w, 'blueStar').sinceSpawn = table.items.blueStar.cooldown - 0.01;
+    clock(w, 'blueStar').sinceSpawn = blueCooldown - 0.01;
     expect(isEligible(w, 'blueStar')).toBe(false);
-    clock(w, 'blueStar').sinceSpawn = table.items.blueStar.cooldown;
+    clock(w, 'blueStar').sinceSpawn = blueCooldown;
     expect(isEligible(w, 'blueStar')).toBe(true);
   });
 

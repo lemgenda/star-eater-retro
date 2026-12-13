@@ -3,8 +3,10 @@
 Every item that can appear in the arena, split by mode: how it spawns,
 how rare it is, how long it takes to come back and what it gives. Values
 are read from `data/game.json`, `data/endless.json` and `data/arsenal.json`
-at v0.30.1. `tests/unit/tracking-manifests.test.ts` checks that both spawn
-tables below match the data and that every collectable kind is listed.
+at v0.30.1; v0.32.0 moved the rarity table and the pickup amounts into
+`data/game.json`, without changing a value.
+`tests/unit/tracking-manifests.test.ts` checks that both spawn tables
+below match the data and that every collectable kind is listed.
 
 ## 0. Reading the Numbers
 
@@ -24,7 +26,10 @@ table (`js/modules/collectables/spawn-table.ts`) works like this:
 4. Winners are sorted by **rarity**, rarest first; only `maxSpawn` may
    appear (campaign 2, Endless 3). The rest count as misses.
 5. Each winner appears at a random moment in the first 75 % of the turn
-   (`spread`), at a safe point at least 150 px from the ship.
+   (`spread`), at a safe point at least 150 px from the ship. When that
+   moment comes, its own rules and "not on the field" are checked again;
+   a winner that no longer helps does not appear and counts as a miss
+   (v0.32.0, audit finding S-05).
 6. Every appearance restarts the item's cooldown and misses, including
    appearances the player never collects; a boss's defeat drop does not
    (v0.31.0).
@@ -60,7 +65,10 @@ finding F-05):
 
 ### 1.2 Spawn Table
 
-Turn 20 s, at most 2 per turn, base chance 0.20, spread 0.75.
+Turn 20 s, at most 2 per turn, base chance 0.20, spread 0.75. An item
+gives its rarity and first level; cooldown and recovery come from the
+rarity table `collectables.rarities` in `data/game.json`, shared with
+the Endless table (v0.32.0, audit finding S-01).
 
 | Kind          | Rarity | From | Cool | Recov | Rolls | Min | Max   | Mean |
 | ------------- | ------ | ---- | ---- | ----- | ----- | --- | ----- | ---- |
@@ -91,8 +99,8 @@ campaign, too rarely for a mean.
 
 #### Bullet (`bullet`)
 
-- **Benefit:** +1 StarBlaster bullet (the amount is read from
-  `endless.json`, audit finding C-05).
+- **Benefit:** +1 StarBlaster bullet (`collectables.kinds.bullet.amount`
+  in `game.json`, one value for both modes since v0.32.0).
 - **Extra rules:** a magazine exists and is not full. **Life:** 10 s.
 
 #### Ammo Storage (`ammoStorage`)
@@ -168,7 +176,8 @@ lives are replaced by shield and hull.
 ### 2.1 Spawn Table
 
 Turn 15 s, at most 3 per turn, base chance 0.20, spread 0.75. Cooldown
-and recovery come from the item's rarity (`endless.rarities`).
+and recovery come from the item's rarity in the shared rarity table
+(`collectables.rarities` in `game.json`).
 
 | Kind            | Rarity | Cool | Recov | Rolls | Min | Max   | Mean |
 | --------------- | ------ | ---- | ----- | ----- | --- | ----- | ---- |

@@ -1,23 +1,20 @@
 /**
  * Schema for data/endless.json: the Endless Mode survival model (shield and
- * hull), damage taken, sectors, scrap drops, the rarity table, Endless
- * collectables and run perks (design: docs/endless-evolution-design.md,
+ * hull), damage taken, sectors, scrap drops, Endless collectables (their
+ * rarity; the rarity table and the pickup amounts are in game.json) and run perks (design: docs/endless-evolution-design.md,
  * Sections 2, 5, 8 and 9).
  */
 import * as z from 'zod';
-import { fraction, nonNegative, positive } from './schema-primitives.ts';
-
-const rarity = z.int().min(1).max(8);
+import { fraction, nonNegative, positive, rarityLevel } from './schema-primitives.ts';
 
 export const PERK_IDS = ['salvager', 'capacitor', 'plating', 'magnet', 'quartermaster'] as const;
 export type PerkId = (typeof PERK_IDS)[number];
 
-const rarityEntry = z.object({ cooldown: positive, recovery: positive });
 /**
- * An Endless collectable: its rarity, the amount it gives, and whether it
- * is a consumable (the Quartermaster perk makes consumables commoner).
+ * An Endless collectable: its rarity and whether it is a consumable (the
+ * Quartermaster perk makes consumables commoner).
  */
-const endlessItem = z.object({ rarity, amount: positive.optional(), consumable: z.boolean().optional() });
+const endlessItem = z.object({ rarity: rarityLevel, consumable: z.boolean().optional() });
 
 export const endlessFileSchema = z.object({
   shield: z
@@ -58,17 +55,6 @@ export const endlessFileSchema = z.object({
   /** Kills without taking damage that award a Purple Star. */
   purpleStreak: z.int().min(1),
   spawnTable: z.object({ spawnTime: positive, maxSpawn: z.int().min(1) }),
-  /** Spawn cooldown and recovery per rarity; the owner set 1 to 4 and 7. */
-  rarities: z.object({
-    '1': rarityEntry,
-    '2': rarityEntry,
-    '3': rarityEntry,
-    '4': rarityEntry,
-    '5': rarityEntry,
-    '6': rarityEntry,
-    '7': rarityEntry,
-    '8': rarityEntry,
-  }),
   collectables: z.object({
     greenStar: endlessItem,
     blueStar: endlessItem,

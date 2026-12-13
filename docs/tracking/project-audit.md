@@ -173,6 +173,8 @@ cosmetic or rare.
 `PICKUP_EFFECTS.bullet` adds `endless.collectables.bullet.amount`, so a
 campaign rule lives in `data/endless.json`. A change for Endless would
 silently change the campaign teaser.
+**Status:** fixed in v0.32.0 (amounts in `collectables.kinds` of
+`game.json`).
 
 ### 4.2 Endless
 
@@ -229,6 +231,8 @@ so the mini-boss at level 300 is as tough as the one at level 90, while
 regular enemies have grown 4 % per sector. Mastery makes the ship
 stronger meanwhile, so checkpoints get easier as the sectors around them
 get harder.
+**Status:** fixed in v0.32.0 (HP grows by the enemy rate after level
+90; `tests/unit/survival.test.ts`). Attack cadence is unchanged.
 
 ### 4.3 Shared
 
@@ -238,6 +242,7 @@ Campaign spawn items spell out `cooldown` and `recovery`; Endless items
 give a rarity and read both from `endless.rarities`. The campaign values
 equal the Endless rarity rows today, but nothing enforces it. SSOT says
 one canonical home.
+**Status:** fixed in v0.32.0 (`collectables.rarities` in `game.json`).
 
 #### S-02 `enemies.json` `levels` is unused and wrong (Medium)
 
@@ -245,6 +250,9 @@ No code reads the per-enemy `levels` field, and for 12 of 16 types it
 contradicts `progression.json` (for example `rammer.silver` says 4 to
 6; it is introduced on levels 16 to 18). Anyone reading the data file
 gets the wrong introduction level.
+**Status:** fixed in v0.32.0. The owner chose to keep the field and use
+it: the values now match the tiers, and the tiers take their levels
+from it (`tests/unit/config-i18n.test.ts`).
 
 #### S-03 The design spec described the old spawn rules (Medium)
 
@@ -266,6 +274,8 @@ A winner waits up to 15 s (campaign) or 11.25 s (Endless) before it
 appears, and the eligibility rules are not run again. A Bullet can
 appear after the fabricator filled the magazine, and a Welding Set
 after the hull was repaired.
+**Status:** fixed in v0.32.0 (`stillHelps`;
+`tests/unit/survival.test.ts`).
 
 #### S-06 Statistics cannot be split by mode (Medium)
 
@@ -281,6 +291,8 @@ Worker accept one token per 190 s of play; it equals the rarity 5
 cooldown in `endless.json`, where the tokens live. Moving tokens to
 another rarity would make the Worker reject honest pickups. It should be
 derived from the data, as `shared/score-bounds.ts` does for scores.
+**Status:** fixed in v0.32.0 (`TOKEN_GAIN_SECONDS` derived from the
+data; `tests/unit/arsenal-endless-config.test.ts`).
 
 ## 5. Fix Plan
 
@@ -312,20 +324,22 @@ The owner chose option A for the Purple Star (2026-12-13).
 Tests: `tests/unit/level-clear.test.ts` (5 of its 6 tests fail before
 the fix).
 
-### Phase 2: Data Integrity (Medium)
+### Phase 2: Data Integrity (Medium) - Done in v0.32.0
 
-1. **S-01.** Move the rarity table to `game.json`
-   (`collectables.rarities`), give campaign items only `rarity` and
-   `fromLevel`, and let both tables derive cooldown and recovery from
-   it in `buildSpawnTables`.
-2. **S-02.** Delete `levels` from `enemies.json` and the schema; the
-   tiers in `progression.json` are the only source.
-3. **C-05.** Move pickup amounts to `collectables.kinds.<kind>.amount`
-   in `game.json` (one home for both modes).
-4. **S-07.** Derive `TOKEN_GAIN_SECONDS` from the token rarity in
-   `endless.json`.
-5. **S-05.** Re-run the kind rules when a queued item is due; a failed
+The owner answered on 2026-12-13: keep `enemies.json` `levels` and make
+the game use it, scale mini-boss HP, and fix the rest as proposed.
+
+1. **S-01.** The rarity table lives in `game.json`
+   (`collectables.rarities`); campaign items give only `rarity` and
+   `fromLevel`, and `buildSpawnTables` derives both tables from it.
+2. **S-02.** `enemies.json` `levels` is corrected and is the only home
+   of a tier's levels; `buildConfig` rejects a gap or an overlap.
+3. **C-05.** Pickup amounts live in `collectables.kinds.<kind>.amount`
+   in `game.json`, one home for both modes.
+4. **S-07.** `TOKEN_GAIN_SECONDS` is derived from the token rarity.
+5. **S-05.** A queued item is checked again when it is due; a failed
    check counts as a miss.
+6. **E-07** (moved from Phase 3). Mini-boss HP grows with the level.
 
 ### Phase 3: Endless Balance (owner decisions)
 
@@ -341,8 +355,8 @@ the fix).
    late sectors are survival.
 5. **E-05.** Drop a Welding Set only when it helps, otherwise a Bullet
    Pack.
-6. **E-07.** Scale mini-boss HP and attack cadence with the sector, on
-   the same curve chosen for E-04.
+6. **E-07.** HP done in v0.32.0; attack cadence still flat, to follow
+   the curve chosen for E-04.
 7. **E-06.** Show continues on the board, or rank continued runs below
    clean runs of equal score.
 
