@@ -54,6 +54,7 @@ const make = (account: Me | null, saves: SaveSummary[] = [], tokens = { save: 2,
     modals: new ModalController(),
     account: () => account,
     onMerged: () => merged.push('merged'),
+    onSaves: () => merged.push('saves'),
   });
   return { backend, view, merged };
 };
@@ -68,10 +69,12 @@ describe('CloudProgressView', () => {
   it('shows the continue buttons and the Load button for an Ace with saves', async () => {
     const h = make(ACE, [summary('auto-campaign'), summary('auto-endless', { mode: 'endless', level: 12 }), summary('manual-2')]);
     await h.view.accountChanged(ACE);
-    expect(h.merged).toEqual(['merged']);
+    expect(h.merged).toContain('merged');
+    expect(h.merged).toContain('saves');
     expect(byId('intro-saves', HTMLElement).hidden).toBe(false);
     expect(byId('intro-continue-campaign', HTMLButtonElement).hidden).toBe(false);
-    expect(text('intro-continue-endless')).toContain('12');
+    // The Endless autosave is the one Endless run, shown on the Endless button.
+    expect(h.view.endlessLevel()).toBe(12);
     expect(byId('intro-load', HTMLButtonElement).hidden).toBe(false);
     expect(h.view.tokensForRun()).toEqual({ save: 2, load: 1 });
     expect(isSaveSlot('manual-3')).toBe(true);

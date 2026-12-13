@@ -94,7 +94,7 @@ describe('game over note', () => {
   function dialogs() {
     const session = { finish: vi.fn(() => Promise.resolve({ status: 'offline', localRank: null } as const)), continueRun: vi.fn(), continueIntoEndless: vi.fn(), quitToTitle: vi.fn() } satisfies RunEndSession;
     const modals = new ModalController();
-    return { modals, view: new RunEndDialogs({ modals, session, scoreSubmitted: vi.fn(), backToTitle: () => Promise.resolve(), summary: () => [] }) };
+    return { modals, view: new RunEndDialogs({ modals, session, scoreSubmitted: vi.fn(), backToTitle: () => Promise.resolve(), summary: () => [], replaceEndlessRun: () => Promise.resolve(true) }) };
   }
 
   it('says where a continue starts and what it keeps', async () => {

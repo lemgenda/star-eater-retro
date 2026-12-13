@@ -107,50 +107,52 @@ describe('mastery in a run', () => {
 describe('hangar profile (design Section 7)', () => {
   const storage = () => new VersionedStorage(new MemoryStore());
 
-  it('starts empty and merges runs without ever going down', () => {
+  it('starts empty and merges campaign runs without ever going down', () => {
     const store = storage();
     expect(loadProfile(store)).toEqual(defaultProfile());
-    const w = runWith('endless', hangarWith(0));
+    const w = runWith('campaign', hangarWith(0));
     recordUse(w, 'blasterShots', 10_000);
     w.run.arsenal.capacity = 60;
     recordRun(store, w);
-    const later = runWith('endless', hangarWith(0));
+    const later = runWith('campaign', hangarWith(0));
     recordUse(later, 'blasterShots', 5);
     recordRun(store, later);
     expect(loadProfile(store)).toMatchObject({ version: 3, counters: { blasterShots: 10_000 }, badges: ['UltraLongRange'], magazineCapacity: 60 });
   });
 
-  it('keeps Hull Plates and Shield Upgrades for the next Endless run (design Section 7)', () => {
+  it('keeps an Endless run\'s upgrades, capacities and mastery to the run: only its badges reach the hangar (spec 20.2)', () => {
     const store = storage();
     const w = runWith('endless', hangarWith(0));
     const pool = w.player.health;
     if (pool === null) throw new Error('no health pool');
     pool.hullMax = 150;
     pool.shieldMax = 120;
-    pool.shieldRegen = 6;
+    w.run.arsenal.capacity = 60;
+    w.run.arsenal.energyCapacity = 300;
+    recordUse(w, 'blasterShots', 10_000);
     recordRun(store, w);
-    recordRun(store, runWith('endless', hangarWith(0)));
-    expect(loadProfile(store).ship).toEqual({ shieldMax: 120, shieldRegen: 6, hullMax: 150 });
-    const next = runWith('endless', toSnapshot(loadProfile(store)));
-    expect(next.player.health).toMatchObject({ shield: 120, hull: 150, hullMax: 150 });
+    expect(loadProfile(store)).toMatchObject({
+      counters: { blasterShots: 0 },
+      badges: ['UltraLongRange'],
+      magazineCapacity: 0,
+      energyCapacity: 0,
+      ship: { shieldMax: 0, shieldRegen: 0, hullMax: 0 },
+    });
   });
 
   it('stores fractional beam energy as whole uses, so the profile still loads', () => {
     const store = storage();
-    const w = runWith('endless', hangarWith(0));
+    const w = runWith('campaign', hangarWith(0));
     recordUse(w, 'beamEnergy', 9.28);
     recordRun(store, w);
     expect(loadProfile(store).counters.beamEnergy).toBe(9);
   });
 
-  it('keeps the largest energy cell and starts the next Endless run with it, full', () => {
-    const store = storage();
-    const w = runWith('endless', hangarWith(0));
-    w.run.arsenal.energyCapacity = 300;
-    recordRun(store, w);
-    expect(loadProfile(store).energyCapacity).toBe(300);
-    const next = runWith('endless', toSnapshot(loadProfile(store)));
+  it('starts an Endless run from a hangar\'s upgrades and energy cell, full (the legacy move)', () => {
+    const hangar = { ...hangarWith(0), energyCapacity: 300, ship: { shieldMax: 120, shieldRegen: 0, hullMax: 150 } };
+    const next = runWith('endless', hangar);
     expect(next.run.arsenal).toMatchObject({ energy: 300, energyCapacity: 300 });
+    expect(next.player.health).toMatchObject({ shield: 120, hull: 150, hullMax: 150 });
   });
 
   it('carries counters into the next run through the snapshot', () => {

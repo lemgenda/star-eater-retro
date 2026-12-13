@@ -202,7 +202,20 @@ late types dominate.
 | `energyCapacity`   | largest energy cell reached                |
 | `ship`             | best shield max, shield regen and hull max |
 
-Every field is a running maximum; practice runs never write it.
+Every field is a running maximum; practice runs never write it. Since
+v0.41.0 an Endless run writes only `badges` (and `counters` when
+`run.resetMastery` in `data/endless.json` is false).
+
+### 2.6 The One Endless Run
+
+`js/modules/endless/endless-run.ts`, local storage key `endlessRun`:
+the player's Endless run as a `RunSnapshot` at its latest level start,
+and whether the hangar's legacy values have moved into a run.
+`GameSession` keeps it at every Endless level start (not in practice
+runs), starts it afresh in `start` for Endless, and restores it in
+`resumeLocal`; `resumeFrom` adopts a loaded Endless save as the run.
+New Endless run (`ui/endless-run-view.ts`, `dlg-new-endless`) empties
+it and the account's Endless autosave after confirmation.
 
 ### 2.6 Measures to Track (Endless)
 
@@ -270,5 +283,6 @@ keys.
 ### 3.4 Local Storage Keys
 
 `js/modules/persistence/storage-keys.ts`: `highScores`, `settings`,
-`meta`, `pendingRuns`, `hangar`, `cloudSync` and `shipLook`. A new key
+`meta`, `pendingRuns`, `hangar`, `cloudSync`, `shipLook` and
+`endlessRun`. A new key
 is added there and to `legal.html` and `legal-hr.html`.

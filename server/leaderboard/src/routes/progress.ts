@@ -18,7 +18,8 @@ import {
   type SaveSlot,
 } from '../../../../shared/progress-contract.ts';
 import { loadProgress, mergeIntoProgress } from '../accounts/cloud-progress.ts';
-import { claimRun, getSave, listSaves, writeSave } from '../accounts/saves.ts';
+import type { UserRow } from '../accounts/users.ts';
+import { claimRun, deleteSave, getSave, listSaves, writeSave } from '../accounts/saves.ts';
 import { gainToken, refundToken, spendToken, tokensOf } from '../accounts/tokens.ts';
 import { HttpError, json } from '../services/http.ts';
 import { log } from '../services/log.ts';
@@ -51,13 +52,29 @@ export async function postProgress(ctx: AuthContext): Promise<Response> {
   return json(await mergeIntoProgress(ctx.deps.db, user.id, body, ctx.deps.now()));
 }
 
+async function saveList(ctx: AuthContext, user: UserRow): Promise<Response> {
+  const tier = tierOfUser(user);
+  const saves = (await listSaves(ctx.deps.db, user.id)).filter((s) => can(tier, rightOfSlot(s.slot)));
+  const tokens = can(tier, 'saveTokens') ? await tokensOf(ctx.deps.db, user.id) : { save: 0, load: 0 };
+  return json({ saves, tokens });
+}
+
 /** GET /me/saves: the slots this account may use, and its tokens. */
 export async function getSaves(ctx: AuthContext): Promise<Response> {
   const signedIn = await requireRight(ctx, 'campaignAutosave');
-  const tier = tierOfUser(signedIn.user);
-  const saves = (await listSaves(ctx.deps.db, signedIn.user.id)).filter((s) => can(tier, rightOfSlot(s.slot)));
-  const tokens = can(tier, 'saveTokens') ? await tokensOf(ctx.deps.db, signedIn.user.id) : { save: 0, load: 0 };
-  return json({ saves, tokens });
+  return saveList(ctx, signedIn.user);
+}
+
+/**
+ * DELETE /me/saves/auto-endless: the player confirmed a new Endless run
+ * (spec 20.2), so the old run's autosave goes. Manual slots stay: they
+ * are snapshots the player chose to keep. Answers the slot list.
+ */
+export async function deleteEndlessSave(ctx: AuthContext): Promise<Response> {
+  const { user } = await requireRight(ctx, 'endlessAutosave');
+  const held = await deleteSave(ctx.deps.db, user.id, 'auto-endless');
+  log('info', 'save.endlessReset', { held });
+  return saveList(ctx, user);
 }
 
 /** POST /me/tokens/gain: a token picked up in a run, within the run's gain allowance. */

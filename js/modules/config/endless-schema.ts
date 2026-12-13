@@ -83,6 +83,12 @@ export const endlessFileSchema = z.object({
       .array(z.object({ id: z.enum(PERK_IDS), value: positive, maxPicks: z.int().min(1) }))
       .refine((l) => new Set(l.map((p) => p.id)).size === l.length, { error: 'duplicate perk' }),
   }),
+  /**
+   * The one Endless run per player (spec 20.2). `resetMastery`: a new run
+   * starts weapon mastery from zero (owner decision D-03); false keeps
+   * the hangar's counters.
+   */
+  run: z.object({ resetMastery: z.boolean() }),
 });
 
 export type EndlessRules = z.infer<typeof endlessFileSchema>;

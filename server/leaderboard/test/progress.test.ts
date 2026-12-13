@@ -130,6 +130,26 @@ describe('autosaves', () => {
     h.cookie = pilotCookie;
   });
 
+  it('empties the Endless autosave for a new run and keeps the other slots (spec 20.2)', async () => {
+    expect((await h.call('DELETE', '/me/saves/auto-endless')).status).toBe(403);
+    const progress = emptyProgress();
+    progress.meta.endlessUnlocked = true;
+    await h.call('POST', '/me/progress', progress);
+    const runId = await newRun('endless');
+    h.deps.clock += 300_000;
+    const facts = { mode: 'endless' as const, level: 77, score: 1_000, bosses: 5, durationS: 300, continues: 0 };
+    const put = await h.call('PUT', '/me/saves/auto-endless', { ...saveBody(runId), facts });
+    expect(put.status).toBe(200);
+    const campaignRun = await newRun();
+    h.deps.clock += 300_000;
+    await h.call('PUT', '/me/saves/auto-campaign', saveBody(campaignRun));
+    const res = await h.call('DELETE', '/me/saves/auto-endless');
+    expect(res.status).toBe(200);
+    expect(saveListSchema.parse(await res.json()).saves.map((s) => s.slot)).toEqual(['auto-campaign']);
+    expect((await h.call('POST', '/me/saves/auto-endless/resume')).status).toBe(404);
+    expect((await h.call('DELETE', '/me/saves/auto-endless')).status).toBe(200);
+  });
+
   it('answers 404 for an empty slot', async () => {
     expect((await h.call('POST', '/me/saves/auto-campaign/resume')).status).toBe(404);
   });

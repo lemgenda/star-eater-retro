@@ -98,7 +98,7 @@ describe('run summary', () => {
       continueIntoEndless: vi.fn(),
       quitToTitle: vi.fn(),
     } satisfies RunEndSession;
-    const view = new RunEndDialogs({ modals, session, scoreSubmitted: vi.fn(), backToTitle: () => Promise.resolve(), summary: () => [{ label: 'Levels cleared', value: '3' }] });
+    const view = new RunEndDialogs({ modals, session, scoreSubmitted: vi.fn(), backToTitle: () => Promise.resolve(), summary: () => [{ label: 'Levels cleared', value: '3' }], replaceEndlessRun: () => Promise.resolve(true) });
     const box = byId('over-summary', HTMLElement);
     const choice = view.gameOver(newWorld({ mode: 'endless' }), true);
     expect(box.hidden).toBe(true);

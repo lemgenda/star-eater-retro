@@ -225,10 +225,10 @@
         <div class="modal-actions">
           <button type="submit" value="campaign" class="button button-primary" id="intro-start" data-i18n="intro.start">Start campaign</button>
           <button type="submit" value="endless" class="button" id="intro-endless" hidden data-i18n="intro.endless">Start Endless</button>
+          <button type="button" class="button" id="intro-new-endless" hidden data-i18n="newEndless.button">New Endless run</button>
         </div>
         <div class="modal-actions" id="intro-saves" hidden>
           <button type="submit" value="auto-campaign" class="button" id="intro-continue-campaign" hidden data-i18n="saves.continueCampaignShort">Continue campaign</button>
-          <button type="submit" value="auto-endless" class="button" id="intro-continue-endless" hidden data-i18n="saves.continueEndlessShort">Continue Endless</button>
           <button type="button" class="button" id="intro-load" hidden data-i18n="slots.loadButton">Load game</button>
         </div>
         <p class="form-error" id="intro-saves-error" role="alert"></p>
@@ -346,7 +346,7 @@
     <dialog id="dlg-hangar" class="modal modal-wide" aria-labelledby="hangar-title">
       <div class="modal-body">
         <h2 id="hangar-title" data-i18n="hangar.heading">Hangar</h2>
-        <p data-i18n="hangar.note">Weapons grow with use. The campaign always uses the starting values; Endless Mode uses what you have earned.</p>
+        <p data-i18n="hangar.note">Weapons grow with use. The campaign always uses the starting values; your Endless run uses what it has earned.</p>
         <p id="hangar-summary"></p>
         <div id="hangar-tables"></div>
         <form method="dialog" class="modal-actions">
@@ -786,6 +786,18 @@
         <div class="modal-actions">
           <button type="submit" value="no" class="button button-primary" data-i18n="slots.overwriteNo">Keep it</button>
           <button type="submit" value="yes" class="button" data-i18n="slots.overwriteYes">Overwrite</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-new-endless" class="modal" aria-labelledby="new-endless-title" aria-describedby="new-endless-reset">
+      <form method="dialog" class="modal-body">
+        <h2 id="new-endless-title" data-i18n="newEndless.heading">Start a new Endless run?</h2>
+        <p id="new-endless-reset" data-i18n="newEndless.reset">You have one Endless run. A new run resets all of its upgrades, capacities, unlocks, perks and weapon mastery.</p>
+        <p data-i18n="newEndless.kept">Your badges, achievements, statistics and scores are kept.</p>
+        <div class="modal-actions">
+          <button type="submit" value="cancel" class="button button-primary" data-i18n="newEndless.cancel">Cancel</button>
+          <button type="submit" value="confirm" class="button" data-i18n="newEndless.confirm">Start new run</button>
         </div>
       </form>
     </dialog>

@@ -54,7 +54,7 @@ describe('RunEndDialogs', () => {
     } satisfies RunEndSession;
     const scoreSubmitted = vi.fn();
     const backToTitle = vi.fn(() => Promise.resolve());
-    const dialogs = new RunEndDialogs({ modals, session, scoreSubmitted, backToTitle, summary: () => [] });
+    const dialogs = new RunEndDialogs({ modals, session, scoreSubmitted, backToTitle, summary: () => [], replaceEndlessRun: () => Promise.resolve(true) });
     return { modals, session, scoreSubmitted, backToTitle, dialogs };
   }
 

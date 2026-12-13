@@ -29,6 +29,7 @@ import { browserStorage } from './modules/persistence/storage-port.ts';
 import { Effects } from './modules/render/effects.ts';
 import { Renderer } from './modules/render/renderer.ts';
 import { SpriteCache } from './modules/render/sprite-cache.ts';
+import { EndlessRunView } from './modules/ui/endless-run-view.ts';
 import { applyVisualStyle } from './modules/app/visual-style.ts';
 import { DEFAULT_VISUAL_STYLE } from '../shared/visual-styles.ts';
 import { Announcer } from './modules/ui/announcer.ts';
@@ -143,9 +144,11 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       modals,
       account: () => accountBar.account,
       onMerged: () => {
-        const meta = loadMeta(storage);
-        byId('intro-endless', HTMLButtonElement).hidden = !meta.endlessUnlocked;
-        levelMap.render(meta);
+        endlessView.render();
+        levelMap.render(loadMeta(storage));
+      },
+      onSaves: () => {
+        endlessView.render();
       },
     });
   }
@@ -158,7 +161,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     },
   });
   const scores = new HighScoreModal(leaderboard, () => loadHighScores(storage));
-  const hangar = new HangarModal(config, () => loadProfile(storage));
+  const hangar = new HangarModal(config, () => session.endlessRun.hangarView(loadProfile(storage)));
 
   const applySettings = (): void => {
     presentSettings(settings, {
@@ -170,6 +173,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         levelMap.render(loadMeta(storage));
         accountBar?.render();
         cloud?.render();
+        endlessView.render();
         introName?.sync();
       },
     });
@@ -345,6 +349,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     },
     backToTitle: () => showIntro(),
     summary: () => runSummary.lines(),
+    replaceEndlessRun: () => (endlessView.hasRun() ? endlessView.confirmNewRun() : Promise.resolve(true)),
   });
 
   const nameInput = byId('intro-name', HTMLInputElement);
@@ -357,6 +362,19 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   introName = introNameField;
   const assistInput = byId('intro-assist', HTMLInputElement);
   const introForm = byId('intro-form', HTMLFormElement);
+  // The one Endless run (spec 20.2): the account's autosave, else this device's.
+  const endlessView = new EndlessRunView({
+    modals,
+    unlocked: () => loadMeta(storage).endlessUnlocked,
+    runLevel: () => cloud?.endlessLevel() ?? session.endlessRun.snapshot?.level ?? null,
+    reset: async () => {
+      await cloud?.writer.resetEndless();
+      session.endlessRun.forget();
+    },
+    startNew: () => {
+      introForm.requestSubmit(byId('intro-endless', HTMLButtonElement));
+    },
+  });
   introForm.addEventListener('submit', (event) => {
     const raw = nameInput.value.trim();
     if (raw !== '' && !playerNameSchema.safeParse(raw).success) {
@@ -393,9 +411,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   });
 
   const waitForIntro = (): Promise<string> => {
-    const meta = loadMeta(storage);
-    byId('intro-endless', HTMLButtonElement).hidden = !meta.endlessUnlocked;
-    levelMap.render(meta);
+    endlessView.render();
+    levelMap.render(loadMeta(storage));
     introNameField.sync();
     assistInput.checked = settings.assist;
     if (intro.open) {
@@ -430,8 +447,19 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     changeSettings({ ...settings, playerName, assist: assistInput.checked });
     keyboard.reset();
     byId('game', HTMLElement).focus();
-    if (isSaveSlot(choice)) {
-      const resumable = await cloud?.resume(choice);
+    const runOptions = { disableInversion: settings.disableInversion, invincible, warp: warpAllowed, killerRam: admin.killerRam };
+    const practice = invincible || warpAllowed || admin.killerRam;
+    // Entering Endless continues the one run; a testing aid plays a separate practice run.
+    let slot = choice;
+    if (choice === 'endless' && !practice) {
+      if (cloud !== null && cloud.endlessLevel() !== null) slot = 'auto-endless';
+      else if (session.resumeLocal({ name, options: { disableInversion: settings.disableInversion } })) {
+        warp.enabled = false;
+        return;
+      }
+    }
+    if (isSaveSlot(slot)) {
+      const resumable = await cloud?.resume(slot);
       if (resumable === undefined || resumable === null) {
         setText(byId('intro-saves-error', HTMLElement), t('saves.resumeFailed'));
         await showIntro();
@@ -447,7 +475,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       mode: choice === 'endless' ? 'endless' : 'campaign',
       assist: assistInput.checked,
       name,
-      options: { disableInversion: settings.disableInversion, invincible, warp: warpAllowed, killerRam: admin.killerRam },
+      options: runOptions,
       ...(startLevel === null || choice === 'endless' ? {} : { startLevel }),
       ...(tokens === undefined ? {} : { tokens }),
     });

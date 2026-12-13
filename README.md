@@ -34,6 +34,39 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.41.0] - 2026-12-13
+
+#### Features & Architecture (v0.41.0)
+
+- **[FEAT] One Endless Run per Player (Prompt Pack Stage 3)**
+  (`js/modules/endless/endless-run.ts`, `js/modules/app/game-session.ts`,
+  `js/modules/ui/endless-run-view.ts`, `index.html`,
+  `server/leaderboard/src/routes/progress.ts`, `data/endless.json`)
+  - **Mechanism**: the player has one Endless run. It is kept on the
+    device at every Endless level start (`star-eater:v1:endless-run`)
+    and in the account's Endless autosave. Start Endless continues it:
+    from the autosave when there is one, else from the device copy,
+    which is scored on the device only. New Endless run (shown only
+    while a run exists) opens a dialog that names what is reset
+    (upgrades, capacities, unlocks, perks, weapon mastery) and what is
+    kept (badges, achievements, statistics, scores). Cancel comes
+    first and Escape cancels. Start new run empties the autosave
+    through the new `DELETE /me/saves/auto-endless` and the device copy.
+    Going on into Endless after the campaign asks the same question
+    when a run exists. The Hangar shows the run's values.
+  - **Control Planes**: the title screen, the campaign victory dialog,
+    the hangar, saves and the Worker.
+  - **Invariants & Config**: an Endless run no longer feeds the hangar
+    profile beyond its badges. Campaign runs write it as before, so
+    `mergeProgress` and the cloud progress contract are unchanged. The
+    first Endless run (or an Endless save from before this version)
+    takes the hangar's values once, so no progress is lost.
+    `run.resetMastery` in `data/endless.json` keeps decision D-03
+    switchable. Practice runs never replace the run. The Worker route
+    is additive: `API_VERSION` and `SNAPSHOT_FORMAT` are unchanged.
+    `legal.html` and `legal-hr.html` now describe the device storage.
+  - **Status**: `ACTIVE`
+
 ### [v0.40.0] - 2026-12-13
 
 #### Features & Architecture (v0.40.0)

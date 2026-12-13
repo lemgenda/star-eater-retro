@@ -21,6 +21,12 @@ every level clear, boss defeat, badge, game over and victory, and never
 goes down. Practice runs (warp, invincible, Killer Ram, dev start level)
 never reach the hangar.
 
+Since v0.41.0 an Endless run keeps its own **hangar** values: the
+player's one Endless run (`js/modules/endless/endless-run.ts`) holds its
+capacities, ship upgrades and mastery, and only its badges reach the
+hangar profile. Campaign runs still write the profile. The first
+Endless run after the change takes the profile's values once.
+
 ## 1. Campaign
 
 ### 1.1 Boss Rewards (Unlock)
@@ -82,9 +88,12 @@ stats stay at their start values (`weapon-stats.ts`, `power-stats.ts`).
 ### 2.1 Starting Kit
 
 `enterEndless` (from a campaign victory) and `startRun` in Endless Mode
-grant every reward id, the StarBlaster with a full magazine, the hangar's
-magazine and energy capacity (full), and a shield and hull fitted from
-the hangar's ship upgrades. Extended power values apply.
+grant every reward id, the StarBlaster with a full magazine, and a
+shield and hull at their start values. Extended power values apply. A
+new Endless run starts with no stored capacities, upgrades or mastery;
+only the first run after v0.41.0 (or `enterEndless` from a campaign
+victory, which keeps the campaign run's state) starts from the hangar's
+magazine, energy cell and ship upgrades.
 
 ### 2.2 Mastery Tracks
 
@@ -238,5 +247,5 @@ marked Proposed wait for the owner's approval.
 | `thrustSeconds`         | counter     | new mastery counter       |
 
 With one Endless run per player (Section 20.2 of the spec), components,
-capacities and mastery become run state, and the hangar stops keeping
-them across runs.
+capacities and mastery are run state, and the hangar no longer keeps
+them across Endless runs (done in v0.41.0).

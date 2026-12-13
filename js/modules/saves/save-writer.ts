@@ -11,6 +11,7 @@ import type { Right } from '../../../shared/accounts-contract.ts';
 import {
   isManualSlot,
   slotForMode,
+  type SaveList,
   type SaveSlot,
   type SaveSummary,
   type SaveWrite,
@@ -87,7 +88,20 @@ export class SaveWriter {
       this.#revisions.clear();
       return this.#publish({ saves: [], tokens: NO_TOKENS });
     }
-    const list = await this.#api.saves();
+    return this.#take(await this.#api.saves());
+  }
+
+  /**
+   * Empty the Endless autosave: the player confirmed a new Endless run
+   * (spec 20.2). Throws `AccountsError` for the dialog to show.
+   */
+  async resetEndless(): Promise<void> {
+    if (!this.may('auto-endless')) return;
+    this.#take(await this.#api.deleteEndlessSave());
+    logger.info('save.endlessReset', {});
+  }
+
+  #take(list: SaveList): SaveState {
     const saves = list.saves.filter((s) => this.may(s.slot));
     this.#revisions = new Map(saves.map((s) => [s.slot, s.revision]));
     return this.#publish({ saves, tokens: list.tokens });

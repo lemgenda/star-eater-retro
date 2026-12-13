@@ -52,6 +52,12 @@ export async function getSave(db: SqlDatabase, userId: string, slot: SaveSlot): 
   return row === null ? null : fullRowSchema.parse(row);
 }
 
+/** Empties a slot; answers whether it held a save. */
+export async function deleteSave(db: SqlDatabase, userId: string, slot: SaveSlot): Promise<boolean> {
+  const result = await db.prepare('DELETE FROM saves WHERE user_id = ? AND slot = ?').bind(userId, slot).run();
+  return result.meta.changes > 0;
+}
+
 export interface SaveRecord {
   readonly slot: SaveSlot;
   readonly format: number;

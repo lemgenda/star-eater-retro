@@ -306,6 +306,16 @@ What the decisions mean:
   - `renderer.ts` split into eight presenters (now 99 lines);
   - the `body[data-style]` CSS hook;
   - `tests/dom/presentation-styles.test.ts`.
+- **Stage 3 (v0.41.0)** made one Endless run per player:
+  - the run owner `js/modules/endless/endless-run.ts`, kept at every
+    Endless level start on the device and resumed by Start Endless;
+  - the New Endless run button and confirmation dialog;
+  - `DELETE /me/saves/auto-endless`, an additive Worker route;
+  - mastery reset behind `run.resetMastery` in `data/endless.json`;
+  - the hangar fed by campaign runs only, with a one-time legacy move.
+
+  No save format change was needed: the run snapshot already held the
+  run state, so `SNAPSHOT_FORMAT` and `API_VERSION` stay as they were.
 - **A-01** stays as the pack wrote it (hits below DA bypass the shield)
   unless Stage 5 tests show it breaks a fairness invariant; then it
   goes back to the owner.

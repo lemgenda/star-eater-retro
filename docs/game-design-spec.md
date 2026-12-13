@@ -1257,6 +1257,8 @@ Sections 1 to 19 describe the game as it is until each stage ships.
 - The hangar's persistent ship upgrades, capacities and mastery
   counters are retired; existing values move into the player's run when
   this ships, so nothing is lost on that day.
+- Implemented in v0.41.0 (prompt pack Stage 3). The campaign keeps
+  writing the hangar; an Endless run adds only its badges.
 
 ### 20.3 Components (Endless run state)
 

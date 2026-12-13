@@ -47,6 +47,11 @@ export class ProgressApi {
     return this.#t.request(`/me/saves/${slot}/resume`, resumeSchema, {});
   }
 
+  /** Empty the Endless autosave for a confirmed new run; answers the slot list. */
+  deleteEndlessSave(): Promise<SaveList> {
+    return this.#t.request('/me/saves/auto-endless', saveListSchema, undefined, 'DELETE');
+  }
+
   /** Report a token pickup; answers the account's tokens. */
   gainToken(gain: TokenGain): Promise<TokenPurse> {
     return this.#t.request('/me/tokens/gain', tokenPurseSchema, gain);

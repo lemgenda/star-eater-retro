@@ -53,5 +53,6 @@
       { "id": "magnet", "value": 0.5, "maxPicks": 4 },
       { "id": "quartermaster", "value": 1, "maxPicks": 6 }
     ]
-  }
+  },
+  "run": { "resetMastery": true }
 }

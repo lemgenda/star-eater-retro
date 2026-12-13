@@ -99,16 +99,35 @@ const mergeShip = (a: ShipUpgrades, b: ShipUpgrades): ShipUpgrades => ({
   hullMax: Math.max(a.hullMax, b.hullMax),
 });
 
-/** Merge a run into the stored profile; nothing kept ever goes down. */
+/** Stored counters are whole uses; the beam counts energy in fractions within a run. */
+const mergeCounters = (
+  stored: Readonly<Record<MasteryCounter, number>>,
+  live: Readonly<Record<MasteryCounter, number>>,
+): Record<MasteryCounter, number> =>
+  Object.fromEntries(MASTERY_COUNTERS.map((c) => [c, Math.max(stored[c], Math.floor(live[c]))])) as Record<MasteryCounter, number>;
+
+/**
+ * Merge a run into the stored profile; nothing kept ever goes down. An
+ * Endless run keeps its own upgrades, capacities and mastery (spec 20.2):
+ * it adds only its badges, and its counters when the data keeps mastery
+ * across runs.
+ */
 export function recordRun(storage: StoragePort, world: World): HangarProfile {
   const stored = loadProfile(storage);
   const live = world.run.mastery;
+  if (world.run.mode === 'endless') {
+    const keepMastery = !world.config.endless.run.resetMastery;
+    const next: HangarProfile = {
+      ...stored,
+      counters: keepMastery ? mergeCounters(stored.counters, live.counters) : stored.counters,
+      badges: [...new Set([...stored.badges, ...live.badges])],
+    };
+    storage.write(STORAGE_KEYS.hangar, next);
+    return next;
+  }
   const next: HangarProfile = {
     version: PROFILE_VERSION,
-    counters: Object.fromEntries(
-      // Stored counters are whole uses; the beam counts energy in fractions within a run.
-      MASTERY_COUNTERS.map((c) => [c, Math.max(stored.counters[c], Math.floor(live.counters[c]))]),
-    ) as Record<MasteryCounter, number>,
+    counters: mergeCounters(stored.counters, live.counters),
     badges: [...new Set([...stored.badges, ...live.badges])],
     magazineCapacity: Math.max(stored.magazineCapacity, world.run.arsenal.capacity),
     energyCapacity: Math.max(stored.energyCapacity, world.run.arsenal.energyCapacity),

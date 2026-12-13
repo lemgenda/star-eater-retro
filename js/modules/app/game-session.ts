@@ -14,6 +14,8 @@ import { canContinue, continueFromCheckpoint, enterEndless, jumpToLevel } from '
 import type { PerkId, PerkOfferReason } from '../config/endless-schema.ts';
 import { choosePerk } from '../endless/perks.ts';
 import { captureRun, restoreRun, type RunSnapshot } from '../saves/run-snapshot.ts';
+import { EndlessRun } from '../endless/endless-run.ts';
+import { randomSeed } from '../core/rng.ts';
 import { startRun, stepWorld } from '../simulation/simulation.ts';
 import type { GameMode, InputSnapshot, SimulationOptions, World } from '../world/types.ts';
 
@@ -89,12 +91,15 @@ export class GameSession {
   readonly #leaderboard: LeaderboardService;
   readonly #storage: StoragePort;
   readonly #hooks: SessionHooks;
+  /** The player's one Endless run on this device (spec 20.2). */
+  readonly endlessRun: EndlessRun;
 
   constructor(config: GameConfig, leaderboard: LeaderboardService, storage: StoragePort, hooks: SessionHooks) {
     this.#config = config;
     this.#leaderboard = leaderboard;
     this.#storage = storage;
     this.#hooks = hooks;
+    this.endlessRun = new EndlessRun(storage, config.endless.run);
   }
 
   get world(): World | null {
@@ -117,31 +122,56 @@ export class GameSession {
     this.#name = opts.name;
     this.#detach?.();
     this.#practice = isPracticeRun(opts.options) || opts.startLevel !== undefined;
+    const profile = toSnapshot(loadProfile(this.#storage));
+    // Starting Endless is a new run; a practice run never replaces the real one.
+    let hangar = profile;
+    if (opts.mode === 'endless') hangar = this.#practice ? this.endlessRun.hangarFor(profile) : this.endlessRun.begin(profile);
     const world = startRun(this.#config, {
       seed: started.seed,
       mode: opts.mode,
       assist: opts.assist,
       options: opts.options,
-      hangar: toSnapshot(loadProfile(this.#storage)),
+      hangar,
       ...(opts.startLevel === undefined ? {} : this.#practiceStart(opts.startLevel)),
       ...(opts.tokens === undefined || started.ticket === null || this.#practice ? {} : { tokens: opts.tokens }),
     });
     this.#begin(world);
   }
 
-  /** Continue a cloud autosave as a new ranked run (decision 4: it counts as a continue). */
+  /**
+   * Continue a cloud save as a new ranked run (decision 4: it counts as a
+   * continue). An Endless save becomes the player's one Endless run.
+   */
   resumeFrom(opts: ResumeOptions): void {
+    this.#restore(opts.snapshot, opts.ticket, opts.ticket.seed, opts);
+  }
+
+  /**
+   * Continue the Endless run kept on this device. The server has not seen
+   * its play time, so the run is scored on this device only. False when
+   * there is no run to continue.
+   */
+  resumeLocal(opts: Pick<ResumeOptions, 'name' | 'options'>): boolean {
+    const snapshot = this.endlessRun.snapshot;
+    if (snapshot === null) return false;
+    this.#restore(snapshot, null, randomSeed(), opts);
+    return true;
+  }
+
+  #restore(snapshot: RunSnapshot, ticket: RunTicket | null, seed: number, opts: Omit<ResumeOptions, 'ticket' | 'snapshot'>): void {
     this.fsm.transition('starting');
-    this.#ticket = opts.ticket;
+    this.#ticket = ticket;
     this.#name = opts.name;
     this.#detach?.();
     this.#practice = false;
-    const world = restoreRun(this.#config, opts.snapshot, {
-      seed: opts.ticket.seed,
+    const profile = toSnapshot(loadProfile(this.#storage));
+    const world = restoreRun(this.#config, snapshot, {
+      seed,
       options: opts.options,
-      hangar: toSnapshot(loadProfile(this.#storage)),
+      hangar: snapshot.mode === 'endless' ? this.endlessRun.hangarFor(profile) : profile,
       ...(opts.tokens === undefined ? {} : { tokens: opts.tokens }),
     });
+    this.endlessRun.keep(captureRun(world));
     this.#begin(world);
   }
 
@@ -229,8 +259,11 @@ export class GameSession {
 
   /** Capture once any offered perk is chosen, so the save includes it. */
   #markSavePoint(world: World): void {
-    if (world.run.perkOffer !== null || world !== this.#world || this.#practice || this.#ticket === null) return;
-    this.#savePoint = { ticket: this.#ticket, snapshot: captureRun(world) };
+    if (world.run.perkOffer !== null || world !== this.#world || this.#practice) return;
+    const snapshot = captureRun(world);
+    this.endlessRun.keep(snapshot);
+    if (this.#ticket === null) return;
+    this.#savePoint = { ticket: this.#ticket, snapshot };
     if (this.#saveAfterPerk) {
       this.#saveAfterPerk = false;
       this.#hooks.autosave?.(this.#savePoint);

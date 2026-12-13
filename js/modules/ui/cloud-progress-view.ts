@@ -6,7 +6,7 @@
  */
 import type { Me } from '../../../shared/accounts-contract.ts';
 import type { RunTicket } from '../../../shared/leaderboard-contract.ts';
-import { SAVE_SLOTS, type AutosaveSlot, type SaveSlot, type SaveSummary, type TokenPurse } from '../../../shared/progress-contract.ts';
+import { SAVE_SLOTS, type SaveSlot, type SaveSummary, type TokenPurse } from '../../../shared/progress-contract.ts';
 import type { ApiTransport } from '../accounts/api-transport.ts';
 import { CloudSync } from '../accounts/cloud-sync.ts';
 import { ProgressApi } from '../accounts/progress-api.ts';
@@ -27,6 +27,8 @@ export interface CloudProgressOptions {
   readonly account: () => Me | null;
   /** Local progress changed (for example Endless became unlocked). */
   readonly onMerged: () => void;
+  /** The account's saves were redrawn (the Endless run may have changed). */
+  readonly onSaves: () => void;
 }
 
 export interface ResumableRun {
@@ -36,10 +38,6 @@ export interface ResumableRun {
   readonly tokens?: TokenPurse;
 }
 
-const BUTTON_OF_SLOT: Readonly<Record<AutosaveSlot, string>> = {
-  'auto-campaign': 'intro-continue-campaign',
-  'auto-endless': 'intro-continue-endless',
-};
 
 export const isSaveSlot = (value: string): value is SaveSlot => (SAVE_SLOTS as readonly string[]).includes(value);
 
@@ -49,10 +47,12 @@ export class CloudProgressView {
   readonly sync: CloudSync;
   readonly #api: ProgressApi;
   readonly #group = byId('intro-saves', HTMLElement);
+  readonly #onSaves: () => void;
   #saves: readonly SaveSummary[] = [];
 
   constructor(o: CloudProgressOptions) {
     this.#api = new ProgressApi(o.transport);
+    this.#onSaves = o.onSaves;
     this.writer = new SaveWriter(this.#api, () => o.account()?.rights ?? []);
     this.slots = new SaveSlotsView(this.writer, o.modals);
     this.writer.onChange((state) => {
@@ -84,18 +84,25 @@ export class CloudProgressView {
     }
   }
 
-  /** Redraw the continue buttons; also after a language change. */
+  /** The level the account's Endless autosave continues from, or null. */
+  endlessLevel(): number | null {
+    return this.#saves.find((s) => s.slot === 'auto-endless')?.level ?? null;
+  }
+
+  /**
+   * Redraw the campaign continue button and Load; also after a language
+   * change. The Endless autosave is the one Endless run, shown on the
+   * Endless button (EndlessRunView).
+   */
   render(): void {
-    for (const [slot, id] of Object.entries(BUTTON_OF_SLOT) as [AutosaveSlot, string][]) {
-      const save = this.#saves.find((s) => s.slot === slot);
-      const button = byId(id, HTMLButtonElement);
-      button.hidden = save === undefined;
-      if (save !== undefined) {
-        setText(button, t(slot === 'auto-campaign' ? 'saves.continueCampaign' : 'saves.continueEndless', { level: save.level }));
-      }
-    }
-    byId('intro-load', HTMLButtonElement).hidden = !this.slots.anySaved;
-    this.#group.hidden = this.#saves.length === 0;
+    const campaign = this.#saves.find((s) => s.slot === 'auto-campaign');
+    const button = byId('intro-continue-campaign', HTMLButtonElement);
+    button.hidden = campaign === undefined;
+    if (campaign !== undefined) setText(button, t('saves.continueCampaign', { level: campaign.level }));
+    const load = byId('intro-load', HTMLButtonElement);
+    load.hidden = !this.slots.anySaved;
+    this.#group.hidden = button.hidden && load.hidden;
+    this.#onSaves();
   }
 
   /** The account's tokens for a new run, or undefined where tokens cannot drop. */

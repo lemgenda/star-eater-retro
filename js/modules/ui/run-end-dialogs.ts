@@ -22,6 +22,11 @@ export interface RunEndOptions {
   readonly backToTitle: () => Promise<void>;
   /** What the run achieved, for the result screen. */
   readonly summary: () => readonly SummaryLine[];
+  /**
+   * Going on into Endless replaces the player's one Endless run, so an
+   * existing run is confirmed first (spec 20.2); false keeps it.
+   */
+  readonly replaceEndlessRun: () => Promise<boolean>;
 }
 
 /** The result line for a submitted run. */
@@ -89,12 +94,12 @@ export class RunEndDialogs {
     else await this.#result(world, false);
   }
 
-  /** The campaign is won: go on into Endless Mode or end the run. */
+  /** The campaign is won: go on into Endless Mode (as the new Endless run) or end the run. */
   async victory(world: World): Promise<void> {
     setText(this.#endScore, t('over.score', { score: world.run.score }));
     setText(this.#endStatus, '');
     const choice = await this.#o.modals.open(this.#end, { dismissable: false });
-    if (choice === 'endless') this.#o.session.continueIntoEndless();
+    if (choice === 'endless' && (await this.#o.replaceEndlessRun())) this.#o.session.continueIntoEndless();
     else await this.#result(world, true);
   }
 

@@ -60,6 +60,7 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('GET', '/me/saves', progress.getSaves),
   accountRoute('PUT', '/me/saves/(auto-campaign|auto-endless|manual-[1-5])', progress.putSave),
   accountRoute('POST', '/me/saves/(auto-campaign|auto-endless|manual-[1-5])/resume', progress.resumeSave),
+  accountRoute('DELETE', '/me/saves/auto-endless', progress.deleteEndlessSave),
   accountRoute('POST', '/me/tokens/gain', progress.postTokenGain),
   accountRoute('GET', '/me/stats', stats.getStats),
   accountRoute('POST', '/me/stats', stats.postStats),

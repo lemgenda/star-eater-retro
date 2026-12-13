@@ -180,6 +180,27 @@ Notes:
   `shared/progress-contract.ts` reads it from the token's rarity in the
   data, so the two cannot drift.
 
+### 6.2a One Endless run (v0.41.0)
+
+- A player has one Endless run (game spec 20.2, owner decisions D-02
+  and D-03). It is the Endless autosave on the account and, on every
+  device, a local copy of the run at its latest level start
+  (`star-eater:v1:endless-run`, `js/modules/endless/endless-run.ts`).
+- Start Endless continues the run: the account's autosave when there is
+  one (a ranked continue, as in 6.1), else the device copy. The device
+  copy has no server-proven play time, so a run continued from it is
+  scored on the device only.
+- New Endless run asks for confirmation, then empties the Endless
+  autosave (`DELETE /me/saves/auto-endless`) and the device copy. Manual
+  slots stay: loading one replaces the run, never adds a second.
+- The hangar profile (and its cloud copy in `/me/progress`) no longer
+  feeds Endless: an Endless run adds only its badges. Campaign runs keep
+  writing it as before, so `mergeProgress` and the Worker are unchanged.
+  The first Endless run after this change, or an Endless save from
+  before it, takes the hangar's values once, so no player loses
+  progress. `run.resetMastery` in `data/endless.json` keeps mastery
+  across runs when set to false.
+
 ### 6.3 Save format and conflicts
 
 - A save is the serialisable world snapshot the game already needs for
@@ -364,6 +385,7 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `GET /me/saves`                 | tier       | Slots and tokens            |
 | `PUT /me/saves/:slot`           | tier       | Write a save                |
 | `POST /me/saves/:slot/resume`   | tier       | New run from a save         |
+| `DELETE /me/saves/:slot`        | Ace        | Empty the Endless autosave  |
 | `POST /me/tokens/gain`          | Ace        | Report a token pickup       |
 | `GET /me/stats`                 | full       | Stats, streak, badges       |
 | `POST /me/stats`                | full       | Add stat deltas             |
