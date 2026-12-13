@@ -8,7 +8,7 @@ import { setLocale } from '../../js/modules/ui/i18n.ts';
 import { ShipColourPicker } from '../../js/modules/ui/ship-colour-picker.ts';
 import { loadIndexHtml } from '../helpers/dom-doubles.ts';
 
-const profile = (tier: Tier, shipBase: string | null = null, shipDecal: string | null = null): Profile => ({
+const profile = (tier: Tier, shipBase: string | null = null, shipDecal: string | null = null, custom: Partial<Profile> = {}): Profile => ({
   nickname: 'Comet',
   email: 'a@b.co',
   tier,
@@ -20,6 +20,9 @@ const profile = (tier: Tier, shipBase: string | null = null, shipDecal: string |
   nicknameChangeAt: null,
   shipBase,
   shipDecal,
+  shipBaseCustom: null,
+  shipDecalCustom: null,
+  ...custom,
 });
 
 const radios = (id: string): HTMLInputElement[] => [...byId(id, HTMLElement).querySelectorAll('input')];
@@ -51,22 +54,46 @@ describe('ShipColourPicker', () => {
     expect(radios('ship-base').find((r) => r.checked)?.value).toBe('gold');
     expect(radios('ship-decal').every((r) => r.disabled)).toBe(true);
     expect(byId('ship-note', HTMLElement).textContent).not.toBe('');
-    expect(picker.update()).toEqual({ shipBase: null });
-    pick('ship-base', 'crimson');
-    expect(picker.update()).toEqual({ shipBase: 'crimson' });
-    expect(preview().getPropertyValue('--ship-hull')).toBe('#dc143c');
+    expect(picker.update()).toEqual({ shipBase: null, shipBaseCustom: null });
+    pick('ship-base', 'scarlet');
+    expect(picker.update()).toEqual({ shipBase: 'scarlet', shipBaseCustom: null });
+    expect(preview().getPropertyValue('--ship-hull')).toBe('#f53900');
     expect(preview().getPropertyValue('--ship-decal')).toBe('transparent');
   });
 
   it('lets an ace pick a decal, shows the saved choice and clears it with None', () => {
     const picker = new ShipColourPicker();
-    picker.show(profile('ace', 'violet', 'ruby'));
+    picker.show(profile('ace', 'violet', 'plum'));
     expect(radios('ship-decal')[0]?.value).toBe('');
-    expect(radios('ship-decal').find((r) => r.checked)?.value).toBe('ruby');
-    expect(preview().getPropertyValue('--ship-decal')).toBe('#e0115f');
-    expect(picker.update()).toEqual({ shipBase: 'violet', shipDecal: 'ruby' });
+    expect(radios('ship-decal').find((r) => r.checked)?.value).toBe('plum');
+    expect(preview().getPropertyValue('--ship-decal')).toBe('#a851e2');
+    const ids = { shipBaseCustom: null, shipDecalCustom: null };
+    expect(picker.update()).toEqual({ shipBase: 'violet', shipDecal: 'plum', ...ids });
     pick('ship-decal', '');
-    expect(picker.update()).toEqual({ shipBase: 'violet', shipDecal: null });
+    expect(picker.update()).toEqual({ shipBase: 'violet', shipDecal: null, ...ids });
     expect(preview().getPropertyValue('--ship-hull-mask')).toContain('url(');
+  });
+
+  it('takes any colour from the free picker, selects Custom and outlines a dark hull', () => {
+    const picker = new ShipColourPicker();
+    picker.show(profile('ace', null, null, { shipDecalCustom: '#a0e5ff' }));
+    expect(radios('ship-decal').find((r) => r.checked)?.value).toBe('custom');
+    expect(byId('ship-decal-custom', HTMLInputElement).value).toBe('#a0e5ff');
+    const hull = byId('ship-base-custom', HTMLInputElement);
+    hull.value = '#030414';
+    hull.dispatchEvent(new Event('input', { bubbles: true }));
+    expect(radios('ship-base').find((r) => r.checked)?.value).toBe('custom');
+    expect(picker.update()).toEqual({ shipBase: null, shipBaseCustom: '#030414', shipDecal: null, shipDecalCustom: '#a0e5ff' });
+    expect(preview().getPropertyValue('--ship-hull')).toBe('#030414');
+    expect(byId('ship-preview', HTMLElement).classList.contains('ship-preview-outline')).toBe(true);
+    expect(byId('ship-outline-note', HTMLElement).textContent).not.toBe('');
+    pick('ship-base', 'pearl');
+    expect(byId('ship-outline-note', HTMLElement).textContent).toBe('');
+  });
+
+  it('locks the free pickers for a tourist', () => {
+    new ShipColourPicker().show(profile('tourist'));
+    expect(byId('ship-base-custom', HTMLInputElement).disabled).toBe(true);
+    expect(byId('ship-decal-custom', HTMLInputElement).disabled).toBe(true);
   });
 });

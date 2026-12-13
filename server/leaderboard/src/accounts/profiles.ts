@@ -42,6 +42,16 @@ export function nicknameChangeAt(changedAt: number | null, now: number): number 
   return next > now ? next : null;
 }
 
+/**
+ * One column per ship colour holds a palette id or a custom colour: a
+ * custom colour, when given, wins; else the palette id; a custom colour
+ * cleared alone resets the column. Undefined leaves the column as it is.
+ */
+function shipColumn(custom: string | null | undefined, id: string | null | undefined): string | null | undefined {
+  if (custom !== undefined && custom !== null) return custom;
+  return id !== undefined ? id : custom;
+}
+
 /** Apply a profile edit; a nickname change also reserves the old name. */
 export async function updateProfile(
   db: SqlDatabase,
@@ -56,8 +66,10 @@ export async function updateProfile(
   if (update.country !== undefined) fields.push(['country', update.country]);
   if (update.locale !== undefined) fields.push(['locale', update.locale]);
   if (update.public !== undefined) fields.push(['public', update.public ? 1 : 0]);
-  if (update.shipBase !== undefined) fields.push(['ship_base', update.shipBase]);
-  if (update.shipDecal !== undefined) fields.push(['ship_decal', update.shipDecal]);
+  const base = shipColumn(update.shipBaseCustom, update.shipBase);
+  const decal = shipColumn(update.shipDecalCustom, update.shipDecal);
+  if (base !== undefined) fields.push(['ship_base', base]);
+  if (decal !== undefined) fields.push(['ship_decal', decal]);
   if (fields.length > 0) {
     const set = fields.map(([column]) => `${column} = ?`).join(', ');
     statements.push(

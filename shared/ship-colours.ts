@@ -1,12 +1,14 @@
 /**
- * The curated ship palette (docs/accounts-design.md, Section 10, phase H):
- * base and decal colours from data/ship-colours.json. Shared by the game
- * (drawing and the picker) and the Worker (validating profile updates).
+ * The ship palette (docs/accounts-design.md, Section 10, phase H): base and
+ * decal colours from data/ship-colours.json, plus a custom `#rrggbb` colour
+ * a player may pick freely. Shared by the game (drawing and the picker) and
+ * the Worker (validating profile updates).
  */
 import * as z from 'zod';
 import paletteJson from '../data/ship-colours.json' with { type: 'json' };
 
-const hex = z.string().regex(/^#[0-9a-f]{6}$/u);
+const HEX = /^#[0-9a-f]{6}$/u;
+const hex = z.string().regex(HEX);
 const entry = z.object({ id: z.string().regex(/^[a-z]{2,16}$/u), hex });
 
 const paletteSchema = z
@@ -33,9 +35,19 @@ export const shipBaseSchema = z.string().refine((id) => BASE_IDS.includes(id), {
 /** A decal colour id, or null for no decal. */
 export const shipDecalSchema = z.string().refine((id) => DECAL_IDS.includes(id), { error: 'unknown decal colour' }).nullable();
 
+/** A custom colour from the free picker: lower-case `#rrggbb`. */
+export const customColourSchema = hex;
+export const isCustomColour = (value: string | null): boolean => value !== null && HEX.test(value);
+
+/** The default ship's hull colour. */
+const DEFAULT_HULL = PALETTE.base.find((c) => c.id === PALETTE.defaultBase)?.hex ?? '#dcc300';
+
+/** The hull colour of a palette id or a custom colour; null or an unknown id is the default. */
 export const baseHex = (id: string | null): string =>
-  PALETTE.base.find((c) => c.id === (id ?? PALETTE.defaultBase))?.hex ?? PALETTE.base[0]?.hex ?? '#daa520';
-export const decalHex = (id: string | null): string | null => PALETTE.decal.find((c) => c.id === id)?.hex ?? null;
+  id !== null && isCustomColour(id) ? id : (PALETTE.base.find((c) => c.id === id)?.hex ?? DEFAULT_HULL);
+/** The decal colour of a palette id or a custom colour; null or an unknown id draws no decal. */
+export const decalHex = (id: string | null): string | null =>
+  id !== null && isCustomColour(id) ? id : (PALETTE.decal.find((c) => c.id === id)?.hex ?? null);
 
 /** WCAG relative luminance of a `#rrggbb` colour. */
 function luminance(colour: string): number {
@@ -56,3 +68,9 @@ export function rgbDistance(a: string, b: string): number {
   const y = ch(b);
   return Math.hypot(...x.map((v, i) => v - (y[i] ?? 0)));
 }
+
+/**
+ * A custom hull below the palette's contrast floor gets a light outline,
+ * so the ship stays visible on the arena background.
+ */
+export const needsOutline = (hull: string): boolean => contrast(hull, PALETTE.arenaBackground) < PALETTE.minContrast;

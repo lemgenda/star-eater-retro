@@ -4,6 +4,7 @@
  * afterimages, and the retro glowing shield. Flicker
  * warnings near expiry stay at 2 Hz, under the three-flashes limit.
  */
+import { needsOutline } from '../../../shared/ship-colours.ts';
 import { starPowerBurns, starPowerStats } from '../powerups/power-stats.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { World } from '../world/types.ts';
@@ -25,6 +26,15 @@ export interface PaintFrame {
 
 /** True during the "off" half of a 2 Hz expiry warning. */
 const warnOff = (left: number, time: number): boolean => left < WARN_LEFT && Math.floor(time * WARN_HZ * 2) % 2 === 1;
+
+/** The outline colour of a dark custom hull, and where its silhouette is drawn (px). */
+const OUTLINE = '#eaf8f8';
+const OUTLINE_OFFSETS: readonly (readonly [number, number])[] = [
+  [-2, 0],
+  [2, 0],
+  [0, -2],
+  [0, 2],
+];
 
 export class PlayerPainter {
   readonly #sprites: SpriteCache;
@@ -71,6 +81,9 @@ export class PlayerPainter {
     ctx.translate(p.x, p.y);
     ctx.rotate(facing);
     if (sprite !== null) {
+      // A custom hull too dark for the arena gets a light outline: the silhouette drawn offset behind it.
+      const outline = needsOutline(color) ? this.#sprites.get('player-avatar', OUTLINE, size) : null;
+      if (outline !== null) for (const [dx, dy] of OUTLINE_OFFSETS) ctx.drawImage(outline, dx - size / 2, dy - size / 2, size, size);
       ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
       if (decalSprite !== null) ctx.drawImage(decalSprite, -size / 2, -size / 2, size, size);
     } else {

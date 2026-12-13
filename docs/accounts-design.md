@@ -303,13 +303,19 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 ## 10. Ship colours
 
 - The player ship is one tinted SVG today (`player-avatar`, gold
-  `#daa520`). A second sprite, `player-decal`, adds stripes and a nose
+  `#dcc300`). A second sprite, `player-decal`, adds stripes and a nose
   emblem tinted with the decal colour and drawn over the hull.
 - Colours come from a **curated palette** (about 12 base and 12 decal
   colours), not a free picker. Each passes 3:1 contrast against the
   arena background, and none matches an enemy colour, because colour
   tells the player what an enemy is (colour acts). The palette lives in
   `data/` with a test that checks both rules.
+- Revised 2026-12-13 (v0.38.0): the palettes are the owner's own (10
+  base and 8 decal colours: those of the owner's 20 and 20 that pass
+  both rules), and each row also has a **Custom** option with a free
+  colour picker. A custom colour is the player's own choice and is not
+  checked against the rules; a custom hull below 3:1 contrast is drawn
+  with a light outline so the ship stays visible.
 - Pilot picks the base colour; Ace also picks the decal colour. Tourists
   keep the gold ship. The choice is stored in the profile and cached in
   the browser.
@@ -633,7 +639,7 @@ entry, like the Endless evolution.
 
 ### 15.8 Phase H: ship colours
 
-- Palette: `data/ship-colours.json` holds 12 base and 12 decal colours,
+- Palette: `data/ship-colours.json` holds 10 base and 8 decal colours,
   read through `shared/ship-colours.ts` by the game and the Worker. A
   test checks that each has at least 3:1 contrast against the arena
   background and stays at least 80 apart (RGB distance) from every
@@ -642,13 +648,21 @@ entry, like the Endless evolution.
   ship and no decal) in `GET` and `PATCH /me/profile`. A base colour
   needs `shipBaseColour` (Pilot), a decal needs `shipDecalColour` (Ace);
   otherwise 403. An id that leaves the palette reads as the default.
+- Custom colours (v0.38.0): `shipBaseCustom` and `shipDecalCustom`
+  (lower-case `#rrggbb`, null when unset) in `GET` and
+  `PATCH /me/profile`, with the same rights. A custom colour is stored
+  in the same column as the palette id (`ship_base`, `ship_decal`), so
+  no migration was needed; one sent with an id wins. Older clients
+  ignore the new fields and read a custom colour as the default.
 - Drawing: the hull sprite is tinted with the base colour and a new
   `player-decal` sprite (fuselage stripe, nose chevron, wing bars) is
   drawn over it in the decal colour. The choice is cached in the browser
   (`star-eater:v1:ship-look`) after sign-in and every profile load or
-  save; signed out, the ship is gold.
-- The profile form has radio swatches with colour names and a live
-  preview; the decal row stays disabled below Ace.
+  save; signed out, the ship is gold. A custom hull below 3:1 contrast
+  on the arena gets a light outline (`needsOutline`).
+- The profile form has radio swatches with colour names, a Custom
+  swatch with a colour input per row, and a live preview; the decal row
+  stays disabled below Ace.
 
 ### 15.9 Revision: password proofs for Workers Free
 

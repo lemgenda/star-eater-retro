@@ -34,6 +34,42 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.38.0] - 2026-12-13
+
+#### Features & Architecture (v0.38.0)
+
+- **[FEAT] Owner Ship Palettes and a Free Colour Picker**
+  (`data/ship-colours.json`, `shared/ship-colours.ts`,
+  `shared/accounts-contract.ts`, `js/modules/ui/ship-colour-picker.ts`,
+  `js/modules/render/player-painter.ts`,
+  `server/leaderboard/src/routes/profile.ts`)
+  - **Mechanism**: the hull and decal palettes are the owner's colours
+    that pass the visibility rules (10 hull, 8 decal; gold `#dcc300` is
+    the default). Each row adds a Custom swatch with a colour input that
+    takes any colour, and the decal row keeps None. The profile gains
+    `shipBaseCustom` and `shipDecalCustom` (`#rrggbb`), stored in the
+    existing `ship_base` and `ship_decal` columns. A custom hull below
+    3:1 contrast on the arena is drawn with a light outline, in the
+    game and in the form preview, and the form says so.
+  - **Control Planes**: the profile dialog; `GET` and
+    `PATCH /me/profile`; the ship drawn in the arena.
+  - **Invariants & Config**: the API stays `v1`: the new fields are
+    optional and older clients drop them. The tier rights are unchanged
+    (Pilot hull, Ace decal); the Worker rejects anything but lower-case
+    `#rrggbb` with 400.
+  - **Status**: `ACTIVE`
+
+#### Boundaries (v0.38.0)
+
+- **[BOUNDARY] Palette Colours That Fail the Visibility Rules**
+  (`tests/unit/ship-colours.test.ts`)
+  - **Mechanism**: 22 of the 40 colours supplied fail the 3:1 contrast
+    floor or sit within RGB distance 80 of an enemy colour, so they are
+    not palette swatches; a player can still pick any of them through
+    Custom. A stored palette id that left the palette reads as the gold
+    ship or no decal.
+  - **Status**: `ACTIVE`
+
 ### [v0.37.0] - 2026-12-13
 
 #### Features & Architecture (v0.37.0)

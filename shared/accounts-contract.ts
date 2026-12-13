@@ -6,7 +6,7 @@
  */
 import * as z from 'zod';
 import { LOCALES } from './locales.ts';
-import { shipBaseSchema, shipDecalSchema } from './ship-colours.ts';
+import { customColourSchema, shipBaseSchema, shipDecalSchema } from './ship-colours.ts';
 import { publicStatsSchema } from './stats-contract.ts';
 import { COUNTRY_CODES } from './countries.ts';
 import { NAME_PATTERN } from './leaderboard-contract.ts';
@@ -193,6 +193,13 @@ export const profileSchema = z.object({
   /** Ship colours from the curated palette; null is the gold ship and no decal. */
   shipBase: shipBaseSchema,
   shipDecal: shipDecalSchema,
+  /**
+   * A custom `#rrggbb` colour from the free picker, which wins over the
+   * palette id. Added in v0.38.0: optional, so a Worker that predates it
+   * reads as none, and an older game ignores it.
+   */
+  shipBaseCustom: customColourSchema.nullable().default(null),
+  shipDecalCustom: customColourSchema.nullable().default(null),
 });
 
 /** PATCH /me/profile: any subset of the editable fields. */
@@ -205,6 +212,9 @@ export const profileUpdateSchema = z
     public: z.boolean(),
     shipBase: shipBaseSchema,
     shipDecal: shipDecalSchema,
+    /** A custom colour wins over `shipBase` / `shipDecal` sent with it; null clears it. */
+    shipBaseCustom: customColourSchema.nullable(),
+    shipDecalCustom: customColourSchema.nullable(),
   })
   .partial()
   .refine((v) => Object.keys(v).length > 0, 'Nothing to change');

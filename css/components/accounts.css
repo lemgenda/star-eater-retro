@@ -214,13 +214,30 @@
 }
 
 .ship-preview-hull {
-  background: var(--ship-hull, #daa520);
+  background: var(--ship-hull, #dcc300);
   mask-image: var(--ship-hull-mask);
 }
 
 .ship-preview-decal {
   background: var(--ship-decal, transparent);
   mask-image: var(--ship-decal-mask);
+}
+
+.ship-preview-outline {
+  filter: drop-shadow(1px 0 0 #eaf8f8) drop-shadow(-1px 0 0 #eaf8f8) drop-shadow(0 1px 0 #eaf8f8) drop-shadow(0 -1px 0 #eaf8f8);
+}
+
+.ship-custom {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-block: -0.25rem 0.75rem;
+}
+
+.ship-custom input[type="color"] {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
 }
 
 .swatches {
@@ -242,6 +259,10 @@
   block-size: 1rem;
   border: 1px solid currentcolor;
   background: var(--swatch, transparent);
+}
+
+.swatch-custom {
+  background: conic-gradient(#f53900, #dcc300, #76c409, #35c9b1, #357fc9, #af09c4, #f53900);
 }
 
 .swatch-none {

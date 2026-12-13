@@ -14,7 +14,7 @@ import {
   type PublicProfile,
   type SessionInfo,
 } from '../../../../shared/accounts-contract.ts';
-import { BASE_IDS, DECAL_IDS } from '../../../../shared/ship-colours.ts';
+import { BASE_IDS, DECAL_IDS, isCustomColour } from '../../../../shared/ship-colours.ts';
 import { anonymiseAccount } from '../accounts/account-deletion.ts';
 import { audit } from '../accounts/audit.ts';
 import { checkEmailSend } from '../accounts/auth-limits.ts';
@@ -59,9 +59,11 @@ export async function getProfile(ctx: AuthContext): Promise<Response> {
     public: row.public === 1,
     joinedAt: row.created_at,
     nicknameChangeAt: nicknameChangeAt(row.nickname_changed_at, ctx.deps.now()),
-    // A palette id that left the palette falls back to the default ship.
+    // A palette id that left the palette falls back to the default ship; a column holds an id or a custom colour.
     shipBase: BASE_IDS.includes(row.ship_base ?? '') ? row.ship_base : null,
     shipDecal: DECAL_IDS.includes(row.ship_decal ?? '') ? row.ship_decal : null,
+    shipBaseCustom: isCustomColour(row.ship_base) ? row.ship_base : null,
+    shipDecalCustom: isCustomColour(row.ship_decal) ? row.ship_decal : null,
   };
   return json(profile);
 }
@@ -71,8 +73,10 @@ export async function patchProfile(ctx: AuthContext): Promise<Response> {
   const { user } = await requireUser(ctx);
   const update = await parse(ctx.request, profileUpdateSchema);
   const tier = tierOfUser(user);
-  if (update.shipBase !== undefined && !can(tier, 'shipBaseColour')) throw new HttpError(403, 'forbidden', 'Ship colours need a Pilot account');
-  if (update.shipDecal !== undefined && !can(tier, 'shipDecalColour')) throw new HttpError(403, 'forbidden', 'The decal colour needs an Ace account');
+  const base = update.shipBase !== undefined || update.shipBaseCustom !== undefined;
+  const decal = update.shipDecal !== undefined || update.shipDecalCustom !== undefined;
+  if (base && !can(tier, 'shipBaseColour')) throw new HttpError(403, 'forbidden', 'Ship colours need a Pilot account');
+  if (decal && !can(tier, 'shipDecalColour')) throw new HttpError(403, 'forbidden', 'The decal colour needs an Ace account');
   const now = ctx.deps.now();
   const oldNickname = user.nickname ?? '';
   if (update.nickname !== undefined && update.nickname !== oldNickname) {

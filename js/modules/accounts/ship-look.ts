@@ -1,7 +1,8 @@
 /**
  * The ship's colours (design Section 10, phase H): the signed-in account's
  * palette choice, cached in the browser so the ship is drawn without a
- * request. Signed out, or a Tourist, flies the default gold ship.
+ * request. Signed out, or a Tourist, flies the default gold ship. A cached
+ * value is a palette id or a custom `#rrggbb` colour.
  */
 import * as z from 'zod';
 import type { Profile } from '../../../shared/accounts-contract.ts';
@@ -24,6 +25,13 @@ export function loadShipLook(storage: StoragePort): ShipLook {
 }
 
 /** Cache the profile's choice; null (signed out) returns to the default ship. */
-export function saveShipLook(storage: StoragePort, profile: Pick<Profile, 'shipBase' | 'shipDecal'> | null): void {
-  storage.write(STORAGE_KEYS.shipLook, { base: profile?.shipBase ?? null, decal: profile?.shipDecal ?? null });
+export function saveShipLook(
+  storage: StoragePort,
+  profile: Pick<Profile, 'shipBase' | 'shipDecal' | 'shipBaseCustom' | 'shipDecalCustom'> | null,
+): void {
+  // A custom colour wins over the palette id; the cache holds whichever applies.
+  storage.write(STORAGE_KEYS.shipLook, {
+    base: profile?.shipBaseCustom ?? profile?.shipBase ?? null,
+    decal: profile?.shipDecalCustom ?? profile?.shipDecal ?? null,
+  });
 }
