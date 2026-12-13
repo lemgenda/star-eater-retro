@@ -272,3 +272,37 @@ keys.
 `js/modules/persistence/storage-keys.ts`: `highScores`, `settings`,
 `meta`, `pendingRuns`, `hangar`, `cloudSync` and `shipLook`. A new key
 is added there and to `legal.html` and `legal-hr.html`.
+
+## 4. Planned (Not Implemented)
+
+Added 2026-12-13 by Stage 1 of `docs/modular-ship-prompt-pack.md`.
+Rules: `docs/game-design-spec.md`, Section 20.
+
+### 4.1 Damage Resolution (Planned, Endless)
+
+One function for every source in Section 2.3. Order: Shield Generator
+absorption `DA` (a hit below `DA` bypasses the shield, A-01), then the
+shield HP, then Armour Plating once, with at least 1 hull damage per
+hit. A hit the shield takes whole repairs the hull by the Shield
+Generator level. Confirmed by the owner (O-01): the shield absorbs only
+while the Shield power-up is active, which ends today's always-on pool.
+
+### 4.2 One Endless Run (Planned)
+
+| Planned state   | Holds                                          |
+| --------------- | ---------------------------------------------- |
+| Run components  | levels of every component in Section 20.3      |
+| Run mastery     | the weapon and component counters (D-03)       |
+| Run unlocks     | `alienLaser` and the boss rewards              |
+| Run perks       | as today                                       |
+
+The run lives in the `auto-endless` save slot. A new run is a confirmed
+action; the hangar's counters, ship upgrades and capacities (Section
+2.5) are retired behind one data switch.
+
+### 4.3 Presentation Styles (Planned)
+
+Style ids `retro`, `modern`, `futuristic` (`shared/visual-styles.ts`).
+Planned rights `styleModern` (Pilot and up) and `styleFuturistic` (Ace
+and up). The choice is a device setting and, when signed in, a profile
+field, checked against the tier on every load.

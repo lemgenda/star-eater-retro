@@ -34,6 +34,97 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.39.1] - 2026-12-13
+
+#### Features & Architecture (v0.39.1)
+
+- **[FEAT] Docs: Owner Decisions Into the Design Spec (Prompt Pack
+  Stage 1)**
+  (`docs/game-design-spec.md`, `src/docs/game-spec.html`,
+  `src/docs/game-spec-hr.html`, `docs/tracking/`,
+  `docs/modular-ship-prompt-pack.md`)
+  - **Mechanism**: new spec Section 20 writes the decided rules D-01 to
+    D-16 for presentation styles, the one Endless run, components,
+    damage resolution, weapon tracks, ship layers and spawning. Section
+    20.8 holds 20 proposals (P-01 to P-20) for the missing numbers, each
+    with its reasoning, and Section 20.9 three open points (O-01 to
+    O-03). The HTML summaries gain Section 13 in English and Croatian.
+    The upgrades, spawns and systems manifests list the planned ids, and
+    Part I, Section 7a of the prompt pack marks each conflict, missing
+    number and ambiguity closed, proposed or open.
+  - **Control Planes**: documentation only; no code, data or asset
+    changed.
+  - **Invariants & Config**: nothing proposed enters `data/` until the
+    owner approves it (D-12). Rarities above 8 follow
+    `cooldown = 450 x (r / 8) ^ 1.76` and `recovery = 540 / cooldown`
+    (P-10), a power fit over today's rarities 4 to 8.
+  - **Status**: `INACTIVE (Unwired)`
+
+- **[FEAT] Docs: Owner Answers to the Stage 1 Proposals**
+  (`docs/game-design-spec.md`, `docs/modular-ship-prompt-pack.md`,
+  `docs/assets/references/`)
+  - **Mechanism**: the owner approved P-01 to P-20 as recommended,
+    confirmed O-01 (the shield absorbs only while the Shield power-up is
+    active, ending the always-on Endless pool in Stage 5) and supplied
+    two reference sheets for O-03. Section 7a of the prompt pack now
+    lists every item closed or approved.
+  - **Control Planes**: documentation only.
+  - **Invariants & Config**: the reference sheets (1344 x 756 JPEG,
+    199,311 and 210,422 bytes) live outside `assets/`, are not in the
+    asset manifest and are never loaded; their origin and licence are
+    not recorded.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: Perk Names Clear of the New Components**
+  (`js/modules/ui/strings-en.ts`, `js/modules/ui/strings-hr.ts`,
+  `manual.html`, `manual-hr.html`, `src/docs/game-spec.html`,
+  `src/docs/game-spec-hr.html`)
+  - **Mechanism**: the perk names Capacitor and Plating become Reactor
+    Booster and Shield Booster (HR: Pojačivač reaktora, Pojačivač
+    štita), so they no longer share words with the planned Shield
+    Integrity Capacitor and Armour Plating (O-02).
+  - **Control Planes**: the perk choice dialog and the manuals.
+  - **Invariants & Config**: string keys `perk.capacitor` and
+    `perk.plating` and the perk ids in `data/endless.json` are unchanged.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.39.1)
+
+- **[PATHOLOGY-NEW] Heavy Tests Timed Out Under Load**
+  (`tests/dom/a11y.test.ts`, `tests/integration/simulation.test.ts`)
+  - **Symptom / Recognition**: in two full `validate:all` runs on a
+    Windows workstation, `manual.html has no violations` took 5,781 and
+    5,965 ms against Vitest's 5,000 ms default, and the next seven axe
+    checks failed with "Axe is already running". Under `test:coverage`,
+    "F11: the bot clears level 74 within ten attempts" took 5,558 ms.
+  - **Root Cause**: these tests had no time limit of their own, while
+    the dialog checks and the other bot tests in the same files already
+    had one (20,000 to 240,000 ms). Alone the first page check takes
+    2,739 ms; in the parallel suite, and with coverage instrumentation,
+    they crossed the default.
+  - **Remediation**: the page checks and the F11 bot runs take a
+    30,000 ms limit, like their neighbours. No rule or check is relaxed.
+  - **Verification**: `tests/dom/a11y.test.ts`, "manual.html has no
+    violations", and `tests/integration/simulation.test.ts`, "F11: the
+    bot clears level 74 within ten attempts", pass within
+    `npm run validate:all`.
+
+#### Boundaries & Negative Constraints (v0.39.1)
+
+- **[BOUNDARY] Docs: Mastery Goals Stay Provisional**
+  (`docs/game-design-spec.md`)
+  - **Limitation**: the pack's goals (up to 2,750,000 beam energy and
+    25,000 pulses) are recorded but not adopted; at today's 2 energy/s
+    and 20 s pulse cooldown they take about 380 and 139 hours.
+  - **Enforcement**: D-07; Stage 4 bot telemetry measures play time
+    before the owner sets goals in `data/`.
+
+#### Terminology & Glossary (v0.39.1)
+
+- **[TERM] Armour Plating**: the planned flat hull damage reduction,
+  named so it does not collide with the `hullPlate` collectable
+  (`docs/game-design-spec.md`, Section 20.3).
+
 ### [v0.39.0] - 2026-12-13
 
 #### Features & Architecture (v0.39.0)

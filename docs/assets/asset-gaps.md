@@ -59,5 +59,7 @@ Stage 4 registers placeholders for them.
   (`lemgenda/main`). Their author and licence are not recorded. See
   `asset-licensing.md`.
 - **Futuristic reference:** `Futuristic3D.jpg` has not been supplied.
+  Two owner reference sheets are in `references/` (2026-12-13); they
+  guide the style but carry no recorded licence.
 - **Art production:** no image generation tool is reachable here. Art
   must come from the owner, a commission, or a licensed source.

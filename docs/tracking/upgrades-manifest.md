@@ -209,3 +209,58 @@ the opening choice since v0.33.0 (audit findings E-01, E-02).
   recovery from the shared rarity table in `game.json`. Picks needed to
   reach rarity 1: Welding Set 2, Bullet 3, Battery Pack 5, Bullet Pack 6.
 - With every perk at its cap (23 picks), nothing more is offered.
+
+## 3. Planned (Not Implemented)
+
+Added 2026-12-13 by Stage 1 of `docs/modular-ship-prompt-pack.md`. Every
+id below is **planned**: it is not in the code or `data/` yet, and the
+tracking test does not check it. The rules are in
+`docs/game-design-spec.md`, Section 20; numbers marked P-nn are
+proposals the owner approved on 2026-12-13. Persistence changes with the
+plan: components, capacities, unlocks and mastery become **run** state
+of the one Endless run (D-02, D-03), and the hangar's ship upgrades,
+capacities and counters are retired.
+
+### 3.1 Collectable Components (Planned)
+
+| Component id           | Effect per level            | Steps | Rarity  |
+| ---------------------- | --------------------------- | ----- | ------- |
+| `structuralIntegrity`  | Hull max 100 to 1,000 HP    | 10    | 4 to 12 |
+| `armourPlating`        | Hull damage reduction, P-04 | 10    | 6 to 15 |
+| `shieldGenerators`     | Absorption DA 1 to 10       | 10    | 5 to 15 |
+| `maneuveringThrusters` | Drift reduction 0 to 50 %   | 10    | 6 to 15 |
+| `ammoMagazine`         | Magazine 50 to 1,000        | 20    | 3 to 12 |
+| `energyCell`           | Energy cell 50 to 5,000     | 100   | 4 to 15 |
+
+`hullPlate` and `shieldUpgrade` are planned to retire into
+`structuralIntegrity` and `shieldGenerators` (P-15). `ammoStorage` and
+`batteryBank` stay as the collectables of `ammoMagazine` and
+`energyCell`.
+
+### 3.2 Mastery Components (Planned)
+
+| Component id      | Range        | Planned counter     | Goal       |
+| ----------------- | ------------ | ------------------- | ---------- |
+| `shieldCapacitor` | 50 to 500 HP | `shieldSeconds`     | P-01       |
+| `shieldRegulator` | 1 to 10 HP/s | `shieldRegenerated` | P-02       |
+| `rearJets`        | 1x to 3x     | `thrustSeconds`     | P-03, P-07 |
+
+### 3.3 Weapon Tracks (Planned)
+
+Goals are provisional until the D-07 telemetry; ranks are
+`min(10, floor(10 x n / N))`.
+
+| Track                      | Planned change                      |
+| -------------------------- | ----------------------------------- |
+| `starBlaster.fireInterval` | Goal 10,000 (today 15,000), D-08    |
+| `starBlaster.range`        | Goal 15,000 (today 10,000), D-08    |
+| `noseBeam.reachSpeed`      | New track, P-12                     |
+| `ionPulse.radius`          | New values and goal, P-13           |
+| `ionPulse.expandSpeed`     | New track, P-13                     |
+| `ionPulse.damage`          | New goal, with push, P-13           |
+| `ionPulse.cooldown`        | New track, P-13                     |
+
+The beam tracks keep today's values; their goals become the pack's
+300,000 to 2,750,000 only after the D-07 measurement. `DualLaser` moves
+to beam damage rank 8. The planned unlock `alienLaser` makes the beam
+available at `structuralIntegrity` level 5.

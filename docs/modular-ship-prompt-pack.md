@@ -298,6 +298,66 @@ What the decisions mean:
   unless Stage 5 tests show it breaks a fairness invariant; then it
   goes back to the owner.
 
+### 7a. Status After Stage 1
+
+Stage 1 (2026-12-13) wrote the decided rules into
+`docs/game-design-spec.md`, Section 20, and the planned ids into the
+manifests in `docs/tracking/`. "Closed" means a decision or a project
+rule settles it. "Approved" means Section 20.8 of the spec holds a
+proposal (P-nn) that the owner approved on 2026-12-13 ("as
+recommended"); it enters `data/` in the stage that implements it.
+Nothing is open.
+
+| Id          | Status   | Settled by                                   |
+| ----------- | -------- | -------------------------------------------- |
+| C-01        | Closed   | D-01                                         |
+| C-02        | Closed   | D-02, D-03                                   |
+| C-03        | Closed   | D-04; consequence O-01 confirmed             |
+| C-04        | Approved | D-05 names it; range P-04, retirement P-15   |
+| C-05        | Approved | P-08 (1,000 HP, +90 per level)               |
+| C-06        | Closed   | D-06; above rarity 8 proposal P-10           |
+| C-07        | Closed   | D-08                                         |
+| C-08        | Closed   | D-09; reach speed proposal P-12              |
+| C-09, C-10  | Closed   | D-07 (goals measured first), D-10, P-13      |
+| C-11        | Closed   | `DualLaser` moves to beam damage rank 8      |
+| C-12        | Approved | D-11; 3x only if F1 to F11 stay green, P-07  |
+| C-13        | Approved | P-17 (hull colour with a light core rim)     |
+| C-14        | Closed   | D-15                                         |
+| C-15        | Closed   | Project rule: changelog in `README.md`       |
+| C-16        | Closed   | Part IV: commit only when the owner asks     |
+| C-17        | Closed   | Project rule: audits in `docs/tracking/`     |
+| M-01        | Approved | P-01                                         |
+| M-02        | Approved | P-02                                         |
+| M-03        | Approved | P-03, P-07                                   |
+| M-04        | Approved | P-05                                         |
+| M-05, M-06  | Approved | P-06                                         |
+| M-07        | Approved | P-09                                         |
+| M-08        | Approved | P-10                                         |
+| M-09        | Approved | Today's values kept; P-12, P-13 for new ones |
+| M-10        | Approved | D-09 defines it; values P-12                 |
+| M-11        | Approved | P-11 (45 % of the arena width)               |
+| M-12        | Approved | P-13                                         |
+| M-13        | Approved | P-18 (campaign keeps lives)                  |
+| M-14        | Approved | P-16 (`max(1, rank)`)                        |
+| A-01        | Closed   | As written; back to owner if Stage 5 fails   |
+| A-02        | Closed   | D-02: the run's level                        |
+| A-03        | Closed   | D-03: mastery per run                        |
+| A-04        | Closed   | D-13                                         |
+| A-05        | Closed   | Moderators and admins get every style        |
+| A-06        | Approved | P-14 (100 degrees over 1 s)                  |
+| D-10, D-12  | Approved | P-13; the whole Section 20.8 of the spec     |
+
+Points raised by Stage 1 and settled by the owner on 2026-12-13
+(Section 20.9 of the spec):
+
+- **O-01, confirmed:** D-04 with damage rule 1 ends today's always-on
+  Endless shield pool; the change lands in Stage 5.
+- **O-02, renamed:** the perks `capacitor` and `plating` are shown as
+  Reactor Booster and Shield Booster (EN and HR); the ids stay.
+- **O-03, supplied in part:** two reference sheets are in
+  `docs/assets/references/`. `Futuristic3D.jpg` and production art with
+  a recorded licence are still to come (D-16).
+
 ## Part II. Creative Direction
 
 ### 8. Roles

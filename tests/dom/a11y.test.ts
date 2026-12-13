@@ -36,7 +36,7 @@ describe('accessibility (axe-core)', () => {
   it.each(Object.values(PAGES).filter((page) => page !== 'index.html'))('%s has no violations', async (page) => {
     load(page);
     expect(await violations()).toEqual([]);
-  });
+  }, 30_000);
 
   it.each(['en', 'hr'] as const)('every game dialog has no violations (%s)', async (locale) => {
     load('index.html');

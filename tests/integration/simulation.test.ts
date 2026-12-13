@@ -237,7 +237,7 @@ describe('fairness invariants (spec 17)', () => {
   it.each(levels)('F11: the bot clears level %i within ten attempts', (level) => {
     const seeds = Array.from({ length: ATTEMPTS }, (_, k) => 1000 + level + 100 * k);
     expect(seeds.some((seed) => playLevel(level, seed, 240).cleared)).toBe(true);
-  });
+  }, 30_000); // Up to ten bot runs of 240 s each: level 74 took 5.6 s under coverage.
 });
 
 describe('boss fights played by the bot', () => {

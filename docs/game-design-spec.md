@@ -34,6 +34,7 @@ as the JSON.
 17. Feedback map (audio and visual)
 18. Cut and deferred features
 19. Open questions for the owner
+20. Planned: modular ship, components and presentation styles
 
 ## 1. Purpose and scope
 
@@ -1219,3 +1220,384 @@ loops are seamless and need no audio files.
 8. Resolved 2026-12-10: English first, Croatian second.
 9. Resolved 2026-12-10: Cloudflare (free plan) hosts the leaderboard API
    and database (implementation guide, D10).
+10. Opened 2026-12-13: the modular ship, components and presentation
+    styles. Decided rules and the proposals awaiting approval are in
+    Section 20.
+
+## 20. Planned: modular ship, components and presentation styles
+
+Added 2026-12-13 (prompt pack Stage 1). Status: **planned**. Nothing in
+this section is implemented yet, and no number below is in `data/` yet.
+The owner approved every proposal of Section 20.8 and settled the open
+points of Section 20.9 on 2026-12-13. The source is
+`docs/modular-ship-prompt-pack.md`: the owner's goals, the conflicts
+with the code (C-01 to C-17), the missing numbers (M-01 to M-14), the
+ambiguities (A-01 to A-06) and the owner decisions D-01 to D-16 of
+2026-12-13. Rules the owner decided are written as rules here.
+Numbers that were missing are in Section 20.8, approved by the owner;
+each enters `data/` in the stage that implements it (D-12). The sections above keep
+describing the game as it plays today; each will be revised by the stage
+that implements its part.
+
+Each rule below is tagged with where it comes from: **owner** (a
+decision or a requirement of the original pack), **project** (a rule of
+`CLAUDE.md` or `.claude/rules/`) or **P-nn** (an approved proposal of
+Section 20.8).
+
+### 20.1 Presentation styles
+
+- Three presentation styles, one game (owner): `retro`, `modern` and
+  `futuristic` (`shared/visual-styles.ts`). Gameplay, physics, hitboxes,
+  weapon statistics, spawns, progression, score and accounts are shared.
+  A style changes only sprites, effects, backgrounds, HUD skin, menus and
+  dialogs, fonts, sound samples and music treatment. It never changes a
+  hitbox, damage, speed, spawn chance, difficulty or requirement.
+- Enemy colour families (teal, silver, blue, pink) are gameplay
+  information and every style keeps them (project, Section 9).
+- Retro 8-bit is the default for every player and the only style for
+  players who are not signed in (owner, D-01). Today's flat SVG art
+  becomes the base of the Modern 2D style. Until the Retro art exists,
+  every style falls back to today's art per asset.
+- Access (owner, D-14, A-05 as recommended):
+
+  | Tier                    | Styles                     | Right             |
+  | ----------------------- | -------------------------- | ----------------- |
+  | Tourist (signed out)    | Retro                      | none              |
+  | Pilot                   | Retro, Modern              | `styleModern`     |
+  | Ace (Endless unlocked)  | Retro, Modern, Futuristic  | `styleFuturistic` |
+  | Moderator, Admin        | All three                  | every right       |
+
+- The choice is saved on the device and, for signed-in players, in the
+  profile. It is checked against the tier on display, on selection and
+  on every load; when access is lost, the highest permitted style is
+  used. Choosing a style never grants a right (owner, D-14).
+- Player shots keep a fixed shape and a light core in every style; only
+  their glow takes the decal colour, so a custom decal colour can never
+  make a player shot look like an enemy shot (owner, D-15).
+- Every style meets WCAG 2.2 AA: HUD text 4.5:1, HUD graphics 3:1,
+  Reduce motion honoured, at most 3 flashes per second (project).
+
+### 20.2 One Endless run per player
+
+- A player has at most one Endless run. It holds the run's components,
+  capacities, unlocks, perks, mastery counters and checkpoint, and lives
+  in the Endless autosave slot on the server (owner, D-02).
+- Continue and checkpoint continue resume it without limit, as today.
+  Manual save slots hold snapshots of the same run; loading one replaces
+  the run state and never creates a second run.
+- Starting a new run is a separate action behind a confirmation dialog
+  (EN and HR). It names what is reset (upgrades, capacities, unlocks,
+  perks, mastery) and what is kept (badges, achievements, statistics,
+  scores). Buttons "Start new run" and "Cancel"; Cancel has the focus.
+- Weapon mastery counters belong to the run and reset with it (owner,
+  D-03). Earned badges stay on the account. The hangar's persistent
+  counters, ship upgrades and capacities are retired, behind one data
+  switch so the owner can revert D-03.
+- The campaign keeps lives and has no components. Its ship shows the
+  base variation of every layer (owner, D-13, A-04).
+- The Alien Laser unlock (Section 20.5) counts Structural Integrity
+  levels of the current run (A-02, follows from D-02).
+
+### 20.3 Components
+
+Collectable components (owner, Part IV of the original pack). Each
+eligible pickup raises its component by exactly one level. A component
+at its maximum stops spawning its collectable; a pickup of a component
+that became ineligible while on the field is refused with no effect.
+Capacity upgrades never refill the resource.
+
+| Component             | Base   | Max      | Steps | Rarity  | Collectable  |
+| --------------------- | ------ | -------- | ----- | ------- | ------------ |
+| Structural Integrity  | 100 HP | 1,000 HP | 10    | 4 to 12 | Struct. Elem |
+| Armour Plating        | P-04   | P-04     | 10    | 6 to 15 | Armour Plat. |
+| Shield Generators     | DA 1   | DA 10    | 10    | 5 to 15 | Shield Gen.  |
+| Maneuvering Thrusters | 0 %    | 50 %     | 10    | 6 to 15 | Engine Parts |
+| Ammunition Magazine   | 50     | 1,000    | 20    | 3 to 12 | Ammo Storage |
+| Energy Cell           | 50     | 5,000    | 100   | 4 to 15 | Battery Bank |
+
+- **Armour Plating** is the pack's "Hull Plating", renamed so it does not
+  collide with today's `hullPlate` collectable (owner, D-05). It reduces
+  hull damage by a flat amount, once, after the shield, and every hit
+  still costs at least 1 hull point. Its range is set by P-04.
+- **Structural Integrity** replaces today's Hull Plate (hull maximum +10
+  per pickup, 500 at most), and **Shield Generators** replace today's
+  Shield Upgrade (P-15). The hull never regenerates.
+
+Mastery-driven components (owner): their value grows with use, on the
+same curve and ranks as weapon tracks (Section 20.5).
+
+| Component                  | Range          | Counts                   |
+| -------------------------- | -------------- | ------------------------ |
+| Shield Integrity Capacitor | 50 to 500 HP   | seconds of active shield |
+| Shield Regulator           | 1 to 10 HP/s   | shield HP regenerated    |
+| Rear Jets (Endless only)   | 1x to 3x speed | seconds of thrust        |
+
+- The timed Shield power-up (key Q) stays (owner, D-04). "Shield-on
+  time" is time with the power-up active, and the shield regenerates
+  only during its cooldown. The Capacitor sets the shield's HP, the
+  Generators its absorption.
+- Rear Jets exist only in Endless, and the fairness suite (F1 to F11)
+  must stay green with them (owner, D-11). See P-07.
+
+Consumables (owner): Welding Tools (rarity 2, repairs existing hull
+damage only), Star Energy (rarity 4, recharges existing shield HP),
+Bullet (rarity 2, +1), Ammo Box (rarity 5, +5; today's Bullet Pack) and
+Battery Pack (rarity 5, +50). The amounts of Welding Tools and Star
+Energy are set by P-09.
+
+Rarity of the `k`-th upgrade of a component with `N` upgrades (owner):
+
+```text
+rarity(k) = Rmin + ((k - 1) / (N - 1)) * (Rmax - Rmin)   (N > 1)
+rarity(1) = Rmin                                          (N = 1)
+```
+
+The result keeps its decimals and is monotonic. Rarity stays separate
+from chance, cooldown and eligibility. Cooldown and recovery for any
+rarity come from today's table (`collectables.rarities`), interpolated
+between neighbouring integers (owner, D-06); a test pins rarities 1 to 8
+to today's values so existing spawns do not move. Rarities above 8 follow
+P-10.
+
+### 20.4 Damage resolution (Endless)
+
+One function resolves all player damage in Endless: contact, bullets,
+heavy shots, beams, boss shots and boss contact (owner). `D` is the
+incoming damage, `DA` the Shield Generator absorption, `S` the shield
+HP and `L` the Shield Generator level.
+
+1. Shield inactive or depleted: no absorption and no repair.
+2. `D < DA`: the hit bypasses absorption and goes to the hull. This is
+   the pack's rule as written (A-01); if Stage 5 tests show that it
+   breaks a fairness invariant, it returns to the owner.
+3. `D >= DA`: subtract `DA`, then apply the rest to `S`.
+4. The shield takes the rest without overflow: repair the hull by `L`,
+   capped at the hull maximum.
+5. Overflow reaches the hull: no repair.
+6. The rest is zero: repair only if the shield is active and operational.
+7. Armour Plating subtracts its reduction from hull damage once, after
+   the shield, and the hull loses at least 1 point per hit (D-05).
+
+The campaign keeps its rule: any hit costs one life (Section 5.3).
+
+### 20.5 Weapon tracks
+
+All tracks of a weapon progress at once from real use (owner): shots
+fired, beam energy drawn, and pulses fired by the player. Invalid fire
+attempts, pickups and secondary pulses never count. The value stays
+continuous on today's curve (`value = start + (best - start) * min(1,
+n / N) ^ 0.6`). The displayed rank is `min(10, floor(10 * n / N))`, one
+rank per 10 % of the goal, capped at 100 %.
+
+Goals: the pack's goals are recorded below but stay **provisional**.
+Stage 4 adds bot telemetry that reports the play time to each goal; the
+owner then sets the goals in `data/` (owner, D-07). With one run per
+player, a goal must be reachable within one long run.
+
+| Weapon     | Track               | Data id           | Pack goal | Values |
+| ---------- | ------------------- | ----------------- | --------- | ------ |
+| Projectile | Loading Belt        | `fireInterval`    | 10,000    | today  |
+| Projectile | Targeting Sensor    | `range`           | 15,000    | today  |
+| Projectile | Blaster Barrel      | `bulletSpeed`     | 20,000    | today  |
+| Projectile | Custom Projectiles  | `damage`          | 25,000    | today  |
+| Beam       | Laser Regulator     | `width`           | 300,000   | today  |
+| Beam       | Focus Adjuster      | `range`           | 450,000   | today  |
+| Beam       | Collider            | `reachSpeed`      | 675,000   | P-12   |
+| Beam       | Charging Chamber    | `energyUse`       | 1,050,000 | today  |
+| Beam       | Heat Sync           | `cooldown`        | 1,575,000 | today  |
+| Beam       | Laser Amplifier     | `damagePerSecond` | 2,750,000 | today  |
+| Ion Pulse  | Pulse Generator     | `radius`          | 5,000     | P-13   |
+| Ion Pulse  | Frequency Modulator | `expandSpeed`     | 7,500     | P-13   |
+| Ion Pulse  | Ionizer             | `damage`, `push`  | 15,000    | P-13   |
+| Ion Pulse  | Coolant Plasma      | `cooldown`        | 25,000    | P-13   |
+
+"Values: today" means the start and best values of today's track in
+`data/arsenal.json` stay; only the goal and the order change.
+
+- **Projectile** (owner, D-08): the pack's order, rate of fire first.
+  Today the range goal comes first (10,000) and the rate second (15,000).
+- **Beam** (owner, D-09): today's overheat chance and duration tracks
+  stay, beside the pack's six. "Beam speed" is the growth of the beam's
+  reach per second.
+- **Ion Pulse** (owner, D-10): the pack's four tracks replace today's
+  two. Their numbers are set by P-13.
+- **Star Power** keeps its two tracks; the pack does not mention it.
+- **Beam unlock** (owner): the Alien Laser collectable (rarity 8) becomes
+  eligible at Structural Integrity level 5 of the run and is picked up
+  once. Until then the beam is unavailable. Today it is available as
+  soon as the energy cell has capacity.
+- **Milestones** (owner): projectile damage rank 3 adds inner-wing
+  blasters, and rank 10 a third nose blaster. Beam damage rank 8 adds
+  the wing-tip lasers (today's `DualLaser`, which then no longer needs
+  its own 75,000 counter). At beam damage rank 10 the beams sweep 100
+  degrees rearward when powering down; the sweep speed is set by P-14.
+  Pulse Generator rank 10 reaches 45 % of the screen (P-11), plus 5 %
+  from Frequency Modulator rank 10. Ionizer rank 10 adds a half-strength
+  secondary pulse after the first one fades and adds 15 % to the
+  cooldown. Coolant Plasma removes up to 50 % of the base cooldown.
+- **Badges** keep their ids where a track keeps its meaning; a retired
+  badge is mapped in data and an earned badge is never taken away.
+
+### 20.6 Modular ship layers
+
+Draw order, back to front (owner): engine glow, engine, beam weapon,
+hull, projectile weapon modules, decal, shield. All layers share the
+ship transform (position and facing from the simulation) and use one
+mount table per style. The layer state is derived every frame from the
+world, never stored as a second truth.
+
+| Layer             | Variations | Driven by                    | Colour |
+| ----------------- | ---------- | ---------------------------- | ------ |
+| Hull              | 10         | Structural Integrity level   | Hull   |
+| Shield            | 10         | Shield Capacitor rank        | Hull   |
+| Engine            | 10         | Rear Jets rank               | Hull   |
+| Projectile weapon | 10 + mods  | Projectile damage rank       | Decal  |
+| Beam weapon       | 10 + mods  | Beam damage rank             | Decal  |
+| Ion Pulse effect  | by track   | Ion Pulse ranks              | Decal  |
+
+- The other projectile and beam tracks each drive their own module
+  (Loading Belt, Targeting Sensor, Blaster Barrel; Laser Regulator,
+  Focus Adjuster, Collider, Charging Chamber, Heat Sync), never one
+  merged sprite.
+- Which variation a level or rank shows is set by P-16. Mount
+  positions are approved by the owner from the Stage 7 layer sheet.
+- The shield's glow in the hull colour is set by P-17.
+
+### 20.7 Spawning
+
+The planned collectables join the Endless spawn table with the rarity of
+their next upgrade. Existing spawn priorities, the Quartermaster perk and
+the boss defeat drops keep working; the Quartermaster also works on
+decimal rarities. Planned collectable ids are listed in
+`docs/tracking/spawns-manifest.md`, Section 4.
+
+### 20.8 Approved proposals
+
+Each row answers a missing number or rule (M-01 to M-14, D-10, D-12).
+The owner approved all of them on 2026-12-13 ("as recommended"). The
+goal rows (P-01 to P-03) stay provisional until the D-07 telemetry
+reports play time, as recommended.
+
+| Id   | For        | Proposal                                              |
+| ---- | ---------- | ----------------------------------------------------- |
+| P-01 | M-01       | Capacitor goal: 3,600 s of active shield              |
+| P-02 | M-02       | Regulator goal: 50,000 HP regenerated (provisional)   |
+| P-03 | M-03       | Rear Jets goal: 36,000 s of thrust; no burst control  |
+| P-04 | C-04, D-05 | Armour Plating 0.9 per level, 9 at most; min hit 1    |
+| P-05 | M-04       | Thrusters: drag 1.2 / (1 - 0.05 x level), 2.4 at most |
+| P-06 | M-05, M-06 | Capacity `round(base + step x level)`, exact maximum  |
+| P-07 | C-12, M-03 | Rear Jets reach 3x only if F1 to F11 stay green       |
+| P-08 | C-05       | Structural Integrity +90 HP per level, 1,000 at most  |
+| P-09 | M-07       | Welding Tools repair 30 hull; Star Energy 50 shield   |
+| P-10 | M-08       | Rarity above 8: cooldown and recovery from a fit      |
+| P-11 | M-11       | "45 % of screen" means 45 % of the arena width        |
+| P-12 | M-09, M-10 | Beam reach speed 600 to 3,000 px/s                    |
+| P-13 | D-10, M-12 | Ion Pulse track values and the secondary pulse        |
+| P-14 | A-06       | Rank 10 beam sweep: 100 degrees over 1 s              |
+| P-15 | C-04       | `hullPlate`, `shieldUpgrade` become the new parts     |
+| P-16 | M-14       | Variation shown = `max(1, rank)`, for every layer     |
+| P-17 | C-13       | Shield glow in hull colour, with a light core rim     |
+| P-18 | M-13       | Campaign keeps lives; no shield or hull pools         |
+| P-19 | Magazine   | Campaign magazine unchanged (20, +20)                 |
+| P-20 | Spawning   | Adopt the pack's consumable rarities in Endless       |
+
+Reasoning:
+
+- **P-01 to P-03 (goals).** The Endless Shield power-up is active 15 s
+  of every 40 s, so 3,600 s of active shield is about 2.7 hours of
+  Endless play with the shield used on cooldown. 50,000 HP regenerated
+  takes at least 4 hours: at the Regulator's mean rate (5.5 HP/s) over
+  the 25 s cooldown of every 40 s cycle, with the shield always low.
+  36,000 s of thrust is about 10 hours of flying. All three are
+  placeholders until the D-07 telemetry measures real play. No burst
+  control is added: "propulsion" is the thrust input the game already
+  reads, so no new key is needed.
+- **P-04 (Armour Plating).** D-05 caps the reduction below the smallest
+  damage, so a hit always costs something. The smallest Endless damage
+  is a bullet's 10 (before sector growth), so the reduction stops at 9:
+  0.9 per level over 10 levels. The pack's 5 to 50 would reduce bullets,
+  heavy shots and contact to 1 from the first sectors on, which removes
+  most of the hull's danger. If the owner prefers the pack's 5 to 50,
+  the minimum of 1 still applies.
+- **P-05 (drift).** Coasting distance is speed divided by drag
+  (`physics.drag`, 1.2 today). Halving the drift doubles the drag, so
+  the reduction `0.05 x level` gives drag `1.2 / (1 - reduction)`: 2.4
+  at level 10. Braking drag (3.5) does not change.
+- **P-06 (capacity steps).** Magazine: 50 + 47.5 per level, rounded half
+  up (98, 145, 193, ..., 1,000). Energy cell: 50 + 49.5 per level
+  (100, 149, 199, ..., 5,000). Both reach the maximum exactly.
+- **P-07 (Rear Jets).** Speed changes spawn safety, mercy radius timing
+  and F1 to F11 (a 3x ship crosses the arena in 1.4 s). Stage 4 tests
+  the 3x value; if an invariant fails, the multiplier is capped at the
+  highest value that passes and the result goes to the owner.
+- **P-08 (hull).** The pack's 100 to 1,000 HP over 10 levels is 90 per
+  level. Today's hull reaches 500 in 40 pickups of +10.
+- **P-09 (repair amounts).** Today's Welding Set repairs 30 hull
+  (`hull.weldRepair`); keeping it avoids a balance change. Star Energy
+  restores 50 shield HP, the Capacitor's base value, so one pickup is
+  a full shield at the start of a run.
+- **P-10 (rarity above 8).** Cooldown times recovery stays between 510
+  and 595 across today's table, and a power fit over rarities 4 to 8
+  gives an exponent of 1.76. For a rarity `r > 8`:
+  `cooldown = 450 x (r / 8) ^ 1.76` and `recovery = 540 / cooldown`.
+  That gives rarity 9: 554 s, 0.98; rarity 12: 919 s, 0.59; rarity 15:
+  1,360 s, 0.40. Decimals between integers up to 8 are interpolated in
+  log space (rarity 7.5: 397 s, 1.43).
+- **P-11 (45 % of the screen).** The arena is 1,280 by 720. 45 % of the
+  width is a 576 px radius, plus 5 % (64 px) from the Frequency
+  Modulator: 640 px. At 640 px a pulse from the centre reaches both side
+  walls. The height (324 px) would be below today's best of 400 px.
+- **P-12 (beam reach speed).** Today the beam reaches its full length at
+  once. Proposal: the reach grows at 600 px/s at the start (0.5 s to the
+  start range of 300 px) and 3,000 px/s at best (0.49 s to 1,470 px),
+  so a longer beam does not feel slower.
+- **P-13 (Ion Pulse).** Pulse Generator radius 300 to 576 px (Endless
+  never goes below today's extended 300 px). Frequency Modulator: ring
+  expansion 0.75 s to 0.3 s, and +64 px at rank 10. Ionizer: damage 20
+  to 100 (today's values) and push of regular enemies 0 to 120 px;
+  bosses keep today's push to the ring's edge. Coolant Plasma: cooldown
+  20 s to 10 s. The Ionizer's rank 10 multiplies the cooldown by 1.15
+  after Coolant Plasma (11.5 s at best). The secondary pulse starts
+  0.25 s after the first ring fades, with half the damage and half the
+  push at the same radius, and never counts as a player pulse.
+- **P-14 (beam sweep).** 100 degrees per second keeps the sweep readable
+  and well under the snap rule. With Reduce motion the beams fade in
+  place instead.
+- **P-15 (retired collectables).** `hullPlate` becomes Structural
+  Elements and `shieldUpgrade` becomes the Shield Generator part, so no
+  two collectables raise the same value. Saves migrate their levels
+  (Stage 3).
+- **P-16 (variations).** A rank or level runs from 0 to 10, which is 11
+  states for 10 variations. Ranks 0 and 1 both show variation 1, and
+  rank 10 shows variation 10, so the final variation marks the maximum.
+- **P-17 (shield colour).** Today's shield is green (`#39ff14`). In the
+  hull colour, a dark custom hull would hide it, so the shield keeps a
+  light core rim like player shots (D-15).
+- **P-18 and P-19 (campaign).** D-13 keeps the campaign's look to the
+  base layers, and the campaign has lives, so it gets no pools and no
+  component progression. Its magazine stays 20 with +20 Ammo Storage.
+- **P-20 (consumable rarities).** The pack gives Welding Tools rarity 2
+  (today 3), Bullet 2 (today 4), Ammo Box 5 (today 7) and Battery Pack 5
+  (today 6). Adopting them makes consumables commoner in Endless; the
+  spawn manifest's measured totals are re-measured in Stage 4.
+
+### 20.9 Settled points
+
+All three were settled by the owner on 2026-12-13.
+
+- **O-01, the passive shield pool: confirmed.** The shield absorbs only
+  while the Shield power-up is active (damage rule 1) and regenerates
+  during its cooldown. Today's always-on Endless shield pool, which
+  regenerates after 3 s without damage, ends in Stage 5.
+- **O-02, perk names: renamed.** The perks `capacitor` and `plating`
+  share words with the Shield Integrity Capacitor and Armour Plating.
+  Their displayed names are now Reactor Booster (Pojačivač reaktora) and
+  Shield Booster (Pojačivač štita); the ids stay.
+- **O-03, reference art: supplied in part.** The owner supplied two
+  reference sheets (`docs/assets/references/`, see its README): ten
+  variations of every ship layer, and a style sheet of player ships,
+  enemies, bosses, projectiles, skills and explosions. They guide the
+  Futuristic style and the layer progression of every style. They are
+  references, not game assets: nothing in them ships until the owner
+  supplies production art with a recorded source and licence (D-16).
+  `Futuristic3D.jpg` itself is still not in the repository.

@@ -292,3 +292,29 @@ stopped.
 
 Kill scrap per 30 minutes: 135 bullets and 5 energy (the reactor kept the
 cell full, so energy scrap was rarely allowed).
+
+## 4. Planned Collectables (Not Implemented)
+
+Added 2026-12-13 by Stage 1 of `docs/modular-ship-prompt-pack.md`. The
+ids are **planned**, not in `COLLECTABLE_KINDS` yet. Rules:
+`docs/game-design-spec.md`, Section 20. The rarity of a component
+upgrade is that of its next level, from the formula in Section 20.3;
+rarities above 8 use the approved proposal P-10.
+
+| Planned kind        | Raises or restores           | Rarity  | Mode    |
+| ------------------- | ---------------------------- | ------- | ------- |
+| `structuralElement` | `structuralIntegrity` +1     | 4 to 12 | Endless |
+| `armourPlate`       | `armourPlating` +1           | 6 to 15 | Endless |
+| `shieldGenerator`   | `shieldGenerators` +1        | 5 to 15 | Endless |
+| `engineParts`       | `maneuveringThrusters` +1    | 6 to 15 | Endless |
+| `starEnergy`        | Shield HP (P-09)             | 4       | Endless |
+| `alienLaser`        | Beam unlock, once per run    | 8       | Endless |
+
+Planned changes to existing kinds (approved proposal P-20, Endless
+only):
+`weldingSet` rarity 2 (today 3), `bullet` 2 (today 4), `bulletPack` 5
+(today 7), `batteryPack` 5 (today 6). `ammoStorage` and `batteryBank`
+take the rarity of the next `ammoMagazine` and `energyCell` level.
+`hullPlate` and `shieldUpgrade` retire (P-15). A maxed component removes
+its kind from the table, and a pickup that became ineligible on the
+field is refused.
