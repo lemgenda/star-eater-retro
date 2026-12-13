@@ -101,6 +101,11 @@ export function blasterCard(world: World, keys: Readonly<Record<Action, KeyPair>
   };
 }
 
+/** The Alien Laser was picked up: the Nose Beam can fire (spec 20.5). */
+function beamCard(keys: Readonly<Record<Action, KeyPair>>): NoticeCard {
+  return { title: t('announce.unlocked', { power: t('reward.noseBeam') }), text: t('notice.noseBeam', { key: keyOf(keys.beam) }) };
+}
+
 export function upgradeCard(world: World, kind: Upgrade, kept: boolean): NoticeCard {
   return { title: t(UPGRADE_TITLE[kind], { value: upgradeValue(world, kind) }), text: t(kept ? 'notice.kept' : 'notice.notKept') };
 }
@@ -125,8 +130,8 @@ export function connectRunNotices(events: EventBus<GameEvents>, world: World, o:
       o.show(card);
       o.say(card.text);
     }),
-    events.on('weapon:unlocked', () => {
-      const card = blasterCard(world, o.keys());
+    events.on('weapon:unlocked', (e) => {
+      const card = e.weapon === 'starBlaster' ? blasterCard(world, o.keys()) : beamCard(o.keys());
       o.show(card);
       o.say(card.text);
     }),

@@ -3,7 +3,7 @@
  * Locked -> Ready -> Active -> Cooldown -> Ready.
  * Activations are edge triggered with an input buffer.
  */
-import { distance, normalize, sub, add, scale } from '../core/vec2.ts';
+import { distance, normalize, sub, add, scale, type Vec2 } from '../core/vec2.ts';
 import { damageBoss, damageBossBy, damageEnemy } from '../combat/damage.ts';
 import { clampToArena } from '../world/arena.ts';
 import { grantEnergyStorage } from '../weapons/energy-cell.ts';
@@ -46,36 +46,68 @@ function tick(world: World, id: 'shield' | 'ionPulse', state: PowerState, presse
       const playing = world.flow.phase === 'active' || world.flow.phase === 'bossFight';
       if (state.buffered <= 0 || !playing) return false;
       state.buffered = 0;
-      const duration = id === 'shield' ? shieldStats(world).duration : world.config.rules.powerups.ionPulse.expandTime;
+      const duration = id === 'shield' ? shieldStats(world).duration : ionPulseStats(world).expandTime;
       setStatus(world, id, state, 'active', duration);
       return true;
     }
   }
 }
 
-function fireIon(world: World): void {
+/**
+ * Fire a ring. A player pulse counts toward mastery; the secondary pulse
+ * (P-13) has `share` of the damage and push, the same radius, and never
+ * counts (spec 20.5).
+ */
+function fireIon(world: World, secondary = false): void {
   const p = world.config.rules.powerups.ionPulse;
+  const stats = ionPulseStats(world);
+  const share = secondary ? world.config.arsenal.ionPulse.secondary.share : 1;
   world.powers.pulseCounter += 1;
-  const radius = ionPulseStats(world).radius;
-  world.powers.ring = { radius: 0, maxRadius: radius, age: 0, pulseId: world.powers.pulseCounter };
+  world.powers.ring = {
+    radius: 0,
+    maxRadius: stats.radius,
+    age: 0,
+    pulseId: world.powers.pulseCounter,
+    expand: stats.expandTime,
+    damage: stats.damage * share,
+    push: stats.push * share,
+    secondary,
+  };
   world.player.glow = p.glow;
-  recordUse(world, 'ionPulses', 1);
-  world.events.enqueue('ion:fired', { radius });
+  if (!secondary) recordUse(world, 'ionPulses', 1);
+  world.events.enqueue('ion:fired', { radius: stats.radius, secondary });
+}
+
+/** Count down to a due secondary pulse and fire it. */
+function updateSecondary(world: World, dt: number): void {
+  const due = world.powers.secondaryIn;
+  if (due === null || world.powers.ring !== null) return;
+  world.powers.secondaryIn = due - dt;
+  if (world.powers.secondaryIn > 0) return;
+  world.powers.secondaryIn = null;
+  fireIon(world, true);
+}
+
+/** Push a regular enemy outward from the ring's centre by `push` pixels. */
+function pushEnemy(world: World, enemy: World['enemies'][number], center: Vec2, push: number): void {
+  if (push <= 0) return;
+  const dir = normalize(sub(enemy.pos, center));
+  enemy.pos = clampToArena(world.config.rules, add(enemy.pos, scale(dir, push)), enemy.def.size / 2).pos;
 }
 
 function updateRing(world: World, dt: number): void {
   const ring = world.powers.ring;
   if (ring === null) return;
-  const expand = world.config.rules.powerups.ionPulse.expandTime;
   ring.age += dt;
-  ring.radius = ring.maxRadius * Math.min(1, ring.age / expand);
+  ring.radius = ring.maxRadius * Math.min(1, ring.age / ring.expand);
   const center = world.player.pos;
-  const damage = ionPulseStats(world).damage;
+  const damage = ring.damage;
   for (const enemy of world.enemies) {
     if (enemy.dead || enemy.spawning > 0 || enemy.lastPulse === ring.pulseId) continue;
     if (distance(enemy.pos, center) <= ring.radius + enemy.def.size / 2) {
       enemy.lastPulse = ring.pulseId;
       damageEnemy(world, enemy, damage, 'ionPulse');
+      pushEnemy(world, enemy, center, ring.push);
     }
   }
   for (const proj of world.projectiles) {
@@ -96,7 +128,9 @@ function updateRing(world: World, dt: number): void {
       boss.pos = clampToArena(world.config.rules, pushed, boss.def.size / 2).pos;
     }
   }
-  if (ring.age >= expand) world.powers.ring = null;
+  if (ring.age < ring.expand) return;
+  world.powers.ring = null;
+  if (!ring.secondary && ionPulseStats(world).secondary) world.powers.secondaryIn = world.config.arsenal.ionPulse.secondary.delay;
 }
 
 export const powerupSystem: System = {
@@ -106,6 +140,7 @@ export const powerupSystem: System = {
     tick(world, 'shield', world.powers.shield, input.shieldPressed, dt);
     if (tick(world, 'ionPulse', world.powers.ionPulse, input.ionPressed, dt)) fireIon(world);
     updateRing(world, dt);
+    updateSecondary(world, dt);
     if (world.player.starPower > 0 && world.player.starPower <= dt) {
       world.events.enqueue('powerup:changed', { id: 'starPower', status: 'ready' });
     }

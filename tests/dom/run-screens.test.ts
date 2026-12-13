@@ -113,12 +113,22 @@ describe('run summary', () => {
 });
 
 describe('hangar detail', () => {
-  it('shows the best value and the uses still needed', () => {
-    const profile = { ...defaultProfile(), counters: { ...defaultProfile().counters, blasterShots: 10 } };
+  it('shows the rank, the best value and the uses still needed', () => {
+    const goal = cfg.arsenal.starBlaster.stats.fireInterval.milestone;
+    const profile = { ...defaultProfile(), counters: { ...defaultProfile().counters, blasterShots: goal * 0.35 } };
     new HangarModal(cfg, () => profile).render();
     const table = byId('hangar-tables', HTMLElement).querySelector('table');
     const row = table?.tBodies[0]?.rows[0];
-    expect(row?.cells).toHaveLength(6);
-    expect(row?.cells[4]?.textContent).toMatch(/^10 \/ [\d,]+ \(\d+%\), [\d,]+ to go$/);
+    expect(row?.cells).toHaveLength(7);
+    // Rank = min(10, floor(10 * n / N)) (spec 20.5).
+    expect(row?.cells[3]?.textContent).toBe('3 / 10');
+    expect(row?.cells[5]?.textContent).toMatch(/^[\d,]+ \/ [\d,]+ \(35%\), [\d,]+ to go$/);
+  });
+
+  it('lists each rank milestone with the rank that unlocks it', () => {
+    new HangarModal(cfg, defaultProfile).render();
+    const text = byId('hangar-tables', HTMLElement).textContent;
+    expect(text).toContain('Dual Laser wing beams');
+    expect(text).toContain('at Damage per second rank 8');
   });
 });

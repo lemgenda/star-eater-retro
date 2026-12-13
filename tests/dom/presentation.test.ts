@@ -122,7 +122,7 @@ describe('audio director', () => {
     events.emit('powerup:changed', { id: 'starPower', status: 'active' });
     events.emit('powerup:changed', { id: 'starPower', status: 'ready' });
     events.emit('powerup:unlocked', { id: 'radar' });
-    events.emit('ion:fired', { radius: 100 });
+    events.emit('ion:fired', { radius: 100, secondary: false });
     events.emit('radar:ping', { positions: [], lead: 1 });
     events.emit('boss:damaged', { boss: 'cosmicHorror', hp: 9, max: 10, amount: 1 });
     events.emit('boss:attack', { boss: 'cosmicHorror', attack: 'summon' });

@@ -64,12 +64,22 @@ const componentCanRise: SpawnRule = (world, kind) => {
   return part !== undefined && !isMaxed(world, part);
 };
 
+/** The Alien Laser: once a run, in Endless, from its Structural Integrity level (spec 20.5). */
+const alienLaserDue: SpawnRule = (world) => {
+  const unlock = world.config.arsenal.noseBeam.unlock;
+  return world.run.mode === 'endless' && !world.run.arsenal.alienLaser && world.run.components.structuralIntegrity >= unlock.structuralIntegrityLevel;
+};
+
+/** Energy only helps a ship that can fire the beam. */
+const beamUnlocked: SpawnRule = (world) => world.run.mode !== 'endless' || world.run.arsenal.alienLaser;
+
 /** Extra rules for single kinds. */
 const KIND_SPAWN_RULES: Readonly<Partial<Record<CollectableKind, readonly SpawnRule[]>>> = {
   bullet: [magazineHasRoom],
   bulletPack: [magazineHasRoom],
   ammoStorage: [magazineCanGrow],
-  batteryPack: [energyHasRoom],
+  batteryPack: [beamUnlocked, energyHasRoom],
+  alienLaser: [alienLaserDue],
   batteryBank: [energyCanGrow],
   weldingSet: [hullDamaged],
   hullPlate: [hullCanGrow],

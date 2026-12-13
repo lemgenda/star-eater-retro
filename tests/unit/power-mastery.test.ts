@@ -50,7 +50,7 @@ describe('Ion Pulse growth (design Section 4.3)', () => {
   it('keeps campaign values in the campaign', () => {
     const w = campaignWorld();
     recordUse(w, 'ionPulses', 400);
-    expect(ionPulseStats(w)).toEqual(ionStats(w));
+    expect(ionPulseStats(w)).toEqual({ ...ionStats(w), expandTime: w.config.rules.powerups.ionPulse.expandTime, push: 0, secondary: false });
   });
 
   it('grows radius and damage in Endless Mode, never below the campaign value', () => {

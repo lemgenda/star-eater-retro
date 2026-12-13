@@ -1,15 +1,17 @@
 /**
- * The Nose Beam laser (design Section 4.2), Endless Mode only. Held to fire:
- * a sweep lasts while the beam is held, up to its duration and while energy
- * lasts, then the beam cools down. When a sweep ends an overheat roll may
- * lock it for `overheatLock` cooldowns. Every energy unit drawn counts
- * toward the beam's mastery; the reactor recharges the cell between
- * sweeps. With the Dual Laser badge two wing beams at
- * the best stats fire alongside, each drawing its own energy.
+ * The Nose Beam laser (design Section 4.2, spec 20.5), Endless Mode only,
+ * once the Alien Laser has been picked up. Held to fire: a sweep lasts
+ * while the beam is held, up to its duration and while energy lasts, then
+ * the beam cools down; its reach grows at `reachSpeed` from the nose. When
+ * a sweep ends an overheat roll may lock it for `overheatLock` cooldowns.
+ * Every energy unit drawn counts toward the beam's mastery; the reactor
+ * recharges the cell between sweeps. From beam damage rank 8 (the Dual
+ * Laser) two wing beams at the best stats fire alongside, each drawing its
+ * own energy.
  */
 import { add, distPointSegment, fromAngle, scale } from '../core/vec2.ts';
 import { damageBossBy, damageEnemy } from '../combat/damage.ts';
-import { recordUse } from '../mastery/mastery-tracker.ts';
+import { hasMilestone, recordUse } from '../mastery/mastery-tracker.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { NoseBeamState, NoseBeamStatus, System, World } from '../world/types.ts';
 import { drawEnergy, runReactor } from './energy-cell.ts';
@@ -26,9 +28,9 @@ export interface BeamSegment {
 
 const playing = (world: World): boolean => world.flow.phase === 'active' || world.flow.phase === 'bossFight';
 
-/** Whether this run can fire the beam at all: Endless Mode with an energy cell. */
+/** Whether this run can fire the beam at all: Endless Mode, the Alien Laser and an energy cell. */
 export const hasNoseBeam = (world: World): boolean =>
-  world.run.mode === 'endless' && world.run.arsenal.energyCapacity > 0;
+  world.run.mode === 'endless' && world.run.arsenal.alienLaser && world.run.arsenal.energyCapacity > 0;
 
 export function resetBeam(beam: NoseBeamState): void {
   beam.status = 'ready';
@@ -38,12 +40,13 @@ export function resetBeam(beam: NoseBeamState): void {
 
 function segment(world: World, stats: BeamStats, offset: number): BeamSegment {
   const p = world.player;
+  const reach = Math.min(stats.range, stats.reachSpeed * world.run.arsenal.beam.timer);
   const dir = fromAngle(p.facing);
   const side = fromAngle(p.facing + Math.PI / 2, offset);
   const from = add(add(p.pos, scale(dir, world.config.rules.player.size / 2)), side);
   return {
     from,
-    to: add(from, scale(dir, stats.range)),
+    to: add(from, scale(dir, reach)),
     width: stats.width,
     damagePerSecond: stats.damagePerSecond,
     energyUse: stats.energyUse,
@@ -69,7 +72,7 @@ function setStatus(world: World, status: NoseBeamStatus, timer: number, overheat
 }
 
 function startSweep(world: World): void {
-  const dual = world.run.mastery.badges.has(world.config.arsenal.noseBeam.dualLaser.badge);
+  const dual = hasMilestone(world, 'beamEnergy', 'dualLaser');
   world.run.arsenal.beam.dual = dual;
   setStatus(world, 'firing', 0);
   const s = beamSegments(world)[0];
@@ -102,13 +105,13 @@ function burn(world: World, s: BeamSegment, dt: number, share: number): void {
 
 function fireTick(world: World, dt: number): void {
   const beam = world.run.arsenal.beam;
+  beam.timer += dt;
   const segments = beamSegments(world);
   const wanted = segments.reduce((sum, s) => sum + s.energyUse * dt, 0);
   const drawn = drawEnergy(world, wanted);
   if (drawn > 0) recordUse(world, 'beamEnergy', drawn);
   const share = wanted > 0 ? drawn / wanted : 0;
   for (const s of segments) burn(world, s, dt, share);
-  beam.timer += dt;
 }
 
 export const noseBeamSystem: System = {

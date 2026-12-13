@@ -34,6 +34,134 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.45.0] - 2026-12-13
+
+#### Features & Architecture (v0.45.0)
+
+- **[FEAT] Mastery: Weapon Tracks, Ranks and Milestones, Prompt Pack
+  Stage 6**
+  (`data/arsenal.json`, `js/modules/config/arsenal-schema.ts`,
+  `js/modules/mastery/mastery-curve.ts`,
+  `js/modules/mastery/mastery-tracker.ts`,
+  `js/modules/mastery/mastery-tracks.ts`)
+  - **Mechanism**: every track sits in goal order with its start, best
+    and goal; `masteryRank` gives `min(10, floor(10 * n / N))` and the
+    value stays continuous on the 0.6 curve. Each weapon lists rank
+    `milestones` (`id`, `track`, `rank`, optional `badge`);
+    `hasMilestone` holds when the rank is reached or its badge was
+    earned, so an earned badge keeps its effect. `recordUse` ignores
+    amounts of 0 or less and awards milestone badges at their rank.
+  - **Control Planes**: `#dlg-hangar` gains a rank column and one row per
+    milestone (`hangar.rank`, `hangar.milestone.<id>`,
+    `hangar.milestone.at`).
+  - **Invariants & Config**: `masteryRanks` 10. Projectile goals
+    10,000 to 25,000, rate of fire first (D-08). Beam: width, range, the
+    new `reachSpeed` (600 to 3,000 px/s), energy use, cooldown and
+    damage at the pack's goals divided by 100 (3,000 to 27,500);
+    overheat chance and duration keep 13,000 and 19,000 (D-09).
+    `DualLaser` comes at beam damage rank 8 (22,000) instead of 75,000.
+    `game-config.ts` checks milestone ranks and ids.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Power-ups: Ion Pulse Tracks and Secondary Pulse**
+  (`js/modules/powerups/power-stats.ts`,
+  `js/modules/powerups/powerup-system.ts`, `js/modules/stats/stat-tracker.ts`)
+  - **Mechanism**: in Endless the Pulse Generator (radius 300 to
+    576 px), Frequency Modulator (`expandTime` 0.75 to 0.3 s), Ionizer
+    (damage 20 to 100, push of regular enemies 0 to 120 px) and Coolant
+    Plasma (cooldown 20 to 10 s) replace the campaign values. Each ring
+    carries its own expansion, damage and push. Expansion rank 10 adds
+    64 px (`pulseReach`); damage rank 10 (`secondaryPulse`) fires a ring
+    0.25 s after a player ring fades, with half the damage and push,
+    and multiplies the cooldown by 1.15.
+  - **Control Planes**: the Ion Pulse key binding (`ion`).
+  - **Invariants & Config**: goals 250 to 1,250, the pack's divided by
+    20 (D-10, P-13). `ion:fired` carries `secondary`; the secondary ring
+    counts neither for mastery nor for `skills.ionPulse`. The campaign
+    keeps its fixed pulse with no push.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Weapons: Alien Laser Unlocks the Nose Beam**
+  (`js/modules/weapons/nose-beam.ts`,
+  `js/modules/collectables/pickup-effects.ts`,
+  `js/modules/collectables/spawn-rules.ts`, `data/endless.json`)
+  - **Mechanism**: `hasNoseBeam` needs `run.arsenal.alienLaser`. The
+    `alienLaser` pickup sets it once and emits
+    `weapon:unlocked { weapon: 'noseBeam' }`, shown as a notice card and
+    announced. The beam's reach grows from the nose at `reachSpeed`
+    during a sweep.
+  - **Control Planes**: the beam key binding (`beam`).
+  - **Invariants & Config**: `noseBeam.unlock` (`alienLaser`, Structural
+    Integrity level 5). The Endless table lists `alienLaser` at rarity 8
+    while it is not held; a Battery Pack now needs the beam. The run
+    snapshot stores `alienLaser`; a snapshot without it keeps the beam
+    if it had an energy cell.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Endless: Capacitor, Regulator and Rear Jets Grow With Use**
+  (`js/modules/endless/ship-mastery.ts`, `js/modules/endless/survival.ts`,
+  `js/modules/player/player-system.ts`, `shared/progress-contract.ts`)
+  - **Mechanism**: three mastery tracks fed by the new counters
+    `shieldSeconds` (active shield), `shieldRegenerated` (shield HP
+    regenerated) and `thrustSeconds` (thrust while playing), all counted
+    in Endless only. `fitShieldMastery` raises the pool's maximum to
+    the Capacitor (50 to 500 HP) and its rate to the Regulator (1 to
+    10 HP/s), never down and without refilling; `jetsMultiplier`
+    scales thrust and top speed 1x to 3x.
+  - **Control Planes**: movement and the Shield power-up (`shield`).
+  - **Invariants & Config**: goals 3,600 s, 50,000 HP and 18,000 s.
+    `shield.start` 50 and `shield.regen` 1 in `data/endless.json` equal
+    the tracks' starts (checked in `game-config.ts`). The hangar wire
+    schema loads the new counters as 0.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.45.0)
+
+- **[BOUNDARY] Balance: Goals Provisional, Two Unmeasured**
+  (`tests/helpers/telemetry.ts`)
+  - **Limitation**: bot telemetry over 30 minutes, seeds 1 to 3, puts
+    the gun goals at 8.8 to 23.0 h, the Ion Pulse at 1.4 to 7.3 h, the
+    Capacitor at 2.9 to 3.1 h and the Rear Jets at about 10 h. The bot
+    is invincible and never fires the beam, so the Regulator and the
+    beam goals have no measurement. All goals stay the owner's to
+    change in `data/arsenal.json`.
+  - **Enforcement**: `tests/unit/balance.test.ts` keeps the beam goals
+    within 0.4 to 11 h of reactor income.
+
+- **[BOUNDARY] Balance: A Fresh Endless Ship Has 150 HP**
+  (`tests/unit/balance.test.ts`)
+  - **Limitation**: with the Capacitor starting the shield at 50 HP, the
+    guards are 10 bullets up to sector 50, 7 at sector 100 and 3 boss
+    contacts at sector 1 (they were 10 to sector 100 and 4).
+  - **Enforcement**: the three survival guards in the balance test.
+
+- **[BOUNDARY] Simulation: Rear Jets at 3x Keep Fairness**
+  (`tests/integration/simulation.test.ts`)
+  - **Limitation**: P-07 asks for a cap if a 3x ship breaks an
+    invariant. The bot plays Endless for 90 s at 3x and F1, F4, F8 and
+    F10 hold, so no cap is applied.
+  - **Enforcement**: "P-07: F1, F4, F8 and F10 hold in Endless with the
+    Rear Jets at 3x".
+
+- **[BOUNDARY] Tests: Weapon Mastery Coverage**
+  (`tests/unit/weapon-mastery.test.ts`, `tests/unit/nose-beam.test.ts`)
+  - **Limitation**: covers rank thresholds, continuous values,
+    simultaneous progress, real-use counting (no empty trigger, no
+    pickups, no secondary pulse), milestones, the Ion Pulse tracks,
+    push, cooldowns and secondary pulse, the ship components, the beam
+    reach and the Alien Laser gate and spawn rule, and run reset.
+  - **Enforcement**: Vitest, 15 new tests in `weapon-mastery.test.ts`
+    and 3 in `nose-beam.test.ts`.
+
+#### Terminology & Glossary (v0.45.0)
+
+- **[TERM] Rank milestone**: something a track's rank unlocks, such as
+  the Dual Laser at beam damage rank 8 (`milestones` in
+  `data/arsenal.json`, `hasMilestone`).
+- **[TERM] Secondary pulse**: the Ionizer's half-strength follow-up
+  ring, which never counts as a player pulse
+  (`js/modules/powerups/powerup-system.ts`).
+
 ### [v0.44.0] - 2026-12-13
 
 #### Features & Architecture (v0.44.0)

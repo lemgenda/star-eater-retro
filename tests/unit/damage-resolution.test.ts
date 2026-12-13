@@ -18,7 +18,7 @@ const rules = config().endless;
 
 /** A pool of 100 shield and a hull of 100 out of 200, so repairs have room. */
 function pool(): HealthPool {
-  const p = newHealthPool(rules, { shieldMax: 0, shieldRegen: 0, hullMax: 200 });
+  const p = newHealthPool(rules, { shieldMax: 100, shieldRegen: 0, hullMax: 200 });
   p.hull = 100;
   return p;
 }
@@ -172,7 +172,7 @@ describe('every Endless damage source goes through resolution', () => {
   it('the invincible option still blocks every hit', () => {
     const w = newWorld({ mode: 'endless', invincible: true });
     expect(resolvePlayerHit(w, 'projectile', null, 50)).toBe('absorbed');
-    expect(w.player.health).toMatchObject({ shield: 100, hull: 100 });
+    expect(w.player.health).toMatchObject({ shield: rules.shield.start, hull: 100 });
   });
 });
 

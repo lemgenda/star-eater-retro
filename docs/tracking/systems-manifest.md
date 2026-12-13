@@ -313,7 +313,10 @@ Endless run" (`#dlg-new-run`) drops it. `run.resetMastery`
 (`data/endless.json`) is the D-03 switch. Built in v0.43.0: run
 components (`js/modules/endless/components.ts`), kept in the snapshot
 from format 2 on; a format 1 snapshot migrates its capacities to
-levels. The `alienLaser` unlock arrives with Stage 6.
+levels. Built in v0.45.0: the `alienLaser` unlock
+(`run.arsenal.alienLaser`, kept in the snapshot; a run saved before it
+keeps the beam it could fire) and the three new counters
+`shieldSeconds`, `shieldRegenerated` and `thrustSeconds`.
 
 ### 4.3 Presentation Styles (Planned)
 

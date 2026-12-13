@@ -15,10 +15,12 @@ import { config, newWorld } from '../helpers/world.ts';
 const beamRules = config().arsenal.noseBeam;
 const ENDLESS_START = campaignEnd(config()) + 1;
 
+/** An Endless world whose Alien Laser is already picked up (spec 20.5). */
 function endlessWorld(): World {
   const w = newWorld({ mode: 'endless', startLevel: ENDLESS_START });
   w.flow.phase = 'active';
   w.enemies = [];
+  w.run.arsenal.alienLaser = true;
   return w;
 }
 
@@ -99,11 +101,56 @@ describe('Nose Beam (design Section 4.2)', () => {
     hold(w, true);
     noseBeamSystem.update(w, 0);
     expect(w.run.arsenal.beam.status).toBe('firing');
-    noseBeamSystem.update(w, 0.1);
-    expect(near.hp).toBeCloseTo(hp - 3);
+    // The reach grows at 600 px/s (P-12): 180 px after 0.3 s, past the near enemy only.
+    noseBeamSystem.update(w, 0.3);
+    expect(near.hp).toBeCloseTo(hp - 9);
     expect(far.hp).toBe(hp);
-    expect(w.run.arsenal.energy).toBeCloseTo(49);
-    expect(w.run.mastery.counters.beamEnergy).toBeCloseTo(1);
+    expect(w.run.arsenal.energy).toBeCloseTo(47);
+    expect(w.run.mastery.counters.beamEnergy).toBeCloseTo(3);
+  });
+
+  it('grows its reach from the nose at the reach speed, up to its range (P-12)', () => {
+    const w = endlessWorld();
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    noseBeamSystem.update(w, 0.1);
+    const reach = (): number => {
+      const s = beamSegments(w)[0];
+      if (s === undefined) throw new Error('no beam');
+      return Math.hypot(s.to.x - s.from.x, s.to.y - s.from.y);
+    };
+    expect(reach()).toBeCloseTo(beamStats(w).reachSpeed * 0.1);
+    expect(beamStats(w).reachSpeed).toBeLessThan(beamRules.stats.reachSpeed.start * 1.05);
+    noseBeamSystem.update(w, 0.5);
+    expect(reach()).toBeCloseTo(beamStats(w).range);
+  });
+
+  it('stays unavailable until the Alien Laser is picked up, once a run (spec 20.5)', () => {
+    const w = endlessWorld();
+    w.run.arsenal.alienLaser = false;
+    expect(hasNoseBeam(w)).toBe(false);
+    hold(w, true);
+    noseBeamSystem.update(w, 0.1);
+    expect(w.run.arsenal.beam.status).toBe('ready');
+    const unlocked: string[] = [];
+    w.events.on('weapon:unlocked', (e) => unlocked.push(e.weapon));
+    collect(w, spawnCollectable(w, 'alienLaser', { x: 100, y: 100 }));
+    collect(w, spawnCollectable(w, 'alienLaser', { x: 100, y: 100 }));
+    w.events.flush();
+    expect(unlocked).toEqual(['noseBeam']);
+    expect(hasNoseBeam(w)).toBe(true);
+  });
+
+  it('offers the Alien Laser only from Structural Integrity level 5, and never twice', () => {
+    const w = endlessWorld();
+    w.run.arsenal.alienLaser = false;
+    w.run.spawnTable.clocks.alienLaser = { sinceSpawn: 1e6, misses: 0 };
+    w.run.components.structuralIntegrity = beamRules.unlock.structuralIntegrityLevel - 1;
+    expect(isEligible(w, 'alienLaser')).toBe(false);
+    w.run.components.structuralIntegrity = beamRules.unlock.structuralIntegrityLevel;
+    expect(isEligible(w, 'alienLaser')).toBe(true);
+    w.run.arsenal.alienLaser = true;
+    expect(isEligible(w, 'alienLaser')).toBe(false);
   });
 
   it('cools down after release, or after the full sweep', () => {
@@ -147,9 +194,9 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(c.run.arsenal.beam.status).toBe('ready');
   });
 
-  it('adds two wing beams with the Dual Laser badge', () => {
+  it('adds two wing beams at beam damage rank 8, the Dual Laser', () => {
     const w = endlessWorld();
-    recordUse(w, 'beamEnergy', beamRules.dualLaser.milestone);
+    recordUse(w, 'beamEnergy', (beamRules.stats.damagePerSecond.milestone * 8) / 10);
     expect(w.run.mastery.badges.has('DualLaser')).toBe(true);
     addEnergy(w, 50);
     hold(w, true);

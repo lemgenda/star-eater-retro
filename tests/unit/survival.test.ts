@@ -43,7 +43,8 @@ const wear = (pool: HealthPool, amount: number): void => {
 
 describe('health pool (design Section 5.1)', () => {
   it('starts full at the base values and keeps hangar upgrades', () => {
-    expect(newHealthPool(rules, NO_SHIP)).toMatchObject({ shield: 100, shieldMax: 100, shieldRegen: 4, hull: 100, hullMax: 100 });
+    // The Capacitor and Regulator start values (spec 20.3).
+    expect(newHealthPool(rules, NO_SHIP)).toMatchObject({ shield: 50, shieldMax: 50, shieldRegen: 1, hull: 100, hullMax: 100 });
     expect(newHealthPool(rules, { shieldMax: 200, shieldRegen: 6, hullMax: 1200 })).toMatchObject({
       shield: 200,
       shieldRegen: 6,
@@ -54,11 +55,11 @@ describe('health pool (design Section 5.1)', () => {
 
   it('regenerates the shield only while the Shield power-up recharges, never the hull (O-01)', () => {
     const pool = newHealthPool(rules, NO_SHIP);
-    wear(pool, 150);
+    wear(pool, 100);
     regenPool(pool, 5, false);
     expect(pool.shield).toBe(0);
     regenPool(pool, 1.1, true);
-    expect(pool.shield).toBeCloseTo(4 * 1.1);
+    expect(pool.shield).toBeCloseTo(rules.shield.regen * 1.1);
     expect(pool.hull).toBe(50);
   });
 
@@ -85,12 +86,12 @@ describe('Endless damage (design Section 5.2)', () => {
   it('takes a hit on the hull with the shield down, and through the shield with the Shield power-up (O-01)', () => {
     const w = endlessWorld();
     expect(resolvePlayerHit(w, 'projectile', null, 10)).toBe('damaged');
-    expect(poolOf(w)).toMatchObject({ shield: 100, hull: 90 });
+    expect(poolOf(w)).toMatchObject({ shield: 50, hull: 90 });
     expect(w.player.lives).toBe(1);
     w.powers.shield.status = 'active';
     expect(resolvePlayerHit(w, 'projectile', null, 10)).toBe('damaged');
     // Shield Generators at level 0 absorb 1 (DA) and repair nothing.
-    expect(poolOf(w)).toMatchObject({ shield: 91, hull: 90 });
+    expect(poolOf(w)).toMatchObject({ shield: 41, hull: 90 });
   });
 
   it('gives body contact a 0.5 s grace period', () => {
@@ -214,13 +215,13 @@ describe('Endless spawn table and ship pickups (design Section 9)', () => {
   it('repairs, plates and upgrades the ship', () => {
     const w = endlessWorld();
     const pool = poolOf(w);
-    wear(pool, 160);
+    wear(pool, 110);
     collect(w, spawnCollectable(w, 'weldingSet', { x: 100, y: 100 }));
     expect(pool.hull).toBe(70);
     collect(w, spawnCollectable(w, 'hullPlate', { x: 100, y: 100 }));
     expect(pool).toMatchObject({ hull: 80, hullMax: 110 });
     collect(w, spawnCollectable(w, 'shieldUpgrade', { x: 100, y: 100 }));
-    expect(pool.shieldMax).toBe(110);
-    expect(pool.shieldRegen).toBeCloseTo(4.4);
+    expect(pool.shieldMax).toBe(60);
+    expect(pool.shieldRegen).toBeCloseTo(1.4);
   });
 });

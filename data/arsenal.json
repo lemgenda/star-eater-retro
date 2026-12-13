@@ -1,41 +1,64 @@
 {
   "masteryExponent": 0.6,
+  "masteryRanks": 10,
   "starBlaster": {
     "unlock": { "fromLevel": 61, "toLevel": 74, "startChance": 0.1, "appearAfter": [3, 12] },
     "magazine": { "unlockCapacity": 20, "storageStep": 20, "maxCapacity": 1000 },
     "fabricatorInterval": 2,
     "shot": { "radius": 4, "maxShots": 24 },
     "stats": {
-      "range": { "start": 200, "best": 1470, "milestone": 10000, "badge": "UltraLongRange" },
-      "fireInterval": { "start": 1, "best": 0.1, "milestone": 15000, "badge": "FullBurst" },
+      "fireInterval": { "start": 1, "best": 0.1, "milestone": 10000, "badge": "FullBurst" },
+      "range": { "start": 200, "best": 1470, "milestone": 15000, "badge": "UltraLongRange" },
       "bulletSpeed": { "start": 400, "best": 1600, "milestone": 20000, "badge": "SupersonicAmmo" },
       "damage": { "start": 10, "best": 40, "milestone": 25000, "badge": "StarCoreAmmo" }
-    }
+    },
+    "milestones": [
+      { "id": "innerWingBlasters", "track": "damage", "rank": 3 },
+      { "id": "thirdNoseBlaster", "track": "damage", "rank": 10 }
+    ]
   },
   "noseBeam": {
+    "unlock": { "collectable": "alienLaser", "structuralIntegrityLevel": 5 },
     "energy": { "unlockCapacity": 50, "bankStep": 50, "maxCapacity": 5000, "reactorRegen": 2 },
     "overheatLock": 3,
     "stats": {
-      "range": { "start": 300, "best": 1470, "milestone": 5000, "badge": "LongBeam" },
-      "width": { "start": 6, "best": 24, "milestone": 6500, "badge": "WideBeam" },
-      "energyUse": { "start": 10, "best": 4, "milestone": 9000, "badge": "EnergyEfficient" },
+      "width": { "start": 6, "best": 24, "milestone": 3000, "badge": "WideBeam" },
+      "range": { "start": 300, "best": 1470, "milestone": 4500, "badge": "LongBeam" },
+      "reachSpeed": { "start": 600, "best": 3000, "milestone": 6750 },
+      "energyUse": { "start": 10, "best": 4, "milestone": 10500, "badge": "EnergyEfficient" },
+      "cooldown": { "start": 8, "best": 2, "milestone": 15750, "badge": "HotThenNot" },
+      "damagePerSecond": { "start": 30, "best": 120, "milestone": 27500, "badge": "IntenseHeat" },
       "overheatChance": { "start": 0.25, "best": 0.03, "milestone": 13000, "badge": "HeatSink" },
-      "duration": { "start": 2, "best": 6, "milestone": 19000, "badge": "LongSweep" },
-      "cooldown": { "start": 8, "best": 2, "milestone": 28000, "badge": "HotThenNot" },
-      "damagePerSecond": { "start": 30, "best": 120, "milestone": 40000, "badge": "IntenseHeat" }
+      "duration": { "start": 2, "best": 6, "milestone": 19000, "badge": "LongSweep" }
     },
-    "dualLaser": { "milestone": 75000, "badge": "DualLaser" }
+    "milestones": [
+      { "id": "dualLaser", "track": "damagePerSecond", "rank": 8, "badge": "DualLaser" },
+      { "id": "rearSweep", "track": "damagePerSecond", "rank": 10 }
+    ],
+    "rearSweep": { "degrees": 100, "seconds": 1 }
   },
   "ionPulse": {
     "stats": {
-      "damage": { "start": 20, "best": 100, "milestone": 400 },
-      "radius": { "start": 225, "best": 400, "milestone": 250 }
-    }
+      "radius": { "start": 300, "best": 576, "milestone": 250 },
+      "expandTime": { "start": 0.75, "best": 0.3, "milestone": 375 },
+      "damage": { "start": 20, "best": 100, "milestone": 750 },
+      "push": { "start": 0, "best": 120, "milestone": 750 },
+      "cooldown": { "start": 20, "best": 10, "milestone": 1250 }
+    },
+    "milestones": [
+      { "id": "pulseReach", "track": "expandTime", "rank": 10 },
+      { "id": "secondaryPulse", "track": "damage", "rank": 10 }
+    ],
+    "reachBonus": 64,
+    "secondary": { "delay": 0.25, "share": 0.5, "cooldownFactor": 1.15 }
   },
   "starPower": {
     "stats": {
       "damagePerSecond": { "start": 50, "best": 200, "milestone": 1200 },
       "auraRadius": { "start": 24, "best": 60, "milestone": 800 }
     }
-  }
+  },
+  "shieldCapacitor": { "stats": { "capacity": { "start": 50, "best": 500, "milestone": 3600 } } },
+  "shieldRegulator": { "stats": { "regen": { "start": 1, "best": 10, "milestone": 50000 } } },
+  "rearJets": { "stats": { "speed": { "start": 1, "best": 3, "milestone": 18000 } } }
 }

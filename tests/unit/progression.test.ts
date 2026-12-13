@@ -190,6 +190,6 @@ describe('level flow and checkpoints', () => {
     expect(w.run.continues).toBe(1);
     // Endless has no lives: a continue refits a full shield and hull (design 5.1).
     expect(w.player.lives).toBe(1);
-    expect(w.player.health).toMatchObject({ shield: 100, hull: 100 });
+    expect(w.player.health).toMatchObject({ shield: w.config.endless.shield.start, hull: 100 });
   });
 });

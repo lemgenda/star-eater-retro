@@ -70,8 +70,8 @@ export class Announcer {
       events.on('beam:changed', (e) => {
         if (e.overheated) this.say(t('announce.overheated'));
       }),
-      events.on('weapon:unlocked', () => {
-        this.say(t('announce.unlocked', { power: t('reward.starBlaster') }));
+      events.on('weapon:unlocked', (e) => {
+        this.say(t('announce.unlocked', { power: t(e.weapon === 'starBlaster' ? 'reward.starBlaster' : 'reward.noseBeam') }));
       }),
       events.on('level:cleared', () => {
         this.say(t('announce.cleared'));

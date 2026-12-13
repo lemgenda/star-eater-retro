@@ -204,6 +204,7 @@ for the rarity shown.
 | `shieldGenerator`   | 5      | 190  | 2.8   | 29    | 190 | 641   | 15   |
 | `armourPlate`       | 6      | 265  | 2     | 40    | 265 | 881   | 15   |
 | `engineParts`       | 6      | 265  | 2     | 40    | 265 | 881   | 15   |
+| `alienLaser`        | 8      | 450  | 1.2   | 67    | 450 | 1,471 | -    |
 
 At rarity 12 an item cools for 919 s with 0.59 recovery, at rarity 15
 for 1,360 s with 0.40 (P-10). Welding Sets need a damaged hull and
@@ -214,8 +215,8 @@ consumables (`weldingSet`, `bullet`, `batteryPack`, `bulletPack`,
 
 `hullPlate` and `shieldUpgrade` left the Endless table in v0.43.0
 (P-15): Structural Elements and Shield Generators replace them.
-`alienLaser` has its kind, art and names but no table entry until the
-weapon mastery stage (spec 20.5).
+`alienLaser` joined the table in v0.45.0 (spec 20.5): it is eligible
+from Structural Integrity level 5 until it is picked up, once a run.
 
 #### Endless Item Benefits and Rules
 
@@ -228,7 +229,7 @@ weapon mastery stage (spec 20.5).
 | `starEnergy`        | Restores 50 shield                | none               |
 | `saveToken`         | +1 save token, up to 5            | signed in, below 5 |
 | `loadToken`         | +1 load token, up to 5            | signed in, below 5 |
-| `batteryPack`       | +50 energy                        | cell not full      |
+| `batteryPack`       | +50 energy                        | beam, room in cell |
 | `bulletPack`        | +5 bullets                        | magazine not full  |
 | `structuralElement` | Structural Integrity +1, hull +90 | below level 10     |
 | `armourPlate`       | Armour Plating +1                 | below level 10     |
@@ -236,11 +237,14 @@ weapon mastery stage (spec 20.5).
 | `engineParts`       | Thrusters +1, drift -5 %          | below level 10     |
 | `ammoStorage`       | Ammo Magazine +1, about +47.5     | below level 20     |
 | `batteryBank`       | Energy Cell +1, about +49.5       | below level 100    |
+| `alienLaser`        | Unlocks the Nose Beam             | SI 5, not yet held |
 
 A component pickup that reaches the field and finds its component at
 the maximum is refused: it disappears with no effect and the event
-`collectable:refused`. Armour Plating and Shield Generators change
-damage from Stage 5 (spec 20.4); until then they are levels only. Lives
+`collectable:refused`. Armour Plating and Shield Generators act in
+damage resolution since v0.44.0 (spec 20.4). A Battery Pack needs the
+Nose Beam (the Alien Laser) as well as room in the cell; SI is
+Structural Integrity. Lives
 are 10 s for every item here except the Green Star (8 s) and the
 tokens and Alien Laser (12 s). Endless has no combo, so no item pays
 combo points. Upgrade logic and caps are in `upgrades-manifest.md`.
@@ -344,7 +348,7 @@ styles and English and Croatian names.
 | `shieldGenerator`   | `shieldGenerators` +1        | 5 to 15 | Endless |
 | `engineParts`       | `maneuveringThrusters` +1    | 6 to 15 | Endless |
 | `starEnergy`        | 50 shield HP (P-09)          | 4       | Endless |
-| `alienLaser`        | Beam unlock, once per run    | 8       | Planned |
+| `alienLaser`        | Beam unlock, once per run    | 8       | Endless |
 
 The consumable rarities of P-20 are in force in Endless:
 `weldingSet` 2 (was 3), `bullet` 2 (was 4), `bulletPack` 5 (was 7),

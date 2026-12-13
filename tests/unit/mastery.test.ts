@@ -12,7 +12,7 @@ import type { GameMode, HangarSnapshot } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
 const hangarWith = (shots: number, magazine = 0, badges: string[] = []): HangarSnapshot => ({
-  counters: { blasterShots: shots, beamEnergy: 0, ionPulses: 0, starPowerSeconds: 0 },
+  counters: { blasterShots: shots, beamEnergy: 0, ionPulses: 0, starPowerSeconds: 0, shieldSeconds: 0, shieldRegenerated: 0, thrustSeconds: 0 },
   badges,
   magazineCapacity: magazine,
   energyCapacity: 0,
@@ -27,8 +27,8 @@ describe('mastery curve (design Section 6)', () => {
   const exponent = config().arsenal.masteryExponent;
 
   it('front-loads growth: 10 percent of the uses gives about 25 percent of the gain', () => {
-    expect(masteryFraction(range, 1000, exponent)).toBeCloseTo(0.1 ** 0.6, 10);
-    expect(masteryFraction(range, 1000, exponent)).toBeGreaterThan(0.25);
+    expect(masteryFraction(range, range.milestone / 10, exponent)).toBeCloseTo(0.1 ** 0.6, 10);
+    expect(masteryFraction(range, range.milestone / 10, exponent)).toBeGreaterThan(0.25);
   });
 
   it('runs from start to best and stops at the milestone', () => {
@@ -44,23 +44,30 @@ describe('mastery curve (design Section 6)', () => {
     expect(mid).toBeGreaterThan(interval.best);
   });
 
-  it('lists every track by counter: StarBlaster, Nose Beam, Ion Pulse, Star Power', () => {
+  it('lists every track by counter, in each weapon goal order (spec 20.5) and the ship components', () => {
     expect(masteryTracks(config()).map((r) => `${r.counter}:${r.id}`)).toEqual([
-      'blasterShots:starBlaster.range',
       'blasterShots:starBlaster.fireInterval',
+      'blasterShots:starBlaster.range',
       'blasterShots:starBlaster.bulletSpeed',
       'blasterShots:starBlaster.damage',
-      'beamEnergy:noseBeam.range',
       'beamEnergy:noseBeam.width',
+      'beamEnergy:noseBeam.range',
+      'beamEnergy:noseBeam.reachSpeed',
       'beamEnergy:noseBeam.energyUse',
-      'beamEnergy:noseBeam.overheatChance',
-      'beamEnergy:noseBeam.duration',
       'beamEnergy:noseBeam.cooldown',
       'beamEnergy:noseBeam.damagePerSecond',
-      'ionPulses:ionPulse.damage',
+      'beamEnergy:noseBeam.overheatChance',
+      'beamEnergy:noseBeam.duration',
       'ionPulses:ionPulse.radius',
+      'ionPulses:ionPulse.expandTime',
+      'ionPulses:ionPulse.damage',
+      'ionPulses:ionPulse.push',
+      'ionPulses:ionPulse.cooldown',
       'starPowerSeconds:starPower.damagePerSecond',
       'starPowerSeconds:starPower.auraRadius',
+      'shieldSeconds:shieldCapacitor.capacity',
+      'shieldRegenerated:shieldRegulator.regen',
+      'thrustSeconds:rearJets.speed',
     ]);
   });
 });
@@ -77,8 +84,8 @@ describe('mastery in a run', () => {
     recordUse(w, 'blasterShots', 5_000);
     recordUse(w, 'blasterShots', 1);
     w.events.flush();
-    expect(badges).toEqual(['UltraLongRange', 'FullBurst']);
-    expect([...w.run.mastery.badges]).toEqual(['UltraLongRange', 'FullBurst']);
+    expect(badges).toEqual(['FullBurst', 'UltraLongRange']);
+    expect([...w.run.mastery.badges]).toEqual(['FullBurst', 'UltraLongRange']);
   });
 
   it('keeps campaign stats at their start values whatever the mastery', () => {
@@ -117,7 +124,7 @@ describe('hangar profile (design Section 7)', () => {
     const later = runWith('endless', hangarWith(0));
     recordUse(later, 'blasterShots', 5);
     recordRun(store, later);
-    expect(loadProfile(store)).toMatchObject({ version: 3, counters: { blasterShots: 10_000 }, badges: ['UltraLongRange'], magazineCapacity: 60 });
+    expect(loadProfile(store)).toMatchObject({ version: 3, counters: { blasterShots: 10_000 }, badges: ['FullBurst'], magazineCapacity: 60 });
   });
 
   it('keeps Hull Plates and Shield Upgrades for the next Endless run (design Section 7)', () => {
@@ -175,7 +182,7 @@ describe('hangar profile (design Section 7)', () => {
     store.write(STORAGE_KEYS.hangar, { version: 1, counters: {}, badges: ['FullBurst'], magazineCapacity: 20 });
     expect(loadProfile(store)).toEqual({
       version: 3,
-      counters: { blasterShots: 0, beamEnergy: 0, ionPulses: 0, starPowerSeconds: 0 },
+      counters: { blasterShots: 0, beamEnergy: 0, ionPulses: 0, starPowerSeconds: 0, shieldSeconds: 0, shieldRegenerated: 0, thrustSeconds: 0 },
       badges: ['FullBurst'],
       magazineCapacity: 20,
       energyCapacity: 0,

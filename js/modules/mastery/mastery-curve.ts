@@ -13,3 +13,10 @@ export const masteryValue = (track: MasteryTrack, uses: number, exponent: number
   track.start + (track.best - track.start) * masteryFraction(track, uses, exponent);
 
 export const milestoneReached = (track: MasteryTrack, uses: number): boolean => uses >= track.milestone;
+
+/**
+ * Displayed rank (spec 20.5): one per `1 / ranks` of the goal, capped at
+ * `ranks`; `min(10, floor(10 * n / N))` with today's ten ranks.
+ */
+export const masteryRank = (track: MasteryTrack, uses: number, ranks: number): number =>
+  Math.min(ranks, Math.floor((ranks * Math.max(0, uses)) / track.milestone));

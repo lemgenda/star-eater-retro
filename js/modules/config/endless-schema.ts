@@ -114,6 +114,8 @@ export const endlessFileSchema = z.object({
     /** Account tokens (accounts design Section 6.2); they spawn only for signed-in Aces. */
     saveToken: endlessItem,
     loadToken: endlessItem,
+    /** The beam's one-time unlock (spec 20.5); eligible from its Structural Integrity level. */
+    alienLaser: endlessItem,
   }),
   perks: z.object({
     choices: z.int().min(1),

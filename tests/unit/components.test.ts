@@ -167,6 +167,7 @@ describe('component pickups', () => {
     const w = endlessWorld();
     const pool = w.player.health;
     if (pool === null) throw new Error('no health pool');
+    pool.shieldMax = 100;
     pool.shield = 20;
     pick(w, 'starEnergy');
     expect(pool.shield).toBe(70);
@@ -174,11 +175,11 @@ describe('component pickups', () => {
     expect(pool.shield).toBe(pool.shieldMax);
   });
 
-  it('keep Hull Plate and Shield Upgrade out of the Endless table, and the Alien Laser out until Stage 6 (P-15)', () => {
+  it('keep Hull Plate and Shield Upgrade out of the Endless table, and the Alien Laser in it at rarity 8 (P-15)', () => {
     const kinds = cfg.spawnTables.endless.kinds;
     expect(kinds).not.toContain('hullPlate');
     expect(kinds).not.toContain('shieldUpgrade');
-    expect(kinds).not.toContain('alienLaser');
+    expect(cfg.spawnTables.endless.items.alienLaser?.rarity).toBe(8);
     for (const id of COMPONENT_IDS) expect(kinds).toContain(parts[id].collectable);
   });
 });

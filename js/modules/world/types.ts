@@ -253,6 +253,8 @@ export interface ArsenalState {
   /** Nose Beam energy; the cell is 0 until the Cosmic Horror grants it. */
   energy: number;
   energyCapacity: number;
+  /** Whether the Alien Laser was picked up this run: the beam is unavailable before (spec 20.5). */
+  alienLaser: boolean;
   beam: NoseBeamState;
   /** Level whose unlock roll has been made, or 0. */
   unlockRolled: number;
@@ -443,6 +445,13 @@ interface IonRing {
   maxRadius: number;
   age: number;
   pulseId: number;
+  /** Seconds to reach `maxRadius`. */
+  expand: number;
+  damage: number;
+  /** Pixels a regular enemy is pushed outward. */
+  push: number;
+  /** The Ionizer's half-strength follow-up ring (P-13); never a player pulse. */
+  secondary: boolean;
 }
 
 /** A Purple Star shock wave: destroys enemies and shots as its front reaches them. */
@@ -457,6 +466,8 @@ interface PowerUps {
   ionPulse: PowerState;
   ring: IonRing | null;
   pulseCounter: number;
+  /** Seconds until the secondary pulse fires, or null when none is due. */
+  secondaryIn: number | null;
 }
 
 interface DirectorState {

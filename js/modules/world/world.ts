@@ -79,6 +79,7 @@ function newArsenal(
     fabricator: 0,
     energy,
     energyCapacity: energy,
+    alienLaser: false,
     beam: { status: 'ready', timer: 0, dual: false },
     unlockRolled: 0,
     unlockTimer: null,
@@ -208,6 +209,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       ionPulse: newPower(unlocks.has('ionPulse')),
       ring: null,
       pulseCounter: 0,
+      secondaryIn: null,
     },
     enemies: [],
     projectiles: [],
@@ -251,6 +253,7 @@ export function clearArena(world: World): void {
   world.director.respawnPause = 0;
   world.director.slots.fill(null);
   world.powers.ring = null;
+  world.powers.secondaryIn = null;
   world.freeze = 0;
   world.bossSlow = 0;
   world.player.warped = 0;

@@ -55,8 +55,8 @@ export interface GameEvents {
   'powerup:unlocked': { id: RewardId };
   'radar:ping': { positions: readonly Vec2[]; lead: number };
   'freeze:started': { duration: number };
-  'ion:fired': { radius: number };
-  'weapon:unlocked': { weapon: 'starBlaster' };
+  'ion:fired': { radius: number; secondary: boolean };
+  'weapon:unlocked': { weapon: 'starBlaster' | 'noseBeam' };
   'weapon:fired': { weapon: 'starBlaster' | 'noseBeam'; pos: Vec2; angle: number };
   'shot:deflected': { pos: Vec2 };
   /** A StarBlaster shot hit something (accuracy statistics). */

@@ -1,12 +1,13 @@
 /**
- * The Hangar screen (design Section 6 and 7): every mastery track with its
- * campaign value, its current Endless value, its best value at the
- * milestone, progress with the uses still needed, and the badge, read from
+ * The Hangar screen (design Section 6 and 7, spec 20.5): every mastery
+ * track with its campaign value, its current Endless value, its rank (1
+ * to 10), its best value at the goal, progress with the uses still
+ * needed, and the badge; then the milestones each rank unlocks. Read from
  * the current Endless run and the badges earned (spec 20.2).
  */
 import type { GameConfig } from '../config/game-config.ts';
-import { masteryFraction, masteryValue } from '../mastery/mastery-curve.ts';
-import { masteryTracks, milestonesFor, type MasteryMilestone, type MasteryTrackRef } from '../mastery/mastery-tracks.ts';
+import { masteryFraction, masteryRank, masteryValue } from '../mastery/mastery-curve.ts';
+import { masteryTracks, milestonesFor, type MasteryTrackRef, type MilestoneRef } from '../mastery/mastery-tracks.ts';
 import type { HangarSnapshot } from '../world/types.ts';
 import { byId, make, setText } from './dom.ts';
 import { getLocale, isStringKey, t } from './i18n.ts';
@@ -25,6 +26,12 @@ const STAT_FORMAT: Readonly<Record<string, { readonly unit: string; readonly dig
   damagePerSecond: { unit: 'HP/s', digits: 0 },
   radius: { unit: 'px', digits: 0 },
   auraRadius: { unit: 'px', digits: 0 },
+  reachSpeed: { unit: 'px/s', digits: 0 },
+  expandTime: { unit: 's', digits: 2 },
+  push: { unit: 'px', digits: 0 },
+  capacity: { unit: 'HP', digits: 0 },
+  regen: { unit: 'HP/s', digits: 1 },
+  speed: { unit: 'x', digits: 2 },
 };
 
 export class HangarModal {
@@ -75,7 +82,7 @@ export class HangarModal {
     const usesText = this.#label(`hangar.uses.${owner}`, { uses: count.format(uses) });
     table.append(make('caption', `${this.#label(`hangar.owner.${owner}`)}: ${usesText}`));
     const head = make('tr');
-    for (const key of ['hangar.stat', 'hangar.campaign', 'hangar.endless', 'hangar.best', 'hangar.progress', 'hangar.badge'] as const) {
+    for (const key of ['hangar.stat', 'hangar.campaign', 'hangar.endless', 'hangar.rank', 'hangar.best', 'hangar.progress', 'hangar.badge'] as const) {
       const th = make('th', t(key));
       th.scope = 'col';
       head.append(th);
@@ -97,6 +104,7 @@ export class HangarModal {
         name,
         make('td', ref.inCampaign ? this.#value(ref.stat, ref.track.start) : '-', 'num'),
         make('td', this.#value(ref.stat, masteryValue(ref.track, n, exponent)), 'num'),
+        make('td', this.#rank(ref, n), 'num'),
         make('td', this.#value(ref.stat, ref.track.best), 'num'),
         progress,
         badgeCell,
@@ -108,6 +116,11 @@ export class HangarModal {
     return table;
   }
 
+  #rank(ref: Pick<MasteryTrackRef, 'track'>, uses: number): string {
+    const ranks = this.#config.arsenal.masteryRanks;
+    return `${masteryRank(ref.track, uses, ranks).toString()} / ${ranks.toString()}`;
+  }
+
   /** Uses toward the milestone, its share, and the uses still needed until it is reached. */
   #progress(uses: number, milestone: number, percent: number): string {
     const count = new Intl.NumberFormat(getLocale());
@@ -116,21 +129,27 @@ export class HangarModal {
     return left > 0 ? `${shown}, ${t('hangar.toGo', { uses: count.format(left) })}` : shown;
   }
 
-  /** A badge that grows no stat, such as the Dual Laser. */
-  #milestoneRow(ms: MasteryMilestone, uses: number, profile: HangarSnapshot): HTMLElement {
-    const earned = profile.badges.includes(ms.badge);
-    const name = make('th', this.#label(`hangar.milestone.${ms.badge}`));
+  /** Something a track's rank unlocks, such as the Dual Laser at beam damage rank 8. */
+  #milestoneRow(ref: MilestoneRef, uses: number, profile: HangarSnapshot): HTMLElement {
+    const ms = ref.milestone;
+    const ranks = this.#config.arsenal.masteryRanks;
+    const badge = ms.badge;
+    const reached = masteryRank(ref.track, uses, ranks) >= ms.rank || (badge !== undefined && profile.badges.includes(badge));
+    const goal = (ref.track.milestone * ms.rank) / ranks;
+    const name = make('th', this.#label(`hangar.milestone.${ms.id}`));
     name.scope = 'row';
-    const percent = Math.floor(Math.min(1, uses / ms.milestone) * 100);
-    const badgeCell = make('td', `${ms.badge}: ${t(earned ? 'hangar.earned' : 'hangar.locked')}`);
-    if (earned) badgeCell.classList.add('badge-earned');
+    const percent = Math.floor(Math.min(1, uses / goal) * 100);
+    const status = t(reached ? 'hangar.earned' : 'hangar.locked');
+    const badgeCell = make('td', badge === undefined ? '-' : `${badge}: ${status}`);
+    if (reached) badgeCell.classList.add('badge-earned');
     const row = make('tr');
     row.append(
       name,
       make('td', '-', 'num'),
-      make('td', t(earned ? 'hangar.earned' : 'hangar.locked'), 'num'),
+      make('td', status, 'num'),
+      make('td', this.#label('hangar.milestone.at', { track: this.#label(`hangar.stat.${ms.track}`), rank: ms.rank.toString() }), 'num'),
       make('td', '-', 'num'),
-      make('td', this.#progress(uses, ms.milestone, percent), 'num'),
+      make('td', this.#progress(uses, goal, percent), 'num'),
       badgeCell,
     );
     return row;

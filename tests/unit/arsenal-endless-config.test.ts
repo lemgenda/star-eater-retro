@@ -10,18 +10,37 @@ describe('arsenal and endless data files', () => {
     const blaster = cfg.arsenal.starBlaster;
     expect(blaster.unlock).toEqual({ fromLevel: 61, toLevel: 74, startChance: 0.1, appearAfter: [3, 12] });
     expect(blaster.magazine).toEqual({ unlockCapacity: 20, storageStep: 20, maxCapacity: 1000 });
-    expect(Object.values(blaster.stats).map((t) => [t.milestone, t.badge])).toEqual([
-      [10000, 'UltraLongRange'],
-      [15000, 'FullBurst'],
-      [20000, 'SupersonicAmmo'],
-      [25000, 'StarCoreAmmo'],
+    // Spec 20.5: the pack's projectile order, rate of fire first (D-08).
+    expect(Object.entries(blaster.stats).map(([id, t]) => [id, t.milestone, t.badge])).toEqual([
+      ['fireInterval', 10000, 'FullBurst'],
+      ['range', 15000, 'UltraLongRange'],
+      ['bulletSpeed', 20000, 'SupersonicAmmo'],
+      ['damage', 25000, 'StarCoreAmmo'],
     ]);
-    // Owner values divided by 100 (decision 2), in the owner's order.
+    // The pack's beam goals divided by 100 (the owner's laser rule), in the pack's order;
+    // overheat chance and duration keep today's goals (D-09).
     const beam = cfg.arsenal.noseBeam;
-    expect(Object.values(beam.stats).map((t) => t.milestone * 100)).toEqual([
-      500000, 650000, 900000, 1300000, 1900000, 2800000, 4000000,
+    expect(Object.entries(beam.stats).map(([id, t]) => [id, t.milestone * 100])).toEqual([
+      ['width', 300000],
+      ['range', 450000],
+      ['reachSpeed', 675000],
+      ['energyUse', 1050000],
+      ['cooldown', 1575000],
+      ['damagePerSecond', 2750000],
+      ['overheatChance', 1300000],
+      ['duration', 1900000],
     ]);
-    expect(beam.dualLaser.milestone * 100).toBe(7500000);
+    expect(beam.milestones).toContainEqual({ id: 'dualLaser', track: 'damagePerSecond', rank: 8, badge: 'DualLaser' });
+    expect(beam.unlock).toEqual({ collectable: 'alienLaser', structuralIntegrityLevel: 5 });
+    // The pack's Ion Pulse goals divided by 20, so the first matches today's radius goal (D-10, P-13).
+    const ion = cfg.arsenal.ionPulse.stats;
+    expect(Object.entries(ion).map(([id, t]) => [id, t.start, t.best, t.milestone * 20])).toEqual([
+      ['radius', 300, 576, 5000],
+      ['expandTime', 0.75, 0.3, 7500],
+      ['damage', 20, 100, 15000],
+      ['push', 0, 120, 15000],
+      ['cooldown', 20, 10, 25000],
+    ]);
     expect(cfg.endless.components.shieldGenerators.rarity).toEqual([5, 15]);
     expect(cfg.rules.collectables.rarities['4']).toEqual({ cooldown: 133, recovery: 4 });
   });

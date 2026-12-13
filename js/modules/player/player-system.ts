@@ -10,6 +10,7 @@ import { turnToward, wrapAngle } from '../core/math.ts';
 import { clampToArena } from '../world/arena.ts';
 import type { System, World } from '../world/types.ts';
 import { coastDrag } from '../endless/components.ts';
+import { countThrust, jetsMultiplier } from '../endless/ship-mastery.ts';
 
 /** The stick as a thrust command: length at most 1, mirrored while warped. */
 function thrustCommand(world: World): { x: number; y: number } {
@@ -34,14 +35,16 @@ function fly(world: World, dt: number): { x: number; y: number } {
   } else {
     p.thrust = 0;
   }
-  const push = p.thrust * physics.thrust;
+  // Rear Jets scale thrust and top speed alike, in Endless only (P-07).
+  const jets = jetsMultiplier(world);
+  const push = p.thrust * physics.thrust * jets;
   let vx = p.vel.x + (Math.cos(p.facing) * push + physics.gravity.x) * dt;
   let vy = p.vel.y + (Math.sin(p.facing) * push + physics.gravity.y) * dt;
   const keep = Math.max(0, 1 - (amount > 0 ? coastDrag(world, physics.drag) : physics.brakeDrag) * dt);
   vx *= keep;
   vy *= keep;
   const speed = Math.hypot(vx, vy);
-  const max = world.config.rules.player.maxSpeed;
+  const max = world.config.rules.player.maxSpeed * jets;
   if (speed > max) {
     vx *= max / speed;
     vy *= max / speed;
@@ -65,6 +68,7 @@ export const playerSystem: System = {
       return;
     }
     const vel = fly(world, dt);
+    countThrust(world, dt);
     const next = { x: p.pos.x + vel.x * dt, y: p.pos.y + vel.y * dt };
     const rules = world.config.rules;
     const clamped = clampToArena(rules, next, rules.player.hurtRadius);

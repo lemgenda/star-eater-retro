@@ -886,7 +886,11 @@ Mini-bosses every 15 levels (90, 105, 120, ...):
   absorbs hits by the rules of Section 20.4, and while it recharges the
   shield regenerates. With the power-up ready or recharging, hits go to
   the hull. Armour Plating and Shield Generators (Section 20.3) act on
-  every hit. A destroyed hull ends the run.
+  every hit. A destroyed hull ends the run. Since v0.45.0 the shield
+  starts at 50 HP and 1 HP/s and grows with use through the Capacitor
+  and Regulator (Section 20.3), so a fresh ship has 150 HP in all: it
+  survives 10 enemy bullets up to sector 50, 7 at sector 100, and 3 boss
+  contacts at sector 1 (the guards in `tests/unit/balance.test.ts`).
 
 ### 13.1 Endless checkpoints
 
@@ -1507,7 +1511,7 @@ a bot that uses the beam, recorded as a gap for the owner.
 | Beam       | Heat Sync           | `cooldown`        | 1,575,000 | today  |
 | Beam       | Laser Amplifier     | `damagePerSecond` | 2,750,000 | today  |
 | Ion Pulse  | Pulse Generator     | `radius`          | 5,000     | P-13   |
-| Ion Pulse  | Frequency Modulator | `expandSpeed`     | 7,500     | P-13   |
+| Ion Pulse  | Frequency Modulator | `expandTime`      | 7,500     | P-13   |
 | Ion Pulse  | Ionizer             | `damage`, `push`  | 15,000    | P-13   |
 | Ion Pulse  | Coolant Plasma      | `cooldown`        | 25,000    | P-13   |
 
@@ -1537,6 +1541,55 @@ a bot that uses the beam, recorded as a gap for the owner.
   cooldown. Coolant Plasma removes up to 50 % of the base cooldown.
 - **Badges** keep their ids where a track keeps its meaning; a retired
   badge is mapped in data and an earned badge is never taken away.
+
+Implementation notes (v0.45.0, Stage 6):
+
+- `data/arsenal.json` holds every track in goal order with its start,
+  best and goal (`milestone`), the rank count (`masteryRanks`, 10) and
+  per weapon a `milestones` list (`id`, `track`, `rank`, optional
+  `badge`). `masteryRank` in `mastery/mastery-curve.ts` gives the rank;
+  `hasMilestone` in `mastery/mastery-tracker.ts` holds when the rank is
+  reached or the milestone's badge was earned, so an earned badge keeps
+  its effect. The Frequency Modulator's data id is `expandTime`, the
+  seconds the ring takes to reach its radius.
+- Goals set from the D-07 telemetry and the pack's ratios (the owner
+  may change them in `data/`): projectile 10,000 to 25,000 (the pack's,
+  rate of fire first); beam 3,000 to 27,500 (the pack's divided by 100,
+  the owner's standing rule for laser goals, since the reactor gives
+  7,200 energy an hour; overheat chance 13,000 and duration 19,000
+  stay); Ion Pulse 250 to 1,250 (the pack's divided by 20, so the first
+  equals today's 1.5-hour radius goal); Capacitor 3,600 s and Regulator
+  50,000 HP (P-01, P-02); Rear Jets 18,000 s of thrust (the bot thrusts
+  half of the time, so P-03's 10 hours of flying is 18,000 s).
+- Telemetry (v0.45.0, 30 minutes, seeds 1 to 3): gun goals at 8.8 to
+  23.0 h; Ion Pulse 1.4 h (radius), 2.2 h (expansion), 4.3 h (damage
+  and push), 7.2 h (cooldown); Capacitor 2.9 to 3.1 h; Rear Jets about
+  20 h at the old 36,000 s, so 10 h now. The bot never fires the beam
+  and is invincible, so the beam goals and the Regulator (shield HP
+  regenerated) cannot be measured yet: gaps for the owner.
+- `DualLaser` comes at beam damage rank 8 (22,000 energy) instead of
+  its own 75,000 counter; the badge keeps its id. The other milestones
+  (inner-wing blasters, third nose blaster, rank 10 beam sweep) are
+  reported by `hasMilestone` and drawn by the ship layers (Stages 7 and
+  12); they do not change the simulation.
+- Ion Pulse: in Endless the tracks replace the campaign values; the ring
+  carries its own expansion time, damage and push. The secondary pulse
+  is scheduled 0.25 s after a player ring fades, fires with half the
+  damage and push, emits `ion:fired` with `secondary: true`, and is not
+  counted by mastery or by the `skills.ionPulse` statistic.
+- Nose Beam: unavailable until the Alien Laser is picked up
+  (`run.arsenal.alienLaser`); its reach grows at `reachSpeed` from the
+  nose during a sweep. The Alien Laser enters the Endless spawn table at
+  rarity 8, eligible from Structural Integrity level 5 until picked up.
+  A Battery Pack spawns only once the beam is unlocked.
+- The Capacitor, Regulator and Rear Jets are mastery tracks
+  (`shieldCapacitor`, `shieldRegulator`, `rearJets` in `arsenal.json`)
+  fed by `shieldSeconds`, `shieldRegenerated` and `thrustSeconds`
+  (`endless/ship-mastery.ts`), counted in Endless only. P-07 holds:
+  `tests/integration/simulation.test.ts` plays Endless with the jets at
+  3x, and F1, F4, F8 and F10 stay green, so no cap is needed.
+- The Hangar shows a rank column (0 to 10) and one row per milestone
+  with the track and rank that unlocks it.
 
 ### 20.6 Modular ship layers
 
@@ -1571,10 +1624,11 @@ the boss defeat drops keep working; the Quartermaster also works on
 decimal rarities. Planned collectable ids are listed in
 `docs/tracking/spawns-manifest.md`, Section 4.
 
-Built in v0.43.0 except `alienLaser`, which has its kind, art and names
-but no table entry until Stage 6. The P-20 rarities are in force, Star
-Energy is a consumable at rarity 4, and the Quartermaster moves only
-consumables; component pickups keep the rarity of their next level.
+Built in v0.43.0; `alienLaser` joined the table in v0.45.0 (rarity 8,
+from Structural Integrity level 5, once a run). The P-20 rarities are
+in force, Star Energy is a consumable at rarity 4, and the Quartermaster
+moves only consumables; component pickups keep the rarity of their next
+level.
 
 ### 20.8 Approved proposals
 

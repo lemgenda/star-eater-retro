@@ -1,12 +1,14 @@
 /**
- * Current Ion Pulse and Star Power values (design Section 4.3). The
- * campaign keeps its fixed rules (leaderboard fairness); Endless Mode
+ * Current Ion Pulse and Star Power values (design Section 4.3, spec 20.5).
+ * The campaign keeps its fixed rules (leaderboard fairness); Endless Mode
  * follows the mastery curves of the `ionPulses` and `starPowerSeconds`
- * counters, never below the campaign value it replaces.
+ * counters: the Ion Pulse's four tracks (Pulse Generator, Frequency
+ * Modulator, Ionizer, Coolant Plasma) and their rank 10 milestones.
  */
 import type { MasteryTrack } from '../config/arsenal-schema.ts';
 import type { GameRules } from '../config/schemas.ts';
 import { masteryValue } from '../mastery/mastery-curve.ts';
+import { hasMilestone } from '../mastery/mastery-tracker.ts';
 import type { World } from '../world/types.ts';
 
 type IonRules = GameRules['powerups']['ionPulse']['base'];
@@ -24,17 +26,30 @@ export interface IonPulseStats {
   readonly radius: number;
   readonly damage: number;
   readonly cooldown: number;
+  /** Seconds for the ring to reach its radius. */
+  readonly expandTime: number;
+  /** Pixels a regular enemy is pushed outward. */
+  readonly push: number;
+  /** Whether a secondary pulse follows each player pulse. */
+  readonly secondary: boolean;
 }
 
 export function ionPulseStats(world: World): IonPulseStats {
   const campaign = ionStats(world);
-  if (world.run.mode !== 'endless') return campaign;
-  const s = world.config.arsenal.ionPulse.stats;
+  const rules = world.config.rules.powerups.ionPulse;
+  if (world.run.mode !== 'endless') return { ...campaign, expandTime: rules.expandTime, push: 0, secondary: false };
+  const ion = world.config.arsenal.ionPulse;
+  const s = ion.stats;
   const uses = world.run.mastery.counters.ionPulses;
+  const reach = hasMilestone(world, 'ionPulses', 'pulseReach') ? ion.reachBonus : 0;
+  const secondary = hasMilestone(world, 'ionPulses', 'secondaryPulse');
   return {
-    radius: Math.max(campaign.radius, grown(world, s.radius, uses)),
-    damage: Math.max(campaign.damage, Math.round(grown(world, s.damage, uses))),
-    cooldown: campaign.cooldown,
+    radius: grown(world, s.radius, uses) + reach,
+    damage: Math.round(grown(world, s.damage, uses)),
+    cooldown: grown(world, s.cooldown, uses) * (secondary ? ion.secondary.cooldownFactor : 1),
+    expandTime: grown(world, s.expandTime, uses),
+    push: grown(world, s.push, uses),
+    secondary,
   };
 }
 

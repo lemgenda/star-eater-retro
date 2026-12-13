@@ -225,6 +225,38 @@ describe('fairness invariants (spec 17)', () => {
     expect(w.maxProjectiles, 'F10 below the projectile cap').toBeLessThan(config().rules.director.enemyProjectileCap);
   });
 
+  // P-07: the Rear Jets triple thrust and top speed in Endless. Spawn
+  // safety (F1), slow homing (F4), attack tokens (F8) and the projectile cap
+  // (F10) must hold for a ship at 3x.
+  it('P-07: F1, F4, F8 and F10 hold in Endless with the Rear Jets at 3x', () => {
+    const world = newWorld({ seed: 77, mode: 'endless', startLevel: 80 });
+    world.run.mastery.counters.thrustSeconds = world.config.arsenal.rearJets.stats.speed.milestone;
+    world.player.lives = 1;
+    const w = watch(world);
+    const safety = world.config.rules.spawnSafety.enemy;
+    let closest = Infinity;
+    let fastest = 0;
+    world.events.on('enemy:spawning', (e) => {
+      closest = Math.min(closest, distance(e.pos, world.player.pos));
+    });
+    runUntil(
+      world,
+      (x) => {
+        sample(x, w);
+        fastest = Math.max(fastest, length(x.player.vel));
+        return !isRunning(x);
+      },
+      90,
+      botInput,
+    );
+    expect(fastest, 'the jets carry the ship past its base top speed').toBeGreaterThan(world.config.rules.player.maxSpeed);
+    expect(closest, 'enemies spawned during the run').toBeLessThan(Infinity);
+    expect(closest, 'F1 spawn safety').toBeGreaterThanOrEqual(safety);
+    expect(w.fastHoming, 'F4 homing slower than the player').toBe(0);
+    expect(w.maxAttacking, 'F8 attackers within tokens').toBeLessThanOrEqual(w.tokens);
+    expect(w.maxProjectiles, 'F10 below the projectile cap').toBeLessThan(config().rules.director.enemyProjectileCap);
+  });
+
   // F11. A level is fair when the scripted bot clears it within a number of
   // attempts (fixed seeds), as a player retrying would. Single seeds are too
   // brittle: which runs fail shifts with any change to random draws. The

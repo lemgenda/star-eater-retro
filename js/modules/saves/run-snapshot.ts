@@ -56,6 +56,8 @@ export const runSnapshotSchema = z.object({
     capacity: z.int().min(0),
     energy: count,
     energyCapacity: count,
+    /** Absent before v0.45.0, when an energy cell meant a working beam. */
+    alienLaser: z.boolean().optional(),
     fabricator: count,
     unlockRolled: z.int().min(0),
   }),
@@ -106,6 +108,7 @@ export function captureRun(world: World): RunSnapshot {
       capacity: a.capacity,
       energy: a.energy,
       energyCapacity: a.energyCapacity,
+      alienLaser: a.alienLaser,
       fabricator: a.fabricator,
       unlockRolled: a.unlockRolled,
     },
@@ -183,7 +186,16 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
   run.purpleDue = snap.purpleDue;
   run.sectorTime = snap.sectorTime;
   run.checkpoint = snap.checkpoint === null ? null : { ...snap.checkpoint };
-  run.arsenal = { ...run.arsenal, ...snap.arsenal, cooldown: 0, unlockTimer: null, beam: { status: 'ready', timer: 0, dual: false } };
+  // A run saved before the Alien Laser keeps the beam it could already fire.
+  const alienLaser = snap.arsenal.alienLaser ?? snap.arsenal.energyCapacity > 0;
+  run.arsenal = {
+    ...run.arsenal,
+    ...snap.arsenal,
+    alienLaser,
+    cooldown: 0,
+    unlockTimer: null,
+    beam: { status: 'ready', timer: 0, dual: false },
+  };
   const table = newSpawnTable(config, mode);
   for (const [kind, clock] of Object.entries(snap.spawnTable.clocks)) {
     const parsed = collectableKindSchema.safeParse(kind);

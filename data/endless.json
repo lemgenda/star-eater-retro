@@ -9,9 +9,9 @@
     "energyCell": { "base": 50, "max": 5000, "steps": 100, "rarity": [4, 15], "collectable": "batteryBank", "whole": true }
   },
   "shield": {
-    "start": 100,
+    "start": 50,
     "max": 500,
-    "regen": 4,
+    "regen": 1,
     "upgradeStep": 10,
     "regenStep": 0.4,
     "maxRegen": 20,
@@ -47,7 +47,8 @@
     "bulletPack": { "rarity": 5, "consumable": true },
     "starEnergy": { "rarity": 4, "consumable": true },
     "saveToken": { "rarity": 5 },
-    "loadToken": { "rarity": 5 }
+    "loadToken": { "rarity": 5 },
+    "alienLaser": { "rarity": 8 }
   },
   "perks": {
     "choices": 3,

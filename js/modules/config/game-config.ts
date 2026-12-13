@@ -155,6 +155,20 @@ export function buildConfig(raw: RawConfig): GameConfig {
   if (parts.structuralIntegrity.base !== endless.hull.start || parts.structuralIntegrity.max !== endless.hull.max) {
     issues.push('endless: structuralIntegrity must run from hull start to hull max');
   }
+  const capacity = arsenal.shieldCapacitor.stats.capacity;
+  const regen = arsenal.shieldRegulator.stats.regen;
+  if (capacity.start !== endless.shield.start || capacity.best > endless.shield.max) {
+    issues.push('arsenal: shieldCapacitor must start at shield start and stay within shield max');
+  }
+  if (regen.start !== endless.shield.regen || regen.best > endless.shield.maxRegen) {
+    issues.push('arsenal: shieldRegulator must start at shield regen and stay within maxRegen');
+  }
+  const beamUnlock = arsenal.noseBeam.unlock;
+  if (!(beamUnlock.collectable in endless.collectables)) issues.push(`arsenal: beam unlock ${beamUnlock.collectable} is not in the Endless spawn table`);
+  if (beamUnlock.structuralIntegrityLevel > parts.structuralIntegrity.steps) issues.push('arsenal: beam unlock level above Structural Integrity steps');
+  const milestones = [...arsenal.starBlaster.milestones, ...arsenal.noseBeam.milestones, ...arsenal.ionPulse.milestones];
+  for (const m of milestones) if (m.rank > arsenal.masteryRanks) issues.push(`arsenal: milestone ${m.id} rank above masteryRanks`);
+  if (new Set(milestones.map((m) => m.id)).size !== milestones.length) issues.push('arsenal: duplicate milestone id');
   if (issues.length > 0) throw new ConfigError('cross-reference', issues);
 
   return {

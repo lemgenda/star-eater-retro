@@ -67,7 +67,9 @@ export function measureEndless(seed: number, minutes: number): TelemetryReport {
   });
   const goals = [
     ...masteryTracks(cfg).map((t) => estimate(t.id, t.counter, t.track.milestone)),
-    ...MASTERY_COUNTERS.flatMap((c) => milestonesFor(cfg, c).map((m) => estimate(m.id, c, m.milestone))),
+    ...MASTERY_COUNTERS.flatMap((c) =>
+      milestonesFor(cfg, c).map((m) => estimate(m.key, c, (m.track.milestone * m.milestone.rank) / cfg.arsenal.masteryRanks)),
+    ),
   ];
   return { seed, minutes, pickups, perMinute, goals, components: { ...world.run.components } };
 }

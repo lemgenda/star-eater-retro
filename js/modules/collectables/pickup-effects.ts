@@ -195,6 +195,15 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
       return 0;
     },
   },
-  /** The Alien Laser arrives with weapon mastery (spec 20.5, Stage 6); until then it does nothing and never spawns. */
-  alienLaser: { combo: false, apply: () => 0 },
+  /** The Alien Laser: the Nose Beam can fire from now on, once a run (spec 20.5). */
+  alienLaser: {
+    combo: false,
+    apply: (world) => {
+      const a = world.run.arsenal;
+      if (a.alienLaser) return 0;
+      a.alienLaser = true;
+      world.events.enqueue('weapon:unlocked', { weapon: 'noseBeam' });
+      return 0;
+    },
+  },
 };

@@ -163,6 +163,15 @@ Milestones are the owner's values divided by 100 (Section 2.2). Dual Laser
 adds two wing beams at maximum stats alongside the Nose Beam; each beam
 draws energy.
 
+Note (2026-12-13, v0.45.0): the code departs from this table on purpose.
+The modular ship prompt pack (Stage 6, spec 20.5) reorders the tracks,
+adds a reach speed track, and sets the beam goals to the pack's values
+divided by 100 (3,000 to 27,500), keeping overheat chance and duration
+here. Dual Laser comes at beam damage rank 8 instead of 75,000 energy,
+and the beam needs the Alien Laser pickup. The Ion Pulse has four
+tracks (Section 4.3 is superseded likewise). See
+`docs/game-design-spec.md`, Section 20.5.
+
 ### 4.3 Ion Pulse and Star Power
 
 Both become damage based and grow with use:

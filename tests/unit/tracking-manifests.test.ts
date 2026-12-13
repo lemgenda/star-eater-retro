@@ -60,7 +60,7 @@ describe('tracking manifests', () => {
     const tracks = masteryTracks(c);
     const badges = [
       ...tracks.flatMap((t) => (t.track.badge === undefined ? [] : [t.track.badge])),
-      ...MASTERY_COUNTERS.flatMap((counter) => milestonesFor(c, counter).map((m) => m.badge)),
+      ...MASTERY_COUNTERS.flatMap((counter) => milestonesFor(c, counter).flatMap((m) => (m.milestone.badge === undefined ? [] : [m.milestone.badge]))),
     ];
     expect(missing(upgrades, REWARD_IDS)).toEqual([]);
     expect(missing(upgrades, c.endless.perks.list.map((p) => p.id))).toEqual([]);

@@ -6,6 +6,7 @@
 import { newHealthPool, regenPool, shipUpgradesOf } from '../combat/health-pool.ts';
 import { addBullets, isMagazineFull } from '../weapons/magazine.ts';
 import { perkBonus } from './perks.ts';
+import { countShieldUse, fitShieldMastery } from './ship-mastery.ts';
 import type { ShipUpgrades, System, World } from '../world/types.ts';
 
 const best = (a: ShipUpgrades, b: ShipUpgrades): ShipUpgrades => ({
@@ -28,7 +29,8 @@ export function fitHull(world: World): void {
 const playing = (world: World): boolean => world.flow.phase === 'active' || world.flow.phase === 'bossFight';
 
 /**
- * Per-tick Endless bookkeeping during play: shield regeneration, the sector
+ * Per-tick Endless bookkeeping during play: the Capacitor and Regulator
+ * fitted and fed (spec 20.3), shield regeneration, the sector
  * clock and the Ammo Fabricator (design Section 2.1), which makes one bullet
  * every `fabricatorInterval` seconds while the magazine has room.
  */
@@ -37,7 +39,10 @@ export const survivalSystem: System = {
   update(world, dt) {
     const pool = world.player.health;
     if (pool === null || world.run.mode !== 'endless' || !playing(world)) return;
+    fitShieldMastery(world, pool);
+    const before = pool.shield;
     regenPool(pool, dt, world.powers.shield.status === 'cooldown', 1 + perkBonus(world, 'plating'));
+    countShieldUse(world, dt, pool.shield - before);
     if (world.flow.phase === 'active') world.run.sectorTime += dt;
     const a = world.run.arsenal;
     if (!a.blaster || isMagazineFull(world)) {
