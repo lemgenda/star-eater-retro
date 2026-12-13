@@ -34,6 +34,20 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.38.1] - 2026-12-13
+
+#### Documentation (v0.38.1)
+
+- **[DOCS] Reviewed Prompt Pack for Modular Ship and Visual Styles**
+  (`docs/modular-ship-prompt-pack.md`)
+  - **Mechanism**: the owner's modular ship prompt pack, checked against
+    the code. It records 17 conflicts with the current design, 14 missing
+    numbers, 6 ambiguities and 16 owner decisions with recommendations,
+    and reorders the work into 14 stages with ready prompts, each with
+    its decisions, scope, tests, documents and an approval stop.
+  - **Control Planes**: planning only; no code, data or asset changes.
+  - **Status**: `ACTIVE`
+
 ### [v0.38.0] - 2026-12-13
 
 #### Features & Architecture (v0.38.0)
