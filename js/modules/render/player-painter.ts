@@ -1,31 +1,33 @@
 /**
- * Draws the player ship and everything worn on it: the hull and decal in
- * the account's palette colours, thruster flame, Star Power aura with
- * afterimages, and the retro glowing shield. Flicker
- * warnings near expiry stay at 2 Hz, under the three-flashes limit.
+ * Draws the player ship and everything worn on it: the thruster flame,
+ * the Star Power aura with afterimages, then the ship's layers back to
+ * front (spec 20.6) through one ship transform: engine glow, engine, beam
+ * weapon, hull, projectile weapon, decal and shield. The hull and decal
+ * are today's sprites in the account's palette colours; the other layers
+ * are placeholder modules (`ship-module-painter.ts`). Flicker warnings
+ * near expiry stay at 2 Hz, under the three-flashes limit.
  */
 import { needsOutline } from '../../../shared/ship-colours.ts';
 import { starPowerBurns, starPowerStats } from '../powerups/power-stats.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { World } from '../world/types.ts';
 import { flameColor, type Exhaust } from './exhaust.ts';
+import type { PaintFrame } from './presenter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 import type { ShipLook } from '../accounts/ship-look.ts';
+import { shipLayers, type ShipLayer, type ShipLayerId } from './ship-layers.ts';
+import { MOUNT_TABLES, type MountTable } from './ship-mounts.ts';
+import { beamWeapon, engine, engineGlow, projectileWeapon, shield, warnOff } from './ship-module-painter.ts';
 
-const SHIELD = '#39ff14';
 const STAR_BLUE = '#1e90ff';
 const TRAIL_LENGTH = 6;
-const WARN_LEFT = 2;
-const WARN_HZ = 2;
 
-export interface PaintFrame {
+/** What the ship's layers are drawn with this frame. */
+interface LayerFrame {
   readonly ctx: CanvasRenderingContext2D;
-  readonly time: number;
-  readonly reducedMotion: boolean;
+  readonly mounts: MountTable;
+  readonly size: number;
 }
-
-/** True during the "off" half of a 2 Hz expiry warning. */
-const warnOff = (left: number, time: number): boolean => left < WARN_LEFT && Math.floor(time * WARN_HZ * 2) % 2 === 1;
 
 /** The outline colour of a dark custom hull, and where its silhouette is drawn (px). */
 const OUTLINE = '#eaf8f8';
@@ -66,32 +68,84 @@ export class PlayerPainter {
       if (pl.glow > 0) this.#glow(f, p);
     }
     this.#flame(f);
+    const look = this.#look();
+    const layers = shipLayers(world, look);
     if (!blinking) {
       this.#nozzle(f, p, pl.facing, pl.thrust, size);
-      const look = this.#look();
-      this.#ship(f.ctx, p, pl.facing, size, 1, look.hull, look.decal);
+      this.#layers(f.ctx, layers, p, pl.facing, size, look);
+    }
+    const shieldLayer = layers.find((l) => l.id === 'shield');
+    if (shieldLayer?.visible === true) {
+      const power = world.powers.shield;
+      shield(f, shieldLayer, p, world.config.rules.powerups.shield.radius, power.status === 'active' ? power.remaining : Infinity);
     }
   }
 
-  #ship(ctx: CanvasRenderingContext2D, p: Vec2, facing: number, size: number, alpha: number, color: string, decal: string | null = null): void {
-    const sprite = this.#sprites.get('player-avatar', color, size);
-    const decalSprite = decal === null ? null : this.#sprites.get('player-decal', decal, size);
+  /** Every visible layer but the shield, back to front, in ship space. */
+  #layers(ctx: CanvasRenderingContext2D, layers: readonly ShipLayer[], p: Vec2, facing: number, size: number, look: ShipLook): void {
+    const frame: LayerFrame = { ctx, mounts: MOUNT_TABLES[this.#sprites.style], size };
     ctx.save();
-    ctx.globalAlpha = alpha;
     ctx.translate(p.x, p.y);
     ctx.rotate(facing);
-    if (sprite !== null) {
-      // A custom hull too dark for the arena gets a light outline: the silhouette drawn offset behind it.
-      const outline = needsOutline(color) ? this.#sprites.get('player-avatar', OUTLINE, size) : null;
-      if (outline !== null) for (const [dx, dy] of OUTLINE_OFFSETS) ctx.drawImage(outline, dx - size / 2, dy - size / 2, size, size);
-      ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
-      if (decalSprite !== null) ctx.drawImage(decalSprite, -size / 2, -size / 2, size, size);
-    } else {
+    for (const layer of layers) if (layer.visible) this.#layer(frame, layer, look);
+    ctx.restore();
+  }
+
+  #layer(f: LayerFrame, layer: ShipLayer, look: ShipLook): void {
+    const draw: Record<ShipLayerId, () => void> = {
+      engineGlow: () => {
+        engineGlow(f.ctx, layer, f.mounts, f.size);
+      },
+      engine: () => {
+        engine(f.ctx, layer, f.mounts, f.size);
+      },
+      beamWeapon: () => {
+        beamWeapon(f.ctx, layer, f.mounts, f.size);
+      },
+      hull: () => {
+        this.#hull(f.ctx, f.size, look.hull);
+      },
+      projectileWeapon: () => {
+        projectileWeapon(f.ctx, layer, f.mounts, f.size);
+      },
+      decal: () => {
+        if (look.decal !== null) this.#sprite(f.ctx, 'player-decal', look.decal, f.size);
+      },
+      // The shield is drawn around the ship, after every layer, by `draw`.
+      shield: () => undefined,
+    };
+    draw[layer.id]();
+  }
+
+  /** The hull sprite; a custom hull too dark for the arena gets a light outline, the silhouette drawn offset behind it. */
+  #hull(ctx: CanvasRenderingContext2D, size: number, color: string): void {
+    const sprite = this.#sprites.get('player-avatar', color, size);
+    if (sprite === null) {
       ctx.fillStyle = color;
       ctx.beginPath();
       ctx.arc(0, 0, size / 3, 0, Math.PI * 2);
       ctx.fill();
+      return;
     }
+    const outline = needsOutline(color) ? this.#sprites.get('player-avatar', OUTLINE, size) : null;
+    if (outline !== null) for (const [dx, dy] of OUTLINE_OFFSETS) ctx.drawImage(outline, dx - size / 2, dy - size / 2, size, size);
+    ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
+  }
+
+  #sprite(ctx: CanvasRenderingContext2D, name: string, color: string, size: number): void {
+    const sprite = this.#sprites.get(name, color, size);
+    if (sprite !== null) ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
+  }
+
+  /** A Star Power afterimage: the hull alone, translucent. */
+  #ghost(ctx: CanvasRenderingContext2D, p: Vec2, facing: number, size: number, alpha: number): void {
+    const sprite = this.#sprites.get('player-avatar', STAR_BLUE, size);
+    if (sprite === null) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(p.x, p.y);
+    ctx.rotate(facing);
+    ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
     ctx.restore();
   }
 
@@ -125,7 +179,7 @@ export class PlayerPainter {
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     this.#trail.slice(1).forEach((ghost, i) => {
-      this.#ship(ctx, ghost.pos, ghost.facing, size, 0.28 * (1 - i / TRAIL_LENGTH) * dim, STAR_BLUE);
+      this.#ghost(ctx, ghost.pos, ghost.facing, size, 0.28 * (1 - i / TRAIL_LENGTH) * dim);
     });
     const r = 52 + Math.sin(t * 7) * 6;
     const g = ctx.createRadialGradient(p.x, p.y, 6, p.x, p.y, r);
@@ -191,53 +245,6 @@ export class PlayerPainter {
     ctx.lineTo(-size * 0.38, size * 0.12);
     ctx.closePath();
     ctx.fill();
-    ctx.restore();
-  }
-
-  /** Retro shield: neon glow, two counter-rotating dashed rings and a sweep. */
-  shield(f: PaintFrame, p: Vec2, radius: number, left: number): void {
-    const ctx = f.ctx;
-    const t = f.reducedMotion ? 0 : f.time;
-    const dim = warnOff(left, f.time) ? 0.4 : 1;
-    const r = radius + Math.sin(t * 5) * 1.5;
-    ctx.save();
-    const fill = ctx.createRadialGradient(p.x, p.y, r * 0.35, p.x, p.y, r);
-    fill.addColorStop(0, 'rgba(57, 255, 20, 0)');
-    fill.addColorStop(0.85, `rgba(57, 255, 20, ${0.14 * dim})`);
-    fill.addColorStop(1, `rgba(57, 255, 20, ${0.32 * dim})`);
-    ctx.fillStyle = fill;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.shadowColor = SHIELD;
-    ctx.shadowBlur = 16 + Math.sin(t * 3) * 6;
-    ctx.globalAlpha = dim;
-    ctx.strokeStyle = SHIELD;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.shadowBlur = 0;
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = 'rgba(180, 255, 160, 0.8)';
-    for (const [inset, dir, dash] of [
-      [5, 1, [10, 7]],
-      [10, -1, [4, 9]],
-    ] as const) {
-      ctx.setLineDash(dash);
-      ctx.lineDashOffset = dir * t * 40;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, r - inset, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    ctx.setLineDash([]);
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.strokeStyle = 'rgba(230, 255, 220, 0.9)';
-    ctx.lineWidth = 4;
-    const sweep = t * 3;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, r, sweep, sweep + 0.6);
-    ctx.stroke();
     ctx.restore();
   }
 }

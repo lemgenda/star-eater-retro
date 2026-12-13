@@ -324,3 +324,8 @@ Style ids `retro`, `modern`, `futuristic` (`shared/visual-styles.ts`).
 Planned rights `styleModern` (Pilot and up) and `styleFuturistic` (Ace
 and up). The choice is a device setting and, when signed in, a profile
 field, checked against the tier on every load.
+
+Built in v0.46.0: the player ship's layer model
+(`js/modules/render/ship-layers.ts`), mount tables per style
+(`ship-mounts.ts`) and placeholder modules (`ship-module-painter.ts`),
+documented in `docs/architecture/modular-ship.md`.

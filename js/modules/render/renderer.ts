@@ -41,7 +41,7 @@ export class Renderer {
       new ArenaPresenter(),
       new EntityPresenter(sprites),
       new BossPresenter(sprites, effects),
-      new FirePresenter(sprites),
+      new FirePresenter(sprites, look),
       new PlayerPresenter(sprites, look),
       new OverlayPresenter(effects),
     ];

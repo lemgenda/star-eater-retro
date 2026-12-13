@@ -1616,6 +1616,24 @@ world, never stored as a second truth.
   positions are approved by the owner from the Stage 7 layer sheet.
 - The shield's glow in the hull colour is set by P-17.
 
+Implementation notes (v0.46.0, Stage 7):
+
+- `shipLayers` (`js/modules/render/ship-layers.ts`) derives the layers
+  from the world every frame; nothing is stored. Outside Endless every
+  layer shows variation 1 and only the base mount modules, whatever the
+  counters hold (D-13). The decal layer has no variation of its own.
+- The projectile and beam layers take their damage track's rank; their
+  other tracks are modules with their own variations. Structural
+  Integrity counts its level as the rank.
+- `MOUNT_TABLES` (`js/modules/render/ship-mounts.ts`) gives one table
+  per style; all three use today's anchors until each style's ship art
+  exists. Every layer is drawn through one translate and rotate.
+- Without a decal colour, weapons keep today's orange and magenta and
+  the Ion Pulse ring stays white. With one, shots, beams, weapon parts
+  and the ring's glow take it, keeping their light cores (D-15).
+- The mount positions and open questions for the owner are in
+  `docs/architecture/modular-ship.md`.
+
 ### 20.7 Spawning
 
 The planned collectables join the Endless spawn table with the rarity of

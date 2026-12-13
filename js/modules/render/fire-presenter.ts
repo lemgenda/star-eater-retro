@@ -1,10 +1,14 @@
 /**
  * The fire layer: enemy projectiles, StarBlaster shots, the Nose Beam and
- * the Purple Star wave.
+ * the Purple Star wave. Player shots and beams glow in the decal colour
+ * (today's orange and magenta without one) and always keep their shape
+ * and light core (D-15).
  */
+import type { ShipLook } from '../accounts/ship-look.ts';
 import { beamSegments } from '../weapons/nose-beam.ts';
 import type { World } from '../world/types.ts';
 import { dot, type DrawFrame, type Presenter } from './presenter.ts';
+import { BEAM_CORE, SHOT_CORE, weaponGlow, withAlpha } from './ship-module-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
 const PROJECTILE_COLORS = {
@@ -23,8 +27,8 @@ const PROJECTILE_SPRITES = {
   missile: null,
 } as const;
 
-/** StarBlaster shots: short orange tracers with a hot white core. */
-function playerShots(ctx: CanvasRenderingContext2D, world: World): void {
+/** StarBlaster shots: short tracers with a hot light core. */
+function playerShots(ctx: CanvasRenderingContext2D, world: World, glow: string): void {
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   ctx.lineCap = 'round';
@@ -32,21 +36,21 @@ function playerShots(ctx: CanvasRenderingContext2D, world: World): void {
     if (shot.dead) continue;
     const speed = Math.hypot(shot.vel.x, shot.vel.y) || 1;
     const tail = { x: shot.pos.x - (shot.vel.x / speed) * 14, y: shot.pos.y - (shot.vel.y / speed) * 14 };
-    ctx.strokeStyle = 'rgba(255, 159, 28, 0.85)';
+    ctx.strokeStyle = withAlpha(glow, 0.85);
     ctx.lineWidth = 5;
     ctx.beginPath();
     ctx.moveTo(tail.x, tail.y);
     ctx.lineTo(shot.pos.x, shot.pos.y);
     ctx.stroke();
-    ctx.strokeStyle = '#fff6c8';
+    ctx.strokeStyle = SHOT_CORE;
     ctx.lineWidth = 2;
     ctx.stroke();
   }
   ctx.restore();
 }
 
-/** Nose Beam and Dual Laser wing beams: a steady magenta glow with a white core, never flashing. */
-function noseBeam(ctx: CanvasRenderingContext2D, world: World): void {
+/** Nose Beam and Dual Laser wing beams: a steady glow with a light core, never flashing. */
+function noseBeam(ctx: CanvasRenderingContext2D, world: World, glow: string): void {
   const segments = beamSegments(world);
   if (segments.length === 0) return;
   ctx.save();
@@ -56,13 +60,13 @@ function noseBeam(ctx: CanvasRenderingContext2D, world: World): void {
     ctx.beginPath();
     ctx.moveTo(s.from.x, s.from.y);
     ctx.lineTo(s.to.x, s.to.y);
-    ctx.strokeStyle = 'rgba(255, 79, 216, 0.45)';
+    ctx.strokeStyle = withAlpha(glow, 0.45);
     ctx.lineWidth = s.width + 8;
     ctx.stroke();
-    ctx.strokeStyle = 'rgba(255, 79, 216, 0.9)';
+    ctx.strokeStyle = withAlpha(glow, 0.9);
     ctx.lineWidth = s.width;
     ctx.stroke();
-    ctx.strokeStyle = '#fff0fb';
+    ctx.strokeStyle = BEAM_CORE;
     ctx.lineWidth = Math.max(2, s.width / 3);
     ctx.stroke();
   }
@@ -97,15 +101,19 @@ function purpleWaves(ctx: CanvasRenderingContext2D, world: World): void {
 
 export class FirePresenter implements Presenter {
   readonly #sprites: SpriteCache;
+  readonly #look: () => ShipLook;
 
-  constructor(sprites: SpriteCache) {
+  /** `look` reads the ship colours each frame, so a profile change shows at once. */
+  constructor(sprites: SpriteCache, look: () => ShipLook) {
     this.#sprites = sprites;
+    this.#look = look;
   }
 
   draw(f: DrawFrame, world: World): void {
+    const decal = this.#look().decal;
     this.#projectiles(f, world);
-    playerShots(f.ctx, world);
-    noseBeam(f.ctx, world);
+    playerShots(f.ctx, world, weaponGlow(decal, 'blaster'));
+    noseBeam(f.ctx, world, weaponGlow(decal, 'beam'));
     purpleWaves(f.ctx, world);
   }
 

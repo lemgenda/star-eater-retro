@@ -4,6 +4,7 @@ Design and implementation documents:
 
 - `docs/game-design-spec.md`: reconciled game rules (v3.0).
 - `docs/ts-implementation-guide.md`: TypeScript architecture and migration.
+- `docs/architecture/modular-ship.md`: player ship layers and mount sheet.
 - `manual.html`: player manual.
 - `src/docs/game-spec.html`: published game specification summary.
 
@@ -33,6 +34,103 @@ ES2024; play needs Canvas 2D, the Web Audio API, `<dialog>` and CSS
 cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
+
+### [v0.46.0] - 2026-12-13
+
+#### Features & Architecture (v0.46.0)
+
+- **[FEAT] Render: Modular Ship Layer Model, Prompt Pack Stage 7**
+  (`js/modules/render/ship-layers.ts`)
+  - **Mechanism**: `shipLayers(world, look)` derives seven layers every
+    frame, in the owner's draw order: `engineGlow`, `engine`,
+    `beamWeapon`, `hull`, `projectileWeapon`, `decal`, `shield`. Each
+    has a variation `max(1, rank)` from 1 to 10 (P-16), visibility, an
+    animation state and its tint. The engine follows the Rear Jets
+    rank, the shield the Capacitor rank, the hull the Structural
+    Integrity level, the weapons their damage rank; every other weapon
+    track is a module with its own variation. Mount modules join at
+    their milestones: `innerWingBlasters` (rank 3), `thirdNoseBlaster`
+    (rank 10), `wingTipLasers` (beam damage rank 8).
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: nothing is stored; outside Endless every
+    layer shows variation 1 and only the base mounts (D-13). A new run
+    starts from the base layers, keeping only badge effects.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Render: Mount Tables, One Ship Transform and Placeholder
+  Modules**
+  (`js/modules/render/ship-mounts.ts`,
+  `js/modules/render/ship-module-painter.ts`,
+  `js/modules/render/player-painter.ts`)
+  - **Mechanism**: `MOUNT_TABLES` holds anchors in ship space per style
+    (`satisfies Record<VisualStyleId, MountTable>`); all three use
+    today's anchors for now. `PlayerPainter` translates and rotates once
+    and draws every visible layer back to front; the hull and decal are
+    today's sprites, the engine, engine glow, blasters, beam emitter and
+    wing-tip lasers are placeholder shapes that grow with the variation.
+    The shield moved from `PlayerPresenter` into the layer pass.
+    `shipToArena` gives a mount's arena position.
+  - **Control Planes**: the ship colours in the profile.
+  - **Invariants & Config**: `PaintFrame` moved to `presenter.ts`, so
+    the painters import no presenter cycle.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Render: Layer Colours, Decal Glow and Hull-Coloured Shield**
+  (`js/modules/render/fire-presenter.ts`,
+  `js/modules/render/player-presenter.ts`,
+  `js/modules/render/ship-module-painter.ts`)
+  - **Mechanism**: engine, hull and shield take the hull colour;
+    weapons, player shots, beams and the Ion Pulse ring's glow take the
+    decal colour. Without a decal, weapons keep today's orange
+    (`#ff9f1c`) and magenta (`#ff4fd8`) and the ring stays white.
+  - **Control Planes**: the base and decal colours in the profile.
+  - **Invariants & Config**: D-15: shots, beams and weapon parts keep
+    their shape and light cores (`SHOT_CORE`, `BEAM_CORE`). P-17: the
+    shield glows in the hull colour with the light rim `SHIELD_RIM`, so
+    the default shield is now gold instead of green. The dark-hull
+    outline of v0.38.0 still applies.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Docs: Modular Ship Layer Sheet**
+  (`docs/architecture/modular-ship.md`,
+  `docs/architecture/modular-ship-mounts.svg`)
+  - **Mechanism**: the layer table, the mount table with a diagram on
+    today's sprite, the colour rules and four questions for the owner:
+    mount approval, the wing beam origin, whether extra blasters fire,
+    and the shield colour.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `tests/unit/ship-layers.test.ts` checks the
+    sheet's mount rows against `MOUNT_TABLES`.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.46.0)
+
+- **[BOUNDARY] Render: Mounts Await Owner Approval**
+  (`js/modules/render/ship-mounts.ts`)
+  - **Limitation**: the anchors are measured on the Modern sprite; the
+    Retro and Futuristic sprites have other outlines and get their own
+    tables with their ship art (Stages 9 to 11). The wing beams still
+    start where the simulation puts them (`x 0.5, y ±0.5`), and the
+    extra blasters fire nothing; both wait for the owner.
+  - **Enforcement**: the layer sheet's open questions; no simulation
+    file changed.
+
+- **[BOUNDARY] Tests: Layer Coverage**
+  (`tests/unit/ship-layers.test.ts`, `tests/dom/ship-layer-paint.test.ts`)
+  - **Limitation**: covers tier-to-variation mapping, mounts per
+    milestone, tint per layer, draw order on the model and on the
+    canvas, D-15 cores, the P-17 rim, run reset and the campaign's base
+    layers. Track modules have no art yet, so none is drawn.
+  - **Enforcement**: Vitest, 13 unit and 7 DOM tests.
+
+#### Terminology & Glossary (v0.46.0)
+
+- **[TERM] Ship space**: coordinates in units of the ship's size, x to
+  the nose and y to starboard, origin at the sprite centre
+  (`ship-mounts.ts`).
+- **[TERM] Mount module**: a weapon part drawn at a mount, such as the
+  wing-tip lasers; a track module is a weapon track's part with its own
+  variation (`ship-layers.ts`).
 
 ### [v0.45.0] - 2026-12-13
 

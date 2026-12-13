@@ -1,13 +1,13 @@
 /**
- * The player layer: the Ion Pulse ring, the ship with its thruster flame,
- * and the shield.
+ * The player layer: the Ion Pulse ring, then the ship with its thruster
+ * flame, its layers and the shield (`player-painter.ts`).
  */
-import { isShielded } from '../combat/damage.ts';
 import type { ShipLook } from '../accounts/ship-look.ts';
 import type { World } from '../world/types.ts';
 import { Exhaust, type ExhaustSource } from './exhaust.ts';
 import { PlayerPainter } from './player-painter.ts';
 import type { DrawFrame, Presenter } from './presenter.ts';
+import { withAlpha } from './ship-module-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
 function exhaustSource(world: World, f: DrawFrame): ExhaustSource | null {
@@ -26,9 +26,11 @@ function exhaustSource(world: World, f: DrawFrame): ExhaustSource | null {
 export class PlayerPresenter implements Presenter {
   readonly #exhaust = new Exhaust();
   readonly #painter: PlayerPainter;
+  readonly #look: () => ShipLook;
 
   constructor(sprites: SpriteCache, look: () => ShipLook) {
     this.#painter = new PlayerPainter(sprites, this.#exhaust, look);
+    this.#look = look;
   }
 
   reset(): void {
@@ -45,19 +47,21 @@ export class PlayerPresenter implements Presenter {
     if (pl.lives <= 0) return;
     const p = f.at(pl);
     if (world.powers.ring !== null) {
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 4;
+      // The Ion Pulse ring: a decal-coloured glow under its fixed white line (D-15).
+      const decal = this.#look().decal;
       ctx.beginPath();
       ctx.arc(p.x, p.y, world.powers.ring.radius, 0, Math.PI * 2);
+      if (decal !== null) {
+        ctx.strokeStyle = withAlpha(decal, 0.5);
+        ctx.lineWidth = 10;
+        ctx.stroke();
+      }
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 4;
       ctx.stroke();
     }
     const blinking = pl.sinceHit < rules.player.invulnerability && Math.floor(f.time * 5) % 2 === 0;
     this.#painter.draw(f, world, p, blinking);
-    if (isShielded(world)) {
-      const shield = world.powers.shield;
-      const left = shield.status === 'active' ? shield.remaining : Infinity;
-      this.#painter.shield(f, p, rules.powerups.shield.radius, left);
-    }
   }
 }
 

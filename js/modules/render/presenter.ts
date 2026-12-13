@@ -5,7 +5,13 @@
  */
 import type { Vec2 } from '../core/vec2.ts';
 import type { Body, World } from '../world/types.ts';
-import type { PaintFrame } from './player-painter.ts';
+
+/** What a painter needs to draw one frame. */
+export interface PaintFrame {
+  readonly ctx: CanvasRenderingContext2D;
+  readonly time: number;
+  readonly reducedMotion: boolean;
+}
 
 /** Everything a presenter needs for one frame. */
 export interface DrawFrame extends PaintFrame {

@@ -1,0 +1,163 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * Painting the ship layers (spec 20.6): back to front through one ship
+ * transform, each in its colour; player shots and beams glow in the
+ * decal colour with a fixed light core (D-15); the shield glows in the
+ * hull colour with a light rim (P-17).
+ */
+import { describe, expect, it } from 'vitest';
+import type { ShipLook } from '../../js/modules/accounts/ship-look.ts';
+import { campaignEnd } from '../../js/modules/progression/level-planner.ts';
+import { Exhaust } from '../../js/modules/render/exhaust.ts';
+import { FirePresenter } from '../../js/modules/render/fire-presenter.ts';
+import { PlayerPainter } from '../../js/modules/render/player-painter.ts';
+import type { DrawFrame } from '../../js/modules/render/presenter.ts';
+import { BEAM_CORE, SHIELD_RIM, SHOT_CORE, WEAPON_COLOUR, withAlpha } from '../../js/modules/render/ship-module-painter.ts';
+import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
+import type { World } from '../../js/modules/world/types.ts';
+import { config, newWorld } from '../helpers/world.ts';
+
+/** A sprite cache that always has the sprite, logging each request into the shared log. */
+class LoggedSprites extends SpriteCache {
+  constructor(readonly log: string[]) {
+    super();
+  }
+
+  override get(name: string, color: string): HTMLCanvasElement {
+    this.log.push(`sprite ${name} ${color}`);
+    return document.createElement('canvas');
+  }
+}
+
+/** A 2D context that logs every call and every colour it is given, in order. */
+function loggingContext(log: string[]): CanvasRenderingContext2D {
+  const store = new Map<PropertyKey, unknown>();
+  const gradient = { addColorStop: (_at: number, colour: string) => log.push(`stop ${colour}`) };
+  const proxy: object = new Proxy(
+    {},
+    {
+      get(_t, key) {
+        if (store.has(key)) return store.get(key);
+        if (key === 'createRadialGradient' || key === 'createLinearGradient') return () => gradient;
+        return () => {
+          log.push(String(key));
+          return proxy;
+        };
+      },
+      set(_t, key, value) {
+        if (key === 'fillStyle' || key === 'strokeStyle') log.push(`${key} ${typeof value === 'string' ? value : 'gradient'}`);
+        store.set(key, value);
+        return true;
+      },
+    },
+  );
+  return proxy as CanvasRenderingContext2D;
+}
+
+const LOOK: ShipLook = { hull: '#dcc300', decal: '#ff2299' };
+
+function armedEndless(): World {
+  const w = newWorld({ mode: 'endless', startLevel: campaignEnd(config()) + 1 });
+  w.run.arsenal.blaster = true;
+  w.run.arsenal.alienLaser = true;
+  w.run.arsenal.energyCapacity = 50;
+  w.player.sinceHit = 99;
+  return w;
+}
+
+function paint(w: World, look: ShipLook): string[] {
+  const log: string[] = [];
+  const painter = new PlayerPainter(new LoggedSprites(log), new Exhaust(), () => look);
+  painter.draw({ ctx: loggingContext(log), time: 0, reducedMotion: true }, w, w.player.pos, false);
+  return log;
+}
+
+describe('ship layers on the canvas', () => {
+  it('draws engine, beam weapon, hull, projectile weapon and decal back to front in one transform', () => {
+    const log = paint(armedEndless(), LOOK);
+    const marks = [
+      log.indexOf('rotate'),
+      log.indexOf(`fillStyle ${LOOK.hull}`),
+      log.indexOf(`fillStyle ${LOOK.decal}`),
+      log.indexOf(`sprite player-avatar ${LOOK.hull}`),
+      log.lastIndexOf(`fillStyle ${LOOK.decal}`),
+      log.indexOf(`sprite player-decal ${LOOK.decal}`),
+    ];
+    expect(marks.every((m) => m >= 0)).toBe(true);
+    expect([...marks].sort((a, b) => a - b)).toEqual(marks);
+    expect(log.filter((c) => c === 'rotate')).toHaveLength(1);
+  });
+
+  it('keeps every weapon part a glow around a light core', () => {
+    const log = paint(armedEndless(), LOOK);
+    expect(log).toContain(`fillStyle ${SHOT_CORE}`);
+    expect(log).toContain(`fillStyle ${BEAM_CORE}`);
+  });
+
+  it('falls back to the weapons own colours without a decal', () => {
+    const log = paint(armedEndless(), { hull: LOOK.hull, decal: null });
+    expect(log).toContain(`fillStyle ${WEAPON_COLOUR.blaster}`);
+    expect(log).toContain(`fillStyle ${WEAPON_COLOUR.beam}`);
+    expect(log.some((c) => c.startsWith('sprite player-decal'))).toBe(false);
+  });
+
+  it('draws the raised shield last, in the hull colour with a light rim', () => {
+    const w = armedEndless();
+    w.powers.shield.status = 'active';
+    w.powers.shield.remaining = 5;
+    const log = paint(w, { hull: '#030414', decal: null });
+    const decal = log.lastIndexOf('sprite player-avatar #030414');
+    const glow = log.indexOf('strokeStyle #030414');
+    const rim = log.indexOf(`strokeStyle ${SHIELD_RIM}`);
+    expect(decal).toBeGreaterThan(0);
+    expect(glow).toBeGreaterThan(decal);
+    expect(rim).toBeGreaterThan(glow);
+  });
+
+  it('shows the hull blinking without its layers, but keeps the shield', () => {
+    const w = armedEndless();
+    w.powers.shield.status = 'active';
+    w.powers.shield.remaining = 5;
+    const log: string[] = [];
+    const painter = new PlayerPainter(new LoggedSprites(log), new Exhaust(), () => LOOK);
+    painter.draw({ ctx: loggingContext(log), time: 0, reducedMotion: true }, w, w.player.pos, true);
+    expect(log.some((c) => c.startsWith('sprite player-avatar'))).toBe(false);
+    expect(log).toContain(`strokeStyle ${SHIELD_RIM}`);
+  });
+});
+
+describe('player shots and beams (D-15)', () => {
+  function fire(look: ShipLook): string[] {
+    const w = armedEndless();
+    w.playerShots.push({ id: 1, pos: { x: 100, y: 100 }, vel: { x: 300, y: 0 }, life: 1, damage: 10, dead: false });
+    w.run.arsenal.beam.status = 'firing';
+    w.run.arsenal.beam.timer = 0.2;
+    const log: string[] = [];
+    const frame: DrawFrame = {
+      ctx: loggingContext(log),
+      time: 0,
+      reducedMotion: true,
+      dt: 0,
+      at: (b) => b.pos,
+      width: 1280,
+      height: 720,
+    };
+    new FirePresenter(new LoggedSprites(log), () => look).draw(frame, w);
+    return log;
+  }
+
+  it('glows in the decal colour and keeps the light cores', () => {
+    const log = fire(LOOK);
+    expect(log).toContain(`strokeStyle ${withAlpha(LOOK.decal ?? '', 0.85)}`);
+    expect(log).toContain(`strokeStyle ${withAlpha(LOOK.decal ?? '', 0.9)}`);
+    expect(log).toContain(`strokeStyle ${SHOT_CORE}`);
+    expect(log).toContain(`strokeStyle ${BEAM_CORE}`);
+  });
+
+  it('keeps todays orange and magenta without a decal', () => {
+    const log = fire({ hull: LOOK.hull, decal: null });
+    expect(log).toContain(`strokeStyle ${withAlpha(WEAPON_COLOUR.blaster, 0.85)}`);
+    expect(log).toContain(`strokeStyle ${withAlpha(WEAPON_COLOUR.beam, 0.9)}`);
+  });
+});
