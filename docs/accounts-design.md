@@ -509,7 +509,11 @@ entry, like the Endless evolution.
 - Profile dialog from the title screen: avatar, nickname, tier, join
   date and email; nickname (one change per 30 days, the old one reserved
   for 30 days), avatar reroll, country (ISO codes in `shared/countries.ts`,
-  names from `Intl.DisplayNames`), email language and public or private.
+  names from `Intl.DisplayNames`), language and public or private.
+- Language (v0.39.1): the profile language is the player's language for
+  the game and for emails. It applies to the interface on sign-in and
+  on every profile load or save; a language picked in Settings while
+  signed in is saved to the profile (`js/modules/app/locale-sync.ts`).
 - Generated 8-bit avatars: a 32-bit seed draws a mirrored 8x8 creature in
   two palette colours (`js/modules/accounts/avatar.ts`).
 - Change password (current password required; other sessions end; a

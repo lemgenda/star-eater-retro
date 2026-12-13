@@ -429,6 +429,27 @@ describe('AccountBar', () => {
     expect(isOpen('dlg-login')).toBe(true);
   });
 
+  it('saves a language picked in Settings to the profile, once, and only when signed in', async () => {
+    const backend = new FakeBackend()
+      .on('GET', '/me', me({ locale: 'en' }))
+      .on('GET', '/me/profile', profile())
+      .on('PATCH', '/me/profile', profile({ locale: 'hr' }));
+    withFetch(backend);
+    const changes: (Me | null)[] = [];
+    const bar = new AccountBar('https://lb.test', new ModalController(), (m) => changes.push(m));
+    bar.saveLocale('hr');
+    expect(backend.sent('PATCH', '/me/profile')).toEqual([]);
+    await bar.start();
+    bar.saveLocale('hr');
+    bar.saveLocale('hr');
+    await vi.waitFor(() => {
+      expect(backend.sent('PATCH', '/me/profile').map((c) => c.body)).toEqual([{ locale: 'hr' }]);
+    });
+    expect(bar.account?.locale).toBe('hr');
+    bar.render();
+    expect(changes).toHaveLength(1);
+  });
+
   it('acts on an email link in the address bar', async () => {
     history.replaceState(null, '', `/#auth=login:${SECRET}`);
     const backend = new FakeBackend().fail('GET', '/me', 'unauthorized', 401).on('POST', '/auth/link', me({ rights: [] }));

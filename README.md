@@ -34,6 +34,24 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.39.1] - 2026-12-13
+
+#### Features & Architecture (v0.39.1)
+
+- **[FEAT] Profile Language Sets the Game Language**
+  (`js/modules/app/locale-sync.ts`, `js/modules/ui/account-bar.ts`,
+  `js/main.ts`)
+  - **Mechanism**: the language in the profile now drives the interface.
+    It applies on sign-in and on every profile load or save, so saving
+    the profile with another language switches the game at once. A
+    language picked in Settings while signed in is saved to the profile
+    (`AccountBar.saveLocale`), so it follows the player to other
+    devices. The profile field reads "Language (game and emails)".
+  - **Control Planes**: the profile dialog, the Settings dialog, sign-in.
+  - **Invariants & Config**: signed out, the device setting alone decides,
+    as before; no Worker change (the profile already stored `locale`).
+  - **Status**: `ACTIVE`
+
 ### [v0.39.0] - 2026-12-13
 
 #### Features & Architecture (v0.39.0)

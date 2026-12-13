@@ -407,7 +407,7 @@ export const stringsHr = {
   'profile.reroll': 'Novi avatar',
   'profile.country': 'Država',
   'profile.noCountry': 'Ne prikazuj',
-  'profile.locale': 'Jezik emailova',
+  'profile.locale': 'Jezik (igra i e-pošta)',
   'profile.save': 'Spremi profil',
   'profile.saved': 'Profil je spremljen.',
   'profile.meta': '{tier}. Član od {date}. Email: {email}',

@@ -405,7 +405,7 @@ export const stringsEn = {
   'profile.reroll': 'New avatar',
   'profile.country': 'Country',
   'profile.noCountry': 'Not shown',
-  'profile.locale': 'Email language',
+  'profile.locale': 'Language (game and emails)',
   'profile.save': 'Save profile',
   'profile.saved': 'Profile saved.',
   'profile.meta': '{tier}. Joined {date}. Email: {email}',

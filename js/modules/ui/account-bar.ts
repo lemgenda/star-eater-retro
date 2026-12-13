@@ -4,6 +4,7 @@
  * constructs it (docs/accounts-design.md, phase B).
  */
 import type { Me, Profile } from '../../../shared/accounts-contract.ts';
+import type { Locale } from '../../../shared/locales.ts';
 import { AccountsApi } from '../accounts/accounts-api.ts';
 import { StaffApi } from '../accounts/staff-api.ts';
 import type { ApiTransport } from '../accounts/api-transport.ts';
@@ -112,6 +113,18 @@ export class AccountBar {
     }
     this.render();
     if (link !== null) await this.#dialogs.handleLink(link);
+  }
+
+  /**
+   * Save a language picked in Settings to the profile of the account that
+   * is signed in; signed out, or without a profile, nothing is sent.
+   */
+  saveLocale(locale: Locale): void {
+    const me = this.#me;
+    if (me?.rights.includes('profile') !== true || me.locale === locale) return;
+    this.#me = { ...me, locale };
+    this.#notified = this.#me;
+    detach(this.#api.updateProfile({ locale }), 'accounts.localeRejected');
   }
 
   /** Redraw the line; also called after a language change. */

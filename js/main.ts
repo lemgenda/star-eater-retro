@@ -6,6 +6,7 @@ import '../css/main.css';
 import { playerNameSchema } from '../shared/leaderboard-contract.ts';
 import { readDevOptions } from './modules/app/dev-options.ts';
 import { GameSession } from './modules/app/game-session.ts';
+import { localeSync } from './modules/app/locale-sync.ts';
 import { presentSettings } from './modules/app/settings-presenter.ts';
 import { connectAudio } from './modules/audio/audio-director.ts';
 import { engineLevel } from './modules/audio/engine-level.ts';
@@ -123,10 +124,12 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
           modals,
           (me) => {
             adminAvailable = me?.rights.includes('devTools') === true;
+            locales.fromAccount(me?.locale);
             detach(cloud?.accountChanged(me), 'cloud.accountChanged');
             introName?.sync();
           },
           (profile) => {
+            locales.fromAccount(profile?.locale);
             saveShipLook(storage, profile);
             shipLook = loadShipLook(storage);
           },
@@ -169,10 +172,24 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       },
     });
   };
-  const changeSettings = (next: Settings): void => {
+  const commitSettings = (next: Settings): void => {
     settings = next;
     saveSettings(storage, settings);
     applySettings();
+  };
+  const locales = localeSync({
+    current: () => settings.locale,
+    apply: (locale) => {
+      commitSettings({ ...settings, locale });
+    },
+    save: (locale) => {
+      accountBar?.saveLocale(locale);
+    },
+  });
+  const changeSettings = (next: Settings): void => {
+    const previous = settings.locale;
+    commitSettings(next);
+    locales.fromSettings(previous, next.locale);
   };
   const settingsModal = new SettingsModal({ get: () => settings, change: changeSettings, admin: () => adminAvailable });
   const perkModal = new PerkModal(config, modals);
