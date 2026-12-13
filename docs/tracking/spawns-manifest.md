@@ -177,50 +177,74 @@ lives are replaced by shield and hull.
 
 Turn 15 s, at most 3 per turn, base chance 0.20, spread 0.75. Cooldown
 and recovery come from the item's rarity in the shared rarity table
-(`collectables.rarities` in `game.json`).
+(`collectables.rarities` in `game.json`). Since v0.42.0 (spec 20.3) a
+rarity may be a decimal or above 8: between two entries cooldown and
+recovery are linear, and each step above 8 adds 100 s of cooldown and
+multiplies recovery by 0.8 (`collectables.rarityOverflow`).
 
-| Kind            | Rarity | Cool | Recov | Rolls | Min | Max   | Mean |
-| --------------- | ------ | ---- | ----- | ----- | --- | ----- | ---- |
-| `greenStar`     | 2      | 40   | 13.3  | 7     | 40  | 161   | 82   |
-| `blueStar`      | 3      | 75   | 7.5   | 11    | 75  | 251   | 121  |
-| `weldingSet`    | 3      | 75   | 7.5   | 11    | 75  | 251   | -    |
-| `bullet`        | 4      | 133  | 4     | 20    | 133 | 446   | 263  |
-| `saveToken`     | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
-| `loadToken`     | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
-| `ammoStorage`   | 6      | 265  | 2     | 40    | 265 | 881   | 308  |
-| `batteryPack`   | 6      | 265  | 2     | 40    | 265 | 881   | -    |
-| `bulletPack`    | 7      | 350  | 1.7   | 48    | 350 | 1,091 | 471  |
-| `batteryBank`   | 7      | 350  | 1.7   | 48    | 350 | 1,091 | 440  |
-| `hullPlate`     | 7      | 350  | 1.7   | 48    | 350 | 1,091 | 407  |
-| `shieldUpgrade` | 8      | 450  | 1.2   | 67    | 450 | 1,466 | 518  |
+The component rows quote the first upgrade. Each later upgrade of a
+component spawns rarer, from `rarity.min` to `rarity.max` of
+`components` in `endless.json`: upgrade `k` of `N` at
+`min + (k - 1) / (N - 1) x (max - min)`.
 
-Welding Sets need a damaged hull and tokens need a signed-in account, so
-the invincible, offline bot gives no mean for them. The Quartermaster
-perk moves the consumables (`weldingSet`, `bullet`, `batteryPack`,
-`bulletPack`) one rarity step commoner per pick, down to rarity 1
-(cooldown 17 s, recovery 30).
+| Kind                  | Rarity | Cool | Recov | Rolls | Min | Max   | Mean |
+| --------------------- | ------ | ---- | ----- | ----- | --- | ----- | ---- |
+| `greenStar`           | 2      | 40   | 13.3  | 7     | 40  | 161   | 82   |
+| `weldingSet`          | 2      | 40   | 13.3  | 7     | 40  | 161   | -    |
+| `bullet`              | 2      | 40   | 13.3  | 7     | 40  | 161   | -    |
+| `blueStar`            | 3      | 75   | 7.5   | 11    | 75  | 251   | 121  |
+| `ammoStorage`         | 3      | 75   | 7.5   | 11    | 75  | 251   | -    |
+| `starEnergy`          | 4      | 133  | 4     | 20    | 133 | 446   | -    |
+| `structuralElements`  | 4      | 133  | 4     | 20    | 133 | 446   | -    |
+| `batteryBank`         | 4      | 133  | 4     | 20    | 133 | 446   | -    |
+| `batteryPack`         | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
+| `bulletPack`          | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
+| `saveToken`           | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
+| `loadToken`           | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
+| `shieldGeneratorPart` | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
+| `armourPlate`         | 6      | 265  | 2     | 40    | 265 | 881   | -    |
+| `engineParts`         | 6      | 265  | 2     | 40    | 265 | 881   | -    |
+| `alienLaser`          | 8      | 450  | 1.2   | 67    | 450 | 1,466 | -    |
+
+The means are from the bot runs before v0.42.0; items whose rarity
+changed then show none until the runs are measured again. Welding Sets
+and Star Energy need damage and tokens need a signed-in account, so the
+invincible, offline bot gives no mean for them. The Quartermaster perk
+moves the consumables (`weldingSet`, `starEnergy`, `bullet`,
+`batteryPack`, `bulletPack`) one rarity step commoner per pick, down to
+rarity 1 (cooldown 17 s, recovery 30). It never moves a component.
+
+`hullPlate` and `shieldUpgrade` left the Endless table in v0.42.0; the
+kinds stay so older saves still read. A Hull Plate from an older run
+counts as Structural Elements.
 
 #### Endless Item Benefits and Rules
 
-| Kind            | Benefit                       | Extra rule              |
-| --------------- | ----------------------------- | ----------------------- |
-| `greenStar`     | Freeze 3 s, bosses half speed | none                    |
-| `blueStar`      | Star Power 10 s, aura burn    | none                    |
-| `weldingSet`    | Repairs 30 hull               | hull damaged            |
-| `bullet`        | +1 bullet                     | magazine not full       |
-| `saveToken`     | +1 save token, up to 5        | signed in, below 5      |
-| `loadToken`     | +1 load token, up to 5        | signed in, below 5      |
-| `ammoStorage`   | Magazine +20, up to 1,000     | magazine below 1,000    |
-| `batteryPack`   | +50 energy                    | cell not full           |
-| `bulletPack`    | +5 bullets                    | magazine not full       |
-| `batteryBank`   | Energy cell +50, up to 5,000  | cell below 5,000        |
-| `hullPlate`     | Hull max +10, up to 500       | hull below 500          |
-| `shieldUpgrade` | Shield +10 and +0.4/s regen   | shield or regen not max |
+| Kind                  | Benefit                       | Extra rule         |
+| --------------------- | ----------------------------- | ------------------ |
+| `greenStar`           | Freeze 3 s, bosses half speed | none               |
+| `blueStar`            | Star Power 10 s, aura burn    | none               |
+| `weldingSet`          | Repairs 10 % of hull max      | hull damaged       |
+| `starEnergy`          | Recharges 25 % of shield      | shield not full    |
+| `bullet`              | +1 bullet                     | magazine not full  |
+| `bulletPack`          | +5 bullets (Ammo Box)         | magazine not full  |
+| `batteryPack`         | +50 energy                    | cell not full      |
+| `saveToken`           | +1 save token, up to 5        | signed in, below 5 |
+| `loadToken`           | +1 load token, up to 5        | signed in, below 5 |
+| `structuralElements`  | Structural Integrity +1       | not full           |
+| `armourPlate`         | Armour Plating +1             | not full           |
+| `shieldGeneratorPart` | Shield Generators +1          | not full           |
+| `engineParts`         | Maneuvering Thrusters +1      | not full           |
+| `ammoStorage`         | Ammunition Magazine +1        | not full           |
+| `batteryBank`         | Energy Cell +1                | not full           |
+| `alienLaser`          | Alien Laser unlocked          | Structural 5       |
 
-Lives are 10 s for every item here except the Green Star (8 s) and
-the tokens (12 s). Endless
-has no combo, so no item pays combo points. Upgrade logic and caps are
-in `upgrades-manifest.md`.
+Lives are 10 s for the consumables, 12 s for the tokens and component
+parts and 15 s for the Alien Laser; the Green Star has 8 s. A component
+part that arrives after its component is full is refused: it vanishes
+with no effect and the game says so (`pickup:refused`). Endless has no
+combo, so no item pays combo points. Component values and caps are in
+`upgrades-manifest.md`.
 
 ### 2.2 Purple Star (Streak Reward)
 

@@ -1,16 +1,16 @@
 /**
  * Shield and hull (design Section 5.1). Damage drains the shield first and
  * the overflow drains the hull. The shield regenerates after a calm delay;
- * the hull never does, only Welding Sets repair it. Pure functions over
- * the pool and the rules.
+ * the hull never does, only Welding Sets repair it. The hull's size is the
+ * Structural Integrity component (endless/components.ts). Pure functions
+ * over the pool and the rules.
  */
 import type { EndlessRules } from '../config/endless-schema.ts';
 import type { HealthPool, ShipUpgrades } from '../world/types.ts';
 
-/** A full pool; upgrades of 0 fall back to the base values. */
-export function newHealthPool(rules: EndlessRules, ship: ShipUpgrades): HealthPool {
+/** A full pool with a hull of `hullMax`; shield upgrades of 0 fall back to the base values. */
+export function newHealthPool(rules: EndlessRules, ship: ShipUpgrades, hullMax: number): HealthPool {
   const shieldMax = Math.min(rules.shield.max, Math.max(rules.shield.start, ship.shieldMax));
-  const hullMax = Math.min(rules.hull.max, Math.max(rules.hull.start, ship.hullMax));
   return {
     shield: shieldMax,
     shieldMax,
@@ -48,11 +48,9 @@ export function repairHull(pool: HealthPool, amount: number): void {
   pool.hull = Math.min(pool.hullMax, pool.hull + amount);
 }
 
-/** Hull Plate: a larger hull, the new plating already fitted. */
-export function upgradeHull(pool: HealthPool, rules: EndlessRules): void {
-  const step = Math.min(rules.hull.plateStep, rules.hull.max - pool.hullMax);
-  pool.hullMax += step;
-  pool.hull += step;
+/** Star Energy: recharge the shield by `amount`, up to its capacity. */
+export function rechargeShield(pool: HealthPool, amount: number): void {
+  pool.shield = Math.min(pool.shieldMax, pool.shield + amount);
 }
 
 /** Shield Upgrade: more capacity and faster regeneration, each to its cap. */
@@ -64,9 +62,7 @@ export function upgradeShield(pool: HealthPool, rules: EndlessRules): void {
 }
 
 export const canRepairHull = (pool: HealthPool): boolean => pool.hull < pool.hullMax;
-export const canUpgradeHull = (pool: HealthPool, rules: EndlessRules): boolean => pool.hullMax < rules.hull.max;
-export const canUpgradeShield = (pool: HealthPool, rules: EndlessRules): boolean =>
-  pool.shieldMax < rules.shield.max || pool.shieldRegen < rules.shield.maxRegen;
+export const canRechargeShield = (pool: HealthPool): boolean => pool.shield < pool.shieldMax;
 
 export const shipUpgradesOf = (pool: HealthPool): ShipUpgrades => ({
   shieldMax: pool.shieldMax,

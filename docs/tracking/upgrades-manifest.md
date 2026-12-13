@@ -89,7 +89,9 @@ stats stay at their start values (`weapon-stats.ts`, `power-stats.ts`).
 
 `enterEndless` (from a campaign victory) and `startRun` in Endless Mode
 grant every reward id, the StarBlaster with a full magazine, and a
-shield and hull at their start values. Extended power values apply. A
+shield and hull at their start values; since v0.42.0 every component
+starts at level 0 (hull 100, magazine 50, cell 50). Extended power
+values apply. A
 new Endless run starts with no stored capacities, upgrades or mastery;
 only the first run after v0.41.0 (or `enterEndless` from a campaign
 victory, which keeps the campaign run's state) starts from the hangar's
@@ -165,28 +167,42 @@ Notes on the logic:
 `DualLaser` grows no stat: it adds two wing beams that always fire at
 the best value of every beam track (`wingBeamStats`).
 
-### 2.4 Ship Upgrades (Ship)
+### 2.4 Ship Components (Component)
 
-`js/modules/combat/health-pool.ts`; damage drains the shield first.
+Since v0.42.0 (spec 20.3, `js/modules/endless/components.ts`), ship and
+capacity upgrades in Endless are **components**: each part raises its
+component one level, from 0 to `levels`, and the value is
+`base + step * level` (`components` in `data/endless.json`). Levels are
+run state: kept in the run's saves and reset by a new run. A full
+component no longer spawns; a part that arrives late is refused.
 
-| Upgrade         | Effect                   | Cap       | Persistence |
-| --------------- | ------------------------ | --------- | ----------- |
-| `hullPlate`     | Hull max +10, filled     | 500       | hangar      |
-| `shieldUpgrade` | Shield +10, regen +0.4/s | 500, 20/s | hangar      |
-| `weldingSet`    | Repairs 30 hull          | hull max  | run         |
+| Component              | Part                  | Base | Step | Levels |
+| ---------------------- | --------------------- | ---- | ---- | ------ |
+| `structuralIntegrity`  | `structuralElements`  | 100  | 90   | 10     |
+| `armourPlating`        | `armourPlate`         | 5 %  | 4.5  | 10     |
+| `shieldGenerators`     | `shieldGeneratorPart` | 1    | 1    | 9      |
+| `maneuveringThrusters` | `engineParts`         | x1   | 0.1  | 10     |
+| `ammoMagazine`         | `ammoStorage`         | 50   | 47.5 | 20     |
+| `energyCell`           | `batteryBank`         | 50   | 49.5 | 100    |
+| `alienLaser`           | `alienLaser`          | 0    | 1    | 1      |
 
-- Start values: shield 100 regenerating 4/s after 3 s without damage;
-  hull 100, which never regenerates.
-- Steps to the cap: 40 Hull Plates; 40 Shield Upgrades for capacity, 40
-  for regeneration (each upgrade does both).
-- A continue fits a full shield and hull, keeping every upgrade.
+- Structural Integrity is the hull maximum, the Ammunition Magazine the
+  magazine and the Energy Cell the cell (rounded); raising one does not
+  refill it. Maneuvering Thrusters multiply the coasting drag.
+- Armour Plating and the Shield Generators feed damage resolution
+  (Stage 5); the Alien Laser unlocks the beam (Stage 6). It spawns only
+  from Structural Integrity level 5.
+- The shield keeps today's pool: start 100, regenerating 4/s after 3 s
+  without damage, until the Capacitor and Regulator replace it. Shield
+  Upgrades no longer spawn; `shieldUpgrade` and `hullPlate` stay as
+  kinds for older saves (a Hull Plate counts as Structural Elements).
+- Repairs are not upgrades: `weldingSet` repairs 10 % of the hull
+  maximum and `starEnergy` recharges 25 % of the shield.
+- A continue fits a full shield and hull at the run's components.
+- The first run after v0.41.0 takes the hangar's hull, magazine and
+  cell, rounded up to the levels that reach them.
 
-### 2.5 Capacity
-
-| Upgrade       | Effect          | Cap   | Persistence |
-| ------------- | --------------- | ----- | ----------- |
-| `ammoStorage` | Magazine +20    | 1,000 | hangar      |
-| `batteryBank` | Energy cell +50 | 5,000 | hangar      |
+### 2.5 Refills
 
 Refills that are not upgrades, listed for completeness: Ammo Fabricator
 (1 bullet per 2 s while the magazine has room), kill scrap, `bullet`
@@ -222,29 +238,17 @@ the opening choice since v0.33.0 (audit findings E-01, E-02).
 ## 3. Planned (Not Implemented)
 
 Approved direction from `docs/game-design-spec.md`, Section 20. These
-ids are reserved; none exists in the code yet, and the numbers there
-marked Proposed wait for the owner's approval.
+ids are reserved; the components and their parts exist since v0.42.0
+(Section 2.4), the rest wait for later stages.
 
-| Planned id              | Kind        | Replaces or extends       |
-| ----------------------- | ----------- | ------------------------- |
-| `structuralIntegrity`   | component   | `hullPlate` hull maximum  |
-| `armourPlating`         | component   | new                       |
-| `shieldGenerators`      | component   | new                       |
-| `shieldCapacitor`       | mastery     | `shieldUpgrade` capacity  |
-| `shieldRegulator`       | mastery     | `shieldUpgrade` regen     |
-| `rearJets`              | mastery     | new                       |
-| `maneuveringThrusters`  | component   | new                       |
-| `ammoMagazine`          | component   | `ammoStorage` capacity    |
-| `energyCell`            | component   | `batteryBank` capacity    |
-| `structuralElements`    | collectable | new                       |
-| `armourPlate`           | collectable | new                       |
-| `shieldGeneratorPart`   | collectable | new                       |
-| `engineParts`           | collectable | new                       |
-| `starEnergy`            | collectable | new consumable            |
-| `alienLaser`            | collectable | new; unlocks the beam     |
-| `shieldSeconds`         | counter     | new mastery counter       |
-| `shieldRegained`        | counter     | new mastery counter       |
-| `thrustSeconds`         | counter     | new mastery counter       |
+| Planned id        | Kind    | Replaces or extends       |
+| ----------------- | ------- | ------------------------- |
+| `shieldCapacitor` | mastery | `shieldUpgrade` capacity  |
+| `shieldRegulator` | mastery | `shieldUpgrade` regen     |
+| `rearJets`        | mastery | new                       |
+| `shieldSeconds`   | counter | new mastery counter       |
+| `shieldRegained`  | counter | new mastery counter       |
+| `thrustSeconds`   | counter | new mastery counter       |
 
 With one Endless run per player (Section 20.2 of the spec), components,
 capacities and mastery are run state, and the hangar no longer keeps

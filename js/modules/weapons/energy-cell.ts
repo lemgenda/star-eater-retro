@@ -4,6 +4,7 @@
  * and kill scrap fill it, and in Endless Mode the reactor regenerates it.
  * Every change emits `energy:changed`.
  */
+import { capacityOf } from '../endless/components.ts';
 import { perkBonus } from '../endless/perks.ts';
 import type { World } from '../world/types.ts';
 
@@ -53,13 +54,13 @@ export function drawEnergy(world: World, amount: number): number {
 }
 
 /**
- * Endless Mode: the cell of the unlock size or the hangar's larger one,
- * full (design Section 7).
+ * Endless Mode: the cell of the unlock size or the run's larger Energy
+ * Cell (spec 20.3), full.
  */
 export function restoreStoredEnergy(world: World): void {
   const rules = energyRules(world);
   const a = world.run.arsenal;
-  const stored = Math.min(rules.maxCapacity, world.run.hangar.energyCapacity);
+  const stored = Math.min(rules.maxCapacity, capacityOf(world, 'energyCell'));
   a.energyCapacity = Math.max(a.energyCapacity, rules.unlockCapacity, stored);
   a.energy = a.energyCapacity;
   changed(world);

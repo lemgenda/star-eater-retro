@@ -21,13 +21,19 @@ describe('pickup effect registry', () => {
       'shieldUpgrade',
       'saveToken',
       'loadToken',
+      'structuralElements',
+      'armourPlate',
+      'shieldGeneratorPart',
+      'engineParts',
+      'alienLaser',
+      'starEnergy',
     ]);
   });
 });
 
 describe('spawn rules', () => {
   it('requires every shared rule, starting with the level', () => {
-    expect(SHARED_SPAWN_RULES).toHaveLength(4);
+    expect(SHARED_SPAWN_RULES).toHaveLength(5);
     const world = newWorld({ startLevel: 1 });
     expect(passesSpawnRules(world, 'redRocket')).toBe(false);
     world.run.level = 13;

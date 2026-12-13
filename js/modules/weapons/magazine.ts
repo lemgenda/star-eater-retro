@@ -3,6 +3,7 @@
  * Storage pickups, bullets from the StarBlaster pickup and Bullet pickups
  * (design Sections 3.1 to 3.3). Every change emits `ammo:changed`.
  */
+import { capacityOf } from '../endless/components.ts';
 import type { World } from '../world/types.ts';
 
 const magazineRules = (world: World) => world.config.arsenal.starBlaster.magazine;
@@ -43,12 +44,12 @@ export function addBullets(world: World, amount: number): void {
 }
 
 /**
- * Entering Endless Mode from the campaign: the hangar's larger magazine, if
- * any, comes back, and the magazine starts full (design Section 7).
+ * Entering Endless Mode from the campaign: the magazine takes the run's
+ * Ammunition Magazine size (spec 20.3) and starts full.
  */
 export function restoreStoredMagazine(world: World): void {
   const a = world.run.arsenal;
-  a.capacity = Math.max(a.capacity, Math.min(magazineRules(world).maxCapacity, world.run.hangar.magazineCapacity));
+  a.capacity = Math.max(a.capacity, Math.min(magazineRules(world).maxCapacity, capacityOf(world, 'ammoMagazine')));
   a.bullets = a.capacity;
   changed(world);
 }

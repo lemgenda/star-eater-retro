@@ -37,25 +37,25 @@ function poolOf(w: World): HealthPool {
 }
 
 describe('health pool (design Section 5.1)', () => {
-  it('starts full at the base values and keeps hangar upgrades', () => {
-    expect(newHealthPool(rules, NO_SHIP)).toMatchObject({ shield: 100, shieldMax: 100, shieldRegen: 4, hull: 100, hullMax: 100 });
-    expect(newHealthPool(rules, { shieldMax: 200, shieldRegen: 6, hullMax: 900 })).toMatchObject({
+  it('starts full at the base shield, the given hull, and keeps hangar shield upgrades', () => {
+    expect(newHealthPool(rules, NO_SHIP, 100)).toMatchObject({ shield: 100, shieldMax: 100, shieldRegen: 4, hull: 100, hullMax: 100 });
+    expect(newHealthPool(rules, { shieldMax: 200, shieldRegen: 6, hullMax: 900 }, 550)).toMatchObject({
       shield: 200,
       shieldRegen: 6,
-      hull: 500,
-      hullMax: 500,
+      hull: 550,
+      hullMax: 550,
     });
   });
 
   it('drains the shield first, then the hull', () => {
-    const pool = newHealthPool(rules, NO_SHIP);
+    const pool = newHealthPool(rules, NO_SHIP, 100);
     expect(drainPool(pool, 80)).toBe(0);
     expect(drainPool(pool, 50)).toBe(30);
     expect(pool).toMatchObject({ shield: 0, hull: 70 });
   });
 
   it('regenerates the shield only after 3 s without damage, never the hull', () => {
-    const pool = newHealthPool(rules, NO_SHIP);
+    const pool = newHealthPool(rules, NO_SHIP, 100);
     drainPool(pool, 150);
     regenPool(pool, 2.9, rules.shield.regenDelay);
     expect(pool.shield).toBe(0);
@@ -65,7 +65,7 @@ describe('health pool (design Section 5.1)', () => {
   });
 
   it('caps Shield Upgrades at 500 and 20 per second', () => {
-    const pool = newHealthPool(rules, { shieldMax: 495, shieldRegen: 19.9, hullMax: 0 });
+    const pool = newHealthPool(rules, { shieldMax: 495, shieldRegen: 19.9, hullMax: 0 }, 100);
     upgradeShield(pool, rules);
     expect(pool.shieldMax).toBe(500);
     expect(pool.shieldRegen).toBe(20);
@@ -212,16 +212,21 @@ describe('Endless spawn table and ship pickups (design Section 9)', () => {
     expect(rollTurn(w).length).toBeLessThanOrEqual(rules.spawnTable.maxSpawn);
   });
 
-  it('repairs, plates and upgrades the ship', () => {
+  it('repairs the hull, recharges the shield and raises Structural Integrity without a refill', () => {
     const w = endlessWorld();
     const pool = poolOf(w);
     drainPool(pool, 160);
     collect(w, spawnCollectable(w, 'weldingSet', { x: 100, y: 100 }));
-    expect(pool.hull).toBe(70);
+    expect(pool.hull).toBe(50);
+    collect(w, spawnCollectable(w, 'starEnergy', { x: 100, y: 100 }));
+    expect(pool.shield).toBe(25);
+    collect(w, spawnCollectable(w, 'structuralElements', { x: 100, y: 100 }));
+    expect(pool).toMatchObject({ hull: 50, hullMax: 190 });
+    // A retired Hull Plate from an older run counts as Structural Elements.
     collect(w, spawnCollectable(w, 'hullPlate', { x: 100, y: 100 }));
-    expect(pool).toMatchObject({ hull: 80, hullMax: 110 });
+    expect(pool.hullMax).toBe(280);
+    expect(w.run.components.structuralIntegrity).toBe(2);
     collect(w, spawnCollectable(w, 'shieldUpgrade', { x: 100, y: 100 }));
     expect(pool.shieldMax).toBe(110);
-    expect(pool.shieldRegen).toBeCloseTo(4.4);
   });
 });

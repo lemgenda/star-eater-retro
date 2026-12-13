@@ -9,30 +9,18 @@ import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
 import { hitDamage } from '../../js/modules/endless/endless-damage.ts';
 import { campaignEnd, planLevel } from '../../js/modules/progression/level-planner.ts';
 import type { World } from '../../js/modules/world/types.ts';
+import { appearanceInterval, componentTelemetry } from '../helpers/component-telemetry.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
 const cfg = config();
 const HOUR = 3600;
 const table = cfg.spawnTables.endless;
 
-/** Expected seconds between appearances: cooldown, then 15 s turns until a roll succeeds. */
-function appearanceInterval(item: SpawnTableItem): number {
-  let survive = 1;
-  let turns = 0;
-  for (let misses = 0; survive > 1e-9; misses++) {
-    turns += survive;
-    survive *= 1 - Math.min(1, table.baseChance + (item.recovery / 100) * misses);
-  }
-  return item.cooldown + turns * table.spawnTime;
-}
-
 function item(kind: keyof typeof table.items): SpawnTableItem {
   const entry = table.items[kind];
   if (entry === undefined) throw new Error(`no Endless item ${kind}`);
   return entry;
 }
-
-const hoursToMax = (kind: keyof typeof table.items, steps: number): number => (steps * appearanceInterval(item(kind))) / HOUR;
 
 function worldAtSector(sector: number): World {
   const w = newWorld({ mode: 'endless', startLevel: campaignEnd(cfg) + 1 });
@@ -58,37 +46,41 @@ describe('economy: milestone hours (design Sections 2.1 and 2.2)', () => {
     expect(Math.max(...beam) / reactorPerHour).toBeLessThanOrEqual(11);
   });
 
-  it('pickups alone stay top-ups: under 5 percent of the fabricator income', () => {
+  // Spec 20.3 (P-06) made Bullets rarity 2 and Ammo Boxes rarity 5: the 5 percent of design Section 2.1 became 7.
+  it('pickups alone stay top-ups: under 7 percent of the fabricator income', () => {
     const c = cfg.rules.collectables.kinds;
     const pickupsPerHour =
-      (c.bullet.amount * HOUR) / appearanceInterval(item('bullet')) +
-      (c.bulletPack.amount * HOUR) / appearanceInterval(item('bulletPack'));
+      (c.bullet.amount * HOUR) / appearanceInterval(table, item('bullet')) +
+      (c.bulletPack.amount * HOUR) / appearanceInterval(table, item('bulletPack'));
     expect(pickupsPerHour).toBeGreaterThan(0);
-    expect(pickupsPerHour / fabricatorPerHour).toBeLessThan(0.05);
+    expect(pickupsPerHour / fabricatorPerHour).toBeLessThan(0.07);
   });
 });
 
-describe('economy: upgrade grind lengths (design Section 2.3)', () => {
-  const mag = cfg.arsenal.starBlaster.magazine;
-  const energy = cfg.arsenal.noseBeam.energy;
-  const e = cfg.endless;
-  const cases = [
-    ['ammoStorage', (mag.maxCapacity - mag.unlockCapacity) / mag.storageStep, 4.7],
-    ['batteryBank', (energy.maxCapacity - energy.unlockCapacity) / energy.bankStep, 11.8],
-    ['hullPlate', (e.hull.max - e.hull.start) / e.hull.plateStep, 4.8],
-    ['shieldUpgrade', (e.shield.max - e.shield.start) / e.shield.upgradeStep, 5.9],
-  ] as const;
+describe('economy: component times to maximum (spec 20.3, telemetry)', () => {
+  /** Minutes of Endless play to each maximum, recorded in spec 20.3; the model may move 25 percent before the spec is revisited. */
+  const targets = {
+    structuralIntegrity: 88,
+    armourPlating: 128,
+    shieldGenerators: 108,
+    maneuveringThrusters: 128,
+    ammoMagazine: 162,
+    energyCell: 1124,
+    alienLaser: 8.6,
+  } as const;
+  const minutes = componentTelemetry(cfg);
 
-  it.each(cases)('%s maxes out within 25 percent of the design target', (kind, steps, target) => {
-    const hours = hoursToMax(kind, steps);
-    expect(hours).toBeGreaterThan(target * 0.75);
-    expect(hours).toBeLessThan(target * 1.25);
+  it.each(Object.entries(targets))('%s reaches its maximum within 25 percent of %f minutes', (id, target) => {
+    const value = minutes[id as keyof typeof targets];
+    expect(value).toBeGreaterThan(target * 0.75);
+    expect(value).toBeLessThan(target * 1.25);
   });
 });
 
 describe('survival: time to death per sector (design Section 5)', () => {
-  const freshPool = cfg.endless.shield.start + cfg.endless.hull.start;
-  const fullPool = cfg.endless.shield.max + cfg.endless.hull.max;
+  const hull = cfg.endless.components.structuralIntegrity;
+  const freshPool = cfg.endless.shield.start + hull.base;
+  const fullPool = cfg.endless.shield.max + hull.base + hull.step * hull.levels;
 
   it('a fresh ship survives at least 10 enemy bullets up to sector 100', () => {
     for (const sector of [1, 50, 100]) {

@@ -19,13 +19,17 @@ const BADGES_MAX = 64;
 const CAPACITY_MAX = 1000;
 
 const shield = endlessJson.shield;
-const hull = endlessJson.hull;
+const structure = endlessJson.components.structuralIntegrity;
 
-/** Ship upgrades are bounded by the pools' own maximums (data/endless.json). */
+/**
+ * Ship upgrades are absolute sizes (0 means the base value), bounded by the
+ * pools' own maximums in data/endless.json; the hull by the top of
+ * Structural Integrity.
+ */
 const shipUpgradesWireSchema = z.object({
-  shieldMax: z.number().min(0).max(shield.max - shield.start),
-  shieldRegen: z.number().min(0).max(shield.maxRegen - shield.regen),
-  hullMax: z.number().min(0).max(hull.max - hull.start),
+  shieldMax: z.number().min(0).max(shield.max),
+  shieldRegen: z.number().min(0).max(shield.maxRegen),
+  hullMax: z.number().min(0).max(structure.base + structure.step * structure.levels),
 });
 
 const counterSchema = z.int().min(0).max(COUNTER_MAX);

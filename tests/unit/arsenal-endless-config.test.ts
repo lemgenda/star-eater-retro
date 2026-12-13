@@ -22,7 +22,7 @@ describe('arsenal and endless data files', () => {
       500000, 650000, 900000, 1300000, 1900000, 2800000, 4000000,
     ]);
     expect(beam.dualLaser.milestone * 100).toBe(7500000);
-    expect(cfg.endless.collectables.shieldUpgrade.rarity).toBe(8);
+    expect(cfg.endless.components.energyCell.rarity).toEqual({ min: 4, max: 15 });
     expect(cfg.rules.collectables.rarities['4']).toEqual({ cooldown: 133, recovery: 4 });
   });
 

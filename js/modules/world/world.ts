@@ -2,6 +2,8 @@
 import type { TokenPurse } from '../../../shared/progress-contract.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { REWARD_IDS, type CollectableKind, type RewardId } from '../config/schemas.ts';
+import { componentValue, componentsFromHangar } from '../endless/components.ts';
+import type { ComponentId } from '../config/endless-schema.ts';
 import { EventBus } from '../core/event-bus.ts';
 import { Rng } from '../core/rng.ts';
 import { newHealthPool } from '../combat/health-pool.ts';
@@ -142,6 +144,9 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
   const lives = startingLives(config, opts.assist);
   const checkpoint: Checkpoint | null = endless ? { level, score: 0 } : null;
   const hangar = opts.hangar ?? EMPTY_HANGAR;
+  const parts = config.endless.components;
+  const components = componentsFromHangar(parts, hangar);
+  const sized = (id: ComponentId): number => Math.round(componentValue(parts, id, components[id]));
   return {
     config,
     rng,
@@ -170,8 +175,8 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
         config,
         endless || (opts.armed ?? false),
         unlocks.has('ammoStorage'),
-        endless ? hangar.magazineCapacity : 0,
-        endless ? hangar.energyCapacity : null,
+        endless ? sized('ammoMagazine') : 0,
+        endless ? sized('energyCell') : null,
       ),
       streak: 0,
       purpleDue: 0,
@@ -179,6 +184,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       perks: {},
       perkOffer: null,
       hangar,
+      components,
       mastery: newMastery(hangar),
       bossesDefeated: endless ? config.bossOrder.length : 0,
       checkpoint,
@@ -189,7 +195,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       plan: planLevel(config, level, rng),
     },
     flow: { phase: 'intro', timer: config.rules.levelFlow.intro },
-    player: newPlayer(config, endless ? 1 : lives, endless ? newHealthPool(config.endless, hangar.ship) : null),
+    player: newPlayer(config, endless ? 1 : lives, endless ? newHealthPool(config.endless, hangar.ship, sized('structuralIntegrity')) : null),
     powers: {
       shield: newPower(unlocks.has('shield')),
       ionPulse: newPower(unlocks.has('ionPulse')),

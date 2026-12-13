@@ -256,6 +256,15 @@ The spawn table in Endless Mode uses `maxSpawn` 3 and 15 s turns, and an
 item is only eligible when it can help: no Bullet with a full magazine, no
 Welding Set with a full hull, no upgrade at its maximum.
 
+Note (2026-12-13, v0.42.0): the code departs from this section on
+purpose. Ship and capacity upgrades are now the components of
+`docs/game-design-spec.md`, Section 20.3: Structural Integrity (hull 100
+to 1,000) replaces the Hull Plate, the Ammunition Magazine and the
+Energy Cell replace Ammo Storage and BatteryBank steps, and Shield
+Upgrades no longer spawn. Rarities and repair amounts follow P-06 to
+P-08 there, and pickups now give up to 7 percent of the Ammo
+Fabricator's income (Section 2.1 said 5).
+
 | Collectable    | Rarity | Effect                                   |
 | -------------- | ------ | ---------------------------------------- |
 | Green Star     | 2      | Freeze (unchanged)                       |

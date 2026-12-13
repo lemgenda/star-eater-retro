@@ -316,6 +316,18 @@ What the decisions mean:
 
   No save format change was needed: the run snapshot already held the
   run state, so `SNAPSHOT_FORMAT` and `API_VERSION` stay as they were.
+- **Stage 4 (v0.42.0)** added the components with P-01 to P-14 taken
+  as proposed:
+  - `components` in `data/endless.json`, run state in the snapshot
+    (an optional field, so `SNAPSHOT_FORMAT` stays 1);
+  - decimal rarity and rarities above 8 (`rarityTiming`);
+  - six new collectables with placeholder sprites, the refused pickup
+    and its notice;
+  - telemetry in `tests/helpers/component-telemetry.ts` (spec 20.3).
+
+  Shield Generators take 9 parts to reach DA 10. Armour Plating, the
+  Shield Generators and the Alien Laser are collected now and act in
+  Stages 5 and 6.
 - **A-01** stays as the pack wrote it (hits below DA bypass the shield)
   unless Stage 5 tests show it breaks a fairness invariant; then it
   goes back to the owner.

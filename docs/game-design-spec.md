@@ -1291,6 +1291,48 @@ Consumables: Welding Tools (rarity 2), Star Energy (rarity 4), Bullet
 (rarity 2, +1), Ammo Box (today's Bullet Pack, rarity 5, +5), Battery
 Pack (rarity 5, +50). Capacity upgrades no longer refill.
 
+Implemented in v0.42.0 (prompt pack Stage 4):
+
+- Data: `components` in `data/endless.json` (base, step, levels,
+  rarity range, collectable, and `requires` for the Alien Laser) and
+  `collectables.rarityOverflow` in `data/game.json` (P-07). The value of
+  a component at level `L` is `base + step * L`; capacities round.
+- Shield Generators take 9 parts, DA 1 to DA 10: "10 levels" in the
+  table above counts DA 1 as the first. Every other component counts
+  parts (Structural Integrity: 10 parts, 100 to 1,000).
+- Maneuvering Thrusters multiply the coasting drag (stick released) by
+  1 to 2 (P-04); the thrusting drag and top speed are unchanged.
+- Collectables: Structural Elements, Armour Plate, Shield Generator
+  Part, Engine Parts, Star Energy and Alien Laser are new; Ammo Storage
+  and BatteryBank raise the Magazine and the Cell in Endless. Hull Plate
+  and Shield Upgrade left the Endless table; a Hull Plate from an older
+  save counts as Structural Elements. Placeholder sprites reuse today's
+  art until the style stages.
+- Armour Plating, the Shield Generators and the Alien Laser are kept in
+  the run; damage resolution (Stage 5) and the weapon unlock (Stage 6)
+  use them. Until Stage 5 the shield keeps today's pool and Shield
+  Upgrades no longer spawn.
+- A save made before v0.42.0 takes the levels that reach its hull,
+  magazine and cell, rounded up.
+
+Expected minutes of Endless play to each maximum, from the spawn table
+model with every appearance collected (`tests/helpers/component-telemetry.ts`;
+`tests/unit/balance.test.ts` holds them within 25 percent):
+
+| Component             | Minutes |
+| --------------------- | ------- |
+| Structural Integrity  | 88      |
+| Armour Plating        | 128     |
+| Shield Generators     | 108     |
+| Maneuvering Thrusters | 128     |
+| Ammunition Magazine   | 162     |
+| Energy Cell           | 1,124   |
+| Alien Laser           | 8.6     |
+
+The mastery goals (P-01 to P-03) are counted from Stage 6 on.
+P-06 makes Bullets and Ammo Boxes commoner: pickups now give under
+7 percent of the Ammo Fabricator's income (5 percent before).
+
 ### 20.4 Shield model
 
 The timed Shield power-up (Q) stays. In Endless its shield HP is the

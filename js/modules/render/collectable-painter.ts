@@ -28,6 +28,12 @@ export const COLLECTABLE_COLORS: Readonly<Record<CollectableKind, string>> = {
   batteryBank: '#d65cff',
   saveToken: '#a3e635',
   loadToken: '#f9a8d4',
+  structuralElements: '#c9d3e3',
+  armourPlate: '#8fa3b8',
+  shieldGeneratorPart: '#4fc3f7',
+  engineParts: '#ffa94d',
+  starEnergy: '#9be7ff',
+  alienLaser: '#7cfc00',
 };
 
 const POP_TIME = 0.35;

@@ -92,10 +92,10 @@ describe('clear sweep', () => {
   it('collects an Endless upgrade when a sector clears', () => {
     const w = activeWorld(77, 'endless');
     const hull = w.player.health?.hullMax ?? 0;
-    spawnCollectable(w, 'hullPlate', far(w));
+    spawnCollectable(w, 'structuralElements', far(w));
     w.run.progress = 10_000;
     runUntil(w, (x) => x.flow.phase === 'clear', 1);
-    expect(w.player.health?.hullMax).toBe(hull + config().endless.hull.plateStep);
+    expect(w.player.health?.hullMax).toBe(hull + config().endless.components.structuralIntegrity.step);
   });
 });
 

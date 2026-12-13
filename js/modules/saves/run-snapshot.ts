@@ -2,15 +2,17 @@
  * Run snapshots for autosaves (docs/accounts-design.md, Section 6.3).
  * A snapshot is taken at the start of a level, when no enemy, shot or
  * pickup is on the field, so it holds only what carries between levels:
- * score, rewards, arsenal, ship pools, perks, mastery and spawn clocks.
+ * score, rewards, arsenal, ship pools, perks, components, mastery and
+ * spawn clocks.
  * Restoring builds a fresh world with a new seed (a continued run is a new
  * run) and puts that state back.
  */
 import * as z from 'zod';
 import { MASTERY_COUNTERS, type MasteryCounter, type TokenPurse } from '../../../shared/progress-contract.ts';
-import { PERK_IDS } from '../config/endless-schema.ts';
+import { PERK_IDS, componentIdSchema } from '../config/endless-schema.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { collectableKindSchema, rewardIdSchema } from '../config/schemas.ts';
+import { applyComponents, levelReaching } from '../endless/components.ts';
 import { startLevel } from '../progression/level-flow.ts';
 import type { GameMode, HangarSnapshot, SimulationOptions, World } from '../world/types.ts';
 import { createWorld, newPower, newSpawnTable } from '../world/world.ts';
@@ -34,6 +36,8 @@ export const runSnapshotSchema = z.object({
   playTime: count,
   unlocks: z.array(rewardIdSchema),
   perks: z.partialRecord(z.enum(PERK_IDS), z.int().min(0)),
+  /** Endless component levels (spec 20.3); absent in saves made before v0.42.0. */
+  components: z.partialRecord(componentIdSchema, z.int().min(0)).optional(),
   streak: z.int().min(0),
   purpleDue: z.int().min(0),
   sectorTime: count,
@@ -83,6 +87,7 @@ export function captureRun(world: World): RunSnapshot {
     playTime: run.playTime,
     unlocks: [...run.unlocks],
     perks: { ...run.perks },
+    components: { ...run.components },
     streak: run.streak,
     purpleDue: run.purpleDue,
     sectorTime: run.sectorTime,
@@ -158,8 +163,20 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
   world.player.starPower = snap.player.starPower;
   const h = snap.player.health;
   world.player.health = h === null ? null : { ...h, calm: 0, contactGrace: 0 };
+  run.components = { ...run.components, ...(snap.components ?? legacyComponents(config, snap)) };
+  if (mode === 'endless') applyComponents(world);
   world.powers.shield = newPower(run.unlocks.has('shield'));
   world.powers.ionPulse = newPower(run.unlocks.has('ionPulse'));
   startLevel(world);
   return world;
+}
+
+/** A save from before components: the hull, magazine and cell it holds, rounded up to levels (spec 20.2). */
+function legacyComponents(config: GameConfig, snap: RunSnapshot): Partial<Record<z.infer<typeof componentIdSchema>, number>> {
+  const parts = config.endless.components;
+  return {
+    structuralIntegrity: levelReaching(parts, 'structuralIntegrity', snap.player.health?.hullMax ?? 0),
+    ammoMagazine: levelReaching(parts, 'ammoMagazine', snap.arsenal.capacity),
+    energyCell: levelReaching(parts, 'energyCell', snap.arsenal.energyCapacity),
+  };
 }

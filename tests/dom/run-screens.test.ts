@@ -65,7 +65,8 @@ describe('run summary', () => {
     const off = summary.attach(world, events);
     events.emit('level:cleared', { level: 76, bonus: 0, noHit: false });
     events.emit('level:cleared', { level: 77, bonus: 0, noHit: false });
-    events.emit('collectable:collected', { kind: 'hullPlate', score: 0, combo: 0, pos, swept: false });
+    events.emit('component:raised', { id: 'structuralIntegrity', level: 1, levels: 10 });
+    events.emit('collectable:collected', { kind: 'structuralElements', score: 0, combo: 0, pos, swept: false });
     events.emit('collectable:collected', { kind: 'bullet', score: 0, combo: 0, pos, swept: false });
     events.emit('mastery:badge', { track: 'x', badge: 'Sharpshooter' });
     world.run.mastery.counters.blasterShots += 120;

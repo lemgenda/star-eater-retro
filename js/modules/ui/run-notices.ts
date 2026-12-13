@@ -7,6 +7,7 @@
  * speaks only its line of use.
  */
 import type { EventBus } from '../core/event-bus.ts';
+import type { ComponentId } from '../config/endless-schema.ts';
 import type { CollectableKind, RewardId } from '../config/schemas.ts';
 import type { Action, KeyPair } from '../persistence/settings.ts';
 import type { GameEvents } from '../world/events.ts';
@@ -57,26 +58,41 @@ const REWARD_TEXT: Readonly<Record<RewardId, StringKey>> = {
   energyStorage: 'notice.reward.energyStorage',
 };
 
-type Upgrade = Extract<CollectableKind, 'hullPlate' | 'shieldUpgrade' | 'ammoStorage' | 'batteryBank'>;
+/** Campaign weapon upgrades; in Endless these pickups raise components instead. */
+type Upgrade = Extract<CollectableKind, 'ammoStorage' | 'batteryBank'>;
 
 const UPGRADE_TITLE: Readonly<Record<Upgrade, StringKey>> = {
-  hullPlate: 'notice.upgrade.hullPlate',
-  shieldUpgrade: 'notice.upgrade.shieldUpgrade',
   ammoStorage: 'notice.upgrade.ammoStorage',
   batteryBank: 'notice.upgrade.batteryBank',
 };
+
+const COMPONENT_NAME: Readonly<Record<ComponentId, StringKey>> = {
+  structuralIntegrity: 'component.structuralIntegrity',
+  armourPlating: 'component.armourPlating',
+  shieldGenerators: 'component.shieldGenerators',
+  maneuveringThrusters: 'component.maneuveringThrusters',
+  ammoMagazine: 'component.ammoMagazine',
+  energyCell: 'component.energyCell',
+  alienLaser: 'component.alienLaser',
+};
+
+/** An Endless component rose a level (spec 20.3). */
+export function componentCard(id: ComponentId, level: number, levels: number): NoticeCard {
+  return { title: t('notice.component', { name: t(COMPONENT_NAME[id]), level, levels }), text: t('notice.component.text') };
+}
+
+/** A component pickup arrived after its component was full: it had no effect. */
+export const refusedCard = (id: ComponentId): NoticeCard => ({
+  title: t('notice.refused', { name: t(COMPONENT_NAME[id]) }),
+  text: t('notice.refused.text'),
+});
 
 const isUpgrade = (kind: CollectableKind): kind is Upgrade => kind in UPGRADE_TITLE;
 
 /** The value an upgrade pickup has just raised. */
 function upgradeValue(world: World, kind: Upgrade): number {
   const a = world.run.arsenal;
-  const pool = world.player.health;
   switch (kind) {
-    case 'hullPlate':
-      return Math.round(pool?.hullMax ?? 0);
-    case 'shieldUpgrade':
-      return Math.round(pool?.shieldMax ?? 0);
     case 'ammoStorage':
       return a.capacity;
     case 'batteryBank':
@@ -116,8 +132,18 @@ export function connectRunNotices(events: EventBus<GameEvents>, world: World, o:
       o.say(card.text);
     }),
     events.on('collectable:collected', (e) => {
-      if (!isUpgrade(e.kind)) return;
+      if (world.run.mode !== 'campaign' || !isUpgrade(e.kind)) return;
       const card = upgradeCard(world, e.kind, o.kept());
+      o.show(card);
+      o.say(`${card.title}. ${card.text}`);
+    }),
+    events.on('component:raised', (e) => {
+      const card = componentCard(e.id, e.level, e.levels);
+      o.show(card);
+      o.say(`${card.title}. ${card.text}`);
+    }),
+    events.on('pickup:refused', (e) => {
+      const card = refusedCard(e.id);
       o.show(card);
       o.say(`${card.title}. ${card.text}`);
     }),

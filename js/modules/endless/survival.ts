@@ -4,6 +4,7 @@
  * sets it to 0 and the usual game over follows.
  */
 import { newHealthPool, regenPool, shipUpgradesOf } from '../combat/health-pool.ts';
+import { capacityOf } from './components.ts';
 import { addBullets, isMagazineFull } from '../weapons/magazine.ts';
 import { perkBonus } from './perks.ts';
 import type { ShipUpgrades, System, World } from '../world/types.ts';
@@ -16,12 +17,13 @@ const best = (a: ShipUpgrades, b: ShipUpgrades): ShipUpgrades => ({
 
 /**
  * Fit a full shield and hull: on entering Endless Mode and on each
- * continue. Upgrades from the hangar and from this run are kept.
+ * continue. Shield upgrades from the hangar and from this run are kept;
+ * the hull is the run's Structural Integrity.
  */
 export function fitHull(world: World): void {
   const p = world.player;
   const current = p.health === null ? world.run.hangar.ship : best(world.run.hangar.ship, shipUpgradesOf(p.health));
-  p.health = newHealthPool(world.config.endless, current);
+  p.health = newHealthPool(world.config.endless, current, capacityOf(world, 'structuralIntegrity'));
   p.lives = 1;
 }
 

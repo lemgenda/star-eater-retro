@@ -13,8 +13,8 @@ import type { World } from '../world/types.ts';
 import { getLocale, t } from './i18n.ts';
 import type { StringKey } from './strings-en.ts';
 
-/** Pickups that grow the ship or its weapons for good (the hangar keeps them). */
-const UPGRADES: ReadonlySet<CollectableKind> = new Set(['hullPlate', 'shieldUpgrade', 'ammoStorage', 'batteryBank']);
+/** Campaign pickups that grow the weapons (the hangar keeps them); Endless upgrades are component levels. */
+const UPGRADES: ReadonlySet<CollectableKind> = new Set(['ammoStorage', 'batteryBank']);
 
 const COUNTER_TEXT: Readonly<Record<MasteryCounter, StringKey>> = {
   blasterShots: 'summary.blasterShots',
@@ -47,7 +47,10 @@ export class RunSummary {
         this.#cleared += 1;
       }),
       events.on('collectable:collected', (e) => {
-        if (UPGRADES.has(e.kind)) this.#upgrades += 1;
+        if (world.run.mode === 'campaign' && UPGRADES.has(e.kind)) this.#upgrades += 1;
+      }),
+      events.on('component:raised', () => {
+        this.#upgrades += 1;
       }),
       events.on('mastery:badge', (e) => {
         this.#badges.push(e.badge);

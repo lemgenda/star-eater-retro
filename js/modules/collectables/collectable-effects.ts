@@ -3,6 +3,7 @@ import type { CollectableKind } from '../config/schemas.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { addScore, registerComboPickup } from '../progression/scoring.ts';
 import { allocateId } from '../world/world.ts';
+import { endlessComponent, isRefused } from '../endless/components.ts';
 import { PICKUP_EFFECTS } from './pickup-effects.ts';
 import { markAppeared } from './spawn-clock.ts';
 import type { CollectableState, World } from '../world/types.ts';
@@ -33,10 +34,19 @@ export function spawnCollectable(
 export const countOf = (world: World, kind: CollectableKind): number =>
   world.collectables.reduce((n, c) => n + (c.kind === kind && !c.dead ? 1 : 0), 0);
 
-/** Apply the pickup effect and scoring; marks the item dead. `swept` marks a clear's sweep. */
+/**
+ * Apply the pickup effect and scoring; marks the item dead. `swept` marks a
+ * clear's sweep. An Endless component pickup whose component filled while
+ * it was on the field is refused: it vanishes with no effect (spec 20.3).
+ */
 export function collect(world: World, item: CollectableState, swept = false): void {
   if (item.dead) return;
   item.dead = true;
+  const id = endlessComponent(world, item.kind);
+  if (id !== undefined && isRefused(world, item.kind)) {
+    world.events.enqueue('pickup:refused', { kind: item.kind, id, pos: { ...item.pos } });
+    return;
+  }
   const effect = PICKUP_EFFECTS[item.kind];
   const score = effect.apply(world, item);
   // Endless Mode has no star combo (design Section 5.4).

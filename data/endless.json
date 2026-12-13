@@ -8,7 +8,8 @@
     "regenStep": 0.4,
     "maxRegen": 20
   },
-  "hull": { "start": 100, "max": 500, "plateStep": 10, "weldRepair": 30 },
+  "hull": { "weldShare": 0.1 },
+  "starEnergyShare": 0.25,
   "damage": {
     "contact": 25,
     "contactGrace": 0.5,
@@ -32,16 +33,65 @@
   "collectables": {
     "greenStar": { "rarity": 2 },
     "blueStar": { "rarity": 3 },
-    "weldingSet": { "rarity": 3, "consumable": true },
-    "bullet": { "rarity": 4, "consumable": true },
-    "ammoStorage": { "rarity": 6 },
-    "batteryPack": { "rarity": 6, "consumable": true },
-    "bulletPack": { "rarity": 7, "consumable": true },
-    "batteryBank": { "rarity": 7 },
-    "hullPlate": { "rarity": 7 },
-    "shieldUpgrade": { "rarity": 8 },
+    "weldingSet": { "rarity": 2, "consumable": true },
+    "starEnergy": { "rarity": 4, "consumable": true },
+    "bullet": { "rarity": 2, "consumable": true },
+    "batteryPack": { "rarity": 5, "consumable": true },
+    "bulletPack": { "rarity": 5, "consumable": true },
     "saveToken": { "rarity": 5 },
     "loadToken": { "rarity": 5 }
+  },
+  "components": {
+    "structuralIntegrity": {
+      "collectable": "structuralElements",
+      "base": 100,
+      "step": 90,
+      "levels": 10,
+      "rarity": { "min": 4, "max": 12 }
+    },
+    "armourPlating": {
+      "collectable": "armourPlate",
+      "base": 5,
+      "step": 4.5,
+      "levels": 10,
+      "rarity": { "min": 6, "max": 15 }
+    },
+    "shieldGenerators": {
+      "collectable": "shieldGeneratorPart",
+      "base": 1,
+      "step": 1,
+      "levels": 9,
+      "rarity": { "min": 5, "max": 15 }
+    },
+    "maneuveringThrusters": {
+      "collectable": "engineParts",
+      "base": 1,
+      "step": 0.1,
+      "levels": 10,
+      "rarity": { "min": 6, "max": 15 }
+    },
+    "ammoMagazine": {
+      "collectable": "ammoStorage",
+      "base": 50,
+      "step": 47.5,
+      "levels": 20,
+      "rarity": { "min": 3, "max": 12 }
+    },
+    "energyCell": {
+      "collectable": "batteryBank",
+      "base": 50,
+      "step": 49.5,
+      "levels": 100,
+      "rarity": { "min": 4, "max": 15 }
+    },
+    "alienLaser": {
+      "collectable": "alienLaser",
+      "base": 0,
+      "step": 1,
+      "levels": 1,
+      "rarity": { "min": 8, "max": 8 },
+      "requires": { "component": "structuralIntegrity", "level": 5 }
+    }
   },
   "perks": {
     "choices": 3,

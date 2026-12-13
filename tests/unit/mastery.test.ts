@@ -95,12 +95,12 @@ describe('mastery in a run', () => {
     expect(best.fireInterval).toBeCloseTo(0.1, 10);
   });
 
-  it('restores the stored magazine in Endless, never in the campaign', () => {
-    expect(runWith('endless', hangarWith(0, 300)).run.arsenal).toMatchObject({ capacity: 300, bullets: 300 });
+  it('restores the stored magazine in Endless, rounded up to a whole Ammunition Magazine level, never in the campaign', () => {
+    expect(runWith('endless', hangarWith(0, 300)).run.arsenal).toMatchObject({ capacity: 335, bullets: 335 });
     expect(runWith('campaign', hangarWith(0, 300)).run.arsenal.capacity).toBe(0);
     const w = startRun(config(), { seed: 3, mode: 'campaign', assist: false, startLevel: 75, hangar: hangarWith(0, 140) });
     enterEndless(w);
-    expect(w.run.arsenal).toMatchObject({ capacity: 140, bullets: 140, blaster: true });
+    expect(w.run.arsenal).toMatchObject({ capacity: 145, bullets: 145, blaster: true });
   });
 });
 
@@ -148,11 +148,12 @@ describe('hangar profile (design Section 7)', () => {
     expect(loadProfile(store).counters.beamEnergy).toBe(9);
   });
 
-  it('starts an Endless run from a hangar\'s upgrades and energy cell, full (the legacy move)', () => {
+  it('starts an Endless run from a hangar\'s upgrades and energy cell, full, rounded up to component levels (the legacy move)', () => {
     const hangar = { ...hangarWith(0), energyCapacity: 300, ship: { shieldMax: 120, shieldRegen: 0, hullMax: 150 } };
     const next = runWith('endless', hangar);
-    expect(next.run.arsenal).toMatchObject({ energy: 300, energyCapacity: 300 });
-    expect(next.player.health).toMatchObject({ shield: 120, hull: 150, hullMax: 150 });
+    expect(next.run.components).toMatchObject({ energyCell: 6, structuralIntegrity: 1 });
+    expect(next.run.arsenal).toMatchObject({ energy: 347, energyCapacity: 347 });
+    expect(next.player.health).toMatchObject({ shield: 120, hull: 190, hullMax: 190 });
   });
 
   it('carries counters into the next run through the snapshot', () => {

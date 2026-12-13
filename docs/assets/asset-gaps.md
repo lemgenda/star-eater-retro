@@ -51,7 +51,12 @@ here has been changed; each line names the stage that resolves it.
 
 The six new collectables are Structural Elements, Armour Plating, a
 Shield Generator part, Engine Parts, Star Energy and the Alien Laser.
-Stage 4 registers placeholders for them.
+Since v0.42.0 they use placeholder sprites from today's art, set by
+`sprite` in `data/game.json` and told apart by their glow colour:
+Structural Elements and Armour Plate use the hull plate, the Shield
+Generator Part and Star Energy the shield upgrade, Engine Parts the ammo
+storage and the Alien Laser the battery bank. Their own art comes with
+the style stages.
 
 ## Blockers
 

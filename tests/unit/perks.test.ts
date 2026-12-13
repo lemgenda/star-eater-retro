@@ -120,8 +120,8 @@ describe('run perks (design Section 8)', () => {
     w.run.perks.quartermaster = 1;
     const after = spawnItem(w, 'bullet');
     expect(after?.rarity).toBe((before?.rarity ?? 0) - 1);
-    expect(after?.cooldown).toBe(cfg.rules.collectables.rarities['3'].cooldown);
-    expect(spawnItem(w, 'hullPlate')).toEqual(cfg.spawnTables.endless.items.hullPlate);
+    expect(after?.cooldown).toBe(cfg.rules.collectables.rarities['1'].cooldown);
+    expect(spawnItem(w, 'structuralElements')).toEqual(cfg.spawnTables.endless.items.structuralElements);
   });
 
   it('never applies in the campaign', () => {

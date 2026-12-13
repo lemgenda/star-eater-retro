@@ -34,6 +34,65 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.42.0] - 2026-12-13
+
+#### Features & Architecture (v0.42.0)
+
+- **[FEAT] Endless Components, Decimal Rarity and New Parts (Prompt Pack
+  Stage 4)**
+  (`js/modules/endless/components.ts`, `js/modules/config/spawn-tables.ts`,
+  `js/modules/collectables/`, `js/modules/saves/run-snapshot.ts`,
+  `data/endless.json`, `data/game.json`)
+  - **Mechanism**: an Endless run has seven components (Structural
+    Integrity, Armour Plating, Shield Generators, Maneuvering Thrusters,
+    Ammunition Magazine, Energy Cell, Alien Laser). Each part raises its
+    component one level; the value is `base + step * level`. Structural
+    Integrity sizes the hull (100 to 1,000), the Magazine and the Cell
+    the weapon capacities (50 to 1,000 and 5,000), and the Thrusters
+    multiply the coasting drag (x1 to x2). Upgrade `k` of `N` spawns at
+    rarity `min + (k - 1) / (N - 1) * (max - min)`; a rarity between two
+    table entries is linear, and each step above 8 adds 100 s of
+    cooldown and multiplies recovery by 0.8. A full component leaves the
+    spawn table; a part that arrives late is refused with a
+    `pickup:refused` event and a notice. New pickups: Structural
+    Elements, Armour Plate, Shield Generator Part, Engine Parts, Star
+    Energy (recharges 25 % of the shield) and Alien Laser (from
+    Structural Integrity level 5). Welding Sets repair 10 % of the hull
+    maximum; Bullets, Ammo Boxes and Battery Packs became commoner
+    (P-06). Each raised level shows a notice card.
+  - **Control Planes**: the Endless spawn table, pickups, flight model,
+    run saves, run notices and summary, the manuals and spec pages.
+  - **Invariants & Config**: numbers live in `components` and
+    `collectables.rarityOverflow`; whole rarities 1 to 8 read the table
+    unchanged (pinned by a test), so the campaign does not move. Levels
+    are run state in the snapshot as an optional field: saves from
+    before this version take the levels that reach their hull, magazine
+    and cell, rounded up, and `SNAPSHOT_FORMAT` stays 1. Hull Plate and
+    Shield Upgrade left the Endless table but stay as kinds for older
+    saves. Armour Plating, the Shield Generators and the Alien Laser are
+    collected now and act in Stages 5 and 6. Placeholder sprites reuse
+    today's art. Expected minutes to each maximum come from
+    `tests/helpers/component-telemetry.ts` and are recorded in spec
+    20.3; the pickup income guard moved from 5 to 7 percent of the
+    Ammo Fabricator (P-06).
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.42.0)
+
+- **[PATHOLOGY-NEW] Hangar Wire Schema Rejected Large Ships**
+  (`shared/progress-contract.ts`)
+  - **Symptom / Recognition**: a hangar with a 500 hull or a 500 shield
+    could not pass the progress contract, so its cloud merge would be
+    refused.
+  - **Root Cause**: the ship sizes are absolute (0 means the base
+    value), but the schema bounded them by the upgrade range
+    (`max - start`, 400).
+  - **Remediation**: the bounds are now the pools' maximums (shield
+    500, regeneration 20, hull the top of Structural Integrity). The
+    check only widens, so deployed games stay compatible.
+  - **Verification**: `tests/unit/components.test.ts`, "accepts
+    absolute ship sizes up to the pools' maximums".
+
 ### [v0.41.0] - 2026-12-13
 
 #### Features & Architecture (v0.41.0)

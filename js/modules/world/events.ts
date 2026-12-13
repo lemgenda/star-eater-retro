@@ -6,7 +6,7 @@ import type {
   EnemyTypeId,
   RewardId,
 } from '../config/schemas.ts';
-import type { PerkId, PerkOfferReason } from '../config/endless-schema.ts';
+import type { ComponentId, PerkId, PerkOfferReason } from '../config/endless-schema.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { ChosenAttack, EntityId, FlowPhase, NoseBeamStatus, PowerStatus } from './types.ts';
 
@@ -45,6 +45,10 @@ export interface GameEvents {
     swept: boolean;
   };
   'collectable:expired': { kind: CollectableKind };
+  /** Endless: a component pickup raised its component to `level` of `levels` (spec 20.3). */
+  'component:raised': { id: ComponentId; level: number; levels: number };
+  /** Endless: a component pickup arrived after its component was full; it had no effect. */
+  'pickup:refused': { kind: CollectableKind; id: ComponentId; pos: Vec2 };
   /** Taken off the field uncollected by a clear or a boss defeat (Gold Stars, Azure Bombs). */
   'collectable:removed': { kind: CollectableKind };
   'powerup:changed': { id: PowerUpId; status: PowerStatus | 'passive' };

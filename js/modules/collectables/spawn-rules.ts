@@ -5,7 +5,8 @@
  * conditions are added here as rules; the spawn table itself never changes.
  */
 import { TOKEN_MAX } from '../../../shared/progress-contract.ts';
-import { canRepairHull, canUpgradeHull, canUpgradeShield } from '../combat/health-pool.ts';
+import { canRechargeShield, canRepairHull } from '../combat/health-pool.ts';
+import { canRaise, endlessComponent } from '../endless/components.ts';
 import type { CollectableKind } from '../config/schemas.ts';
 import { canGrowEnergy, isEnergyFull } from '../weapons/energy-cell.ts';
 import { canGrowMagazine, isMagazineFull } from '../weapons/magazine.ts';
@@ -24,31 +25,32 @@ const notPending: SpawnRule = (world, kind) => !world.run.spawnTable.pending.som
 
 const notOnField: SpawnRule = (world, kind) => !world.collectables.some((c) => c.kind === kind && !c.dead);
 
+/** An Endless component's collectable spawns only while the component can rise (spec 20.3). */
+const componentOpen: SpawnRule = (world, kind) => {
+  const id = endlessComponent(world, kind);
+  return id === undefined || canRaise(world, id);
+};
+
 /** Rules every spawn table item must pass. */
-export const SHARED_SPAWN_RULES: readonly SpawnRule[] = [reachedLevel, cooledDown, notPending, notOnField];
+export const SHARED_SPAWN_RULES: readonly SpawnRule[] = [reachedLevel, cooledDown, notPending, notOnField, componentOpen];
 
 /** Bullets only help while the magazine has room. */
 const magazineHasRoom: SpawnRule = (world) => world.run.arsenal.capacity > 0 && !isMagazineFull(world);
 
-/** Ammo Storage only helps below the maximum magazine. */
-const magazineCanGrow: SpawnRule = (world) => canGrowMagazine(world);
+/** Campaign Ammo Storage only helps below the maximum magazine (in Endless it is a component). */
+const magazineCanGrow: SpawnRule = (world) => world.run.mode === 'endless' || canGrowMagazine(world);
 
 /** A Battery Pack only helps while the energy cell has room. */
 const energyHasRoom: SpawnRule = (world) => world.run.arsenal.energyCapacity > 0 && !isEnergyFull(world);
 
-/** A BatteryBank only helps below the maximum cell. */
-const energyCanGrow: SpawnRule = (world) => canGrowEnergy(world);
+/** A campaign BatteryBank only helps below the maximum cell (in Endless it is a component). */
+const energyCanGrow: SpawnRule = (world) => world.run.mode === 'endless' || canGrowEnergy(world);
 
 /** A Welding Set only helps a damaged hull. */
 const hullDamaged: SpawnRule = (world) => world.player.health !== null && canRepairHull(world.player.health);
 
-/** A Hull Plate only helps below the maximum hull. */
-const hullCanGrow: SpawnRule = (world) =>
-  world.player.health !== null && canUpgradeHull(world.player.health, world.config.endless);
-
-/** A Shield Upgrade only helps below its capacity or regeneration cap. */
-const shieldCanGrow: SpawnRule = (world) =>
-  world.player.health !== null && canUpgradeShield(world.player.health, world.config.endless);
+/** Star Energy only helps a shield below its capacity. */
+const shieldDrained: SpawnRule = (world) => world.player.health !== null && canRechargeShield(world.player.health);
 
 /** A token drops only where the account may hold it, and while it holds fewer than the maximum. */
 const tokenHasRoom: SpawnRule = (world, kind) => {
@@ -65,8 +67,7 @@ const KIND_SPAWN_RULES: Readonly<Partial<Record<CollectableKind, readonly SpawnR
   batteryPack: [energyHasRoom],
   batteryBank: [energyCanGrow],
   weldingSet: [hullDamaged],
-  hullPlate: [hullCanGrow],
-  shieldUpgrade: [shieldCanGrow],
+  starEnergy: [shieldDrained],
   saveToken: [tokenHasRoom],
   loadToken: [tokenHasRoom],
 };
@@ -78,7 +79,7 @@ const KIND_SPAWN_RULES: Readonly<Partial<Record<CollectableKind, readonly SpawnR
  */
 export function stillHelps(world: World, kind: CollectableKind): boolean {
   const extra = KIND_SPAWN_RULES[kind] ?? [];
-  return notOnField(world, kind) && extra.every((rule) => rule(world, kind));
+  return notOnField(world, kind) && componentOpen(world, kind) && extra.every((rule) => rule(world, kind));
 }
 
 export function passesSpawnRules(world: World, kind: CollectableKind): boolean {

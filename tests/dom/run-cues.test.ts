@@ -12,7 +12,7 @@ import { ModalController } from '../../js/modules/ui/modal-controller.ts';
 import { Notice } from '../../js/modules/ui/notice.ts';
 import { PerkModal } from '../../js/modules/ui/perk-modal.ts';
 import { assistHint, RunEndDialogs, type RunEndSession } from '../../js/modules/ui/run-end-dialogs.ts';
-import { blasterCard, connectRunNotices, keyName, rewardCard, upgradeCard } from '../../js/modules/ui/run-notices.ts';
+import { blasterCard, componentCard, connectRunNotices, keyName, refusedCard, rewardCard, upgradeCard } from '../../js/modules/ui/run-notices.ts';
 import type { GameEvents } from '../../js/modules/world/events.ts';
 import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { config, newWorld } from '../helpers/world.ts';
@@ -169,12 +169,22 @@ describe('run notices', () => {
     expect(blasterCard(world, DEFAULT_BINDINGS).text).toContain('20 shots. Fire with Space');
   });
 
-  it('shows a lasting upgrade with its new value, and whether the hangar keeps it', () => {
-    const world = newWorld({ mode: 'endless' });
-    const pool = world.player.health;
-    if (pool === null) throw new Error('Endless world has no health pool');
-    expect(upgradeCard(world, 'hullPlate', true)).toEqual({ title: `Hull Plate: hull ${String(Math.round(pool.hullMax))}`, text: 'Kept in the hangar for every run.' });
+  it('shows a campaign upgrade with its new value, and whether the hangar keeps it', () => {
+    const world = newWorld();
+    world.run.arsenal.capacity = 40;
+    expect(upgradeCard(world, 'ammoStorage', true)).toEqual({
+      title: `Ammo Storage: magazine ${String(world.run.arsenal.capacity)}`,
+      text: 'Kept in the hangar for every run.',
+    });
     expect(upgradeCard(world, 'batteryBank', false).text).toBe('Test run: not kept in the hangar.');
+  });
+
+  it('names an Endless component level and a refused part', () => {
+    expect(componentCard('structuralIntegrity', 3, 10)).toEqual({
+      title: 'Structural Integrity: level 3 of 10',
+      text: 'Part of this Endless run until you start a new one.',
+    });
+    expect(refusedCard('alienLaser').title).toBe('Alien Laser is already at its maximum');
   });
 
   it('shows and speaks cards for unlocks and upgrades, not for other pickups', () => {
@@ -185,14 +195,18 @@ describe('run notices', () => {
     const off = connectRunNotices(events, world, { show, say, keys: () => DEFAULT_BINDINGS, kept: () => true });
     events.emit('collectable:collected', { kind: 'goldStar', score: 2, combo: 0, pos: { x: 0, y: 0 }, swept: false });
     expect(show).not.toHaveBeenCalled();
-    events.emit('collectable:collected', { kind: 'shieldUpgrade', score: 0, combo: 0, pos: { x: 0, y: 0 }, swept: false });
+    events.emit('collectable:collected', { kind: 'ammoStorage', score: 0, combo: 0, pos: { x: 0, y: 0 }, swept: false });
+    expect(show).not.toHaveBeenCalled();
+    events.emit('component:raised', { id: 'energyCell', level: 2, levels: 100 });
+    events.emit('pickup:refused', { kind: 'engineParts', id: 'maneuveringThrusters', pos: { x: 0, y: 0 } });
     events.emit('powerup:unlocked', { id: 'radar' });
     events.emit('weapon:unlocked', { weapon: 'starBlaster' });
-    expect(show).toHaveBeenCalledTimes(3);
-    expect(say).toHaveBeenCalledWith(expect.stringMatching(/^Shield Upgrade: shield \d+\. Kept/));
+    expect(show).toHaveBeenCalledTimes(4);
+    expect(say).toHaveBeenCalledWith('Energy Cell: level 2 of 100. Part of this Endless run until you start a new one.');
+    expect(say).toHaveBeenCalledWith('Maneuvering Thrusters is already at its maximum. The part had no effect.');
     expect(say).toHaveBeenCalledWith('Passive: warns you before stars and bombs appear.');
     off();
     events.emit('powerup:unlocked', { id: 'shield' });
-    expect(show).toHaveBeenCalledTimes(3);
+    expect(show).toHaveBeenCalledTimes(4);
   });
 });

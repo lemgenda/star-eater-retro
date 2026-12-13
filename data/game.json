@@ -64,7 +64,13 @@
       "batteryPack": { "amount": 50, "life": 10, "max": 1, "radius": 14, "sprite": "collectable-battery-pack" },
       "batteryBank": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-battery-bank" },
       "saveToken": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-save-token" },
-      "loadToken": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-load-token" }
+      "loadToken": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-load-token" },
+      "structuralElements": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-hull-plate" },
+      "armourPlate": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-hull-plate" },
+      "shieldGeneratorPart": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-shield-upgrade" },
+      "engineParts": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-ammo-storage" },
+      "starEnergy": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-shield-upgrade" },
+      "alienLaser": { "life": 15, "max": 1, "radius": 16, "sprite": "collectable-battery-bank" }
     },
     "blinkLast": 3,
     "rareCue": ["redRocket", "blueStar", "starBlaster"],
@@ -80,6 +86,7 @@
       "7": { "cooldown": 350, "recovery": 1.7 },
       "8": { "cooldown": 450, "recovery": 1.2 }
     },
+    "rarityOverflow": { "cooldownPerStep": 100, "recoveryFactor": 0.8 },
     "spawnTable": {
       "spawnTime": 20,
       "maxSpawn": 2,

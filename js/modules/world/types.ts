@@ -13,7 +13,7 @@ import type {
   RewardId,
   WeightedBossAttack,
 } from '../config/schemas.ts';
-import type { PerkId } from '../config/endless-schema.ts';
+import type { ComponentId, PerkId } from '../config/endless-schema.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { Rng } from '../core/rng.ts';
 import type { Vec2 } from '../core/vec2.ts';
@@ -76,6 +76,9 @@ export interface HealthPool {
   /** Seconds during which further body contact does no damage. */
   contactGrace: number;
 }
+
+/** Endless: the level of each ship component, 0 to its `levels` (spec 20.3). */
+export type ComponentLevels = Record<ComponentId, number>;
 
 /** Ship upgrades kept in the hangar (design Section 7). */
 export interface ShipUpgrades {
@@ -410,6 +413,8 @@ interface RunState {
   /** Endless Mode: the perks offered after a mini-boss, until one is chosen. */
   perkOffer: readonly PerkId[] | null;
   readonly hangar: HangarSnapshot;
+  /** Endless: the level of each ship component (spec 20.3); 0 is the base value. */
+  components: ComponentLevels;
   mastery: MasteryState;
   bossesDefeated: number;
   checkpoint: Checkpoint | null;

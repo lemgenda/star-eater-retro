@@ -177,7 +177,8 @@ describe('firing (design 4.1, campaign base stats)', () => {
 describe('run starts', () => {
   it('starts Endless armed with a full magazine, and arms a campaign that enters Endless', () => {
     const endless = newWorld({ mode: 'endless' });
-    expect(endless.run.arsenal).toMatchObject({ blaster: true, bullets: 20, capacity: 20 });
+    const magazine = config().endless.components.ammoMagazine.base;
+    expect(endless.run.arsenal).toMatchObject({ blaster: true, bullets: magazine, capacity: magazine });
     const w = newWorld({ startLevel: 75 });
     enterEndless(w);
     expect(w.run.arsenal.blaster).toBe(true);

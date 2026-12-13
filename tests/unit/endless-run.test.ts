@@ -102,13 +102,13 @@ describe('the session and the one Endless run', () => {
     storeLegacy(store);
     const s = session(store);
     await s.start({ mode: 'endless', assist: false, name: 'Ace', options: OPTIONS });
-    expect(s.world?.player.health).toMatchObject({ shieldMax: 200, hullMax: 180 });
+    expect(s.world?.player.health).toMatchObject({ shieldMax: 200, hullMax: 190 });
     expect(s.world?.run.mastery.counters.blasterShots).toBe(5_000);
     choosePerk(s);
     expect(s.endlessRun.snapshot?.mode).toBe('endless');
     s.quitToTitle();
     await s.start({ mode: 'endless', assist: false, name: 'Ace', options: OPTIONS });
-    expect(s.world?.player.health).toMatchObject({ shieldMax: cfg.endless.shield.start, hullMax: cfg.endless.hull.start });
+    expect(s.world?.player.health).toMatchObject({ shieldMax: cfg.endless.shield.start, hullMax: cfg.endless.components.structuralIntegrity.base });
     expect(s.world?.run.mastery.counters.blasterShots).toBe(0);
     expect(s.world?.run.mastery.badges.has('FullBurst')).toBe(true);
   });
@@ -121,8 +121,9 @@ describe('the session and the one Endless run', () => {
     const w = s.world;
     const health = w?.player.health;
     if (w === null || health === null || health === undefined) throw new Error('no Endless world');
-    health.hullMax = 170;
-    w.run.arsenal.capacity = 33;
+    w.run.components.structuralIntegrity = 2;
+    w.run.components.ammoMagazine = 1;
+    w.run.components.armourPlating = 3;
     w.run.perks = { magnet: 1 };
     w.run.perkOffer = null;
     advanceLevel(w);
@@ -133,8 +134,9 @@ describe('the session and the one Endless run', () => {
     expect(s.resumeLocal({ name: 'Ace', options: OPTIONS })).toBe(true);
     const resumed = s.world;
     expect(resumed?.run.level).toBe(kept?.level);
-    expect(resumed?.player.health?.hullMax).toBe(170);
-    expect(resumed?.run.arsenal.capacity).toBe(33);
+    expect(resumed?.run.components).toMatchObject({ structuralIntegrity: 2, ammoMagazine: 1, armourPlating: 3 });
+    expect(resumed?.player.health?.hullMax).toBe(280);
+    expect(resumed?.run.arsenal.capacity).toBe(98);
     expect(resumed?.run.perks).toEqual({ magnet: 1 });
   });
 

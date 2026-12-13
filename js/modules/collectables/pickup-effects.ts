@@ -7,7 +7,8 @@
 import { TOKEN_MAX, type TokenKind } from '../../../shared/progress-contract.ts';
 import type { CollectableKind } from '../config/schemas.ts';
 import { damageBoss } from '../combat/damage.ts';
-import { repairHull, upgradeHull, upgradeShield } from '../combat/health-pool.ts';
+import { rechargeShield, repairHull, upgradeShield } from '../combat/health-pool.ts';
+import { endlessComponent, raiseComponent } from '../endless/components.ts';
 import { cancelAttack } from '../enemies/attacks.ts';
 import { addEnergy, growEnergy } from '../weapons/energy-cell.ts';
 import { addBullets, equipBlaster, growMagazine } from '../weapons/magazine.ts';
@@ -44,6 +45,22 @@ function collectToken(world: World, kind: TokenKind): number {
   if (tokens !== null) tokens[kind] = Math.min(TOKEN_MAX, tokens[kind] + 1);
   world.events.enqueue('token:collected', { kind });
   return 0;
+}
+
+/**
+ * A component pickup (spec 20.3): in Endless it raises the component its
+ * kind belongs to; elsewhere it does `campaign`, if anything.
+ */
+function componentPickup(campaign: (world: World) => void = () => undefined): PickupEffect {
+  return {
+    combo: false,
+    apply: (world, item) => {
+      const id = endlessComponent(world, item.kind);
+      if (id === undefined) campaign(world);
+      else raiseComponent(world, id);
+      return 0;
+    },
+  };
 }
 
 export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
@@ -109,13 +126,7 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
       return 0;
     },
   },
-  ammoStorage: {
-    combo: false,
-    apply: (world) => {
-      growMagazine(world);
-      return 0;
-    },
-  },
+  ammoStorage: componentPickup(growMagazine),
   bulletPack: {
     combo: false,
     apply: (world) => {
@@ -130,31 +141,25 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
       return 0;
     },
   },
-  batteryBank: {
-    combo: false,
-    apply: (world) => {
-      growEnergy(world);
-      return 0;
-    },
-  },
+  batteryBank: componentPickup(growEnergy),
   weldingSet: {
     combo: false,
     apply: (world) => {
       withHealth(world, (pool) => {
-        repairHull(pool, world.config.endless.hull.weldRepair);
+        repairHull(pool, world.config.endless.hull.weldShare * pool.hullMax);
       });
       return 0;
     },
   },
+  /** Retired from the spawn tables (spec 20.3); kept so older saves still read. It counts as Structural Elements. */
   hullPlate: {
     combo: false,
     apply: (world) => {
-      withHealth(world, (pool) => {
-        upgradeHull(pool, world.config.endless);
-      });
+      if (world.run.mode === 'endless') raiseComponent(world, 'structuralIntegrity');
       return 0;
     },
   },
+  /** Retired from the spawn tables (spec 20.3); kept so older saves still read. */
   shieldUpgrade: {
     combo: false,
     apply: (world) => {
@@ -166,4 +171,18 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   },
   saveToken: { combo: false, apply: (world) => collectToken(world, 'save') },
   loadToken: { combo: false, apply: (world) => collectToken(world, 'load') },
+  structuralElements: componentPickup(),
+  armourPlate: componentPickup(),
+  shieldGeneratorPart: componentPickup(),
+  engineParts: componentPickup(),
+  alienLaser: componentPickup(),
+  starEnergy: {
+    combo: false,
+    apply: (world) => {
+      withHealth(world, (pool) => {
+        rechargeShield(pool, world.config.endless.starEnergyShare * pool.shieldMax);
+      });
+      return 0;
+    },
+  },
 };
