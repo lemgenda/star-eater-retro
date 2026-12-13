@@ -184,18 +184,18 @@ repository, OFL is the SIL Open Font License 1.1, none is not recorded.
 These have no file under `assets/`; they are drawn or synthesised by code
 and are part of the presentation each style must cover.
 
-- **Background:** solid arena fill and hatching (`renderer.ts`,
-  `#background`, `#hatch`).
+- **Background:** solid arena fill and hatching (`arena-presenter.ts`,
+  `drawGrid`, `#hatch`).
 - **Enemy and boss beams, hazards, radar:** canvas strokes
-  (`renderer.ts` `#beam`, `#hazard`, `#radar`).
+  (`arena-presenter.ts` `#beam`, `#hazard`, `#radar`).
 - **Player shots and the Nose Beam:** canvas shapes
-  (`renderer.ts` `#playerShots`, `#noseBeam`).
+  (`shot-presenter.ts` `#playerShots`, `#noseBeam`).
 - **Shield bubble, Star Power aura, afterimages, glow:**
   `player-painter.ts`.
 - **Engine exhaust:** flame particles (`exhaust.ts`).
 - **Explosions, bursts, screen shake, pickup flight:** `effects.ts`.
 - **Rare pickup markers, Endless fallback ring:** `arena-cues.ts`.
-- **Purple waves, wrecks:** `renderer.ts`.
+- **Purple waves, wrecks:** `shot-presenter.ts`, `boss-presenter.ts`.
 - **Sound effects without a sample:** synth patches for every sound id
   of the 40 without a recording (`js/modules/audio/sfx/patches.ts`).
 - **Music:** synthesised from `data/music.json` (9 tracks: level,

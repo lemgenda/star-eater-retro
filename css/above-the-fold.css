@@ -87,6 +87,15 @@
     --radius: 6px;
     --space: clamp(0.5rem, 1.5vw, 1rem);
   }
+
+  /*
+   * Presentation-style hook: the game sets body[data-style] to the active
+   * style. Every style starts from today's tokens; a style's own stage
+   * overrides them here, under body[data-style="<id>"].
+   */
+  body[data-style] {
+    --style-font-display: var(--font-pixel);
+  }
 }
 
 @layer base {
@@ -94,7 +103,7 @@
     min-height: 100dvh;
     background: var(--bg);
     color: var(--text);
-    font-family: var(--font-pixel);
+    font-family: var(--style-font-display, var(--font-pixel));
     font-size: 0.75rem;
     line-height: 1.7;
   }

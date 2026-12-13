@@ -7,9 +7,14 @@ the repository. The manifest lists the files that name each one
 
 ## Sprites: `assets/images/design/*.svg` (53 files)
 
-- **Loader:** `SpriteCache` (`js/modules/render/sprite-cache.ts`) takes
-  every file in the folder with an eager `import.meta.glob`. `main.ts`
-  awaits `sprites.load()` at boot. All 53 are downloaded in every mode,
+- **Loader:** the asset registry (`js/modules/render/asset-registry.ts`)
+  keys sprite URLs by presentation style and asset id. This folder is
+  the base set and the Modern style's art; a style's own folder
+  (`assets/images/styles/<style>/`, none yet) is imported lazily and
+  overrides the base one asset at a time. `SpriteCache`
+  (`render/sprite-cache.ts`) loads the active style's URLs;
+  `applyVisualStyle` (`js/modules/app/visual-style.ts`) runs it at boot
+  and sets `body[data-style]`. All 53 are downloaded in every mode,
   whether or not the run needs them.
 - **Names:** the file name without `.svg` is the sprite name. It is
   given in data:
@@ -18,7 +23,7 @@ the repository. The manifest lists the files that name each one
   - `data/bosses.json` (5 bosses);
   - `data/achievements.json` (10 badges).
 
-  Three are named in code: the projectile sprites in `renderer.ts`, and
+  Three are named in code: the projectile sprites in `shot-presenter.ts`, and
   `player-avatar` and `player-decal` in `player-painter.ts`.
 - **Drawing:** each sprite is a single-colour SVG. `SpriteCache.get`
   tints it to the colour the painter asks for and caches the raster
@@ -72,9 +77,9 @@ These have no file, but every style must cover them:
 
 | Presentation               | Module                               |
 | -------------------------- | ------------------------------------ |
-| Arena background, hatching | `render/renderer.ts`                 |
-| Beams, hazards, radar      | `render/renderer.ts`                 |
-| Player shots, Nose Beam    | `render/renderer.ts`                 |
+| Arena background, hatching | `render/arena-presenter.ts`          |
+| Beams, hazards, radar      | `render/arena-presenter.ts`          |
+| Player shots, Nose Beam    | `render/shot-presenter.ts`           |
 | Shield, aura, afterimages  | `render/player-painter.ts`           |
 | Exhaust flame              | `render/exhaust.ts`                  |
 | Bursts, shake, pickup fly  | `render/effects.ts`                  |

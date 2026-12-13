@@ -4230,7 +4230,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
+        "js/modules/render/asset-registry.ts",
         "js/modules/ui/stats-panel.ts"
       ],
       "gameModes": [
@@ -4274,7 +4274,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
+        "js/modules/render/asset-registry.ts",
         "js/modules/ui/stats-panel.ts"
       ],
       "gameModes": [
@@ -4318,7 +4318,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
+        "js/modules/render/asset-registry.ts",
         "js/modules/ui/stats-panel.ts"
       ],
       "gameModes": [
@@ -4362,7 +4362,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
+        "js/modules/render/asset-registry.ts",
         "js/modules/ui/stats-panel.ts"
       ],
       "gameModes": [
@@ -4406,7 +4406,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
+        "js/modules/render/asset-registry.ts",
         "js/modules/ui/stats-panel.ts"
       ],
       "gameModes": [
@@ -4450,7 +4450,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
+        "js/modules/render/asset-registry.ts",
         "js/modules/ui/stats-panel.ts"
       ],
       "gameModes": [
@@ -4494,7 +4494,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
+        "js/modules/render/asset-registry.ts",
         "js/modules/ui/stats-panel.ts"
       ],
       "gameModes": [
@@ -4538,7 +4538,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
+        "js/modules/render/asset-registry.ts",
         "js/modules/ui/stats-panel.ts"
       ],
       "gameModes": [
@@ -4582,7 +4582,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
+        "js/modules/render/asset-registry.ts",
         "js/modules/ui/stats-panel.ts"
       ],
       "gameModes": [
@@ -4626,7 +4626,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
+        "js/modules/render/asset-registry.ts",
         "js/modules/ui/stats-panel.ts"
       ],
       "gameModes": [
@@ -4670,7 +4670,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/bosses.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -4713,7 +4713,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/bosses.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -4756,7 +4756,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/bosses.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -4799,7 +4799,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/bosses.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -4842,7 +4842,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/bosses.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -4885,7 +4885,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -4928,7 +4928,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -4971,7 +4971,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "endless"
@@ -5013,7 +5013,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "endless"
@@ -5056,7 +5056,7 @@
       "usageReferences": [
         "data/game.json",
         "data/sounds.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -5099,7 +5099,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "endless"
@@ -5141,7 +5141,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -5185,7 +5185,7 @@
       "usageReferences": [
         "data/game.json",
         "data/sounds.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -5229,7 +5229,7 @@
       "usageReferences": [
         "data/game.json",
         "data/sounds.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -5272,7 +5272,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "endless"
@@ -5314,7 +5314,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "endless"
@@ -5357,7 +5357,7 @@
       "usageReferences": [
         "data/game.json",
         "data/sounds.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -5400,7 +5400,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -5443,7 +5443,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "endless"
@@ -5485,7 +5485,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "endless"
@@ -5527,7 +5527,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -5570,7 +5570,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "endless"
@@ -5612,7 +5612,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -5655,7 +5655,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -5698,7 +5698,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -5741,7 +5741,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -5784,7 +5784,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -5827,7 +5827,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -5870,7 +5870,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -5913,7 +5913,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -5956,7 +5956,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -5999,7 +5999,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -6042,7 +6042,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -6085,7 +6085,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -6128,7 +6128,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -6171,7 +6171,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -6214,7 +6214,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -6257,7 +6257,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -6301,7 +6301,7 @@
       "usageReferences": [
         "css/components/endings.css",
         "js/modules/render/player-painter.ts",
-        "js/modules/render/sprite-cache.ts",
+        "js/modules/render/asset-registry.ts",
         "js/modules/ui/ship-colour-picker.ts"
       ],
       "gameModes": [
@@ -6345,7 +6345,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "js/modules/render/player-painter.ts",
-        "js/modules/render/sprite-cache.ts",
+        "js/modules/render/asset-registry.ts",
         "js/modules/ui/ship-colour-picker.ts"
       ],
       "gameModes": [
@@ -6388,8 +6388,8 @@
       "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
-        "js/modules/render/renderer.ts",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/shot-presenter.ts",
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -6431,8 +6431,8 @@
       "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
-        "js/modules/render/renderer.ts",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/shot-presenter.ts",
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",
@@ -6474,8 +6474,8 @@
       "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
-        "js/modules/render/renderer.ts",
-        "js/modules/render/sprite-cache.ts"
+        "js/modules/render/shot-presenter.ts",
+        "js/modules/render/asset-registry.ts"
       ],
       "gameModes": [
         "campaign",

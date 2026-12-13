@@ -34,6 +34,34 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.40.0] - 2026-12-13
+
+#### Features & Architecture (v0.40.0)
+
+- **[REFACTOR] Presentation Architecture (Prompt Pack Stage 2)**
+  (`js/modules/render/`, `js/modules/app/visual-style.ts`,
+  `shared/visual-styles.ts`, `css/above-the-fold.css`, `js/main.ts`)
+  - **Mechanism**: the asset registry (`render/asset-registry.ts`) keys
+    sprite URLs by presentation style and asset id. Today's SVGs are
+    the base and the Modern art. A style's own folder
+    (`assets/images/styles/<style>/`) is imported lazily and overrides
+    the base one asset at a time. `SpriteCache.load(style)` swaps a
+    style's sprites in one step. `renderer.ts` (594 lines) now sets up
+    the view and calls eight presenters in the old layer order: arena,
+    entities, bosses, shots, ship, effects, HUD cues and screen
+    overlays. `applyVisualStyle` loads the default style (Retro) at
+    boot and sets `body[data-style]`, whose token block is the CSS hook
+    for later styles.
+  - **Control Planes**: rendering and boot. Players see no change: every
+    style draws today's art until its stage ships.
+  - **Invariants & Config**: `tests/dom/presentation-styles.test.ts`
+    checks the per-asset fallback and that only the active style's
+    folder is imported. It also checks that every style issues the
+    same draw calls for the same world, that render code reads world
+    types only, and that gameplay folders never import render or style
+    code, so a style cannot change a hitbox.
+  - **Status**: `ACTIVE`
+
 ### [v0.39.2] - 2026-12-13
 
 #### Documentation (v0.39.2)

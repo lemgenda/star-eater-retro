@@ -939,6 +939,12 @@ export interface AudioPort {
 - Interpolate positions with `alpha` from the loop.
 - Camera shake and particles are presentation only; both obey the reduced
   motion preference.
+- Note (2026-12-13, v0.40.0): the code departs from this on purpose for
+  the presentation styles (`docs/modular-ship-prompt-pack.md`, Stage 2).
+  `renderer.ts` sets up the view and calls presenters
+  (`render/presenter.ts`) in the layer order above. Sprite URLs come
+  from `render/asset-registry.ts`, keyed by style, with per-asset
+  fallback to `assets/images/design/`.
 
 ### 8.14 HUD and modals
 

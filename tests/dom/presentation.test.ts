@@ -11,7 +11,8 @@ import { TouchInput } from '../../js/modules/input/touch-input.ts';
 import { DEFAULT_BINDINGS } from '../../js/modules/persistence/settings.ts';
 import { Effects } from '../../js/modules/render/effects.ts';
 import { Renderer } from '../../js/modules/render/renderer.ts';
-import { SpriteCache, spriteNames } from '../../js/modules/render/sprite-cache.ts';
+import { assetIds } from '../../js/modules/render/asset-registry.ts';
+import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
 import type { GameEvents } from '../../js/modules/world/events.ts';
 import { botInput } from '../helpers/bot.ts';
@@ -242,7 +243,7 @@ describe('renderer', () => {
 
   it('lists every design sprite and returns null before loading', () => {
     installCanvas();
-    expect(spriteNames()).toContain('player-avatar');
+    expect(assetIds()).toContain('player-avatar');
     expect(new SpriteCache().get('player-avatar', '#fff', 32)).toBeNull();
   });
 });

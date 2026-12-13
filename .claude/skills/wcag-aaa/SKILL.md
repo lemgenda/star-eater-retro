@@ -24,7 +24,7 @@ profile before claiming any AAA criterion.
 - **Not achievable by design:** the run itself is timed and real-time
   (2.2.3 No Timing). Say so in an audit; do not mark it as met.
 - **Flash:** the white boss-defeat flash fires once per defeat (within
-  2.3.1); with reduced motion on, `flashAlpha` in `render/renderer.ts`
+  2.3.1); with reduced motion on, `flashAlpha` in `render/screen-presenter.ts`
   softens it from 55 % to 15 % opacity (2.3.3). Reduced motion stays
   opt-in: never force it or follow the system preference.
 - **Documents** (`manual`, `src/docs/game-spec`, `legal`, EN and HR) can

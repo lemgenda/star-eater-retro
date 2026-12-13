@@ -5,3 +5,6 @@
  * (owner decision D-01).
  */
 export const VISUAL_STYLE_IDS = ['retro', 'modern', 'futuristic'] as const;
+export type VisualStyle = (typeof VISUAL_STYLE_IDS)[number];
+
+export const DEFAULT_VISUAL_STYLE: VisualStyle = 'retro';

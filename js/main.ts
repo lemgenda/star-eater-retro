@@ -29,6 +29,8 @@ import { browserStorage } from './modules/persistence/storage-port.ts';
 import { Effects } from './modules/render/effects.ts';
 import { Renderer } from './modules/render/renderer.ts';
 import { SpriteCache } from './modules/render/sprite-cache.ts';
+import { applyVisualStyle } from './modules/app/visual-style.ts';
+import { DEFAULT_VISUAL_STYLE } from '../shared/visual-styles.ts';
 import { Announcer } from './modules/ui/announcer.ts';
 import { BestScoreBadge } from './modules/ui/best-score-badge.ts';
 import { RunEndDialogs } from './modules/ui/run-end-dialogs.ts';
@@ -89,7 +91,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const url = import.meta.env.VITE_LEADERBOARD_URL ?? '';
   const leaderboard = new LeaderboardService(url === '' ? new OfflineLeaderboard() : new HttpLeaderboard(url), storage);
   const sprites = new SpriteCache();
-  await sprites.load();
+  await applyVisualStyle(DEFAULT_VISUAL_STYLE, { body: document.body, sprites });
   const effects = new Effects();
   const canvas = byId('arena', HTMLCanvasElement);
   let shipLook = loadShipLook(storage);

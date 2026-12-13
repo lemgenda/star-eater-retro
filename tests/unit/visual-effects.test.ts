@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Effects, WRECK_TIME } from '../../js/modules/render/effects.ts';
 import { Exhaust, flameColor, type ExhaustSource } from '../../js/modules/render/exhaust.ts';
-import { flashAlpha } from '../../js/modules/render/renderer.ts';
+import { flashAlpha } from '../../js/modules/render/screen-presenter.ts';
 
 const source = (thrust: number): ExhaustSource => ({
   pos: { x: 100, y: 100 },

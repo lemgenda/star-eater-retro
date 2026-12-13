@@ -298,6 +298,14 @@ What the decisions mean:
   `docs/game-design-spec.md`, Section 20, with every missing number as a
   proposal (P-01 to P-14, Section 20.9). Stage 4 starts once the owner
   approves or changes them.
+- **Stage 2 (v0.40.0)** added the presentation layer with no visible
+  change:
+  - the style registry (`shared/visual-styles.ts`, default Retro);
+  - the asset registry (`render/asset-registry.ts`), with lazy style
+    folders under `assets/images/styles/<style>/`;
+  - `renderer.ts` split into eight presenters (now 99 lines);
+  - the `body[data-style]` CSS hook;
+  - `tests/dom/presentation-styles.test.ts`.
 - **A-01** stays as the pack wrote it (hits below DA bypass the shield)
   unless Stage 5 tests show it breaks a fairness invariant; then it
   goes back to the owner.
