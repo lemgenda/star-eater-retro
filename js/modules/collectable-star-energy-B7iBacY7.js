@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/collectable-star-energy-D4LOZ-MK.png`,import.meta.url).href;export{e as default};

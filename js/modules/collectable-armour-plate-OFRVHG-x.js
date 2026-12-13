@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/collectable-armour-plate-NjoeJ4qP.webp`,import.meta.url).href;export{e as default};

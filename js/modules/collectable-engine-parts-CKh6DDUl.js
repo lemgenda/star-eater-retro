@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/collectable-engine-parts-D8uwd_FD.png`,import.meta.url).href;export{e as default};
