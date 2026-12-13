@@ -34,6 +34,21 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.38.2] - 2026-12-13
+
+#### Documentation (v0.38.2)
+
+- **[DOCS] Owner Decisions in the Modular Ship Prompt Pack**
+  (`docs/modular-ship-prompt-pack.md`)
+  - **Mechanism**: records the owner's answers: Retro 8-bit is the
+    default style, a player has one Endless run, starting a new run asks
+    for confirmation and resets its upgrades, unlocks, perks and
+    mastery, and the other decisions follow the recommendations. Stage
+    3 now builds the single run and its confirmation dialog, and the
+    Retro style moves ahead of Modern.
+  - **Control Planes**: planning only; no code, data or asset changes.
+  - **Status**: `ACTIVE`
+
 ### [v0.38.1] - 2026-12-13
 
 #### Documentation (v0.38.1)

@@ -8,8 +8,8 @@ every stage builds on a finished, tested stage before it.
 
 How to use it:
 
-1. Answer the owner decisions in Part I, Section 7. Several stages
-   cannot start without them; each stage names the decisions it needs.
+1. The owner decisions in Part I, Section 7 were answered on
+   2026-12-13. Each stage names the decisions it relies on.
 2. Run the stages in Part V one at a time, in order. Paste a stage's
    prompt into a new session (or this one) and approve its report
    before the next stage.
@@ -231,36 +231,51 @@ The pack forbids inventing numbers. These are needed and not given:
 
 ### 7. Owner Decisions
 
-Answer these before Stage 1. "Rec." is this review's recommendation.
+Answered by the owner on 2026-12-13: the first two rows of the table
+below in the owner's words, the rest "as recommended, adjusted later if
+needed".
 
-| Id   | Question                                                       |
+| Id   | Decision                                                       |
 | ---- | -------------------------------------------------------------- |
-| D-01 | Which style is the current art: Modern base, or retired?       |
-| D-02 | Do component upgrades reset per Endless run (C-02)?            |
-| D-03 | Does weapon mastery stay persistent across runs (A-03)?        |
-| D-04 | Shield model: keep the power-up, or a held ON/OFF shield?      |
-| D-05 | Hull Plating: rename, and a DR scale that cannot reach immune? |
-| D-06 | Rarity above 8: a formula for cooldown and recovery?           |
-| D-07 | Mastery goals: fix now, or set from measured play time?        |
-| D-08 | Projectile track order: keep today's goals or the pack's?      |
-| D-09 | Beam tracks: keep overheat and duration, add speed?            |
-| D-10 | Ion Pulse: four tracks, cooldown, secondary pulse details?     |
-| D-11 | Rear Jets 3x speed: Endless only, and with which safeguards?   |
-| D-12 | Missing numbers M-01 to M-14                                   |
-| D-13 | Campaign ship: base layers only (A-04)?                        |
-| D-14 | Style choice: device setting, profile field, or both?          |
-| D-15 | Weapon effects in a Custom decal colour: shape cue or rule?    |
-| D-16 | Art source per style: owner-made, commissioned, or licensed?   |
+| D-01 | Retro 8-bit pixel art is the default style                     |
+| D-02 | One Endless run per player; a new run resets everything        |
+| D-03 | Mastery belongs to that run and resets with it                 |
+| D-04 | Keep the timed Shield power-up (Q)                             |
+| D-05 | "Armour Plating"; every hit costs at least 1                   |
+| D-06 | Fit today's rarity table and interpolate decimals              |
+| D-07 | Measure play time first, then set the mastery goals            |
+| D-08 | The pack's order: rate at 10,000, range at 15,000              |
+| D-09 | Keep overheat and duration; speed = reach growth per second    |
+| D-10 | The pack's four Ion Pulse tracks; details set in Stage 1       |
+| D-11 | Rear Jets in Endless only; fairness suite must stay green      |
+| D-12 | Missing numbers proposed in Stage 1 for owner approval         |
+| D-13 | Campaign shows the base variation of every layer               |
+| D-14 | Style saved on the device and in the profile, checked by tier  |
+| D-15 | Shots keep a fixed shape and a light core; glow in decal       |
+| D-16 | Art briefs written here; the owner supplies or licenses art    |
 
-Recommendations:
+What the decisions mean:
 
-- **D-01:** the current art becomes the base of Modern 2D. Retro gets
-  new pixel art and is the default once Stage 8 ships. Until then
-  Tourists keep today's art, so nothing regresses.
-- **D-02 and D-03:** the components of Part III become per-run state.
-  Weapon mastery stays persistent, as today. The hangar's ship upgrades
-  and capacities are retired with a progress-contract migration (Stage
-  3).
+- **D-01, default style.** Retro 8-bit is the default for everyone and
+  the only style for players who are not signed in. Today's flat SVG
+  art becomes the base of the Modern 2D style. Until the Retro art is
+  finished (Stage 9), every style falls back to today's art, so nothing
+  regresses in between.
+- **D-02, one Endless run per player.** A player has at most one Endless
+  run. It holds the run's components, capacities, unlocks, perks and
+  checkpoint, and is kept in the Endless autosave slot on the server.
+  Continue and checkpoint continue resume it, without limit, as today.
+  Starting a new run is a separate action. It opens a confirmation
+  dialog (EN and HR) that says every upgrade, capacity, unlock, perk
+  and mastery of the current run will be reset, with "Start new run"
+  and "Cancel". Cancel is the default focus. Manual save slots hold
+  snapshots of the same run; loading one cannot create a second run.
+- **D-03, mastery.** Weapon mastery counters belong to the one run and
+  reset when the player confirms a new run. Mastery badges already
+  earned, achievements, statistics and leaderboard scores stay on the
+  account. The hangar's persistent counters, ship upgrades and
+  capacities are retired (Stage 3). Owner's note: "we will adjust later
+  if needed", so the counters stay behind one data switch.
 - **D-04:** keep the timed Shield power-up (Q), and make its upgrades
   the Capacitor and Generators. "Shield-on time" then means seconds
   with the power-up active, and "regenerates while OFF" means during
@@ -272,12 +287,16 @@ Recommendations:
 - **D-06:** fit the existing table (log-linear in rarity) and
   interpolate decimals. A test pins rarities 1 to 8 to today's values.
 - **D-07:** measure first. Stage 4 adds bot telemetry that reports
-  hours to each goal. The owner then sets goals in `data/`.
+  hours to each goal. The owner then sets goals in `data/`. With one
+  run per player, goals must be reachable within one long run.
 - **D-14:** both. A profile field (like ship colours) for players who
   are signed in, a device setting otherwise, and validation against the
   tier on every load.
 - **D-15:** player shots keep a fixed shape (no fill-only discs) and a
   light core. Only the glow takes the decal colour.
+- **A-01** stays as the pack wrote it (hits below DA bypass the shield)
+  unless Stage 5 tests show it breaks a fairness invariant; then it
+  goes back to the owner.
 
 ## Part II. Creative Direction
 
@@ -302,7 +321,7 @@ blue, pink families; `data/enemies.json`).
 
 | Style             | Who may choose it             | Art basis             |
 | ----------------- | ----------------------------- | --------------------- |
-| Retro 8-bit       | Everyone; default for Tourist | New pixel art         |
+| Retro 8-bit       | Everyone; the default         | New pixel art         |
 | Modern 2D icon    | Pilot and above               | Today's SVG, polished |
 | Futuristic 3D     | Ace and above                 | Pre-rendered sprites  |
 
@@ -501,15 +520,16 @@ The renamed and reordered stages map to the original prompts:
 | 6     | Weapon mastery and unlocks            | 8               |
 | 7     | Modular ship layer system             | 6               |
 | 8     | Style selection and access            | 2               |
-| 9     | Modern 2D style                       | 4               |
-| 10    | Retro 8-bit style                     | 3               |
+| 9     | Retro 8-bit style (default)           | 3               |
+| 10    | Modern 2D style                       | 4               |
 | 11    | Futuristic 3D style                   | 5               |
 | 12    | Animation, atmosphere and audio       | 10              |
 | 13    | Integration audit and handover        | 11, 12          |
 
-Stage 8 (selection) comes after one complete alternative style is
-possible. Modern (Stage 9) comes before Retro (Stage 10), because it
-builds on today's art and proves the style pipeline cheaply.
+Retro (Stage 9) comes first of the three styles because it is the
+default that every player sees (D-01). Modern (Stage 10) builds on
+today's art. Style selection (Stage 8) is in place before either, so
+each style can be tested by switching to it.
 
 ### Stage 0. Asset Inventory and Manifest
 
@@ -563,8 +583,10 @@ agreed number into docs/game-design-spec.md (new sections for
 components, damage resolution, weapon tracks and presentation styles)
 and the HTML summaries src/docs/game-spec.html and
 src/docs/game-spec-hr.html. Add the planned ids to the manifests in
-docs/tracking/, marked "planned". Any number still open stays listed as
-open; do not invent one. Update Part I of the prompt pack with the
+docs/tracking/, marked "planned". For each missing number (M-01 to
+M-14, D-10, D-12) write a proposal with its reasoning in a table for
+the owner to approve; nothing proposed enters data/ until approved.
+Update Part I of the prompt pack with the
 answers, and close each conflict, missing number and ambiguity or keep
 it open. Then stop.
 ```
@@ -584,8 +606,8 @@ see.
    (js/modules/render/asset-registry.ts). It replaces the direct glob
    in sprite-cache.ts and loads only the active style's files (lazy
    import.meta.glob per style folder). Today's sprites register as the
-   style named in D-01, and every other style falls back to them until
-   its art exists.
+   Modern style (D-01), the default id is Retro, and every style falls
+   back to today's sprites per asset until its own art exists.
 3. A presenter interface that turns world state and events into draw
    calls. Split js/modules/render/renderer.ts (594 lines) along it:
    arena, entities, player, effects, HUD canvas. The simulation does
@@ -602,29 +624,46 @@ Keep the browser gate, W3C and axe green. Then stop.
 ### Stage 3. Run State and Persistence Model
 
 Needs: D-02, D-03 and D-13. Changes: world state, saves, the progress
-contract and the Worker.
+contract, the Worker and one dialog.
 
 ```text
-Implement the agreed split between per-run and persistent progression.
+Implement one Endless run per player (D-02, D-03).
 
 1. One run lifecycle owner (extend js/modules/progression/ or
    endless/, do not add a parallel one). It initialises component
-   levels, weapon unlocks and visual progression for a new Endless run.
-   It keeps them on pause, continue, checkpoint continue and load, and
-   leaves the campaign unchanged.
-2. If component upgrades become per-run (D-02), retire the hangar ship
-   upgrades and capacities. In shared/progress-contract.ts keep reading
-   them, so older clients and the Worker stay compatible, stop writing
-   them, and document the migration. Bump API_VERSION only if
-   compatibility cannot be kept.
-3. Save format (js/modules/saves/): add the run component state with a
-   version bump and a migration of old saves.
-4. Tests: new run resets, continue and checkpoint keep the state, old
-   saves load, the progress merge still never lowers persistent values,
-   and the Worker tests pass.
-5. Docs: docs/accounts-design.md (progress, saves),
-   docs/tracking/systems-manifest.md and upgrades-manifest.md, and
-   legal.html and legal-hr.html if stored data changes.
+   levels, capacities, weapon unlocks, mastery counters and visual
+   progression for a new Endless run. It keeps them on pause, continue,
+   checkpoint continue and load, and leaves the campaign unchanged.
+2. The run lives in the Endless autosave slot on the server
+   (auto-endless) and in the local mirror. Entering Endless resumes
+   it; with no run, a new one starts.
+3. "New Endless run": a separate action on the start screen, shown only
+   when a run exists. It opens a dialog in index.html (EN and HR
+   strings) that names what is reset (upgrades, capacities, unlocks,
+   perks, mastery) and what is kept (badges, achievements, statistics,
+   scores). Buttons "Start new run" and "Cancel", focus on Cancel,
+   Escape cancels. Only confirmation resets the run.
+4. Manual save slots and tokens keep working as snapshots of the same
+   run. Loading one replaces the current run state and never adds a
+   second run.
+5. Retire the hangar's persistent counters, ship upgrades and
+   capacities (shared/progress-contract.ts): keep reading them so older
+   clients and the Worker stay compatible, stop writing them, and keep
+   mergeProgress from lowering anything. Keep the mastery reset behind
+   one data switch (the owner may revert D-03). Bump API_VERSION only
+   if compatibility cannot be kept.
+6. Save format (js/modules/saves/): add the run state (components,
+   capacities, unlocks, counters) with a version bump and a migration.
+   An old save migrates its hangar values into the run, so no player
+   loses progress on the day this ships.
+7. Tests: one run only; the dialog shows only with a run; Cancel
+   changes nothing; confirm resets exactly the listed state and keeps
+   badges, achievements, statistics and scores; continue, checkpoint
+   and load keep the state; old saves migrate; Worker tests pass.
+8. Docs: docs/accounts-design.md (progress, saves),
+   docs/tracking/systems-manifest.md and upgrades-manifest.md,
+   manual.html and manual-hr.html (new run), and legal.html and
+   legal-hr.html if stored data changes.
 
 Then stop.
 ```
@@ -692,7 +731,8 @@ Needs: Stages 4 and 5, and D-07 to D-10.
 Rework weapon mastery to the agreed tracks.
 
 1. data/arsenal.json: the agreed tracks per weapon, with start, best
-   and goal. Keep the counters in MASTERY_COUNTERS. Keep
+   and goal. Keep the counters in MASTERY_COUNTERS; they are run state
+   since Stage 3. Keep
    mastery-curve.ts unless the owner changed it. Add ranks:
    rank = min(10, floor(10 * n / N)).
 2. Projectile: the agreed goal order (D-08). Beam: the agreed track set
@@ -700,8 +740,7 @@ Rework weapon mastery to the agreed tracks.
    four tracks, the cooldown from Coolant Plasma, and the secondary
    pulse (it never counts as a player pulse).
 3. Alien Laser: eligible at Structural Integrity level 5. It is a
-   one-time unlock per run (or per account, as decided), and the beam
-   is unavailable before it.
+   one-time unlock in the run, and the beam is unavailable before it.
 4. Badges: keep the existing badge ids where a track keeps its meaning.
    Map retired badges in data, and never take an earned badge away.
 5. Hangar dialog: show ranks 1 to 10 per track.
@@ -776,9 +815,29 @@ Let players choose a style within their rights.
 Then stop.
 ```
 
-### Stage 9. Modern 2D Style
+### Stage 9. Retro 8-bit Style
 
 Needs: Stages 7 and 8, and D-16.
+
+```text
+Complete the Retro 8-bit presentation, the default style for every
+player and the only one for players who are not signed in (D-01). Use
+one pixel scale and grid for everything, nearest-neighbour scaling
+(imageSmoothingEnabled false), and a restrained palette that keeps the
+enemy colour families. Animation is stepped. Use Press Start 2P
+throughout and pixel-styled dialogs, HUD and notices. Audio: retro
+sample set or synth patches from the existing synth.
+
+Art is original (owner, commissioned or generated by the owner's tool).
+Nothing is copied from the reference game. Assets without a source
+stay as briefs and fall back to today's art. Update the manifest and
+style matrix. Check contrast, reduced motion and readability in the
+browser gate with screenshots of every dialog. Then stop.
+```
+
+### Stage 10. Modern 2D Style
+
+Needs: Stage 9.
 
 ```text
 Complete the Modern 2D presentation from today's art (D-01): player
@@ -794,25 +853,6 @@ docs/assets/asset-generation-briefs.md and keep the placeholder. Update
 the manifest and style matrix for every asset. Check contrast, reduced
 motion and readability in the browser gate with screenshots of every
 dialog. Then stop.
-```
-
-### Stage 10. Retro 8-bit Style
-
-Needs: Stage 9.
-
-```text
-Complete the Retro 8-bit presentation, the default for Tourists once
-it ships. Use one pixel scale and grid for everything,
-nearest-neighbour scaling (imageSmoothingEnabled false), and a
-restrained palette that keeps the enemy colour families. Animation is
-stepped. Use Press Start 2P throughout and pixel-styled dialogs, HUD
-and notices. Audio: retro sample set or synth patches from the existing
-synth.
-
-Art is original (owner, commissioned or generated by the owner's tool).
-Nothing is copied from the reference game. Assets without a source
-stay as briefs. Update the manifest. Switch the Tourist default only
-when every required asset has a status of active. Then stop.
 ```
 
 ### Stage 11. Futuristic 3D Style
@@ -891,7 +931,7 @@ and commit status. Then stop.
 | 6     | D-07 to D-10             | yes                  |
 | 7     | D-15, mount approval     | yes                  |
 | 8     | D-14                     | yes                  |
-| 9     | D-16                     | yes                  |
+| 9     | D-01, D-16               | yes                  |
 | 10    | D-16                     | yes                  |
 | 11    | D-16, reference image    | yes                  |
 | 12    | none new                 | yes                  |
