@@ -280,10 +280,12 @@ Combo:
 - A combo counts consecutive pickups of stars (any colour) and Azure Bombs,
   each within 3.0 s of the previous one. Red Rockets do not count or break
   it.
-- The combo breaks when the 3.0 s window expires or the player is hit.
+- The combo breaks when the 3.0 s window expires or the player is hit. The
+  window counts only active play and boss fights, so a chain carries over
+  a level change (revised 2026-12-13).
 - The HUD shows the combo from 2 upward. Collection pitch rises per step.
-- Reaching combo 5 on a normal level from level 10 makes a Purple Star spawn
-  (Section 7).
+- Every 10th combo on a normal level from level 10 earns a Purple Star
+  (Section 7.1).
 
 ## 7. Collectables
 
@@ -305,22 +307,43 @@ collectable blinks at 2 Hz in its last 3 s and fades out on expiry.
 
 ### 7.1 Spawn rules on normal levels
 
+Revised 2026-12-13: the progress-based schedules of the first drafts were
+replaced by a timed spawn table (`data/game.json`
+`collectables.spawnTable`); `docs/tracking/spawns-manifest.md` lists every
+value and the measured intervals.
+
 - **Gold Star.** First spawn 1.0 s after the level intro. Then one spawn
   every `max(0.5, 2.5 - 0.05 x level)` seconds while fewer than 5 are on
   screen and the level goal is not reached. Level goal: 10 Gold Stars.
-- **Green Star.** From level 4. One spawns when level progress reaches 3. A
-  second spawns at progress 7 with 50% chance.
-- **Blue Star.** Guaranteed one on levels 6, 11, 16, 21, ... (6 + 5k) when
-  progress reaches 4. From level 16, every other normal level has a 10%
-  chance of one at progress 4.
-- **Purple Star.** From level 10, spawns when the combo reaches 5. At most
-  one on screen and two per level.
-- **Red Rocket.** Guaranteed one on levels 13, 16, 19, ... (13 + 3k) at
-  progress 5. Boss levels are skipped. Every boss defeat also drops one.
+- **Spawn table.** Every 20 s of active play on a normal level is one
+  turn. An item rolls when it has reached its first level, its cooldown
+  has passed, it is not queued or on the field and its own rule holds
+  (Bullet and Ammo Storage need a magazine with room). Its chance is
+  `min(1, 0.20 + recovery / 100 x misses)`. At most 2 winners appear
+  per turn, rarest first; the others count as misses. Each appears at a
+  random moment in the first 75 % of the turn.
+
+  | Item         | Rarity | From level | Cooldown | Recovery |
+  | ------------ | ------ | ---------- | -------- | -------- |
+  | Green Star   | 2      | 4          | 40 s     | 13.3     |
+  | Blue Star    | 3      | 6          | 75 s     | 7.5      |
+  | Bullet       | 4      | 61         | 133 s    | 4        |
+  | Ammo Storage | 6      | 61         | 265 s    | 2        |
+  | Red Rocket   | 7      | 13         | 350 s    | 1.7      |
+
+- **Clocks.** Cooldowns run on active play and carry across levels. Every
+  appearance restarts the item's cooldown, except a boss's defeat drop.
+- **Purple Star.** From level 10, on every 10th combo, at most one on
+  screen and two per level. One earned with the pickup that reaches the
+  level goal appears at the start of the next normal level instead.
+- **StarBlaster.** Section 3.2 of `docs/endless-evolution-design.md`.
+- **Clear sweep.** When the goal is reached, pickups still on the field
+  are collected for the player, except Gold Stars; a Purple Star waits
+  for the next normal level.
 
 ### 7.2 Spawn rules on boss levels
 
-- No Gold Stars.
+- No Gold Stars and no spawn table rolls.
 - **Azure Bomb.** 3 spawn together every 5.0 s from the end of the boss
   intro. Each is at least 160 px from the boss, 120 px from the player, and
   outside active hazards. They fade in over 0.4 s.
@@ -328,6 +351,9 @@ collectable blinks at 2 Hz in its last 3 s and fades out on expiry.
 - **Blue Star.** From phase 2, one every 40 s, life 8 s.
 - **Radar.** When unlocked, shows each bomb position 3 s (5 s with Extended
   Power) before it spawns.
+- **Defeat drop.** Every boss drops a Red Rocket (a Welding Set in
+  Endless Mode). At the end of the 3.0 s defeat phase, pickups still on
+  the field are collected for the player, except Azure Bombs.
 
 ### 7.3 Effects
 

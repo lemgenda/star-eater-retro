@@ -94,7 +94,9 @@ Attacks per phase (`phases[].attacks`) and vulnerability windows:
 | Boss defeat               | boss score, +50 % with no hit           |
 
 The combo counts Gold, Green, Blue and Purple Stars and Azure Bombs
-picked within 3 s of each other; a hit or a 3 s gap resets it.
+picked within 3 s of each other; a hit or a 3 s gap resets it. The
+window runs only in play and boss fights, so a chain survives a level
+change (v0.31.0).
 
 ### 1.4 Lives and Flow
 

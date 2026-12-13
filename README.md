@@ -34,6 +34,84 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.31.0] - 2026-12-13
+
+#### Features & Architecture (v0.31.0)
+
+- **[FEAT] Collectables: Clear Sweep**
+  (`js/modules/collectables/collectable-system.ts`,
+  `js/modules/progression/level-flow.ts`, `manual(-hr).html`,
+  `src/docs/game-spec(-hr).html`, `docs/game-design-spec.md`)
+  - **Mechanism**: `sweepCollectables` runs in `clearLevel` (level and
+    sector clears) and when the `bossDefeat` phase ends. Every pickup
+    still on the field is collected through `collect`, except Gold Stars
+    and Azure Bombs; a Purple Star is carried through `run.purpleDue`
+    and placed at the start of the next normal level. The combo reward
+    is checked again only when the sweep itself moved the combo.
+  - **Control Planes**: None - Internal (simulation).
+  - **Invariants & Config**: no new data keys; `purpleDue` is already in
+    the run snapshot, so a save keeps a carried Purple Star.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.31.0)
+
+- **[PATHOLOGY-NEW] Combo Purple Star Destroyed by the Level Clear**
+  (`js/modules/collectables/collectable-system.ts`,
+  `js/modules/progression/level-flow.ts`)
+  - **Symptom / Recognition**: in three seeded bot campaigns 47 of 48
+    combo Purple Stars were removed by the level clear and 1 was
+    collected; none expired.
+  - **Root Cause**: the 3.0 s combo window kept running through the
+    3.5 s clear and intro, so a chain never crossed a level; ten combo
+    pickups in one level almost always ended on the 10th Gold Star, and
+    `progressionSystem` cleared the level, and every collectable, in the
+    same tick.
+  - **Remediation**: owner option A. `updateCombo` runs only in the
+    `active` and `bossFight` phases, and `checkComboReward` places a
+    reward earned on the goal pickup through `purpleDue` at the next
+    level. Measured after: 24 Purple Stars collected per campaign.
+  - **Verification**: `tests/unit/level-clear.test.ts`, "keeps the
+    chain through the clear and the next intro" and "waits for the next
+    level instead of dying in the clear".
+- **[PATHOLOGY-NEW] Boss Drops Starve the Spawn-Table Red Rocket**
+  (`js/modules/collectables/collectable-effects.ts`,
+  `js/modules/progression/level-flow.ts`)
+  - **Symptom / Recognition**: 1 Red Rocket came from the spawn table in
+    three campaigns; the manual promises one about every 7 minutes.
+  - **Root Cause**: every boss defeat drop called `markAppeared` and
+    restarted the 350 s Red Rocket cooldown, and a boss arrives about
+    once per cooldown of active play (measured 280 s to 450 s).
+  - **Remediation**: `spawnCollectable` takes `resetsClock: false`;
+    `defeatBosses` passes it for the Red Rocket and the Endless Welding
+    Set. Measured after: 2.7 table Red Rockets per campaign.
+  - **Verification**: `tests/unit/level-clear.test.ts`, "leaves the
+    spawn-table Red Rocket clock running and is collected at the end of
+    the defeat".
+- **[PATHOLOGY-NEW] Pickups Lost to Clears and the Boss Defeat Phase**
+  (`js/modules/collectables/collectable-system.ts`)
+  - **Symptom / Recognition**: level clears removed 11 of 53 Blue Stars,
+    3 of 5 Bullets and 4 of 8 StarBlasters in three campaigns; the bot
+    collected 4 of 15 boss Red Rockets, which have a 12 s life but only
+    a 3.0 s defeat phase; Endless sector clears removed 10 of 56 Purple
+    Stars.
+  - **Root Cause**: `clearLevel` and `advanceLevel` removed every
+    collectable after its cooldown had already restarted at spawn.
+  - **Remediation**: the clear sweep (above). Measured after: no
+    spawn-table item is lost to a clear.
+  - **Verification**: `tests/unit/level-clear.test.ts`, "collects the
+    pickups left on the field and carries a Purple Star" and "collects
+    an Endless upgrade when a sector clears".
+
+#### Boundaries & Negative Constraints (v0.31.0)
+
+- **[BOUNDARY] Collectables: The Sweep Has No Flight Animation**
+  (`js/modules/collectables/collectable-system.ts`)
+  - **Limitation**: swept pickups are collected where they lie, with
+    the usual pickup sound and burst; drawing them flying to the ship is
+    UX step 2 in `docs/tracking/project-audit.md`.
+  - **Enforcement**: `sweepCollectables` emits the existing
+    `collectable:collected` events only.
+
 ### [v0.30.2] - 2026-12-13
 
 #### Features & Architecture (v0.30.2)

@@ -1,10 +1,11 @@
 /** Collectable spawners and lifetimes (spec 7.1 and 7.2). */
+import type { CollectableKind } from '../config/schemas.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { isHazardLive } from '../combat/spawn.ts';
 import { safePoint, type Keepout } from '../world/arena.ts';
 import { newSpawners } from '../world/world.ts';
 import type { System, World } from '../world/types.ts';
-import { countOf, spawnCollectable } from './collectable-effects.ts';
+import { collect, countOf, spawnCollectable } from './collectable-effects.ts';
 import { updatePurpleWaves } from './purple-wave.ts';
 import { updateSpawnTable } from './spawn-table.ts';
 import { updateBlasterUnlock } from '../weapons/blaster-unlock.ts';
@@ -33,7 +34,11 @@ function spawnAtSafePoint(world: World, kind: Parameters<typeof spawnCollectable
   spawnCollectable(world, kind, pos, life === undefined ? {} : { life });
 }
 
-/** Purple Star combo reward; called whenever progress or combo changes. */
+/**
+ * Purple Star combo reward; called whenever progress or combo changes. A
+ * reward earned on the pickup that reaches the level goal would be swept
+ * away by the clear, so it waits for the next normal level instead.
+ */
 export function checkComboReward(world: World): void {
   const c = world.config.rules.collectables.purple;
   const run = world.run;
@@ -46,8 +51,32 @@ export function checkComboReward(world: World): void {
     run.combo % c.combo === 0
   ) {
     run.purpleThisLevel += 1;
-    spawnAtSafePoint(world, 'purpleStar');
+    if (run.progress >= world.config.rules.levelFlow.goal) run.purpleDue += 1;
+    else spawnAtSafePoint(world, 'purpleStar');
   }
+}
+
+/** Kinds a clear removes: they only matter on the level they appear on. */
+const LEVEL_BOUND: ReadonlySet<CollectableKind> = new Set(['goldStar', 'azureBomb']);
+
+/**
+ * At a level, sector or boss clear, pickups still on the field are not
+ * lost: a Purple Star waits for the next normal level and every other
+ * pickup except Gold Stars and Azure Bombs is collected.
+ */
+export function sweepCollectables(world: World): void {
+  const combo = world.run.combo;
+  for (const item of world.collectables) {
+    if (item.dead || LEVEL_BOUND.has(item.kind)) continue;
+    if (item.kind === 'purpleStar') {
+      item.dead = true;
+      world.run.purpleDue += 1;
+    } else {
+      collect(world, item);
+    }
+  }
+  // Only a combo the sweep itself moved can earn a new reward.
+  if (world.run.combo !== combo) checkComboReward(world);
 }
 
 function insideLiveHazard(world: World, pos: Vec2): boolean {
@@ -165,7 +194,7 @@ export const collectableSystem: System = {
   },
 };
 
-/** Endless Mode: a Purple Star for each no-damage kill streak (design 9). */
+/** A due Purple Star: an Endless no-damage streak (design 9) or one carried over a clear. */
 function placeStreakPurple(world: World): void {
   const run = world.run;
   if (run.purpleDue <= 0 || world.flow.phase !== 'active' || countOf(world, 'purpleStar') > 0) return;

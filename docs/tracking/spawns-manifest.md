@@ -26,7 +26,12 @@ table (`js/modules/collectables/spawn-table.ts`) works like this:
 5. Each winner appears at a random moment in the first 75 % of the turn
    (`spread`), at a safe point at least 150 px from the ship.
 6. Every appearance restarts the item's cooldown and misses, including
-   boss drops and appearances the player never collects.
+   appearances the player never collects; a boss's defeat drop does not
+   (v0.31.0).
+7. At a level or sector clear and at the end of a boss defeat, pickups
+   still on the field are collected for the player (the **clear
+   sweep**), except Gold Stars and Azure Bombs; a Purple Star is carried
+   to the next normal level instead (v0.31.0).
 
 Table columns: **Cool** is the cooldown in seconds, **Recov** the
 recovery in percentage points per miss. The interval columns (audit
@@ -51,7 +56,7 @@ finding F-05):
   30, 0.5 s from level 40.
 - **Life:** 10 s. **Rarity:** common (not in the table).
 - **Benefit:** +1 level progress, 2 points, counts toward the combo.
-- **Measured:** 1,074 per campaign, 700 collected (the goal), 165 expired.
+- **Measured:** 1,034 per campaign, 700 collected (the goal), 123 expired.
 
 ### 1.2 Spawn Table
 
@@ -59,15 +64,17 @@ Turn 20 s, at most 2 per turn, base chance 0.20, spread 0.75.
 
 | Kind          | Rarity | From | Cool | Recov | Rolls | Min | Max   | Mean |
 | ------------- | ------ | ---- | ---- | ----- | ----- | --- | ----- | ---- |
-| `greenStar`   | 2      | 4    | 40   | 13.3  | 7     | 40  | 195   | 55   |
-| `blueStar`    | 3      | 6    | 75   | 7.5   | 11    | 75  | 315   | 115  |
-| `bullet`      | 4      | 61   | 133  | 4     | 20    | 133 | 555   | 237  |
+| `greenStar`   | 2      | 4    | 40   | 13.3  | 7     | 40  | 195   | 56   |
+| `blueStar`    | 3      | 6    | 75   | 7.5   | 11    | 75  | 315   | 120  |
+| `bullet`      | 4      | 61   | 133  | 4     | 20    | 133 | 555   | -    |
 | `ammoStorage` | 6      | 61   | 265  | 2     | 40    | 265 | 1,095 | -    |
-| `redRocket`   | 7      | 13   | 350  | 1.7   | 48    | 350 | 1,335 | 409  |
+| `redRocket`   | 7      | 13   | 350  | 1.7   | 48    | 350 | 1,335 | 249  |
 
 The Green and Blue means include boss-level spawns, which restart the
-same clocks. The Red Rocket mean is almost entirely boss drops (audit
-finding C-02); Ammo Storage appeared once per campaign.
+same clocks. The Red Rocket mean counts boss drops too: 2.7 of the 7.7
+Red Rockets per campaign come from the table (0.3 before v0.31.0, audit
+finding C-02). Bullet and Ammo Storage appeared once or twice per
+campaign, too rarely for a mean.
 
 #### Green Star (`greenStar`)
 
@@ -102,13 +109,17 @@ finding C-02); Ammo Storage appeared once per campaign.
 
 - **Spawn logic:** from level 10, when the combo reaches a multiple of
   10 on a normal level, at most 2 per level, one on the field at a time
-  (`checkComboReward`).
+  (`checkComboReward`). The combo window pauses outside play, so a chain
+  carries over a level change; a Purple Star earned with the pickup
+  that reaches the goal is placed at the start of the next normal level
+  (`purpleDue`).
 - **Life:** 6 s. **Rarity:** earned, not rolled.
 - **Benefit:** a shock wave from the pickup at 1,100 px/s that destroys
   every enemy and shot it reaches; +1 point per enemy plus kill points;
   respawns pause for 3 s.
-- **Measured:** 16 per campaign, almost all removed by the level clear
-  in the same tick (audit finding C-01).
+- **Measured:** 24 collected per campaign (0.3 before v0.31.0, audit
+  finding C-01). The 11 per campaign under Removed in Section 3.1 were
+  carried to the next level and placed again.
 
 ### 1.4 StarBlaster (Unlock Roll)
 
@@ -144,8 +155,9 @@ run during the fight (`updateBossSpawns`).
   while it is vulnerable), 1 point, combo. Bombs keep 160 px from the
   boss and 120 px from the ship, avoid live hazards and fade in over
   0.4 s. With `radar` their places show 3 s (5 s) ahead.
-- **Boss Red Rocket:** collectable only during the 3 s defeat phase
-  (audit finding C-03).
+- **Boss Red Rocket:** it does not restart the spawn-table cooldown; if
+  it is still on the field when the 3 s defeat phase ends, the clear
+  sweep collects it (audit finding C-03, fixed in v0.31.0).
 
 ## 2. Endless
 
@@ -160,18 +172,18 @@ and recovery come from the item's rarity (`endless.rarities`).
 
 | Kind            | Rarity | Cool | Recov | Rolls | Min | Max   | Mean |
 | --------------- | ------ | ---- | ----- | ----- | --- | ----- | ---- |
-| `greenStar`     | 2      | 40   | 13.3  | 7     | 40  | 161   | 83   |
-| `blueStar`      | 3      | 75   | 7.5   | 11    | 75  | 251   | 130  |
+| `greenStar`     | 2      | 40   | 13.3  | 7     | 40  | 161   | 82   |
+| `blueStar`      | 3      | 75   | 7.5   | 11    | 75  | 251   | 121  |
 | `weldingSet`    | 3      | 75   | 7.5   | 11    | 75  | 251   | -    |
-| `bullet`        | 4      | 133  | 4     | 20    | 133 | 446   | 203  |
+| `bullet`        | 4      | 133  | 4     | 20    | 133 | 446   | 263  |
 | `saveToken`     | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
 | `loadToken`     | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
-| `ammoStorage`   | 6      | 265  | 2     | 40    | 265 | 881   | 324  |
-| `batteryPack`   | 6      | 265  | 2     | 40    | 265 | 881   | 417  |
-| `bulletPack`    | 7      | 350  | 1.7   | 48    | 350 | 1,091 | 478  |
-| `batteryBank`   | 7      | 350  | 1.7   | 48    | 350 | 1,091 | 400  |
-| `hullPlate`     | 7      | 350  | 1.7   | 48    | 350 | 1,091 | 401  |
-| `shieldUpgrade` | 8      | 450  | 1.2   | 67    | 450 | 1,466 | 515  |
+| `ammoStorage`   | 6      | 265  | 2     | 40    | 265 | 881   | 308  |
+| `batteryPack`   | 6      | 265  | 2     | 40    | 265 | 881   | -    |
+| `bulletPack`    | 7      | 350  | 1.7   | 48    | 350 | 1,091 | 471  |
+| `batteryBank`   | 7      | 350  | 1.7   | 48    | 350 | 1,091 | 440  |
+| `hullPlate`     | 7      | 350  | 1.7   | 48    | 350 | 1,091 | 407  |
+| `shieldUpgrade` | 8      | 450  | 1.2   | 67    | 450 | 1,466 | 518  |
 
 Welding Sets need a damaged hull and tokens need a signed-in account, so
 the invincible, offline bot gives no mean for them. The Quartermaster
@@ -207,8 +219,9 @@ in `upgrades-manifest.md`.
   taking damage (`purpleStreak`); it is placed on the next active tick
   when none is on the field. Damage resets the streak.
 - **Life:** 6 s. **Benefit:** the same shock wave as in the campaign.
-- **Measured:** 18.7 per 30 minutes, mean gap 89 s; 10 of 56 were
-  removed by a sector clear (audit finding C-04).
+- **Measured:** 18.7 collected per 30 minutes, mean gap 66 s; a Purple
+  Star on the field at a sector clear is carried to the next sector
+  (4.7 per run, counted under Removed in Section 3.2).
 
 ### 2.3 Kill Scrap (Not a Pickup)
 
@@ -231,39 +244,42 @@ damaged (audit finding E-05).
 
 ## 3. Measured Totals
 
-Per run, three seeds, invincible bot. **Removed** means the game took
-the item away before it was collected or expired (mostly level clears).
+Per run, three seeds, invincible bot, measured on v0.31.0. **Removed**
+means the game took the item away before it was collected or expired:
+Gold Stars at the level clear, Azure Bombs at a boss defeat, Purple
+Stars carried to the next level, and items on the field when the run
+stopped.
 
 ### 3.1 Campaign (Levels 1 to 75)
 
 | Kind          | Spawned | Collected | Expired | Removed |
 | ------------- | ------- | --------- | ------- | ------- |
-| `goldStar`    | 1,074   | 700       | 165     | 209     |
-| `azureBomb`   | 395     | 216       | 174     | 5.7     |
-| `greenStar`   | 37.3    | 27.7      | 8.3     | 1.3     |
-| `blueStar`    | 17.7    | 9.3       | 4.7     | 3.7     |
-| `purpleStar`  | 16.0    | 0.3       | 0       | 15.7    |
-| `redRocket`   | 5.3     | 1.3       | 0       | 4.0     |
-| `starBlaster` | 2.7     | 1.0       | 0.3     | 1.3     |
-| `bullet`      | 1.7     | 0.7       | 0       | 1.0     |
-| `ammoStorage` | 1.0     | 0.3       | 0.3     | 0.3     |
+| `goldStar`    | 1,034   | 700       | 123     | 211     |
+| `azureBomb`   | 369     | 214       | 148     | 7.3     |
+| `greenStar`   | 34.7    | 25.3      | 9.3     | 0       |
+| `blueStar`    | 16.0    | 13.3      | 2.7     | 0       |
+| `purpleStar`  | 39.7    | 24.0      | 4.7     | 11.0    |
+| `redRocket`   | 7.7     | 7.7       | 0       | 0       |
+| `starBlaster` | 1.0     | 1.0       | 0       | 0       |
+| `bullet`      | 1.3     | 1.0       | 0.3     | 0       |
+| `ammoStorage` | 1.0     | 0.7       | 0.3     | 0       |
 
 ### 3.2 Endless (30 Minutes from Level 76)
 
 | Kind            | Spawned | Collected | Expired | Removed |
 | --------------- | ------- | --------- | ------- | ------- |
-| `greenStar`     | 20.7    | 16.3      | 3.3     | 1.0     |
-| `purpleStar`    | 18.7    | 14.7      | 0.7     | 3.3     |
-| `blueStar`      | 13.3    | 10.0      | 1.3     | 2.0     |
-| `azureBomb`     | 10.0    | 7.7       | 1.3     | 1.0     |
-| `bullet`        | 8.0     | 7.7       | 0.3     | 0       |
-| `ammoStorage`   | 5.7     | 5.0       | 0.3     | 0.3     |
-| `hullPlate`     | 4.7     | 3.3       | 1.0     | 0.3     |
-| `batteryBank`   | 4.3     | 3.3       | 0.3     | 0.7     |
-| `bulletPack`    | 4.0     | 2.7       | 1.0     | 0.3     |
-| `shieldUpgrade` | 4.0     | 3.3       | 0.3     | 0.3     |
-| `batteryPack`   | 1.0     | 0.3       | 0       | 0.7     |
-| `weldingSet`    | 1.0     | 0.7       | 0       | 0.3     |
+| `greenStar`     | 21.0    | 18.0      | 2.7     | 0.3     |
+| `purpleStar`    | 25.0    | 18.7      | 1.7     | 4.7     |
+| `blueStar`      | 14.3    | 12.3      | 2.0     | 0       |
+| `azureBomb`     | 9.0     | 6.0       | 1.0     | 2.0     |
+| `bullet`        | 6.7     | 6.0       | 0.7     | 0       |
+| `ammoStorage`   | 6.0     | 5.0       | 1.0     | 0       |
+| `hullPlate`     | 4.3     | 3.7       | 0.7     | 0       |
+| `batteryBank`   | 4.0     | 3.7       | 0.3     | 0       |
+| `bulletPack`    | 3.7     | 3.3       | 0.3     | 0       |
+| `shieldUpgrade` | 4.0     | 4.0       | 0       | 0       |
+| `batteryPack`   | 1.7     | 1.3       | 0.3     | 0       |
+| `weldingSet`    | 1.0     | 1.0       | 0       | 0       |
 
-Kill scrap per 30 minutes: 134 bullets and 5 energy (the reactor kept the
+Kill scrap per 30 minutes: 135 bullets and 5 energy (the reactor kept the
 cell full, so energy scrap was rarely allowed).

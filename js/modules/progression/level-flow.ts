@@ -2,7 +2,7 @@
 import { bossDef } from '../config/game-config.ts';
 import { createBoss } from '../bosses/boss-system.ts';
 import { spawnCollectable } from '../collectables/collectable-effects.ts';
-import { resetSpawners } from '../collectables/collectable-system.ts';
+import { resetSpawners, sweepCollectables } from '../collectables/collectable-system.ts';
 import { freeEnemyResources, queuePopulation } from '../enemies/director.ts';
 import { REWARD_IDS } from '../config/schemas.ts';
 import { grantReward } from '../powerups/powerup-system.ts';
@@ -152,6 +152,7 @@ function clearLevel(world: World): void {
   const noHit = !run.hitThisLevel;
   const bonus = levelClearBonus(world, run.level, noHit);
   dissolveEnemies(world);
+  sweepCollectables(world);
   for (const c of world.collectables) c.dead = true;
   addScore(world, bonus);
   world.events.enqueue('level:cleared', { level: run.level, bonus, noHit });
@@ -177,7 +178,8 @@ function defeatBosses(world: World): void {
     world.events.enqueue('boss:defeated', { boss: boss.def.id, reward, score, pos: { ...boss.pos }, size: boss.def.size });
   }
   // Endless Mode has no lives: its bosses drop a Welding Set instead (design 9).
-  spawnCollectable(world, run.mode === 'endless' ? 'weldingSet' : 'redRocket', dropAt);
+  // A reward drop, not a spawn-table appearance: the table's clock runs on.
+  spawnCollectable(world, run.mode === 'endless' ? 'weldingSet' : 'redRocket', dropAt, { resetsClock: false });
   setPhase(world, 'bossDefeat', world.config.rules.levelFlow.bossDefeat);
 }
 
@@ -201,7 +203,8 @@ export const levelFlowSystem: System = {
     world.run.playTime += dt;
     world.freeze = Math.max(0, world.freeze - dt);
     world.bossSlow = Math.max(0, world.bossSlow - dt);
-    updateCombo(world, dt);
+    // The combo window runs only in play: a level change never breaks a chain.
+    if (world.flow.phase === 'active' || world.flow.phase === 'bossFight') updateCombo(world, dt);
     world.flow.timer -= dt;
     if (world.flow.timer > 0) return;
     switch (world.flow.phase) {
@@ -215,6 +218,8 @@ export const levelFlowSystem: System = {
         advanceLevel(world);
         break;
       case 'bossDefeat':
+        // The boss's drop and any other pickup left on the field are not lost.
+        sweepCollectables(world);
         if (world.run.mode === 'campaign' && world.run.level >= campaignEnd(world.config)) {
           setPhase(world, 'victory', 0);
           world.events.enqueue('game:victory', { score: world.run.score });

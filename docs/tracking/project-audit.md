@@ -130,7 +130,9 @@ cosmetic or rare.
 - **Measured:** 48 combo Purple Stars spawned in three campaigns; 47
   were removed by the level clear (39 at progress 10, 8 at progress 9),
   1 was collected, none expired.
-- **Note:** `docs/game-design-spec.md` 7.1 still says combo 5.
+- **Note:** `docs/game-design-spec.md` 7.1 still said combo 5.
+- **Status:** fixed in v0.31.0 (`tests/unit/level-clear.test.ts`).
+  Measured after: 24 Purple Stars collected per campaign.
 
 #### C-02 Spawn-table Red Rocket is starved by boss drops (High)
 
@@ -142,6 +144,8 @@ cosmetic or rare.
   just as it would expire, so the table rocket rarely gets a roll.
 - **Measured:** 1 Red Rocket from the spawn table in three campaigns.
   The manual promises one about every 7 minutes.
+- **Status:** fixed in v0.31.0 (`tests/unit/level-clear.test.ts`).
+  Measured after: 2.7 table Red Rockets per campaign.
 
 #### C-03 Boss-drop Red Rocket is collectable for only 3 s (Medium)
 
@@ -150,6 +154,8 @@ cosmetic or rare.
   arena.
 - **Measured:** the bot collected 4 of 15 boss rockets. A human aims
   better, but the 12 s life the manual shows is not what applies.
+- **Status:** fixed in v0.31.0 (`tests/unit/level-clear.test.ts`). The
+  defeat phase ends with the clear sweep, which collects the drop.
 
 #### C-04 A level clear destroys pickups after spending their cooldown (Medium)
 
@@ -159,6 +165,8 @@ cosmetic or rare.
 - **Measured (removed by the game, campaign):** Blue Star 11 of 53,
   Bullet 3 of 5, StarBlaster 4 of 8 (it re-rolls next level), Ammo
   Storage 1 of 3. Endless sector clears remove Purple Stars (10 of 56).
+- **Status:** fixed in v0.31.0 (`tests/unit/level-clear.test.ts`).
+  Measured after: no spawn-table item is lost to a clear.
 
 #### C-05 The campaign Bullet reads Endless data (Low)
 
@@ -238,18 +246,19 @@ contradicts `progression.json` (for example `rammer.silver` says 4 to
 6; it is introduced on levels 16 to 18). Anyone reading the data file
 gets the wrong introduction level.
 
-#### S-03 The design spec still describes the old spawn rules (Medium)
+#### S-03 The design spec described the old spawn rules (Medium)
 
 `docs/game-design-spec.md` 7.1 describes progress-based Green, Blue and
 Red schedules and a Purple Star at combo 5. The data, the manual and
 `src/docs/game-spec.html` use the timed spawn table and combo 10. The
 documentation-sync rule names the spec as the home of these rules.
+**Status:** fixed in v0.31.0 (7.1 and 7.2 rewritten from the data).
 
 #### S-04 The published spec omits two campaign items (Low)
 
 The spawn table row of `src/docs/game-spec.html` lists Green, Blue and
 Red; the campaign table also rolls Bullet and Ammo Storage from level
-61.
+61. **Status:** fixed in v0.31.0.
 
 #### S-05 A queued spawn is not re-checked when it appears (Low)
 
@@ -280,24 +289,28 @@ fix, a `[PATHOLOGY-NEW]` changelog entry and the spec, manual and
 string updates the documentation-sync rule asks for. Owner decisions
 are marked; the recommended option is listed first.
 
-### Phase 1: Defects (High)
+### Phase 1: Defects (High) - Done in v0.31.0
 
-1. **C-01 Purple Star.** Hold the combo timer outside the `active` and
-   `bossFight` phases so a chain survives a level change, and when the
-   reward is earned on the goal-completing pickup, place the Purple Star
-   at the start of the next normal level instead. *Owner decision:* or
-   lower `purple.combo` to 5 as the spec says. Test: a seeded campaign
-   collects combo Purple Stars; no Purple Star dies in a level clear.
-2. **C-02 Red Rocket.** Add `resetsClock: false` for guaranteed drops
-   (boss Red Rocket, boss Welding Set): `spawnCollectable` takes an
-   option and only table spawns call `markAppeared`. Update the manual
-   line "It restarts the Red Rocket cooldown". Test: over a seeded
-   campaign the table Red Rocket appears at least once per 700 s.
-3. **C-03 and C-04 Clears.** At a level or sector clear, items that
-   are still on the field fly to the ship and are collected (a clear
-   sweep), except Gold Stars and Azure Bombs; the boss defeat phase
-   waits while a boss drop is uncollected, up to its life. Test: no
-   spawn-table item is removed by a clear.
+The owner chose option A for the Purple Star (2026-12-13).
+
+1. **C-01 Purple Star.** The combo timer runs only in the `active` and
+   `bossFight` phases, so a chain survives a level change; a reward
+   earned on the goal-completing pickup goes to `purpleDue` and is
+   placed at the start of the next normal level.
+2. **C-02 Red Rocket.** `spawnCollectable` takes `resetsClock: false`
+   for a boss's defeat drop (Red Rocket, Welding Set); every other
+   appearance still restarts the clock.
+3. **C-03 and C-04 Clears.** `sweepCollectables` runs at a level or
+   sector clear and at the end of the boss defeat phase: pickups on the
+   field are collected, except Gold Stars and Azure Bombs; a Purple Star
+   is carried through `purpleDue`. The pickups are collected where they
+   lie, with the usual pickup feedback; a fly-to-ship animation is left
+   to UX step 2.
+4. **S-03, S-04.** The design spec 7.1 and 7.2 and the published spec
+   now describe these rules.
+
+Tests: `tests/unit/level-clear.test.ts` (5 of its 6 tests fail before
+the fix).
 
 ### Phase 2: Data Integrity (Medium)
 
@@ -309,11 +322,9 @@ are marked; the recommended option is listed first.
    tiers in `progression.json` are the only source.
 3. **C-05.** Move pickup amounts to `collectables.kinds.<kind>.amount`
    in `game.json` (one home for both modes).
-4. **S-03, S-04.** Rewrite spec 7.1 and 7.2 from the data; add Bullet
-   and Ammo Storage to the published spec row.
-5. **S-07.** Derive `TOKEN_GAIN_SECONDS` from the token rarity in
+4. **S-07.** Derive `TOKEN_GAIN_SECONDS` from the token rarity in
    `endless.json`.
-6. **S-05.** Re-run the kind rules when a queued item is due; a failed
+5. **S-05.** Re-run the kind rules when a queued item is due; a failed
    check counts as a miss.
 
 ### Phase 3: Endless Balance (owner decisions)
@@ -356,7 +367,7 @@ are marked; the recommended option is listed first.
 | Step | Improvement                                        | Effort |
 | ---- | -------------------------------------------------- | ------ |
 | 1    | Combo meter shows progress to the next Purple Star | S      |
-| 2    | Clear sweep: pickups fly to the ship at a clear    | M      |
+| 2    | Clear sweep animation: pickups fly to the ship     | M      |
 | 3    | Boss reward card: what unlocked, its key, its use  | M      |
 | 4    | Edge marker and chime for rare pickups (Red, Blue) | S      |
 | 5    | StarBlaster teaser card: 20 shots, bosses immune   | S      |
@@ -365,9 +376,10 @@ are marked; the recommended option is listed first.
 
 1. **Combo meter.** The HUD shows the combo from 2; add a small
    `n / 10` progress toward the Purple Star from level 10. It turns the
-   hidden rule into a goal (after C-01 is fixed).
-2. **Clear sweep.** Removes the punishment for clearing fast (C-04)
-   and reads as a reward animation.
+   hidden rule into a goal (C-01 is fixed in v0.31.0).
+2. **Clear sweep animation.** Since v0.31.0 the sweep collects the
+   pickups where they lie; drawing them flying to the ship would show
+   the player where the reward came from.
 3. **Boss reward card.** Radar, Shield, Ion Pulse and Extended Power
    change how the game is played, but today they appear only as a HUD
    state change. A card after the defeat names the power, its key or

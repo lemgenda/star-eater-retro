@@ -64,7 +64,7 @@ describe('spawn table eligibility', () => {
     expect(isEligible(w, 'blueStar')).toBe(true);
   });
 
-  it('counts a boss Red Rocket drop as an appearance', () => {
+  it('counts every spawn-table appearance, collected or not', () => {
     const w = activeWorld(13);
     clock(w, 'redRocket').misses = 4;
     spawnCollectable(w, 'redRocket', { x: 100, y: 100 });

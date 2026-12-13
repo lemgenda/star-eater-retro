@@ -5,12 +5,12 @@ files (`data/*.json`) and the registries in the code stay the source of
 truth; these documents index them, explain the logic in one place and
 record what was measured.
 
-| Document               | Holds                                              |
-| ---------------------- | -------------------------------------------------- |
-| `project-audit.md`     | Review, findings, fix plan and UX plans            |
-| `upgrades-manifest.md` | Player upgrades and their logic, by mode           |
-| `spawns-manifest.md`   | Item spawns: logic, rarity, intervals, benefits    |
-| `systems-manifest.md`  | Levels, enemies, bosses, scoring, saves, measures  |
+| Document               | Holds                                             |
+| ---------------------- | ------------------------------------------------- |
+| `project-audit.md`     | Review, findings, fix plan and UX plans           |
+| `upgrades-manifest.md` | Player upgrades and their logic, by mode          |
+| `spawns-manifest.md`   | Item spawns: logic, rarity, intervals, benefits   |
+| `systems-manifest.md`  | Levels, enemies, bosses, scoring, saves, measures |
 
 ## Keeping Them Current
 

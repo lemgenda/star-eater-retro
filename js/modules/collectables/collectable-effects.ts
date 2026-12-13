@@ -11,7 +11,7 @@ export function spawnCollectable(
   world: World,
   kind: CollectableKind,
   pos: Vec2,
-  options: { life?: number; fadeIn?: number } = {},
+  options: { life?: number; fadeIn?: number; resetsClock?: boolean } = {},
 ): CollectableState {
   const def = world.config.rules.collectables.kinds[kind];
   const item: CollectableState = {
@@ -24,7 +24,8 @@ export function spawnCollectable(
     dead: false,
   };
   world.collectables.push(item);
-  markAppeared(world.run.spawnTable, kind);
+  // A guaranteed drop (a boss's reward) leaves the spawn table clock alone.
+  if (options.resetsClock !== false) markAppeared(world.run.spawnTable, kind);
   world.events.enqueue('collectable:spawned', { id: item.id, kind });
   return item;
 }
