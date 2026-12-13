@@ -1,8 +1,9 @@
 /**
- * Draws the player ship and everything worn on it: the hull and decal in
- * the account's palette colours, thruster flame, Star Power aura with
- * afterimages, and the retro glowing shield. Flicker
- * warnings near expiry stay at 2 Hz, under the three-flashes limit.
+ * Draws the player ship and everything worn on it: the modular layers
+ * (spec 20.7) back to front in the account's palette colours, thruster
+ * flame, Star Power aura with afterimages, and the retro glowing shield.
+ * Flicker warnings near expiry stay at 2 Hz, under the three-flashes
+ * limit.
  */
 import { needsOutline } from '../../../shared/ship-colours.ts';
 import { starPowerBurns, starPowerStats } from '../powerups/power-stats.ts';
@@ -11,6 +12,10 @@ import type { World } from '../world/types.ts';
 import { flameColor, type Exhaust } from './exhaust.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 import type { ShipLook } from '../accounts/ship-look.ts';
+import { DEFAULT_VISUAL_STYLE } from '../../../shared/visual-styles.ts';
+import { paintBeamWeapon, paintEngine, paintProjectileWeapon, WEAPON_DEFAULT, type ShipSpace } from './layer-painter.ts';
+import { shipLayers, type ShipLayer } from './ship-layers.ts';
+import { MOUNT_TABLES } from './ship-mounts.ts';
 
 const SHIELD = '#39ff14';
 const STAR_BLUE = '#1e90ff';
@@ -66,16 +71,52 @@ export class PlayerPainter {
       if (pl.glow > 0) this.#glow(f, p);
     }
     this.#flame(f);
-    if (!blinking) {
-      this.#nozzle(f, p, pl.facing, pl.thrust, size);
-      const look = this.#look();
-      this.#ship(f.ctx, p, pl.facing, size, 1, look.hull, look.decal);
+    if (blinking) return;
+    const look = this.#look();
+    const space: ShipSpace = { ctx: f.ctx, pos: p, facing: pl.facing, size, mounts: MOUNT_TABLES[this.#sprites.style ?? DEFAULT_VISUAL_STYLE] };
+    for (const layer of shipLayers(world)) if (layer.visible) this.#layer(f, space, layer, look, pl.thrust);
+  }
+
+  /** One layer, in its colour: hull, shield and engine the hull colour, weapons the decal colour (spec 20.7). */
+  #layer(f: PaintFrame, s: ShipSpace, layer: ShipLayer, look: ShipLook, thrust: number): void {
+    const weapon = look.decal ?? WEAPON_DEFAULT;
+    switch (layer.id) {
+      case 'engineGlow':
+        this.#nozzle(f, s.pos, s.facing, thrust, s.size);
+        return;
+      case 'engine':
+        paintEngine(s, layer, look.hull);
+        return;
+      case 'beamWeapon':
+        paintBeamWeapon(s, layer, weapon);
+        return;
+      case 'hull':
+        this.#ship(f.ctx, s.pos, s.facing, s.size, 1, look.hull);
+        return;
+      case 'projectileWeapon':
+        paintProjectileWeapon(s, layer, weapon);
+        return;
+      case 'decal':
+        this.#decal(f.ctx, s, look.decal);
+        return;
+      case 'shield':
+        // The shield bubble needs the power-up's timer: ShipPresenter draws it last, through `shield`.
+        return;
     }
   }
 
-  #ship(ctx: CanvasRenderingContext2D, p: Vec2, facing: number, size: number, alpha: number, color: string, decal: string | null = null): void {
+  #decal(ctx: CanvasRenderingContext2D, s: ShipSpace, decal: string | null): void {
+    const sprite = decal === null ? null : this.#sprites.get('player-decal', decal, s.size);
+    if (sprite === null) return;
+    ctx.save();
+    ctx.translate(s.pos.x, s.pos.y);
+    ctx.rotate(s.facing);
+    ctx.drawImage(sprite, -s.size / 2, -s.size / 2, s.size, s.size);
+    ctx.restore();
+  }
+
+  #ship(ctx: CanvasRenderingContext2D, p: Vec2, facing: number, size: number, alpha: number, color: string): void {
     const sprite = this.#sprites.get('player-avatar', color, size);
-    const decalSprite = decal === null ? null : this.#sprites.get('player-decal', decal, size);
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.translate(p.x, p.y);
@@ -85,7 +126,6 @@ export class PlayerPainter {
       const outline = needsOutline(color) ? this.#sprites.get('player-avatar', OUTLINE, size) : null;
       if (outline !== null) for (const [dx, dy] of OUTLINE_OFFSETS) ctx.drawImage(outline, dx - size / 2, dy - size / 2, size, size);
       ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
-      if (decalSprite !== null) ctx.drawImage(decalSprite, -size / 2, -size / 2, size, size);
     } else {
       ctx.fillStyle = color;
       ctx.beginPath();
@@ -194,8 +234,11 @@ export class PlayerPainter {
     ctx.restore();
   }
 
-  /** Retro shield: neon glow, two counter-rotating dashed rings and a sweep. */
-  shield(f: PaintFrame, p: Vec2, radius: number, left: number): void {
+  /**
+   * Retro shield: neon glow, two counter-rotating dashed rings and a sweep;
+   * the outer ring thickens with the Capacitor's variation (spec 20.7).
+   */
+  shield(f: PaintFrame, p: Vec2, radius: number, left: number, variation = 0): void {
     const ctx = f.ctx;
     const t = f.reducedMotion ? 0 : f.time;
     const dim = warnOff(left, f.time) ? 0.4 : 1;
@@ -213,7 +256,7 @@ export class PlayerPainter {
     ctx.shadowBlur = 16 + Math.sin(t * 3) * 6;
     ctx.globalAlpha = dim;
     ctx.strokeStyle = SHIELD;
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 3 + variation * 0.3;
     ctx.beginPath();
     ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
     ctx.stroke();

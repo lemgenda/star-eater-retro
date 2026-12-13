@@ -34,6 +34,38 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.45.0] - 2026-12-13
+
+#### Features & Architecture (v0.45.0)
+
+- **[FEAT] Modular Ship Layer System (Prompt Pack Stage 7)**
+  (`js/modules/render/ship-layers.ts`,
+  `js/modules/render/ship-mounts.ts`,
+  `js/modules/render/layer-painter.ts`,
+  `js/modules/render/player-painter.ts`,
+  `docs/architecture/modular-ship.md`)
+  - **Mechanism**: the player ship is drawn as seven layers, back to
+    front: engine glow, engine, beam weapon, hull, projectile weapon,
+    decal and shield. A layer model derived from the world each frame
+    gives every layer a variation 0 to 9 (Structural Integrity for the
+    hull and decal, the Capacitor rank for the shield, the Rear Jets
+    rank for the engine, the damage rank for each weapon), a visibility,
+    an animation state, its colour and its mounts. Hull, shield and
+    engine take the hull colour; weapons take the decal colour on a
+    fixed shape with a light core (D-15). Placeholder art: the hull and
+    decal sprites plus procedural nacelles, beam emitters and blaster
+    barrels that grow with their variation.
+  - **Control Planes**: the ship in Endless play; the layer sheet for
+    the owner, with a rendered image of ranks 0, 3, 6 and 10.
+  - **Invariants & Config**: render only; the simulation is unchanged
+    and nothing new is stored. The campaign shows variation 0 of every
+    layer and no milestone mount (D-13). Mounts: inner-wing blasters at
+    blaster damage rank 3, a third nose blaster at rank 10, wing-tip
+    lasers with the Dual Laser; the blaster mounts fire no extra shots
+    until the owner decides. One mount table per style, all the same
+    placeholder until the style stages.
+  - **Status**: `ACTIVE`
+
 ### [v0.44.0] - 2026-12-13
 
 #### Features & Architecture (v0.44.0)

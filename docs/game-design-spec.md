@@ -1435,8 +1435,10 @@ Implemented in v0.44.0 (prompt pack Stage 6):
 - Rear Jets multiply top speed and thrust in Endless only; the
   campaign and the fairness invariants F1 to F11 are unchanged.
 - Not yet built: the extra blasters at projectile damage ranks 3 and
-  10 and the rearward beam sweep at beam damage rank 10 add fire power
-  and ship parts; they come with the modular ship (Section 20.7).
+  10 fire no shots, and the rearward beam sweep at beam damage rank 10
+  does not exist. Since v0.45.0 the modular ship shows the blaster
+  mounts (Section 20.7); whether they fire, and the sweep, wait for the
+  owner (`docs/architecture/modular-ship.md`, Section 3).
 
 ### 20.7 Modular ship
 
@@ -1446,6 +1448,20 @@ weapons and weapon effects take the decal colour on a fixed shape with
 a light core. Hull variation follows Structural Integrity, shield
 variation the Capacitor level, engine variation the Rear Jets rank. The
 campaign shows the base variation of every layer.
+
+Implemented in v0.45.0 (prompt pack Stage 7) with placeholder art:
+
+- The layer model (`js/modules/render/ship-layers.ts`) is derived from
+  the world every frame: variation 0 to 9 (`min(9, floor(10 share))`
+  of a rank or a component level), visibility, animation state, colour
+  and mounts. The campaign shows variation 0 and no milestone mount.
+- The mount table per style (`js/modules/render/ship-mounts.ts`) holds
+  the anchor points; the layer sheet `docs/architecture/modular-ship.md`
+  asks the owner to approve them.
+- Mounts: inner-wing blasters at projectile damage rank 3, a third nose
+  blaster at rank 10, wing-tip lasers with the Dual Laser. The blaster
+  mounts are drawn only; they fire no extra shots until the owner
+  decides (Section 20.6).
 
 ### 20.8 Unchanged
 

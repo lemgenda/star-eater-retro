@@ -340,6 +340,12 @@ What the decisions mean:
   2.2); a fresh run's 50 HP shield lowers the early survival targets
   (spec 20.6). The extra blasters and the rearward beam sweep wait for
   the modular ship (Stage 7).
+- **Stage 7 (v0.45.0)** added the layer model, a mount table per style
+  and placeholder art (`js/modules/render/ship-layers.ts`,
+  `ship-mounts.ts`, `layer-painter.ts`), and the layer sheet
+  `docs/architecture/modular-ship.md` with the mount positions and
+  three questions for the owner. The extra blaster mounts are drawn,
+  not fired, until the owner answers.
 - **A-01** stays as the pack wrote it (hits below DA bypass the shield)
   unless Stage 5 tests show it breaks a fairness invariant; then it
   goes back to the owner.

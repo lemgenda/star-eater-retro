@@ -6,6 +6,7 @@ import { isShielded } from '../combat/damage.ts';
 import type { World } from '../world/types.ts';
 import { Exhaust, type ExhaustSource } from './exhaust.ts';
 import { PlayerPainter } from './player-painter.ts';
+import { shipLayers } from './ship-layers.ts';
 import type { Frame, Presenter } from './presenter.ts';
 import type { ShipLook } from '../accounts/ship-look.ts';
 import type { SpriteCache } from './sprite-cache.ts';
@@ -61,7 +62,8 @@ export class ShipPresenter implements Presenter {
     if (isShielded(world)) {
       const shield = world.powers.shield;
       const left = shield.status === 'active' ? shield.remaining : Infinity;
-      this.#painter.shield(f, p, rules.powerups.shield.radius, left);
+      const variation = shipLayers(world).find((l) => l.id === 'shield')?.variation ?? 0;
+      this.#painter.shield(f, p, rules.powerups.shield.radius, left, variation);
     }
   }
 }
