@@ -34,6 +34,40 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.46.0] - 2026-12-13
+
+#### Features & Architecture (v0.46.0)
+
+- **[FEAT] Blaster Guns, Wing-Tip Lasers and the Rear Beam Sweep
+  (Owner Decisions on the Layer Sheet)**
+  (`data/arsenal.json`, `js/modules/weapons/blaster-guns.ts`,
+  `js/modules/weapons/star-blaster.ts`,
+  `js/modules/weapons/nose-beam.ts`,
+  `js/modules/render/ship-layers.ts`,
+  `docs/architecture/modular-ship.md`)
+  - **Mechanism**: the StarBlaster fires from the nose gun at blaster
+    damage ranks 0 to 2, from the two inner-wing guns (no nose gun) at
+    ranks 3 to 9 and from all three at rank 10, one bullet per gun, as
+    many as the magazine and the live-shot cap allow. The Dual Laser
+    beams leave from the wing tips, each drawing its own energy. At
+    beam damage rank 10 a sweep that ends turns the wing beams outward
+    from straight ahead to 100 degrees over 0.6 s, burning at a share
+    that falls to none and drawing no energy, while the cooldown runs.
+  - **Control Planes**: Endless play; the ship's drawn mounts are the
+    guns that fire. The layer sheet records the decisions and its
+    image shows the new layout.
+  - **Invariants & Config**: new data `starBlaster.guns`,
+    `noseBeam.dualLaser.tip` and `noseBeam.rearSweep`, validated by
+    the schema (the sweep's rank is at least the Dual Laser's). Mastery
+    still counts one use per trigger pull, so the goals keep their play
+    time; `shotsFired` counts bullets. The beam state gains `fade` and
+    `fired`, reset with the run. The third nose blaster mount is gone.
+    The campaign keeps the nose gun and has no beam; fairness
+    invariants F1 to F11 are unchanged. Tests: guns per rank, mirrored
+    wing shots, bullet limit, the campaign, wing-tip origins and the
+    sweep's angle, power, energy and burn.
+  - **Status**: `ACTIVE`
+
 ### [v0.45.0] - 2026-12-13
 
 #### Features & Architecture (v0.45.0)

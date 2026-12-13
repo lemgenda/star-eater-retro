@@ -1,7 +1,7 @@
 /**
  * StarBlaster firing and shots (design Section 4.1). While fire is held the
- * gun shoots along the ship's nose at its fire interval, one bullet per
- * shot. A shot hits one enemy, destroys any enemy projectile it touches
+ * guns shoot along the ship's nose at the fire interval, one bullet per
+ * gun (`blaster-guns.ts`) while bullets and the live-shot cap allow. A shot hits one enemy, destroys any enemy projectile it touches
  * (beams excepted). In the campaign it stops on a boss without hurting it
  * (decision 4); in Endless Mode it damages the boss (design Section 5.3).
  */
@@ -10,38 +10,48 @@ import { damageBossBy, damageEnemy } from '../combat/damage.ts';
 import { allocateId } from '../world/world.ts';
 import type { PlayerShot, System, World } from '../world/types.ts';
 import { recordUse } from '../mastery/mastery-tracker.ts';
+import { blasterGuns } from './blaster-guns.ts';
 import { blasterStats } from './weapon-stats.ts';
 
 const firing = (world: World): boolean => world.flow.phase === 'active' || world.flow.phase === 'bossFight';
 
 const shotRules = (world: World) => world.config.arsenal.starBlaster.shot;
 
+const liveShots = (world: World): number => world.playerShots.reduce((n, s) => n + (s.dead ? 0 : 1), 0);
+
 function fire(world: World): void {
   const a = world.run.arsenal;
   const p = world.player;
   const stats = blasterStats(world);
+  const size = world.config.rules.player.size;
   const dir = fromAngle(p.facing);
-  const nose = add(p.pos, scale(dir, world.config.rules.player.size / 2));
-  world.playerShots.push({
-    id: allocateId(world),
-    pos: nose,
-    vel: add(scale(dir, stats.bulletSpeed), p.vel),
-    life: stats.range / stats.bulletSpeed,
-    damage: stats.damage,
-    dead: false,
-  });
-  a.bullets -= 1;
+  const right = fromAngle(p.facing + Math.PI / 2);
+  const room = shotRules(world).maxShots - liveShots(world);
+  const guns = blasterGuns(world).slice(0, Math.min(a.bullets, room));
+  for (const gun of guns) {
+    world.playerShots.push({
+      id: allocateId(world),
+      pos: add(add(p.pos, scale(dir, gun.forward * size)), scale(right, gun.side * size)),
+      vel: add(scale(dir, stats.bulletSpeed), p.vel),
+      life: stats.range / stats.bulletSpeed,
+      damage: stats.damage,
+      dead: false,
+    });
+  }
+  a.bullets -= guns.length;
   a.cooldown = stats.fireInterval;
-  a.shotsFired += 1;
+  a.shotsFired += guns.length;
+  // Mastery counts trigger pulls, so extra guns do not speed up the curve.
   recordUse(world, 'blasterShots', 1);
-  world.events.enqueue('weapon:fired', { weapon: 'starBlaster', pos: { ...nose }, angle: p.facing });
+  const first = world.playerShots[world.playerShots.length - guns.length];
+  if (first !== undefined) world.events.enqueue('weapon:fired', { weapon: 'starBlaster', pos: { ...first.pos }, angle: p.facing });
   world.events.enqueue('ammo:changed', { bullets: a.bullets, capacity: a.capacity });
 }
 
 /** Whether a shot may leave this tick. */
 function canFire(world: World): boolean {
   const a = world.run.arsenal;
-  const live = world.playerShots.reduce((n, s) => n + (s.dead ? 0 : 1), 0);
+  const live = liveShots(world);
   return (
     a.blaster &&
     world.input.fireHeld &&

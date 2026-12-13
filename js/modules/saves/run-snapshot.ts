@@ -151,7 +151,7 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
   run.purpleDue = snap.purpleDue;
   run.sectorTime = snap.sectorTime;
   run.checkpoint = snap.checkpoint === null ? null : { ...snap.checkpoint };
-  run.arsenal = { ...run.arsenal, ...snap.arsenal, cooldown: 0, unlockTimer: null, beam: { status: 'ready', timer: 0, dual: false } };
+  run.arsenal = { ...run.arsenal, ...snap.arsenal, cooldown: 0, unlockTimer: null, beam: { status: 'ready', timer: 0, dual: false, fade: 0, fired: 0 } };
   const table = newSpawnTable(config, mode);
   for (const [kind, clock] of Object.entries(snap.spawnTable.clocks)) {
     const parsed = collectableKindSchema.safeParse(kind);

@@ -238,8 +238,12 @@ export interface NoseBeamState {
   status: NoseBeamStatus;
   /** Firing: seconds fired this sweep. Cooldown and locked: seconds left. */
   timer: number;
-  /** Whether the Dual Laser wing beams fire with this sweep. */
+  /** Whether the Dual Laser wing beams fire with this sweep (and its rear sweep). */
   dual: boolean;
+  /** Seconds left of the rear sweep after a sweep powers down, or 0. */
+  fade: number;
+  /** Seconds the last sweep fired, which sets the beams' reach while they power down. */
+  fired: number;
 }
 
 export interface ArsenalState {

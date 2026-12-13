@@ -24,6 +24,9 @@ export const MASTERY_RANKS = 10;
 
 const rank = z.int().min(1).max(MASTERY_RANKS);
 
+/** A point on the ship in ship sizes: forward of the centre and to the side (mirrored left and right). */
+const shipPointSchema = z.object({ forward: z.number().min(-0.5).max(0.5), side: z.number().min(0).max(0.5) });
+
 export const arsenalFileSchema = z.object({
   /** Exponent of the shared growth curve; below 1 front-loads growth. */
   masteryExponent: z.number().gt(0).max(1),
@@ -44,6 +47,14 @@ export const arsenalFileSchema = z.object({
     /** Seconds per bullet made by the Ammo Fabricator (Endless Mode only). */
     fabricatorInterval: positive,
     shot: z.object({ radius: positive, maxShots: z.int().min(1) }),
+    /**
+     * Guns by damage rank (owner, Stage 7): the nose gun below `wingRank`,
+     * the two inner-wing guns from it, and all three from `fullRank`.
+     * Every gun fires its own bullet on a trigger pull.
+     */
+    guns: z
+      .object({ track: z.literal('damage'), wingRank: rank, fullRank: rank, nose: shipPointSchema, wing: shipPointSchema })
+      .refine((g) => g.fullRank > g.wingRank, { error: 'fullRank must follow wingRank' }),
     stats: z.object({
       range: masteryTrackSchema,
       fireInterval: masteryTrackSchema,
@@ -74,8 +85,20 @@ export const arsenalFileSchema = z.object({
       reachSpeed: masteryTrackSchema,
     }),
     /** The wing-tip lasers come with this rank of the damage track (spec 20.6). */
-    dualLaser: z.object({ track: z.literal('damagePerSecond'), rank, badge: z.string().regex(/^[A-Z][A-Za-z]+$/) }),
-  }),
+    dualLaser: z.object({
+      track: z.literal('damagePerSecond'),
+      rank,
+      badge: z.string().regex(/^[A-Z][A-Za-z]+$/),
+      /** Where the wing beams leave the ship. */
+      tip: shipPointSchema,
+    }),
+    /**
+     * From this rank of the damage track the wing beams swing outward and
+     * back through `angle` degrees over `time` seconds as a sweep powers
+     * down, burning at a falling share and drawing no energy (owner, Stage 7).
+     */
+    rearSweep: z.object({ track: z.literal('damagePerSecond'), rank, angle: z.number().gt(0).max(180), time: positive }),
+  }).refine((b) => b.rearSweep.rank >= b.dualLaser.rank, { error: 'the rear sweep needs the Dual Laser' }),
   ionPulse: z.object({
     stats: z.object({
       radius: masteryTrackSchema,

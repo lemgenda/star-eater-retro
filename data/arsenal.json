@@ -5,6 +5,13 @@
     "magazine": { "unlockCapacity": 20, "storageStep": 20, "maxCapacity": 1000 },
     "fabricatorInterval": 2,
     "shot": { "radius": 4, "maxShots": 24 },
+    "guns": {
+      "track": "damage",
+      "wingRank": 3,
+      "fullRank": 10,
+      "nose": { "forward": 0.5, "side": 0 },
+      "wing": { "forward": 0.08, "side": 0.2 }
+    },
     "stats": {
       "range": { "start": 200, "best": 1470, "milestone": 15000, "badge": "UltraLongRange" },
       "fireInterval": { "start": 1, "best": 0.1, "milestone": 10000, "badge": "FullBurst" },
@@ -25,7 +32,8 @@
       "damagePerSecond": { "start": 30, "best": 120, "milestone": 27500, "badge": "IntenseHeat" },
       "reachSpeed": { "start": 600, "best": 2400, "milestone": 6750 }
     },
-    "dualLaser": { "track": "damagePerSecond", "rank": 8, "badge": "DualLaser" }
+    "dualLaser": { "track": "damagePerSecond", "rank": 8, "badge": "DualLaser", "tip": { "forward": -0.34, "side": 0.4 } },
+    "rearSweep": { "track": "damagePerSecond", "rank": 10, "angle": 100, "time": 0.6 }
   },
   "ionPulse": {
     "stats": {

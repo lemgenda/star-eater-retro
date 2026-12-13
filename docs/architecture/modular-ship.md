@@ -1,8 +1,7 @@
 # Modular Ship Layer Sheet
 
-Status: **for owner approval** (prompt pack Stage 7). The mount
-positions below are placeholders; the owner approves or moves them
-before the style stages (9 to 11) draw final art.
+Status: **approved by the owner** (v0.46.0). The mount positions and
+the answers in Section 3 hold for the style stages (9 to 11).
 
 Code: the layer model `js/modules/render/ship-layers.ts`, the mount
 tables `js/modules/render/ship-mounts.ts`, the placeholder art
@@ -48,31 +47,34 @@ the nose tip, (-0.5, 0) the tail, positive y the ship's right. Every
 style uses this table until its art needs its own. "Blaster" is the
 `projectileWeapon` layer and "beam" the `beamWeapon` layer.
 
-| Mount              | x     | y     | Layer   | Shown from             |
-| ------------------ | ----- | ----- | ------- | ---------------------- |
-| `noseBlaster`      | 0.46  | 0     | blaster | the StarBlaster        |
-| `innerWingLeft`    | 0.08  | -0.2  | blaster | blaster damage rank 3  |
-| `innerWingRight`   | 0.08  | 0.2   | blaster | blaster damage rank 3  |
-| `thirdNoseBlaster` | 0.34  | 0     | blaster | blaster damage rank 10 |
-| `beamEmitter`      | 0.5   | 0     | beam    | the Alien Laser        |
-| `wingTipLeft`      | -0.34 | -0.4  | beam    | Dual Laser (rank 8)    |
-| `wingTipRight`     | -0.34 | 0.4   | beam    | Dual Laser (rank 8)    |
-| `engineNozzle`     | -0.56 | 0     | engine  | always                 |
+| Mount            | x     | y    | Layer   | Shown at                  |
+| ---------------- | ----- | ---- | ------- | ------------------------- |
+| `noseBlaster`    | 0.46  | 0    | blaster | blaster ranks 0-2 and 10  |
+| `innerWingLeft`  | 0.08  | -0.2 | blaster | blaster ranks 3 to 10     |
+| `innerWingRight` | 0.08  | 0.2  | blaster | blaster ranks 3 to 10     |
+| `beamEmitter`    | 0.5   | 0    | beam    | the Alien Laser           |
+| `wingTipLeft`    | -0.34 | -0.4 | beam    | Dual Laser (rank 8)       |
+| `wingTipRight`   | -0.34 | 0.4  | beam    | Dual Laser (rank 8)       |
+| `engineNozzle`   | -0.56 | 0    | engine  | always                    |
 
 The placeholder layers at ranks 0, 3, 6 and 10 (Endless, default
 gold hull, red decal): the nacelles grow with the Rear Jets, the
-inner-wing blasters come at rank 3, the wing-tip lasers with the Dual
-Laser (rank 8) and the third nose blaster at rank 10.
+inner-wing blasters replace the nose blaster at rank 3, the wing-tip
+lasers come with the Dual Laser (rank 8) and the nose blaster returns
+beside the wing blasters at rank 10.
 
 ![Placeholder ship layers at ranks 0, 3, 6 and 10](modular-ship-sheet.png)
 
-## 3. Questions for the Owner
+## 3. Owner Decisions (v0.46.0)
 
-1. Approve or move the inner-wing blasters, the third nose blaster and
-   the wing-tip lasers (positions in Section 2).
-2. The extra blasters are shown, not yet fired: should the inner-wing
-   blasters and the third nose blaster fire extra shots (more damage per
-   trigger pull, and more bullets used), or only change the look?
-3. The rearward beam sweep at beam damage rank 10 (100 degrees as the
-   beams power down) changes where the beams burn: confirm it before it
-   is built.
+1. **Blaster guns.** Blaster damage ranks 0 to 2: the nose gun only.
+   Ranks 3 to 9: the two inner-wing guns, no nose gun. Rank 10: the two
+   inner-wing guns and the nose gun. The wing-tip mounts hold the Dual
+   Laser beams.
+2. **Extra guns fire.** Every gun fires its own bullet: more damage per
+   trigger pull and more bullets used. Each Dual Laser beam draws its
+   own energy. Mastery counts one use per trigger pull.
+3. **Rear sweep.** At beam damage rank 10, when a sweep ends, the wing
+   beams turn outward from straight ahead to 100 degrees over 0.6 s,
+   burning at a falling share and drawing no energy, while the cooldown
+   runs (`noseBeam.rearSweep` in `data/arsenal.json`).

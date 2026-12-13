@@ -81,7 +81,7 @@ function newArsenal(
     fabricator: 0,
     energy,
     energyCapacity: energy,
-    beam: { status: 'ready', timer: 0, dual: false },
+    beam: { status: 'ready', timer: 0, dual: false, fade: 0, fired: 0 },
     unlockRolled: 0,
     unlockTimer: null,
   };

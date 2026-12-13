@@ -346,6 +346,11 @@ What the decisions mean:
   `docs/architecture/modular-ship.md` with the mount positions and
   three questions for the owner. The extra blaster mounts are drawn,
   not fired, until the owner answers.
+- **Owner decisions (v0.46.0)** on the layer sheet: the nose gun at
+  blaster damage ranks 0 to 2, two inner-wing guns at 3 to 9, all
+  three at 10, one bullet each; Dual Laser beams from the wing tips;
+  the rear sweep at beam damage rank 10. The third nose blaster mount
+  was dropped (`docs/architecture/modular-ship.md`, Section 3).
 - **A-01** stays as the pack wrote it (hits below DA bypass the shield)
   unless Stage 5 tests show it breaks a fairness invariant; then it
   goes back to the owner.

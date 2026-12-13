@@ -1399,10 +1399,13 @@ Starts and bests of existing tracks are today's values; the others are
 values). Goals are the owner's; Stage 4 measures the play time they take
 and the owner may revise them.
 
-- Projectile damage rank 3 adds inner-wing blasters; rank 10 a third
-  nose blaster. Beam damage rank 8 adds the wing-tip lasers (today's
-  Dual Laser); rank 10 sweeps the beams 100 degrees rearward as they
-  power down.
+- Blaster guns by projectile damage rank (owner, v0.46.0): the nose
+  gun at ranks 0 to 2, the two inner-wing guns (no nose gun) at ranks 3
+  to 9, and all three at rank 10. Every gun fires its own bullet, so
+  more guns deal more damage per trigger pull and use more bullets.
+  Beam damage rank 8 adds the wing-tip lasers (today's Dual Laser),
+  each drawing its own energy; rank 10 sweeps the wing beams 100
+  degrees outward and rearward as they power down.
 - Ion Pulse: the radius best is 45 % of the arena width; Frequency
   Modulator rank 10 adds 5 % of the width (64 px). Ionizer rank 10 fires
   a secondary pulse at half damage and push 0.3 s after the first ends,
@@ -1434,11 +1437,17 @@ Implemented in v0.44.0 (prompt pack Stage 6):
   as Star Energy.
 - Rear Jets multiply top speed and thrust in Endless only; the
   campaign and the fairness invariants F1 to F11 are unchanged.
-- Not yet built: the extra blasters at projectile damage ranks 3 and
-  10 fire no shots, and the rearward beam sweep at beam damage rank 10
-  does not exist. Since v0.45.0 the modular ship shows the blaster
-  mounts (Section 20.7); whether they fire, and the sweep, wait for the
-  owner (`docs/architecture/modular-ship.md`, Section 3).
+- Implemented in v0.46.0 (owner decisions on the layer sheet): the
+  guns (`starBlaster.guns` in `data/arsenal.json`,
+  `js/modules/weapons/blaster-guns.ts`) fire one bullet each, as many
+  as the magazine and the live-shot cap allow; mastery still counts
+  one use per trigger pull, so the goals keep their play time. The
+  Dual Laser beams leave from the wing tips (`dualLaser.tip`). The rear
+  sweep (`noseBeam.rearSweep`): when a sweep ends at beam damage rank
+  10, the wing beams turn outward from straight ahead to 100 degrees
+  over 0.6 s while the cooldown runs, burning at a share that falls
+  from full to none and drawing no energy. The campaign keeps the nose
+  gun and has no beam.
 
 ### 20.7 Modular ship
 
@@ -1456,12 +1465,12 @@ Implemented in v0.45.0 (prompt pack Stage 7) with placeholder art:
   of a rank or a component level), visibility, animation state, colour
   and mounts. The campaign shows variation 0 and no milestone mount.
 - The mount table per style (`js/modules/render/ship-mounts.ts`) holds
-  the anchor points; the layer sheet `docs/architecture/modular-ship.md`
-  asks the owner to approve them.
-- Mounts: inner-wing blasters at projectile damage rank 3, a third nose
-  blaster at rank 10, wing-tip lasers with the Dual Laser. The blaster
-  mounts are drawn only; they fire no extra shots until the owner
-  decides (Section 20.6).
+  the anchor points the owner approved on the layer sheet
+  `docs/architecture/modular-ship.md` (v0.46.0).
+- Mounts: the nose blaster at projectile damage ranks 0 to 2, the two
+  inner-wing blasters at ranks 3 to 9, all three at rank 10; wing-tip
+  lasers with the Dual Laser. The drawn mounts are the guns that fire
+  (Section 20.6).
 
 ### 20.8 Unchanged
 

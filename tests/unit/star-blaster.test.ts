@@ -203,3 +203,71 @@ describe('run starts', () => {
     expect(loaded.bindings.fire).toEqual(['Space', 'ControlRight']);
   });
 });
+
+describe('StarBlaster guns by damage rank (owner, Stage 7)', () => {
+  const guns = config().arsenal.starBlaster.guns;
+  const damage = config().arsenal.starBlaster.stats.damage;
+
+  function endlessArmed(rank: number): World {
+    const w = newWorld({ mode: 'endless', startLevel: 120 });
+    w.flow.phase = 'active';
+    w.enemies.length = 0;
+    w.director.queue.length = 0;
+    grantReward(w, 'ammoStorage');
+    equipBlaster(w);
+    w.run.arsenal.bullets = 100;
+    w.run.mastery.counters.blasterShots = (damage.milestone * rank) / 10;
+    return w;
+  }
+
+  const pull = (w: World): void => {
+    w.input = { ...NO_INPUT, fireHeld: true };
+    starBlasterSystem.update(w, STEP);
+  };
+
+  it('fires one bullet from the nose below the wing rank', () => {
+    const w = endlessArmed(guns.wingRank - 1);
+    pull(w);
+    expect(w.playerShots).toHaveLength(1);
+    expect(w.run.arsenal.bullets).toBe(99);
+  });
+
+  it('fires two bullets from the inner wings, mirrored, from the wing rank and none from the nose', () => {
+    const w = endlessArmed(guns.wingRank);
+    w.player.facing = 0;
+    pull(w);
+    const [left, right] = w.playerShots;
+    expect(w.playerShots).toHaveLength(2);
+    expect(w.run.arsenal.bullets).toBe(98);
+    const size = w.config.rules.player.size;
+    // Both bullets move one step after they leave, so compare them with each other.
+    expect(right?.pos.x).toBeCloseTo(left?.pos.x ?? Number.NaN, 6);
+    expect((right?.pos.y ?? 0) - (left?.pos.y ?? 0)).toBeCloseTo(2 * guns.wing.side * size, 6);
+    expect(((right?.pos.y ?? 0) + (left?.pos.y ?? 0)) / 2).toBeCloseTo(w.player.pos.y, 6);
+  });
+
+  it('fires three bullets at the full rank, counting one trigger pull toward mastery', () => {
+    const w = endlessArmed(guns.fullRank);
+    const before = w.run.mastery.counters.blasterShots;
+    pull(w);
+    expect(w.playerShots).toHaveLength(3);
+    expect(w.run.arsenal.bullets).toBe(97);
+    expect(w.run.arsenal.shotsFired).toBe(3);
+    expect(w.run.mastery.counters.blasterShots).toBe(before + 1);
+  });
+
+  it('fires only the bullets left in the magazine', () => {
+    const w = endlessArmed(guns.fullRank);
+    w.run.arsenal.bullets = 2;
+    pull(w);
+    expect(w.playerShots).toHaveLength(2);
+    expect(w.run.arsenal.bullets).toBe(0);
+  });
+
+  it('keeps the campaign on the nose gun whatever the counter', () => {
+    const w = armed();
+    w.run.mastery.counters.blasterShots = damage.milestone;
+    hold(w, STEP);
+    expect(w.playerShots).toHaveLength(1);
+  });
+});

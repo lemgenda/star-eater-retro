@@ -10,6 +10,7 @@
 import { isShielded } from '../combat/damage.ts';
 import { MASTERY_RANKS } from '../config/arsenal-schema.ts';
 import { masteryRank } from '../mastery/mastery-curve.ts';
+import { blasterGuns, blasterRank } from '../weapons/blaster-guns.ts';
 import { hasNoseBeam } from '../weapons/nose-beam.ts';
 import type { World } from '../world/types.ts';
 import { SHIP_LAYER_IDS, type MountId, type ShipLayerId } from './ship-mounts.ts';
@@ -45,10 +46,6 @@ export const LAYER_TINT: Readonly<Record<ShipLayerId, LayerTint>> = {
 /** A share of the way, 0 to 1, as a variation 0 to 9; the top share shows the last variation. */
 export const variationOf = (share: number): number => Math.min(VARIATIONS - 1, Math.max(0, Math.floor(share * VARIATIONS)));
 
-/** Projectile damage ranks that add the inner-wing and the third nose blasters (spec 20.6). */
-export const INNER_WING_RANK = 3;
-export const THIRD_NOSE_RANK = 10;
-
 /** What drives each layer: a component level or a mastery rank, as ranks 0 to 10. */
 interface Ranks {
   readonly hull: number;
@@ -74,20 +71,12 @@ function ranks(world: World): Ranks {
     hull: (MASTERY_RANKS * world.run.components.structuralIntegrity) / structural.levels,
     shield: masteryRank(a.capacitor.stats.shieldCapacity, c.shieldSeconds),
     engine: masteryRank(a.rearJets.stats.speedFactor, c.thrustSeconds),
-    projectile: masteryRank(a.starBlaster.stats.damage, c.blasterShots),
+    projectile: blasterRank(world),
     beam: masteryRank(a.noseBeam.stats.damagePerSecond, c.beamEnergy),
   };
 }
 
 const playing = (world: World): boolean => world.player.lives > 0;
-
-function projectileMounts(world: World, damageRank: number): MountId[] {
-  const mounts: MountId[] = ['noseBlaster'];
-  if (world.run.mode !== 'endless') return mounts;
-  if (damageRank >= INNER_WING_RANK) mounts.push('innerWingLeft', 'innerWingRight');
-  if (damageRank >= THIRD_NOSE_RANK) mounts.push('thirdNoseBlaster');
-  return mounts;
-}
 
 function beamMounts(world: World): MountId[] {
   const mounts: MountId[] = ['beamEmitter'];
@@ -120,7 +109,7 @@ export function shipLayers(world: World): ShipLayer[] {
     engine: layer('engine', r.engine, true, thrusting ? 'thrust' : 'idle', ['engineNozzle']),
     beamWeapon: layer('beamWeapon', r.beam, hasNoseBeam(world), beamAnimation(world), beamMounts(world)),
     hull: layer('hull', r.hull, true, 'idle'),
-    projectileWeapon: layer('projectileWeapon', r.projectile, world.run.arsenal.blaster, 'idle', projectileMounts(world, r.projectile)),
+    projectileWeapon: layer('projectileWeapon', r.projectile, world.run.arsenal.blaster, 'idle', blasterGuns(world).map((g) => g.id)),
     decal: layer('decal', r.hull, true, 'idle'),
     shield: layer('shield', r.shield, isShielded(world), 'active'),
   };

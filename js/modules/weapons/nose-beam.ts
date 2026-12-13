@@ -6,10 +6,14 @@
  * toward the beam's mastery; the reactor recharges the cell between
  * sweeps. A sweep grows from the nose at its reach speed up to its range
  * (spec 20.6). The Alien Laser unlocks the beam once per run. With the
- * Dual Laser badge (damage rank 8) two wing beams at the best stats fire
- * alongside, each drawing its own energy.
+ * Dual Laser badge (damage rank 8) two wing-tip beams at the best stats
+ * fire alongside, each drawing its own energy. From the rear-sweep rank
+ * (damage rank 10) the wing beams swing outward and back as a sweep
+ * powers down, burning at a falling share and drawing no energy, while
+ * the cooldown runs (owner decision, Stage 7).
  */
-import { add, distPointSegment, fromAngle, scale } from '../core/vec2.ts';
+import { add, distPointSegment, fromAngle } from '../core/vec2.ts';
+import { masteryRank } from '../mastery/mastery-curve.ts';
 import { damageBossBy, damageEnemy } from '../combat/damage.ts';
 import { recordUse } from '../mastery/mastery-tracker.ts';
 import type { Vec2 } from '../core/vec2.ts';
@@ -36,34 +40,65 @@ export function resetBeam(beam: NoseBeamState): void {
   beam.status = 'ready';
   beam.timer = 0;
   beam.dual = false;
+  beam.fade = 0;
+  beam.fired = 0;
 }
 
-/** The beam's length this sweep: grown at its reach speed for the seconds fired, up to its range. */
-const reachOf = (world: World, stats: BeamStats): number => Math.min(stats.range, stats.reachSpeed * world.run.arsenal.beam.timer);
+/** The beam's length: grown at its reach speed for the seconds fired, up to its range. */
+const reachOf = (stats: BeamStats, seconds: number): number => Math.min(stats.range, stats.reachSpeed * seconds);
 
-function segment(world: World, stats: BeamStats, offset: number): BeamSegment {
+/** Where a beam leaves the ship, in ship sizes forward and to the right, and how it is turned from the nose. */
+interface Emitter {
+  readonly forward: number;
+  readonly side: number;
+  readonly turn: number;
+}
+
+function segment(world: World, stats: BeamStats, at: Emitter, seconds: number, power: number): BeamSegment {
   const p = world.player;
-  const dir = fromAngle(p.facing);
-  const side = fromAngle(p.facing + Math.PI / 2, offset);
-  const from = add(add(p.pos, scale(dir, world.config.rules.player.size / 2)), side);
+  const size = world.config.rules.player.size;
+  const from = add(add(p.pos, fromAngle(p.facing, at.forward * size)), fromAngle(p.facing + Math.PI / 2, at.side * size));
   return {
     from,
-    to: add(from, scale(dir, reachOf(world, stats))),
+    to: add(from, fromAngle(p.facing + at.turn, reachOf(stats, seconds))),
     width: stats.width,
-    damagePerSecond: stats.damagePerSecond,
+    damagePerSecond: stats.damagePerSecond * power,
     energyUse: stats.energyUse,
   };
 }
 
-/** The beams a firing ship projects this tick: the Nose Beam, plus wing beams with the Dual Laser. */
+/** The rear sweep's progress, 0 as a sweep powers down to 1 when it is over. */
+const sweepProgress = (world: World): number => 1 - world.run.arsenal.beam.fade / world.config.arsenal.noseBeam.rearSweep.time;
+
+/** The beams the ship projects this tick: the Nose Beam and Dual Laser beams while firing, the wing beams during a rear sweep. */
 export function beamSegments(world: World): BeamSegment[] {
   const beam = world.run.arsenal.beam;
-  if (beam.status !== 'firing') return [];
-  const nose = segment(world, beamStats(world), 0);
-  if (!beam.dual) return [nose];
+  const tip = world.config.arsenal.noseBeam.dualLaser.tip;
+  const nose: Emitter = { forward: 0.5, side: 0, turn: 0 };
+  if (beam.status === 'firing') {
+    const noseBeam = segment(world, beamStats(world), nose, beam.timer, 1);
+    if (!beam.dual) return [noseBeam];
+    const wing = wingBeamStats(world);
+    return [
+      noseBeam,
+      segment(world, wing, { forward: tip.forward, side: -tip.side, turn: 0 }, beam.timer, 1),
+      segment(world, wing, { forward: tip.forward, side: tip.side, turn: 0 }, beam.timer, 1),
+    ];
+  }
+  if (beam.fade <= 0 || !beam.dual) return [];
+  const u = sweepProgress(world);
+  const turn = (u * world.config.arsenal.noseBeam.rearSweep.angle * Math.PI) / 180;
   const wing = wingBeamStats(world);
-  const span = world.config.rules.player.size / 2;
-  return [nose, segment(world, wing, -span), segment(world, wing, span)];
+  return [
+    segment(world, wing, { forward: tip.forward, side: -tip.side, turn: -turn }, beam.fired, 1 - u),
+    segment(world, wing, { forward: tip.forward, side: tip.side, turn }, beam.fired, 1 - u),
+  ];
+}
+
+/** Whether the beam has reached the rear-sweep rank of its damage track. */
+function sweepsRearward(world: World): boolean {
+  const n = world.config.arsenal.noseBeam;
+  return masteryRank(n.stats[n.rearSweep.track], world.run.mastery.counters.beamEnergy) >= n.rearSweep.rank;
 }
 
 function setStatus(world: World, status: NoseBeamStatus, timer: number, overheated = false): void {
@@ -74,8 +109,9 @@ function setStatus(world: World, status: NoseBeamStatus, timer: number, overheat
 }
 
 function startSweep(world: World): void {
-  const dual = world.run.mastery.badges.has(world.config.arsenal.noseBeam.dualLaser.badge);
-  world.run.arsenal.beam.dual = dual;
+  const beam = world.run.arsenal.beam;
+  beam.dual = world.run.mastery.badges.has(world.config.arsenal.noseBeam.dualLaser.badge);
+  beam.fade = 0;
   setStatus(world, 'firing', 0);
   const s = beamSegments(world)[0];
   if (s !== undefined) world.events.enqueue('weapon:fired', { weapon: 'noseBeam', pos: { ...s.from }, angle: world.player.facing });
@@ -86,7 +122,10 @@ function endSweep(world: World): void {
   const stats = beamStats(world);
   const overheated = world.rng.chance(stats.overheatChance);
   const lock = overheated ? world.config.arsenal.noseBeam.overheatLock : 1;
-  world.run.arsenal.beam.dual = false;
+  const beam = world.run.arsenal.beam;
+  beam.fired = beam.timer;
+  beam.fade = beam.dual && sweepsRearward(world) ? world.config.arsenal.noseBeam.rearSweep.time : 0;
+  if (beam.fade === 0) beam.dual = false;
   setStatus(world, overheated ? 'locked' : 'cooldown', stats.cooldown * lock, overheated);
 }
 
@@ -116,6 +155,14 @@ function fireTick(world: World, dt: number): void {
   beam.timer += dt;
 }
 
+/** Burn along the rear sweep while the cooldown runs; the wing beams power down as they turn. */
+function sweepTick(world: World, dt: number): void {
+  const beam = world.run.arsenal.beam;
+  if (playing(world)) for (const s of beamSegments(world)) burn(world, s, dt, 1);
+  beam.fade = Math.max(0, beam.fade - dt);
+  if (beam.fade === 0) beam.dual = false;
+}
+
 export const noseBeamSystem: System = {
   id: 'noseBeam',
   update(world, dt) {
@@ -124,6 +171,7 @@ export const noseBeamSystem: System = {
     const beam = a.beam;
     // The reactor charges between sweeps, so an empty cell ends a sweep.
     if (playing(world) && beam.status !== 'firing') runReactor(world, dt);
+    if (beam.fade > 0) sweepTick(world, dt);
     if (beam.status === 'cooldown' || beam.status === 'locked') {
       beam.timer -= dt;
       if (beam.timer <= 0) setStatus(world, 'ready', 0);

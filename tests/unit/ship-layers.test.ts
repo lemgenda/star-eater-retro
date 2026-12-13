@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { usesForRank } from '../../js/modules/mastery/mastery-curve.ts';
 import { recordUse } from '../../js/modules/mastery/mastery-tracker.ts';
 import { campaignEnd } from '../../js/modules/progression/level-planner.ts';
-import { INNER_WING_RANK, LAYER_TINT, shipLayers, THIRD_NOSE_RANK, variationOf, type ShipLayer } from '../../js/modules/render/ship-layers.ts';
+import { LAYER_TINT, shipLayers, variationOf, type ShipLayer } from '../../js/modules/render/ship-layers.ts';
 import { MOUNT_IDS, MOUNT_TABLES, SHIP_LAYER_IDS, type ShipLayerId } from '../../js/modules/render/ship-mounts.ts';
 import type { World } from '../../js/modules/world/types.ts';
 import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
@@ -88,13 +88,14 @@ describe('tier to variation', () => {
 });
 
 describe('mounts and visibility', () => {
-  it('adds the inner-wing blasters at damage rank 3 and the third nose blaster at rank 10', () => {
+  it('shows the nose blaster, then the two inner-wing blasters from rank 3, then all three at rank 10', () => {
     const w = endlessWorld();
+    const guns = cfg.arsenal.starBlaster.guns;
     expect(layerOf(w, 'projectileWeapon').mounts).toEqual(['noseBlaster']);
-    blasterRank(w, INNER_WING_RANK);
+    blasterRank(w, guns.wingRank);
+    expect(layerOf(w, 'projectileWeapon').mounts).toEqual(['innerWingLeft', 'innerWingRight']);
+    blasterRank(w, guns.fullRank);
     expect(layerOf(w, 'projectileWeapon').mounts).toEqual(['noseBlaster', 'innerWingLeft', 'innerWingRight']);
-    blasterRank(w, THIRD_NOSE_RANK);
-    expect(layerOf(w, 'projectileWeapon').mounts).toEqual(['noseBlaster', 'innerWingLeft', 'innerWingRight', 'thirdNoseBlaster']);
   });
 
   it('shows the beam weapon once the Alien Laser is collected, with wing-tip lasers at the Dual Laser', () => {

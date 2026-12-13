@@ -6,11 +6,13 @@
  * nose and (-0.5, 0) the tail; every layer shares the one transform from
  * the simulation's position and facing.
  *
- * The positions are placeholders for the owner to approve on the layer
- * sheet (docs/architecture/modular-ship.md); every style uses the same
- * table until its art (Stages 9 to 11) needs its own.
+ * The owner approved the mounts on the layer sheet
+ * (docs/architecture/modular-ship.md). The simulation fires from the
+ * points in data/arsenal.json, so the table matches them; every style
+ * uses the same table until its art (Stages 9 to 11) needs its own.
  */
 import { VISUAL_STYLE_IDS, type VisualStyle } from '../../../shared/visual-styles.ts';
+import { BLASTER_GUN_IDS } from '../weapons/blaster-guns.ts';
 
 /** Back to front (prompt pack Section 11). */
 export const SHIP_LAYER_IDS = ['engineGlow', 'engine', 'beamWeapon', 'hull', 'projectileWeapon', 'decal', 'shield'] as const;
@@ -18,10 +20,7 @@ export type ShipLayerId = (typeof SHIP_LAYER_IDS)[number];
 
 /** Weapon mounts: the base ones and those a mastery milestone adds. */
 export const MOUNT_IDS = [
-  'noseBlaster',
-  'innerWingLeft',
-  'innerWingRight',
-  'thirdNoseBlaster',
+  ...BLASTER_GUN_IDS,
   'beamEmitter',
   'wingTipLeft',
   'wingTipRight',
@@ -42,7 +41,6 @@ const PLACEHOLDER: MountTable = {
   noseBlaster: { x: 0.46, y: 0 },
   innerWingLeft: { x: 0.08, y: -0.2 },
   innerWingRight: { x: 0.08, y: 0.2 },
-  thirdNoseBlaster: { x: 0.34, y: 0 },
   beamEmitter: { x: 0.5, y: 0 },
   wingTipLeft: { x: -0.34, y: -0.4 },
   wingTipRight: { x: -0.34, y: 0.4 },

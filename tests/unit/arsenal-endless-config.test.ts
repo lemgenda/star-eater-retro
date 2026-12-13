@@ -22,7 +22,9 @@ describe('arsenal and endless data files', () => {
     expect(Object.values(beam.stats).map((t) => t.milestone * 100)).toEqual([
       450000, 300000, 1050000, 1300000, 1900000, 1575000, 2750000, 675000,
     ]);
-    expect(beam.dualLaser).toEqual({ track: 'damagePerSecond', rank: 8, badge: 'DualLaser' });
+    expect(beam.dualLaser).toEqual({ track: 'damagePerSecond', rank: 8, badge: 'DualLaser', tip: { forward: -0.34, side: 0.4 } });
+    expect(beam.rearSweep).toEqual({ track: 'damagePerSecond', rank: 10, angle: 100, time: 0.6 });
+    expect(cfg.arsenal.starBlaster.guns).toMatchObject({ wingRank: 3, fullRank: 10 });
     expect(cfg.endless.components.energyCell.rarity).toEqual({ min: 4, max: 15 });
     expect(cfg.rules.collectables.rarities['4']).toEqual({ cooldown: 133, recovery: 4 });
   });

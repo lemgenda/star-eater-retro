@@ -180,3 +180,72 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(beams[1]?.width).toBe(beamRules.stats.width.best);
   });
 });
+
+describe('wing-tip lasers and the rear sweep (owner, Stage 7)', () => {
+  const tip = beamRules.dualLaser.tip;
+  const sweep = beamRules.rearSweep;
+
+  function beamAtRank(rank: number): World {
+    const w = endlessWorld();
+    w.player.facing = 0;
+    recordUse(w, 'beamEnergy', (beamRules.stats.damagePerSecond.milestone * rank) / 10);
+    addEnergy(w, 5000);
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    noseBeamSystem.update(w, 0.2);
+    return w;
+  }
+
+  const angleOf = (s: { from: { x: number; y: number }; to: { x: number; y: number } }): number =>
+    (Math.atan2(s.to.y - s.from.y, s.to.x - s.from.x) * 180) / Math.PI;
+
+  it('fires the Dual Laser beams from the wing tips', () => {
+    const w = beamAtRank(beamRules.dualLaser.rank);
+    const size = w.config.rules.player.size;
+    const [, left, right] = beamSegments(w);
+    expect(left?.from.x).toBeCloseTo(w.player.pos.x + tip.forward * size, 6);
+    expect(left?.from.y).toBeCloseTo(w.player.pos.y - tip.side * size, 6);
+    expect(right?.from.y).toBeCloseTo(w.player.pos.y + tip.side * size, 6);
+  });
+
+  it('ends a sweep without a rear sweep below its rank', () => {
+    const w = beamAtRank(beamRules.dualLaser.rank);
+    hold(w, false);
+    noseBeamSystem.update(w, 0.01);
+    expect(w.run.arsenal.beam.fade).toBe(0);
+    expect(beamSegments(w)).toEqual([]);
+  });
+
+  it('swings the wing beams outward and back through the sweep angle as they power down, drawing no energy', () => {
+    const w = beamAtRank(sweep.rank);
+    hold(w, false);
+    noseBeamSystem.update(w, 0.01);
+    expect(w.run.arsenal.beam.fade).toBeCloseTo(sweep.time, 6);
+    const energy = w.run.arsenal.energy;
+    noseBeamSystem.update(w, sweep.time / 2);
+    const [left, right] = beamSegments(w);
+    expect(beamSegments(w)).toHaveLength(2);
+    const half = sweep.angle / 2;
+    expect(angleOf(right ?? { from: { x: 0, y: 0 }, to: { x: 0, y: 0 } })).toBeCloseTo(half, 0);
+    expect(angleOf(left ?? { from: { x: 0, y: 0 }, to: { x: 0, y: 0 } })).toBeCloseTo(-half, 0);
+    expect(right?.damagePerSecond).toBeCloseTo(beamRules.stats.damagePerSecond.best / 2, 0);
+    // Only the reactor's regeneration: the sweep draws nothing.
+    expect(w.run.arsenal.energy).toBeCloseTo(energy + beamRules.energy.reactorRegen * (sweep.time / 2), 6);
+    noseBeamSystem.update(w, sweep.time);
+    expect(w.run.arsenal.beam).toMatchObject({ fade: 0, dual: false });
+    expect(beamSegments(w)).toEqual([]);
+  });
+
+  it('burns an enemy the sweep passes over', () => {
+    const w = beamAtRank(sweep.rank);
+    hold(w, false);
+    noseBeamSystem.update(w, 0.01);
+    const size = w.config.rules.player.size;
+    const enemy = enemyAhead(w, 40);
+    enemy.pos = { x: w.player.pos.x + tip.forward * size, y: w.player.pos.y + tip.side * size + 40 };
+    w.enemies.push(enemy);
+    const hp = enemy.hp;
+    for (let i = 0; i < 60; i += 1) noseBeamSystem.update(w, sweep.time / 60);
+    expect(enemy.hp < hp || enemy.dead).toBe(true);
+  });
+});
