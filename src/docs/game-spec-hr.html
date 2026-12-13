@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hr">
+<html lang="hr" itemscope itemtype="https://schema.org/TechArticle">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,8 +7,11 @@
     <meta name="description" content="Tehnička specifikacija igre Star Eater Retro: arhitektura, pravila, neprijatelji, napredovanje kroz razine, bossovi, beskonačni način, API ljestvice, invarijante poštene igre i testiranje.">
     <meta name="theme-color" content="#05060f">
     <link rel="icon" href="../../assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
-    <link rel="alternate" hreflang="en" href="../../assets/images/design/game-spec-Dcxc5ery.html">
-    <link rel="alternate" hreflang="hr" href="../../assets/images/design/game-spec-hr-g49T9ns8.html">
+    <link rel="alternate" hreflang="en" href="https://lemgenda.hr/merry-fucking-xmas/src/docs/game-spec.html">
+    <link rel="alternate" hreflang="hr" href="https://lemgenda.hr/merry-fucking-xmas/src/docs/game-spec-hr.html">
+    <link rel="alternate" hreflang="x-default" href="https://lemgenda.hr/merry-fucking-xmas/src/docs/game-spec.html">
+    <link rel="canonical" href="https://lemgenda.hr/merry-fucking-xmas/src/docs/game-spec-hr.html">
+    <meta itemprop="inLanguage" content="hr">
     <link rel="stylesheet" crossorigin href="../../css/docs-CuoNLUw4.css">
   </head>
   <body>
@@ -16,8 +19,8 @@
     <header class="doc-header">
       <img src="../../assets/images/design/logo-B210wa-0.svg" alt="" width="40" height="40">
       <div>
-        <h1>Star Eater Retro: specifikacija igre</h1>
-        <p>Ažurirano 2026-12-11. <a href="../../index.html">Igraj</a> | <a href="../../manual-hr.html">Priručnik za igrače</a> | <a href="game-spec.html" hreflang="en" lang="en">English</a></p>
+        <h1 itemprop="headline">Star Eater Retro: specifikacija igre</h1>
+        <p>Ažurirano <time itemprop="dateModified" datetime="2026-12-13">2026-12-13</time>. <a href="../../index.html">Igraj</a> | <a href="../../manual-hr.html">Priručnik za igrače</a> | <a href="game-spec.html" hreflang="en" lang="en">English</a></p>
       </div>
     </header>
     <div class="doc-shell">
@@ -155,7 +158,7 @@
 <li>Vrijednosti na ekranu su označeni tekst; pristojna živa regija najavljuje događaje najviše svakih 500 ms.</li>
 <li>Najave uz boju koriste i oblik i uzorak; verzije neprijatelja imaju točkice.</li>
 <li>Postavka pritiska za pucanje (<code>holdToggle</code>, isključena prema zadanim postavkama; starija spremanja učitavaju se s njom isključenom) pretvara držanje pucanja i zrake u zasun koji se pokreće i zaustavlja pritiskom (<code>js/modules/input/hold-toggle.ts</code>).</li>
-<li>Postavka Smanji kretanje (isključena prema zadanim postavkama; postavka sustava se ne prati, jer je kretanje bit igre) umiruje CSS zvjezdano nebo, lebdenje i njihanje predmeta, scene bossova i završne scene, smanjuje plamen potisnika i zaustavlja tresenje. Treptanja i upozorenja ostaju na 2 u sekundi, a poraz bossa daje jedan bljesak.</li>
+<li>Postavka Smanji kretanje (isključena prema zadanim postavkama; postavka sustava se ne prati, jer je kretanje bit igre) umiruje CSS zvjezdano nebo, lebdenje i njihanje predmeta, scene bossova i završne scene, smanjuje plamen potisnika i zaustavlja tresenje. Treptanja i upozorenja ostaju na 2 u sekundi, a poraz bossa daje jedan bijeli bljesak, koji Smanji kretanje ublažava u blagi sjaj (15 % umjesto 55 % neprozirnosti).</li>
 <li>Promjenjive tipke, unos tipkovnicom, dodirom i gamepadom, smanjeno kretanje, opcija čitljivijeg fonta i prekidač za obrtanje kontrola.</li>
 <li>Pauzira se pri promjeni kartice ili gubitku fokusa; zvuk je zaustavljen dok je stranica skrivena.</li>
 </ul>
@@ -163,7 +166,7 @@
 <section id="testing" aria-labelledby="testing-h"><h2 id="testing-h">12. Testiranje i kvaliteta</h2>
 <ul>
 <li><strong>Vitest</strong> jedinični, integracijski i DOM testovi (jsdom) pokrivaju jezgru, konfiguraciju, napredovanje, borbu, predmete, moći, bossove, pohranu, usklađenost prijevoda, klijent ljestvice, Worker i cjeloviti prolaz od klijenta do Workera na SQLite bazi u memoriji (sql.js) sa stvarnim migracijama.</li>
-<li>Simulacijski testovi bez prikaza provjeravaju determinizam i invarijante poštene igre pomoću skriptiranog bota.</li>
+<li>Simulacijski testovi bez prikaza provjeravaju determinizam i invarijante poštene igre pomoću skriptiranog bota; bot koji planira, a vidi samo ono što vidi i igrač, pobjeđuje bossa na razini 75.</li>
 <li>Prag pokrivenosti linija 80%.</li>
 <li><code>npm run check</code> pokreće provjeru tipova, ESLint (strogo, s provjerom tipova, nula upozorenja), Stylelint, html-validate i testove. CI ga pokreće na svakom pull requestu.</li>
 </ul>

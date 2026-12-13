@@ -1,33 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" itemscope itemtype="https://schema.org/VideoGame">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.pwnedpasswords.com https://lemgenda.hr; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-    <title>Star Eater Retro: retro arcade space survival game</title>
+    <title data-i18n="page.title">Star Eater Retro: retro arcade space survival game</title>
     <meta name="description" content="Star Eater Retro is a free browser arcade game: collect gold stars, dodge enemy fire, defeat five bosses and climb the shared leaderboard.">
     <meta name="theme-color" content="#05060f">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lemgenda.hr/merry-fucking-xmas/">
     <meta property="og:title" content="Star Eater Retro">
     <meta property="og:description" content="Collect the stars. Dodge everything else. A retro arcade game with five bosses and an endless mode.">
-    <meta property="og:image" content="./assets/images/branding/icon-512-DnmGVjEh.png">
+    <meta property="og:image" content="https://lemgenda.hr/merry-fucking-xmas/assets/images/branding/icon-512-DnmGVjEh.png">
+    <link rel="canonical" href="https://lemgenda.hr/merry-fucking-xmas/">
+    <link itemprop="url" href="https://lemgenda.hr/merry-fucking-xmas/">
+    <link itemprop="image" href="./assets/images/branding/icon-512-DnmGVjEh.png">
+    <link itemprop="playMode" href="https://schema.org/SinglePlayer">
+    <meta itemprop="genre" content="Arcade">
+    <meta itemprop="gamePlatform" content="Web browser">
+    <meta itemprop="applicationCategory" content="Game">
+    <meta itemprop="operatingSystem" content="Any">
+    <meta itemprop="isAccessibleForFree" content="true">
+    <meta itemprop="inLanguage" content="en">
+    <meta itemprop="inLanguage" content="hr">
     <link rel="icon" href="./assets/images/branding/favicon-mVtXhaAo.ico" sizes="any">
     <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-SPWj_A93.png">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-kIHoU6jX.js"></script>
-    <link rel="stylesheet" crossorigin href="./css/main-BuJIPaZ-.css">
+    <script type="module" crossorigin src="./js/main-zB5sokcd.js"></script>
+    <link rel="stylesheet" crossorigin href="./css/main-DtmZNdZr.css">
   </head>
   <body>
     <a class="skip-link" href="#game" data-i18n="nav.skip">Skip to the game</a>
     <header class="topbar">
       <h1 class="brand">
         <img src="./assets/images/design/logo-B210wa-0.svg" alt="" width="32" height="32">
-        <span data-i18n="app.title">Star Eater Retro</span>
+        <span itemprop="name" data-i18n="app.title">Star Eater Retro</span>
       </h1>
       <p class="topbar-best">
         <img src="./assets/images/branding/hud-top-highscore-DK-b7LxF.svg" alt="" width="20" height="20">
-        <span data-i18n="hud.best">Best</span>:
+        <span><span data-i18n="hud.best">Best</span>:</span>
         <span id="global-best" data-i18n="hud.bestNone">No scores yet</span>
       </p>
       <nav class="topbar-actions" aria-label="Game controls">
@@ -47,49 +59,49 @@
         <li class="hud-item">
           <img src="./assets/images/branding/hud-player-score-CIJzBxsU.svg" alt="" width="20" height="20">
           <span class="hud-label" data-i18n="hud.score">Score</span>
-          <output id="hud-score" class="hud-value">0</output>
+          <output id="hud-score" class="hud-value" aria-live="off">0</output>
         </li>
         <li class="hud-item">
           <img src="./assets/images/branding/hud-player-level-DJGBVltD.svg" alt="" width="20" height="20">
           <span class="hud-label" data-i18n="hud.level">Level</span>
-          <output id="hud-level" class="hud-value">1</output>
+          <output id="hud-level" class="hud-value" aria-live="off">1</output>
         </li>
         <li class="hud-item" id="hud-lives-item">
           <img src="./assets/images/branding/hud-player-life-DYtYGW8d.svg" alt="" width="20" height="20">
           <span class="hud-label" data-i18n="hud.lives">Lives</span>
-          <output id="hud-lives" class="hud-value">3</output>
+          <output id="hud-lives" class="hud-value" aria-live="off">3</output>
         </li>
         <li class="hud-item" id="hud-shield-item" hidden>
           <img src="./assets/images/branding/hud-player-shield-Cq-NcKWs.svg" alt="" width="20" height="20">
           <label class="hud-label" for="hud-shield-meter" data-i18n="hud.shieldPool">Shield</label>
           <meter id="hud-shield-meter" class="hud-meter" data-pool="shield" min="0" max="100" value="100"></meter>
-          <output id="hud-shield" class="hud-value" for="hud-shield-meter">100 / 100</output>
+          <output id="hud-shield" class="hud-value" aria-live="off" for="hud-shield-meter">100 / 100</output>
         </li>
         <li class="hud-item" id="hud-hull-item" hidden>
           <img src="./assets/images/branding/hud-player-life-DYtYGW8d.svg" alt="" width="20" height="20">
           <label class="hud-label" for="hud-hull-meter" data-i18n="hud.hull">Hull</label>
           <meter id="hud-hull-meter" class="hud-meter" data-pool="hull" min="0" max="100" value="100"></meter>
-          <output id="hud-hull" class="hud-value" for="hud-hull-meter">100 / 100</output>
+          <output id="hud-hull" class="hud-value" aria-live="off" for="hud-hull-meter">100 / 100</output>
         </li>
         <li class="hud-item">
           <img src="./assets/images/branding/hud-top-star-BRngGWlA.svg" alt="" width="20" height="20">
           <span class="hud-label" id="hud-stars-label" data-i18n="hud.stars">Stars</span>
-          <output id="hud-stars" class="hud-value">0 / 10</output>
+          <output id="hud-stars" class="hud-value" aria-live="off">0 / 10</output>
         </li>
         <li class="hud-item" id="hud-ammo-item" hidden>
           <img src="./assets/images/branding/hud-player-ammo-BQH4brFf.svg" alt="" width="20" height="20">
           <span class="hud-label" data-i18n="hud.ammo">Ammo</span>
-          <output id="hud-ammo" class="hud-value">0 / 0</output>
+          <output id="hud-ammo" class="hud-value" aria-live="off">0 / 0</output>
         </li>
         <li class="hud-item" id="hud-energy-item" hidden>
           <img src="./assets/images/branding/hud-player-nose-beam-HISz4wmI.svg" alt="" width="20" height="20">
           <label class="hud-label" for="hud-energy-meter" data-i18n="hud.energy">Energy</label>
           <meter id="hud-energy-meter" class="hud-meter" min="0" max="50" value="50"></meter>
-          <output id="hud-energy" class="hud-value" for="hud-energy-meter">50 / 50</output>
+          <output id="hud-energy" class="hud-value" aria-live="off" for="hud-energy-meter">50 / 50</output>
         </li>
         <li class="hud-item" id="hud-combo-item" hidden>
           <span class="hud-label" data-i18n="hud.combo">Combo</span>
-          <output id="hud-combo" class="hud-value">0</output>
+          <output id="hud-combo" class="hud-value" aria-live="off">0</output>
         </li>
       </ul>
       <h3 class="visually-hidden" data-i18n="hud.powers">Power-ups</h3>
@@ -181,7 +193,7 @@
     <dialog id="dlg-intro" class="modal" aria-labelledby="intro-title">
       <form method="dialog" class="modal-body" id="intro-form">
         <h2 id="intro-title" data-i18n="intro.heading">Ready, pilot?</h2>
-        <p data-i18n="intro.body">Collect 10 Gold Stars to clear each level. Every 15th level is a boss. Beat a boss to unlock a power-up.</p>
+        <p itemprop="description" data-i18n="intro.body">Collect 10 Gold Stars to clear each level. Every 15th level is a boss. Beat a boss to unlock a power-up.</p>
         <p class="field">
           <label for="intro-name" data-i18n="intro.name">Pilot name</label>
           <input id="intro-name" name="name" type="text" maxlength="12" autocomplete="nickname" aria-describedby="intro-name-hint" spellcheck="false">
