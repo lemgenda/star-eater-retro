@@ -27,7 +27,7 @@
     <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-SPWj_A93.png">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-DrHzcRsN.js"></script>
+    <script type="module" crossorigin src="./js/main-KyleRGTi.js"></script>
     <link rel="stylesheet" crossorigin href="./css/main-DtmZNdZr.css">
   </head>
   <body>
@@ -102,6 +102,11 @@
         <li class="hud-item" id="hud-combo-item" hidden>
           <span class="hud-label" data-i18n="hud.combo">Combo</span>
           <output id="hud-combo" class="hud-value" aria-live="off">0</output>
+          <span id="hud-combo-goal" class="hud-goal" hidden></span>
+        </li>
+        <li class="hud-item" id="hud-miniboss-item" hidden>
+          <span class="hud-label" data-i18n="hud.miniBoss">Mini-boss</span>
+          <output id="hud-miniboss" class="hud-value" aria-live="off"></output>
         </li>
       </ul>
       <h3 class="visually-hidden" data-i18n="hud.powers">Power-ups</h3>
@@ -157,6 +162,10 @@
           <p class="cutscene-kicker" id="cutscene-kicker"></p>
           <p class="cutscene-title" id="cutscene-title"></p>
           <p class="cutscene-sub" id="cutscene-sub"></p>
+        </div>
+        <div class="notice" id="notice" aria-hidden="true">
+          <p class="notice-title" id="notice-title"></p>
+          <p class="notice-text" id="notice-text"></p>
         </div>
         <div class="touch-controls" id="touch-controls">
           <div class="touch-stick" id="touch-stick" role="presentation">
@@ -277,6 +286,7 @@
         <p class="ending-line" data-i18n="over.epitaph">The StarEaters fell. Their light still drifts among the stars.</p>
         <p id="over-score"></p>
         <p id="over-level"></p>
+        <p id="over-note" class="ending-note" hidden></p>
         <p id="over-status" role="status"></p>
         <div class="modal-actions">
           <button type="submit" value="continue" class="button button-primary" id="over-continue" hidden>Continue</button>
@@ -777,7 +787,7 @@
     <dialog id="dlg-perk" class="modal" aria-labelledby="perk-title">
       <div class="modal-body">
         <h2 id="perk-title" data-i18n="perk.heading">Choose a perk</h2>
-        <p data-i18n="perk.note">The mini-boss is down. Pick one perk for the rest of this run.</p>
+        <p id="perk-note" data-i18n="perk.note">The mini-boss is down. Pick one perk for the rest of this run.</p>
         <div id="perk-choices" class="perk-choices"></div>
       </div>
     </dialog>

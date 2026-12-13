@@ -83,7 +83,7 @@
 </ul>
 <h3>Run perks (data/endless.json)</h3>
 <ul>
-<li>Leaving a mini-boss sector offers <code>perks.choices</code> (3) distinct perks drawn with the run's seeded generator; the session enters the <code>choosing</code> state and the simulation does not step until one is taken. Perks stack per pick, last through continues and are not saved.</li>
+<li>Leaving a mini-boss sector, and the intro of the first Endless sector (<code>perks.atStart</code>, while no perk is held), offers up to <code>perks.choices</code> (3) distinct perks below their <code>maxPicks</code> (Salvager 5, Quartermaster 6, the others 4) drawn with the run's seeded generator; the session enters the <code>choosing</code> state and the simulation does not step until one is taken. Perks stack per pick, last through continues and are not saved.</li>
 <li>Salvager: bullet and energy scrap chances times 1 + 0.5 per pick (capped at 1). Capacitor: reactor times 1 + 0.5. Plating: shield regeneration times 1 + 0.25. Magnet: pickup radius times 1 + 0.5. Quartermaster: items marked <code>consumable</code> (Welding Set, Bullet, Battery Pack, Bullet Pack) roll one rarity lower per pick, down to 1, with that rarity's cooldown and recovery.</li>
 <li>Balance guard: <code>tests/unit/balance.test.ts</code> derives milestone hours, pickup income, upgrade grind lengths and hits to death from the data files.</li>
 </ul>
@@ -107,14 +107,14 @@
 <section id="endless" aria-labelledby="endless-h"><h2 id="endless-h">7. Endless Mode</h2>
 <ul>
 <li>Starts at level 76 with every power-up and the StarBlaster. Let e = level - 75.</li>
-<li>Population min(16, 8 + floor((e - 1) / 4)); speed x min(1.4, 1 + 0.008 e); cooldown x max(0.65, 1 - 0.007 e); enemy HP x (1 + 0.04 e) (<code>enemyHpGrowthPerSector</code>); kill points x (1 + 0.02 e).</li>
+<li>Population min(16, 8 + floor((e - 1) / 4)); speed x min(1.4, 1 + 0.008 e); cooldown x max(0.65, 1 - 0.007 e); enemy HP x (1 + 0.04 e) up to sector 50, then + 0.02 per sector (<code>enemyHpGrowthPerSector</code>, <code>enemyHpGrowthLate</code>); kill points x (1 + 0.02 e).</li>
 <li>Survival (<code>data/endless.json</code>): no lives. Shield 100 (max 500, regenerates 4/s after 3 s without damage), hull 100 (max 500, never regenerates). Damage drains the shield, then the hull; hull 0 is game over. The Shield power-up and invulnerability still block everything.</li>
 <li>Damage at sector 1, x (1 + 0.01 (e - 1)): contact 25 with a 0.5 s grace, bullet 10, meteor, big meteor or missile 20, any boss projectile 20, boss contact 50, beams and hazards 30/s.</li>
 <li>Sectors: a normal level clears at 2 kills per enemy in its wave, or after 90 s of active play; no Gold Stars and no star combo. Score: kill points, the level clear bonus and the no-hit bonus.</li>
 <li>Kills: scrap bullet 50% while the magazine has room; a Purple Star per 25 kills without damage. Ammo Fabricator: 1 bullet every 2 s while the magazine has room.</li>
-<li>Bosses take StarBlaster damage in Endless; an Azure Bomb removes 10% of max HP. Bosses drop a Welding Set instead of a Red Rocket.</li>
+<li>Bosses take StarBlaster damage in Endless; an Azure Bomb removes 10% of max HP. Bosses drop a Welding Set instead of a Red Rocket while the hull is damaged, otherwise a Bullet Pack.</li>
 <li>Endless spawn table (15 s turns, at most 3 winners, cooldown and recovery by rarity): Green Star 2, Blue Star 3, Welding Set 3 (+30 hull), Bullet 4 (+1), Ammo Storage 6, Bullet Pack 7 (+5), Battery Pack 6 (+50 energy), BatteryBank 7 (+50 energy capacity, up to 5000), Hull Plate 7 (+10 hull max), Shield Upgrade 8 (+10 shield max, +0.4/s), Save Token 5 and Load Token 5 (signed-in Aces only, while the account holds fewer than 5; the Worker accepts one gain of each per token spawn cooldown, 190 s, of run play time). No Red Rocket. An item rolls only when it can help.</li>
-<li>Mini-bosses every 15 levels from 90 at 30% HP, growing by 4% of that per level after 90 (the regular enemy rate); random from 106; 20% chance of two from 120.</li>
+<li>Mini-bosses every 15 levels from 90 at 30% HP, growing after 90 by the regular enemy HP curve, with cooldowns / 1.5 shortened by the regular enemy cooldown curve; random from 106; 20% chance of two from 120.</li>
 <li>Checkpoints at level 76 and after each cleared mini-boss level. Continues only exist in Endless; the campaign has none. A continue refits a full shield and hull.</li>
 </ul>
 </section>
