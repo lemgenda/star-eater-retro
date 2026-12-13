@@ -1,10 +1,13 @@
 /**
- * Loads the active style's single-colour sprites through the asset
- * registry and caches tinted rasters per (sprite, colour, size)
- * (guide 8.13).
+ * Loads the active style's sprites through the asset registry and caches
+ * tinted rasters per (sprite, colour, size) (guide 8.13). The gameplay
+ * colour is applied two ways: today's single-colour base art is filled
+ * with it, and a style's own shaded greyscale art is multiplied by it, so
+ * its light and shadow survive while the colour still tells the enemy
+ * kind (spec 9).
  */
 import { errorContext, logger } from '../core/logger.ts';
-import { DEFAULT_VISUAL_STYLE, type VisualStyleId } from '../../../shared/visual-styles.ts';
+import { BASE_ART_STYLE, DEFAULT_VISUAL_STYLE, PIXEL_ART_STYLES, type VisualStyleId } from '../../../shared/visual-styles.ts';
 import { assetRegistry, type AssetRegistry } from './asset-registry.ts';
 
 /** Every logical sprite id of the base art. */
@@ -14,6 +17,8 @@ export class SpriteCache {
   readonly #registry: AssetRegistry;
   readonly #images = new Map<string, HTMLImageElement>();
   readonly #tinted = new Map<string, HTMLCanvasElement>();
+  /** Sprites drawn from the style's own shaded art rather than the base art. */
+  #shaded = new Set<string>();
   #style: VisualStyleId = DEFAULT_VISUAL_STYLE;
 
   constructor(registry: AssetRegistry = assetRegistry) {
@@ -31,6 +36,7 @@ export class SpriteCache {
     this.#images.clear();
     this.#tinted.clear();
     this.#style = style;
+    this.#shaded = new Set(style === BASE_ART_STYLE ? [] : this.#registry.ownIds(style));
     await Promise.all(
       [...urls].map(async ([name, url]) => {
         const img = new Image();
@@ -62,10 +68,20 @@ export class SpriteCache {
     const ratio = img.naturalWidth > 0 ? img.naturalHeight / img.naturalWidth : 1;
     const w = ratio > 1 ? px / ratio : px;
     const h = ratio > 1 ? px : px * ratio;
-    ctx.drawImage(img, (px - w) / 2, (px - h) / 2, w, h);
-    ctx.globalCompositeOperation = 'source-in';
+    const x = (px - w) / 2;
+    const y = (px - h) / 2;
+    ctx.imageSmoothingEnabled = !PIXEL_ART_STYLES.includes(this.#style);
+    ctx.drawImage(img, x, y, w, h);
     ctx.fillStyle = color;
-    ctx.fillRect(0, 0, px, px);
+    if (this.#shaded.has(name)) {
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillRect(0, 0, px, px);
+      ctx.globalCompositeOperation = 'destination-in';
+      ctx.drawImage(img, x, y, w, h);
+    } else {
+      ctx.globalCompositeOperation = 'source-in';
+      ctx.fillRect(0, 0, px, px);
+    }
     this.#tinted.set(key, canvas);
     return canvas;
   }

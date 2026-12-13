@@ -1279,8 +1279,11 @@ Section 20.8).
 - Built in v0.40.0 (Stage 2): the asset registry
   (`js/modules/render/asset-registry.ts`) with per-asset fallback to
   today's art, the presenters the renderer runs back to front, and the
-  `body[data-style]` CSS hook. The game shows the default style, which
-  still draws today's art.
+  `body[data-style]` CSS hook.
+- Since v0.41.0 Retro and Futuristic have their own greyscale sprites
+  (`assets/images/styles/`), and the cache multiplies the gameplay
+  colour onto them, so colour still tells the enemy kind (Section 9).
+  The game shows Retro, the default; style selection is Stage 8.
 
 ### 20.2 One Endless run per player
 

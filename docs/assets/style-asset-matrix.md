@@ -6,6 +6,11 @@ art is the base of Modern). Until a style has its own file for an
 asset, it falls back to today's file (Stage 2), so every style is
 always complete.
 
+Since v0.41.0 Retro and Futuristic have their own sprites for the
+player hull and decal, enemies, bosses, projectiles and collectables
+(made by `tooling/sprite-art/`, see `README.md`); the rows below show
+what each style needed before that.
+
 How a style gets its own art (since v0.40.0): put the file in
 `assets/images/styles/<style>/` under the logical id of the asset it
 replaces (`player-avatar.png` replaces `design/player-avatar.svg`).

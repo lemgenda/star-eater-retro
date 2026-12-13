@@ -16,3 +16,6 @@ export const DEFAULT_VISUAL_STYLE: VisualStyleId = 'retro';
  * falls back to it, one asset at a time, until its own art exists (D-01).
  */
 export const BASE_ART_STYLE: VisualStyleId = 'modern';
+
+/** Styles drawn as pixel art: their sprites scale without smoothing, so pixels stay square. */
+export const PIXEL_ART_STYLES: readonly VisualStyleId[] = ['retro'];

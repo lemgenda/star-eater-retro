@@ -64,6 +64,16 @@ describe('asset registry', () => {
     }
   });
 
+  it('gives retro and futuristic their own art for every sprite the game draws, and no stray art', () => {
+    const base = new Set(assetRegistry.ids());
+    const drawn = [...base].filter((id) => !id.startsWith('achievement-'));
+    for (const style of VISUAL_STYLE_IDS.filter((s) => s !== BASE_ART_STYLE)) {
+      const own = assetRegistry.ownIds(style);
+      expect(own.filter((id) => !base.has(id)), style).toEqual([]);
+      expect([...own].sort(), style).toEqual(drawn.sort());
+    }
+  });
+
   it('starts on the default style', () => {
     expect(DEFAULT_VISUAL_STYLE).toBe('retro');
     expect(new SpriteCache().style).toBe(DEFAULT_VISUAL_STYLE);

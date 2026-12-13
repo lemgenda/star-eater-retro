@@ -9,7 +9,7 @@ so.
 | Group                   | Files | Licence      | Credited where            |
 | ----------------------- | ----- | ------------ | ------------------------- |
 | Font Awesome Free 7.1.0 | 44    | CC BY 4.0    | Legal pages, file headers |
-| Drawn in this repo      | 29    | Project      | Not needed                |
+| Drawn in this repo      | 115   | Project      | Not needed                |
 | Press Start 2P          | 4     | OFL 1.1      | Legal pages, licence file |
 | Recorded sounds         | 75    | Not recorded | Nowhere                   |
 
@@ -32,6 +32,9 @@ so.
 - 3 HUD icons: ammo, Nose Beam, StarBlaster.
 - The player decal and the logo, plus the favicon, touch icon and app
   icon made from the logo.
+- The Retro and Futuristic sprite sets (43 files each, since v0.41.0),
+  drawn by `tooling/sprite-art/` from shapes written for this project.
+  No third-party art or image model went into them.
 
 They carry no third-party notice and were added in this repository's
 history. Ownership follows the project.

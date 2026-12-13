@@ -34,6 +34,35 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.41.0] - 2026-12-13
+
+#### Features & Architecture (v0.41.0)
+
+- **[FEAT] Render: Retro and Futuristic Sprite Sets**
+  (`assets/images/styles/retro/`, `assets/images/styles/futuristic/`,
+  `tooling/sprite-art/`, `js/modules/render/sprite-cache.ts`,
+  `shared/visual-styles.ts`)
+  - **Mechanism**: 43 original sprites per style: player hull and
+    decal, 16 enemies, 5 bosses, 3 projectiles and 17 collectables.
+    `tooling/sprite-art/designs.py` describes each sprite once as shapes;
+    `render.py` renders Retro as pixel art (24, 32 or 48 pixel grids,
+    five grey levels, a 1 px outline) and Futuristic as bevelled, lit
+    metal with panel grooves and glowing lights (256 px, 384 px for
+    bosses). The art is greyscale: `SpriteCache.get` multiplies the
+    gameplay colour onto a style's own art (`multiply`, then
+    `destination-in` to keep its outline) and keeps the flat fill for
+    today's base art. Pixel art styles draw without smoothing.
+  - **Control Planes**: None - Internal. The game draws the default
+    style, Retro, so players now see the pixel art; switching styles
+    arrives with Stage 8.
+  - **Invariants & Config**: `PIXEL_ART_STYLES` in
+    `shared/visual-styles.ts`. Colour families still come from
+    `data/*.json` and `COLLECTABLE_COLORS`. The test "gives retro and
+    futuristic their own art for every sprite the game draws, and no
+    stray art" checks both sets against the base ids. The asset manifest
+    lists all 86 files (238 files, 4.38 MiB in all).
+  - **Status**: `ACTIVE`
+
 ### [v0.40.0] - 2026-12-13
 
 #### Features & Architecture (v0.40.0)
