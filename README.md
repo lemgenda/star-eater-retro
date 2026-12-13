@@ -34,6 +34,35 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.39.0] - 2026-12-13
+
+#### Features & Architecture (v0.39.0)
+
+- **[FEAT] Asset Inventory and Manifest (Prompt Pack Stage 0)**
+  (`docs/assets/`, `tooling/asset-manifest.ts`, `shared/visual-styles.ts`,
+  `tests/unit/asset-manifest.test.ts`)
+  - **Mechanism**: `docs/assets/asset-manifest.json` records each of the
+    152 files under `assets/` with measured size, dimensions and
+    duration, source, licence, references, modes, styles and status,
+    against a zod schema. The catalogue, usage map, gaps, licensing and
+    style matrix explain it. The test fails when a file is added,
+    removed or changed without its record, or when data names a sprite
+    or sound the manifest does not list as active.
+  - **Control Planes**: documentation and the unit test; nothing under
+    `assets/` and no game behaviour changed.
+  - **Invariants & Config**: the style ids (`retro`, `modern`,
+    `futuristic`) have one home, `shared/visual-styles.ts`.
+  - **Status**: `ACTIVE`
+
+#### Boundaries (v0.39.0)
+
+- **[BOUNDARY] Recorded Sounds Without a Licence Record**
+  (`assets/audio/design/`, `docs/assets/asset-licensing.md`)
+  - **Mechanism**: the 25 recordings came from the JavaScript version of
+    the game with no author or licence recorded. They stay in use and
+    are marked `needs-licence` until the owner confirms the source.
+  - **Status**: `ACTIVE`
+
 ### [v0.38.2] - 2026-12-13
 
 #### Documentation (v0.38.2)

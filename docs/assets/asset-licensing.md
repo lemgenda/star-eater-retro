@@ -1,0 +1,86 @@
+# Asset Licensing
+
+Sources and licences of every asset, taken from the files and the git
+history on 2026-12-13. Where a fact could not be established, it says
+so.
+
+## Summary
+
+| Group                   | Files | Licence      | Credited where            |
+| ----------------------- | ----- | ------------ | ------------------------- |
+| Font Awesome Free 7.1.0 | 44    | CC BY 4.0    | Legal pages, file headers |
+| Drawn in this repo      | 29    | Project      | Not needed                |
+| Press Start 2P          | 4     | OFL 1.1      | Legal pages, licence file |
+| Recorded sounds         | 75    | Not recorded | Nowhere                   |
+
+## Font Awesome Free
+
+- Each of the 44 files keeps its header comment: "Font Awesome Free
+  7.1.0 by @fontawesome, License: fontawesome.com/license/free,
+  Copyright 2025 Fonticons, Inc."
+- Icons in Font Awesome Free are CC BY 4.0. Attribution is met by the
+  file comments and the credit on the legal pages ("Icons: Font Awesome
+  Free (CC BY 4.0)").
+- Keep the header comment in any file derived from these icons.
+
+## Drawn in This Repository
+
+- The 10 achievement badges: 16 x 16 pixel art (`crispEdges`).
+- 11 collectables: Ammo Storage, Battery Bank and Pack, Bullet and
+  Bullet Pack, Hull Plate, Save and Load Tokens, Shield Upgrade,
+  StarBlaster, Welding Set.
+- 3 HUD icons: ammo, Nose Beam, StarBlaster.
+- The player decal and the logo, plus the favicon, touch icon and app
+  icon made from the logo.
+
+They carry no third-party notice and were added in this repository's
+history. Ownership follows the project.
+
+## Press Start 2P
+
+The font is by CodeMan38, under the SIL Open Font License 1.1. The
+licence text travels with the font in `assets/fonts/`, and the legal
+pages credit it. Any new font must also be self-hosted, licensed for
+web embedding and redistribution, and must cover latin-ext (Croatian
+diacritics).
+
+## Recorded Sounds: Needs the Owner
+
+The 25 recordings were imported in v0.3.0 from the JavaScript version
+of the game (`lemgenda/main`, `assets/sounds/`), byte-identical to the
+MP3 originals. The Opus and AAC files were transcoded from those. No
+author, source or licence is recorded in either repository.
+
+Owner action: confirm who made them and under what licence, and add
+the credit to the legal pages if one is required. Until then the
+manifest marks them `replacementStatus: "needs-licence"`.
+
+## Icon Assessment
+
+The `web-frontend` skill names Iconify as the icon catalogue; Font
+Awesome Free is one of its sets, so the HUD icons already follow it. No
+icon is replaced in this stage.
+
+| Icon group                  | Files | Kind         | Advice                |
+| --------------------------- | ----- | ------------ | --------------------- |
+| HUD player icons (FA)       | 8     | UI icon      | Keep, theme per style |
+| HUD controls (pause, sound) | 3     | UI icon      | Keep                  |
+| HUD top (score, star)       | 2     | UI icon      | Keep; dedupe the star |
+| HUD ammo, beam, blaster     | 3     | UI icon      | Keep                  |
+| Player hull (FA)            | 1     | Stand-in art | Bespoke, per style    |
+| Enemies (FA)                | 16    | Stand-in art | Bespoke, per style    |
+| Bosses (FA)                 | 5     | Stand-in art | Bespoke, per style    |
+| Projectiles (FA)            | 3     | Stand-in art | Bespoke, per style    |
+| Stars, Rocket, Bomb (FA)    | 6     | Stand-in art | Bespoke, per style    |
+
+The 13 Font Awesome UI icons are the 8 player icons, the 3 controls
+(pause, sound on, sound off) and the 2 top icons. The other 31 Font
+Awesome files are stand-in game art.
+
+- **UI icons** stay Iconify sets (Font Awesome Free today). A style may
+  change their colour or frame through CSS, never their meaning or
+  their text label.
+- **Retro HUD icons** may be pixel redraws of the same symbols.
+- **Game art** (ship, enemies, bosses, projectiles, pickups) needs
+  bespoke art in each style. Generic icons do not give the silhouettes
+  and detail the styles call for.

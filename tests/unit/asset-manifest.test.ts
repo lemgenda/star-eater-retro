@@ -1,0 +1,69 @@
+/**
+ * The asset manifest (docs/assets/asset-manifest.json) stays the
+ * authoritative inventory: it parses, lists every file under assets/
+ * exactly once, and lists as active every sprite and sound the data names.
+ */
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { assetManifestSchema } from '../../tooling/asset-manifest.ts';
+import { soundsFileSchema } from '../../js/modules/config/schemas.ts';
+
+const ROOT = join(import.meta.dirname, '..', '..');
+const manifest = assetManifestSchema.parse(JSON.parse(readFileSync(join(ROOT, 'docs', 'assets', 'asset-manifest.json'), 'utf8')));
+const byPath = new Map(manifest.assets.map((a) => [a.path, a]));
+const dataDir = join(ROOT, 'data');
+const data = readdirSync(dataDir)
+  .filter((name) => name.endsWith('.json'))
+  .map((name): unknown => JSON.parse(readFileSync(join(dataDir, name), 'utf8')));
+const sounds = soundsFileSchema.parse(JSON.parse(readFileSync(join(dataDir, 'sounds.json'), 'utf8')));
+
+function filesUnder(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const full = join(dir, name);
+    return statSync(full).isDirectory() ? filesUnder(full) : [relative(ROOT, full).split('\\').join('/')];
+  });
+}
+
+/** Every `sprite` value anywhere in a data tree. */
+function sprites(node: unknown, found = new Set<string>()): Set<string> {
+  if (Array.isArray(node)) for (const v of node) sprites(v, found);
+  else if (node !== null && typeof node === 'object') {
+    for (const [key, value] of Object.entries(node)) {
+      if (key === 'sprite' && typeof value === 'string') found.add(value);
+      else sprites(value, found);
+    }
+  }
+  return found;
+}
+
+describe('asset manifest', () => {
+  it('lists every file under assets/ exactly once, with its real size', () => {
+    const files = filesUnder(join(ROOT, 'assets')).sort();
+    expect(manifest.assets.map((a) => a.path).sort()).toEqual(files);
+    expect(new Set(manifest.assets.map((a) => a.id)).size).toBe(manifest.assets.length);
+    for (const a of manifest.assets) {
+      expect(existsSync(join(ROOT, a.path)), a.path).toBe(true);
+      expect(statSync(join(ROOT, a.path)).size, a.path).toBe(a.fileSize);
+      expect(a.path.endsWith(`.${a.fileType}`), a.path).toBe(true);
+    }
+  });
+
+  it('lists every sprite the data names as an active design SVG', () => {
+    const named = new Set(data.flatMap((d) => [...sprites(d)]));
+    expect(named.size).toBeGreaterThan(0);
+    for (const name of named) expect(byPath.get(`assets/images/design/${name}.svg`)?.usageStatus, name).toBe('active');
+  });
+
+  it('lists every recorded sound in each format of the audio ladder as active', () => {
+    for (const sample of Object.values(sounds.samples)) {
+      for (const rung of sounds.ladder) {
+        expect(byPath.get(`assets/audio/design/${sample.file}.${rung.ext}`)?.usageStatus, sample.file).toBe('active');
+      }
+    }
+  });
+
+  it('names each reference file that exists', () => {
+    for (const a of manifest.assets) for (const ref of a.usageReferences) expect(existsSync(join(ROOT, ref)), `${a.path} -> ${ref}`).toBe(true);
+  });
+});

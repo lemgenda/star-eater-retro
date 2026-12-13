@@ -30,6 +30,9 @@ canonical one below and delete the other in the same change.
 - **Score plausibility bounds:** `shared/score-bounds.ts` (computed from
   `data/`).
 - **Game version:** `package.json` (`GAME_VERSION` reads it).
+- **Asset inventory:** `docs/assets/asset-manifest.json` (schema in
+  `tooling/asset-manifest.ts`); presentation style ids:
+  `shared/visual-styles.ts`.
 - **Database schema:** `server/leaderboard/migrations/*.sql`.
 - **Fairness rules F1 to F11:** `docs/game-design-spec.md`, section 15.
 
