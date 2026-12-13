@@ -27,7 +27,7 @@
     <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-SPWj_A93.png">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-zB5sokcd.js"></script>
+    <script type="module" crossorigin src="./js/main-CaT-rTHK.js"></script>
     <link rel="stylesheet" crossorigin href="./css/main-DtmZNdZr.css">
   </head>
   <body>
@@ -234,6 +234,7 @@
     <dialog id="dlg-pause" class="modal" aria-labelledby="pause-title">
       <form method="dialog" class="modal-body">
         <h2 id="pause-title" data-i18n="pause.heading">Paused</h2>
+        <p class="rotate-hint" data-i18n="pause.rotate">Turn your device sideways to keep playing.</p>
         <div class="modal-actions">
           <button type="submit" value="resume" class="button button-primary" data-i18n="pause.resume">Resume</button>
           <button type="button" class="button" id="pause-save" hidden data-i18n="slots.saveButton">Save game</button>
@@ -829,6 +830,10 @@
         <p class="field field-check">
           <input id="set-hold-toggle" name="holdToggle" type="checkbox">
           <label for="set-hold-toggle" data-i18n="settings.holdToggle">Press to start and stop firing (instead of holding)</label>
+        </p>
+        <p class="field field-check">
+          <input id="set-landscape" name="landscape" type="checkbox">
+          <label for="set-landscape" data-i18n="settings.landscapeLock">Fullscreen and landscape during play (phones and tablets)</label>
         </p>
         <p class="field field-check">
           <input id="set-inversion" name="inversion" type="checkbox">
