@@ -1,0 +1,79 @@
+/*
+ * Cues on top of the HUD: the last-life warning, the Purple Star combo
+ * goal, and the notice card in the arena that names a reward, an upgrade
+ * or the StarBlaster. The notice is decoration (aria-hidden): the
+ * announcer speaks the same words. The pulse runs at 1 per second and
+ * the Reduce motion setting keeps it still.
+ */
+.hud-item[data-warn="true"] .hud-value,
+.hud-item[data-warn="true"] .hud-label {
+  color: var(--danger);
+}
+
+body:not(.reduced-motion) .hud-item[data-warn="true"] {
+  animation: last-life 1s ease-in-out infinite;
+}
+
+@keyframes last-life {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.hud-goal {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.notice {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline: 0;
+  display: grid;
+  gap: 0.375rem;
+  width: fit-content;
+  max-width: min(32rem, 90%);
+  margin-inline: auto;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  pointer-events: none;
+}
+
+body:not(.reduced-motion) .notice {
+  animation: notice-in 0.25s ease-out;
+}
+
+.notice[hidden],
+.notice:has(.notice-text:empty) {
+  display: none;
+}
+
+.notice-title {
+  margin: 0;
+  color: var(--accent);
+}
+
+.notice-text {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.notice-title:empty {
+  display: none;
+}
+
+.ending-note {
+  color: var(--muted);
+}
+
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}

@@ -34,6 +34,34 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.35.0] - 2026-12-13
+
+#### Features & Architecture (v0.35.0)
+
+- **[FEAT] UX: HUD Cues, Notice Cards and Clearer Run-End Text**
+  (`js/modules/ui/hud.ts`, `js/modules/ui/notice.ts`,
+  `js/modules/ui/run-notices.ts`, `js/modules/ui/perk-modal.ts`,
+  `js/modules/ui/run-end-dialogs.ts`, `css/components/hud-cues.css`)
+  - **Mechanism**: the campaign HUD shows `Purple n / 10` from the
+    Purple Star level and pulses the Lives counter at one life; the
+    Endless HUD names the next mini-boss level
+    (`nextMiniBossLevel` in `level-planner.ts`). A notice card over the
+    arena shows a boss reward (its key or touch button and use), the
+    StarBlaster (shots, fire key, bosses immune) and the lasting upgrades
+    (Hull Plate, Shield Upgrade, Ammo Storage, BatteryBank, with the new
+    value and whether the hangar keeps it); each card is also announced.
+    A perk already held shows its total after the pick. The game over
+    dialog names the checkpoint and the score a continue keeps, and
+    suggests Assist mode after a campaign loss before the first boss.
+  - **Control Planes**: the HUD, the arena, the perk and game over
+    dialogs; the Reduce motion setting stills the pulse and the card.
+  - **Invariants & Config**: cards stay up for 5 seconds of play (paused
+    time does not count) and queue in order; all numbers come from
+    `data/*.json` and the world; rendering never changes the world.
+    Project audit UX plans 6.1 steps 1, 3, 5 and 7 and 6.2 steps 1, 2,
+    3 and 6.
+  - **Status**: `ACTIVE`
+
 ### [v0.34.0] - 2026-12-13
 
 #### Features & Architecture (v0.34.0)

@@ -33,6 +33,8 @@ import { BestScoreBadge } from './modules/ui/best-score-badge.ts';
 import { RunEndDialogs } from './modules/ui/run-end-dialogs.ts';
 import { WarpPrompt } from './modules/ui/warp-prompt.ts';
 import { Cutscene } from './modules/ui/cutscene.ts';
+import { Notice } from './modules/ui/notice.ts';
+import { connectRunNotices } from './modules/ui/run-notices.ts';
 import { byId, setText } from './modules/ui/dom.ts';
 import { showFatal } from './modules/ui/fatal-error.ts';
 import { HangarModal } from './modules/ui/hangar-modal.ts';
@@ -96,6 +98,11 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     kicker: byId('cutscene-kicker', HTMLElement),
     title: byId('cutscene-title', HTMLElement),
     sub: byId('cutscene-sub', HTMLElement),
+  });
+  const notice = new Notice({
+    root: byId('notice', HTMLElement),
+    title: byId('notice-title', HTMLElement),
+    text: byId('notice-text', HTMLElement),
   });
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
@@ -169,8 +176,19 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       beamToggle.reset();
       effects.clear();
       hud.reset();
+      notice.clear();
       const offs = [
         effects.connect(world.events, () => world.player.pos),
+        connectRunNotices(world.events, world, {
+          show: (card) => {
+            notice.show(card);
+          },
+          say: (message) => {
+            announcer.say(message);
+          },
+          keys: () => settings.bindings,
+          kept: () => !session.practice,
+        }),
         connectAudio(world.events, audio, { endlessStartLevel: config.progression.endless.startLevel }),
         announcer.connect(world.events),
         stats.attach(world),
@@ -441,6 +459,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       renderer.render(world, frozen ? 1 : alpha, frozen ? 0 : frameDt);
       audio.setThrust(frozen || world === null ? 0 : engineLevel(world));
       cutscene.sync(world, frozen);
+      notice.sync(frozen ? 0 : frameDt);
       parallax.update(world);
       if (world !== null) hud.update(world);
     },

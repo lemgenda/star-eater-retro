@@ -18,6 +18,13 @@ export function isMiniBossLevel(config: GameConfig, level: number): boolean {
   return level >= e.miniBossFirst && (level - e.miniBossFirst) % e.miniBossEvery === 0;
 }
 
+/** The first mini-boss level at or after `level` (Endless cadence, HUD milestone). */
+export function nextMiniBossLevel(config: GameConfig, level: number): number {
+  const e = config.progression.endless;
+  if (level <= e.miniBossFirst) return e.miniBossFirst;
+  return e.miniBossFirst + Math.ceil((level - e.miniBossFirst) / e.miniBossEvery) * e.miniBossEvery;
+}
+
 /**
  * Enemy HP growth at an Endless sector `n`: `enemyHpGrowthPerSector` per
  * sector up to `enemyHpGrowthLate.fromSector`, then `share` of that rate.

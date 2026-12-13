@@ -1,6 +1,7 @@
 /** HUD binding: labelled text values updated from world state. */
 import type { BossId } from '../config/schemas.ts';
 import { sectorQuota, sectorTimeLeft } from '../endless/sector-flow.ts';
+import { nextMiniBossLevel } from '../progression/level-planner.ts';
 import { hasNoseBeam } from '../weapons/nose-beam.ts';
 import { beamStats } from '../weapons/weapon-stats.ts';
 import type { PowerState, World } from '../world/types.ts';
@@ -75,6 +76,9 @@ export class Hud {
   readonly #starsLabel = byId('hud-stars-label', HTMLElement);
   readonly #combo = byId('hud-combo', HTMLOutputElement);
   readonly #comboItem = byId('hud-combo-item', HTMLElement);
+  readonly #comboGoal = byId('hud-combo-goal', HTMLElement);
+  readonly #miniBoss = byId('hud-miniboss', HTMLOutputElement);
+  readonly #miniBossItem = byId('hud-miniboss-item', HTMLElement);
   readonly #ammo = byId('hud-ammo', HTMLOutputElement);
   readonly #ammoItem = byId('hud-ammo-item', HTMLElement);
   readonly #energy = poolView('hud-energy');
@@ -104,6 +108,8 @@ export class Hud {
     this.#comboItem.hidden = run.combo < 2;
     this.#arsenal(world);
     setText(this.#combo, run.combo.toString());
+    this.#purpleGoal(world);
+    this.#nextMiniBoss(world);
     this.#power(this.#powers.shield, world.powers.shield);
     this.#power(this.#powers.ionPulse, world.powers.ionPulse);
     this.#setStatus(this.#powers.radar, run.unlocks.has('radar') ? 'passive' : 'locked', t(run.unlocks.has('radar') ? 'power.passive' : 'power.locked'));
@@ -119,6 +125,9 @@ export class Hud {
     const run = world.run;
     const pool = world.player.health;
     this.#livesItem.hidden = pool !== null;
+    // One life left: the counter pulses (the Reduce motion setting keeps it still, in a warning colour).
+    const warn = pool === null && world.player.lives === 1 ? 'true' : 'false';
+    if (this.#livesItem.dataset['warn'] !== warn) this.#livesItem.dataset['warn'] = warn;
     this.#shield.item.hidden = pool === null;
     this.#hull.item.hidden = pool === null;
     const label = t(pool === null ? 'hud.stars' : 'hud.quota');
@@ -136,6 +145,25 @@ export class Hud {
       const goal = world.config.rules.levelFlow.goal;
       setText(this.#stars, `${Math.min(run.progress, goal)} / ${goal}`);
     }
+  }
+
+  /** Campaign, from the Purple Star level: the combo's progress to the next Purple Star. */
+  #purpleGoal(world: World): void {
+    const run = world.run;
+    const c = world.config.rules.collectables.purple;
+    const shown = world.player.health === null && run.plan.kind === 'normal' && run.level >= c.fromLevel && run.purpleThisLevel < c.maxPerLevel;
+    this.#comboGoal.hidden = !shown;
+    if (shown) setText(this.#comboGoal, t('hud.comboGoal', { count: run.combo % c.combo, goal: c.combo }));
+  }
+
+  /** Endless Mode: the level of the next mini-boss and how many levels away it is. */
+  #nextMiniBoss(world: World): void {
+    const endless = world.run.mode === 'endless';
+    this.#miniBossItem.hidden = !endless;
+    if (!endless) return;
+    const level = world.run.level;
+    const next = nextMiniBossLevel(world.config, level);
+    setText(this.#miniBoss, next === level ? t('hud.miniBossNow') : t('hud.miniBossValue', { level: next, count: next - level }));
   }
 
   /** Ammo counter once there is a magazine; the touch fire button once the gun is held. */

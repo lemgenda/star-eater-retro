@@ -38,6 +38,16 @@ export function overStatus(outcome: SubmitOutcome): string {
   }
 }
 
+/**
+ * A campaign run lost before the first boss, without Assist mode: one line
+ * suggesting it. Empty otherwise.
+ */
+export function assistHint(world: World): string {
+  const firstBoss = world.config.progression.bossLevels[0]?.level ?? 0;
+  const early = world.run.mode === 'campaign' && world.run.maxLevel < firstBoss;
+  return early && !world.run.assist ? t('over.assistHint', { lives: world.config.rules.player.assistLives }) : '';
+}
+
 export class RunEndDialogs {
   readonly #o: RunEndOptions;
   readonly #over = byId('dlg-over', HTMLDialogElement);
@@ -46,6 +56,7 @@ export class RunEndDialogs {
   readonly #continue = byId('over-continue', HTMLButtonElement);
   readonly #finish = byId('over-finish', HTMLButtonElement);
   readonly #status = byId('over-status', HTMLElement);
+  readonly #note = byId('over-note', HTMLElement);
   readonly #end = byId('dlg-end', HTMLDialogElement);
   readonly #endScore = byId('end-score', HTMLElement);
   readonly #endStatus = byId('end-status', HTMLElement);
@@ -63,6 +74,8 @@ export class RunEndDialogs {
     setText(this.#score, t('over.score', { score: world.run.bestScore }));
     setText(this.#level, t('over.level', { level: world.run.level }));
     setText(this.#status, '');
+    const checkpoint = world.run.checkpoint;
+    this.#setNote(checkpoint === null ? '' : t('over.continueNote', { level: checkpoint.level, score: checkpoint.score }));
     this.#continue.hidden = false;
     setText(this.#continue, t('over.continue', { level: world.run.checkpoint?.level ?? world.run.level }));
     setText(this.#finish, t('over.finish'));
@@ -80,10 +93,16 @@ export class RunEndDialogs {
     else await this.#result(world, true);
   }
 
+  #setNote(text: string): void {
+    setText(this.#note, text);
+    this.#note.hidden = text === '';
+  }
+
   async #result(world: World, victory: boolean): Promise<void> {
     setText(this.#score, t('over.score', { score: world.run.bestScore }));
     setText(this.#level, t('over.level', { level: world.run.maxLevel }));
     this.#continue.hidden = true;
+    this.#setNote(victory ? '' : assistHint(world));
     setText(this.#finish, t('over.again'));
     setText(this.#status, t('over.submitting'));
     const pending = this.#o.modals.open(this.#over, { dismissable: false });

@@ -101,6 +101,11 @@ export class GameSession {
     return this.#world;
   }
 
+  /** Whether this run is a practice run: never ranked, saved or fed to the hangar. */
+  get practice(): boolean {
+    return this.#practice;
+  }
+
   get state(): SessionState {
     return this.fsm.state;
   }
