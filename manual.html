@@ -35,6 +35,7 @@
 <li>Open the game page. The <strong>Ready, pilot?</strong> window opens.</li>
 <li>Type a pilot name (1 to 12 letters, digits, spaces, <kbd>-</kbd> or <kbd>_</kbd>). Leave it empty to play as a numbered pilot.</li>
 <li>Tick <strong>Assist mode</strong> if you want a slower game with 2 extra lives. Assist scores go on their own boards.</li>
+<li>The <strong>Campaign map</strong> on the start screen shows the five stretches of 15 levels, each ending in its boss, marked beaten, reached or ahead, and the best level you have reached on this device. Endless Mode joins it once unlocked.</li>
 <li>Choose <strong>Start campaign</strong>. Once you have unlocked it, <strong>Start Endless</strong> also appears.</li>
 </ol>
 <p class="note">Sound starts after your first click or key press, because browsers block audio until then.</p>
@@ -73,8 +74,9 @@
 <ul>
 <li><strong>Green, Blue and Red:</strong> every 20 seconds of play, each of these that is ready gets a chance to appear, and at most 2 appear at once. Each has a cooldown after it appears: Green Star from level 4, about once a minute; Blue Star from level 6, about every 2 minutes; Red Rocket from level 13, about every 7 minutes. The longer one stays away, the likelier it becomes. Cooldowns carry on from level to level.</li>
 <li><strong>Purple Star:</strong> from level 10, on every 10th combo (at most 2 per level). If you earn it with the star that finishes the level, it waits for you at the start of the next level.</li>
+<li><strong>Rare pickups:</strong> a Red Rocket, Blue Star or StarBlaster plays a short chime when it appears, and a marker on the nearest edge of the arena points at it while it is on the field.</li>
 <li><strong>Red Rocket after a boss:</strong> every defeated boss drops one. It does not restart the Red Rocket cooldown.</li>
-<li><strong>Nothing is lost at a clear:</strong> when a level ends or a boss is beaten, pickups still on the field are collected for you, except Gold Stars and Azure Bombs. A Purple Star waits for the next level.</li>
+<li><strong>Nothing is lost at a clear:</strong> when a level ends or a boss is beaten, pickups still on the field are collected for you, except Gold Stars and Azure Bombs; each flies to your ship. A Purple Star waits for the next level.</li>
 <li><strong>Azure Bombs:</strong> 3 at a time every 5 seconds during boss fights.</li>
 <li><strong>StarBlaster:</strong> on each level from 61 until you pick it up, a single roll decides whether the gun appears a few seconds into the level. The chance is 10 percent on level 61 and rises evenly to certain on level 74. If it fades away uncollected, the next level rolls again.</li>
 <li><strong>Bullet and Ammo Storage:</strong> from level 61 in the same 20-second rhythm as the special stars, Bullet about every 2 minutes while the magazine has room, Ammo Storage about every 4 minutes while it can still grow.</li>
@@ -110,7 +112,7 @@
 <li>Endless has checkpoints: level 76 and the level after each mini-boss.</li>
 <li>Endless has no lives. Your ship has a <strong>shield</strong> and a <strong>hull</strong>, 100 each to start. Hits drain the shield first, then the hull. The shield refills by 4 per second after 3 seconds without damage; the hull only comes back with a Welding Set. The Shield power-up still blocks every hit.</li>
 <li>Damage at the start of Endless: enemy contact 25, enemy bullet 10, missile or meteor 20, a beam 30 per second, boss attacks 20 to 50. It grows by 1% per level.</li>
-<li>A level (sector) ends once you have destroyed its kill quota, or after 90 seconds of survival. There are no Gold Stars and no star combo. Enemies have more health at every level, and your StarBlaster now hurts bosses; an Azure Bomb removes a tenth of a boss's health.</li>
+<li>A level (sector) ends once you have destroyed its kill quota, or after 90 seconds of survival; a thin line around the arena fills toward those 90 seconds. There are no Gold Stars and no star combo. Enemies have more health at every level, and your StarBlaster now hurts bosses; an Azure Bomb removes a tenth of a boss's health.</li>
 <li>Destroyed enemies may drop a bullet straight into your magazine, and the Ammo Fabricator makes one bullet every 2 seconds while the magazine has room. 25 kills in a row without damage earn a Purple Star.</li>
 <li>Endless pickups appear only when they help: Welding Set (repairs 30 hull), Hull Plate (+10 hull, up to 500), Shield Upgrade (+10 shield and +0.4 per second, up to 500 and 20 per second) and Bullet Pack (+5 bullets), Battery Pack (+50 energy) and BatteryBank (+50 energy capacity, up to 5000). Bosses drop a Welding Set instead of a Red Rocket.</li>
 <li>Signed in as an Ace, you can also find a <strong>Save Token</strong> or a <strong>Load Token</strong> in Endless Mode, while you hold fewer than 5 of that token. In the pause menu, Save game spends a Save Token and stores the run, as it was when the current level started, in one of 5 slots (it asks before it replaces a filled slot). On the title screen, Load game spends a Load Token and continues a slot as a new run.</li>
@@ -122,13 +124,14 @@
 <li>When Endless Mode starts at level 76, and after each mini-boss, you choose one of three <strong>perks</strong> for the rest of the run: Salvager (scrap drop chance +50%), Capacitor (reactor +50%), Plating (shield regeneration +25%), Magnet (pickup radius +50%) or Quartermaster (Bullets, Bullet Packs, Battery Packs and Welding Sets one rarity step commoner). Play waits while you choose. A card for a perk you already hold shows the total after this pick, such as Magnet x2. Perks stack when you pick one again, up to a limit (Salvager 5 picks, Quartermaster 6, the others 4); a perk at its limit is no longer offered. They last through continues, but not into the next run.</li>
 <li>When the hull is destroyed you may <strong>Continue</strong> from the last checkpoint with a full shield and hull, or <strong>Finish run</strong>. The game over screen names the checkpoint level and the score you keep; perks and upgrades are kept too.</li>
 <li>Your leaderboard score is the best score you reached across all attempts. The number of continues is shown next to it.</li>
+<li>When a run ends, the result screen sums it up: levels cleared, upgrades collected, the mastery uses each weapon gained, badges earned and, in Endless Mode, continues used.</li>
 </ul>
 <h3>Hangar and weapon mastery</h3>
 <p>Every StarBlaster shot you fire counts toward its mastery, in the campaign as well as in Endless Mode. The more you have fired, the longer its range, the shorter the time between shots, the faster the bullets and the harder they hit. Growth is quickest at the start: a tenth of the way to a milestone already gives about a quarter of the gain.</p>
 <ul>
 <li>The campaign always uses the starting values, so campaign scores stay comparable. Endless Mode uses the values you have earned.</li>
 <li>Reaching a milestone earns a badge: UltraLongRange at 10,000 shots, FullBurst at 15,000, SupersonicAmmo at 20,000 and StarCoreAmmo at 25,000.</li>
-<li>Open <strong>Hangar</strong> on the start screen to see every stat, its campaign and current Endless value, your progress and your badges.</li>
+<li>Open <strong>Hangar</strong> on the start screen to see every stat, its campaign and current Endless value, its best value at the milestone, your progress with the uses still needed, and your badges.</li>
 <li>Mastery, badges, your largest magazine and energy cell, Hull Plates and Shield Upgrades are kept on this device between runs. Endless Mode starts with that magazine, energy cell, shield and hull, all full. Practice runs (invincible or a chosen start level) are not counted.</li>
 </ul>
 </section>
@@ -147,7 +150,7 @@
 <li><strong>Language:</strong> English or Croatian.</li>
 <li><strong>Music and sound effects volume</strong>, and <strong>Mute all sound</strong>. The soundtrack is an electro synth-pop theme in an early-1980s style: regular levels and Endless Mode each have their own mix, and every boss has a faster, harder remix with its own signature sound that intensifies as the boss loses health. The theme keeps looping from level to level until a boss arrives and returns once the boss is beaten. It also plays on the title screen from your first click or key press, the High scores screen plays the winner theme, and a slow, gloomy version plays while the Game Over window is open.</li>
 <li><strong>Press to start and stop firing:</strong> the StarBlaster and the Nose Beam start firing on one press and stop on the next, so you never have to hold a button.</li>
-<li><strong>Reduce motion:</strong> removes screen shake, softens the white flash when a boss is destroyed, thins particles and the thruster flame, and stills the starfield, floating pickups, boss cutscenes, ending scenes, the last-life pulse and the notice card. It is off by default: the game does not follow your system setting.</li>
+<li><strong>Reduce motion:</strong> removes screen shake, softens the white flash when a boss is destroyed, thins particles and the thruster flame, and stills the starfield, floating pickups, boss cutscenes, ending scenes, the last-life pulse and the notice card; pickups collected at a clear appear at your ship at once instead of flying to it, and the rare pickup markers stay lit instead of blinking. It is off by default: the game does not follow your system setting.</li>
 <li><strong>Fullscreen and landscape during play:</strong> on phones and tablets a run goes fullscreen and holds landscape. Turn it off to play in any orientation; the compact play layout stays.</li>
 <li><strong>Disable control inversion:</strong> turns off the Reality Warp effect.</li>
 <li><strong>Readable font for long texts:</strong> switches long texts to a plain font.</li>
