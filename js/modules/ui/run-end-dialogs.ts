@@ -6,9 +6,10 @@ import { errorContext, logger } from '../core/logger.ts';
 import type { GameSession } from '../app/game-session.ts';
 import type { SubmitOutcome } from '../leaderboard/leaderboard-service.ts';
 import type { World } from '../world/types.ts';
-import { byId, setText } from './dom.ts';
+import { byId, make, setText } from './dom.ts';
 import { t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
+import type { SummaryLine } from './run-summary.ts';
 
 export type RunEndSession = Pick<GameSession, 'finish' | 'continueRun' | 'continueIntoEndless' | 'quitToTitle'>;
 
@@ -19,6 +20,8 @@ export interface RunEndOptions {
   readonly scoreSubmitted: () => void;
   /** The run is over and closed: show the title screen. */
   readonly backToTitle: () => Promise<void>;
+  /** What the run achieved, for the result screen. */
+  readonly summary: () => readonly SummaryLine[];
 }
 
 /** The result line for a submitted run. */
@@ -57,6 +60,7 @@ export class RunEndDialogs {
   readonly #finish = byId('over-finish', HTMLButtonElement);
   readonly #status = byId('over-status', HTMLElement);
   readonly #note = byId('over-note', HTMLElement);
+  readonly #summary = byId('over-summary', HTMLElement);
   readonly #end = byId('dlg-end', HTMLDialogElement);
   readonly #endScore = byId('end-score', HTMLElement);
   readonly #endStatus = byId('end-status', HTMLElement);
@@ -76,6 +80,7 @@ export class RunEndDialogs {
     setText(this.#status, '');
     const checkpoint = world.run.checkpoint;
     this.#setNote(checkpoint === null ? '' : t('over.continueNote', { level: checkpoint.level, score: checkpoint.score }));
+    this.#showSummary([]);
     this.#continue.hidden = false;
     setText(this.#continue, t('over.continue', { level: world.run.checkpoint?.level ?? world.run.level }));
     setText(this.#finish, t('over.finish'));
@@ -93,6 +98,11 @@ export class RunEndDialogs {
     else await this.#result(world, true);
   }
 
+  #showSummary(lines: readonly SummaryLine[]): void {
+    this.#summary.replaceChildren(...lines.flatMap((line) => [make('dt', line.label), make('dd', line.value)]));
+    this.#summary.hidden = lines.length === 0;
+  }
+
   #setNote(text: string): void {
     setText(this.#note, text);
     this.#note.hidden = text === '';
@@ -103,6 +113,7 @@ export class RunEndDialogs {
     setText(this.#level, t('over.level', { level: world.run.maxLevel }));
     this.#continue.hidden = true;
     this.#setNote(victory ? '' : assistHint(world));
+    this.#showSummary(this.#o.summary());
     setText(this.#finish, t('over.again'));
     setText(this.#status, t('over.submitting'));
     const pending = this.#o.modals.open(this.#over, { dismissable: false });

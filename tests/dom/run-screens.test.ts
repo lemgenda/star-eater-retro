@@ -1,0 +1,124 @@
+/**
+ * @vitest-environment jsdom
+ */
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { EventBus } from '../../js/modules/core/event-bus.ts';
+import { defaultProfile } from '../../js/modules/profile/hangar-profile.ts';
+import { byId } from '../../js/modules/ui/dom.ts';
+import { HangarModal } from '../../js/modules/ui/hangar-modal.ts';
+import { setLocale } from '../../js/modules/ui/i18n.ts';
+import { LevelMap, mapTiers } from '../../js/modules/ui/level-map.ts';
+import { ModalController } from '../../js/modules/ui/modal-controller.ts';
+import { RunEndDialogs, type RunEndSession } from '../../js/modules/ui/run-end-dialogs.ts';
+import { RunSummary } from '../../js/modules/ui/run-summary.ts';
+import type { GameEvents } from '../../js/modules/world/events.ts';
+import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
+import { config, newWorld } from '../helpers/world.ts';
+
+const cfg = config();
+const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
+const pos = { x: 0, y: 0 };
+
+beforeEach(() => {
+  loadIndexHtml();
+  installDialogs();
+  setLocale('en');
+});
+
+describe('campaign map', () => {
+  it('marks tiers beaten, reached and ahead from the best level', () => {
+    expect(mapTiers(cfg, { endlessUnlocked: false, bestLevel: 0, bossesDefeated: 0 }).map((t) => t.state)).toEqual([
+      'reached',
+      'ahead',
+      'ahead',
+      'ahead',
+      'ahead',
+    ]);
+    const tiers = mapTiers(cfg, { endlessUnlocked: false, bestLevel: 33, bossesDefeated: 2 });
+    expect(tiers.map((t) => t.state)).toEqual(['beaten', 'beaten', 'reached', 'ahead', 'ahead']);
+    expect(tiers[2]).toMatchObject({ from: 31, to: 45, boss: cfg.progression.bossLevels[2]?.boss });
+  });
+
+  it('lists the tiers in words, adds Endless once unlocked and shows the best level', () => {
+    const map = new LevelMap(cfg, byId('level-map', HTMLOListElement), byId('level-map-best', HTMLElement));
+    map.render({ endlessUnlocked: false, bestLevel: 0, bossesDefeated: 0 });
+    const list = byId('level-map', HTMLOListElement);
+    expect(list.children).toHaveLength(5);
+    expect(list.children[0]?.textContent).toBe('Levels 1-15Meteor Commanderreached');
+    expect(byId('level-map-best', HTMLElement).hidden).toBe(true);
+    map.render({ endlessUnlocked: true, bestLevel: 80, bossesDefeated: 5 });
+    expect(list.children).toHaveLength(6);
+    expect(list.children[5]?.textContent).toContain('Levels 76+');
+    expect(byId('level-map-best', HTMLElement).textContent).toBe('Best level reached on this device: 80');
+  });
+});
+
+describe('run summary', () => {
+  it('is empty before a run', () => {
+    expect(new RunSummary().lines()).toEqual([]);
+  });
+
+  it('counts clears, upgrades, mastery gained, badges and continues', () => {
+    const summary = new RunSummary();
+    const world = newWorld({ mode: 'endless' });
+    const events = new EventBus<GameEvents>();
+    const off = summary.attach(world, events);
+    events.emit('level:cleared', { level: 76, bonus: 0, noHit: false });
+    events.emit('level:cleared', { level: 77, bonus: 0, noHit: false });
+    events.emit('collectable:collected', { kind: 'hullPlate', score: 0, combo: 0, pos, swept: false });
+    events.emit('collectable:collected', { kind: 'bullet', score: 0, combo: 0, pos, swept: false });
+    events.emit('mastery:badge', { track: 'x', badge: 'Sharpshooter' });
+    world.run.mastery.counters.blasterShots += 120;
+    world.run.continues = 2;
+    expect(summary.lines()).toEqual([
+      { label: 'Levels cleared', value: '2' },
+      { label: 'Upgrades collected', value: '1' },
+      { label: 'Mastery gained', value: 'StarBlaster: 120 shots' },
+      { label: 'Badges earned', value: 'Sharpshooter' },
+      { label: 'Continues used', value: '2' },
+    ]);
+    off();
+    events.emit('level:cleared', { level: 78, bonus: 0, noHit: false });
+    expect(summary.lines()[0]?.value).toBe('2');
+  });
+
+  it('leaves continues out of a campaign run and says none for nothing gained', () => {
+    const summary = new RunSummary();
+    summary.attach(newWorld(), new EventBus<GameEvents>());
+    const lines = summary.lines();
+    expect(lines).toHaveLength(4);
+    expect(lines[2]?.value).toBe('none');
+  });
+
+  it('shows on the result screen, not on the continue choice', async () => {
+    const modals = new ModalController();
+    const session = {
+      finish: vi.fn(() => Promise.resolve({ status: 'offline', localRank: null } as const)),
+      continueRun: vi.fn(),
+      continueIntoEndless: vi.fn(),
+      quitToTitle: vi.fn(),
+    } satisfies RunEndSession;
+    const view = new RunEndDialogs({ modals, session, scoreSubmitted: vi.fn(), backToTitle: () => Promise.resolve(), summary: () => [{ label: 'Levels cleared', value: '3' }] });
+    const box = byId('over-summary', HTMLElement);
+    const choice = view.gameOver(newWorld({ mode: 'endless' }), true);
+    expect(box.hidden).toBe(true);
+    modals.close(byId('dlg-over', HTMLDialogElement), 'finish');
+    await settle();
+    expect(box.hidden).toBe(false);
+    expect(box.querySelector('dt')?.textContent).toBe('Levels cleared');
+    expect(box.querySelector('dd')?.textContent).toBe('3');
+    modals.close(byId('dlg-over', HTMLDialogElement), 'finish');
+    await choice;
+  });
+});
+
+describe('hangar detail', () => {
+  it('shows the best value and the uses still needed', () => {
+    const profile = { ...defaultProfile(), counters: { ...defaultProfile().counters, blasterShots: 10 } };
+    new HangarModal(cfg, () => profile).render();
+    const table = byId('hangar-tables', HTMLElement).querySelector('table');
+    const row = table?.tBodies[0]?.rows[0];
+    expect(row?.cells).toHaveLength(6);
+    expect(row?.cells[4]?.textContent).toMatch(/^10 \/ [\d,]+ \(\d+%\), [\d,]+ to go$/);
+  });
+});

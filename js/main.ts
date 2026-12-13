@@ -35,6 +35,8 @@ import { WarpPrompt } from './modules/ui/warp-prompt.ts';
 import { Cutscene } from './modules/ui/cutscene.ts';
 import { Notice } from './modules/ui/notice.ts';
 import { connectRunNotices } from './modules/ui/run-notices.ts';
+import { RunSummary } from './modules/ui/run-summary.ts';
+import { LevelMap } from './modules/ui/level-map.ts';
 import { byId, setText } from './modules/ui/dom.ts';
 import { showFatal } from './modules/ui/fatal-error.ts';
 import { HangarModal } from './modules/ui/hangar-modal.ts';
@@ -104,6 +106,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     title: byId('notice-title', HTMLElement),
     text: byId('notice-text', HTMLElement),
   });
+  const runSummary = new RunSummary();
+  const levelMap = new LevelMap(config, byId('level-map', HTMLOListElement), byId('level-map-best', HTMLElement));
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
   // Accounts share the leaderboard Worker; without one the game stays local only.
@@ -134,7 +138,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       modals,
       account: () => accountBar.account,
       onMerged: () => {
-        byId('intro-endless', HTMLButtonElement).hidden = !loadMeta(storage).endlessUnlocked;
+        const meta = loadMeta(storage);
+        byId('intro-endless', HTMLButtonElement).hidden = !meta.endlessUnlocked;
+        levelMap.render(meta);
       },
     });
   }
@@ -156,6 +162,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       muteButton: byId('btn-mute', HTMLButtonElement),
       muteIcon: byId('mute-icon', HTMLImageElement),
       relocalise: () => {
+        levelMap.render(loadMeta(storage));
         accountBar?.render();
         cloud?.render();
         introName?.sync();
@@ -194,6 +201,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
           rareCue: config.rules.collectables.rareCue,
         }),
         announcer.connect(world.events),
+        runSummary.attach(world, world.events),
         stats.attach(world),
       ];
       return () => {
@@ -317,6 +325,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       detach(best.update(), 'best.updateRejected');
     },
     backToTitle: () => showIntro(),
+    summary: () => runSummary.lines(),
   });
 
   const nameInput = byId('intro-name', HTMLInputElement);
@@ -365,7 +374,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   });
 
   const waitForIntro = (): Promise<string> => {
-    byId('intro-endless', HTMLButtonElement).hidden = !loadMeta(storage).endlessUnlocked;
+    const meta = loadMeta(storage);
+    byId('intro-endless', HTMLButtonElement).hidden = !meta.endlessUnlocked;
+    levelMap.render(meta);
     introNameField.sync();
     assistInput.checked = settings.assist;
     if (intro.open) {

@@ -1,0 +1,81 @@
+/**
+ * The run summary on the result screen (project audit, UX plan 6.2 step
+ * 4): levels or sectors cleared, lasting upgrades collected, mastery uses
+ * gained per weapon, badges earned and continues used. It watches one
+ * run's events from the moment the run is attached; the mastery gain is
+ * measured from the counters the run started with.
+ */
+import type { EventBus } from '../core/event-bus.ts';
+import { MASTERY_COUNTERS, type MasteryCounter } from '../../../shared/progress-contract.ts';
+import type { CollectableKind } from '../config/schemas.ts';
+import type { GameEvents } from '../world/events.ts';
+import type { World } from '../world/types.ts';
+import { getLocale, t } from './i18n.ts';
+import type { StringKey } from './strings-en.ts';
+
+/** Pickups that grow the ship or its weapons for good (the hangar keeps them). */
+const UPGRADES: ReadonlySet<CollectableKind> = new Set(['hullPlate', 'shieldUpgrade', 'ammoStorage', 'batteryBank']);
+
+const COUNTER_TEXT: Readonly<Record<MasteryCounter, StringKey>> = {
+  blasterShots: 'summary.blasterShots',
+  beamEnergy: 'summary.beamEnergy',
+  ionPulses: 'summary.ionPulses',
+  starPowerSeconds: 'summary.starPowerSeconds',
+};
+
+export interface SummaryLine {
+  readonly label: string;
+  readonly value: string;
+}
+
+export class RunSummary {
+  #world: World | null = null;
+  #start: Record<MasteryCounter, number> | null = null;
+  #cleared = 0;
+  #upgrades = 0;
+  #badges: string[] = [];
+
+  /** Start watching a run; returns the function that stops. */
+  attach(world: World, events: EventBus<GameEvents>): () => void {
+    this.#world = world;
+    this.#start = { ...world.run.mastery.counters };
+    this.#cleared = 0;
+    this.#upgrades = 0;
+    this.#badges = [];
+    const offs = [
+      events.on('level:cleared', () => {
+        this.#cleared += 1;
+      }),
+      events.on('collectable:collected', (e) => {
+        if (UPGRADES.has(e.kind)) this.#upgrades += 1;
+      }),
+      events.on('mastery:badge', (e) => {
+        this.#badges.push(e.badge);
+      }),
+    ];
+    return () => {
+      for (const off of offs) off();
+    };
+  }
+
+  /** The lines for the result screen; empty before any run. */
+  lines(): SummaryLine[] {
+    const world = this.#world;
+    const start = this.#start;
+    if (world === null || start === null) return [];
+    const count = new Intl.NumberFormat(getLocale());
+    const endless = world.run.mode === 'endless';
+    const gains = MASTERY_COUNTERS.flatMap((c) => {
+      const gained = Math.floor(world.run.mastery.counters[c] - start[c]);
+      return gained > 0 ? [t(COUNTER_TEXT[c], { count: count.format(gained) })] : [];
+    });
+    const lines: SummaryLine[] = [
+      { label: t('summary.levels'), value: count.format(this.#cleared) },
+      { label: t('summary.upgrades'), value: count.format(this.#upgrades) },
+      { label: t('summary.mastery'), value: gains.length === 0 ? t('summary.none') : gains.join(', ') },
+      { label: t('summary.badges'), value: this.#badges.length === 0 ? t('summary.none') : this.#badges.join(', ') },
+    ];
+    if (endless) lines.push({ label: t('summary.continues'), value: count.format(world.run.continues) });
+    return lines;
+  }
+}

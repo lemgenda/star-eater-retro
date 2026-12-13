@@ -1,7 +1,8 @@
 /**
  * The Hangar screen (design Section 6 and 7): every mastery track with its
- * campaign value, its current Endless value, progress toward the milestone
- * and the badge, read from the hangar profile.
+ * campaign value, its current Endless value, its best value at the
+ * milestone, progress with the uses still needed, and the badge, read from
+ * the hangar profile.
  */
 import type { GameConfig } from '../config/game-config.ts';
 import { masteryFraction, masteryValue } from '../mastery/mastery-curve.ts';
@@ -74,7 +75,7 @@ export class HangarModal {
     const usesText = this.#label(`hangar.uses.${owner}`, { uses: count.format(uses) });
     table.append(make('caption', `${this.#label(`hangar.owner.${owner}`)}: ${usesText}`));
     const head = make('tr');
-    for (const key of ['hangar.stat', 'hangar.campaign', 'hangar.endless', 'hangar.progress', 'hangar.badge'] as const) {
+    for (const key of ['hangar.stat', 'hangar.campaign', 'hangar.endless', 'hangar.best', 'hangar.progress', 'hangar.badge'] as const) {
       const th = make('th', t(key));
       th.scope = 'col';
       head.append(th);
@@ -88,7 +89,7 @@ export class HangarModal {
       const earned = badge !== undefined && profile.badges.includes(badge);
       const name = make('th', this.#label(`hangar.stat.${ref.stat}`));
       name.scope = 'row';
-      const progress = make('td', `${count.format(Math.min(n, ref.track.milestone))} / ${count.format(ref.track.milestone)} (${percent.toString()}%)`, 'num');
+      const progress = make('td', this.#progress(n, ref.track.milestone, percent), 'num');
       const badgeCell = make('td', badge === undefined ? '-' : `${badge}: ${t(earned ? 'hangar.earned' : 'hangar.locked')}`);
       if (earned) badgeCell.classList.add('badge-earned');
       const row = make('tr');
@@ -96,6 +97,7 @@ export class HangarModal {
         name,
         make('td', ref.inCampaign ? this.#value(ref.stat, ref.track.start) : '-', 'num'),
         make('td', this.#value(ref.stat, masteryValue(ref.track, n, exponent)), 'num'),
+        make('td', this.#value(ref.stat, ref.track.best), 'num'),
         progress,
         badgeCell,
       );
@@ -106,9 +108,16 @@ export class HangarModal {
     return table;
   }
 
+  /** Uses toward the milestone, its share, and the uses still needed until it is reached. */
+  #progress(uses: number, milestone: number, percent: number): string {
+    const count = new Intl.NumberFormat(getLocale());
+    const shown = `${count.format(Math.min(uses, milestone))} / ${count.format(milestone)} (${percent.toString()}%)`;
+    const left = Math.ceil(milestone - uses);
+    return left > 0 ? `${shown}, ${t('hangar.toGo', { uses: count.format(left) })}` : shown;
+  }
+
   /** A badge that grows no stat, such as the Dual Laser. */
   #milestoneRow(ms: MasteryMilestone, uses: number, profile: HangarProfile): HTMLElement {
-    const count = new Intl.NumberFormat(getLocale());
     const earned = profile.badges.includes(ms.badge);
     const name = make('th', this.#label(`hangar.milestone.${ms.badge}`));
     name.scope = 'row';
@@ -120,7 +129,8 @@ export class HangarModal {
       name,
       make('td', '-', 'num'),
       make('td', t(earned ? 'hangar.earned' : 'hangar.locked'), 'num'),
-      make('td', `${count.format(Math.min(uses, ms.milestone))} / ${count.format(ms.milestone)} (${percent.toString()}%)`, 'num'),
+      make('td', '-', 'num'),
+      make('td', this.#progress(uses, ms.milestone, percent), 'num'),
       badgeCell,
     );
     return row;

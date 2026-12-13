@@ -29,7 +29,7 @@ describe('HangarModal', () => {
     const owners = new Set(masteryTracks(cfg).map((ref) => ref.owner));
     expect(tables).toHaveLength(owners.size);
     expect(byId('hangar-summary', HTMLElement).textContent).toContain('0');
-    expect(tables[0]?.querySelectorAll('thead th')).toHaveLength(5);
+    expect(tables[0]?.querySelectorAll('thead th')).toHaveLength(6);
     expect(byId('hangar-tables', HTMLElement).querySelector('.badge-earned')).toBeNull();
   });
 

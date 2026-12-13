@@ -34,6 +34,31 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.37.0] - 2026-12-13
+
+#### Features & Architecture (v0.37.0)
+
+- **[FEAT] UX: Campaign Map, Run Summary and Hangar Detail**
+  (`js/modules/ui/level-map.ts`, `js/modules/ui/run-summary.ts`,
+  `js/modules/ui/run-end-dialogs.ts`, `js/modules/ui/hangar-modal.ts`,
+  `css/components/run-screens.css`)
+  - **Mechanism**: the start screen lists the campaign tiers from
+    `progression.bossLevels`, each marked beaten, reached or ahead in
+    words from the meta progress, plus Endless once unlocked and the best
+    level on this device. `RunSummary` watches a run's events from attach
+    and the result screen shows levels cleared, lasting upgrades
+    collected, mastery uses gained per weapon (against the counters the
+    run started with), badges earned and Endless continues. The hangar
+    adds a Best column (the value at the milestone) and the uses still
+    needed.
+  - **Control Planes**: the start screen, the game over and result
+    dialog, the Hangar dialog.
+  - **Invariants & Config**: nothing new is stored; the summary is shown
+    only on the final result, not on the continue choice. With this
+    release every step of the project audit UX plans (6.1 and 6.2) is
+    done.
+  - **Status**: `ACTIVE`
+
 ### [v0.36.0] - 2026-12-13
 
 #### Features & Architecture (v0.36.0)

@@ -202,6 +202,9 @@
       <form method="dialog" class="modal-body" id="intro-form">
         <h2 id="intro-title" data-i18n="intro.heading">Ready, pilot?</h2>
         <p itemprop="description" data-i18n="intro.body">Collect 10 Gold Stars to clear each level. Every 15th level is a boss. Beat a boss to unlock a power-up.</p>
+        <h3 class="level-map-heading" id="level-map-h" data-i18n="map.heading">Campaign map</h3>
+        <ol class="level-map" id="level-map"></ol>
+        <p class="note" id="level-map-best" hidden></p>
         <p class="field">
           <label for="intro-name" data-i18n="intro.name">Pilot name</label>
           <input id="intro-name" name="name" type="text" maxlength="12" autocomplete="nickname" aria-describedby="intro-name-hint" spellcheck="false">
@@ -285,6 +288,7 @@
         <p class="ending-line" data-i18n="over.epitaph">The StarEaters fell. Their light still drifts among the stars.</p>
         <p id="over-score"></p>
         <p id="over-level"></p>
+        <dl class="run-summary" id="over-summary" hidden></dl>
         <p id="over-note" class="ending-note" hidden></p>
         <p id="over-status" role="status"></p>
         <div class="modal-actions">
