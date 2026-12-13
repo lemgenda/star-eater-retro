@@ -119,7 +119,8 @@ describe('hangar detail', () => {
     new HangarModal(cfg, () => profile).render();
     const table = byId('hangar-tables', HTMLElement).querySelector('table');
     const row = table?.tBodies[0]?.rows[0];
-    expect(row?.cells).toHaveLength(6);
-    expect(row?.cells[4]?.textContent).toMatch(/^10 \/ [\d,]+ \(\d+%\), [\d,]+ to go$/);
+    expect(row?.cells).toHaveLength(7);
+    expect(row?.cells[4]?.textContent).toBe('0 / 10');
+    expect(row?.cells[5]?.textContent).toMatch(/^10 \/ [\d,]+ \(\d+%\), [\d,]+ to go$/);
   });
 });

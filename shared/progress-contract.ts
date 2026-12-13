@@ -9,7 +9,15 @@ import gameJson from '../data/game.json' with { type: 'json' };
 import { gameModeSchema } from './leaderboard-contract.ts';
 
 /** Mastery counters kept in the hangar profile; the single list for client and Worker. */
-export const MASTERY_COUNTERS = ['blasterShots', 'beamEnergy', 'ionPulses', 'starPowerSeconds'] as const;
+export const MASTERY_COUNTERS = [
+  'blasterShots',
+  'beamEnergy',
+  'ionPulses',
+  'starPowerSeconds',
+  'shieldSeconds',
+  'shieldRegained',
+  'thrustSeconds',
+] as const;
 export type MasteryCounter = (typeof MASTERY_COUNTERS)[number];
 
 /** Upper bound for one stored counter; far above any real play. */

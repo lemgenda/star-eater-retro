@@ -15,8 +15,10 @@ import { config, newWorld } from '../helpers/world.ts';
 const beamRules = config().arsenal.noseBeam;
 const ENDLESS_START = campaignEnd(config()) + 1;
 
+/** An Endless world in play with the Alien Laser collected, so the beam is unlocked. */
 function endlessWorld(): World {
   const w = newWorld({ mode: 'endless', startLevel: ENDLESS_START });
+  w.run.components.alienLaser = 1;
   w.flow.phase = 'active';
   w.enemies = [];
   return w;
@@ -45,9 +47,10 @@ describe('energy cell (design Sections 2.2 and 3.1)', () => {
     expect(w.run.arsenal).toMatchObject({ energy: 50, energyCapacity: 50 });
   });
 
-  it('starts every Endless run full and the beam is armed; never in the campaign', () => {
+  it('starts every Endless run full; the beam is armed once the Alien Laser is collected, never in the campaign', () => {
     expect(endlessWorld().run.arsenal).toMatchObject({ energy: 50, energyCapacity: 50 });
     expect(hasNoseBeam(endlessWorld())).toBe(true);
+    expect(hasNoseBeam(newWorld({ mode: 'endless', startLevel: ENDLESS_START }))).toBe(false);
     expect(hasNoseBeam(newWorld({ startLevel: 70 }))).toBe(false);
   });
 
@@ -99,11 +102,29 @@ describe('Nose Beam (design Section 4.2)', () => {
     hold(w, true);
     noseBeamSystem.update(w, 0);
     expect(w.run.arsenal.beam.status).toBe('firing');
+    // Fully grown: 0.5 s at 600 px/s reaches the 300 px range.
+    w.run.arsenal.beam.timer = 0.5;
     noseBeamSystem.update(w, 0.1);
     expect(near.hp).toBeCloseTo(hp - 3);
     expect(far.hp).toBe(hp);
     expect(w.run.arsenal.energy).toBeCloseTo(49);
     expect(w.run.mastery.counters.beamEnergy).toBeCloseTo(1);
+  });
+
+  it('grows from the nose at its reach speed up to its range (spec 20.6)', () => {
+    const w = endlessWorld();
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    const length = (): number => {
+      const s = beamSegments(w)[0];
+      if (s === undefined) throw new Error('no beam');
+      return Math.hypot(s.to.x - s.from.x, s.to.y - s.from.y);
+    };
+    expect(length()).toBe(0);
+    noseBeamSystem.update(w, 0.25);
+    expect(length()).toBeCloseTo(beamStats(w).reachSpeed * 0.25);
+    noseBeamSystem.update(w, 1);
+    expect(length()).toBeCloseTo(beamStats(w).range);
   });
 
   it('cools down after release, or after the full sweep', () => {
@@ -149,7 +170,7 @@ describe('Nose Beam (design Section 4.2)', () => {
 
   it('adds two wing beams with the Dual Laser badge', () => {
     const w = endlessWorld();
-    recordUse(w, 'beamEnergy', beamRules.dualLaser.milestone);
+    recordUse(w, 'beamEnergy', (beamRules.stats.damagePerSecond.milestone * beamRules.dualLaser.rank) / 10);
     expect(w.run.mastery.badges.has('DualLaser')).toBe(true);
     addEnergy(w, 50);
     hold(w, true);

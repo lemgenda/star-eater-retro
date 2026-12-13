@@ -1335,7 +1335,8 @@ model with every appearance collected (`tests/helpers/component-telemetry.ts`;
 | Energy Cell           | 1,124   |
 | Alien Laser           | 8.6     |
 
-The mastery goals (P-01 to P-03) are counted from Stage 6 on.
+The mastery goals (P-01 to P-03) are counted since v0.44.0 (Section
+20.6).
 P-06 makes Bullets and Ammo Boxes commoner: pickups now give under
 7 percent of the Ammo Fabricator's income (5 percent before).
 
@@ -1369,8 +1370,7 @@ second, scaled by the tick, so a beam meets the rules of a hit of its
 per-second damage; taken per tick, every beam tick would fall below DA.
 `L` is the Shield Generators' DA (DA 1 at level 0, so the repair is 1 to
 10). The fairness invariants F1 to F11 stay green. The Capacitor and the
-Regulator (mastery) come in Stage 6; until then the shield keeps 100 HP
-and 4 HP/s.
+Regulator (mastery) size the shield since v0.44.0 (Section 20.6).
 
 ### 20.6 Weapon tracks (run mastery)
 
@@ -1409,6 +1409,34 @@ and the owner may revise them.
   and adds 15 % to the cooldown. Secondary pulses never count.
 - The Alien Laser (rarity 8) becomes eligible at Structural Integrity
   level 5; the beam is unavailable before it is picked up.
+
+Implemented in v0.44.0 (prompt pack Stage 6):
+
+- Data: the tracks in `data/arsenal.json`, with `capacitor`,
+  `regulator` and `rearJets` for the mastery-driven components of
+  Section 20.3; three counters join `MASTERY_COUNTERS`
+  (`shieldSeconds`, `shieldRegained`, `thrustSeconds`), counted in
+  Endless only. Ranks: `rank = min(10, floor(10 n / N))`; the Hangar
+  shows them per track.
+- Beam goals: the goals in the table above divided by 100, as design
+  Section 2.2 decided for every beam goal (3,000 to 27,500 energy; the
+  reactor alone reaches them in 0.4 to 3.8 hours). Overheat chance and
+  sweep duration keep their goals (13,000 and 19,000).
+- The Dual Laser keeps its badge id and comes with damage rank 8
+  (22,000 energy). No badge was retired.
+- The shield's capacity is the Capacitor (50 to 500 HP) and its
+  regeneration the Regulator (1 to 10 HP/s). A fresh run starts at 50
+  HP, so a fresh ship survives 10 enemy bullets up to sector 50 and 3
+  boss contacts at sector 1; with a tenth of the Capacitor goal (about
+  6 minutes with the shield on) it survives 10 bullets at sector 100
+  and 4 boss contacts (`tests/unit/balance.test.ts`). Shield Upgrades
+  from older saves no longer carry over; a retired Shield Upgrade acts
+  as Star Energy.
+- Rear Jets multiply top speed and thrust in Endless only; the
+  campaign and the fairness invariants F1 to F11 are unchanged.
+- Not yet built: the extra blasters at projectile damage ranks 3 and
+  10 and the rearward beam sweep at beam damage rank 10 add fire power
+  and ship parts; they come with the modular ship (Section 20.7).
 
 ### 20.7 Modular ship
 

@@ -446,6 +446,12 @@ interface IonRing {
   maxRadius: number;
   age: number;
   pulseId: number;
+  /** Seconds to reach `maxRadius`. */
+  expandTime: number;
+  /** Share of the pulse's damage and push: 1, or the secondary ring's share. */
+  strength: number;
+  /** The Ionizer's follow-up ring: it never counts as a player pulse. */
+  secondary: boolean;
 }
 
 /** A Purple Star shock wave: destroys enemies and shots as its front reaches them. */
@@ -460,6 +466,8 @@ interface PowerUps {
   ionPulse: PowerState;
   ring: IonRing | null;
   pulseCounter: number;
+  /** Seconds until the secondary ring fires, or null. */
+  secondaryIn: number | null;
 }
 
 interface DirectorState {

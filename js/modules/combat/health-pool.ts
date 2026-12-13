@@ -6,20 +6,11 @@
  * repair it. The hull's size is the Structural Integrity component
  * (endless/components.ts). Pure functions over the pool and the rules.
  */
-import type { EndlessRules } from '../config/endless-schema.ts';
 import type { HealthPool, ShipUpgrades } from '../world/types.ts';
 
-/** A full pool with a hull of `hullMax`; shield upgrades of 0 fall back to the base values. */
-export function newHealthPool(rules: EndlessRules, ship: ShipUpgrades, hullMax: number): HealthPool {
-  const shieldMax = Math.min(rules.shield.max, Math.max(rules.shield.start, ship.shieldMax));
-  return {
-    shield: shieldMax,
-    shieldMax,
-    shieldRegen: Math.min(rules.shield.maxRegen, Math.max(rules.shield.regen, ship.shieldRegen)),
-    hull: hullMax,
-    hullMax,
-    contactGrace: 0,
-  };
+/** A full pool: a shield of `shield.max` HP regaining `shield.regen` per second, and a hull of `hullMax`. */
+export function newHealthPool(shield: { readonly max: number; readonly regen: number }, hullMax: number): HealthPool {
+  return { shield: shield.max, shieldMax: shield.max, shieldRegen: shield.regen, hull: hullMax, hullMax, contactGrace: 0 };
 }
 
 /** What absorbs a hit (spec 20.5); amounts are per hit, or per `scale` seconds for continuous damage. */
@@ -78,10 +69,14 @@ export function resolveHit(pool: HealthPool, damage: number, a: Absorption): Hit
 /**
  * Advance timers; while `charging` (the Shield power-up is off) the shield
  * regenerates at `rate` times its regeneration (the Plating perk).
+ * Returns the shield HP regained.
  */
-export function regenPool(pool: HealthPool, dt: number, charging: boolean, rate = 1): void {
+export function regenPool(pool: HealthPool, dt: number, charging: boolean, rate = 1): number {
   pool.contactGrace = Math.max(0, pool.contactGrace - dt);
-  if (charging) pool.shield = Math.min(pool.shieldMax, pool.shield + pool.shieldRegen * rate * dt);
+  if (!charging) return 0;
+  const before = pool.shield;
+  pool.shield = Math.min(pool.shieldMax, pool.shield + pool.shieldRegen * rate * dt);
+  return pool.shield - before;
 }
 
 export const isDestroyed = (pool: HealthPool): boolean => pool.hull <= 0;
@@ -93,14 +88,6 @@ export function repairHull(pool: HealthPool, amount: number): void {
 /** Star Energy: recharge the shield by `amount`, up to its capacity. */
 export function rechargeShield(pool: HealthPool, amount: number): void {
   pool.shield = Math.min(pool.shieldMax, pool.shield + amount);
-}
-
-/** Shield Upgrade: more capacity and faster regeneration, each to its cap. */
-export function upgradeShield(pool: HealthPool, rules: EndlessRules): void {
-  const step = Math.min(rules.shield.upgradeStep, rules.shield.max - pool.shieldMax);
-  pool.shieldMax += step;
-  pool.shield += step;
-  pool.shieldRegen = Math.min(rules.shield.maxRegen, pool.shieldRegen + rules.shield.regenStep);
 }
 
 export const canRepairHull = (pool: HealthPool): boolean => pool.hull < pool.hullMax;

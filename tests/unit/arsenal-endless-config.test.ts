@@ -11,17 +11,18 @@ describe('arsenal and endless data files', () => {
     expect(blaster.unlock).toEqual({ fromLevel: 61, toLevel: 74, startChance: 0.1, appearAfter: [3, 12] });
     expect(blaster.magazine).toEqual({ unlockCapacity: 20, storageStep: 20, maxCapacity: 1000 });
     expect(Object.values(blaster.stats).map((t) => [t.milestone, t.badge])).toEqual([
-      [10000, 'UltraLongRange'],
-      [15000, 'FullBurst'],
+      [15000, 'UltraLongRange'],
+      [10000, 'FullBurst'],
       [20000, 'SupersonicAmmo'],
       [25000, 'StarCoreAmmo'],
     ]);
-    // Owner values divided by 100 (decision 2), in the owner's order.
+    // The prompt pack's goals (spec 20.6) divided by 100, as design 2.2 decided;
+    // overheat and sweep duration keep today's goals (D-09).
     const beam = cfg.arsenal.noseBeam;
     expect(Object.values(beam.stats).map((t) => t.milestone * 100)).toEqual([
-      500000, 650000, 900000, 1300000, 1900000, 2800000, 4000000,
+      450000, 300000, 1050000, 1300000, 1900000, 1575000, 2750000, 675000,
     ]);
-    expect(beam.dualLaser.milestone * 100).toBe(7500000);
+    expect(beam.dualLaser).toEqual({ track: 'damagePerSecond', rank: 8, badge: 'DualLaser' });
     expect(cfg.endless.components.energyCell.rarity).toEqual({ min: 4, max: 15 });
     expect(cfg.rules.collectables.rarities['4']).toEqual({ cooldown: 133, recovery: 4 });
   });

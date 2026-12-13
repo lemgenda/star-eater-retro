@@ -12,7 +12,7 @@ import type { GameMode, HangarSnapshot } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
 const hangarWith = (shots: number, magazine = 0, badges: string[] = []): HangarSnapshot => ({
-  counters: { blasterShots: shots, beamEnergy: 0, ionPulses: 0, starPowerSeconds: 0 },
+  counters: { blasterShots: shots, beamEnergy: 0, ionPulses: 0, starPowerSeconds: 0, shieldSeconds: 0, shieldRegained: 0, thrustSeconds: 0 },
   badges,
   magazineCapacity: magazine,
   energyCapacity: 0,
@@ -27,8 +27,8 @@ describe('mastery curve (design Section 6)', () => {
   const exponent = config().arsenal.masteryExponent;
 
   it('front-loads growth: 10 percent of the uses gives about 25 percent of the gain', () => {
-    expect(masteryFraction(range, 1000, exponent)).toBeCloseTo(0.1 ** 0.6, 10);
-    expect(masteryFraction(range, 1000, exponent)).toBeGreaterThan(0.25);
+    expect(masteryFraction(range, range.milestone / 10, exponent)).toBeCloseTo(0.1 ** 0.6, 10);
+    expect(masteryFraction(range, range.milestone / 10, exponent)).toBeGreaterThan(0.25);
   });
 
   it('runs from start to best and stops at the milestone', () => {
@@ -44,7 +44,7 @@ describe('mastery curve (design Section 6)', () => {
     expect(mid).toBeGreaterThan(interval.best);
   });
 
-  it('lists every track by counter: StarBlaster, Nose Beam, Ion Pulse, Star Power', () => {
+  it('lists every track by counter: weapons, Star Power and the ship components', () => {
     expect(masteryTracks(config()).map((r) => `${r.counter}:${r.id}`)).toEqual([
       'blasterShots:starBlaster.range',
       'blasterShots:starBlaster.fireInterval',
@@ -57,10 +57,17 @@ describe('mastery curve (design Section 6)', () => {
       'beamEnergy:noseBeam.duration',
       'beamEnergy:noseBeam.cooldown',
       'beamEnergy:noseBeam.damagePerSecond',
-      'ionPulses:ionPulse.damage',
+      'beamEnergy:noseBeam.reachSpeed',
       'ionPulses:ionPulse.radius',
+      'ionPulses:ionPulse.expansionSpeed',
+      'ionPulses:ionPulse.damage',
+      'ionPulses:ionPulse.push',
+      'ionPulses:ionPulse.cooldown',
       'starPowerSeconds:starPower.damagePerSecond',
       'starPowerSeconds:starPower.auraRadius',
+      'shieldSeconds:capacitor.shieldCapacity',
+      'shieldRegained:regulator.shieldRegen',
+      'thrustSeconds:rearJets.speedFactor',
     ]);
   });
 });
@@ -77,8 +84,8 @@ describe('mastery in a run', () => {
     recordUse(w, 'blasterShots', 5_000);
     recordUse(w, 'blasterShots', 1);
     w.events.flush();
-    expect(badges).toEqual(['UltraLongRange', 'FullBurst']);
-    expect([...w.run.mastery.badges]).toEqual(['UltraLongRange', 'FullBurst']);
+    expect(badges).toEqual(['FullBurst', 'UltraLongRange']);
+    expect([...w.run.mastery.badges]).toEqual(['FullBurst', 'UltraLongRange']);
   });
 
   it('keeps campaign stats at their start values whatever the mastery', () => {
@@ -117,7 +124,7 @@ describe('hangar profile (design Section 7)', () => {
     const later = runWith('campaign', hangarWith(0));
     recordUse(later, 'blasterShots', 5);
     recordRun(store, later);
-    expect(loadProfile(store)).toMatchObject({ version: 3, counters: { blasterShots: 10_000 }, badges: ['UltraLongRange'], magazineCapacity: 60 });
+    expect(loadProfile(store)).toMatchObject({ version: 3, counters: { blasterShots: 10_000 }, badges: ['FullBurst'], magazineCapacity: 60 });
   });
 
   it('keeps an Endless run\'s upgrades, capacities and mastery to the run: only its badges reach the hangar (spec 20.2)', () => {
@@ -133,7 +140,7 @@ describe('hangar profile (design Section 7)', () => {
     recordRun(store, w);
     expect(loadProfile(store)).toMatchObject({
       counters: { blasterShots: 0 },
-      badges: ['UltraLongRange'],
+      badges: ['FullBurst'],
       magazineCapacity: 0,
       energyCapacity: 0,
       ship: { shieldMax: 0, shieldRegen: 0, hullMax: 0 },
@@ -153,7 +160,9 @@ describe('hangar profile (design Section 7)', () => {
     const next = runWith('endless', hangar);
     expect(next.run.components).toMatchObject({ energyCell: 6, structuralIntegrity: 1 });
     expect(next.run.arsenal).toMatchObject({ energy: 347, energyCapacity: 347 });
-    expect(next.player.health).toMatchObject({ shield: 120, hull: 190, hullMax: 190 });
+    // The shield is the run's Capacitor now: older Shield Upgrades do not carry over.
+    const capacitor = config().arsenal.capacitor.stats.shieldCapacity.start;
+    expect(next.player.health).toMatchObject({ shield: capacitor, shieldMax: capacitor, hull: 190, hullMax: 190 });
   });
 
   it('carries counters into the next run through the snapshot', () => {
@@ -178,7 +187,7 @@ describe('hangar profile (design Section 7)', () => {
     store.write(STORAGE_KEYS.hangar, { version: 1, counters: {}, badges: ['FullBurst'], magazineCapacity: 20 });
     expect(loadProfile(store)).toEqual({
       version: 3,
-      counters: { blasterShots: 0, beamEnergy: 0, ionPulses: 0, starPowerSeconds: 0 },
+      counters: { blasterShots: 0, beamEnergy: 0, ionPulses: 0, starPowerSeconds: 0, shieldSeconds: 0, shieldRegained: 0, thrustSeconds: 0 },
       badges: ['FullBurst'],
       magazineCapacity: 20,
       energyCapacity: 0,

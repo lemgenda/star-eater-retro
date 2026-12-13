@@ -51,16 +51,12 @@ const componentSchema = z
 const endlessItem = z.object({ rarity: rarityLevel, consumable: z.boolean().optional() });
 
 export const endlessFileSchema = z.object({
-  shield: z
-    .object({
-      start: positive,
-      max: positive,
-      regen: positive,
-      upgradeStep: positive,
-      regenStep: positive,
-      maxRegen: positive,
-    })
-    .refine((s) => s.max >= s.start && s.maxRegen >= s.regen, { error: 'maximum below start' }),
+  /**
+   * Upper bounds of the shield in a stored ship record (older saves keep
+   * Shield Upgrades up to these). The shield itself is the Capacitor and the
+   * Regulator in data/arsenal.json.
+   */
+  shield: z.object({ max: positive, maxRegen: positive }),
   /** The hull's size is the Structural Integrity component; a Welding Set repairs `weldShare` of it. */
   hull: z.object({ weldShare: fraction }),
   /** Share of the shield's capacity one Star Energy restores. */

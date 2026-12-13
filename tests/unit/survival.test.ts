@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { collect, spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
 import { isEligible, rollTurn, updateSpawnTable } from '../../js/modules/collectables/spawn-table.ts';
 import { damageBoss, killEnemy, resolvePlayerHit } from '../../js/modules/combat/damage.ts';
-import { newHealthPool, regenPool, upgradeShield } from '../../js/modules/combat/health-pool.ts';
+import { newHealthPool, regenPool } from '../../js/modules/combat/health-pool.ts';
 import { hitDamage, sectorOf } from '../../js/modules/endless/endless-damage.ts';
 import { sectorCleared, sectorQuota } from '../../js/modules/endless/sector-flow.ts';
 import { survivalSystem } from '../../js/modules/endless/survival.ts';
@@ -15,7 +15,6 @@ import { config, newWorld } from '../helpers/world.ts';
 
 const rules = config().endless;
 const ENDLESS_START = campaignEnd(config()) + 1;
-const NO_SHIP = { shieldMax: 0, shieldRegen: 0, hullMax: 0 };
 
 function endlessWorld(level = ENDLESS_START): World {
   const w = newWorld({ mode: 'endless', startLevel: level });
@@ -44,31 +43,18 @@ function poolOf(w: World): HealthPool {
 }
 
 describe('health pool (design Section 5.1)', () => {
-  it('starts full at the base shield, the given hull, and keeps hangar shield upgrades', () => {
-    expect(newHealthPool(rules, NO_SHIP, 100)).toMatchObject({ shield: 100, shieldMax: 100, shieldRegen: 4, hull: 100, hullMax: 100 });
-    expect(newHealthPool(rules, { shieldMax: 200, shieldRegen: 6, hullMax: 900 }, 550)).toMatchObject({
-      shield: 200,
-      shieldRegen: 6,
-      hull: 550,
-      hullMax: 550,
-    });
+  it('starts full at the given shield and hull', () => {
+    expect(newHealthPool({ max: 50, regen: 1 }, 550)).toMatchObject({ shield: 50, shieldMax: 50, shieldRegen: 1, hull: 550, hullMax: 550 });
   });
 
-  it('regenerates the shield only while the Shield power-up is off, never the hull', () => {
-    const pool = newHealthPool(rules, NO_SHIP, 100);
+  it('regenerates the shield only while the Shield power-up is off, never the hull, and returns the HP regained', () => {
+    const pool = newHealthPool({ max: 100, regen: 4 }, 100);
     drain(pool, 150);
-    regenPool(pool, 2, false);
+    expect(regenPool(pool, 2, false)).toBe(0);
     expect(pool.shield).toBe(0);
-    regenPool(pool, 1.1, true);
+    expect(regenPool(pool, 1.1, true)).toBeCloseTo(4 * 1.1);
     expect(pool.shield).toBeCloseTo(4 * 1.1);
     expect(pool.hull).toBe(50);
-  });
-
-  it('caps Shield Upgrades at 500 and 20 per second', () => {
-    const pool = newHealthPool(rules, { shieldMax: 495, shieldRegen: 19.9, hullMax: 0 }, 100);
-    upgradeShield(pool, rules);
-    expect(pool.shieldMax).toBe(500);
-    expect(pool.shieldRegen).toBe(20);
   });
 });
 
@@ -86,12 +72,13 @@ describe('Endless damage (design Section 5.2)', () => {
 
   it('hits the hull instead of a life; the Shield power-up opens the shield pool (spec 20.4)', () => {
     const w = endlessWorld();
+    // A fresh run's shield is the Capacitor's start, 50 HP.
     expect(resolvePlayerHit(w, 'projectile', null, 10)).toBe('damaged');
-    expect(poolOf(w)).toMatchObject({ shield: 100, hull: 90.5 });
+    expect(poolOf(w)).toMatchObject({ shield: 50, hull: 90.5 });
     expect(w.player.lives).toBe(1);
     w.powers.shield.status = 'active';
     expect(resolvePlayerHit(w, 'projectile', null, 10)).toBe('absorbed');
-    expect(poolOf(w)).toMatchObject({ shield: 91, hull: 91.5 });
+    expect(poolOf(w)).toMatchObject({ shield: 41, hull: 91.5 });
   });
 
   it('still blocks every hit with the testing-only permanent shield', () => {
@@ -221,6 +208,8 @@ describe('Endless spawn table and ship pickups (design Section 9)', () => {
   it('repairs the hull, recharges the shield and raises Structural Integrity without a refill', () => {
     const w = endlessWorld();
     const pool = poolOf(w);
+    pool.shieldMax = 100;
+    pool.shield = 100;
     drain(pool, 160);
     collect(w, spawnCollectable(w, 'weldingSet', { x: 100, y: 100 }));
     expect(pool.hull).toBe(50);
@@ -232,7 +221,8 @@ describe('Endless spawn table and ship pickups (design Section 9)', () => {
     collect(w, spawnCollectable(w, 'hullPlate', { x: 100, y: 100 }));
     expect(pool.hullMax).toBe(280);
     expect(w.run.components.structuralIntegrity).toBe(2);
+    // A retired Shield Upgrade acts as Star Energy: the Capacitor sets the shield's size.
     collect(w, spawnCollectable(w, 'shieldUpgrade', { x: 100, y: 100 }));
-    expect(pool.shieldMax).toBe(110);
+    expect(pool).toMatchObject({ shield: 50, shieldMax: 100 });
   });
 });

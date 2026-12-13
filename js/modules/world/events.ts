@@ -55,7 +55,8 @@ export interface GameEvents {
   'powerup:unlocked': { id: RewardId };
   'radar:ping': { positions: readonly Vec2[]; lead: number };
   'freeze:started': { duration: number };
-  'ion:fired': { radius: number };
+  /** `secondary`: the Ionizer's follow-up ring, not a player pulse. */
+  'ion:fired': { radius: number; secondary: boolean };
   'weapon:unlocked': { weapon: 'starBlaster' };
   'weapon:fired': { weapon: 'starBlaster' | 'noseBeam'; pos: Vec2; angle: number };
   'shot:deflected': { pos: Vec2 };

@@ -6,6 +6,7 @@
 import type { MasteryTrack } from '../config/arsenal-schema.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { MASTERY_COUNTERS, type MasteryCounter } from '../../../shared/progress-contract.ts';
+import { usesForRank } from './mastery-curve.ts';
 
 export interface MasteryTrackRef {
   /** `<owner>.<stat>`, for example `starBlaster.range`. */
@@ -18,7 +19,7 @@ export interface MasteryTrackRef {
   readonly inCampaign: boolean;
 }
 
-/** A badge for reaching a number of uses that grows no stat (Dual Laser). */
+/** A badge for reaching a number of uses that grows no stat (the Dual Laser, at a rank of a track). */
 export interface MasteryMilestone {
   readonly id: string;
   readonly badge: string;
@@ -38,10 +39,16 @@ const SOURCES: Readonly<Record<MasteryCounter, MasterySource>> = {
     owner: 'noseBeam',
     inCampaign: false,
     tracks: (c) => c.arsenal.noseBeam.stats,
-    milestones: (c) => [c.arsenal.noseBeam.dualLaser],
+    milestones: (c) => {
+      const dual = c.arsenal.noseBeam.dualLaser;
+      return [{ badge: dual.badge, milestone: usesForRank(c.arsenal.noseBeam.stats[dual.track], dual.rank) }];
+    },
   },
   ionPulses: { owner: 'ionPulse', inCampaign: false, tracks: (c) => c.arsenal.ionPulse.stats, milestones: () => [] },
   starPowerSeconds: { owner: 'starPower', inCampaign: false, tracks: (c) => c.arsenal.starPower.stats, milestones: () => [] },
+  shieldSeconds: { owner: 'capacitor', inCampaign: false, tracks: (c) => c.arsenal.capacitor.stats, milestones: () => [] },
+  shieldRegained: { owner: 'regulator', inCampaign: false, tracks: (c) => c.arsenal.regulator.stats, milestones: () => [] },
+  thrustSeconds: { owner: 'rearJets', inCampaign: false, tracks: (c) => c.arsenal.rearJets.stats, milestones: () => [] },
 };
 
 /** The stat-free milestones fed by one counter. */

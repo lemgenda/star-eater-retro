@@ -7,7 +7,7 @@
 import { TOKEN_MAX, type TokenKind } from '../../../shared/progress-contract.ts';
 import type { CollectableKind } from '../config/schemas.ts';
 import { damageBoss } from '../combat/damage.ts';
-import { rechargeShield, repairHull, upgradeShield } from '../combat/health-pool.ts';
+import { rechargeShield, repairHull } from '../combat/health-pool.ts';
 import { endlessComponent, raiseComponent } from '../endless/components.ts';
 import { cancelAttack } from '../enemies/attacks.ts';
 import { addEnergy, growEnergy } from '../weapons/energy-cell.ts';
@@ -159,12 +159,16 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
       return 0;
     },
   },
-  /** Retired from the spawn tables (spec 20.3); kept so older saves still read. */
+  /**
+   * Retired from the spawn tables (spec 20.3); kept so older saves still
+   * read. The shield's size now comes from the Capacitor, so it acts as Star
+   * Energy.
+   */
   shieldUpgrade: {
     combo: false,
     apply: (world) => {
       withHealth(world, (pool) => {
-        upgradeShield(pool, world.config.endless);
+        rechargeShield(pool, world.config.endless.starEnergyShare * pool.shieldMax);
       });
       return 0;
     },

@@ -8,14 +8,11 @@ import { resolvePlayerHit } from '../../js/modules/combat/damage.ts';
 import { newHealthPool, resolveHit, type Absorption } from '../../js/modules/combat/health-pool.ts';
 import { absorptionOf } from '../../js/modules/endless/endless-damage.ts';
 import type { HealthPool } from '../../js/modules/world/types.ts';
-import { config, newWorld } from '../helpers/world.ts';
-
-const cfg = config();
-const NO_SHIP = { shieldMax: 0, shieldRegen: 0, hullMax: 0 };
+import { newWorld } from '../helpers/world.ts';
 
 /** Shield 50 of 100, hull 80 of 100. */
 function pool(): HealthPool {
-  const p = newHealthPool(cfg.endless, NO_SHIP, 100);
+  const p = newHealthPool({ max: 100, regen: 4 }, 100);
   p.shield = 50;
   p.hull = 80;
   return p;
@@ -110,6 +107,8 @@ describe('damage resolution in a run', () => {
     w.player.invulnerable = 0;
     const health = w.player.health;
     if (health === null) throw new Error('no pool');
+    health.shield = 100;
+    health.shieldMax = 100;
     const dt = 1 / 60;
     for (let i = 0; i < 60; i++) resolvePlayerHit(w, 'beam', null, 30 * dt, dt);
     expect(health.shield).toBeCloseTo(100 - 29);

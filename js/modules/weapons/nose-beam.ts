@@ -4,8 +4,10 @@
  * lasts, then the beam cools down. When a sweep ends an overheat roll may
  * lock it for `overheatLock` cooldowns. Every energy unit drawn counts
  * toward the beam's mastery; the reactor recharges the cell between
- * sweeps. With the Dual Laser badge two wing beams at
- * the best stats fire alongside, each drawing its own energy.
+ * sweeps. A sweep grows from the nose at its reach speed up to its range
+ * (spec 20.6). The Alien Laser unlocks the beam once per run. With the
+ * Dual Laser badge (damage rank 8) two wing beams at the best stats fire
+ * alongside, each drawing its own energy.
  */
 import { add, distPointSegment, fromAngle, scale } from '../core/vec2.ts';
 import { damageBossBy, damageEnemy } from '../combat/damage.ts';
@@ -26,15 +28,18 @@ export interface BeamSegment {
 
 const playing = (world: World): boolean => world.flow.phase === 'active' || world.flow.phase === 'bossFight';
 
-/** Whether this run can fire the beam at all: Endless Mode with an energy cell. */
+/** Whether this run can fire the beam at all: Endless Mode, the Alien Laser collected and an energy cell. */
 export const hasNoseBeam = (world: World): boolean =>
-  world.run.mode === 'endless' && world.run.arsenal.energyCapacity > 0;
+  world.run.mode === 'endless' && world.run.components.alienLaser > 0 && world.run.arsenal.energyCapacity > 0;
 
 export function resetBeam(beam: NoseBeamState): void {
   beam.status = 'ready';
   beam.timer = 0;
   beam.dual = false;
 }
+
+/** The beam's length this sweep: grown at its reach speed for the seconds fired, up to its range. */
+const reachOf = (world: World, stats: BeamStats): number => Math.min(stats.range, stats.reachSpeed * world.run.arsenal.beam.timer);
 
 function segment(world: World, stats: BeamStats, offset: number): BeamSegment {
   const p = world.player;
@@ -43,7 +48,7 @@ function segment(world: World, stats: BeamStats, offset: number): BeamSegment {
   const from = add(add(p.pos, scale(dir, world.config.rules.player.size / 2)), side);
   return {
     from,
-    to: add(from, scale(dir, stats.range)),
+    to: add(from, scale(dir, reachOf(world, stats))),
     width: stats.width,
     damagePerSecond: stats.damagePerSecond,
     energyUse: stats.energyUse,

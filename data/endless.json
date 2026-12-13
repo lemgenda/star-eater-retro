@@ -1,12 +1,5 @@
 {
-  "shield": {
-    "start": 100,
-    "max": 500,
-    "regen": 4,
-    "upgradeStep": 10,
-    "regenStep": 0.4,
-    "maxRegen": 20
-  },
+  "shield": { "max": 500, "maxRegen": 20 },
   "hull": { "weldShare": 0.1 },
   "starEnergyShare": 0.25,
   "damage": {

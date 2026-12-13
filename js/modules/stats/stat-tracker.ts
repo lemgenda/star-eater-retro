@@ -57,8 +57,8 @@ export class StatTracker {
       e.on('shot:hit', () => {
         this.add('hits.starBlaster');
       }),
-      e.on('ion:fired', () => {
-        this.add('skills.ionPulse');
+      e.on('ion:fired', (ev) => {
+        if (!ev.secondary) this.add('skills.ionPulse');
       }),
       e.on('player:damaged', (ev) => {
         this.add('damage.taken', ev.amount);

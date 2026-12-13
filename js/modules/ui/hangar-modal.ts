@@ -1,11 +1,12 @@
 /**
  * The Hangar screen (design Section 6 and 7): every mastery track with its
  * campaign value, its current Endless value, its best value at the
- * milestone, progress with the uses still needed, and the badge, read from
- * the hangar profile.
+ * milestone, its rank of 10 (spec 20.6), progress with the uses still
+ * needed, and the badge, read from the Endless run's hangar view.
  */
 import type { GameConfig } from '../config/game-config.ts';
-import { masteryFraction, masteryValue } from '../mastery/mastery-curve.ts';
+import { MASTERY_RANKS } from '../config/arsenal-schema.ts';
+import { masteryFraction, masteryRank, masteryValue } from '../mastery/mastery-curve.ts';
 import { masteryTracks, milestonesFor, type MasteryMilestone, type MasteryTrackRef } from '../mastery/mastery-tracks.ts';
 import type { HangarProfile } from '../profile/hangar-profile.ts';
 import { byId, make, setText } from './dom.ts';
@@ -25,7 +26,16 @@ const STAT_FORMAT: Readonly<Record<string, { readonly unit: string; readonly dig
   damagePerSecond: { unit: 'HP/s', digits: 0 },
   radius: { unit: 'px', digits: 0 },
   auraRadius: { unit: 'px', digits: 0 },
+  reachSpeed: { unit: 'px/s', digits: 0 },
+  expansionSpeed: { unit: 'px/s', digits: 0 },
+  push: { unit: 'px', digits: 0 },
+  shieldCapacity: { unit: 'HP', digits: 0 },
+  shieldRegen: { unit: 'HP/s', digits: 1 },
+  speedFactor: { unit: 'x', digits: 2 },
 };
+
+/** "3 / 10": a track's rank of the ten. */
+const rankText = (rank: number): string => `${rank.toString()} / ${MASTERY_RANKS.toString()}`;
 
 export class HangarModal {
   readonly dialog = byId('dlg-hangar', HTMLDialogElement);
@@ -75,7 +85,7 @@ export class HangarModal {
     const usesText = this.#label(`hangar.uses.${owner}`, { uses: count.format(uses) });
     table.append(make('caption', `${this.#label(`hangar.owner.${owner}`)}: ${usesText}`));
     const head = make('tr');
-    for (const key of ['hangar.stat', 'hangar.campaign', 'hangar.endless', 'hangar.best', 'hangar.progress', 'hangar.badge'] as const) {
+    for (const key of ['hangar.stat', 'hangar.campaign', 'hangar.endless', 'hangar.best', 'hangar.rank', 'hangar.progress', 'hangar.badge'] as const) {
       const th = make('th', t(key));
       th.scope = 'col';
       head.append(th);
@@ -98,6 +108,7 @@ export class HangarModal {
         make('td', ref.inCampaign ? this.#value(ref.stat, ref.track.start) : '-', 'num'),
         make('td', this.#value(ref.stat, masteryValue(ref.track, n, exponent)), 'num'),
         make('td', this.#value(ref.stat, ref.track.best), 'num'),
+        make('td', rankText(masteryRank(ref.track, n)), 'num'),
         progress,
         badgeCell,
       );
@@ -129,6 +140,7 @@ export class HangarModal {
       name,
       make('td', '-', 'num'),
       make('td', t(earned ? 'hangar.earned' : 'hangar.locked'), 'num'),
+      make('td', '-', 'num'),
       make('td', '-', 'num'),
       make('td', this.#progress(uses, ms.milestone, percent), 'num'),
       badgeCell,

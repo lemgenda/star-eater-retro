@@ -332,6 +332,14 @@ What the decisions mean:
   shield model of spec 20.4. A-01 stands: no fairness invariant broke.
   Continuous damage applies DA, the repair and the least hull cost per
   second.
+- **Stage 6 (v0.44.0)** reworked mastery: the agreed tracks with ten
+  ranks each, the Capacitor, Regulator and Rear Jets with their
+  counters, beam reach growth, the four Ion Pulse tracks with the wide
+  ring and the secondary ring, and the Alien Laser as the beam's
+  unlock. The beam goals are the pack's divided by 100 (design Section
+  2.2); a fresh run's 50 HP shield lowers the early survival targets
+  (spec 20.6). The extra blasters and the rearward beam sweep wait for
+  the modular ship (Stage 7).
 - **A-01** stays as the pack wrote it (hits below DA bypass the shield)
   unless Stage 5 tests show it breaks a fairness invariant; then it
   goes back to the owner.

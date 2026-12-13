@@ -106,66 +106,106 @@ Formula (`js/modules/mastery/mastery-curve.ts`), with `n` uses, milestone
 value(n) = start + (best - start) * min(1, n / N) ^ e
 ```
 
-At 10 % of the milestone a track has 25.1 % of its gain, at 25 % it has
+At 10 % of the goal a track has 25.1 % of its gain, at 25 % it has
 43.5 %, at 50 % it has 66.0 %. A badge is awarded when `n >= N`.
 
-Counters (`shared/progress-contract.ts`, `MASTERY_COUNTERS`), all
-counted in both modes:
+Ranks (since v0.44.0, spec 20.6): every track shows a rank from 0 to 10,
+one per tenth of its goal, `rank = min(10, floor(10 * n / N))`
+(`masteryRank`); the Rank column below gives the uses per rank. The
+value stays continuous; the rank is what the Hangar shows. All tracks
+of one counter progress at once.
 
-| Counter            | One use is               | Recorded in          |
-| ------------------ | ------------------------ | -------------------- |
-| `blasterShots`     | one shot fired           | `star-blaster.ts`    |
-| `beamEnergy`       | one energy unit drawn    | `nose-beam.ts`       |
-| `ionPulses`        | one Ion Pulse fired      | `powerup-system.ts`  |
-| `starPowerSeconds` | one second of Star Power | `star-power-aura.ts` |
+Counters (`shared/progress-contract.ts`, `MASTERY_COUNTERS`). The four
+weapon counters count in both modes; the three ship counters count in
+Endless only. Every counter belongs to the one Endless run and resets
+with it (`run.resetMastery`).
 
-| Track                       | Start | 10 %  | 50 %  | Best  | Milestone |
-| --------------------------- | ----- | ----- | ----- | ----- | --------- |
-| `starBlaster.range`         | 200   | 519   | 1,038 | 1,470 | 10,000    |
-| `starBlaster.fireInterval`  | 1     | 0.774 | 0.406 | 0.1   | 15,000    |
-| `starBlaster.bulletSpeed`   | 400   | 701   | 1,192 | 1,600 | 20,000    |
-| `starBlaster.damage`        | 10    | 18    | 30    | 40    | 25,000    |
-| `noseBeam.range`            | 300   | 594   | 1,072 | 1,470 | 5,000     |
-| `noseBeam.width`            | 6     | 10.5  | 17.9  | 24    | 6,500     |
-| `noseBeam.energyUse`        | 10    | 8.49  | 6.04  | 4     | 9,000     |
-| `noseBeam.overheatChance`   | 0.25  | 0.195 | 0.105 | 0.03  | 13,000    |
-| `noseBeam.duration`         | 2     | 3.00  | 4.64  | 6     | 19,000    |
-| `noseBeam.cooldown`         | 8     | 6.49  | 4.04  | 2     | 28,000    |
-| `noseBeam.damagePerSecond`  | 30    | 52.6  | 89.4  | 120   | 40,000    |
-| `ionPulse.damage`           | 20    | 40    | 73    | 100   | 400       |
-| `ionPulse.radius`           | 225   | 269   | 340   | 400   | 250       |
-| `starPower.damagePerSecond` | 50    | 87.7  | 149   | 200   | 1,200     |
-| `starPower.auraRadius`      | 24    | 33.0  | 47.8  | 60    | 800       |
+| Counter            | One use is                | Recorded in          |
+| ------------------ | ------------------------- | -------------------- |
+| `blasterShots`     | one shot fired            | `star-blaster.ts`    |
+| `beamEnergy`       | one energy unit drawn     | `nose-beam.ts`       |
+| `ionPulses`        | one Ion Pulse fired       | `powerup-system.ts`  |
+| `starPowerSeconds` | one second of Star Power  | `star-power-aura.ts` |
+| `shieldSeconds`    | one second, Shield active | `survival.ts`        |
+| `shieldRegained`   | one shield HP regained    | `survival.ts`        |
+| `thrustSeconds`    | one second of thrust      | `player-system.ts`   |
+
+Secondary Ion Pulse rings, pickups and refused fire never count.
+
+| Track                       | Start | 10 %  | 50 %  | Best  | Goal   | Rank  |
+| --------------------------- | ----- | ----- | ----- | ----- | ------ | ----- |
+| `starBlaster.range`         | 200   | 519   | 1,038 | 1,470 | 15,000 | 1,500 |
+| `starBlaster.fireInterval`  | 1     | 0.774 | 0.406 | 0.1   | 10,000 | 1,000 |
+| `starBlaster.bulletSpeed`   | 400   | 701   | 1,192 | 1,600 | 20,000 | 2,000 |
+| `starBlaster.damage`        | 10    | 17.5  | 29.8  | 40    | 25,000 | 2,500 |
+| `noseBeam.range`            | 300   | 594   | 1,072 | 1,470 | 4,500  | 450   |
+| `noseBeam.width`            | 6     | 10.5  | 17.9  | 24    | 3,000  | 300   |
+| `noseBeam.energyUse`        | 10    | 8.49  | 6.04  | 4     | 10,500 | 1,050 |
+| `noseBeam.overheatChance`   | 0.25  | 0.195 | 0.105 | 0.03  | 13,000 | 1,300 |
+| `noseBeam.duration`         | 2     | 3     | 4.64  | 6     | 19,000 | 1,900 |
+| `noseBeam.cooldown`         | 8     | 6.49  | 4.04  | 2     | 15,750 | 1,575 |
+| `noseBeam.damagePerSecond`  | 30    | 52.6  | 89.4  | 120   | 27,500 | 2,750 |
+| `noseBeam.reachSpeed`       | 600   | 1,052 | 1,788 | 2,400 | 6,750  | 675   |
+| `ionPulse.radius`           | 300   | 369   | 482   | 576   | 5,000  | 500   |
+| `ionPulse.expansionSpeed`   | 400   | 601   | 928   | 1,200 | 7,500  | 750   |
+| `ionPulse.damage`           | 20    | 40.1  | 72.8  | 100   | 15,000 | 1,500 |
+| `ionPulse.push`             | 0     | 40.2  | 106   | 160   | 15,000 | 1,500 |
+| `ionPulse.cooldown`         | 20    | 17.5  | 13.4  | 10    | 25,000 | 2,500 |
+| `starPower.damagePerSecond` | 50    | 87.7  | 149   | 200   | 1,200  | 120   |
+| `starPower.auraRadius`      | 24    | 33    | 47.8  | 60    | 800    | 80    |
+| `capacitor.shieldCapacity`  | 50    | 163   | 347   | 500   | 3,600  | 360   |
+| `regulator.shieldRegen`     | 1     | 3.26  | 6.94  | 10    | 25,000 | 2,500 |
+| `rearJets.speedFactor`      | 1     | 1.5   | 2.32  | 3     | 7,200  | 720   |
+
+The beam goals are the prompt pack's (spec 20.6) divided by 100, as
+design Section 2.2 decided for every beam goal: the reactor alone
+reaches them in 0.4 to 3.8 hours. Overheat chance and sweep duration
+keep their goals (D-09).
 
 Notes on the logic:
 
 - StarBlaster damage is rounded to a whole number.
+- The Nose Beam fires only in Endless Mode and only after the Alien
+  Laser is collected (once per run, eligible at Structural Integrity
+  level 5). A sweep grows from the nose at `reachSpeed` up to `range`.
+  It overheats with `overheatChance` per sweep and then locks for 3
+  cooldowns (`overheatLock`).
 - Ion Pulse in Endless never goes below the extended campaign values
-  (radius 300, damage 20); its cooldown stays 20 s.
+  (radius 300, damage 20, cooldown 20 s). The ring takes
+  `radius / expansionSpeed` seconds to expand and pushes each enemy it
+  reaches `push` pixels outward. Frequency Modulator (expansion speed)
+  rank 10 adds 64 px of radius (`wideRing`). Ionizer (damage and push)
+  rank 10 adds a secondary ring at half damage and push, 0.3 s after
+  the first ends, and 15 % more cooldown (`secondary`).
 - Star Power in Endless burns everything inside its aura at the
   damage per second; in the campaign it kills on contact instead.
-- The Nose Beam fires only in Endless Mode. It overheats with
-  `overheatChance` per sweep and then locks for 3 s (`overheatLock`).
+- The Capacitor is the shield's capacity and the Regulator its
+  regeneration per second (spec 20.4); the Rear Jets multiply top speed
+  and thrust in Endless only (D-11).
 
 ### 2.3 Mastery Badges
 
-| Badge             | Track or milestone         | Uses   |
-| ----------------- | -------------------------- | ------ |
-| `UltraLongRange`  | `starBlaster.range`        | 10,000 |
-| `FullBurst`       | `starBlaster.fireInterval` | 15,000 |
-| `SupersonicAmmo`  | `starBlaster.bulletSpeed`  | 20,000 |
-| `StarCoreAmmo`    | `starBlaster.damage`       | 25,000 |
-| `LongBeam`        | `noseBeam.range`           | 5,000  |
-| `WideBeam`        | `noseBeam.width`           | 6,500  |
-| `EnergyEfficient` | `noseBeam.energyUse`       | 9,000  |
-| `HeatSink`        | `noseBeam.overheatChance`  | 13,000 |
-| `LongSweep`       | `noseBeam.duration`        | 19,000 |
-| `HotThenNot`      | `noseBeam.cooldown`        | 28,000 |
-| `IntenseHeat`     | `noseBeam.damagePerSecond` | 40,000 |
-| `DualLaser`       | `noseBeam` milestone       | 75,000 |
+Badge ids are kept; no badge was retired in v0.44.0, and an earned
+badge is never taken away.
 
-`DualLaser` grows no stat: it adds two wing beams that always fire at
-the best value of every beam track (`wingBeamStats`).
+| Badge             | Track or milestone            | Uses   |
+| ----------------- | ----------------------------- | ------ |
+| `UltraLongRange`  | `starBlaster.range`           | 15,000 |
+| `FullBurst`       | `starBlaster.fireInterval`    | 10,000 |
+| `SupersonicAmmo`  | `starBlaster.bulletSpeed`     | 20,000 |
+| `StarCoreAmmo`    | `starBlaster.damage`          | 25,000 |
+| `LongBeam`        | `noseBeam.range`              | 4,500  |
+| `WideBeam`        | `noseBeam.width`              | 3,000  |
+| `EnergyEfficient` | `noseBeam.energyUse`          | 10,500 |
+| `HeatSink`        | `noseBeam.overheatChance`     | 13,000 |
+| `LongSweep`       | `noseBeam.duration`           | 19,000 |
+| `HotThenNot`      | `noseBeam.cooldown`           | 15,750 |
+| `IntenseHeat`     | `noseBeam.damagePerSecond`    | 27,500 |
+| `DualLaser`       | `noseBeam.damagePerSecond` r8 | 22,000 |
+
+`DualLaser` grows no stat: it comes with rank 8 of the beam damage track
+and adds two wing beams that always fire at the best value of every
+beam track (`wingBeamStats`).
 
 ### 2.4 Ship Components (Component)
 
@@ -237,18 +277,11 @@ the opening choice since v0.33.0 (audit findings E-01, E-02).
 
 ## 3. Planned (Not Implemented)
 
-Approved direction from `docs/game-design-spec.md`, Section 20. These
-ids are reserved; the components and their parts exist since v0.42.0
-(Section 2.4), the rest wait for later stages.
-
-| Planned id        | Kind    | Replaces or extends       |
-| ----------------- | ------- | ------------------------- |
-| `shieldCapacitor` | mastery | `shieldUpgrade` capacity  |
-| `shieldRegulator` | mastery | `shieldUpgrade` regen     |
-| `rearJets`        | mastery | new                       |
-| `shieldSeconds`   | counter | new mastery counter       |
-| `shieldRegained`  | counter | new mastery counter       |
-| `thrustSeconds`   | counter | new mastery counter       |
+Approved direction from `docs/game-design-spec.md`, Section 20. The
+components and their parts exist since v0.42.0 (Section 2.4); the
+Capacitor, the Regulator, the Rear Jets and their counters since
+v0.44.0 (Section 2.2). The modular ship layers and the presentation
+styles wait for later stages.
 
 With one Endless run per player (Section 20.2 of the spec), components,
 capacities and mastery are run state, and the hangar no longer keeps

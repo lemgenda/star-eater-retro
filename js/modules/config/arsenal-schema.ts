@@ -19,6 +19,11 @@ const masteryTrackSchema = z
   })
   .refine((t) => t.start !== t.best, { error: 'start and best must differ' });
 
+/** Ranks shown per track: rank r of 10 is reached at r tenths of the goal. */
+export const MASTERY_RANKS = 10;
+
+const rank = z.int().min(1).max(MASTERY_RANKS);
+
 export const arsenalFileSchema = z.object({
   /** Exponent of the shared growth curve; below 1 front-loads growth. */
   masteryExponent: z.number().gt(0).max(1),
@@ -65,13 +70,38 @@ export const arsenalFileSchema = z.object({
       duration: masteryTrackSchema,
       cooldown: masteryTrackSchema,
       damagePerSecond: masteryTrackSchema,
+      /** Pixels per second the beam grows toward its reach at the start of a sweep. */
+      reachSpeed: masteryTrackSchema,
     }),
-    dualLaser: z.object({ milestone: positive, badge: z.string().regex(/^[A-Z][A-Za-z]+$/) }),
+    /** The wing-tip lasers come with this rank of the damage track (spec 20.6). */
+    dualLaser: z.object({ track: z.literal('damagePerSecond'), rank, badge: z.string().regex(/^[A-Z][A-Za-z]+$/) }),
   }),
-  ionPulse: z.object({ stats: z.object({ damage: masteryTrackSchema, radius: masteryTrackSchema }) }),
+  ionPulse: z.object({
+    stats: z.object({
+      radius: masteryTrackSchema,
+      expansionSpeed: masteryTrackSchema,
+      damage: masteryTrackSchema,
+      /** Pixels an enemy is pushed outward by the ring. */
+      push: masteryTrackSchema,
+      cooldown: masteryTrackSchema,
+    }),
+    /** Frequency Modulator top rank: the ring reaches `radius` pixels further. */
+    wideRing: z.object({ track: z.literal('expansionSpeed'), rank, radius: positive }),
+    /**
+     * Ionizer top rank: a second ring at `share` of the damage and push,
+     * `delay` seconds after the first ends, with `cooldownAdd` more cooldown.
+     */
+    secondary: z.object({ track: z.literal('damage'), rank, delay: positive, share: fraction, cooldownAdd: fraction }),
+  }),
   starPower: z.object({
     stats: z.object({ damagePerSecond: masteryTrackSchema, auraRadius: masteryTrackSchema }),
   }),
+  /** Shield Integrity Capacitor: shield HP, from seconds with the Shield power-up active. */
+  capacitor: z.object({ stats: z.object({ shieldCapacity: masteryTrackSchema }) }),
+  /** Shield Regulator: shield HP regained per second, from the shield HP regained. */
+  regulator: z.object({ stats: z.object({ shieldRegen: masteryTrackSchema }) }),
+  /** Rear Jets (Endless only): top speed and thrust factor, from seconds of thrust. */
+  rearJets: z.object({ stats: z.object({ speedFactor: masteryTrackSchema }) }),
 });
 
 export type ArsenalRules = z.infer<typeof arsenalFileSchema>;

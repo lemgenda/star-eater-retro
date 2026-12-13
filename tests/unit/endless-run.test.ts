@@ -22,7 +22,7 @@ const OPTIONS = { disableInversion: false };
 
 /** A hangar from before the one-run change: upgrades, capacities and mastery. */
 const LEGACY: HangarSnapshot = {
-  counters: { blasterShots: 5_000, beamEnergy: 0, ionPulses: 0, starPowerSeconds: 0 },
+  counters: { blasterShots: 5_000, beamEnergy: 0, ionPulses: 0, starPowerSeconds: 0, shieldSeconds: 0, shieldRegained: 0, thrustSeconds: 0 },
   badges: ['FullBurst'],
   magazineCapacity: 40,
   energyCapacity: 150,
@@ -102,13 +102,13 @@ describe('the session and the one Endless run', () => {
     storeLegacy(store);
     const s = session(store);
     await s.start({ mode: 'endless', assist: false, name: 'Ace', options: OPTIONS });
-    expect(s.world?.player.health).toMatchObject({ shieldMax: 200, hullMax: 190 });
+    expect(s.world?.player.health).toMatchObject({ shieldMax: cfg.arsenal.capacitor.stats.shieldCapacity.start, hullMax: 190 });
     expect(s.world?.run.mastery.counters.blasterShots).toBe(5_000);
     choosePerk(s);
     expect(s.endlessRun.snapshot?.mode).toBe('endless');
     s.quitToTitle();
     await s.start({ mode: 'endless', assist: false, name: 'Ace', options: OPTIONS });
-    expect(s.world?.player.health).toMatchObject({ shieldMax: cfg.endless.shield.start, hullMax: cfg.endless.components.structuralIntegrity.base });
+    expect(s.world?.player.health).toMatchObject({ shieldMax: cfg.arsenal.capacitor.stats.shieldCapacity.start, hullMax: cfg.endless.components.structuralIntegrity.base });
     expect(s.world?.run.mastery.counters.blasterShots).toBe(0);
     expect(s.world?.run.mastery.badges.has('FullBurst')).toBe(true);
   });

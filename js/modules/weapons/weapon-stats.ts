@@ -36,6 +36,8 @@ export interface BeamStats {
   readonly duration: number;
   readonly cooldown: number;
   readonly damagePerSecond: number;
+  /** Pixels per second the beam grows toward `range` during a sweep. */
+  readonly reachSpeed: number;
 }
 
 /** Current Nose Beam stats from the `beamEnergy` counter; the beam fires only in Endless Mode. */
@@ -51,6 +53,7 @@ export function beamStats(world: World): BeamStats {
     duration: value(s.duration),
     cooldown: value(s.cooldown),
     damagePerSecond: value(s.damagePerSecond),
+    reachSpeed: value(s.reachSpeed),
   };
 }
 
@@ -65,5 +68,6 @@ export function wingBeamStats(world: World): BeamStats {
     duration: s.duration.best,
     cooldown: s.cooldown.best,
     damagePerSecond: s.damagePerSecond.best,
+    reachSpeed: s.reachSpeed.best,
   };
 }

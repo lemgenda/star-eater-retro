@@ -177,9 +177,10 @@ once from `takeDamage` (`js/modules/endless/endless-damage.ts`):
    costs at least `minHull` (1).
 
 Beams and hazards are continuous: absorption, repair and `minHull` apply
-per second, scaled by the tick. The shield regenerates while the
-power-up is off; the campaign keeps one life per hit and its Shield
-still blocks everything.
+per second, scaled by the tick. The shield's capacity is the
+Capacitor and it regenerates at the Regulator's rate while the power-up
+is off (mastery, since v0.44.0); the campaign keeps one life per hit
+and its Shield still blocks everything.
 
 | Source       | Base     | Notes                        |
 | ------------ | -------- | ---------------------------- |

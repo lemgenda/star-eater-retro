@@ -21,6 +21,9 @@ const COUNTER_TEXT: Readonly<Record<MasteryCounter, StringKey>> = {
   beamEnergy: 'summary.beamEnergy',
   ionPulses: 'summary.ionPulses',
   starPowerSeconds: 'summary.starPowerSeconds',
+  shieldSeconds: 'summary.shieldSeconds',
+  shieldRegained: 'summary.shieldRegained',
+  thrustSeconds: 'summary.thrustSeconds',
 };
 
 export interface SummaryLine {

@@ -6,6 +6,7 @@ import { componentValue, componentsFromHangar } from '../endless/components.ts';
 import type { ComponentId } from '../config/endless-schema.ts';
 import { EventBus } from '../core/event-bus.ts';
 import { Rng } from '../core/rng.ts';
+import { shieldSize } from '../endless/ship-mastery.ts';
 import { newHealthPool } from '../combat/health-pool.ts';
 import { EMPTY_HANGAR, newMastery } from '../mastery/mastery-tracker.ts';
 import { planLevel } from '../progression/level-planner.ts';
@@ -195,12 +196,13 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       plan: planLevel(config, level, rng),
     },
     flow: { phase: 'intro', timer: config.rules.levelFlow.intro },
-    player: newPlayer(config, endless ? 1 : lives, endless ? newHealthPool(config.endless, hangar.ship, sized('structuralIntegrity')) : null),
+    player: newPlayer(config, endless ? 1 : lives, endless ? newHealthPool(shieldSize(config, hangar.counters), sized('structuralIntegrity')) : null),
     powers: {
       shield: newPower(unlocks.has('shield')),
       ionPulse: newPower(unlocks.has('ionPulse')),
       ring: null,
       pulseCounter: 0,
+      secondaryIn: null,
     },
     enemies: [],
     projectiles: [],
@@ -244,6 +246,7 @@ export function clearArena(world: World): void {
   world.director.respawnPause = 0;
   world.director.slots.fill(null);
   world.powers.ring = null;
+  world.powers.secondaryIn = null;
   world.freeze = 0;
   world.bossSlow = 0;
   world.player.warped = 0;

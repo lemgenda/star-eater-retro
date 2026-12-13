@@ -8,6 +8,8 @@
  */
 import { turnToward, wrapAngle } from '../core/math.ts';
 import { valueOf } from '../endless/components.ts';
+import { jetFactor } from '../endless/ship-mastery.ts';
+import { recordUse } from '../mastery/mastery-tracker.ts';
 import { clampToArena } from '../world/arena.ts';
 import type { System, World } from '../world/types.ts';
 
@@ -40,14 +42,15 @@ function fly(world: World, dt: number): { x: number; y: number } {
   } else {
     p.thrust = 0;
   }
-  const push = p.thrust * physics.thrust;
+  const jets = jetFactor(world);
+  const push = p.thrust * physics.thrust * jets;
   let vx = p.vel.x + (Math.cos(p.facing) * push + physics.gravity.x) * dt;
   let vy = p.vel.y + (Math.sin(p.facing) * push + physics.gravity.y) * dt;
   const keep = Math.max(0, 1 - (amount > 0 ? physics.drag : physics.brakeDrag * driftDamping(world)) * dt);
   vx *= keep;
   vy *= keep;
   const speed = Math.hypot(vx, vy);
-  const max = world.config.rules.player.maxSpeed;
+  const max = world.config.rules.player.maxSpeed * jets;
   if (speed > max) {
     vx *= max / speed;
     vy *= max / speed;
@@ -71,6 +74,9 @@ export const playerSystem: System = {
       return;
     }
     const vel = fly(world, dt);
+    // Rear Jets mastery: seconds of thrust during Endless play (spec 20.3).
+    const playing = phase === 'active' || phase === 'bossFight';
+    if (playing && world.run.mode === 'endless' && p.thrust > 0) recordUse(world, 'thrustSeconds', dt);
     const next = { x: p.pos.x + vel.x * dt, y: p.pos.y + vel.y * dt };
     const rules = world.config.rules;
     const clamped = clampToArena(rules, next, rules.player.hurtRadius);

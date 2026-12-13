@@ -3,6 +3,8 @@
  * derives play-time targets from the data files, so tuning a number cannot
  * silently break the design. Hours are hours of Endless play.
  */
+import { shieldSize } from '../../js/modules/endless/ship-mastery.ts';
+import { EMPTY_HANGAR } from '../../js/modules/mastery/mastery-tracker.ts';
 import { describe, expect, it } from 'vitest';
 import type { SpawnTableItem } from '../../js/modules/config/spawn-tables.ts';
 import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
@@ -11,7 +13,7 @@ import { absorptionOf, hitDamage } from '../../js/modules/endless/endless-damage
 import { campaignEnd, planLevel } from '../../js/modules/progression/level-planner.ts';
 import type { HealthPool, World } from '../../js/modules/world/types.ts';
 
-const NO_SHIP = { shieldMax: 0, shieldRegen: 0, hullMax: 0 };
+
 import { appearanceInterval, componentTelemetry } from '../helpers/component-telemetry.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
@@ -42,11 +44,11 @@ describe('economy: milestone hours (design Sections 2.1 and 2.2)', () => {
     expect(Math.max(...blasterMilestones) / fabricatorPerHour).toBeLessThanOrEqual(14);
   });
 
-  it('the reactor alone brings the beam badges, Dual Laser included, within 0.5 to 11 hours', () => {
+  it('the reactor alone brings every beam goal within 0.4 to 4 hours (spec 20.6)', () => {
     const reactorPerHour = cfg.arsenal.noseBeam.energy.reactorRegen * HOUR;
-    const beam = [...Object.values(cfg.arsenal.noseBeam.stats).map((s) => s.milestone), cfg.arsenal.noseBeam.dualLaser.milestone];
-    expect(Math.min(...beam) / reactorPerHour).toBeGreaterThanOrEqual(0.5);
-    expect(Math.max(...beam) / reactorPerHour).toBeLessThanOrEqual(11);
+    const beam = Object.values(cfg.arsenal.noseBeam.stats).map((s) => s.milestone);
+    expect(Math.min(...beam) / reactorPerHour).toBeGreaterThanOrEqual(0.4);
+    expect(Math.max(...beam) / reactorPerHour).toBeLessThanOrEqual(4);
   });
 
   // Spec 20.3 (P-06) made Bullets rarity 2 and Ammo Boxes rarity 5: the 5 percent of design Section 2.1 became 7.
@@ -96,12 +98,25 @@ describe('survival: time to death per sector (design Section 5, spec 20.5)', () 
     return hits - 1;
   }
 
-  const fresh = (): HealthPool => newHealthPool(cfg.endless, NO_SHIP, hull.base);
+  const fresh = (): HealthPool => newHealthPool(shieldSize(cfg, EMPTY_HANGAR.counters), hull.base);
 
-  it('a fresh ship with its Shield up survives at least 10 enemy bullets up to sector 100', () => {
-    for (const sector of [1, 50, 100]) {
+  /**
+   * A ship whose Capacitor has a tenth of its goal: about six minutes with
+   * the Shield power-up on, so its shield has grown from 50 to about 160 HP.
+   */
+  const early = (): HealthPool => {
+    const capacitor = cfg.arsenal.capacitor.stats.shieldCapacity;
+    return newHealthPool(shieldSize(cfg, { ...EMPTY_HANGAR.counters, shieldSeconds: capacitor.milestone / 10 }), hull.base);
+  };
+
+  it('a fresh ship with its Shield up survives at least 10 enemy bullets up to sector 50', () => {
+    for (const sector of [1, 50]) {
       expect(hitsToDestroy(worldAtSector(sector), 'bullet', fresh())).toBeGreaterThanOrEqual(10);
     }
+  });
+
+  it('with a tenth of the Capacitor goal it survives at least 10 enemy bullets up to sector 100', () => {
+    expect(hitsToDestroy(worldAtSector(100), 'bullet', early())).toBeGreaterThanOrEqual(10);
   });
 
   it('a fully upgraded ship survives at least 20 enemy bullets at sector 300', () => {
@@ -109,12 +124,13 @@ describe('survival: time to death per sector (design Section 5, spec 20.5)', () 
     for (const id of ['structuralIntegrity', 'armourPlating', 'shieldGenerators'] as const) {
       w.run.components[id] = cfg.endless.components[id].levels;
     }
-    const pool = newHealthPool(cfg.endless, { shieldMax: cfg.endless.shield.max, shieldRegen: 0, hullMax: 0 }, top);
+    const pool = newHealthPool({ max: cfg.arsenal.capacitor.stats.shieldCapacity.best, regen: 0 }, top);
     expect(hitsToDestroy(w, 'bullet', pool)).toBeGreaterThanOrEqual(20);
   });
 
-  it('a fresh ship with its Shield up survives at least 4 boss contacts at sector 1', () => {
-    expect(hitsToDestroy(worldAtSector(1), 'bossContact', fresh())).toBeGreaterThanOrEqual(4);
+  it('a fresh ship with its Shield up survives at least 3 boss contacts at sector 1, and 4 with a tenth of the Capacitor goal', () => {
+    expect(hitsToDestroy(worldAtSector(1), 'bossContact', fresh())).toBeGreaterThanOrEqual(3);
+    expect(hitsToDestroy(worldAtSector(1), 'bossContact', early())).toBeGreaterThanOrEqual(4);
   });
 
   it('the mastered gun keeps the weakest enemy at two shots or fewer up to sector 100', () => {

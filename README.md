@@ -34,6 +34,50 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.44.0] - 2026-12-13
+
+#### Features & Architecture (v0.44.0)
+
+- **[FEAT] Weapon Mastery Ranks, Ship Mastery and the Alien Laser
+  (Prompt Pack Stage 6)**
+  (`data/arsenal.json`, `js/modules/mastery/`,
+  `js/modules/endless/ship-mastery.ts`,
+  `js/modules/powerups/power-stats.ts`,
+  `js/modules/powerups/powerup-system.ts`,
+  `js/modules/weapons/nose-beam.ts`, `js/modules/ui/hangar-modal.ts`,
+  `shared/progress-contract.ts`)
+  - **Mechanism**: every mastery track shows a rank from 0 to 10,
+    `min(10, floor(10 n / N))`, while its value stays on the curve; the
+    Hangar has a Rank column. StarBlaster goals follow D-08 (rate
+    10,000, range 15,000). The beam gains a reach-growth track (a sweep
+    grows from the nose at 600 to 2,400 px/s), needs the Alien Laser
+    (once per run), and the Dual Laser comes with beam damage rank 8.
+    The Ion Pulse has four tracks (radius 300 to 576 px, expansion 400
+    to 1,200 px/s, damage 20 to 100 with a push of 0 to 160 px, cooldown
+    20 to 10 s); expansion rank 10 adds 64 px of radius and damage rank
+    10 a half-strength secondary ring 0.3 s after the first, with 15 %
+    more cooldown. Three counters join `MASTERY_COUNTERS`, counted in
+    Endless only: `shieldSeconds` grows the Shield Integrity Capacitor
+    (shield 50 to 500 HP), `shieldRegained` the Shield Regulator (1 to
+    10 HP/s), `thrustSeconds` the Rear Jets (top speed and thrust x1 to
+    x3).
+  - **Control Planes**: Endless combat and flight, the Hangar, the run
+    summary, the manuals and spec pages, the upgrades manifest.
+  - **Invariants & Config**: the beam goals are the pack's divided by
+    100, as design Section 2.2 decided for every beam goal (3,000 to
+    27,500 energy, 0.4 to 3.8 hours on the reactor); overheat and
+    duration keep theirs. Badge ids are kept and none is retired.
+    Secondary rings, pickups and refused fire never count. The campaign
+    keeps start values and the Rear Jets act in Endless only: F1 to F11
+    pass. A fresh run's shield is 50 HP, so the balance guard now asks
+    a fresh ship for 10 bullets up to sector 50 and 3 boss contacts,
+    and a ship with a tenth of the Capacitor goal for 10 bullets at
+    sector 100 and 4 boss contacts. Older Shield Upgrades no longer
+    carry into a run; a retired Shield Upgrade pickup acts as Star
+    Energy. The new counters default to 0 in stored profiles and saves,
+    so no format or API version changes.
+  - **Status**: `ACTIVE`
+
 ### [v0.43.0] - 2026-12-13
 
 #### Features & Architecture (v0.43.0)
