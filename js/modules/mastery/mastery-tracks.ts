@@ -5,7 +5,7 @@
  */
 import type { MasteryTrack } from '../config/arsenal-schema.ts';
 import type { GameConfig } from '../config/game-config.ts';
-import { MASTERY_COUNTERS, type MasteryCounter } from '../world/types.ts';
+import { MASTERY_COUNTERS, type MasteryCounter } from '../../../shared/progress-contract.ts';
 
 export interface MasteryTrackRef {
   /** `<owner>.<stat>`, for example `starBlaster.range`. */

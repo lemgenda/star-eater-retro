@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Effects, WRECK_TIME } from '../../js/modules/render/effects.ts';
 import { Exhaust, flameColor, type ExhaustSource } from '../../js/modules/render/exhaust.ts';
+import { flashAlpha } from '../../js/modules/render/renderer.ts';
 
 const source = (thrust: number): ExhaustSource => ({
   pos: { x: 100, y: 100 },
@@ -78,5 +79,13 @@ describe('boss death sequence', () => {
     const fx = new Effects();
     fx.starPowerBurst({ x: 10, y: 10 });
     expect(fx.rings.length).toBe(2);
+  });
+});
+
+describe('boss-defeat flash', () => {
+  it('keeps the full flash by default and softens it only for players who opt in to reduced motion', () => {
+    expect(flashAlpha(1, false)).toBe(0.55);
+    expect(flashAlpha(1, true)).toBeLessThan(0.2);
+    expect(flashAlpha(0, false)).toBe(0);
   });
 });

@@ -2,6 +2,8 @@ import { resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import { loadEnv } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { PAGES } from './tooling/pages.ts';
+import { siteMeta, siteUrl } from './tooling/site-meta.ts';
 
 const assetDir = (name: string): string => {
   if (name.endsWith('.css')) return 'css';
@@ -39,7 +41,9 @@ function contentSecurityPolicy(mode: string): Plugin {
 
 export default defineConfig(({ mode }) => ({
   base: './',
-  plugins: [contentSecurityPolicy(mode)],
+  // Several real pages, no client router: a missing file is a 404, not index.html.
+  appType: 'mpa',
+  plugins: [contentSecurityPolicy(mode), ...siteMeta(siteUrl(loadEnv(mode, root, 'VITE_')['VITE_SITE_URL']))],
   worker: {
     format: 'es',
     rolldownOptions: { output: { entryFileNames: 'js/modules/[name]-[hash].js' } },
@@ -48,15 +52,7 @@ export default defineConfig(({ mode }) => ({
     target: 'es2024',
     assetsInlineLimit: 0,
     rolldownOptions: {
-      input: {
-        main: resolve(root, 'index.html'),
-        manual: resolve(root, 'manual.html'),
-        spec: resolve(root, 'src/docs/game-spec.html'),
-        manualHr: resolve(root, 'manual-hr.html'),
-        specHr: resolve(root, 'src/docs/game-spec-hr.html'),
-        legal: resolve(root, 'legal.html'),
-        legalHr: resolve(root, 'legal-hr.html'),
-      },
+      input: Object.fromEntries(Object.entries(PAGES).map(([name, page]) => [name, resolve(root, page)])),
       output: {
         entryFileNames: 'js/[name]-[hash].js',
         chunkFileNames: 'js/modules/[name]-[hash].js',

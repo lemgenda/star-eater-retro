@@ -1,27 +1,45 @@
----
-description: "Apply whenever functionality, capabilities, or code changes.
-Enforces mandatory updates to READMEs, canonical registries, and documentation
-hubs."
----
+# Documentation Synchronisation
 
-# Documentation Synchronization Policy
+Documentation changes ship in the same commit as the code they describe.
 
-Whenever any functionality changes, the following documents must be updated and
-kept 100% synchronized word-for-word:
+## Always
 
-- `README.md` (within every project folder individual changelog - MANDATORY:
-must record the version release notes for any modified code or configuration
-without requiring reminders)
-- Manifests and Registries (MANDATORY: whenever capabilities, options, or papers
-change, `lemgendary-docs/canonical_capabilities.json`, `lemgendary-
-docs/canonical_capabilities.yaml`, and `lemgendary-docs/manifest/documents.json`
-MUST be updated in the same turn)
-- Whitepapers and Manuals (MD versions in `.\lemgendary-docs\MD-Papers\` and
-HTML versions in `.\lemgendary-docs\papers\`)
-- API and CLI Documentation (MD and HTML equivalents)
-- LemGendary AI Documentation Hub starting index (`.\lemgendary-
-docs\index.html`)
-- All Markdown documents must pass `markdownlint` without warnings.
-- All HTML documents must pass 100% W3C HTML compliance using the approved
-structural template (`<!DOCTYPE html>`, `html`, `head`, `body`, `header`,
-`nav.toc-sidebar`, `section`, `footer`).
+- `README.md` `## Changelog`: one version entry per change, written with
+  the `changelog-architect` skill, matching `version` in `package.json`.
+
+## When the Change Touches Them
+
+- **Game rules, numbers in `data/*.json`, fairness invariants:**
+  `docs/game-design-spec.md`, `src/docs/game-spec.html` and
+  `src/docs/game-spec-hr.html`.
+- **Controls, key bindings, items, bosses, modes a player sees:**
+  `manual.html` and `manual-hr.html`.
+- **Accounts, roles, saves, statistics, Worker routes:**
+  `docs/accounts-design.md`; owner steps in `docs/accounts-setup.md`.
+- **Data the Worker stores, cookies, local storage keys:** `legal.html`
+  and `legal-hr.html`.
+- **Hosting, build variables, deploy files or workflows:**
+  `docs/hosting-lemgenda.md` and the `README.md` development section.
+- **A new or renamed UI string:** `strings-en.ts` and `strings-hr.ts`
+  together.
+- **Agent rules, skills, hooks or the tool chain:** `CLAUDE.md` and the
+  affected `.claude/` file.
+
+`docs/ts-implementation-guide.md` and `docs/endless-evolution-design.md`
+are approved design records: do not rewrite them to follow the code, but
+add a dated note when the code departs from them on purpose.
+
+## Pairs Stay in Step
+
+English and Croatian pages and strings change together and keep the same
+sections, ids and facts. A section added in one language is added in the
+other in the same commit.
+
+## Format Gates
+
+- Markdown (`README.md`, `docs/`, `CLAUDE.md`, `.claude/`) passes
+  `npm run lint:md` with zero issues; prose wraps at 80 columns.
+- HTML pages pass `npm run validate:html` and keep the document template:
+  `<!DOCTYPE html>`, `html[lang]`, `head`, `body`, `header.doc-header`,
+  `nav.toc-sidebar`, `main#content`, one `section` per topic with
+  `aria-labelledby`, and `footer.doc-footer`.

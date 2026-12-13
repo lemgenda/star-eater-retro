@@ -17,7 +17,7 @@ export interface AchievementFacts {
   readonly tokens: TokenPurse;
 }
 
-export function meets(condition: AchievementCondition, facts: AchievementFacts): boolean {
+function meets(condition: AchievementCondition, facts: AchievementFacts): boolean {
   switch (condition.type) {
     case 'stat':
       return (facts.stats[condition.key] ?? 0) >= condition.atLeast;

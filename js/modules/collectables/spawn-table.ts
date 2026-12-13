@@ -15,7 +15,7 @@ import { spawnItem } from './spawn-item.ts';
 import type { World } from '../world/types.ts';
 
 /** The table of the run's current mode. */
-export const activeTable = (world: World): SpawnTable => world.config.spawnTables[world.run.mode];
+const activeTable = (world: World): SpawnTable => world.config.spawnTables[world.run.mode];
 
 /** Whether an item takes part in this turn's roll (see spawn-rules.ts). */
 export const isEligible = (world: World, kind: CollectableKind): boolean =>

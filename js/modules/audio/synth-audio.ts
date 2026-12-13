@@ -6,7 +6,8 @@
  * sound stops at once and resumes exactly where it was.
  */
 import { errorContext, logger } from '../core/logger.ts';
-import type { AudioPort, Bus, MusicId, SoundId } from './audio-port.ts';
+import type { AudioPort, Bus } from './audio-port.ts';
+import type { MusicId, SoundId } from '../config/schemas.ts';
 import { ContextKeeper } from './context-keeper.ts';
 import { ChipVoices } from './music/chip-voices.ts';
 import { MusicPlayer } from './music/music-player.ts';
@@ -14,6 +15,7 @@ import { gameScore } from './music/score.ts';
 import { EffectPlayer } from './sfx/effect-player.ts';
 import { gameSounds, pickExtension, SampleBank } from './sfx/sample-bank.ts';
 import { ThrustLoop } from './sfx/thrust-loop.ts';
+import { detach } from '../core/detach.ts';
 
 /** Headroom for the music mix before the music volume bus. */
 const MUSIC_LEVEL = 0.6;
@@ -72,9 +74,9 @@ export class SynthAudio implements AudioPort {
       logger.warning('audio.noSampleFormat');
     } else {
       this.#bank = new SampleBank(ctx, sounds);
-      void this.#bank.load(ext).then((loaded) => {
+      detach(this.#bank.load(ext).then((loaded) => {
         logger.info('audio.samplesLoaded', { loaded, ext });
-      });
+      }), 'audio.bankLoadRejected');
     }
     this.#effects = new EffectPlayer(ctx, sfx, this.#bank, sounds.fadeOut);
     this.#thrust = new ThrustLoop(ctx, sfx, sounds.thrust.gain);
@@ -151,7 +153,7 @@ export class SynthAudio implements AudioPort {
   #applySilence(): void {
     const ctx = this.#ctx;
     if (ctx === null) return;
-    if (this.#silenced()) void this.#suspend(ctx);
+    if (this.#silenced()) detach(this.#suspend(ctx), 'audio.suspendRejected');
     else this.#keeper?.revive();
   }
 

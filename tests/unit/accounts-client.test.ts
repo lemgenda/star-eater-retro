@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { AccountsApi, AccountsError } from '../../js/modules/accounts/accounts-api.ts';
+import { AccountsApi } from '../../js/modules/accounts/accounts-api.ts';
+import { AccountsError } from '../../js/modules/accounts/api-transport.ts';
 import { parseAuthLink } from '../../js/modules/accounts/auth-link.ts';
 import { PwnedPasswords } from '../../js/modules/accounts/password-proof-client.ts';
 import { passwordProof } from '../../shared/password-proof.ts';

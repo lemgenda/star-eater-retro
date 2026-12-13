@@ -9,6 +9,32 @@ description: >
 
 # WCAG 2.2 Level AAA Accessibility Rules for AI-Built Websites
 
+## Project Profile: Star Eater Retro
+
+The project targets WCAG 2.2 AA for every page (see the `wcag-aa` skill and
+its profile) and applies AAA rules where they fit an arcade game. Read this
+profile before claiming any AAA criterion.
+
+- **Applied:** pause at any time and on losing focus (2.2.4 Interruptions,
+  2.2.3 No Timing for menus and dialogs), a reduced-motion setting that
+  cuts particles and stills ship animation (2.3.3), a setting that turns
+  off the warp control inversion, readable font (1.4.8), single-key
+  shortcuts that can be turned off, rebindable keys, and the manual linked
+  from the intro dialog and the page footer (3.3.5).
+- **Not achievable by design:** the run itself is timed and real-time
+  (2.2.3 No Timing). Say so in an audit; do not mark it as met.
+- **Flash:** the white boss-defeat flash fires once per defeat (within
+  2.3.1); with reduced motion on, `flashAlpha` in `render/renderer.ts`
+  softens it from 55 % to 15 % opacity (2.3.3). Reduced motion stays
+  opt-in: never force it or follow the system preference.
+- **Documents** (`manual`, `src/docs/game-spec`, `legal`, EN and HR) can
+  meet AAA text rules: keep their reading level plain, give section
+  headings to every topic, and keep the table of contents in
+  `nav.toc-sidebar` (2.4.8, 2.4.10).
+- **Accounts.** Sign-in is a username and a password with no cognitive
+  test (3.3.8, 3.3.9); new passwords are checked against a breach list.
+  Keep paste and password managers working on those fields.
+
 When creating or modifying a website targeting the highest level of
 accessibility, apply these rules from the first version onward. This skill
 defines **WCAG 2.2 Level AAA** as an extended goal.

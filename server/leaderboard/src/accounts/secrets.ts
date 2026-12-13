@@ -5,8 +5,6 @@
  */
 import { base64url } from '../../../../shared/base64url.ts';
 
-export { base64url, fromBase64url } from '../../../../shared/base64url.ts';
-
 const SECRET_BYTES = 32;
 
 const toHex = (bytes: Uint8Array): string => [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');

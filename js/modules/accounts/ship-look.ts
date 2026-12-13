@@ -6,7 +6,8 @@
 import * as z from 'zod';
 import type { Profile } from '../../../shared/accounts-contract.ts';
 import { baseHex, decalHex } from '../../../shared/ship-colours.ts';
-import { STORAGE_KEYS, type StoragePort } from '../persistence/storage-port.ts';
+import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
+import type { StoragePort } from '../persistence/storage-port.ts';
 
 const cachedSchema = z.object({ base: z.string().nullable(), decal: z.string().nullable() });
 

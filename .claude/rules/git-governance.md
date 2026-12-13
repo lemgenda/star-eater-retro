@@ -71,14 +71,16 @@ name that would resolve to the protected branch.
 
 ## Enforcement
 
-This policy is enforced by the `PreToolUse` hook at
-`.claude/hooks/guard_git.py`, which reads the current branch and inspects the
-command line, and denies any operation that would mutate `main`. The hook is a
-defense-in-depth mechanism; the invariants above are binding regardless of
-whether the hook is installed or the working directory is a Git repository.
+The `PreToolUse` hook in `.claude/settings.json` enforces this policy on
+every Bash call. It runs `.claude/hooks/guard_git.py` through
+`.claude/hooks/run-python.sh`, which picks the project `.venv` (Windows or
+POSIX layout), then `python3`, then `python`; with no Python 3.9+ it
+denies the call with a reason instead of letting it through unchecked.
+The guard reads the current branch and the command line and denies any
+operation that would mutate `main`. The hook is defense in depth; the
+invariants above bind whether or not it runs.
 
 ## Human Ownership
 
 All writes to `main` are reserved for the human engineer. Agents that need work
 promoted to `main` must ask the human to perform the merge, commit, and push.
-Written in stone.

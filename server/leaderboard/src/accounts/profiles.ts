@@ -12,7 +12,7 @@ import {
 } from '../../../../shared/accounts-contract.ts';
 import type { SqlDatabase, SqlStatement } from '../env.ts';
 
-export const profileRowSchema = z.object({
+const profileRowSchema = z.object({
   avatar_seed: z.number().int(),
   country: z.enum(COUNTRY_CODES).nullable(),
   locale: z.enum(['en', 'hr']).nullable(),

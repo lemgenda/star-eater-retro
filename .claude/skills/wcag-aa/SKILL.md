@@ -9,6 +9,48 @@ description: >
 
 # WCAG 2.2 Level AA Accessibility Rules for AI-Built Websites
 
+## Project Profile: Star Eater Retro
+
+How this skill maps onto this repository. A "known gap" is a place where
+the project does not yet meet a rule: close it when you touch that area,
+and do not copy the gap into new pages.
+
+- **What is in scope.** The HTML around the game: skip link, HUD, every
+  `<dialog>` (intro, pause, settings, scores, accounts, run end, fatal
+  error), touch controls, and the documents (`manual`, `legal`,
+  `src/docs/game-spec`, each in English and Croatian). The canvas is the
+  game itself; its state reaches assistive technology through the
+  `#announcer` live region (`aria-live="polite"`) and the `role="status"`
+  lines in the dialogs, so new game events a player must know about are
+  announced there.
+- **Language.** `html[lang]` follows the chosen locale (set in
+  `js/above-the-fold.ts` and `app/settings-presenter.ts`); every string
+  exists in `strings-en.ts` and `strings-hr.ts`
+  (`.claude/rules/localisation.md`). Inline text in the other language
+  carries its own `lang`.
+- **Timing and motion (2.2.1, 2.2.2).** The game pauses anywhere, pauses
+  itself when the window loses focus or is hidden, and offers an assist
+  mode; settings also offer reduced motion, a readable font and turning
+  off the control inversion of the warp effect.
+- **Keyboard (2.1.1, 2.1.4).** Two rebindable key sets (defaults and
+  actions in `persistence/settings.ts`), gamepad and touch input, and a
+  setting that turns single-key shortcuts off.
+- **Colour.** Contrast of the ship colours is tested in
+  `tests/unit/ship-colours.test.ts`; extend that kind of test rather than
+  checking by eye.
+- **Motion is part of the game.** Reduced motion is an opt-in setting,
+  off by default, and the game deliberately does not follow
+  `prefers-reduced-motion` (only `css/docs.css` does): animation is core
+  to the feel of an arcade game, and the setting gives players the choice.
+  Do not force motion off or tie it to the system preference.
+- **Label in name (2.5.3).** Visible text starts every accessible name;
+  key-binding buttons use `settings.rebindSlot`, which begins with the key.
+- **Checks.** `tests/dom/a11y.test.ts` runs axe-core (WCAG 2.2 A and AA)
+  on every page and on the game with every dialog open, in both languages;
+  `npm run validate:browser` repeats it in Chromium with colour contrast
+  and while playing and paused (`full-project-validation` skill). Keyboard
+  and screen-reader checks are still made by hand.
+
 When creating or modifying a web page, apply these rules from the first version
 onward. The target is **WCAG 2.2 Level AA**: satisfy all applicable and testable
 Level A and AA success criteria, not only the items listed here. If a rule is

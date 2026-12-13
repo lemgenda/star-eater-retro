@@ -7,7 +7,7 @@ const LEAD_TIME = 0.25;
 const BIAS = 15 * DEG;
 
 /** Smallest positive time t where a shot at `speed` meets the target, or null. */
-export function interceptTime(from: Vec2, target: Vec2, targetVel: Vec2, speed: number): number | null {
+function interceptTime(from: Vec2, target: Vec2, targetVel: Vec2, speed: number): number | null {
   const dx = target.x - from.x;
   const dy = target.y - from.y;
   const a = targetVel.x ** 2 + targetVel.y ** 2 - speed ** 2;

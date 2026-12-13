@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".venv/Scripts/python.exe .claude/hooks/guard_git.py",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/run-python.sh\" .claude/hooks/guard_git.py",
             "timeout": 10
           }
         ]

@@ -175,6 +175,18 @@
     gap: 0.5rem;
   }
 
+  /* Narrow screens: tighter bar, so the arena and the touch controls fit. */
+  @media (width <= 30rem) {
+    .topbar {
+      gap: 0.5rem;
+      padding-block: 0.5rem;
+    }
+
+    .topbar-best {
+      font-size: 0.75rem;
+    }
+  }
+
   .game {
     display: grid;
     gap: var(--space);
@@ -209,6 +221,12 @@
     padding: var(--space);
     text-align: center;
     color: var(--muted);
+  }
+
+  /* Target size (WCAG 2.5.8): the footer links are at least 24 px tall. */
+  .site-footer a {
+    display: inline-block;
+    padding-block: 0.375rem;
   }
 
   .credits {

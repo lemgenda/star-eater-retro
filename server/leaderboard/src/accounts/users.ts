@@ -8,10 +8,10 @@ import {
 } from '../../../../shared/accounts-contract.ts';
 import { PASSWORD_SALT_BYTES } from '../../../../shared/password-proof.ts';
 import type { SqlDatabase } from '../env.ts';
-import { base64url } from './secrets.ts';
+import { base64url } from '../../../../shared/base64url.ts';
 import { countOf } from '../services/rows.ts';
 
-export const userRowSchema = z.object({
+const userRowSchema = z.object({
   id: z.string(),
   email: z.string(),
   nickname: z.string().nullable(),

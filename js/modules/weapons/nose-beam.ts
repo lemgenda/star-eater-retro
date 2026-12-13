@@ -77,7 +77,7 @@ function startSweep(world: World): void {
 }
 
 /** End a sweep: cool down, or lock after an overheat roll. */
-export function endSweep(world: World): void {
+function endSweep(world: World): void {
   const stats = beamStats(world);
   const overheated = world.rng.chance(stats.overheatChance);
   const lock = overheated ? world.config.arsenal.noseBeam.overheatLock : 1;

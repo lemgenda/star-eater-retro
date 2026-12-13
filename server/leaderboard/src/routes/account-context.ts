@@ -5,7 +5,8 @@
  */
 import { can, RIGHTS, tierOf, type EmailTokenPurpose, type Me, type NextStep, type Right } from '../../../../shared/accounts-contract.ts';
 import { checkLogin, recordAttempt } from '../accounts/auth-limits.ts';
-import { linkEmail, linkUrl, type MailLocale } from '../accounts/email-templates.ts';
+import type { Locale } from '../../../../shared/locales.ts';
+import { linkEmail, linkUrl } from '../accounts/email-templates.ts';
 import { issueEmailToken } from '../accounts/email-tokens.ts';
 import { verifyPassword } from '../accounts/passwords.ts';
 import { readSession, sessionSecretOf, type Session } from '../accounts/sessions.ts';
@@ -81,7 +82,7 @@ export interface LinkMail {
   readonly to: string;
   readonly emailHash: string;
   readonly purpose: EmailTokenPurpose;
-  readonly locale: MailLocale;
+  readonly locale: Locale;
   readonly newEmail?: string;
 }
 

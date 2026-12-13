@@ -3,7 +3,8 @@ import type { BossAttackId, CollectableKind } from '../config/schemas.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { GameEvents, PowerUpId } from '../world/events.ts';
 import type { PowerStatus } from '../world/types.ts';
-import type { AudioPort, MusicId, SoundId } from './audio-port.ts';
+import type { AudioPort } from './audio-port.ts';
+import type { MusicId, SoundId } from '../config/schemas.ts';
 
 const BOSS_ATTACK_SOUND: Readonly<Partial<Record<BossAttackId, SoundId>>> = {
   meteorSpread: 'boss-meteor',
@@ -53,7 +54,7 @@ export interface MusicContext {
 }
 
 /** Played from Game Over until the run continues or returns to the title. */
-export const GAME_OVER_THEME: MusicId = 'gameOver';
+const GAME_OVER_THEME: MusicId = 'gameOver';
 
 export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, music: MusicContext): () => void {
   let level = 1;

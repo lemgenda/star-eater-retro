@@ -14,7 +14,7 @@ interface BoardFilter {
 const ENDLESS = SCORE_RULESET;
 const ANY = 1;
 
-export function filterFor(board: BoardId, now: number): BoardFilter {
+function filterFor(board: BoardId, now: number): BoardFilter {
   switch (board) {
     case 'campaign':
       return { mode: 'campaign', assist: 0, since: 0, ruleset: ANY };

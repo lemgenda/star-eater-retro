@@ -4,7 +4,8 @@ import { takeDamage } from '../endless/endless-damage.ts';
 import { onEndlessKill } from '../endless/endless-kills.ts';
 import { addScore, breakCombo } from '../progression/scoring.ts';
 import { clampToArena } from '../world/arena.ts';
-import type { HitSource, KillCause } from '../world/events.ts';
+import type { HitSource } from '../world/events.ts';
+import type { KillCause } from '../../../shared/stats-contract.ts';
 import type { BossState, EnemyState, World } from '../world/types.ts';
 
 /** Shield power-up active, or the testing-only permanent shield. */
@@ -32,7 +33,7 @@ export function knockPlayer(world: World, from: Vec2, dist: number): void {
   p.pos = clampToArena(world.config.rules, add(p.pos, scale(dir, dist)), world.config.rules.player.hurtRadius).pos;
 }
 
-export function knockEnemy(world: World, enemy: EnemyState, from: Vec2, dist: number): void {
+function knockEnemy(world: World, enemy: EnemyState, from: Vec2, dist: number): void {
   let dir = normalize(sub(enemy.pos, from));
   if (dir.x === 0 && dir.y === 0) dir = fromAngle(Math.PI / 2);
   enemy.pos = clampToArena(world.config.rules, add(enemy.pos, scale(dir, dist)), enemy.def.size / 2).pos;
@@ -63,7 +64,7 @@ export function damageEnemy(world: World, enemy: EnemyState, hits: number, cause
   return false;
 }
 
-export function loseLife(world: World, source: HitSource): void {
+function loseLife(world: World, source: HitSource): void {
   const p = world.player;
   const rules = world.config.rules;
   p.lives -= 1;

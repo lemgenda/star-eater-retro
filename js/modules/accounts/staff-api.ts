@@ -19,7 +19,7 @@ import {
 } from '../../../shared/accounts-contract.ts';
 import type { ApiTransport } from './api-transport.ts';
 import type { PasswordProver } from './password-proof-client.ts';
-import type { Locale } from './accounts-api.ts';
+import type { Locale } from '../../../shared/locales.ts';
 
 export type SecondFactor = { readonly code: string } | { readonly recoveryCode: string };
 

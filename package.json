@@ -1,12 +1,12 @@
 {
   "name": "star-eater-retro",
-  "version": "0.27.0",
+  "version": "0.29.0",
   "private": true,
   "description": "Retro arcade space survival and star collection game.",
   "license": "UNLICENSED",
   "type": "module",
   "engines": {
-    "node": ">=22.13.0"
+    "node": ">=22.18.0"
   },
   "scripts": {
     "dev": "vite",
@@ -15,18 +15,23 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p server/leaderboard/tsconfig.json && tsc --noEmit -p server/leaderboard/test/tsconfig.json",
     "lint": "eslint . --max-warnings 0",
     "lint:css": "stylelint \"css/**/*.css\" --max-warnings 0",
-    "lint:md": "markdownlint-cli2 README.md \"docs/**/*.md\"",
-    "validate:html": "html-validate index.html manual.html manual-hr.html legal.html legal-hr.html src/docs/game-spec.html src/docs/game-spec-hr.html",
+    "lint:unused": "knip",
+    "lint:md": "markdownlint-cli2 README.md CLAUDE.md \"docs/**/*.md\" \".claude/**/*.md\"",
+    "validate:html": "html-validate \"*.html\" \"src/docs/*.html\"",
+    "validate:w3c": "node scripts/validate-w3c.ts",
+    "validate:browser": "node scripts/validate-browser.ts",
+    "validate:all": "npm audit && npm run check && npm run test:coverage && npm run lint:md && npm run build && npm run validate:w3c && npm run validate:browser",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "check": "npm run typecheck && npm run lint && npm run lint:css && npm run validate:html && npm run test"
+    "check": "npm run typecheck && npm run lint && npm run lint:unused && npm run lint:css && npm run validate:html && npm run test"
   },
   "dependencies": {
     "zod": "4.6.7"
   },
   "overrides": {
-    "glob": "15.0.3"
+    "glob": "15.0.3",
+    "katex": "0.19.1"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261209.1",
@@ -35,17 +40,21 @@
     "@types/node": "22.20.8",
     "@types/sql.js": "1.16.1",
     "@vitest/coverage-v8": "4.1.12",
+    "axe-core": "4.14.1",
     "eslint": "10.16.0",
     "html-validate": "10.17.1",
     "jiti": "2.7.0",
     "jsdom": "29.1.1",
+    "knip": "6.55.0",
     "markdownlint-cli2": "0.24.2",
+    "playwright": "1.63.0",
     "sql.js": "1.17.0",
     "stylelint": "17.16.0",
     "stylelint-config-standard": "40.0.0",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0",
     "vite": "8.4.2",
-    "vitest": "4.1.12"
+    "vitest": "4.1.12",
+    "vnu-jar": "26.12.12"
   }
 }

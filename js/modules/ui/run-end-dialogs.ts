@@ -1,0 +1,101 @@
+/**
+ * The dialogs that end a run: game over (with a checkpoint continue), the
+ * campaign victory, and the result screen that submits the score.
+ */
+import { errorContext, logger } from '../core/logger.ts';
+import type { GameSession } from '../app/game-session.ts';
+import type { SubmitOutcome } from '../leaderboard/leaderboard-service.ts';
+import type { World } from '../world/types.ts';
+import { byId, setText } from './dom.ts';
+import { t } from './i18n.ts';
+import type { ModalController } from './modal-controller.ts';
+
+export type RunEndSession = Pick<GameSession, 'finish' | 'continueRun' | 'continueIntoEndless' | 'quitToTitle'>;
+
+export interface RunEndOptions {
+  readonly modals: ModalController;
+  readonly session: RunEndSession;
+  /** A score was submitted: the best-score line may have changed. */
+  readonly scoreSubmitted: () => void;
+  /** The run is over and closed: show the title screen. */
+  readonly backToTitle: () => Promise<void>;
+}
+
+/** The result line for a submitted run. */
+export function overStatus(outcome: SubmitOutcome): string {
+  const local = outcome.localRank === null ? '' : ` ${t('over.localRank', { rank: outcome.localRank })}`;
+  switch (outcome.status) {
+    case 'ranked':
+      return `${outcome.result.rank === null ? '' : t('over.rank', { rank: outcome.result.rank })}${local}`;
+    case 'pending':
+      return `${t('over.pending')}${local}`;
+    case 'offline':
+      return `${t('over.offline')}${local}`;
+    case 'rejected':
+      return `${t('over.rejected')}${local}`;
+    case 'practice':
+      return t('over.practice');
+  }
+}
+
+export class RunEndDialogs {
+  readonly #o: RunEndOptions;
+  readonly #over = byId('dlg-over', HTMLDialogElement);
+  readonly #score = byId('over-score', HTMLElement);
+  readonly #level = byId('over-level', HTMLElement);
+  readonly #continue = byId('over-continue', HTMLButtonElement);
+  readonly #finish = byId('over-finish', HTMLButtonElement);
+  readonly #status = byId('over-status', HTMLElement);
+  readonly #end = byId('dlg-end', HTMLDialogElement);
+  readonly #endScore = byId('end-score', HTMLElement);
+  readonly #endStatus = byId('end-status', HTMLElement);
+
+  constructor(options: RunEndOptions) {
+    this.#o = options;
+  }
+
+  /** Lives are gone: continue from the checkpoint when allowed, else end the run. */
+  async gameOver(world: World, canContinue: boolean): Promise<void> {
+    if (!canContinue) {
+      await this.#result(world, false);
+      return;
+    }
+    setText(this.#score, t('over.score', { score: world.run.bestScore }));
+    setText(this.#level, t('over.level', { level: world.run.level }));
+    setText(this.#status, '');
+    this.#continue.hidden = false;
+    setText(this.#continue, t('over.continue', { level: world.run.checkpoint?.level ?? world.run.level }));
+    setText(this.#finish, t('over.finish'));
+    const choice = await this.#o.modals.open(this.#over, { dismissable: false });
+    if (choice === 'continue') this.#o.session.continueRun();
+    else await this.#result(world, false);
+  }
+
+  /** The campaign is won: go on into Endless Mode or end the run. */
+  async victory(world: World): Promise<void> {
+    setText(this.#endScore, t('over.score', { score: world.run.score }));
+    setText(this.#endStatus, '');
+    const choice = await this.#o.modals.open(this.#end, { dismissable: false });
+    if (choice === 'endless') this.#o.session.continueIntoEndless();
+    else await this.#result(world, true);
+  }
+
+  async #result(world: World, victory: boolean): Promise<void> {
+    setText(this.#score, t('over.score', { score: world.run.bestScore }));
+    setText(this.#level, t('over.level', { level: world.run.maxLevel }));
+    this.#continue.hidden = true;
+    setText(this.#finish, t('over.again'));
+    setText(this.#status, t('over.submitting'));
+    const pending = this.#o.modals.open(this.#over, { dismissable: false });
+    try {
+      setText(this.#status, overStatus(await this.#o.session.finish(victory)));
+    } catch (error) {
+      logger.error('run.finishFailed', errorContext(error));
+      setText(this.#status, t('over.pending'));
+    }
+    this.#o.scoreSubmitted();
+    await pending;
+    this.#o.session.quitToTitle();
+    await this.#o.backToTitle();
+  }
+}

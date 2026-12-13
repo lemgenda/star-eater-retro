@@ -23,7 +23,7 @@ export async function tokensOf(db: SqlDatabase, userId: string): Promise<TokenPu
 }
 
 /** Gains this run may still report for `kind`, given its proven play time. */
-export const gainsAllowed = (playS: number): number => Math.floor(playS / TOKEN_GAIN_SECONDS);
+const gainsAllowed = (playS: number): number => Math.floor(playS / TOKEN_GAIN_SECONDS);
 
 /**
  * Add one token from a run. False when the run has used up its gains for

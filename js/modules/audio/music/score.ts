@@ -39,7 +39,7 @@ export type Score = Readonly<Record<MusicId, CompiledVariant>>;
 const HIT_VELOCITY = 0.7;
 const ACCENT_VELOCITY = 1;
 
-export const isUnpitched = (instrument: InstrumentDef): boolean =>
+const isUnpitched = (instrument: InstrumentDef): boolean =>
   instrument.wave === 'noise' || instrument.fixedHz !== undefined;
 
 function noteEvents(

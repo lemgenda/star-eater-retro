@@ -18,7 +18,7 @@ import { startRun, stepWorld } from '../simulation/simulation.ts';
 import type { GameMode, InputSnapshot, SimulationOptions, World } from '../world/types.ts';
 
 /** Any admin or dev testing aid makes a practice run: never ranked, saved or fed to the hangar. */
-export const isPracticeRun = (options: SimulationOptions): boolean =>
+const isPracticeRun = (options: SimulationOptions): boolean =>
   options.invincible === true || options.warp === true || options.killerRam === true;
 
 export type SessionState = 'title' | 'starting' | 'playing' | 'paused' | 'choosing' | 'over' | 'victory';

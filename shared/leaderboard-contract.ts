@@ -18,7 +18,7 @@ export const SCORE_RULESET = 2;
 
 export const gameModeSchema = z.enum(['campaign', 'endless']);
 
-export const BOARD_IDS = [
+const BOARD_IDS = [
   'campaign',
   'endless',
   'weekly-campaign',
@@ -29,7 +29,7 @@ export const BOARD_IDS = [
 export const boardIdSchema = z.enum(BOARD_IDS);
 
 /** Letters (any script), digits, space, '-' and '_'; 1 to 12 after trim. */
-export const NAME_PATTERN = /^[\p{L}\p{N} _-]{1,12}$/u;
+export const NAME_PATTERN = new RegExp(`^[\\p{L}\\p{N} _-]{1,${String(NAME_MAX)}}$`, 'u');
 
 export const playerNameSchema = z
   .string()
@@ -67,7 +67,7 @@ export const submitResultSchema = z.object({
   weeklyRank: z.int().min(1).nullable(),
 });
 
-export const boardEntrySchema = z.object({
+const boardEntrySchema = z.object({
   rank: z.int().min(1),
   name: z.string(),
   score: z.int().min(0),
@@ -84,7 +84,7 @@ export const boardResponseSchema = z.object({
   entries: z.array(boardEntrySchema).max(BOARD_LIMIT_MAX),
 });
 
-export const ERROR_CODES = [
+const ERROR_CODES = [
   'badRequest',
   'ticketInvalid',
   'ticketExpired',
@@ -113,14 +113,12 @@ export const errorResponseSchema = z.object({
 
 export type GameModeWire = z.infer<typeof gameModeSchema>;
 export type BoardId = z.infer<typeof boardIdSchema>;
-export type CreateRunRequest = z.infer<typeof createRunRequestSchema>;
 export type RunTicket = z.infer<typeof runTicketSchema>;
 export type RunSubmission = z.infer<typeof runSubmissionSchema>;
 export type SubmitResult = z.infer<typeof submitResultSchema>;
 export type BoardEntry = z.infer<typeof boardEntrySchema>;
 export type BoardResponse = z.infer<typeof boardResponseSchema>;
 export type ErrorCode = (typeof ERROR_CODES)[number];
-export type ErrorResponse = z.infer<typeof errorResponseSchema>;
 
 /** The all-time and weekly boards a submission appears on. */
 export function boardsFor(mode: GameModeWire, assist: boolean): { main: BoardId; weekly: BoardId | null } {

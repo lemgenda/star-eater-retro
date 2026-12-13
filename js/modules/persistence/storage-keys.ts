@@ -1,0 +1,20 @@
+/**
+ * Local storage keys and envelope version: the one list of what the game
+ * keeps on this device. Free of schema code, so the boot script can use it.
+ */
+export const STORAGE_KEYS = {
+  highScores: 'star-eater:v1:high-scores',
+  settings: 'star-eater:v1:settings',
+  meta: 'star-eater:v1:meta',
+  pendingRuns: 'star-eater:v1:pending-runs',
+  hangar: 'star-eater:v1:hangar',
+  /** Per account on this device: sync progress with the cloud, or keep it local. */
+  cloudSync: 'star-eater:v1:cloud-sync',
+  /** The signed-in account's ship colours, cached so the ship is drawn without a request. */
+  shipLook: 'star-eater:v1:ship-look',
+} as const;
+
+export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
+
+/** Every stored value is wrapped as `{ v: STORAGE_VERSION, data }`. */
+export const STORAGE_VERSION = 1;

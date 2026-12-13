@@ -10,7 +10,7 @@ import { fraction, positive } from './schema-primitives.ts';
  * A stat that moves from `start` to `best` as its use counter reaches
  * `milestone`. `best` may be lower than `start` (cooldowns, energy use).
  */
-export const masteryTrackSchema = z
+const masteryTrackSchema = z
   .object({
     start: z.number().nonnegative(),
     best: z.number().nonnegative(),

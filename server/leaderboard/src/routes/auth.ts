@@ -20,7 +20,8 @@ import { activeBan, liftBan } from '../accounts/bans.ts';
 import { noticeEmail } from '../accounts/email-templates.ts';
 import { consumeEmailToken, peekEmailToken } from '../accounts/email-tokens.ts';
 import { hashPassword, needsRehash, verifyPassword } from '../accounts/passwords.ts';
-import { base64url, sha256Hex } from '../accounts/secrets.ts';
+import { sha256Hex } from '../accounts/secrets.ts';
+import { base64url } from '../../../../shared/base64url.ts';
 import { PASSWORD_SALT_BYTES } from '../../../../shared/password-proof.ts';
 import {
   clearedSessionCookie,

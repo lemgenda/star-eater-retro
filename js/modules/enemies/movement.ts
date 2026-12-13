@@ -16,7 +16,7 @@ const speedOf = (enemy: EnemyState): number => enemy.def.speed * enemy.speedScal
 const band = (enemy: EnemyState): readonly [number, number] => enemy.def.rangeBand ?? [160, 220];
 
 /** Steer toward a point, slowing inside 40 px. */
-export function seek(enemy: EnemyState, target: Vec2, speed: number): Vec2 {
+function seek(enemy: EnemyState, target: Vec2, speed: number): Vec2 {
   const d = sub(target, enemy.pos);
   const dist = Math.hypot(d.x, d.y);
   if (dist < 1) return { x: 0, y: 0 };

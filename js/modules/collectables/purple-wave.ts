@@ -12,7 +12,7 @@ import { addScore } from '../progression/scoring.ts';
 import type { World } from '../world/types.ts';
 
 /** Radius that reaches the arena corner farthest from `origin`. */
-export function coverRadius(world: World, origin: Vec2): number {
+function coverRadius(world: World, origin: Vec2): number {
   const { width, height } = world.config.rules.arena;
   return Math.hypot(Math.max(origin.x, width - origin.x), Math.max(origin.y, height - origin.y));
 }

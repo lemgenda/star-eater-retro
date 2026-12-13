@@ -4,11 +4,10 @@
  * reaches server logs or a Referer header.
  */
 import type { EmailTokenPurpose } from '../../../../shared/accounts-contract.ts';
+import type { Locale } from '../../../../shared/locales.ts';
 import type { EmailMessage } from './email.ts';
 
-export type MailLocale = 'en' | 'hr';
-
-const TEXT: Readonly<Record<MailLocale, Readonly<Record<EmailTokenPurpose, { subject: string; body: string }>>>> = {
+const TEXT: Readonly<Record<Locale, Readonly<Record<EmailTokenPurpose, { subject: string; body: string }>>>> = {
   en: {
     setup: {
       subject: 'Finish creating your Star Eater Retro account',
@@ -47,7 +46,7 @@ const TEXT: Readonly<Record<MailLocale, Readonly<Record<EmailTokenPurpose, { sub
   },
 };
 
-const IGNORE: Readonly<Record<MailLocale, string>> = {
+const IGNORE: Readonly<Record<Locale, string>> = {
   en: 'If you did not ask for this, ignore this email; nothing changes.',
   hr: 'Ako ovo nisi zatražio ili zatražila, zanemari ovaj email; ništa se ne mijenja.',
 };
@@ -56,14 +55,14 @@ export function linkUrl(appUrl: string, purpose: EmailTokenPurpose, secret: stri
   return `${appUrl.replace(/#.*$/, '')}#auth=${purpose}:${secret}`;
 }
 
-export function linkEmail(to: string, purpose: EmailTokenPurpose, url: string, locale: MailLocale): EmailMessage {
+export function linkEmail(to: string, purpose: EmailTokenPurpose, url: string, locale: Locale): EmailMessage {
   const t = TEXT[locale][purpose];
   return { to, subject: t.subject, text: `${t.body}\n\n${url}\n\n${IGNORE[locale]}\n` };
 }
 
 export type NoticeKind = 'email-changed' | 'password-changed' | 'account-deleted';
 
-const NOTICES: Readonly<Record<MailLocale, Readonly<Record<NoticeKind, { subject: string; body: string }>>>> = {
+const NOTICES: Readonly<Record<Locale, Readonly<Record<NoticeKind, { subject: string; body: string }>>>> = {
   en: {
     'email-changed': {
       subject: 'Your Star Eater Retro email address was changed',
@@ -94,13 +93,13 @@ const NOTICES: Readonly<Record<MailLocale, Readonly<Record<NoticeKind, { subject
   },
 };
 
-const NOT_YOU: Readonly<Record<MailLocale, string>> = {
+const NOT_YOU: Readonly<Record<Locale, string>> = {
   en: 'If this was not you, reset your password at once from the sign-in form, or reply to the contact address in the privacy notice.',
   hr: 'Ako to nisi bio ili bila ti, odmah postavi novu lozinku iz obrasca za prijavu ili se javi na kontaktnu adresu iz obavijesti o privatnosti.',
 };
 
 /** A security notice with no link, so it cannot be used for phishing look-alikes. */
-export function noticeEmail(to: string, kind: NoticeKind, locale: MailLocale): EmailMessage {
+export function noticeEmail(to: string, kind: NoticeKind, locale: Locale): EmailMessage {
   const n = NOTICES[locale][kind];
   const tail = kind === 'account-deleted' ? '' : `\n\n${NOT_YOU[locale]}`;
   return { to, subject: n.subject, text: `${n.body}${tail}\n` };

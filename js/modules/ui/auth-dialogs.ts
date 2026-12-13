@@ -5,13 +5,16 @@
  * readable messages here.
  */
 import type { Me } from '../../../shared/accounts-contract.ts';
-import { AccountsApi, AccountsError, type AccountsErrorCode, type Locale } from '../accounts/accounts-api.ts';
+import type { Locale } from '../../../shared/locales.ts';
+import { AccountsApi } from '../accounts/accounts-api.ts';
+import { AccountsError, type AccountsErrorCode } from '../accounts/api-transport.ts';
 import type { AuthLink } from '../accounts/auth-link.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { byId, setText } from './dom.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
 import type { StringKey } from './strings-en.ts';
+import { detach } from '../core/detach.ts';
 
 export interface AuthDialogOptions {
   readonly api: AccountsApi;
@@ -121,12 +124,12 @@ export class AuthDialogs {
       this.#switch(this.#signup, this.#login);
     });
     byId('login-link', HTMLButtonElement).addEventListener('click', () => {
-      void this.#run(this.#login, async () => {
+      detach(this.#run(this.#login, async () => {
         const email = byId('login-email', HTMLInputElement);
         if (!email.reportValidity()) return;
         await this.#o.api.loginLink(email.value, this.#o.locale());
         this.#replaceWithMessage(this.#login, t('auth.checkEmail'));
-      });
+      }), 'accounts.loginLinkRejected');
     });
   }
 
@@ -181,7 +184,7 @@ export class AuthDialogs {
 
   #open(p: FormParts): void {
     setText(p.error, '');
-    void this.#o.modals.open(p.dialog, { dismissable: true });
+    detach(this.#o.modals.open(p.dialog, { dismissable: true }), 'accounts.dialogRejected');
   }
 
   #switch(from: FormParts, to: FormParts): void {
@@ -191,7 +194,7 @@ export class AuthDialogs {
 
   #replaceWithMessage(p: FormParts, text: string): void {
     this.#o.modals.close(p.dialog);
-    void this.showMessage(text);
+    detach(this.showMessage(text), 'accounts.messageRejected');
   }
 
   showMessage(text: string): Promise<string> {
@@ -202,7 +205,7 @@ export class AuthDialogs {
   #wire(p: FormParts, action: () => Promise<void>): void {
     p.form.addEventListener('submit', (event) => {
       event.preventDefault();
-      void this.#run(p, action);
+      detach(this.#run(p, action), 'accounts.formRejected');
     });
   }
 

@@ -1,8 +1,9 @@
 /** Device meta progress: Endless unlock, best level, bosses defeated. */
 import * as z from 'zod';
-import { STORAGE_KEYS, type StoragePort } from './storage-port.ts';
+import { STORAGE_KEYS } from './storage-keys.ts';
+import type { StoragePort } from './storage-port.ts';
 
-export const metaSchema = z.object({
+const metaSchema = z.object({
   endlessUnlocked: z.boolean(),
   bestLevel: z.int().min(0),
   bossesDefeated: z.int().min(0).max(5),
@@ -10,7 +11,7 @@ export const metaSchema = z.object({
 
 export type MetaProgress = z.infer<typeof metaSchema>;
 
-export const defaultMeta = (): MetaProgress => ({ endlessUnlocked: false, bestLevel: 0, bossesDefeated: 0 });
+const defaultMeta = (): MetaProgress => ({ endlessUnlocked: false, bestLevel: 0, bossesDefeated: 0 });
 
 export const loadMeta = (storage: StoragePort): MetaProgress => storage.read(STORAGE_KEYS.meta, metaSchema) ?? defaultMeta();
 

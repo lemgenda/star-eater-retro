@@ -12,16 +12,16 @@ export const MASTERY_COUNTERS = ['blasterShots', 'beamEnergy', 'ionPulses', 'sta
 export type MasteryCounter = (typeof MASTERY_COUNTERS)[number];
 
 /** Upper bound for one stored counter; far above any real play. */
-export const COUNTER_MAX = 1_000_000_000;
-export const BADGES_MAX = 64;
+const COUNTER_MAX = 1_000_000_000;
+const BADGES_MAX = 64;
 /** Magazine and energy cell sizes are small integers in data/arsenal.json; this is a loose ceiling. */
-export const CAPACITY_MAX = 1000;
+const CAPACITY_MAX = 1000;
 
 const shield = endlessJson.shield;
 const hull = endlessJson.hull;
 
 /** Ship upgrades are bounded by the pools' own maximums (data/endless.json). */
-export const shipUpgradesWireSchema = z.object({
+const shipUpgradesWireSchema = z.object({
   shieldMax: z.number().min(0).max(shield.max - shield.start),
   shieldRegen: z.number().min(0).max(shield.maxRegen - shield.regen),
   hullMax: z.number().min(0).max(hull.max - hull.start),
@@ -45,8 +45,7 @@ export const metaWireSchema = z.object({
   bossesDefeated: z.int().min(0).max(5),
 });
 
-export type HangarWire = z.infer<typeof hangarWireSchema>;
-export type MetaWire = z.infer<typeof metaWireSchema>;
+type HangarWire = z.infer<typeof hangarWireSchema>;
 
 /** Body of a progress merge and the merged answer. */
 export const progressSchema = z.object({ hangar: hangarWireSchema, meta: metaWireSchema });
@@ -90,9 +89,8 @@ export const emptyProgress = (): Progress => ({
 });
 
 /** Autosave slots: one per mode, written after boss levels (phase E). */
-export const AUTOSAVE_SLOTS = ['auto-campaign', 'auto-endless'] as const;
+const AUTOSAVE_SLOTS = ['auto-campaign', 'auto-endless'] as const;
 export type AutosaveSlot = (typeof AUTOSAVE_SLOTS)[number];
-export const autosaveSlotSchema = z.enum(AUTOSAVE_SLOTS);
 
 /** Manual slots, written with a Save Token and loaded with a Load Token (phase F). */
 export const MANUAL_SLOTS = ['manual-1', 'manual-2', 'manual-3', 'manual-4', 'manual-5'] as const;
@@ -107,7 +105,7 @@ export const isManualSlot = (slot: SaveSlot): slot is ManualSlot => slot.startsW
 export const TOKEN_MAX = 5;
 /** At most one token of each kind per this many seconds of play in a run. */
 export const TOKEN_GAIN_SECONDS = 190;
-export const TOKEN_KINDS = ['save', 'load'] as const;
+const TOKEN_KINDS = ['save', 'load'] as const;
 export type TokenKind = (typeof TOKEN_KINDS)[number];
 
 export const tokenPurseSchema = z.object({ save: z.int().min(0).max(TOKEN_MAX), load: z.int().min(0).max(TOKEN_MAX) });
@@ -124,10 +122,10 @@ export type TokenGain = z.infer<typeof tokenGainSchema>;
 export const slotForMode = (mode: z.infer<typeof gameModeSchema>): AutosaveSlot => (mode === 'campaign' ? 'auto-campaign' : 'auto-endless');
 
 /** Largest stored save (design Section 6.3), matching the table's CHECK. */
-export const SAVE_DATA_MAX = 65_536;
+const SAVE_DATA_MAX = 65_536;
 
 /** What the Worker checks of a save: the same facts a finished run reports. */
-export const saveFactsSchema = z.object({
+const saveFactsSchema = z.object({
   mode: gameModeSchema,
   level: z.int().min(1).max(10_000),
   score: z.int().min(0).max(100_000_000),
@@ -148,7 +146,7 @@ export const saveWriteSchema = z.object({
 });
 export type SaveWrite = z.infer<typeof saveWriteSchema>;
 
-export const saveSummarySchema = z.object({
+const saveSummarySchema = z.object({
   slot: saveSlotSchema,
   /** The mode the saved run started in. */
   mode: gameModeSchema,

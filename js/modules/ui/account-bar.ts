@@ -17,6 +17,7 @@ import type { ModalController } from './modal-controller.ts';
 import { StaffPanel } from './staff-panel.ts';
 import { StatsPanel } from './stats-panel.ts';
 import { StatsApi } from '../accounts/stats-api.ts';
+import { detach } from '../core/detach.ts';
 
 export class AccountBar {
   readonly #bar = byId('intro-account-bar', HTMLElement);
@@ -76,18 +77,18 @@ export class AccountBar {
         this.render();
       },
       onOpened: () => {
-        void stats.load();
+        detach(stats.load(), 'stats.loadRejected');
       },
       onProfile,
     });
     this.#signOut.addEventListener('click', () => {
-      void this.#dialogs.signOut();
+      detach(this.#dialogs.signOut(), 'accounts.signOutRejected');
     });
     this.#profileButton.addEventListener('click', () => {
-      void this.#profile.open();
+      detach(this.#profile.open(), 'profile.openRejected');
     });
     this.#staffButton.addEventListener('click', () => {
-      if (this.#me !== null) void this.#staff.open(this.#me);
+      if (this.#me !== null) detach(this.#staff.open(this.#me), 'staff.openRejected');
     });
     this.#bar.hidden = false;
   }
@@ -124,7 +125,7 @@ export class AccountBar {
     if (me !== this.#notified) {
       this.#notified = me;
       this.#onChange(me);
-      void this.#loadProfile(me);
+      detach(this.#loadProfile(me), 'accounts.profileRejected');
     }
   }
 

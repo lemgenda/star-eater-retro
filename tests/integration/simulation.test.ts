@@ -6,11 +6,18 @@ import { describe, expect, it } from 'vitest';
 import bossesJson from '../../data/bosses.json' with { type: 'json' };
 import enemiesJson from '../../data/enemies.json' with { type: 'json' };
 import { DEG, turnToward } from '../../js/modules/core/math.ts';
-import { distance, length } from '../../js/modules/core/vec2.ts';
+import { distPointSegment, distance, length } from '../../js/modules/core/vec2.ts';
+import { STEP } from '../../js/modules/core/game-loop.ts';
+import { bossDef } from '../../js/modules/config/game-config.ts';
+import { startBossAttack } from '../../js/modules/bosses/boss-attacks.ts';
+import { createBoss } from '../../js/modules/bosses/boss-system.ts';
+import { beamEnd, isBeamLive } from '../../js/modules/combat/spawn.ts';
+import { projectileSystem } from '../../js/modules/combat/projectile-system.ts';
 import { spawnEnemyOfType } from '../../js/modules/enemies/director.ts';
 import { isRunning } from '../../js/modules/progression/level-flow.ts';
 import type { World } from '../../js/modules/world/types.ts';
 import { botInput } from '../helpers/bot.ts';
+import { plannedBotInput } from '../helpers/planner-bot.ts';
 import { config, newWorld, run, runUntil } from '../helpers/world.ts';
 
 /** Every numeric value stored under `key` anywhere in a JSON tree. */
@@ -164,6 +171,36 @@ describe('fairness invariants (spec 17)', () => {
     }
   });
 
+  it('F3 exemption: the live Cosmic Ray never touches a pilot circling inside 400 px', () => {
+    // The ray aims during its telegraph at its track rate, not by snapping
+    // onto the ship, so the frame it goes live it can already be outrun.
+    const world = newWorld({ seed: 75, startLevel: 75 });
+    const rules = world.config.rules;
+    const def = bossDef(world.config, 'cosmicHorror');
+    const ray = def.phases.flatMap((p) => p.attacks).find((a) => a.attack === 'cosmicRay');
+    if (ray?.attack !== 'cosmicRay') throw new Error('Cosmic Horror has no Cosmic Ray');
+    const boss = createBoss(world, def, false, 0, 1);
+    boss.pos = { x: rules.arena.width / 2, y: rules.arena.height / 2 };
+    const radius = 350;
+    let angle = 0;
+    const place = (): void => {
+      world.player.pos = { x: boss.pos.x + Math.cos(angle) * radius, y: boss.pos.y + Math.sin(angle) * radius };
+    };
+    place();
+    world.beams.length = 0;
+    startBossAttack(world, boss, 'cosmicRay', ray.params, { tele: (s) => s });
+    const beam = world.beams.find((b) => b.kind === 'cosmicRay');
+    if (beam === undefined) throw new Error('Cosmic Ray did not spawn');
+    let nearest = Infinity;
+    while (!beam.dead) {
+      angle += (rules.player.maxSpeed / radius) * STEP;
+      place();
+      projectileSystem.update(world, STEP);
+      if (isBeamLive(beam)) nearest = Math.min(nearest, distPointSegment(world.player.pos, beam.origin, beamEnd(beam)));
+    }
+    expect(nearest).toBeGreaterThan(beam.hitWidth / 2 + rules.player.hurtRadius);
+  });
+
   it('F5: gravity pull is at most half the player speed', () => {
     for (const pull of valuesOf(bossesJson, 'pull')) expect(pull).toBeLessThanOrEqual(config().rules.player.maxSpeed / 2);
   });
@@ -220,7 +257,22 @@ describe('boss fights played by the bot', () => {
     expect(seen.size).toBeGreaterThanOrEqual(Math.min(2, scheduled.size));
   }, 60_000);
 
-  // The bot chases bombs into the Cosmic Ray instead of circling, losing a
-  // life every 15 to 20 s and lasting about 120 s: see the README changelog.
-  it.todo('level 75 boss (Cosmic Horror) is defeated by the bot');
+  // The Cosmic Horror needs about 100 bombs while its ray, void blast and
+  // summons keep the ship near the boss (F3), more than the scripted bot
+  // manages alone. The planning bot rehearses a few moves on copies of the
+  // world with an unknown future (no foresight of random draws) and clears
+  // about five seeds in six, so three attempts keep a false failure rare.
+  it('level 75 boss (Cosmic Horror) is defeated by the planning bot within three attempts', () => {
+    const fight = (seed: number): boolean => {
+      const world = newWorld({ seed, startLevel: 75 });
+      world.player.lives = world.config.rules.player.maxLives;
+      let defeated = false;
+      world.events.on('boss:defeated', () => {
+        defeated = true;
+      });
+      runUntil(world, () => defeated || world.player.lives <= 0, 360, plannedBotInput);
+      return defeated;
+    };
+    expect([2075, 7075, 5075].some(fight)).toBe(true);
+  }, 240_000);
 });

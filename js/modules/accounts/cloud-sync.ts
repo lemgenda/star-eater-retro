@@ -11,7 +11,8 @@ import type { Me } from '../../../shared/accounts-contract.ts';
 import { emptyProgress, progressSchema, type Progress } from '../../../shared/progress-contract.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { loadMeta } from '../persistence/meta-progress.ts';
-import { STORAGE_KEYS, type StoragePort } from '../persistence/storage-port.ts';
+import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
+import type { StoragePort } from '../persistence/storage-port.ts';
 import { loadProfile, PROFILE_VERSION } from '../profile/hangar-profile.ts';
 import type { ProgressApi } from './progress-api.ts';
 
@@ -25,7 +26,7 @@ export function localProgress(storage: StoragePort): Progress {
   return progressSchema.parse({ hangar, meta: loadMeta(storage) });
 }
 
-export function writeLocalProgress(storage: StoragePort, progress: Progress): void {
+function writeLocalProgress(storage: StoragePort, progress: Progress): void {
   storage.write(STORAGE_KEYS.hangar, { version: PROFILE_VERSION, ...progress.hangar });
   storage.write(STORAGE_KEYS.meta, progress.meta);
 }

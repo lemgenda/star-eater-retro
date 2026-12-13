@@ -954,7 +954,16 @@ Each invariant is an automated test over the config and the simulation.
 F3 numbers: 0.9 x 300 / 400 = 0.675 rad/s = 38.7 deg/s, so the Pink Beam
 Shooter's 38 deg/s is the ceiling. The Cosmic Ray (900 px) is exempt from F3
 because it is a boss beam; it must instead be outrun at its 35 deg/s by
-staying within 400 px of the boss, which a test must show.
+staying within 400 px of the boss, which a test must show. It turns at that
+same rate during its telegraph too, never snapping onto the ship, so a
+pilot circling inside 400 px is already clear when it goes live.
+
+The level 75 boss needs about 100 bombs while the ship stays near it, more
+than the scripted bot gathers alone. A planning test bot
+(`tests/helpers/planner-bot.ts`) defeats it within three seeded attempts:
+it rehearses a few moves on copies of the world whose random stream is
+reseeded, so it plans only with what a player sees, never with the boss's
+future random choices.
 
 ## 16. Accessibility requirements
 
@@ -963,10 +972,14 @@ Accessibility rules win over every other design rule.
 - **Pause anywhere.** P, Escape or the HUD button. Auto-pause on tab hide or
   window blur.
 - **Flashing.** Nothing flashes more than 3 times per second. Blinks in this
-  document are 2 to 2.5 Hz. No full-screen flashes.
-- **Reduced motion.** Honour `prefers-reduced-motion` and a settings toggle:
-  no screen shake, no parallax, particle count / 4, Reality Warp distortion
-  replaced by a static border tint.
+  document are 2 to 2.5 Hz. The only full-screen flash is one white flash
+  (55 % opacity, fading in 0.4 s) when a boss is destroyed, at most once
+  per fight.
+- **Reduced motion.** A settings toggle, off by default: motion is part of
+  the game's feel, so the system `prefers-reduced-motion` setting is not
+  followed and nothing is reduced unless the player asks. When on: no
+  screen shake, no parallax, particle count / 4, the boss-defeat flash at
+  15 % opacity, Reality Warp distortion replaced by a static border tint.
 - **Disable control inversion.** Setting, off by default; when on, Reality
   Warp never inverts controls.
 - **Colour independence.** Variant pips, hazard patterns (dashes, hatching)

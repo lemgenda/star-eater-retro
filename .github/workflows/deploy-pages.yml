@@ -28,6 +28,7 @@ jobs:
       - run: npm run build
         env:
           VITE_LEADERBOARD_URL: ${{ vars.LEADERBOARD_URL }}
+          VITE_SITE_URL: ${{ vars.SITE_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

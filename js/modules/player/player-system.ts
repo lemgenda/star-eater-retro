@@ -11,7 +11,7 @@ import { clampToArena } from '../world/arena.ts';
 import type { System, World } from '../world/types.ts';
 
 /** The stick as a thrust command: length at most 1, mirrored while warped. */
-export function thrustCommand(world: World): { x: number; y: number } {
+function thrustCommand(world: World): { x: number; y: number } {
   const input = world.input;
   const flip = world.player.warped > 0 && !world.options.disableInversion ? -1 : 1;
   const x = input.moveX * flip;
@@ -21,7 +21,7 @@ export function thrustCommand(world: World): { x: number; y: number } {
 }
 
 /** Advance heading, thrust and velocity by one tick; returns the new velocity. */
-export function fly(world: World, dt: number): { x: number; y: number } {
+function fly(world: World, dt: number): { x: number; y: number } {
   const p = world.player;
   const physics = world.config.rules.physics;
   const command = thrustCommand(world);

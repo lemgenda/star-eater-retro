@@ -8,6 +8,10 @@ import { IllegalTransitionError, StateMachine } from '../../js/modules/core/stat
 import { add, angleOf, clampLength, distPointSegment, distance, fromAngle, length, normalize, rotate, sub } from '../../js/modules/core/vec2.ts';
 import { logRecords } from '../setup.ts';
 
+const noFault = (error: unknown): never => {
+  throw error;
+};
+
 describe('Rng', () => {
   it('is deterministic for a seed', () => {
     const a = new Rng(42);
@@ -161,7 +165,7 @@ describe('game loop', () => {
     const sched = fakeScheduler();
     const steps: number[] = [];
     const alphas: number[] = [];
-    const stop = startLoop({ step: (dt) => steps.push(dt), render: (a) => alphas.push(a) }, sched);
+    const stop = startLoop({ step: (dt) => steps.push(dt), render: (a) => alphas.push(a), fault: noFault }, sched);
     sched.tick(1000 / 30);
     expect(steps).toHaveLength(2);
     expect(steps[0]).toBe(STEP);
@@ -175,8 +179,30 @@ describe('game loop', () => {
   it('caps catch-up after a long stall', () => {
     const sched = fakeScheduler();
     let steps = 0;
-    startLoop({ step: () => steps++, render: () => undefined }, sched);
+    startLoop({ step: () => steps++, render: () => undefined, fault: noFault }, sched);
     sched.tick(10_000);
     expect(steps).toBeLessThanOrEqual(5);
+  });
+
+  it('stops and reports a frame that throws instead of dying silently', () => {
+    const sched = fakeScheduler();
+    const faults: unknown[] = [];
+    const boom = new Error('step failed');
+    let steps = 0;
+    startLoop(
+      {
+        step: () => {
+          steps++;
+          throw boom;
+        },
+        render: () => undefined,
+        fault: (error) => faults.push(error),
+      },
+      sched,
+    );
+    sched.tick(1000 / 30);
+    sched.tick(1000 / 30);
+    expect(faults).toEqual([boom]);
+    expect(steps).toBe(1);
   });
 });

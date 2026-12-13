@@ -8,13 +8,13 @@ const range = z.tuple([nonNegative, nonNegative]);
 
 // ---------------------------------------------------------------- enemies
 
-export const ARCHETYPES = ['rammer', 'shooter', 'beamShooter', 'destroyer'] as const;
-export const VARIANTS = ['teal', 'silver', 'blue', 'pink'] as const;
-export const ENEMY_TYPE_IDS = ARCHETYPES.flatMap((a) =>
+const ARCHETYPES = ['rammer', 'shooter', 'beamShooter', 'destroyer'] as const;
+const VARIANTS = ['teal', 'silver', 'blue', 'pink'] as const;
+const ENEMY_TYPE_IDS = ARCHETYPES.flatMap((a) =>
   VARIANTS.map((v) => `${a}.${v}` as const),
 );
 
-export const MOVEMENT_IDS = [
+const MOVEMENT_IDS = [
   'wander',
   'alternatingPursuit',
   'pressurePursuit',
@@ -26,17 +26,15 @@ export const MOVEMENT_IDS = [
   'interceptPosition',
 ] as const;
 
-export const AIM_LEVELS = ['current', 'lead', 'intercept', 'interceptBiased'] as const;
+const AIM_LEVELS = ['current', 'lead', 'intercept', 'interceptBiased'] as const;
 
-export const archetypeSchema = z.enum(ARCHETYPES);
-export const variantSchema = z.enum(VARIANTS);
-export const enemyTypeIdSchema = z.enum(
+const enemyTypeIdSchema = z.enum(
   ENEMY_TYPE_IDS as [(typeof ENEMY_TYPE_IDS)[number], ...(typeof ENEMY_TYPE_IDS)[number][]],
 );
-export const movementIdSchema = z.enum(MOVEMENT_IDS);
-export const aimLevelSchema = z.enum(AIM_LEVELS);
+const movementIdSchema = z.enum(MOVEMENT_IDS);
+const aimLevelSchema = z.enum(AIM_LEVELS);
 
-export const ramAttackSchema = z.object({
+const ramAttackSchema = z.object({
   kind: z.literal('ram'),
   windup: positive,
   chargeSpeed: positive,
@@ -45,7 +43,7 @@ export const ramAttackSchema = z.object({
   cooldown: positive,
 });
 
-export const burstAttackSchema = z.object({
+const burstAttackSchema = z.object({
   kind: z.literal('burst'),
   shots: z.int().min(1),
   spreadDeg: nonNegative,
@@ -55,7 +53,7 @@ export const burstAttackSchema = z.object({
   cooldown: positive,
 });
 
-export const beamAttackSchema = z.object({
+const beamAttackSchema = z.object({
   kind: z.literal('beam'),
   telegraph: positive,
   active: positive,
@@ -67,7 +65,7 @@ export const beamAttackSchema = z.object({
   cooldown: positive,
 });
 
-export const dualAttackSchema = z.object({
+const dualAttackSchema = z.object({
   kind: z.literal('dual'),
   burst: burstAttackSchema,
   beam: beamAttackSchema,
@@ -75,14 +73,14 @@ export const dualAttackSchema = z.object({
   cooldown: positive,
 });
 
-export const attackSchema = z.discriminatedUnion('kind', [
+const attackSchema = z.discriminatedUnion('kind', [
   ramAttackSchema,
   burstAttackSchema,
   beamAttackSchema,
   dualAttackSchema,
 ]);
 
-export const enemyDefSchema = z.object({
+const enemyDefSchema = z.object({
   id: enemyTypeIdSchema,
   index: z.int().min(1).max(16),
   levels: z.tuple([z.int().min(1), z.int().min(1)]),
@@ -112,7 +110,7 @@ export const BOSS_IDS = [
   'biohazardTitan',
   'cosmicHorror',
 ] as const;
-export const bossIdSchema = z.enum(BOSS_IDS);
+const bossIdSchema = z.enum(BOSS_IDS);
 
 export const REWARD_IDS = ['radar', 'shield', 'ionPulse', 'extendedPower', 'endless', 'ammoStorage', 'energyStorage'] as const;
 export const rewardIdSchema = z.enum(REWARD_IDS);
@@ -199,9 +197,8 @@ const p = {
   realityWarp: z.object({ duration: positive, countdown: positive }),
 } as const;
 
-export const BOSS_ATTACK_IDS = Object.keys(p) as (keyof typeof p)[];
+const BOSS_ATTACK_IDS = Object.keys(p) as (keyof typeof p)[];
 export type BossAttackId = keyof typeof p;
-export const bossAttackParamSchemas = p;
 
 const entry = <K extends BossAttackId>(id: K) =>
   z.object({
@@ -211,7 +208,7 @@ const entry = <K extends BossAttackId>(id: K) =>
     params: p[id],
   });
 
-export const weightedBossAttackSchema = z.discriminatedUnion('attack', [
+const weightedBossAttackSchema = z.discriminatedUnion('attack', [
   entry('meteorSpread'),
   entry('orbitalStrike'),
   entry('bigMeteor'),
@@ -231,7 +228,7 @@ export const weightedBossAttackSchema = z.discriminatedUnion('attack', [
   entry('realityWarp'),
 ]);
 
-export const phaseSchema = z.object({
+const phaseSchema = z.object({
   cooldownScale: positive,
   telegraphScale: positive,
   attacks: z.array(weightedBossAttackSchema).min(1),
@@ -239,7 +236,7 @@ export const phaseSchema = z.object({
 
 const anchor = z.tuple([fraction, fraction]);
 
-export const bossMovementSchema = z.discriminatedUnion('kind', [
+const bossMovementSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('patrol'), speed: positive, band: z.tuple([fraction, fraction]) }),
   z.object({
     kind: z.literal('dash'),
@@ -262,12 +259,12 @@ export const bossMovementSchema = z.discriminatedUnion('kind', [
   }),
 ]);
 
-export const vulnerabilitySchema = z.union([
+const vulnerabilitySchema = z.union([
   z.object({ after: z.enum(BOSS_ATTACK_IDS as [BossAttackId, ...BossAttackId[]]), duration: positive }),
   z.object({ during: z.enum(BOSS_ATTACK_IDS as [BossAttackId, ...BossAttackId[]]) }),
 ]);
 
-export const bossDefSchema = z.object({
+const bossDefSchema = z.object({
   id: bossIdSchema,
   level: z.int().min(1),
   hp: z.int().min(1),
@@ -292,7 +289,7 @@ export const bossesFileSchema = z.object({
 
 // ---------------------------------------------------------------- progression
 
-export const tierSchema = z.object({
+const tierSchema = z.object({
   levels: z.tuple([z.int().min(1), z.int().min(1)]),
   newType: enemyTypeIdSchema,
   counts: z.array(z.int().min(1)).min(1),
@@ -361,7 +358,6 @@ export const collectableKindSchema = z.enum(COLLECTABLE_KINDS);
 
 /** Kinds rolled by the timed spawn table on normal levels. */
 export const SPAWN_TABLE_KINDS = ['greenStar', 'blueStar', 'redRocket', 'bullet', 'ammoStorage'] as const;
-export type SpawnTableKind = (typeof SPAWN_TABLE_KINDS)[number];
 
 const spawnTableItem = z.object({
   rarity: z.int().min(1),
@@ -593,11 +589,11 @@ export const SOUND_IDS = [
   'ui-game-over',
   'ui-click',
 ] as const;
-export const soundIdSchema = z.enum(SOUND_IDS);
+const soundIdSchema = z.enum(SOUND_IDS);
 
 const audioFileName = z.string().regex(/^[a-z0-9-]+$/);
 
-export const sampleSchema = z.object({
+const sampleSchema = z.object({
   file: audioFileName,
   gain: z.number().positive().max(4),
   maxSeconds: positive.optional(),
@@ -616,9 +612,9 @@ export const soundsFileSchema = z.object({
 
 /** Music variants: one per context (data/music.json). */
 export const MUSIC_IDS = ['level', 'endless', 'victory', 'gameOver', ...BOSS_IDS.map((b) => `boss.${b}` as const)] as const;
-export const musicIdSchema = z.enum(MUSIC_IDS);
+const musicIdSchema = z.enum(MUSIC_IDS);
 
-export const WAVES = ['sine', 'triangle', 'square', 'sawtooth', 'pulse12', 'pulse25', 'noise'] as const;
+const WAVES = ['sine', 'triangle', 'square', 'sawtooth', 'pulse12', 'pulse25', 'noise'] as const;
 
 const sweepFilterSchema = z.object({
   type: z.enum(['lowpass', 'highpass', 'bandpass']),
@@ -628,7 +624,7 @@ const sweepFilterSchema = z.object({
   time: positive.optional(),
 });
 
-export const instrumentSchema = z.object({
+const instrumentSchema = z.object({
   wave: z.enum(WAVES),
   gain: fraction,
   attack: positive,
@@ -642,13 +638,13 @@ export const instrumentSchema = z.object({
   filter: sweepFilterSchema.optional(),
 });
 
-export const partSchema = z.object({
+const partSchema = z.object({
   instrument: z.string().min(1),
   /** Space-separated tokens per bar: a note (A4, G#5), "-" holds, "." rests, "x"/"X" hits. */
   bars: z.array(z.string().min(1)).min(1),
 });
 
-export const musicVariantSchema = z.object({
+const musicVariantSchema = z.object({
   bpm: z.number().min(60).max(220),
   transpose: z.int().min(-12).max(12),
   /** Layer 0 always plays; layers 1 and 2 join at higher intensity. */
@@ -666,24 +662,18 @@ export const musicFileSchema = z.object({
 
 // ---------------------------------------------------------------- types
 
-export type Archetype = z.infer<typeof archetypeSchema>;
-export type Variant = z.infer<typeof variantSchema>;
 export type EnemyTypeId = z.infer<typeof enemyTypeIdSchema>;
 export type MovementId = z.infer<typeof movementIdSchema>;
 export type AimLevel = z.infer<typeof aimLevelSchema>;
 export type RamAttack = z.infer<typeof ramAttackSchema>;
 export type BurstAttack = z.infer<typeof burstAttackSchema>;
 export type BeamAttack = z.infer<typeof beamAttackSchema>;
-export type DualAttack = z.infer<typeof dualAttackSchema>;
-export type AttackDef = z.infer<typeof attackSchema>;
 export type EnemyDef = z.infer<typeof enemyDefSchema>;
 export type BossId = z.infer<typeof bossIdSchema>;
 export type RewardId = z.infer<typeof rewardIdSchema>;
 export type WeightedBossAttack = z.infer<typeof weightedBossAttackSchema>;
 export type BossAttackParams<K extends BossAttackId> = z.infer<(typeof p)[K]>;
 export type PhaseDef = z.infer<typeof phaseSchema>;
-export type BossMovementDef = z.infer<typeof bossMovementSchema>;
-export type VulnerabilityRule = z.infer<typeof vulnerabilitySchema>;
 export type BossDef = z.infer<typeof bossDefSchema>;
 export type TierDef = z.infer<typeof tierSchema>;
 export type ProgressionDef = z.infer<typeof progressionFileSchema>;
@@ -692,9 +682,6 @@ export type CollectableKind = z.infer<typeof collectableKindSchema>;
 export type MusicId = z.infer<typeof musicIdSchema>;
 export type Wave = (typeof WAVES)[number];
 export type InstrumentDef = z.infer<typeof instrumentSchema>;
-export type PartDef = z.infer<typeof partSchema>;
-export type MusicVariant = z.infer<typeof musicVariantSchema>;
 export type MusicFile = z.infer<typeof musicFileSchema>;
 export type SoundId = z.infer<typeof soundIdSchema>;
-export type SampleDef = z.infer<typeof sampleSchema>;
 export type SoundsFile = z.infer<typeof soundsFileSchema>;

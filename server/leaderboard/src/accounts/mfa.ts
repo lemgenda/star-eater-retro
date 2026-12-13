@@ -5,10 +5,11 @@
  */
 import * as z from 'zod';
 import type { SqlDatabase } from '../env.ts';
-import { base64url, fromBase64url, sha256Hex } from './secrets.ts';
+import { sha256Hex } from './secrets.ts';
+import { base64url, fromBase64url } from '../../../../shared/base64url.ts';
 import { base32, fromBase32, matchStep, TOTP_SECRET_BYTES } from './totp.ts';
 
-export const RECOVERY_CODES = 8;
+const RECOVERY_CODES = 8;
 const RECOVERY_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
 const RECOVERY_LENGTH = 10;
 

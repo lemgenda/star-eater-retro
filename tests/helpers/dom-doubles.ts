@@ -36,7 +36,7 @@ export interface RecordingContext {
 }
 
 /** A 2D context that accepts every call and property, recording method names. */
-export function recordingContext(): RecordingContext {
+function recordingContext(): RecordingContext {
   const calls: string[] = [];
   const store = new Map<PropertyKey, unknown>();
   const handler: ProxyHandler<object> = {

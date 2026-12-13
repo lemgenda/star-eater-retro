@@ -2,6 +2,7 @@ import js from '@eslint/js';
 import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
+// Every folder the simulation step runs: deterministic, DOM-free code.
 const simulationModules = [
   'js/modules/core/**',
   'js/modules/config/**',
@@ -14,6 +15,9 @@ const simulationModules = [
   'js/modules/bosses/**',
   'js/modules/progression/**',
   'js/modules/simulation/**',
+  'js/modules/endless/**',
+  'js/modules/weapons/**',
+  'js/modules/mastery/**',
 ];
 
 export default defineConfig(
@@ -39,6 +43,9 @@ export default defineConfig(
       'no-console': 'error',
       '@typescript-eslint/explicit-module-boundary-types': 'error',
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
+      // `void promise` would hide a rejection: background work goes through
+      // `detach` (js/modules/core/detach.ts), which logs it.
+      '@typescript-eslint/no-floating-promises': ['error', { ignoreVoid: false }],
       '@typescript-eslint/restrict-template-expressions': [
         'error',
         { allowNumber: true },

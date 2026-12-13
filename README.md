@@ -9,19 +9,519 @@ Design and implementation documents:
 
 ## Development
 
-Requires Node 22.13 or later.
+Requires Node 22.18 or later, and Java 11 or later for the W3C gate.
 
 ```sh
 npm install
-npm run dev      # local server on http://localhost:5173
-npm run check    # typecheck, lint, stylelint, html-validate, tests
-npm run build    # static site in dist/
+npm run dev             # local server on http://localhost:5173
+npm run check           # typecheck, eslint, knip, stylelint, html-validate, tests
+npm run test:coverage   # tests with the 80 % line coverage gate
+npm run lint:md         # markdownlint
+npm run build           # static site in dist/
+npm run validate:w3c    # W3C Nu checker on the built pages and CSS
 ```
 
 Set `VITE_LEADERBOARD_URL` to the Worker origin to enable the shared
 leaderboard; without it the game plays offline with local high scores.
+Set `VITE_SITE_URL` to the public URL of the site folder to make the
+canonical, `hreflang` and Open Graph URLs absolute and to write
+`sitemap.xml`.
+
+Supported browsers: the current and previous major versions of Chrome,
+Edge, Firefox and Safari (desktop, iOS and Android). The build targets
+ES2024; play needs Canvas 2D, the Web Audio API, `<dialog>` and CSS
+cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
+
+### [v0.29.0] - 2026-12-13
+
+#### Features & Architecture (v0.29.0)
+
+- **[FEAT] Tests: Planning Bot Defeats the Level 75 Boss**
+  (`tests/helpers/planner-bot.ts`, `tests/helpers/bot.ts`,
+  `tests/integration/simulation.test.ts`)
+  - **Mechanism**: every 0.1 s the planning bot rehearses nine moves (the
+    scripted bot's and eight fixed directions) for 1.2 s on copies of the
+    world and keeps the one that loses no life and gathers the most
+    bombs. Each copy gets a reseeded random stream and a fresh event bus,
+    so the bot plans with what a player sees (positions, telegraphs,
+    timers), never with the boss's future random choices. The scripted
+    bot gains three tactics: it circles the boss close in while the Cosmic
+    Ray is out, keeping a 0.4 rad lead and spending only leftover speed on
+    closing in; it stays within the 300 px ring where the ray can be
+    outrun unless it can fetch a bomb and be back before the boss's next
+    attack; and it reads hazard depth and teleport anchors, so it always
+    has a way out of a void blast. The level 75 `it.todo` became a test
+    that passes within three seeded attempts (five seeds in six clear;
+    about 15 s per seed).
+  - **Control Planes**: None - Internal (tests).
+  - **Invariants & Config**: the level is unchanged; F1 to F11 still pass
+    with the scripted bot.
+  - **Status**: `ACTIVE`
+- **[FEAT] Site: Structured Data as Microdata**
+  (`index.html`, `manual(-hr).html`, `src/docs/game-spec(-hr).html`,
+  `tooling/site-meta.ts`, `tests/dom/structured-data.test.ts`)
+  - **Mechanism**: the game page is a schema.org `VideoGame` (name,
+    description, URL, image, genre, platform, both languages, free); the
+    manual and specification pages are `TechArticle`s (headline,
+    language, `dateModified`). Microdata lives on the pages' own elements,
+    so the CSP stays `script-src 'self'` and the W3C gate stays clean.
+    `link itemprop="url"` is treated like the canonical link: Vite leaves
+    it alone and the build makes it absolute.
+  - **Control Planes**: None - Internal (markup).
+  - **Invariants & Config**: none.
+  - **Status**: `ACTIVE`
+- **[FEAT] Hosting: Sitemap Line for the Main Site's robots.txt**
+  (`docs/hosting-lemgenda.md`)
+  - **Mechanism**: a new owner step adds
+    `Sitemap: https://lemgenda.hr/merry-fucking-xmas/sitemap.xml` to the
+    `robots.txt` at the domain root, the only place crawlers read it.
+  - **Control Planes**: cPanel File Manager (owner).
+  - **Invariants & Config**: no `Disallow` on the game's folder.
+  - **Status**: `ACTIVE`
+- **[FEAT] Layout: Phone Layout Fits the Arena and the Controls**
+  (`css/components/touch-controls.css`, `css/components/powers.css`,
+  `css/above-the-fold.css`, `manual(-hr).html`)
+  - **Mechanism**: on portrait phones the touch controls sit below the
+    arena instead of over it; power-up chips and the top bar are compact
+    under 30 rem; on portrait screens up to 640 px tall the stick is
+    100 px and the buttons 48 px, so an iPhone SE shows the arena and
+    every control at once. Landscape and tablets keep the overlay.
+  - **Control Planes**: None - Internal (layout).
+  - **Invariants & Config**: no horizontal scrolling at 320 px or 200 %
+    zoom; every target at least 24 px.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.29.0)
+
+- **[PATHOLOGY-NEW] HUD Values Spoken on Every Change**
+  (`index.html`, `tests/dom/a11y.test.ts`)
+  - **Symptom / Recognition**: Chromium's accessibility tree showed the
+    nine HUD `<output>` elements as polite live regions, so a screen
+    reader would read every score change in play, and each lost life twice
+    (HUD and announcer).
+  - **Root Cause**: `<output>` has the implicit role `status`, which is
+    live.
+  - **Remediation**: `aria-live="off"` on the HUD outputs; `#announcer`
+    stays the one voice for level, boss, life and game-over events.
+  - **Verification**: a new test in `tests/dom/a11y.test.ts` fails on the
+    old page and passes now; a browser run announced "Razina 1",
+    "Izgubljen život, preostalo 2" and "Kraj igre" in Croatian.
+- **[PATHOLOGY-NEW] Touch Controls Hid the Arena on Phones**
+  (`css/components/touch-controls.css`)
+  - **Symptom / Recognition**: on a 320 px phone the stick and buttons
+    covered most of the 300 x 167 px arena.
+  - **Root Cause**: the overlay layout was made for landscape screens.
+  - **Remediation**: controls below the arena in portrait (see FEAT).
+  - **Verification**: Playwright on iPhone SE, Pixel 7 and iPad Mini, in
+    both orientations: the stick and buttons sit below the arena in
+    portrait, the knob follows a touch drag, and nothing overflows.
+- **[PATHOLOGY-NEW] Stray Space in "Best :"**
+  (`index.html`)
+  - **Symptom / Recognition**: the top bar read "Best : No scores yet".
+  - **Root Cause**: the colon was its own flex item, so the bar's gap
+    came before it.
+  - **Remediation**: the label and its colon share one element.
+  - **Verification**: screenshots on phone and desktop.
+- **[PATHOLOGY-NEW] Footer Links Under 24 px Tall**
+  (`css/above-the-fold.css`)
+  - **Symptom / Recognition**: the footer links were 12 px tall.
+  - **Root Cause**: inline links with no padding.
+  - **Remediation**: `padding-block: 0.375rem` on inline-block links.
+  - **Verification**: the browser check found no target under 24 px.
+
+#### Boundaries & Negative Constraints (v0.29.0)
+
+- **[BOUNDARY] Accessibility: Checks Made Without Real Assistive Tools**
+  (`docs/`, `.claude/skills/full-project-validation/SKILL.md`)
+  - **Limitation**: keyboard, screen reader, phone and zoom checks ran in
+    Chromium through Playwright: keyboard focus and order, Chromium's
+    accessibility tree, the live region text, device emulation and a
+    640 x 400 viewport for 200 % zoom. No NVDA, VoiceOver or real
+    phone was used, and Safari was not tested.
+  - **Enforcement**: run the skill's manual checks on real devices before
+    a release.
+
+### [v0.28.0] - 2026-12-13
+
+#### Features & Architecture (v0.28.0)
+
+- **[FEAT] Build: One Validation Command and Workflow**
+  (`package.json`, `.github/workflows/full-validation.yml`,
+  `.github/workflows/ci.yml`, `.claude/rules/validation.md`,
+  `.claude/skills/full-project-validation/SKILL.md`)
+  - **Mechanism**: `npm run validate:all` runs `npm audit`, `check`,
+    `test:coverage`, `lint:md`, `build`, `validate:w3c` and
+    `validate:browser` in order. `full-validation.yml` runs it with
+    Node 22, Java 21 and Playwright Chromium; `ci.yml` calls it on every
+    push except to `main` and on pull requests, and it also runs weekly
+    and on demand. The rule makes it the commit gate; the skill explains
+    each gate and how to read a failure.
+  - **Control Planes**: None - Internal (CI and agents).
+  - **Invariants & Config**: Node `>=22.18.0` (runs `scripts/*.ts`
+    directly); Java 11 or later for the W3C gate.
+  - **Status**: `ACTIVE`
+- **[FEAT] Build: W3C and Browser Gates**
+  (`scripts/validate-w3c.ts`, `scripts/validate-browser.ts`,
+  `vite.config.ts`)
+  - **Mechanism**: `validate:w3c` serves `dist/` with `vite preview` and
+    checks every built page and stylesheet with the W3C Nu checker
+    (`vnu-jar`) under `--Werror`. `validate:browser` loads every page in
+    Chromium, fails on console errors and warnings, page errors, failed
+    requests, HTTP errors and broken same-site links, plays the game in
+    English and Croatian (intro dialogs, a run, pause, quit) and runs axe
+    with colour contrast on each state. `appType: 'mpa'` makes a missing
+    file a 404 instead of `index.html`, so link checks cannot pass
+    falsely.
+  - **Control Planes**: None - Internal (validation).
+  - **Invariants & Config**: devDependencies `vnu-jar` 26.12.12,
+    `playwright` 1.63.0, `axe-core` 4.14.1, pinned.
+  - **Status**: `ACTIVE`
+- **[FEAT] Tests: Text Hygiene, Accessibility and Coverage**
+  (`tests/unit/text-hygiene.test.ts`, `tests/dom/a11y.test.ts`,
+  `tests/dom/app-views.test.ts`, `tests/unit/api-routes.test.ts`,
+  `tests/unit/logger.test.ts`, `tests/dom/ship-colour-picker.test.ts`,
+  `tests/dom/save-slots-view.test.ts`, `tests/unit/site-meta.test.ts`)
+  - **Mechanism**: every tracked text file is scanned for emoji, mojibake,
+    control characters, byte order marks, CRLF, raw combining marks and
+    non-NFC text. axe-core (WCAG 2.2 A and AA) runs on every page and on
+    the game with every dialog open, in both languages. New tests cover
+    the run-end dialogs, best-score badge, warp prompt, settings
+    presenter, every accounts, progress and staff API route, the logger,
+    the ship colour picker and the save slots.
+  - **Control Planes**: None - Internal (tests).
+  - **Invariants & Config**: line coverage 80.99 % against the unchanged
+    80 % threshold; `test:coverage` is now a CI gate.
+  - **Status**: `ACTIVE`
+- **[FEAT] Build: Unused Code Gate**
+  (`knip.json`, `package.json`, `js/`, `shared/`, `server/leaderboard/`)
+  - **Mechanism**: `npm run lint:unused` (knip, part of `check`) fails on
+    unused files, exports and dependencies. 155 exports that nothing
+    imported lost their `export`; `AUDIT_ACTIONS`, `CONSENT_KINDS` and the
+    email token purposes became plain union types.
+  - **Control Planes**: None - Internal (lint).
+  - **Invariants & Config**: `tsconfig.json` includes `scripts` and
+    `tooling`, so both are type-checked and linted.
+  - **Status**: `ACTIVE`
+- **[FEAT] Site: Build-Time SEO Metadata**
+  (`tooling/site-meta.ts`, `tooling/pages.ts`, `vite.config.ts`,
+  `index.html`, `manual(-hr).html`, `legal(-hr).html`,
+  `src/docs/game-spec(-hr).html`, `.github/workflows/deploy-*.yml`)
+  - **Mechanism**: every indexable page has a self `canonical`; the
+    English pages carry `hreflang="x-default"`. With `VITE_SITE_URL` set,
+    the build makes `canonical`, `hreflang`, `og:image` and `og:url`
+    absolute and writes `sitemap.xml` of the pages without `noindex`. The
+    game page title is localised (`page.title`). `PAGES` in
+    `tooling/pages.ts` is the one list of build inputs.
+  - **Control Planes**: GitHub repository variable `SITE_URL`
+    (`docs/hosting-lemgenda.md`).
+  - **Invariants & Config**: `VITE_SITE_URL` must be `https` and is
+    normalised to end in `/`; without it the build stays relative.
+  - **Status**: `ACTIVE`
+- **[FEAT] Accessibility: Boss Flash Softened Under Reduced Motion**
+  (`js/modules/render/renderer.ts`, `manual(-hr).html`,
+  `src/docs/game-spec(-hr).html`, `docs/game-design-spec.md`)
+  - **Mechanism**: `flashAlpha` draws the boss-defeat flash at 55 %
+    opacity, or 15 % when the player turns reduced motion on. Reduced
+    motion stays an opt-in setting, off by default; the game does not
+    follow `prefers-reduced-motion`, because motion is part of its feel.
+  - **Control Planes**: Settings, reduced motion.
+  - **Invariants & Config**: none.
+  - **Status**: `ACTIVE`
+- **[FEAT] Repository: Ignore List and Supported Browsers**
+  (`.gitignore`, `README.md`, `CLAUDE.md`)
+  - **Mechanism**: `.gitignore` lists only what this project makes
+    (`node_modules`, `dist`, `coverage`, env files, logs, `.wrangler`);
+    the stale `/build` entry had hidden the new `tooling/` folder. The
+    README declares the supported browsers. `CLAUDE.md` maps `tooling/`
+    and `scripts/` and documents `validate:all`.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: none.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.28.0)
+
+- **[PATHOLOGY-NEW] Raw Combining Marks in the Name Filter**
+  (`server/leaderboard/src/services/name-filter.ts`)
+  - **Symptom / Recognition**: the accent-stripping regex held literal
+    combining characters, which render on top of the bracket before them
+    and break in editors and diffs.
+  - **Root Cause**: the range was typed as characters, not escapes.
+  - **Remediation**: `/[\u0300-\u036f]/g`.
+  - **Verification**: `tests/unit/text-hygiene.test.ts` failed on the old
+    file and passes now; the name-filter tests pass unchanged.
+- **[PATHOLOGY-NEW] Build Copied the HTML Pages as Assets**
+  (`tooling/site-meta.ts`)
+  - **Symptom / Recognition**: `dist/assets/images/design/` held copies
+    of the manual and specification pages, and the built `hreflang` links
+    pointed at those copies.
+  - **Root Cause**: Vite treats `<link href>` as an asset reference.
+  - **Remediation**: a plugin marks alternate and canonical links
+    `vite-ignore`, then tidies the output.
+  - **Verification**: the build has no HTML under `assets/`;
+    `validate:browser` checks every link on every page.
+- **[PATHOLOGY-NEW] Key Buttons Failed Label in Name**
+  (`js/modules/ui/settings-modal.ts`, `strings-en.ts`, `strings-hr.ts`)
+  - **Symptom / Recognition**: axe in Chromium reported WCAG 2.5.3: the
+    key-binding buttons showed the key but their accessible name did not
+    start with it, so speech-input users could not say what they saw.
+  - **Root Cause**: the `aria-label` put the action first.
+  - **Remediation**: `settings.rebindSlot` starts with `{key}`, also in
+    the "Press a key" state.
+  - **Verification**: a new test in `tests/dom/dialogs.test.ts` fails on
+    the old code; `validate:browser` reports no violations.
+- **[PATHOLOGY-NEW] Game Page Title Stayed English**
+  (`index.html`, `strings-en.ts`, `strings-hr.ts`)
+  - **Symptom / Recognition**: in Croatian the tab title stayed English.
+  - **Root Cause**: `<title>` had no `data-i18n` key.
+  - **Remediation**: `<title data-i18n="page.title">` with both strings.
+  - **Verification**: `tests/dom/app-views.test.ts` checks the title in
+    both languages.
+- **[PATHOLOGY-NEW] W3C Error in the Endings Mask**
+  (`css/components/endings.css`)
+  - **Symptom / Recognition**: the W3C CSS checker rejected the `mask`
+    shorthand.
+  - **Root Cause**: the checker does not parse that `mask` shorthand.
+  - **Remediation**: the `mask-image`, `mask-position`, `mask-size` and
+    `mask-repeat` longhands; the rendering is unchanged.
+  - **Verification**: `npm run validate:w3c` passes with `--Werror`.
+
+#### Boundaries & Negative Constraints (v0.28.0)
+
+- **[BOUNDARY] Tests: Level 75 Boss Still Not Cleared by the Bot**
+  (`tests/integration/simulation.test.ts`, `tests/helpers/bot.ts`)
+  - **Limitation**: over seeds 2075 to 6075, 27 of 45 hits are the
+    Cosmic Ray on the frame it goes live, with the ship 270 to 740 px from
+    the boss. Orbit tactics (fixed turn per ray, momentum and wall aware,
+    orbits of 200 to 280 px) still left 700 to 3400 of 5000 HP, so the
+    bot changes were not kept. Passing needs a planning bot, not a
+    weaker level.
+  - **Enforcement**: the `it.todo` stays with the measured reason.
+- **[BOUNDARY] Site: No Structured Data**
+  (`index.html`)
+  - **Limitation**: the W3C checker reports every inline script against
+    `script-src 'self'`, JSON-LD data blocks and hashed scripts included,
+    so JSON-LD would fail the W3C gate.
+  - **Enforcement**: no inline scripts; the owner may decide otherwise.
+- **[BOUNDARY] Site: No robots.txt**
+  (`tooling/site-meta.ts`)
+  - **Limitation**: both hosts serve the site from a subfolder, and
+    crawlers read `robots.txt` only at a host root.
+  - **Enforcement**: the sitemap is submitted in Search Console instead.
+- **[BOUNDARY] Build: Coverage Gate Met**
+  (`vite.config.ts`)
+  - **Limitation**: the v0.27.2 coverage boundary is closed: 80.99 % of
+    lines against the 80 % threshold, now enforced in CI.
+  - **Enforcement**: `validate:all`.
+
+### [v0.27.2] - 2026-12-13
+
+#### Features & Architecture (v0.27.2)
+
+- **[FEAT] Agent: Instructions Rewritten for This Project**
+  (`CLAUDE.md`, `.claude/rules/`, `.claude/skills/`)
+  - **Mechanism**: `CLAUDE.md` now maps this repository (pages, `js/`,
+    `data/`, `shared/`, `server/leaderboard/`, `tests/`, `deploy/`) and its
+    commands. Rules carried over from an unrelated Python ML project were
+    removed (`training-invariants.md`, `whitepaper-standards.md`,
+    `directory-taxonomy.md`, skills `whitepaper-charts` and
+    `documentation-architect`). `error-handling.md`, `solid-principles.md`,
+    `ssot.md`, `path-governance.md` and `documentation-sync.md` were
+    rewritten around the TypeScript code: `detach`, the loop `fault`
+    callback, the crash reporter, ports, the `satisfies` registries, the
+    canonical homes of every key and limit, Vite `base: './'`, and the
+    EN and HR document pairs. New scoped rules: `simulation.md`,
+    `server.md`, `localisation.md`.
+  - **Control Planes**: None - Internal (read by Claude Code).
+  - **Invariants & Config**: rules use `paths:` front matter where they
+    apply to part of the tree.
+  - **Status**: `ACTIVE`
+- **[FEAT] Agent: Project Profiles in the Frontend Skills**
+  (`.claude/skills/web-frontend/SKILL.md`, `.claude/skills/seo/SKILL.md`,
+  `.claude/skills/wcag-aa/SKILL.md`, `.claude/skills/wcag-aaa/SKILL.md`,
+  `.claude/skills/changelog-architect/SKILL.md`)
+  - **Mechanism**: each frontend skill opens with a profile of how it
+    applies here (TypeScript through Vite, Press Start 2P, the Opus, AAC
+    and MP3 ladder in `data/sounds.json`, the `#announcer` live region,
+    the game's pause, assist, reduced-motion and key-binding settings)
+    and lists the known gaps. `changelog-architect` now reads the version
+    from `package.json`, documents the `(vX.Y.Z)` heading suffix this
+    changelog uses, and gates on `npm run lint:md`.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: known gaps recorded: HUD icons are `<img>`
+    files, not inline SVG; no dark or `currentColor` logo; no
+    `robots.txt`, `sitemap.xml` or canonical link; relative `og:image`
+    and `hreflang` URLs; no structured data; no browser-support statement;
+    reduced motion is opt-in; the boss-defeat flash ignores reduced
+    motion.
+  - **Status**: `ACTIVE`
+- **[FEAT] Build: Agent Docs Linted, Deploys Gated, Audit in CI**
+  (`package.json`, `.github/workflows/ci.yml`,
+  `.github/workflows/deploy-leaderboard.yml`, `eslint.config.ts`)
+  - **Mechanism**: `npm run lint:md` now also covers `CLAUDE.md` and
+    `.claude/**/*.md` (22 files, 0 issues); wide tables in `ssot.md` and
+    `documentation-sync.md` became lists to fit 80 columns. CI runs
+    `npm audit` before `check`. The Worker deploy runs `npm run check`
+    instead of only `typecheck` and `test`, like the two site deploys.
+    `js/modules/endless/**`, `weapons/**` and `mastery/**` joined
+    `simulationModules`, so they are also barred from `document`,
+    `window`, `localStorage`, `Math.random` and `Date.now`.
+  - **Control Planes**: CLI `npm run lint:md`; workflows `ci.yml`,
+    `deploy-leaderboard.yml`.
+  - **Invariants & Config**: no rule was relaxed.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.27.2)
+
+- **[PATHOLOGY-NEW] Git Guard Hook Silently Disabled Outside Windows**
+  (`.claude/settings.json`, `.claude/hooks/run-python.sh`)
+  - **Symptom / Recognition**: on Linux and macOS every Bash call ran the
+    `PreToolUse` hook command `.venv/Scripts/python.exe ...`, which exited
+    with status 127; Claude Code treats that as a non-blocking hook error,
+    so `git push origin main` was not denied.
+  - **Root Cause**: the hook hard-coded the Windows virtual environment
+    layout and failed open when it was missing.
+  - **Remediation**: `run-python.sh` tries `.venv/Scripts/python.exe`,
+    `.venv/bin/python`, `python3`, then `python`, accepts only Python 3.9
+    or later, and exits 2 with a reason when none is found, so the guard
+    fails closed.
+  - **Verification**: the launcher printed the deny decision for
+    `git push origin main`, allowed `git status`, and exited 2 with its
+    message when no Python was on `PATH`; 12 decision cases of
+    `guard_git.py` (push, commit, merge, rebase and `checkout -B` on and
+    off `main`) gave the expected allow or deny.
+- **[PATHOLOGY-NEW] Web Frontend Skill Read as One Code Block**
+  (`.claude/skills/web-frontend/SKILL.md`)
+  - **Symptom / Recognition**: from Section 3 onward the skill rendered as
+    a single code block; about 106 sentences were split across blank
+    lines.
+  - **Root Cause**: six closing fences were written as an opening fence
+    with a language, so each opened a new block.
+  - **Remediation**: fences closed with a bare fence and split sentences
+    rejoined; the text is word-for-word the same.
+  - **Verification**: `npm run lint:md` passes on the file.
+
+#### Boundaries & Negative Constraints (v0.27.2)
+
+- **[BOUNDARY] Build: Coverage Threshold Not Met and Not in CI**
+  (`vite.config.ts`)
+  - **Limitation**: `npm run test:coverage` fails its 80 % line threshold
+    at 77.58 % (77.52 % before v0.27.1), so it is not added to CI yet.
+    The threshold stays as it is; the fix is more tests.
+  - **Enforcement**: run by hand; CI gains it once it passes.
+
+### [v0.27.1] - 2026-12-13
+
+#### Features & Architecture (v0.27.1)
+
+- **[FEAT] App: Orchestrator Split into Single-Purpose Modules**
+  (`js/main.ts`, `js/modules/ui/run-end-dialogs.ts`,
+  `js/modules/ui/best-score-badge.ts`, `js/modules/ui/warp-prompt.ts`,
+  `js/modules/app/settings-presenter.ts`)
+  - **Mechanism**: `main.ts` (534 to 439 lines) now only builds and wires
+    services. `RunEndDialogs` owns game over, victory and the result
+    screen (`overStatus`); `BestScoreBadge` the title best score;
+    `WarpPrompt` the admin warp box; `presentSettings` applies settings
+    to the page. Each takes a narrow `Pick<>` of its collaborators.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: behaviour unchanged; `#dlg-over`, `#dlg-end`,
+    `#dlg-warp` and `#global-best` keep their ids.
+  - **Status**: `ACTIVE`
+- **[FEAT] Core: Background Tasks Through `detach`**
+  (`js/modules/core/detach.ts`, `eslint.config.ts`)
+  - **Mechanism**: `detach(task, event)` attaches a rejection handler that
+    logs `event` at error level. All 49 `void promise` call sites use it.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `@typescript-eslint/no-floating-promises` now
+    runs with `ignoreVoid: false`, so `void` can no longer hide a
+    rejection. Events end in `Rejected`.
+  - **Status**: `ACTIVE`
+- **[FEAT] SSOT: Storage Keys, Locales and Shared Limits**
+  (`js/modules/persistence/storage-keys.ts`, `shared/locales.ts`,
+  `js/modules/persistence/saved-locale.ts`)
+  - **Mechanism**: `STORAGE_KEYS` and `STORAGE_VERSION` live in a
+    schema-free module; the boot script reads the saved language with
+    `readSavedLocale` instead of a hardcoded key and a regex. `LOCALES`
+    replaces four copies of `'en' | 'hr'` (i18n, settings, accounts
+    client, mail templates). `NAME_MAX` drives `NAME_PATTERN` and the
+    local name schemas. Duplicate `TOKEN_MAX`, `MANUAL_SLOTS`,
+    `SHOWCASE_MAX` and `SAVE_SLOTS` left `shared/accounts-contract.ts`;
+    the moderator hide query binds `HIDDEN_BY_MODERATOR`.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: re-export barrels removed from
+    `audio-port.ts`, `accounts-api.ts`, `world/events.ts`,
+    `world/types.ts` and `secrets.ts`; consumers import the source.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.27.1)
+
+- **[PATHOLOGY-NEW] Cosmic Ray Hit Could Not Be Dodged**
+  (`js/modules/combat/projectile-system.ts`)
+  - **Symptom / Recognition**: every Cosmic Ray life loss landed on the
+    frame the ray went live (`age == telegraph`), with the ship 0 to 9 px
+    from the ray, wherever it flew.
+  - **Root Cause**: boss tracking beams set their angle straight at the
+    ship every telegraph frame, so they went live aimed exactly at it. The
+    F3 test modelled a rate-limited turn and skipped the first second, so
+    it never saw the snap.
+  - **Remediation**: during the telegraph the ray turns toward the ship at
+    its track rate (35 deg/s), as in its active phase. A pilot circling
+    inside 400 px is clear when it fires (spec 15, F3).
+  - **Verification**: `tests/integration/simulation.test.ts`, "the live
+    Cosmic Ray never touches a pilot circling inside 400 px" (nearest
+    pass 1.4 px before the fix, above the 23 px hit window after).
+- **[PATHOLOGY-NEW] Game Froze Silently on a Frame Error**
+  (`js/modules/core/game-loop.ts`, `js/main.ts`)
+  - **Symptom / Recognition**: an exception in a simulation step or a
+    render stopped the game with no dialog and no structured log.
+  - **Root Cause**: the throw left the `requestAnimationFrame` callback
+    before the next frame was requested.
+  - **Remediation**: `startLoop` catches the frame error, stops and calls
+    the new required `fault` callback; `main.ts` logs `loop.fault`, pauses
+    audio and shows `#dlg-error` with `error.crash`.
+  - **Verification**: `tests/unit/core.test.ts`, "stops and reports a
+    frame that throws".
+- **[PATHOLOGY-NEW] Uncaught Errors Bypassed the Structured Logger**
+  (`js/modules/core/crash-reporter.ts`, `js/above-the-fold.ts`)
+  - **Symptom / Recognition**: uncaught errors and unhandled rejections
+    reached the console only as raw browser messages.
+  - **Root Cause**: no `error` or `unhandledrejection` listener existed.
+  - **Remediation**: `installCrashReporter(window)` runs first at boot and
+    logs `app.uncaughtError` and `app.unhandledRejection`.
+  - **Verification**: `tests/unit/crash-reporter.test.ts`.
+- **[PATHOLOGY-NEW] Fatal Message Reset by a Language Change**
+  (`js/modules/ui/fatal-error.ts`)
+  - **Symptom / Recognition**: `#error-text` kept `data-i18n="error.config"`
+    after a different message was written, so re-localising showed the
+    config error instead.
+  - **Root Cause**: `showFatal` wrote text but left the old key.
+  - **Remediation**: `showFatal(key)` stores the key on the node; boot and
+    the game share this one function.
+  - **Verification**: browser check of `#dlg-error`.
+- **[PATHOLOGY-NEW] Vulnerable KaTeX in the Markdown Linter**
+  (`package.json`)
+  - **Symptom / Recognition**: `npm audit` reported 4 low severity issues
+    (GHSA-238p-pmpm-9mq7, `katex` 0.16.47 via `markdownlint-cli2`).
+  - **Root Cause**: `micromark-extension-math` pins `katex` `^0.16.0`.
+  - **Remediation**: `overrides.katex` set to `0.19.1`; markdownlint only
+    parses math, so the renderer version does not change its results.
+  - **Verification**: `npm audit` reports 0 vulnerabilities;
+    `npm run lint:md` passes.
+
+#### Boundaries & Negative Constraints (v0.27.1)
+
+- **[BOUNDARY] Tests: Level 75 Boss Not Yet Cleared by the Bot**
+  (`tests/integration/simulation.test.ts`)
+  - **Limitation**: the greedy bot cannot both circle inside the 400 px
+    outrun ring and fetch bombs, so it loses its lives with 900 to 2900
+    of 5000 HP left. The ray itself is now proven dodgeable.
+  - **Enforcement**: the `it.todo` entry stays, with the measured reason.
+
+#### Terminology & Glossary (v0.27.1)
+
+- **[TERM] Detached Task**: a promise started without `await` and handed
+  to `detach`, which logs its rejection under a `...Rejected` event.
 
 ### [v0.27.0] - 2026-12-12
 

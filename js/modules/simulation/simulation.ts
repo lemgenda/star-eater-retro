@@ -17,7 +17,7 @@ import { startLevel } from '../progression/level-flow.ts';
 import { createWorld, sweepDead, type NewRunOptions } from '../world/world.ts';
 import type { InputSnapshot, System, World } from '../world/types.ts';
 
-export const cleanupSystem: System = {
+const cleanupSystem: System = {
   id: 'cleanup',
   update(world) {
     for (const enemy of world.enemies) if (enemy.dead) freeEnemyResources(world, enemy);
@@ -26,7 +26,7 @@ export const cleanupSystem: System = {
 };
 
 /** Spec / guide system order (guide Section 6.3). */
-export const SYSTEMS: readonly System[] = [
+const SYSTEMS: readonly System[] = [
   levelFlowSystem,
   playerSystem,
   starBlasterSystem,

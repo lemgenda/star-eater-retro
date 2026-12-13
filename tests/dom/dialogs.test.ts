@@ -13,6 +13,7 @@ import { setLocale } from '../../js/modules/ui/i18n.ts';
 import { ModalController } from '../../js/modules/ui/modal-controller.ts';
 import { SettingsModal } from '../../js/modules/ui/settings-modal.ts';
 import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
+import { detach } from '../../js/modules/core/detach.ts';
 
 beforeEach(() => {
   loadIndexHtml();
@@ -37,7 +38,7 @@ describe('ModalController', () => {
   it('blocks Escape on dialogs that need an explicit choice', () => {
     const modals = new ModalController();
     const dialog = byId('dlg-over', HTMLDialogElement);
-    void modals.open(dialog, { dismissable: false });
+    detach(modals.open(dialog, { dismissable: false }), 'test.modalRejected');
     const cancel = new Event('cancel', { cancelable: true });
     dialog.dispatchEvent(cancel);
     expect(cancel.defaultPrevented).toBe(true);
@@ -196,5 +197,22 @@ describe('HighScoreModal', () => {
     await modal.show();
     expect(byId('scores-status', HTMLElement).textContent).not.toBe('');
     expect(byId('scores-tables', HTMLElement).children).toHaveLength(0);
+  });
+});
+
+describe('SettingsModal key buttons (WCAG 2.5.3 Label in Name)', () => {
+  it('start their accessible name with their visible text, also while listening', () => {
+    const settings: Settings = defaultSettings();
+    const modal = new SettingsModal({ get: () => settings, change: () => undefined, admin: () => false });
+    modal.render();
+    const buttons = [...byId('keys-body', HTMLElement).querySelectorAll<HTMLButtonElement>('button.key-slot')];
+    expect(buttons.length).toBeGreaterThan(4);
+    for (const button of buttons) {
+      expect(button.getAttribute('aria-label')?.startsWith(button.textContent)).toBe(true);
+    }
+    const first = buttons[0];
+    first?.click();
+    expect(first?.textContent).toBe('Press a key');
+    expect(first?.getAttribute('aria-label')?.startsWith('Press a key')).toBe(true);
   });
 });

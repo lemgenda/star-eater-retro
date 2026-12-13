@@ -32,6 +32,13 @@ const PROJECTILE_COLORS = {
   missile: '#ff4d6d',
 } as const;
 
+/**
+ * Opacity of the white boss-defeat flash. Full by default: the flash is
+ * part of the game's feel. A player who opts in to Reduced motion gets a
+ * soft glow instead (WCAG 2.3.3); the system setting is not followed.
+ */
+export const flashAlpha = (flash: number, reducedMotion: boolean): number => (reducedMotion ? 0.15 : 0.55) * flash;
+
 export class Renderer {
   readonly #canvas: HTMLCanvasElement;
   readonly #ctx: CanvasRenderingContext2D;
@@ -125,7 +132,7 @@ export class Renderer {
       ctx.fillRect(0, 0, w, h);
     }
     if (this.#effects.flash > 0) {
-      ctx.fillStyle = `rgba(255, 255, 255, ${0.55 * this.#effects.flash})`;
+      ctx.fillStyle = `rgba(255, 255, 255, ${flashAlpha(this.#effects.flash, this.#reducedMotion)})`;
       ctx.fillRect(0, 0, w, h);
     }
     if (world.player.warped > 0) {

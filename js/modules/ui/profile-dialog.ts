@@ -5,7 +5,8 @@
  */
 import { AVATAR_SEED_MAX, type Profile, type SessionInfo } from '../../../shared/accounts-contract.ts';
 import { COUNTRY_CODES } from '../../../shared/countries.ts';
-import { AccountsError, type AccountsApi } from '../accounts/accounts-api.ts';
+import { type AccountsApi } from '../accounts/accounts-api.ts';
+import { AccountsError } from '../accounts/api-transport.ts';
 import { deviceName } from '../accounts/device-name.ts';
 import { randomSeed } from '../core/rng.ts';
 import { errorContext, logger } from '../core/logger.ts';
@@ -15,6 +16,7 @@ import { ShipColourPicker } from './ship-colour-picker.ts';
 import { byId, setText } from './dom.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
+import { detach } from '../core/detach.ts';
 
 export interface ProfileDialogOptions {
   readonly api: AccountsApi;
@@ -61,18 +63,18 @@ export class ProfileDialog {
       renderAvatar(byId('profile-avatar', HTMLElement), this.#avatarSeed);
     });
     byId('profile-signout-all', HTMLButtonElement).addEventListener('click', () => {
-      void this.#guard('devices-error', async () => {
+      detach(this.#guard('devices-error', async () => {
         await this.#o.api.logout(true);
         this.#closeAll();
         this.#o.onSignedOut();
-      });
+      }), 'profile.devicesRejected');
     });
     byId('profile-export', HTMLButtonElement).addEventListener('click', () => {
-      void this.#guard('data-error', () => this.#export());
+      detach(this.#guard('data-error', () => this.#export()), 'profile.exportRejected');
     });
     byId('profile-delete', HTMLButtonElement).addEventListener('click', () => {
       setText(byId('delete-error', HTMLElement), '');
-      void this.#o.modals.open(this.#deleteDialog, { dismissable: true });
+      detach(this.#o.modals.open(this.#deleteDialog, { dismissable: true }), 'profile.dialogRejected');
     });
     byId('delete-cancel', HTMLButtonElement).addEventListener('click', () => {
       this.#o.modals.close(this.#deleteDialog);
@@ -95,7 +97,7 @@ export class ProfileDialog {
       await this.#o.message(authErrorText(error));
       return;
     }
-    void this.#o.modals.open(this.dialog, { dismissable: true });
+    detach(this.#o.modals.open(this.dialog, { dismissable: true }), 'profile.dialogRejected');
     this.#o.onOpened?.();
   }
 
@@ -154,10 +156,10 @@ export class ProfileDialog {
       end.className = 'button button-small';
       setText(end, t('auth.signout'));
       end.addEventListener('click', () => {
-        void this.#guard('devices-error', async () => {
+        detach(this.#guard('devices-error', async () => {
           await this.#o.api.endSession(session.id);
           await this.#loadSessions();
-        });
+        }), 'profile.devicesRejected');
       });
       item.append(end);
     }
@@ -231,7 +233,7 @@ export class ProfileDialog {
   #form(formId: string, errorId: string, action: () => Promise<void>): void {
     byId(formId, HTMLFormElement).addEventListener('submit', (event) => {
       event.preventDefault();
-      void this.#guard(errorId, action, byId(formId, HTMLFormElement));
+      detach(this.#guard(errorId, action, byId(formId, HTMLFormElement)), 'profile.actionRejected');
     });
   }
 

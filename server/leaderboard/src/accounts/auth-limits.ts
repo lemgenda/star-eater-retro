@@ -13,7 +13,7 @@ const MINUTE_MS = 60 * 1000;
 const HOUR_MS = 60 * MINUTE_MS;
 
 export const EMAILS_PER_ADDRESS_HOUR = 3;
-export const EMAILS_PER_CLIENT_HOUR = 10;
+const EMAILS_PER_CLIENT_HOUR = 10;
 export const FREE_LOGIN_FAILURES = 5;
 const FAILURE_WINDOW_MS = 15 * MINUTE_MS;
 const MAX_DELAY_S = 15 * 60;
