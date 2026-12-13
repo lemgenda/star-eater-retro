@@ -61,8 +61,8 @@ describe('run perks (design Section 8)', () => {
   it('draws the offer from the seeded generator, so runs replay', () => {
     const a = endlessWorld();
     const b = endlessWorld();
-    offerPerks(a);
-    offerPerks(b);
+    offerPerks(a, 'miniBoss');
+    offerPerks(b, 'miniBoss');
     expect(a.run.perkOffer).toEqual(b.run.perkOffer);
   });
 

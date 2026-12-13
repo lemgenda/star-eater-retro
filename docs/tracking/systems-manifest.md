@@ -146,7 +146,7 @@ of the recorded stats is split by mode (audit finding S-06).
 | Enemies         | 8 + floor((n - 1) / 4) | 16 (sector 33)    |
 | Enemy speed     | x(1 + 0.008 n)         | x1.4 (sector 50)  |
 | Attack cooldown | x(1 - 0.007 n)         | x0.65 (sector 50) |
-| Enemy HP        | x(1 + 0.04 n)          | none              |
+| Enemy HP        | x(1 + 0.04 n)          | half rate from 50 |
 | Damage taken    | x(1 + 0.01 (n - 1))    | none              |
 | Kill points     | x(1 + 0.02 n)          | none              |
 | Attack tokens   | 5, from level 100: 6   | 6                 |
@@ -178,11 +178,12 @@ late types dominate.
 - Mini-boss levels: 90, then every 15 (105, 120, ...). Up to 105 the
   bosses come in campaign order; from 106 at random; from 120 a second
   boss joins with chance 0.2.
-- Mini-boss HP: 30 % of the campaign boss at level 90, times
-  `1 + 0.04 x (level - 90)` after it (the regular enemy rate,
-  `enemyHpGrowthPerSector`), rounded up to whole bombs; attack cooldowns
-  divided by 1.5. An Azure Bomb removes 10 % of max HP, so a bomb kill
-  still takes 10 bombs (v0.32.0, audit finding E-07).
+- Mini-boss HP: 30 % of the campaign boss at level 90; after it, HP
+  grows by the regular enemy HP multiplier and attack cooldowns (divided
+  by 1.5 at level 90) shrink by the regular cooldown multiplier, both
+  relative to level 90; HP is rounded up to whole bombs. An Azure Bomb
+  removes 10 % of max HP, so a bomb kill still takes 10 bombs (v0.32.0
+  and v0.33.0, audit finding E-07).
 - A beaten mini-boss sets a checkpoint and offers a perk. A game over
   can continue from the last checkpoint without limit (audit finding
   E-06): score returns to the checkpoint score, the best score is kept,

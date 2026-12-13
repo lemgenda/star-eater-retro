@@ -58,12 +58,12 @@ describe('arsenal and endless data files', () => {
     const raw = bundledRawConfig();
     const endless = clone(raw.endless) as {
       collectables: { bullet: { rarity: number } };
-      perks: { list: { id: string; value: number }[] };
+      perks: { list: { id: string; value: number; maxPicks: number }[] };
     };
     endless.collectables.bullet.rarity = 9;
     expect(() => buildConfig({ ...raw, endless })).toThrow(ConfigError);
     const dup = clone(raw.endless) as typeof endless;
-    dup.perks.list.push({ id: 'magnet', value: 1 });
+    dup.perks.list.push({ id: 'magnet', value: 1, maxPicks: 1 });
     expect(() => buildConfig({ ...raw, endless: dup })).toThrow(/duplicate perk/);
   });
 });

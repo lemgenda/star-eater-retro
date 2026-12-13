@@ -355,8 +355,9 @@ too. The amounts of the Bullet, Bullet Pack and Battery Pack live in
 - **Blue Star.** From phase 2, one every 40 s, life 8 s.
 - **Radar.** When unlocked, shows each bomb position 3 s (5 s with Extended
   Power) before it spawns.
-- **Defeat drop.** Every boss drops a Red Rocket (a Welding Set in
-  Endless Mode). At the end of the 3.0 s defeat phase, pickups still on
+- **Defeat drop.** Every boss drops a Red Rocket. In Endless Mode it
+  drops a Welding Set while the hull is damaged, otherwise a Bullet Pack
+  (v0.33.0). At the end of the 3.0 s defeat phase, pickups still on
   the field are collected for the player, except Azure Bombs.
 
 ### 7.3 Effects
@@ -853,24 +854,29 @@ Reality Warp (weight 0.5, never twice within 30 s).
 - Starts at level 76 with every power-up and Extended Power.
 - Let `e = level - 75`.
 
-| Parameter           | Formula                              |
-| ------------------- | ------------------------------------ |
-| Population          | `min(16, 8 + floor((e - 1) / 4))`    |
-| Type pool           | All 16 types, weights rise with tier |
-| Speed multiplier    | `min(1.4, 1 + 0.008 * e)`            |
-| Cooldown multiplier | `max(0.65, 1 - 0.007 * e)`           |
-| Extra enemy HP      | `10 * floor(e / 25)`                 |
-| Attack tokens       | 5, then 6 from level 100             |
-| Kill score          | `points * (1 + 0.02 * e)`            |
+| Parameter           | Formula                                         |
+| ------------------- | ----------------------------------------------- |
+| Population          | `min(16, 8 + floor((e - 1) / 4))`               |
+| Type pool           | All 16 types, weights rise with tier            |
+| Speed multiplier    | `min(1.4, 1 + 0.008 * e)`                       |
+| Cooldown multiplier | `max(0.65, 1 - 0.007 * e)`                      |
+| Enemy HP multiplier | `1 + 0.04 * min(e, 50) + 0.02 * max(0, e - 50)` |
+| Attack tokens       | 5, then 6 from level 100                        |
+| Kill score          | `points * (1 + 0.02 * e)`                       |
 
 Mini-bosses every 15 levels (90, 105, 120, ...):
 
 - Order Boss 1 to Boss 5, then random from level 106.
-- HP 30% of normal at level 90, growing by `enemyHpGrowthPerSector` (4%
-  of that) per level after it, the rate regular Endless enemies grow at;
-  rounded up to whole bomb hits. Cooldowns / 1.5.
+- HP 30% of normal at level 90; after it, HP grows by the enemy HP
+  multiplier above and attack cooldowns (divided by 1.5 at level 90)
+  shrink by the cooldown multiplier, both relative to level 90. Rounded up
+  to whole bomb hits.
 - From level 120, 20% chance of two different mini-bosses at once.
-- Mini-bosses grant score only; no rewards.
+- Mini-bosses grant score and a perk choice (below); no rewards.
+- **Perks.** The intro of level 76 (while no perk is held) and every
+  beaten mini-boss offer up to 3 perks below their `maxPicks` in
+  `data/endless.json` (Salvager 5, Quartermaster 6, the others 4); with
+  every perk at its cap, nothing is offered (v0.33.0).
 
 ### 13.1 Endless checkpoints
 

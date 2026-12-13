@@ -34,6 +34,76 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.33.0] - 2026-12-13
+
+#### Features & Architecture (v0.33.0)
+
+- **[FEAT] Endless: Perk Choice at the Start and Perk Caps**
+  (`js/modules/endless/perks.ts`, `js/modules/progression/level-flow.ts`,
+  `js/modules/ui/perk-modal.ts`, `data/endless.json`)
+  - **Mechanism**: `awaitsOpeningPerk` makes `levelFlowSystem` offer a
+    choice in the intro of level 76 while the run holds no perk
+    (`perks.atStart`); `offerPerks` draws only perks below their
+    `maxPicks` and offers nothing when all are capped. The
+    `perk:offered` event carries a `reason` (`endlessStart`,
+    `miniBoss`), and the dialog shows `perk.noteStart` or `perk.note`.
+  - **Control Planes**: `#dlg-perk` (`#perk-note`).
+  - **Invariants & Config**: `perks.atStart`, `perks.list[].maxPicks`
+    (Salvager 5, Quartermaster 6, Capacitor, Plating and Magnet 4).
+  - **Status**: `ACTIVE`
+- **[FEAT] Endless: Late HP Growth and Mini-Boss Cadence**
+  (`js/modules/progression/level-planner.ts`,
+  `js/modules/bosses/boss-system.ts`)
+  - **Mechanism**: `enemyHpScale` grows HP by `enemyHpGrowthPerSector`
+    up to `enemyHpGrowthLate.fromSector` (50) and by `share` (0.5) of
+    it after; `miniBossScaling` scales a mini-boss's HP and its cooldown
+    divisor by the enemy HP and cooldown curves relative to the first
+    mini-boss, so level 90 stays as tuned.
+  - **Control Planes**: None - Internal (simulation).
+  - **Invariants & Config**: `enemyHpGrowthLate` in `endless.json`.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.33.0)
+
+- **[PATHOLOGY-NEW] Perks Kept Being Offered After They Stopped Helping**
+  (`js/modules/endless/perks.ts`)
+  - **Symptom / Recognition**: Salvager's bullet chance is full at 2
+    picks and Quartermaster's last step at 6, yet both stayed on offer
+    (audit finding E-02).
+  - **Root Cause**: `offerPerks` drew from the whole list.
+  - **Remediation**: `maxPicks` per perk (above).
+  - **Verification**: `tests/unit/endless-balance.test.ts`, "never
+    offers a perk at its maxPicks and offers nothing once all are
+    capped".
+- **[PATHOLOGY-NEW] The First Perk Came After 15 Sectors**
+  (`js/modules/progression/level-flow.ts`)
+  - **Symptom / Recognition**: the first choice waited for the level 90
+    mini-boss (audit finding E-01).
+  - **Root Cause**: mini-bosses were the only perk source.
+  - **Remediation**: the opening choice at level 76 (above).
+  - **Verification**: `tests/unit/endless-balance.test.ts`, "offers
+    perks in the intro of the first sector, once".
+- **[PATHOLOGY-NEW] The Endless Boss Drop Ignored a Full Hull**
+  (`js/modules/progression/level-flow.ts`)
+  - **Symptom / Recognition**: every Endless boss dropped a Welding Set,
+    useless on a whole hull (audit finding E-05).
+  - **Root Cause**: `defeatBosses` chose by mode only.
+  - **Remediation**: `bossDrop` gives a Welding Set while
+    `canRepairHull` holds, otherwise a Bullet Pack.
+  - **Verification**: `tests/unit/endless-balance.test.ts`, "drops a
+    Bullet Pack while the hull is whole".
+
+#### Boundaries & Negative Constraints (v0.33.0)
+
+- **[BOUNDARY] Endless: Pack Amounts Stay Fixed (E-03 Open)**
+  (`tests/unit/balance.test.ts`)
+  - **Limitation**: packs filling 25 % of capacity would bring 1.75
+    times the Ammo Fabricator income at a 1,000 magazine (3,152 bullets
+    an hour against 1,800), breaking the accepted limit of 5 %; the
+    change waits for the owner.
+  - **Enforcement**: "pickups alone stay top-ups: under 5 percent of the
+    fabricator income".
+
 ### [v0.32.2] - 2026-12-13
 
 #### Terminology & Glossary (v0.32.2)

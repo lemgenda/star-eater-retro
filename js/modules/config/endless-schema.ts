@@ -9,6 +9,8 @@ import { fraction, nonNegative, positive, rarityLevel } from './schema-primitive
 
 export const PERK_IDS = ['salvager', 'capacitor', 'plating', 'magnet', 'quartermaster'] as const;
 export type PerkId = (typeof PERK_IDS)[number];
+/** Why a perk choice is offered: at the start of Endless Mode or after a mini-boss. */
+export type PerkOfferReason = 'endlessStart' | 'miniBoss';
 
 /**
  * An Endless collectable: its rarity and whether it is a consumable (the
@@ -44,6 +46,8 @@ export const endlessFileSchema = z.object({
     })
     .refine((d) => d.bossMax >= d.bossMin, { error: 'bossMax below bossMin' }),
   enemyHpGrowthPerSector: nonNegative,
+  /** After `fromSector`, enemy HP grows at `share` of `enemyHpGrowthPerSector`. */
+  enemyHpGrowthLate: z.object({ fromSector: z.int().min(1), share: fraction }),
   /** Share of a boss's maximum HP one Azure Bomb removes. */
   azureBombBossShare: fraction,
   /** A sector clears at `quotaPerEnemy` kills per enemy in its wave, or after `survivalFallback` s. */
@@ -72,8 +76,11 @@ export const endlessFileSchema = z.object({
   }),
   perks: z.object({
     choices: z.int().min(1),
+    /** Also offer a choice when an Endless run starts at its first level. */
+    atStart: z.boolean(),
     list: z
-      .array(z.object({ id: z.enum(PERK_IDS), value: positive }))
+      /** `maxPicks`: picks after which the perk adds nothing more and is no longer offered. */
+      .array(z.object({ id: z.enum(PERK_IDS), value: positive, maxPicks: z.int().min(1) }))
       .refine((l) => new Set(l.map((p) => p.id)).size === l.length, { error: 'duplicate perk' }),
   }),
 });

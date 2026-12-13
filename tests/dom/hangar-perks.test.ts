@@ -5,9 +5,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PerkId } from '../../js/modules/config/endless-schema.ts';
 import { masteryTracks, milestonesFor } from '../../js/modules/mastery/mastery-tracks.ts';
 import { defaultProfile, type HangarProfile } from '../../js/modules/profile/hangar-profile.ts';
-import { byId } from '../../js/modules/ui/dom.ts';
+import { applyStaticText, byId } from '../../js/modules/ui/dom.ts';
 import { HangarModal } from '../../js/modules/ui/hangar-modal.ts';
-import { setLocale } from '../../js/modules/ui/i18n.ts';
+import { setLocale, t } from '../../js/modules/ui/i18n.ts';
 import { ModalController } from '../../js/modules/ui/modal-controller.ts';
 import { PerkModal } from '../../js/modules/ui/perk-modal.ts';
 import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
@@ -59,7 +59,7 @@ describe('PerkModal', () => {
     const [first, second] = ids();
     if (first === undefined || second === undefined) throw new Error('Config has too few perks');
     const modal = new PerkModal(cfg, new ModalController());
-    const picked = modal.choose(ids(), { [second]: 2 });
+    const picked = modal.choose(ids(), { [second]: 2 }, 'miniBoss');
     const buttons = byId('perk-choices', HTMLElement).querySelectorAll('button');
     expect(buttons).toHaveLength(3);
     expect(buttons[1]?.querySelector('.perk-held')?.textContent).not.toBe('');
@@ -69,16 +69,31 @@ describe('PerkModal', () => {
     expect(modal.dialog.open).toBe(false);
   });
 
+  it('names why the choice is offered and keeps that text through a language change', async () => {
+    const modal = new PerkModal(cfg, new ModalController());
+    const note = byId('perk-note', HTMLElement);
+    const atStart = modal.choose(ids(), {}, 'endlessStart');
+    expect(note.textContent).toBe(t('perk.noteStart'));
+    applyStaticText(document.body);
+    expect(note.textContent).toBe(t('perk.noteStart'));
+    modal.dialog.close('not-a-perk');
+    await atStart;
+    const after = modal.choose(ids(), {}, 'miniBoss');
+    expect(note.textContent).toBe(t('perk.note'));
+    modal.dialog.close('not-a-perk');
+    await after;
+  });
+
   it('falls back to the first offer when the dialog closes without a pick', async () => {
     const modal = new PerkModal(cfg, new ModalController());
-    const picked = modal.choose(ids(), {});
+    const picked = modal.choose(ids(), {}, 'miniBoss');
     modal.dialog.close('not-a-perk');
     expect(await picked).toBe(ids()[0]);
   });
 
   it('fails loudly when nothing was offered', async () => {
     const modal = new PerkModal(cfg, new ModalController());
-    const picked = modal.choose([], {});
+    const picked = modal.choose([], {}, 'miniBoss');
     await vi.waitFor(() => {
       expect(modal.dialog.open).toBe(true);
     });

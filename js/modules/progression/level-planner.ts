@@ -18,13 +18,24 @@ export function isMiniBossLevel(config: GameConfig, level: number): boolean {
   return level >= e.miniBossFirst && (level - e.miniBossFirst) % e.miniBossEvery === 0;
 }
 
+/**
+ * Enemy HP growth at an Endless sector `n`: `enemyHpGrowthPerSector` per
+ * sector up to `enemyHpGrowthLate.fromSector`, then `share` of that rate.
+ */
+export function enemyHpScale(config: GameConfig, n: number): number {
+  const rate = config.endless.enemyHpGrowthPerSector;
+  const late = config.endless.enemyHpGrowthLate;
+  const early = Math.min(n, late.fromSector);
+  return 1 + rate * early + rate * late.share * Math.max(0, n - late.fromSector);
+}
+
 export function endlessScaling(config: GameConfig, level: number): LevelScaling {
   const e = config.progression.endless;
   const n = level - campaignEnd(config);
   return {
     speed: Math.min(e.speedCap, 1 + e.speedPerLevel * n),
     cooldown: Math.max(e.cooldownFloor, 1 - e.cooldownPerLevel * n),
-    hpScale: 1 + config.endless.enemyHpGrowthPerSector * n,
+    hpScale: enemyHpScale(config, n),
     points: 1 + e.scorePerLevel * n,
   };
 }

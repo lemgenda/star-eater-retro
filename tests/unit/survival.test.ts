@@ -6,7 +6,7 @@ import { drainPool, newHealthPool, regenPool, upgradeShield } from '../../js/mod
 import { hitDamage, sectorOf } from '../../js/modules/endless/endless-damage.ts';
 import { sectorCleared, sectorQuota } from '../../js/modules/endless/sector-flow.ts';
 import { survivalSystem } from '../../js/modules/endless/survival.ts';
-import { campaignEnd } from '../../js/modules/progression/level-planner.ts';
+import { campaignEnd, enemyHpScale } from '../../js/modules/progression/level-planner.ts';
 import { createBoss } from '../../js/modules/bosses/boss-system.ts';
 import { bossDef } from '../../js/modules/config/game-config.ts';
 import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
@@ -162,7 +162,8 @@ describe('Endless bosses (design Section 5.3)', () => {
     const wholeBombs = (share: number): number => Math.ceil((def.hp * share) / def.bombDamage) * def.bombDamage;
     expect(hpAt(e.miniBossFirst)).toBe(wholeBombs(e.miniBossHpScale));
     const later = e.miniBossFirst + 10 * e.miniBossEvery;
-    expect(hpAt(later)).toBe(wholeBombs(e.miniBossHpScale * (1 + rules.enemyHpGrowthPerSector * 10 * e.miniBossEvery)));
+    const grown = enemyHpScale(config(), later - campaignEnd(config())) / enemyHpScale(config(), e.miniBossFirst - campaignEnd(config()));
+    expect(hpAt(later)).toBe(wholeBombs(e.miniBossHpScale * grown));
     expect(hpAt(later)).toBeGreaterThan(hpAt(e.miniBossFirst + e.miniBossEvery));
     expect(hpAt(e.miniBossFirst + e.miniBossEvery)).toBeGreaterThan(hpAt(e.miniBossFirst));
   });

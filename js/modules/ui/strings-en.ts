@@ -51,6 +51,7 @@ export const stringsEn = {
   'intro.settings': 'Settings',
   'perk.heading': 'Choose a perk',
   'perk.note': 'The mini-boss is down. Pick one perk for the rest of this run.',
+  'perk.noteStart': 'Endless Mode begins. Pick one perk for the rest of this run.',
   'perk.held': 'Held: {count}',
   'perk.salvager': 'Salvager',
   'perk.salvager.effect': 'Scrap drop chance +{value}%',

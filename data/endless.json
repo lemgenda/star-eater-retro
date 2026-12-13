@@ -20,6 +20,7 @@
     "growthPerSector": 0.01
   },
   "enemyHpGrowthPerSector": 0.04,
+  "enemyHpGrowthLate": { "fromSector": 50, "share": 0.5 },
   "azureBombBossShare": 0.1,
   "sector": { "survivalFallback": 90, "quotaPerEnemy": 2 },
   "drops": {
@@ -44,12 +45,13 @@
   },
   "perks": {
     "choices": 3,
+    "atStart": true,
     "list": [
-      { "id": "salvager", "value": 0.5 },
-      { "id": "capacitor", "value": 0.5 },
-      { "id": "plating", "value": 0.25 },
-      { "id": "magnet", "value": 0.5 },
-      { "id": "quartermaster", "value": 1 }
+      { "id": "salvager", "value": 0.5, "maxPicks": 5 },
+      { "id": "capacitor", "value": 0.5, "maxPicks": 4 },
+      { "id": "plating", "value": 0.25, "maxPicks": 4 },
+      { "id": "magnet", "value": 0.5, "maxPicks": 4 },
+      { "id": "quartermaster", "value": 1, "maxPicks": 6 }
     ]
   }
 }

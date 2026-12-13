@@ -53,6 +53,7 @@ export const stringsHr = {
   'intro.settings': 'Postavke',
   'perk.heading': 'Odaberi pogodnost',
   'perk.note': 'Mini-boss je pao. Odaberi jednu pogodnost za ostatak ove igre.',
+  'perk.noteStart': 'Počinje beskonačni način. Odaberi jednu pogodnost za ostatak ove igre.',
   'perk.held': 'Imaš: {count}',
   'perk.salvager': 'Skupljač olupina',
   'perk.salvager.effect': 'Šansa za olupine +{value}%',

@@ -283,6 +283,13 @@ ends does not appear and counts as a miss. A mini-boss's HP grows by the
 enemy rate of Section 5.3 for every level after the first mini-boss
 (audit finding E-07 in `docs/tracking/project-audit.md`).
 
+Note, 2026-12-13 (v0.33.0): the owner accepted Phase 3 of the audit. A
+perk choice also opens Endless Mode (Section 8), each perk has a
+`maxPicks` cap, enemy HP grows at half its rate after sector 50
+(Section 5.3), mini-boss attack cooldowns shorten with the enemy
+cooldown curve, and a boss drops a Bullet Pack instead of a Welding Set
+while the hull is whole.
+
 ## 10. Implementation plan
 
 Each phase is one pull request with tests, English and Croatian docs and a

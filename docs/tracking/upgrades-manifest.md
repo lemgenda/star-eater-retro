@@ -186,18 +186,20 @@ not firing) and `batteryPack` (+50).
 
 ### 2.6 Run Perks (Perk)
 
-After each beaten mini-boss (levels 90, 105, 120, ...) the game offers 3
-different perks at random; the pick lasts for the run, continues
-included, and stacks: the bonus is `value x picks`
-(`js/modules/endless/perks.ts`, `perkBonus`).
+In the intro of level 76 (while no perk is held, `perks.atStart`) and
+after each beaten mini-boss (levels 90, 105, 120, ...) the game offers up
+to 3 different perks at random, only perks below their `maxPicks`; the
+pick lasts for the run, continues included, and stacks: the bonus is
+`value x picks` (`js/modules/endless/perks.ts`, `perkBonus`). Caps and
+the opening choice since v0.33.0 (audit findings E-01, E-02).
 
-| Perk            | Value | Effect per pick               | Useful up to |
-| --------------- | ----- | ----------------------------- | ------------ |
-| `salvager`      | 0.5   | Scrap chances +50 %           | 2 or 5 picks |
-| `capacitor`     | 0.5   | Reactor regeneration +50 %    | no cap       |
-| `plating`       | 0.25  | Shield regeneration +25 %     | no cap       |
-| `magnet`        | 0.5   | Pickup radius +50 %           | no cap       |
-| `quartermaster` | 1     | Consumables 1 rarity commoner | 2 to 6 picks |
+| Perk            | Value | Effect per pick               | Max picks |
+| --------------- | ----- | ----------------------------- | --------- |
+| `salvager`      | 0.5   | Scrap chances +50 %           | 5         |
+| `capacitor`     | 0.5   | Reactor regeneration +50 %    | 4         |
+| `plating`       | 0.25  | Shield regeneration +25 %     | 4         |
+| `magnet`        | 0.5   | Pickup radius +50 %           | 4         |
+| `quartermaster` | 1     | Consumables 1 rarity commoner | 6         |
 
 - **`salvager`:** bullet scrap chance `min(1, 0.5 x bonus)` reaches 1 at
   2 picks; energy scrap `min(1, 0.3 x bonus)` at 5 picks.
@@ -206,4 +208,4 @@ included, and stacks: the bonus is `value x picks`
   rarity stops at 1, and the item takes that rarity's cooldown and
   recovery from the shared rarity table in `game.json`. Picks needed to
   reach rarity 1: Welding Set 2, Bullet 3, Battery Pack 5, Bullet Pack 6.
-- Offers do not filter saturated perks (audit finding E-02).
+- With every perk at its cap (23 picks), nothing more is offered.

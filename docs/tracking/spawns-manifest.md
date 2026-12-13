@@ -248,8 +248,8 @@ Scrap goes straight to the ship; it never appears as a collectable.
 Levels 90, 105, 120 and every 15th after; from 106 the boss is random,
 from 120 a second boss joins with chance 0.2. The boss-level timers of
 Section 1.5 apply (Azure Bombs, Green and Blue Stars), and each defeat
-drops a `weldingSet` instead of a Red Rocket, whether or not the hull is
-damaged (audit finding E-05).
+drops a `weldingSet` instead of a Red Rocket while the hull is damaged,
+otherwise a `bulletPack` (v0.33.0, audit finding E-05).
 
 ## 3. Measured Totals
 

@@ -11,7 +11,7 @@ import { updateMeta } from '../persistence/meta-progress.ts';
 import { loadProfile, recordRun, toSnapshot } from '../profile/hangar-profile.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 import { canContinue, continueFromCheckpoint, enterEndless, jumpToLevel } from '../progression/level-flow.ts';
-import type { PerkId } from '../config/endless-schema.ts';
+import type { PerkId, PerkOfferReason } from '../config/endless-schema.ts';
 import { choosePerk } from '../endless/perks.ts';
 import { captureRun, restoreRun, type RunSnapshot } from '../saves/run-snapshot.ts';
 import { startRun, stepWorld } from '../simulation/simulation.ts';
@@ -39,7 +39,7 @@ export interface SessionHooks {
   gameOver(world: World, canContinue: boolean): void;
   victory(world: World): void;
   /** A mini-boss fell: show the offered run perks; play waits for `choosePerk`. */
-  perkOffer(world: World, choices: readonly PerkId[]): void;
+  perkOffer(world: World, choices: readonly PerkId[], reason: PerkOfferReason): void;
   /** A boss level was cleared in a ranked run: the moment for an autosave (design Section 6.1). */
   autosave?(point: SavePoint): void;
   /** A Save or Load Token was picked up in a ranked run (design Section 6.2). */
@@ -165,7 +165,7 @@ export class GameSession {
     world.events.on('perk:offered', (e) => {
       if (this.fsm.state !== 'playing') return;
       this.fsm.transition('choosing');
-      this.#hooks.perkOffer(world, e.choices);
+      this.#hooks.perkOffer(world, e.choices, e.reason);
     });
     world.events.on('game:victory', () => {
       if (this.fsm.state !== 'playing') return;

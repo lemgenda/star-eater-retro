@@ -6,6 +6,7 @@ import type { BossDef, PhaseDef, WeightedBossAttack } from '../config/schemas.ts
 import type { Rng } from '../core/rng.ts';
 import { normalize, scale, sub } from '../core/vec2.ts';
 import { clampToArena } from '../world/arena.ts';
+import { endlessScaling } from '../progression/level-planner.ts';
 import { allocateId } from '../world/world.ts';
 import type { BossState, System, World } from '../world/types.ts';
 import { startBossAttack, stepBossAttack, type AttackContext } from './boss-attacks.ts';
@@ -19,26 +20,30 @@ export function bossHp(def: BossDef, mini: boolean, scaleHp: number): number {
 }
 
 /**
- * A mini-boss's share of its campaign HP at `level`: `miniBossHpScale` at
- * the first mini-boss, growing from there by `enemyHpGrowthPerSector` per
- * sector, the rate regular Endless enemies grow at.
+ * How a mini-boss at `level` compares with the first one (level
+ * `miniBossFirst`, as tuned): it grows tougher and attacks faster by the
+ * same curves as regular Endless enemies (`endlessScaling`).
  */
-function miniBossHpScale(world: World, level: number): number {
+function miniBossScaling(world: World, level: number): { readonly hp: number; readonly cooldownDivisor: number } {
   const e = world.config.progression.endless;
-  const sectors = Math.max(0, level - e.miniBossFirst);
-  return e.miniBossHpScale * (1 + world.config.endless.enemyHpGrowthPerSector * sectors);
+  const first = endlessScaling(world.config, e.miniBossFirst);
+  const now = endlessScaling(world.config, Math.max(level, e.miniBossFirst));
+  return {
+    hp: e.miniBossHpScale * (now.hpScale / first.hpScale),
+    cooldownDivisor: e.miniBossCooldownDivisor * (first.cooldown / now.cooldown),
+  };
 }
 
 export function createBoss(world: World, def: BossDef, mini: boolean, slot: number, of: number): BossState {
-  const e = world.config.progression.endless;
   const { width, height } = world.config.rules.arena;
   const pos = { x: (width * (slot + 1)) / (of + 1), y: height * 0.2 };
-  const hp = bossHp(def, mini, miniBossHpScale(world, world.run.level));
+  const scaling = miniBossScaling(world, world.run.level);
+  const hp = bossHp(def, mini, scaling.hp);
   const boss: BossState = {
     id: allocateId(world),
     def,
     mini,
-    cooldownDivisor: mini ? e.miniBossCooldownDivisor : 1,
+    cooldownDivisor: mini ? scaling.cooldownDivisor : 1,
     pos: { ...pos },
     prev: { ...pos },
     vel: { x: def.movement.kind === 'patrol' ? def.movement.speed : 0, y: 0 },

@@ -183,6 +183,8 @@ silently change the campaign teaser.
 Mini-bosses are the only perk source: levels 90, 105, 120 and so on.
 **Measured:** one perk in 28 minutes; the first arrives after about
 17 minutes of play.
+**Status:** fixed in v0.33.0 (a perk choice in the level 76 intro;
+`tests/unit/endless-balance.test.ts`).
 
 #### E-02 Perks saturate without a cap or filter (Medium)
 
@@ -192,6 +194,7 @@ Mini-bosses are the only perk source: levels 90, 105, 120 and so on.
   (Welding Set after 2 picks, Bullet 3, Battery Pack 5, Bullet Pack 6).
 - `offerPerks` draws from every perk, so a choice can offer only
   perks that no longer help.
+**Status:** fixed in v0.33.0 (`maxPicks` per perk).
 
 #### E-03 Ammunition and energy pickups are worth little (Medium)
 
@@ -202,6 +205,9 @@ Mini-bosses are the only perk source: levels 90, 105, 120 and so on.
 - Quartermaster, a perk, makes exactly these items commoner.
 - **Measured:** Battery Packs appeared 3 times in 85 minutes, because
   the reactor keeps the cell full and the spawn rule then blocks them.
+**Status:** open. Packs filling 25 % of capacity would bring 1.75 times
+the fabricator income at a 1,000 magazine, against the accepted design
+limit of 5 % (`tests/unit/balance.test.ts`); the owner decides.
 
 #### E-04 Difficulty grows without bound, the ship does not (Medium)
 
@@ -210,11 +216,13 @@ Mini-bosses are the only perk source: levels 90, 105, 120 and so on.
 - A sector also clears after 90 s of survival (`survivalFallback`), so
   late Endless becomes a timer to outlast rather than a quota to meet.
 - This needs an owner decision: it may be the intended endgame.
+**Status:** fixed in v0.33.0 (half the HP growth rate after sector 50).
 
 #### E-05 The Endless boss drop ignores its own rule (Low)
 
 `defeatBosses` drops a Welding Set even when the hull is full; the
 spawn rule `hullDamaged` exists to prevent exactly that.
+**Status:** fixed in v0.33.0 (a Bullet Pack while the hull is whole).
 
 #### E-06 Continues are unlimited (Low, owner decision)
 
@@ -222,6 +230,8 @@ An Endless game over always offers a continue from the last checkpoint
 with the run's perks, mastery and upgrades kept. The submitted run
 records `continues`, and the board stores it, but boards rank by score
 alone (`ORDER BY score DESC` in `services/boards.ts`).
+**Status:** the board already shows each run's continues (API,
+scores dialog and manual); a ranking change is the owner's choice.
 
 #### E-07 Mini-bosses do not scale with the sector (Low)
 
@@ -231,8 +241,9 @@ so the mini-boss at level 300 is as tough as the one at level 90, while
 regular enemies have grown 4 % per sector. Mastery makes the ship
 stronger meanwhile, so checkpoints get easier as the sectors around them
 get harder.
-**Status:** fixed in v0.32.0 (HP grows by the enemy rate after level
-90; `tests/unit/survival.test.ts`). Attack cadence is unchanged.
+**Status:** fixed in v0.32.0 and v0.33.0 (HP and attack cooldowns
+follow the enemy curves after level 90; `tests/unit/survival.test.ts`,
+`tests/unit/endless-balance.test.ts`).
 
 ### 4.3 Shared
 
@@ -341,24 +352,20 @@ the game use it, scale mini-boss HP, and fix the rest as proposed.
    check counts as a miss.
 6. **E-07** (moved from Phase 3). Mini-boss HP grows with the level.
 
-### Phase 3: Endless Balance (owner decisions)
+### Phase 3: Endless Balance - Done in v0.33.0, Two Items Open
 
-1. **E-02.** Add `maxPicks` per perk in `endless.json`; `offerPerks`
-   skips perks at their cap or with no effect left.
-2. **E-03.** Scale pack amounts with capacity (for example a Bullet
-   Pack fills 25 % of the magazine) or drop the single Bullet from the
-   Endless table; let Quartermaster move upgrades rather than packs.
-3. **E-01.** Move `miniBossFirst` to 80 or offer a perk on every
-   checkpoint, so the first choice comes within about 5 minutes.
-4. **E-04.** Choose an endgame: soft-cap enemy HP growth (for example
-   logarithmic after sector 50), or keep it and say in the manual that
-   late sectors are survival.
-5. **E-05.** Drop a Welding Set only when it helps, otherwise a Bullet
-   Pack.
-6. **E-07.** HP done in v0.32.0; attack cadence still flat, to follow
-   the curve chosen for E-04.
-7. **E-06.** Show continues on the board, or rank continued runs below
-   clean runs of equal score.
+The owner accepted the recommendations on 2026-12-13.
+
+1. **E-02.** Done: `maxPicks` per perk in `endless.json` (Salvager 5,
+   Quartermaster 6, the others 4); `offerPerks` skips capped perks.
+2. **E-03.** Open: see the status under E-03.
+3. **E-01.** Done: `perks.atStart` offers a choice in the level 76 intro.
+4. **E-04.** Done: `enemyHpGrowthLate` halves HP growth after sector 50.
+5. **E-05.** Done: a Welding Set only while the hull is damaged,
+   otherwise a Bullet Pack.
+6. **E-07.** Done: mini-boss cooldowns follow the enemy cooldown curve.
+7. **E-06.** Open: continues are already on the board; ranking stays
+   by score unless the owner chooses otherwise.
 
 ### Phase 4: Tracking (Medium)
 

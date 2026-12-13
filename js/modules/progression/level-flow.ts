@@ -4,10 +4,11 @@ import { createBoss } from '../bosses/boss-system.ts';
 import { spawnCollectable } from '../collectables/collectable-effects.ts';
 import { resetSpawners, sweepCollectables } from '../collectables/collectable-system.ts';
 import { freeEnemyResources, queuePopulation } from '../enemies/director.ts';
-import { REWARD_IDS } from '../config/schemas.ts';
+import { REWARD_IDS, type CollectableKind } from '../config/schemas.ts';
+import { canRepairHull } from '../combat/health-pool.ts';
 import { grantReward } from '../powerups/powerup-system.ts';
 import { sectorCleared } from '../endless/sector-flow.ts';
-import { offerPerks } from '../endless/perks.ts';
+import { awaitsOpeningPerk, offerPerks } from '../endless/perks.ts';
 import { restoreStoredEnergy } from '../weapons/energy-cell.ts';
 import { resetBeam } from '../weapons/nose-beam.ts';
 import { fitHull } from '../endless/survival.ts';
@@ -52,6 +53,17 @@ export function startLevel(world: World): void {
   world.events.enqueue('level:started', { level: run.level, isBoss: boss });
 }
 
+/**
+ * What a defeated boss leaves: a Red Rocket in the campaign. Endless Mode
+ * has no lives, so a Welding Set while the hull is damaged, otherwise a
+ * Bullet Pack (design 9).
+ */
+function bossDrop(world: World): CollectableKind {
+  if (world.run.mode === 'campaign') return 'redRocket';
+  const health = world.player.health;
+  return health !== null && canRepairHull(health) ? 'weldingSet' : 'bulletPack';
+}
+
 function setCheckpoint(world: World): void {
   world.run.checkpoint = { level: world.run.level, score: world.run.score };
   world.events.enqueue('checkpoint:reached', { level: world.run.level, score: world.run.score });
@@ -66,7 +78,7 @@ export function advanceLevel(world: World): void {
   if (wasMiniBoss) {
     setCheckpoint(world);
     // A beaten mini-boss earns a run perk; the session holds play until one is chosen.
-    offerPerks(world);
+    offerPerks(world, 'miniBoss');
   }
   startLevel(world);
 }
@@ -177,9 +189,8 @@ function defeatBosses(world: World): void {
     dropAt = boss.pos;
     world.events.enqueue('boss:defeated', { boss: boss.def.id, reward, score, pos: { ...boss.pos }, size: boss.def.size });
   }
-  // Endless Mode has no lives: its bosses drop a Welding Set instead (design 9).
   // A reward drop, not a spawn-table appearance: the table's clock runs on.
-  spawnCollectable(world, run.mode === 'endless' ? 'weldingSet' : 'redRocket', dropAt, { resetsClock: false });
+  spawnCollectable(world, bossDrop(world), dropAt, { resetsClock: false });
   setPhase(world, 'bossDefeat', world.config.rules.levelFlow.bossDefeat);
 }
 
@@ -200,6 +211,8 @@ export const levelFlowSystem: System = {
   id: 'level-flow',
   update(world, dt) {
     if (!isRunning(world)) return;
+    // The first Endless sector opens with a perk choice; the session holds play until one is chosen.
+    if (awaitsOpeningPerk(world)) offerPerks(world, 'endlessStart');
     world.run.playTime += dt;
     world.freeze = Math.max(0, world.freeze - dt);
     world.bossSlow = Math.max(0, world.bossSlow - dt);

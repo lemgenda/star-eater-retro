@@ -185,8 +185,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     victory(world) {
       detach(runEnd.victory(world), 'run.victoryRejected');
     },
-    perkOffer(world, choices) {
-      detach(perkModal.choose(choices, world.run.perks).then((id) => {
+    perkOffer(world, choices, reason) {
+      detach(perkModal.choose(choices, world.run.perks, reason).then((id) => {
         session.choosePerk(id);
       }), 'perk.chooseRejected');
     },
