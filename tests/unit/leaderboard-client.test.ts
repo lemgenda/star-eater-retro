@@ -5,7 +5,8 @@ import { HttpLeaderboard, OfflineLeaderboard, type FetchLike } from '../../js/mo
 import { LeaderboardError } from '../../js/modules/leaderboard/leaderboard-port.ts';
 import { LeaderboardService, type FinishedRun } from '../../js/modules/leaderboard/leaderboard-service.ts';
 import { loadHighScores } from '../../js/modules/persistence/high-scores.ts';
-import { MemoryStore, STORAGE_KEYS, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
+import { STORAGE_KEYS } from '../../js/modules/persistence/storage-keys.ts';
+import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 
 const NOW = Date.UTC(2026, 11, 9);
 

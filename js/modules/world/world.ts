@@ -261,6 +261,3 @@ export function sweepDead(world: World): void {
   compact(world.bosses);
 }
 
-export const hasUnlock = (world: World, id: RewardId): boolean => world.run.unlocks.has(id);
-
-export const isBossLevel = (world: World): boolean => world.run.plan.kind !== 'normal';

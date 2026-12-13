@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GameSession } from '../../js/modules/app/game-session.ts';
 import { SynthAudio } from '../../js/modules/audio/synth-audio.ts';
-import { SOUND_IDS } from '../../js/modules/audio/audio-port.ts';
+import { SOUND_IDS } from '../../js/modules/config/schemas.ts';
 import { OfflineLeaderboard } from '../../js/modules/leaderboard/http-leaderboard.ts';
 import { LeaderboardService } from '../../js/modules/leaderboard/leaderboard-service.ts';
 import { loadHighScores } from '../../js/modules/persistence/high-scores.ts';

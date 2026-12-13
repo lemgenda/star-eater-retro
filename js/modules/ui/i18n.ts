@@ -1,8 +1,8 @@
 /** Locale selection and lookup (guide 8.14). */
+import type { Locale } from '../../../shared/locales.ts';
 import { stringsEn, type StringKey } from './strings-en.ts';
 import { stringsHr } from './strings-hr.ts';
 
-export type Locale = 'en' | 'hr';
 
 const tables: Record<Locale, Record<StringKey, string>> = { en: stringsEn, hr: stringsHr };
 

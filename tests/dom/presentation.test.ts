@@ -3,7 +3,8 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { connectAudio } from '../../js/modules/audio/audio-director.ts';
-import type { AudioPort, MusicId, SoundId } from '../../js/modules/audio/audio-port.ts';
+import type { AudioPort } from '../../js/modules/audio/audio-port.ts';
+import type { MusicId, SoundId } from '../../js/modules/config/schemas.ts';
 import { MENU_THEME, playWhile, unlockOnFirstGesture, WINNER_THEME } from '../../js/modules/audio/menu-music.ts';
 import { EventBus } from '../../js/modules/core/event-bus.ts';
 import { GamepadInput, readSnapshot } from '../../js/modules/input/input-snapshot.ts';

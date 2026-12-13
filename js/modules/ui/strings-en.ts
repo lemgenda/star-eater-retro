@@ -210,6 +210,7 @@ export const stringsEn = {
   'reward.energyStorage': 'Energy Storage',
   'reward.starBlaster': 'StarBlaster',
   'error.config': 'The game data failed to load. Please reload the page.',
+  'error.crash': 'The game stopped after an internal error. Please reload the page.',
   'footer.manual': 'Manual',
   'footer.spec': 'Game specification',
   'link.manual': 'manual.html',

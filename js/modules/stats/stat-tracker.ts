@@ -9,6 +9,7 @@
 import type { StatsReport } from '../../../shared/stats-contract.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { World } from '../world/types.ts';
+import { detach } from '../core/detach.ts';
 
 /** The Worker takes at most an hour of play per report. */
 const REPORT_MAX_S = 3600;
@@ -128,7 +129,7 @@ export class StatTracker {
   /** Report on the next tick, after the event batch that triggered it. */
   flushSoon(): void {
     queueMicrotask(() => {
-      void this.flush(false);
+      detach(this.flush(false), 'stats.flushRejected');
     });
   }
 
@@ -143,7 +144,7 @@ export class StatTracker {
   #open(): void {
     if (this.#opened || !this.#sink.enabled()) return;
     this.#opened = true;
-    void this.#send({ sessionId: this.sessionId, activeS: 0, deltas: {} }, false);
+    detach(this.#send({ sessionId: this.sessionId, activeS: 0, deltas: {} }, false), 'stats.openRejected');
   }
 
   async #send(report: StatsReport, keepalive: boolean): Promise<void> {

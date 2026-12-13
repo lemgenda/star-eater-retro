@@ -4,15 +4,11 @@ export interface Vec2 {
   y: number;
 }
 
-export const vec = (x: number, y: number): Vec2 => ({ x, y });
-
 export const add = (a: Vec2, b: Vec2): Vec2 => ({ x: a.x + b.x, y: a.y + b.y });
 
 export const sub = (a: Vec2, b: Vec2): Vec2 => ({ x: a.x - b.x, y: a.y - b.y });
 
 export const scale = (a: Vec2, s: number): Vec2 => ({ x: a.x * s, y: a.y * s });
-
-export const dot = (a: Vec2, b: Vec2): number => a.x * b.x + a.y * b.y;
 
 export const cross = (a: Vec2, b: Vec2): number => a.x * b.y - a.y * b.x;
 

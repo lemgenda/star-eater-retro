@@ -5,6 +5,7 @@
  * Free of DOM and Worker APIs.
  */
 import * as z from 'zod';
+import { LOCALES } from './locales.ts';
 import { shipBaseSchema, shipDecalSchema } from './ship-colours.ts';
 import { publicStatsSchema } from './stats-contract.ts';
 import { COUNTRY_CODES } from './countries.ts';
@@ -28,11 +29,6 @@ export const EMAIL_MAX = 254;
 export const NICKNAME_MIN = 3;
 export const PASSWORD_MIN = 12;
 export const PASSWORD_MAX = 128;
-/** Save and Load Tokens an Ace can hold, each (design Section 6.2). */
-export const TOKEN_MAX = 5;
-export const MANUAL_SLOTS = 5;
-/** Badges shown on a profile (design Section 8.3). */
-export const SHOWCASE_MAX = 3;
 
 /** Trimmed, lower-cased; the server hashes this form for lookups. */
 export const emailSchema = z
@@ -57,16 +53,12 @@ export const roleSchema = z.enum(ROLES);
 export type Role = (typeof ROLES)[number];
 
 export const ACCOUNT_STATUSES = ['pending', 'active', 'banned', 'deleted'] as const;
-export type AccountStatus = (typeof ACCOUNT_STATUSES)[number];
 
 export const CONSENT_KINDS = ['signup-link', 'terms', 'privacy', 'age-16'] as const;
 export type ConsentKind = (typeof CONSENT_KINDS)[number];
 
 export const EMAIL_TOKEN_PURPOSES = ['setup', 'login', 'reset', 'email-change'] as const;
 export type EmailTokenPurpose = (typeof EMAIL_TOKEN_PURPOSES)[number];
-
-export const SAVE_SLOTS = ['auto-campaign', 'auto-endless', 'manual-1', 'manual-2', 'manual-3', 'manual-4', 'manual-5'] as const;
-export type SaveSlot = (typeof SAVE_SLOTS)[number];
 
 /**
  * What a player is to the rights table. Tourists have no account; Pilot
@@ -122,7 +114,7 @@ export const can = (tier: Tier, right: Right): boolean => TIER_RIGHTS[tier].has(
 /** Version of the sign-up consent texts recorded with each consent row. */
 export const CONSENT_VERSION = '2026-12-11';
 
-export const localeSchema = z.enum(['en', 'hr']);
+export const localeSchema = z.enum(LOCALES);
 
 /** POST /auth/register: the email and the two required confirmations. */
 export const registerRequestSchema = z.object({

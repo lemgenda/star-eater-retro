@@ -3,7 +3,8 @@ import type { BossAttackId, CollectableKind } from '../config/schemas.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { GameEvents, PowerUpId } from '../world/events.ts';
 import type { PowerStatus } from '../world/types.ts';
-import type { AudioPort, MusicId, SoundId } from './audio-port.ts';
+import type { AudioPort } from './audio-port.ts';
+import type { MusicId, SoundId } from '../config/schemas.ts';
 
 const BOSS_ATTACK_SOUND: Readonly<Partial<Record<BossAttackId, SoundId>>> = {
   meteorSpread: 'boss-meteor',

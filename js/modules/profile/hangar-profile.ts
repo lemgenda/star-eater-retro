@@ -6,10 +6,12 @@
  */
 import * as z from 'zod';
 import { logger } from '../core/logger.ts';
-import { STORAGE_KEYS, type StoragePort } from '../persistence/storage-port.ts';
+import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
+import type { StoragePort } from '../persistence/storage-port.ts';
 import { shipUpgradesOf } from '../combat/health-pool.ts';
 import { nonNegative } from '../config/schema-primitives.ts';
-import { MASTERY_COUNTERS, type HangarSnapshot, type MasteryCounter, type ShipUpgrades, type World } from '../world/types.ts';
+import { type HangarSnapshot, type ShipUpgrades, type World } from '../world/types.ts';
+import { MASTERY_COUNTERS, type MasteryCounter } from '../../../shared/progress-contract.ts';
 
 export const PROFILE_VERSION = 3;
 

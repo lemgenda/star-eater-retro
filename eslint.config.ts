@@ -39,6 +39,9 @@ export default defineConfig(
       'no-console': 'error',
       '@typescript-eslint/explicit-module-boundary-types': 'error',
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
+      // `void promise` would hide a rejection: background work goes through
+      // `detach` (js/modules/core/detach.ts), which logs it.
+      '@typescript-eslint/no-floating-promises': ['error', { ignoreVoid: false }],
       '@typescript-eslint/restrict-template-expressions': [
         'error',
         { allowNumber: true },

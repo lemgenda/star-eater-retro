@@ -2,16 +2,21 @@
  * Above-the-fold boot: localise static text, open the intro dialog, then
  * lazy-load the game orchestrator (main.ts) and its stylesheet.
  */
+import { installCrashReporter } from './modules/core/crash-reporter.ts';
 import { errorContext, logger } from './modules/core/logger.ts';
+import { readSavedLocale } from './modules/persistence/saved-locale.ts';
 import { applyStaticText, byId } from './modules/ui/dom.ts';
-import { pickLocale, setLocale, type Locale } from './modules/ui/i18n.ts';
+import { showFatal } from './modules/ui/fatal-error.ts';
+import { pickLocale, setLocale } from './modules/ui/i18n.ts';
+import { isLocale, type Locale } from '../shared/locales.ts';
+
+installCrashReporter(window);
 
 function savedLocale(): Locale | null {
+  // localStorage itself throws where storage is blocked (a DOMException).
   try {
-    const raw = localStorage.getItem('star-eater:v1:settings');
-    if (raw === null) return null;
-    const match = /"locale":"(en|hr)"/.exec(raw);
-    return match?.[1] === 'hr' ? 'hr' : match?.[1] === 'en' ? 'en' : null;
+    const saved = readSavedLocale(localStorage);
+    return saved !== null && isLocale(saved) ? saved : null;
   } catch (error) {
     if (!(error instanceof DOMException)) throw error;
     logger.warning('boot.localeUnavailable', errorContext(error));
@@ -36,7 +41,6 @@ import('./main.ts')
   })
   .catch((error: unknown) => {
     logger.error('boot.failed', errorContext(error));
-    const dialog = byId('dlg-error', HTMLDialogElement);
     if (intro.open) intro.close();
-    dialog.showModal();
+    showFatal('error.config');
   });

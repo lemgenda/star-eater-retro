@@ -1,12 +1,13 @@
 /** Device top 10 (spec 14, "This device" board). */
 import * as z from 'zod';
-import { gameModeSchema } from '../../../shared/leaderboard-contract.ts';
-import { STORAGE_KEYS, type StoragePort } from './storage-port.ts';
+import { NAME_MAX, gameModeSchema } from '../../../shared/leaderboard-contract.ts';
+import { STORAGE_KEYS } from './storage-keys.ts';
+import type { StoragePort } from './storage-port.ts';
 
 export const LOCAL_LIMIT = 10;
 
 export const localScoreSchema = z.object({
-  name: z.string().max(12),
+  name: z.string().max(NAME_MAX),
   score: z.int().min(0),
   level: z.int().min(1),
   mode: gameModeSchema,

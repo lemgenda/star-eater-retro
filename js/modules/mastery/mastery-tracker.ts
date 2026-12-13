@@ -3,7 +3,8 @@
  * start from the hangar profile and grow in every mode; the campaign still
  * uses base stats (Section 3.4).
  */
-import { MASTERY_COUNTERS, type HangarSnapshot, type MasteryCounter, type MasteryState, type World } from '../world/types.ts';
+import { type HangarSnapshot, type MasteryState, type World } from '../world/types.ts';
+import { MASTERY_COUNTERS, type MasteryCounter } from '../../../shared/progress-contract.ts';
 import { milestoneReached } from './mastery-curve.ts';
 import { milestonesFor, tracksFor } from './mastery-tracks.ts';
 

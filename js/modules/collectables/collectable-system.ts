@@ -1,5 +1,5 @@
 /** Collectable spawners and lifetimes (spec 7.1 and 7.2). */
-import { distance, type Vec2 } from '../core/vec2.ts';
+import type { Vec2 } from '../core/vec2.ts';
 import { isHazardLive } from '../combat/spawn.ts';
 import { safePoint, type Keepout } from '../world/arena.ts';
 import { newSpawners } from '../world/world.ts';
@@ -172,6 +172,3 @@ function placeStreakPurple(world: World): void {
   run.purpleDue -= 1;
   spawnAtSafePoint(world, 'purpleStar');
 }
-
-export const nearestDistance = (a: Vec2, points: readonly Vec2[]): number =>
-  points.reduce((best, p) => Math.min(best, distance(a, p)), Infinity);

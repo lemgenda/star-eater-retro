@@ -3,6 +3,7 @@ import * as z from 'zod';
 import { ACCOUNT_STATUSES, ROLES, type Role } from '../../../../shared/accounts-contract.ts';
 import type { SqlDatabase } from '../env.ts';
 import { countOf } from '../services/rows.ts';
+import { HIDDEN_BY_MODERATOR } from './bans.ts';
 
 export const STAFF_LIST_MAX = 50;
 export const AUDIT_LIST_MAX = 100;
@@ -77,8 +78,8 @@ export async function recentScores(db: SqlDatabase, userId: string): Promise<z.i
 /** Show or hide one score by a moderator; scores hidden by a ban are left alone. */
 export async function setScoreHidden(db: SqlDatabase, scoreId: number, hidden: boolean): Promise<boolean> {
   const result = await db
-    .prepare('UPDATE scores SET hidden = ? WHERE id = ? AND hidden IN (0, 1)')
-    .bind(hidden ? 1 : 0, scoreId)
+    .prepare('UPDATE scores SET hidden = ? WHERE id = ? AND hidden IN (0, ?)')
+    .bind(hidden ? HIDDEN_BY_MODERATOR : 0, scoreId, HIDDEN_BY_MODERATOR)
     .run();
   return result.meta.changes === 1;
 }

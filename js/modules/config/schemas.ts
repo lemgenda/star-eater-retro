@@ -28,8 +28,6 @@ export const MOVEMENT_IDS = [
 
 export const AIM_LEVELS = ['current', 'lead', 'intercept', 'interceptBiased'] as const;
 
-export const archetypeSchema = z.enum(ARCHETYPES);
-export const variantSchema = z.enum(VARIANTS);
 export const enemyTypeIdSchema = z.enum(
   ENEMY_TYPE_IDS as [(typeof ENEMY_TYPE_IDS)[number], ...(typeof ENEMY_TYPE_IDS)[number][]],
 );
@@ -201,7 +199,6 @@ const p = {
 
 export const BOSS_ATTACK_IDS = Object.keys(p) as (keyof typeof p)[];
 export type BossAttackId = keyof typeof p;
-export const bossAttackParamSchemas = p;
 
 const entry = <K extends BossAttackId>(id: K) =>
   z.object({
@@ -361,7 +358,6 @@ export const collectableKindSchema = z.enum(COLLECTABLE_KINDS);
 
 /** Kinds rolled by the timed spawn table on normal levels. */
 export const SPAWN_TABLE_KINDS = ['greenStar', 'blueStar', 'redRocket', 'bullet', 'ammoStorage'] as const;
-export type SpawnTableKind = (typeof SPAWN_TABLE_KINDS)[number];
 
 const spawnTableItem = z.object({
   rarity: z.int().min(1),
@@ -666,24 +662,18 @@ export const musicFileSchema = z.object({
 
 // ---------------------------------------------------------------- types
 
-export type Archetype = z.infer<typeof archetypeSchema>;
-export type Variant = z.infer<typeof variantSchema>;
 export type EnemyTypeId = z.infer<typeof enemyTypeIdSchema>;
 export type MovementId = z.infer<typeof movementIdSchema>;
 export type AimLevel = z.infer<typeof aimLevelSchema>;
 export type RamAttack = z.infer<typeof ramAttackSchema>;
 export type BurstAttack = z.infer<typeof burstAttackSchema>;
 export type BeamAttack = z.infer<typeof beamAttackSchema>;
-export type DualAttack = z.infer<typeof dualAttackSchema>;
-export type AttackDef = z.infer<typeof attackSchema>;
 export type EnemyDef = z.infer<typeof enemyDefSchema>;
 export type BossId = z.infer<typeof bossIdSchema>;
 export type RewardId = z.infer<typeof rewardIdSchema>;
 export type WeightedBossAttack = z.infer<typeof weightedBossAttackSchema>;
 export type BossAttackParams<K extends BossAttackId> = z.infer<(typeof p)[K]>;
 export type PhaseDef = z.infer<typeof phaseSchema>;
-export type BossMovementDef = z.infer<typeof bossMovementSchema>;
-export type VulnerabilityRule = z.infer<typeof vulnerabilitySchema>;
 export type BossDef = z.infer<typeof bossDefSchema>;
 export type TierDef = z.infer<typeof tierSchema>;
 export type ProgressionDef = z.infer<typeof progressionFileSchema>;
@@ -692,9 +682,6 @@ export type CollectableKind = z.infer<typeof collectableKindSchema>;
 export type MusicId = z.infer<typeof musicIdSchema>;
 export type Wave = (typeof WAVES)[number];
 export type InstrumentDef = z.infer<typeof instrumentSchema>;
-export type PartDef = z.infer<typeof partSchema>;
-export type MusicVariant = z.infer<typeof musicVariantSchema>;
 export type MusicFile = z.infer<typeof musicFileSchema>;
 export type SoundId = z.infer<typeof soundIdSchema>;
-export type SampleDef = z.infer<typeof sampleSchema>;
 export type SoundsFile = z.infer<typeof soundsFileSchema>;

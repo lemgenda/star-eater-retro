@@ -23,6 +23,118 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.27.1] - 2026-12-13
+
+#### Features & Architecture (v0.27.1)
+
+- **[FEAT] App: Orchestrator Split into Single-Purpose Modules**
+  (`js/main.ts`, `js/modules/ui/run-end-dialogs.ts`,
+  `js/modules/ui/best-score-badge.ts`, `js/modules/ui/warp-prompt.ts`,
+  `js/modules/app/settings-presenter.ts`)
+  - **Mechanism**: `main.ts` (534 to 439 lines) now only builds and wires
+    services. `RunEndDialogs` owns game over, victory and the result
+    screen (`overStatus`); `BestScoreBadge` the title best score;
+    `WarpPrompt` the admin warp box; `presentSettings` applies settings
+    to the page. Each takes a narrow `Pick<>` of its collaborators.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: behaviour unchanged; `#dlg-over`, `#dlg-end`,
+    `#dlg-warp` and `#global-best` keep their ids.
+  - **Status**: `ACTIVE`
+- **[FEAT] Core: Background Tasks Through `detach`**
+  (`js/modules/core/detach.ts`, `eslint.config.ts`)
+  - **Mechanism**: `detach(task, event)` attaches a rejection handler that
+    logs `event` at error level. All 49 `void promise` call sites use it.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `@typescript-eslint/no-floating-promises` now
+    runs with `ignoreVoid: false`, so `void` can no longer hide a
+    rejection. Events end in `Rejected`.
+  - **Status**: `ACTIVE`
+- **[FEAT] SSOT: Storage Keys, Locales and Shared Limits**
+  (`js/modules/persistence/storage-keys.ts`, `shared/locales.ts`,
+  `js/modules/persistence/saved-locale.ts`)
+  - **Mechanism**: `STORAGE_KEYS` and `STORAGE_VERSION` live in a
+    schema-free module; the boot script reads the saved language with
+    `readSavedLocale` instead of a hardcoded key and a regex. `LOCALES`
+    replaces four copies of `'en' | 'hr'` (i18n, settings, accounts
+    client, mail templates). `NAME_MAX` drives `NAME_PATTERN` and the
+    local name schemas. Duplicate `TOKEN_MAX`, `MANUAL_SLOTS`,
+    `SHOWCASE_MAX` and `SAVE_SLOTS` left `shared/accounts-contract.ts`;
+    the moderator hide query binds `HIDDEN_BY_MODERATOR`.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: re-export barrels removed from
+    `audio-port.ts`, `accounts-api.ts`, `world/events.ts`,
+    `world/types.ts` and `secrets.ts`; consumers import the source.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.27.1)
+
+- **[PATHOLOGY-NEW] Cosmic Ray Hit Could Not Be Dodged**
+  (`js/modules/combat/projectile-system.ts`)
+  - **Symptom / Recognition**: every Cosmic Ray life loss landed on the
+    frame the ray went live (`age == telegraph`), with the ship 0 to 9 px
+    from the ray, wherever it flew.
+  - **Root Cause**: boss tracking beams set their angle straight at the
+    ship every telegraph frame, so they went live aimed exactly at it. The
+    F3 test modelled a rate-limited turn and skipped the first second, so
+    it never saw the snap.
+  - **Remediation**: during the telegraph the ray turns toward the ship at
+    its track rate (35 deg/s), as in its active phase. A pilot circling
+    inside 400 px is clear when it fires (spec 15, F3).
+  - **Verification**: `tests/integration/simulation.test.ts`, "the live
+    Cosmic Ray never touches a pilot circling inside 400 px" (nearest
+    pass 1.4 px before the fix, above the 23 px hit window after).
+- **[PATHOLOGY-NEW] Game Froze Silently on a Frame Error**
+  (`js/modules/core/game-loop.ts`, `js/main.ts`)
+  - **Symptom / Recognition**: an exception in a simulation step or a
+    render stopped the game with no dialog and no structured log.
+  - **Root Cause**: the throw left the `requestAnimationFrame` callback
+    before the next frame was requested.
+  - **Remediation**: `startLoop` catches the frame error, stops and calls
+    the new required `fault` callback; `main.ts` logs `loop.fault`, pauses
+    audio and shows `#dlg-error` with `error.crash`.
+  - **Verification**: `tests/unit/core.test.ts`, "stops and reports a
+    frame that throws".
+- **[PATHOLOGY-NEW] Uncaught Errors Bypassed the Structured Logger**
+  (`js/modules/core/crash-reporter.ts`, `js/above-the-fold.ts`)
+  - **Symptom / Recognition**: uncaught errors and unhandled rejections
+    reached the console only as raw browser messages.
+  - **Root Cause**: no `error` or `unhandledrejection` listener existed.
+  - **Remediation**: `installCrashReporter(window)` runs first at boot and
+    logs `app.uncaughtError` and `app.unhandledRejection`.
+  - **Verification**: `tests/unit/crash-reporter.test.ts`.
+- **[PATHOLOGY-NEW] Fatal Message Reset by a Language Change**
+  (`js/modules/ui/fatal-error.ts`)
+  - **Symptom / Recognition**: `#error-text` kept `data-i18n="error.config"`
+    after a different message was written, so re-localising showed the
+    config error instead.
+  - **Root Cause**: `showFatal` wrote text but left the old key.
+  - **Remediation**: `showFatal(key)` stores the key on the node; boot and
+    the game share this one function.
+  - **Verification**: browser check of `#dlg-error`.
+- **[PATHOLOGY-NEW] Vulnerable KaTeX in the Markdown Linter**
+  (`package.json`)
+  - **Symptom / Recognition**: `npm audit` reported 4 low severity issues
+    (GHSA-238p-pmpm-9mq7, `katex` 0.16.47 via `markdownlint-cli2`).
+  - **Root Cause**: `micromark-extension-math` pins `katex` `^0.16.0`.
+  - **Remediation**: `overrides.katex` set to `0.19.1`; markdownlint only
+    parses math, so the renderer version does not change its results.
+  - **Verification**: `npm audit` reports 0 vulnerabilities;
+    `npm run lint:md` passes.
+
+#### Boundaries & Negative Constraints (v0.27.1)
+
+- **[BOUNDARY] Tests: Level 75 Boss Not Yet Cleared by the Bot**
+  (`tests/integration/simulation.test.ts`)
+  - **Limitation**: the greedy bot cannot both circle inside the 400 px
+    outrun ring and fetch bombs, so it loses its lives with 900 to 2900
+    of 5000 HP left. The ray itself is now proven dodgeable.
+  - **Enforcement**: the `it.todo` entry stays, with the measured reason.
+
+#### Terminology & Glossary (v0.27.1)
+
+- **[TERM] Detached Task**: a promise started without `await` and handed
+  to `detach`, which logs its rejection under a `...Rejected` event.
+
 ### [v0.27.0] - 2026-12-12
 
 #### Features & Architecture (v0.27.0)

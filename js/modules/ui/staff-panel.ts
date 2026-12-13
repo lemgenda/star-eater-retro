@@ -13,6 +13,7 @@ import { byId, setText } from './dom.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
 import { StaffMfaView } from './staff-mfa-view.ts';
+import { detach } from '../core/detach.ts';
 
 const formatDate = (ms: number): string => new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium' }).format(new Date(ms));
 const formatDateTime = (ms: number): string =>
@@ -102,7 +103,7 @@ export class StaffPanel {
     } catch (error) {
       setText(byId('mfa-error', HTMLElement), authErrorText(error));
     }
-    void this.#modals.open(this.dialog, { dismissable: true });
+    detach(this.#modals.open(this.dialog, { dismissable: true }), 'staff.dialogRejected');
   }
 
   #id(): string {
@@ -118,9 +119,9 @@ export class StaffPanel {
     pick.className = 'button button-small';
     setText(pick, `${user.nickname ?? t('staff.noNickname')} (${t(`auth.tier.${user.tier}`)}, ${t(`staff.status.${user.status}`)})`);
     pick.addEventListener('click', () => {
-      void this.#guard('staff-detail-error', async () => {
+      detach(this.#guard('staff-detail-error', async () => {
         this.#showDetail(await this.#api.user(user.id));
-      });
+      }), 'staff.detailRejected');
     });
     item.append(pick);
     return item;
@@ -163,10 +164,10 @@ export class StaffPanel {
       toggle.className = 'button button-small';
       setText(toggle, t(score.hidden === 0 ? 'staff.hide' : 'staff.show'));
       toggle.addEventListener('click', () => {
-        void this.#guard('staff-detail-error', async () => {
+        detach(this.#guard('staff-detail-error', async () => {
           await this.#api.hideScore(score.id, score.hidden === 0);
           this.#showDetail(await this.#api.user(this.#id()));
-        });
+        }), 'staff.detailRejected');
       });
       item.append(toggle);
     }
@@ -182,13 +183,13 @@ export class StaffPanel {
   #form(formId: string, errorId: string, action: () => Promise<void>): void {
     byId(formId, HTMLFormElement).addEventListener('submit', (event) => {
       event.preventDefault();
-      void this.#guard(errorId, action);
+      detach(this.#guard(errorId, action), 'staff.actionRejected');
     });
   }
 
   #button(buttonId: string, errorId: string, action: () => Promise<void>): void {
     byId(buttonId, HTMLButtonElement).addEventListener('click', () => {
-      void this.#guard(errorId, action);
+      detach(this.#guard(errorId, action), 'staff.actionRejected');
     });
   }
 

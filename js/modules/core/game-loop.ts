@@ -5,6 +5,11 @@ const MAX_STEPS_PER_FRAME = 5;
 export interface LoopCallbacks {
   step(dt: number): void;
   render(alpha: number): void;
+  /**
+   * A step or render threw. The loop has stopped (the world may be half
+   * updated, so it must not tick again); the caller reports the failure.
+   */
+  fault(error: unknown): void;
 }
 
 export interface FrameScheduler {
@@ -33,11 +38,19 @@ export function startLoop(
     if (!running) return;
     acc += Math.min(Math.max(0, now - last) / 1000, STEP * MAX_STEPS_PER_FRAME);
     last = now;
-    while (acc >= STEP) {
-      callbacks.step(STEP);
-      acc -= STEP;
+    try {
+      while (acc >= STEP) {
+        callbacks.step(STEP);
+        acc -= STEP;
+      }
+      callbacks.render(acc / STEP);
+    } catch (error) {
+      // Thrown inside a frame callback, the error would end the loop with no
+      // report: stop explicitly and hand the failure to the caller.
+      running = false;
+      callbacks.fault(error);
+      return;
     }
-    callbacks.render(acc / STEP);
     handle = scheduler.request(frame);
   };
   handle = scheduler.request(frame);

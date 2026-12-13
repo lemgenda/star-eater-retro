@@ -18,6 +18,7 @@ import { byId, setText } from './dom.ts';
 import { t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
 import { SaveSlotsView } from './save-slots-view.ts';
+import { detach } from '../core/detach.ts';
 
 export interface CloudProgressOptions {
   readonly transport: ApiTransport;
@@ -59,9 +60,9 @@ export class CloudProgressView {
       this.render();
     });
     byId('intro-load', HTMLButtonElement).addEventListener('click', () => {
-      void this.slots.load().then((slot) => {
+      detach(this.slots.load().then((slot) => {
         if (slot !== null) o.modals.close(byId('dlg-intro', HTMLDialogElement), slot);
-      });
+      }), 'slots.loadRejected');
     });
     this.sync = new CloudSync({
       api: this.#api,

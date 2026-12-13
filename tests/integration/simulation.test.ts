@@ -6,7 +6,13 @@ import { describe, expect, it } from 'vitest';
 import bossesJson from '../../data/bosses.json' with { type: 'json' };
 import enemiesJson from '../../data/enemies.json' with { type: 'json' };
 import { DEG, turnToward } from '../../js/modules/core/math.ts';
-import { distance, length } from '../../js/modules/core/vec2.ts';
+import { distPointSegment, distance, length } from '../../js/modules/core/vec2.ts';
+import { STEP } from '../../js/modules/core/game-loop.ts';
+import { bossDef } from '../../js/modules/config/game-config.ts';
+import { startBossAttack } from '../../js/modules/bosses/boss-attacks.ts';
+import { createBoss } from '../../js/modules/bosses/boss-system.ts';
+import { beamEnd, isBeamLive } from '../../js/modules/combat/spawn.ts';
+import { projectileSystem } from '../../js/modules/combat/projectile-system.ts';
 import { spawnEnemyOfType } from '../../js/modules/enemies/director.ts';
 import { isRunning } from '../../js/modules/progression/level-flow.ts';
 import type { World } from '../../js/modules/world/types.ts';
@@ -164,6 +170,36 @@ describe('fairness invariants (spec 17)', () => {
     }
   });
 
+  it('F3 exemption: the live Cosmic Ray never touches a pilot circling inside 400 px', () => {
+    // The ray aims during its telegraph at its track rate, not by snapping
+    // onto the ship, so the frame it goes live it can already be outrun.
+    const world = newWorld({ seed: 75, startLevel: 75 });
+    const rules = world.config.rules;
+    const def = bossDef(world.config, 'cosmicHorror');
+    const ray = def.phases.flatMap((p) => p.attacks).find((a) => a.attack === 'cosmicRay');
+    if (ray?.attack !== 'cosmicRay') throw new Error('Cosmic Horror has no Cosmic Ray');
+    const boss = createBoss(world, def, false, 0, 1);
+    boss.pos = { x: rules.arena.width / 2, y: rules.arena.height / 2 };
+    const radius = 350;
+    let angle = 0;
+    const place = (): void => {
+      world.player.pos = { x: boss.pos.x + Math.cos(angle) * radius, y: boss.pos.y + Math.sin(angle) * radius };
+    };
+    place();
+    world.beams.length = 0;
+    startBossAttack(world, boss, 'cosmicRay', ray.params, { tele: (s) => s });
+    const beam = world.beams.find((b) => b.kind === 'cosmicRay');
+    if (beam === undefined) throw new Error('Cosmic Ray did not spawn');
+    let nearest = Infinity;
+    while (!beam.dead) {
+      angle += (rules.player.maxSpeed / radius) * STEP;
+      place();
+      projectileSystem.update(world, STEP);
+      if (isBeamLive(beam)) nearest = Math.min(nearest, distPointSegment(world.player.pos, beam.origin, beamEnd(beam)));
+    }
+    expect(nearest).toBeGreaterThan(beam.hitWidth / 2 + rules.player.hurtRadius);
+  });
+
   it('F5: gravity pull is at most half the player speed', () => {
     for (const pull of valuesOf(bossesJson, 'pull')) expect(pull).toBeLessThanOrEqual(config().rules.player.maxSpeed / 2);
   });
@@ -220,7 +256,9 @@ describe('boss fights played by the bot', () => {
     expect(seen.size).toBeGreaterThanOrEqual(Math.min(2, scheduled.size));
   }, 60_000);
 
-  // The bot chases bombs into the Cosmic Ray instead of circling, losing a
-  // life every 15 to 20 s and lasting about 120 s: see the README changelog.
+  // A bot limitation, not a game one: the ray is dodgeable (see the F3
+  // exemption tests), but this greedy bot cannot both circle inside the
+  // 400 px outrun ring and fetch the bombs that hurt the boss, so it runs
+  // out of lives with 900 to 2900 of 5000 HP left: see the README changelog.
   it.todo('level 75 boss (Cosmic Horror) is defeated by the bot');
 });

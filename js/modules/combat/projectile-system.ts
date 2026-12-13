@@ -58,16 +58,17 @@ function updateBeam(world: World, beam: BeamState, dt: number): void {
   const slow = beam.ownerIsBoss && world.bossSlow > 0 ? world.config.rules.powerups.freeze.bossSlow : 1;
   beam.age += dt * slow;
   const activeTime = beam.age - beam.telegraph;
+  // Boss tracking beams also aim during their telegraph, at the same turn
+  // rate: a snap aim would put the ray on the ship the frame it goes live,
+  // a hit no player can dodge (spec 15, F3: the ray must be outrun).
+  const aiming = activeTime >= 0 || (beam.spin === 0 && beam.ownerIsBoss);
+  if (aiming && beam.trackRate > 0) {
+    const desired = Math.atan2(world.player.pos.y - beam.origin.y, world.player.pos.x - beam.origin.x);
+    beam.angle = turnToward(beam.angle, desired, beam.trackRate * dt * slow);
+  }
   if (activeTime >= 0) {
-    if (beam.trackRate > 0) {
-      const desired = Math.atan2(world.player.pos.y - beam.origin.y, world.player.pos.x - beam.origin.x);
-      beam.angle = turnToward(beam.angle, desired, beam.trackRate * dt * slow);
-    }
     if (beam.sweep > 0) beam.angle = beam.baseAngle + beam.sweep * Math.min(1, activeTime / beam.active);
     if (beam.spin !== 0) beam.angle += beam.spin * dt * slow;
-  } else if (beam.spin === 0 && beam.trackRate > 0 && beam.ownerIsBoss) {
-    // Boss tracking beams aim during their telegraph.
-    beam.angle = Math.atan2(world.player.pos.y - beam.origin.y, world.player.pos.x - beam.origin.x);
   }
   if (beam.age >= beam.telegraph + beam.active) beam.dead = true;
 }

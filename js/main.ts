@@ -6,6 +6,7 @@ import '../css/main.css';
 import { playerNameSchema } from '../shared/leaderboard-contract.ts';
 import { readDevOptions } from './modules/app/dev-options.ts';
 import { GameSession } from './modules/app/game-session.ts';
+import { presentSettings } from './modules/app/settings-presenter.ts';
 import { connectAudio } from './modules/audio/audio-director.ts';
 import { engineLevel } from './modules/audio/engine-level.ts';
 import { MENU_THEME, playWhile, unlockOnFirstGesture, WINNER_THEME } from './modules/audio/menu-music.ts';
@@ -18,8 +19,7 @@ import { GamepadInput, readSnapshot } from './modules/input/input-snapshot.ts';
 import { KeyboardInput } from './modules/input/keyboard-input.ts';
 import { TouchInput } from './modules/input/touch-input.ts';
 import { HttpLeaderboard, OfflineLeaderboard } from './modules/leaderboard/http-leaderboard.ts';
-import { LeaderboardError } from './modules/leaderboard/leaderboard-port.ts';
-import { LeaderboardService, type SubmitOutcome } from './modules/leaderboard/leaderboard-service.ts';
+import { LeaderboardService } from './modules/leaderboard/leaderboard-service.ts';
 import { deviceBest, loadHighScores } from './modules/persistence/high-scores.ts';
 import { loadMeta } from './modules/persistence/meta-progress.ts';
 import { loadProfile } from './modules/profile/hangar-profile.ts';
@@ -29,8 +29,12 @@ import { Effects } from './modules/render/effects.ts';
 import { Renderer } from './modules/render/renderer.ts';
 import { SpriteCache } from './modules/render/sprite-cache.ts';
 import { Announcer } from './modules/ui/announcer.ts';
+import { BestScoreBadge } from './modules/ui/best-score-badge.ts';
+import { RunEndDialogs } from './modules/ui/run-end-dialogs.ts';
+import { WarpPrompt } from './modules/ui/warp-prompt.ts';
 import { Cutscene } from './modules/ui/cutscene.ts';
-import { applyStaticText, byId, setText } from './modules/ui/dom.ts';
+import { byId, setText } from './modules/ui/dom.ts';
+import { showFatal } from './modules/ui/fatal-error.ts';
 import { HangarModal } from './modules/ui/hangar-modal.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
@@ -42,22 +46,13 @@ import { StatsApi } from './modules/accounts/stats-api.ts';
 import { loadShipLook, saveShipLook } from './modules/accounts/ship-look.ts';
 import { StatTracker } from './modules/stats/stat-tracker.ts';
 import { achievementName } from './modules/ui/achievement-text.ts';
-import { pickLocale, setLocale, t } from './modules/ui/i18n.ts';
+import { t } from './modules/ui/i18n.ts';
 import { ModalController } from './modules/ui/modal-controller.ts';
 import { Parallax } from './modules/ui/parallax.ts';
 import { PerkModal } from './modules/ui/perk-modal.ts';
 import { SettingsModal } from './modules/ui/settings-modal.ts';
 import type { World } from './modules/world/types.ts';
-
-// Literal paths, so Vite rewrites them to the hashed build assets.
-const SOUND_ON_ICON = new URL('../assets/images/branding/hud-controls-sound-on.svg', import.meta.url).href;
-const SOUND_OFF_ICON = new URL('../assets/images/branding/hud-controls-sound-off.svg', import.meta.url).href;
-
-function showFatal(message: string): void {
-  setText(byId('error-text', HTMLElement), message);
-  const dialog = byId('dlg-error', HTMLDialogElement);
-  if (!dialog.open) dialog.showModal();
-}
+import { detach } from './modules/core/detach.ts';
 
 function readConfig(): GameConfig | null {
   try {
@@ -65,7 +60,7 @@ function readConfig(): GameConfig | null {
   } catch (error) {
     if (!(error instanceof ConfigError)) throw error;
     logger.error('config.invalid', { issues: error.issues });
-    showFatal(t('error.config'));
+    showFatal('error.config');
     return null;
   }
 }
@@ -116,7 +111,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
           modals,
           (me) => {
             adminAvailable = me?.rights.includes('devTools') === true;
-            void cloud?.accountChanged(me);
+            detach(cloud?.accountChanged(me), 'cloud.accountChanged');
             introName?.sync();
           },
           (profile) => {
@@ -145,29 +140,19 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   });
   const scores = new HighScoreModal(leaderboard, () => loadHighScores(storage));
   const hangar = new HangarModal(config, () => loadProfile(storage));
-  const muteButton = byId('btn-mute', HTMLButtonElement);
-  const muteIcon = byId('mute-icon', HTMLImageElement);
 
   const applySettings = (): void => {
-    const locale = pickLocale(settings.locale, navigator.languages);
-    setLocale(locale);
-    document.documentElement.lang = locale;
-    applyStaticText();
-    accountBar?.render();
-    cloud?.render();
-    introName?.sync();
-    audio.setVolume('music', settings.musicVolume);
-    audio.setVolume('sfx', settings.sfxVolume);
-    audio.setMuted(settings.muted);
-    // Opt-in only: a game's motion is the point, so the system setting is not followed.
-    const reduced = settings.reducedMotion;
-    renderer.reducedMotion = reduced;
-    effects.reducedMotion = reduced;
-    document.body.classList.toggle('readable-font', settings.readableFont);
-    document.body.classList.toggle('reduced-motion', reduced);
-    muteButton.setAttribute('aria-pressed', String(settings.muted));
-    muteButton.setAttribute('aria-label', t(settings.muted ? 'hud.unmute' : 'hud.mute'));
-    muteIcon.src = settings.muted ? SOUND_OFF_ICON : SOUND_ON_ICON;
+    presentSettings(settings, {
+      audio,
+      motion: [renderer, effects],
+      muteButton: byId('btn-mute', HTMLButtonElement),
+      muteIcon: byId('mute-icon', HTMLImageElement),
+      relocalise: () => {
+        accountBar?.render();
+        cloud?.render();
+        introName?.sync();
+      },
+    });
   };
   const changeSettings = (next: Settings): void => {
     settings = next;
@@ -194,21 +179,21 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       };
     },
     gameOver(world, canContinue) {
-      void showGameOver(world, canContinue);
+      detach(runEnd.gameOver(world, canContinue), 'run.gameOverRejected');
     },
     victory(world) {
-      void showVictory(world);
+      detach(runEnd.victory(world), 'run.victoryRejected');
     },
     perkOffer(world, choices) {
-      void perkModal.choose(choices, world.run.perks).then((id) => {
+      detach(perkModal.choose(choices, world.run.perks).then((id) => {
         session.choosePerk(id);
-      });
+      }), 'perk.chooseRejected');
     },
     autosave(point) {
-      void cloud?.writer.autosave(point);
+      detach(cloud?.writer.autosave(point), 'cloud.autosaveRejected');
     },
     tokenCollected(kind, world, ticket) {
-      void cloud?.writer.gainToken({ ticket }, kind, world.run.playTime);
+      detach(cloud?.writer.gainToken({ ticket }, kind, world.run.playTime), 'cloud.gainTokenRejected');
     },
   });
 
@@ -221,10 +206,10 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   pauseSave.addEventListener('click', () => {
     const point = session.savePoint;
     if (point === null || cloud === null) return;
-    void cloud.slots.save(point).then((slot) => {
+    detach(cloud.slots.save(point).then((slot) => {
       renderPauseSave();
       if (slot !== null) announcer.say(t('slots.saved', { slot: slotNumber(slot) }));
-    });
+    }), 'slots.saveRejected');
   });
 
   const togglePause = (): void => {
@@ -232,15 +217,15 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     renderPauseSave();
     session.pause();
     audio.setPaused(true);
-    void modals.open(byId('dlg-pause', HTMLDialogElement), { dismissable: true }).then((choice) => {
+    detach(modals.open(byId('dlg-pause', HTMLDialogElement), { dismissable: true }).then((choice) => {
       audio.setPaused(false);
       if (choice === 'quit') {
         session.quitToTitle();
-        void showIntro();
+        detach(showIntro(), 'intro.showRejected');
       } else {
         session.resume();
       }
-    });
+    }), 'pause.dialogRejected');
   };
   const toggleMute = (): void => {
     changeSettings({ ...settings, muted: !settings.muted });
@@ -253,26 +238,17 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     onAction: (action) => {
       if (action === 'pause') togglePause();
       if (action === 'mute' && settings.singleKeyShortcuts) toggleMute();
-      if (action === 'warp') void openWarp();
+      if (action === 'warp') detach(warp.open(), 'warp.openRejected');
     },
   });
-  let warpRun = false;
-  // Admin warp: the warp key pauses the run and asks for a level (the session refuses outside a warp run).
-  const warpDialog = byId('dlg-warp', HTMLDialogElement);
-  const warpLevel = byId('warp-level', HTMLInputElement);
-  const openWarp = async (): Promise<void> => {
-    if (!warpRun || session.state !== 'playing') return;
-    session.pause();
-    audio.setPaused(true);
-    warpLevel.value = '';
-    const choice = await modals.open(warpDialog, { dismissable: true });
-    audio.setPaused(false);
-    session.resume();
-    if (choice !== 'warp') return;
-    const level = warpLevel.valueAsNumber;
-    if (session.jumpToLevel(level)) announcer.say(t('admin.jumped', { level }));
-    else announcer.say(t('warp.refused', { level: warpLevel.value }));
-  };
+  const warp = new WarpPrompt({
+    modals,
+    session,
+    audio,
+    say: (message) => {
+      announcer.say(message);
+    },
+  });
   const touch = new TouchInput({
     stick: byId('touch-stick', HTMLElement),
     knob: byId('touch-knob', HTMLElement),
@@ -284,105 +260,29 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const pad = new GamepadInput();
 
   byId('btn-pause', HTMLButtonElement).addEventListener('click', togglePause);
-  muteButton.addEventListener('click', toggleMute);
+  byId('btn-mute', HTMLButtonElement).addEventListener('click', toggleMute);
   byId('pause-settings', HTMLButtonElement).addEventListener('click', () => {
     settingsModal.render();
-    void modals.open(settingsModal.dialog, { dismissable: true });
+    detach(modals.open(settingsModal.dialog, { dismissable: true }), 'settings.openRejected');
   });
   document.addEventListener('visibilitychange', () => {
     audio.setHidden(document.hidden);
     if (document.hidden) {
       togglePause();
-      void stats.flush(true);
+      detach(stats.flush(true), 'stats.flushRejected');
     }
   });
   window.addEventListener('blur', togglePause);
 
-  const updateBest = async (): Promise<void> => {
-    const node = byId('global-best', HTMLElement);
-    node.removeAttribute('data-i18n');
-    const local = deviceBest(storage);
-    const showLocal = (): void => {
-      setText(node, local === null ? t('hud.bestNone') : t('hud.bestBy', { score: local.score, name: local.name }));
-    };
-    if (!leaderboard.online) {
-      showLocal();
-      return;
-    }
-    try {
-      const [top] = await leaderboard.board('campaign', 1);
-      if (top === undefined) showLocal();
-      else setText(node, t('hud.bestBy', { score: top.score, name: top.name }));
-    } catch (error) {
-      if (!(error instanceof LeaderboardError)) throw error;
-      showLocal();
-    }
-  };
-
-  const overStatus = (outcome: SubmitOutcome): string => {
-    const local = outcome.localRank === null ? '' : ` ${t('over.localRank', { rank: outcome.localRank })}`;
-    switch (outcome.status) {
-      case 'ranked':
-        return `${outcome.result.rank === null ? '' : t('over.rank', { rank: outcome.result.rank })}${local}`;
-      case 'pending':
-        return `${t('over.pending')}${local}`;
-      case 'offline':
-        return `${t('over.offline')}${local}`;
-      case 'rejected':
-        return `${t('over.rejected')}${local}`;
-      case 'practice':
-        return t('over.practice');
-    }
-  };
-
-  const overDialog = byId('dlg-over', HTMLDialogElement);
-  const overContinue = byId('over-continue', HTMLButtonElement);
-  const overFinish = byId('over-finish', HTMLButtonElement);
-  const overStatusNode = byId('over-status', HTMLElement);
-
-  const showResult = async (world: World, victory: boolean): Promise<void> => {
-    setText(byId('over-score', HTMLElement), t('over.score', { score: world.run.bestScore }));
-    setText(byId('over-level', HTMLElement), t('over.level', { level: world.run.maxLevel }));
-    overContinue.hidden = true;
-    setText(overFinish, t('over.again'));
-    setText(overStatusNode, t('over.submitting'));
-    const pending = modals.open(overDialog, { dismissable: false });
-    try {
-      const outcome = await session.finish(victory);
-      setText(overStatusNode, overStatus(outcome));
-    } catch (error) {
-      logger.error('run.finishFailed', errorContext(error));
-      setText(overStatusNode, t('over.pending'));
-    }
-    void updateBest();
-    await pending;
-    session.quitToTitle();
-    await showIntro();
-  };
-
-  const showGameOver = async (world: World, canContinue: boolean): Promise<void> => {
-    if (!canContinue) {
-      await showResult(world, false);
-      return;
-    }
-    setText(byId('over-score', HTMLElement), t('over.score', { score: world.run.bestScore }));
-    setText(byId('over-level', HTMLElement), t('over.level', { level: world.run.level }));
-    setText(overStatusNode, '');
-    overContinue.hidden = false;
-    setText(overContinue, t('over.continue', { level: world.run.checkpoint?.level ?? world.run.level }));
-    setText(overFinish, t('over.finish'));
-    const choice = await modals.open(overDialog, { dismissable: false });
-    if (choice === 'continue') session.continueRun();
-    else await showResult(world, false);
-  };
-
-  const showVictory = async (world: World): Promise<void> => {
-    setText(byId('end-score', HTMLElement), t('over.score', { score: world.run.score }));
-    setText(byId('end-status', HTMLElement), '');
-    const choice = await modals.open(byId('dlg-end', HTMLDialogElement), { dismissable: false });
-    if (choice === 'endless') session.continueIntoEndless();
-    else await showResult(world, true);
-  };
+  const best = new BestScoreBadge(byId('global-best', HTMLElement), leaderboard, () => deviceBest(storage));
+  const runEnd = new RunEndDialogs({
+    modals,
+    session,
+    scoreSubmitted: () => {
+      detach(best.update(), 'best.updateRejected');
+    },
+    backToTitle: () => showIntro(),
+  });
 
   const nameInput = byId('intro-name', HTMLInputElement);
   const introNameField = new IntroName(
@@ -403,20 +303,20 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       return;
     }
     nameInput.setCustomValidity('');
-    void audio.unlock();
+    detach(audio.unlock(), 'audio.unlockRejected');
   });
   nameInput.addEventListener('input', () => {
     nameInput.setCustomValidity('');
   });
   const openNested = (dialog: HTMLDialogElement): void => {
-    void modals.open(dialog, { dismissable: true });
+    detach(modals.open(dialog, { dismissable: true }), 'modal.openRejected');
   };
   byId('intro-rules', HTMLButtonElement).addEventListener('click', () => {
     openNested(byId('dlg-rules', HTMLDialogElement));
   });
   byId('intro-scores', HTMLButtonElement).addEventListener('click', () => {
-    void playWhile(audio, WINNER_THEME, modals.open(scores.dialog, { dismissable: true }));
-    void scores.show();
+    detach(playWhile(audio, WINNER_THEME, modals.open(scores.dialog, { dismissable: true })), 'scores.musicRejected');
+    detach(scores.show(), 'scores.showRejected');
   });
   byId('intro-hangar', HTMLButtonElement).addEventListener('click', () => {
     hangar.render();
@@ -448,13 +348,13 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const showIntro = async (): Promise<void> => {
     audio.playMusic(MENU_THEME);
     // A finished or abandoned run may have grown the hangar: merge it into the account.
-    void cloud?.sync.push();
+    detach(cloud?.sync.push(), 'cloud.pushRejected');
     const choice = await waitForIntro();
     const admin = adminAvailable ? settings.adminPlay : NO_ADMIN_PLAY;
     const invincible = dev.invincible || admin.indestructible;
     // The dev ?invincible run has always allowed level jumps.
-    const warp = dev.invincible || admin.warp;
-    warpRun = warp;
+    const warpAllowed = dev.invincible || admin.warp;
+    warp.enabled = warpAllowed;
     const startLevel = dev.startLevel;
     const parsed = playerNameSchema.safeParse(nameInput.value);
     const name = parsed.success ? parsed.data : fallbackName();
@@ -471,7 +371,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         return;
       }
       setText(byId('intro-saves-error', HTMLElement), '');
-      warpRun = false;
+      warp.enabled = false;
       session.resumeFrom({ name, options: { disableInversion: settings.disableInversion }, ...resumable });
       return;
     }
@@ -480,15 +380,15 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       mode: choice === 'endless' ? 'endless' : 'campaign',
       assist: assistInput.checked,
       name,
-      options: { disableInversion: settings.disableInversion, invincible, warp, killerRam: admin.killerRam },
+      options: { disableInversion: settings.disableInversion, invincible, warp: warpAllowed, killerRam: admin.killerRam },
       ...(startLevel === null || choice === 'endless' ? {} : { startLevel }),
       ...(tokens === undefined ? {} : { tokens }),
     });
   };
 
   applySettings();
-  void updateBest();
-  void accountBar?.start();
+  detach(best.update(), 'best.updateRejected');
+  detach(accountBar?.start(), 'accounts.startRejected');
   leaderboard.retryPending().then(
     (sent) => {
       if (sent > 0) logger.info('leaderboard.pendingSent', { sent });
@@ -527,6 +427,11 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       cutscene.sync(world, frozen);
       parallax.update(world);
       if (world !== null) hud.update(world);
+    },
+    fault(error) {
+      logger.error('loop.fault', errorContext(error));
+      audio.setPaused(true);
+      showFatal('error.crash');
     },
   });
 

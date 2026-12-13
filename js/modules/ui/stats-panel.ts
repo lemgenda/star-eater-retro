@@ -10,6 +10,7 @@ import { errorContext, logger } from '../core/logger.ts';
 import { achievementDesc, achievementName } from './achievement-text.ts';
 import { byId, setText } from './dom.ts';
 import { t } from './i18n.ts';
+import { detach } from '../core/detach.ts';
 
 const badgeUrls = import.meta.glob<string>('../../../assets/images/design/achievement-*.svg', {
   eager: true,
@@ -53,7 +54,7 @@ export class StatsPanel {
   constructor(api: StatsApi) {
     this.#api = api;
     this.#badges.addEventListener('change', (event) => {
-      if (event.target instanceof HTMLInputElement) void this.#saveShowcase(event.target);
+      if (event.target instanceof HTMLInputElement) detach(this.#saveShowcase(event.target), 'stats.showcaseRejected');
     });
   }
 

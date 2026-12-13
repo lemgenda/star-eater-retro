@@ -10,7 +10,6 @@ import type { PerkId } from '../config/endless-schema.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { ChosenAttack, EntityId, FlowPhase, NoseBeamStatus, PowerStatus } from './types.ts';
 
-export type { KillCause } from '../../../shared/stats-contract.ts';
 import type { KillCause } from '../../../shared/stats-contract.ts';
 export type PowerUpId = 'shield' | 'ionPulse' | 'starPower' | 'radar';
 export type HitSource = 'contact' | 'projectile' | 'beam' | 'hazard' | 'boss';

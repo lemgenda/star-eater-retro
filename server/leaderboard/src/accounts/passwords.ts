@@ -6,7 +6,8 @@
  * Stored as `pbkdf2-sha256$<iterations>$<salt>$<hash>` (base64url), so the
  * count can rise later: `needsRehash` tells the login route to re-hash.
  */
-import { base64url, fromBase64url, timingSafeEqual } from './secrets.ts';
+import { timingSafeEqual } from './secrets.ts';
+import { base64url, fromBase64url } from '../../../../shared/base64url.ts';
 
 export const PBKDF2_ITERATIONS = 1_000;
 const SALT_BYTES = 16;

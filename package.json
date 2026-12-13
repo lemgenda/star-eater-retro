@@ -1,6 +1,6 @@
 {
   "name": "star-eater-retro",
-  "version": "0.27.0",
+  "version": "0.27.1",
   "private": true,
   "description": "Retro arcade space survival and star collection game.",
   "license": "UNLICENSED",
@@ -26,7 +26,8 @@
     "zod": "4.6.7"
   },
   "overrides": {
-    "glob": "15.0.3"
+    "glob": "15.0.3",
+    "katex": "0.19.1"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "5.20261209.1",

@@ -46,7 +46,6 @@ export const metaWireSchema = z.object({
 });
 
 export type HangarWire = z.infer<typeof hangarWireSchema>;
-export type MetaWire = z.infer<typeof metaWireSchema>;
 
 /** Body of a progress merge and the merged answer. */
 export const progressSchema = z.object({ hangar: hangarWireSchema, meta: metaWireSchema });
@@ -92,7 +91,6 @@ export const emptyProgress = (): Progress => ({
 /** Autosave slots: one per mode, written after boss levels (phase E). */
 export const AUTOSAVE_SLOTS = ['auto-campaign', 'auto-endless'] as const;
 export type AutosaveSlot = (typeof AUTOSAVE_SLOTS)[number];
-export const autosaveSlotSchema = z.enum(AUTOSAVE_SLOTS);
 
 /** Manual slots, written with a Save Token and loaded with a Load Token (phase F). */
 export const MANUAL_SLOTS = ['manual-1', 'manual-2', 'manual-3', 'manual-4', 'manual-5'] as const;

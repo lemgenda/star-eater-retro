@@ -38,7 +38,6 @@ export const sessionRowSchema = z.object({
 export const emailTokenRowSchema = z.object({ user_id: z.string(), new_email: z.string().nullable() });
 
 export type RunRow = z.infer<typeof runRowSchema>;
-export type ScoreRow = z.infer<typeof scoreRowSchema>;
 
 /** Parses a COUNT(*) AS n row; a missing row counts as zero. */
 export const countOf = (row: Record<string, unknown> | null): number => (row === null ? 0 : countRowSchema.parse(row).n);

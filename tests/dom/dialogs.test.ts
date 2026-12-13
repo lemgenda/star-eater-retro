@@ -13,6 +13,7 @@ import { setLocale } from '../../js/modules/ui/i18n.ts';
 import { ModalController } from '../../js/modules/ui/modal-controller.ts';
 import { SettingsModal } from '../../js/modules/ui/settings-modal.ts';
 import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
+import { detach } from '../../js/modules/core/detach.ts';
 
 beforeEach(() => {
   loadIndexHtml();
@@ -37,7 +38,7 @@ describe('ModalController', () => {
   it('blocks Escape on dialogs that need an explicit choice', () => {
     const modals = new ModalController();
     const dialog = byId('dlg-over', HTMLDialogElement);
-    void modals.open(dialog, { dismissable: false });
+    detach(modals.open(dialog, { dismissable: false }), 'test.modalRejected');
     const cancel = new Event('cancel', { cancelable: true });
     dialog.dispatchEvent(cancel);
     expect(cancel.defaultPrevented).toBe(true);

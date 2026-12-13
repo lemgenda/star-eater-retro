@@ -1,6 +1,9 @@
 /** Player settings (spec 14 and 16). */
 import * as z from 'zod';
-import { STORAGE_KEYS, type StoragePort } from './storage-port.ts';
+import { NAME_MAX } from '../../../shared/leaderboard-contract.ts';
+import { LOCALES } from '../../../shared/locales.ts';
+import { STORAGE_KEYS } from './storage-keys.ts';
+import type { StoragePort } from './storage-port.ts';
 
 export const ACTIONS = ['up', 'down', 'left', 'right', 'shield', 'ion', 'fire', 'beam', 'pause', 'warp', 'mute'] as const;
 export type Action = (typeof ACTIONS)[number];
@@ -63,7 +66,7 @@ export type AdminPlay = z.infer<typeof adminPlaySchema>;
 export const NO_ADMIN_PLAY: AdminPlay = { indestructible: false, warp: false, killerRam: false };
 
 export const settingsSchema = z.object({
-  locale: z.enum(['en', 'hr']).nullable(),
+  locale: z.enum(LOCALES).nullable(),
   musicVolume: volume,
   sfxVolume: volume,
   muted: z.boolean(),
@@ -74,7 +77,7 @@ export const settingsSchema = z.object({
   /** Press to start and stop hold-to-fire weapons; defaults off for older saves. */
   holdToggle: z.boolean().default(false),
   assist: z.boolean(),
-  playerName: z.string().max(12),
+  playerName: z.string().max(NAME_MAX),
   bindings,
   adminPlay: adminPlaySchema.default(() => ({ ...NO_ADMIN_PLAY })),
 });

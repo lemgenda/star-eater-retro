@@ -4,7 +4,8 @@ import { takeDamage } from '../endless/endless-damage.ts';
 import { onEndlessKill } from '../endless/endless-kills.ts';
 import { addScore, breakCombo } from '../progression/scoring.ts';
 import { clampToArena } from '../world/arena.ts';
-import type { HitSource, KillCause } from '../world/events.ts';
+import type { HitSource } from '../world/events.ts';
+import type { KillCause } from '../../../shared/stats-contract.ts';
 import type { BossState, EnemyState, World } from '../world/types.ts';
 
 /** Shield power-up active, or the testing-only permanent shield. */

@@ -5,7 +5,6 @@
  */
 import { base64url } from '../../../../shared/base64url.ts';
 
-export { base64url, fromBase64url } from '../../../../shared/base64url.ts';
 
 const SECRET_BYTES = 32;
 

@@ -1,20 +1,7 @@
 /** Versioned, schema-validated key-value storage (guide 8.15). */
 import * as z from 'zod';
 import { errorContext, logger } from '../core/logger.ts';
-
-export const STORAGE_KEYS = {
-  highScores: 'star-eater:v1:high-scores',
-  settings: 'star-eater:v1:settings',
-  meta: 'star-eater:v1:meta',
-  pendingRuns: 'star-eater:v1:pending-runs',
-  hangar: 'star-eater:v1:hangar',
-  /** Per account on this device: sync progress with the cloud, or keep it local. */
-  cloudSync: 'star-eater:v1:cloud-sync',
-  /** The signed-in account's ship colours, cached so the ship is drawn without a request. */
-  shipLook: 'star-eater:v1:ship-look',
-} as const;
-
-export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
+import { STORAGE_VERSION, type StorageKey } from './storage-keys.ts';
 
 export interface StoragePort {
   read<T>(key: StorageKey, schema: z.ZodType<T>): T | null;
@@ -26,7 +13,7 @@ export interface RawStore {
   setItem(key: string, value: string): void;
 }
 
-const envelope = z.object({ v: z.literal(1), data: z.unknown() });
+const envelope = z.object({ v: z.literal(STORAGE_VERSION), data: z.unknown() });
 
 export class MemoryStore implements RawStore {
   readonly #map = new Map<string, string>();
@@ -77,7 +64,7 @@ export class VersionedStorage implements StoragePort {
   }
 
   write(key: StorageKey, value: unknown): void {
-    const text = JSON.stringify({ v: 1, data: value });
+    const text = JSON.stringify({ v: STORAGE_VERSION, data: value });
     try {
       this.#store.setItem(key, text);
     } catch (error) {

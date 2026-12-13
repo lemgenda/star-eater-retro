@@ -22,4 +22,3 @@ export const COUNTRY_CODES = [
   'VN', 'VU', 'WF', 'WS', 'YE', 'YT', 'ZA', 'ZM', 'ZW',
 ] as const;
 
-export type CountryCode = (typeof COUNTRY_CODES)[number];

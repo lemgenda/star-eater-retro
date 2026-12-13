@@ -4,7 +4,8 @@
  * first user gesture so menus are not silent.
  */
 import { errorContext, logger } from '../core/logger.ts';
-import type { AudioPort, MusicId } from './audio-port.ts';
+import type { AudioPort } from './audio-port.ts';
+import type { MusicId } from '../config/schemas.ts';
 
 export const MENU_THEME: MusicId = 'level';
 export const WINNER_THEME: MusicId = 'victory';

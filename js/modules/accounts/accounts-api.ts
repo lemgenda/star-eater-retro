@@ -18,12 +18,11 @@ import {
   type PublicProfile,
   type SessionInfo,
 } from '../../../shared/accounts-contract.ts';
+import type { Locale } from '../../../shared/locales.ts';
 import { AccountsError, ApiTransport, type FetchLike, type HttpMethod } from './api-transport.ts';
 import { PasswordProver, type BreachChecker } from './password-proof-client.ts';
 
-export { AccountsError, type AccountsErrorCode, type FetchLike } from './api-transport.ts';
 
-export type Locale = 'en' | 'hr';
 
 /** What a setup link opens: the setup form, and whether consents are still needed. */
 export interface SetupStep {

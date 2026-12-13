@@ -3,7 +3,8 @@ import * as z from 'zod';
 import { LOCAL_LIMIT, deviceBest, insertScore, loadHighScores, recordHighScore, type LocalScore } from '../../js/modules/persistence/high-scores.ts';
 import { loadMeta, updateMeta } from '../../js/modules/persistence/meta-progress.ts';
 import { ACTIONS, DEFAULT_BINDINGS, defaultSettings, loadSettings, saveSettings } from '../../js/modules/persistence/settings.ts';
-import { MemoryStore, STORAGE_KEYS, VersionedStorage, type RawStore } from '../../js/modules/persistence/storage-port.ts';
+import { STORAGE_KEYS } from '../../js/modules/persistence/storage-keys.ts';
+import { MemoryStore, VersionedStorage, type RawStore } from '../../js/modules/persistence/storage-port.ts';
 import { logRecords } from '../setup.ts';
 
 const score = (n: number, date = n): LocalScore => ({

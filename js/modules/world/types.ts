@@ -205,7 +205,6 @@ export interface PlayerShot {
 }
 
 /** Use counters that feed mastery tracks (design Section 6). */
-export { MASTERY_COUNTERS, type MasteryCounter } from '../../../shared/progress-contract.ts';
 import type { MasteryCounter, TokenPurse } from '../../../shared/progress-contract.ts';
 
 /** What a run takes from the hangar profile when it starts (design Section 7). */

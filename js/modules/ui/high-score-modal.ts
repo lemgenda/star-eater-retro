@@ -7,6 +7,7 @@ import type { LocalScore } from '../persistence/high-scores.ts';
 import { byId, make, setText } from './dom.ts';
 import { getLocale, t } from './i18n.ts';
 import type { StringKey } from './strings-en.ts';
+import { detach } from '../core/detach.ts';
 
 type Tab = 'campaign' | 'endless' | 'weekly' | 'assist' | 'device';
 
@@ -51,7 +52,7 @@ export class HighScoreModal {
     this.#device = device;
     for (const tab of this.#tabs) {
       tab.addEventListener('click', () => {
-        void this.select(tab);
+        detach(this.select(tab), 'scores.selectRejected');
       });
       tab.addEventListener('keydown', (event) => {
         this.#onKey(event, tab);
@@ -67,7 +68,7 @@ export class HighScoreModal {
     if (target === undefined) return;
     event.preventDefault();
     target.focus();
-    void this.select(target);
+    detach(this.select(target), 'scores.selectRejected');
   }
 
   async show(): Promise<void> {

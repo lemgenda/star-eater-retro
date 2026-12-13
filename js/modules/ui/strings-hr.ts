@@ -212,6 +212,7 @@ export const stringsHr = {
   'reward.energyStorage': 'Spremnik energije',
   'reward.starBlaster': 'StarBlaster',
   'error.config': 'Podaci igre se nisu učitali. Osvježi stranicu.',
+  'error.crash': 'Igra je stala zbog interne pogreške. Osvježi stranicu.',
   'footer.manual': 'Priručnik',
   'footer.spec': 'Specifikacija igre',
   'link.manual': 'manual-hr.html',

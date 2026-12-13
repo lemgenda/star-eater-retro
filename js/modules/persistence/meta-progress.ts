@@ -1,6 +1,7 @@
 /** Device meta progress: Endless unlock, best level, bosses defeated. */
 import * as z from 'zod';
-import { STORAGE_KEYS, type StoragePort } from './storage-port.ts';
+import { STORAGE_KEYS } from './storage-keys.ts';
+import type { StoragePort } from './storage-port.ts';
 
 export const metaSchema = z.object({
   endlessUnlocked: z.boolean(),

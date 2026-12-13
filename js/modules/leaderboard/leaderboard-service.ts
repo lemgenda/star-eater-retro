@@ -17,7 +17,8 @@ import {
 import { errorContext, logger } from '../core/logger.ts';
 import { randomSeed } from '../core/rng.ts';
 import { recordHighScore } from '../persistence/high-scores.ts';
-import { STORAGE_KEYS, type StoragePort } from '../persistence/storage-port.ts';
+import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
+import type { StoragePort } from '../persistence/storage-port.ts';
 import { LeaderboardError, type LeaderboardPort } from './leaderboard-port.ts';
 
 const pendingSchema = z.array(z.object({ issuedAt: z.int(), run: runSubmissionSchema })).max(20);

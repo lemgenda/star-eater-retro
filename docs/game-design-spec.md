@@ -954,7 +954,9 @@ Each invariant is an automated test over the config and the simulation.
 F3 numbers: 0.9 x 300 / 400 = 0.675 rad/s = 38.7 deg/s, so the Pink Beam
 Shooter's 38 deg/s is the ceiling. The Cosmic Ray (900 px) is exempt from F3
 because it is a boss beam; it must instead be outrun at its 35 deg/s by
-staying within 400 px of the boss, which a test must show.
+staying within 400 px of the boss, which a test must show. It turns at that
+same rate during its telegraph too, never snapping onto the ship, so a
+pilot circling inside 400 px is already clear when it goes live.
 
 ## 16. Accessibility requirements
 
