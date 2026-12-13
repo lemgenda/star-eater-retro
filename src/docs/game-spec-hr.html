@@ -108,7 +108,7 @@
 <ul>
 <li>Počinje na razini 76 sa svim moćima i StarBlasterom. Neka je e = razina - 75.</li>
 <li>Populacija min(16, 8 + floor((e - 1) / 4)); brzina x min(1,4, 1 + 0,008 e); punjenje x max(0,65, 1 - 0,007 e); zdravlje neprijatelja x (1 + 0,04 e) do sektora 50, zatim + 0,02 po sektoru (<code>enemyHpGrowthPerSector</code>, <code>enemyHpGrowthLate</code>); bodovi za uništenje x (1 + 0,02 e).</li>
-<li>Preživljavanje (<code>data/endless.json</code>): nema života. Štit 100 (najviše 500, puni se 4/s nakon 3 s bez štete), trup prema strukturnom integritetu, 100 do 1.000 (nikad se ne puni). Šteta troši štit, zatim trup; trup 0 znači kraj igre. Moć štita i neranjivost i dalje blokiraju sve.</li>
+<li>Preživljavanje (<code>data/endless.json</code>): nema života. Štit 100 (najviše 500), trup prema strukturnom integritetu, 100 do 1.000 (nikad se ne puni). Štit upija samo dok je moć štita aktivna i puni se 4/s dok je isključena. Svaki pogodak prolazi kroz jedno rješavanje: dok je štit uključen i ima HP, pogodak od najmanje DA (generatori štita) gubi DA, a ostatak se oduzima od štita; ostatak koji štit primi cijeli popravlja trup za DA; manji pogodak, pogodak s isključenim ili praznim štitom i svaki višak idu na trup, umanjeni oklopnim pločama i najmanje 1 (u sekundi za zrake i opasnosti). Trup 0 znači kraj igre. Neranjivost i dalje blokira sve.</li>
 <li>Šteta u sektoru 1, x (1 + 0,01 (e - 1)): dodir 25 uz 0,5 s zaštite, metak 10, meteor, veliki meteor ili projektil 20, bilo koji projektil bossa 20, dodir bossa 50, zrake i opasnosti 30/s.</li>
 <li>Sektori: normalna razina završava na 2 uništenja po neprijatelju u valu ili nakon 90 s aktivne igre; nema zlatnih zvijezda ni niza zvijezda. Bodovi: uništenja, bonus za prijeđenu razinu i bonus bez pogotka.</li>
 <li>Uništenja: metak iz olupine 50% dok u spremniku ima mjesta; ljubičasta zvijezda za 25 uništenja bez štete. Tvornica municije: 1 metak svake 2 s dok u spremniku ima mjesta.</li>
@@ -178,7 +178,6 @@
 <ul>
 <li><strong>Tri izgleda, jedna igra:</strong> retro 8-bitna piksel grafika za sve (zadano), moderni 2D za pilote i futuristički 3D za asove. Izgled nikad ne mijenja zone pogotka, štetu, brzine, pojavljivanja ni bodove.</li>
 <li><strong>Jedna beskonačna vožnja po igraču:</strong> nova vožnja traži potvrdu i poništava njezina poboljšanja, otključavanja, pogodnosti i majstorstvo oružja; značke, postignuća, statistika i rezultati ostaju.</li>
-<li><strong>Štit:</strong> vremenski štit (Q) drži HP štita u beskonačnom načinu; upija dok je aktivan i puni se dok je isključen.</li>
 <li><strong>Majstorstvo oružja:</strong> svaka staza ima 10 rangova; nove staze za projektile, zraku i ionski puls; zraka se otključava predmetom Vanzemaljski laser.</li>
 <li><strong>Modularni brod:</strong> slojevi trupa, štita, motora i oružja koji se mijenjaju s napretkom; boja trupa na brodu, boja dekala na oružju.</li>
 </ul>

@@ -56,7 +56,6 @@ export const endlessFileSchema = z.object({
       start: positive,
       max: positive,
       regen: positive,
-      regenDelay: nonNegative,
       upgradeStep: positive,
       regenStep: positive,
       maxRegen: positive,
@@ -70,6 +69,8 @@ export const endlessFileSchema = z.object({
     .object({
       contact: positive,
       contactGrace: nonNegative,
+      /** The least a hit on the hull costs after Armour Plating (D-05). */
+      minHull: positive,
       bullet: positive,
       heavy: positive,
       beamPerSecond: positive,

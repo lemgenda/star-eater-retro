@@ -30,7 +30,8 @@ export function fitHull(world: World): void {
 const playing = (world: World): boolean => world.flow.phase === 'active' || world.flow.phase === 'bossFight';
 
 /**
- * Per-tick Endless bookkeeping during play: shield regeneration, the sector
+ * Per-tick Endless bookkeeping during play: shield regeneration while the
+ * Shield power-up is off (spec 20.4), the sector
  * clock and the Ammo Fabricator (design Section 2.1), which makes one bullet
  * every `fabricatorInterval` seconds while the magazine has room.
  */
@@ -39,7 +40,7 @@ export const survivalSystem: System = {
   update(world, dt) {
     const pool = world.player.health;
     if (pool === null || world.run.mode !== 'endless' || !playing(world)) return;
-    regenPool(pool, dt, world.config.endless.shield.regenDelay, 1 + perkBonus(world, 'plating'));
+    regenPool(pool, dt, world.powers.shield.status !== 'active', 1 + perkBonus(world, 'plating'));
     if (world.flow.phase === 'active') world.run.sectorTime += dt;
     const a = world.run.arsenal;
     if (!a.blaster || isMagazineFull(world)) {

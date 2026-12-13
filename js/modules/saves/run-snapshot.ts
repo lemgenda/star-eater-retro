@@ -162,7 +162,7 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
   world.player.lives = snap.player.lives;
   world.player.starPower = snap.player.starPower;
   const h = snap.player.health;
-  world.player.health = h === null ? null : { ...h, calm: 0, contactGrace: 0 };
+  world.player.health = h === null ? null : { ...h, contactGrace: 0 };
   run.components = { ...run.components, ...(snap.components ?? legacyComponents(config, snap)) };
   if (mode === 'endless') applyComponents(world);
   world.powers.shield = newPower(run.unlocks.has('shield'));

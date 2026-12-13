@@ -6,9 +6,12 @@
 import { describe, expect, it } from 'vitest';
 import type { SpawnTableItem } from '../../js/modules/config/spawn-tables.ts';
 import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
-import { hitDamage } from '../../js/modules/endless/endless-damage.ts';
+import { newHealthPool, resolveHit } from '../../js/modules/combat/health-pool.ts';
+import { absorptionOf, hitDamage } from '../../js/modules/endless/endless-damage.ts';
 import { campaignEnd, planLevel } from '../../js/modules/progression/level-planner.ts';
-import type { World } from '../../js/modules/world/types.ts';
+import type { HealthPool, World } from '../../js/modules/world/types.ts';
+
+const NO_SHIP = { shieldMax: 0, shieldRegen: 0, hullMax: 0 };
 import { appearanceInterval, componentTelemetry } from '../helpers/component-telemetry.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
@@ -77,23 +80,41 @@ describe('economy: component times to maximum (spec 20.3, telemetry)', () => {
   });
 });
 
-describe('survival: time to death per sector (design Section 5)', () => {
+describe('survival: time to death per sector (design Section 5, spec 20.5)', () => {
   const hull = cfg.endless.components.structuralIntegrity;
-  const freshPool = cfg.endless.shield.start + hull.base;
-  const fullPool = cfg.endless.shield.max + hull.base + hull.step * hull.levels;
+  const top = hull.base + hull.step * hull.levels;
 
-  it('a fresh ship survives at least 10 enemy bullets up to sector 100', () => {
+  /** Hits of `kind` a ship survives, every hit through damage resolution; the shield is up throughout. */
+  function hitsToDestroy(w: World, kind: 'bullet' | 'bossContact', pool: HealthPool): number {
+    const damage = hitDamage(w, kind, 0);
+    const absorb = absorptionOf(w);
+    let hits = 0;
+    while (pool.hull > 0 && hits < 10_000) {
+      resolveHit(pool, damage, { ...absorb, active: true });
+      hits += 1;
+    }
+    return hits - 1;
+  }
+
+  const fresh = (): HealthPool => newHealthPool(cfg.endless, NO_SHIP, hull.base);
+
+  it('a fresh ship with its Shield up survives at least 10 enemy bullets up to sector 100', () => {
     for (const sector of [1, 50, 100]) {
-      expect(freshPool / hitDamage(worldAtSector(sector), 'bullet', 0)).toBeGreaterThanOrEqual(10);
+      expect(hitsToDestroy(worldAtSector(sector), 'bullet', fresh())).toBeGreaterThanOrEqual(10);
     }
   });
 
   it('a fully upgraded ship survives at least 20 enemy bullets at sector 300', () => {
-    expect(fullPool / hitDamage(worldAtSector(300), 'bullet', 0)).toBeGreaterThanOrEqual(20);
+    const w = worldAtSector(300);
+    for (const id of ['structuralIntegrity', 'armourPlating', 'shieldGenerators'] as const) {
+      w.run.components[id] = cfg.endless.components[id].levels;
+    }
+    const pool = newHealthPool(cfg.endless, { shieldMax: cfg.endless.shield.max, shieldRegen: 0, hullMax: 0 }, top);
+    expect(hitsToDestroy(w, 'bullet', pool)).toBeGreaterThanOrEqual(20);
   });
 
-  it('a fresh ship survives at least 4 boss contacts at sector 1', () => {
-    expect(freshPool / hitDamage(worldAtSector(1), 'bossContact', 0)).toBeGreaterThanOrEqual(4);
+  it('a fresh ship with its Shield up survives at least 4 boss contacts at sector 1', () => {
+    expect(hitsToDestroy(worldAtSector(1), 'bossContact', fresh())).toBeGreaterThanOrEqual(4);
   });
 
   it('the mastered gun keeps the weakest enemy at two shots or fewer up to sector 100', () => {

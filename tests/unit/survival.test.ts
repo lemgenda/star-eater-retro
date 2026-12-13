@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { collect, spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
 import { isEligible, rollTurn, updateSpawnTable } from '../../js/modules/collectables/spawn-table.ts';
 import { damageBoss, killEnemy, resolvePlayerHit } from '../../js/modules/combat/damage.ts';
-import { drainPool, newHealthPool, regenPool, upgradeShield } from '../../js/modules/combat/health-pool.ts';
+import { newHealthPool, regenPool, upgradeShield } from '../../js/modules/combat/health-pool.ts';
 import { hitDamage, sectorOf } from '../../js/modules/endless/endless-damage.ts';
 import { sectorCleared, sectorQuota } from '../../js/modules/endless/sector-flow.ts';
 import { survivalSystem } from '../../js/modules/endless/survival.ts';
@@ -30,6 +30,13 @@ function anEnemy(w: World): EnemyState {
   return createEnemy(w, def, { x: 200, y: 200 }, w.run.plan.scaling, false);
 }
 
+/** Test setup: take `amount` from the shield first, then the hull. */
+function drain(pool: HealthPool, amount: number): void {
+  const fromShield = Math.min(pool.shield, amount);
+  pool.shield -= fromShield;
+  pool.hull = Math.max(0, pool.hull - (amount - fromShield));
+}
+
 function poolOf(w: World): HealthPool {
   const pool = w.player.health;
   if (pool === null) throw new Error('no health pool');
@@ -47,19 +54,12 @@ describe('health pool (design Section 5.1)', () => {
     });
   });
 
-  it('drains the shield first, then the hull', () => {
+  it('regenerates the shield only while the Shield power-up is off, never the hull', () => {
     const pool = newHealthPool(rules, NO_SHIP, 100);
-    expect(drainPool(pool, 80)).toBe(0);
-    expect(drainPool(pool, 50)).toBe(30);
-    expect(pool).toMatchObject({ shield: 0, hull: 70 });
-  });
-
-  it('regenerates the shield only after 3 s without damage, never the hull', () => {
-    const pool = newHealthPool(rules, NO_SHIP, 100);
-    drainPool(pool, 150);
-    regenPool(pool, 2.9, rules.shield.regenDelay);
+    drain(pool, 150);
+    regenPool(pool, 2, false);
     expect(pool.shield).toBe(0);
-    regenPool(pool, 1.1, rules.shield.regenDelay);
+    regenPool(pool, 1.1, true);
     expect(pool.shield).toBeCloseTo(4 * 1.1);
     expect(pool.hull).toBe(50);
   });
@@ -84,14 +84,20 @@ describe('Endless damage (design Section 5.2)', () => {
     expect(hitDamage(w, 'bullet', 0)).toBeCloseTo(11);
   });
 
-  it('drains the pool instead of a life; the Shield power-up still absorbs everything', () => {
+  it('hits the hull instead of a life; the Shield power-up opens the shield pool (spec 20.4)', () => {
     const w = endlessWorld();
     expect(resolvePlayerHit(w, 'projectile', null, 10)).toBe('damaged');
-    expect(poolOf(w).shield).toBe(90);
+    expect(poolOf(w)).toMatchObject({ shield: 100, hull: 90.5 });
     expect(w.player.lives).toBe(1);
     w.powers.shield.status = 'active';
     expect(resolvePlayerHit(w, 'projectile', null, 10)).toBe('absorbed');
-    expect(poolOf(w).shield).toBe(90);
+    expect(poolOf(w)).toMatchObject({ shield: 91, hull: 91.5 });
+  });
+
+  it('still blocks every hit with the testing-only permanent shield', () => {
+    const w = newWorld({ mode: 'endless', invincible: true });
+    expect(resolvePlayerHit(w, 'projectile', null, 500)).toBe('absorbed');
+    expect(poolOf(w).hull).toBe(100);
   });
 
   it('gives body contact a 0.5 s grace period', () => {
@@ -180,7 +186,7 @@ describe('Endless bosses (design Section 5.3)', () => {
 describe('Endless spawn table and ship pickups (design Section 9)', () => {
   it('drops a queued Welding Set that no longer helps and counts it as missed', () => {
     const w = endlessWorld();
-    drainPool(poolOf(w), 150);
+    drain(poolOf(w), 150);
     w.run.spawnTable.clocks.weldingSet = { sinceSpawn: 1e6, misses: 0 };
     w.run.spawnTable.pending = [{ kind: 'weldingSet', delay: 1 }];
     const pool = poolOf(w);
@@ -189,7 +195,7 @@ describe('Endless spawn table and ship pickups (design Section 9)', () => {
     updateSpawnTable(w, 2, (kind) => placed.push(kind));
     expect(placed).not.toContain('weldingSet');
     expect(w.run.spawnTable.clocks.weldingSet.misses).toBe(1);
-    drainPool(pool, 150);
+    drain(pool, 150);
     w.run.spawnTable.pending = [{ kind: 'weldingSet', delay: 1 }];
     updateSpawnTable(w, 2, (kind) => placed.push(kind));
     expect(placed).toContain('weldingSet');
@@ -200,13 +206,13 @@ describe('Endless spawn table and ship pickups (design Section 9)', () => {
     w.run.spawnTable.clocks.weldingSet = { sinceSpawn: 1e6, misses: 0 };
     expect(isEligible(w, 'redRocket')).toBe(false);
     expect(isEligible(w, 'weldingSet')).toBe(false);
-    drainPool(poolOf(w), 150);
+    drain(poolOf(w), 150);
     expect(isEligible(w, 'weldingSet')).toBe(true);
   });
 
   it('rolls at most three winners per turn', () => {
     const w = endlessWorld();
-    drainPool(poolOf(w), 150);
+    drain(poolOf(w), 150);
     for (const clock of Object.values(w.run.spawnTable.clocks)) clock.sinceSpawn = 1e6;
     vi.spyOn(w.rng, 'chance').mockReturnValue(true);
     expect(rollTurn(w).length).toBeLessThanOrEqual(rules.spawnTable.maxSpawn);
@@ -215,7 +221,7 @@ describe('Endless spawn table and ship pickups (design Section 9)', () => {
   it('repairs the hull, recharges the shield and raises Structural Integrity without a refill', () => {
     const w = endlessWorld();
     const pool = poolOf(w);
-    drainPool(pool, 160);
+    drain(pool, 160);
     collect(w, spawnCollectable(w, 'weldingSet', { x: 100, y: 100 }));
     expect(pool.hull).toBe(50);
     collect(w, spawnCollectable(w, 'starEnergy', { x: 100, y: 100 }));

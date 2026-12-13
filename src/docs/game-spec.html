@@ -108,7 +108,7 @@
 <ul>
 <li>Starts at level 76 with every power-up and the StarBlaster. Let e = level - 75.</li>
 <li>Population min(16, 8 + floor((e - 1) / 4)); speed x min(1.4, 1 + 0.008 e); cooldown x max(0.65, 1 - 0.007 e); enemy HP x (1 + 0.04 e) up to sector 50, then + 0.02 per sector (<code>enemyHpGrowthPerSector</code>, <code>enemyHpGrowthLate</code>); kill points x (1 + 0.02 e).</li>
-<li>Survival (<code>data/endless.json</code>): no lives. Shield 100 (max 500, regenerates 4/s after 3 s without damage), hull from Structural Integrity, 100 to 1,000 (never regenerates). Damage drains the shield, then the hull; hull 0 is game over. The Shield power-up and invulnerability still block everything.</li>
+<li>Survival (<code>data/endless.json</code>): no lives. Shield 100 (max 500), hull from Structural Integrity, 100 to 1,000 (never regenerates). The shield absorbs only while the Shield power-up is active and regenerates 4/s while it is off. Every hit goes through one resolution: with the shield up and holding HP, a hit of at least DA (Shield Generators) loses DA and the rest comes off the shield; a rest the shield takes whole repairs the hull by DA; a smaller hit, a hit with the shield off or empty, and any overflow go to the hull, cut by Armour Plating and at least 1 (per second for beams and hazards). Hull 0 is game over. Invulnerability still blocks everything.</li>
 <li>Damage at sector 1, x (1 + 0.01 (e - 1)): contact 25 with a 0.5 s grace, bullet 10, meteor, big meteor or missile 20, any boss projectile 20, boss contact 50, beams and hazards 30/s.</li>
 <li>Sectors: a normal level clears at 2 kills per enemy in its wave, or after 90 s of active play; no Gold Stars and no star combo. Score: kill points, the level clear bonus and the no-hit bonus.</li>
 <li>Kills: scrap bullet 50% while the magazine has room; a Purple Star per 25 kills without damage. Ammo Fabricator: 1 bullet every 2 s while the magazine has room.</li>
@@ -178,7 +178,6 @@
 <ul>
 <li><strong>Three looks, one game:</strong> Retro 8-bit pixel art for everyone (the default), Modern 2D for Pilots and Futuristic 3D for Aces. A look never changes hitboxes, damage, speeds, spawns or score.</li>
 <li><strong>One Endless run per player:</strong> starting a new run asks for confirmation and resets its upgrades, unlocks, perks and weapon mastery; badges, achievements, statistics and scores stay.</li>
-<li><strong>Shield:</strong> the timed shield (Q) holds the Endless shield HP; it absorbs while active and recharges while off.</li>
 <li><strong>Weapon mastery:</strong> every track has 10 ranks; new projectile, beam and Ion Pulse tracks; the beam unlocks with the Alien Laser pickup.</li>
 <li><strong>Modular ship:</strong> hull, shield, engine and weapon layers that change with progress; hull colour on the ship, decal colour on the weapons.</li>
 </ul>

@@ -328,6 +328,10 @@ What the decisions mean:
   Shield Generators take 9 parts to reach DA 10. Armour Plating, the
   Shield Generators and the Alien Laser are collected now and act in
   Stages 5 and 6.
+- **Stage 5 (v0.43.0)** added damage resolution (`resolveHit`) and the
+  shield model of spec 20.4. A-01 stands: no fairness invariant broke.
+  Continuous damage applies DA, the repair and the least hull cost per
+  second.
 - **A-01** stays as the pack wrote it (hits below DA bypass the shield)
   unless Stage 5 tests show it breaks a fairness invariant; then it
   goes back to the owner.

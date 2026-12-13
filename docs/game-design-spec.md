@@ -877,6 +877,12 @@ Mini-bosses every 15 levels (90, 105, 120, ...):
   to whole bomb hits.
 - From level 120, 20% chance of two different mini-bosses at once.
 - Mini-bosses grant score and a perk choice (below); no rewards.
+- **Damage.** Since v0.42.0 (prompt pack Stage 5) every hit on the ship
+  goes through the damage resolution of Section 20.5, and the shield
+  follows Section 20.4: it absorbs only while the Shield power-up is
+  active and regenerates while it is off. Beams and hazards meet the
+  same rules per second. The campaign is unchanged: one life per hit,
+  and its Shield blocks everything.
 - **Perks.** The intro of level 76 (while no perk is held) and every
   beaten mini-boss offer up to 3 perks below their `maxPicks` in
   `data/endless.json` (Salvager 5, Quartermaster 6, the others 4); with
@@ -1355,6 +1361,16 @@ One function resolves every hit on the player. `D` is incoming damage,
    the hull costs at least 1.
 
 The campaign keeps lives: any hit costs one life (Section 5.3).
+
+Implemented in v0.42.0 (prompt pack Stage 5), together with 20.4. A-01
+stands as written: a hit below DA skips the shield. Continuous damage
+(beams, hazards) applies DA, the repair `L` and the least hull cost per
+second, scaled by the tick, so a beam meets the rules of a hit of its
+per-second damage; taken per tick, every beam tick would fall below DA.
+`L` is the Shield Generators' DA (DA 1 at level 0, so the repair is 1 to
+10). The fairness invariants F1 to F11 stay green. The Capacitor and the
+Regulator (mastery) come in Stage 6; until then the shield keeps 100 HP
+and 4 HP/s.
 
 ### 20.6 Weapon tracks (run mastery)
 

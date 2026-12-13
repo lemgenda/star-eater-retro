@@ -163,7 +163,23 @@ late types dominate.
 
 ### 2.3 Damage Taken
 
-`data/endless.json` `damage`; shield first, then hull.
+`data/endless.json` `damage`. Since v0.42.0 every hit goes through
+`resolveHit` (`js/modules/combat/health-pool.ts`, spec 20.5), called
+once from `takeDamage` (`js/modules/endless/endless-damage.ts`):
+
+1. The shield absorbs only while the Shield power-up (Q) is active and
+   holds HP; otherwise the whole hit goes to the hull.
+2. A hit below the Shield Generators' absorption DA skips the shield.
+3. Otherwise DA is absorbed and the rest is taken from the shield; a
+   rest the shield takes whole repairs the hull by DA.
+4. An overflow reaches the hull with no repair.
+5. Armour Plating cuts hull damage once, after the shield; a hull hit
+   costs at least `minHull` (1).
+
+Beams and hazards are continuous: absorption, repair and `minHull` apply
+per second, scaled by the tick. The shield regenerates while the
+power-up is off; the campaign keeps one life per hit and its Shield
+still blocks everything.
 
 | Source       | Base     | Notes                        |
 | ------------ | -------- | ---------------------------- |

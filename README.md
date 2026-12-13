@@ -34,6 +34,40 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.43.0] - 2026-12-13
+
+#### Features & Architecture (v0.43.0)
+
+- **[FEAT] Endless Damage Resolution and Shield Model (Prompt Pack
+  Stage 5)**
+  (`js/modules/combat/health-pool.ts`, `js/modules/endless/endless-damage.ts`,
+  `js/modules/combat/damage.ts`, `js/modules/combat/collision-system.ts`,
+  `js/modules/endless/survival.ts`, `data/endless.json`)
+  - **Mechanism**: one function, `resolveHit`, applies every Endless hit
+    (contact, bullets, heavy shots, beams, hazards, boss shots and boss
+    contact) by spec 20.5: the shield absorbs only while the Shield
+    power-up is active and holds HP; a hit below the Shield Generators'
+    DA skips it; otherwise DA is absorbed and the rest comes off the
+    shield, and a rest it takes whole repairs the hull by DA; an
+    overflow reaches the hull with no repair; Armour Plating cuts hull
+    damage once and a hull hit costs at least `damage.minHull` (1). The
+    shield regenerates while the power-up is off (spec 20.4); the old
+    3 s calm delay (`shield.regenDelay`) is gone. In Endless the
+    power-up still knocks back and freezes enemies it touches, but no
+    longer blocks hits outright.
+  - **Control Planes**: Endless combat, the HUD's shield and hull, the
+    manuals and spec pages.
+  - **Invariants & Config**: beams and hazards are continuous, so DA,
+    the repair and `minHull` apply per second, scaled by the tick. The
+    campaign keeps one life per hit and its Shield blocks everything;
+    the testing-only permanent shield still blocks everything. F1 to F11
+    pass. The balance guards now run real hits through `resolveHit`
+    with the shield up: a fresh ship survives 10 bullets up to sector
+    100 and 4 boss contacts at sector 1, a full ship 20 bullets at
+    sector 300. A hit the hull does not feel counts as absorbed, so it
+    keeps the Purple Star streak and the no-hit bonus.
+  - **Status**: `ACTIVE`
+
 ### [v0.42.0] - 2026-12-13
 
 #### Features & Architecture (v0.42.0)
