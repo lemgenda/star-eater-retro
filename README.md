@@ -34,6 +34,16 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.32.2] - 2026-12-13
+
+#### Terminology & Glossary (v0.32.2)
+
+- **[TERM] Tier Levels**: a showcase tier's levels are its new type's
+  `levels` in `data/enemies.json`; `docs/game-design-spec.md` 11.1 now
+  says so, and 7.1 names `collectables.kinds` as the home of the pickup
+  amounts, as `.claude/rules/simulation.md` requires for the v0.32.0
+  schema changes.
+
 ### [v0.32.1] - 2026-12-13
 
 #### Pathologies & Remediations (v0.32.1)

@@ -313,7 +313,8 @@ replaced by a timed spawn table (`data/game.json`
 value and the measured intervals. Revised again in v0.32.0: an item gives
 only its rarity and first level; its cooldown and recovery come from the
 one rarity table, `collectables.rarities`, which the Endless table uses
-too.
+too. The amounts of the Bullet, Bullet Pack and Battery Pack live in
+`collectables.kinds` of the same file, for both modes.
 
 - **Gold Star.** First spawn 1.0 s after the level intro. Then one spawn
   every `max(0.5, 2.5 - 0.05 x level)` seconds while fewer than 5 are on
@@ -644,6 +645,11 @@ archetype every 3 or 4 levels, in the order Rammer, Shooter, Beam Shooter,
 Destroyer, so a new player meets every attack kind before the first boss.
 Later acts bring the same archetypes back in tougher colours with new
 movement (Section 9.1).
+
+The levels of a tier are its new type's `levels` in `data/enemies.json`;
+the tier itself (`data/progression.json` `tiers`) gives only the type,
+the counts per level and the attack tokens. The game rejects data in
+which the tiers leave a gap or overlap outside the boss levels (v0.32.0).
 
 | Levels | Act      | New type         | Counts per level | Tokens | Boss |
 | ------ | -------- | ---------------- | ---------------- | ------ | ---- |
