@@ -26,7 +26,7 @@
     <div class="doc-shell">
       <nav class="toc-sidebar" aria-labelledby="toc-title">
         <h2 id="toc-title">Sadržaj</h2>
-        <ol><li><a href="#overview">1. Pregled</a></li><li><a href="#tech">2. Tehnologija i arhitektura</a></li><li><a href="#rules">3. Osnovna pravila</a></li><li><a href="#enemies">4. Neprijatelji</a></li><li><a href="#levels">5. Napredovanje kroz razine</a></li><li><a href="#bosses">6. Bossovi</a></li><li><a href="#endless">7. Beskonačni način</a></li><li><a href="#leaderboard">8. Zajednička ljestvica</a></li><li><a href="#fairness">9. Invarijante poštene igre</a></li><li><a href="#music">10. Glazba</a></li><li><a href="#a11y">11. Pristupačnost</a></li><li><a href="#testing">12. Testiranje i kvaliteta</a></li></ol>
+        <ol><li><a href="#overview">1. Pregled</a></li><li><a href="#tech">2. Tehnologija i arhitektura</a></li><li><a href="#rules">3. Osnovna pravila</a></li><li><a href="#enemies">4. Neprijatelji</a></li><li><a href="#levels">5. Napredovanje kroz razine</a></li><li><a href="#bosses">6. Bossovi</a></li><li><a href="#endless">7. Beskonačni način</a></li><li><a href="#leaderboard">8. Zajednička ljestvica</a></li><li><a href="#fairness">9. Invarijante poštene igre</a></li><li><a href="#music">10. Glazba</a></li><li><a href="#a11y">11. Pristupačnost</a></li><li><a href="#testing">12. Testiranje i kvaliteta</a></li><li><a href="#planned">13. Planirano: modularni brod i stilovi prikaza</a></li></ol>
       </nav>
       <main id="content" class="doc-main" tabindex="-1">
 <section id="overview" aria-labelledby="overview-h"><h2 id="overview-h">1. Pregled</h2>
@@ -84,7 +84,7 @@
 <h3>Pogodnosti igre (data/endless.json)</h3>
 <ul>
 <li>Izlazak iz sektora mini-bossa i uvod prvog sektora beskonačnog načina (<code>perks.atStart</code>, dok igrač nema pogodnost) nude najviše <code>perks.choices</code> (3) različite pogodnosti ispod njihova <code>maxPicks</code> (Skupljač olupina 5, Intendant 6, ostale 4) izvučene generatorom igre sa sjemenom; sesija ulazi u stanje <code>choosing</code> i simulacija ne napreduje dok se jedna ne odabere. Pogodnosti se zbrajaju po odabiru, traju kroz nastavke i ne spremaju se.</li>
-<li>Skupljač olupina: šanse za olupine metaka i energije puta 1 + 0,5 po odabiru (najviše 1). Kondenzator: reaktor puta 1 + 0,5. Oplata: punjenje štita puta 1 + 0,25. Magnet: polumjer skupljanja puta 1 + 0,5. Intendant: predmeti označeni s <code>consumable</code> (komplet za zavarivanje, metak, baterija, paket metaka) bacaju se jedan stupanj rjeđosti niže po odabiru, najniže 1, s vremenom čekanja i oporavkom te rjeđosti.</li>
+<li>Skupljač olupina: šanse za olupine metaka i energije puta 1 + 0,5 po odabiru (najviše 1). Pojačivač reaktora: reaktor puta 1 + 0,5. Pojačivač štita: punjenje štita puta 1 + 0,25. Magnet: polumjer skupljanja puta 1 + 0,5. Intendant: predmeti označeni s <code>consumable</code> (komplet za zavarivanje, metak, baterija, paket metaka) bacaju se jedan stupanj rjeđosti niže po odabiru, najniže 1, s vremenom čekanja i oporavkom te rjeđosti.</li>
 <li>Zaštita ravnoteže: <code>tests/unit/balance.test.ts</code> iz podatkovnih datoteka izvodi sate do prekretnica, prihod od predmeta, trajanje nadogradnji i pogotke do uništenja.</li>
 </ul>
 <h3>Majstorstvo i profil hangara</h3>
@@ -169,6 +169,17 @@
 <li>Simulacijski testovi bez prikaza provjeravaju determinizam i invarijante poštene igre pomoću skriptiranog bota; bot koji planira, a vidi samo ono što vidi i igrač, pobjeđuje bossa na razini 75.</li>
 <li>Prag pokrivenosti linija 80%.</li>
 <li><code>npm run check</code> pokreće provjeru tipova, ESLint (strogo, s provjerom tipova, nula upozorenja), Stylelint, html-validate i testove. CI ga pokreće na svakom pull requestu.</li>
+</ul>
+</section>
+<section id="planned" aria-labelledby="planned-h"><h2 id="planned-h">13. Planirano: modularni brod i stilovi prikaza</h2>
+<p>Vlasnik je ovo odlučio 13. 12. 2026. i još nije ugrađeno. Pravila i brojevi koji čekaju odobrenje nalaze se u odjeljku 20 dokumenta <code>docs/game-design-spec.md</code>; faze izrade opisuje <code>docs/modular-ship-prompt-pack.md</code>.</p>
+<ul>
+<li><strong>Stilovi prikaza:</strong> Retro 8-bit (zadani, i jedini kad igrač nije prijavljen), Moderni 2D (unovačeni pilot i više) i Futuristički 3D (unovačeni as i više). Stil mijenja samo izgled i zvuk igre, nikad zone pogotka, štetu, brzinu, pojavljivanje predmeta ni napredovanje. Obitelji boja neprijatelja ostaju u svakom stilu.</li>
+<li><strong>Jedna beskonačna igra po igraču:</strong> čuva komponente, otključavanja, pogodnosti i majstorstvo oružja te igre. Nova igra je zasebna radnja koju treba potvrditi; značke, postignuća, statistika i rezultati ostaju na računu.</li>
+<li><strong>Komponente:</strong> strukturni integritet, oklopna obloga, generatori štita, manevarski potisnici, spremnik streljiva i energetska ćelija rastu skupljanjem predmeta; kondenzator integriteta štita, regulator štita i stražnji mlaznici rastu korištenjem. Rijetkost svake nadogradnje raste pravocrtno od prve do posljednje vrijednosti i može biti decimalna.</li>
+<li><strong>Šteta u beskonačnom načinu:</strong> jedno pravilo za svaki izvor, s apsorpcijom generatora štita, popravkom trupa kad štit cijeli primi pogodak i oklopnom oblogom primijenjenom jednom, nakon štita, tako da svaki pogodak i dalje oduzme barem 1.</li>
+<li><strong>Staze oružja:</strong> sve staze jednog oružja rastu zajedno stvarnim korištenjem, s deset prikazanih rangova. Ionski puls dobiva četiri staze, a zraka se otključava vanzemaljskim laserom na razini 5 strukturnog integriteta.</li>
+<li><strong>Modularni brod:</strong> slojevi trupa, štita, motora, zrake i blastera, svaki s deset inačica prema svojoj razini ili rangu. Kampanja prikazuje osnovnu inačicu svakog sloja.</li>
 </ul>
 </section>
 
