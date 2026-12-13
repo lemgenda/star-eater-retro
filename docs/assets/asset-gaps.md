@@ -34,9 +34,9 @@ here has been changed; each line names the stage that resolves it.
 
 | Need                                | Count         | Stage |
 | ----------------------------------- | ------------- | ----- |
-| Retro pixel art for every sprite    | done (43)     | 9     |
+| Retro pixel art for every sprite    | done (49)     | 9     |
 | Modern refinements of today's art   | about 30      | 10    |
-| Futuristic pre-rendered sprites     | done (43)     | 11    |
+| Futuristic pre-rendered sprites     | done (49)     | 11    |
 | Hull variations                     | 10 per style  | 7, 9+ |
 | Shield variations                   | 10 per style  | 7, 9+ |
 | Engine variations                   | 10 per style  | 7, 9+ |

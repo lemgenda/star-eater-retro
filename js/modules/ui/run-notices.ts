@@ -7,7 +7,9 @@
  * speaks only its line of use.
  */
 import type { EventBus } from '../core/event-bus.ts';
+import type { ComponentId } from '../config/endless-schema.ts';
 import type { CollectableKind, RewardId } from '../config/schemas.ts';
+import { componentOf } from '../endless/components.ts';
 import type { Action, KeyPair } from '../persistence/settings.ts';
 import type { GameEvents } from '../world/events.ts';
 import type { World } from '../world/types.ts';
@@ -103,6 +105,19 @@ export function upgradeCard(world: World, kind: Upgrade, kept: boolean): NoticeC
   return { title: t(UPGRADE_TITLE[kind], { value: upgradeValue(world, kind) }), text: t(kept ? 'notice.kept' : 'notice.notKept') };
 }
 
+/** A component rose a level: its name, level, and new value; thrusters show their cut in percent. */
+function componentCard(world: World, id: ComponentId, level: number, value: number, kept: boolean): NoticeCard {
+  const shown = id === 'maneuveringThrusters' ? Math.round(value * 100) : Math.round(value * 10) / 10;
+  return {
+    title: t('notice.component', { component: t(`component.${id}`), level, steps: world.config.endless.components[id].steps }),
+    text: `${t(`notice.component.${id}`, { value: shown })} ${t(kept ? 'notice.kept' : 'notice.notKept')}`,
+  };
+}
+
+/** In Endless Mode a component pickup is announced by `component:raised`, not as an upgrade. */
+const isComponentPickup = (world: World, kind: CollectableKind): boolean =>
+  world.run.mode === 'endless' && componentOf(world.config.endless, kind) !== undefined;
+
 export function connectRunNotices(events: EventBus<GameEvents>, world: World, o: RunNoticeOptions): () => void {
   const offs = [
     events.on('powerup:unlocked', (e) => {
@@ -116,10 +131,19 @@ export function connectRunNotices(events: EventBus<GameEvents>, world: World, o:
       o.say(card.text);
     }),
     events.on('collectable:collected', (e) => {
-      if (!isUpgrade(e.kind)) return;
+      if (!isUpgrade(e.kind) || isComponentPickup(world, e.kind)) return;
       const card = upgradeCard(world, e.kind, o.kept());
       o.show(card);
       o.say(`${card.title}. ${card.text}`);
+    }),
+    events.on('component:raised', (e) => {
+      const card = componentCard(world, e.id, e.level, e.value, o.kept());
+      o.show(card);
+      o.say(`${card.title}. ${card.text}`);
+    }),
+    events.on('collectable:refused', (e) => {
+      const part = componentOf(world.config.endless, e.kind);
+      if (part !== undefined) o.say(t('notice.refused', { component: t(`component.${part}`) }));
     }),
   ];
   return () => {

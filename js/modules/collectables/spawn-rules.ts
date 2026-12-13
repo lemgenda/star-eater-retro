@@ -7,6 +7,7 @@
 import { TOKEN_MAX } from '../../../shared/progress-contract.ts';
 import { canRepairHull, canUpgradeHull, canUpgradeShield } from '../combat/health-pool.ts';
 import type { CollectableKind } from '../config/schemas.ts';
+import { componentOf, isMaxed } from '../endless/components.ts';
 import { canGrowEnergy, isEnergyFull } from '../weapons/energy-cell.ts';
 import { canGrowMagazine, isMagazineFull } from '../weapons/magazine.ts';
 import type { World } from '../world/types.ts';
@@ -57,6 +58,12 @@ const tokenHasRoom: SpawnRule = (world, kind) => {
   return (kind === 'saveToken' ? tokens.save : tokens.load) < TOKEN_MAX;
 };
 
+/** A ship component's collectable stops spawning once the component is at its maximum (spec 20.3). */
+const componentCanRise: SpawnRule = (world, kind) => {
+  const part = componentOf(world.config.endless, kind);
+  return part !== undefined && !isMaxed(world, part);
+};
+
 /** Extra rules for single kinds. */
 const KIND_SPAWN_RULES: Readonly<Partial<Record<CollectableKind, readonly SpawnRule[]>>> = {
   bullet: [magazineHasRoom],
@@ -76,12 +83,18 @@ const KIND_SPAWN_RULES: Readonly<Partial<Record<CollectableKind, readonly SpawnR
  * of its kind is on the field and its kind rules still hold (the magazine
  * may have filled, or the hull been repaired, while it waited).
  */
+/** The kind rules in force: in Endless a component's collectable answers to its component alone. */
+function kindRules(world: World, kind: CollectableKind): readonly SpawnRule[] {
+  if (world.run.mode === 'endless' && componentOf(world.config.endless, kind) !== undefined) return [componentCanRise];
+  return KIND_SPAWN_RULES[kind] ?? [];
+}
+
 export function stillHelps(world: World, kind: CollectableKind): boolean {
-  const extra = KIND_SPAWN_RULES[kind] ?? [];
+  const extra = kindRules(world, kind);
   return notOnField(world, kind) && extra.every((rule) => rule(world, kind));
 }
 
 export function passesSpawnRules(world: World, kind: CollectableKind): boolean {
-  const extra = KIND_SPAWN_RULES[kind] ?? [];
+  const extra = kindRules(world, kind);
   return SHARED_SPAWN_RULES.every((rule) => rule(world, kind)) && extra.every((rule) => rule(world, kind));
 }

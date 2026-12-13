@@ -1,5 +1,13 @@
 {
   "run": { "resetMastery": true },
+  "components": {
+    "structuralIntegrity": { "base": 100, "max": 1000, "steps": 10, "rarity": [4, 12], "collectable": "structuralElement", "whole": true },
+    "armourPlating": { "base": 0, "max": 9, "steps": 10, "rarity": [6, 15], "collectable": "armourPlate", "whole": false },
+    "shieldGenerators": { "base": 1, "max": 10, "steps": 10, "rarity": [5, 15], "collectable": "shieldGenerator", "whole": false },
+    "maneuveringThrusters": { "base": 0, "max": 0.5, "steps": 10, "rarity": [6, 15], "collectable": "engineParts", "whole": false },
+    "ammoMagazine": { "base": 50, "max": 1000, "steps": 20, "rarity": [3, 12], "collectable": "ammoStorage", "whole": true },
+    "energyCell": { "base": 50, "max": 5000, "steps": 100, "rarity": [4, 15], "collectable": "batteryBank", "whole": true }
+  },
   "shield": {
     "start": 100,
     "max": 500,
@@ -7,9 +15,10 @@
     "regenDelay": 3,
     "upgradeStep": 10,
     "regenStep": 0.4,
-    "maxRegen": 20
+    "maxRegen": 20,
+    "starEnergyRestore": 50
   },
-  "hull": { "start": 100, "max": 500, "plateStep": 10, "weldRepair": 30 },
+  "hull": { "start": 100, "max": 1000, "plateStep": 10, "weldRepair": 30 },
   "damage": {
     "contact": 25,
     "contactGrace": 0.5,
@@ -33,14 +42,11 @@
   "collectables": {
     "greenStar": { "rarity": 2 },
     "blueStar": { "rarity": 3 },
-    "weldingSet": { "rarity": 3, "consumable": true },
-    "bullet": { "rarity": 4, "consumable": true },
-    "ammoStorage": { "rarity": 6 },
-    "batteryPack": { "rarity": 6, "consumable": true },
-    "bulletPack": { "rarity": 7, "consumable": true },
-    "batteryBank": { "rarity": 7 },
-    "hullPlate": { "rarity": 7 },
-    "shieldUpgrade": { "rarity": 8 },
+    "weldingSet": { "rarity": 2, "consumable": true },
+    "bullet": { "rarity": 2, "consumable": true },
+    "batteryPack": { "rarity": 5, "consumable": true },
+    "bulletPack": { "rarity": 5, "consumable": true },
+    "starEnergy": { "rarity": 4, "consumable": true },
     "saveToken": { "rarity": 5 },
     "loadToken": { "rarity": 5 }
   },

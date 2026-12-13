@@ -13,7 +13,7 @@ import type {
   RewardId,
   WeightedBossAttack,
 } from '../config/schemas.ts';
-import type { PerkId } from '../config/endless-schema.ts';
+import type { ComponentId, PerkId } from '../config/endless-schema.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { Rng } from '../core/rng.ts';
 import type { Vec2 } from '../core/vec2.ts';
@@ -410,6 +410,8 @@ interface RunState {
   /** Endless Mode: the perks offered after a mini-boss, until one is chosen. */
   perkOffer: readonly PerkId[] | null;
   readonly hangar: HangarSnapshot;
+  /** Endless Mode: collectable component levels of the run, 0 to their steps (spec 20.3). */
+  components: Record<ComponentId, number>;
   mastery: MasteryState;
   bossesDefeated: number;
   checkpoint: Checkpoint | null;

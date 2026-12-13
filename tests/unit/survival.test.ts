@@ -39,11 +39,11 @@ function poolOf(w: World): HealthPool {
 describe('health pool (design Section 5.1)', () => {
   it('starts full at the base values and keeps hangar upgrades', () => {
     expect(newHealthPool(rules, NO_SHIP)).toMatchObject({ shield: 100, shieldMax: 100, shieldRegen: 4, hull: 100, hullMax: 100 });
-    expect(newHealthPool(rules, { shieldMax: 200, shieldRegen: 6, hullMax: 900 })).toMatchObject({
+    expect(newHealthPool(rules, { shieldMax: 200, shieldRegen: 6, hullMax: 1200 })).toMatchObject({
       shield: 200,
       shieldRegen: 6,
-      hull: 500,
-      hullMax: 500,
+      hull: 1000,
+      hullMax: 1000,
     });
   });
 

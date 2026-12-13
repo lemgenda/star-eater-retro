@@ -11,6 +11,7 @@ import { sectorCleared } from '../endless/sector-flow.ts';
 import { awaitsOpeningPerk, offerPerks } from '../endless/perks.ts';
 import { restoreStoredEnergy } from '../weapons/energy-cell.ts';
 import { resetBeam } from '../weapons/nose-beam.ts';
+import { fitComponents } from '../endless/components.ts';
 import { fitHull } from '../endless/survival.ts';
 import { equipBlaster, restoreStoredMagazine } from '../weapons/magazine.ts';
 import { clearArena, newPower, newSpawnTable } from '../world/world.ts';
@@ -111,6 +112,9 @@ export function enterEndless(world: World): void {
   restoreStoredMagazine(world);
   restoreStoredEnergy(world);
   fitHull(world);
+  fitComponents(world);
+  world.run.arsenal.bullets = world.run.arsenal.capacity;
+  world.run.arsenal.energy = world.run.arsenal.energyCapacity;
   world.run.spawnTable = newSpawnTable(world.config, 'endless');
   world.run.mode = 'endless';
   world.run.level = campaignEnd(world.config) + 1;

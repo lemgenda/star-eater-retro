@@ -177,50 +177,73 @@ lives are replaced by shield and hull.
 
 Turn 15 s, at most 3 per turn, base chance 0.20, spread 0.75. Cooldown
 and recovery come from the item's rarity in the shared rarity table
-(`collectables.rarities` in `game.json`).
+(`collectables.rarities` in `game.json`); a decimal rarity is
+interpolated in log space between two rows, and a rarity above 8
+follows `collectables.rarityFit` (spec 20.8, P-10).
 
-| Kind            | Rarity | Cool | Recov | Rolls | Min | Max   | Mean |
-| --------------- | ------ | ---- | ----- | ----- | --- | ----- | ---- |
-| `greenStar`     | 2      | 40   | 13.3  | 7     | 40  | 161   | 82   |
-| `blueStar`      | 3      | 75   | 7.5   | 11    | 75  | 251   | 121  |
-| `weldingSet`    | 3      | 75   | 7.5   | 11    | 75  | 251   | -    |
-| `bullet`        | 4      | 133  | 4     | 20    | 133 | 446   | 263  |
-| `saveToken`     | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
-| `loadToken`     | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
-| `ammoStorage`   | 6      | 265  | 2     | 40    | 265 | 881   | 308  |
-| `batteryPack`   | 6      | 265  | 2     | 40    | 265 | 881   | -    |
-| `bulletPack`    | 7      | 350  | 1.7   | 48    | 350 | 1,091 | 471  |
-| `batteryBank`   | 7      | 350  | 1.7   | 48    | 350 | 1,091 | 440  |
-| `hullPlate`     | 7      | 350  | 1.7   | 48    | 350 | 1,091 | 407  |
-| `shieldUpgrade` | 8      | 450  | 1.2   | 67    | 450 | 1,466 | 518  |
+The six ship component pickups (v0.43.0, spec 20.3) take the rarity of
+their component's **next** level, from `rarity(k) = Rmin + ((k - 1) /
+(N - 1)) x (Rmax - Rmin)`. The table below quotes their first level;
+**Last** gives the rarity of the final level. Rolls, Min and Max are
+for the rarity shown.
 
-Welding Sets need a damaged hull and tokens need a signed-in account, so
-the invincible, offline bot gives no mean for them. The Quartermaster
-perk moves the consumables (`weldingSet`, `bullet`, `batteryPack`,
-`bulletPack`) one rarity step commoner per pick, down to rarity 1
-(cooldown 17 s, recovery 30).
+| Kind                | Rarity | Cool | Recov | Rolls | Min | Max   | Last |
+| ------------------- | ------ | ---- | ----- | ----- | --- | ----- | ---- |
+| `greenStar`         | 2      | 40   | 13.3  | 7     | 40  | 161   | -    |
+| `weldingSet`        | 2      | 40   | 13.3  | 7     | 40  | 161   | -    |
+| `bullet`            | 2      | 40   | 13.3  | 7     | 40  | 161   | -    |
+| `blueStar`          | 3      | 75   | 7.5   | 11    | 75  | 251   | -    |
+| `ammoStorage`       | 3      | 75   | 7.5   | 11    | 75  | 251   | 12   |
+| `starEnergy`        | 4      | 133  | 4     | 20    | 133 | 446   | -    |
+| `structuralElement` | 4      | 133  | 4     | 20    | 133 | 446   | 12   |
+| `batteryBank`       | 4      | 133  | 4     | 20    | 133 | 446   | 15   |
+| `saveToken`         | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
+| `loadToken`         | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
+| `batteryPack`       | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
+| `bulletPack`        | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
+| `shieldGenerator`   | 5      | 190  | 2.8   | 29    | 190 | 641   | 15   |
+| `armourPlate`       | 6      | 265  | 2     | 40    | 265 | 881   | 15   |
+| `engineParts`       | 6      | 265  | 2     | 40    | 265 | 881   | 15   |
+
+At rarity 12 an item cools for 919 s with 0.59 recovery, at rarity 15
+for 1,360 s with 0.40 (P-10). Welding Sets need a damaged hull and
+tokens need a signed-in account. The Quartermaster perk moves the
+consumables (`weldingSet`, `bullet`, `batteryPack`, `bulletPack`,
+`starEnergy`) one rarity step commoner per pick, down to rarity 1
+(cooldown 17 s, recovery 30); component pickups never move.
+
+`hullPlate` and `shieldUpgrade` left the Endless table in v0.43.0
+(P-15): Structural Elements and Shield Generators replace them.
+`alienLaser` has its kind, art and names but no table entry until the
+weapon mastery stage (spec 20.5).
 
 #### Endless Item Benefits and Rules
 
-| Kind            | Benefit                       | Extra rule              |
-| --------------- | ----------------------------- | ----------------------- |
-| `greenStar`     | Freeze 3 s, bosses half speed | none                    |
-| `blueStar`      | Star Power 10 s, aura burn    | none                    |
-| `weldingSet`    | Repairs 30 hull               | hull damaged            |
-| `bullet`        | +1 bullet                     | magazine not full       |
-| `saveToken`     | +1 save token, up to 5        | signed in, below 5      |
-| `loadToken`     | +1 load token, up to 5        | signed in, below 5      |
-| `ammoStorage`   | Magazine +20, up to 1,000     | magazine below 1,000    |
-| `batteryPack`   | +50 energy                    | cell not full           |
-| `bulletPack`    | +5 bullets                    | magazine not full       |
-| `batteryBank`   | Energy cell +50, up to 5,000  | cell below 5,000        |
-| `hullPlate`     | Hull max +10, up to 500       | hull below 500          |
-| `shieldUpgrade` | Shield +10 and +0.4/s regen   | shield or regen not max |
+| Kind                | Benefit                           | Extra rule         |
+| ------------------- | --------------------------------- | ------------------ |
+| `greenStar`         | Freeze 3 s, bosses half speed     | none               |
+| `blueStar`          | Star Power 10 s, aura burn        | none               |
+| `weldingSet`        | Repairs 30 hull                   | hull damaged       |
+| `bullet`            | +1 bullet                         | magazine not full  |
+| `starEnergy`        | Restores 50 shield                | none               |
+| `saveToken`         | +1 save token, up to 5            | signed in, below 5 |
+| `loadToken`         | +1 load token, up to 5            | signed in, below 5 |
+| `batteryPack`       | +50 energy                        | cell not full      |
+| `bulletPack`        | +5 bullets                        | magazine not full  |
+| `structuralElement` | Structural Integrity +1, hull +90 | below level 10     |
+| `armourPlate`       | Armour Plating +1                 | below level 10     |
+| `shieldGenerator`   | Shield Generators +1              | below level 10     |
+| `engineParts`       | Thrusters +1, drift -5 %          | below level 10     |
+| `ammoStorage`       | Ammo Magazine +1, about +47.5     | below level 20     |
+| `batteryBank`       | Energy Cell +1, about +49.5       | below level 100    |
 
-Lives are 10 s for every item here except the Green Star (8 s) and
-the tokens (12 s). Endless
-has no combo, so no item pays combo points. Upgrade logic and caps are
-in `upgrades-manifest.md`.
+A component pickup that reaches the field and finds its component at
+the maximum is refused: it disappears with no effect and the event
+`collectable:refused`. Armour Plating and Shield Generators change
+damage from Stage 5 (spec 20.4); until then they are levels only. Lives
+are 10 s for every item here except the Green Star (8 s) and the
+tokens and Alien Laser (12 s). Endless has no combo, so no item pays
+combo points. Upgrade logic and caps are in `upgrades-manifest.md`.
 
 ### 2.2 Purple Star (Streak Reward)
 
@@ -275,46 +298,56 @@ stopped.
 
 ### 3.2 Endless (30 Minutes from Level 76)
 
-| Kind            | Spawned | Collected | Expired | Removed |
-| --------------- | ------- | --------- | ------- | ------- |
-| `greenStar`     | 21.0    | 18.0      | 2.7     | 0.3     |
-| `purpleStar`    | 25.0    | 18.7      | 1.7     | 4.7     |
-| `blueStar`      | 14.3    | 12.3      | 2.0     | 0       |
-| `azureBomb`     | 9.0     | 6.0       | 1.0     | 2.0     |
-| `bullet`        | 6.7     | 6.0       | 0.7     | 0       |
-| `ammoStorage`   | 6.0     | 5.0       | 1.0     | 0       |
-| `hullPlate`     | 4.3     | 3.7       | 0.7     | 0       |
-| `batteryBank`   | 4.0     | 3.7       | 0.3     | 0       |
-| `bulletPack`    | 3.7     | 3.3       | 0.3     | 0       |
-| `shieldUpgrade` | 4.0     | 4.0       | 0       | 0       |
-| `batteryPack`   | 1.7     | 1.3       | 0.3     | 0       |
-| `weldingSet`    | 1.0     | 1.0       | 0       | 0       |
+Re-measured on v0.43.0 with the D-07 telemetry helper
+(`tests/helpers/telemetry.ts`, `measureEndless`), seeds 1 to 3, after
+the P-20 rarities and the component pickups. **Refused** counts
+component pickups touched at the maximum; none reached it in 30 minutes.
+
+| Kind                | Spawned | Collected | Expired | Refused |
+| ------------------- | ------- | --------- | ------- | ------- |
+| `purpleStar`        | 22.0    | 17.0      | 2.0     | 0       |
+| `greenStar`         | 20.7    | 18.0      | 2.7     | 0       |
+| `bullet`            | 18.0    | 16.3      | 1.7     | 0       |
+| `blueStar`          | 13.7    | 13.0      | 0.7     | 0       |
+| `azureBomb`         | 11.0    | 8.7       | 1.0     | 0       |
+| `starEnergy`        | 9.7     | 8.0       | 1.7     | 0       |
+| `batteryBank`       | 8.0     | 7.0       | 1.0     | 0       |
+| `ammoStorage`       | 7.7     | 6.0       | 1.0     | 0       |
+| `bulletPack`        | 7.7     | 7.3       | 0.3     | 0       |
+| `structuralElement` | 5.0     | 5.0       | 0       | 0       |
+| `engineParts`       | 4.3     | 3.7       | 0.7     | 0       |
+| `armourPlate`       | 4.0     | 4.0       | 0       | 0       |
+| `shieldGenerator`   | 4.0     | 3.3       | 0.7     | 0       |
+| `batteryPack`       | 2.0     | 2.0       | 0       | 0       |
+
+Component levels after 30 minutes: Structural Integrity 5, Armour
+Plating 4, Shield Generators 3 to 4, Maneuvering Thrusters 3 to 4, Ammo
+Magazine 5 to 7, Energy Cell 7. The invincible bot takes no damage, so
+it never needs a Welding Set; none appeared. Purple Star and Azure Bomb
+counts are listed for completeness; the v0.31.0 table counted the
+removed ones separately.
 
 Kill scrap per 30 minutes: 135 bullets and 5 energy (the reactor kept the
 cell full, so energy scrap was rarely allowed).
 
-## 4. Planned Collectables (Not Implemented)
+## 4. Ship Component Collectables
 
-Added 2026-12-13 by Stage 1 of `docs/modular-ship-prompt-pack.md`. The
-ids are **planned**, not in `COLLECTABLE_KINDS` yet. Rules:
-`docs/game-design-spec.md`, Section 20. The rarity of a component
-upgrade is that of its next level, from the formula in Section 20.3;
-rarities above 8 use the approved proposal P-10.
+Added 2026-12-13 by Stage 1 of `docs/modular-ship-prompt-pack.md` and
+built in Stage 4 (v0.43.0). Rules: `docs/game-design-spec.md`, Section
+20.3. Every kind is in `COLLECTABLE_KINDS`, with art in all three
+styles and English and Croatian names.
 
-| Planned kind        | Raises or restores           | Rarity  | Mode    |
+| Kind                | Raises or restores           | Rarity  | Mode    |
 | ------------------- | ---------------------------- | ------- | ------- |
 | `structuralElement` | `structuralIntegrity` +1     | 4 to 12 | Endless |
 | `armourPlate`       | `armourPlating` +1           | 6 to 15 | Endless |
 | `shieldGenerator`   | `shieldGenerators` +1        | 5 to 15 | Endless |
 | `engineParts`       | `maneuveringThrusters` +1    | 6 to 15 | Endless |
-| `starEnergy`        | Shield HP (P-09)             | 4       | Endless |
-| `alienLaser`        | Beam unlock, once per run    | 8       | Endless |
+| `starEnergy`        | 50 shield HP (P-09)          | 4       | Endless |
+| `alienLaser`        | Beam unlock, once per run    | 8       | Planned |
 
-Planned changes to existing kinds (approved proposal P-20, Endless
-only):
-`weldingSet` rarity 2 (today 3), `bullet` 2 (today 4), `bulletPack` 5
-(today 7), `batteryPack` 5 (today 6). `ammoStorage` and `batteryBank`
-take the rarity of the next `ammoMagazine` and `energyCell` level.
-`hullPlate` and `shieldUpgrade` retire (P-15). A maxed component removes
-its kind from the table, and a pickup that became ineligible on the
-field is refused.
+The consumable rarities of P-20 are in force in Endless:
+`weldingSet` 2 (was 3), `bullet` 2 (was 4), `bulletPack` 5 (was 7),
+`batteryPack` 5 (was 6). `ammoStorage` and `batteryBank` take the rarity
+of the next `ammoMagazine` and `energyCell` level in Endless and keep
+their fixed steps in the campaign (P-19).

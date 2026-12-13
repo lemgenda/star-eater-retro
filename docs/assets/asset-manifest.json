@@ -5288,6 +5288,258 @@
       "notes": "Single-colour vector drawn for this project, tinted at run time."
     },
     {
+      "id": "images.collectable-structural-element",
+      "name": "collectable structural element",
+      "path": "assets/images/design/collectable-structural-element.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": "structural-element",
+      "description": "Collectable sprite: structural element",
+      "dimensions": {
+        "width": 640.0,
+        "height": 640.0,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 405,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Created in this repository (vector)",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/sprite-cache.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Single-colour vector drawn for this project, tinted at run time."
+    },
+    {
+      "id": "images.collectable-armour-plate",
+      "name": "collectable armour plate",
+      "path": "assets/images/design/collectable-armour-plate.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": "armour-plate",
+      "description": "Collectable sprite: armour plate",
+      "dimensions": {
+        "width": 640.0,
+        "height": 640.0,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 262,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Created in this repository (vector)",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/sprite-cache.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Single-colour vector drawn for this project, tinted at run time."
+    },
+    {
+      "id": "images.collectable-shield-generator",
+      "name": "collectable shield generator",
+      "path": "assets/images/design/collectable-shield-generator.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": "shield-generator",
+      "description": "Collectable sprite: shield generator",
+      "dimensions": {
+        "width": 640.0,
+        "height": 640.0,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 332,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Created in this repository (vector)",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/sprite-cache.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Single-colour vector drawn for this project, tinted at run time."
+    },
+    {
+      "id": "images.collectable-engine-parts",
+      "name": "collectable engine parts",
+      "path": "assets/images/design/collectable-engine-parts.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": "engine-parts",
+      "description": "Collectable sprite: engine parts",
+      "dimensions": {
+        "width": 640.0,
+        "height": 640.0,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 333,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Created in this repository (vector)",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/sprite-cache.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Single-colour vector drawn for this project, tinted at run time."
+    },
+    {
+      "id": "images.collectable-star-energy",
+      "name": "collectable star energy",
+      "path": "assets/images/design/collectable-star-energy.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": "star-energy",
+      "description": "Collectable sprite: star energy",
+      "dimensions": {
+        "width": 640.0,
+        "height": 640.0,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 263,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Created in this repository (vector)",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/sprite-cache.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Single-colour vector drawn for this project, tinted at run time."
+    },
+    {
+      "id": "images.collectable-alien-laser",
+      "name": "collectable alien laser",
+      "path": "assets/images/design/collectable-alien-laser.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": "alien-laser",
+      "description": "Collectable sprite: alien laser",
+      "dimensions": {
+        "width": 640.0,
+        "height": 640.0,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 283,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Created in this repository (vector)",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/sprite-cache.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Single-colour vector drawn for this project, tinted at run time."
+    },
+    {
       "id": "images.collectable-load-token",
       "name": "collectable load token",
       "path": "assets/images/design/collectable-load-token.svg",
@@ -7126,6 +7378,270 @@
       "duration": null,
       "format": "webp",
       "fileSize": 6636,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/asset-registry.ts",
+        "tooling/sprite-art/designs.py"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept."
+    },
+    {
+      "id": "images.futuristic.collectable-structural-element",
+      "name": "futuristic collectable structural element",
+      "path": "assets/images/styles/futuristic/collectable-structural-element.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Futuristic style sprite (shaded 3D-look render): collectable structural element",
+      "dimensions": {
+        "width": 256.0,
+        "height": 256.0,
+        "unit": "px"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 10564,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/asset-registry.ts",
+        "tooling/sprite-art/designs.py"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept."
+    },
+    {
+      "id": "images.futuristic.collectable-armour-plate",
+      "name": "futuristic collectable armour plate",
+      "path": "assets/images/styles/futuristic/collectable-armour-plate.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Futuristic style sprite (shaded 3D-look render): collectable armour plate",
+      "dimensions": {
+        "width": 256.0,
+        "height": 256.0,
+        "unit": "px"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 9176,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/asset-registry.ts",
+        "tooling/sprite-art/designs.py"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept."
+    },
+    {
+      "id": "images.futuristic.collectable-shield-generator",
+      "name": "futuristic collectable shield generator",
+      "path": "assets/images/styles/futuristic/collectable-shield-generator.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Futuristic style sprite (shaded 3D-look render): collectable shield generator",
+      "dimensions": {
+        "width": 256.0,
+        "height": 256.0,
+        "unit": "px"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 10258,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/asset-registry.ts",
+        "tooling/sprite-art/designs.py"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept."
+    },
+    {
+      "id": "images.futuristic.collectable-engine-parts",
+      "name": "futuristic collectable engine parts",
+      "path": "assets/images/styles/futuristic/collectable-engine-parts.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Futuristic style sprite (shaded 3D-look render): collectable engine parts",
+      "dimensions": {
+        "width": 256.0,
+        "height": 256.0,
+        "unit": "px"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 14226,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/asset-registry.ts",
+        "tooling/sprite-art/designs.py"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept."
+    },
+    {
+      "id": "images.futuristic.collectable-star-energy",
+      "name": "futuristic collectable star energy",
+      "path": "assets/images/styles/futuristic/collectable-star-energy.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Futuristic style sprite (shaded 3D-look render): collectable star energy",
+      "dimensions": {
+        "width": 256.0,
+        "height": 256.0,
+        "unit": "px"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 10118,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/asset-registry.ts",
+        "tooling/sprite-art/designs.py"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept."
+    },
+    {
+      "id": "images.futuristic.collectable-alien-laser",
+      "name": "futuristic collectable alien laser",
+      "path": "assets/images/styles/futuristic/collectable-alien-laser.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Futuristic style sprite (shaded 3D-look render): collectable alien laser",
+      "dimensions": {
+        "width": 256.0,
+        "height": 256.0,
+        "unit": "px"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 8396,
       "transparency": true,
       "colourSpace": "sRGB",
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
@@ -9011,6 +9527,270 @@
       "duration": null,
       "format": "png",
       "fileSize": 257,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/asset-registry.ts",
+        "tooling/sprite-art/designs.py"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "retro"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept."
+    },
+    {
+      "id": "images.retro.collectable-structural-element",
+      "name": "retro collectable structural element",
+      "path": "assets/images/styles/retro/collectable-structural-element.png",
+      "fileType": "png",
+      "mediaType": "image/png",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Retro style sprite (pixel art): collectable structural element",
+      "dimensions": {
+        "width": 24.0,
+        "height": 24.0,
+        "unit": "px"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "png",
+      "fileSize": 301,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/asset-registry.ts",
+        "tooling/sprite-art/designs.py"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "retro"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept."
+    },
+    {
+      "id": "images.retro.collectable-armour-plate",
+      "name": "retro collectable armour plate",
+      "path": "assets/images/styles/retro/collectable-armour-plate.png",
+      "fileType": "png",
+      "mediaType": "image/png",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Retro style sprite (pixel art): collectable armour plate",
+      "dimensions": {
+        "width": 24.0,
+        "height": 24.0,
+        "unit": "px"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "png",
+      "fileSize": 303,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/asset-registry.ts",
+        "tooling/sprite-art/designs.py"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "retro"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept."
+    },
+    {
+      "id": "images.retro.collectable-shield-generator",
+      "name": "retro collectable shield generator",
+      "path": "assets/images/styles/retro/collectable-shield-generator.png",
+      "fileType": "png",
+      "mediaType": "image/png",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Retro style sprite (pixel art): collectable shield generator",
+      "dimensions": {
+        "width": 24.0,
+        "height": 24.0,
+        "unit": "px"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "png",
+      "fileSize": 322,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/asset-registry.ts",
+        "tooling/sprite-art/designs.py"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "retro"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept."
+    },
+    {
+      "id": "images.retro.collectable-engine-parts",
+      "name": "retro collectable engine parts",
+      "path": "assets/images/styles/retro/collectable-engine-parts.png",
+      "fileType": "png",
+      "mediaType": "image/png",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Retro style sprite (pixel art): collectable engine parts",
+      "dimensions": {
+        "width": 24.0,
+        "height": 24.0,
+        "unit": "px"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "png",
+      "fileSize": 383,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/asset-registry.ts",
+        "tooling/sprite-art/designs.py"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "retro"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept."
+    },
+    {
+      "id": "images.retro.collectable-star-energy",
+      "name": "retro collectable star energy",
+      "path": "assets/images/styles/retro/collectable-star-energy.png",
+      "fileType": "png",
+      "mediaType": "image/png",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Retro style sprite (pixel art): collectable star energy",
+      "dimensions": {
+        "width": 24.0,
+        "height": 24.0,
+        "unit": "px"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "png",
+      "fileSize": 349,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/asset-registry.ts",
+        "tooling/sprite-art/designs.py"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "retro"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept."
+    },
+    {
+      "id": "images.retro.collectable-alien-laser",
+      "name": "retro collectable alien laser",
+      "path": "assets/images/styles/retro/collectable-alien-laser.png",
+      "fileType": "png",
+      "mediaType": "image/png",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Retro style sprite (pixel art): collectable alien laser",
+      "dimensions": {
+        "width": 24.0,
+        "height": 24.0,
+        "unit": "px"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "png",
+      "fileSize": 259,
       "transparency": true,
       "colourSpace": "sRGB",
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",

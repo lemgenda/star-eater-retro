@@ -196,6 +196,16 @@ Notes:
   level start stores it on the device too. The progress API is
   unchanged: the hangar's counters and capacities are still read and
   merged (never lowered), but the game no longer raises them.
+- Since v0.43.0 snapshots are `format` 2: they add the run's ship
+  component levels (spec Section 20.3). The game reads formats 1 and 2;
+  a format 1 snapshot derives its levels from its hull and capacities.
+  The Worker stores any format from 1 to 1,000 unchanged.
+- The hangar wire schema (`shared/progress-contract.ts`) bounds the
+  magazine and energy cell by their maximums in `data/arsenal.json`
+  (1,000 and 5,000) and the ship values by the pools' own maximums in
+  `data/endless.json`. Before v0.43.0 it capped the cell at 1,000 and the
+  ship values at their gain over the start, so a fully grown ship could
+  not sync.
 
 ## 7. Database
 

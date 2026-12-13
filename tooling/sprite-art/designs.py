@@ -396,6 +396,72 @@ def _token(arrow_up):
     return p
 
 
+def c_structural_element():
+    """A riveted girder: an I-beam with diagonal bracing."""
+    p = [('poly', rect(8, 14, 92, 28), 0.84, 1.1),
+         ('poly', rect(8, 72, 92, 86), 0.84, 1.1),
+         ('poly', rect(42, 28, 58, 72), 0.7, 1.0),
+         ('poly', [(14, 28), (24, 28), (44, 72), (34, 72)], 0.62, 0.9),
+         ('poly', [(76, 28), (86, 28), (66, 72), (56, 72)], 0.62, 0.9)]
+    for x in (16, 34, 50, 66, 84):
+        p.append(('ell', x, 21, 2.4, 2.4, 0.45, 1.2))
+        p.append(('ell', x, 79, 2.4, 2.4, 0.45, 1.2))
+    return p
+
+
+def c_armour_plate():
+    """Layered armour: two offset bevelled plates and a raised boss."""
+    outer = [(20, 8), (80, 8), (92, 24), (92, 66), (50, 94), (8, 66), (8, 24)]
+    inner = [(28, 20), (72, 20), (80, 30), (80, 60), (50, 80), (20, 60), (20, 30)]
+    return [('poly', outer, 0.66, 1.0), ('poly', inner, 0.84, 1.2),
+            ('ell', 50, 46, 10, 10, 0.95, 1.35),
+            ('line', [(20, 30), (80, 30)], 1.0, 0.4),
+            ('line', [(50, 56), (50, 80)], 1.0, 0.4)]
+
+
+def c_shield_generator():
+    """A generator core between two emitter rings."""
+    p = [('poly', rect(30, 20, 70, 80), 0.72, 1.0),
+         ('ell', 50, 20, 30, 10, 0.88, 1.2),
+         ('ell', 50, 80, 30, 10, 0.88, 1.2),
+         ('ell', 50, 50, 14, 14, 0.5, 1.1),
+         ('glow', 50, 50, 8, 8)]
+    for y in (36, 64):
+        p.append(('line', [(30, y), (70, y)], 1.0, 0.4))
+    return p
+
+
+def c_engine_parts():
+    """A thruster nozzle with a gear behind it."""
+    gear = circle_pts(36, 40, 28, n=24, jitter=[0.2 if i % 2 else 0 for i in range(24)])
+    return [('poly', gear, 0.66, 0.9),
+            ('ell', 36, 40, 10, 10, 0.45, 1.0),
+            ('poly', [(52, 44), (78, 36), (94, 26), (94, 90), (78, 80), (52, 72)], 0.86, 1.15),
+            ('line', [(78, 36), (78, 80)], 1.2, 0.4),
+            ('glow', 92, 58, 4, 22)]
+
+
+def c_star_energy():
+    """A star inside an energy drop."""
+    drop = sym_x([(50, 4), (30, 34), (16, 58), (20, 78), (34, 92), (50, 96)])
+    return [('poly', drop, 0.74, 1.0),
+            ('poly', star(50, 62, 24, 10), 1.0, 1.3),
+            ('glow', 50, 62, 6, 6)]
+
+
+def c_alien_laser():
+    """An alien emitter: a curved barrel with three prongs."""
+    body = [(10, 58), (30, 40), (60, 36), (80, 44), (80, 60), (60, 66), (30, 66)]
+    p = [('poly', body, 0.8, 1.0),
+         ('poly', [(80, 44), (96, 30), (92, 48)], 0.62, 1.1),
+         ('poly', [(80, 52), (98, 52), (80, 56)], 0.62, 1.1),
+         ('poly', [(80, 60), (96, 74), (92, 56)], 0.62, 1.1),
+         ('ell', 46, 52, 8, 8, 0.4, 1.2),
+         ('glow', 46, 52, 4, 4), ('glow', 96, 52, 3, 3),
+         ('line', [(30, 52), (36, 52)], 1.2, 0.4)]
+    return p
+
+
 SPRITES = {
     'player-avatar': player_avatar,
     'player-decal': player_decal,
@@ -424,6 +490,12 @@ SPRITES = {
     'collectable-battery-bank': c_battery_bank,
     'collectable-save-token': lambda: _token(False),
     'collectable-load-token': lambda: _token(True),
+    'collectable-structural-element': c_structural_element,
+    'collectable-armour-plate': c_armour_plate,
+    'collectable-shield-generator': c_shield_generator,
+    'collectable-engine-parts': c_engine_parts,
+    'collectable-star-energy': c_star_energy,
+    'collectable-alien-laser': c_alien_laser,
 }
 for shape, fn in [('rammer', enemy_rammer), ('shooter', enemy_shooter),
                   ('destroyer', enemy_destroyer), ('beam-shooter', enemy_beam_shooter)]:

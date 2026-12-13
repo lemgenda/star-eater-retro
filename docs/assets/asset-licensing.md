@@ -26,13 +26,15 @@ so.
 ## Drawn in This Repository
 
 - The 10 achievement badges: 16 x 16 pixel art (`crispEdges`).
-- 11 collectables: Ammo Storage, Battery Bank and Pack, Bullet and
-  Bullet Pack, Hull Plate, Save and Load Tokens, Shield Upgrade,
+- 17 collectables: Alien Laser, Ammo Storage, Armour Plate, Battery
+  Bank and Pack, Bullet and Bullet Pack, Engine Parts, Hull Plate, Save
+  and Load Tokens, Shield Generator, Shield Upgrade, Star Energy,
+  Structural Element,
   StarBlaster, Welding Set.
 - 3 HUD icons: ammo, Nose Beam, StarBlaster.
 - The player decal and the logo, plus the favicon, touch icon and app
   icon made from the logo.
-- The Retro and Futuristic sprite sets (43 files each, since v0.41.0),
+- The Retro and Futuristic sprite sets (49 files each, since v0.43.0),
   drawn by `tooling/sprite-art/` from shapes written for this project.
   No third-party art or image model went into them.
 

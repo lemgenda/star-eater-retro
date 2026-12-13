@@ -4,7 +4,9 @@
  * silently break the design. Hours are hours of Endless play.
  */
 import { describe, expect, it } from 'vitest';
-import type { SpawnTableItem } from '../../js/modules/config/spawn-tables.ts';
+import type { ComponentId } from '../../js/modules/config/endless-schema.ts';
+import { rarityItem, type SpawnTableItem } from '../../js/modules/config/spawn-tables.ts';
+import { upgradeRarity } from '../../js/modules/endless/components.ts';
 import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
 import { hitDamage } from '../../js/modules/endless/endless-damage.ts';
 import { campaignEnd, planLevel } from '../../js/modules/progression/level-planner.ts';
@@ -32,8 +34,6 @@ function item(kind: keyof typeof table.items): SpawnTableItem {
   return entry;
 }
 
-const hoursToMax = (kind: keyof typeof table.items, steps: number): number => (steps * appearanceInterval(item(kind))) / HOUR;
-
 function worldAtSector(sector: number): World {
   const w = newWorld({ mode: 'endless', startLevel: campaignEnd(cfg) + 1 });
   w.run.level = campaignEnd(cfg) + sector;
@@ -58,29 +58,37 @@ describe('economy: milestone hours (design Sections 2.1 and 2.2)', () => {
     expect(Math.max(...beam) / reactorPerHour).toBeLessThanOrEqual(11);
   });
 
-  it('pickups alone stay top-ups: under 5 percent of the fabricator income', () => {
+  // P-20 made Bullets and Ammo Boxes commoner: 6.5 percent measured in Stage 4 (spec 20.8).
+  it('pickups alone stay top-ups: under 10 percent of the fabricator income', () => {
     const c = cfg.rules.collectables.kinds;
     const pickupsPerHour =
       (c.bullet.amount * HOUR) / appearanceInterval(item('bullet')) +
       (c.bulletPack.amount * HOUR) / appearanceInterval(item('bulletPack'));
     expect(pickupsPerHour).toBeGreaterThan(0);
-    expect(pickupsPerHour / fabricatorPerHour).toBeLessThan(0.05);
+    expect(pickupsPerHour / fabricatorPerHour).toBeLessThan(0.1);
   });
 });
 
-describe('economy: upgrade grind lengths (design Section 2.3)', () => {
-  const mag = cfg.arsenal.starBlaster.magazine;
-  const energy = cfg.arsenal.noseBeam.energy;
-  const e = cfg.endless;
-  const cases = [
-    ['ammoStorage', (mag.maxCapacity - mag.unlockCapacity) / mag.storageStep, 4.7],
-    ['batteryBank', (energy.maxCapacity - energy.unlockCapacity) / energy.bankStep, 11.8],
-    ['hullPlate', (e.hull.max - e.hull.start) / e.hull.plateStep, 4.8],
-    ['shieldUpgrade', (e.shield.max - e.shield.start) / e.shield.upgradeStep, 5.9],
-  ] as const;
+/** Hours to take a component from level 0 to its maximum, each upgrade at its own rarity (spec 20.3). */
+function hoursToMaxComponent(id: ComponentId): number {
+  const def = cfg.endless.components[id];
+  let seconds = 0;
+  for (let k = 1; k <= def.steps; k++) seconds += appearanceInterval(rarityItem(cfg.rules.collectables, upgradeRarity(def, k), 1));
+  return seconds / HOUR;
+}
 
-  it.each(cases)('%s maxes out within 25 percent of the design target', (kind, steps, target) => {
-    const hours = hoursToMax(kind, steps);
+describe('economy: component grind lengths (spec 20.3, measured in Stage 4)', () => {
+  const cases: readonly (readonly [ComponentId, number])[] = [
+    ['structuralIntegrity', 1.5],
+    ['armourPlating', 2.3],
+    ['shieldGenerators', 2.15],
+    ['maneuveringThrusters', 2.3],
+    ['ammoMagazine', 2.75],
+    ['energyCell', 19.95],
+  ];
+
+  it.each(cases)('%s maxes out within 25 percent of %f hours', (id, target) => {
+    const hours = hoursToMaxComponent(id);
     expect(hours).toBeGreaterThan(target * 0.75);
     expect(hours).toBeLessThan(target * 1.25);
   });

@@ -305,8 +305,10 @@ Built in v0.42.0: `js/modules/endless/endless-run.ts` owns the run. Each
 Endless level start stores the run snapshot under the local key
 `endlessRun`; "Resume Endless run" restores it, and the confirmed "New
 Endless run" (`#dlg-new-run`) drops it. `run.resetMastery`
-(`data/endless.json`) is the D-03 switch. Run components and the
-`alienLaser` unlock arrive with Stages 4 and 6.
+(`data/endless.json`) is the D-03 switch. Built in v0.43.0: run
+components (`js/modules/endless/components.ts`), kept in the snapshot
+from format 2 on; a format 1 snapshot migrates its capacities to
+levels. The `alienLaser` unlock arrives with Stage 6.
 
 ### 4.3 Presentation Styles (Planned)
 

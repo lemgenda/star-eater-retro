@@ -4,6 +4,7 @@
  * two cannot drift.
  */
 import * as z from 'zod';
+import arsenalJson from '../data/arsenal.json' with { type: 'json' };
 import endlessJson from '../data/endless.json' with { type: 'json' };
 import gameJson from '../data/game.json' with { type: 'json' };
 import { gameModeSchema } from './leaderboard-contract.ts';
@@ -15,17 +16,21 @@ export type MasteryCounter = (typeof MASTERY_COUNTERS)[number];
 /** Upper bound for one stored counter; far above any real play. */
 const COUNTER_MAX = 1_000_000_000;
 const BADGES_MAX = 64;
-/** Magazine and energy cell sizes are small integers in data/arsenal.json; this is a loose ceiling. */
-const CAPACITY_MAX = 1000;
+/** The largest magazine and energy cell (data/arsenal.json). */
+const MAGAZINE_MAX = arsenalJson.starBlaster.magazine.maxCapacity;
+const ENERGY_MAX = arsenalJson.noseBeam.energy.maxCapacity;
 
 const shield = endlessJson.shield;
 const hull = endlessJson.hull;
 
-/** Ship upgrades are bounded by the pools' own maximums (data/endless.json). */
+/**
+ * Ship upgrades are the pools' absolute values (0 means the base value),
+ * bounded by the pools' own maximums (data/endless.json).
+ */
 const shipUpgradesWireSchema = z.object({
-  shieldMax: z.number().min(0).max(shield.max - shield.start),
-  shieldRegen: z.number().min(0).max(shield.maxRegen - shield.regen),
-  hullMax: z.number().min(0).max(hull.max - hull.start),
+  shieldMax: z.number().min(0).max(shield.max),
+  shieldRegen: z.number().min(0).max(shield.maxRegen),
+  hullMax: z.number().min(0).max(hull.max),
 });
 
 const counterSchema = z.int().min(0).max(COUNTER_MAX);
@@ -35,8 +40,8 @@ export const hangarWireSchema = z.object({
     Object.fromEntries(MASTERY_COUNTERS.map((c) => [c, counterSchema.default(0)])) as Record<MasteryCounter, z.ZodDefault<z.ZodInt>>,
   ),
   badges: z.array(z.string().min(1).max(32)).max(BADGES_MAX),
-  magazineCapacity: z.int().min(0).max(CAPACITY_MAX),
-  energyCapacity: z.int().min(0).max(CAPACITY_MAX),
+  magazineCapacity: z.int().min(0).max(MAGAZINE_MAX),
+  energyCapacity: z.int().min(0).max(ENERGY_MAX),
   ship: shipUpgradesWireSchema,
 });
 

@@ -145,6 +145,16 @@ export function buildConfig(raw: RawConfig): GameConfig {
   if (unlock.toLevel >= progression.endless.startLevel - 1) {
     issues.push('arsenal: StarBlaster unlock must end before the final boss level');
   }
+  const parts = endless.components;
+  if (parts.ammoMagazine.max !== arsenal.starBlaster.magazine.maxCapacity) {
+    issues.push('endless: ammoMagazine max must equal the magazine maxCapacity');
+  }
+  if (parts.energyCell.max !== arsenal.noseBeam.energy.maxCapacity) {
+    issues.push('endless: energyCell max must equal the energy maxCapacity');
+  }
+  if (parts.structuralIntegrity.base !== endless.hull.start || parts.structuralIntegrity.max !== endless.hull.max) {
+    issues.push('endless: structuralIntegrity must run from hull start to hull max');
+  }
   if (issues.length > 0) throw new ConfigError('cross-reference', issues);
 
   return {

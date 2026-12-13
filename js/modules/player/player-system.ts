@@ -9,6 +9,7 @@
 import { turnToward, wrapAngle } from '../core/math.ts';
 import { clampToArena } from '../world/arena.ts';
 import type { System, World } from '../world/types.ts';
+import { coastDrag } from '../endless/components.ts';
 
 /** The stick as a thrust command: length at most 1, mirrored while warped. */
 function thrustCommand(world: World): { x: number; y: number } {
@@ -36,7 +37,7 @@ function fly(world: World, dt: number): { x: number; y: number } {
   const push = p.thrust * physics.thrust;
   let vx = p.vel.x + (Math.cos(p.facing) * push + physics.gravity.x) * dt;
   let vy = p.vel.y + (Math.sin(p.facing) * push + physics.gravity.y) * dt;
-  const keep = Math.max(0, 1 - (amount > 0 ? physics.drag : physics.brakeDrag) * dt);
+  const keep = Math.max(0, 1 - (amount > 0 ? coastDrag(world, physics.drag) : physics.brakeDrag) * dt);
   vx *= keep;
   vy *= keep;
   const speed = Math.hypot(vx, vy);

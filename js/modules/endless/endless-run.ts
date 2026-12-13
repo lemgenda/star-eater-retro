@@ -17,11 +17,11 @@ import { EMPTY_HANGAR } from '../mastery/mastery-tracker.ts';
 import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 import { loadProfile, recordBadges, recordRun, toSnapshot } from '../profile/hangar-profile.ts';
-import { runSnapshotSchema, SNAPSHOT_FORMAT, type RunSnapshot } from '../saves/run-snapshot.ts';
+import { runSnapshotSchema, SNAPSHOT_FORMAT, snapshotFormatSchema, type RunSnapshot } from '../saves/run-snapshot.ts';
 import type { GameMode, HangarSnapshot, World } from '../world/types.ts';
 
 /** The mirror: the run's latest level start, or null right after a confirmed new run. */
-const mirrorSchema = z.object({ format: z.literal(SNAPSHOT_FORMAT), snapshot: runSnapshotSchema.nullable() });
+const mirrorSchema = z.object({ format: snapshotFormatSchema, snapshot: runSnapshotSchema.nullable() });
 
 /** How a run begins, which decides what it starts with. */
 export type RunStart = 'campaign' | 'newEndless' | 'resume';

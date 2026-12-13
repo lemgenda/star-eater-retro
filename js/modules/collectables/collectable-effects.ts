@@ -1,6 +1,7 @@
 /** The shared collectable factory and `collect`; effects live in pickup-effects.ts. */
 import type { CollectableKind } from '../config/schemas.ts';
 import type { Vec2 } from '../core/vec2.ts';
+import { componentOf, isMaxed } from '../endless/components.ts';
 import { addScore, registerComboPickup } from '../progression/scoring.ts';
 import { allocateId } from '../world/world.ts';
 import { PICKUP_EFFECTS } from './pickup-effects.ts';
@@ -30,6 +31,13 @@ export function spawnCollectable(
   return item;
 }
 
+/** An Endless component pickup whose component is already at its maximum has no effect: it is refused (spec 20.3). */
+function refuses(world: World, kind: CollectableKind): boolean {
+  if (world.run.mode !== 'endless') return false;
+  const part = componentOf(world.config.endless, kind);
+  return part !== undefined && isMaxed(world, part);
+}
+
 export const countOf = (world: World, kind: CollectableKind): number =>
   world.collectables.reduce((n, c) => n + (c.kind === kind && !c.dead ? 1 : 0), 0);
 
@@ -37,6 +45,10 @@ export const countOf = (world: World, kind: CollectableKind): number =>
 export function collect(world: World, item: CollectableState, swept = false): void {
   if (item.dead) return;
   item.dead = true;
+  if (refuses(world, item.kind)) {
+    world.events.enqueue('collectable:refused', { kind: item.kind, pos: { ...item.pos } });
+    return;
+  }
   const effect = PICKUP_EFFECTS[item.kind];
   const score = effect.apply(world, item);
   // Endless Mode has no star combo (design Section 5.4).

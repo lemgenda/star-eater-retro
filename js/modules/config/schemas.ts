@@ -354,6 +354,12 @@ export const COLLECTABLE_KINDS = [
   'batteryBank',
   'saveToken',
   'loadToken',
+  'structuralElement',
+  'armourPlate',
+  'shieldGenerator',
+  'engineParts',
+  'starEnergy',
+  'alienLaser',
 ] as const;
 export const collectableKindSchema = z.enum(COLLECTABLE_KINDS);
 
@@ -479,6 +485,12 @@ export const gameFileSchema = z.object({
       batteryBank: collectableDef,
       saveToken: collectableDef,
       loadToken: collectableDef,
+      structuralElement: collectableDef,
+      armourPlate: collectableDef,
+      shieldGenerator: collectableDef,
+      engineParts: collectableDef,
+      starEnergy: collectableDef,
+      alienLaser: collectableDef,
     }),
     blinkLast: positive,
     /** Kinds that chime and get an arena-edge marker while on the field. */
@@ -490,6 +502,11 @@ export const gameFileSchema = z.object({
       maxPerLevel: z.int().min(1),
     }),
     rarities: rarityTableSchema,
+    /**
+     * Rarities above `fromRarity` (spec 20.8, P-10):
+     * cooldown = `cooldown` x (r / fromRarity) ^ `exponent`, recovery = `product` / cooldown.
+     */
+    rarityFit: z.object({ fromRarity: z.literal(8), cooldown: positive, exponent: positive, product: positive }),
     spawnTable: spawnTableSchema,
     boss: z.object({
       bombEvery: positive,

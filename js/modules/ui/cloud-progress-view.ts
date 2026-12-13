@@ -13,7 +13,7 @@ import { ProgressApi } from '../accounts/progress-api.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 import { SaveWriter } from '../saves/save-writer.ts';
-import { runSnapshotSchema, SNAPSHOT_FORMAT, type RunSnapshot } from '../saves/run-snapshot.ts';
+import { runSnapshotSchema, snapshotFormatSchema, type RunSnapshot } from '../saves/run-snapshot.ts';
 import { byId, setText } from './dom.ts';
 import { t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
@@ -116,7 +116,7 @@ export class CloudProgressView {
   async resume(slot: SaveSlot): Promise<ResumableRun | null> {
     try {
       const resumed = await this.#api.resume(slot);
-      if (resumed.format !== SNAPSHOT_FORMAT) {
+      if (!snapshotFormatSchema.safeParse(resumed.format).success) {
         logger.warning('saves.unknownFormat', { slot, format: resumed.format });
         return null;
       }

@@ -27,12 +27,12 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-238 files, 4.38 MiB.
+256 files, 4.44 MiB.
 
 | Category            | Files | Of which                           |
 | ------------------- | ----- | ---------------------------------- |
 | Sound effects       | 75    | 25 sounds x Opus, AAC, MP3         |
-| Collectibles        | 51    | 17 base, 17 Retro, 17 Futuristic   |
+| Collectibles        | 69    | 23 base, 23 Retro, 23 Futuristic   |
 | HUD and gameplay UI | 16    | 13 Font Awesome, 3 drawn here      |
 | Enemies             | 48    | 4 kinds x 4 colours x 3 sets       |
 | Menus and modals    | 10    | Achievement badges, pixel art      |
@@ -44,7 +44,7 @@ Update the manifest in the same commit as any asset change.
 
 | Usage status | Files | Note                                           |
 | ------------ | ----- | ---------------------------------------------- |
-| active       | 236   | Loaded and shown or played                     |
+| active       | 254   | Loaded and shown or played                     |
 | duplicate    | 1     | `hud-top-star.svg` (same bytes as gold star)   |
 | unused       | 1     | The OFL text, kept because the licence says so |
 

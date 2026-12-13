@@ -1390,6 +1390,34 @@ between neighbouring integers (owner, D-06); a test pins rarities 1 to 8
 to today's values so existing spawns do not move. Rarities above 8 follow
 P-10.
 
+Implementation notes (v0.43.0, Stage 4):
+
+- The six components are `components` in `data/endless.json` (base,
+  max, steps, rarity range, collectable, whole); `loadConfig` refuses
+  data whose Ammo Magazine and Energy Cell maximums differ from
+  `data/arsenal.json` or whose Structural Integrity range differs from
+  the hull's start and maximum (`hull.max` is now 1,000). Levels are
+  `run.components`, run state of the one Endless run
+  (`js/modules/endless/components.ts`).
+- Decimal rarity: `rarityTiming` in `js/modules/config/spawn-tables.ts`,
+  with the P-10 fit as `collectables.rarityFit` in `data/game.json`.
+- A refused pickup raises `collectable:refused`; a raised level raises
+  `component:raised`, which shows a notice card and is spoken.
+- Armour Plating and Shield Generators are levels only until damage
+  resolution (Section 20.4, Stage 5).
+- An Endless run starts at the component bases: magazine 50 (was 20).
+  Hangar values from before the change map to the highest level they
+  reach and keep their exact size.
+- Save snapshots are format 2 and carry the levels; a format 1 snapshot
+  derives them from its hull and capacities. The mirror, the cloud slots
+  and the local Endless run read both formats.
+- Hours to each maximum, from the spawn model in
+  `tests/unit/balance.test.ts`: Structural Integrity 1.5, Shield
+  Generators 2.15, Armour Plating 2.3, Thrusters 2.3, Ammo Magazine
+  2.75, Energy Cell 19.95. The Energy Cell's 100 steps make it the one
+  long grind; the measured spawn totals are in
+  `docs/tracking/spawns-manifest.md`, Section 3.2.
+
 ### 20.4 Damage resolution (Endless)
 
 One function resolves all player damage in Endless: contact, bullets,
@@ -1424,6 +1452,16 @@ Goals: the pack's goals are recorded below but stay **provisional**.
 Stage 4 adds bot telemetry that reports the play time to each goal; the
 owner then sets the goals in `data/` (owner, D-07). With one run per
 player, a goal must be reachable within one long run.
+
+Telemetry (v0.43.0): `measureEndless` in `tests/helpers/telemetry.ts`
+runs the invincible scripted bot in Endless and extrapolates the minutes
+to each goal from the counter's rate. Over 30 minutes, seeds 1 to 3, at
+today's goals: the gun fires 18.3 shots a minute (range 9.1 h, fire
+interval 13.7 h, bullet speed 18.2 h, damage 22.8 h); the Ion Pulse
+counts 2.7 pulses a minute (radius 1.5 h, damage 2.5 h); Star Power
+counts 4.0 s a minute (aura radius 3.3 h, damage 4.9 h). The bot never
+fires the Nose Beam, so the beam goals have no estimate yet; that needs
+a bot that uses the beam, recorded as a gap for the owner.
 
 | Weapon     | Track               | Data id           | Pack goal | Values |
 | ---------- | ------------------- | ----------------- | --------- | ------ |
@@ -1501,6 +1539,11 @@ their next upgrade. Existing spawn priorities, the Quartermaster perk and
 the boss defeat drops keep working; the Quartermaster also works on
 decimal rarities. Planned collectable ids are listed in
 `docs/tracking/spawns-manifest.md`, Section 4.
+
+Built in v0.43.0 except `alienLaser`, which has its kind, art and names
+but no table entry until Stage 6. The P-20 rarities are in force, Star
+Energy is a consumable at rarity 4, and the Quartermaster moves only
+consumables; component pickups keep the rarity of their next level.
 
 ### 20.8 Approved proposals
 

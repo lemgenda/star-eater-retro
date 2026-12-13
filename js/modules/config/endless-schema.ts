@@ -6,6 +6,38 @@
  */
 import * as z from 'zod';
 import { fraction, nonNegative, positive, rarityLevel } from './schema-primitives.ts';
+import { collectableKindSchema } from './schemas.ts';
+
+/** Collectable components of the ship (spec 20.3), in display order. */
+export const COMPONENT_IDS = [
+  'structuralIntegrity',
+  'armourPlating',
+  'shieldGenerators',
+  'maneuveringThrusters',
+  'ammoMagazine',
+  'energyCell',
+] as const;
+export type ComponentId = (typeof COMPONENT_IDS)[number];
+
+/** Highest decimal rarity a component may reach (spec 20.3 tops out at 15). */
+const RARITY_CEILING = 20;
+
+/**
+ * A collectable component: its value runs from `base` at level 0 to `max`
+ * at level `steps`, one level per eligible pickup of `collectable`. The
+ * k-th upgrade has a rarity between `rarity[0]` and `rarity[1]`. `whole`
+ * values round half up (capacities, hull points; spec 20.8, P-06).
+ */
+const componentDef = z
+  .object({
+    base: nonNegative,
+    max: positive,
+    steps: z.int().min(1),
+    rarity: z.tuple([z.number().min(1).max(RARITY_CEILING), z.number().min(1).max(RARITY_CEILING)]),
+    collectable: collectableKindSchema,
+    whole: z.boolean(),
+  })
+  .refine((c) => c.max > c.base && c.rarity[1] >= c.rarity[0], { error: 'component range runs backwards' });
 
 export const PERK_IDS = ['salvager', 'capacitor', 'plating', 'magnet', 'quartermaster'] as const;
 export type PerkId = (typeof PERK_IDS)[number];
@@ -25,6 +57,11 @@ export const endlessFileSchema = z.object({
    * (owner, D-03); false restores the hangar that keeps them for every run.
    */
   run: z.object({ resetMastery: z.boolean() }),
+  components: z
+    .object(Object.fromEntries(COMPONENT_IDS.map((id) => [id, componentDef])) as Record<ComponentId, typeof componentDef>)
+    .refine((c) => new Set(Object.values(c).map((d) => d.collectable)).size === COMPONENT_IDS.length, {
+      error: 'two components share a collectable',
+    }),
   shield: z
     .object({
       start: positive,
@@ -34,6 +71,8 @@ export const endlessFileSchema = z.object({
       upgradeStep: positive,
       regenStep: positive,
       maxRegen: positive,
+      /** Shield HP one Star Energy restores, never beyond the maximum (P-09). */
+      starEnergyRestore: positive,
     })
     .refine((s) => s.max >= s.start && s.maxRegen >= s.regen, { error: 'maximum below start' }),
   hull: z
@@ -70,12 +109,9 @@ export const endlessFileSchema = z.object({
     blueStar: endlessItem,
     weldingSet: endlessItem,
     bullet: endlessItem,
-    ammoStorage: endlessItem,
     batteryPack: endlessItem,
     bulletPack: endlessItem,
-    batteryBank: endlessItem,
-    hullPlate: endlessItem,
-    shieldUpgrade: endlessItem,
+    starEnergy: endlessItem,
     /** Account tokens (accounts design Section 6.2); they spawn only for signed-in Aces. */
     saveToken: endlessItem,
     loadToken: endlessItem,

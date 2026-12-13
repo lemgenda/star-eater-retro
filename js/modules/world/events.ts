@@ -6,7 +6,7 @@ import type {
   EnemyTypeId,
   RewardId,
 } from '../config/schemas.ts';
-import type { PerkId, PerkOfferReason } from '../config/endless-schema.ts';
+import type { ComponentId, PerkId, PerkOfferReason } from '../config/endless-schema.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { ChosenAttack, EntityId, FlowPhase, NoseBeamStatus, PowerStatus } from './types.ts';
 
@@ -45,6 +45,10 @@ export interface GameEvents {
     swept: boolean;
   };
   'collectable:expired': { kind: CollectableKind };
+  /** Touched while its component is already at its maximum: taken off the field with no effect (spec 20.3). */
+  'collectable:refused': { kind: CollectableKind; pos: Vec2 };
+  /** A collectable component rose one level (spec 20.3). */
+  'component:raised': { id: ComponentId; level: number; value: number };
   /** Taken off the field uncollected by a clear or a boss defeat (Gold Stars, Azure Bombs). */
   'collectable:removed': { kind: CollectableKind };
   'powerup:changed': { id: PowerUpId; status: PowerStatus | 'passive' };

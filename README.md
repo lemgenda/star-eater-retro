@@ -34,6 +34,149 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.43.0] - 2026-12-13
+
+#### Features & Architecture (v0.43.0)
+
+- **[FEAT] Endless: Collectable Ship Components (Prompt Pack Stage 4)**
+  (`js/modules/endless/components.ts`, `data/endless.json`,
+  `js/modules/config/endless-schema.ts`,
+  `js/modules/collectables/pickup-effects.ts`,
+  `js/modules/collectables/spawn-rules.ts`)
+  - **Mechanism**: six components (Structural Integrity, Armour Plating,
+    Shield Generators, Maneuvering Thrusters, Ammo Magazine, Energy
+    Cell) live in `run.components`. Each eligible pickup calls
+    `raiseComponent`, which raises one level and applies `valueAt`:
+    `base + (max - base) x level / steps`, whole values rounded half up
+    (magazine 98, 145, 193; cell 100, 149, 199; hull 190, 280).
+    Capacities never refill; the hull grows with its new plating fitted.
+    Thrusters set the coasting drag to `drag / (1 - value)` (1.2 to 2.4)
+    through `coastDrag` in `player-system.ts`. Armour Plating and Shield
+    Generators are levels only until Stage 5.
+  - **Control Planes**: in-game pickups; `component:raised` shows a
+    notice card (`notice.component`) and is spoken.
+  - **Invariants & Config**: `components` in `data/endless.json` (base,
+    max, steps, rarity range, collectable, whole). `loadConfig` refuses
+    an Ammo Magazine or Energy Cell maximum that differs from
+    `data/arsenal.json`, or a Structural Integrity range that differs
+    from `hull.start` and `hull.max` (now 1,000). `COMPONENT_IDS` is the
+    one list of ids.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Collectables: Decimal Rarity, Eligibility and Refusal**
+  (`js/modules/config/spawn-tables.ts`,
+  `js/modules/collectables/spawn-item.ts`,
+  `js/modules/collectables/collectable-effects.ts`, `data/game.json`)
+  - **Mechanism**: `rarityTiming` reads rarities 1 to 8 from the table,
+    interpolates decimals in log space (7.5: 396.9 s, 1.43) and above 8
+    uses `collectables.rarityFit`: `cooldown = 450 x (r / 8) ^ 1.76`,
+    `recovery = 540 / cooldown` (9: 553.7 s; 12: 918.6 s; 15: 1,360.5
+    s). A component's pickup rolls at `upgradeRarity` of its next level.
+    A maxed component's pickup fails the `componentCanRise` spawn rule,
+    and `collect` refuses one already on the field with
+    `collectable:refused` and no effect.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `collectables.rarityFit` in
+    `data/game.json`. The P-20 rarities in `data/endless.json`: Welding
+    Set 2, Bullet 2, Bullet Pack 5, Battery Pack 5. Ammo Storage and
+    BatteryBank keep their fixed campaign steps (P-19).
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Collectables: Six New Kinds With Art in Every Style**
+  (`js/modules/config/schemas.ts`, `assets/images/design/`,
+  `assets/images/styles/`, `tooling/sprite-art/designs.py`,
+  `docs/assets/asset-manifest.json`)
+  - **Mechanism**: `structuralElement`, `armourPlate`,
+    `shieldGenerator`, `engineParts`, `starEnergy` (restores
+    `shield.starEnergyRestore`, 50) and `alienLaser` join
+    `COLLECTABLE_KINDS`, each with a base SVG, a Retro PNG and a
+    Futuristic WebP drawn by the sprite generator, a colour, a sound
+    and English and Croatian component names. `alienLaser` is not in any
+    spawn table until Stage 6.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: 18 manifest entries (256 files, 4.44 MiB);
+    `starEnergy` is a Quartermaster consumable.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Saves: Snapshot Format 2**
+  (`js/modules/saves/run-snapshot.ts`,
+  `js/modules/endless/endless-run.ts`,
+  `js/modules/ui/cloud-progress-view.ts`)
+  - **Mechanism**: `SNAPSHOT_FORMAT` is 2 and the snapshot carries
+    `components`. `snapshotFormatSchema` accepts formats 1 and 2 in the
+    local run mirror and the cloud slots; a format 1 snapshot gets
+    levels from `componentsFromValues` (the highest level each hull or
+    capacity reaches) and keeps its exact values.
+  - **Control Planes**: "Resume Endless run", Load game.
+  - **Invariants & Config**: older hangar values map the same way when
+    a run starts or enters Endless (`fitComponents`).
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Tests: D-07 Bot Telemetry**
+  (`tests/helpers/telemetry.ts`, `tests/integration/telemetry.test.ts`)
+  - **Mechanism**: `measureEndless(seed, minutes)` runs the invincible
+    bot in Endless, tallies spawned, collected, expired and refused
+    pickups and extrapolates the minutes to every mastery goal. Over 30
+    minutes, seeds 1 to 3: 18.3 shots, 2.7 Ion Pulses and 4.0 Star Power
+    seconds a minute; the gun's goals land at 9.1 to 22.8 hours. The
+    spawn manifest's Endless totals were re-measured with it.
+  - **Control Planes**: `npm run test`.
+  - **Invariants & Config**: a test tool, never imported by the game.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.43.0)
+
+- **[PATHOLOGY-NEW] A Fully Grown Ship Could Not Sync to the Cloud**
+  (`shared/progress-contract.ts`)
+  - **Symptom / Recognition**: `hangarWireSchema` rejected a hangar with
+    an energy cell above 1,000 or a hull, shield or regeneration at its
+    maximum, so `PUT /progress` failed for exactly the players who had
+    played longest.
+  - **Root Cause**: the cell shared the magazine's hard-coded ceiling of
+    1,000 (the data allows 5,000), and the ship bounds were the gain
+    over the start (`hull.max - hull.start`) while the game sends the
+    pools' absolute values.
+  - **Remediation**: the bounds read `data/arsenal.json` and the pools'
+    absolute maximums in `data/endless.json`, so they follow the data.
+  - **Verification**: `tests/unit/components.test.ts`, "accepts a fully
+    upgraded ship and the largest magazine and cell".
+
+#### Boundaries & Negative Constraints (v0.43.0)
+
+- **[BOUNDARY] Collectables: Hull Plate and Shield Upgrade Retired**
+  (`data/endless.json`, `js/modules/collectables/pickup-effects.ts`)
+  - **Limitation**: neither spawns any more (P-15). Their kinds, effects
+    and art stay registered so older hangars, saves and statistics keys
+    still load.
+  - **Enforcement**: absent from `collectables` in `data/endless.json`;
+    "keep Hull Plate and Shield Upgrade out of the Endless table".
+
+- **[BOUNDARY] Balance: Changed Guard Values**
+  (`tests/unit/balance.test.ts`)
+  - **Limitation**: P-20 makes Bullets and Ammo Boxes commoner: pickups
+    now bring 6.5 % of the fabricator's bullets, so the top-up guard
+    moves from 5 % to 10 %. The four upgrade grind cases are replaced by
+    one per component (1.5 to 19.95 hours to the maximum). An Endless
+    run starts with a 50-bullet magazine (was 20).
+  - **Enforcement**: `tests/unit/balance.test.ts`, component grind
+    lengths within 25 % of the measured values.
+
+- **[BOUNDARY] Telemetry: No Nose Beam Estimate**
+  (`tests/helpers/telemetry.ts`)
+  - **Limitation**: the scripted bot never fires the Nose Beam, so the
+    beam goals have no time estimate; the owner's D-07 goal setting for
+    the beam needs a bot that uses it.
+  - **Enforcement**: the report gives `Infinity` minutes for a counter
+    that never moved.
+
+#### Terminology & Glossary (v0.43.0)
+
+- **[TERM] Component level**: how many eligible pickups a ship
+  component has taken this run, 0 to its steps (`run.components`).
+- **[TERM] Refused pickup**: a component pickup touched while its
+  component is at the maximum; it disappears with no effect
+  (`collectable:refused`).
+
 ### [v0.42.0] - 2026-12-13
 
 #### Features & Architecture (v0.42.0)

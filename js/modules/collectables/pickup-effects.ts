@@ -8,6 +8,8 @@ import { TOKEN_MAX, type TokenKind } from '../../../shared/progress-contract.ts'
 import type { CollectableKind } from '../config/schemas.ts';
 import { damageBoss } from '../combat/damage.ts';
 import { repairHull, upgradeHull, upgradeShield } from '../combat/health-pool.ts';
+import { raiseComponent } from '../endless/components.ts';
+import type { ComponentId } from '../config/endless-schema.ts';
 import { cancelAttack } from '../enemies/attacks.ts';
 import { addEnergy, growEnergy } from '../weapons/energy-cell.ts';
 import { addBullets, equipBlaster, growMagazine } from '../weapons/magazine.ts';
@@ -36,6 +38,32 @@ const scoring = (world: World) => world.config.rules.scoring;
 /** Ship pickups only act in Endless Mode, where the shield and hull exist. */
 function withHealth(world: World, change: (pool: HealthPool) => void): void {
   if (world.player.health !== null) change(world.player.health);
+}
+
+/** A ship component pickup: one level more (refused at the maximum before it gets here). */
+function component(id: ComponentId): PickupEffect {
+  return {
+    combo: false,
+    apply: (world) => {
+      raiseComponent(world, id);
+      return 0;
+    },
+  };
+}
+
+/**
+ * Ammo Storage and BatteryBank are component pickups in Endless Mode and
+ * the old fixed steps in the campaign.
+ */
+function capacity(id: 'ammoMagazine' | 'energyCell', campaign: (world: World) => void): PickupEffect {
+  return {
+    combo: false,
+    apply: (world) => {
+      if (world.run.mode === 'endless') raiseComponent(world, id);
+      else campaign(world);
+      return 0;
+    },
+  };
 }
 
 /** Count a token in the run and tell the session, which reports it to the account. */
@@ -109,13 +137,7 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
       return 0;
     },
   },
-  ammoStorage: {
-    combo: false,
-    apply: (world) => {
-      growMagazine(world);
-      return 0;
-    },
-  },
+  ammoStorage: capacity('ammoMagazine', growMagazine),
   bulletPack: {
     combo: false,
     apply: (world) => {
@@ -130,13 +152,7 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
       return 0;
     },
   },
-  batteryBank: {
-    combo: false,
-    apply: (world) => {
-      growEnergy(world);
-      return 0;
-    },
-  },
+  batteryBank: capacity('energyCell', growEnergy),
   weldingSet: {
     combo: false,
     apply: (world) => {
@@ -166,4 +182,19 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   },
   saveToken: { combo: false, apply: (world) => collectToken(world, 'save') },
   loadToken: { combo: false, apply: (world) => collectToken(world, 'load') },
+  structuralElement: component('structuralIntegrity'),
+  armourPlate: component('armourPlating'),
+  shieldGenerator: component('shieldGenerators'),
+  engineParts: component('maneuveringThrusters'),
+  starEnergy: {
+    combo: false,
+    apply: (world) => {
+      withHealth(world, (pool) => {
+        pool.shield = Math.min(pool.shieldMax, pool.shield + world.config.endless.shield.starEnergyRestore);
+      });
+      return 0;
+    },
+  },
+  /** The Alien Laser arrives with weapon mastery (spec 20.5, Stage 6); until then it does nothing and never spawns. */
+  alienLaser: { combo: false, apply: () => 0 },
 };

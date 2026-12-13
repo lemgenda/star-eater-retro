@@ -21,6 +21,12 @@ describe('pickup effect registry', () => {
       'shieldUpgrade',
       'saveToken',
       'loadToken',
+      'structuralElement',
+      'armourPlate',
+      'shieldGenerator',
+      'engineParts',
+      'starEnergy',
+      'alienLaser',
     ]);
   });
 });

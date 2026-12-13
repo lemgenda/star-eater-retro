@@ -60,27 +60,33 @@ Sizes are on disk; SVG sizes are `viewBox` units.
 
 ## Collectibles
 
-17 files, 8.2 KB.
+23 files, 10.1 KB.
 
-| File                             | Size   | Box       | Licence |
-| -------------------------------- | ------ | --------- | ------- |
-| `collectable-ammo-storage.svg`   | 0.4 KB | 640 x 640 | own     |
-| `collectable-azure-bomb.svg`     | 1.0 KB | 640 x 640 | FA      |
-| `collectable-battery-bank.svg`   | 0.3 KB | 640 x 640 | own     |
-| `collectable-battery-pack.svg`   | 0.2 KB | 640 x 640 | own     |
-| `collectable-blue-star.svg`      | 0.7 KB | 640 x 640 | FA      |
-| `collectable-bullet-pack.svg`    | 0.3 KB | 640 x 640 | own     |
-| `collectable-bullet.svg`         | 0.2 KB | 640 x 640 | own     |
-| `collectable-gold-star.svg`      | 0.7 KB | 640 x 640 | FA      |
-| `collectable-green-star.svg`     | 0.7 KB | 640 x 640 | FA      |
-| `collectable-hull-plate.svg`     | 0.4 KB | 640 x 640 | own     |
-| `collectable-load-token.svg`     | 0.4 KB | 576 x 512 | own     |
-| `collectable-purple-star.svg`    | 0.7 KB | 640 x 640 | FA      |
-| `collectable-red-rocket.svg`     | 0.9 KB | 640 x 640 | FA      |
-| `collectable-save-token.svg`     | 0.4 KB | 448 x 512 | own     |
-| `collectable-shield-upgrade.svg` | 0.2 KB | 640 x 640 | own     |
-| `collectable-star-blaster.svg`   | 0.4 KB | 640 x 640 | own     |
-| `collectable-welding-set.svg`    | 0.3 KB | 640 x 640 | own     |
+| File                                 | Size   | Box       | Licence |
+| ------------------------------------ | ------ | --------- | ------- |
+| `collectable-alien-laser.svg`        | 0.3 KB | 640 x 640 | own     |
+| `collectable-ammo-storage.svg`       | 0.4 KB | 640 x 640 | own     |
+| `collectable-armour-plate.svg`       | 0.3 KB | 640 x 640 | own     |
+| `collectable-azure-bomb.svg`         | 1.0 KB | 640 x 640 | FA      |
+| `collectable-battery-bank.svg`       | 0.3 KB | 640 x 640 | own     |
+| `collectable-battery-pack.svg`       | 0.2 KB | 640 x 640 | own     |
+| `collectable-blue-star.svg`          | 0.7 KB | 640 x 640 | FA      |
+| `collectable-bullet-pack.svg`        | 0.3 KB | 640 x 640 | own     |
+| `collectable-bullet.svg`             | 0.2 KB | 640 x 640 | own     |
+| `collectable-engine-parts.svg`       | 0.3 KB | 640 x 640 | own     |
+| `collectable-gold-star.svg`          | 0.7 KB | 640 x 640 | FA      |
+| `collectable-green-star.svg`         | 0.7 KB | 640 x 640 | FA      |
+| `collectable-hull-plate.svg`         | 0.4 KB | 640 x 640 | own     |
+| `collectable-load-token.svg`         | 0.4 KB | 576 x 512 | own     |
+| `collectable-purple-star.svg`        | 0.7 KB | 640 x 640 | FA      |
+| `collectable-red-rocket.svg`         | 0.9 KB | 640 x 640 | FA      |
+| `collectable-save-token.svg`         | 0.4 KB | 448 x 512 | own     |
+| `collectable-shield-generator.svg`   | 0.3 KB | 640 x 640 | own     |
+| `collectable-shield-upgrade.svg`     | 0.2 KB | 640 x 640 | own     |
+| `collectable-star-blaster.svg`       | 0.4 KB | 640 x 640 | own     |
+| `collectable-star-energy.svg`        | 0.3 KB | 640 x 640 | own     |
+| `collectable-structural-element.svg` | 0.4 KB | 640 x 640 | own     |
+| `collectable-welding-set.svg`        | 0.3 KB | 640 x 640 | own     |
 
 ## HUD and Gameplay UI
 

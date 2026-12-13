@@ -116,12 +116,13 @@ describe('run perks (design Section 8)', () => {
 
   it('Quartermaster makes consumables one rarity step commoner, not upgrades', () => {
     const w = endlessWorld();
-    const before = spawnItem(w, 'bullet');
+    const before = spawnItem(w, 'bulletPack');
+    const upgrade = spawnItem(w, 'structuralElement');
     w.run.perks.quartermaster = 1;
-    const after = spawnItem(w, 'bullet');
+    const after = spawnItem(w, 'bulletPack');
     expect(after?.rarity).toBe((before?.rarity ?? 0) - 1);
-    expect(after?.cooldown).toBe(cfg.rules.collectables.rarities['3'].cooldown);
-    expect(spawnItem(w, 'hullPlate')).toEqual(cfg.spawnTables.endless.items.hullPlate);
+    expect(after?.cooldown).toBe(cfg.rules.collectables.rarities['4'].cooldown);
+    expect(spawnItem(w, 'structuralElement')).toEqual(upgrade);
   });
 
   it('never applies in the campaign', () => {

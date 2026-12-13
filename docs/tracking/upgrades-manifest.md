@@ -165,14 +165,16 @@ the best value of every beam track (`wingBeamStats`).
 
 | Upgrade         | Effect                   | Cap       | Persistence |
 | --------------- | ------------------------ | --------- | ----------- |
-| `hullPlate`     | Hull max +10, filled     | 500       | hangar      |
+| `hullPlate`     | Hull max +10, filled     | 1,000     | hangar      |
 | `shieldUpgrade` | Shield +10, regen +0.4/s | 500, 20/s | hangar      |
 | `weldingSet`    | Repairs 30 hull          | hull max  | run         |
+| `starEnergy`    | Restores 50 shield       | max       | run         |
 
 - Start values: shield 100 regenerating 4/s after 3 s without damage;
   hull 100, which never regenerates.
-- Steps to the cap: 40 Hull Plates; 40 Shield Upgrades for capacity, 40
-  for regeneration (each upgrade does both).
+- Since v0.43.0 neither `hullPlate` nor `shieldUpgrade` spawns (P-15):
+  the hull grows through Structural Integrity (Section 2.6). Their
+  effects stay registered, so an old hangar value still loads.
 - A continue fits a full shield and hull, keeping every upgrade.
 
 ### 2.5 Capacity
@@ -182,12 +184,44 @@ the best value of every beam track (`wingBeamStats`).
 | `ammoStorage` | Magazine +20    | 1,000 | hangar      |
 | `batteryBank` | Energy cell +50 | 5,000 | hangar      |
 
+These fixed steps are the campaign's (P-19). In Endless both pickups
+raise the `ammoMagazine` and `energyCell` components (Section 2.6).
+
 Refills that are not upgrades, listed for completeness: Ammo Fabricator
 (1 bullet per 2 s while the magazine has room), kill scrap, `bullet`
 (+1), `bulletPack` (+5), reactor (2 energy per second while the beam is
 not firing) and `batteryPack` (+50).
 
-### 2.6 Run Perks (Perk)
+### 2.6 Ship Components (Component)
+
+Built in v0.43.0: `js/modules/endless/components.ts`, numbers in
+`components` of `data/endless.json` (spec 20.3). Each eligible pickup
+raises its component one level; a component at its maximum stops
+spawning its pickup and refuses one already on the field. Capacity
+upgrades never refill. The levels are **run** state: they live in the
+Endless run snapshot (format 2) and reset with a new run.
+
+| Component id           | Value per level              | Steps | Rarity  |
+| ---------------------- | ---------------------------- | ----- | ------- |
+| `structuralIntegrity`  | Hull max 100 to 1,000 HP     | 10    | 4 to 12 |
+| `armourPlating`        | 0 to 9 (damage from Stage 5) | 10    | 6 to 15 |
+| `shieldGenerators`     | DA 1 to 10 (from Stage 5)    | 10    | 5 to 15 |
+| `maneuveringThrusters` | Drift cut 0 to 50 %          | 10    | 6 to 15 |
+| `ammoMagazine`         | Magazine 50 to 1,000         | 20    | 3 to 12 |
+| `energyCell`           | Energy cell 50 to 5,000      | 100   | 4 to 15 |
+
+- Collectables: `structuralElement`, `armourPlate`, `shieldGenerator`,
+  `engineParts`, `ammoStorage`, `batteryBank`.
+- Whole values round half up (P-06): magazine 98, 145, 193, ...;
+  cell 100, 149, 199, ...; hull 190, 280, ... (P-08).
+- Thrusters set the coasting drag to `drag / (1 - value)`: 1.2 to 2.4
+  (P-05); braking drag does not change.
+- Hours of play to each maximum, from the spawn model in
+  `tests/unit/balance.test.ts`: Structural Integrity 1.5, Shield
+  Generators 2.15, Armour Plating and Thrusters 2.3, Ammo Magazine
+  2.75, Energy Cell 19.95.
+
+### 2.7 Run Perks (Perk)
 
 In the intro of level 76 (while no perk is held, `perks.atStart`) and
 after each beaten mini-boss (levels 90, 105, 120, ...) the game offers up
@@ -224,21 +258,10 @@ plan: components, capacities, unlocks and mastery become **run** state
 of the one Endless run (D-02, D-03), and the hangar's ship upgrades,
 capacities and counters are retired.
 
-### 3.1 Collectable Components (Planned)
+### 3.1 Collectable Components (Built)
 
-| Component id           | Effect per level            | Steps | Rarity  |
-| ---------------------- | --------------------------- | ----- | ------- |
-| `structuralIntegrity`  | Hull max 100 to 1,000 HP    | 10    | 4 to 12 |
-| `armourPlating`        | Hull damage reduction, P-04 | 10    | 6 to 15 |
-| `shieldGenerators`     | Absorption DA 1 to 10       | 10    | 5 to 15 |
-| `maneuveringThrusters` | Drift reduction 0 to 50 %   | 10    | 6 to 15 |
-| `ammoMagazine`         | Magazine 50 to 1,000        | 20    | 3 to 12 |
-| `energyCell`           | Energy cell 50 to 5,000     | 100   | 4 to 15 |
-
-`hullPlate` and `shieldUpgrade` are planned to retire into
-`structuralIntegrity` and `shieldGenerators` (P-15). `ammoStorage` and
-`batteryBank` stay as the collectables of `ammoMagazine` and
-`energyCell`.
+Built in v0.43.0; see Section 2.6. What remains planned is the damage
+effect of `armourPlating` and `shieldGenerators` (Stage 5).
 
 ### 3.2 Mastery Components (Planned)
 

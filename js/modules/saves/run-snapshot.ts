@@ -8,15 +8,25 @@
  */
 import * as z from 'zod';
 import { MASTERY_COUNTERS, type MasteryCounter, type TokenPurse } from '../../../shared/progress-contract.ts';
-import { PERK_IDS } from '../config/endless-schema.ts';
+import { COMPONENT_IDS, PERK_IDS } from '../config/endless-schema.ts';
+import { componentsFromValues, noComponents } from '../endless/components.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { collectableKindSchema, rewardIdSchema } from '../config/schemas.ts';
 import { startLevel } from '../progression/level-flow.ts';
 import type { GameMode, HangarSnapshot, SimulationOptions, World } from '../world/types.ts';
 import { createWorld, newPower, newSpawnTable } from '../world/world.ts';
 
-/** Bump when the snapshot shape changes; older formats need a migration step. */
-export const SNAPSHOT_FORMAT = 1;
+/**
+ * Bump when the snapshot shape changes; older formats need a migration step.
+ * Format 2 adds the ship component levels (spec 20.3); a format 1 snapshot
+ * has none, and `restoreRun` derives them from its capacities.
+ */
+export const SNAPSHOT_FORMAT = 2;
+/** The oldest format this build still reads. */
+const OLDEST_SNAPSHOT_FORMAT = 1;
+
+/** The snapshot formats this build can restore: format 1 up to the current one. */
+export const snapshotFormatSchema = z.int().min(OLDEST_SNAPSHOT_FORMAT).max(SNAPSHOT_FORMAT);
 
 const count = z.number().min(0);
 const modeSchema = z.enum(['campaign', 'endless']);
@@ -34,6 +44,8 @@ export const runSnapshotSchema = z.object({
   playTime: count,
   unlocks: z.array(rewardIdSchema),
   perks: z.partialRecord(z.enum(PERK_IDS), z.int().min(0)),
+  /** Format 2: ship component levels. Absent in format 1. */
+  components: z.partialRecord(z.enum(COMPONENT_IDS), z.int().min(0)).optional(),
   streak: z.int().min(0),
   purpleDue: z.int().min(0),
   sectorTime: count,
@@ -83,6 +95,7 @@ export function captureRun(world: World): RunSnapshot {
     playTime: run.playTime,
     unlocks: [...run.unlocks],
     perks: { ...run.perks },
+    components: { ...run.components },
     streak: run.streak,
     purpleDue: run.purpleDue,
     sectorTime: run.sectorTime,
@@ -107,6 +120,29 @@ export function captureRun(world: World): RunSnapshot {
       health: h === null ? null : { shield: h.shield, shieldMax: h.shieldMax, shieldRegen: h.shieldRegen, hull: h.hull, hullMax: h.hullMax },
     },
   };
+}
+
+type Levels = NonNullable<RunSnapshot['components']>;
+
+/** Stored levels clamped to each component's steps. */
+function clampLevels(config: GameConfig, levels: Levels): Levels {
+  return Object.fromEntries(
+    Object.entries(levels).map(([id, level]) => [id, Math.min(level, config.endless.components[id as keyof Levels].steps)]),
+  );
+}
+
+/**
+ * Format 1 to 2: levels for the snapshot's hull and capacities, which the
+ * snapshot itself still restores exactly. A campaign snapshot has
+ * none: its capacities grow by the campaign's own steps.
+ */
+function migrateComponents(config: GameConfig, snap: RunSnapshot): World['run']['components'] {
+  if (snap.mode === 'campaign') return noComponents();
+  return componentsFromValues(config.endless, {
+    hullMax: snap.player.health?.hullMax ?? 0,
+    magazineCapacity: snap.arsenal.capacity,
+    energyCapacity: snap.arsenal.energyCapacity,
+  });
 }
 
 export interface RestoreOptions {
@@ -142,6 +178,7 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
   run.playTime = snap.playTime;
   run.unlocks = new Set(snap.unlocks);
   run.perks = { ...snap.perks };
+  run.components = snap.components === undefined ? migrateComponents(config, snap) : { ...run.components, ...clampLevels(config, snap.components) };
   run.streak = snap.streak;
   run.purpleDue = snap.purpleDue;
   run.sectorTime = snap.sectorTime;
