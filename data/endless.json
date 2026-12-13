@@ -1,4 +1,5 @@
 {
+  "run": { "resetMastery": true },
   "shield": {
     "start": 100,
     "max": 500,

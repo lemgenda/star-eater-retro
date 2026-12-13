@@ -190,6 +190,12 @@ Notes:
   overwrites the other.
 - A save made on game version N loads only while its `format` is known;
   older formats are migrated like the hangar profile.
+- Since v0.42.0 a player has one Endless run (game design spec,
+  Section 20.2). The `auto-endless` slot and the manual slots hold
+  snapshots of that run; loading one replaces the run, and the next
+  level start stores it on the device too. The progress API is
+  unchanged: the hangar's counters and capacities are still read and
+  merged (never lowered), but the game no longer raises them.
 
 ## 7. Database
 

@@ -2,12 +2,12 @@
  * The Hangar screen (design Section 6 and 7): every mastery track with its
  * campaign value, its current Endless value, its best value at the
  * milestone, progress with the uses still needed, and the badge, read from
- * the hangar profile.
+ * the current Endless run and the badges earned (spec 20.2).
  */
 import type { GameConfig } from '../config/game-config.ts';
 import { masteryFraction, masteryValue } from '../mastery/mastery-curve.ts';
 import { masteryTracks, milestonesFor, type MasteryMilestone, type MasteryTrackRef } from '../mastery/mastery-tracks.ts';
-import type { HangarProfile } from '../profile/hangar-profile.ts';
+import type { HangarSnapshot } from '../world/types.ts';
 import { byId, make, setText } from './dom.ts';
 import { getLocale, isStringKey, t } from './i18n.ts';
 
@@ -32,9 +32,9 @@ export class HangarModal {
   readonly #summary = byId('hangar-summary', HTMLElement);
   readonly #tables = byId('hangar-tables', HTMLElement);
   readonly #config: GameConfig;
-  readonly #profile: () => HangarProfile;
+  readonly #profile: () => HangarSnapshot;
 
-  constructor(config: GameConfig, profile: () => HangarProfile) {
+  constructor(config: GameConfig, profile: () => HangarSnapshot) {
     this.#config = config;
     this.#profile = profile;
   }
@@ -67,7 +67,7 @@ export class HangarModal {
     return isStringKey(key) ? t(key, params) : key;
   }
 
-  #table(owner: string, refs: readonly MasteryTrackRef[], profile: HangarProfile): HTMLElement {
+  #table(owner: string, refs: readonly MasteryTrackRef[], profile: HangarSnapshot): HTMLElement {
     const count = new Intl.NumberFormat(getLocale());
     const exponent = this.#config.arsenal.masteryExponent;
     const uses = profile.counters[refs[0]?.counter ?? 'blasterShots'];
@@ -117,7 +117,7 @@ export class HangarModal {
   }
 
   /** A badge that grows no stat, such as the Dual Laser. */
-  #milestoneRow(ms: MasteryMilestone, uses: number, profile: HangarProfile): HTMLElement {
+  #milestoneRow(ms: MasteryMilestone, uses: number, profile: HangarSnapshot): HTMLElement {
     const earned = profile.badges.includes(ms.badge);
     const name = make('th', this.#label(`hangar.milestone.${ms.badge}`));
     name.scope = 'row';

@@ -8,11 +8,11 @@ import type { GameConfig } from '../config/game-config.ts';
 import { StateMachine } from '../core/state-machine.ts';
 import type { FinishedRun, LeaderboardService, SubmitOutcome } from '../leaderboard/leaderboard-service.ts';
 import { updateMeta } from '../persistence/meta-progress.ts';
-import { loadProfile, recordRun, toSnapshot } from '../profile/hangar-profile.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 import { canContinue, continueFromCheckpoint, enterEndless, jumpToLevel } from '../progression/level-flow.ts';
 import type { PerkId, PerkOfferReason } from '../config/endless-schema.ts';
 import { choosePerk } from '../endless/perks.ts';
+import { hangarForRun, keepRunProgress, runStartOf, saveEndlessRun } from '../endless/endless-run.ts';
 import { captureRun, restoreRun, type RunSnapshot } from '../saves/run-snapshot.ts';
 import { startRun, stepWorld } from '../simulation/simulation.ts';
 import type { GameMode, InputSnapshot, SimulationOptions, World } from '../world/types.ts';
@@ -71,6 +71,8 @@ export interface StartOptions {
   readonly startLevel?: number;
   /** The account's tokens; token pickups drop only in ranked online runs of an Ace. */
   readonly tokens?: TokenPurse;
+  /** The stored Endless run to resume (spec 20.2): a new ranked run that carries its state on. */
+  readonly resume?: RunSnapshot;
 }
 
 export class GameSession {
@@ -117,15 +119,20 @@ export class GameSession {
     this.#name = opts.name;
     this.#detach?.();
     this.#practice = isPracticeRun(opts.options) || opts.startLevel !== undefined;
-    const world = startRun(this.#config, {
-      seed: started.seed,
-      mode: opts.mode,
-      assist: opts.assist,
-      options: opts.options,
-      hangar: toSnapshot(loadProfile(this.#storage)),
-      ...(opts.startLevel === undefined ? {} : this.#practiceStart(opts.startLevel)),
-      ...(opts.tokens === undefined || started.ticket === null || this.#practice ? {} : { tokens: opts.tokens }),
-    });
+    const hangar = hangarForRun(this.#storage, this.#config.endless, runStartOf(opts.mode, opts.resume !== undefined));
+    const tokens = opts.tokens === undefined || started.ticket === null || this.#practice ? {} : { tokens: opts.tokens };
+    const world =
+      opts.resume === undefined
+        ? startRun(this.#config, {
+            seed: started.seed,
+            mode: opts.mode,
+            assist: opts.assist,
+            options: opts.options,
+            hangar,
+            ...(opts.startLevel === undefined ? {} : this.#practiceStart(opts.startLevel)),
+            ...tokens,
+          })
+        : restoreRun(this.#config, opts.resume, { seed: started.seed, options: opts.options, hangar, ...tokens });
     this.#begin(world);
   }
 
@@ -139,7 +146,7 @@ export class GameSession {
     const world = restoreRun(this.#config, opts.snapshot, {
       seed: opts.ticket.seed,
       options: opts.options,
-      hangar: toSnapshot(loadProfile(this.#storage)),
+      hangar: hangarForRun(this.#storage, this.#config.endless, 'resume'),
       ...(opts.tokens === undefined ? {} : { tokens: opts.tokens }),
     });
     this.#begin(world);
@@ -227,10 +234,17 @@ export class GameSession {
     });
   }
 
-  /** Capture once any offered perk is chosen, so the save includes it. */
+  /**
+   * Capture once any offered perk is chosen, so the save includes it. An
+   * Endless run also keeps it as the stored run on this device, online or
+   * not (spec 20.2).
+   */
   #markSavePoint(world: World): void {
-    if (world.run.perkOffer !== null || world !== this.#world || this.#practice || this.#ticket === null) return;
-    this.#savePoint = { ticket: this.#ticket, snapshot: captureRun(world) };
+    if (world.run.perkOffer !== null || world !== this.#world || this.#practice) return;
+    const snapshot = captureRun(world);
+    saveEndlessRun(this.#storage, snapshot);
+    if (this.#ticket === null) return;
+    this.#savePoint = { ticket: this.#ticket, snapshot };
     if (this.#saveAfterPerk) {
       this.#saveAfterPerk = false;
       this.#hooks.autosave?.(this.#savePoint);
@@ -298,7 +312,7 @@ export class GameSession {
 
   /** Practice runs (invincible, level skip) never feed the hangar. */
   #saveProfile(world: World): void {
-    if (!this.#practice) recordRun(this.#storage, world);
+    if (!this.#practice) keepRunProgress(this.#storage, world);
   }
 
   quitToTitle(): void {

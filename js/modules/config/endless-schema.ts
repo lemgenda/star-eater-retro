@@ -19,6 +19,12 @@ export type PerkOfferReason = 'endlessStart' | 'miniBoss';
 const endlessItem = z.object({ rarity: rarityLevel, consumable: z.boolean().optional() });
 
 export const endlessFileSchema = z.object({
+  /**
+   * The Endless run (spec 20.2). `resetMastery`: mastery counters,
+   * capacities and ship upgrades belong to the run and reset with it
+   * (owner, D-03); false restores the hangar that keeps them for every run.
+   */
+  run: z.object({ resetMastery: z.boolean() }),
   shield: z
     .object({
       start: positive,

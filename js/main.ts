@@ -22,7 +22,6 @@ import { HttpLeaderboard, OfflineLeaderboard } from './modules/leaderboard/http-
 import { LeaderboardService } from './modules/leaderboard/leaderboard-service.ts';
 import { deviceBest, loadHighScores } from './modules/persistence/high-scores.ts';
 import { loadMeta } from './modules/persistence/meta-progress.ts';
-import { loadProfile } from './modules/profile/hangar-profile.ts';
 import { NO_ADMIN_PLAY, loadSettings, saveSettings, type Settings } from './modules/persistence/settings.ts';
 import { browserStorage } from './modules/persistence/storage-port.ts';
 import { Effects } from './modules/render/effects.ts';
@@ -40,6 +39,8 @@ import { LevelMap } from './modules/ui/level-map.ts';
 import { byId, setText } from './modules/ui/dom.ts';
 import { showFatal } from './modules/ui/fatal-error.ts';
 import { HangarModal } from './modules/ui/hangar-modal.ts';
+import { EndlessRunView } from './modules/ui/endless-run-view.ts';
+import { hangarView, loadEndlessRun } from './modules/endless/endless-run.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
 import { browserScreen, LandscapePlay } from './modules/app/landscape-play.ts';
@@ -111,6 +112,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const levelMap = new LevelMap(config, byId('level-map', HTMLOListElement), byId('level-map-best', HTMLElement));
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
+  const endlessRun = new EndlessRunView({ storage, modals, intro });
   // Accounts share the leaderboard Worker; without one the game stays local only.
   // Admin test options live in Settings; they count only for accounts with the devTools right.
   let adminAvailable = false;
@@ -140,7 +142,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       account: () => accountBar.account,
       onMerged: () => {
         const meta = loadMeta(storage);
-        byId('intro-endless', HTMLButtonElement).hidden = !meta.endlessUnlocked;
+        endlessRun.sync(meta.endlessUnlocked);
         levelMap.render(meta);
       },
     });
@@ -154,7 +156,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     },
   });
   const scores = new HighScoreModal(leaderboard, () => loadHighScores(storage));
-  const hangar = new HangarModal(config, () => loadProfile(storage));
+  const hangar = new HangarModal(config, () => hangarView(storage, config.endless));
 
   const applySettings = (): void => {
     presentSettings(settings, {
@@ -376,7 +378,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
 
   const waitForIntro = (): Promise<string> => {
     const meta = loadMeta(storage);
-    byId('intro-endless', HTMLButtonElement).hidden = !meta.endlessUnlocked;
+    endlessRun.sync(meta.endlessUnlocked);
     levelMap.render(meta);
     introNameField.sync();
     assistInput.checked = settings.assist;
@@ -425,6 +427,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       return;
     }
     const tokens = cloud?.tokensForRun();
+    const stored = choice === 'endless' ? loadEndlessRun(storage) : null;
     await session.start({
       mode: choice === 'endless' ? 'endless' : 'campaign',
       assist: assistInput.checked,
@@ -432,6 +435,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       options: { disableInversion: settings.disableInversion, invincible, warp: warpAllowed, killerRam: admin.killerRam },
       ...(startLevel === null || choice === 'endless' ? {} : { startLevel }),
       ...(tokens === undefined ? {} : { tokens }),
+      ...(stored === null ? {} : { resume: stored }),
     });
   };
 

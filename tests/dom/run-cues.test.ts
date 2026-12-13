@@ -169,12 +169,12 @@ describe('run notices', () => {
     expect(blasterCard(world, DEFAULT_BINDINGS).text).toContain('20 shots. Fire with Space');
   });
 
-  it('shows a lasting upgrade with its new value, and whether the hangar keeps it', () => {
+  it('shows a lasting upgrade with its new value, and whether the run keeps it', () => {
     const world = newWorld({ mode: 'endless' });
     const pool = world.player.health;
     if (pool === null) throw new Error('Endless world has no health pool');
-    expect(upgradeCard(world, 'hullPlate', true)).toEqual({ title: `Hull Plate: hull ${String(Math.round(pool.hullMax))}`, text: 'Kept in the hangar for every run.' });
-    expect(upgradeCard(world, 'batteryBank', false).text).toBe('Test run: not kept in the hangar.');
+    expect(upgradeCard(world, 'hullPlate', true)).toEqual({ title: `Hull Plate: hull ${String(Math.round(pool.hullMax))}`, text: 'Kept for the rest of this Endless run.' });
+    expect(upgradeCard(world, 'batteryBank', false).text).toBe('Test run: not kept.');
   });
 
   it('shows and speaks cards for unlocks and upgrades, not for other pickups', () => {

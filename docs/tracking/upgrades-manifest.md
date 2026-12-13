@@ -19,7 +19,10 @@ Persistence: **run** lasts for the run; **hangar** is merged into the
 hangar profile (`js/modules/profile/hangar-profile.ts`, `recordRun`) at
 every level clear, boss defeat, badge, game over and victory, and never
 goes down. Practice runs (warp, invincible, Killer Ram, dev start level)
-never reach the hangar.
+never reach the hangar. Since v0.42.0, with `run.resetMastery` on
+(`data/endless.json`), **hangar** rows last for the one Endless run
+(`js/modules/endless/endless-run.ts`) and reset with a confirmed new
+run; only badges still reach the hangar profile (`recordBadges`).
 
 ## 1. Campaign
 

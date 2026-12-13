@@ -76,7 +76,7 @@ describe('invincible player', () => {
     expect(loadProfile(storage).counters.blasterShots).toBe(0);
   });
 
-  it('saves mastery from a ranked run to the hangar profile', async () => {
+  it('keeps badges from a ranked run, while its mastery uses belong to that run (D-03)', async () => {
     const storage = new VersionedStorage(new MemoryStore());
     const session = new GameSession(config(), new LeaderboardService(new OfflineLeaderboard(), storage), storage, {
       attach: () => () => undefined,
@@ -87,11 +87,15 @@ describe('invincible player', () => {
     await session.start({ mode: 'campaign', assist: false, name: 'Tester', options: { disableInversion: false } });
     const world = session.world;
     if (world === null) throw new Error('expected a world');
-    recordUse(world, 'blasterShots', 500);
+    recordUse(world, 'blasterShots', 100_000);
+    const badges = [...world.run.mastery.badges];
+    expect(badges.length).toBeGreaterThan(0);
     session.quitToTitle();
-    expect(loadProfile(storage).counters.blasterShots).toBe(500);
+    expect(loadProfile(storage).counters.blasterShots).toBe(0);
+    expect(loadProfile(storage).badges).toEqual(badges);
     await session.start({ mode: 'campaign', assist: false, name: 'Tester', options: { disableInversion: false } });
-    expect(session.world?.run.mastery.counters.blasterShots).toBe(500);
+    expect(session.world?.run.mastery.counters.blasterShots).toBe(0);
+    expect([...(session.world?.run.mastery.badges ?? [])]).toEqual(badges);
   });
 
   it('treats a dev start level as a practice run too', async () => {

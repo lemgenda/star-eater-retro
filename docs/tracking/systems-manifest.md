@@ -270,7 +270,8 @@ keys.
 ### 3.4 Local Storage Keys
 
 `js/modules/persistence/storage-keys.ts`: `highScores`, `settings`,
-`meta`, `pendingRuns`, `hangar`, `cloudSync` and `shipLook`. A new key
+`meta`, `pendingRuns`, `hangar`, `cloudSync`, `shipLook` and
+`endlessRun` (since v0.42.0). A new key
 is added there and to `legal.html` and `legal-hr.html`.
 
 ## 4. Planned (Not Implemented)
@@ -287,7 +288,7 @@ hit. A hit the shield takes whole repairs the hull by the Shield
 Generator level. Confirmed by the owner (O-01): the shield absorbs only
 while the Shield power-up is active, which ends today's always-on pool.
 
-### 4.2 One Endless Run (Planned)
+### 4.2 One Endless Run (Partly Built)
 
 | Planned state   | Holds                                          |
 | --------------- | ---------------------------------------------- |
@@ -299,6 +300,13 @@ while the Shield power-up is active, which ends today's always-on pool.
 The run lives in the `auto-endless` save slot. A new run is a confirmed
 action; the hangar's counters, ship upgrades and capacities (Section
 2.5) are retired behind one data switch.
+
+Built in v0.42.0: `js/modules/endless/endless-run.ts` owns the run. Each
+Endless level start stores the run snapshot under the local key
+`endlessRun`; "Resume Endless run" restores it, and the confirmed "New
+Endless run" (`#dlg-new-run`) drops it. `run.resetMastery`
+(`data/endless.json`) is the D-03 switch. Run components and the
+`alienLaser` unlock arrive with Stages 4 and 6.
 
 ### 4.3 Presentation Styles (Planned)
 

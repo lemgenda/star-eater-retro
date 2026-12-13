@@ -34,6 +34,64 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.42.0] - 2026-12-13
+
+#### Features & Architecture (v0.42.0)
+
+- **[FEAT] Endless: One Endless Run per Player (Prompt Pack Stage 3)**
+  (`js/modules/endless/endless-run.ts`, `js/modules/app/game-session.ts`,
+  `js/modules/ui/endless-run-view.ts`, `index.html`,
+  `data/endless.json`)
+  - **Mechanism**: every Endless level start stores the run snapshot
+    (`captureRun`) under the local key `star-eater:v1:endless-run`,
+    online or offline; practice and campaign runs never do. "Start
+    Endless" reads "Resume Endless run" once a run exists and restores
+    it through `restoreRun` as a new ranked run (one continue).
+    `hangarForRun` decides what a run starts with: from zero plus every
+    badge, except the first Endless run on a device without a stored
+    run, which carries the hangar's older values over. `keepRunProgress`
+    merges only badges into the hangar (`recordBadges`); the Hangar
+    screen shows the stored run (`hangarView`).
+  - **Control Planes**: `#intro-endless`, `#intro-new-endless` and the
+    new dialog `#dlg-new-run` (Cancel focused, Escape cancels, "Start
+    new run" confirms).
+  - **Invariants & Config**: `run.resetMastery` in `data/endless.json`
+    (schema `endlessFileSchema.run`) is the owner's D-03 switch; false
+    restores the hangar that grows for every run. The progress contract,
+    the Worker and the save format are unchanged: older clients and the
+    cloud merge still read the hangar values and never lower them.
+    Strings `intro.endlessResume`, `intro.newEndless` and `newRun.*` in
+    English and Croatian.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.42.0)
+
+- **[BOUNDARY] Endless: Mastery Belongs to the Run, Campaign Included**
+  (`js/modules/endless/endless-run.ts`)
+  - **Limitation**: while `run.resetMastery` is on, campaign runs also
+    start their mastery counters at zero (badges kept), because
+    counters are run state (D-03). The hangar profile no longer grows;
+    its older values serve only the one-time carry-over and the cloud
+    merge.
+  - **Enforcement**: `tests/unit/endless-run.test.ts`, "starts every
+    later new run, the campaign and a resume from nothing but badges";
+    `tests/unit/invincible.test.ts`, "keeps badges from a ranked run,
+    while its mastery uses belong to that run (D-03)".
+- **[BOUNDARY] Saves: No Format Bump Until Components Exist**
+  (`js/modules/saves/run-snapshot.ts`)
+  - **Limitation**: `SNAPSHOT_FORMAT` stays 1. A snapshot already holds
+    capacities, ship pools, perks, unlocks and counters; component
+    levels and their migration arrive with Stage 4.
+  - **Enforcement**: the stored run is validated with
+    `runSnapshotSchema` and `format: 1`; anything else reads as no run
+    ("reads damaged stored data as no run").
+
+#### Terminology & Glossary (v0.42.0)
+
+- **[TERM] Endless Run**: the player's single Endless run, stored as the
+  snapshot of its latest level start (`star-eater:v1:endless-run`) and
+  reset only by the confirmed "New Endless run".
+
 ### [v0.41.0] - 2026-12-13
 
 #### Features & Architecture (v0.41.0)

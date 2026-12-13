@@ -1287,6 +1287,9 @@ Section 20.8).
 
 ### 20.2 One Endless run per player
 
+Built in v0.42.0 (Stage 3) except the run components (Stage 4) and the
+Alien Laser (Stage 6): see the notes at the end of this section.
+
 - A player has at most one Endless run. It holds the run's components,
   capacities, unlocks, perks, mastery counters and checkpoint, and lives
   in the Endless autosave slot on the server (owner, D-02).
@@ -1305,6 +1308,26 @@ Section 20.8).
   base variation of every layer (owner, D-13, A-04).
 - The Alien Laser unlock (Section 20.5) counts Structural Integrity
   levels of the current run (A-02, follows from D-02).
+
+Implementation notes (v0.42.0):
+
+- The run's latest level start is stored on the device
+  (`star-eater:v1:endless-run`) online or offline, and in the
+  `auto-endless` slot for accounts that have it. "Resume Endless run"
+  restores it as a new ranked run that counts one continue, as loading
+  a save already did.
+- `run.resetMastery` in `data/endless.json` is the D-03 switch. While it
+  is on, every run (the campaign too) starts its counters, capacities
+  and ship upgrades from zero, with every badge earned so far, and only
+  badges reach the hangar profile. The profile keeps its older values
+  for compatibility: the cloud merge still reads them and never lowers
+  them.
+- The first Endless run on a device without a stored run starts from
+  the hangar's older values, so no player loses progress the day this
+  ships. A confirmed new run starts from zero.
+- The save format is unchanged: a snapshot already holds capacities,
+  ship pools, perks, unlocks and counters. Component levels join it,
+  with a format bump and migration, in Stage 4.
 
 ### 20.3 Components
 

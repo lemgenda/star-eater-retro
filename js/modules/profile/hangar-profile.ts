@@ -99,6 +99,17 @@ const mergeShip = (a: ShipUpgrades, b: ShipUpgrades): ShipUpgrades => ({
   hullMax: Math.max(a.hullMax, b.hullMax),
 });
 
+/**
+ * Merge only a run's badges into the stored profile, keeping every other
+ * stored value as it is: used while mastery belongs to the run (D-03).
+ */
+export function recordBadges(storage: StoragePort, world: World): HangarProfile {
+  const stored = loadProfile(storage);
+  const next: HangarProfile = { ...stored, badges: [...new Set([...stored.badges, ...world.run.mastery.badges])] };
+  storage.write(STORAGE_KEYS.hangar, next);
+  return next;
+}
+
 /** Merge a run into the stored profile; nothing kept ever goes down. */
 export function recordRun(storage: StoragePort, world: World): HangarProfile {
   const stored = loadProfile(storage);
