@@ -34,6 +34,24 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.32.1] - 2026-12-13
+
+#### Pathologies & Remediations (v0.32.1)
+
+- **[PATHOLOGY-NEW] v0.32.0 Was Pushed with a Failing Gate**
+  (`js/modules/bosses/boss-system.ts`)
+  - **Symptom / Recognition**: `npm run validate:all` stopped at
+    `lint:unused`: knip reported `miniBossHpScale` as an unused export.
+    The commit and push ran in the same shell command without checking
+    the gate's exit code.
+  - **Root Cause**: the helper is used only inside `boss-system.ts` but
+    was exported.
+  - **Remediation**: the helper is module-private; the commit is made
+    only after `validate:all` reports exit code 0.
+  - **Verification**: `npm run validate:all` (knip finds no unused
+    export); `tests/unit/survival.test.ts` still covers the HP growth
+    through `createBoss`.
+
 ### [v0.32.0] - 2026-12-13
 
 #### Features & Architecture (v0.32.0)

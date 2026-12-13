@@ -23,7 +23,7 @@ export function bossHp(def: BossDef, mini: boolean, scaleHp: number): number {
  * the first mini-boss, growing from there by `enemyHpGrowthPerSector` per
  * sector, the rate regular Endless enemies grow at.
  */
-export function miniBossHpScale(world: World, level: number): number {
+function miniBossHpScale(world: World, level: number): number {
   const e = world.config.progression.endless;
   const sectors = Math.max(0, level - e.miniBossFirst);
   return e.miniBossHpScale * (1 + world.config.endless.enemyHpGrowthPerSector * sectors);
