@@ -34,6 +34,23 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.39.2] - 2026-12-13
+
+#### Documentation (v0.39.2)
+
+- **[DOCS] Modular Ship Decisions in the Design Spec (Prompt Pack Stage 1)**
+  (`docs/game-design-spec.md`, `src/docs/game-spec.html`,
+  `src/docs/game-spec-hr.html`, `docs/tracking/upgrades-manifest.md`)
+  - **Mechanism**: spec Section 20 records the approved direction:
+    three presentation styles and their access rights, one Endless run
+    per player with a confirmed reset, the components, the shield
+    model, damage resolution, weapon tracks with ten ranks and the
+    modular ship. Every missing number is a proposal (P-01 to P-14)
+    awaiting the owner. Both spec pages gain a Planned changes section,
+    and the upgrades manifest reserves the planned ids.
+  - **Control Planes**: documentation only; the game is unchanged.
+  - **Status**: `ACTIVE`
+
 ### [v0.39.1] - 2026-12-13
 
 #### Features & Architecture (v0.39.1)

@@ -26,7 +26,7 @@
     <div class="doc-shell">
       <nav class="toc-sidebar" aria-labelledby="toc-title">
         <h2 id="toc-title">Contents</h2>
-        <ol><li><a href="#overview">1. Overview</a></li><li><a href="#tech">2. Technology and architecture</a></li><li><a href="#rules">3. Core rules</a></li><li><a href="#enemies">4. Enemies</a></li><li><a href="#levels">5. Level progression</a></li><li><a href="#bosses">6. Bosses</a></li><li><a href="#endless">7. Endless Mode</a></li><li><a href="#leaderboard">8. Shared leaderboard</a></li><li><a href="#fairness">9. Fairness invariants</a></li><li><a href="#music">10. Music</a></li><li><a href="#a11y">11. Accessibility</a></li><li><a href="#testing">12. Testing and quality</a></li></ol>
+        <ol><li><a href="#overview">1. Overview</a></li><li><a href="#tech">2. Technology and architecture</a></li><li><a href="#rules">3. Core rules</a></li><li><a href="#enemies">4. Enemies</a></li><li><a href="#levels">5. Level progression</a></li><li><a href="#bosses">6. Bosses</a></li><li><a href="#endless">7. Endless Mode</a></li><li><a href="#leaderboard">8. Shared leaderboard</a></li><li><a href="#fairness">9. Fairness invariants</a></li><li><a href="#music">10. Music</a></li><li><a href="#a11y">11. Accessibility</a></li><li><a href="#testing">12. Testing and quality</a></li><li><a href="#planned">13. Planned changes</a></li></ol>
       </nav>
       <main id="content" class="doc-main" tabindex="-1">
 <section id="overview" aria-labelledby="overview-h"><h2 id="overview-h">1. Overview</h2>
@@ -169,6 +169,17 @@
 <li>Headless simulation tests check determinism and the fairness invariants with a scripted bot; a planning bot, which sees only what a player sees, defeats the level 75 boss.</li>
 <li>Line coverage threshold 80%.</li>
 <li><code>npm run check</code> runs the type checker, ESLint (strict type-checked, zero warnings), Stylelint, html-validate and the tests. CI runs it on every pull request.</li>
+</ul>
+</section>
+<section id="planned" aria-labelledby="planned-h"><h2 id="planned-h">13. Planned changes</h2>
+<p>Approved direction, not yet in the game (design specification, section 20). Numbers marked proposed wait for the owner's approval.</p>
+<ul>
+<li><strong>Three looks, one game:</strong> Retro 8-bit pixel art for everyone (the default), Modern 2D for Pilots and Futuristic 3D for Aces. A look never changes hitboxes, damage, speeds, spawns or score.</li>
+<li><strong>One Endless run per player:</strong> starting a new run asks for confirmation and resets its upgrades, unlocks, perks and weapon mastery; badges, achievements, statistics and scores stay.</li>
+<li><strong>Ship components:</strong> Structural Integrity (100 to 1,000 HP), Armour Plating, Shield Generators, Maneuvering Thrusters, Ammunition Magazine (50 to 1,000) and Energy Cell (50 to 5,000), each raised one level per pickup; rarities rise with each level.</li>
+<li><strong>Shield:</strong> the timed shield (Q) holds the Endless shield HP; it absorbs while active and recharges while off.</li>
+<li><strong>Weapon mastery:</strong> every track has 10 ranks; new projectile, beam and Ion Pulse tracks; the beam unlocks with the Alien Laser pickup.</li>
+<li><strong>Modular ship:</strong> hull, shield, engine and weapon layers that change with progress; hull colour on the ship, decal colour on the weapons.</li>
 </ul>
 </section>
 

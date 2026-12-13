@@ -26,7 +26,7 @@
     <div class="doc-shell">
       <nav class="toc-sidebar" aria-labelledby="toc-title">
         <h2 id="toc-title">Sadržaj</h2>
-        <ol><li><a href="#overview">1. Pregled</a></li><li><a href="#tech">2. Tehnologija i arhitektura</a></li><li><a href="#rules">3. Osnovna pravila</a></li><li><a href="#enemies">4. Neprijatelji</a></li><li><a href="#levels">5. Napredovanje kroz razine</a></li><li><a href="#bosses">6. Bossovi</a></li><li><a href="#endless">7. Beskonačni način</a></li><li><a href="#leaderboard">8. Zajednička ljestvica</a></li><li><a href="#fairness">9. Invarijante poštene igre</a></li><li><a href="#music">10. Glazba</a></li><li><a href="#a11y">11. Pristupačnost</a></li><li><a href="#testing">12. Testiranje i kvaliteta</a></li></ol>
+        <ol><li><a href="#overview">1. Pregled</a></li><li><a href="#tech">2. Tehnologija i arhitektura</a></li><li><a href="#rules">3. Osnovna pravila</a></li><li><a href="#enemies">4. Neprijatelji</a></li><li><a href="#levels">5. Napredovanje kroz razine</a></li><li><a href="#bosses">6. Bossovi</a></li><li><a href="#endless">7. Beskonačni način</a></li><li><a href="#leaderboard">8. Zajednička ljestvica</a></li><li><a href="#fairness">9. Invarijante poštene igre</a></li><li><a href="#music">10. Glazba</a></li><li><a href="#a11y">11. Pristupačnost</a></li><li><a href="#testing">12. Testiranje i kvaliteta</a></li><li><a href="#planned">13. Planirane promjene</a></li></ol>
       </nav>
       <main id="content" class="doc-main" tabindex="-1">
 <section id="overview" aria-labelledby="overview-h"><h2 id="overview-h">1. Pregled</h2>
@@ -169,6 +169,17 @@
 <li>Simulacijski testovi bez prikaza provjeravaju determinizam i invarijante poštene igre pomoću skriptiranog bota; bot koji planira, a vidi samo ono što vidi i igrač, pobjeđuje bossa na razini 75.</li>
 <li>Prag pokrivenosti linija 80%.</li>
 <li><code>npm run check</code> pokreće provjeru tipova, ESLint (strogo, s provjerom tipova, nula upozorenja), Stylelint, html-validate i testove. CI ga pokreće na svakom pull requestu.</li>
+</ul>
+</section>
+<section id="planned" aria-labelledby="planned-h"><h2 id="planned-h">13. Planirane promjene</h2>
+<p>Odobreni smjer, još nije u igri (specifikacija dizajna, odjeljak 20). Brojevi označeni kao prijedlozi čekaju vlasnikovo odobrenje.</p>
+<ul>
+<li><strong>Tri izgleda, jedna igra:</strong> retro 8-bitna piksel grafika za sve (zadano), moderni 2D za pilote i futuristički 3D za asove. Izgled nikad ne mijenja zone pogotka, štetu, brzine, pojavljivanja ni bodove.</li>
+<li><strong>Jedna beskonačna vožnja po igraču:</strong> nova vožnja traži potvrdu i poništava njezina poboljšanja, otključavanja, pogodnosti i majstorstvo oružja; značke, postignuća, statistika i rezultati ostaju.</li>
+<li><strong>Dijelovi broda:</strong> strukturni integritet (100 do 1.000 HP), oklopne ploče, generatori štita, manevarski potisnici, spremnik streljiva (50 do 1.000) i energetska ćelija (50 do 5.000), svaki za jednu razinu po skupljenom predmetu; rijetkost raste sa svakom razinom.</li>
+<li><strong>Štit:</strong> vremenski štit (Q) drži HP štita u beskonačnom načinu; upija dok je aktivan i puni se dok je isključen.</li>
+<li><strong>Majstorstvo oružja:</strong> svaka staza ima 10 rangova; nove staze za projektile, zraku i ionski puls; zraka se otključava predmetom Vanzemaljski laser.</li>
+<li><strong>Modularni brod:</strong> slojevi trupa, štita, motora i oružja koji se mijenjaju s napretkom; boja trupa na brodu, boja dekala na oružju.</li>
 </ul>
 </section>
 

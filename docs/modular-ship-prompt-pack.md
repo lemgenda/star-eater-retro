@@ -294,6 +294,10 @@ What the decisions mean:
   tier on every load.
 - **D-15:** player shots keep a fixed shape (no fill-only discs) and a
   light core. Only the glow takes the decal colour.
+- **Stage 1 (v0.39.2)** wrote these decisions into
+  `docs/game-design-spec.md`, Section 20, with every missing number as a
+  proposal (P-01 to P-14, Section 20.9). Stage 4 starts once the owner
+  approves or changes them.
 - **A-01** stays as the pack wrote it (hits below DA bypass the shield)
   unless Stage 5 tests show it breaks a fairness invariant; then it
   goes back to the owner.
@@ -926,7 +930,7 @@ and commit status. Then stop.
 | 1     | D-01 to D-16             | yes                  |
 | 2     | D-01, D-14               | yes                  |
 | 3     | D-02, D-03, D-13         | yes                  |
-| 4     | D-05, D-06, D-12         | yes                  |
+| 4     | D-05, D-06, P-01 to P-14 | yes                  |
 | 5     | D-05, A-01               | yes                  |
 | 6     | D-07 to D-10             | yes                  |
 | 7     | D-15, mount approval     | yes                  |

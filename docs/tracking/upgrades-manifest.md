@@ -209,3 +209,34 @@ the opening choice since v0.33.0 (audit findings E-01, E-02).
   recovery from the shared rarity table in `game.json`. Picks needed to
   reach rarity 1: Welding Set 2, Bullet 3, Battery Pack 5, Bullet Pack 6.
 - With every perk at its cap (23 picks), nothing more is offered.
+
+## 3. Planned (Not Implemented)
+
+Approved direction from `docs/game-design-spec.md`, Section 20. These
+ids are reserved; none exists in the code yet, and the numbers there
+marked Proposed wait for the owner's approval.
+
+| Planned id              | Kind        | Replaces or extends       |
+| ----------------------- | ----------- | ------------------------- |
+| `structuralIntegrity`   | component   | `hullPlate` hull maximum  |
+| `armourPlating`         | component   | new                       |
+| `shieldGenerators`      | component   | new                       |
+| `shieldCapacitor`       | mastery     | `shieldUpgrade` capacity  |
+| `shieldRegulator`       | mastery     | `shieldUpgrade` regen     |
+| `rearJets`              | mastery     | new                       |
+| `maneuveringThrusters`  | component   | new                       |
+| `ammoMagazine`          | component   | `ammoStorage` capacity    |
+| `energyCell`            | component   | `batteryBank` capacity    |
+| `structuralElements`    | collectable | new                       |
+| `armourPlate`           | collectable | new                       |
+| `shieldGeneratorPart`   | collectable | new                       |
+| `engineParts`           | collectable | new                       |
+| `starEnergy`            | collectable | new consumable            |
+| `alienLaser`            | collectable | new; unlocks the beam     |
+| `shieldSeconds`         | counter     | new mastery counter       |
+| `shieldRegained`        | counter     | new mastery counter       |
+| `thrustSeconds`         | counter     | new mastery counter       |
+
+With one Endless run per player (Section 20.2 of the spec), components,
+capacities and mastery become run state, and the hangar stops keeping
+them across runs.
