@@ -12,6 +12,10 @@ Documentation changes ship in the same commit as the code they describe.
 - **Game rules, numbers in `data/*.json`, fairness invariants:**
   `docs/game-design-spec.md`, `src/docs/game-spec.html` and
   `src/docs/game-spec-hr.html`.
+- **Collectables, spawn rules, rewards, perks, mastery, enemies,
+  bosses, achievements or stats keys:** the manifests in `docs/tracking/`
+  (`tests/unit/tracking-manifests.test.ts` checks the ids and the spawn
+  table numbers).
 - **Controls, key bindings, items, bosses, modes a player sees:**
   `manual.html` and `manual-hr.html`.
 - **Accounts, roles, saves, statistics, Worker routes:**

@@ -1,0 +1,36 @@
+# Tracking
+
+Audit results and tracking manifests for the gameplay systems. The data
+files (`data/*.json`) and the registries in the code stay the source of
+truth; these documents index them, explain the logic in one place and
+record what was measured.
+
+| Document               | Holds                                              |
+| ---------------------- | -------------------------------------------------- |
+| `project-audit.md`     | Review, findings, fix plan and UX plans            |
+| `upgrades-manifest.md` | Player upgrades and their logic, by mode           |
+| `spawns-manifest.md`   | Item spawns: logic, rarity, intervals, benefits    |
+| `systems-manifest.md`  | Levels, enemies, bosses, scoring, saves, measures  |
+
+## Keeping Them Current
+
+`tests/unit/tracking-manifests.test.ts` runs with `npm run check` and
+fails when:
+
+- a collectable kind, reward, perk, mastery counter, mastery track or
+  badge is missing from its manifest;
+- an enemy type, boss or achievement is missing from
+  `systems-manifest.md`;
+- a row of either spawn table in `spawns-manifest.md` quotes a rarity,
+  first level, cooldown or recovery the data does not have.
+
+Update the manifest in the same commit when a change touches
+`data/*.json`, `PICKUP_EFFECTS`, the spawn rules, `REWARD_IDS`, the
+mastery sources, the perk list, the stats contract or the hangar
+profile. Values the test cannot check (benefits, measured means,
+formulas) are reviewed by hand in the same commit.
+
+The measured columns come from the scripted bot (`tests/helpers/bot.ts`)
+with the `invincible` option over three seeds; `project-audit.md`,
+Section 1, describes the method. Re-measure them when a change moves
+spawn timing or level pacing.

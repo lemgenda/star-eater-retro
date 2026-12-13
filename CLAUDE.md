@@ -26,6 +26,7 @@ task workflows live in `.claude/skills/`.
 | `server/leaderboard/` | Cloudflare Worker, D1 migrations, Worker tests |
 | `tests/{unit,dom,integration,helpers}/` | Vitest suites for the game |
 | `docs/` | Design spec, accounts design, hosting and setup guides |
+| `docs/tracking/` | Audit, upgrade, spawn and systems manifests |
 | `deploy/`, `.github/workflows/` | cPanel deploy files; CI and deploy jobs |
 | `tooling/` | Build helpers: page list, SEO metadata and sitemap |
 | `scripts/` | Validation scripts: W3C checker, browser gate |

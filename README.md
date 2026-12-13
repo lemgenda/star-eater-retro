@@ -34,6 +34,41 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.30.2] - 2026-12-13
+
+#### Features & Architecture (v0.30.2)
+
+- **[FEAT] Docs: Project Audit and Tracking Manifests**
+  (`docs/tracking/`, `tests/unit/tracking-manifests.test.ts`,
+  `.claude/rules/documentation-sync.md`, `CLAUDE.md`)
+  - **Mechanism**: `project-audit.md` reviews the owner's earlier
+    analysis (its facts matched v0.27.0, not `21c91cb`; F-02 closed),
+    lists 19 findings with a phased fix plan and separate UX plans for
+    Campaign and Endless. Three manifests catalogue every upgrade, item
+    spawn (rule, rarity, cooldown, recovery, minimum and maximum
+    interval, measured mean, benefit) and other tracked system, each
+    split by mode. Measured columns come from the invincible scripted
+    bot over three seeds: a full campaign (2,019 s to 2,218 s of active
+    play) and 30 minutes of Endless.
+  - **Control Planes**: `npm run check` (the manifest test).
+  - **Invariants & Config**: the test fails when a collectable kind,
+    reward, perk, mastery counter, track or badge, enemy type, boss or
+    achievement is missing, or when a spawn table row's rarity, first
+    level, cooldown or recovery differs from `data/`.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.30.2)
+
+- **[BOUNDARY] Docs: Findings Recorded, Not Fixed**
+  (`docs/tracking/project-audit.md`)
+  - **Limitation**: this version changes no game rule. The measured
+    defects stay open until their fix commits: 47 of 48 combo Purple
+    Stars are removed by the level clear (C-01), and boss drops keep
+    the spawn-table Red Rocket in cooldown, 1 appearance in three
+    campaigns (C-02).
+  - **Enforcement**: Phase 1 of the fix plan in
+    `docs/tracking/project-audit.md`, each step with a regression test.
+
 ### [v0.30.1] - 2026-12-13
 
 #### Features & Architecture (v0.30.1)
