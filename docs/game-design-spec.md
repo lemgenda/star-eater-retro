@@ -1276,6 +1276,11 @@ Section 20.8).
   make a player shot look like an enemy shot (owner, D-15).
 - Every style meets WCAG 2.2 AA: HUD text 4.5:1, HUD graphics 3:1,
   Reduce motion honoured, at most 3 flashes per second (project).
+- Built in v0.40.0 (Stage 2): the asset registry
+  (`js/modules/render/asset-registry.ts`) with per-asset fallback to
+  today's art, the presenters the renderer runs back to front, and the
+  `body[data-style]` CSS hook. The game shows the default style, which
+  still draws today's art.
 
 ### 20.2 One Endless run per player
 

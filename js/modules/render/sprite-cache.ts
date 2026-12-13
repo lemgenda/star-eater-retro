@@ -1,28 +1,38 @@
 /**
- * Loads the single-colour SVG sprites and caches tinted rasters per
- * (sprite, colour, size) (guide 8.13).
+ * Loads the active style's single-colour sprites through the asset
+ * registry and caches tinted rasters per (sprite, colour, size)
+ * (guide 8.13).
  */
 import { errorContext, logger } from '../core/logger.ts';
+import { DEFAULT_VISUAL_STYLE, type VisualStyleId } from '../../../shared/visual-styles.ts';
+import { assetRegistry, type AssetRegistry } from './asset-registry.ts';
 
-const urls = import.meta.glob<string>('../../../assets/images/design/*.svg', {
-  query: '?url',
-  import: 'default',
-  eager: true,
-});
-
-const byName = new Map<string, string>(
-  Object.entries(urls).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1, -'.svg'.length), url]),
-);
-
-export const spriteNames = (): readonly string[] => [...byName.keys()];
+/** Every logical sprite id of the base art. */
+export const spriteNames = (): readonly string[] => assetRegistry.ids();
 
 export class SpriteCache {
+  readonly #registry: AssetRegistry;
   readonly #images = new Map<string, HTMLImageElement>();
   readonly #tinted = new Map<string, HTMLCanvasElement>();
+  #style: VisualStyleId = DEFAULT_VISUAL_STYLE;
 
-  async load(): Promise<void> {
+  constructor(registry: AssetRegistry = assetRegistry) {
+    this.#registry = registry;
+  }
+
+  /** The style whose art is loaded. */
+  get style(): VisualStyleId {
+    return this.#style;
+  }
+
+  /** Loads `style`'s art (falling back to the base art per sprite) and drops the old rasters. */
+  async load(style: VisualStyleId = DEFAULT_VISUAL_STYLE): Promise<void> {
+    const urls = await this.#registry.resolve(style);
+    this.#images.clear();
+    this.#tinted.clear();
+    this.#style = style;
     await Promise.all(
-      [...byName].map(async ([name, url]) => {
+      [...urls].map(async ([name, url]) => {
         const img = new Image();
         img.decoding = 'async';
         img.src = url;
@@ -31,7 +41,7 @@ export class SpriteCache {
           this.#images.set(name, img);
         } catch (error) {
           if (!(error instanceof DOMException)) throw error;
-          logger.warning('sprite.loadFailed', { name, ...errorContext(error) });
+          logger.warning('sprite.loadFailed', { name, style, ...errorContext(error) });
         }
       }),
     );

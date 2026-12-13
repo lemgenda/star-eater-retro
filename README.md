@@ -34,6 +34,34 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.40.0] - 2026-12-13
+
+#### Features & Architecture (v0.40.0)
+
+- **[FEAT] Render: Presentation Styles Architecture (Prompt Pack
+  Stage 2)**
+  (`js/modules/render/asset-registry.ts`, `js/modules/render/renderer.ts`,
+  `js/modules/render/presenter.ts`, `shared/visual-styles.ts`,
+  `css/above-the-fold.css`)
+  - **Mechanism**: `AssetRegistry` keys art by style and logical id (the
+    file name without extension). Today's `assets/images/design/*.svg`
+    is the base art, owned by the Modern style; each style's own files
+    in `assets/images/styles/<style>/` load lazily, only while that style
+    is active, and every id without one falls back to the base.
+    `SpriteCache.load(style)` loads through it. `renderer.ts` (594 lines)
+    is split into six presenters run back to front: arena, entities,
+    bosses, fire, player and overlay; the renderer keeps 100 lines of
+    scaling and orchestration. `body[data-style]` names the active style
+    for CSS tokens, starting with `--style-canvas-rendering`.
+  - **Control Planes**: None - Internal. The game draws the default
+    style (`retro`), which still shows today's art: no visible change.
+  - **Invariants & Config**: `DEFAULT_VISUAL_STYLE` and `BASE_ART_STYLE`
+    in `shared/visual-styles.ts`. Presenters only read the world; the
+    test "renders the same world with every style and leaves the world
+    as it was" proves it, and no render module imports the simulation
+    tick.
+  - **Status**: `ACTIVE`
+
 ### [v0.39.1] - 2026-12-13
 
 #### Features & Architecture (v0.39.1)

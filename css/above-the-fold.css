@@ -87,6 +87,15 @@
     --radius: 6px;
     --space: clamp(0.5rem, 1.5vw, 1rem);
   }
+
+  /*
+   * Presentation style hook (spec 20.1): body[data-style] names the active
+   * style (retro, modern, futuristic). A style overrides tokens here; until
+   * its own art exists, every style keeps today's values.
+   */
+  body[data-style] {
+    --style-canvas-rendering: auto;
+  }
 }
 
 @layer base {
@@ -215,6 +224,7 @@
     width: 100%;
     height: 100%;
     touch-action: none;
+    image-rendering: var(--style-canvas-rendering, auto);
   }
 
   .site-footer {

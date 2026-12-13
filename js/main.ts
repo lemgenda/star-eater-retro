@@ -89,6 +89,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const leaderboard = new LeaderboardService(url === '' ? new OfflineLeaderboard() : new HttpLeaderboard(url), storage);
   const sprites = new SpriteCache();
   await sprites.load();
+  document.body.dataset['style'] = sprites.style;
   const effects = new Effects();
   const canvas = byId('arena', HTMLCanvasElement);
   let shipLook = loadShipLook(storage);

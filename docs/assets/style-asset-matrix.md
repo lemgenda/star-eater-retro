@@ -6,6 +6,15 @@ art is the base of Modern). Until a style has its own file for an
 asset, it falls back to today's file (Stage 2), so every style is
 always complete.
 
+How a style gets its own art (since v0.40.0): put the file in
+`assets/images/styles/<style>/` under the logical id of the asset it
+replaces (`player-avatar.png` replaces `design/player-avatar.svg`).
+`js/modules/render/asset-registry.ts` loads it only while that style is
+active; every id without a style file keeps today's art. The style id
+lives in `shared/visual-styles.ts`, and `body[data-style]` names it for
+CSS tokens (`css/above-the-fold.css`). Each new file needs its manifest
+entry in the same change.
+
 Key:
 
 - **keep:** use the file as it is.

@@ -1,0 +1,115 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * Presentation styles (spec 20.1): one game, three looks. The asset
+ * registry falls back per asset, every style renders the same world, and
+ * no style can change what the simulation does.
+ */
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { AssetRegistry, assetId, assetRegistry } from '../../js/modules/render/asset-registry.ts';
+import { Effects } from '../../js/modules/render/effects.ts';
+import { Renderer } from '../../js/modules/render/renderer.ts';
+import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
+import { byId } from '../../js/modules/ui/dom.ts';
+import { BASE_ART_STYLE, DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
+import { botInput } from '../helpers/bot.ts';
+import { installCanvas, loadIndexHtml } from '../helpers/dom-doubles.ts';
+import { newWorld, run } from '../helpers/world.ts';
+
+beforeEach(() => {
+  loadIndexHtml();
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+const ROOT = process.cwd();
+const RENDER = join(ROOT, 'js', 'modules', 'render');
+
+describe('asset registry', () => {
+  const registry = new AssetRegistry(
+    { 'design/ship.svg': 'base-ship', 'design/enemy.svg': 'base-enemy' },
+    { retro: { 'styles/retro/ship.png': () => Promise.resolve('retro-ship') } },
+  );
+
+  it('names an asset by its file name without the extension', () => {
+    expect(assetId('../../assets/images/design/player-avatar.svg')).toBe('player-avatar');
+    expect(assetId('styles/retro/ship.png')).toBe('ship');
+  });
+
+  it('uses a style own art where it has some and the base art for the rest', async () => {
+    const retro = await registry.resolve('retro');
+    expect(retro.get('ship')).toBe('retro-ship');
+    expect(retro.get('enemy')).toBe('base-enemy');
+    expect(registry.ownIds('retro')).toEqual(['ship']);
+  });
+
+  it('gives a style without art of its own the base art for every asset', async () => {
+    const futuristic = await registry.resolve('futuristic');
+    expect([...futuristic]).toEqual([...(await registry.resolve(BASE_ART_STYLE))]);
+    expect(registry.ownIds('futuristic')).toEqual([]);
+    expect(registry.ownIds(BASE_ART_STYLE)).toEqual(registry.ids());
+  });
+
+  it('registers today art as the base, so every style can draw every sprite', async () => {
+    const files = readdirSync(join(ROOT, 'assets', 'images', 'design')).filter((f) => f.endsWith('.svg'));
+    expect([...assetRegistry.ids()].sort()).toEqual(files.map((f) => assetId(f)).sort());
+    for (const style of VISUAL_STYLE_IDS) {
+      const urls = await assetRegistry.resolve(style);
+      expect([...urls.keys()].sort(), style).toEqual([...assetRegistry.ids()].sort());
+    }
+  });
+
+  it('starts on the default style', () => {
+    expect(DEFAULT_VISUAL_STYLE).toBe('retro');
+    expect(new SpriteCache().style).toBe(DEFAULT_VISUAL_STYLE);
+  });
+});
+
+describe('style independence', () => {
+  it('renders the same world with every style and leaves the world as it was', async () => {
+    const traces: number[] = [];
+    for (const style of VISUAL_STYLE_IDS) {
+      const sprites = new SpriteCache(new AssetRegistry({}, {}));
+      await sprites.load(style);
+      expect(sprites.style).toBe(style);
+      const rec = installCanvas();
+      const world = newWorld({ startLevel: 30, seed: 7 });
+      world.player.lives = 9;
+      run(world, 12, botInput);
+      const before = JSON.stringify({ player: world.player, enemies: world.enemies, bosses: world.bosses, rules: world.config.rules });
+      const renderer = new Renderer(byId('arena', HTMLCanvasElement), sprites, new Effects(), () => ({
+        hull: '#daa520',
+        decal: '#ffffff',
+      }));
+      for (let i = 0; i < 5; i++) renderer.render(world, 0.5, 1 / 60);
+      renderer.dispose();
+      const after = JSON.stringify({ player: world.player, enemies: world.enemies, bosses: world.bosses, rules: world.config.rules });
+      expect(after, style).toBe(before);
+      vi.restoreAllMocks();
+      traces.push(rec.calls.filter((c) => !c.startsWith('ResizeObserver')).length);
+    }
+    expect(new Set(traces).size).toBe(1);
+  });
+
+  it('keeps style and art modules away from the simulation', () => {
+    const simulation = /from '\.\.\/(simulation|player|enemies|bosses|progression|endless|collectables|powerups)\//u;
+    for (const file of ['asset-registry.ts', 'sprite-cache.ts', 'presenter.ts']) {
+      expect(readFileSync(join(RENDER, file), 'utf8'), file).not.toMatch(simulation);
+    }
+    for (const file of readdirSync(RENDER)) {
+      expect(readFileSync(join(RENDER, file), 'utf8'), file).not.toMatch(/from '\.\.\/simulation\//u);
+    }
+  });
+
+  it('takes hitboxes from the data, not from the art', () => {
+    const source = readdirSync(RENDER)
+      .map((f) => readFileSync(join(RENDER, f), 'utf8'))
+      .join('\n');
+    expect(source).not.toMatch(/hurtRadius|pickupRadius/u);
+  });
+});
