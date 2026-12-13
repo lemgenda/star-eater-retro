@@ -76,7 +76,8 @@ in `ALLOWED_ORIGINS`; both are one site, so the session cookie works.
    `SMTP_PASSWORD` is the mailbox password. `MFA_KEY` is made as in
    `accounts-setup.md` section 5.
 4. Deploy with `npx wrangler deploy`, or merge to `main` (the
-   deploy-leaderboard workflow). The route in `wrangler.toml` needs the
+   deploy-leaderboard workflow, which runs `npm run check` before it
+   migrates and deploys). The route in `wrangler.toml` needs the
    domain active on Cloudflare, so deploy after section 2.
 5. Check that this answers with JSON:
    `https://lemgenda.hr/merry-fucking-xmas/api/v1/boards/campaign`.

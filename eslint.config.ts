@@ -2,6 +2,7 @@ import js from '@eslint/js';
 import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
+// Every folder the simulation step runs: deterministic, DOM-free code.
 const simulationModules = [
   'js/modules/core/**',
   'js/modules/config/**',
@@ -14,6 +15,9 @@ const simulationModules = [
   'js/modules/bosses/**',
   'js/modules/progression/**',
   'js/modules/simulation/**',
+  'js/modules/endless/**',
+  'js/modules/weapons/**',
+  'js/modules/mastery/**',
 ];
 
 export default defineConfig(

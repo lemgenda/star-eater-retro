@@ -22,8 +22,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm test
+      - run: npm run check
       - name: Apply D1 migrations
         run: npx wrangler@4 d1 migrations apply leaderboard --remote
         working-directory: server/leaderboard

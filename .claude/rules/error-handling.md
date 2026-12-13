@@ -1,46 +1,62 @@
----
-description: "Enforces zero-tolerance for warning suppression, error swallowing,
-and bypassing linter/compiler diagnostics."
----
-
 # Error and Warning Resolution Governance
 
-- **Zero Tolerance for Error/Warning Suppression:** It is strictly forbidden to
-ignore, suppress, silence, `except pass`, silent pass, or dismiss any warning or
-error instead of finding the root cause and fixing the issue properly. This
-policy applies universally across all languages, runtimes, frameworks, and tools
-in the workspace (Python, TypeScript, JavaScript, Rust, HTML, CSS, Markdown,
-YAML, JSON, PowerShell).
-- **Zero Inline Diagnostic Suppressions:** No inline silencing directives are
-permitted under any circumstance:
-  - Python: Strictly no `# type: ignore`, `# noqa`, `# pylint: disable`, `#
-pragma: no cover` (used to bypass tests), or Ruff/Flake8 comment exemptions.
-  - TypeScript / JavaScript: Strictly no `// @ts-ignore`, `// @ts-expect-error`,
-`// @ts-nocheck`, `/* eslint-disable */`, `// eslint-disable-next-line`, or
-rule-level disable comments.
-  - Rust: Strictly no unapproved `#[allow(...)]` attributes hiding warnings.
-- **Zero Configuration-Based Warning / Diagnostic Suppressions:** It is strictly
-forbidden to alter linter, compiler, bundler, or parser configuration files to
-hide, ignore, or downgrade diagnostics, errors, or version incompatibilities.
-Flags such as `warnOnUnsupportedTypeScriptVersion: false`, `--ignore-errors`,
-`ignoreBuildErrors: true`, `failOnError: false`, or `-Wno-*` are strictly
-prohibited. Tools must run with full diagnostic reporting enabled.
-- **Zero Programmatic Warning Suppressions:** Calls to
-`warnings.filterwarnings()`, `warnings.simplefilter("ignore")`, overriding
-`sys.excepthook` to hide traces, silencing `process.on('warning')`, or patching
-`console.warn` / `console.error` to empty no-ops are strictly forbidden.
-- **Zero Silent Crashes & Error Swallowing:** Every exception block must catch
-specific, expected exception types, execute appropriate recovery or cleanup, and
-emit structured diagnostic logging (`logger.debug`, `logger.warning`,
-`logger.error`). Bare `except:`, `except Exception: pass`, empty `catch (e) {}`,
-unhandled promise rejections, or ignoring process exit codes without structured
-handling is an absolute violation.
-- **Validation and Linting Standards:** Rules are identical for all linting,
-static analysis, type checking, or syntax errors and warnings found during
-compilation, validation, linting, packaging, or test runs.
-- **Mandatory Root Cause Resolution:** Absolutely no avoiding, bypassing, or
-ignoring any warning or error of any kind. The only permitted resolution for any
-conflict, diagnostic warning, version incompatibility, or runtime failure is
-finding and fixing the root cause at the source (e.g. updating toolchains,
-resolving dependency version matrices, correcting types, refactoring logic).
-Never work around an issue by silencing the tool that caught it.
+The only permitted resolution for an error, warning, failing test or
+version conflict is to fix its root cause. Never silence the tool that
+caught it.
+
+## Zero Suppression
+
+- **No inline directives:** `eslint-disable` (any form), `@ts-ignore`,
+  `@ts-expect-error`, `@ts-nocheck`, `stylelint-disable`,
+  `html-validate-disable`, `markdownlint-disable`, coverage ignores
+  (`v8 ignore`, `c8 ignore`, `istanbul ignore`), and in the Python git
+  hook `# noqa`, `# type: ignore` or `# pylint: disable`.
+- **No relaxed configs:** never weaken `eslint.config.ts`,
+  `tsconfig.json`, `.stylelintrc.json`, `.htmlvalidate.json` or the
+  coverage threshold in `vite.config.ts` to make a check pass, and never
+  run a gate with `--max-warnings` above 0. Rules may only be tightened.
+  The one sanctioned exception is the `no-console` override for the two
+  logger sinks, `js/modules/core/logger.ts` and
+  `server/leaderboard/src/services/log.ts`.
+- **No skipped tests:** no `.skip`, `.only` or `it.fails`. An `it.todo` is
+  allowed only for a known, measured gap, with a comment giving the
+  measured reason and a `[BOUNDARY]` changelog entry.
+- **No programmatic silencing:** never replace `console` methods, swallow
+  `process.on('warning')`, or hide a `window` `error` event.
+
+## No Silent Failures
+
+- **Typed catches.** Catch only what you can handle, test its type, and
+  rethrow the rest:
+
+  ```ts
+  } catch (error) {
+    if (!(error instanceof LeaderboardError)) throw error;
+    logger.warning('leaderboard.retryFailed', errorContext(error));
+  }
+  ```
+
+- **No empty or log-free catch.** Every catch recovers and logs through
+  `logger` (`js/modules/core/logger.ts`) in the game or `log`
+  (`server/leaderboard/src/services/log.ts`) in the Worker, with a
+  dotted event name (`area.whatHappened`) and `errorContext(error)`.
+- **No floating promises.** Await a promise or hand it to
+  `detach(task, 'area.taskRejected')` (`js/modules/core/detach.ts`).
+  `void promise` is a lint error (`no-floating-promises` with
+  `ignoreVoid: false`).
+- **Frame errors stop the loop loudly.** `startLoop` hands a throwing
+  frame to its `fault` callback, which logs `loop.fault` and shows the
+  fatal dialog (`showFatal` in `js/modules/ui/fatal-error.ts`).
+- **Uncaught errors are reported.** `installCrashReporter` in
+  `js/above-the-fold.ts` logs `app.uncaughtError` and
+  `app.unhandledRejection`; keep it the first thing boot does.
+- **Fetch failures are typed.** HTTP clients map network errors, timeouts
+  (`AbortController`) and non-2xx answers to their own error classes
+  (`LeaderboardError`, `AccountsError`) so callers can branch on them.
+
+## Validation Gates
+
+`npm run check`, `npm run lint:md` and `npm run build` must finish with
+zero errors and zero warnings, as must `npm audit`. Fix a dependency
+vulnerability by upgrading, or pin a patched version with `overrides` in
+`package.json` and say why in the changelog.

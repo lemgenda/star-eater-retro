@@ -1,17 +1,46 @@
----
-description: "Enforces Single Source of Truth for all configurations,
-inventories, and CLI/API sharing."
----
+# Single Source of Truth
 
-# Single Source of Truth (SSOT) Governance
+Every list, key, limit and default is defined once. Import it; never
+retype its values, not even as a literal type such as `'en' | 'hr'` or a
+regex repeating a number. When two definitions are found, keep the
+canonical one below and delete the other in the same change.
 
-- **Canonical Registries:** Every configuration item, project inventory,
-hardware mapping, preset schema, and parameter default must be defined in
-exactly one authoritative location.
-- **Zero Duplicate Inventories:** The list of workspace projects, supported
-models, formats, and container definitions must never be duplicated or hardcoded
-across multiple scripts. All tools must query the centralized registry.
-- **CLI and In-Process Unification:** CLI entry points and internal programmatic
-APIs must share the identical underlying service layer. CLI tools must never
-shell out via `subprocess` to parallel Python scripts in the same workspace when
-in-process invocation or typed service dispatch is available.
+## Canonical Homes
+
+- **Game content** (enemies, bosses, levels, arsenal, endless, sounds,
+  music, achievements, ship colours): `data/*.json`.
+- **Ids derived from content** (`BOSS_IDS`, `SOUND_IDS`, `MUSIC_IDS`,
+  `REWARD_IDS`, ...) and the content schemas:
+  `js/modules/config/schemas.ts`.
+- **Interface languages** (`LOCALES`, `Locale`): `shared/locales.ts`.
+- **UI strings** (the key set): `js/modules/ui/strings-en.ts`;
+  `strings-hr.ts` mirrors it.
+- **Local storage keys and envelope version:**
+  `js/modules/persistence/storage-keys.ts`.
+- **Settings shape, defaults, actions and key bindings:**
+  `js/modules/persistence/settings.ts`.
+- **Leaderboard API, boards, player name length and pattern:**
+  `shared/leaderboard-contract.ts`.
+- **Accounts API, roles, rights, tiers, account limits:**
+  `shared/accounts-contract.ts`.
+- **Save slots, tokens, mastery counters, progress limits:**
+  `shared/progress-contract.ts`.
+- **Statistics keys, kill causes, showcase size:**
+  `shared/stats-contract.ts`.
+- **Score plausibility bounds:** `shared/score-bounds.ts` (computed from
+  `data/`).
+- **Game version:** `package.json` (`GAME_VERSION` reads it).
+- **Database schema:** `server/leaderboard/migrations/*.sql`.
+- **Fairness rules F1 to F11:** `docs/game-design-spec.md`, section 15.
+
+## Rules
+
+- The game and the Worker share one contract module per API under
+  `shared/`; neither side keeps a private copy of a shape or a limit.
+- Data-derived numbers (score bounds, capacities) are computed from
+  `data/*.json`, never copied out of it.
+- A module that needs a schema-free constant early (the boot script) gets
+  a schema-free module for it, as `storage-keys.ts` and `locales.ts` do,
+  instead of a duplicate.
+- Scripts and tests call the same service code the app uses; tests build
+  worlds through `tests/helpers/` rather than hand-assembling state.

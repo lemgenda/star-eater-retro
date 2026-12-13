@@ -1,46 +1,50 @@
----
-description: "Enforces S.O.L.I.D. architectural and clean code standards across
-all modules, classes, and services."
----
+# S.O.L.I.D. Architecture
 
-# S.O.L.I.D. Architectural & Clean Code Standards
+Every module under `js/`, `shared/` and `server/leaderboard/src/` follows
+these principles. The examples are the patterns already in the code; extend
+them rather than inventing parallel ones.
 
-All modules, classes, and services across the workspace must strictly adhere to
-S.O.L.I.D. principles:
+1. **Single Responsibility.** One module, one reason to change.
+   - `js/main.ts` only constructs services and wires callbacks. Dialog
+     flows, widgets and presenters live in their own modules
+     (`ui/run-end-dialogs.ts`, `ui/best-score-badge.ts`,
+     `ui/warp-prompt.ts`, `app/settings-presenter.ts`).
+   - Simulation systems each own one concern (`player-system.ts`,
+     `enemy-system.ts`, `collision-system.ts`, ...); rendering, audio and
+     UI never mutate the world.
+   - Worker route handlers parse and answer; queries and rules live in
+     `accounts/` and `services/`.
+   - A module that grows a second concern is split; around 300 lines is
+     the point to check.
 
-1. **Single Responsibility Principle (SRP):**
-   - Every module, class, and function must have exactly one clear reason to
-change and a well-bounded scope of responsibility.
-   - Monolithic God objects, dual-purpose scripts, and files exceeding
-reasonable cognitive limits (e.g. monolithic validators, multi-thousand line
-generators) must be decomposed into cohesive, single-purpose submodules and
-strategy patterns.
-   - CLI wrappers must only handle argument ingestion and UI presentation; core
-orchestration and computation must reside in dedicated service layers.
+2. **Open/Closed.** Add behaviour by registering, not by editing a loop.
+   - Boss attacks: add a strategy to `bossAttacks` in
+     `bosses/boss-attacks.ts`; `satisfies Registry` proves every
+     `BossAttackId` has one.
+   - Simulation step: add a `System` to the ordered list in
+     `simulation/simulation.ts`.
+   - Content (enemies, bosses, levels, sounds, music) is data in
+     `data/*.json`, validated by `config/schemas.ts`.
+   - `switch` over a union must stay exhaustive
+     (`switch-exhaustiveness-check`).
 
-2. **Open/Closed Principle (OCP):**
-   - Core engines, validators, parsers, and format handlers must be open for
-extension via pluggable strategy interfaces, registries, or providers, but
-closed for modification.
-   - Adding a new validator gate, degradation filter, dataset container format,
-or model loader must never require editing core execution loops.
+3. **Liskov Substitution.** Every implementation honours its port's whole
+   contract, so callers never branch on the concrete type:
+   `HttpLeaderboard` and `OfflineLeaderboard` (`LeaderboardPort`),
+   `SynthAudio` and test doubles (`AudioPort`), `browserStorage` and
+   `MemoryStore` (`StoragePort`, `RawStore`), `browserScheduler` and the
+   test scheduler (`FrameScheduler`).
 
-3. **Liskov Substitution Principle (LSP):**
-   - Subclasses and strategy implementations must strictly satisfy the
-contracts, protocols, and invariants of their base abstractions.
-   - Callers must be able to substitute any provider without special-case
-branching or runtime type sniffing.
+4. **Interface Segregation.** Depend on the slice you use. Prefer
+   `Pick<GameSession, 'pause' | 'resume'>`-style option types and small
+   options objects over passing whole services or loose argument lists.
 
-4. **Interface Segregation Principle (ISP):**
-   - Clients must never be forced to depend on methods or options they do not
-use.
-   - Prefer fine-grained, purpose-built protocols, abstract base classes, and
-typed configuration objects over bloated monolithic interfaces or passing dozens
-of loose keyword arguments across function boundaries.
+5. **Dependency Inversion.** High-level code depends on ports and injected
+   functions, not on `window`, `localStorage`, `fetch`, `Date.now` or
+   hard-coded URLs: the leaderboard URL comes from `VITE_LEADERBOARD_URL`,
+   time from world time or an injected clock, randomness from the seeded
+   `Rng`. Constructors take what they need; modules have no side effects
+   on import (except the boot script and the orchestrator).
 
-5. **Dependency Inversion Principle (DIP):**
-   - High-level orchestration policies must depend on abstractions (protocols,
-ABCs, service interfaces), not on concrete low-level implementation details,
-external subprocess wrappers, or hardcoded platform paths.
-   - External CLI utilities and operating system operations must be abstracted
-through typed adapters.
+No barrel files and no re-exports: import a symbol from the module that
+defines it. Circular imports are not allowed; extract a third module.

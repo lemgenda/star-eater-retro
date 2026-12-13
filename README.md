@@ -23,6 +23,102 @@ leaderboard; without it the game plays offline with local high scores.
 
 ## Changelog
 
+### [v0.27.2] - 2026-12-13
+
+#### Features & Architecture (v0.27.2)
+
+- **[FEAT] Agent: Instructions Rewritten for This Project**
+  (`CLAUDE.md`, `.claude/rules/`, `.claude/skills/`)
+  - **Mechanism**: `CLAUDE.md` now maps this repository (pages, `js/`,
+    `data/`, `shared/`, `server/leaderboard/`, `tests/`, `deploy/`) and its
+    commands. Rules carried over from an unrelated Python ML project were
+    removed (`training-invariants.md`, `whitepaper-standards.md`,
+    `directory-taxonomy.md`, skills `whitepaper-charts` and
+    `documentation-architect`). `error-handling.md`, `solid-principles.md`,
+    `ssot.md`, `path-governance.md` and `documentation-sync.md` were
+    rewritten around the TypeScript code: `detach`, the loop `fault`
+    callback, the crash reporter, ports, the `satisfies` registries, the
+    canonical homes of every key and limit, Vite `base: './'`, and the
+    EN and HR document pairs. New scoped rules: `simulation.md`,
+    `server.md`, `localisation.md`.
+  - **Control Planes**: None - Internal (read by Claude Code).
+  - **Invariants & Config**: rules use `paths:` front matter where they
+    apply to part of the tree.
+  - **Status**: `ACTIVE`
+- **[FEAT] Agent: Project Profiles in the Frontend Skills**
+  (`.claude/skills/web-frontend/SKILL.md`, `.claude/skills/seo/SKILL.md`,
+  `.claude/skills/wcag-aa/SKILL.md`, `.claude/skills/wcag-aaa/SKILL.md`,
+  `.claude/skills/changelog-architect/SKILL.md`)
+  - **Mechanism**: each frontend skill opens with a profile of how it
+    applies here (TypeScript through Vite, Press Start 2P, the Opus, AAC
+    and MP3 ladder in `data/sounds.json`, the `#announcer` live region,
+    the game's pause, assist, reduced-motion and key-binding settings)
+    and lists the known gaps. `changelog-architect` now reads the version
+    from `package.json`, documents the `(vX.Y.Z)` heading suffix this
+    changelog uses, and gates on `npm run lint:md`.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: known gaps recorded: HUD icons are `<img>`
+    files, not inline SVG; no dark or `currentColor` logo; no
+    `robots.txt`, `sitemap.xml` or canonical link; relative `og:image`
+    and `hreflang` URLs; no structured data; no browser-support statement;
+    reduced motion is opt-in; the boss-defeat flash ignores reduced
+    motion.
+  - **Status**: `ACTIVE`
+- **[FEAT] Build: Agent Docs Linted, Deploys Gated, Audit in CI**
+  (`package.json`, `.github/workflows/ci.yml`,
+  `.github/workflows/deploy-leaderboard.yml`, `eslint.config.ts`)
+  - **Mechanism**: `npm run lint:md` now also covers `CLAUDE.md` and
+    `.claude/**/*.md` (22 files, 0 issues); wide tables in `ssot.md` and
+    `documentation-sync.md` became lists to fit 80 columns. CI runs
+    `npm audit` before `check`. The Worker deploy runs `npm run check`
+    instead of only `typecheck` and `test`, like the two site deploys.
+    `js/modules/endless/**`, `weapons/**` and `mastery/**` joined
+    `simulationModules`, so they are also barred from `document`,
+    `window`, `localStorage`, `Math.random` and `Date.now`.
+  - **Control Planes**: CLI `npm run lint:md`; workflows `ci.yml`,
+    `deploy-leaderboard.yml`.
+  - **Invariants & Config**: no rule was relaxed.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.27.2)
+
+- **[PATHOLOGY-NEW] Git Guard Hook Silently Disabled Outside Windows**
+  (`.claude/settings.json`, `.claude/hooks/run-python.sh`)
+  - **Symptom / Recognition**: on Linux and macOS every Bash call ran the
+    `PreToolUse` hook command `.venv/Scripts/python.exe ...`, which exited
+    with status 127; Claude Code treats that as a non-blocking hook error,
+    so `git push origin main` was not denied.
+  - **Root Cause**: the hook hard-coded the Windows virtual environment
+    layout and failed open when it was missing.
+  - **Remediation**: `run-python.sh` tries `.venv/Scripts/python.exe`,
+    `.venv/bin/python`, `python3`, then `python`, accepts only Python 3.9
+    or later, and exits 2 with a reason when none is found, so the guard
+    fails closed.
+  - **Verification**: the launcher printed the deny decision for
+    `git push origin main`, allowed `git status`, and exited 2 with its
+    message when no Python was on `PATH`; 12 decision cases of
+    `guard_git.py` (push, commit, merge, rebase and `checkout -B` on and
+    off `main`) gave the expected allow or deny.
+- **[PATHOLOGY-NEW] Web Frontend Skill Read as One Code Block**
+  (`.claude/skills/web-frontend/SKILL.md`)
+  - **Symptom / Recognition**: from Section 3 onward the skill rendered as
+    a single code block; about 106 sentences were split across blank
+    lines.
+  - **Root Cause**: six closing fences were written as an opening fence
+    with a language, so each opened a new block.
+  - **Remediation**: fences closed with a bare fence and split sentences
+    rejoined; the text is word-for-word the same.
+  - **Verification**: `npm run lint:md` passes on the file.
+
+#### Boundaries & Negative Constraints (v0.27.2)
+
+- **[BOUNDARY] Build: Coverage Threshold Not Met and Not in CI**
+  (`vite.config.ts`)
+  - **Limitation**: `npm run test:coverage` fails its 80 % line threshold
+    at 77.58 % (77.52 % before v0.27.1), so it is not added to CI yet.
+    The threshold stays as it is; the fix is more tests.
+  - **Enforcement**: run by hand; CI gains it once it passes.
+
 ### [v0.27.1] - 2026-12-13
 
 #### Features & Architecture (v0.27.1)

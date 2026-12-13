@@ -1,16 +1,18 @@
----
-description: "Enforces strict path portability. Prevents the use of absolute
-paths anywhere in the codebase."
----
+# Relative Paths Only
 
-# Strict Relative Paths Governance
-
-- **Zero Hardcoded Absolute Paths Invariant:** Hardcoded absolute paths (e.g.
-C:\..., File:///C:/..., /home/..., /Users/...) are permanently and strictly
-forbidden across all files in the workspace (Python, TypeScript, Markdown, HTML,
-JSON, YAML, shell scripts, notebooks).
-- **Dynamic Portability Resolution:** All internal references, dataset
-locations, file assets, dependencies, and inter-project links must resolve
-relative to `Path(__file__)`, project root variables, or standard portable
-relative URLs (`./`, `../`). Code and documentation must remain 100% portable
-across machines, operating systems, and directory mount roots.
+- **No absolute paths** (`C:\...`, `file:///...`, `/home/...`,
+  `/Users/...`) in any file: TypeScript, HTML, CSS, JSON, YAML, Markdown,
+  shell scripts, SQL or hook commands.
+- **Pages and assets.** The site is built with Vite `base: './'` and is
+  served from a subfolder (GitHub Pages, and a folder on the cPanel host),
+  so every URL in HTML and CSS is relative (`assets/...`, `css/...`), and
+  a URL to an asset in TypeScript uses
+  `new URL('../relative/path', import.meta.url)` so Vite fingerprints it.
+- **API origin.** The leaderboard and accounts origin comes only from
+  `VITE_LEADERBOARD_URL` at build time; never hard-code a host.
+- **Config and scripts.** Resolve from the file's own location
+  (`import.meta.dirname` in `vite.config.ts` and `eslint.config.ts`,
+  `$(dirname "$0")` in shell). Claude Code hooks run from
+  `$CLAUDE_PROJECT_DIR`.
+- **Server-side paths** on the cPanel host are built from `$HOME`
+  (`deploy/cpanel.yml`), never spelled out.

@@ -10,6 +10,40 @@ description: >
 
 # SEO Rules for AI-Built Websites
 
+## Project Profile: Star Eater Retro
+
+How this skill maps onto this repository. A "known gap" is a place where
+the project does not yet meet a rule: close it when you touch that area,
+and do not copy the gap into new pages.
+
+- **Pages and intent.** `index.html` is the game (one URL; English and
+  Croatian switch at run time through `setLocale`, which also sets
+  `html[lang]`). `manual.html`, `src/docs/game-spec.html` and their `-hr`
+  twins are static, crawlable documents and carry `hreflang` alternates.
+  `legal.html` and `legal-hr.html` are `noindex` on purpose.
+- **Hosting.** The same build is served from a subfolder on GitHub Pages
+  and on the cPanel host (`docs/hosting-lemgenda.md`). Vite builds with
+  `base: './'`, so every URL in the source is relative; an absolute URL a
+  rule needs (canonical, `hreflang`, `og:image`, sitemap entries) must be
+  produced at build time from a configured origin, never typed into a
+  page (`.claude/rules/path-governance.md`).
+- **Head.** Each page has a unique `<title>` and meta description, a
+  `Content-Security-Policy` meta tag (keep it intact; `__CONNECT_SRC__` is
+  filled at build time), Open Graph tags and the favicon set.
+- **Content.** The game itself is a canvas; the indexable text is the
+  manual and the specification. Facts in them must match `data/*.json`
+  and `docs/game-design-spec.md` (`.claude/rules/documentation-sync.md`).
+- **Status codes and redirects** belong to the hosts, not to this
+  repository, except `deploy/` files for cPanel.
+
+Known gaps against this skill:
+
+- No `robots.txt`, `sitemap.xml` or `<link rel="canonical">` (Sections 2
+  and 8).
+- `og:image` and the `hreflang` alternates are relative URLs; Open Graph
+  and `hreflang` expect absolute ones (Sections 4 and 7).
+- No structured data (`application/ld+json`) on any page (Section 7).
+
 Apply these rules whenever you create or modify a web page. AI-built sites lack
 a CMS or plugin that handles SEO basics in the background, so these rules must
 be built in manually. If a rule does not make sense for a specific project, say
