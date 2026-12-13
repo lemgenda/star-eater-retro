@@ -1,0 +1,88 @@
+/**
+ * @vitest-environment jsdom
+ */
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { PerkId } from '../../js/modules/config/endless-schema.ts';
+import { masteryTracks, milestonesFor } from '../../js/modules/mastery/mastery-tracks.ts';
+import { defaultProfile, type HangarProfile } from '../../js/modules/profile/hangar-profile.ts';
+import { byId } from '../../js/modules/ui/dom.ts';
+import { HangarModal } from '../../js/modules/ui/hangar-modal.ts';
+import { setLocale } from '../../js/modules/ui/i18n.ts';
+import { ModalController } from '../../js/modules/ui/modal-controller.ts';
+import { PerkModal } from '../../js/modules/ui/perk-modal.ts';
+import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
+import { config } from '../helpers/world.ts';
+
+const cfg = config();
+
+beforeEach(() => {
+  loadIndexHtml();
+  installDialogs();
+  setLocale('en');
+});
+
+describe('HangarModal', () => {
+  it('draws one table per owner with campaign, Endless and progress columns', () => {
+    const fresh = new HangarModal(cfg, defaultProfile);
+    fresh.render();
+    const tables = byId('hangar-tables', HTMLElement).querySelectorAll('table');
+    const owners = new Set(masteryTracks(cfg).map((ref) => ref.owner));
+    expect(tables).toHaveLength(owners.size);
+    expect(byId('hangar-summary', HTMLElement).textContent).toContain('0');
+    expect(tables[0]?.querySelectorAll('thead th')).toHaveLength(5);
+    expect(byId('hangar-tables', HTMLElement).querySelector('.badge-earned')).toBeNull();
+  });
+
+  it('marks earned badges and full progress for a veteran profile', () => {
+    const refs = masteryTracks(cfg);
+    const base = defaultProfile();
+    const counters = Object.fromEntries(Object.keys(base.counters).map((c) => [c, 1_000_000])) as HangarProfile['counters'];
+    const counterNames = Object.keys(base.counters) as (keyof HangarProfile['counters'])[];
+    const badges = [
+      ...refs.flatMap((ref) => (ref.track.badge === undefined ? [] : [ref.track.badge])),
+      ...counterNames.flatMap((counter) => milestonesFor(cfg, counter).map((m) => m.badge)),
+    ];
+    const veteran: HangarProfile = { ...base, counters, badges, magazineCapacity: 1200, energyCapacity: 300 };
+    const modal = new HangarModal(cfg, () => veteran);
+    modal.render();
+    const host = byId('hangar-tables', HTMLElement);
+    expect(host.querySelectorAll('.badge-earned').length).toBeGreaterThan(0);
+    expect(host.textContent).toContain('(100%)');
+    expect(byId('hangar-summary', HTMLElement).textContent).toContain('1,200');
+  });
+});
+
+describe('PerkModal', () => {
+  const ids = (): PerkId[] => cfg.endless.perks.list.slice(0, 3).map((p) => p.id);
+
+  it('offers the perks with how often each is held, and returns the pick', async () => {
+    const [first, second] = ids();
+    if (first === undefined || second === undefined) throw new Error('Config has too few perks');
+    const modal = new PerkModal(cfg, new ModalController());
+    const picked = modal.choose(ids(), { [second]: 2 });
+    const buttons = byId('perk-choices', HTMLElement).querySelectorAll('button');
+    expect(buttons).toHaveLength(3);
+    expect(buttons[1]?.querySelector('.perk-held')?.textContent).not.toBe('');
+    expect(buttons[0]?.querySelector('.perk-held')?.textContent).toBe('');
+    buttons[1]?.click();
+    expect(await picked).toBe(second);
+    expect(modal.dialog.open).toBe(false);
+  });
+
+  it('falls back to the first offer when the dialog closes without a pick', async () => {
+    const modal = new PerkModal(cfg, new ModalController());
+    const picked = modal.choose(ids(), {});
+    modal.dialog.close('not-a-perk');
+    expect(await picked).toBe(ids()[0]);
+  });
+
+  it('fails loudly when nothing was offered', async () => {
+    const modal = new PerkModal(cfg, new ModalController());
+    const picked = modal.choose([], {});
+    await vi.waitFor(() => {
+      expect(modal.dialog.open).toBe(true);
+    });
+    modal.dialog.close();
+    await expect(picked).rejects.toThrow('No perks were offered');
+  });
+});

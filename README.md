@@ -34,6 +34,25 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.30.1] - 2026-12-13
+
+#### Features & Architecture (v0.30.1)
+
+- **[FEAT] Tests: Account, Staff, Save Slot and Perk Dialog Suites**
+  (`tests/dom/account-dialogs.test.ts`, `tests/dom/hangar-perks.test.ts`,
+  `tests/dom/save-slots.test.ts`, `tests/dom/staff-panel.test.ts`,
+  `tests/helpers/fake-backend.ts`)
+  - **Mechanism**: merges the jsdom suites from the unmerged
+    `claude/cool-davinci-kniwfr` branch. They drive the dialogs in
+    `index.html` against an in-memory Worker through the real
+    `AccountsApi`. Imports now point at `api-transport.ts`, where
+    `AccountsError` and `FetchLike` live since the transport split;
+    that branch's own changelog, version and `ci.yml` step were
+    superseded by v0.27.1 to v0.30.0 and are not taken.
+  - **Control Planes**: None - Internal (tests).
+  - **Invariants & Config**: coverage threshold unchanged at 80 %.
+  - **Status**: `ACTIVE`
+
 ### [v0.30.0] - 2026-12-13
 
 #### Features & Architecture (v0.30.0)
