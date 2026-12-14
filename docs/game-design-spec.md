@@ -1309,6 +1309,15 @@ Section 20.8).
   size, square dialogs with hard pixel shadows, and chip sound effects
   (square, triangle and noise). Colours, hitboxes and timings are
   unchanged; positions still move every frame, only snapped to the grid.
+- Built in v0.50.0 (Stage 11), Futuristic 3D: the pre-rendered sprites
+  of v0.41.0 under an art direction (gunmetal, light from the upper
+  left, top-down camera, white-hot emissive accents the gameplay colour
+  tints) and a 1.5 MiB budget, loaded only for Ace players who show
+  it; the Exo 2 font, near-square panels with a cyan edge glow, and the
+  starfield dimmed to 40 % so no background detail reaches projectile
+  brightness. The ship mount table now fits the hull design all styles
+  draw. Art that needs a 3D package has briefs F-1 to F-6 in
+  `docs/assets/asset-generation-briefs.md`.
 - Built in v0.49.0 (Stage 10), Modern 2D: today's art, with its own flat
   cel-shaded sprites for the 32 objects that were generic icons (hull,
   decal, enemies, bosses, projectiles, six collectables), the Exo 2 UI

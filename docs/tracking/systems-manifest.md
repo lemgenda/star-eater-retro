@@ -325,6 +325,15 @@ Planned rights `styleModern` (Pilot and up) and `styleFuturistic` (Ace
 and up). The choice is a device setting and, when signed in, a profile
 field, checked against the tier on every load.
 
+Built in v0.50.0: the Futuristic 3D style. Art direction and budget in
+`docs/assets/futuristic-art-direction.md`; the page theme
+(`css/components/style-futuristic.css`): Exo 2, near-square panels with
+a cyan edge glow, and the starfield dimmed to 40 %. The mount table is
+refitted to the hull design every style draws
+(`js/modules/render/ship-mounts.ts`). The browser gate checks every
+dialog in Futuristic too. Briefs F-1 to F-6 for the art a 3D package
+must make.
+
 Built in v0.49.0: the Modern 2D style. Its own sprites for the 32
 objects that were generic icons (`assets/images/styles/modern/`), the
 Exo 2 UI font through `--font-ui` (`css/components/style-modern.css`),

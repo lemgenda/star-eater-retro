@@ -54,8 +54,8 @@ the repository. The manifest lists the files that name each one
   `css/above-the-fold.css` and `css/docs.css`. `index.html` preloads
   the latin WOFF2.
 - Exo 2 WOFF2 (latin, latin-ext, weights 400 and 700) is declared in
-  `css/components/style-modern.css` and used through `--font-ui` only
-  while the Modern style is shown.
+  `css/components/font-exo-2.css` and used through `--font-ui` only
+  while the Modern or Futuristic style is shown.
 - The readable-font setting swaps dialog text to the system face
   (`--font-readable`).
 

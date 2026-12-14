@@ -61,10 +61,8 @@ describe('asset registry', () => {
   it('registers today art as the base, so every style can draw every sprite', async () => {
     const files = readdirSync(join(ROOT, 'assets', 'images', 'design')).filter((f) => f.endsWith('.svg'));
     expect([...assetRegistry.ids()].sort()).toEqual(files.map((f) => assetId(f)).sort());
-    for (const style of VISUAL_STYLE_IDS) {
-      const urls = await assetRegistry.resolve(style);
-      expect([...urls.keys()].sort(), style).toEqual([...assetRegistry.ids()].sort());
-    }
+    const resolved = await Promise.all(VISUAL_STYLE_IDS.map(async (style) => [style, await assetRegistry.resolve(style)] as const));
+    for (const [style, urls] of resolved) expect([...urls.keys()].sort(), style).toEqual([...assetRegistry.ids()].sort());
   });
 
   it('gives retro and futuristic their own art for every sprite the game draws, and no stray art', () => {

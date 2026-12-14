@@ -35,6 +35,95 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.50.0] - 2026-12-14
+
+#### Features & Architecture (v0.50.0)
+
+- **[FEAT] Docs: Futuristic 3D Art Direction and Briefs, Stage 11**
+  (`docs/assets/futuristic-art-direction.md`,
+  `docs/assets/asset-generation-briefs.md`)
+  - **Mechanism**: the owner's `references/futuristic-style-sheet.jpg`
+    sets the look: gunmetal plates, one key light from the upper left,
+    a straight top-down camera with the nose to +x, 256 px sprites (384
+    px bosses), and emissive accents rendered white-hot so the gameplay
+    colour tints them. Briefs F-1 to F-6 cover the hull, ship layers,
+    enemies and bosses, explosion flipbooks, skill effects and the
+    background.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: the pack budget is 1.5 MiB; today the 49
+    sprites in `assets/images/styles/futuristic/` take 672 KiB.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: Futuristic Theme**
+  (`css/components/style-futuristic.css`, `css/components/font-exo-2.css`,
+  `css/components/style-modern.css`, `css/main.css`)
+  - **Mechanism**: `body[data-style="futuristic"]` sets `--font-ui` to
+    Exo 2, `--radius` to 2 px, a cyan edge glow as the frame shadow,
+    uppercase dialog headings, a root size a quarter larger, and
+    `filter: brightness(0.4)` on `.starfield`. The Exo 2 faces move
+    from `style-modern.css` to `font-exo-2.css`, shared by both styles.
+  - **Control Planes**: the Style choice in `#dlg-settings` (Ace and
+    above).
+  - **Invariants & Config**: the 4 Exo 2 WOFF2 manifest entries now name
+    `font-exo-2.css` and both styles.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Render: Mount Table Fitted to the Hull Design**
+  (`js/modules/render/ship-mounts.ts`, `docs/architecture/modular-ship.md`,
+  `docs/architecture/modular-ship-mounts.svg`)
+  - **Mechanism**: the anchors were measured on the Font Awesome icon the
+    hull replaced, so points fell off the drawn hull: 7 of 9 in
+    Futuristic, 5 in Modern, 3 in Retro. `HULL_MOUNTS` is measured on
+    `player-avatar` in
+    `tooling/sprite-art/designs.py`: nose blasters (0.22, ±0.07),
+    inner-wing blasters (-0.06, ±0.22), wing-tip lasers (-0.2, ±0.36),
+    engine (-0.36, 0); the nose points stay. The figure now draws that
+    hull.
+  - **Control Planes**: None - Internal; used only by
+    `player-painter.ts`, so simulation and fairness are unchanged.
+  - **Invariants & Config**: `MOUNT_TABLES` keeps one table per style.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Build: Browser Gate Checks Futuristic Dialogs**
+  (`scripts/validate-browser.ts`)
+  - **Mechanism**: after Modern, the axe page is set to
+    `data-style="futuristic"`; every intro dialog is audited by axe,
+    checked for non-square corners, a loaded Exo 2 and no text below
+    12 px, and saved as a screenshot.
+  - **Control Planes**: `npm run validate:browser`.
+  - **Invariants & Config**: `STYLE_CHECKS.futuristic`.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.50.0)
+
+- **[BOUNDARY] Assets: No 3D Package, Futuristic Art Briefed**
+  (`docs/assets/asset-generation-briefs.md`)
+  - **Limitation**: no 3D package is installed in this project, so the
+    art that needs one (F-1 to F-6) is briefed, not made. The 49
+    height-field sprites of v0.41.0 stay. Briefed art has no manifest
+    entries, because the manifest lists only files that exist under
+    `assets/`. `Futuristic3D.jpg`, named in the pack, is still not in the
+    repository; the style sheet stands in for it.
+  - **Enforcement**: the asset registry falls back per asset;
+    `tests/unit/asset-manifest.test.ts`.
+
+- **[BOUNDARY] Tests: Futuristic Coverage**
+  (`tests/unit/futuristic-style.test.ts`)
+  - **Limitation**: 5 tests: the pack stays under 1.5 MiB, its glob is
+    lazy and only Ace, moderator and admin may show it, the dimmed
+    whitest star is at least 1.5:1 darker than every enemy projectile
+    colour, every projectile keeps 3:1 against `--bg`, and every mount
+    point of every style lies on an opaque pixel of the hull. The
+    browser gate runs in CI only; the theme was checked by hand in the
+    dev preview.
+  - **Enforcement**: Vitest.
+
+#### Terminology & Glossary (v0.50.0)
+
+- **[TERM] Style pack budget**: the largest total size of one style's
+  folder under `assets/images/styles/`; 1.5 MiB for Futuristic
+  (`docs/assets/futuristic-art-direction.md`).
+
 ### [v0.49.0] - 2026-12-14
 
 #### Features & Architecture (v0.49.0)

@@ -53,7 +53,8 @@ diacritics).
 
 ## Exo 2
 
-The Modern style's UI font (since v0.49.0) is by Natanael Gama, under
+The UI font of the Modern style (since v0.49.0) and the Futuristic
+style (since v0.50.0) is by Natanael Gama, under
 the SIL Open Font License 1.1, taken from `@fontsource/exo-2` 5.3.1
 (Google Fonts files): the latin and latin-ext WOFF2 subsets in weights
 400 and 700. The licence text travels with it in

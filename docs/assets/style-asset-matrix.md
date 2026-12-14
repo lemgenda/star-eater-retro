@@ -28,6 +28,14 @@ rounded panels with a soft shadow. Its drawn collectables, badges,
 ship layers, background and explosions keep today's art or code, with
 briefs in `asset-generation-briefs.md`.
 
+Since v0.50.0 (Stage 11) Futuristic follows
+`futuristic-art-direction.md`: its 49 pre-rendered sprites stay (672
+KiB of a 1.5 MiB budget, loaded only when an Ace shows the style), its
+UI uses Exo 2 with near-square panels and a cyan edge glow, and the
+starfield is dimmed to 40 % so no star reaches projectile brightness.
+Its ship layers, explosions, skill effects and background are briefs
+F-1 to F-6.
+
 How a style gets its own art (since v0.40.0): put the file in
 `assets/images/styles/<style>/` under the logical id of the asset it
 replaces (`player-avatar.png` replaces `design/player-avatar.svg`).
