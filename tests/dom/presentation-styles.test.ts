@@ -63,7 +63,8 @@ describe('asset registry', () => {
     expect([...assetRegistry.ids()].sort()).toEqual(files.map((f) => assetId(f)).sort());
     const resolved = await Promise.all(VISUAL_STYLE_IDS.map(async (style) => [style, await assetRegistry.resolve(style)] as const));
     for (const [style, urls] of resolved) expect([...urls.keys()].sort(), style).toEqual([...assetRegistry.ids()].sort());
-  });
+    // Loads every sprite module of every style: 1.2 s alone, up to 6.2 s under coverage on a loaded machine.
+  }, 30_000);
 
   it('gives retro and futuristic their own art for every sprite the game draws, and no stray art', () => {
     const base = new Set(assetRegistry.ids());
