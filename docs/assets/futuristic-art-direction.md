@@ -58,7 +58,7 @@ mount point lies on the hull.
 ## Budget and Loading
 
 - **Budget: 1.5 MiB** for `assets/images/styles/futuristic/`, agreed in
-  the Stage 11 report. Today the 49 sprites take 672 KiB. A test fails
+  the Stage 11 report. Today the 49 sprites take 556 KiB. A test fails
   above the budget.
 - **Loading.** The files are fetched only when the Futuristic style is
   shown (`import.meta.glob` without `eager`), and only Ace players and

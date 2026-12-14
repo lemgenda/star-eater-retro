@@ -35,6 +35,79 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.52.0] - 2026-12-14
+
+#### Features & Architecture (v0.52.0)
+
+- **[FEAT] Docs: Modular Ship Handover, Prompt Pack Stage 13**
+  (`docs/tracking/modular-ship-handover.md`, `docs/tracking/README.md`,
+  `docs/game-design-spec.md`)
+  - **Mechanism**: the closing report of Stages 0 to 13: architecture,
+    gameplay changes, weapon and component progression, styles, access
+    rules, asset statistics (293 manifest entries, 4764 KiB; style
+    folders 15, 155 and 556 KiB), sources and licences, animation and
+    audio, test results, missing assets, open decisions and branch
+    status.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: the audit ran 20 test files on the areas
+    the pack names, 323 of 323 tests passing, and checked every style in
+    the dev preview: the Retro arena, 13 sampled sprites in all three
+    styles through the game's sprite cache, and the Game Over dialog in
+    Modern and Futuristic, with no console error.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.52.0)
+
+- **[PATHOLOGY-NEW] Futuristic Pack Size Overstated**
+  (`docs/assets/futuristic-art-direction.md`,
+  `docs/assets/style-asset-matrix.md`, `README.md`)
+  - **Symptom / Recognition**: the v0.50.0 documents gave the 49
+    Futuristic sprites as 672 KiB; the manifest's file sizes sum to 556
+    KiB.
+  - **Root Cause**: the figure came from `du`, which counts disk blocks,
+    not file bytes.
+  - **Remediation**: the three places now say 556 KiB, the sum of the
+    file sizes; the budget test already sums real sizes.
+  - **Verification**: `tests/unit/futuristic-style.test.ts`, "stays
+    within its 1.5 MiB budget".
+
+- **[PATHOLOGY-NEW] Asset Registry Test Timed Out Under Coverage**
+  (`tests/dom/presentation-styles.test.ts`)
+  - **Symptom / Recognition**: "registers today art as the base, so
+    every style can draw every sprite" took 5,858 ms (v0.50.0 gates)
+    and 6,179 ms (v0.52.0 `validate:all`) under `test:coverage`, against
+    Vitest's 5,000 ms default, while passing in the plain run.
+  - **Root Cause**: it resolves every style, importing every lazy sprite
+    module of all three (130 style files over 76 base ids); alone it
+    takes 1.2 to 1.4 s, and coverage instrumentation on a loaded CPU
+    multiplies that. Loading the styles in parallel (v0.50.0) was not
+    enough.
+  - **Remediation**: the test takes a 30,000 ms limit, like the other
+    heavy tests (`a11y.test.ts`, v0.39.1). No rule or check is relaxed.
+  - **Verification**: `npm run validate:all`, `test:coverage` step.
+
+#### Boundaries & Negative Constraints (v0.52.0)
+
+- **[BOUNDARY] Validation: Local Results of `validate:all`**
+  (`package.json`, `docs/tracking/modular-ship-handover.md`)
+  - **Limitation**: audit (0 vulnerabilities) and `check` (937 of 937
+    tests) passed. In `test:coverage` the text-hygiene scan (6,147 ms of
+    5,000) and the level 75 bot fight (249,838 ms of 240,000) timed out
+    with the CPU at 74 % from other processes; rerun at once, 937 of 937
+    passed with 91.05 % line coverage, then `lint:md` and `build`
+    passed. `validate:w3c` needs Java and `validate:browser` a
+    Playwright Chromium, neither installed here; both run in CI.
+  - **Enforcement**: `.github/workflows/full-validation.yml`.
+
+- **[BOUNDARY] Audit: Modern and Futuristic Arena Needs an Account**
+  (`docs/tracking/modular-ship-handover.md`)
+  - **Limitation**: Modern and Futuristic are shown in the arena only to
+    a Pilot or an Ace, and no accounts server runs here, so their
+    sprites were checked through the sprite cache and their dialogs by
+    setting `data-style`; the W3C and browser gates run in CI only.
+  - **Enforcement**: `scripts/validate-browser.ts` in
+    `.github/workflows/full-validation.yml`.
+
 ### [v0.51.0] - 2026-12-14
 
 #### Features & Architecture (v0.51.0)
@@ -120,7 +193,7 @@ cascade layers. A gamepad is optional (Gamepad API).
     background.
   - **Control Planes**: None - Internal.
   - **Invariants & Config**: the pack budget is 1.5 MiB; today the 49
-    sprites in `assets/images/styles/futuristic/` take 672 KiB.
+    sprites in `assets/images/styles/futuristic/` take 556 KiB.
   - **Status**: `ACTIVE`
 
 - **[FEAT] UI: Futuristic Theme**

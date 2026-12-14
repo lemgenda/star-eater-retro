@@ -29,7 +29,7 @@ ship layers, background and explosions keep today's art or code, with
 briefs in `asset-generation-briefs.md`.
 
 Since v0.50.0 (Stage 11) Futuristic follows
-`futuristic-art-direction.md`: its 49 pre-rendered sprites stay (672
+`futuristic-art-direction.md`: its 49 pre-rendered sprites stay (556
 KiB of a 1.5 MiB budget, loaded only when an Ace shows the style), its
 UI uses Exo 2 with near-square panels and a cyan edge glow, and the
 starfield is dimmed to 40 % so no star reaches projectile brightness.
