@@ -28,7 +28,7 @@
 
 .profile h3 {
   margin: 0;
-  font-family: var(--font-pixel);
+  font-family: var(--font-ui);
   font-size: 0.75rem;
   color: var(--accent);
 }

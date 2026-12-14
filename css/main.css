@@ -11,3 +11,4 @@
 @import url("components/accounts.css") layer(components);
 @import url("components/hud-cues.css") layer(components);
 @import url("components/run-screens.css") layer(components);
+@import url("components/style-modern.css") layer(components);

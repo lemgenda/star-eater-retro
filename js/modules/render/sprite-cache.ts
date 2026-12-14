@@ -7,7 +7,7 @@
  * kind (spec 9).
  */
 import { errorContext, logger } from '../core/logger.ts';
-import { BASE_ART_STYLE, DEFAULT_VISUAL_STYLE, PIXEL_ART_STYLES, pixelGridOf, type VisualStyleId } from '../../../shared/visual-styles.ts';
+import { DEFAULT_VISUAL_STYLE, PIXEL_ART_STYLES, pixelGridOf, type VisualStyleId } from '../../../shared/visual-styles.ts';
 import { assetRegistry, type AssetRegistry } from './asset-registry.ts';
 
 /** Every logical sprite id of the base art. */
@@ -36,7 +36,7 @@ export class SpriteCache {
     this.#images.clear();
     this.#tinted.clear();
     this.#style = style;
-    this.#shaded = new Set(style === BASE_ART_STYLE ? [] : this.#registry.ownIds(style));
+    this.#shaded = new Set(this.#registry.ownIds(style));
     await Promise.all(
       [...urls].map(async ([name, url]) => {
         const img = new Image();

@@ -11,6 +11,7 @@ so.
 | Font Awesome Free 7.1.0 | 44    | CC BY 4.0    | Legal pages, file headers |
 | Drawn in this repo      | 115   | Project      | Not needed                |
 | Press Start 2P          | 4     | OFL 1.1      | Legal pages, licence file |
+| Exo 2                   | 5     | OFL 1.1      | Legal pages, licence file |
 | Recorded sounds         | 75    | Not recorded | Nowhere                   |
 
 ## Font Awesome Free
@@ -34,9 +35,10 @@ so.
 - 3 HUD icons: ammo, Nose Beam, StarBlaster.
 - The player decal and the logo, plus the favicon, touch icon and app
   icon made from the logo.
-- The Retro and Futuristic sprite sets (49 files each, since v0.43.0),
-  drawn by `tooling/sprite-art/` from shapes written for this project.
-  No third-party art or image model went into them.
+- The Retro and Futuristic sprite sets (49 files each, since v0.43.0)
+  and the Modern set (32 files, since v0.49.0), drawn by
+  `tooling/sprite-art/` from shapes written for this project. No
+  third-party art or image model went into them.
 
 They carry no third-party notice and were added in this repository's
 history. Ownership follows the project.
@@ -48,6 +50,14 @@ licence text travels with the font in `assets/fonts/`, and the legal
 pages credit it. Any new font must also be self-hosted, licensed for
 web embedding and redistribution, and must cover latin-ext (Croatian
 diacritics).
+
+## Exo 2
+
+The Modern style's UI font (since v0.49.0) is by Natanael Gama, under
+the SIL Open Font License 1.1, taken from `@fontsource/exo-2` 5.3.1
+(Google Fonts files): the latin and latin-ext WOFF2 subsets in weights
+400 and 700. The licence text travels with it in
+`assets/fonts/exo-2-ofl.txt`, and the legal pages credit it.
 
 ## Recorded Sounds: Needs the Owner
 

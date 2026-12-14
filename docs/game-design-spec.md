@@ -1309,6 +1309,13 @@ Section 20.8).
   size, square dialogs with hard pixel shadows, and chip sound effects
   (square, triangle and noise). Colours, hitboxes and timings are
   unchanged; positions still move every frame, only snapped to the grid.
+- Built in v0.49.0 (Stage 10), Modern 2D: today's art, with its own flat
+  cel-shaded sprites for the 32 objects that were generic icons (hull,
+  decal, enemies, bosses, projectiles, six collectables), the Exo 2 UI
+  font (latin and latin-ext, self-hosted), text a quarter larger, and
+  rounded panels with a soft shadow. Effects stay the smooth code
+  drawing. Still missing art has briefs in
+  `docs/assets/asset-generation-briefs.md`.
 
 ### 20.2 One Endless run per player
 

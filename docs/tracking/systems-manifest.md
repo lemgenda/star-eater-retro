@@ -325,6 +325,14 @@ Planned rights `styleModern` (Pilot and up) and `styleFuturistic` (Ace
 and up). The choice is a device setting and, when signed in, a profile
 field, checked against the tier on every load.
 
+Built in v0.49.0: the Modern 2D style. Its own sprites for the 32
+objects that were generic icons (`assets/images/styles/modern/`), the
+Exo 2 UI font through `--font-ui` (`css/components/style-modern.css`),
+rounded panels with a soft shadow, and a root size a quarter larger.
+The asset registry now lets every style, Modern included, override
+today's art per asset. The browser gate checks every dialog in Modern
+too. Briefs for the rest: `docs/assets/asset-generation-briefs.md`.
+
 Built in v0.48.0: the Retro 8-bit style. The arena is drawn on one
 pixel grid of 2 arena units (`pixelGridOf`, `shared/visual-styles.ts`)
 in a 640 x 360 buffer scaled up without smoothing; its animation clock

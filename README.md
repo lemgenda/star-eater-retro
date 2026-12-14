@@ -35,6 +35,101 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.49.0] - 2026-12-14
+
+#### Features & Architecture (v0.49.0)
+
+- **[FEAT] Tooling: Modern Sprites Replace the Generic Icons, Stage 10**
+  (`tooling/sprite-art/render.py`, `assets/images/styles/modern/`,
+  `docs/assets/asset-manifest.json`)
+  - **Mechanism**: `modern(name, res)` renders a design at 4x, shades it
+    in three light bands (0.6, 0.82, 1.0), adds specular spots, panel
+    lines, lights and a dark outline, and scales it down smoothly. It
+    makes the 31 sprites that were Font Awesome icons (player hull, 16
+    enemies, 5 bosses, 3 projectiles, gold, green, blue and purple stars,
+    Red Rocket, Azure Bomb) and the player decal that sits on the hull:
+    32 greyscale lossless WebP files, 128 px (bosses 192 px), 244 KB.
+  - **Control Planes**: `python render.py OUT_DIR modern`.
+  - **Invariants & Config**: `MODERN` lists the sprites; the other 17
+    collectables keep today's drawn art. 32 manifest entries added.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Render: Every Style May Override Today's Art**
+  (`js/modules/render/asset-registry.ts`,
+  `js/modules/render/sprite-cache.ts`, `shared/visual-styles.ts`)
+  - **Mechanism**: the registry gains a `modern` folder and no longer
+    treats one style as the owner of the base art: `ownIds(style)` is
+    the style's own folder for every style, `resolve` overlays it on
+    today's art, and the sprite cache multiplies the gameplay colour onto
+    every style's own files. `BASE_ART_STYLE` is removed.
+  - **Control Planes**: the Style choice in `#dlg-settings`.
+  - **Invariants & Config**: each id without a style file still falls
+    back to `assets/images/design/`.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: Modern Theme with the Exo 2 Font**
+  (`css/components/style-modern.css`, `css/above-the-fold.css`,
+  `css/main.css`, `css/components/accounts.css`,
+  `css/components/perks.css`, `assets/fonts/`)
+  - **Mechanism**: a new `--font-ui` token carries the page face
+    (default `var(--font-pixel)`). `body[data-style="modern"]` sets it
+    to self-hosted Exo 2, `--radius` to 10 px and a soft shadow; the root
+    font size grows to 125 % so the narrower face reads at 15 px body
+    text. Exo 2 comes from `@fontsource/exo-2` 5.3.1 (OFL 1.1), latin
+    and latin-ext WOFF2 in weights 400 and 700 (61 KB), with its licence
+    in `assets/fonts/exo-2-ofl.txt`.
+  - **Control Planes**: every page element through `--font-ui`; the
+    readable-font setting still swaps dialog text to the system face.
+  - **Invariants & Config**: credits updated in `rules.credits` (EN and
+    HR), `index.html` and the footers of the manual, legal and spec
+    pages; 5 font manifest entries added.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Build: Browser Gate Checks Modern Dialogs**
+  (`scripts/validate-browser.ts`)
+  - **Mechanism**: after the Retro pass, the axe page is set to
+    `data-style="modern"` (Modern needs a Pilot account, and the dialogs'
+    look is CSS) and every intro dialog is audited by axe, checked for
+    rounded corners, a loaded Exo 2 and no visible text below 12 px, and
+    saved as a screenshot. `STYLE_CHECKS` holds the rules per style.
+  - **Control Planes**: `npm run validate:browser`; the
+    `browser-gate-screenshots` CI artifact.
+  - **Invariants & Config**: Retro 8 px and square corners; Modern 12 px
+    and rounded corners.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.49.0)
+
+- **[BOUNDARY] Assets: Modern Art Still Briefed**
+  (`docs/assets/asset-generation-briefs.md`)
+  - **Limitation**: ship layer art, the arena background, explosion
+    flipbooks, the 17 drawn collectables and the badges have no Modern
+    files; they keep today's art or code drawing, with briefs M-1 to M-5
+    for the owner (D-16).
+  - **Enforcement**: the asset registry falls back per asset.
+
+- **[BOUNDARY] Fonts: No TTF Fallback for Exo 2**
+  (`css/components/style-modern.css`)
+  - **Limitation**: only the WOFF2 files and `local("Exo 2")` are
+    declared. Making a TTF from them needs the `brotli` module, a second
+    download, and every browser the game supports reads WOFF2; the
+    system faces in `--font-ui` follow if the font fails.
+  - **Enforcement**: `tests/unit/modern-style.test.ts`.
+
+- **[BOUNDARY] Tests: Modern Coverage**
+  (`tests/unit/modern-style.test.ts`, `tests/dom/presentation-styles.test.ts`)
+  - **Limitation**: covers the four Exo 2 faces and their files, the
+    latin-ext range, the `--font-ui` token and import, the credits in
+    both languages, the registry fallback for every style and Modern's
+    32 own sprites. The browser gate runs in CI only; the Modern dialog
+    and the tinted sprites were checked by hand in the dev preview.
+  - **Enforcement**: Vitest, 5 new tests.
+
+#### Terminology & Glossary (v0.49.0)
+
+- **[TERM] UI face token**: `--font-ui`, the font every page element
+  uses; each style sets it (`css/above-the-fold.css`).
+
 ### [v0.48.0] - 2026-12-14
 
 #### Features & Architecture (v0.48.0)

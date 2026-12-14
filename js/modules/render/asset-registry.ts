@@ -1,14 +1,14 @@
 /**
  * Art per presentation style, keyed by logical asset id (spec 20.1).
  *
- * Today's sprites (`assets/images/design/*.svg`) are the base art and
- * belong to the Modern style. A style's own art lives in
+ * Today's sprites (`assets/images/design/*.svg`) are the base art every
+ * style falls back to. A style's own art, Modern's included, lives in
  * `assets/images/styles/<style>/` under the same logical id (file name
  * without extension) and is loaded only when that style is active. Any id
  * a style does not draw yet falls back to the base art, one asset at a
  * time, so a style never shows a hole.
  */
-import { BASE_ART_STYLE, type VisualStyleId } from '../../../shared/visual-styles.ts';
+import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 
 /** Loads the URL of one style file on demand. */
 export type AssetLoader = () => Promise<string>;
@@ -43,14 +43,13 @@ export class AssetRegistry {
 
   /** The ids `style` draws with its own art; the rest fall back to the base. */
   ownIds(style: VisualStyleId): readonly string[] {
-    if (style === BASE_ART_STYLE) return this.ids();
     return [...(this.#styles.get(style)?.keys() ?? [])];
   }
 
   /** URL of every logical id for `style`: its own file where it has one, else the base art. */
   async resolve(style: VisualStyleId): Promise<Map<string, string>> {
     const urls = new Map(this.#base);
-    const own = style === BASE_ART_STYLE ? undefined : this.#styles.get(style);
+    const own = this.#styles.get(style);
     if (own === undefined) return urls;
     const loaded = await Promise.all([...own].map(async ([id, load]) => [id, await load()] as const));
     for (const [id, url] of loaded) urls.set(id, url);
@@ -62,6 +61,7 @@ export class AssetRegistry {
 export const assetRegistry = new AssetRegistry(
   import.meta.glob<string>('../../../assets/images/design/*.svg', { query: '?url', import: 'default', eager: true }),
   {
+    modern: import.meta.glob<string>('../../../assets/images/styles/modern/*.{svg,png,webp}', { query: '?url', import: 'default' }),
     retro: import.meta.glob<string>('../../../assets/images/styles/retro/*.{svg,png}', { query: '?url', import: 'default' }),
     futuristic: import.meta.glob<string>('../../../assets/images/styles/futuristic/*.{svg,png,webp}', {
       query: '?url',

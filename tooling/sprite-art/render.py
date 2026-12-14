@@ -1,11 +1,12 @@
 """Render the sprite designs in two styles.
 
 Retro: pixel art on a small grid, hard edges, 1 px dark outline, four
-shade levels. Futuristic: smooth shaded metal with bevels, specular
+shade levels. Modern: flat 2D cel shading in three light bands with a
+clean outline, for the sprites that were generic icons. Futuristic: smooth shaded metal with bevels, specular
 light, panel grooves and emissive lights. Both are greyscale; the game
 multiplies its gameplay colour on top.
 
-usage: python render.py OUT_DIR [retro|futuristic]
+usage: python render.py OUT_DIR [retro|modern|futuristic]
 """
 import json
 import math
@@ -108,6 +109,34 @@ def futuristic(name, res=256):
     return img.resize((res, res), Image.LANCZOS)
 
 
+# Sprites whose Modern art replaced a generic icon (Stage 10). The other
+# collectables keep today's drawn art in Modern.
+MODERN = [n for n in SPRITES if n.startswith(('player-', 'enemy-', 'boss-', 'projectile-'))] + [
+    'collectable-gold-star', 'collectable-green-star', 'collectable-blue-star',
+    'collectable-purple-star', 'collectable-red-rocket', 'collectable-azure-bomb',
+]
+BANDS = np.array([0.6, 0.82, 1.0])
+
+
+def modern(name, res=128):
+    """Flat 2D cel shading: three light bands, panel lines, lights and a clean outline."""
+    big = res * 4
+    albedo, height, alpha, grooves, glow = build(name, big, bevel=9)
+    diffuse, spec = shade(height, big, strength=6)
+    band = BANDS[np.clip(np.digitize(diffuse, [0.45, 0.8]), 0, 2)]
+    lum = albedo * band
+    lum = np.where(spec > 0.55, np.maximum(lum, 0.97), lum)
+    lum = lum * (1 - 0.55 * grooves)
+    lum = np.where(glow > 0.5, 1.0, lum)
+    body = alpha > 0.5
+    outline = ndimage.binary_dilation(body, iterations=max(2, big // 64)) & ~body
+    lum = np.where(outline, 0.14, lum)
+    a = (body | outline).astype(np.float32)
+    out = np.dstack([np.clip(lum, 0, 1)] * 3 + [a])
+    img = Image.fromarray((out * 255).astype(np.uint8), 'RGBA')
+    return img.resize((res, res), Image.LANCZOS)
+
+
 LEVELS = np.array([0.22, 0.42, 0.62, 0.82, 1.0])
 
 
@@ -182,7 +211,11 @@ def main():
     sizes = draw_sizes()
     (out / 'retro').mkdir(parents=True, exist_ok=True)
     (out / 'futuristic').mkdir(parents=True, exist_ok=True)
+    (out / 'modern').mkdir(parents=True, exist_ok=True)
     for name in SPRITES:
+        if only in (None, 'modern') and name in MODERN:
+            res = 192 if name.startswith('boss-') else 128
+            modern(name, res).save(out / 'modern' / f'{name}.webp', lossless=True, quality=100, method=6)
         if only in (None, 'retro'):
             retro(name, grid_of(name, sizes)).save(out / 'retro' / f'{name}.png', optimize=True)
         if only in (None, 'futuristic'):

@@ -11,11 +11,6 @@ export type VisualStyleId = (typeof VISUAL_STYLE_IDS)[number];
 /** The style every player starts with, and the only one when signed out (D-01). */
 export const DEFAULT_VISUAL_STYLE: VisualStyleId = 'retro';
 
-/**
- * The style that owns today's art (`assets/images/design/`). Every style
- * falls back to it, one asset at a time, until its own art exists (D-01).
- */
-export const BASE_ART_STYLE: VisualStyleId = 'modern';
 
 /**
  * Arena units per pixel of a pixel-art style (Stage 9): the whole arena,
