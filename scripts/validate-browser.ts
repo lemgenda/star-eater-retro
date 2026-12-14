@@ -7,10 +7,13 @@
  *   dialogs open and close, a run starts, pauses and quits to the title);
  * - accessibility: axe-core (WCAG 2.2 A and AA, best practices) on every
  *   page and dialog, including colour contrast, which needs a real layout;
- * - the Retro style (Stage 9), the one a signed-out player sees: the game
- *   shows it with square corners, no dialog text is below the pixel font's
- *   native 8 px, the axe pass runs with Reduce motion on, and every dialog
- *   is saved as a screenshot under `test-results/browser-gate/`.
+ * - the styles' page themes (Stages 9 and 10): the axe pass runs with
+ *   Reduce motion on, first in Retro, the style a signed-out player sees
+ *   (square corners, no dialog text below the pixel font's native 8 px),
+ *   then again in Modern, set on the page because it needs a Pilot account
+ *   (rounded corners, Exo 2 loaded, no dialog text below 12 px). Every
+ *   dialog in each style is saved as a screenshot under
+ *   `test-results/browser-gate/`.
  *
  * Needs a prior `npm run build` and a Playwright Chromium
  * (`npx playwright install chromium`). Prints each problem and exits 1.
@@ -33,8 +36,12 @@ const INTRO_DIALOGS = [
 ] as const;
 
 const SHOTS = join(root, 'test-results', 'browser-gate');
-/** The pixel font's native size: smaller text is not legible. */
-const MIN_FONT_PX = 8;
+/** Per checked style: the smallest legible dialog text, and whether dialogs are square. */
+const STYLE_CHECKS = {
+  retro: { minFontPx: 8, square: true, font: null },
+  modern: { minFontPx: 12, square: false, font: '16px "Exo 2"' },
+} as const;
+type CheckedStyle = keyof typeof STYLE_CHECKS;
 
 const problems: string[] = [];
 
@@ -93,22 +100,44 @@ async function opened(page: Page, selector: string): Promise<boolean> {
   );
 }
 
-/** Checks the open dialog in the Retro style and saves a screenshot of it. */
-async function retro(page: Page, label: string, name: string): Promise<void> {
-  const found = await page.evaluate((minPx) => {
-    const style = document.body.dataset['style'] ?? '';
+/** Checks the open dialog in `style` and saves a screenshot of it. */
+async function styled(page: Page, label: string, name: string, style: CheckedStyle): Promise<void> {
+  const check = STYLE_CHECKS[style];
+  const found = await page.evaluate(async ({ minFontPx: minPx, font }) => {
+    const shown = document.body.dataset['style'] ?? '';
     const dialog = document.querySelector<HTMLDialogElement>('dialog[open]');
     const radius = dialog === null ? '0px' : getComputedStyle(dialog).borderTopLeftRadius;
     const small = [...(dialog?.querySelectorAll<HTMLElement>('*') ?? [])]
       .filter((el) => el.checkVisibility() && [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && (n.textContent ?? '').trim() !== ''))
       .filter((el) => Number.parseFloat(getComputedStyle(el).fontSize) < minPx)
       .map((el) => (el.id === '' ? el.tagName.toLowerCase() : `#${el.id}`));
-    return { style, radius, small };
-  }, MIN_FONT_PX);
-  if (found.style !== 'retro') problems.push(`${label} ${name}: the style is "${found.style}", not retro`);
-  if (found.radius !== '0px') problems.push(`${label} ${name}: the Retro dialog has rounded corners (${found.radius})`);
-  for (const el of found.small) problems.push(`${label} ${name}: text below ${String(MIN_FONT_PX)} px at ${el}`);
-  await page.screenshot({ path: join(SHOTS, `${label.replace(/\W+/gu, '-')}-${name.replace(/\W+/gu, '')}.png`) });
+    const fontLoaded = font === null || (await document.fonts.load(font)).length > 0;
+    return { shown, radius, small, fontLoaded };
+  }, check);
+  const where = `${label} ${style} ${name}`;
+  if (found.shown !== style) problems.push(`${where}: the style is "${found.shown}"`);
+  if ((found.radius === '0px') !== check.square) problems.push(`${where}: unexpected dialog corners (${found.radius})`);
+  if (!found.fontLoaded) problems.push(`${where}: the style font did not load`);
+  for (const el of found.small) problems.push(`${where}: text below ${String(check.minFontPx)} px at ${el}`);
+  await page.screenshot({ path: join(SHOTS, `${label.replace(/\W+/gu, '-')}-${style}-${name.replace(/\W+/gu, '')}.png`) });
+}
+
+/** Opens each intro dialog in turn on the axe page, auditing and checking it in `style`. */
+async function dialogsIn(page: Page, label: string, style: CheckedStyle): Promise<void> {
+  await page.evaluate((s) => {
+    document.body.dataset['style'] = s;
+  }, style);
+  await styled(page, label, '#dlg-intro', style);
+  for (const [button, dialog] of INTRO_DIALOGS) {
+    await page.click(button);
+    if (await opened(page, dialog)) {
+      if (style === 'retro') await audit(page, `${label} ${dialog}`);
+      else await audit(page, `${label} ${style} ${dialog}`);
+      await styled(page, label, dialog, style);
+    }
+    await page.keyboard.press('Escape');
+    await opened(page, '#dlg-intro');
+  }
 }
 
 /** The game in one language: runtime in a normal context, axe in a CSP-bypassing one. */
@@ -151,23 +180,19 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   await axePage.keyboard.press('Escape');
   await opened(axePage, '#dlg-intro');
   await audit(axePage, `${label} intro`);
-  await retro(axePage, label, '#dlg-intro');
-  for (const [button, dialog] of INTRO_DIALOGS) {
-    await axePage.click(button);
-    if (await opened(axePage, dialog)) {
-      await audit(axePage, `${label} ${dialog}`);
-      await retro(axePage, label, dialog);
-    }
-    await axePage.keyboard.press('Escape');
-    await opened(axePage, '#dlg-intro');
-  }
+  await dialogsIn(axePage, label, 'retro');
+  await dialogsIn(axePage, label, 'modern');
+  await audit(axePage, `${label} modern intro`);
+  await axePage.evaluate(() => {
+    document.body.dataset['style'] = 'retro';
+  });
   await axePage.click('#intro-start');
   await axePage.waitForTimeout(1000);
   await audit(axePage, `${label} playing`);
   await axePage.click('#btn-pause');
   if (await opened(axePage, '#dlg-pause')) {
     await audit(axePage, `${label} paused`);
-    await retro(axePage, label, '#dlg-pause');
+    await styled(axePage, label, '#dlg-pause', 'retro');
   }
   for (const context of contexts) await context.close();
 }

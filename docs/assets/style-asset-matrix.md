@@ -20,6 +20,14 @@ synth's chip patches. Still on today's art, with briefs kept: the
 achievement badges (keep), the HUD icons (adapt), and the ship layer
 art, which the code draws until art exists.
 
+Since v0.49.0 (Stage 10) Modern has its own sprites for every object
+that was a generic icon (player hull and decal, enemies, bosses,
+projectiles, the six star and weapon collectables: 32 files,
+`python render.py OUT_DIR modern`), uses Exo 2 as its UI font, and gets
+rounded panels with a soft shadow. Its drawn collectables, badges,
+ship layers, background and explosions keep today's art or code, with
+briefs in `asset-generation-briefs.md`.
+
 How a style gets its own art (since v0.40.0): put the file in
 `assets/images/styles/<style>/` under the logical id of the asset it
 replaces (`player-avatar.png` replaces `design/player-avatar.svg`).

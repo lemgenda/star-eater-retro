@@ -36,11 +36,14 @@ not copied.
 - **Folders** follow Section 2: `css/components/<component>.css`,
   `js/modules/<area>/<module>.ts`, `assets/{fonts,images,audio}`. There is
   no `video/` and no gallery.
-- **Fonts.** One pixel face, Press Start 2P (OFL, licence in
+- **Fonts.** The pixel face Press Start 2P (OFL, licence in
   `assets/fonts/`): latin and latin-ext WOFF2 subsets, a TTF fallback, and
   the metric-matched `Press Start 2P Fallback`, all in
-  `css/above-the-fold.css`. The readable-font setting swaps dialog text to
-  the system face in `--font-readable`.
+  `css/above-the-fold.css`. The Modern style uses Exo 2 (OFL, latin and
+  latin-ext WOFF2, weights 400 and 700) from
+  `css/components/style-modern.css`. Pages take the face from
+  `--font-ui`; the readable-font setting swaps dialog text to the system
+  face in `--font-readable`.
 - **Icons.** Font Awesome Free SVGs (an Iconify-catalogued set), stored in
   `assets/images/branding/hud-*.svg`.
 - **Audio ladder.** Every effect ships as Opus, AAC (`.m4a`) and MP3 in

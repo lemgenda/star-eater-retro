@@ -26,8 +26,10 @@ here has been changed; each line names the stage that resolves it.
 - **Font Awesome game art:** 31 Font Awesome icons stand in for game
   art. They cover the player hull, the 16 enemies, the 5 bosses, the 3
   projectiles and 6 collectables (gold, green, blue and purple stars,
-  Red Rocket, Azure Bomb). They remain the Modern style's art; Retro
-  and Futuristic have their own sprites since v0.41.0.
+  Red Rocket, Azure Bomb). Retro and Futuristic have their own sprites
+  since v0.41.0, and Modern since v0.49.0, so no style draws a game
+  object with a generic icon any more; the icon files stay as the
+  fallback art.
 - **No background art:** the arena is a solid fill with code hatching.
 
 ## Needed by the Plan (No File Yet)
@@ -35,7 +37,7 @@ here has been changed; each line names the stage that resolves it.
 | Need                                | Count         | Stage |
 | ----------------------------------- | ------------- | ----- |
 | Retro pixel art for every sprite    | done (49)     | 9     |
-| Modern refinements of today's art   | about 30      | 10    |
+| Modern refinements of today's art   | done (32)     | 10    |
 | Futuristic pre-rendered sprites     | done (49)     | 11    |
 | Hull variations                     | 10 per style  | 7, 9+ |
 | Shield variations                   | 10 per style  | 7, 9+ |

@@ -6,14 +6,15 @@ sprite sets (see Style Art below).
 
 ## Files
 
-| File                    | Holds                                           |
-| ----------------------- | ----------------------------------------------- |
-| `asset-manifest.json`   | One record per file under `assets/`             |
-| `asset-catalogue.md`    | Every file by category, and what code draws     |
-| `asset-usage-map.md`    | How each group is loaded and where it is used   |
-| `asset-gaps.md`         | Missing, duplicate and placeholder assets       |
-| `asset-licensing.md`    | Sources, licences, credits; the icon assessment |
-| `style-asset-matrix.md` | What each style can reuse and what it needs     |
+| File                         | Holds                                     |
+| ---------------------------- | ----------------------------------------- |
+| `asset-manifest.json`        | One record per file under `assets/`       |
+| `asset-catalogue.md`         | Every file by category, what code draws   |
+| `asset-usage-map.md`         | How each group is loaded and used         |
+| `asset-gaps.md`              | Missing, duplicate and placeholder assets |
+| `asset-licensing.md`         | Sources, licences, credits, icon check    |
+| `style-asset-matrix.md`      | What each style reuses and needs          |
+| `asset-generation-briefs.md` | Briefs for art a style still needs        |
 
 The manifest's schema is `tooling/asset-manifest.ts` (zod).
 `tests/unit/asset-manifest.test.ts` fails when the manifest and the

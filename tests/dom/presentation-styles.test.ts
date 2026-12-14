@@ -13,7 +13,7 @@ import { Effects } from '../../js/modules/render/effects.ts';
 import { Renderer } from '../../js/modules/render/renderer.ts';
 import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
-import { BASE_ART_STYLE, DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, pixelGridOf } from '../../shared/visual-styles.ts';
+import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, pixelGridOf } from '../../shared/visual-styles.ts';
 import { botInput } from '../helpers/bot.ts';
 import { installCanvas, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { newWorld, run } from '../helpers/world.ts';
@@ -50,9 +50,12 @@ describe('asset registry', () => {
 
   it('gives a style without art of its own the base art for every asset', async () => {
     const futuristic = await registry.resolve('futuristic');
-    expect([...futuristic]).toEqual([...(await registry.resolve(BASE_ART_STYLE))]);
+    expect([...futuristic]).toEqual([
+      ['ship', 'base-ship'],
+      ['enemy', 'base-enemy'],
+    ]);
     expect(registry.ownIds('futuristic')).toEqual([]);
-    expect(registry.ownIds(BASE_ART_STYLE)).toEqual(registry.ids());
+    expect(registry.ownIds('modern')).toEqual([]);
   });
 
   it('registers today art as the base, so every style can draw every sprite', async () => {
@@ -67,11 +70,20 @@ describe('asset registry', () => {
   it('gives retro and futuristic their own art for every sprite the game draws, and no stray art', () => {
     const base = new Set(assetRegistry.ids());
     const drawn = [...base].filter((id) => !id.startsWith('achievement-'));
-    for (const style of VISUAL_STYLE_IDS.filter((s) => s !== BASE_ART_STYLE)) {
+    for (const style of VISUAL_STYLE_IDS) {
       const own = assetRegistry.ownIds(style);
       expect(own.filter((id) => !base.has(id)), style).toEqual([]);
-      expect([...own].sort(), style).toEqual(drawn.sort());
+      if (style !== 'modern') expect([...own].sort(), style).toEqual(drawn.sort());
     }
+  });
+
+  it('gives modern its own art for every sprite that was a generic icon, and the decal on its hull (Stage 10)', () => {
+    const own = new Set(assetRegistry.ownIds('modern'));
+    const icons = assetRegistry
+      .ids()
+      .filter((id) => /^(player|enemy|boss|projectile)-/u.test(id) || /^collectable-(gold|green|blue|purple)-star$|^collectable-(red-rocket|azure-bomb)$/u.test(id));
+    expect(icons).toHaveLength(32);
+    expect([...own].sort()).toEqual(icons.sort());
   });
 
   it('starts on the default style', () => {

@@ -75,6 +75,9 @@
 
     --font-pixel: "Press Start 2P", "Press Start 2P Fallback", monospace;
     --font-readable: system-ui, "Segoe UI", roboto, sans-serif;
+
+    /* The UI font of the active style (Retro: the pixel font; Modern: Exo 2). */
+    --font-ui: var(--font-pixel);
     --bg: #05060f;
     --surface: #10132a;
     --surface-2: #1a1f40;
@@ -115,7 +118,7 @@
     min-height: 100dvh;
     background: var(--bg);
     color: var(--text);
-    font-family: var(--font-pixel);
+    font-family: var(--font-ui);
     font-size: 0.75rem;
     line-height: 1.7;
   }

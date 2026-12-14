@@ -48,13 +48,16 @@ the repository. The manifest lists the files that name each one
 - `apple-touch-icon.png`, `icon-512.png`: `index.html` (touch icon and
   structured data).
 
-## Fonts (4 files)
+## Fonts (9 files)
 
 - Press Start 2P WOFF2 (latin, latin-ext) and TTF are declared in
   `css/above-the-fold.css` and `css/docs.css`. `index.html` preloads
   the latin WOFF2.
+- Exo 2 WOFF2 (latin, latin-ext, weights 400 and 700) is declared in
+  `css/components/style-modern.css` and used through `--font-ui` only
+  while the Modern style is shown.
 - The readable-font setting swaps dialog text to the system face
-  (`--font-readable`); no other font file exists.
+  (`--font-readable`).
 
 ## Recorded Sounds: `assets/audio/design/` (75 files)
 
