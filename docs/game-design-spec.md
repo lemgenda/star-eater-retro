@@ -1302,6 +1302,13 @@ Section 20.8).
   `style.fallback`, and the stored choice is kept for when the right
   returns. Until the Worker answers, the game shows the style a Tourist
   may use, then switches once the tier is known.
+- Built in v0.48.0 (Stage 9), Retro 8-bit: one pixel grid of 2 arena
+  units for sprites and drawn effects alike (a 640 x 360 buffer scaled up
+  without smoothing), animation in steps of 1/12 s, sprites made at their
+  drawn size on the grid, arena text at least the pixel font's native
+  size, square dialogs with hard pixel shadows, and chip sound effects
+  (square, triangle and noise). Colours, hitboxes and timings are
+  unchanged; positions still move every frame, only snapped to the grid.
 
 ### 20.2 One Endless run per player
 

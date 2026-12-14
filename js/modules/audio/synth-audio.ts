@@ -30,6 +30,7 @@ export class SynthAudio implements AudioPort {
   #buses: Partial<Record<Bus, GainNode>> = {};
   #volumes: Record<Bus, number> = { music: 0.5, sfx: 0.7 };
   #muted = false;
+  #chip = false;
   #paused = false;
   #hidden = false;
   #keeper: ContextKeeper | null = null;
@@ -79,6 +80,7 @@ export class SynthAudio implements AudioPort {
       }), 'audio.bankLoadRejected');
     }
     this.#effects = new EffectPlayer(ctx, sfx, this.#bank, sounds.fadeOut);
+    this.#effects.chip = this.#chip;
     this.#thrust = new ThrustLoop(ctx, sfx, sounds.thrust.gain);
     const musicIn = ctx.createGain();
     musicIn.gain.value = MUSIC_LEVEL;
@@ -160,6 +162,11 @@ export class SynthAudio implements AudioPort {
   setMuted(muted: boolean): void {
     this.#muted = muted;
     this.#applyMute();
+  }
+
+  setChipSounds(chip: boolean): void {
+    this.#chip = chip;
+    if (this.#effects !== null) this.#effects.chip = chip;
   }
 
   setVolume(bus: Bus, value: number): void {

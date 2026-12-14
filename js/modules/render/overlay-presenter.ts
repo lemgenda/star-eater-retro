@@ -6,7 +6,7 @@
 import type { World } from '../world/types.ts';
 import { drawFallbackRing, drawFlyers, drawRareMarkers } from './arena-cues.ts';
 import type { Effects } from './effects.ts';
-import type { DrawFrame, Presenter } from './presenter.ts';
+import { arenaFont, type DrawFrame, type Presenter } from './presenter.ts';
 
 /**
  * Opacity of the white boss-defeat flash. Full by default: the flash is
@@ -25,7 +25,7 @@ export class OverlayPresenter implements Presenter {
   draw(f: DrawFrame, world: World): void {
     const ctx = f.ctx;
     const { width: w, height: h } = f;
-    this.#fx(ctx);
+    this.#fx(ctx, arenaFont(f, 12));
     drawFlyers(ctx, this.#effects.flyers, f.at(world.player));
     drawRareMarkers(ctx, world, f.time, f.reducedMotion);
     drawFallbackRing(ctx, world, w, h);
@@ -44,7 +44,7 @@ export class OverlayPresenter implements Presenter {
     }
   }
 
-  #fx(ctx: CanvasRenderingContext2D): void {
+  #fx(ctx: CanvasRenderingContext2D, font: string): void {
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     for (const ring of this.#effects.rings) {
@@ -64,7 +64,7 @@ export class OverlayPresenter implements Presenter {
       ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
     }
     ctx.globalAlpha = 1;
-    ctx.font = '12px "Press Start 2P", monospace';
+    ctx.font = font;
     ctx.textAlign = 'center';
     for (const pop of this.#effects.popups) {
       ctx.globalAlpha = Math.min(1, pop.life * 2);

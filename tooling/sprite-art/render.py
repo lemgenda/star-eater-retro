@@ -5,8 +5,10 @@ shade levels. Futuristic: smooth shaded metal with bevels, specular
 light, panel grooves and emissive lights. Both are greyscale; the game
 multiplies its gameplay colour on top.
 
-usage: python render.py OUT_DIR
+usage: python render.py OUT_DIR [retro|futuristic]
 """
+import json
+import math
 import sys
 from pathlib import Path
 
@@ -133,22 +135,59 @@ def retro(name, grid):
     return Image.fromarray((out * 255).astype(np.uint8), 'RGBA')
 
 
-def grid_of(name):
-    if name.startswith('boss-'):
-        return 48
-    if name.startswith('player-') or name.startswith('enemy-'):
-        return 32
-    return 24
+# Arena units per Retro pixel: PIXEL_GRID.retro in shared/visual-styles.ts.
+# The game draws the whole arena on this grid (Stage 9), so each Retro
+# sprite is made at the size it is drawn, one sprite pixel per grid cell.
+PIXEL = 2
+DATA = Path(__file__).resolve().parents[2] / 'data'
+
+
+def _json(name):
+    return json.loads((DATA / name).read_text(encoding='utf8'))
+
+
+def draw_sizes():
+    """Largest size, in arena units, at which each sprite is drawn."""
+    sizes = {}
+
+    def put(sprite, size):
+        sizes[sprite] = max(sizes.get(sprite, 0), size)
+
+    game = _json('game.json')
+    for enemy in _json('enemies.json')['enemies']:
+        put(enemy['sprite'], enemy['size'])
+    for boss in _json('bosses.json')['bosses']:
+        put(boss['sprite'], boss['size'])
+    put('player-avatar', game['player']['size'])
+    put('player-decal', game['player']['size'])
+    for item in game['collectables']['kinds'].values():
+        if isinstance(item, dict) and 'sprite' in item:
+            put(item['sprite'], item['radius'] * 2.4)
+    radii = game['projectiles']
+    for kind in ('burst', 'meteor', 'bigMeteor'):
+        put('projectile-' + ''.join('-' + c.lower() if c.isupper() else c for c in kind), radii[kind + 'Radius'] * 2.4)
+    return sizes
+
+
+def grid_of(name, sizes):
+    if name in sizes:
+        # Halves round up, as Math.round does in the game's sprite cache.
+        return max(8, math.floor(sizes[name] / PIXEL + 0.5))
+    return 16
 
 
 def main():
     out = Path(sys.argv[1])
+    only = sys.argv[2] if len(sys.argv) > 2 else None
+    sizes = draw_sizes()
     (out / 'retro').mkdir(parents=True, exist_ok=True)
     (out / 'futuristic').mkdir(parents=True, exist_ok=True)
     for name in SPRITES:
-        retro(name, grid_of(name)).save(out / 'retro' / f'{name}.png', optimize=True)
-        res = 384 if name.startswith('boss-') else 256
-        futuristic(name, res).save(out / 'futuristic' / f'{name}.webp', lossless=True, quality=100, method=6)
+        if only in (None, 'retro'):
+            retro(name, grid_of(name, sizes)).save(out / 'retro' / f'{name}.png', optimize=True)
+        if only in (None, 'futuristic'):
+            res = 384 if name.startswith('boss-') else 256
+            futuristic(name, res).save(out / 'futuristic' / f'{name}.webp', lossless=True, quality=100, method=6)
         print(name)
 
 

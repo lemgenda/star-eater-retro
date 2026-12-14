@@ -11,6 +11,15 @@ player hull and decal, enemies, bosses, projectiles and collectables
 (made by `tooling/sprite-art/`, see `README.md`); the rows below show
 what each style needed before that.
 
+Since v0.48.0 (Stage 9) Retro is complete in code: the arena is drawn
+on one 2-unit pixel grid, so drawn shots, beams, exhaust, shield, aura,
+particles and the background grid are pixel art too, and its sprites are
+made at their drawn size on that grid (`python render.py OUT_DIR retro`).
+Dialogs and HUD use the Retro CSS theme, and sound effects are the
+synth's chip patches. Still on today's art, with briefs kept: the
+achievement badges (keep), the HUD icons (adapt), and the ship layer
+art, which the code draws until art exists.
+
 How a style gets its own art (since v0.40.0): put the file in
 `assets/images/styles/<style>/` under the logical id of the asset it
 replaces (`player-avatar.png` replaces `design/player-avatar.svg`).

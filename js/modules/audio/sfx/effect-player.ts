@@ -1,6 +1,7 @@
 /**
  * Plays one sound effect: the recording when its buffer is ready, otherwise
- * the synthesised patch. Caps total voices and, per recording, how many copies
+ * the synthesised patch. With `chip` set (the Retro style) it always plays
+ * the patch, on the chip waves only: square, triangle and noise. Caps total voices and, per recording, how many copies
  * overlap (the oldest copy fades out) and how long a long recording may ring.
  */
 import type { SoundId } from '../../config/schemas.ts';
@@ -8,6 +9,15 @@ import { PATCHES, type Patch } from './patches.ts';
 import type { SampleBank } from './sample-bank.ts';
 
 const MAX_VOICES = 32;
+
+/** The waves of an early sound chip; a patch's other waves map to the nearest of them. */
+const CHIP_WAVE: Readonly<Record<OscillatorType, OscillatorType>> = {
+  square: 'square',
+  triangle: 'triangle',
+  sine: 'triangle',
+  sawtooth: 'square',
+  custom: 'square',
+};
 /** Shortest gap between two starts of the same sound; denser triggers are dropped. */
 const MIN_RETRIGGER_S = 0.03;
 
@@ -28,6 +38,8 @@ export class EffectPlayer {
   readonly #fadeOut: number;
   #noise: AudioBuffer | null = null;
   #voices = 0;
+  /** Chip sounds: patches only, on chip waves (Stage 9). */
+  chip = false;
   readonly #copies = new Map<SoundId, Voice[]>();
   readonly #lastStart = new Map<SoundId, number>();
 
@@ -50,7 +62,7 @@ export class EffectPlayer {
     this.#lastStart.set(id, now);
     const rate = opts.rate ?? 1;
     const volume = opts.volume ?? 1;
-    const sample = this.#bank?.sample(id) ?? null;
+    const sample = this.chip ? null : (this.#bank?.sample(id) ?? null);
     if (sample !== null) {
       this.#playSample(id, sample, rate, volume, now);
       return;
@@ -142,7 +154,7 @@ export class EffectPlayer {
       source = node;
     } else {
       const osc = ctx.createOscillator();
-      osc.type = patch.wave;
+      osc.type = this.chip ? CHIP_WAVE[patch.wave] : patch.wave;
       osc.frequency.setValueAtTime(patch.from * rate, at);
       osc.frequency.exponentialRampToValueAtTime(Math.max(20, patch.to * rate), at + patch.duration);
       source = osc;

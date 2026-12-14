@@ -5,7 +5,13 @@
  * (projectiles, player weapons), player, overlay (effects, cues, tints).
  * Rendering only reads the world; a presentation style changes the art a
  * presenter draws, never what the simulation does.
+ *
+ * A pixel-art style (Retro, Stage 9) is drawn into a small buffer, one
+ * pixel per grid cell (`pixelGridOf`), and scaled up without smoothing, so
+ * sprites and drawn effects share one grid. Its animation clock moves in
+ * whole steps (`PIXEL_ANIMATION_FPS`); positions still follow the world.
  */
+import { PIXEL_ANIMATION_FPS, pixelGridOf } from '../../../shared/visual-styles.ts';
 import { lerp } from '../core/math.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { ShipLook } from '../accounts/ship-look.ts';
@@ -24,7 +30,10 @@ export class Renderer {
   readonly #canvas: HTMLCanvasElement;
   readonly #ctx: CanvasRenderingContext2D;
   readonly #effects: Effects;
+  readonly #sprites: SpriteCache;
   readonly #presenters: readonly Presenter[];
+  /** The pixel-grid buffer, made on first use by a pixel-art style. */
+  #buffer: { readonly canvas: HTMLCanvasElement; readonly ctx: CanvasRenderingContext2D } | null = null;
   readonly #observer: ResizeObserver;
   #time = 0;
 
@@ -37,6 +46,7 @@ export class Renderer {
     this.#canvas = canvas;
     this.#ctx = ctx;
     this.#effects = effects;
+    this.#sprites = sprites;
     this.#presenters = [
       new ArenaPresenter(),
       new EntityPresenter(sprites),
@@ -80,21 +90,50 @@ export class Renderer {
       sx = (Math.random() * 2 - 1) * 10 * this.#effects.shake;
       sy = (Math.random() * 2 - 1) * 10 * this.#effects.shake;
     }
-    ctx.setTransform(s, 0, 0, s, ox + sx * s, oy + sy * s);
+    const grid = pixelGridOf(this.#sprites.style);
+    const buffer = grid === null ? null : this.#bufferFor(Math.round(w / grid), Math.round(h / grid));
+    const target = buffer?.ctx ?? ctx;
+    if (buffer === null || grid === null) {
+      ctx.setTransform(s, 0, 0, s, ox + sx * s, oy + sy * s);
+    } else {
+      target.setTransform(1, 0, 0, 1, 0, 0);
+      target.clearRect(0, 0, buffer.canvas.width, buffer.canvas.height);
+      // Rotated and scaled sprites keep hard pixels on the grid too.
+      target.imageSmoothingEnabled = false;
+      target.setTransform(1 / grid, 0, 0, 1 / grid, Math.round(sx / grid), Math.round(sy / grid));
+    }
+    this.#scene(target, world, alpha, frameDt, w, h, grid);
+    if (buffer !== null) {
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(buffer.canvas, ox, oy, w * s, h * s);
+    }
+  }
+
+  #scene(ctx: CanvasRenderingContext2D, world: World | null, alpha: number, dt: number, w: number, h: number, grid: number | null): void {
     drawGrid(ctx, w, h);
     if (world === null) {
       for (const presenter of this.#presenters) presenter.reset?.();
       return;
     }
-    const frame: DrawFrame = {
-      ctx,
-      time: this.#time,
-      dt: frameDt,
-      reducedMotion: this.reducedMotion,
-      at: (b: Body): Vec2 => ({ x: lerp(b.prev.x, b.pos.x, alpha), y: lerp(b.prev.y, b.pos.y, alpha) }),
-      width: w,
-      height: h,
-    };
+    const at = (b: Body): Vec2 => ({ x: lerp(b.prev.x, b.pos.x, alpha), y: lerp(b.prev.y, b.pos.y, alpha) });
+    const common = { ctx, dt, reducedMotion: this.reducedMotion, at, width: w, height: h };
+    const frame: DrawFrame =
+      grid === null
+        ? { ...common, time: this.#time }
+        : { ...common, time: Math.floor(this.#time * PIXEL_ANIMATION_FPS) / PIXEL_ANIMATION_FPS, grid };
     for (const presenter of this.#presenters) presenter.draw(frame, world);
+  }
+
+  #bufferFor(width: number, height: number): { readonly canvas: HTMLCanvasElement; readonly ctx: CanvasRenderingContext2D } | null {
+    if (this.#buffer === null) {
+      const canvas = this.#canvas.ownerDocument.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (ctx === null) return null;
+      this.#buffer = { canvas, ctx };
+    }
+    const { canvas } = this.#buffer;
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    return this.#buffer;
   }
 }

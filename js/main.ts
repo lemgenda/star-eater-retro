@@ -4,6 +4,7 @@
  */
 import '../css/main.css';
 import { playerNameSchema } from '../shared/leaderboard-contract.ts';
+import { CHIP_SOUND_STYLES } from '../shared/visual-styles.ts';
 import { readDevOptions } from './modules/app/dev-options.ts';
 import { GameSession } from './modules/app/game-session.ts';
 import { presentSettings } from './modules/app/settings-presenter.ts';
@@ -122,6 +123,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       saveSettings(storage, settings);
     },
     saveProfile: (style) => accountBar?.saveStyle(style) ?? Promise.resolve(),
+    shown: (style) => {
+      audio.setChipSounds(CHIP_SOUND_STYLES.includes(style));
+    },
   });
   // Accounts share the leaderboard Worker; without one the game stays local only.
   // Admin test options live in Settings; they count only for accounts with the devTools right.

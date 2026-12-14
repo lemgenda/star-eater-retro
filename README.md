@@ -35,6 +35,129 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.48.0] - 2026-12-14
+
+#### Features & Architecture (v0.48.0)
+
+- **[FEAT] Render: Retro Draws the Arena on One Pixel Grid, Prompt Pack Stage 9**
+  (`js/modules/render/renderer.ts`, `js/modules/render/presenter.ts`,
+  `js/modules/render/sprite-cache.ts`, `shared/visual-styles.ts`)
+  - **Mechanism**: for a pixel-art style the renderer draws every
+    presenter into a buffer of one pixel per grid cell (640 x 360 for the
+    1280 x 720 arena at 2 units per pixel), with smoothing off, then
+    scales it onto the screen with smoothing off. Shots, beams, exhaust,
+    shield, aura, particles and the background grid become pixel art on
+    the same grid as the sprites. The animation clock steps at
+    `PIXEL_ANIMATION_FPS` (12); positions still follow the world every
+    frame, snapped to the grid. Screen shake moves in whole pixels. The
+    sprite cache rasters a Retro sprite at one pixel per grid cell, and
+    `arenaFont` draws arena text at least at the pixel font's native
+    8 px on the grid (16 arena units).
+  - **Control Planes**: `body[data-style="retro"]`; the Style choice in
+    `#dlg-settings`.
+  - **Invariants & Config**: `pixelGridOf(style)` (2 for Retro, null for
+    the smooth styles) is the one grid; `PIXEL_ART_STYLES` is derived
+    from it. The simulation, hitboxes and colours are unchanged.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Tooling: Retro Sprites Made at Their Drawn Size**
+  (`tooling/sprite-art/render.py`, `assets/images/styles/retro/`,
+  `docs/assets/asset-manifest.json`)
+  - **Mechanism**: `draw_sizes()` reads the largest size each sprite is
+    drawn at from `data/enemies.json`, `data/bosses.json` and
+    `data/game.json`, and `grid_of` makes the sprite that size divided by
+    the 2-unit grid, rounding halves up like `Math.round`: enemies 15 to
+    18 px, player 24 px, bosses 48 to 80 px, collectables 14 to 19 px,
+    projectiles 10 to 26 px. All 49 Retro sprites were made again, with
+    the 1 px outline and five shade levels, and their manifest entries
+    (dimensions, file size) updated.
+  - **Control Planes**: `python render.py OUT_DIR retro` (the new second
+    argument renders one style).
+  - **Invariants & Config**: `PIXEL = 2` in `render.py` mirrors
+    `pixelGridOf('retro')`; a test checks every Retro PNG against the
+    data.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Audio: Chip Sound Effects in Retro**
+  (`js/modules/audio/sfx/effect-player.ts`,
+  `js/modules/audio/synth-audio.ts`, `js/modules/audio/audio-port.ts`,
+  `js/modules/app/style-presenter.ts`, `js/main.ts`)
+  - **Mechanism**: `AudioPort.setChipSounds` sets `EffectPlayer.chip`;
+    with it, every effect plays its synth patch instead of the recording,
+    on square, triangle and noise only (`CHIP_WAVE` maps sine to
+    triangle and sawtooth to square). `StylePresenter` reports each style
+    it shows through `shown`, and `main.ts` turns chip sounds on for
+    `CHIP_SOUND_STYLES`. Music already uses the chip voices; the engine
+    loop keeps its recording.
+  - **Control Planes**: the Style choice in `#dlg-settings`.
+  - **Invariants & Config**: `CHIP_SOUND_STYLES` = `['retro']`.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: Retro Pixel Theme for Dialogs and Buttons**
+  (`css/above-the-fold.css`)
+  - **Mechanism**: `body[data-style="retro"]` sets `--radius: 0`, the
+    arena's `image-rendering: pixelated`, and a hard 4 px shadow with no
+    blur (`--style-frame-shadow`) on `.modal` and `.button`. Colours,
+    the pixel font and its sizes stay, so contrast is unchanged.
+  - **Control Planes**: every `dialog.modal` in `index.html`.
+  - **Invariants & Config**: other styles get `--style-frame-shadow:
+    none`.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Build: Browser Gate Checks Retro Dialogs**
+  (`scripts/validate-browser.ts`,
+  `.github/workflows/full-validation.yml`, `.gitignore`)
+  - **Mechanism**: the axe pass runs signed out, so in Retro, with the
+    browser's reduced motion and the game's Reduce motion on. For the
+    intro, rules, scores, settings, hangar and pause dialogs it checks
+    `data-style="retro"`, square corners and that no visible dialog text
+    is below 8 px, and saves a screenshot to `test-results/browser-gate/`,
+    which CI uploads as the `browser-gate-screenshots` artifact.
+  - **Control Planes**: `npm run validate:browser`; the full validation
+    workflow.
+  - **Invariants & Config**: `MIN_FONT_PX` = 8; `/test-results` is
+    ignored by git.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.48.0)
+
+- **[BOUNDARY] Render: Non-Integer Final Scale**
+  (`js/modules/render/renderer.ts`)
+  - **Limitation**: the 640 x 360 buffer is scaled to fit the arena
+    element, so on most screens one grid cell is a non-integer number of
+    screen pixels (3.43 in the browser check) and cells differ by one
+    screen pixel. Letterboxing to a whole multiple would shrink the play
+    area.
+  - **Enforcement**: `drawImage` with smoothing off; the cells stay
+    square to within one screen pixel.
+
+- **[BOUNDARY] Assets: Retro Art Still Using Today's Files**
+  (`docs/assets/style-asset-matrix.md`)
+  - **Limitation**: the achievement badges, the HUD icons and the ship
+    layer art have no Retro source yet; they keep today's art or code
+    drawing (D-16), now on the pixel grid where they are drawn in the
+    arena. No full-arena palette reduction is applied, so custom ship
+    colours stay exact.
+  - **Enforcement**: the asset registry falls back per asset.
+
+- **[BOUNDARY] Tests: Retro Coverage**
+  (`tests/dom/retro-style.test.ts`, `tests/dom/presentation-styles.test.ts`)
+  - **Limitation**: covers the grid and buffer size, both smoothing
+    switches, the blit, smooth styles drawing straight to the screen,
+    `arenaFont`, every Retro PNG size against the data, recordings in a
+    smooth style, chip-only waves in Retro and the style notification.
+    The style-independence test now allows the 3 blit calls per frame.
+    The browser gate runs in CI only (no Playwright browser here); the
+    Retro arena and dialog were checked by hand in the dev preview.
+  - **Enforcement**: Vitest, 8 new tests.
+
+#### Terminology & Glossary (v0.48.0)
+
+- **[TERM] Pixel grid**: the size in arena units of one pixel of a
+  pixel-art style, 2 for Retro (`pixelGridOf`, `shared/visual-styles.ts`).
+- **[TERM] Chip sounds**: sound effects played as the synth's patches on
+  square, triangle and noise waves (`EffectPlayer.chip`).
+
 ### [v0.47.0] - 2026-12-14
 
 #### Features & Architecture (v0.47.0)

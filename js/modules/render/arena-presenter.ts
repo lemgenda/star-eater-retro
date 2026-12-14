@@ -4,7 +4,7 @@
  */
 import { beamEnd, isBeamLive, isHazardLive } from '../combat/spawn.ts';
 import type { BeamState, HazardState, World } from '../world/types.ts';
-import { DANGER, type DrawFrame, type Presenter, TELEGRAPH } from './presenter.ts';
+import { arenaFont, DANGER, type DrawFrame, type Presenter, TELEGRAPH } from './presenter.ts';
 
 /** The grid only: the starfield is CSS layers behind the transparent canvas. */
 export function drawGrid(ctx: CanvasRenderingContext2D, w: number, h: number): void {
@@ -129,7 +129,7 @@ function radar(f: DrawFrame, world: World): void {
       ctx.stroke();
     }
     ctx.fillStyle = '#00bfff';
-    ctx.font = '10px "Press Start 2P", monospace';
+    ctx.font = arenaFont(f, 10);
     ctx.textAlign = 'center';
     ctx.fillText(Math.ceil(w.timer).toString(), w.pos.x, w.pos.y + 4);
   }

@@ -95,6 +95,18 @@
    */
   body[data-style] {
     --style-canvas-rendering: auto;
+    --style-frame-shadow: none;
+  }
+
+  /*
+   * Retro 8-bit (Stage 9): square corners, hard pixel shadows with no
+   * blur, and the arena scaled up without smoothing. Colours, the pixel
+   * font and its sizes stay, so contrast is unchanged.
+   */
+  body[data-style="retro"] {
+    --radius: 0;
+    --style-canvas-rendering: pixelated;
+    --style-frame-shadow: 4px 4px 0 0 #000;
   }
 }
 
@@ -290,6 +302,7 @@
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--text);
+    box-shadow: var(--style-frame-shadow);
   }
 
   .modal::backdrop {
@@ -326,6 +339,7 @@
     color: var(--text);
     text-decoration: none;
     cursor: pointer;
+    box-shadow: var(--style-frame-shadow);
   }
 
   .button-primary {
