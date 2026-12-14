@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Starship 0G Testing Sandbox</title>
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #070b14;
+    color: #e2e8f0;
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+  #sidebar {
+    width: 365px;
+    background: #0f172a;
+    border-right: 1px solid #1e293b;
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  h2 { font-size: 15px; color: #38bdf8; letter-spacing: 0.4px; margin-bottom: 2px; }
+  .acc-item {
+    border: 1px solid #1e293b;
+    border-radius: 6px;
+    background: #131c31;
+    overflow: hidden;
+  }
+  .acc-head {
+    width: 100%;
+    background: #1e293b;
+    color: #e2e8f0;
+    border: none;
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .acc-head:hover { background: #263449; }
+  .acc-body {
+    display: none;
+    padding: 10px;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .acc-item.open .acc-body { display: flex; }
+  .row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 8px; }
+  .row label { flex: 1; color: #cbd5e1; cursor: pointer; }
+  .row input[type="range"] { width: 110px; accent-color: #38bdf8; cursor: pointer; }
+  .row input[type="checkbox"] { width: 15px; height: 15px; accent-color: #38bdf8; cursor: pointer; }
+  .val { width: 28px; text-align: right; font-weight: 700; color: #38bdf8; font-size: 11px; }
+  select, input[type="color"] {
+    background: #1e293b;
+    color: #fff;
+    border: 1px solid #334155;
+    border-radius: 4px;
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+  input[type="color"]:disabled { opacity: 0.35; }
+  button.btn {
+    background: #0284c7;
+    color: #fff;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 11px;
+    flex: 1;
+    text-align: center;
+  }
+  button.btn:hover { background: #0369a1; }
+  button.btn.sec { background: #334155; }
+  button.btn.sec:hover { background: #475569; }
+  .btn-row { display: flex; gap: 6px; }
+  #file-list {
+    max-height: 155px;
+    overflow-y: auto;
+    border: 1px solid #1e293b;
+    border-radius: 4px;
+    background: #0b1120;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+  }
+  .file-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 3px 5px;
+    background: #131c31;
+    border-radius: 3px;
+  }
+  .file-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #94a3b8;
+  }
+  .mini-btn {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    border-radius: 3px;
+    padding: 2px 5px;
+    font-size: 10px;
+    cursor: pointer;
+  }
+  .mini-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+  #arena {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #0d1528 0%, #050811 100%);
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+  #hud {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid #1e293b;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.6;
+    pointer-events: none;
+  }
+  kbd {
+    background: #1e293b;
+    border: 1px solid #475569;
+    border-radius: 3px;
+    padding: 1px 4px;
+    font-size: 10px;
+    color: #38bdf8;
+  }
+  #css-shield {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+  }
+  #svg-rig {
+    position: absolute;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    display: none;
+    width: 110px;
+    height: 110px;
+    --hull-color: #38bdf8;
+    --decal-color: #f59e0b;
+  }
+  .retro-mode canvas { image-rendering: pixelated; }
+</style>
+</head>
+<body>
+
+<div id="sidebar">
+  <h2>Starship 0G Sandbox</h2>
+
+  <div class="acc-item open">
+    <button type="button" class="acc-head"><span>1. Style, Colors & 0G Physics</span><span>▼</span></button>
+    <div class="acc-body">
+      <div class="row">
+        <label for="visualStyle">Visual Style</label>
+        <select id="visualStyle">
+          <option value="3d">1. Futuristic 3D PBR</option>
+          <option value="2d">2. Modern 2D CSS-SVG + Iconify</option>
+          <option value="8bit">3. Old School 8-Bit Retro</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="chassisPreset">3D Chassis Preset</label>
+        <select id="chassisPreset">
+          <option value="white">White & Gunmetal Interceptor</option>
+          <option value="black">Polished Black & Gold</option>
+          <option value="cherry">Pearl Cherry Red & Chrome</option>
+          <option value="blue">Metallic Blue & Bright Orange</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="hullColor">Hull / Base Colour</label>
+        <input type="color" id="hullColor" value="#cbd5e1">
+      </div>
+      <div class="row">
+        <label for="decalNone">Decal Colour (None)</label>
+        <input type="checkbox" id="decalNone">
+        <input type="color" id="decalColor" value="#38bdf8">
+      </div>
+      <div class="row">
+        <label for="shieldSource">3D Shield Source</label>
+        <select id="shieldSource">
+          <option value="sprite">Sprite Sheet (Row 2)</option>
+          <option value="css">CSS Energy Ring</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="zeroG">0G Inertia Physics</label>
+        <input type="checkbox" id="zeroG" checked>
+      </div>
+      <div class="row">
+        <label>0G Linear Drift %</label>
+        <input type="range" id="driftPct" min="0" max="98" value="22">
+        <span class="val" id="val-driftPct">22</span>
+      </div>
+      <div class="row">
+        <label>Turn Speed (A/D)</label>
+        <input type="range" id="turnSpd" min="10" max="100" value="35">
+        <span class="val" id="val-turnSpd">35</span>
+      </div>
+      <div class="row">
+        <label>Turn Spin Inertia %</label>
+        <input type="range" id="spinPct" min="0" max="95" value="10">
+        <span class="val" id="val-spinPct">10</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc-item open">
+    <button type="button" class="acc-head"><span>2. Asset Mapper & Auto-Center</span><span>▼</span></button>
+    <div class="acc-body">
+      <div class="btn-row">
+        <label class="btn" style="cursor:pointer;">
+          Pick /assets Folder
+          <input type="file" id="folderInput" webkitdirectory directory multiple style="display:none;">
+        </label>
+        <label class="btn sec" style="cursor:pointer;">
+          Pick Files
+          <input type="file" id="filesInput" accept="image/*" multiple style="display:none;">
+        </label>
+      </div>
+      <div class="row">
+        <label for="orientation">Sheet Orientation</label>
+        <select id="orientation">
+          <option value="down">Facing Down (Standard)</option>
+          <option value="up">Facing Up</option>
+        </select>
+      </div>
+      <div class="row">
+        <label>Shield Y Fine-Tune</label>
+        <input type="range" id="shieldY" min="-60" max="60" value="0">
+        <span class="val" id="val-shieldY">0</span>
+      </div>
+      <div class="row">
+        <label>Shield Scale %</label>
+        <input type="range" id="shieldScale" min="80" max="200" value="145">
+        <span class="val" id="val-shieldScale">145</span>
+      </div>
+      <div class="row">
+        <label>Black Key Threshold</label>
+        <input type="range" id="keyThresh" min="0" max="80" value="24">
+        <span class="val" id="val-keyThresh">24</span>
+      </div>
+      <div class="row">
+        <label for="showCrosshair">Show Center Crosshair</label>
+        <input type="checkbox" id="showCrosshair">
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn sec" id="exportPngBtn">Download Transparent PNGs</button>
+        <button type="button" class="btn sec" id="exportSvgBtn">Export 2D SVG</button>
+      </div>
+      <div id="file-list"><div style="color:#64748b;padding:4px;">Pick your /assets folder to auto-map sheets...</div></div>
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <button type="button" class="acc-head"><span>3. Showcase & Enemy Drones</span><span>▼</span></button>
+    <div class="acc-body">
+      <div class="btn-row">
+        <button type="button" class="btn" id="spawnDroneBtn">+ Spawn Drone</button>
+        <button type="button" class="btn sec" id="clearDroneBtn">Clear Drones</button>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn sec" id="resetShipBtn">Center & Repair</button>
+        <button type="button" class="btn sec" id="showcaseBtn">Showcase Burst</button>
+      </div>
+      <div class="row">
+        <label for="droneShoot">Drones Shoot Back</label>
+        <input type="checkbox" id="droneShoot" checked>
+      </div>
+      <div class="row">
+        <label for="droneWeapon">Drone Attack Type</label>
+        <select id="droneWeapon">
+          <option value="projectile">Plasma Projectiles</option>
+          <option value="beam">Focused Beam Laser</option>
+          <option value="pulse">Disruptor Ion Pulse</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div id="upgrade-accordions" style="display:flex;flex-direction:column;gap:8px;"></div>
+</div>
+
+<div id="arena">
+  <canvas id="gameCanvas"></canvas>
+  <div id="css-shield"></div>
+  <div id="svg-rig"></div>
+  <div id="hud">
+    <div><kbd>W</kbd> Thrusters &nbsp;|&nbsp; <kbd>S</kbd> Retro Brakes &nbsp;|&nbsp; <kbd>A</kbd>/<kbd>D</kbd> Steer &nbsp;|&nbsp; <kbd>Q</kbd> Shield &nbsp;|&nbsp; <kbd>Space</kbd> Fire &nbsp;|&nbsp; <kbd>Alt</kbd> Beam &nbsp;|&nbsp; <kbd>E</kbd> Ion Pulse</div>
+    <div id="telemetry" style="color:#94a3b8;margin-top:2px;"></div>
+  </div>
+</div>
+
+<script>
+const SLIDERS = [
+  { group: '4. Core Ship Modules', items: [
+    { id: 'hull', label: 'Structural Integrity (Hull)', val: 10 },
+    { id: 'shield', label: 'Shield Capacitor', val: 10 },
+    { id: 'engine', label: 'Rear Jets (Engines)', val: 10 }
+  ]},
+  { group: '5. Projectile Weapon', items: [
+    { id: 'projDmg', label: 'Customized Projectiles (Tier)', val: 10 },
+    { id: 'projRate', label: 'Loading Belt (Fire Rate)', val: 10 },
+    { id: 'projRange', label: 'Targeting Sensor (Range)', val: 1 },
+    { id: 'projSpeed', label: 'Blaster Barrel (Speed)', val: 10 }
+  ]},
+  { group: '6. Beam Weapon', items: [
+    { id: 'beamDmg', label: 'Laser Amplifier (Tier/DPS)', val: 10 },
+    { id: 'beamWidth', label: 'Laser Regulator (Width)', val: 1 },
+    { id: 'beamReach', label: 'Focus Adjuster (Reach)', val: 1 },
+    { id: 'beamSpeed', label: 'Collider (Sweep Speed)', val: 10 }
+  ]},
+  { group: '7. Ion Pulse', items: [
+    { id: 'ionRadius', label: 'Pulse Generator (Radius)', val: 1 },
+    { id: 'ionSpeed', label: 'Frequency Modulator (Speed)', val: 10 },
+    { id: 'ionPower', label: 'Ionizer (Damage/Echo)', val: 10 },
+    { id: 'ionCool', label: 'Coolant Plasma (Cooldown)', val: 10 }
+  ]}
+];
+
+const state = {};
+const upgContainer = document.getElementById('upgrade-accordions');
+SLIDERS.forEach(sec => {
+  const item = document.createElement('div');
+  item.className = 'acc-item';
+  const head = document.createElement('button');
+  head.type = 'button';
+  head.className = 'acc-head';
+  head.innerHTML = `<span>${sec.group}</span><span>▼</span>`;
+  const body = document.createElement('div');
+  body.className = 'acc-body';
+  sec.items.forEach(s => {
+    state[s.id] = s.val;
+    const r = document.createElement('div');
+    r.className = 'row';
+    r.innerHTML = `<label>${s.label}</label><input type="range" min="1" max="10" value="${s.val}" data-k="${s.id}"><span class="val" id="val-${s.id}">${s.val}</span>`;
+    body.appendChild(r);
+  });
+  item.appendChild(head);
+  item.appendChild(body);
+  upgContainer.appendChild(item);
+});
+
+document.getElementById('sidebar').addEventListener('click', e => {
+  const h = e.target.closest('.acc-head');
+  if (!h) return;
+  const parent = h.parentElement;
+  const wasOpen = parent.classList.contains('open');
+  document.querySelectorAll('#sidebar .acc-item').forEach(el => el.classList.remove('open'));
+  if (!wasOpen) parent.classList.add('open');
+});
+
+document.getElementById('sidebar').addEventListener('input', e => {
+  if (e.target.dataset.k) {
+    state[e.target.dataset.k] = Number(e.target.value);
+    document.getElementById('val-' + e.target.dataset.k).textContent = e.target.value;
+  } else if (e.target.id && document.getElementById('val-' + e.target.id)) {
+    document.getElementById('val-' + e.target.id).textContent = e.target.value;
+  }
+});
+
+const PRESET_META = {
+  white:  { hull: '#cbd5e1', decal: '#38bdf8', orient: 'down' },
+  black:  { hull: '#1e293b', decal: '#f59e0b', orient: 'down' },
+  cherry: { hull: '#be123c', decal: '#94a3b8', orient: 'down' },
+  blue:   { hull: '#1d4ed8', decal: '#f97316', orient: 'down' }
+};
+
+const sheetCache = {
+  white: { top: null, left: null, right: null },
+  black: { top: null, left: null, right: null },
+  cherry: { top: null, left: null, right: null },
+  blue: { top: null, left: null, right: null },
+  '8bit': { top: null, left: null, right: null }
+};
+const loadedFiles = [];
+
+function getActiveBucketKey() {
+  const vs = document.getElementById('visualStyle').value;
+  if (vs === '8bit') return '8bit';
+  return document.getElementById('chassisPreset').value;
+}
+
+function processSheetWithCellCenters(img, threshold) {
+  const c = document.createElement('canvas');
+  c.width = img.width;
+  c.height = img.height;
+  const x = c.getContext('2d');
+  x.drawImage(img, 0, 0);
+  const id = x.getImageData(0, 0, c.width, c.height);
+  const d = id.data;
+
+  let minX = c.width, minY = c.height, maxX = 0, maxY = 0;
+  for (let py = 0; py < c.height; py++) {
+    for (let px = 0; px < c.width; px++) {
+      const i = (py * c.width + px) * 4;
+      const lum = Math.max(d[i], d[i + 1], d[i + 2]);
+      if (d[i + 3] > 20 && lum > threshold) {
+        if (px < minX) minX = px;
+        if (px > maxX) maxX = px;
+        if (py < minY) minY = py;
+        if (py > maxY) maxY = py;
+      } else {
+        d[i + 3] = 0;
+      }
+    }
+  }
+  x.putImageData(id, 0, 0);
+
+  if (maxX <= minX || maxY <= minY) {
+    minX = 0; minY = 0; maxX = c.width - 1; maxY = c.height - 1;
+  }
+
+  const gridW = maxX - minX + 1;
+  const gridH = maxY - minY + 1;
+  const cellW = gridW / 10;
+  const cellH = gridH / 6;
+  const centers = [];
+
+  for (let r = 0; r < 6; r++) {
+    centers[r] = [];
+    for (let col = 0; col < 10; col++) {
+      const sx = Math.floor(minX + col * cellW);
+      const sy = Math.floor(minY + r * cellH);
+      const sw = Math.max(1, Math.floor(cellW));
+      const sh = Math.max(1, Math.floor(cellH));
+      const cellData = x.getImageData(sx, sy, sw, sh).data;
+      let cMinX = sw, cMinY = sh, cMaxX = 0, cMaxY = 0, found = false;
+      for (let yy = 0; yy < sh; yy++) {
+        for (let xx = 0; xx < sw; xx++) {
+          if (cellData[(yy * sw + xx) * 4 + 3] > 25) {
+            found = true;
+            if (xx < cMinX) cMinX = xx;
+            if (xx > cMaxX) cMaxX = xx;
+            if (yy < cMinY) cMinY = yy;
+            if (yy > cMaxY) cMaxY = yy;
+          }
+        }
+      }
+      if (found) {
+        const boxCenterX = (cMinX + cMaxX) * 0.5;
+        const boxCenterY = (cMinY + cMaxY) * 0.5;
+        centers[r][col] = {
+          ox: (boxCenterX - sw * 0.5) / sw,
+          oy: (boxCenterY - sh * 0.5) / sh
+        };
+      } else {
+        centers[r][col] = { ox: 0, oy: 0 };
+      }
+    }
+  }
+
+  return { canvas: c, minX, minY, gridW, gridH, centers };
+}
+
+function classifyFileName(name) {
+  const n = name.toLowerCase();
+  let bucket = 'white';
+  if (n.includes('black') || n.includes('gold')) bucket = 'black';
+  else if (n.includes('cherry') || n.includes('red') || n.includes('chrome')) bucket = 'cherry';
+  else if (n.includes('blue') || n.includes('orange')) bucket = 'blue';
+  else if (n.includes('retro') || n.includes('8bit') || n.includes('pixel') || n.includes('style3')) bucket = '8bit';
+
+  let slot = 'top';
+  if (n.includes('left')) slot = 'left';
+  else if (n.includes('right')) slot = 'right';
+  return { bucket, slot };
+}
+
+function renderFileMapper() {
+  const list = document.getElementById('file-list');
+  const activeBucket = getActiveBucketKey();
+  const currentSet = sheetCache[activeBucket];
+  if (!loadedFiles.length) return;
+  list.innerHTML = '';
+  loadedFiles.forEach(entry => {
+    const row = document.createElement('div');
+    row.className = 'file-row';
+    const isTop = currentSet.top && currentSet.top.name === entry.name;
+    const isLeft = currentSet.left && currentSet.left.name === entry.name;
+    const isRight = currentSet.right && currentSet.right.name === entry.name;
+    row.innerHTML = `
+      <span class="file-name" title="${entry.name}">${entry.name}</span>
+      <button type="button" class="mini-btn ${isTop ? 'active' : ''}" data-slot="top">Top</button>
+      <button type="button" class="mini-btn ${isLeft ? 'active' : ''}" data-slot="left">Left</button>
+      <button type="button" class="mini-btn ${isRight ? 'active' : ''}" data-slot="right">Right</button>
+    `;
+    row.addEventListener('click', e => {
+      const btn = e.target.closest('.mini-btn');
+      if (!btn) return;
+      const slot = btn.dataset.slot;
+      const thresh = Number(document.getElementById('keyThresh').value);
+      const processed = processSheetWithCellCenters(entry.img, thresh);
+      processed.name = entry.name;
+      sheetCache[getActiveBucketKey()][slot] = processed;
+      renderFileMapper();
+    });
+    list.appendChild(row);
+  });
+}
+
+function handleIncomingFiles(fileList) {
+  const thresh = Number(document.getElementById('keyThresh').value);
+  Array.from(fileList).forEach(file => {
+    if (!file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const existingIdx = loadedFiles.findIndex(f => f.name === file.name);
+        const entry = { name: file.name, img };
+        if (existingIdx >= 0) loadedFiles[existingIdx] = entry;
+        else loadedFiles.push(entry);
+
+        const { bucket, slot } = classifyFileName(file.name);
+        const processed = processSheetWithCellCenters(img, thresh);
+        processed.name = file.name;
+        sheetCache[bucket][slot] = processed;
+        renderFileMapper();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById('folderInput').addEventListener('change', e => handleIncomingFiles(e.target.files));
+document.getElementById('filesInput').addEventListener('change', e => handleIncomingFiles(e.target.files));
+
+document.getElementById('chassisPreset').addEventListener('change', e => {
+  const m = PRESET_META[e.target.value];
+  if (m) {
+    document.getElementById('hullColor').value = m.hull;
+    document.getElementById('decalColor').value = m.decal;
+    document.getElementById('orientation').value = m.orient;
+  }
+  renderFileMapper();
+});
+document.getElementById('visualStyle').addEventListener('change', renderFileMapper);
+
+document.getElementById('exportPngBtn').addEventListener('click', () => {
+  const thresh = Number(document.getElementById('keyThresh').value);
+  if (!loadedFiles.length) return;
+  loadedFiles.forEach((entry, idx) => {
+    setTimeout(() => {
+      const proc = processSheetWithCellCenters(entry.img, thresh);
+      const a = document.createElement('a');
+      a.download = entry.name.replace(/\.[^.]+$/, '') + '.png';
+      a.href = proc.canvas.toDataURL('image/png');
+      a.click();
+    }, idx * 250);
+  });
+});
+
+document.getElementById('exportSvgBtn').addEventListener('click', () => {
+  const hull = document.getElementById('hullColor').value;
+  const decal = document.getElementById('decalNone').checked ? hull : document.getElementById('decalColor').value;
+  const svg = buildModern2DSvg(hull, decal);
+  const blob = new Blob([svg], { type: 'image/svg+xml' });
+  const a = document.createElement('a');
+  a.download = 'starship-2d-modular.svg';
+  a.href = URL.createObjectURL(blob);
+  a.click();
+});
+
+const arena = document.getElementById('arena');
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+const cssShield = document.getElementById('css-shield');
+const svgRig = document.getElementById('svg-rig');
+const telem = document.getElementById('telemetry');
+
+let W = 800, H = 600;
+function resize() {
+  W = arena.clientWidth;
+  H = arena.clientHeight;
+  canvas.width = W;
+  canvas.height = H;
+}
+window.addEventListener('resize', resize);
+resize();
+
+const ship = {
+  x: W / 2, y: H / 2, vx: 0, vy: 0,
+  angle: -Math.PI / 2, angVel: 0, bank: 0,
+  hp: 1000, maxHp: 1000, shieldHp: 600, maxShieldHp: 600,
+  shieldOn: true, beamOn: false, beamSweep: 0, beamClosing: false,
+  fireTimer: 0, ionCd: 0
+};
+
+const keys = {};
+window.addEventListener('keydown', e => {
+  if (['AltLeft', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+  if (!keys[e.code]) {
+    if (e.code === 'KeyQ') ship.shieldOn = !ship.shieldOn;
+    if (e.code === 'AltLeft') {
+      if (ship.beamOn && state.beamDmg === 10) ship.beamClosing = true;
+      else { ship.beamOn = !ship.beamOn; ship.beamSweep = 0; ship.beamClosing = false; }
+    }
+    if (e.code === 'KeyE') fireIon(false);
+  }
+  keys[e.code] = true;
+});
+window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+const projectiles = [], enemyProjs = [], particles = [], pulses = [], drones = [], floaters = [];
+
+function spawnDrone() {
+  drones.push({
+    x: 110 + Math.random() * Math.max(120, W - 220),
+    y: 90 + Math.random() * Math.max(120, H - 180),
+    vx: (Math.random() - 0.5) * 45,
+    vy: (Math.random() - 0.5) * 45,
+    hp: 600, maxHp: 600, r: 24, cd: 1.2 + Math.random() * 1.4, beam: false
+  });
+}
+for (let i = 0; i < 3; i++) spawnDrone();
+
+document.getElementById('spawnDroneBtn').onclick = spawnDrone;
+document.getElementById('clearDroneBtn').onclick = () => { drones.length = 0; enemyProjs.length = 0; };
+document.getElementById('resetShipBtn').onclick = () => {
+  ship.x = W / 2; ship.y = H / 2; ship.vx = 0; ship.vy = 0; ship.angVel = 0; ship.bank = 0;
+  ship.hp = ship.maxHp; ship.shieldHp = ship.maxShieldHp;
+};
+document.getElementById('showcaseBtn').onclick = () => {
+  ship.shieldOn = true; ship.beamOn = true; ship.beamSweep = 0; ship.beamClosing = false;
+  fireIon(false); fireProjectiles();
+};
+
+function fireIon(isEcho) {
+  if (!isEcho && ship.ionCd > 0) return;
+  const maxR = Math.min(W, H) * (0.12 + state.ionRadius * 0.032 + (state.ionSpeed === 10 ? 0.05 : 0)) * (isEcho ? 0.65 : 1);
+  pulses.push({
+    x: ship.x, y: ship.y, r: 10, maxR,
+    speed: (150 + state.ionSpeed * 35) * (isEcho ? 0.85 : 1),
+    dmg: (30 + state.ionPower * 25) * (isEcho ? 0.5 : 1),
+    push: (120 + state.ionPower * 45) * (isEcho ? 0.5 : 1),
+    isEcho, enemy: false, hits: new Set()
+  });
+  if (!isEcho) {
+    let cd = 5.0 * (1 - (state.ionCool - 1) * 0.055);
+    if (state.ionPower === 10) cd *= 1.15;
+    ship.ionCd = Math.max(0.8, cd);
+  }
+}
+
+function fireProjectiles() {
+  const cos = Math.cos(ship.angle), sin = Math.sin(ship.angle);
+  const spd = 340 + state.projSpeed * 65;
+  const rng = 180 + state.projRange * 65;
+  const dmg = 10 + state.projDmg * 8;
+  const mounts = [];
+  if (state.projDmg <= 2 || state.projDmg === 10) mounts.push({ f: 28, s: 0 });
+  if (state.projDmg >= 3) mounts.push({ f: 14, s: -13 }, { f: 14, s: 13 });
+  mounts.forEach(m => {
+    projectiles.push({
+      x: ship.x + cos * m.f - sin * m.s,
+      y: ship.y + sin * m.f + cos * m.s,
+      vx: ship.vx * 0.3 + cos * spd,
+      vy: ship.vy * 0.3 + sin * spd,
+      dist: 0, maxDist: rng, dmg, tier: state.projDmg
+    });
+  });
+}
+
+function spawnParticle(x, y, ang, spd, color, size) {
+  particles.push({
+    x, y,
+    vx: ship.vx * 0.25 + Math.cos(ang) * spd + (Math.random() - 0.5) * 28,
+    vy: ship.vy * 0.25 + Math.sin(ang) * spd + (Math.random() - 0.5) * 28,
+    life: 0.22 + Math.random() * 0.16, maxLife: 0.38, color, size
+  });
+}
+
+function buildModern2DSvg(hullColor, decalColor) {
+  const span = 34 + state.hull * 1.4;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 120 120" width="110" height="110">
+    <g fill="${hullColor}" stroke="#0f172a" stroke-width="2">
+      <path d="M 0,-46 L 14,-22 L ${span},-34 L ${span},14 L 18,34 L -18,34 L -${span},14 L -${span},-34 L -14,-22 Z"/>
+    </g>
+    <g fill="${decalColor}">
+      <polygon points="0,-38 8,-16 -8,-16"/>
+      <rect x="-${span - 3}" y="-26" width="5" height="32" rx="2"/>
+      <rect x="${span - 8}" y="-26" width="5" height="32" rx="2"/>
+      <circle cx="-13" cy="22" r="7" fill="#0f172a" stroke="${decalColor}" stroke-width="2"/>
+      <circle cx="13" cy="22" r="7" fill="#0f172a" stroke="${decalColor}" stroke-width="2"/>
+    </g>
+    <ellipse cx="0" cy="-6" rx="5" ry="11" fill="#0f172a" stroke="${decalColor}" stroke-width="1.5"/>
+  </svg>`;
+}
+
+function drawSlicedLayer(sheet, row, tierIdx, targetSize, yOffset, mirrorX) {
+  const cw = sheet.gridW / 10;
+  const ch = sheet.gridH / 6;
+  const sx = sheet.minX + tierIdx * cw;
+  const sy = sheet.minY + row * ch;
+  const cent = sheet.centers[row][tierIdx] || { ox: 0, oy: 0 };
+
+  ctx.save();
+  if (mirrorX) ctx.scale(-1, 1);
+  const drawX = -targetSize * 0.5 - cent.ox * targetSize;
+  const drawY = -targetSize * 0.5 - cent.oy * targetSize + yOffset;
+  ctx.drawImage(sheet.canvas, sx, sy, cw, ch, drawX, drawY, targetSize, targetSize);
+  ctx.restore();
+}
+
+let lastT = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+
+  const vStyle = document.getElementById('visualStyle').value;
+  const hullColor = document.getElementById('hullColor').value;
+  const decalNone = document.getElementById('decalNone').checked;
+  const decalColor = decalNone ? hullColor : document.getElementById('decalColor').value;
+  const shieldSrc = document.getElementById('shieldSource').value;
+  const zeroG = document.getElementById('zeroG').checked;
+  const driftPct = Number(document.getElementById('driftPct').value) / 100;
+  const turnSpd = Number(document.getElementById('turnSpd').value) * 0.085;
+  const spinPct = Number(document.getElementById('spinPct').value) / 100;
+  const orient = document.getElementById('orientation').value;
+  const shieldY = Number(document.getElementById('shieldY').value);
+  const shieldScale = Number(document.getElementById('shieldScale').value) / 100;
+  const showCross = document.getElementById('showCrosshair').checked;
+  const droneShoot = document.getElementById('droneShoot').checked;
+  const droneWeapon = document.getElementById('droneWeapon').value;
+
+  document.body.className = vStyle === '8bit' ? 'retro-mode' : '';
+  document.getElementById('decalColor').disabled = decalNone;
+
+  // Steering
+  let steer = 0;
+  if (keys['KeyA'] || keys['ArrowLeft']) steer -= 1;
+  if (keys['KeyD'] || keys['ArrowRight']) steer += 1;
+
+  if (zeroG && spinPct > 0) {
+    ship.angVel += steer * turnSpd * 7.5 * dt;
+    ship.angVel *= Math.pow(spinPct * 0.5, dt);
+    if (Math.abs(ship.angVel) > turnSpd) ship.angVel = Math.sign(ship.angVel) * turnSpd;
+  } else {
+    ship.angVel = steer * turnSpd;
+  }
+  ship.angle += ship.angVel * dt;
+  ship.bank += (steer - ship.bank) * 10 * dt;
+
+  // Thrust & Braking
+  const cos = Math.cos(ship.angle), sin = Math.sin(ship.angle);
+  const accel = 210 + state.engine * 22;
+  if (keys['KeyW'] || keys['ArrowUp']) {
+    ship.vx += cos * accel * dt;
+    ship.vy += sin * accel * dt;
+    const nozzles = state.engine >= 7 ? [-11, 0, 11] : state.engine >= 4 ? [-7, 7] : Array(0);
+    nozzles.forEach(off => {
+      spawnParticle(ship.x - cos * 26 - sin * off, ship.y - sin * 26 + cos * off, ship.angle + Math.PI, 150, decalColor, 3);
+    });
+  }
+  if (keys['KeyS'] || keys['ArrowDown']) {
+    ship.vx -= cos * accel * 0.8 * dt;
+    ship.vy -= sin * accel * 0.8 * dt;
+    [-9, 9].forEach(off => {
+      spawnParticle(ship.x + cos * 18 - sin * off, ship.y + sin * 18 + cos * off, ship.angle, 100, '#f8fafc', 2.2);
+    });
+  }
+
+  const retain = zeroG ? Math.pow(driftPct, dt * 2.2) : Math.pow(0.02, dt);
+  ship.vx *= retain;
+  ship.vy *= retain;
+  const spd = Math.hypot(ship.vx, ship.vy);
+  if (spd > 460) { ship.vx *= 460 / spd; ship.vy *= 460 / spd; }
+
+  ship.x += ship.vx * dt;
+  ship.y += ship.vy * dt;
+
+  // Solid Arena Walls
+  const pad = 34;
+  if (ship.x < pad) { ship.x = pad; ship.vx = Math.abs(ship.vx) * 0.35; }
+  if (ship.x > W - pad) { ship.x = W - pad; ship.vx = -Math.abs(ship.vx) * 0.35; }
+  if (ship.y < pad) { ship.y = pad; ship.vy = Math.abs(ship.vy) * 0.35; }
+  if (ship.y > H - pad) { ship.y = H - pad; ship.vy = -Math.abs(ship.vy) * 0.35; }
+
+  // Firing & Cooldowns
+  ship.fireTimer -= dt;
+  if (keys['Space'] && ship.fireTimer <= 0) {
+    ship.fireTimer = Math.max(0.055, 0.36 - state.projRate * 0.03);
+    fireProjectiles();
+  }
+  if (ship.beamClosing) {
+    ship.beamSweep += (1.8 + state.beamSpeed * 0.35) * dt;
+    if (ship.beamSweep >= (100 * Math.PI) / 180) {
+      ship.beamOn = false; ship.beamClosing = false; ship.beamSweep = 0;
+    }
+  }
+  if (ship.ionCd > 0) ship.ionCd = Math.max(0, ship.ionCd - dt);
+
+  // Projectiles
+  for (let i = projectiles.length - 1; i >= 0; i--) {
+    const p = projectiles[i];
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    p.dist += Math.hypot(p.vx * dt, p.vy * dt);
+    let hit = false;
+    for (const d of drones) {
+      if (Math.hypot(p.x - d.x, p.y - d.y) < d.r + 6) {
+        d.hp -= p.dmg;
+        floaters.push({ x: d.x, y: d.y - 20, txt: `-${Math.round(p.dmg)}`, col: '#38bdf8', life: 0.75 });
+        hit = true; break;
+      }
+    }
+    if (hit || p.dist >= p.maxDist) projectiles.splice(i, 1);
+  }
+
+  for (let i = enemyProjs.length - 1; i >= 0; i--) {
+    const ep = enemyProjs[i];
+    ep.x += ep.vx * dt; ep.y += ep.vy * dt; ep.life -= dt;
+    if (Math.hypot(ep.x - ship.x, ep.y - ship.y) < (ship.shieldOn ? 38 : 22)) {
+      enemyProjs.splice(i, 1); continue;
+    }
+    if (ep.life <= 0) enemyProjs.splice(i, 1);
+  }
+
+  for (let i = pulses.length - 1; i >= 0; i--) {
+    const p = pulses[i];
+    p.r += p.speed * dt;
+    if (!p.enemy) {
+      drones.forEach((d, idx) => {
+        if (!p.hits.has(idx) && Math.hypot(d.x - p.x, d.y - p.y) <= p.r + d.r) {
+          p.hits.add(idx);
+          d.hp -= p.dmg;
+          const a = Math.atan2(d.y - p.y, d.x - p.x);
+          d.vx += Math.cos(a) * p.push; d.vy += Math.sin(a) * p.push;
+        }
+      });
+    }
+    if (p.r >= p.maxR) {
+      if (!p.enemy && !p.isEcho && state.ionPower === 10) fireIon(true);
+      pulses.splice(i, 1);
+    }
+  }
+
+  for (let i = drones.length - 1; i >= 0; i--) {
+    const d = drones[i];
+    d.x += d.vx * dt; d.y += d.vy * dt;
+    d.vx *= Math.pow(0.5, dt); d.vy *= Math.pow(0.5, dt);
+    if (d.x < 40 || d.x > W - 40) d.vx *= -1;
+    if (d.y < 40 || d.y > H - 40) d.vy *= -1;
+    d.beam = false;
+    if (droneShoot) {
+      d.cd -= dt;
+      const a = Math.atan2(ship.y - d.y, ship.x - d.x);
+      if (droneWeapon === 'projectile' && d.cd <= 0) {
+        d.cd = 1.8;
+        enemyProjs.push({ x: d.x, y: d.y, vx: Math.cos(a) * 260, vy: Math.sin(a) * 260, life: 3 });
+      } else if (droneWeapon === 'beam') {
+        if (d.cd <= 1.1) d.beam = true;
+        if (d.cd <= 0) d.cd = 3.0;
+      } else if (droneWeapon === 'pulse' && d.cd <= 0) {
+        d.cd = 3.5;
+        pulses.push({ x: d.x, y: d.y, r: 10, maxR: 200, speed: 180, dmg: 20, push: 120, isEcho: false, enemy: true, hits: new Set() });
+      }
+    }
+    if (d.hp <= 0) {
+      drones.splice(i, 1);
+      setTimeout(spawnDrone, 1000);
+    }
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    particles[i].x += particles[i].vx * dt;
+    particles[i].y += particles[i].vy * dt;
+    particles[i].life -= dt;
+    if (particles[i].life <= 0) particles.splice(i, 1);
+  }
+  for (let i = floaters.length - 1; i >= 0; i--) {
+    floaters[i].y -= 26 * dt;
+    floaters[i].life -= dt;
+    if (floaters[i].life <= 0) floaters.splice(i, 1);
+  }
+
+  // RENDER
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
+  ctx.lineWidth = 1;
+  for (let gx = 0; gx < W; gx += 60) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+  for (let gy = 0; gy < H; gy += 60) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+
+  pulses.forEach(p => {
+    const alpha = Math.max(0, 1 - p.r / p.maxR);
+    ctx.strokeStyle = p.enemy ? `rgba(244,63,94,${alpha})` : `rgba(56,189,248,${alpha})`;
+    ctx.lineWidth = 3 + state.ionPower * 0.3;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.stroke();
+  });
+
+  particles.forEach(pt => {
+    ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+    ctx.fillStyle = pt.color;
+    ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+
+  if (ship.beamOn) {
+    const reach = 150 + state.beamReach * 48;
+    const width = 1.5 + state.beamWidth * 1.1;
+    const dps = (35 + state.beamDmg * 28) * dt;
+    const emitters = state.beamDmg >= 8 ? [{ s: -20, d: -1 }, { s: 20, d: 1 }] : [{ s: 0, d: 1 }];
+    emitters.forEach(em => {
+      const ba = ship.angle + ship.beamSweep * em.d;
+      const sx = ship.x + cos * 16 - sin * em.s;
+      const sy = ship.y + sin * 16 + cos * em.s;
+      const ex = sx + Math.cos(ba) * reach;
+      const ey = sy + Math.sin(ba) * reach;
+      drones.forEach(d => {
+        const dx = ex - sx, dy = ey - sy, l2 = dx * dx + dy * dy;
+        const t = Math.max(0, Math.min(1, ((d.x - sx) * dx + (d.y - sy) * dy) / l2));
+        if (Math.hypot(d.x - (sx + t * dx), d.y - (sy + t * dy)) <= d.r + width * 0.5) d.hp -= dps;
+      });
+      ctx.strokeStyle = decalColor; ctx.lineWidth = width + 4; ctx.globalAlpha = 0.38;
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1, width * 0.5); ctx.globalAlpha = 0.95;
+      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  projectiles.forEach(p => {
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(Math.atan2(p.vy, p.vx));
+    ctx.fillStyle = decalColor;
+    ctx.fillRect(-6, -2, 12, 4);
+    ctx.restore();
+  });
+
+  enemyProjs.forEach(ep => {
+    ctx.fillStyle = '#f43f5e';
+    ctx.beginPath(); ctx.arc(ep.x, ep.y, 4, 0, Math.PI * 2); ctx.fill();
+  });
+
+  drones.forEach(d => {
+    if (d.beam) {
+      ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(ship.x, ship.y); ctx.stroke();
+    }
+    ctx.save();
+    ctx.translate(d.x, d.y);
+    ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(0, 0, d.r, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#f43f5e';
+    ctx.fillRect(-20, -d.r - 10, 40 * Math.max(0, d.hp / d.maxHp), 4);
+    ctx.restore();
+  });
+
+  // PLAYER SHIP RENDERING
+  const bucketKey = getActiveBucketKey();
+  const bucket = sheetCache[bucketKey];
+  let viewName = 'TOP';
+  let activeSheet = bucket.top;
+  let mirrorX = false;
+
+  if (ship.bank < -0.25 && (bucket.left || bucket.top)) {
+    viewName = 'LEFT';
+    if (bucket.left) activeSheet = bucket.left;
+  } else if (ship.bank > 0.25 && (bucket.right || bucket.left || bucket.top)) {
+    viewName = 'RIGHT';
+    if (bucket.right) activeSheet = bucket.right;
+    else if (bucket.left) { activeSheet = bucket.left; mirrorX = true; }
+  }
+
+  const useSpriteSheet = (vStyle === '3d' || vStyle === '8bit') && activeSheet;
+
+  if (vStyle === '2d') {
+    svgRig.style.display = 'block';
+    svgRig.style.left = ship.x + 'px';
+    svgRig.style.top = ship.y + 'px';
+    const deg = (ship.angle * 180) / Math.PI + 90;
+    const bankScale = 1 - Math.abs(ship.bank) * 0.16;
+    svgRig.style.transform = `translate(-50%, -50%) rotate(${deg}deg) scaleX(${bankScale})`;
+    svgRig.innerHTML = buildModern2DSvg(hullColor, decalColor);
+  } else {
+    svgRig.style.display = 'none';
+    ctx.save();
+    ctx.translate(ship.x, ship.y);
+    ctx.rotate(ship.angle + (orient === 'down' ? -Math.PI / 2 : Math.PI / 2));
+
+    if (useSpriteSheet) {
+      const hullSize = 86 + state.hull * 2.2;
+      // Row 2: Engines (Behind Hull)
+      drawSlicedLayer(activeSheet, 2, state.engine - 1, hullSize * 0.62, orient === 'down' ? -24 : 24, mirrorX);
+      // Row 0: Base Hull
+      drawSlicedLayer(activeSheet, 0, state.hull - 1, hullSize, 0, mirrorX);
+      // Row 3: Projectile Blasters
+      drawSlicedLayer(activeSheet, 3, state.projDmg - 1, hullSize * 0.65, orient === 'down' ? 14 : -14, mirrorX);
+      // Row 4: Beam Emitters
+      drawSlicedLayer(activeSheet, 4, state.beamDmg - 1, hullSize * 0.62, orient === 'down' ? 10 : -10, mirrorX);
+      // Row 5: Dorsal Ion Core
+      drawSlicedLayer(activeSheet, 5, state.ionPower - 1, hullSize * 0.36, 0, mirrorX);
+      // Row 1: Sprite Shield
+      if (ship.shieldOn && shieldSrc === 'sprite') {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = 0.65;
+        drawSlicedLayer(activeSheet, 1, state.shield - 1, hullSize * shieldScale, shieldY, mirrorX);
+        ctx.restore();
+      }
+    } else {
+      // Clean fallback silhouette when no sheet is loaded for this preset yet
+      const bankX = 1 - Math.abs(ship.bank) * 0.2;
+      ctx.scale(bankX, 1);
+      ctx.fillStyle = hullColor;
+      ctx.strokeStyle = decalColor;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -32);
+      ctx.lineTo(26, 22);
+      ctx.lineTo(0, 14);
+      ctx.lineTo(-26, 22);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    if (showCross) {
+      ctx.strokeStyle = '#22c55e';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(-22, 0); ctx.lineTo(22, 0); ctx.moveTo(0, -22); ctx.lineTo(0, 22); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // CSS Ring Shield
+  if (ship.shieldOn && (!useSpriteSheet || shieldSrc === 'css' || vStyle === '2d')) {
+    const sSize = 76 + state.shield * 5;
+    cssShield.style.display = 'block';
+    cssShield.style.left = ship.x + 'px';
+    cssShield.style.top = ship.y + 'px';
+    cssShield.style.width = sSize + 'px';
+    cssShield.style.height = sSize + 'px';
+    cssShield.style.border = `2px solid ${decalColor}`;
+    cssShield.style.boxShadow = `0 0 14px ${decalColor}, inset 0 0 10px ${decalColor}`;
+  } else {
+    cssShield.style.display = 'none';
+  }
+
+  floaters.forEach(f => {
+    ctx.globalAlpha = Math.max(0, f.life);
+    ctx.fillStyle = f.col;
+    ctx.font = 'bold 11px monospace';
+    ctx.fillText(f.txt, f.x - 16, f.y);
+  });
+  ctx.globalAlpha = 1;
+
+  telem.textContent = `Preset: ${bucketKey.toUpperCase()} | Sheet: ${activeSheet ? activeSheet.name : 'NONE (Load /assets)'} | View: ${viewName} | Vel: ${Math.round(spd)} u/s`;
+  requestAnimationFrame(loop);
+}
+
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
