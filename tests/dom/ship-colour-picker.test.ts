@@ -22,6 +22,7 @@ const profile = (tier: Tier, shipBase: string | null = null, shipDecal: string |
   shipDecal,
   shipBaseCustom: null,
   shipDecalCustom: null,
+  visualStyle: null,
   ...custom,
 });
 

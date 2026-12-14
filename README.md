@@ -35,6 +35,103 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.47.0] - 2026-12-14
+
+#### Features & Architecture (v0.47.0)
+
+- **[FEAT] Shared: Style Rights by Tier, Prompt Pack Stage 8**
+  (`shared/accounts-contract.ts`)
+  - **Mechanism**: rights `styleModern` (Pilot and up) and
+    `styleFuturistic` (Ace and up); Retro needs none. `canUseStyle`,
+    `stylesFor(tier)` and `permittedStyle(tier, wanted)` give the one
+    rule the game and the Worker share: a style above the tier falls
+    back to the highest one it permits.
+  - **Control Planes**: `GET /me` lists the new rights.
+  - **Invariants & Config**: `STYLE_RIGHTS` satisfies
+    `Record<VisualStyleId, Right | null>`, so a new style needs a rule.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Worker: Profile Field `visualStyle`**
+  (`server/leaderboard/src/routes/profile.ts`,
+  `server/leaderboard/src/accounts/profiles.ts`,
+  `server/leaderboard/migrations/0009_visual_style.sql`)
+  - **Mechanism**: `profiles.visual_style` stores a style id or NULL.
+    `PATCH /me/profile` refuses a style above the tier with 403; `GET`
+    reads an unknown id as null. The data export includes the column.
+  - **Control Planes**: `GET /me/profile`, `PATCH /me/profile`,
+    `GET /me/export`.
+  - **Invariants & Config**: optional and nullable with a null default,
+    so older clients and Workers keep working (as `shipBaseCustom`).
+  - **Status**: `ACTIVE`
+
+- **[FEAT] App: Style Presenter Checks the Style on Every Load**
+  (`js/modules/app/style-presenter.ts`, `js/main.ts`,
+  `js/modules/persistence/settings.ts`, `js/modules/ui/account-bar.ts`)
+  - **Mechanism**: the wanted style is the profile's choice when signed
+    in and set, else the device setting `visualStyle`. It is checked
+    against the tier at start, on every sign-in, sign-out and profile
+    load, and on every change; a lost right shows the highest permitted
+    style and logs `style.fallback` at info level, keeping the stored
+    choice. Loads run one after another; a failed load logs
+    `style.loadFailed` and keeps the art shown. `AccountBar.saveStyle`
+    stores a signed-in choice in the profile.
+  - **Control Planes**: `#set-style` in `#dlg-settings`; `body[data-style]`.
+  - **Invariants & Config**: `visualStyle` in `star-eater:v1:settings`
+    defaults to `retro`; a missing or unknown saved value reads as the
+    default without dropping the other settings.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: Style Choice in Settings**
+  (`js/modules/ui/style-picker.ts`, `index.html`,
+  `css/components/settings.css`, `js/modules/ui/strings-en.ts`,
+  `js/modules/ui/strings-hr.ts`)
+  - **Mechanism**: one radio group (`name="visualStyle"`) with Retro
+    8-bit, Modern 2D and Futuristic 3D in order. A locked style is
+    disabled and keeps its unlock condition as text, linked with
+    `aria-describedby`; the condition hides once unlocked.
+  - **Control Planes**: `#set-style-retro`, `#set-style-modern`,
+    `#set-style-futuristic`.
+  - **Invariants & Config**: seven `settings.style*` strings in English
+    and Croatian.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.47.0)
+
+- **[BOUNDARY] App: Tourist Style Until the Tier Is Known**
+  (`js/main.ts`)
+  - **Limitation**: at start the game shows the style a Tourist may use
+    and switches once `GET /me` answers, so a Pilot or Ace with Modern
+    or Futuristic sees Retro for that moment. With no accounts server,
+    the device's choice is checked against the Tourist tier at once.
+  - **Enforcement**: `StylePresenter.account` on every account change.
+
+- **[BOUNDARY] Tests: Text Hygiene Scan Under CPU Load**
+  (`tests/unit/text-hygiene.test.ts`)
+  - **Limitation**: with other programs holding the CPU at 70 to 99 %,
+    the scan of 699 tracked files took 5.9 to 6.1 s and hit the 5 s
+    test limit (1.4 s on an idle machine). The stray-control check now
+    searches for each of the 29 characters with `includes` instead of a
+    loop over every character, flagging the same characters; the test
+    takes 1.5 s.
+  - **Enforcement**: the timeout stays at 5 s; the test checks the same
+    seven problems.
+
+- **[BOUNDARY] Tests: Style Access Coverage**
+  (`tests/unit/style-access.test.ts`, `tests/dom/style-picker.test.ts`,
+  `server/leaderboard/test/profile.test.ts`)
+  - **Limitation**: covers Tourist, Pilot, Ace and moderator, a saved
+    style kept, an invalid or missing saved value, access revoked and
+    restored, offline with no session, a refused choice, a failed profile
+    save and a failed load, the picker markup, and the Worker's 403, 400
+    and export. Each style's own art comes in Stages 9 to 11.
+  - **Enforcement**: Vitest, 13 unit, 4 DOM and 3 Worker tests.
+
+#### Terminology & Glossary (v0.47.0)
+
+- **[TERM] Wanted style**: the profile's choice when signed in and set,
+  else the device setting; the style shown is the wanted one or the
+  highest the tier permits (`style-presenter.ts`).
+
 ### [v0.46.0] - 2026-12-13
 
 #### Features & Architecture (v0.46.0)

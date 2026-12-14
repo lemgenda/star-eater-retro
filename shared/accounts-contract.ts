@@ -11,6 +11,7 @@ import { publicStatsSchema } from './stats-contract.ts';
 import { COUNTRY_CODES } from './countries.ts';
 import { NAME_PATTERN } from './leaderboard-contract.ts';
 import { passwordProofSchema, passwordSaltSchema } from './password-proof.ts';
+import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, type VisualStyleId } from './visual-styles.ts';
 
 const MINUTE_MS = 60 * 1000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
@@ -87,6 +88,8 @@ export const RIGHTS = [
   'endlessAutosave',
   'saveTokens',
   'profile',
+  'styleModern',
+  'styleFuturistic',
   'moderate',
   'manageUsers',
   'sendResetToAny',
@@ -94,8 +97,8 @@ export const RIGHTS = [
 ] as const;
 export type Right = (typeof RIGHTS)[number];
 
-const PLAYER: readonly Right[] = ['playCampaign', 'cloudProgress', 'shipBaseColour', 'campaignAutosave', 'profile'];
-const ACE: readonly Right[] = [...PLAYER, 'playEndless', 'shipDecalColour', 'endlessAutosave', 'saveTokens'];
+const PLAYER: readonly Right[] = ['playCampaign', 'cloudProgress', 'shipBaseColour', 'campaignAutosave', 'profile', 'styleModern'];
+const ACE: readonly Right[] = [...PLAYER, 'playEndless', 'shipDecalColour', 'endlessAutosave', 'saveTokens', 'styleFuturistic'];
 const MODERATOR: readonly Right[] = [...ACE, 'moderate'];
 
 /** The rights table of design Section 5. */
@@ -108,6 +111,30 @@ const TIER_RIGHTS: Readonly<Record<Tier, ReadonlySet<Right>>> = {
 };
 
 export const can = (tier: Tier, right: Right): boolean => TIER_RIGHTS[tier].has(right);
+
+/** The right each presentation style needs; null is open to everyone, signed out included (D-01, D-14). */
+const STYLE_RIGHTS = {
+  retro: null,
+  modern: 'styleModern',
+  futuristic: 'styleFuturistic',
+} as const satisfies Record<VisualStyleId, Right | null>;
+
+export const canUseStyle = (tier: Tier, style: VisualStyleId): boolean => {
+  const right = STYLE_RIGHTS[style];
+  return right === null || can(tier, right);
+};
+
+/** The styles `tier` may use, in display order. */
+export const stylesFor = (tier: Tier): VisualStyleId[] => VISUAL_STYLE_IDS.filter((style) => canUseStyle(tier, style));
+
+/**
+ * The style `tier` sees when it asks for `wanted`: `wanted` itself when
+ * permitted, else the highest style it may use (D-14).
+ */
+export function permittedStyle(tier: Tier, wanted: VisualStyleId): VisualStyleId {
+  if (canUseStyle(tier, wanted)) return wanted;
+  return stylesFor(tier).at(-1) ?? DEFAULT_VISUAL_STYLE;
+}
 
 /** Version of the sign-up consent texts recorded with each consent row. */
 export const CONSENT_VERSION = '2026-12-11';
@@ -200,6 +227,12 @@ export const profileSchema = z.object({
    */
   shipBaseCustom: customColourSchema.nullable().default(null),
   shipDecalCustom: customColourSchema.nullable().default(null),
+  /**
+   * The chosen presentation style (D-14); null is no choice, so the
+   * device setting applies. Added in v0.47.0: optional for the same
+   * reason as the custom colours. The Worker drops an unknown id.
+   */
+  visualStyle: z.enum(VISUAL_STYLE_IDS).nullable().default(null),
 });
 
 /** PATCH /me/profile: any subset of the editable fields. */
@@ -215,6 +248,8 @@ export const profileUpdateSchema = z
     /** A custom colour wins over `shipBase` / `shipDecal` sent with it; null clears it. */
     shipBaseCustom: customColourSchema.nullable(),
     shipDecalCustom: customColourSchema.nullable(),
+    /** Checked against the tier: a style above it is refused (403). */
+    visualStyle: z.enum(VISUAL_STYLE_IDS).nullable(),
   })
   .partial()
   .refine((v) => Object.keys(v).length > 0, 'Nothing to change');

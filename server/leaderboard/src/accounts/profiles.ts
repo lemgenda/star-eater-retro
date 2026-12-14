@@ -19,6 +19,7 @@ const profileRowSchema = z.object({
   public: z.number().int(),
   ship_base: z.string().nullable(),
   ship_decal: z.string().nullable(),
+  visual_style: z.string().nullable(),
   created_at: z.number().int(),
   nickname_changed_at: z.number().int().nullable(),
 });
@@ -28,7 +29,7 @@ export type ProfileRow = z.infer<typeof profileRowSchema>;
 export async function getProfileRow(db: SqlDatabase, userId: string): Promise<ProfileRow | null> {
   const row = await db
     .prepare(
-      'SELECT p.avatar_seed, p.country, p.locale, p.public, p.ship_base, p.ship_decal, u.created_at, u.nickname_changed_at FROM users u JOIN profiles p ON p.user_id = u.id WHERE u.id = ?',
+      'SELECT p.avatar_seed, p.country, p.locale, p.public, p.ship_base, p.ship_decal, p.visual_style, u.created_at, u.nickname_changed_at FROM users u JOIN profiles p ON p.user_id = u.id WHERE u.id = ?',
     )
     .bind(userId)
     .first();
@@ -70,6 +71,7 @@ export async function updateProfile(
   const decal = shipColumn(update.shipDecalCustom, update.shipDecal);
   if (base !== undefined) fields.push(['ship_base', base]);
   if (decal !== undefined) fields.push(['ship_decal', decal]);
+  if (update.visualStyle !== undefined) fields.push(['visual_style', update.visualStyle]);
   if (fields.length > 0) {
     const set = fields.map(([column]) => `${column} = ?`).join(', ');
     statements.push(

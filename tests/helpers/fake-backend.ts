@@ -88,6 +88,7 @@ export const profile = (over: Partial<Profile> = {}): Profile => ({
   shipDecal: null,
   shipBaseCustom: null,
   shipDecalCustom: null,
+  visualStyle: null,
   ...over,
 });
 

@@ -189,3 +189,29 @@ describe('ship colours', () => {
     expect((await profile()).shipBase).toBeNull();
   });
 });
+
+describe('presentation style (D-14)', () => {
+  it('stores a style the tier permits and refuses one above it', async () => {
+    expect((await profile()).visualStyle).toBeNull();
+    const res = await h.call('PATCH', '/me/profile', { visualStyle: 'modern' });
+    expect(profileSchema.parse(await res.json()).visualStyle).toBe('modern');
+    expect(await errorOf(await h.call('PATCH', '/me/profile', { visualStyle: 'futuristic' }))).toBe('forbidden');
+    expect((await profile()).visualStyle).toBe('modern');
+    expect((await h.call('PATCH', '/me/profile', { visualStyle: 'vaporwave' })).status).toBe(400);
+  });
+
+  it('lets an Ace choose Futuristic and anyone clear the choice', async () => {
+    h.db.raw.run('UPDATE users SET endless_unlocked = 1');
+    await h.call('PATCH', '/me/profile', { visualStyle: 'futuristic' });
+    expect((await profile()).visualStyle).toBe('futuristic');
+    await h.call('PATCH', '/me/profile', { visualStyle: null });
+    expect((await profile()).visualStyle).toBeNull();
+  });
+
+  it('reads a style id that no longer exists as no choice, and exports the column', async () => {
+    h.db.raw.run("UPDATE profiles SET visual_style = 'retired'");
+    expect((await profile()).visualStyle).toBeNull();
+    const data = (await (await h.call('GET', '/me/export')).json()) as { profile: Record<string, unknown>[] };
+    expect(data.profile[0]).toHaveProperty('visual_style', 'retired');
+  });
+});

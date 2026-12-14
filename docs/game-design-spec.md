@@ -1294,6 +1294,14 @@ Section 20.8).
   (`assets/images/styles/`), and the cache multiplies the gameplay
   colour onto them, so colour still tells the enemy kind (Section 9).
   The game shows Retro, the default; style selection is Stage 8.
+- Built in v0.47.0 (Stage 8): the rights, the device setting
+  `visualStyle`, the profile field `visualStyle` (the Worker refuses a
+  style above the tier with 403), and the Settings choice. The game
+  wants the profile's choice when signed in and set, else the device's;
+  a lost right falls back to the highest permitted style, logged as
+  `style.fallback`, and the stored choice is kept for when the right
+  returns. Until the Worker answers, the game shows the style a Tourist
+  may use, then switches once the tier is known.
 
 ### 20.2 One Endless run per player
 

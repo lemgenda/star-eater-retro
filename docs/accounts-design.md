@@ -126,6 +126,8 @@ out of step. Moderator is a suggested addition (Section 13).
 | Progress kept beyond this browser   | no      | yes   | yes  | yes | yes   |
 | Ship base colour                    | no      | yes   | yes  | yes | yes   |
 | Ship decal colour                   | no      | no    | yes  | yes | yes   |
+| Modern 2D style (`styleModern`)     | no      | yes   | yes  | yes | yes   |
+| Futuristic 3D (`styleFuturistic`)   | no      | no    | yes  | yes | yes   |
 | Campaign autosave after a boss      | no      | yes   | yes  | yes | yes   |
 | Endless autosave after each boss    | no      | no    | yes  | yes | yes   |
 | Save and load tokens, 5 slots       | no      | no    | yes  | yes | yes   |
@@ -152,6 +154,11 @@ Notes:
   accounts with the `devTools` right see these options and the warp key.
 - **Banned** accounts can still play as Tourists in their browser but
   cannot sign in; their scores are hidden.
+- **Styles** (v0.47.0, prompt pack D-01 and D-14): Retro 8-bit is open
+  to everyone and is the only style signed out. `STYLE_RIGHTS` and
+  `permittedStyle` in `shared/accounts-contract.ts` give the rule both
+  sides use: a style above the tier falls back to the highest one it
+  permits. Section 15.10 has the details.
 
 ## 6. Saves
 
@@ -679,6 +686,27 @@ entry, like the Endless evolution.
 - The profile form has radio swatches with colour names, a Custom
   swatch with a colour input per row, and a live preview; the decal row
   stays disabled below Ace.
+
+### 15.10 Presentation style (v0.47.0)
+
+- Rights: `styleModern` (Pilot and up) and `styleFuturistic` (Ace and
+  up); Retro needs none (`STYLE_RIGHTS`).
+- Device: `visualStyle` in the settings (`star-eater:v1:settings`),
+  default `retro`; a missing or unknown value reads as the default.
+- Profile: `visualStyle` (a style id, or null for no choice) in `GET`
+  and `PATCH /me/profile`, stored in `profiles.visual_style`
+  (migration `0009_visual_style.sql`). `PATCH` refuses a style above the
+  tier with 403; `GET` reads an unknown id as null. Older clients ignore
+  the field; the data export includes the column.
+- The game (`js/modules/app/style-presenter.ts`) wants the profile's
+  choice when signed in and set, else the device's, and checks it
+  against the tier at start, on every sign-in, sign-out and profile load,
+  and on every change. A lost right falls back to the highest permitted
+  style and logs `style.fallback` at info level; the stored choice is
+  kept, so it returns when the right does.
+- Settings shows the three styles as one radio group; a locked style is
+  disabled and keeps its unlock condition as text, linked with
+  `aria-describedby`.
 
 ### 15.9 Revision: password proofs for Workers Free
 
