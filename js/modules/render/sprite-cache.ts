@@ -7,7 +7,7 @@
  * kind (spec 9).
  */
 import { errorContext, logger } from '../core/logger.ts';
-import { BASE_ART_STYLE, DEFAULT_VISUAL_STYLE, PIXEL_ART_STYLES, type VisualStyleId } from '../../../shared/visual-styles.ts';
+import { BASE_ART_STYLE, DEFAULT_VISUAL_STYLE, PIXEL_ART_STYLES, pixelGridOf, type VisualStyleId } from '../../../shared/visual-styles.ts';
 import { assetRegistry, type AssetRegistry } from './asset-registry.ts';
 
 /** Every logical sprite id of the base art. */
@@ -53,8 +53,12 @@ export class SpriteCache {
     );
   }
 
+  /**
+   * The sprite tinted `color`, `size` arena units across. On a pixel grid
+   * the raster has one pixel per grid cell, so it lands on the grid 1:1.
+   */
   get(name: string, color: string, size: number): HTMLCanvasElement | null {
-    const px = Math.max(4, Math.round(size));
+    const px = Math.max(4, Math.round(size / (pixelGridOf(this.#style) ?? 1)));
     const key = `${name}|${color}|${px}`;
     const hit = this.#tinted.get(key);
     if (hit !== undefined) return hit;

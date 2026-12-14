@@ -120,6 +120,9 @@ export class RecordingAudio implements AudioPort {
   setMuted(muted: boolean): void {
     this.settings.push(`muted:${String(muted)}`);
   }
+  setChipSounds(chip: boolean): void {
+    this.settings.push(`chip:${String(chip)}`);
+  }
   setVolume(bus: string, value: number): void {
     this.settings.push(`${bus}:${String(value)}`);
   }

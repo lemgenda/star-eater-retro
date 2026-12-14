@@ -325,6 +325,15 @@ Planned rights `styleModern` (Pilot and up) and `styleFuturistic` (Ace
 and up). The choice is a device setting and, when signed in, a profile
 field, checked against the tier on every load.
 
+Built in v0.48.0: the Retro 8-bit style. The arena is drawn on one
+pixel grid of 2 arena units (`pixelGridOf`, `shared/visual-styles.ts`)
+in a 640 x 360 buffer scaled up without smoothing; its animation clock
+steps at 12 frames a second; the Retro sprites are made at their drawn
+size on that grid; dialogs and buttons get square corners and hard pixel
+shadows (`body[data-style="retro"]`); sound effects play the synth's chip
+patches (`CHIP_SOUND_STYLES`). The browser gate checks Retro dialogs and
+saves their screenshots.
+
 Built in v0.47.0: the rights and the choice. `STYLE_RIGHTS` and
 `permittedStyle` (`shared/accounts-contract.ts`), the device setting
 `visualStyle`, the profile field (`profiles.visual_style`), the

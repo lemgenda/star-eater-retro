@@ -4,6 +4,7 @@
 # Build output and test coverage
 /dist
 /coverage
+/test-results
 
 # Local environment (VITE_LEADERBOARD_URL, VITE_SITE_URL, ...)
 .env

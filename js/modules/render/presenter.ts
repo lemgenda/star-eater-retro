@@ -11,6 +11,8 @@ export interface PaintFrame {
   readonly ctx: CanvasRenderingContext2D;
   readonly time: number;
   readonly reducedMotion: boolean;
+  /** Arena units per pixel when the style draws on a pixel grid (Stage 9); absent for a smooth style. */
+  readonly grid?: number;
 }
 
 /** Everything a presenter needs for one frame. */
@@ -34,6 +36,15 @@ export interface Presenter {
 export const TELEGRAPH = '#ffcc33';
 /** Colour of live hazards and enemy beams. */
 export const DANGER = '#ff3355';
+
+/** The pixel font of the UI (Press Start 2P), at its native 8 px or a multiple on a pixel grid. */
+const FONT_NATIVE_PX = 8;
+
+/** The arena font at `size` arena units; on a pixel grid at least one native font size, so it stays legible. */
+export function arenaFont(f: PaintFrame, size: number): string {
+  const px = f.grid === undefined ? size : Math.max(size, FONT_NATIVE_PX * f.grid);
+  return `${String(px)}px "Press Start 2P", monospace`;
+}
 
 /** A filled circle. */
 export function dot(ctx: CanvasRenderingContext2D, p: Vec2, r: number, color: string): void {

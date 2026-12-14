@@ -19,5 +19,7 @@ export interface AudioPort {
   /** Silence everything while the page is hidden (another tab, minimised), on every screen. */
   setHidden(hidden: boolean): void;
   setMuted(muted: boolean): void;
+  /** Play sound effects as the synth's chip patches instead of the recordings (the Retro style, Stage 9). */
+  setChipSounds(chip: boolean): void;
   setVolume(bus: Bus, value: number): void;
 }

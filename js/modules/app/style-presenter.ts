@@ -21,6 +21,8 @@ export interface StylePresenterOptions {
   readonly saveDevice: (style: VisualStyleId) => void;
   /** Stores the choice in the signed-in profile; rejects when the server refuses or cannot be reached. */
   readonly saveProfile: (style: VisualStyleId) => Promise<void>;
+  /** Tells the rest of the presentation (the sound set) which style is shown. */
+  readonly shown?: (style: VisualStyleId) => void;
 }
 
 export class StylePresenter {
@@ -107,6 +109,7 @@ export class StylePresenter {
         this.#loaded = style;
       }
       this.#o.root.dataset['style'] = style;
+      this.#o.shown?.(style);
     });
     this.#queue = next.catch((error: unknown) => {
       if (!(error instanceof Error)) throw error;
