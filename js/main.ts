@@ -27,6 +27,7 @@ import { NO_ADMIN_PLAY, loadSettings, saveSettings, type Settings } from './modu
 import { browserStorage } from './modules/persistence/storage-port.ts';
 import { Effects } from './modules/render/effects.ts';
 import { Renderer } from './modules/render/renderer.ts';
+import { FrozenThrottle } from './modules/render/frozen-throttle.ts';
 import { SpriteCache } from './modules/render/sprite-cache.ts';
 import { Announcer } from './modules/ui/announcer.ts';
 import { BestScoreBadge } from './modules/ui/best-score-badge.ts';
@@ -484,6 +485,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const fireToggle = new HoldToggle();
   const beamToggle = new HoldToggle();
   let last = performance.now();
+  const redraw = new FrozenThrottle();
   startLoop({
     step(dt) {
       pad.poll(navigator.getGamepads());
@@ -505,7 +507,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       last = now;
       const world = session.world;
       const frozen = session.state !== 'playing';
-      renderer.render(world, frozen ? 1 : alpha, frozen ? 0 : frameDt);
+      if (redraw.due(now, frozen, renderer.dirty)) renderer.render(world, frozen ? 1 : alpha, frozen ? 0 : frameDt);
       audio.setThrust(frozen || world === null ? 0 : engineLevel(world));
       cutscene.sync(world, frozen);
       notice.sync(frozen ? 0 : frameDt);

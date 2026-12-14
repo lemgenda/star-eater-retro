@@ -1,4 +1,8 @@
-/** Maps domain events to sounds and music (design spec Section 17). */
+/**
+ * The one audio event map: domain events to sounds and music (design spec
+ * Section 17). Each sound keeps one meaning in every style; a style may
+ * only swap how it sounds (Retro plays the synth patches, Stage 9).
+ */
 import type { BossAttackId, CollectableKind } from '../config/schemas.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { GameEvents, PowerUpId } from '../world/events.ts';
@@ -99,7 +103,10 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
       audio.play(e.shield > 0 ? 'shield-block' : 'player-hit', { volume: 0.8 });
     }),
     events.on('scrap:collected', () => {
-      audio.play('player-collect-star', { volume: 0.4 });
+      audio.play('scrap-pickup', { volume: 0.5 });
+    }),
+    events.on('collectable:refused', () => {
+      audio.play('collectable-refused', { volume: 0.6 });
     }),
     events.on('player:died', () => {
       audio.play('player-die');
@@ -112,14 +119,13 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
       audio.play(sound[e.kind], { volume: e.kind === 'ram' ? 0.7 : 1 });
     }),
     events.on('mastery:badge', () => {
-      audio.play('combo-up');
+      audio.play('mastery-badge');
     }),
     events.on('weapon:fired', (e) => {
-      if (e.weapon === 'noseBeam') audio.play('enemy-laser', { volume: 0.5, rate: 1.3 });
-      else audio.play('enemy-shoot', { volume: 0.45, rate: 1.6 });
+      audio.play(e.weapon === 'noseBeam' ? 'player-beam' : 'player-blaster', { volume: 0.6 });
     }),
     events.on('beam:changed', (e) => {
-      if (e.overheated) audio.play('star-power-end', { volume: 0.7 });
+      if (e.overheated) audio.play('beam-locked', { volume: 0.7 });
       else if (e.status === 'ready') audio.play('power-up-ready', { volume: 0.4 });
     }),
     events.on('shot:deflected', () => {
@@ -132,14 +138,16 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
       const before = power.get(e.id);
       power.set(e.id, e.status);
       if (e.id === 'shield' && e.status === 'active') audio.play('power-up-shield');
+      if (e.id === 'shield' && before === 'active' && e.status !== 'active') audio.play('shield-down', { volume: 0.7 });
       if (e.id === 'starPower' && before === 'active' && e.status === 'ready') audio.play('star-power-end');
       if (before === 'cooldown' && e.status === 'ready') audio.play('power-up-ready');
     }),
     events.on('powerup:unlocked', () => {
       audio.play('ui-unlock');
     }),
-    events.on('ion:fired', () => {
-      audio.play('power-up-ion-pulse');
+    // The secondary pulse is the same event, so the same sound, higher and softer.
+    events.on('ion:fired', (e) => {
+      audio.play('power-up-ion-pulse', e.secondary ? { rate: 1.4, volume: 0.6 } : {});
     }),
     events.on('radar:ping', () => {
       audio.play('power-up-radar', { volume: 0.7 });

@@ -36,6 +36,7 @@ export class Renderer {
   #buffer: { readonly canvas: HTMLCanvasElement; readonly ctx: CanvasRenderingContext2D } | null = null;
   readonly #observer: ResizeObserver;
   #time = 0;
+  #dirty = true;
 
   /** Set from the Reduce motion setting. */
   reducedMotion = false;
@@ -67,6 +68,12 @@ export class Renderer {
     const rect = this.#canvas.getBoundingClientRect();
     this.#canvas.width = Math.max(1, Math.round(rect.width * dpr));
     this.#canvas.height = Math.max(1, Math.round(rect.height * dpr));
+    this.#dirty = true;
+  }
+
+  /** True after a resize cleared the canvas, until the next render. */
+  get dirty(): boolean {
+    return this.#dirty;
   }
 
   dispose(): void {
@@ -74,6 +81,7 @@ export class Renderer {
   }
 
   render(world: World | null, alpha: number, frameDt: number): void {
+    this.#dirty = false;
     this.#time += frameDt;
     this.#effects.update(frameDt);
     const ctx = this.#ctx;

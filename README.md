@@ -35,6 +35,75 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.51.0] - 2026-12-14
+
+#### Features & Architecture (v0.51.0)
+
+- **[FEAT] Audio: One Meaning per Sound, Prompt Pack Stage 12**
+  (`js/modules/audio/audio-director.ts`, `js/modules/audio/sfx/patches.ts`,
+  `js/modules/config/schemas.ts`)
+  - **Mechanism**: the audit found the player's StarBlaster and Nose Beam
+    playing `enemy-shoot` and `enemy-laser`, a beam overheat playing
+    `star-power-end`, scrap playing the Gold Star chime, a mastery badge
+    playing `combo-up`, and a shield ending and a refused pickup playing
+    nothing. Seven synth sounds now carry those events: `player-blaster`,
+    `player-beam`, `beam-locked`, `shield-down`, `scrap-pickup`,
+    `mastery-badge` and `collectable-refused`. The secondary Ion Pulse
+    plays `power-up-ion-pulse` at rate 1.4 and volume 0.6.
+  - **Control Planes**: the music and effects volume settings in
+    `#dlg-settings`, unchanged.
+  - **Invariants & Config**: synth patches only, no new recordings, so
+    the three-format ladder in `data/sounds.json` is untouched. Only
+    `shield-block`, `player-hit` and `power-up-ready` are shared, by
+    events that mean the same thing. Retro still swaps every sound for
+    its chip patch without changing the map.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Render: Effect Caps and a Refused-Pickup Puff**
+  (`js/modules/render/effects.ts`)
+  - **Mechanism**: `EFFECT_CAPS` holds at most 600 particles, 48 rings
+    and 32 popups; `makeRoom` drops the oldest before adding. A refused
+    pickup bursts 6 grey particles where it lay.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: Reduce motion still bursts a quarter of the
+    particles, with no shake, no wreck tumble and a 0.15 flash.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Render: Paced Redraw While the Arena Is Frozen**
+  (`js/modules/render/frozen-throttle.ts`,
+  `js/modules/render/renderer.ts`, `js/main.ts`)
+  - **Mechanism**: on the title screen, in pause, at Game Over and behind
+    dialogs nothing in the arena moves, yet it was redrawn on every
+    animation frame. `FrozenThrottle.due` draws the frame the arena
+    freezes, then at most every 250 ms (`FROZEN_REDRAW_MS`), and at once
+    after a resize (`Renderer.dirty`). Every frame is drawn while
+    playing.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: the loop keeps running for gamepad polling;
+    audio already suspends in pause and in hidden tabs.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.51.0)
+
+- **[BOUNDARY] Audio: No New Recordings**
+  (`data/sounds.json`)
+  - **Limitation**: the seven new sounds are synth patches only; no
+    recordings were made or licensed, so they sound alike in every
+    style. A recording added later goes through the Opus, AAC and MP3
+    ladder.
+  - **Enforcement**: `tests/unit/sounds.test.ts` (every id has a patch).
+
+- **[BOUNDARY] Tests: Stage 12 Coverage**
+  (`tests/dom/feedback-map.test.ts`, `tests/dom/presentation.test.ts`)
+  - **Limitation**: 8 tests: 38 event cases each answered with a patched
+    sound, one meaning per sound, no enemy or boss sound for the
+    player's own events, the secondary pulse's rate and volume, the
+    caps, the refused puff and Reduce motion count, and the frozen
+    pacing. The existing sound-order test now expects `shield-down`. The
+    audit's other findings (thrust, damage, enemies, bosses, explosions,
+    notices, dialogs, backgrounds) needed no change.
+  - **Enforcement**: Vitest.
+
 ### [v0.50.0] - 2026-12-14
 
 #### Features & Architecture (v0.50.0)

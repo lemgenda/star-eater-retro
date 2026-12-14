@@ -69,6 +69,18 @@ const BLAST_COLORS = ['#fff6c8', '#ffd23f', '#ff8a1f', '#d6332a'] as const;
 export const WRECK_TIME = 1.8;
 const DEBRIS_EVERY = 0.14;
 
+/**
+ * Caps on live effects (Stage 12): past a cap the oldest give way, so a
+ * busy screen never grows the per-frame work without bound.
+ */
+export const EFFECT_CAPS = { particles: 600, rings: 48, popups: 32 } as const;
+
+/** Drop the oldest entries so `list` keeps room for `adding` more within `cap`. */
+function makeRoom(list: unknown[], adding: number, cap: number): void {
+  const over = list.length + adding - cap;
+  if (over > 0) list.splice(0, Math.min(over, list.length));
+}
+
 export class Effects {
   readonly particles: Particle[] = [];
   readonly popups: Popup[] = [];
@@ -83,7 +95,8 @@ export class Effects {
   reducedMotion = false;
 
   burst(at: Vec2, color: string, count: number, speed: number, size = 4): void {
-    const n = Math.max(1, Math.round(this.reducedMotion ? count / 4 : count));
+    const n = Math.min(EFFECT_CAPS.particles, Math.max(1, Math.round(this.reducedMotion ? count / 4 : count)));
+    makeRoom(this.particles, n, EFFECT_CAPS.particles);
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2;
       const s = speed * (0.4 + Math.random() * 0.6);
@@ -93,10 +106,12 @@ export class Effects {
   }
 
   ring(at: Vec2, color: string, from: number, to: number, duration: number, width = 4): void {
+    makeRoom(this.rings, 1, EFFECT_CAPS.rings);
     this.rings.push({ x: at.x, y: at.y, from, to, color, width, life: duration, max: duration });
   }
 
   popup(at: Vec2, text: string): void {
+    makeRoom(this.popups, 1, EFFECT_CAPS.popups);
     this.popups.push({ x: at.x, y: at.y, text, life: 0.8 });
   }
 
@@ -210,6 +225,9 @@ export class Effects {
         const at = playerPos();
         this.ring(at, '#ffd23f', 10, 90, 0.6, 5);
         this.popup({ x: at.x, y: at.y - 30 }, e.badge);
+      }),
+      events.on('collectable:refused', (e) => {
+        this.burst(e.pos, '#8a8fa3', 6, 70, 3);
       }),
       events.on('shot:deflected', (e) => {
         this.burst(e.pos, '#cfe8ff', 5, 120, 2);
