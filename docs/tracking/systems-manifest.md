@@ -325,6 +325,14 @@ Planned rights `styleModern` (Pilot and up) and `styleFuturistic` (Ace
 and up). The choice is a device setting and, when signed in, a profile
 field, checked against the tier on every load.
 
+Built in v0.51.0: animation, atmosphere and audio (Stage 12). Seven new
+synth sounds (`player-blaster`, `player-beam`, `beam-locked`,
+`shield-down`, `scrap-pickup`, `mastery-badge`, `collectable-refused`)
+so each sound in `audio-director.ts` keeps one meaning; `EFFECT_CAPS`
+in `js/modules/render/effects.ts`; `FrozenThrottle`
+(`js/modules/render/frozen-throttle.ts`) paces redraws while the arena
+is frozen. Spec Section 17 is the feedback map.
+
 Built in v0.50.0: the Futuristic 3D style. Art direction and budget in
 `docs/assets/futuristic-art-direction.md`; the page theme
 (`css/components/style-futuristic.css`): Exo 2, near-square panels with

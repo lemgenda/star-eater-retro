@@ -1076,6 +1076,8 @@ while a recording loads or if it fails to load.
 | Red Rocket pickup     | collectable-life     | Life icon pulse     |
 | Azure Bomb pickup     | collectable-bomb     | Bolt to boss        |
 | Collectable expires   | collectable-expire*  | Fade                |
+| Pickup refused (max)  | collectable-refused* | Grey puff, notice   |
+| Scrap pickup          | scrap-pickup*        | Flies to ship       |
 | Player hit            | player-hit           | Red tint, shake     |
 | Shield absorbs a hit  | shield-block*        | Bubble flash        |
 | Player death          | player-die           | Explosion           |
@@ -1084,9 +1086,15 @@ while a recording loads or if it fails to load.
 | Enemy shot            | enemy-shoot          | Muzzle flash        |
 | Enemy beam            | enemy-laser          | Beam                |
 | Enemy killed          | enemy-die            | Explosion, popup    |
+| StarBlaster shot      | player-blaster*      | Muzzle spark        |
+| Nose Beam sweep       | player-beam*         | Beam, muzzle spark  |
+| Nose Beam overheats   | beam-locked*         | Beam button locked  |
+| Mastery badge         | mastery-badge*       | Ring, badge popup   |
 | Shield on             | power-up-shield      | Bubble              |
+| Shield off            | shield-down*         | Bubble ends         |
 | Shield or Ion ready   | power-up-ready*      | Button lights       |
 | Ion Pulse             | power-up-ion-pulse   | Expanding ring      |
+| Secondary Ion Pulse   | same, higher, softer | Expanding ring      |
 | Radar ping            | power-up-radar       | Concentric circles  |
 | Reward unlocked       | ui-unlock*           | Banner              |
 | Boss intro            | boss-intro           | Name card           |
@@ -1115,6 +1123,20 @@ may be cut short with a fade (`maxSeconds`) and limits how many copies
 overlap (`maxVoices`; the oldest fades out). The same sound cannot restart
 within 30 ms, and at most 32 effect voices play at once. The engine loop's
 level and pitch follow the ship's speed.
+
+One map, `js/modules/audio/audio-director.ts`, turns events into sounds,
+and each sound keeps one meaning in every style: only the shield block,
+the player hit and the ready chime are shared, by events that mean the
+same thing. A style may swap how a sound is made (Retro plays the synth
+patches), never which sound an event plays (Stage 12,
+`tests/dom/feedback-map.test.ts`).
+
+Visual effects are capped: at most 600 particles, 48 rings and 32
+popups, the oldest giving way. Reduce motion keeps every state change
+visible (a quarter of the particles, no shake, no tumble, a soft flash)
+without the movement. While the arena is frozen (title, pause, Game
+Over, dialogs) it is redrawn at most every 250 ms instead of every
+frame.
 
 Pausing (button, P, Escape, losing focus or hiding the tab) suspends the
 whole audio engine: music, effects and the engine loop stop at once and
@@ -1309,6 +1331,12 @@ Section 20.8).
   size, square dialogs with hard pixel shadows, and chip sound effects
   (square, triangle and noise). Colours, hitboxes and timings are
   unchanged; positions still move every frame, only snapped to the grid.
+- Built in v0.51.0 (Stage 12), animation, atmosphere and audio: the
+  player's own shots, beam, overheat, shield off, scrap and mastery
+  badges get sounds of their own instead of borrowing enemy or combo
+  sounds; a refused pickup gets a sound and a grey puff; the secondary
+  Ion Pulse plays higher and softer; effects are capped and the frozen
+  arena is no longer redrawn every frame (Section 17).
 - Built in v0.50.0 (Stage 11), Futuristic 3D: the pre-rendered sprites
   of v0.41.0 under an art direction (gunmetal, light from the upper
   left, top-down camera, white-hot emissive accents the gameplay colour

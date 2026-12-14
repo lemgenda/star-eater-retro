@@ -144,6 +144,7 @@ describe('audio director', () => {
       'enemy-laser',
       'enemy-die',
       'power-up-shield',
+      'shield-down',
       'power-up-ready',
       'star-power-end',
       'ui-unlock',
