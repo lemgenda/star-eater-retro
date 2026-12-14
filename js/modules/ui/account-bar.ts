@@ -5,6 +5,7 @@
  */
 import type { Me, Profile } from '../../../shared/accounts-contract.ts';
 import { AccountsApi } from '../accounts/accounts-api.ts';
+import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 import { StaffApi } from '../accounts/staff-api.ts';
 import type { ApiTransport } from '../accounts/api-transport.ts';
 import { takeAuthLink } from '../accounts/auth-link.ts';
@@ -100,6 +101,11 @@ export class AccountBar {
 
   get account(): Me | null {
     return this.#me;
+  }
+
+  /** Store the chosen presentation style in the profile (D-14); the Worker refuses one above the tier. */
+  async saveStyle(style: VisualStyleId): Promise<void> {
+    this.#onProfile(await this.#api.updateProfile({ visualStyle: style }));
   }
 
   /** Restore the session and act on an email link in the address bar. */

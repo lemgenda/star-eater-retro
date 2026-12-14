@@ -318,12 +318,19 @@ levels. Built in v0.45.0: the `alienLaser` unlock
 keeps the beam it could fire) and the three new counters
 `shieldSeconds`, `shieldRegenerated` and `thrustSeconds`.
 
-### 4.3 Presentation Styles (Planned)
+### 4.3 Presentation Styles (Partly Built)
 
 Style ids `retro`, `modern`, `futuristic` (`shared/visual-styles.ts`).
 Planned rights `styleModern` (Pilot and up) and `styleFuturistic` (Ace
 and up). The choice is a device setting and, when signed in, a profile
 field, checked against the tier on every load.
+
+Built in v0.47.0: the rights and the choice. `STYLE_RIGHTS` and
+`permittedStyle` (`shared/accounts-contract.ts`), the device setting
+`visualStyle`, the profile field (`profiles.visual_style`), the
+Settings radio group (`ui/style-picker.ts`) and the checks on every load
+(`app/style-presenter.ts`). Each style's own art follows in Stages 9 to
+11.
 
 Built in v0.46.0: the player ship's layer model
 (`js/modules/render/ship-layers.ts`), mount tables per style

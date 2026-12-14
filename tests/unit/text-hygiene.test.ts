@@ -25,15 +25,14 @@ const PROBLEMS: readonly (readonly [string, RegExp])[] = [
 ];
 
 /** C0 controls other than tab, line feed and carriage return, and DEL. */
-const isStrayControl = (code: number): boolean =>
-  (code < 0x20 && code !== 0x09 && code !== 0x0a && code !== 0x0d) || code === 0x7f;
+const STRAY_CONTROLS = [...Array.from({ length: 0x20 }, (_, code) => code).filter((code) => ![0x09, 0x0a, 0x0d].includes(code)), 0x7f].map(
+  (code) => String.fromCharCode(code),
+);
 
 function findProblems(file: string): string[] {
   const text = new TextDecoder('utf-8').decode(readFileSync(join(root, file)));
   const found = PROBLEMS.filter(([, pattern]) => pattern.test(text)).map(([name]) => `${file}: ${name}`);
-  let control = false;
-  for (let i = 0; i < text.length && !control; i += 1) control = isStrayControl(text.charCodeAt(i));
-  if (control) found.push(`${file}: control character`);
+  if (STRAY_CONTROLS.some((control) => text.includes(control))) found.push(`${file}: control character`);
   if (text.normalize('NFC') !== text) found.push(`${file}: decomposed (non-NFC) text`);
   return found;
 }

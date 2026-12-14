@@ -44,3 +44,18 @@
   padding-inline-start: 1.25rem;
   list-style: square;
 }
+
+/* Presentation style choice (prompt pack Stage 8): a locked style shows its unlock condition. */
+.style-choice {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--surface-2);
+  border-radius: var(--radius);
+}
+
+.style-lock {
+  grid-column: 2;
+  color: var(--muted);
+}

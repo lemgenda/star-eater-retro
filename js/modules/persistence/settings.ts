@@ -2,6 +2,7 @@
 import * as z from 'zod';
 import { NAME_MAX } from '../../../shared/leaderboard-contract.ts';
 import { LOCALES } from '../../../shared/locales.ts';
+import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS } from '../../../shared/visual-styles.ts';
 import { STORAGE_KEYS } from './storage-keys.ts';
 import type { StoragePort } from './storage-port.ts';
 
@@ -82,6 +83,8 @@ const settingsSchema = z.object({
   playerName: z.string().max(NAME_MAX),
   bindings,
   adminPlay: adminPlaySchema.default(() => ({ ...NO_ADMIN_PLAY })),
+  /** The device's presentation style (D-14); a missing or unknown value is the default. */
+  visualStyle: z.enum(VISUAL_STYLE_IDS).catch(DEFAULT_VISUAL_STYLE),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
@@ -101,6 +104,7 @@ export const defaultSettings = (): Settings => ({
   playerName: '',
   bindings: defaultBindings(),
   adminPlay: { ...NO_ADMIN_PLAY },
+  visualStyle: DEFAULT_VISUAL_STYLE,
 });
 
 export function loadSettings(storage: StoragePort): Settings {

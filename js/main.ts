@@ -57,6 +57,8 @@ import { ModalController } from './modules/ui/modal-controller.ts';
 import { Parallax } from './modules/ui/parallax.ts';
 import { PerkModal } from './modules/ui/perk-modal.ts';
 import { SettingsModal } from './modules/ui/settings-modal.ts';
+import { StylePicker } from './modules/ui/style-picker.ts';
+import { StylePresenter } from './modules/app/style-presenter.ts';
 import type { World } from './modules/world/types.ts';
 import { detach } from './modules/core/detach.ts';
 
@@ -89,8 +91,6 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const url = import.meta.env.VITE_LEADERBOARD_URL ?? '';
   const leaderboard = new LeaderboardService(url === '' ? new OfflineLeaderboard() : new HttpLeaderboard(url), storage);
   const sprites = new SpriteCache();
-  await sprites.load();
-  document.body.dataset['style'] = sprites.style;
   const effects = new Effects();
   const canvas = byId('arena', HTMLCanvasElement);
   let shipLook = loadShipLook(storage);
@@ -113,6 +113,16 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
   const endlessRun = new EndlessRunView({ storage, modals, intro });
+  const styles = new StylePresenter({
+    sprites,
+    root: document.body,
+    device: () => settings.visualStyle,
+    saveDevice: (style) => {
+      settings = { ...settings, visualStyle: style };
+      saveSettings(storage, settings);
+    },
+    saveProfile: (style) => accountBar?.saveStyle(style) ?? Promise.resolve(),
+  });
   // Accounts share the leaderboard Worker; without one the game stays local only.
   // Admin test options live in Settings; they count only for accounts with the devTools right.
   let adminAvailable = false;
@@ -126,12 +136,14 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
           modals,
           (me) => {
             adminAvailable = me?.rights.includes('devTools') === true;
+            detach(styles.account(me?.tier ?? 'tourist', me !== null).then(renderStyles), 'style.accountRejected');
             detach(cloud?.accountChanged(me), 'cloud.accountChanged');
             introName?.sync();
           },
           (profile) => {
             saveShipLook(storage, profile);
             shipLook = loadShipLook(storage);
+            detach(styles.profile(profile?.visualStyle ?? null).then(renderStyles), 'style.profileRejected');
           },
         );
   if (accountBar !== null) {
@@ -178,6 +190,18 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     applySettings();
   };
   const settingsModal = new SettingsModal({ get: () => settings, change: changeSettings, admin: () => adminAvailable });
+  const stylePicker = new StylePicker({
+    current: () => styles.current,
+    allowed: () => styles.allowed,
+    choose: (style) => {
+      detach(styles.choose(style).then(renderStyles), 'style.chooseRejected');
+    },
+  });
+  function renderStyles(): void {
+    stylePicker.render();
+  }
+  // Signed out, or with no accounts server, the device's choice is checked against the Tourist tier now.
+  await (accountBar === null ? styles.account('tourist', false) : styles.show());
   const perkModal = new PerkModal(config, modals);
 
   const session = new GameSession(config, leaderboard, storage, {
@@ -309,6 +333,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   byId('btn-mute', HTMLButtonElement).addEventListener('click', toggleMute);
   byId('pause-settings', HTMLButtonElement).addEventListener('click', () => {
     settingsModal.render();
+    stylePicker.render();
     detach(modals.open(settingsModal.dialog, { dismissable: true }), 'settings.openRejected');
   });
   document.addEventListener('visibilitychange', () => {
@@ -373,6 +398,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   });
   byId('intro-settings', HTMLButtonElement).addEventListener('click', () => {
     settingsModal.render();
+    stylePicker.render();
     openNested(settingsModal.dialog);
   });
 

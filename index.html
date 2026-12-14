@@ -879,6 +879,24 @@
           <input id="set-single" name="single" type="checkbox">
           <label for="set-single" data-i18n="settings.singleKey">Single-key shortcuts</label>
         </p>
+        <fieldset class="style-choice" id="set-style">
+          <legend data-i18n="settings.style">Style</legend>
+          <p class="field field-check">
+            <input id="set-style-retro" name="visualStyle" type="radio" value="retro">
+            <label for="set-style-retro" data-i18n="settings.style.retro">Retro 8-bit</label>
+          </p>
+          <p class="field field-check">
+            <input id="set-style-modern" name="visualStyle" type="radio" value="modern" aria-describedby="set-style-modern-lock">
+            <label for="set-style-modern" data-i18n="settings.style.modern">Modern 2D</label>
+            <small id="set-style-modern-lock" class="style-lock" data-i18n="settings.style.lockedModern">Unlocks with a Pilot account: sign up for free</small>
+          </p>
+          <p class="field field-check">
+            <input id="set-style-futuristic" name="visualStyle" type="radio" value="futuristic" aria-describedby="set-style-futuristic-lock">
+            <label for="set-style-futuristic" data-i18n="settings.style.futuristic">Futuristic 3D</label>
+            <small id="set-style-futuristic-lock" class="style-lock" data-i18n="settings.style.lockedFuturistic">Unlocks as an Ace: clear the campaign while signed in</small>
+          </p>
+          <p class="note" data-i18n="settings.style.note">A style changes only how the game looks, never how it plays.</p>
+        </fieldset>
         <fieldset class="admin-tools" id="set-admin" hidden>
           <legend data-i18n="admin.legend">Admin test run (never ranked or saved)</legend>
           <p class="field field-check">
