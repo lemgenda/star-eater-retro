@@ -11,7 +11,8 @@ import { dot, type DrawFrame, type Presenter } from './presenter.ts';
 import { BEAM_CORE, SHOT_CORE, weaponGlow, withAlpha } from './ship-module-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
-const PROJECTILE_COLORS = {
+/** Enemy projectile colours: each must stay brighter than any background detail (spec 20.1). */
+export const PROJECTILE_COLORS = {
   burst: '#ff6b6b',
   meteor: '#ff9f43',
   bigMeteor: '#ff7f11',

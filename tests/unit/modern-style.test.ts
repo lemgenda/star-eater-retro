@@ -14,7 +14,7 @@ const css = (file: string): string => readFileSync(join(ROOT, 'css', file), 'utf
 
 describe('the Modern style', () => {
   const modern = css('components/style-modern.css');
-  const faces = [...modern.matchAll(/@font-face\s*\{([^}]*)\}/gu)].map((m) => m[1] ?? '');
+  const faces = [...css('components/font-exo-2.css').matchAll(/@font-face\s*\{([^}]*)\}/gu)].map((m) => m[1] ?? '');
 
   it('self-hosts Exo 2 in latin and latin-ext, weights 400 and 700, with files that exist', () => {
     const declared = faces.map((face) => {
@@ -43,6 +43,7 @@ describe('the Modern style', () => {
     const above = css('above-the-fold.css');
     expect(above).toContain('--font-ui: var(--font-pixel);');
     expect(above).toMatch(/body \{[^}]*font-family: var\(--font-ui\);/u);
+    expect(css('main.css')).toContain('@import url("components/font-exo-2.css") layer(components);');
     expect(css('main.css')).toContain('@import url("components/style-modern.css") layer(components);');
   });
 

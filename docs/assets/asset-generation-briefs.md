@@ -57,3 +57,49 @@ Still needed:
 - **M-5, badges.** The 10 achievement badges as flat Modern emblems,
   128 x 128, in full colour (badges are not tinted), each readable at
   32 x 32 in the hangar.
+
+## Futuristic 3D (Stage 11)
+
+Every brief follows `futuristic-art-direction.md`: gunmetal plates,
+light from the upper left, a straight top-down camera, emissive accents
+rendered white-hot so the gameplay colour tints them, 256 px (bosses
+384 px). The 49 sprites made by `render.py` (`futuristic()`) stay until
+art from a 3D package replaces them file by file. No 3D package is
+installed in this project, so these are briefs only. The whole pack
+stays under 1.5 MiB.
+
+| Id                           | Placeholder today           | Brief |
+| ---------------------------- | --------------------------- | ----- |
+| `player-avatar`, decal       | `render.py` hull and decal  | F-1   |
+| `ship-layer-<layer>-<1..10>` | Code-drawn modules          | F-2   |
+| `enemy-*`, `boss-*`          | `render.py` sprites         | F-3   |
+| `explosion-<small,large>`    | Code particles and rings    | F-4   |
+| Skill effects                | Code rings and beams        | F-5   |
+| `background-arena`           | Dimmed CSS starfield        | F-6   |
+
+- **F-1, hull.** The project's fighter (`player-avatar` in
+  `tooling/sprite-art/designs.py`) as a pre-rendered model: swept wings,
+  twin engine pods, a glass cockpit. Its mount points must land on the
+  hull as `MOUNT_TABLES.futuristic` places them
+  (`tests/unit/futuristic-style.test.ts`). The decal is a separate
+  greyscale overlay for the trim.
+- **F-2, ship layers.** Five layers in ten variations each, rendered
+  with the hull's camera, light and scale on the same 256 px canvas, so
+  each lines up with its mount without offsets. The reference sheet
+  `references/ship-layer-variations.jpg` shows the growth from left to
+  right.
+- **F-3, enemies and bosses.** Angular alien craft and heavy warships,
+  greyscale so the colour families (teal, silver, blue, pink) still
+  tint them; one silhouette per id, matching the shapes in
+  `designs.py`. The reference sheet's insect forms and boss names are
+  not used.
+- **F-4, explosions.** A six-frame flipbook as on the reference sheet:
+  spark, flash, fireball, smoke, fade. Horizontal sprite sheet, 128 px
+  frames (small) and 256 px (large), in full colour; one frame per
+  83 ms. Under Reduce motion only the second frame shows.
+- **F-5, skill effects.** Shield bubble, Ion Pulse ring, beam start and
+  hit spark as 256 px frames, cyan and violet, additive, under 85 %
+  opacity so a projectile behind them is still seen.
+- **F-6, background.** A dark deep-space plate, 1280 x 720 and 2560 x
+  1440, whose brightest point stays darker than the brightest star of
+  the dimmed starfield, so nothing reaches projectile brightness.

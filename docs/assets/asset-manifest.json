@@ -3365,21 +3365,22 @@
       "attribution": "Exo 2, SIL Open Font License 1.1 (assets/fonts/exo-2-ofl.txt)",
       "usageStatus": "active",
       "usageReferences": [
-        "css/components/style-modern.css"
+        "css/components/font-exo-2.css"
       ],
       "gameModes": [
         "campaign",
         "endless"
       ],
       "visualStyles": [
-        "modern"
+        "modern",
+        "futuristic"
       ],
       "layer": "ui",
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "keep",
-      "notes": "The Modern style UI font (Stage 10)."
+      "notes": "The UI font of the Modern and Futuristic styles (Stages 10 and 11)."
     },
     {
       "id": "fonts.exo-2-400-latin.woff2",
@@ -3403,21 +3404,22 @@
       "attribution": "Exo 2, SIL Open Font License 1.1 (assets/fonts/exo-2-ofl.txt)",
       "usageStatus": "active",
       "usageReferences": [
-        "css/components/style-modern.css"
+        "css/components/font-exo-2.css"
       ],
       "gameModes": [
         "campaign",
         "endless"
       ],
       "visualStyles": [
-        "modern"
+        "modern",
+        "futuristic"
       ],
       "layer": "ui",
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "keep",
-      "notes": "The Modern style UI font (Stage 10)."
+      "notes": "The UI font of the Modern and Futuristic styles (Stages 10 and 11)."
     },
     {
       "id": "fonts.exo-2-700-latin-ext.woff2",
@@ -3441,21 +3443,22 @@
       "attribution": "Exo 2, SIL Open Font License 1.1 (assets/fonts/exo-2-ofl.txt)",
       "usageStatus": "active",
       "usageReferences": [
-        "css/components/style-modern.css"
+        "css/components/font-exo-2.css"
       ],
       "gameModes": [
         "campaign",
         "endless"
       ],
       "visualStyles": [
-        "modern"
+        "modern",
+        "futuristic"
       ],
       "layer": "ui",
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "keep",
-      "notes": "The Modern style UI font (Stage 10)."
+      "notes": "The UI font of the Modern and Futuristic styles (Stages 10 and 11)."
     },
     {
       "id": "fonts.exo-2-700-latin.woff2",
@@ -3479,21 +3482,22 @@
       "attribution": "Exo 2, SIL Open Font License 1.1 (assets/fonts/exo-2-ofl.txt)",
       "usageStatus": "active",
       "usageReferences": [
-        "css/components/style-modern.css"
+        "css/components/font-exo-2.css"
       ],
       "gameModes": [
         "campaign",
         "endless"
       ],
       "visualStyles": [
-        "modern"
+        "modern",
+        "futuristic"
       ],
       "layer": "ui",
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "keep",
-      "notes": "The Modern style UI font (Stage 10)."
+      "notes": "The UI font of the Modern and Futuristic styles (Stages 10 and 11)."
     },
     {
       "id": "fonts.exo-2-ofl",
@@ -3522,7 +3526,8 @@
         "endless"
       ],
       "visualStyles": [
-        "modern"
+        "modern",
+        "futuristic"
       ],
       "layer": "ui",
       "progressionDependency": null,

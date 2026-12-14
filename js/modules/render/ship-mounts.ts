@@ -29,26 +29,29 @@ const mirrored = (x: number, y: number): readonly Mount[] => [
 ];
 
 /**
- * Anchors measured on today's sprite (`player-avatar.svg`): nose tip at
- * x 572 of 640, wing tips at x 80 to 130 and y 96 to 144, the inner wing
- * from x 285 to 378, the nozzle at x 32.
+ * Anchors on the project's hull design (`player-avatar` in
+ * `tooling/sprite-art/designs.py`, 0 to 100 with the centre at 50), which
+ * the Retro, Modern and Futuristic sprites all draw (Stage 11): the
+ * fuselage runs from the tail at x 14 to the nose at x 95, the wings from
+ * y 8 to y 92 between x 24 and x 58, and the two engine pods sit at
+ * y 30 to 40 and 60 to 70 behind x 26.
  */
-const BASE_MOUNTS: MountTable = {
+const HULL_MOUNTS: MountTable = {
   modules: {
-    noseBlasters: mirrored(0.27, 0.09),
-    innerWingBlasters: mirrored(0.02, 0.22),
+    noseBlasters: mirrored(0.22, 0.07),
+    innerWingBlasters: mirrored(-0.06, 0.22),
     thirdNoseBlaster: [{ x: 0.33, y: 0 }],
     noseEmitter: [{ x: 0.4, y: 0 }],
-    wingTipLasers: mirrored(-0.33, 0.33),
+    wingTipLasers: mirrored(-0.2, 0.36),
   },
-  engine: { x: -0.45, y: 0 },
+  engine: { x: -0.36, y: 0 },
 };
 
-/** One table per style; the three share today's anchors until each style's ship art exists (Stages 9 to 11). */
+/** One table per style; the three styles draw one hull design, so they share its anchors. */
 export const MOUNT_TABLES = {
-  retro: BASE_MOUNTS,
-  modern: BASE_MOUNTS,
-  futuristic: BASE_MOUNTS,
+  retro: HULL_MOUNTS,
+  modern: HULL_MOUNTS,
+  futuristic: HULL_MOUNTS,
 } as const satisfies Record<VisualStyleId, MountTable>;
 
 /** The ship transform: a ship-space point in arena coordinates. */

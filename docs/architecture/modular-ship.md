@@ -43,19 +43,21 @@ layer's variation (damage ranks are the weapon's damage track):
 Ship space: units of the ship's size, `x` toward the nose, `y` to
 starboard, the origin at the centre of the 640 by 640 sprite. A pair
 is mirrored across the axis (`y` and `-y`). `MOUNT_TABLES` in
-`js/modules/render/ship-mounts.ts` holds one table per style; all three
-use these anchors until each style's ship art exists.
+`js/modules/render/ship-mounts.ts` holds one table per style. Since
+v0.50.0 (Stage 11) all three use anchors on the project's hull design
+(`player-avatar` in `tooling/sprite-art/designs.py`), which every style
+draws; the first anchors were fitted to the generic icon it replaced.
 
 | Mark | Module              | x     | y     | Added by           |
 | ---- | ------------------- | ----- | ----- | ------------------ |
-| A    | `noseBlasters`      | 0.27  | ±0.09 | the StarBlaster    |
-| B    | `innerWingBlasters` | 0.02  | ±0.22 | damage rank 3      |
+| A    | `noseBlasters`      | 0.22  | ±0.07 | the StarBlaster    |
+| B    | `innerWingBlasters` | -0.06 | ±0.22 | damage rank 3      |
 | C    | `thirdNoseBlaster`  | 0.33  | 0     | damage rank 10     |
 | D    | `noseEmitter`       | 0.4   | 0     | the Alien Laser    |
-| E    | `wingTipLasers`     | -0.33 | ±0.33 | beam damage rank 8 |
-| F    | `engine`            | -0.45 | 0     | always             |
+| E    | `wingTipLasers`     | -0.2  | ±0.36 | beam damage rank 8 |
+| F    | `engine`            | -0.36 | 0     | always             |
 
-![Mount positions on today's ship](modular-ship-mounts.svg)
+![Mount positions on the ship](modular-ship-mounts.svg)
 
 `tests/unit/ship-layers.test.ts` checks this table against the code.
 

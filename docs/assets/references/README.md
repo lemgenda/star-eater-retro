@@ -64,4 +64,5 @@ Notes for the stages that use it:
 - The boss names on the sheet are not the game's bosses and are not
   adopted. Each boss keeps its id and name in `data/bosses.json`.
 - `Futuristic3D.jpg`, named in the original pack, is a different file
-  and is still not in the repository.
+  and is still not in the repository. Stage 11 took its art direction
+  from this sheet instead (`../futuristic-art-direction.md`).
