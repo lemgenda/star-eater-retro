@@ -12,6 +12,7 @@ import { COUNTRY_CODES } from './countries.ts';
 import { NAME_PATTERN } from './leaderboard-contract.ts';
 import { passwordProofSchema, passwordSaltSchema } from './password-proof.ts';
 import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, type VisualStyleId } from './visual-styles.ts';
+import { FUTURISTIC_SHIP_DESIGN_IDS, type FuturisticShipDesign } from './ship-designs.ts';
 
 const MINUTE_MS = 60 * 1000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
@@ -233,6 +234,8 @@ export const profileSchema = z.object({
    * reason as the custom colours. The Worker drops an unknown id.
    */
   visualStyle: z.enum(VISUAL_STYLE_IDS).nullable().default(null),
+  /** Fixed PNG sprite-sheet design used only by the Futuristic ship renderer. */
+  futuristicDesign: z.enum(FUTURISTIC_SHIP_DESIGN_IDS).nullable().default(null),
 });
 
 /** PATCH /me/profile: any subset of the editable fields. */
@@ -250,6 +253,7 @@ export const profileUpdateSchema = z
     shipDecalCustom: customColourSchema.nullable(),
     /** Checked against the tier: a style above it is refused (403). */
     visualStyle: z.enum(VISUAL_STYLE_IDS).nullable(),
+    futuristicDesign: z.enum(FUTURISTIC_SHIP_DESIGN_IDS).nullable(),
   })
   .partial()
   .refine((v) => Object.keys(v).length > 0, 'Nothing to change');
