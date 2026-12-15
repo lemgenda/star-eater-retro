@@ -82,7 +82,7 @@ export async function patchProfile(ctx: AuthContext): Promise<Response> {
   const base = update.shipBase !== undefined || update.shipBaseCustom !== undefined;
   const decal = update.shipDecal !== undefined || update.shipDecalCustom !== undefined;
   if (base && !can(tier, 'shipBaseColour')) throw new HttpError(403, 'forbidden', 'Ship colours need a Pilot account');
-  if (decal && !can(tier, 'shipDecalColour')) throw new HttpError(403, 'forbidden', 'The decal colour needs an Ace account');
+  if (decal && !can(tier, 'shipDecalColour')) throw new HttpError(403, 'forbidden', 'The decal colour needs a Pilot account');
   if (update.futuristicDesign != null && !canUseStyle(tier, 'futuristic')) {
     throw new HttpError(403, 'forbidden', 'Futuristic ship designs need an Ace account');
   }
