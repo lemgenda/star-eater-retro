@@ -17,6 +17,7 @@ import {
 } from '../../../../shared/accounts-contract.ts';
 import { BASE_IDS, DECAL_IDS, isCustomColour } from '../../../../shared/ship-colours.ts';
 import { VISUAL_STYLE_IDS, type VisualStyleId } from '../../../../shared/visual-styles.ts';
+import { FUTURISTIC_SHIP_DESIGN_IDS, type FuturisticShipDesign } from '../../../../shared/ship-designs.ts';
 import { anonymiseAccount } from '../accounts/account-deletion.ts';
 import { audit } from '../accounts/audit.ts';
 import { checkEmailSend } from '../accounts/auth-limits.ts';
@@ -68,6 +69,7 @@ export async function getProfile(ctx: AuthContext): Promise<Response> {
     shipDecalCustom: isCustomColour(row.ship_decal) ? row.ship_decal : null,
     // An id that is no longer a style reads as no choice; the game checks the tier itself on every load.
     visualStyle: VISUAL_STYLE_IDS.find((id): id is VisualStyleId => id === row.visual_style) ?? null,
+    futuristicDesign: FUTURISTIC_SHIP_DESIGN_IDS.find((id): id is FuturisticShipDesign => id === row.futuristic_design) ?? null,
   };
   return json(profile);
 }
@@ -81,6 +83,9 @@ export async function patchProfile(ctx: AuthContext): Promise<Response> {
   const decal = update.shipDecal !== undefined || update.shipDecalCustom !== undefined;
   if (base && !can(tier, 'shipBaseColour')) throw new HttpError(403, 'forbidden', 'Ship colours need a Pilot account');
   if (decal && !can(tier, 'shipDecalColour')) throw new HttpError(403, 'forbidden', 'The decal colour needs an Ace account');
+  if (update.futuristicDesign != null && !canUseStyle(tier, 'futuristic')) {
+    throw new HttpError(403, 'forbidden', 'Futuristic ship designs need an Ace account');
+  }
   if (update.visualStyle != null && !canUseStyle(tier, update.visualStyle)) {
     throw new HttpError(403, 'forbidden', 'That style needs a higher tier');
   }
