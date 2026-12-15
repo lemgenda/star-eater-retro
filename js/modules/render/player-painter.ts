@@ -2,9 +2,9 @@
  * Draws the player ship and everything worn on it: the thruster flame,
  * the Star Power aura with afterimages, then the ship's layers back to
  * front (spec 20.6) through one ship transform: engine glow, engine, beam
- * weapon, hull, projectile weapon, decal and shield. The hull and decal
- * are today's sprites in the account's palette colours; the other layers
- * are placeholder modules (`ship-module-painter.ts`). Flicker warnings
+ * weapon, hull, projectile weapon, decal and shield. Retro uses one tint
+ * for all ship layers, Modern uses the account's hull and decal colours,
+ * and Futuristic draws the selected PNG sprite-sheet design. Flicker warnings
  * near expiry stay at 2 Hz, under the three-flashes limit.
  */
 import { needsOutline } from '../../../shared/ship-colours.ts';
