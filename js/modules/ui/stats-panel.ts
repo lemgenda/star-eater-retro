@@ -12,7 +12,7 @@ import { byId, setText } from './dom.ts';
 import { t } from './i18n.ts';
 import { detach } from '../core/detach.ts';
 
-const badgeUrls = import.meta.glob<string>('../../../assets/images/badge-icons/*.svg',
+const badgeUrls = import.meta.glob<string>('../../../assets/images/badge-icons/*.svg', {
   eager: true,
   query: '?url',
   import: 'default',
