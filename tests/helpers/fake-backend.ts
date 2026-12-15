@@ -69,7 +69,7 @@ export const me = (over: Partial<Me> = {}): Me => ({
   nickname: 'Comet',
   role: 'player',
   tier: 'pilot',
-  rights: ['playCampaign', 'cloudProgress', 'shipBaseColour', 'campaignAutosave', 'profile'],
+  rights: ['playCampaign', 'cloudProgress', 'shipBaseColour', 'shipDecalColour', 'campaignAutosave', 'profile'], 
   locale: 'en',
   ...over,
 });
@@ -90,5 +90,6 @@ export const profile = (over: Partial<Profile> = {}): Profile => ({
   shipDecalCustom: null,
   visualStyle: null,
   ...over,
+  futuristicDesign: over.futuristicDesign ?? null,
 });
 
