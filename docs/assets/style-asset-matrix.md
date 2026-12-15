@@ -86,7 +86,6 @@ Key:
 - **Music**
   - Implemented in code for all three styles.
 
-
 Rules that hold in every style:
 
 - Enemy colour families (teal, silver, blue, pink) and the colour
