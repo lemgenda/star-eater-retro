@@ -33,8 +33,9 @@ function filename(design: FuturisticShipDesign, view: ShipSheetView): string {
 
 function imageUrl(name: string): string {
   const entry = Object.entries(FILES).find(([path]) => path.endsWith(`/${name}`));
-  if (entry === undefined) throw new Error(`Missing Futuristic ship sheet: ${name}`);
-  return entry[1];
+  const url = entry?.[1];
+  if (url === undefined) throw new Error(`Missing Futuristic ship sheet: ${name}`);
+  return url;
 }
 
 async function processSheet(name: string): Promise<ProcessedSheet> {
