@@ -177,7 +177,11 @@
 }
 
 .badge-list img {
-  image-rendering: pixelated;
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+  image-rendering: auto;
 }
 
 .badge-list small {
