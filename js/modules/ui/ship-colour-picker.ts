@@ -6,6 +6,7 @@
  * is drawn with a light outline, and the form says so.
  */
 import { can, type Profile, type ProfileUpdate } from '../../../shared/accounts-contract.ts';
+import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import { baseHex, decalHex, isCustomColour, needsOutline, PALETTE } from '../../../shared/ship-colours.ts';
 import hullUrl from '../../../assets/images/design/player-avatar.svg?url';
 import decalUrl from '../../../assets/images/design/player-decal.svg?url';
@@ -29,12 +30,15 @@ export class ShipColourPicker {
   readonly #base: Group = { swatches: byId('ship-base', HTMLElement), custom: byId('ship-base-custom', HTMLInputElement) };
   readonly #decal: Group = { swatches: byId('ship-decal', HTMLElement), custom: byId('ship-decal-custom', HTMLInputElement) };
   readonly #preview = byId('ship-preview', HTMLElement);
+  readonly #design = byId('ship-futuristic-design', HTMLSelectElement);
   #mayBase = false;
   #mayDecal = false;
+  #mayDesign = false;
 
   constructor() {
     this.#preview.style.setProperty('--ship-hull-mask', `url("${hullUrl}")`);
     this.#preview.style.setProperty('--ship-decal-mask', `url("${decalUrl}")`);
+    this.#design.addEventListener('change', () => this.#drawPreview());
     for (const group of [this.#base, this.#decal]) {
       group.swatches.addEventListener('change', () => {
         this.#drawPreview();
@@ -50,13 +54,27 @@ export class ShipColourPicker {
 
   /** Draw the swatches for the profile's tier and choice. */
   show(profile: Profile): void {
-    this.#mayBase = can(profile.tier, 'shipBaseColour');
-    this.#mayDecal = can(profile.tier, 'shipDecalColour');
+    const style = document.body.dataset['style'] ?? 'retro';
+    const retro = style === 'retro';
+    const modern = style === 'modern';
+    const futuristic = style === 'futuristic';
+    this.#mayBase = !futuristic && can(profile.tier, 'shipBaseColour');
+    this.#mayDecal = modern && can(profile.tier, 'shipDecalColour');
+    this.#mayDesign = futuristic && can(profile.tier, 'styleFuturistic');
+    this.#visibility('ship-base-label', retro || modern);
+    this.#visibility('ship-base', retro || modern);
+    this.#visibility('ship-base-custom', retro || modern);
+    this.#visibility('ship-decal-label', modern);
+    this.#visibility('ship-decal', modern);
+    this.#visibility('ship-decal-custom', modern);
+    this.#visibility('ship-preview', !futuristic);
+    this.#visibility('ship-futuristic-design-field', this.#mayDesign);
+    this.#design.value = profile.futuristicDesign ?? 'white';
     const base = profile.shipBaseCustom ?? profile.shipBase;
     const decal = profile.shipDecalCustom ?? profile.shipDecal;
     this.#fill(this.#base, 'ship-base', PALETTE.base, base ?? PALETTE.defaultBase, !this.#mayBase, false);
     this.#fill(this.#decal, 'ship-decal', PALETTE.decal, decal ?? NONE, !this.#mayDecal, true);
-    setText(byId('ship-note', HTMLElement), this.#mayDecal ? t('ship.note') : t('ship.decalLocked'));
+    setText(byId('ship-note', HTMLElement), modern ? t('ship.note') : retro ? t('ship.retroNote') : '');
     this.#drawPreview();
   }
 
@@ -76,7 +94,17 @@ export class ShipColourPicker {
       ...(this.#mayDecal
         ? { shipDecal: decalCustom || decal === NONE ? null : decal, shipDecalCustom: decalCustom ? decal : null }
         : {}),
+      ...(this.#mayDesign ? { futuristicDesign: this.#design.value as FuturisticShipDesign } : {}),
     };
+  }
+
+  #visibility(id: string, visible: boolean): void {
+    const element = byId(id, HTMLElement);
+    element.hidden = !visible;
+    if (id.endsWith('-custom')) {
+      const field = element.closest('.field');
+      if (field !== null) (field as HTMLElement).hidden = !visible;
+    }
   }
 
   #fill(
