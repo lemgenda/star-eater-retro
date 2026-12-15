@@ -2,7 +2,7 @@
   "achievements": [
     {
       "id": "firstBlood",
-      "icon": "asteroid",
+      "icon": "achievement-asteroid",
       "hidden": false,
       "condition": {
         "type": "stat",
@@ -12,7 +12,7 @@
     },
     {
       "id": "bossMeteorCommander",
-      "icon": "asteroid",
+      "icon": "achievement-asteroid",
       "hidden": false,
       "condition": {
         "type": "stat",
@@ -22,7 +22,7 @@
     },
     {
       "id": "bossSkullReaper",
-      "icon": "death-star",
+      "icon": "achievement-death-star",
       "hidden": false,
       "condition": {
         "type": "stat",
@@ -32,7 +32,7 @@
     },
     {
       "id": "bossTheMachine",
-      "icon": "satellite-communication",
+      "icon": "achievement-satellite-communication",
       "hidden": false,
       "condition": {
         "type": "stat",
@@ -42,7 +42,7 @@
     },
     {
       "id": "bossBiohazardTitan",
-      "icon": "alien-bug",
+      "icon": "achievement-alien-bug",
       "hidden": false,
       "condition": {
         "type": "stat",
@@ -52,7 +52,7 @@
     },
     {
       "id": "bossCosmicHorror",
-      "icon": "galaxy",
+      "icon": "achievement-galaxy",
       "hidden": false,
       "condition": {
         "type": "stat",
@@ -62,7 +62,7 @@
     },
     {
       "id": "starHero",
-      "icon": "interceptor-ship",
+      "icon": "achievement-interceptor-ship",
       "hidden": false,
       "condition": {
         "type": "stat",
@@ -72,7 +72,7 @@
     },
     {
       "id": "sharpshooter",
-      "icon": "observatory",
+      "icon": "achievement-observatory",
       "hidden": false,
       "condition": {
         "type": "ratio",
@@ -84,7 +84,7 @@
     },
     {
       "id": "beamMaster",
-      "icon": "beam-satellite",
+      "icon": "achievement-beam-satellite",
       "hidden": false,
       "condition": {
         "type": "stat",
@@ -94,7 +94,7 @@
     },
     {
       "id": "marathon",
-      "icon": "rocket-thruster",
+      "icon": "achievement-rocket-thruster",
       "hidden": false,
       "condition": {
         "type": "session",
@@ -103,7 +103,7 @@
     },
     {
       "id": "regular",
-      "icon": "solar-system",
+      "icon": "achievement-solar-system",
       "hidden": false,
       "condition": {
         "type": "streak",
@@ -112,7 +112,7 @@
     },
     {
       "id": "veteran",
-      "icon": "earth-america",
+      "icon": "achievement-earth-america",
       "hidden": false,
       "condition": {
         "type": "streak",
@@ -121,7 +121,7 @@
     },
     {
       "id": "untouchable",
-      "icon": "astronaut-helmet",
+      "icon": "achievement-astronaut-helmet",
       "hidden": true,
       "condition": {
         "type": "stat",
@@ -131,7 +131,7 @@
     },
     {
       "id": "hoarder",
-      "icon": "alien-egg",
+      "icon": "achievement-alien-egg",
       "hidden": true,
       "condition": {
         "type": "tokens",
