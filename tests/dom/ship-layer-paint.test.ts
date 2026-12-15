@@ -100,7 +100,7 @@ describe('ship layers on the canvas', () => {
   });
 
   it('falls back to the weapons own colours without a decal', () => {
-    const log = paint(armedEndless(), { hull: LOOK.hull, decal: null });
+    const log = paint(armedEndless(), { hull: LOOK.hull, decal: null, futuristicDesign: 'white' });
     expect(log).toContain(`fillStyle ${WEAPON_COLOUR.blaster}`);
     expect(log).toContain(`fillStyle ${WEAPON_COLOUR.beam}`);
     expect(log.some((c) => c.startsWith('sprite player-decal'))).toBe(false);
@@ -110,7 +110,7 @@ describe('ship layers on the canvas', () => {
     const w = armedEndless();
     w.powers.shield.status = 'active';
     w.powers.shield.remaining = 5;
-    const log = paint(w, { hull: '#030414', decal: null });
+    const log = paint(w, { hull: '#030414', decal: null, futuristicDesign: 'white' });
     const decal = log.lastIndexOf('sprite player-avatar #030414');
     const glow = log.indexOf('strokeStyle #030414');
     const rim = log.indexOf(`strokeStyle ${SHIELD_RIM}`);
