@@ -24,6 +24,10 @@ class LoggedSprites extends SpriteCache {
     super();
   }
 
+  override get style(): 'modern' {
+    return 'modern';
+  }
+
   override get(name: string, color: string): HTMLCanvasElement {
     this.log.push(`sprite ${name} ${color}`);
     return document.createElement('canvas');
@@ -55,7 +59,7 @@ function loggingContext(log: string[]): CanvasRenderingContext2D {
   return proxy as CanvasRenderingContext2D;
 }
 
-const LOOK: ShipLook = { hull: '#dcc300', decal: '#ff2299' };
+const LOOK: ShipLook = { hull: '#dcc300', decal: '#ff2299', futuristicDesign: 'white' };
 
 function armedEndless(): World {
   const w = newWorld({ mode: 'endless', startLevel: campaignEnd(config()) + 1 });
