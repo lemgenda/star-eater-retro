@@ -69,7 +69,7 @@ export class PlayerPainter {
     }
     this.#flame(f);
     const look = this.#look();
-    const layers = shipLayers(world, look);
+    const layers = shipLayers(world, look, this.#sprites.style);
     if (!blinking) {
       this.#nozzle(f, p, pl.facing, pl.thrust, size);
       this.#layers(f.ctx, layers, p, pl.facing, size, look);
