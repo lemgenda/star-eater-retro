@@ -251,6 +251,7 @@ describe('ProfileDialog', () => {
   };
 
   it('shows the profile, the colours and the signed-in devices', async () => {
+    document.body.dataset['style'] = 'modern';
     const h = await opened(new FakeBackend());
     expect(isOpen('dlg-profile')).toBe(true);
     expect(h.events).toEqual(['opened']);
