@@ -111,12 +111,17 @@ export function shipLayers(world: World, look: ShipLook, style: VisualStyleId = 
   const engine = variationFor(trackRank(world, 'thrustSeconds', 'speed'));
   const blaster = variationFor(trackRank(world, 'blasterShots', 'damage'));
   const beam = variationFor(trackRank(world, 'beamEnergy', 'damagePerSecond'));
+  const tint = (id: ShipLayerId): string | null => {
+    if (style === 'futuristic') return null;
+    if (style === 'retro') return look.hull;
+    return LAYER_COLOUR[id] === 'hull' ? look.hull : look.decal;
+  };
   const layer = (id: ShipLayerId, variation: number, visible: boolean, animation: LayerAnimation, modules: readonly ShipModule[] = []): ShipLayer => ({
     id,
     variation,
     visible,
     animation,
-    tint: style === 'futuristic' ? null : style === 'retro' ? look.hull : LAYER_COLOUR[id] === 'hull' ? look.hull : look.decal,
+    tint: tint(id),
     modules,
   });
   const thrusting = pl.thrust > 0;
