@@ -12,7 +12,7 @@ import { COUNTRY_CODES } from './countries.ts';
 import { NAME_PATTERN } from './leaderboard-contract.ts';
 import { passwordProofSchema, passwordSaltSchema } from './password-proof.ts';
 import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, type VisualStyleId } from './visual-styles.ts';
-import { FUTURISTIC_SHIP_DESIGN_IDS, type FuturisticShipDesign } from './ship-designs.ts';
+import { FUTURISTIC_SHIP_DESIGN_IDS } from './ship-designs.ts';
 
 const MINUTE_MS = 60 * 1000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
