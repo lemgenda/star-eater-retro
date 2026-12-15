@@ -339,7 +339,11 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
   colour picker. A custom colour is the player's own choice and is not
   checked against the rules; a custom hull below 3:1 contrast is drawn
   with a light outline so the ship stays visible.
-- Retro exposes one hull colour and applies it to every visible ship layer. Modern exposes independent hull and decal colours to Pilots and Aces. Futuristic exposes four fixed sprite-sheet designs to Aces; those designs are not recolourable. Tourists keep the default gold Retro ship. The choices are stored in the profile and cached in the browser.
+- Retro exposes one hull colour and applies it to every visible ship layer.
+  Modern exposes independent hull and decal colours to Pilots and Aces.
+  Futuristic exposes four fixed sprite-sheet designs to Aces; those designs
+  are not recolourable. Tourists keep the default gold Retro ship. The
+  choices are stored in the profile and cached in the browser.
 
 ## 11. Privacy and compliance (EU, GDPR)
 
@@ -682,7 +686,12 @@ entry, like the Endless evolution.
   (`star-eater:v1:ship-look`) after sign-in and every profile load or
   save; signed out, the ship is gold. A custom hull below 3:1 contrast
   on the arena gets a light outline (`needsOutline`).
-- The profile form changes with the active style: Retro shows one colour group; Modern shows separate hull and decal groups; Futuristic shows a fixed-design selector. The Futuristic design is stored as `futuristicDesign` in `profiles.futuristic_design` (migration `0010_futuristic_ship_design.sql`), accepts `white`, `black`, `blue` or `cherry`, and requires Ace access.
+- The profile form changes with the active style: Retro shows one colour
+  group; Modern shows separate hull and decal groups; Futuristic shows a
+  fixed-design selector. The Futuristic design is stored as
+  `futuristicDesign` in `profiles.futuristic_design` (migration
+  `0010_futuristic_ship_design.sql`), accepts `white`, `black`, `blue` or
+  `cherry`, and requires Ace access.
 
 ### 15.10 Presentation style (v0.47.0)
 
