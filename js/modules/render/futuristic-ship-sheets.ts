@@ -16,6 +16,7 @@ export interface ProcessedSheet {
   readonly minY: number;
   readonly gridW: number;
   readonly gridH: number;
+  readonly centers: readonly (readonly { ox: number; oy: number }[])[];
 }
 
 const PREFIX: Readonly<Record<FuturisticShipDesign, string>> = {
@@ -64,7 +65,31 @@ async function processSheet(name: string): Promise<ProcessedSheet> {
   }
   ctx.putImageData(pixels, 0, 0);
   if (maxX < minX || maxY < minY) throw new Error(`Futuristic ship sheet has no visible pixels: ${name}`);
-  return { canvas, minX, minY, gridW: maxX - minX + 1, gridH: maxY - minY + 1 };
+  const gridW = maxX - minX + 1;
+  const gridH = maxY - minY + 1;
+  const cellW = gridW / 10;
+  const cellH = gridH / 6;
+  const centers = Array.from({ length: 6 }, (_, row) => Array.from({ length: 10 }, (_, column) => {
+    const sx = Math.floor(minX + column * cellW);
+    const sy = Math.floor(minY + row * cellH);
+    const sw = Math.max(1, Math.floor(cellW));
+    const sh = Math.max(1, Math.floor(cellH));
+    const cell = ctx.getImageData(sx, sy, sw, sh).data;
+    let left = sw, top = sh, right = -1, bottom = -1;
+    for (let y = 0; y < sh; y++) {
+      for (let x = 0; x < sw; x++) {
+        if (cell[(y * sw + x) * 4 + 3]! > 25) {
+          left = Math.min(left, x); right = Math.max(right, x);
+          top = Math.min(top, y); bottom = Math.max(bottom, y);
+        }
+      }
+    }
+    return right < left || bottom < top ? { ox: 0, oy: 0 } : {
+      ox: ((left + right) * 0.5 - sw * 0.5) / sw,
+      oy: ((top + bottom) * 0.5 - sh * 0.5) / sh,
+    };
+  }));
+  return { canvas, minX, minY, gridW, gridH, centers };
 }
 
 export class FuturisticShipSheets {
@@ -113,7 +138,8 @@ export function drawFuturisticSheetLayer(
   const column = Math.max(0, Math.min(9, Math.floor(variation) - 1));
   const sx = sheet.minX + column * cellW;
   const sy = sheet.minY + row * cellH;
+  const center = sheet.centers[row]?.[column] ?? { ox: 0, oy: 0 };
   ctx.save();
-  ctx.drawImage(sheet.canvas, sx, sy, cellW, cellH, -size / 2 + xOffset, -size / 2 + yOffset, size, size);
+  ctx.drawImage(sheet.canvas, sx, sy, cellW, cellH, -size / 2 - center.ox * size + xOffset, -size / 2 - center.oy * size + yOffset, size, size);
   ctx.restore();
 }
