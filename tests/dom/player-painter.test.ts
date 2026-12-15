@@ -21,7 +21,7 @@ class LoadedSprites extends SpriteCache {
 function paint(hull: string): { tints: string[]; drawImage: number } {
   const rec = installCanvas();
   const sprites = new LoadedSprites();
-  const painter = new PlayerPainter(sprites, new Exhaust(), () => ({ hull, decal: null }));
+  const painter = new PlayerPainter(sprites, new Exhaust(), () => ({ hull, decal: null, futuristicDesign: 'white' }));
   const world = newWorld();
   const ctx = document.createElement('canvas').getContext('2d');
   if (ctx === null) throw new Error('no context');
