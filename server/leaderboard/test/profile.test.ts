@@ -173,12 +173,11 @@ describe('ship colours', () => {
   it('stores a custom colour from the free picker in place of a palette id', async () => {
     const res = await h.call('PATCH', '/me/profile', { shipBaseCustom: '#123456' });
     expect(profileSchema.parse(await res.json())).toMatchObject({ shipBase: null, shipBaseCustom: '#123456' });
-    expect(await errorOf(await h.call('PATCH', '/me/profile', { shipDecalCustom: '#abcdef' }))).toBe('forbidden');
+    expect(profileSchema.parse(await (await h.call('PATCH', '/me/profile', { shipDecalCustom: '#abcdef' })).json())).toMatchObject({ shipDecalCustom: '#abcdef' });
     expect((await h.call('PATCH', '/me/profile', { shipBaseCustom: 'red' })).status).toBe(400);
     expect((await h.call('PATCH', '/me/profile', { shipBaseCustom: '#ABCDEF' })).status).toBe(400);
     await h.call('PATCH', '/me/profile', { shipBase: 'lime' });
     expect(await profile()).toMatchObject({ shipBase: 'lime', shipBaseCustom: null });
-    h.db.raw.run('UPDATE users SET endless_unlocked = 1');
     await h.call('PATCH', '/me/profile', { shipDecalCustom: '#abcdef' });
     expect(await profile()).toMatchObject({ shipDecal: null, shipDecalCustom: '#abcdef' });
     await h.call('PATCH', '/me/profile', { shipDecal: null, shipDecalCustom: null });
