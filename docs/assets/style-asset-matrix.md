@@ -51,24 +51,24 @@ Key:
 - **code:** drawn or synthesised in code; the style supplies
   parameters (colours, shapes, timing).
 
-| Asset group           | Retro       | Modern    | Futuristic              |
-| --------------------- | ----------- | --------- | ----------------------- |
-| Player hull and decal | new (pixel) | adapt     | fixed PNG sheet presets |
-| Ship layers (5 x 10)  | new           | new          | PNG sheet rows 1–6 |
-| Enemies (4 shapes)    | new           | adapt        | new           |
-| Bosses (5)            | new           | adapt        | new           |
-| Projectiles (3)       | new           | adapt        | new           |
-| Collectables (17 + 6) | new           | adapt, new 6 | new           |
-| Achievement badges    | keep          | adapt        | new           |
-| HUD icons (16)        | adapt (pixel) | keep         | adapt         |
-| Branding              | keep          | keep         | keep          |
-| Background            | new           | new          | new           |
-| Shots, beams, effects | code          | code         | code + frames |
-| Exhaust, shield, aura | code (pixel)  | code         | code + frames |
-| UI font               | keep          | new          | new           |
-| Dialogs and HUD skin  | CSS theme     | CSS theme    | CSS theme     |
-| Sound effects (25)    | adapt or keep | keep         | new or keep   |
-| Music                 | code          | code         | code          |
+| Asset group           | Retro         | Modern       | Futuristic              |
+| --------------------- | ------------- | ------------ | ----------------------- |
+| Player hull and decal | new (pixel)   | adapt        | fixed PNG sheet presets |
+| Ship layers (5 x 10)  | new           | new          | PNG sheet rows 1–6      |
+| Enemies (4 shapes)    | new           | adapt        | new                     |
+| Bosses (5)            | new           | adapt        | new                     |
+| Projectiles (3)       | new           | adapt        | new                     |
+| Collectables (17 + 6) | new           | adapt, new 6 | new                     |
+| Achievement badges    | keep          | adapt        | new                     |
+| HUD icons (16)        | adapt (pixel) | keep         | adapt                   |
+| Branding              | keep          | keep         | keep                    |
+| Background            | new           | new          | new                     |
+| Shots, beams, effects | code          | code         | code + frames           |
+| Exhaust, shield, aura | code (pixel)  | code         | code + frames           |
+| UI font               | keep          | new          | new                     |
+| Dialogs and HUD skin  | CSS theme     | CSS theme    | CSS theme               |
+| Sound effects (25)    | adapt or keep | keep         | new or keep             |
+| Music                 | code          | code         | code                    |
 
 Rules that hold in every style:
 
