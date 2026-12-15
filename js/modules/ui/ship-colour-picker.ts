@@ -24,7 +24,7 @@ interface Group {
   readonly custom: HTMLInputElement;
 }
 
-type ShipFields = Pick<ProfileUpdate, 'shipBase' | 'shipBaseCustom' | 'shipDecal' | 'shipDecalCustom'>;
+type ShipFields = Pick<ProfileUpdate, 'shipBase' | 'shipBaseCustom' | 'shipDecal' | 'shipDecalCustom' | 'futuristicDesign'>;
 
 export class ShipColourPicker {
   readonly #base: Group = { swatches: byId('ship-base', HTMLElement), custom: byId('ship-base-custom', HTMLInputElement) };
@@ -167,8 +167,9 @@ export class ShipColourPicker {
     const base = this.#value(this.#base);
     const decal = this.#value(this.#decal);
     const hull = baseHex(base === NONE ? null : base);
+    const shownDecal = document.body.dataset['style'] === 'retro' ? hull : decalHex(decal === NONE ? null : decal);
     this.#preview.style.setProperty('--ship-hull', hull);
-    this.#preview.style.setProperty('--ship-decal', decalHex(decal === NONE ? null : decal) ?? 'transparent');
+    this.#preview.style.setProperty('--ship-decal', shownDecal ?? 'transparent');
     const outline = needsOutline(hull);
     this.#preview.classList.toggle('ship-preview-outline', outline);
     setText(byId('ship-outline-note', HTMLElement), outline ? t('ship.outline') : '');
