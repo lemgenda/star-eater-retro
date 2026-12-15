@@ -116,7 +116,7 @@ export function shipLayers(world: World, look: ShipLook, style: VisualStyleId = 
     variation,
     visible,
     animation,
-    tint: style === 'retro' ? look.hull : LAYER_COLOUR[id] === 'hull' ? look.hull : look.decal,
+    tint: style === 'futuristic' ? null : style === 'retro' ? look.hull : LAYER_COLOUR[id] === 'hull' ? look.hull : look.decal,
     modules,
   });
   const thrusting = pl.thrust > 0;
