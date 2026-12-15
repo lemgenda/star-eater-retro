@@ -1,8 +1,8 @@
 /**
- * The ship's colours (design Section 10, phase H): the signed-in account's
- * palette choice, cached in the browser so the ship is drawn without a
- * request. Signed out, or a Tourist, flies the default gold ship. A cached
- * value is a palette id or a custom `#rrggbb` colour.
+ * The signed-in account's ship appearance (design Section 10): palette
+ * colours, custom colours and the fixed Futuristic PNG design, cached in
+ * the browser so the ship is drawn without a request. Signed out, or a
+ * Tourist, flies the default gold Retro ship.
  */
 import * as z from 'zod';
 import type { Profile } from '../../../shared/accounts-contract.ts';
@@ -13,7 +13,7 @@ import type { StoragePort } from '../persistence/storage-port.ts';
 
 const cachedSchema = z.object({ base: z.string().nullable(), decal: z.string().nullable(), design: z.enum(FUTURISTIC_SHIP_DESIGN_IDS).nullable().default(null) });
 
-/** The colours the painter draws with. */
+/** The colours and fixed Futuristic design the painter draws with. */
 export interface ShipLook {
   readonly hull: string;
   /** Null draws no decal. */
