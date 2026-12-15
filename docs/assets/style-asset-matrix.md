@@ -51,9 +51,9 @@ Key:
 - **code:** drawn or synthesised in code; the style supplies
   parameters (colours, shapes, timing).
 
-| Asset group           | Retro         | Modern       | Futuristic    |
-| --------------------- | ------------- | ------------ | ------------- |
-| Player hull and decal | new (pixel)   | adapt        | fixed PNG sheet presets |
+| Asset group           | Retro       | Modern    | Futuristic              |
+| --------------------- | ----------- | --------- | ----------------------- |
+| Player hull and decal | new (pixel) | adapt     | fixed PNG sheet presets |
 | Ship layers (5 x 10)  | new           | new          | PNG sheet rows 1–6 |
 | Enemies (4 shapes)    | new           | adapt        | new           |
 | Bosses (5)            | new           | adapt        | new           |
