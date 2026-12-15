@@ -155,7 +155,7 @@ export class PlayerPainter {
         projectileWeapon(f.ctx, layer, f.mounts, f.size);
       },
       decal: () => {
-        if (look.decal !== null) this.#sprite(f.ctx, 'player-decal', look.decal, f.size);
+        if (layer.tint !== null) this.#sprite(f.ctx, 'player-decal', layer.tint, f.size);
       },
       // The shield is drawn around the ship, after every layer, by `draw`.
       shield: () => undefined,
