@@ -68,6 +68,7 @@ export class ShipColourPicker {
     this.#visibility('ship-decal', modern);
     this.#visibility('ship-decal-custom', modern);
     this.#visibility('ship-preview', !futuristic);
+    this.#visibility('ship-outline-note', !futuristic);
     this.#visibility('ship-futuristic-design-field', this.#mayDesign);
     this.#design.value = profile.futuristicDesign ?? 'white';
     const base = profile.shipBaseCustom ?? profile.shipBase;
