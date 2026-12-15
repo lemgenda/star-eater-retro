@@ -30,9 +30,9 @@ briefs in `asset-generation-briefs.md`.
 
 Since v0.53.0 Futuristic also uses the sandbox's four fixed player-ship PNG
 designs, each with top-down and banked views and six modular rows. The
- design is selected in the account profile and is not recoloured. The sheets
- are shared between the standalone sandbox and production renderer. The other
- 49 Futuristic sprites (556 KiB) and the existing UI theme remain unchanged.
+design is selected in the account profile and is not recoloured. The sheets
+are shared between the standalone sandbox and production renderer. The other
+49 Futuristic sprites (556 KiB) and the existing UI theme remain unchanged.
 
 How a style gets its own art (since v0.40.0): put the file in
 `assets/images/styles/<style>/` under the logical id of the asset it
