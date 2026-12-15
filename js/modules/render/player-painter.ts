@@ -125,12 +125,16 @@ export class PlayerPainter {
   #drawFuturisticLayers(ctx: CanvasRenderingContext2D, sheet: NonNullable<ReturnType<FuturisticShipSheets['get']>>, layers: readonly ShipLayer[], size: number): void {
     const variation = (id: ShipLayerId): number => layers.find((layer) => layer.id === id)?.variation ?? 1;
     const visible = (id: ShipLayerId): boolean => layers.find((layer) => layer.id === id)?.visible === true;
-    drawFuturisticSheetLayer(ctx, sheet, 2, variation('engine'), size * 0.62, -size * 0.28, 0);
+    ctx.save();
+    // The sandbox sheets face down-screen; rotate them so ship-space +x is the nose.
+    ctx.rotate(-Math.PI / 2);
+    drawFuturisticSheetLayer(ctx, sheet, 2, variation('engine'), size * 0.62, 0, -size * 0.28);
     drawFuturisticSheetLayer(ctx, sheet, 0, variation('hull'), size);
-    if (visible('projectileWeapon')) drawFuturisticSheetLayer(ctx, sheet, 3, variation('projectileWeapon'), size * 0.65, size * 0.16, 0);
-    if (visible('beamWeapon')) drawFuturisticSheetLayer(ctx, sheet, 4, variation('beamWeapon'), size * 0.62, size * 0.12, 0);
+    if (visible('projectileWeapon')) drawFuturisticSheetLayer(ctx, sheet, 3, variation('projectileWeapon'), size * 0.65, 0, size * 0.16);
+    if (visible('beamWeapon')) drawFuturisticSheetLayer(ctx, sheet, 4, variation('beamWeapon'), size * 0.62, 0, size * 0.12);
     drawFuturisticSheetLayer(ctx, sheet, 5, 1, size * 0.36);
     if (visible('shield')) drawFuturisticSheetLayer(ctx, sheet, 1, variation('shield'), size * 1.08);
+    ctx.restore();
   }
 
   #layer(f: LayerFrame, layer: ShipLayer, look: ShipLook): void {
