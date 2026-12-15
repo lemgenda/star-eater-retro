@@ -51,24 +51,41 @@ Key:
 - **code:** drawn or synthesised in code; the style supplies
   parameters (colours, shapes, timing).
 
-| Asset group           | Retro         | Modern       | Futuristic              |
-| --------------------- | ------------- | ------------ | ----------------------- |
-| Player hull and decal | new (pixel)   | adapt        | fixed PNG sheet presets |
-| Ship layers (5 x 10)  | new           | new          | PNG sheet rows 1–6      |
-| Enemies (4 shapes)    | new           | adapt        | new                     |
-| Bosses (5)            | new           | adapt        | new                     |
-| Projectiles (3)       | new           | adapt        | new                     |
-| Collectables (17 + 6) | new           | adapt, new 6 | new                     |
-| Achievement badges    | keep          | adapt        | new                     |
-| HUD icons (16)        | adapt (pixel) | keep         | adapt                   |
-| Branding              | keep          | keep         | keep                    |
-| Background            | new           | new          | new                     |
-| Shots, beams, effects | code          | code         | code + frames           |
-| Exhaust, shield, aura | code (pixel)  | code         | code + frames           |
-| UI font               | keep          | new          | new                     |
-| Dialogs and HUD skin  | CSS theme     | CSS theme    | CSS theme               |
-| Sound effects (25)    | adapt or keep | keep         | new or keep             |
-| Music                 | code          | code         | code                    |
+## Asset matrix
+
+- **Player hull and decal**
+  - Retro: new (pixel).
+  - Modern: adapt.
+  - Futuristic: fixed PNG sheet presets.
+- **Ship layers (5 x 10)**
+  - Retro: new; Modern: new; Futuristic: PNG sheet rows 1–6.
+- **Enemies (4 shapes)**
+  - Retro: new; Modern: adapt; Futuristic: new.
+- **Bosses (5)**
+  - Retro: new; Modern: adapt; Futuristic: new.
+- **Projectiles (3)**
+  - Retro: new; Modern: adapt; Futuristic: new.
+- **Collectables (17 + 6)**
+  - Retro: new; Modern: adapt, new 6; Futuristic: new.
+- **Achievement badges**
+  - Retro: keep; Modern: adapt; Futuristic: new.
+- **HUD icons (16)**
+  - Retro: adapt (pixel); Modern: keep; Futuristic: adapt.
+- **Branding and dialogs**
+  - Branding: keep in all styles; dialogs and HUD skin use CSS themes.
+- **Background**
+  - New in all three styles.
+- **Shots, beams, effects**
+  - Retro: code; Modern: code; Futuristic: code + frames.
+- **Exhaust, shield, aura**
+  - Retro: code (pixel); Modern: code; Futuristic: code + frames.
+- **UI font**
+  - Retro: keep; Modern: new; Futuristic: new.
+- **Sound effects (25)**
+  - Retro: adapt or keep; Modern: keep; Futuristic: new or keep.
+- **Music**
+  - Implemented in code for all three styles.
+
 
 Rules that hold in every style:
 
