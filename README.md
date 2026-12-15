@@ -83,9 +83,9 @@ cascade layers. A gamepad is optional (Gamepad API).
   - **Status**: `ACTIVE`
 
 #### Validation (v0.53.0)
-- CI validation is pending for `feature/ship-style-customization`;
-  no local test result is claimed in this entry.
-- CI validation is pending for `feature/ship-style-customization`; no local test result is claimed in this entry.
+
+- CI validation is pending for
+  `feature/ship-style-customization`; no local test result is claimed here.
 
 ### [v0.52.0] - 2026-12-14
 
