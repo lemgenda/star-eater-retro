@@ -10,7 +10,7 @@ const FILES = import.meta.glob<string>('../../../sandbox/assets/*.png', { query:
 
 export type ShipSheetView = 'top' | 'left' | 'right';
 
-interface ProcessedSheet {
+export interface ProcessedSheet {
   readonly canvas: HTMLCanvasElement;
   readonly minX: number;
   readonly minY: number;
@@ -104,8 +104,8 @@ export function drawFuturisticSheetLayer(
   row: number,
   variation: number,
   size: number,
+  xOffset = 0,
   yOffset = 0,
-  mirrorX = false,
 ): void {
   const cellW = sheet.gridW / 10;
   const cellH = sheet.gridH / 6;
@@ -113,7 +113,6 @@ export function drawFuturisticSheetLayer(
   const sx = sheet.minX + column * cellW;
   const sy = sheet.minY + row * cellH;
   ctx.save();
-  if (mirrorX) ctx.scale(-1, 1);
-  ctx.drawImage(sheet.canvas, sx, sy, cellW, cellH, -size / 2, -size / 2 + yOffset, size, size);
+  ctx.drawImage(sheet.canvas, sx, sy, cellW, cellH, -size / 2 + xOffset, -size / 2 + yOffset, size, size);
   ctx.restore();
 }
