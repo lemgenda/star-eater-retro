@@ -11,7 +11,7 @@ class FakeImage {
   decoding: 'async' | 'sync' | 'auto' = 'auto';
   src = '';
   constructor() { FakeImage.instances.push(this); }
-  async decode(): Promise<void> {}
+  decode(): Promise<void> { return Promise.resolve(); }
 }
 
 afterEach(() => {
@@ -29,7 +29,7 @@ describe('Futuristic ship sheets', () => {
       })),
       putImageData: vi.fn(),
     } as unknown as CanvasRenderingContext2D;
-    vi.stubGlobal('Image', FakeImage as unknown as typeof Image);
+    vi.stubGlobal('Image', FakeImage);
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context);
     const sheets = new FuturisticShipSheets();
     for (const design of ['white', 'black', 'blue', 'cherry'] as const) {
@@ -46,10 +46,13 @@ describe('Futuristic ship sheets', () => {
     const canvas = document.createElement('canvas');
     const centers = Array.from({ length: 6 }, () => Array.from({ length: 10 }, () => ({ ox: 0.1, oy: -0.1 })));
     const sheet: ProcessedSheet = { canvas, minX: 10, minY: 20, gridW: 100, gridH: 60, centers };
-    const context = { drawImage: vi.fn(), save: vi.fn(), restore: vi.fn() } as unknown as CanvasRenderingContext2D;
+    const drawImage = vi.fn();
+    const save = vi.fn();
+    const restore = vi.fn();
+    const context = { drawImage, save, restore } as unknown as CanvasRenderingContext2D;
     drawFuturisticSheetLayer(context, sheet, 0, 2, 50, 0, 3);
-    expect(context.drawImage).toHaveBeenCalledWith(canvas, 20, 20, 10, 10, -30, -17, 50, 50);
-    expect(context.save).toHaveBeenCalledOnce();
-    expect(context.restore).toHaveBeenCalledOnce();
+    expect(drawImage).toHaveBeenCalledWith(canvas, 20, 20, 10, 10, -30, -17, 50, 50);
+    expect(save).toHaveBeenCalledOnce();
+    expect(restore).toHaveBeenCalledOnce();
   });
 });
