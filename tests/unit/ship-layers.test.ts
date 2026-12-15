@@ -122,14 +122,14 @@ describe('tint per layer (Section 11, D-15, P-17)', () => {
   });
 
   it('leaves weapon layers untinted without a decal colour in Modern, so they keep their own colour', () => {
-    const layers = shipLayers(veteran(endlessWorld()), { hull: '#dcc300', decal: null });
+    const layers = shipLayers(veteran(endlessWorld()), { hull: '#dcc300', decal: null, futuristicDesign: 'white' });
     expect(layers.filter((l) => l.tint === null).map((l) => l.id)).toEqual(['beamWeapon', 'projectileWeapon', 'decal']);
   });
 
   it('uses the single hull colour for every Retro ship layer', () => {
     const layers = shipLayers(veteran(endlessWorld()), LOOK, 'retro');
     expect(layers.every((layer) => layer.tint === LOOK.hull)).toBe(true);
-    expect(layerOf(endlessWorld(), 'decal').visible).toBe(true);
+    expect(layers.find((layer) => layer.id === 'decal')?.visible).toBe(true);
   });
 });
 
