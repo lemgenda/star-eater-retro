@@ -1,9 +1,9 @@
 /**
  * The ship colour picker in the profile form (design Section 10, phase
  * H): radio swatches from the curated palette, a Custom option backed by
- * a free colour input, and a live preview. Pilots pick the base colour;
- * Aces also pick the decal colour. A custom hull too dark for the arena
- * is drawn with a light outline, and the form says so.
+ * a free colour input, and a live preview. Retro uses one hull colour,
+ * Modern uses separate hull and decal colours, and Futuristic selects a
+ * fixed PNG design. A dark custom hull gets a light outline.
  */
 import { can, type Profile, type ProfileUpdate } from '../../../shared/accounts-contract.ts';
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
