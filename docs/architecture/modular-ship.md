@@ -77,13 +77,13 @@ draws; the first anchors were fitted to the generic icon it replaced.
   rim, so a dark custom hull cannot hide it. Its ring thickens with the
   Capacitor's variation.
 
-## 4. Placeholder Art
+## 4. Style-Specific Ship Art
 
-The hull and decal are today's sprites. Engine, engine glow, beam
-emitter, wing-tip lasers and blasters are simple shapes in
-`js/modules/render/ship-module-painter.ts` that grow from variation 1
-to 10. Track modules are in the model but have no art yet; each style
-draws them with its ship art (Stages 9 to 11).
+- **Retro:** the hull, decal, engine, weapons and shield layers share the one selected hull tint. The profile exposes only one colour control.
+- **Modern:** the modular renderer draws the hull with the base colour and the decal and weapon accents with the independent decal colour.
+- **Futuristic:** the player ship is drawn from the sandbox's checked-in 10-column by 6-row PNG sheets. Four fixed designs (`white`, `black`, `blue`, `cherry`) each have top-down, left-bank and right-bank views. The rows are hull, shield, engine, projectile weapon, beam weapon and ion core; columns 1 to 10 are the visual upgrade tiers. `futuristic-ship-sheets.ts` loads and keys the selected sheets, and the player painter uses the bank view selected from lateral velocity. These fixed designs are not tinted by the account colour palette.
+
+The Futuristic sheets live in `sandbox/assets/` and are shared by the standalone sandbox and production renderer. The sandbox loads the checked-in sheets automatically; manual uploads can still replace a sheet for experimentation.
 
 ## 5. For the Owner to Decide
 
