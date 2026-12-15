@@ -38,7 +38,9 @@ export class ShipColourPicker {
   constructor() {
     this.#preview.style.setProperty('--ship-hull-mask', `url("${hullUrl}")`);
     this.#preview.style.setProperty('--ship-decal-mask', `url("${decalUrl}")`);
-    this.#design.addEventListener('change', () => this.#drawPreview());
+    this.#design.addEventListener('change', () => {
+      this.#drawPreview();
+    });
     for (const group of [this.#base, this.#decal]) {
       group.swatches.addEventListener('change', () => {
         this.#drawPreview();
