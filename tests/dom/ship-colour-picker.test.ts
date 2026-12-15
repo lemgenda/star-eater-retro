@@ -60,7 +60,7 @@ describe('ShipColourPicker', () => {
     pick('ship-base', 'scarlet');
     expect(picker.update()).toEqual({ shipBase: 'scarlet', shipBaseCustom: null });
     expect(preview().getPropertyValue('--ship-hull')).toBe('#f53900');
-    expect(preview().getPropertyValue('--ship-decal')).toBe('#dcc300');
+    expect(preview().getPropertyValue('--ship-decal')).toBe('#f53900');
   });
 
   it('lets an ace pick separate Modern hull and decal colours, and clears the decal with None', () => {
