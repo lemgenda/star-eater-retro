@@ -19,6 +19,8 @@ import type { ShipLook } from '../accounts/ship-look.ts';
 import { shipLayers, type ShipLayer, type ShipLayerId } from './ship-layers.ts';
 import { drawFuturisticSheetLayer, FuturisticShipSheets, type ShipSheetView } from './futuristic-ship-sheets.ts';
 import { errorContext, logger } from '../core/logger.ts';
+import { masteryRank } from '../mastery/mastery-curve.ts';
+import { tracksFor } from '../mastery/mastery-tracks.ts';
 import { MOUNT_TABLES, type MountTable } from './ship-mounts.ts';
 import { beamWeapon, engine, engineGlow, projectileWeapon, shield, warnOff } from './ship-module-painter.ts';
 
@@ -97,7 +99,7 @@ export class PlayerPainter {
       const view = this.#bankView(world, facing);
       const sheet = this.#futuristicSheets.get(look.futuristicDesign, view);
       if (sheet !== null) {
-        this.#drawFuturisticLayers(ctx, sheet, layers, size);
+        this.#drawFuturisticLayers(ctx, sheet, layers, size, world);
         ctx.restore();
         return;
       }
@@ -122,9 +124,11 @@ export class PlayerPainter {
     return lateral < -0.22 ? 'left' : lateral > 0.22 ? 'right' : 'top';
   }
 
-  #drawFuturisticLayers(ctx: CanvasRenderingContext2D, sheet: NonNullable<ReturnType<FuturisticShipSheets['get']>>, layers: readonly ShipLayer[], size: number): void {
+   #drawFuturisticLayers(ctx: CanvasRenderingContext2D, sheet: NonNullable<ReturnType<FuturisticShipSheets['get']>>, layers: readonly ShipLayer[], size: number, world: World): void {
     const variation = (id: ShipLayerId): number => layers.find((layer) => layer.id === id)?.variation ?? 1;
     const visible = (id: ShipLayerId): boolean => layers.find((layer) => layer.id === id)?.visible === true;
+    const ionTrack = tracksFor(world.config, 'ionPulses')[0];
+    const ionVariation = ionTrack === undefined ? 1 : masteryRank(ionTrack.track, world.run.mastery.counters.ionPulses, world.config.arsenal.masteryRanks);
     ctx.save();
     // The sandbox sheets face down-screen; rotate them so ship-space +x is the nose.
     ctx.rotate(-Math.PI / 2);
@@ -132,7 +136,7 @@ export class PlayerPainter {
     drawFuturisticSheetLayer(ctx, sheet, 0, variation('hull'), size);
     if (visible('projectileWeapon')) drawFuturisticSheetLayer(ctx, sheet, 3, variation('projectileWeapon'), size * 0.65, 0, size * 0.16);
     if (visible('beamWeapon')) drawFuturisticSheetLayer(ctx, sheet, 4, variation('beamWeapon'), size * 0.62, 0, size * 0.12);
-    drawFuturisticSheetLayer(ctx, sheet, 5, 1, size * 0.36);
+    drawFuturisticSheetLayer(ctx, sheet, 5, Math.max(1, ionVariation), size * 0.36);
     if (visible('shield')) drawFuturisticSheetLayer(ctx, sheet, 1, variation('shield'), size * 1.08);
     ctx.restore();
   }
