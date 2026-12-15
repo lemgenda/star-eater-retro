@@ -65,6 +65,6 @@ describe('ship look cache', () => {
     saveShipLook(storage, { shipBase: null, shipDecal: 'ivory', shipBaseCustom: '#030414', shipDecalCustom: '#a0e5ff', futuristicDesign: 'cherry' });
     expect(loadShipLook(storage)).toEqual({ hull: '#030414', decal: '#a0e5ff', futuristicDesign: 'cherry' });
     saveShipLook(storage, null);
-    expect(loadShipLook(storage).hull).toBe('#dcc300');
+    expect(loadShipLook(storage)).toEqual({ hull: '#dcc300', decal: null, futuristicDesign: 'white' });
   });
 });
