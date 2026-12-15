@@ -17,7 +17,10 @@ const badgeUrls = import.meta.glob<string>('../../../assets/images/badge-icons/*
   query: '?url',
   import: 'default',
 });
-const badgeUrl = (icon: string): string => badgeUrls[`../../../assets/images/badge-icons/${icon}.svg`] ?? '';
+const badgeUrl = (icon: string): string => {
+  const assetName = icon.replace(/^achievement-/u, '');
+  return badgeUrls[`../../../assets/images/badge-icons/${assetName}.svg`] ?? '';
+};
 
 /** Whole hours and minutes, for play time. */
 export function duration(seconds: number): string {
