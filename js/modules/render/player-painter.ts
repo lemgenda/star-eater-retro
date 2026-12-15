@@ -124,11 +124,20 @@ export class PlayerPainter {
     return lateral < -0.22 ? 'left' : lateral > 0.22 ? 'right' : 'top';
   }
 
-   #drawFuturisticLayers(ctx: CanvasRenderingContext2D, sheet: NonNullable<ReturnType<FuturisticShipSheets['get']>>, layers: readonly ShipLayer[], size: number, world: World): void {
+  #drawFuturisticLayers(
+    ctx: CanvasRenderingContext2D,
+    sheet: NonNullable<ReturnType<FuturisticShipSheets['get']>>,
+    layers: readonly ShipLayer[],
+    size: number,
+    world: World,
+  ): void {
     const variation = (id: ShipLayerId): number => layers.find((layer) => layer.id === id)?.variation ?? 1;
     const visible = (id: ShipLayerId): boolean => layers.find((layer) => layer.id === id)?.visible === true;
     const ionTrack = tracksFor(world.config, 'ionPulses')[0];
-    const ionVariation = ionTrack === undefined ? 1 : masteryRank(ionTrack.track, world.run.mastery.counters.ionPulses, world.config.arsenal.masteryRanks);
+    const ionVariation =
+      ionTrack === undefined
+        ? 1
+        : masteryRank(ionTrack.track, world.run.mastery.counters.ionPulses, world.config.arsenal.masteryRanks);
     ctx.save();
     // The sandbox sheets face down-screen; rotate them so ship-space +x is the nose.
     ctx.rotate(-Math.PI / 2);
