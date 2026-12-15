@@ -170,7 +170,8 @@ export class ShipColourPicker {
     const base = this.#value(this.#base);
     const decal = this.#value(this.#decal);
     const hull = baseHex(base === NONE ? null : base);
-    const shownDecal = document.body.dataset['style'] === 'retro' ? hull : decalHex(decal === NONE ? null : decal);
+    const style = document.body.dataset['style'] ?? 'retro';
+    const shownDecal = style === 'retro' ? hull : decalHex(decal === NONE ? null : decal);
     this.#preview.style.setProperty('--ship-hull', hull);
     this.#preview.style.setProperty('--ship-decal', shownDecal ?? 'transparent');
     const outline = needsOutline(hull);
