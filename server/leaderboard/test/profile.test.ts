@@ -155,10 +155,12 @@ describe('public profiles', () => {
 describe('ship colours', () => {
   it('lets a Pilot pick Retro and Modern ship colours, but not a Futuristic design', async () => {
     expect((await profile()).shipBase).toBeNull();
+    expect((await profile()).futuristicDesign).toBeNull();
     const res = await h.call('PATCH', '/me/profile', { shipBase: 'scarlet' });
     expect(profileSchema.parse(await res.json())).toMatchObject({ shipBase: 'scarlet', shipDecal: null });
     expect(profileSchema.parse(await (await h.call('PATCH', '/me/profile', { shipDecal: 'ivory' })).json())).toMatchObject({ shipDecal: 'ivory' });
     expect(await errorOf(await h.call('PATCH', '/me/profile', { futuristicDesign: 'blue' }))).toBe('forbidden');
+    expect((await h.call('PATCH', '/me/profile', { futuristicDesign: 'neon' })).status).toBe(400);
     expect((await h.call('PATCH', '/me/profile', { shipBase: 'teal' })).status).toBe(400);
   });
 
