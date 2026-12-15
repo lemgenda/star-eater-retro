@@ -48,12 +48,16 @@ export class Renderer {
     this.#ctx = ctx;
     this.#effects = effects;
     this.#sprites = sprites;
+    const renderLook = (): ShipLook => {
+      const current = look();
+      return sprites.style === 'futuristic' ? { ...current, hull: '#e8edf2', decal: null } : current;
+    };
     this.#presenters = [
       new ArenaPresenter(),
       new EntityPresenter(sprites),
       new BossPresenter(sprites, effects),
-      new FirePresenter(sprites, look),
-      new PlayerPresenter(sprites, look),
+      new FirePresenter(sprites, renderLook),
+      new PlayerPresenter(sprites, renderLook),
       new OverlayPresenter(effects),
     ];
     this.#observer = new ResizeObserver(() => {
