@@ -552,8 +552,50 @@ function handleIncomingFiles(fileList) {
   });
 }
 
+const BUILTIN_ASSETS = [
+  'sheet_topdown.png',
+  'sheet_bank_left.png',
+  'sheet_bank_right.png',
+  'sheet_black_gold_topdown.png',
+  'sheet_black_gold_bank_left.png',
+  'sheet_black_gold_bank_right.png',
+  'sheet_blue_orange_topdown.png',
+  'sheet_blue_orange_bank_left.png',
+  'sheet_blue_orange_bank_right.png',
+  'sheet_cherry_chrome_topdown.png',
+  'sheet_cherry_chrome_bank_left.png',
+  'sheet_cherry_chrome_bank_right.png',
+  'style3_topdown.png',
+  'style3_bank_left.png',
+  'style3_bank_right.png'
+];
+
+/** Load the checked-in sprite sheets automatically; manual uploads can still replace them. */
+function loadBundledAssets() {
+  BUILTIN_ASSETS.forEach(name => {
+    const img = new Image();
+    img.onload = () => {
+      const entry = { name, img };
+      const existingIdx = loadedFiles.findIndex(file => file.name === name);
+      if (existingIdx >= 0) loadedFiles[existingIdx] = entry;
+      else loadedFiles.push(entry);
+      const { bucket, slot } = classifyFileName(name);
+      const processed = processSheetWithCellCenters(img, Number(document.getElementById('keyThresh').value));
+      processed.name = name;
+      sheetCache[bucket][slot] = processed;
+      renderFileMapper();
+    };
+    img.onerror = () => {
+      console.error('Sandbox sprite sheet failed to load', { name });
+    };
+    img.src = `./assets/${name}`;
+  });
+}
+
 document.getElementById('folderInput').addEventListener('change', e => handleIncomingFiles(e.target.files));
 document.getElementById('filesInput').addEventListener('change', e => handleIncomingFiles(e.target.files));
+
+loadBundledAssets();
 
 document.getElementById('chassisPreset').addEventListener('change', e => {
   const m = PRESET_META[e.target.value];
