@@ -56,7 +56,7 @@ async function processSheet(name: string): Promise<ProcessedSheet> {
   for (let y = 0; y < canvas.height; y++) {
     for (let x = 0; x < canvas.width; x++) {
       const i = (y * canvas.width + x) * 4;
-      const visible = data[i + 3]! > 20 && Math.max(data[i]!, data[i + 1]!, data[i + 2]!) > 20;
+      const visible = data[i + 3]! > 20 && Math.max(data[i]!, data[i + 1]!, data[i + 2]!) > 24;
       if (visible) {
         minX = Math.min(minX, x); maxX = Math.max(maxX, x);
         minY = Math.min(minY, y); maxY = Math.max(maxY, y);
