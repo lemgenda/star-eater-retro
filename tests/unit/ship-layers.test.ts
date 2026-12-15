@@ -131,6 +131,11 @@ describe('tint per layer (Section 11, D-15, P-17)', () => {
     expect(layers.every((layer) => layer.tint === LOOK.hull)).toBe(true);
     expect(layers.find((layer) => layer.id === 'decal')?.visible).toBe(true);
   });
+
+  it('leaves Futuristic layers untinted so the selected PNG design stays fixed', () => {
+    const layers = shipLayers(veteran(endlessWorld()), LOOK, 'futuristic');
+    expect(layers.every((layer) => layer.tint === null)).toBe(true);
+  });
 });
 
 describe('run reset and campaign (D-13, spec 20.2)', () => {
