@@ -35,6 +35,7 @@ describe('stats panel', () => {
     expect(badges.textContent).not.toContain('Untouchable');
     const first = badges.querySelector<HTMLInputElement>('input[value=firstBlood]');
     expect(first?.checked).toBe(true);
+    expect(badges.querySelector<HTMLImageElement>('input[value=firstBlood]')?.parentElement?.querySelector('img')?.getAttribute('src')).toContain('/assets/images/badge-icons/asteroid.svg');
     expect(badges.querySelector<HTMLInputElement>('input[value=veteran]')?.disabled).toBe(true);
   });
 });
