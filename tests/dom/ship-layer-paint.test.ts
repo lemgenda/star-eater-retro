@@ -160,7 +160,7 @@ describe('player shots and beams (D-15)', () => {
   });
 
   it('keeps todays orange and magenta without a decal', () => {
-    const log = fire({ hull: LOOK.hull, decal: null });
+    const log = fire({ hull: LOOK.hull, decal: null, futuristicDesign: 'white' });
     expect(log).toContain(`strokeStyle ${withAlpha(WEAPON_COLOUR.blaster, 0.85)}`);
     expect(log).toContain(`strokeStyle ${withAlpha(WEAPON_COLOUR.beam, 0.9)}`);
   });
