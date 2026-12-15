@@ -42,9 +42,17 @@ cascade layers. A gamepad is optional (Gamepad API).
 - **[FEAT] Ship Appearance: Style-Specific Customisation**
   (`js/modules/ui/ship-colour-picker.ts`, `js/modules/render/player-painter.ts`,
   `js/modules/render/futuristic-ship-sheets.ts`, `shared/ship-designs.ts`)
-  - **Mechanism**: Retro applies one selected hull colour to all visible ship layers; Modern exposes independent hull and decal colours; Futuristic selects one of four fixed PNG designs (white/gunmetal, black/gold, blue/orange, cherry/chrome). The selected Futuristic design is stored in the account profile and local ship-look cache.
+  - **Mechanism**: Retro applies one selected hull colour to all visible ship
+    layers; Modern exposes independent hull and decal colours; Futuristic
+    selects one of four fixed PNG designs (white/gunmetal, black/gold,
+    blue/orange, cherry/chrome). The selected Futuristic design is stored in
+    the account profile and local ship-look cache.
   - **Control Planes**: Ship Appearance in the player profile; Futuristic selection requires Ace access.
-  - **Invariants & Config**: The Futuristic production renderer and standalone sandbox share the checked-in sprite sheets in `sandbox/assets/`. The sandbox now loads those sheets automatically and retains manual upload overrides. Ship movement, hitboxes and simulation remain unchanged.
+  - **Invariants & Config**: The Futuristic production renderer and
+    standalone sandbox share the checked-in sprite sheets in
+    `sandbox/assets/`. The sandbox now loads those sheets automatically and
+    retains manual upload overrides. Ship movement, hitboxes and simulation
+    remain unchanged.
   - **Status**: `ACTIVE`
 
 #### Validation (v0.53.0)
