@@ -106,6 +106,7 @@ describe('style independence', () => {
       const renderer = new Renderer(byId('arena', HTMLCanvasElement), sprites, new Effects(), () => ({
         hull: '#daa520',
         decal: '#ffffff',
+        futuristicDesign: 'white',
       }));
       for (let i = 0; i < 5; i++) renderer.render(world, 0.5, 1 / 60);
       renderer.dispose();
