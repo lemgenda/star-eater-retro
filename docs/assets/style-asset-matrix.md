@@ -28,13 +28,7 @@ rounded panels with a soft shadow. Its drawn collectables, badges,
 ship layers, background and explosions keep today's art or code, with
 briefs in `asset-generation-briefs.md`.
 
-Since v0.50.0 (Stage 11) Futuristic follows
-`futuristic-art-direction.md`: its 49 pre-rendered sprites stay (556
-KiB of a 1.5 MiB budget, loaded only when an Ace shows the style), its
-UI uses Exo 2 with near-square panels and a cyan edge glow, and the
-starfield is dimmed to 40 % so no star reaches projectile brightness.
-Its ship layers, explosions, skill effects and background are briefs
-F-1 to F-6.
+Since v0.53.0 Futuristic also uses the sandbox's 4 fixed player-ship PNG designs, each with top-down and banked views and six modular rows. The design is selected in the account profile and is not recoloured. The sheets are shared between the standalone sandbox and production renderer. The other 49 Futuristic sprites (556 KiB) and the existing UI theme remain unchanged.
 
 How a style gets its own art (since v0.40.0): put the file in
 `assets/images/styles/<style>/` under the logical id of the asset it
@@ -55,8 +49,8 @@ Key:
 
 | Asset group           | Retro         | Modern       | Futuristic    |
 | --------------------- | ------------- | ------------ | ------------- |
-| Player hull and decal | new (pixel)   | adapt        | new (render)  |
-| Ship layers (5 x 10)  | new           | new          | new           |
+| Player hull and decal | new (pixel)   | adapt        | fixed PNG sheet presets |
+| Ship layers (5 x 10)  | new           | new          | PNG sheet rows 1–6 |
 | Enemies (4 shapes)    | new           | adapt        | new           |
 | Bosses (5)            | new           | adapt        | new           |
 | Projectiles (3)       | new           | adapt        | new           |
