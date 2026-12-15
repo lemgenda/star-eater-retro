@@ -128,6 +128,46 @@ Sizes are on disk; SVG sizes are `viewBox` units.
 | `achievement-untouchable.svg`  | 4.6 KB | 16 x 16 | own     |
 | `achievement-veteran.svg`      | 4.5 KB | 16 x 16 | own     |
 
+## Achievement Badge Icons
+
+32 files, 61.0 KB. The original source
+and licence are not recorded and need confirmation.
+
+| File | Size | Box | Licence |
+| ---- | ---- | --- | ------- |
+| `alien-bug.svg` | 4.6 KB | 512 x 512 | unknown |
+| `alien-egg.svg` | 2.9 KB | 512 x 512 | unknown |
+| `apollo-capsule.svg` | 1.4 KB | 512 x 512 | unknown |
+| `asteroid.svg` | 3.6 KB | 512 x 512 | unknown |
+| `astronaut-helmet.svg` | 2.6 KB | 512 x 512 | unknown |
+| `beam-satellite.svg` | 2.4 KB | 512 x 512 | unknown |
+| `death-star.svg` | 0.7 KB | 512 x 512 | unknown |
+| `defense-satellite.svg` | 2.4 KB | 512 x 512 | unknown |
+| `distress-signal.svg` | 1.1 KB | 512 x 512 | unknown |
+| `earth-africa-europe.svg` | 1.5 KB | 512 x 512 | unknown |
+| `earth-america.svg` | 1.0 KB | 512 x 512 | unknown |
+| `earth-asia-oceania.svg` | 1.6 KB | 512 x 512 | unknown |
+| `exploding-planet.svg` | 0.9 KB | 512 x 512 | unknown |
+| `galaxy.svg` | 2.7 KB | 512 x 512 | unknown |
+| `interceptor-ship.svg` | 1.0 KB | 512 x 512 | unknown |
+| `jupiter.svg` | 1.5 KB | 512 x 512 | unknown |
+| `lunar-module.svg` | 1.8 KB | 512 x 512 | unknown |
+| `mars-curiosity.svg` | 2.5 KB | 512 x 512 | unknown |
+| `mars-pathfinder.svg` | 1.0 KB | 512 x 512 | unknown |
+| `moon-orbit.svg` | 1.4 KB | 512 x 512 | unknown |
+| `observatory.svg` | 2.3 KB | 512 x 512 | unknown |
+| `planet-conquest.svg` | 0.6 KB | 512 x 512 | unknown |
+| `planet-core.svg` | 0.6 KB | 512 x 512 | unknown |
+| `rocket-thruster.svg` | 3.8 KB | 512 x 512 | unknown |
+| `satellite-communication.svg` | 1.4 KB | 512 x 512 | unknown |
+| `scout-ship.svg` | 1.4 KB | 512 x 512 | unknown |
+| `solar-system.svg` | 2.1 KB | 512 x 512 | unknown |
+| `space-shuttle.svg` | 3.3 KB | 512 x 512 | unknown |
+| `spaceship.svg` | 1.0 KB | 512 x 512 | unknown |
+| `starfighter.svg` | 1.5 KB | 512 x 512 | unknown |
+| `ufo.svg` | 3.5 KB | 512 x 512 | unknown |
+| `ursa-major.svg` | 1.2 KB | 512 x 512 | unknown |
+
 ## Branding
 
 4 files, 297.4 KB.
