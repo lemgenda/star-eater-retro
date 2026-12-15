@@ -23,6 +23,7 @@ const profile = (tier: Tier, shipBase: string | null = null, shipDecal: string |
   shipBaseCustom: null,
   shipDecalCustom: null,
   visualStyle: null,
+  futuristicDesign: null,
   ...custom,
 });
 
@@ -62,7 +63,8 @@ describe('ShipColourPicker', () => {
     expect(preview().getPropertyValue('--ship-decal')).toBe('transparent');
   });
 
-  it('lets an ace pick a decal, shows the saved choice and clears it with None', () => {
+  it('lets an ace pick separate Modern hull and decal colours, and clears the decal with None', () => {
+    document.body.dataset['style'] = 'modern';
     const picker = new ShipColourPicker();
     picker.show(profile('ace', 'violet', 'plum'));
     expect(radios('ship-decal')[0]?.value).toBe('');
@@ -76,6 +78,7 @@ describe('ShipColourPicker', () => {
   });
 
   it('takes any colour from the free picker, selects Custom and outlines a dark hull', () => {
+    document.body.dataset['style'] = 'modern';
     const picker = new ShipColourPicker();
     picker.show(profile('ace', null, null, { shipDecalCustom: '#a0e5ff' }));
     expect(radios('ship-decal').find((r) => r.checked)?.value).toBe('custom');
@@ -90,6 +93,39 @@ describe('ShipColourPicker', () => {
     expect(byId('ship-outline-note', HTMLElement).textContent).not.toBe('');
     pick('ship-base', 'pearl');
     expect(byId('ship-outline-note', HTMLElement).textContent).toBe('');
+  });
+
+  it('shows only one colour control in Retro and applies it to the full preview', () => {
+    document.body.dataset['style'] = 'retro';
+    const picker = new ShipColourPicker();
+    picker.show(profile('pilot'));
+    expect(byId('ship-base-label', HTMLElement).hidden).toBe(false);
+    expect(byId('ship-decal-label', HTMLElement).hidden).toBe(true);
+    pick('ship-base', 'scarlet');
+    expect(preview().getPropertyValue('--ship-decal')).toBe('#f53900');
+    expect(picker.update()).toEqual({ shipBase: 'scarlet', shipBaseCustom: null });
+  });
+
+  it('lets a Pilot choose the separate Modern decal colour', () => {
+    document.body.dataset['style'] = 'modern';
+    const picker = new ShipColourPicker();
+    picker.show(profile('pilot'));
+    expect(byId('ship-decal-label', HTMLElement).hidden).toBe(false);
+    expect(radios('ship-decal').every((radio) => radio.disabled)).toBe(false);
+    pick('ship-decal', 'jade');
+    expect(picker.update()).toMatchObject({ shipDecal: 'jade', shipDecalCustom: null });
+  });
+
+  it('shows the four fixed PNG designs in Futuristic without colour pickers', () => {
+    document.body.dataset['style'] = 'futuristic';
+    const picker = new ShipColourPicker();
+    picker.show(profile('ace', null, null, { futuristicDesign: 'blue' }));
+    expect(byId('ship-futuristic-design-field', HTMLElement).hidden).toBe(false);
+    expect(byId('ship-base-label', HTMLElement).hidden).toBe(true);
+    expect(byId('ship-decal-label', HTMLElement).hidden).toBe(true);
+    expect(byId('ship-futuristic-design', HTMLSelectElement).value).toBe('blue');
+    byId('ship-futuristic-design', HTMLSelectElement).value = 'cherry';
+    expect(picker.update()).toEqual({ futuristicDesign: 'cherry' });
   });
 
   it('locks the free pickers for a tourist', () => {
