@@ -153,18 +153,19 @@ describe('public profiles', () => {
 });
 
 describe('ship colours', () => {
-  it('lets a Pilot pick a base colour but not a decal', async () => {
+  it('lets a Pilot pick Retro and Modern ship colours, but not a Futuristic design', async () => {
     expect((await profile()).shipBase).toBeNull();
     const res = await h.call('PATCH', '/me/profile', { shipBase: 'scarlet' });
     expect(profileSchema.parse(await res.json())).toMatchObject({ shipBase: 'scarlet', shipDecal: null });
-    expect(await errorOf(await h.call('PATCH', '/me/profile', { shipDecal: 'ivory' }))).toBe('forbidden');
+    expect(profileSchema.parse(await (await h.call('PATCH', '/me/profile', { shipDecal: 'ivory' })).json())).toMatchObject({ shipDecal: 'ivory' });
+    expect(await errorOf(await h.call('PATCH', '/me/profile', { futuristicDesign: 'blue' }))).toBe('forbidden');
     expect((await h.call('PATCH', '/me/profile', { shipBase: 'teal' })).status).toBe(400);
   });
 
-  it('lets an Ace pick a decal and clear it again', async () => {
+  it('lets an Ace choose a fixed Futuristic ship design and clear the decal', async () => {
     h.db.raw.run('UPDATE users SET endless_unlocked = 1');
-    await h.call('PATCH', '/me/profile', { shipBase: 'violet', shipDecal: 'jade' });
-    expect(await profile()).toMatchObject({ shipBase: 'violet', shipDecal: 'jade' });
+    await h.call('PATCH', '/me/profile', { shipBase: 'violet', shipDecal: 'jade', futuristicDesign: 'blue' });
+    expect(await profile()).toMatchObject({ shipBase: 'violet', shipDecal: 'jade', futuristicDesign: 'blue' });
     await h.call('PATCH', '/me/profile', { shipDecal: null });
     expect((await profile()).shipDecal).toBeNull();
   });
