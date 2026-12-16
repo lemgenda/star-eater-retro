@@ -361,7 +361,7 @@
 <script type="module">
 import { stepShipFlight } from '../shared/ship-flight-physics.js';
 import shipFlightConfig from '../data/ship-flight.json';
-import shipAppearanceDefaults from '../data/ship-appearance.json';
+import { shipAppearanceConfig as shipAppearanceDefaults, parseShipAppearanceConfig } from '../shared/ship-appearance.ts';
 import { buildShipPresentation } from '../shared/ship-presentation.ts';
 
 import { beamWeapon as drawBeamWeapon, engine as drawEngine, engineGlow as drawEngineGlow, projectileWeapon as drawProjectileWeapon, shield as drawShipShield } from '../js/modules/render/ship-module-painter.ts';
@@ -943,11 +943,25 @@ document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click
   try {
     saveVisibleAssetMapperSettings();
     const design = document.getElementById('chassisPreset').value;
+    const designSources = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' };
+    const designIds = Object.keys(shipAppearanceDefaults.futuristic.sheets);
     const sheets = {};
-    for (const key of ['comet', 'hunter', 'shadow', 'striker', 'thunder']) {
-      const assignment = sheetCache[key].top;
-      if (!assignment?.name || assignment.pendingRestore) throw new Error('Missing processed top-down sheet for ' + key + ' preset.');
+    const orientations = {};
+    const keyThresholds = {};
+    const shields = {};
+    for (const key of designIds) {
+      const sourceKey = designSources[key] || key;
+      const assignment = sheetCache[sourceKey]?.top;
+      if (!assignment?.name || assignment.pendingRestore) throw new Error('Missing processed top-down sheet for ' + sourceKey + ' preset.');
       sheets[key] = assignment.name;
+      orientations[key] = assetMapperSettings[sourceKey].orientation;
+      keyThresholds[key] = assetMapperSettings[sourceKey].keyThresh;
+      const sourceShield = assetMapperSettings[sourceKey];
+      shields[key] = {
+        source: sourceShield.shieldSource,
+        scale: sourceShield.shieldScale / 100,
+        yOffset: sourceShield.shieldY
+      };
     }
     const mountSettings = readMountSettings();
     const mountTable = buildMountTable(mountSettings);
@@ -959,18 +973,10 @@ document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click
         hullColor: document.getElementById('hullColor').value,
         decalColor: document.getElementById('decalNone').checked ? null : document.getElementById('decalColor').value
       },
-      futuristic: {
-        sheets,
-        orientations: Object.fromEntries(['comet', 'hunter', 'shadow', 'striker', 'thunder'].map(key => [key, assetMapperSettings[key].orientation])),
-        keyThresholds: Object.fromEntries(['comet', 'hunter', 'shadow', 'striker', 'thunder'].map(key => [key, assetMapperSettings[key].keyThresh])),
-        shields: Object.fromEntries(['comet', 'hunter', 'shadow', 'striker', 'thunder'].map(key => [key, {
-          source: assetMapperSettings[key].shieldSource,
-          scale: assetMapperSettings[key].shieldScale / 100,
-          yOffset: assetMapperSettings[key].shieldY
-        }]))
-      },
+      futuristic: { sheets, orientations, keyThresholds, shields },
       mounts: { retro: mountTable, modern: mountTable, futuristic: mountTable }
     };
+    parseShipAppearanceConfig(gameConfig);
     const blob = new Blob([JSON.stringify(gameConfig, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
