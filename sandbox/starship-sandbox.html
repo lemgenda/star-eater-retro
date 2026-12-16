@@ -639,12 +639,11 @@ function restoreSavedPresetConfig() {
     if (['white', 'black', 'cherry', 'blue'].includes(saved.chassisPreset)) document.getElementById('chassisPreset').value = saved.chassisPreset;
     if (saved.flight) applyFlightSettings(saved.flight);
     if (saved.mounts) applyMountSettings(saved.mounts);
-    if (saved.mounts) applyMountSettings(saved.mounts);
     if (saved.appearance) {
       if (/^#[0-9a-f]{6}$/i.test(saved.appearance.hullColor || '')) document.getElementById('hullColor').value = saved.appearance.hullColor;
       if (/^#[0-9a-f]{6}$/i.test(saved.appearance.decalColor || '')) document.getElementById('decalColor').value = saved.appearance.decalColor;
       document.getElementById('decalNone').checked = Boolean(saved.appearance.decalNone);
-      if (['sprite', 'css'].includes(saved.appearance.shieldSource)) document.getElementById('shieldSource').value = saved.appearance.shieldSource;
+      if (['sprite', 'css'].includes(saved.appearance.shieldSource)) {\n        const bucket = ['white', 'black', 'cherry', 'blue'].includes(saved.chassisPreset) ? saved.chassisPreset : '8bit';\n        assetMapperSettings[bucket].shieldSource = saved.appearance.shieldSource;\n      }
     }
   } catch (error) {
     console.warn('Could not restore saved preset configuration', error);
