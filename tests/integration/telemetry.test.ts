@@ -20,4 +20,13 @@ describe('bot telemetry (D-07)', () => {
     expect(spawned).toBeGreaterThan(0);
     expect(Object.values(report.pickups).every((t) => t.refused === 0)).toBe(true);
   }, 120_000);
+
+  it('measures real Nose Beam use and shield recovery in explicit test fixtures', () => {
+    const report = measureEndless(19, 1, { beamReady: true, shieldRecoveryProbe: true });
+    expect(report.beamReadyAtStart).toBe(true);
+    expect(report.shieldRecoveryProbeAtStart).toBe(true);
+    expect(report.weaponFires.noseBeam).toBeGreaterThan(0);
+    expect(report.perMinute.beamEnergy).toBeGreaterThan(0);
+    expect(report.perMinute.shieldRegenerated).toBeGreaterThan(0);
+  }, 120_000);
 });
