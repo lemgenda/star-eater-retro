@@ -191,8 +191,8 @@ async function sandbox(browser: Browser): Promise<void> {
   try {
     await page.goto(`${origin}/sandbox/starship-sandbox.html`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 15, { timeout: 30000 });
-    const hidden = async (id: string): Promise<boolean> => page.locator(`#${id}`).evaluate((el) => (el as HTMLElement).hidden);
-    const choose = async (id: string, value: string): Promise<void> => page.locator(`#${id}`).selectOption(value);
+    const hidden = async (id: string): Promise<boolean> => Boolean(await page.locator(`#${id}`).evaluate((el) => (el as HTMLElement).hidden));
+    const choose = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).selectOption(value); };
     const setRange = async (id: string, value: string): Promise<void> => page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = String(next); input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value);
     const check = async (condition: boolean, message: string): Promise<void> => { if (!condition) problems.push(`${label}: ${message}`); };
 
