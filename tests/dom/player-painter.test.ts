@@ -12,33 +12,39 @@ import { newWorld } from '../helpers/world.ts';
 class LoadedSprites extends SpriteCache {
   readonly tints: string[] = [];
 
+  // These outline tests cover the shaded Modern hull sprite path. Retro now
+  // draws its hull directly with canvas primitives and must not request it.
+  override get style() {
+    return 'modern' as const;
+  }
+
   override get(name: string, color: string): HTMLCanvasElement {
     this.tints.push(`${name}:${color}`);
     return document.createElement('canvas');
   }
 }
 
-function paint(hull: string): { tints: string[]; drawImage: number } {
-  const rec = installCanvas();
+function paint(hull: string): string[] {
+  installCanvas();
   const sprites = new LoadedSprites();
   const painter = new PlayerPainter(sprites, new Exhaust(), () => ({ hull, decal: null, futuristicDesign: 'white' }));
   const world = newWorld();
   const ctx = document.createElement('canvas').getContext('2d');
   if (ctx === null) throw new Error('no context');
   painter.draw({ ctx, time: 0, reducedMotion: false }, world, world.player.pos, false);
-  return { tints: sprites.tints, drawImage: rec.calls.filter((c) => c === 'drawImage').length };
+  return sprites.tints;
 }
 
 describe('PlayerPainter hull outline', () => {
-  it('draws a light outline behind a custom hull too dark for the arena', () => {
+  it('requests a light outline behind a custom hull too dark for the arena', () => {
     const dark = paint('#030414');
-    expect(dark.tints).toContain('player-avatar:#eaf8f8');
-    expect(dark.drawImage).toBe(6);
+    expect(dark).toContain('player-avatar:#030414');
+    expect(dark).toContain('player-avatar:#eaf8f8');
   });
 
-  it('draws a palette hull without an outline', () => {
+  it('does not request an outline for a palette hull', () => {
     const gold = paint('#dcc300');
-    expect(gold.tints).not.toContain('player-avatar:#eaf8f8');
-    expect(gold.drawImage).toBe(2);
+    expect(gold).toContain('player-avatar:#dcc300');
+    expect(gold).not.toContain('player-avatar:#eaf8f8');
   });
 });
