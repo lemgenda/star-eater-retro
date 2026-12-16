@@ -22,16 +22,17 @@ export interface PositionedShipModule {
   readonly y: number;
 }
 
-/** Resolve every unlocked module to its configured ship-space anchor. */
+/** Resolve physical modules to configured anchors; stat tracks have no mount. */
 export function positionedShipModules(
   layer: ShipLayer,
   mounts: ShipMountTable,
   size: number,
 ): PositionedShipModule[] {
   return layer.modules.flatMap((module) => {
-    const points = mounts.modules[module.id as MountModuleId];
-    return points.map((point) => ({
-      id: module.id as MountModuleId,
+    if (!(module.id in mounts.modules)) return [];
+    const id = module.id as MountModuleId;
+    return mounts.modules[id].map((point) => ({
+      id,
       variation: module.variation,
       x: point.x * size,
       y: point.y * size,
@@ -53,4 +54,3 @@ export function shipMountToArena(
     y: position.y + (sin * mount.x + cos * mount.y) * size,
   };
 }
-
