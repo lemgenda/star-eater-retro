@@ -1064,12 +1064,11 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
     if (['white', 'black', 'cherry', 'blue'].includes(imported.chassisPreset)) document.getElementById('chassisPreset').value = imported.chassisPreset;
     if (imported.flight) applyFlightSettings(imported.flight);
     if (imported.mounts) applyMountSettings(imported.mounts);
-    if (imported.mounts) applyMountSettings(imported.mounts);
     if (imported.appearance) {
       if (/^#[0-9a-f]{6}$/i.test(imported.appearance.hullColor || '')) document.getElementById('hullColor').value = imported.appearance.hullColor;
       if (/^#[0-9a-f]{6}$/i.test(imported.appearance.decalColor || '')) document.getElementById('decalColor').value = imported.appearance.decalColor;
       document.getElementById('decalNone').checked = Boolean(imported.appearance.decalNone);
-      if (['sprite', 'css'].includes(imported.appearance.shieldSource)) document.getElementById('shieldSource').value = imported.appearance.shieldSource;
+      if (['sprite', 'css'].includes(imported.appearance.shieldSource)) {\n        const bucket = ['white', 'black', 'cherry', 'blue'].includes(imported.chassisPreset) ? imported.chassisPreset : '8bit';\n        assetMapperSettings[bucket].shieldSource = imported.appearance.shieldSource;\n      }
     }
     updateChassisPresetVisibility();
     applyAssetMapperSettings(getActiveBucketKey());
