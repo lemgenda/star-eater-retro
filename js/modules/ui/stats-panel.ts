@@ -97,7 +97,7 @@ export class StatsPanel {
         img.loading = 'lazy';
         img.decoding = 'async';
         img.width = 48;
-        img.height = 32;
+        img.height = 48;
         const label = document.createElement('label');
         label.className = 'badge-card-label';
         const box = document.createElement('input');
