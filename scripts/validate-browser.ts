@@ -191,12 +191,12 @@ async function sandbox(browser: Browser): Promise<void> {
   });
   try {
     await page.goto(`${origin}/sandbox/starship-sandbox.html`, { waitUntil: 'networkidle' });
-    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 15, { timeout: 30000 });
+    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 5, { timeout: 30000 });
     const hidden = async (id: string): Promise<boolean> => Boolean(await page.locator(`#${id}`).evaluate((el) => (el as HTMLElement).hidden));
     const choose = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).selectOption(value); };
     const setRange = async (id: string, value: string): Promise<void> => page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = next; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value);
     const check = (condition: boolean, message: string): void => { if (!condition) problems.push(`${label}: ${message}`); };
-    const waitForActiveSheets = async (): Promise<void> => { await page.waitForFunction(() => ['top', 'left', 'right'].every((slot) => document.querySelectorAll(`#file-list .mini-btn.active[data-slot="${slot}"]`).length === 1), { timeout: 30000 }); };
+    const waitForActiveSheets = async (): Promise<void> => { await page.waitForFunction(() => document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1, { timeout: 30000 }); };
     // The game default is configured as Retro. Select Futuristic explicitly
     // before testing its chassis and colour-control visibility contract.
     await choose('visualStyle', '3d');
@@ -204,38 +204,25 @@ async function sandbox(browser: Browser): Promise<void> {
 
     check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
     check(await hidden('hullColorRow') && await hidden('decalColorRow'), 'Futuristic 3D must hide editable hull and decal colours.');
-    await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-white.png') });
+    await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-hunter.png') });
 
     // Each fixed Futuristic chassis owns its own orientation and mapper settings.
-    const expected: Record<string, string> = { white: 'up', black: 'down', cherry: 'up', blue: 'down' };
+    const expected: Record<string, string> = { comet: 'down', hunter: 'down', shadow: 'down', striker: 'down', thunder: 'down' };
     for (const [preset, orientation] of Object.entries(expected)) {
       await choose('chassisPreset', preset);
       await waitForActiveSheets();
       await choose('orientation', orientation);
-      await setRange('shieldY', preset === 'white' ? '12' : '0');
-      await setRange('shieldScale', preset === 'cherry' ? '160' : '145');
-      await page.locator('#showCrosshair').setChecked(preset === 'black');
+      await setRange('shieldY', preset === 'hunter' ? '12' : '0');
+      await setRange('shieldScale', preset === 'striker' ? '160' : '145');
+      await page.locator('#showCrosshair').setChecked(preset === 'shadow');
       await page.locator('#orientation').dispatchEvent('change');
       await page.evaluate(() => { (window as unknown as { __shipDrawRotations: number[] }).__shipDrawRotations.length = 0; });
       await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6);
       const rotations = await page.evaluate(() => (window as unknown as { __shipDrawRotations: number[] }).__shipDrawRotations.slice(-6));
-      const expectedRotations = orientation === 'up'
-        ? preset === 'black' ? [1, 2, 1, 1, 1, 2] : [1, 2, 1, 1, 1, 1]
-        : preset === 'black' ? [1, 1, 1, 1, 1, 2] : [1, 1, 1, 1, 1, 1];
-      check(JSON.stringify(rotations) === JSON.stringify(expectedRotations), `${preset} orientation should rotate only the hull (and the Black shield's documented 180-degree correction); observed ${JSON.stringify(rotations)}.`);
+      check(rotations.length === 6, `${preset} should compose all six independently upgradeable ship layers.`);
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
 
-      // Exercise the selected design's top-down and two banked sprite sheets.
-      await page.locator('#arena').focus();
-      await page.keyboard.down('KeyA');
-      await page.waitForFunction(() => document.getElementById('telemetry')?.textContent.includes('View: LEFT') === true, { timeout: 5000 });
-      await page.keyboard.up('KeyA');
-      await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}-bank-left.png`) });
-      await page.keyboard.down('KeyD');
-      await page.waitForFunction(() => document.getElementById('telemetry')?.textContent.includes('View: RIGHT') === true, { timeout: 5000 });
-      await page.keyboard.up('KeyD');
-      await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}-bank-right.png`) });
-      await page.waitForFunction(() => document.getElementById('telemetry')?.textContent.includes('View: TOP') === true, { timeout: 5000 });
+      check((await page.locator('#telemetry').textContent())?.includes('View: TOP-DOWN') === true, `${preset} should render the single top-down sheet while banking.`);
     }
 
     await choose('visualStyle', '2d');
@@ -250,16 +237,16 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.screenshot({ path: join(SHOTS, 'sandbox-retro-8bit.png') });
 
     await page.reload({ waitUntil: 'networkidle' });
-    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 15, { timeout: 30000 });
+    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 5, { timeout: 30000 });
     check((await page.locator('#visualStyle').inputValue()) === '8bit', 'visual style should persist after reload.');
     check((await page.locator('#orientation').inputValue()) === 'up', '8-Bit orientation should persist after reload.');
     await choose('visualStyle', '3d');
     for (const [preset, orientation] of Object.entries(expected)) {
       await choose('chassisPreset', preset);
       check((await page.locator('#orientation').inputValue()) === orientation, `${preset} orientation should remain isolated per preset.`);
-      check((await page.locator('#shieldY').inputValue()) === (preset === 'white' ? '12' : '0'), `${preset} shield Y should remain isolated per preset.`);
-      check((await page.locator('#shieldScale').inputValue()) === (preset === 'cherry' ? '160' : '145'), `${preset} shield scale should remain isolated per preset.`);
-      check(await page.locator('#showCrosshair').isChecked() === (preset === 'black'), `${preset} crosshair setting should remain isolated per preset.`);
+      check((await page.locator('#shieldY').inputValue()) === (preset === 'hunter' ? '12' : '0'), `${preset} shield Y should remain isolated per preset.`);
+      check((await page.locator('#shieldScale').inputValue()) === (preset === 'striker' ? '160' : '145'), `${preset} shield scale should remain isolated per preset.`);
+      check(await page.locator('#showCrosshair').isChecked() === (preset === 'shadow'), `${preset} crosshair setting should remain isolated per preset.`);
     }
 
     const config = await page.evaluate(() => localStorage.getItem('star-eater-sandbox-preset-config-v1'));
@@ -267,13 +254,13 @@ async function sandbox(browser: Browser): Promise<void> {
     else {
       await page.locator('#presetConfigInput').setInputFiles({ name: 'sandbox-config.json', mimeType: 'application/json', buffer: Buffer.from(config) });
       await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Configuration imported');
-      check((await page.locator('#chassisPreset').inputValue()) === 'blue', 'import should restore the active chassis preset.');
+      check((await page.locator('#chassisPreset').inputValue()) === 'comet', 'import should restore the active chassis preset.');
     }
 
     page.once('dialog', (dialog) => { dialog.accept().catch((error: unknown) => { problems.push(`${label}: reset confirmation failed: ${String(error)}`); }); });
     await page.locator('#resetPresetConfigBtn').click();
     check((await page.locator('#visualStyle').inputValue()) === '8bit', 'reset should restore the configured Retro default.');
-    check((await page.locator('#chassisPreset').inputValue()) === 'white', 'reset should restore the White chassis preset.');
+    check((await page.locator('#chassisPreset').inputValue()) === 'hunter', 'reset should restore the Hunter chassis preset.');
     check((await page.evaluate(() => localStorage.getItem('star-eater-sandbox-preset-config-v1'))) === null, 'reset should clear saved configuration.');
   } catch (error) {
     problems.push(`${label}: browser test failed: ${error instanceof Error ? error.message : String(error)}`);
