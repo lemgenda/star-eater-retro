@@ -192,10 +192,11 @@
       <div class="row" id="chassisPresetRow">
         <label for="chassisPreset">3D Chassis Preset</label>
         <select id="chassisPreset">
-          <option value="white">White & Gunmetal Interceptor</option>
-          <option value="black">Polished Black & Gold</option>
-          <option value="cherry">Pearl Cherry Red & Chrome</option>
-          <option value="blue">Metallic Blue & Bright Orange</option>
+          <option value="comet">Comet</option>
+          <option value="hunter">Hunter</option>
+          <option value="shadow">Shadow</option>
+          <option value="striker">Striker</option>
+          <option value="thunder">Thunder</option>
         </select>
       </div>
       <div class="row" id="hullColorRow">
@@ -425,20 +426,17 @@ document.getElementById('sidebar').addEventListener('input', e => {
 });
 
 const PRESET_META = {
-  white:  { hull: '#cbd5e1', decal: '#38bdf8', orient: 'down' },
-  black:  { hull: '#1e293b', decal: '#f59e0b', orient: 'down' },
-  cherry: { hull: '#be123c', decal: '#94a3b8', orient: 'down' },
-  blue:   { hull: '#1d4ed8', decal: '#f97316', orient: 'down' }
+  comet:   { hull: '#38bdf8', decal: '#f97316', orient: 'down' },
+  hunter:  { hull: '#cbd5e1', decal: '#38bdf8', orient: 'down' },
+  shadow:  { hull: '#1e293b', decal: '#f59e0b', orient: 'down' },
+  striker: { hull: '#be123c', decal: '#94a3b8', orient: 'down' },
+  thunder: { hull: '#eab308', decal: '#38bdf8', orient: 'down' }
 };
 
-// Every Asset Mapper setting is isolated by the active asset preset/bucket.
-const ASSET_MAPPER_DEFAULTS = {
-  white:  { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
-  black:  { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
-  cherry: { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
-  blue:   { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
-  '8bit': { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false }
-};
+// Each Futuristic preset owns one 10x6 top-down sheet; Retro has no sprite sheet.
+const ASSET_MAPPER_DEFAULTS = Object.fromEntries([
+  'comet', 'hunter', 'shadow', 'striker', 'thunder', '8bit'
+].map(key => [key, { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false }]));
 const assetMapperSettings = Object.fromEntries(
   Object.entries(ASSET_MAPPER_DEFAULTS).map(([key, value]) => [key, { ...value }])
 );
@@ -446,13 +444,9 @@ const assetMapperRevisions = Object.fromEntries(
   Object.keys(ASSET_MAPPER_DEFAULTS).map(key => [key, 0])
 );
 
-const sheetCache = {
-  white: { top: null, left: null, right: null },
-  black: { top: null, left: null, right: null },
-  cherry: { top: null, left: null, right: null },
-  blue: { top: null, left: null, right: null },
-  '8bit': { top: null, left: null, right: null }
-};
+const sheetCache = Object.fromEntries(
+  Object.keys(ASSET_MAPPER_DEFAULTS).map(key => [key, { top: null }])
+);
 const loadedFiles = [];
 
 const PRESET_CONFIG_VERSION = 1;
@@ -516,12 +510,10 @@ function applyAppearanceDefaults() {
   document.getElementById('hullColor').value = defaults.hullColor;
   document.getElementById('decalNone').checked = defaults.decalColor === null;
   if (defaults.decalColor !== null) document.getElementById('decalColor').value = defaults.decalColor;
-  for (const design of ['white', 'black', 'blue', 'cherry']) {
+  for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder']) {
     assetMapperSettings[design].orientation = shipAppearanceDefaults.futuristic.orientations[design];
     assetMapperSettings[design].shieldSource = shipAppearanceDefaults.futuristic.shields[design].source;
     assetMapperSettings[design].keyThresh = shipAppearanceDefaults.futuristic.keyThresholds[design];
-  }
-  for (const design of ['white', 'black', 'blue', 'cherry']) {
     const shield = shipAppearanceDefaults.futuristic.shields[design];
     assetMapperSettings[design].shieldY = shield.yOffset;
     assetMapperSettings[design].shieldScale = shield.scale * 100;
@@ -563,10 +555,7 @@ function buildMountTable(settings) {
 function buildPresetConfig() {
   const assignments = {};
   Object.keys(sheetCache).forEach(key => {
-    assignments[key] = {};
-    ['top', 'left', 'right'].forEach(slot => {
-      assignments[key][slot] = sheetCache[key][slot]?.name || null;
-    });
+    assignments[key] = { top: sheetCache[key].top?.name || null };
   });
   return {
     version: PRESET_CONFIG_VERSION,
@@ -614,13 +603,13 @@ function restoreSavedPresetConfig() {
           showCrosshair: Boolean(incoming.showCrosshair)
         };
       }
-      ['top', 'left', 'right'].forEach(slot => {
-        const name = saved.assignments?.[key]?.[slot];
-        if (typeof name === 'string') sheetCache[key][slot] = { name, pendingRestore: true };
-      });
+      const name = saved.assignments?.[key]?.top;
+      if (typeof name === 'string') sheetCache[key].top = { name, pendingRestore: true };
     });
     if (['3d', '2d', '8bit'].includes(saved.visualStyle)) document.getElementById('visualStyle').value = saved.visualStyle;
-    if (['white', 'black', 'cherry', 'blue'].includes(saved.chassisPreset)) document.getElementById('chassisPreset').value = saved.chassisPreset;
+    const legacyDesigns = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' };
+    const savedDesign = legacyDesigns[saved.chassisPreset] || saved.chassisPreset;
+    if (Object.hasOwn(PRESET_META, savedDesign)) document.getElementById('chassisPreset').value = savedDesign;
     if (saved.flight) applyFlightSettings(saved.flight);
     if (saved.mounts) applyMountSettings(saved.mounts);
     if (saved.appearance) {
@@ -628,7 +617,7 @@ function restoreSavedPresetConfig() {
       if (/^#[0-9a-f]{6}$/i.test(saved.appearance.decalColor || '')) document.getElementById('decalColor').value = saved.appearance.decalColor;
       document.getElementById('decalNone').checked = Boolean(saved.appearance.decalNone);
       if (['sprite', 'css'].includes(saved.appearance.shieldSource)) {
-        const bucket = ['white', 'black', 'cherry', 'blue'].includes(saved.chassisPreset) ? saved.chassisPreset : '8bit';
+        const bucket = Object.hasOwn(PRESET_META, savedDesign) ? savedDesign : '8bit';
         assetMapperSettings[bucket].shieldSource = saved.appearance.shieldSource;
       }
     }
@@ -639,20 +628,18 @@ function restoreSavedPresetConfig() {
 
 function restorePendingSheetAssignments() {
   Object.keys(sheetCache).forEach(bucketKey => {
-    ['top', 'left', 'right'].forEach(slot => {
-      const assignment = sheetCache[bucketKey][slot];
-      if (!assignment?.pendingRestore) return;
-      const source = loadedFiles.find(entry => entry.name === assignment.name);
-      if (!source) return;
-      assignment.pendingRestore = false;
-      processSheetWithCellCenters(source.img, assetMapperSettings[bucketKey].keyThresh).then(processed => {
-        processed.name = source.name;
-        sheetCache[bucketKey][slot] = processed;
-        if (getActiveBucketKey() === bucketKey) renderFileMapper();
-      }).catch(error => {
-        assignment.pendingRestore = true;
-        console.error('Could not restore assigned sprite sheet', source.name, error);
-      });
+    const assignment = sheetCache[bucketKey].top;
+    if (!assignment?.pendingRestore) return;
+    const source = loadedFiles.find(entry => entry.name === assignment.name);
+    if (!source) return;
+    assignment.pendingRestore = false;
+    processSheetWithCellCenters(source.img, assetMapperSettings[bucketKey].keyThresh).then(processed => {
+      processed.name = source.name;
+      sheetCache[bucketKey].top = processed;
+      if (getActiveBucketKey() === bucketKey) renderFileMapper();
+    }).catch(error => {
+      assignment.pendingRestore = true;
+      console.error('Could not restore assigned sprite sheet', source.name, error);
     });
   });
 }
@@ -700,19 +687,15 @@ function applyAssetMapperSettings(bucketKey) {
 
 function reprocessBucketSheets(bucketKey) {
   const revision = ++assetMapperRevisions[bucketKey];
-  const settings = assetMapperSettings[bucketKey];
-  const sourceSet = sheetCache[bucketKey];
-  ['top', 'left', 'right'].forEach(slot => {
-    const current = sourceSet[slot];
-    if (!current) return;
-    const source = loadedFiles.find(entry => entry.name === current.name);
-    if (!source) return;
-    processSheetWithCellCenters(source.img, settings.keyThresh).then(processed => {
-      if (assetMapperRevisions[bucketKey] !== revision) return;
-      processed.name = source.name;
-      sheetCache[bucketKey][slot] = processed;
-    }).catch(error => console.error('Failed to reprocess sprite sheet', source.name, error));
-  });
+  const current = sheetCache[bucketKey].top;
+  if (!current) return;
+  const source = loadedFiles.find(entry => entry.name === current.name);
+  if (!source) return;
+  processSheetWithCellCenters(source.img, assetMapperSettings[bucketKey].keyThresh).then(processed => {
+    if (assetMapperRevisions[bucketKey] !== revision) return;
+    processed.name = source.name;
+    sheetCache[bucketKey].top = processed;
+  }).catch(error => console.error('Failed to reprocess sprite sheet', source.name, error));
 }
 
 function processSheetWithCellCenters(img, threshold) {
@@ -806,17 +789,9 @@ function processSheetWithCellCenters(img, threshold) {
   });
 }
 function classifyFileName(name) {
-  const n = name.toLowerCase();
-  let bucket = 'white';
-  if (n.includes('black') || n.includes('gold')) bucket = 'black';
-  else if (n.includes('cherry') || n.includes('red') || n.includes('chrome')) bucket = 'cherry';
-  else if (n.includes('blue') || n.includes('orange')) bucket = 'blue';
-  else if (n.includes('retro') || n.includes('8bit') || n.includes('pixel') || n.includes('style3')) bucket = '8bit';
-
-  let slot = 'top';
-  if (n.includes('left')) slot = 'left';
-  else if (n.includes('right')) slot = 'right';
-  return { bucket, slot };
+  const stem = name.toLowerCase().replace(/\\.[^.]+$/u, '').replace(/_topdown$/u, '');
+  const preset = ['comet', 'hunter', 'shadow', 'striker', 'thunder'].find(key => stem === key || stem.startsWith(key + '_'));
+  return { bucket: preset || '8bit', slot: 'top' };
 }
 
 function renderFileMapper() {
@@ -829,13 +804,9 @@ function renderFileMapper() {
     const row = document.createElement('div');
     row.className = 'file-row';
     const isTop = currentSet.top && currentSet.top.name === entry.name;
-    const isLeft = currentSet.left && currentSet.left.name === entry.name;
-    const isRight = currentSet.right && currentSet.right.name === entry.name;
     row.innerHTML = `
       <span class="file-name" title="${entry.name}">${entry.name}</span>
-      <button type="button" class="mini-btn ${isTop ? 'active' : ''}" data-slot="top">Top</button>
-      <button type="button" class="mini-btn ${isLeft ? 'active' : ''}" data-slot="left">Left</button>
-      <button type="button" class="mini-btn ${isRight ? 'active' : ''}" data-slot="right">Right</button>
+      <button type="button" class="mini-btn ${isTop ? 'active' : ''}" data-slot="top">Top-down sheet</button>
     `;
     row.addEventListener('click', e => {
       const btn = e.target.closest('.mini-btn');
@@ -882,12 +853,7 @@ function handleIncomingFiles(fileList) {
   });
 }
 
-const BUILTIN_ASSETS = [...new Set([
-  ...Object.values(shipAppearanceDefaults.futuristic.sheets).flatMap(views => Object.values(views)),
-  'style3_topdown.png',
-  'style3_bank_left.png',
-  'style3_bank_right.png'
-])];
+const BUILTIN_ASSETS = [...new Set(Object.values(shipAppearanceDefaults.futuristic.sheets))];
 
 
 /** Load the checked-in sprite sheets automatically; manual uploads can still replace them. */
@@ -902,9 +868,9 @@ function loadBundledAssets() {
 
     const { name, img } = asset;
     const configured = Object.entries(shipAppearanceDefaults.futuristic.sheets)
-      .flatMap(([bucket, views]) => Object.entries(views).map(([slot, filename]) => ({ bucket, slot, filename })))
-      .find(entry => entry.filename === name);
-    const { bucket, slot } = configured || classifyFileName(name);
+      .find(([, filename]) => filename === name);
+    const bucket = configured?.[0] ?? classifyFileName(name).bucket;
+    const slot = 'top';
     processSheetWithCellCenters(img, assetMapperSettings[bucket].keyThresh).then(processed => {
       processed.name = name;
       sheetCache[bucket][slot] = processed;
@@ -969,13 +935,10 @@ document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click
     saveVisibleAssetMapperSettings();
     const design = document.getElementById('chassisPreset').value;
     const sheets = {};
-    for (const key of ['white', 'black', 'blue', 'cherry']) {
-      sheets[key] = {};
-      for (const view of ['top', 'left', 'right']) {
-        const assignment = sheetCache[key][view];
-        if (!assignment?.name || assignment.pendingRestore) throw new Error('Missing processed ' + view + ' sheet for ' + key + ' design. Load or assign all 12 Futuristic sheets first.');
-        sheets[key][view] = assignment.name;
-      }
+    for (const key of ['comet', 'hunter', 'shadow', 'striker', 'thunder']) {
+      const assignment = sheetCache[key].top;
+      if (!assignment?.name || assignment.pendingRestore) throw new Error('Missing processed top-down sheet for ' + key + ' preset.');
+      sheets[key] = assignment.name;
     }
     const mountSettings = readMountSettings();
     const mountTable = buildMountTable(mountSettings);
@@ -989,9 +952,9 @@ document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click
       },
       futuristic: {
         sheets,
-        orientations: Object.fromEntries(['white', 'black', 'blue', 'cherry'].map(key => [key, assetMapperSettings[key].orientation])),
-        keyThresholds: Object.fromEntries(['white', 'black', 'blue', 'cherry'].map(key => [key, assetMapperSettings[key].keyThresh])),
-        shields: Object.fromEntries(['white', 'black', 'blue', 'cherry'].map(key => [key, {
+        orientations: Object.fromEntries(['comet', 'hunter', 'shadow', 'striker', 'thunder'].map(key => [key, assetMapperSettings[key].orientation])),
+        keyThresholds: Object.fromEntries(['comet', 'hunter', 'shadow', 'striker', 'thunder'].map(key => [key, assetMapperSettings[key].keyThresh])),
+        shields: Object.fromEntries(['comet', 'hunter', 'shadow', 'striker', 'thunder'].map(key => [key, {
           source: assetMapperSettings[key].shieldSource,
           scale: assetMapperSettings[key].shieldScale / 100,
           yOffset: assetMapperSettings[key].shieldY
@@ -1036,13 +999,13 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
           showCrosshair: Boolean(incoming.showCrosshair)
         };
       }
-      ['top', 'left', 'right'].forEach(slot => {
-        const name = imported.assignments[key]?.[slot];
-        sheetCache[key][slot] = typeof name === 'string' ? { name, pendingRestore: true } : null;
-      });
+      const name = imported.assignments[key]?.top;
+      sheetCache[key].top = typeof name === 'string' ? { name, pendingRestore: true } : null;
     });
     if (['3d', '2d', '8bit'].includes(imported.visualStyle)) document.getElementById('visualStyle').value = imported.visualStyle;
-    if (['white', 'black', 'cherry', 'blue'].includes(imported.chassisPreset)) document.getElementById('chassisPreset').value = imported.chassisPreset;
+    const importedLegacy = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' };
+    const importedDesign = importedLegacy[imported.chassisPreset] || imported.chassisPreset;
+    if (Object.hasOwn(PRESET_META, importedDesign)) document.getElementById('chassisPreset').value = importedDesign;
     if (imported.flight) applyFlightSettings(imported.flight);
     if (imported.mounts) applyMountSettings(imported.mounts);
     if (imported.appearance) {
@@ -1050,7 +1013,7 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
       if (/^#[0-9a-f]{6}$/i.test(imported.appearance.decalColor || '')) document.getElementById('decalColor').value = imported.appearance.decalColor;
       document.getElementById('decalNone').checked = Boolean(imported.appearance.decalNone);
       if (['sprite', 'css'].includes(imported.appearance.shieldSource)) {
-        const bucket = ['white', 'black', 'cherry', 'blue'].includes(imported.chassisPreset) ? imported.chassisPreset : '8bit';
+        const bucket = Object.hasOwn(PRESET_META, importedDesign) ? importedDesign : '8bit';
         assetMapperSettings[bucket].shieldSource = imported.appearance.shieldSource;
       }
     }
@@ -1072,7 +1035,7 @@ document.getElementById('resetPresetConfigBtn').addEventListener('click', () => 
   localStorage.removeItem(PRESET_CONFIG_STORAGE_KEY);
   Object.keys(ASSET_MAPPER_DEFAULTS).forEach(key => {
     assetMapperSettings[key] = { ...ASSET_MAPPER_DEFAULTS[key] };
-    sheetCache[key] = { top: null, left: null, right: null };
+    sheetCache[key] = { top: null };
   });
   applyFlightSettings(FLIGHT_DEFAULTS);
   applyAppearanceDefaults();
@@ -1535,18 +1498,8 @@ function loop(now) {
   // PLAYER SHIP RENDERING
   const bucketKey = getActiveBucketKey();
   const bucket = sheetCache[bucketKey];
-  let viewName = 'TOP';
-  let activeSheet = bucket.top;
-  let mirrorX = false;
-
-  if (ship.bank < -0.25 && (bucket.left || bucket.top)) {
-    viewName = 'LEFT';
-    if (bucket.left) activeSheet = bucket.left;
-  } else if (ship.bank > 0.25 && (bucket.right || bucket.left || bucket.top)) {
-    viewName = 'RIGHT';
-    if (bucket.right) activeSheet = bucket.right;
-    else if (bucket.left) { activeSheet = bucket.left; mirrorX = true; }
-  }
+  const activeSheet = bucket.top;
+  const mirrorX = false;
 
   // Imported assignments can be pending until their source image is uploaded.
   // Only draw fully processed sheets; filename-only placeholders are not renderable.
@@ -1590,7 +1543,7 @@ function loop(now) {
         ctx.globalCompositeOperation = 'screen';
         ctx.globalAlpha = 0.65;
         // The Futuristic Black preset uses a shield sprite facing the opposite direction.
-        if (bucketKey === 'black') ctx.rotate(Math.PI);
+        if (bucketKey === 'shadow') ctx.rotate(Math.PI);
         drawSlicedLayer(activeSheet, 1, state.shield - 1, hullSize * shieldScale, shieldY, mirrorX);
         ctx.restore();
       }
@@ -1642,7 +1595,7 @@ function loop(now) {
   ctx.globalAlpha = 1;
 
   const spd = Math.hypot(ship.vx, ship.vy);
-  telem.textContent = `Preset: ${bucketKey.toUpperCase()} | Sheet: ${activeSheet ? activeSheet.name : 'NO MATCHING PRESET ASSET'} | View: ${viewName} | Vel: ${Math.round(spd)} u/s`;
+  telem.textContent = `Preset: ${bucketKey.toUpperCase()} | Sheet: ${activeSheet ? activeSheet.name : 'NO MATCHING PRESET ASSET'} | View: TOP-DOWN | Vel: ${Math.round(spd)} u/s`;
   requestAnimationFrame(loop);
 }
 
