@@ -163,36 +163,6 @@
   list-style: none;
 }
 
-.badge-list label {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
-  grid-template-rows: auto auto;
-  gap: 0 0.5rem;
-  align-items: center;
-}
-
-.badge-list input,
-.badge-list img {
-  grid-row: span 2;
-}
-
-.badge-list img {
-  display: block;
-  width: 2rem;
-  height: 2rem;
-  object-fit: contain;
-  image-rendering: auto;
-}
-
-.badge-list small {
-  grid-column: 3;
-}
-
-.badge-locked img {
-  filter: grayscale(1);
-  opacity: 0.5;
-}
-
 /* Achievements: framed arcade badge cards, with a clear earned/locked state. */
 .badge-list {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
