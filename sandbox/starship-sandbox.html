@@ -1431,8 +1431,8 @@ function loop(now) {
 
   pulses.forEach(p => {
     const alpha = Math.max(0, 1 - p.r / p.maxR);
-    ctx.strokeStyle = p.enemy ? `rgba(244,63,94,${alpha})` : `rgba(56,189,248,${alpha})`;
-    ctx.lineWidth = 3 + state.ionPower * 0.3;
+    ctx.strokeStyle = p.enemy ? `rgba(244,63,94,${alpha})` : (vStyle === '8bit' ? hullColor : `rgba(56,189,248,${alpha})`);
+    ctx.lineWidth = vStyle === '8bit' ? Math.max(2, 2 + (p.r / p.maxR) * 4) : 3 + state.ionPower * 0.3;
     ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.stroke();
   });
 
@@ -1459,21 +1459,31 @@ function loop(now) {
         const t = Math.max(0, Math.min(1, ((d.x - sx) * dx + (d.y - sy) * dy) / l2));
         if (Math.hypot(d.x - (sx + t * dx), d.y - (sy + t * dy)) <= d.r + width * 0.5) d.hp -= dps;
       });
-      ctx.strokeStyle = decalColor; ctx.lineWidth = width + 4; ctx.globalAlpha = 0.38;
-      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1, width * 0.5); ctx.globalAlpha = 0.95;
-      ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
-      ctx.globalAlpha = 1;
+      if (vStyle === '8bit') {
+        ctx.strokeStyle = hullColor;
+        ctx.lineWidth = Math.max(2, Math.round(width / 2) * 2);
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+      } else {
+        ctx.strokeStyle = decalColor; ctx.lineWidth = width + 4; ctx.globalAlpha = 0.38;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1, width * 0.5); ctx.globalAlpha = 0.95;
+        ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
     });
   }
 
   projectiles.forEach(p => {
-    ctx.save();
-    ctx.translate(p.x, p.y);
-    ctx.rotate(Math.atan2(p.vy, p.vx));
-    ctx.fillStyle = decalColor;
-    ctx.fillRect(-6, -2, 12, 4);
-    ctx.restore();
+    ctx.fillStyle = vStyle === '8bit' ? hullColor : decalColor;
+    if (vStyle === '8bit') {
+      ctx.fillRect(Math.round(p.x / 2) * 2 - 3, Math.round(p.y / 2) * 2 - 3, 6, 6);
+    } else {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(Math.atan2(p.vy, p.vx));
+      ctx.fillRect(-6, -2, 12, 4);
+      ctx.restore();
+    }
   });
 
   enemyProjs.forEach(ep => {
@@ -1504,7 +1514,7 @@ function loop(now) {
   // Imported assignments can be pending until their source image is uploaded.
   // Only draw fully processed sheets; filename-only placeholders are not renderable.
   const hasUsableSheet = Boolean(activeSheet?.canvas && activeSheet?.centers);
-  const useSpriteSheet = (vStyle === '3d' || vStyle === '8bit') && hasUsableSheet;
+  const useSpriteSheet = vStyle === '3d' && hasUsableSheet;
 
   if (vStyle === '2d') {
     svgRig.style.display = 'block';
@@ -1522,7 +1532,24 @@ function loop(now) {
     ctx.translate(ship.x, ship.y);
     ctx.rotate(ship.angle - Math.PI / 2);
 
-    if (useSpriteSheet) {
+    if (vStyle === '8bit') {
+      const unit = 6;
+      const pixel = (x, y, w, h) => ctx.fillRect(Math.round(x / unit) * unit, Math.round(y / unit) * unit, w, h);
+      const bankX = 1 - Math.abs(ship.bank) * 0.2;
+      ctx.scale(bankX, 1);
+      ctx.fillStyle = hullColor;
+      ctx.strokeStyle = 'rgba(0,0,0,0.75)';
+      ctx.lineWidth = 2;
+      pixel(-6, -30, 12, 36);
+      pixel(-3, -36, 6, 6);
+      pixel(-24, -12, 18, 12);
+      pixel(6, -12, 18, 12);
+      pixel(-30, -6, 6, 12);
+      pixel(24, -6, 6, 12);
+      pixel(-12, 6, 24, 12);
+      if (state.hull >= 4) { pixel(-18, -24, 6, 12); pixel(12, -24, 6, 12); }
+      if (state.hull >= 7) { pixel(-18, 12, 6, 6); pixel(12, 12, 6, 6); }
+    } else if (useSpriteSheet) {
       const hullSize = 86 + state.hull * 2.2;
       // Row 2: Engines (Behind Hull), unaffected by hull orientation.
       drawSlicedLayer(activeSheet, 2, state.engine - 1, hullSize * 0.62, -24, mirrorX);
@@ -1580,8 +1607,10 @@ function loop(now) {
     cssShield.style.top = ship.y + 'px';
     cssShield.style.width = sSize + 'px';
     cssShield.style.height = sSize + 'px';
-    cssShield.style.border = `2px solid ${decalColor}`;
-    cssShield.style.boxShadow = `0 0 14px ${decalColor}, inset 0 0 10px ${decalColor}`;
+    const shieldLine = vStyle === '8bit' ? Math.max(1, Math.round(1 + state.shield * 0.55)) : 2;
+    const shieldTint = vStyle === '8bit' ? hullColor : decalColor;
+    cssShield.style.border = `${shieldLine}px solid ${shieldTint}`;
+    cssShield.style.boxShadow = vStyle === '8bit' ? 'none' : `0 0 14px ${shieldTint}, inset 0 0 10px ${shieldTint}`;
   } else {
     cssShield.style.display = 'none';
   }
