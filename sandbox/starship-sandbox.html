@@ -225,8 +225,8 @@
       </div>
       <div class="row">
         <label>Turn Speed (A/D)</label>
-        <input type="range" id="turnSpd" min="10" max="100" step="0.1" value="35.3">
-        <span class="val" id="val-turnSpd">35.3</span>
+        <input type="range" id="turnSpd" min="0.5" max="8.5" step="0.05" value="3">
+        <span class="val" id="val-turnSpd">3</span>
       </div>
       <div class="row">
         <label>Turn Spin Inertia %</label>
@@ -460,7 +460,7 @@ function readFlightSettings() {
   return {
     zeroG: document.getElementById('zeroG').checked,
     driftPct: Number(document.getElementById('driftPct').value) / 100,
-    turnSpeed: Number(document.getElementById('turnSpd').value) * 0.085,
+    turnSpeed: Number(document.getElementById('turnSpd').value),
     spinInertia: Number(document.getElementById('spinPct').value) / 100,
     acceleration: Number(document.getElementById('flightAcceleration').value),
     brakeRatio: Number(document.getElementById('flightBrakeRatio').value) / 100,
@@ -472,7 +472,7 @@ function applyFlightSettings(incoming = FLIGHT_DEFAULTS) {
   const values = {
     zeroG: Boolean(incoming.zeroG ?? FLIGHT_DEFAULTS.zeroG),
     driftPct: Math.max(0, Math.min(98, Number((Number(incoming.driftPct ?? FLIGHT_DEFAULTS.driftPct) * 100).toFixed(1)))),
-    turnSpd: Math.max(10, Math.min(100, Number(incoming.turnSpeed ?? FLIGHT_DEFAULTS.turnSpeed) / 0.085)),
+    turnSpd: Math.max(0.5, Math.min(8.5, Number(incoming.turnSpeed ?? FLIGHT_DEFAULTS.turnSpeed))),
     spinPct: Math.max(0, Math.min(95, Math.round(Number(incoming.spinInertia ?? FLIGHT_DEFAULTS.spinInertia) * 100))),
     flightAcceleration: Math.max(100, Math.min(2000, Number(incoming.acceleration ?? FLIGHT_DEFAULTS.acceleration))),
     flightBrakeRatio: Math.max(0, Math.min(100, Math.round(Number(incoming.brakeRatio ?? FLIGHT_DEFAULTS.brakeRatio) * 100))),
