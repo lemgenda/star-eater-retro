@@ -16,6 +16,7 @@ export interface FlightSettings {
   zeroG: boolean;
   driftPct: number;
   acceleration: number;
+  brakeRatio?: number;
   maxSpeed: number;
   gravityX?: number;
   gravityY?: number;
