@@ -70,7 +70,7 @@ export default defineConfig(({ mode }) => ({
     ],
     coverage: {
       provider: 'v8',
-      include: ['js/**/*.ts', 'shared/**/*.ts', 'shared/**/*.mjs', 'server/leaderboard/src/**/*.ts'],
+      include: ['js/**/*.ts', 'shared/**/*.ts', 'shared/**/*.js', 'server/leaderboard/src/**/*.ts'],
       thresholds: { lines: 80 },
     },
   },
