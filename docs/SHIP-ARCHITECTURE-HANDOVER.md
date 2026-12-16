@@ -2,10 +2,10 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-16 (22:10 CET)  
+**Last updated:** 2026-12-16 (23:35 CET)  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
-**Current gate:** PRs #57, #59, and #60 are merged. PR #61 (shared Modern SVG hull) is in progress.
+**Current gate:** PRs #57, #59, #60, and #61 are merged. PR #62 (Futuristic shield opacity parity) is in progress.
 
 This document is the continuation point for the ship architecture, appearance, rendering, and sandbox parity work. It records what has been completed, what remains, the design constraints that must not regress, and the required GitHub workflow.
 
@@ -18,18 +18,16 @@ This document is the continuation point for the ship architecture, appearance, r
 - **PR #57 — Expand ship rendering parity coverage:** merged.
 - **PR #59 — Model Ion Core as an independent ship component:** merged.
 - **PR #60 — Share Retro hull rendering between game and sandbox:** merged.
-- The user confirmed that all three PRs have been merged. The current `main` head is `de9012ca578ca03955ac0ab8b42957110c99d656` at the start of the next audit task.
+- PRs #57, #59, #60, and #61 are merged. PR #61 merged at `676a26ef3c1391236a7f2faec04f7cca43bb0f71`.
 
-### Current task — Modern hull renderer parity
+### Current task — Futuristic shield opacity parity
 
-- **Working branch:** `feature/shared-modern-svg-hull`
-- **Scope:** move the Modern SVG hull geometry into a shared helper consumed by both the live game renderer and the sandbox.
-- **Finding:** before this task, the sandbox rendered a custom inline SVG hull while production used the Modern `player-avatar.webp` through `SpriteCache`. This was a real renderer divergence despite the shared presentation contract.
-- **Implementation in progress:** `shared/modern-ship-svg.ts` now owns the recolourable vector geometry; production's `PlayerPainter` draws it to canvas and the sandbox uses the same SVG builder. Structural Integrity variation controls the same hull span in both. The Modern SVG owns its decal geometry, so the production painter no longer overlays a second decal sprite.
-- **Validation status:** unit tests added for independent hull/decal colours, decal-off fallback, progression geometry, and SVG colour sanitization. Full CI and browser parity are not yet confirmed.
+- **Working branch:** `fix/futuristic-sandbox-layer-visibility`
+- **Finding:** production `PlayerPainter` renders the Futuristic shield sprite with `globalAlpha = shieldIntegrity`, but the sandbox multiplied integrity by an extra `0.65`. The same full-health shield therefore appeared 35% dimmer in the sandbox.
+- **Implementation in progress:** removed the extra multiplier so the sandbox matches production's shield opacity rule. Extended the browser gate to record canvas draw alpha and assert the Futuristic shield row is fully opaque at full shield integrity.
+- **Validation status:** code and browser assertion are committed on the feature branch; CI/browser run pending.
 
-**Next action:** finish the Modern SVG parity PR, run full CI, and inspect browser output for the game and sandbox before marking the Modern hull item complete.
-
+**Next action:** run full validation for PR #62, inspect browser gate results, then continue the Futuristic six-component runtime parity audit.
 ---
 
 ## 2. Completed work
@@ -46,6 +44,7 @@ The following PRs were confirmed merged by the user or verified in GitHub histor
 | [#57](https://github.com/lemgenda/star-eater-retro/pull/57) | Expand ship rendering parity coverage | Merged; added Futuristic loader/component progression coverage and Retro no-sprite painter coverage. |
 | [#59](https://github.com/lemgenda/star-eater-retro/pull/59) | Model Ion Core as an independent ship component | Merged; Ion Core has an independent presentation layer and follows Ion Pulse damage mastery progression. |
 | [#60](https://github.com/lemgenda/star-eater-retro/pull/60) | Share Retro hull rendering between game and sandbox | Merged; production and sandbox now use the same progression-aware, recolourable Retro hull painter. |
+| [#61](https://github.com/lemgenda/star-eater-retro/pull/61) | Share Modern SVG hull rendering between game and sandbox | Merged; both renderers use the same recolourable, progression-aware SVG hull and decal geometry. |
 
 ### Key merged implementation details
 
@@ -71,7 +70,8 @@ The following PRs were confirmed merged by the user or verified in GitHub histor
 - [x] PR #57 merged; Futuristic design loader and independent component progression coverage is on `main`.
 - [x] PR #59 merged; Ion Core is represented as an independent ship component and maps to Ion Pulse damage mastery.
 - [x] PR #60 merged; production and sandbox share the same Retro hull painter and progression geometry.
-- [x] Refreshed `main` to `de9012ca578ca03955ac0ab8b42957110c99d656` before starting the next task.
+- [x] PR #61 merged; shared Modern SVG hull/decal geometry is on `main`.
+- [x] Refreshed `main` to `676a26ef3c1391236a7f2faec04f7cca43bb0f71` before starting the Futuristic runtime audit.
 
 ### P1 — Runtime rendering parity audit
 
@@ -79,7 +79,8 @@ The architecture and tests have been brought together, but the next substantive 
 
 - [ ] Audit the production game renderer and sandbox renderer side by side for **Retro**, **Modern**, and **Futuristic 3D**.
 - [x] Retro hull geometry parity: production and sandbox now call the shared painter (PR #60); browser visual validation remains part of P4.
-- [x] Modern hull parity implementation started: shared SVG geometry is used by production and sandbox on branch `feature/shared-modern-svg-hull`; pending CI/browser verification.
+- [x] Modern hull parity implementation merged in PR #61: shared SVG geometry and decal artwork are used by production and sandbox.
+- [ ] Verify Modern SVG async loading and visual parity in browser across hull ranks and decal-off mode.
 - [ ] Confirm the Modern SVG remains visually equivalent at all hull ranks and with decal colour disabled; confirm asynchronous SVG image loading has no visible fallback flicker.
 - [x] Avoid duplicate decal rendering: Modern decal details are part of the shared SVG and the production decal-sprite overlay is skipped.
 - [ ] Verify each style uses the same shared layer order, component visibility, mount geometry, component tint, variation selection, and animation/presentation rules.
@@ -120,6 +121,7 @@ Verify the following requirements in the actual game, not only in unit tests or 
 - [ ] The six sheet rows remain independently mapped to the six ship components.
 - [ ] Each component uses its own upgrade/progression column; no single global level drives the whole ship.
 - [ ] Shield sprite fades/responds to current shield HP.
+- [x] Futuristic shield opacity rule aligned: sandbox now uses `globalAlpha = shieldHealth`, matching production `PlayerPainter` (PR #62 pending).
 - [ ] Futuristic projectile sprites load and render correctly.
 - [ ] Laser and ion effects retain the intended Modern-style solid effects.
 - [ ] Confirm the correct top-down assets are used; remove any obsolete dependency on old left/right/three-view sheets.
@@ -191,7 +193,8 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Repository: https://github.com/lemgenda/star-eater-retro
 - Merged Retro parity work: https://github.com/lemgenda/star-eater-retro/pull/60
 - Merged Ion Core component work: https://github.com/lemgenda/star-eater-retro/pull/59
-- Current Modern SVG parity branch: `feature/shared-modern-svg-hull`
+- Merged Modern SVG parity: https://github.com/lemgenda/star-eater-retro/pull/61
+- Current Futuristic shield parity branch: `fix/futuristic-sandbox-layer-visibility`
 - Shared presentation work: https://github.com/lemgenda/star-eater-retro/pull/54
 - Shared mount geometry/rendering: https://github.com/lemgenda/star-eater-retro/pull/55
 - Sandbox/production appearance schema parity: https://github.com/lemgenda/star-eater-retro/pull/56
@@ -200,4 +203,4 @@ The user prefers direct work in the GitHub repository rather than instructions t
 
 ## 8. First instruction for the next session
 
-**Continue the P1 runtime rendering parity audit from the latest merged `main`.** The Retro hull and Ion Core architecture milestones are merged. Complete the in-progress Modern SVG parity work on `feature/shared-modern-svg-hull`, validate it in CI and browser, then proceed to Futuristic runtime parity and the effect/regression matrix. Never mark implementation complete solely from unit tests.
+**Continue the P1 runtime rendering parity audit from the latest merged `main`.** PR #61 has merged the shared Modern SVG hull. Complete PR #62's Futuristic shield opacity parity validation, then inspect all six Futuristic components, their independent variations/visibility, and the style-specific effects. Never mark implementation complete solely from unit tests.
