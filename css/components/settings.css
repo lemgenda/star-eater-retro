@@ -79,13 +79,13 @@
 .hangar-section-title {
   color: var(--accent);
   font-family: var(--font-ui);
-  font-size: 1.05rem;
+  font-size: 0.75rem;
 }
 
 .hangar-section-uses {
   color: var(--muted);
   font-family: var(--font-ui);
-  font-size: 0.9rem;
+  font-size: 0.65rem;
 }
 
 .hangar-track-grid {
@@ -107,9 +107,9 @@
   margin: 0 0 0.6rem;
   color: var(--text);
   font-family: var(--font-ui);
-  font-size: 1rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.6;
 }
 
 .hangar-metrics {
@@ -118,8 +118,8 @@
   gap: 0.35rem 0.75rem;
   margin: 0;
   font-family: var(--font-ui);
-  font-size: 0.9rem;
-  line-height: 1.45;
+  font-size: 0.75rem;
+  line-height: 1.7;
 }
 
 .hangar-metrics dt {
@@ -148,8 +148,8 @@
   border: 1px solid var(--surface-2);
   border-radius: var(--radius);
   font-family: var(--font-ui);
-  font-size: 0.9rem;
-  line-height: 1.45;
+  font-size: 0.7rem;
+  line-height: 1.6;
 }
 
 .hangar-milestone p {
