@@ -55,8 +55,8 @@ export class GamepadInput {
 }
 
 export function readSnapshot(keyboard: KeyboardInput, touch: TouchInput | null, pad: GamepadInput): InputSnapshot {
-  let x = (keyboard.held('right') ? 1 : 0) - (keyboard.held('left') ? 1 : 0);
-  let y = (keyboard.held('down') ? 1 : 0) - (keyboard.held('up') ? 1 : 0);
+  let x = 0;
+  let y = 0;
   const sources = [touch?.move ?? { x: 0, y: 0 }, pad.move];
   for (const s of sources) {
     if (s.x !== 0 || s.y !== 0) {
@@ -69,5 +69,8 @@ export function readSnapshot(keyboard: KeyboardInput, touch: TouchInput | null, 
   const fire =
     keyboard.held('fire') || (touch?.fireHeld ?? false) || pad.held(BUTTON_X) || pad.held(BUTTON_RIGHT_TRIGGER);
   const beam = keyboard.held('beam') || (touch?.beamHeld ?? false) || pad.held(BUTTON_Y) || pad.held(BUTTON_LEFT_TRIGGER);
-  return { moveX: x, moveY: y, shieldPressed: shield, ionPressed: ion, fireHeld: fire, beamHeld: beam };
+  const turnX = (keyboard.held('right') ? 1 : 0) - (keyboard.held('left') ? 1 : 0);
+  const thrustHeld = keyboard.held('up');
+  const brakeHeld = keyboard.held('down');
+  return { moveX: x, moveY: y, turnX, thrustHeld, brakeHeld, shieldPressed: shield, ionPressed: ion, fireHeld: fire, beamHeld: beam };
 }
