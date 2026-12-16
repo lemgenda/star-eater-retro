@@ -2,7 +2,7 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-17 (03:00 CET)  
+**Last updated:** 2026-12-17 (CI failure triage)  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
 **Current gate:** PRs #57, #59, #60, and #61 are merged. PR #62 (Futuristic shield opacity parity) is in progress.
@@ -25,9 +25,9 @@ This document is the continuation point for the ship architecture, appearance, r
 - **Working branch:** `fix/futuristic-sandbox-layer-visibility`
 - **Finding:** production `PlayerPainter` renders the Futuristic shield sprite with `globalAlpha = shieldIntegrity`, but the sandbox multiplied integrity by an extra `0.65`. The same full-health shield therefore appeared 35% dimmer in the sandbox.
 - **Implementation in progress:** removed the extra multiplier so the sandbox matches production's shield opacity rule. Extended the browser gate to record canvas draw alpha and assert the Futuristic shield row is fully opaque at full shield integrity.
-- **Validation status:** the browser gate initially sampled the live sandbox while its three automatically spawned hostile drones were still attacking the player. That made the full-shield-opacity assertion nondeterministic: shield HP could fall below maximum before or during canvas sampling, causing the expected alpha of `1` to be invalid. The browser test now clears the drones/projectiles and resets ship HP/shield HP before the Futuristic checks, then resets shield HP before each preset. The assertion remains strict and still checks the shield sprite draw alpha against full integrity. CI must confirm this correction.
+- **Validation status:** the browser gate initially sampled the live sandbox while its three automatically spawned hostile drones were still attacking the player. That made the full-shield-opacity assertion nondeterministic: shield HP could fall below maximum before or during canvas sampling, causing the expected alpha of `1` to be invalid. The browser test now clears the drones/projectiles and resets ship HP/shield HP before the Futuristic checks, then resets shield HP before each preset. The first run of that correction failed earlier than the opacity assertion: `#clearDroneBtn` was inside the collapsed `4. Showcase & Enemy Drones` accordion, so Playwright timed out waiting for it to become visible. The test must open that accordion before clicking the controls; the shield alpha assertion itself has not yet been revalidated on a stable run.
 
-**Next action:** validate the deterministic full-shield browser gate on the latest PR #62 head. Do not merge until both push and pull-request workflows pass; then continue the Futuristic six-component runtime parity audit.
+**Latest CI failure:** push run [49926103505](https://github.com/lemgenda/star-eater-retro/actions/runs/49926103505) and PR run [49926108400](https://github.com/lemgenda/star-eater-retro/actions/runs/49926108400) both failed in `validate:browser`. The exact failure was a 30-second Playwright visibility timeout on `#clearDroneBtn`; the control is hidden in the collapsed showcase/drone accordion. The next test change opens that accordion before clearing drones and resetting the ship. Do not merge until both push and pull-request workflows pass; then continue the Futuristic six-component runtime parity audit.
 
 ---
 
