@@ -64,7 +64,9 @@ export class HangarModal {
     this.#renderSummary(profile);
     this.#tables.replaceChildren();
     for (const [owner, refs] of this.#owners()) {
-      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      await new Promise<void>((resolve) => requestAnimationFrame(() => {
+        resolve();
+      }));
       if (generation !== this.#renderGeneration) return;
       this.#tables.append(this.#table(owner, refs, profile));
     }
