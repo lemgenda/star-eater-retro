@@ -4,8 +4,8 @@
  * starboard, the origin at the ship's centre (the centre of the 640 x 640
  * sprite). Every layer is drawn through the one ship transform, the
  * simulation's position and facing, so a module and its shots stay
- * together. The positions are placeholders until the owner approves the
- * layer sheet (docs/architecture/modular-ship.md).
+ * together. The normalized anchors are authored in the sandbox and validated
+ * as part of the shared appearance configuration.
  */
 import { add, fromAngle, scale, type Vec2 } from '../core/vec2.ts';
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
