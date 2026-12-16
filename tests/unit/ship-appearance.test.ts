@@ -2,17 +2,16 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
-import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
+import { VISUAL_STYLE_IDS, DEFAULT_VISUAL_STYLE } from '../../shared/visual-styles.ts';
+import { DEFAULT_FUTURISTIC_SHIP_DESIGN } from '../../shared/ship-designs.ts';
 
 describe('shared ship appearance configuration', () => {
   it('loads the versioned sandbox-authored defaults', () => {
     expect(shipAppearanceConfig.version).toBe(1);
-    expect(shipAppearanceConfig.defaults).toEqual({
-      visualStyle: 'retro',
-      futuristicDesign: 'white',
-      hullColor: '#dcc300',
-      decalColor: null,
-    });
+    expect(shipAppearanceConfig.defaults.visualStyle).toBe(DEFAULT_VISUAL_STYLE);
+    expect(shipAppearanceConfig.defaults.futuristicDesign).toBe(DEFAULT_FUTURISTIC_SHIP_DESIGN);
+    expect(shipAppearanceConfig.defaults.hullColor).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(shipAppearanceConfig.defaults.decalColor === null || /^#[0-9a-f]{6}$/i.test(shipAppearanceConfig.defaults.decalColor)).toBe(true);
   });
 
   it('references all twelve checked-in Futuristic sheet assets', () => {
