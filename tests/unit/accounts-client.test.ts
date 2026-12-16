@@ -37,13 +37,15 @@ describe('AccountsApi', () => {
         locale: 'en',
       }))),
     );
-    await expect(api.me()).resolves.toMatchObject({
+    const account = await api.me();
+    expect(account).toMatchObject({
       nickname: 'LemGenda',
       role: 'admin',
       tier: 'admin',
       locale: 'en',
-      rights: expect.arrayContaining(['manageUsers', 'devTools']),
     });
+    expect(account?.rights).toContain('manageUsers');
+    expect(account?.rights).toContain('devTools');
   });
 
   it('sends credentials and maps a Worker error to its code', async () => {
