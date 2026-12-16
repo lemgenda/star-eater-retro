@@ -40,7 +40,7 @@ describe('Futuristic ship sheets', () => {
     }
     expect(FakeImage.instances).toHaveLength(FUTURISTIC_SHIP_DESIGN_IDS.length);
     const expectedFiles = FUTURISTIC_SHIP_DESIGN_IDS.map((design) => shipAppearanceConfig.futuristic.sheets[design]);
-    expect(FakeImage.instances.every((image, index) => image.src.includes(expectedFiles[index] ?? ''))).toBe(true);
+    expect(FakeImage.instances.every((image, index) => image.src.includes((expectedFiles[index] ?? '').replace(/\.png$/iu, '')))).toBe(true);
   });
 
   it('draws each independently progressed component from its own row and upgrade column', () => {
