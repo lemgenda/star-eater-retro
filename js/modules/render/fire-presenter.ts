@@ -36,7 +36,7 @@ function playerShots(ctx: CanvasRenderingContext2D, world: World, glow: string, 
   for (const shot of world.playerShots) {
     if (shot.dead) continue;
     if (style === 'retro') {
-      const px = Math.max(2, Math.round(shot.radius * 1.5));
+      const px = Math.max(2, Math.max(2, Math.round(world.config.rules.player.size / 12)));
       ctx.fillStyle = glow;
       ctx.fillRect(Math.round(shot.pos.x / 2) * 2 - px / 2, Math.round(shot.pos.y / 2) * 2 - px / 2, px, px);
       continue;
