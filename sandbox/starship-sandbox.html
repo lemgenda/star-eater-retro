@@ -1093,16 +1093,10 @@ document.getElementById('resetPresetConfigBtn').addEventListener('click', () => 
     assetMapperSettings[key] = { ...ASSET_MAPPER_DEFAULTS[key] };
     sheetCache[key] = { top: null, left: null, right: null };
   });
-  document.getElementById('visualStyle').value = '3d';
-  document.getElementById('chassisPreset').value = 'white';
   applyFlightSettings(FLIGHT_DEFAULTS);
-  applyMountSettings();
-  document.getElementById('hullColor').value = '#cbd5e1';
-  document.getElementById('decalColor').value = '#38bdf8';
-  document.getElementById('decalNone').checked = false;
-  document.getElementById('shieldSource').value = 'sprite';
+  applyAppearanceDefaults();
   updateChassisPresetVisibility();
-  applyAssetMapperSettings('white');
+  applyAssetMapperSettings(getActiveBucketKey());
   loadBundledAssets();
   document.getElementById('presetConfigStatus').textContent = 'Saved configuration reset';
   renderFileMapper();
