@@ -16,8 +16,6 @@ import {
   buildShipPresentation,
   type LayerAnimation,
   type ShipLayer,
-  type ShipLayerId,
-  type ShipModule,
 } from '../../../shared/ship-presentation.ts';
 
 export {
