@@ -41,7 +41,7 @@ export class ApiTransport {
   readonly #fetch: FetchLike;
 
   constructor(baseUrl: string, fetchImpl: FetchLike = (input, init) => fetch(input, init)) {
-    this.#base = baseUrl.replace(/\/+$/, '');
+    this.#base = baseUrl.replace(/\\/+$/, '');
     this.#fetch = fetchImpl;
   }
 
@@ -87,7 +87,15 @@ export class ApiTransport {
     }
     const parsed = schema.safeParse(json);
     if (!parsed.success) {
-      logger.warning('accounts.schema', { path });
+      // Paths and issue codes are sufficient to diagnose contract drift.
+      // Never log the response body or Zod's received input.
+      logger.warning('accounts.schema', {
+        path,
+        issues: parsed.error.issues.map((issue) => ({
+          code: issue.code,
+          path: issue.path.map(String),
+        })),
+      });
       throw new AccountsError('invalid');
     }
     return parsed.data;
