@@ -102,6 +102,7 @@ export class PlayerPainter {
     ctx.rotate(facing);
     if (this.#sprites.style === 'futuristic') {
       this.#requestFuturisticSheets(look.futuristicDesign);
+      const sheet = this.#futuristicSheets.get(look.futuristicDesign);
       if (sheet !== null) {
         this.#drawFuturisticLayers(ctx, sheet, layers, size, world, look.futuristicDesign, shieldIntegrity);
         ctx.restore();
