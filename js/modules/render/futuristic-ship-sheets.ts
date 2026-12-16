@@ -1,15 +1,12 @@
 /**
- * The four fixed Futuristic ship designs from the sandbox's 10 x 6 PNG
- * sprite sheets. Each design has top-down, left-bank and right-bank views.
- * The sheet rows are hull, shield, engine, projectile weapon, beam weapon
- * and ion core; columns 1 to 10 are the visual upgrade tiers.
+ * Futuristic presets are single top-down 10 x 6 layered sheets.
+ * Rows are hull, shield, engine, projectile weapon, beam weapon and ion core;
+ * each row independently selects one of ten upgrade variations.
  */
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 
 const FILES = import.meta.glob<string>('../../../sandbox/assets/*.png', { query: '?url', import: 'default', eager: true });
-
-export type ShipSheetView = 'top' | 'left' | 'right';
 
 export interface ProcessedSheet {
   readonly canvas: HTMLCanvasElement;
@@ -20,8 +17,8 @@ export interface ProcessedSheet {
   readonly centers: readonly (readonly { ox: number; oy: number }[])[];
 }
 
-function filename(design: FuturisticShipDesign, view: ShipSheetView): string {
-  return shipAppearanceConfig.futuristic.sheets[design][view];
+function filename(design: FuturisticShipDesign): string {
+  return shipAppearanceConfig.futuristic.sheets[design];
 }
 
 function imageUrl(name: string): string {
@@ -93,20 +90,20 @@ export class FuturisticShipSheets {
   readonly #pending = new Map<string, Promise<ProcessedSheet>>();
 
   async load(design: FuturisticShipDesign): Promise<void> {
-    await Promise.all((['top', 'left', 'right'] as const).map((view) => this.#sheet(design, view)));
+    await this.#sheet(design);
   }
 
-  get(design: FuturisticShipDesign, view: ShipSheetView): ProcessedSheet | null {
-    return this.#loaded.get(`${design}:${view}`) ?? null;
+  get(design: FuturisticShipDesign): ProcessedSheet | null {
+    return this.#loaded.get(design) ?? null;
   }
 
-  #sheet(design: FuturisticShipDesign, view: ShipSheetView): Promise<ProcessedSheet> {
-    const key = `${design}:${view}`;
+  #sheet(design: FuturisticShipDesign): Promise<ProcessedSheet> {
+    const key = design;
     const loaded = this.#loaded.get(key);
     if (loaded !== undefined) return Promise.resolve(loaded);
     const pending = this.#pending.get(key);
     if (pending !== undefined) return pending;
-    const task = processSheet(filename(design, view), shipAppearanceConfig.futuristic.keyThresholds[design]).then((sheet) => {
+    const task = processSheet(filename(design), shipAppearanceConfig.futuristic.keyThresholds[design]).then((sheet) => {
       this.#loaded.set(key, sheet);
       this.#pending.delete(key);
       return sheet;
