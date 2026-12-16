@@ -31,7 +31,7 @@ export function positionedShipModules(
   return layer.modules.flatMap((module) => {
     const points = mounts.modules[module.id as MountModuleId] ?? [];
     return points.map((point) => ({
-      id: module.id,
+      id: module.id as MountModuleId,
       variation: module.variation,
       x: point.x * size,
       y: point.y * size,
