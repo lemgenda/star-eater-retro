@@ -187,7 +187,7 @@
           <option value="8bit">3. Old School 8-Bit Retro</option>
         </select>
       </div>
-      <div class="row">
+      <div class="row" id="chassisPresetRow">
         <label for="chassisPreset">3D Chassis Preset</label>
         <select id="chassisPreset">
           <option value="white">White & Gunmetal Interceptor</option>
@@ -659,7 +659,17 @@ document.getElementById('chassisPreset').addEventListener('change', e => {
   e.target.blur();
   document.getElementById('arena').focus({ preventScroll: true });
 });
-document.getElementById('visualStyle').addEventListener('change', renderFileMapper);
+function updateChassisPresetVisibility() {
+  // Chassis presets belong exclusively to the futuristic 3D visual style.
+  document.getElementById('chassisPresetRow').hidden =
+    document.getElementById('visualStyle').value !== '3d';
+}
+
+document.getElementById('visualStyle').addEventListener('change', () => {
+  updateChassisPresetVisibility();
+  renderFileMapper();
+});
+updateChassisPresetVisibility();
 
 document.getElementById('orientation').addEventListener('change', e => {
   const preset = document.getElementById('chassisPreset').value;
