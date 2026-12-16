@@ -41,10 +41,11 @@
       "blue": 24,
       "cherry": 24
     },
-    "shield": {
-      "source": "sprite",
-      "scale": 1.08,
-      "yOffset": 0
+    "shields": {
+      "white": { "source": "sprite", "scale": 1.08, "yOffset": 0 },
+      "black": { "source": "sprite", "scale": 1.08, "yOffset": 0 },
+      "blue": { "source": "sprite", "scale": 1.08, "yOffset": 0 },
+      "cherry": { "source": "sprite", "scale": 1.08, "yOffset": 0 }
     }
   },
   "mounts": {
