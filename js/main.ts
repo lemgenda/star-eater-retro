@@ -146,6 +146,10 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
             introName?.sync();
           },
           (profile) => {
+            for (const id of ['password-username', 'email-username', 'mfa-username', 'delete-username']) {
+              const username = document.getElementById(id);
+              if (username instanceof HTMLInputElement) username.value = profile?.email ?? '';
+            }
             saveShipLook(storage, profile);
             shipLook = loadShipLook(storage);
             detach(styles.profile(profile?.visualStyle ?? null).then(renderStyles), 'style.profileRejected');
