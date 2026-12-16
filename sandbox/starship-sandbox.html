@@ -1444,6 +1444,7 @@ function loop(now) {
   });
   ctx.globalAlpha = 1;
 
+  const spd = Math.hypot(ship.vx, ship.vy);
   telem.textContent = `Preset: ${bucketKey.toUpperCase()} | Sheet: ${activeSheet ? activeSheet.name : 'NONE (Load /assets)'} | View: ${viewName} | Vel: ${Math.round(spd)} u/s`;
   requestAnimationFrame(loop);
 }
