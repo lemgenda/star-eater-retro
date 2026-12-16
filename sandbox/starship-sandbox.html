@@ -300,7 +300,11 @@
         <button type="button" class="btn sec" id="importPresetConfigBtn">Import Preset Config</button>
         <input type="file" id="presetConfigInput" accept="application/json,.json" style="display:none;">
       </div>
-      <div class="btn-row">\n        <button type="button" class="btn sec" id="exportGameAppearanceConfigBtn">Export Game Appearance Settings</button>\n      </div>\n      <div class="row" style="justify-content:flex-start;">\n        <button type="button" class="btn sec" id="resetPresetConfigBtn">Reset Saved Config</button>
+      <div class="btn-row">
+        <button type="button" class="btn sec" id="exportGameAppearanceConfigBtn">Export Game Appearance Settings</button>
+      </div>
+      <div class="row" style="justify-content:flex-start;">
+        <button type="button" class="btn sec" id="resetPresetConfigBtn">Reset Saved Config</button>
         <span id="presetConfigStatus" role="status" aria-live="polite" style="font-size:10px;color:#94a3b8;"></span>
       </div>
       <div id="file-list"><div style="color:#64748b;padding:4px;">Pick your /assets folder to auto-map sheets...</div></div>
@@ -595,7 +599,8 @@ function restoreSavedPresetConfig() {
     if (['3d', '2d', '8bit'].includes(saved.visualStyle)) document.getElementById('visualStyle').value = saved.visualStyle;
     if (['white', 'black', 'cherry', 'blue'].includes(saved.chassisPreset)) document.getElementById('chassisPreset').value = saved.chassisPreset;
     if (saved.flight) applyFlightSettings(saved.flight);
-    if (saved.mounts) applyMountSettings(saved.mounts);\n    if (saved.mounts) applyMountSettings(saved.mounts);
+    if (saved.mounts) applyMountSettings(saved.mounts);
+    if (saved.mounts) applyMountSettings(saved.mounts);
     if (saved.appearance) {
       if (/^#[0-9a-f]{6}$/i.test(saved.appearance.hullColor || '')) document.getElementById('hullColor').value = saved.appearance.hullColor;
       if (/^#[0-9a-f]{6}$/i.test(saved.appearance.decalColor || '')) document.getElementById('decalColor').value = saved.appearance.decalColor;
@@ -1019,7 +1024,8 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
     if (['3d', '2d', '8bit'].includes(imported.visualStyle)) document.getElementById('visualStyle').value = imported.visualStyle;
     if (['white', 'black', 'cherry', 'blue'].includes(imported.chassisPreset)) document.getElementById('chassisPreset').value = imported.chassisPreset;
     if (imported.flight) applyFlightSettings(imported.flight);
-    if (imported.mounts) applyMountSettings(imported.mounts);\n    if (imported.mounts) applyMountSettings(imported.mounts);
+    if (imported.mounts) applyMountSettings(imported.mounts);
+    if (imported.mounts) applyMountSettings(imported.mounts);
     if (imported.appearance) {
       if (/^#[0-9a-f]{6}$/i.test(imported.appearance.hullColor || '')) document.getElementById('hullColor').value = imported.appearance.hullColor;
       if (/^#[0-9a-f]{6}$/i.test(imported.appearance.decalColor || '')) document.getElementById('decalColor').value = imported.appearance.decalColor;
@@ -1095,7 +1101,13 @@ updateChassisPresetVisibility();
 applyAssetMapperSettings(getActiveBucketKey());
 persistPresetConfig();
 
-MOUNT_CONTROL_IDS.forEach(id => {\n  const control = document.getElementById(id);\n  control.addEventListener('input', () => { document.getElementById('val-' + id).textContent = Number(control.value).toFixed(2); persistPresetConfig(); });\n  control.addEventListener('change', persistPresetConfig);\n});\n\n['hullColor', 'decalColor', 'decalNone', 'shieldSource', 'chassisPreset'].forEach(id => {
+MOUNT_CONTROL_IDS.forEach(id => {
+  const control = document.getElementById(id);
+  control.addEventListener('input', () => { document.getElementById('val-' + id).textContent = Number(control.value).toFixed(2); persistPresetConfig(); });
+  control.addEventListener('change', persistPresetConfig);
+});
+
+['hullColor', 'decalColor', 'decalNone', 'shieldSource', 'chassisPreset'].forEach(id => {
   const control = document.getElementById(id);
   control.addEventListener('input', persistPresetConfig);
   control.addEventListener('change', persistPresetConfig);
