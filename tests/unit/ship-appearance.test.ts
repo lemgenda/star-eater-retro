@@ -58,10 +58,14 @@ describe('shared ship appearance configuration', () => {
     }
   });
 
-  it('keeps shield presentation inside the sandbox control range', () => {
-    expect(shipAppearanceConfig.futuristic.shield.scale).toBeGreaterThanOrEqual(0.8);
-    expect(shipAppearanceConfig.futuristic.shield.scale).toBeLessThanOrEqual(2);
-    expect(shipAppearanceConfig.futuristic.shield.yOffset).toBeGreaterThanOrEqual(-60);
-    expect(shipAppearanceConfig.futuristic.shield.yOffset).toBeLessThanOrEqual(60);
+  it('keeps every design shield inside the sandbox control range', () => {
+    for (const design of ['white', 'black', 'blue', 'cherry'] as const) {
+      const shield = shipAppearanceConfig.futuristic.shields[design];
+      expect(['sprite', 'css']).toContain(shield.source);
+      expect(shield.scale).toBeGreaterThanOrEqual(0.8);
+      expect(shield.scale).toBeLessThanOrEqual(2);
+      expect(shield.yOffset).toBeGreaterThanOrEqual(-60);
+      expect(shield.yOffset).toBeLessThanOrEqual(60);
+    }
   });
 });
