@@ -78,8 +78,8 @@ synthesised; no music file exists.
 `assets/images/styles/modern/` (lossless WebP renders) and
 `assets/images/styles/futuristic/` (lossless WebP renders) hold style
 art under the same logical ids. Retro and Futuristic have dedicated
-player hull and decal, 16 enemies, 5 bosses, 3 projectiles and 17
-collectables. Modern has its own hull and decal, 16 enemies, 5 bosses,
+player hull and decal, 16 enemies, 5 bosses, 3 projectiles and 23
+collectables each. Modern has its own hull and decal, 16 enemies, 5 bosses,
 3 projectiles and 6 collectables.
 
 The original Retro and Futuristic sprite sets and the Modern set were
