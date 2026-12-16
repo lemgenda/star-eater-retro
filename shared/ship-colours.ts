@@ -6,6 +6,7 @@
  */
 import * as z from 'zod';
 import paletteJson from '../data/ship-colours.json' with { type: 'json' };
+import { shipAppearanceConfig } from './ship-appearance.ts';
 
 const HEX = /^#[0-9a-f]{6}$/u;
 const hex = z.string().regex(HEX);
@@ -40,7 +41,7 @@ export const customColourSchema = hex;
 export const isCustomColour = (value: string | null): boolean => value !== null && HEX.test(value);
 
 /** The default ship's hull colour. */
-const DEFAULT_HULL = PALETTE.base.find((c) => c.id === PALETTE.defaultBase)?.hex ?? '#dcc300';
+const DEFAULT_HULL = shipAppearanceConfig.defaults.hullColor;
 
 /** The hull colour of a palette id or a custom colour; null or an unknown id is the default. */
 export const baseHex = (id: string | null): string =>
