@@ -117,7 +117,7 @@ export class SynthAudio implements AudioPort {
     const initialise = (): void => {
       this.#musicInitScheduled = false;
       const output = this.#musicOut;
-      if (this.#ctx !== ctx || this.#music !== null || output === null) return;
+      if (this.#ctx !== ctx || this.#music !== null || output === null || this.#wanted === null) return;
       this.#music = new MusicPlayer(ctx, new ChipVoices(ctx, output), gameScore());
       this.#music.play(this.#wanted);
       this.#music.setIntensity(this.#musicIntensity);
