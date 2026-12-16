@@ -115,7 +115,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
   const endlessRun = new EndlessRunView({ storage, modals, intro });
-  const syncIntroProgress = () => {
+  const syncIntroProgress = (): void => {
     const meta = loadMeta(storage);
     endlessRun.sync(meta.endlessUnlocked);
     const campaignKey = meta.endlessUnlocked ? 'intro.restart' : 'intro.start';
@@ -123,7 +123,6 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     campaignButton.dataset['i18n'] = campaignKey;
     setText(campaignButton, t(campaignKey));
     levelMap.render(meta);
-    return meta;
   };
   const styles = new StylePresenter({
     sprites,
