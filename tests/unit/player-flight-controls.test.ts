@@ -70,4 +70,31 @@ describe('keyboard flight controls', () => {
     expect(world.player.facing).toBeLessThan(0);
     expect(world.player.thrust).toBe(0);
   });
+  it('continues rotating briefly after A or D is released', () => {
+    const world = newWorld();
+    world.player.facing = 0;
+    world.player.vel = { x: 0, y: 0 };
+    world.input = {
+      moveX: 0,
+      moveY: 0,
+      turnX: -1,
+      thrustHeld: false,
+      brakeHeld: false,
+      shieldPressed: false,
+      ionPressed: false,
+      fireHeld: false,
+      beamHeld: false,
+    };
+
+    playerSystem.update(world, 1 / 60);
+    const facingWhileSteering = world.player.facing;
+    expect(world.player.turnVelocity).toBeLessThan(0);
+
+    world.input = { ...world.input, turnX: 0 };
+    playerSystem.update(world, 1 / 60);
+
+    expect(world.player.facing).toBeLessThan(facingWhileSteering);
+    expect(world.player.turnVelocity).toBeLessThan(0);
+  });
+
 });
