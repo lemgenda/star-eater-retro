@@ -54,7 +54,3 @@ export function shipMountToArena(
   };
 }
 
-/** The local canvas offset for a mount when the ship transform is active. */
-export function shipMountToCanvas(mount: ShipMount, size: number): { x: number; y: number } {
-  return { x: mount.x * size, y: mount.y * size };
-}
