@@ -5,6 +5,7 @@
  * and ion core; columns 1 to 10 are the visual upgrade tiers.
  */
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
+import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 
 const FILES = import.meta.glob<string>('../../../sandbox/assets/*.png', { query: '?url', import: 'default', eager: true });
 
@@ -19,17 +20,8 @@ export interface ProcessedSheet {
   readonly centers: readonly (readonly { ox: number; oy: number }[])[];
 }
 
-const PREFIX: Readonly<Record<FuturisticShipDesign, string>> = {
-  white: 'sheet',
-  black: 'sheet_black_gold',
-  blue: 'sheet_blue_orange',
-  cherry: 'sheet_cherry_chrome',
-};
-
 function filename(design: FuturisticShipDesign, view: ShipSheetView): string {
-  const prefix = PREFIX[design];
-  if (view === 'top') return prefix === 'sheet' ? 'sheet_topdown.png' : `${prefix}_topdown.png`;
-  return prefix === 'sheet' ? `sheet_bank_${view}.png` : `${prefix}_bank_${view}.png`;
+  return shipAppearanceConfig.futuristic.sheets[design][view];
 }
 
 function imageUrl(name: string): string {
