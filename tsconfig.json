@@ -23,7 +23,7 @@
   "include": [
     "js",
     "shared",
-    "shared/ship-flight-physics.mjs",
+    "shared/ship-flight-physics.js",
     "tests",
     "scripts",
     "tooling",
