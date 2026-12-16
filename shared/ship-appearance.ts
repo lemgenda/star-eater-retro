@@ -32,7 +32,7 @@ const appearanceSchema = z.object({
     decalColor: z.string().regex(/^#[0-9a-f]{6}$/i).nullable(),
   }),
   futuristic: z.object({
-    sheets: designRecord(z.string().regex(/^[a-z0-9_-]+_topdown\\.png$/i)),
+    sheets: designRecord(z.string().regex(/^[a-z0-9_-]+_topdown\.png$/i)),
     orientations: designRecord(z.enum(['down', 'up'])),
     keyThresholds: designRecord(z.number().int().min(0).max(80)),
     shields: designRecord(shieldSchema),
