@@ -7,6 +7,8 @@
 <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* Author display rules such as .row must never override the hidden attribute. */
+  [hidden] { display: none !important; }
   body {
     background: #070b14;
     color: #e2e8f0;
@@ -1069,7 +1071,7 @@ function drawSlicedLayer(sheet, row, tierIdx, targetSize, yOffset, mirrorX) {
   const ch = sheet.gridH / 6;
   const sx = sheet.minX + tierIdx * cw;
   const sy = sheet.minY + row * ch;
-  const cent = sheet.centers[row][tierIdx] || { ox: 0, oy: 0 };
+  const cent = sheet.centers?.[row]?.[tierIdx] || { ox: 0, oy: 0 };
 
   ctx.save();
   if (mirrorX) ctx.scale(-1, 1);
@@ -1340,7 +1342,10 @@ function loop(now) {
     else if (bucket.left) { activeSheet = bucket.left; mirrorX = true; }
   }
 
-  const useSpriteSheet = (vStyle === '3d' || vStyle === '8bit') && activeSheet;
+  // Imported assignments can be pending until their source image is uploaded.
+  // Only draw fully processed sheets; filename-only placeholders are not renderable.
+  const hasUsableSheet = Boolean(activeSheet?.canvas && activeSheet?.centers);
+  const useSpriteSheet = (vStyle === '3d' || vStyle === '8bit') && hasUsableSheet;
 
   if (vStyle === '2d') {
     svgRig.style.display = 'block';
@@ -1378,6 +1383,8 @@ function loop(now) {
         ctx.save();
         ctx.globalCompositeOperation = 'screen';
         ctx.globalAlpha = 0.65;
+        // The Futuristic Black preset uses a shield sprite facing the opposite direction.
+        if (bucketKey === 'black') ctx.rotate(Math.PI);
         drawSlicedLayer(activeSheet, 1, state.shield - 1, hullSize * shieldScale, shieldY, mirrorX);
         ctx.restore();
       }
