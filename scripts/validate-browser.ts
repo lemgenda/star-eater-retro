@@ -182,7 +182,7 @@ async function sandbox(browser: Browser): Promise<void> {
     };
     proto.drawImage = function (image: CanvasImageSource, ...args: number[]) {
       if (image instanceof HTMLCanvasElement) {
-        const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[] };
+        const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[]; __shipDrawSourceY?: number[] };
         const rotations = target.__shipDrawRotations ?? [];
         rotations.push(turns.get(this) ?? 0);
         if (rotations.length > 1200) rotations.splice(0, rotations.length - 1200);
@@ -200,6 +200,10 @@ async function sandbox(browser: Browser): Promise<void> {
         sources.push(sourceId);
         if (sources.length > 1200) sources.splice(0, sources.length - 1200);
         target.__shipDrawSources = sources;
+        const sourceY = target.__shipDrawSourceY ?? [];
+        sourceY.push(args.length >= 8 ? args[1] : 0);
+        if (sourceY.length > 1200) sourceY.splice(0, sourceY.length - 1200);
+        target.__shipDrawSourceY = sourceY;
       }
       Reflect.apply(drawImage, this, [image, ...args]);
     };
@@ -248,25 +252,30 @@ async function sandbox(browser: Browser): Promise<void> {
       await page.locator('#showCrosshair').setChecked(preset === 'shadow');
       await page.locator('#orientation').dispatchEvent('change');
       await page.evaluate(() => {
-        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[] };
+        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[] };
         target.__shipDrawRotations.length = 0;
         target.__shipDrawAlphas.length = 0;
         target.__shipDrawSources.length = 0;
+        target.__shipDrawSourceY.length = 0;
       });
       await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6);
       const draws = await page.evaluate(() => {
-        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[] };
-        const groups = new Map<number, number[]>();
+        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[] };
+        const groups = new Map<number, { y: number; alpha: number }[]>();
         target.__shipDrawSources.forEach((source, index) => {
           const values = groups.get(source) ?? [];
-          values.push(target.__shipDrawAlphas[index] ?? 0);
+          values.push({ y: target.__shipDrawSourceY[index] ?? 0, alpha: target.__shipDrawAlphas[index] ?? 0 });
           groups.set(source, values);
         });
         const sheetDraws = [...groups.values()].sort((a, b) => b.length - a.length)[0] ?? [];
-        return { rotations: target.__shipDrawRotations.slice(-6), alphas: sheetDraws };
+        const rows = [...new Set(sheetDraws.map((draw) => draw.y))].sort((a, b) => a - b);
+        const shieldY = rows[1];
+        const shieldDraws = sheetDraws.filter((draw) => draw.y === shieldY);
+        return { rotations: target.__shipDrawRotations.slice(-6), shieldAlphas: shieldDraws.map((draw) => draw.alpha), sheetRowCount: rows.length };
       });
       check(draws.rotations.length === 6, `${preset} should compose all six independently upgradeable ship layers.`);
-      check(draws.alphas.length >= 6 && draws.alphas.every((alpha) => Math.abs(alpha - 1) < 0.001), `${preset} ship sheet layers, including the full-health shield, should draw at full opacity.`);
+      check(draws.sheetRowCount === 6, `${preset} should draw all six distinct ship-sheet component rows.`);
+      check(draws.shieldAlphas.length > 0 && draws.shieldAlphas.every((alpha) => Math.abs(alpha - 1) < 0.001), `${preset} shield sprite should use full opacity at full shield integrity.`);
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
 
       check((await page.locator('#telemetry').textContent())?.includes('View: TOP-DOWN') === true, `${preset} should render the single top-down sheet while banking.`);
