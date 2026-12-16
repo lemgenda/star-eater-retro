@@ -56,7 +56,7 @@ describe('ready pilot navigation', () => {
     expect(links).toHaveLength(2);
     for (const link of links) {
       expect(link.getAttribute('target')).toBe('_blank');
-      expect(link.getAttribute('rel')?.split(/\\s+/)).toContain('noopener');
+      expect(link.getAttribute('rel')?.split(/\s+/)).toContain('noopener');
     }
   });
 
