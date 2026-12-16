@@ -22,12 +22,9 @@ export {
   SHIP_LAYER_IDS,
   LAYER_COLOUR,
   variationFor,
-  type LayerColour,
-  type LayerAnimation,
   type MountModuleId,
   type ShipLayer,
   type ShipLayerId,
-  type ShipModule,
 } from '../../../shared/ship-presentation.ts';
 
 const endless = (world: World): boolean => world.run.mode === 'endless';
