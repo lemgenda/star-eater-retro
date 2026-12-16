@@ -2,7 +2,7 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-16 (23:35 CET)  
+**Last updated:** 2026-12-16 (23:55 CET)  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
 **Current gate:** PRs #57, #59, #60, and #61 are merged. PR #62 (Futuristic shield opacity parity) is in progress.
@@ -25,9 +25,9 @@ This document is the continuation point for the ship architecture, appearance, r
 - **Working branch:** `fix/futuristic-sandbox-layer-visibility`
 - **Finding:** production `PlayerPainter` renders the Futuristic shield sprite with `globalAlpha = shieldIntegrity`, but the sandbox multiplied integrity by an extra `0.65`. The same full-health shield therefore appeared 35% dimmer in the sandbox.
 - **Implementation in progress:** removed the extra multiplier so the sandbox matches production's shield opacity rule. Extended the browser gate to record canvas draw alpha and assert the Futuristic shield row is fully opaque at full shield integrity.
-- **Validation status:** the first browser assertion was brittle because it treated the sixth offscreen-canvas draw as the shield. Grouping by source canvas was still too broad because all six ship components are cropped from the same canvas. Updated instrumentation to record each draw's source Y coordinate, identify the six distinct sheet rows, and assert opacity specifically for row 1 (the shield). The Markdown heading lint issue was also corrected. Re-run CI on the latest head.
+- **Validation status:** the first browser assertion was brittle because it treated the sixth offscreen-canvas draw as the shield. Grouping by source canvas was still too broad because all six ship components are cropped from the same canvas. Updated instrumentation to record each draw's source Y coordinate, identify the six distinct sheet rows, and assert opacity specifically for row 1 (the shield). The latest CI run then exposed a TypeScript strict-indexing error: `args[1]` is possibly undefined even after the drawImage overload-length check. The instrumentation now explicitly falls back to `0` for that indexed argument. Re-run CI on the latest head.
 
-**Next action:** run full validation for PR #62, inspect browser gate results, then continue the Futuristic six-component runtime parity audit.
+**Next action:** run full validation for PR #62 after the strict-indexing fix, inspect browser gate results, then continue the Futuristic six-component runtime parity audit.
 
 ---
 
