@@ -1068,7 +1068,10 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
       if (/^#[0-9a-f]{6}$/i.test(imported.appearance.hullColor || '')) document.getElementById('hullColor').value = imported.appearance.hullColor;
       if (/^#[0-9a-f]{6}$/i.test(imported.appearance.decalColor || '')) document.getElementById('decalColor').value = imported.appearance.decalColor;
       document.getElementById('decalNone').checked = Boolean(imported.appearance.decalNone);
-      if (['sprite', 'css'].includes(imported.appearance.shieldSource)) {\n        const bucket = ['white', 'black', 'cherry', 'blue'].includes(imported.chassisPreset) ? imported.chassisPreset : '8bit';\n        assetMapperSettings[bucket].shieldSource = imported.appearance.shieldSource;\n      }
+      if (['sprite', 'css'].includes(imported.appearance.shieldSource)) {
+        const bucket = ['white', 'black', 'cherry', 'blue'].includes(imported.chassisPreset) ? imported.chassisPreset : '8bit';
+        assetMapperSettings[bucket].shieldSource = imported.appearance.shieldSource;
+      }
     }
     updateChassisPresetVisibility();
     applyAssetMapperSettings(getActiveBucketKey());
