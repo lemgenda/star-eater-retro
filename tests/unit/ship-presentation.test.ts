@@ -81,6 +81,7 @@ describe('shared ship presentation contract', () => {
       beamVisible: false,
       blasterVisible: false,
       shieldVisible: false,
+      ionCoreRank: 9,
       thrusting: false,
       hullHit: true,
       beamAnimation: 'locked',
@@ -89,7 +90,7 @@ describe('shared ship presentation contract', () => {
     expect(byId['engineGlow']).toMatchObject({ visible: false, animation: 'idle' });
     expect(byId['beamWeapon']).toMatchObject({ visible: false, animation: 'locked' });
     expect(byId['projectileWeapon']?.visible).toBe(false);
-    expect(byId['ionCore']?.visible).toBe(true);
+    expect(byId['ionCore']).toMatchObject({ visible: true, variation: 9 });
     expect(byId['hull']?.animation).toBe('hit');
     expect(byId['shield']?.visible).toBe(false);
   });
