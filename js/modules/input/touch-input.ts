@@ -36,6 +36,8 @@ export class TouchInput {
   #pointer: number | null = null;
   #origin = { x: 0, y: 0 };
   #originFrame: number | null = null;
+  #originReady = false;
+  #lastPointerEvent: PointerEvent | null = null;
   #move = { x: 0, y: 0 };
   #shield = false;
   #ion = false;
@@ -79,17 +81,26 @@ export class TouchInput {
       this.#originFrame = null;
       const rect = this.#els.stick.getBoundingClientRect();
       this.#origin = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+      this.#originReady = true;
+      if (this.#pointer !== null && this.#lastPointerEvent) this.#applyMove(this.#lastPointerEvent);
     });
   };
 
   readonly #onDown = (event: PointerEvent): void => {
     this.#pointer = event.pointerId;
+    this.#lastPointerEvent = event;
     this.#els.stick.setPointerCapture(event.pointerId);
     this.#onMove(event);
   };
 
   readonly #onMove = (event: PointerEvent): void => {
     if (event.pointerId !== this.#pointer) return;
+    this.#lastPointerEvent = event;
+    if (!this.#originReady) return;
+    this.#applyMove(event);
+  };
+
+  #applyMove(event: PointerEvent): void {
     const dx = (event.clientX - this.#origin.x) / STICK_RADIUS;
     const dy = (event.clientY - this.#origin.y) / STICK_RADIUS;
     const len = Math.hypot(dx, dy);
@@ -101,6 +112,7 @@ export class TouchInput {
   readonly #onUp = (event: PointerEvent): void => {
     if (event.pointerId !== this.#pointer) return;
     this.#pointer = null;
+    this.#lastPointerEvent = null;
     this.#move = { x: 0, y: 0 };
     this.#els.knob.style.translate = '0 0';
   };
