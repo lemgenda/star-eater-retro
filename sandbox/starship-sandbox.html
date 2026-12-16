@@ -300,6 +300,7 @@
     <button type="button" class="acc-head"><span>3. Ship Geometry & Mount Positions</span><span>▼</span></button>
     <div class="acc-body">
       <div style="font-size:10px;color:#94a3b8;">Positions are normalized to ship size. Mirrored mounts stay symmetric.</div>
+      <div class="row"><label for="mountStyle">Mount geometry style</label><select id="mountStyle"><option value="retro">Retro</option><option value="modern">Modern</option><option value="futuristic">Futuristic</option></select></div>
       <div class="row"><label for="mountNoseX">Nose blasters X</label><input type="range" id="mountNoseX" min="-0.5" max="0.5" step="0.01" value="0.22"><span class="val" id="val-mountNoseX">0.22</span></div>
       <div class="row"><label for="mountNoseY">Nose blasters Y</label><input type="range" id="mountNoseY" min="-0.5" max="0.5" step="0.01" value="0.07"><span class="val" id="val-mountNoseY">0.07</span></div>
       <div class="row"><label for="mountWingX">Inner wing X</label><input type="range" id="mountWingX" min="-0.5" max="0.5" step="0.01" value="-0.06"><span class="val" id="val-mountWingX">-0.06</span></div>
@@ -528,20 +529,9 @@ function applyAppearanceDefaults() {
     assetMapperSettings[design].shieldScale = shield.scale * 100;
   }
 
-  const retro = shipAppearanceDefaults.mounts.retro;
-  const mountDefaults = {
-    mountNoseX: retro.modules.noseBlasters[0].x,
-    mountNoseY: Math.abs(retro.modules.noseBlasters[0].y),
-    mountWingX: retro.modules.innerWingBlasters[0].x,
-    mountWingY: Math.abs(retro.modules.innerWingBlasters[0].y),
-    mountThirdX: retro.modules.thirdNoseBlaster[0].x,
-    mountEmitterX: retro.modules.noseEmitter[0].x,
-    mountTipX: retro.modules.wingTipLasers[0].x,
-    mountTipY: Math.abs(retro.modules.wingTipLasers[0].y),
-    mountEngineX: retro.engine.x,
-    mountEngineY: retro.engine.y
-  };
-  applyMountSettings(mountDefaults);
+  activeMountStyle = 'retro';
+  document.getElementById('mountStyle').value = activeMountStyle;
+  applyMountSettings(mountSettingsByStyle[activeMountStyle]);
 }
 
 function mirroredMount(x, y) {
@@ -561,7 +551,27 @@ function buildMountTable(settings) {
   };
 }
 
+function mountSettingsFromTable(table) {
+  return {
+    mountNoseX: table.modules.noseBlasters[0].x,
+    mountNoseY: Math.abs(table.modules.noseBlasters[0].y),
+    mountWingX: table.modules.innerWingBlasters[0].x,
+    mountWingY: Math.abs(table.modules.innerWingBlasters[0].y),
+    mountThirdX: table.modules.thirdNoseBlaster[0].x,
+    mountEmitterX: table.modules.noseEmitter[0].x,
+    mountTipX: table.modules.wingTipLasers[0].x,
+    mountTipY: Math.abs(table.modules.wingTipLasers[0].y),
+    mountEngineX: table.engine.x,
+    mountEngineY: table.engine.y
+  };
+}
+const mountSettingsByStyle = Object.fromEntries(
+  Object.entries(shipAppearanceDefaults.mounts).map(([style, table]) => [style, mountSettingsFromTable(table)])
+);
+let activeMountStyle = 'retro';
+
 function buildPresetConfig() {
+  mountSettingsByStyle[activeMountStyle] = readMountSettings();
   const assignments = {};
   Object.keys(sheetCache).forEach(key => {
     assignments[key] = { top: sheetCache[key].top?.name || null };
@@ -578,7 +588,7 @@ function buildPresetConfig() {
       shieldSource: document.getElementById('shieldSource').value
     },
     flight: readFlightSettings(),
-    mounts: readMountSettings(),
+    mounts: mountSettingsByStyle,
     settings: Object.fromEntries(Object.entries(assetMapperSettings).map(([key, value]) => [key, { ...value }])),
     assignments
   };
@@ -620,7 +630,14 @@ function restoreSavedPresetConfig() {
     const savedDesign = legacyDesigns[saved.chassisPreset] || saved.chassisPreset;
     if (Object.hasOwn(PRESET_META, savedDesign)) document.getElementById('chassisPreset').value = savedDesign;
     if (saved.flight) applyFlightSettings(saved.flight);
-    if (saved.mounts) applyMountSettings(saved.mounts);
+    if (saved.mounts) {
+      if (['retro', 'modern', 'futuristic'].every(style => saved.mounts[style])) {
+        Object.assign(mountSettingsByStyle, saved.mounts);
+      } else {
+        for (const style of ['retro', 'modern', 'futuristic']) mountSettingsByStyle[style] = { ...saved.mounts };
+      }
+      applyMountSettings(mountSettingsByStyle[activeMountStyle]);
+    }
     if (saved.appearance) {
       if (/^#[0-9a-f]{6}$/i.test(saved.appearance.hullColor || '')) document.getElementById('hullColor').value = saved.appearance.hullColor;
       if (/^#[0-9a-f]{6}$/i.test(saved.appearance.decalColor || '')) document.getElementById('decalColor').value = saved.appearance.decalColor;
@@ -963,8 +980,10 @@ document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click
         yOffset: sourceShield.shieldY
       };
     }
-    const mountSettings = readMountSettings();
-    const mountTable = buildMountTable(mountSettings);
+    mountSettingsByStyle[activeMountStyle] = readMountSettings();
+    const mounts = Object.fromEntries(
+      ['retro', 'modern', 'futuristic'].map(style => [style, buildMountTable(mountSettingsByStyle[style])])
+    );
     const gameConfig = {
       version: 1,
       defaults: {
@@ -974,7 +993,7 @@ document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click
         decalColor: document.getElementById('decalNone').checked ? null : document.getElementById('decalColor').value
       },
       futuristic: { sheets, orientations, keyThresholds, shields },
-      mounts: { retro: mountTable, modern: mountTable, futuristic: mountTable }
+      mounts
     };
     parseShipAppearanceConfig(gameConfig);
     const blob = new Blob([JSON.stringify(gameConfig, null, 2)], { type: 'application/json' });
@@ -1059,6 +1078,13 @@ document.getElementById('resetPresetConfigBtn').addEventListener('click', () => 
   loadBundledAssets();
   document.getElementById('presetConfigStatus').textContent = 'Saved configuration reset';
   renderFileMapper();
+});
+
+document.getElementById('mountStyle').addEventListener('change', e => {
+  mountSettingsByStyle[activeMountStyle] = readMountSettings();
+  activeMountStyle = e.target.value;
+  applyMountSettings(mountSettingsByStyle[activeMountStyle]);
+  persistPresetConfig();
 });
 
 document.getElementById('chassisPreset').addEventListener('change', e => {
