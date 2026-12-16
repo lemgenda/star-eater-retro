@@ -66,4 +66,24 @@ describe('asset manifest', () => {
   it('names each reference file that exists', () => {
     for (const a of manifest.assets) for (const ref of a.usageReferences) expect(existsSync(join(ROOT, ref)), `${a.path} -> ${ref}`).toBe(true);
   });
+
+  it('flags every asset with an unrecorded licence for owner review', () => {
+    for (const asset of manifest.assets) {
+      if (asset.license === null) {
+        expect(asset.replacementStatus, asset.path).toBe('needs-licence');
+      }
+      if (asset.replacementStatus === 'needs-licence') {
+        expect(asset.license, asset.path).toBeNull();
+      }
+    }
+  });
+
+  it('keeps badge icons with unknown provenance flagged for licence review', () => {
+    const badgeIcons = manifest.assets.filter((asset) => asset.path.startsWith('assets/images/badge-icons/'));
+    expect(badgeIcons).toHaveLength(32);
+    for (const asset of badgeIcons) {
+      expect(asset.license, asset.path).toBeNull();
+      expect(asset.replacementStatus, asset.path).toBe('needs-licence');
+    }
+  });
 });
