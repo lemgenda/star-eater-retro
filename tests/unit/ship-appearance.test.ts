@@ -51,6 +51,13 @@ describe('shared ship appearance configuration', () => {
     }
   });
 
+  it('validates per-design sprite key thresholds', () => {
+    for (const design of ['white', 'black', 'blue', 'cherry'] as const) {
+      expect(shipAppearanceConfig.futuristic.keyThresholds[design]).toBeGreaterThanOrEqual(0);
+      expect(shipAppearanceConfig.futuristic.keyThresholds[design]).toBeLessThanOrEqual(80);
+    }
+  });
+
   it('keeps shield presentation inside the sandbox control range', () => {
     expect(shipAppearanceConfig.futuristic.shield.scale).toBeGreaterThanOrEqual(0.8);
     expect(shipAppearanceConfig.futuristic.shield.scale).toBeLessThanOrEqual(2);
