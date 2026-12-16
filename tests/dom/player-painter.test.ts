@@ -12,6 +12,12 @@ import { newWorld } from '../helpers/world.ts';
 class LoadedSprites extends SpriteCache {
   readonly tints: string[] = [];
 
+  // These outline tests cover the shaded Modern hull sprite path. Retro now
+  // draws its hull directly with canvas primitives and must not request it.
+  override get style() {
+    return 'modern' as const;
+  }
+
   override get(name: string, color: string): HTMLCanvasElement {
     this.tints.push(`${name}:${color}`);
     return document.createElement('canvas');
