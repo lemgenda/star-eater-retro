@@ -128,6 +128,16 @@ describe('ShipColourPicker', () => {
     expect(picker.update()).toEqual({ futuristicDesign: 'cherry' });
   });
 
+  it('also exposes fixed Futuristic designs to a Moderator with style access', () => {
+    document.body.dataset['style'] = 'futuristic';
+    const picker = new ShipColourPicker();
+    picker.show(profile('moderator', null, null, { futuristicDesign: 'black' }));
+    expect(byId('ship-futuristic-design-field', HTMLElement).hidden).toBe(false);
+    expect(byId('ship-futuristic-design', HTMLSelectElement).value).toBe('black');
+    byId('ship-futuristic-design', HTMLSelectElement).value = 'white';
+    expect(picker.update()).toEqual({ futuristicDesign: 'white' });
+  });
+
   it('locks the free pickers for a tourist', () => {
     new ShipColourPicker().show(profile('tourist'));
     expect(byId('ship-base-custom', HTMLInputElement).disabled).toBe(true);
