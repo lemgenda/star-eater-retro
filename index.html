@@ -27,7 +27,7 @@
     <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-SPWj_A93.png">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-BdRIi3u3.js"></script>
+    <script type="module" crossorigin src="./js/main-BLnXd2QH.js"></script>
     <link rel="stylesheet" crossorigin href="./css/main-CIcE-6IZ.css">
   </head>
   <body>
@@ -281,7 +281,7 @@
         <h2 id="warp-title" data-i18n="warp.heading">Warp</h2>
         <p class="field">
           <label for="warp-level" data-i18n="warp.level">Level to jump to</label>
-          <input id="warp-level" name="level" type="number" min="1" step="1" inputmode="numeric" required>
+          <input id="warp-level" name="level" type="number" min="1" step="1" inputmode="numeric" autocomplete="off" required>
         </p>
         <p class="form-error" id="warp-error" role="alert"></p>
         <div class="modal-actions">
@@ -523,11 +523,11 @@
           </p>
           <p class="field">
             <label for="profile-country" data-i18n="profile.country">Country</label>
-            <select id="profile-country" name="country" autocomplete="country"></select>
+            <select id="profile-country" name="country" autocomplete="country-name"></select>
           </p>
           <p class="field">
             <label for="profile-locale" data-i18n="profile.locale">Email language</label>
-            <select id="profile-locale" name="locale">
+            <select id="profile-locale" name="locale" autocomplete="language">
               <option value="en" lang="en">English</option>
               <option value="hr" lang="hr">Hrvatski</option>
             </select>
@@ -537,11 +537,11 @@
             <span class="ship-preview" id="ship-preview" aria-hidden="true"><span class="ship-preview-hull"></span><span class="ship-preview-decal"></span></span>
             <p id="ship-base-label" data-i18n="ship.base">Base colour</p>
             <div class="swatches" id="ship-base" role="radiogroup" aria-labelledby="ship-base-label"></div>
-            <p class="field ship-custom"><label for="ship-base-custom" data-i18n="ship.customBase">Custom base colour</label> <input id="ship-base-custom" type="color" value="#dcc300"></p>
+            <p class="field ship-custom"><label for="ship-base-custom" data-i18n="ship.customBase">Custom base colour</label> <input id="ship-base-custom" type="color" value="#dcc300" autocomplete="off"></p>
             <p id="ship-decal-label" data-i18n="ship.decal">Decal colour</p>
             <div class="swatches" id="ship-decal" role="radiogroup" aria-labelledby="ship-decal-label"></div>
-            <p class="field ship-custom"><label for="ship-decal-custom" data-i18n="ship.customDecal">Custom decal colour</label> <input id="ship-decal-custom" type="color" value="#f3f5f7"></p>
-            <p class="field" id="ship-futuristic-design-field" hidden><label for="ship-futuristic-design" data-i18n="ship.design">Futuristic ship design</label> <select id="ship-futuristic-design" name="futuristicDesign"><option value="white" data-i18n="ship.design.white">White and gunmetal</option><option value="black" data-i18n="ship.design.black">Black and gold</option><option value="blue" data-i18n="ship.design.blue">Blue and orange</option><option value="cherry" data-i18n="ship.design.cherry">Cherry red and chrome</option></select></p>
+            <p class="field ship-custom"><label for="ship-decal-custom" data-i18n="ship.customDecal">Custom decal colour</label> <input id="ship-decal-custom" type="color" value="#f3f5f7" autocomplete="off"></p>
+            <p class="field" id="ship-futuristic-design-field" hidden><label for="ship-futuristic-design" data-i18n="ship.design">Futuristic ship design</label> <select id="ship-futuristic-design" name="futuristicDesign" autocomplete="off"><option value="white" data-i18n="ship.design.white">White and gunmetal</option><option value="black" data-i18n="ship.design.black">Black and gold</option><option value="blue" data-i18n="ship.design.blue">Blue and orange</option><option value="cherry" data-i18n="ship.design.cherry">Cherry red and chrome</option></select></p>
             <p class="note" id="ship-note"></p>
             <p class="note" id="ship-outline-note"></p>
           </fieldset>
@@ -658,7 +658,7 @@
             <h3 data-i18n="staff.users">Players</h3>
             <p class="field">
               <label for="staff-query" data-i18n="staff.query">Nickname starts with (admins: or an exact email)</label>
-              <input id="staff-query" name="q" type="search" maxlength="64" spellcheck="false">
+              <input id="staff-query" name="q" type="search" maxlength="64" autocomplete="off" spellcheck="false">
             </p>
             <div class="modal-actions">
               <button type="submit" class="button" data-i18n="staff.search">Search</button>
@@ -674,11 +674,11 @@
             <form class="auth-form-inner" id="staff-ban-form">
               <p class="field">
                 <label for="staff-ban-reason" data-i18n="staff.banReason">Ban reason (shown to the player)</label>
-                <input id="staff-ban-reason" name="reason" type="text" required minlength="3" maxlength="200">
+                <input id="staff-ban-reason" name="reason" type="text" required minlength="3" maxlength="200" autocomplete="off">
               </p>
               <p class="field">
                 <label for="staff-ban-days" data-i18n="staff.banDays">Days (empty for a permanent ban)</label>
-                <input id="staff-ban-days" name="days" type="number" min="1" max="365" step="1">
+                <input id="staff-ban-days" name="days" type="number" min="1" max="365" step="1" autocomplete="off">
               </p>
               <div class="modal-actions">
                 <button type="submit" class="button button-danger" data-i18n="staff.ban">Ban</button>
@@ -690,7 +690,7 @@
             <form class="auth-form-inner" id="staff-role-form" data-admin>
               <p class="field">
                 <label for="staff-role" data-i18n="staff.role">Role</label>
-                <select id="staff-role" name="role">
+                <select id="staff-role" name="role" autocomplete="off">
                   <option value="player" data-i18n="staff.rolePlayer">Player</option>
                   <option value="moderator" data-i18n="auth.tier.moderator">Moderator</option>
                   <option value="admin" data-i18n="auth.tier.admin">Admin</option>
@@ -722,7 +722,7 @@
             <h3 data-i18n="staff.invite">Invite a player</h3>
             <p class="field">
               <label for="staff-invite-email" data-i18n="auth.email">Email</label>
-              <input id="staff-invite-email" name="email" type="email" required maxlength="254" spellcheck="false">
+              <input id="staff-invite-email" name="email" type="email" required maxlength="254" autocomplete="email" spellcheck="false">
             </p>
             <div class="modal-actions">
               <button type="submit" class="button" data-i18n="staff.sendInvite">Send invitation</button>
