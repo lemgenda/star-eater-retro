@@ -197,6 +197,9 @@ async function sandbox(browser: Browser): Promise<void> {
     const setRange = async (id: string, value: string): Promise<void> => page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = next; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value);
     const check = (condition: boolean, message: string): void => { if (!condition) problems.push(`${label}: ${message}`); };
     const waitForActiveSheets = async (): Promise<void> => { await page.waitForFunction(() => ['top', 'left', 'right'].every((slot) => document.querySelectorAll(`#file-list .mini-btn.active[data-slot="${slot}"]`).length === 1), { timeout: 30000 }); };
+    // The game default is configured as Retro. Select Futuristic explicitly
+    // before testing its chassis and colour-control visibility contract.
+    await choose('visualStyle', '3d');
     await waitForActiveSheets();
 
     check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
