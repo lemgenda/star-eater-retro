@@ -365,7 +365,7 @@ import shipFlightConfig from '../data/ship-flight.json';
 import { shipAppearanceConfig as shipAppearanceDefaults, parseShipAppearanceConfig } from '../shared/ship-appearance.ts';
 import { buildShipPresentation } from '../shared/ship-presentation.ts';
 
-import { beamWeapon as drawBeamWeapon, engine as drawEngine, engineGlow as drawEngineGlow, ionCore as drawIonCore, projectileWeapon as drawProjectileWeapon, shield as drawShipShield } from '../js/modules/render/ship-module-painter.ts';
+import { beamWeapon as drawBeamWeapon, engine as drawEngine, engineGlow as drawEngineGlow, ionCore as drawIonCore, projectileWeapon as drawProjectileWeapon, retroHull as drawRetroHull, shield as drawShipShield } from '../js/modules/render/ship-module-painter.ts';
 
 const SLIDERS = [
   { group: '4. Core Ship Modules', items: [
@@ -1719,26 +1719,13 @@ function loop(now) {
     // Sheet Orientation is applied locally to the base hull sprite only.
     ctx.translate(ship.x, ship.y);
     ctx.rotate(ship.angle - Math.PI / 2);
+    const hullSize = 86 + presentationById.hull.variation * 2.2;
 
     if (vStyle === '8bit') {
-      const unit = 6;
-      const pixel = (x, y, w, h) => ctx.fillRect(Math.round(x / unit) * unit, Math.round(y / unit) * unit, w, h);
       const bankX = 1 - Math.abs(ship.bank) * 0.2;
       ctx.scale(bankX, 1);
-      ctx.fillStyle = hullColor;
-      ctx.strokeStyle = 'rgba(0,0,0,0.75)';
-      ctx.lineWidth = 2;
-      pixel(-6, -30, 12, 36);
-      pixel(-3, -36, 6, 6);
-      pixel(-24, -12, 18, 12);
-      pixel(6, -12, 18, 12);
-      pixel(-30, -6, 6, 12);
-      pixel(24, -6, 6, 12);
-      pixel(-12, 6, 24, 12);
-      if (state.hull >= 4) { pixel(-18, -24, 6, 12); pixel(12, -24, 6, 12); }
-      if (state.hull >= 7) { pixel(-18, 12, 6, 6); pixel(12, 12, 6, 6); }
+      drawRetroHull(ctx, hullSize, hullColor, presentationById.hull.variation);
     } else if (useSpriteSheet) {
-      const hullSize = 86 + presentationById.hull.variation * 2.2;
       // Place Futuristic layers from the same configured mounts as production.
       // The canvas is rotated by -PI/2 above, so ship-space anchors map to
       // (-y, x), matching PlayerPainter's sheet offsets.
