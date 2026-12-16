@@ -185,7 +185,7 @@ async function sandbox(browser: Browser): Promise<void> {
         if (rotations.length > 1200) rotations.splice(0, rotations.length - 1200);
         target.__shipDrawRotations = rotations;
       }
-      return drawImage.call(this, image, ...args);
+      return Reflect.apply(drawImage, this, [image, ...args]) as void;
     };
   });
   try {
