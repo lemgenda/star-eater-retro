@@ -103,7 +103,7 @@ export class HangarModal {
         ['hangar.badge', badge === undefined ? '-' : `${badge}: ${t(earned ? 'hangar.earned' : 'hangar.locked')}`, earned],
       ];
       for (const [label, value, highlighted] of values) {
-        metrics.append(make('dt', t(label)), make('dd', value, highlighted ? 'badge-earned' : undefined));
+        metrics.append(make('dt', this.#label(label)), make('dd', value, highlighted ? 'badge-earned' : undefined));
       }
       card.append(metrics);
       tracks.append(card);
