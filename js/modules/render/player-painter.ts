@@ -81,17 +81,21 @@ export class PlayerPainter {
     if (!blinking) {
       this.#nozzle(f, p, pl.facing, pl.thrust, size);
       this.#brakeNozzles(f, p, pl.facing, pl.braking, size);
-      this.#layers(f.ctx, layers, p, pl.facing, size, look, world);
+      this.#layers(f.ctx, layers, p, pl.facing, size, look, world, pl.health === null || pl.health.shieldMax <= 0 ? 1 : pl.health.shield / pl.health.shieldMax);
     }
     const shieldLayer = layers.find((l) => l.id === 'shield');
     if (shieldLayer?.visible === true) {
       const power = world.powers.shield;
-      shield(f, shieldLayer, p, world.config.rules.powerups.shield.radius, power.status === 'active' ? power.remaining : Infinity);
+      const integrity = pl.health === null || pl.health.shieldMax <= 0 ? 1 : pl.health.shield / pl.health.shieldMax;
+      const futuristicSpriteShield = this.#sprites.style === 'futuristic' && shipAppearanceConfig.futuristic.shields[look.futuristicDesign].source === 'sprite';
+      if (!futuristicSpriteShield) {
+        shield(f, shieldLayer, p, world.config.rules.powerups.shield.radius, power.status === 'active' ? power.remaining : Infinity, this.#sprites.style, integrity);
+      }
     }
   }
 
   /** Every visible layer but the shield, back to front, in ship space. */
-  #layers(ctx: CanvasRenderingContext2D, layers: readonly ShipLayer[], p: Vec2, facing: number, size: number, look: ShipLook, world: World): void {
+  #layers(ctx: CanvasRenderingContext2D, layers: readonly ShipLayer[], p: Vec2, facing: number, size: number, look: ShipLook, world: World, shieldIntegrity: number): void {
     const frame: LayerFrame = { ctx, mounts: MOUNT_TABLES[this.#sprites.style], size };
     ctx.save();
     ctx.translate(p.x, p.y);
@@ -101,7 +105,7 @@ export class PlayerPainter {
       const view = this.#bankView(world, facing);
       const sheet = this.#futuristicSheets.get(look.futuristicDesign, view);
       if (sheet !== null) {
-        this.#drawFuturisticLayers(ctx, sheet, layers, size, world, look.futuristicDesign);
+        this.#drawFuturisticLayers(ctx, sheet, layers, size, world, look.futuristicDesign, shieldIntegrity);
         ctx.restore();
         return;
       }
@@ -133,6 +137,7 @@ export class PlayerPainter {
     size: number,
     world: World,
     design: FuturisticShipDesign,
+    shieldIntegrity: number,
   ): void {
     const variation = (id: ShipLayerId): number => layers.find((layer) => layer.id === id)?.variation ?? 1;
     const visible = (id: ShipLayerId): boolean => layers.find((layer) => layer.id === id)?.visible === true;
@@ -170,7 +175,10 @@ export class PlayerPainter {
     drawFuturisticSheetLayer(ctx, sheet, 5, Math.max(1, ionVariation), size * 0.36);
     if (visible('shield') && shipAppearanceConfig.futuristic.shields[design].source === 'sprite') {
       const shieldSettings = shipAppearanceConfig.futuristic.shields[design];
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, shieldIntegrity));
       drawFuturisticSheetLayer(ctx, sheet, 1, variation('shield'), size * shieldSettings.scale, 0, shieldSettings.yOffset);
+      ctx.restore();
     }
     ctx.restore();
   }
