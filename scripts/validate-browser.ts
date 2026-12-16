@@ -159,6 +159,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 15, { timeout: 30000 });
     const hidden = async (id: string): Promise<boolean> => page.locator(`#${id}`).evaluate((el) => (el as HTMLElement).hidden);
     const choose = async (id: string, value: string): Promise<void> => page.locator(`#${id}`).selectOption(value);
+    const setRange = async (id: string, value: string): Promise<void> => page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = String(next); input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value);
     const check = async (condition: boolean, message: string): Promise<void> => { if (!condition) problems.push(`${label}: ${message}`); };
 
     await check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
@@ -170,8 +171,8 @@ async function sandbox(browser: Browser): Promise<void> {
     for (const [preset, orientation] of Object.entries(expected)) {
       await choose('chassisPreset', preset);
       await choose('orientation', orientation);
-      await page.locator('#shieldY').fill(preset === 'white' ? '12' : '0');
-      await page.locator('#shieldScale').fill(preset === 'cherry' ? '160' : '145');
+      await setRange('shieldY', preset === 'white' ? '12' : '0');
+      await setRange('shieldScale', preset === 'cherry' ? '160' : '145');
       await page.locator('#showCrosshair').setChecked(preset === 'black');
       await page.locator('#orientation').dispatchEvent('change');
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
