@@ -1719,13 +1719,13 @@ function loop(now) {
     // Sheet Orientation is applied locally to the base hull sprite only.
     ctx.translate(ship.x, ship.y);
     ctx.rotate(ship.angle - Math.PI / 2);
+    const hullSize = 86 + presentationById.hull.variation * 2.2;
 
     if (vStyle === '8bit') {
       const bankX = 1 - Math.abs(ship.bank) * 0.2;
       ctx.scale(bankX, 1);
       drawRetroHull(ctx, hullSize, hullColor, presentationById.hull.variation);
     } else if (useSpriteSheet) {
-      const hullSize = 86 + presentationById.hull.variation * 2.2;
       // Place Futuristic layers from the same configured mounts as production.
       // The canvas is rotated by -PI/2 above, so ship-space anchors map to
       // (-y, x), matching PlayerPainter's sheet offsets.
