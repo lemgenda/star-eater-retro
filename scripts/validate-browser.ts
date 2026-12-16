@@ -232,16 +232,24 @@ async function sandbox(browser: Browser): Promise<void> {
     const setRange = async (id: string, value: string): Promise<void> => page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = next; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value);
     const check = (condition: boolean, message: string): void => { if (!condition) problems.push(`${label}: ${message}`); };
     const waitForActiveSheets = async (): Promise<void> => { await page.waitForFunction(() => document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1, { timeout: 30000 }); };
+    const openAccordion = async (heading: string): Promise<void> => {
+      const head = page.locator('.acc-head').filter({ hasText: heading });
+      await head.evaluate((el) => {
+        const sidebar = document.querySelector('#sidebar');
+        sidebar?.querySelectorAll('.acc-item').forEach((item) => item.classList.remove('open'));
+        el.parentElement?.classList.add('open');
+      });
+    };
     // Style and chassis controls live in the first accordion. Open it before
     // selecting Futuristic so Playwright interacts with visible controls.
-    await page.locator('.acc-head').filter({ hasText: '1. Style, Colors & 0G Physics' }).click();
+    await openAccordion('1. Style, Colors & 0G Physics');
     // The game default is configured as Retro. Select Futuristic explicitly
     // before testing its chassis and colour-control visibility contract.
     await choose('visualStyle', '3d');
     await waitForActiveSheets();
     // Drone controls live inside a collapsed accordion; open it before using
     // the visible UI controls to isolate the shield-opacity test.
-    await page.locator('.acc-head').filter({ hasText: '4. Showcase & Enemy Drones' }).click();
+    await openAccordion('4. Showcase & Enemy Drones');
     // The sandbox starts three hostile drones automatically. Remove them before
     // checking full-health shield opacity so their attacks cannot deplete the
     // shield while the browser gate samples the live canvas.
