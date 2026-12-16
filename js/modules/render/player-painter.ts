@@ -101,7 +101,7 @@ export class PlayerPainter {
       const view = this.#bankView(world, facing);
       const sheet = this.#futuristicSheets.get(look.futuristicDesign, view);
       if (sheet !== null) {
-        this.#drawFuturisticLayers(ctx, sheet, layers, size, world);
+        this.#drawFuturisticLayers(ctx, sheet, layers, size, world, look.futuristicDesign);
         ctx.restore();
         return;
       }
@@ -132,6 +132,7 @@ export class PlayerPainter {
     layers: readonly ShipLayer[],
     size: number,
     world: World,
+    design: FuturisticShipDesign,
   ): void {
     const variation = (id: ShipLayerId): number => layers.find((layer) => layer.id === id)?.variation ?? 1;
     const visible = (id: ShipLayerId): boolean => layers.find((layer) => layer.id === id)?.visible === true;
@@ -157,7 +158,7 @@ export class PlayerPainter {
     const beamOffset = sheetOffset(mounts.modules.noseEmitter[0] ?? { x: 0.4, y: 0 }, -0.28);
     drawFuturisticSheetLayer(ctx, sheet, 2, variation('engine'), size * 0.62, engineOffset.x, engineOffset.y);
     ctx.save();
-    if (shipAppearanceConfig.futuristic.orientations[look.futuristicDesign] === 'up') ctx.rotate(Math.PI);
+    if (shipAppearanceConfig.futuristic.orientations[design] === 'up') ctx.rotate(Math.PI);
     drawFuturisticSheetLayer(ctx, sheet, 0, variation('hull'), size);
     ctx.restore();
     if (visible('projectileWeapon')) {
