@@ -41,7 +41,7 @@ export class ApiTransport {
   readonly #fetch: FetchLike;
 
   constructor(baseUrl: string, fetchImpl: FetchLike = (input, init) => fetch(input, init)) {
-    this.#base = baseUrl.replace(/\\/+$/, '');
+    this.#base = baseUrl.replace(/\/+$/, '');
     this.#fetch = fetchImpl;
   }
 
