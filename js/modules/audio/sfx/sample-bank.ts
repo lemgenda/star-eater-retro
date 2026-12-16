@@ -79,8 +79,9 @@ export class SampleBank {
   /** Loads recordings with bounded concurrency; resolves when every attempt has settled. */
   async load(ext: string, fetcher: Fetcher = fetchBytes, files: (name: string, ext: string) => string | undefined = fileUrl): Promise<number> {
     const names = [...new Set([...Object.values(this.#sounds.samples).map((s) => s.file), this.#sounds.thrust.file])];
-    const results: PromiseSettledResult<void>[] = new Array(names.length);
+    const failures: { name: string; reason: unknown }[] = [];
     let next = 0;
+    let loaded = 0;
     const worker = async (): Promise<void> => {
       while (next < names.length) {
         const index = next++;
@@ -91,18 +92,16 @@ export class SampleBank {
           if (url === undefined) throw new Error(`no ${ext} file for ${name}`);
           const bytes = await fetcher(url);
           this.#buffers.set(name, await this.#ctx.decodeAudioData(bytes));
-          results[index] = { status: 'fulfilled', value: undefined };
+          loaded += 1;
         } catch (reason) {
-          results[index] = { status: 'rejected', reason };
+          failures.push({ name, reason });
         }
       }
     };
     const workers = Math.min(MAX_CONCURRENT_LOADS, names.length);
     await Promise.all(Array.from({ length: workers }, () => worker()));
-    let loaded = 0;
-    results.forEach((result, i) => {
-      if (result?.status === 'fulfilled') loaded += 1;
-      else if (result?.status === 'rejected') logger.warning('audio.sampleFailed', { file: names[i], ext, ...errorContext(result.reason) });
+    failures.forEach(({ name, reason }) => {
+      logger.warning('audio.sampleFailed', { file: name, ext, ...errorContext(reason) });
     });
     return loaded;
   }
