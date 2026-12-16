@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD013 MD060 -->
+
 # Asset Inventory
 
 Stage 0 of `docs/modular-ship-prompt-pack.md`, taken on 2026-12-13 at
