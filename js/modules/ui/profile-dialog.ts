@@ -103,6 +103,9 @@ export class ProfileDialog {
 
   #show(profile: Profile): void {
     this.#profile = profile;
+    for (const id of ['password-username', 'email-username', 'mfa-username', 'delete-username']) {
+      input(id).value = profile.email;
+    }
     this.#colours.show(profile);
     this.#o.onProfile?.(profile);
     this.#avatarSeed = profile.avatarSeed;
