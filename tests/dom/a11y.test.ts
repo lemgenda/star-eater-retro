@@ -64,6 +64,12 @@ describe('ready pilot navigation', () => {
     load('index.html');
     const intro = document.querySelector('#intro-form');
     expect(intro?.querySelector('.intro-top-row #intro-hangar')).not.toBeNull();
+    expect([...intro?.querySelectorAll('.intro-top-row button') ?? []].map((button) => button.id)).toEqual([
+      'intro-profile',
+      'intro-hangar',
+      'intro-signin',
+      'intro-signout',
+    ]);
     expect(intro?.querySelector('.intro-endless-actions #intro-endless')).not.toBeNull();
     expect(intro?.querySelector('.intro-campaign-button')).not.toBeNull();
     expect(intro?.querySelector('.intro-tool-row #intro-settings')).not.toBeNull();
