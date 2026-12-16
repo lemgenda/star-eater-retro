@@ -25,7 +25,7 @@ This document is the continuation point for the ship architecture, appearance, r
 - **Working branch:** `fix/futuristic-sandbox-layer-visibility`
 - **Finding:** production `PlayerPainter` renders the Futuristic shield sprite with `globalAlpha = shieldIntegrity`, but the sandbox multiplied integrity by an extra `0.65`. The same full-health shield therefore appeared 35% dimmer in the sandbox.
 - **Implementation in progress:** removed the extra multiplier so the sandbox matches production's shield opacity rule. Extended the browser gate to record canvas draw alpha and assert the Futuristic shield row is fully opaque at full shield integrity.
-- **Validation status:** code and browser assertion are committed on the feature branch; CI/browser run pending.
+- **Validation status:** the first browser assertion was brittle: it treated the sixth offscreen-canvas draw as the shield, but other canvas-backed assets can be drawn in the same frame. Updated instrumentation to group draw calls by their source canvas and validate the six ship-sheet layer draws as a group. The Markdown heading lint issue was also corrected. Re-run CI on the latest head.
 
 **Next action:** run full validation for PR #62, inspect browser gate results, then continue the Futuristic six-component runtime parity audit.
 
