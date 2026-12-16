@@ -148,7 +148,7 @@ export class PlayerPainter {
     if (visible('projectileWeapon')) drawFuturisticSheetLayer(ctx, sheet, 3, variation('projectileWeapon'), size * 0.65, 0, size * 0.16);
     if (visible('beamWeapon')) drawFuturisticSheetLayer(ctx, sheet, 4, variation('beamWeapon'), size * 0.62, 0, size * 0.12);
     drawFuturisticSheetLayer(ctx, sheet, 5, Math.max(1, ionVariation), size * 0.36);
-    if (visible('shield')) drawFuturisticSheetLayer(ctx, sheet, 1, variation('shield'), size * 1.08);
+    if (visible('shield') && shipAppearanceConfig.futuristic.shield.source === 'sprite') {\n      const shieldSettings = shipAppearanceConfig.futuristic.shield;\n      drawFuturisticSheetLayer(ctx, sheet, 1, variation('shield'), size * shieldSettings.scale, 0, shieldSettings.yOffset);\n    }
     ctx.restore();
   }
 
