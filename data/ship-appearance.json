@@ -29,7 +29,7 @@
         "right": "sheet_cherry_chrome_bank_right.png"
       }
     },
-    "shield": {
+    "orientations": {\n      "white": "down",\n      "black": "down",\n      "blue": "down",\n      "cherry": "down"\n    },\n    "shield": {
       "source": "sprite",
       "scale": 1.08,
       "yOffset": 0
