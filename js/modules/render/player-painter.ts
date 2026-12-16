@@ -143,10 +143,26 @@ export class PlayerPainter {
     ctx.save();
     // The sandbox sheets face down-screen; rotate them so ship-space +x is the nose.
     ctx.rotate(-Math.PI / 2);
-    drawFuturisticSheetLayer(ctx, sheet, 2, variation('engine'), size * 0.62, 0, -size * 0.28);
+    const mounts = MOUNT_TABLES.futuristic;
+    const sheetOffset = (point: { readonly x: number; readonly y: number }, legacyNoseOffset: number) => ({
+      x: -point.y * size,
+      y: (point.x + legacyNoseOffset) * size,
+    });
+    const center = (points: readonly { readonly x: number; readonly y: number }[]) => ({
+      x: points.reduce((sum, point) => sum + point.x, 0) / points.length,
+      y: points.reduce((sum, point) => sum + point.y, 0) / points.length,
+    });
+    const engineOffset = sheetOffset(mounts.engine, 0.08);
+    const projectileOffset = sheetOffset(center(mounts.modules.noseBlasters), -0.06);
+    const beamOffset = sheetOffset(mounts.modules.noseEmitter[0] ?? { x: 0.4, y: 0 }, -0.28);
+    drawFuturisticSheetLayer(ctx, sheet, 2, variation('engine'), size * 0.62, engineOffset.x, engineOffset.y);
     drawFuturisticSheetLayer(ctx, sheet, 0, variation('hull'), size);
-    if (visible('projectileWeapon')) drawFuturisticSheetLayer(ctx, sheet, 3, variation('projectileWeapon'), size * 0.65, 0, size * 0.16);
-    if (visible('beamWeapon')) drawFuturisticSheetLayer(ctx, sheet, 4, variation('beamWeapon'), size * 0.62, 0, size * 0.12);
+    if (visible('projectileWeapon')) {
+      drawFuturisticSheetLayer(ctx, sheet, 3, variation('projectileWeapon'), size * 0.65, projectileOffset.x, projectileOffset.y);
+    }
+    if (visible('beamWeapon')) {
+      drawFuturisticSheetLayer(ctx, sheet, 4, variation('beamWeapon'), size * 0.62, beamOffset.x, beamOffset.y);
+    }
     drawFuturisticSheetLayer(ctx, sheet, 5, Math.max(1, ionVariation), size * 0.36);
     if (visible('shield') && shipAppearanceConfig.futuristic.shield.source === 'sprite') {
       const shieldSettings = shipAppearanceConfig.futuristic.shield;
