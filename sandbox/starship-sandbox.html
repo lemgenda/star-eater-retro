@@ -363,7 +363,7 @@ import { stepShipFlight } from '../shared/ship-flight-physics.js';
 import shipFlightConfig from '../data/ship-flight.json';
 import shipAppearanceDefaults from '../data/ship-appearance.json';
 import { buildShipPresentation } from '../shared/ship-presentation.ts';
-import { shipMountToCanvas } from '../shared/ship-mount-geometry.ts';
+
 import { beamWeapon as drawBeamWeapon, engine as drawEngine, engineGlow as drawEngineGlow, projectileWeapon as drawProjectileWeapon, shield as drawShipShield } from '../js/modules/render/ship-module-painter.ts';
 
 const SLIDERS = [
@@ -1669,7 +1669,7 @@ function loop(now) {
       // Place Futuristic layers from the same configured mounts as production.
       // The canvas is rotated by -PI/2 above, so ship-space anchors map to
       // (-y, x), matching PlayerPainter's sheet offsets.
-      const engineAnchor = shipMountToCanvas(activeMountTable.engine, hullSize);
+      const engineAnchor = { x: activeMountTable.engine.x * hullSize, y: activeMountTable.engine.y * hullSize };
       const engineX = -engineAnchor.y;
       const engineY = engineAnchor.x + hullSize * 0.08;
       const nose = activeMountTable.modules.noseBlasters;
