@@ -297,12 +297,10 @@
       <div class="btn-row">
         <button type="button" class="btn" id="exportPresetConfigBtn">Export Workbench Config</button>
         <button type="button" class="btn sec" id="exportGameFlightConfigBtn">Export Game Flight Settings</button>
-        <button type="button" class="btn sec" id="exportGameAppearanceConfigBtn">Export Game Appearance Settings</button>
         <button type="button" class="btn sec" id="importPresetConfigBtn">Import Preset Config</button>
         <input type="file" id="presetConfigInput" accept="application/json,.json" style="display:none;">
       </div>
-      <div class="row" style="justify-content:flex-start;">
-        <button type="button" class="btn sec" id="resetPresetConfigBtn">Reset Saved Config</button>
+      <div class="btn-row">\n        <button type="button" class="btn sec" id="exportGameAppearanceConfigBtn">Export Game Appearance Settings</button>\n      </div>\n      <div class="row" style="justify-content:flex-start;">\n        <button type="button" class="btn sec" id="resetPresetConfigBtn">Reset Saved Config</button>
         <span id="presetConfigStatus" role="status" aria-live="polite" style="font-size:10px;color:#94a3b8;"></span>
       </div>
       <div id="file-list"><div style="color:#64748b;padding:4px;">Pick your /assets folder to auto-map sheets...</div></div>
@@ -368,7 +366,6 @@
 <script type="module">
 import { stepShipFlight } from '../shared/ship-flight-physics.js';
 import shipFlightConfig from '../data/ship-flight.json';
-import shipAppearanceDefaults from '../data/ship-appearance.json';
 
 const SLIDERS = [
   { group: '4. Core Ship Modules', items: [
