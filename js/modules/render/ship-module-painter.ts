@@ -163,7 +163,8 @@ export function shield(
   const glowAlpha = health * dim * (style === 'modern' ? 0.82 + pulse * 0.12 : style === 'retro' ? 1 : 0.9);
   // Keep the hull-coloured outer glow and the light inner rim as distinct
   // passes. The rim preserves shield readability on very dark custom hulls.
-  ctx.strokeStyle = glowAlpha >= 1 ? hull : withAlpha(hull, glowAlpha);
+  ctx.strokeStyle = hull;
+  ctx.globalAlpha = glowAlpha;
   ctx.lineWidth = baseWidth;
   if (style === 'modern') {
     ctx.shadowColor = hull;
@@ -173,7 +174,8 @@ export function shield(
 
   ctx.shadowBlur = 0;
   ctx.shadowColor = 'transparent';
-  ctx.strokeStyle = health * dim >= 1 ? SHIELD_RIM : withAlpha(SHIELD_RIM, health * dim);
+  ctx.strokeStyle = SHIELD_RIM;
+  ctx.globalAlpha = health * dim;
   ctx.lineWidth = Math.max(1, Math.min(baseWidth * 0.4, style === 'retro' ? 2 : 2.5));
   ctx.stroke();
   ctx.restore();
