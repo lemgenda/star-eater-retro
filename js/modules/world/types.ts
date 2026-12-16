@@ -25,6 +25,10 @@ export type GameMode = 'campaign' | 'endless';
 export interface InputSnapshot {
   readonly moveX: number;
   readonly moveY: number;
+  /** Keyboard flight controls; analog sticks continue to use moveX/moveY. */
+  readonly turnX?: number;
+  readonly thrustHeld?: boolean;
+  readonly brakeHeld?: boolean;
   readonly shieldPressed: boolean;
   readonly ionPressed: boolean;
   /** Fire held down: the StarBlaster shoots at its fire interval. */
