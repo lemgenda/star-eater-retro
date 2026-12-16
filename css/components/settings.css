@@ -78,13 +78,13 @@
 
 .hangar-section-title {
   color: var(--accent);
-  font-family: var(--font-readable);
+  font-family: var(--font-ui);
   font-size: 1.05rem;
 }
 
 .hangar-section-uses {
   color: var(--muted);
-  font-family: var(--font-readable);
+  font-family: var(--font-ui);
   font-size: 0.9rem;
 }
 
@@ -106,7 +106,7 @@
 .hangar-milestone h4 {
   margin: 0 0 0.6rem;
   color: var(--text);
-  font-family: var(--font-readable);
+  font-family: var(--font-ui);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.4;
@@ -117,7 +117,7 @@
   grid-template-columns: minmax(6rem, 0.75fr) minmax(0, 1.25fr);
   gap: 0.35rem 0.75rem;
   margin: 0;
-  font-family: var(--font-readable);
+  font-family: var(--font-ui);
   font-size: 0.9rem;
   line-height: 1.45;
 }
@@ -147,7 +147,7 @@
   padding: 0.65rem;
   border: 1px solid var(--surface-2);
   border-radius: var(--radius);
-  font-family: var(--font-readable);
+  font-family: var(--font-ui);
   font-size: 0.9rem;
   line-height: 1.45;
 }
@@ -229,12 +229,6 @@
     padding-inline: 0.25rem;
     font-size: 0.55rem;
   }
-}
-
-#dlg-hangar .modal-body > p {
-  font-family: var(--font-readable);
-  font-size: 0.95rem;
-  line-height: 1.5;
 }
 
 .intro-account-label:empty {
