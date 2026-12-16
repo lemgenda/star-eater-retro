@@ -111,7 +111,6 @@ export const stringsHr = {
   'summary.thrustSeconds': 'Stražnji mlaznici: potisak {count} s',
   'reward.noseBeam': 'Nosna zraka',
   'notice.noseBeam': 'Drži {key} za paljbu. Zraka troši energiju iz ćelije i raste s uporabom.',
-  'hangar.stat': 'Svojstvo',
   'hangar.campaign': 'Kampanja',
   'hangar.endless': 'Beskonačni sada',
   'hangar.progress': 'Napredak',
