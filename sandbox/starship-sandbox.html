@@ -309,7 +309,7 @@
   <div id="upgrade-accordions" style="display:flex;flex-direction:column;gap:8px;"></div>
 </div>
 
-<div id="arena">
+<div id="arena" tabindex="0" aria-label="Starship game arena">
   <canvas id="gameCanvas"></canvas>
   <div id="css-shield"></div>
   <div id="svg-rig"></div>
@@ -605,6 +605,10 @@ document.getElementById('chassisPreset').addEventListener('change', e => {
     document.getElementById('orientation').value = m.orient;
   }
   renderFileMapper();
+  // Move gameplay focus off the native preset select so WASD keys cannot
+  // trigger the select's type-to-select behavior (e.g. W selecting White).
+  e.target.blur();
+  document.getElementById('arena').focus({ preventScroll: true });
 });
 document.getElementById('visualStyle').addEventListener('change', renderFileMapper);
 
