@@ -220,18 +220,33 @@
       </div>
       <div class="row">
         <label>0G Linear Drift %</label>
-        <input type="range" id="driftPct" min="0" max="98" value="22">
-        <span class="val" id="val-driftPct">22</span>
+        <input type="range" id="driftPct" min="0" max="98" value="58">
+        <span class="val" id="val-driftPct">58</span>
       </div>
       <div class="row">
         <label>Turn Speed (A/D)</label>
-        <input type="range" id="turnSpd" min="10" max="100" value="35">
-        <span class="val" id="val-turnSpd">35</span>
+        <input type="range" id="turnSpd" min="10" max="100" step="0.1" value="35.3">
+        <span class="val" id="val-turnSpd">35.3</span>
       </div>
       <div class="row">
         <label>Turn Spin Inertia %</label>
         <input type="range" id="spinPct" min="0" max="95" value="10">
         <span class="val" id="val-spinPct">10</span>
+      </div>
+      <div class="row">
+        <label>Forward Acceleration</label>
+        <input type="range" id="flightAcceleration" min="100" max="2000" step="10" value="1500">
+        <span class="val" id="val-flightAcceleration">1500</span>
+      </div>
+      <div class="row">
+        <label>Reverse Thruster Strength %</label>
+        <input type="range" id="flightBrakeRatio" min="0" max="100" value="80">
+        <span class="val" id="val-flightBrakeRatio">80</span>
+      </div>
+      <div class="row">
+        <label>Maximum Speed</label>
+        <input type="range" id="flightMaxSpeed" min="100" max="600" step="10" value="300">
+        <span class="val" id="val-flightMaxSpeed">300</span>
       </div>
     </div>
   </div>
@@ -280,7 +295,8 @@
         <button type="button" class="btn sec" id="exportSvgBtn">Export 2D SVG</button>
       </div>
       <div class="btn-row">
-        <button type="button" class="btn" id="exportPresetConfigBtn">Export Preset Config</button>
+        <button type="button" class="btn" id="exportPresetConfigBtn">Export Workbench Config</button>
+        <button type="button" class="btn sec" id="exportGameFlightConfigBtn">Export Game Flight Settings</button>
         <button type="button" class="btn sec" id="importPresetConfigBtn">Import Preset Config</button>
         <input type="file" id="presetConfigInput" accept="application/json,.json" style="display:none;">
       </div>
@@ -333,6 +349,7 @@
 
 <script type="module">
 import { stepShipFlight } from '../shared/ship-flight-physics.js';
+import shipFlightConfig from '../data/ship-flight.json';
 
 const SLIDERS = [
   { group: '4. Core Ship Modules', items: [
@@ -435,6 +452,40 @@ const loadedFiles = [];
 const PRESET_CONFIG_VERSION = 1;
 const PRESET_CONFIG_STORAGE_KEY = 'star-eater-sandbox-preset-config-v1';
 
+const FLIGHT_DEFAULTS = shipFlightConfig.flight;
+const FLIGHT_CONTROL_IDS = ['zeroG', 'driftPct', 'turnSpd', 'spinPct', 'flightAcceleration', 'flightBrakeRatio', 'flightMaxSpeed'];
+
+function readFlightSettings() {
+  return {
+    zeroG: document.getElementById('zeroG').checked,
+    driftPct: Number(document.getElementById('driftPct').value) / 100,
+    turnSpeed: Number(document.getElementById('turnSpd').value) * 0.085,
+    spinInertia: Number(document.getElementById('spinPct').value) / 100,
+    acceleration: Number(document.getElementById('flightAcceleration').value),
+    brakeRatio: Number(document.getElementById('flightBrakeRatio').value) / 100,
+    maxSpeed: Number(document.getElementById('flightMaxSpeed').value)
+  };
+}
+
+function applyFlightSettings(incoming = FLIGHT_DEFAULTS) {
+  const values = {
+    zeroG: Boolean(incoming.zeroG ?? FLIGHT_DEFAULTS.zeroG),
+    driftPct: Math.max(0, Math.min(98, Math.round(Number(incoming.driftPct ?? FLIGHT_DEFAULTS.driftPct) * 100))),
+    turnSpd: Math.max(10, Math.min(100, Number(incoming.turnSpeed ?? FLIGHT_DEFAULTS.turnSpeed) / 0.085)),
+    spinPct: Math.max(0, Math.min(95, Math.round(Number(incoming.spinInertia ?? FLIGHT_DEFAULTS.spinInertia) * 100))),
+    flightAcceleration: Math.max(100, Math.min(2000, Number(incoming.acceleration ?? FLIGHT_DEFAULTS.acceleration))),
+    flightBrakeRatio: Math.max(0, Math.min(100, Math.round(Number(incoming.brakeRatio ?? FLIGHT_DEFAULTS.brakeRatio) * 100))),
+    flightMaxSpeed: Math.max(100, Math.min(600, Number(incoming.maxSpeed ?? FLIGHT_DEFAULTS.maxSpeed)))
+  };
+  document.getElementById('zeroG').checked = values.zeroG;
+  for (const id of ['driftPct', 'turnSpd', 'spinPct', 'flightAcceleration', 'flightBrakeRatio', 'flightMaxSpeed']) {
+    const key = id === 'driftPct' ? 'driftPct' : id === 'turnSpd' ? 'turnSpd' : id === 'spinPct' ? 'spinPct' : id;
+    const value = values[key];
+    document.getElementById(id).value = String(value);
+    document.getElementById('val-' + id).textContent = String(value);
+  }
+}
+
 function buildPresetConfig() {
   const assignments = {};
   Object.keys(sheetCache).forEach(key => {
@@ -448,6 +499,13 @@ function buildPresetConfig() {
     exportedAt: new Date().toISOString(),
     visualStyle: document.getElementById('visualStyle').value,
     chassisPreset: document.getElementById('chassisPreset').value,
+    appearance: {
+      hullColor: document.getElementById('hullColor').value,
+      decalColor: document.getElementById('decalColor').value,
+      decalNone: document.getElementById('decalNone').checked,
+      shieldSource: document.getElementById('shieldSource').value
+    },
+    flight: readFlightSettings(),
     settings: Object.fromEntries(Object.entries(assetMapperSettings).map(([key, value]) => [key, { ...value }])),
     assignments
   };
@@ -487,6 +545,13 @@ function restoreSavedPresetConfig() {
     });
     if (['3d', '2d', '8bit'].includes(saved.visualStyle)) document.getElementById('visualStyle').value = saved.visualStyle;
     if (['white', 'black', 'cherry', 'blue'].includes(saved.chassisPreset)) document.getElementById('chassisPreset').value = saved.chassisPreset;
+    if (saved.flight) applyFlightSettings(saved.flight);
+    if (saved.appearance) {
+      if (/^#[0-9a-f]{6}$/i.test(saved.appearance.hullColor || '')) document.getElementById('hullColor').value = saved.appearance.hullColor;
+      if (/^#[0-9a-f]{6}$/i.test(saved.appearance.decalColor || '')) document.getElementById('decalColor').value = saved.appearance.decalColor;
+      document.getElementById('decalNone').checked = Boolean(saved.appearance.decalNone);
+      if (['sprite', 'css'].includes(saved.appearance.shieldSource)) document.getElementById('shieldSource').value = saved.appearance.shieldSource;
+    }
   } catch (error) {
     console.warn('Could not restore saved preset configuration', error);
   }
@@ -813,6 +878,18 @@ document.getElementById('exportPresetConfigBtn').addEventListener('click', () =>
   URL.revokeObjectURL(url);
 });
 
+document.getElementById('exportGameFlightConfigBtn').addEventListener('click', () => {
+  const gameConfig = { version: 1, flight: readFlightSettings() };
+  const blob = new Blob([JSON.stringify(gameConfig, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'ship-flight.json';
+  link.click();
+  URL.revokeObjectURL(url);
+  document.getElementById('presetConfigStatus').textContent = 'Game flight settings exported — replace data/ship-flight.json';
+});
+
 document.getElementById('importPresetConfigBtn').addEventListener('click', () => {
   document.getElementById('presetConfigInput').click();
 });
@@ -843,6 +920,13 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
     });
     if (['3d', '2d', '8bit'].includes(imported.visualStyle)) document.getElementById('visualStyle').value = imported.visualStyle;
     if (['white', 'black', 'cherry', 'blue'].includes(imported.chassisPreset)) document.getElementById('chassisPreset').value = imported.chassisPreset;
+    if (imported.flight) applyFlightSettings(imported.flight);
+    if (imported.appearance) {
+      if (/^#[0-9a-f]{6}$/i.test(imported.appearance.hullColor || '')) document.getElementById('hullColor').value = imported.appearance.hullColor;
+      if (/^#[0-9a-f]{6}$/i.test(imported.appearance.decalColor || '')) document.getElementById('decalColor').value = imported.appearance.decalColor;
+      document.getElementById('decalNone').checked = Boolean(imported.appearance.decalNone);
+      if (['sprite', 'css'].includes(imported.appearance.shieldSource)) document.getElementById('shieldSource').value = imported.appearance.shieldSource;
+    }
     updateChassisPresetVisibility();
     applyAssetMapperSettings(getActiveBucketKey());
     restorePendingSheetAssignments();
@@ -865,6 +949,11 @@ document.getElementById('resetPresetConfigBtn').addEventListener('click', () => 
   });
   document.getElementById('visualStyle').value = '3d';
   document.getElementById('chassisPreset').value = 'white';
+  applyFlightSettings(FLIGHT_DEFAULTS);
+  document.getElementById('hullColor').value = '#cbd5e1';
+  document.getElementById('decalColor').value = '#38bdf8';
+  document.getElementById('decalNone').checked = false;
+  document.getElementById('shieldSource').value = 'sprite';
   updateChassisPresetVisibility();
   applyAssetMapperSettings('white');
   loadBundledAssets();
