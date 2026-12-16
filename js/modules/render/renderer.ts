@@ -60,18 +60,20 @@ export class Renderer {
       new PlayerPresenter(sprites, renderLook),
       new OverlayPresenter(effects),
     ];
-    this.#observer = new ResizeObserver(() => {
-      this.#resize();
+    this.#observer = new ResizeObserver((entries) => {
+      const entry = entries.find((item) => item.target === canvas);
+      if (entry !== undefined) this.#resize(entry.contentRect.width, entry.contentRect.height);
     });
     this.#observer.observe(canvas);
-    this.#resize();
   }
 
-  #resize(): void {
+  /** Resize from the observer's measured box; never force layout in startup or input handlers. */
+  #resize(width: number, height: number): void {
     const dpr = globalThis.devicePixelRatio || 1;
-    const rect = this.#canvas.getBoundingClientRect();
-    this.#canvas.width = Math.max(1, Math.round(rect.width * dpr));
-    this.#canvas.height = Math.max(1, Math.round(rect.height * dpr));
+    const pixelWidth = Math.max(1, Math.round(width * dpr));
+    const pixelHeight = Math.max(1, Math.round(height * dpr));
+    if (this.#canvas.width !== pixelWidth) this.#canvas.width = pixelWidth;
+    if (this.#canvas.height !== pixelHeight) this.#canvas.height = pixelHeight;
     this.#dirty = true;
   }
 
