@@ -195,6 +195,8 @@ async function sandbox(browser: Browser): Promise<void> {
     const choose = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).selectOption(value); };
     const setRange = async (id: string, value: string): Promise<void> => page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = String(next); input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value);
     const check = async (condition: boolean, message: string): Promise<void> => { if (!condition) problems.push(`${label}: ${message}`); };
+    const waitForActiveSheets = async (): Promise<void> => page.waitForFunction(() => ['top', 'left', 'right'].every((slot) => document.querySelectorAll(`#file-list .mini-btn.active[data-slot="${slot}"]`).length === 1), { timeout: 30000 });
+    await waitForActiveSheets();
 
     await check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
     await check(await hidden('hullColorRow') && await hidden('decalColorRow'), 'Futuristic 3D must hide editable hull and decal colours.');
@@ -204,6 +206,7 @@ async function sandbox(browser: Browser): Promise<void> {
     const expected: Record<string, string> = { white: 'up', black: 'down', cherry: 'up', blue: 'down' };
     for (const [preset, orientation] of Object.entries(expected)) {
       await choose('chassisPreset', preset);
+      await waitForActiveSheets();
       await choose('orientation', orientation);
       await setRange('shieldY', preset === 'white' ? '12' : '0');
       await setRange('shieldScale', preset === 'cherry' ? '160' : '145');
@@ -224,6 +227,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Modern 2D must show hull and decal colours.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-2d.png') });
     await choose('visualStyle', '8bit');
+    await waitForActiveSheets();
     await check(await hidden('chassisPresetRow'), 'Retro 8-Bit must hide the 3D chassis preset.');
     await check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Retro 8-Bit must show hull and decal colours.');
     await choose('orientation', 'up');
