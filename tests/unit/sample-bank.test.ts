@@ -5,7 +5,7 @@ describe('SampleBank', () => {
   it('limits concurrent recording downloads while loading every sample', async () => {
     const sounds = gameSounds();
     const context = {
-      decodeAudioData: async () => ({} as unknown) as AudioBuffer,
+      decodeAudioData: () => Promise.resolve({} as AudioBuffer),
     } as unknown as BaseAudioContext;
     const bank = new SampleBank(context, sounds);
     let active = 0;
