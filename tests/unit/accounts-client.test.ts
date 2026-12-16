@@ -22,6 +22,32 @@ describe('parseAuthLink', () => {
 });
 
 describe('AccountsApi', () => {
+  it('accepts the current account contract returned by GET /me', async () => {
+    const api = new AccountsApi('https://lb.example', () =>
+      Promise.resolve(new Response(JSON.stringify({
+        nickname: 'LemGenda',
+        role: 'admin',
+        tier: 'admin',
+        rights: [
+          'playCampaign', 'playEndless', 'cloudProgress', 'shipBaseColour',
+          'shipDecalColour', 'campaignAutosave', 'endlessAutosave', 'saveTokens',
+          'profile', 'styleModern', 'styleFuturistic', 'moderate', 'manageUsers',
+          'sendResetToAny', 'devTools',
+        ],
+        locale: 'en',
+      }))),
+    );
+    const account = await api.me();
+    expect(account).toMatchObject({
+      nickname: 'LemGenda',
+      role: 'admin',
+      tier: 'admin',
+      locale: 'en',
+    });
+    expect(account?.rights).toContain('manageUsers');
+    expect(account?.rights).toContain('devTools');
+  });
+
   it('sends credentials and maps a Worker error to its code', async () => {
     const seen: RequestInit[] = [];
     const api = new AccountsApi('https://lb.example/api/', (_url, init) => {
