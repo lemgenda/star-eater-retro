@@ -133,17 +133,19 @@ export class SettingsModal {
       const th = make('th', t(`action.${action}`));
       th.scope = 'row';
       row.append(th);
-      for (let set = 0; set < KEY_SETS; set++) row.append(this.#slotCell(action, set, s.bindings[action][set] ?? ''));
+      if (SINGLE_KEY_ACTIONS.has(action)) {
+        const cell = this.#slotCell(action, 0, s.bindings[action][0] ?? '');
+        cell.colSpan = KEY_SETS;
+        row.append(cell);
+      } else {
+        for (let set = 0; set < KEY_SETS; set++) row.append(this.#slotCell(action, set, s.bindings[action][set] ?? ''));
+      }
       this.#keys.append(row);
     }
   }
 
   #slotCell(action: Action, set: number, code: string): HTMLTableCellElement {
     const cell = make('td');
-    if (set > 0 && SINGLE_KEY_ACTIONS.has(action)) {
-      cell.append(make('span', '-', 'key-none'));
-      return cell;
-    }
     const listening = this.#listening?.action === action && this.#listening.set === set;
     const label = listening ? t('settings.pressKey') : code === '' ? t('settings.unbound') : code;
     const button = make('button', label, 'button button-small key-slot');
