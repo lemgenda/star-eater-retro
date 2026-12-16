@@ -192,7 +192,7 @@ async function sandbox(browser: Browser): Promise<void> {
   try {
     await page.goto(`${origin}/sandbox/starship-sandbox.html`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 5, { timeout: 30000 });
-    const designAssets = await page.evaluate(async () => {
+    const designAssets: { designs: string[]; assets: { file: string; ok: boolean }[]; error: string | null } = await page.evaluate(async () => {
       const response = await fetch('/data/ship-appearance.json');
       if (!response.ok) return { designs: [], assets: [], error: `appearance config returned ${String(response.status)}` };
       const config = await response.json() as { futuristic?: { sheets?: Record<string, string> } };
@@ -204,9 +204,9 @@ async function sandbox(browser: Browser): Promise<void> {
       return { designs: Object.keys(sheets), assets, error: null };
     });
     const expectedDesigns = ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'white', 'black', 'blue', 'cherry'];
-    check(expectedDesigns.every((design) => designAssets.designs.includes(design)), 'the production appearance map should expose all nine Futuristic design IDs.');
-    check(designAssets.designs.length === expectedDesigns.length, 'the production appearance map should contain exactly nine Futuristic design IDs.');
-    check(designAssets.assets.length === 5 && designAssets.assets.every((asset) => asset.ok), 'all five canonical Futuristic sheet assets should be served for the nine design IDs.');
+    if (!expectedDesigns.every((design) => designAssets.designs.includes(design))) problems.push(`${label}: the production appearance map should expose all nine Futuristic design IDs.`);
+    if (designAssets.designs.length !== expectedDesigns.length) problems.push(`${label}: the production appearance map should contain exactly nine Futuristic design IDs.`);
+    if (designAssets.assets.length !== 5 || !designAssets.assets.every((asset) => asset.ok)) problems.push(`${label}: all five canonical Futuristic sheet assets should be served for the nine design IDs.`);
     if (designAssets.error !== null) problems.push(`${label}: ${designAssets.error}`);
     const hidden = async (id: string): Promise<boolean> => Boolean(await page.locator(`#${id}`).evaluate((el) => (el as HTMLElement).hidden));
     const choose = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).selectOption(value); };
