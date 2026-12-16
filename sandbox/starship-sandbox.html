@@ -411,77 +411,95 @@ function getActiveBucketKey() {
 }
 
 function processSheetWithCellCenters(img, threshold) {
-  const c = document.createElement('canvas');
-  c.width = img.width;
-  c.height = img.height;
-  const x = c.getContext('2d', { willReadFrequently: true });
-  x.drawImage(img, 0, 0);
-  const id = x.getImageData(0, 0, c.width, c.height);
-  const d = id.data;
+  // Process in short tasks so large sprite sheets do not monopolize the main thread.
+  return new Promise((resolve, reject) => {
+    try {
+      const c = document.createElement('canvas');
+      c.width = img.width;
+      c.height = img.height;
+      const x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(img, 0, 0);
+      const id = x.getImageData(0, 0, c.width, c.height);
+      const d = id.data;
 
-  let minX = c.width, minY = c.height, maxX = 0, maxY = 0;
-  for (let py = 0; py < c.height; py++) {
-    for (let px = 0; px < c.width; px++) {
-      const i = (py * c.width + px) * 4;
-      const lum = Math.max(d[i], d[i + 1], d[i + 2]);
-      if (d[i + 3] > 20 && lum > threshold) {
-        if (px < minX) minX = px;
-        if (px > maxX) maxX = px;
-        if (py < minY) minY = py;
-        if (py > maxY) maxY = py;
-      } else {
-        d[i + 3] = 0;
-      }
-    }
-  }
-  x.putImageData(id, 0, 0);
+      let minX = c.width, minY = c.height, maxX = -1, maxY = -1;
+      let scanY = 0;
+      const schedule = step => window.setTimeout(step, 0);
 
-  if (maxX <= minX || maxY <= minY) {
-    minX = 0; minY = 0; maxX = c.width - 1; maxY = c.height - 1;
-  }
-
-  const gridW = maxX - minX + 1;
-  const gridH = maxY - minY + 1;
-  const cellW = gridW / 10;
-  const cellH = gridH / 6;
-  const centers = [];
-
-  for (let r = 0; r < 6; r++) {
-    centers[r] = [];
-    for (let col = 0; col < 10; col++) {
-      const sx = Math.floor(minX + col * cellW);
-      const sy = Math.floor(minY + r * cellH);
-      const sw = Math.max(1, Math.floor(cellW));
-      const sh = Math.max(1, Math.floor(cellH));
-      let cMinX = sw, cMinY = sh, cMaxX = 0, cMaxY = 0, found = false;
-      for (let yy = 0; yy < sh; yy++) {
-        for (let xx = 0; xx < sw; xx++) {
-          const alphaIndex = ((sy + yy) * c.width + sx + xx) * 4 + 3;
-          if (d[alphaIndex] > 25) {
-            found = true;
-            if (xx < cMinX) cMinX = xx;
-            if (xx > cMaxX) cMaxX = xx;
-            if (yy < cMinY) cMinY = yy;
-            if (yy > cMaxY) cMaxY = yy;
+      function scanPixels() {
+        const endY = Math.min(c.height, scanY + 4);
+        for (let py = scanY; py < endY; py++) {
+          let i = py * c.width * 4;
+          for (let px = 0; px < c.width; px++, i += 4) {
+            const lum = Math.max(d[i], d[i + 1], d[i + 2]);
+            if (d[i + 3] > 20 && lum > threshold) {
+              if (px < minX) minX = px;
+              if (px > maxX) maxX = px;
+              if (py < minY) minY = py;
+              if (py > maxY) maxY = py;
+            } else {
+              d[i + 3] = 0;
+            }
           }
         }
+        scanY = endY;
+        if (scanY < c.height) {
+          schedule(scanPixels);
+          return;
+        }
+
+        if (maxX <= minX || maxY <= minY) {
+          minX = 0; minY = 0; maxX = c.width - 1; maxY = c.height - 1;
+        }
+        x.putImageData(id, 0, 0);
+
+        const gridW = maxX - minX + 1;
+        const gridH = maxY - minY + 1;
+        const cellW = gridW / 10;
+        const cellH = gridH / 6;
+        const centers = Array.from({ length: 6 }, () => Array(10));
+        let cellRow = 0;
+
+        function scanCellRow() {
+          const r = cellRow;
+          for (let col = 0; col < 10; col++) {
+            const sx = Math.floor(minX + col * cellW);
+            const sy = Math.floor(minY + r * cellH);
+            const sw = Math.max(1, Math.floor(cellW));
+            const sh = Math.max(1, Math.floor(cellH));
+            let cMinX = sw, cMinY = sh, cMaxX = 0, cMaxY = 0, found = false;
+            for (let yy = 0; yy < sh; yy++) {
+              let alphaIndex = ((sy + yy) * c.width + sx) * 4 + 3;
+              for (let xx = 0; xx < sw; xx++, alphaIndex += 4) {
+                if (d[alphaIndex] > 25) {
+                  found = true;
+                  if (xx < cMinX) cMinX = xx;
+                  if (xx > cMaxX) cMaxX = xx;
+                  if (yy < cMinY) cMinY = yy;
+                  if (yy > cMaxY) cMaxY = yy;
+                }
+              }
+            }
+            centers[r][col] = found ? {
+              ox: ((cMinX + cMaxX) * 0.5 - sw * 0.5) / sw,
+              oy: ((cMinY + cMaxY) * 0.5 - sh * 0.5) / sh
+            } : { ox: 0, oy: 0 };
+          }
+
+          cellRow++;
+          if (cellRow < 6) schedule(scanCellRow);
+          else resolve({ canvas: c, minX, minY, gridW, gridH, centers });
+        }
+
+        schedule(scanCellRow);
       }
-      if (found) {
-        const boxCenterX = (cMinX + cMaxX) * 0.5;
-        const boxCenterY = (cMinY + cMaxY) * 0.5;
-        centers[r][col] = {
-          ox: (boxCenterX - sw * 0.5) / sw,
-          oy: (boxCenterY - sh * 0.5) / sh
-        };
-      } else {
-        centers[r][col] = { ox: 0, oy: 0 };
-      }
+
+      schedule(scanPixels);
+    } catch (error) {
+      reject(error);
     }
-  }
-
-  return { canvas: c, minX, minY, gridW, gridH, centers };
+  });
 }
-
 function classifyFileName(name) {
   const n = name.toLowerCase();
   let bucket = 'white';
@@ -519,10 +537,11 @@ function renderFileMapper() {
       if (!btn) return;
       const slot = btn.dataset.slot;
       const thresh = Number(document.getElementById('keyThresh').value);
-      const processed = processSheetWithCellCenters(entry.img, thresh);
-      processed.name = entry.name;
-      sheetCache[getActiveBucketKey()][slot] = processed;
-      renderFileMapper();
+      processSheetWithCellCenters(entry.img, thresh).then(processed => {
+        processed.name = entry.name;
+        sheetCache[getActiveBucketKey()][slot] = processed;
+        renderFileMapper();
+      }).catch(error => console.error('Failed to process sprite sheet', entry.name, error));
     });
     list.appendChild(row);
   });
@@ -542,10 +561,11 @@ function handleIncomingFiles(fileList) {
         else loadedFiles.push(entry);
 
         const { bucket, slot } = classifyFileName(file.name);
-        const processed = processSheetWithCellCenters(img, thresh);
-        processed.name = file.name;
-        sheetCache[bucket][slot] = processed;
-        renderFileMapper();
+        processSheetWithCellCenters(img, thresh).then(processed => {
+          processed.name = file.name;
+          sheetCache[bucket][slot] = processed;
+          renderFileMapper();
+        }).catch(error => console.error('Failed to process uploaded sprite sheet', file.name, error));
       };
       img.src = ev.target.result;
     };
@@ -583,22 +603,20 @@ function loadBundledAssets() {
 
     const { name, img } = asset;
     const { bucket, slot } = classifyFileName(name);
-    const processed = processSheetWithCellCenters(img, Number(document.getElementById('keyThresh').value));
-    processed.name = name;
-    sheetCache[bucket][slot] = processed;
-    renderFileMapper();
-
-    if (pending.length) scheduleNextAsset();
+    processSheetWithCellCenters(img, Number(document.getElementById('keyThresh').value)).then(processed => {
+      processed.name = name;
+      sheetCache[bucket][slot] = processed;
+      renderFileMapper();
+    }).catch(error => console.error('Failed to process bundled sprite sheet', name, error))
+      .finally(() => {
+        if (pending.length) scheduleNextAsset();
+      });
   }
 
   function scheduleNextAsset() {
     if (processingScheduled || !pending.length) return;
     processingScheduled = true;
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(processNextAsset, { timeout: 1000 });
-    } else {
-      window.setTimeout(processNextAsset, 0);
-    }
+    window.setTimeout(processNextAsset, 0);
   }
 
   BUILTIN_ASSETS.forEach(name => {
@@ -643,11 +661,12 @@ document.getElementById('exportPngBtn').addEventListener('click', () => {
   if (!loadedFiles.length) return;
   loadedFiles.forEach((entry, idx) => {
     setTimeout(() => {
-      const proc = processSheetWithCellCenters(entry.img, thresh);
-      const a = document.createElement('a');
-      a.download = entry.name.replace(/\.[^.]+$/, '') + '.png';
-      a.href = proc.canvas.toDataURL('image/png');
-      a.click();
+      processSheetWithCellCenters(entry.img, thresh).then(proc => {
+        const a = document.createElement('a');
+        a.download = entry.name.replace(/\.[^.]+$/, '') + '.png';
+        a.href = proc.canvas.toDataURL('image/png');
+        a.click();
+      }).catch(error => console.error('Failed to export sprite sheet', entry.name, error));
     }, idx * 250);
   });
 });
