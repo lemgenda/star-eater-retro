@@ -32,8 +32,10 @@ describe('shared ship appearance configuration', () => {
         { x: 0.22, y: -0.07 },
         { x: 0.22, y: 0.07 },
       ]);
-      expect(modules.innerWingBlasters[0]?.y).toBe(-modules.innerWingBlasters[1]?.y);
-      expect(modules.wingTipLasers[0]?.y).toBe(-modules.wingTipLasers[1]?.y);
+      expect(modules.innerWingBlasters).toHaveLength(2);
+      expect(modules.wingTipLasers).toHaveLength(2);
+      expect(modules.innerWingBlasters.at(0)?.y).toBe(-(modules.innerWingBlasters.at(1)?.y ?? 0));
+      expect(modules.wingTipLasers.at(0)?.y).toBe(-(modules.wingTipLasers.at(1)?.y ?? 0));
       for (const point of [...Object.values(modules).flat(), engine]) {
         expect(point.x).toBeGreaterThanOrEqual(-0.5);
         expect(point.x).toBeLessThanOrEqual(0.5);
