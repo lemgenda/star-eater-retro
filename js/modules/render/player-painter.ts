@@ -311,7 +311,8 @@ export class PlayerPainter {
   #brakeNozzles(f: PaintFrame, p: Vec2, facing: number, braking: number, size: number): void {
     if (braking <= 0) return;
     const ctx = f.ctx;
-    const len = size * (0.12 + 0.2 * (braking / 0.8));
+    const strength = Math.min(1, braking / 0.8);
+    const len = size * (0.12 + 0.2 * strength);
     const width = size * 0.035;
     ctx.save();
     ctx.translate(p.x, p.y);
