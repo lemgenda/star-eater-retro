@@ -532,7 +532,8 @@ function applyAppearanceDefaults() {
   if (defaults.decalColor !== null) document.getElementById('decalColor').value = defaults.decalColor;
   document.getElementById('shieldSource').value = shipAppearanceDefaults.futuristic.shield.source;
   for (const design of ['white', 'black', 'blue', 'cherry']) {
-    assetMapperSettings[design].orientation = shipAppearanceDefaults.futuristic.orientations[design];\n    assetMapperSettings[design].keyThresh = shipAppearanceDefaults.futuristic.keyThresholds[design];
+    assetMapperSettings[design].orientation = shipAppearanceDefaults.futuristic.orientations[design];
+    assetMapperSettings[design].keyThresh = shipAppearanceDefaults.futuristic.keyThresholds[design];
   }
   const shield = shipAppearanceDefaults.futuristic.shield;
   assetMapperSettings[defaults.futuristicDesign].shieldY = shield.yOffset;
@@ -999,7 +1000,8 @@ document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click
       },
       futuristic: {
         sheets,
-        orientations: Object.fromEntries(['white', 'black', 'blue', 'cherry'].map(key => [key, assetMapperSettings[key].orientation])),\n        keyThresholds: Object.fromEntries(['white', 'black', 'blue', 'cherry'].map(key => [key, assetMapperSettings[key].keyThresh])),
+        orientations: Object.fromEntries(['white', 'black', 'blue', 'cherry'].map(key => [key, assetMapperSettings[key].orientation])),
+        keyThresholds: Object.fromEntries(['white', 'black', 'blue', 'cherry'].map(key => [key, assetMapperSettings[key].keyThresh])),
         shield: {
           source: document.getElementById('shieldSource').value,
           scale: selectedMapper.shieldScale / 100,
