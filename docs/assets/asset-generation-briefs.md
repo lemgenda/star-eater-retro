@@ -73,9 +73,9 @@ replace art that is already integrated.
 
 |Id|Placeholder today|Brief|
 |---|---|---|
-|Player hull and fixed design|Four integrated PNG designs|F-1 done; visual approval remains|
-|Modular ship layers|Six sheet rows, ten tiers per design|F-2 implemented; verify mounts|
-|`enemy-*`, `boss-*`|49 integrated Futuristic sprites|F-3 present; visual review remains|
+|Player hull and fixed design|Four integrated PNG designs|F-1 done; owner review|
+|Modular ship layers|Six rows, ten tiers per design|F-2 done; verify mounts|
+|`enemy-*`, `boss-*`|49 integrated Futuristic sprites|F-3 present; owner review|
 |`explosion-<small,large>`|Code particles and rings|F-4 optional new flipbooks|
 |Skill effects|Code rings and beams|F-5 review; add art for identified gaps|
 |`background-arena`|Dimmed CSS starfield|F-6 optional background artwork|
