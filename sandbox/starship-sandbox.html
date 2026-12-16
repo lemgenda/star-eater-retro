@@ -458,40 +458,39 @@ function processSheetWithCellCenters(img, threshold) {
         const cellW = gridW / 10;
         const cellH = gridH / 6;
         const centers = Array.from({ length: 6 }, () => Array(10));
-        let cellRow = 0;
+        let cellIndex = 0;
 
-        function scanCellRow() {
-          const r = cellRow;
-          for (let col = 0; col < 10; col++) {
-            const sx = Math.floor(minX + col * cellW);
-            const sy = Math.floor(minY + r * cellH);
-            const sw = Math.max(1, Math.floor(cellW));
-            const sh = Math.max(1, Math.floor(cellH));
-            let cMinX = sw, cMinY = sh, cMaxX = 0, cMaxY = 0, found = false;
-            for (let yy = 0; yy < sh; yy++) {
-              let alphaIndex = ((sy + yy) * c.width + sx) * 4 + 3;
-              for (let xx = 0; xx < sw; xx++, alphaIndex += 4) {
-                if (d[alphaIndex] > 25) {
-                  found = true;
-                  if (xx < cMinX) cMinX = xx;
-                  if (xx > cMaxX) cMaxX = xx;
-                  if (yy < cMinY) cMinY = yy;
-                  if (yy > cMaxY) cMaxY = yy;
-                }
+        function scanNextCell() {
+          const r = Math.floor(cellIndex / 10);
+          const col = cellIndex % 10;
+          const sx = Math.floor(minX + col * cellW);
+          const sy = Math.floor(minY + r * cellH);
+          const sw = Math.max(1, Math.floor(cellW));
+          const sh = Math.max(1, Math.floor(cellH));
+          let cMinX = sw, cMinY = sh, cMaxX = 0, cMaxY = 0, found = false;
+          for (let yy = 0; yy < sh; yy++) {
+            let alphaIndex = ((sy + yy) * c.width + sx) * 4 + 3;
+            for (let xx = 0; xx < sw; xx++, alphaIndex += 4) {
+              if (d[alphaIndex] > 25) {
+                found = true;
+                if (xx < cMinX) cMinX = xx;
+                if (xx > cMaxX) cMaxX = xx;
+                if (yy < cMinY) cMinY = yy;
+                if (yy > cMaxY) cMaxY = yy;
               }
             }
-            centers[r][col] = found ? {
-              ox: ((cMinX + cMaxX) * 0.5 - sw * 0.5) / sw,
-              oy: ((cMinY + cMaxY) * 0.5 - sh * 0.5) / sh
-            } : { ox: 0, oy: 0 };
           }
+          centers[r][col] = found ? {
+            ox: ((cMinX + cMaxX) * 0.5 - sw * 0.5) / sw,
+            oy: ((cMinY + cMaxY) * 0.5 - sh * 0.5) / sh
+          } : { ox: 0, oy: 0 };
 
-          cellRow++;
-          if (cellRow < 6) schedule(scanCellRow);
+          cellIndex++;
+          if (cellIndex < 60) schedule(scanNextCell);
           else resolve({ canvas: c, minX, minY, gridW, gridH, centers });
         }
 
-        schedule(scanCellRow);
+        schedule(scanNextCell);
       }
 
       schedule(scanPixels);
