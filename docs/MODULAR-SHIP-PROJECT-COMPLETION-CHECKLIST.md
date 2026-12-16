@@ -20,8 +20,8 @@ Status meanings:
 - [x] Apply Sheet Orientation to the hull element only.
 - [x] Rotate the Futuristic Black shield sprite by 180 degrees without rotating the hull.
 - [x] Guard imported/incomplete sprite-sheet state so missing cell centres do not crash rendering.
-- [ ] Browser-test every visibility rule and all five presets (White, Black, Cherry, Blue, 8-Bit).
-- [ ] Verify export, import, reset, preset switching, and browser refresh.
+- [x] Playwright browser gate verifies visibility rules and all five presets (White, Black, Cherry, Blue, 8-Bit), including the bundled sheets.
+- [x] Playwright browser gate verifies export/import/reset, preset switching, and reload persistence.
 - [ ] Verify custom uploaded images after import; exported JSON stores filenames/assignments, not image binary data, so custom images must be uploaded again.
 - [ ] Recheck the console for long `requestIdleCallback` tasks after the incremental processing changes.
 
@@ -38,11 +38,11 @@ Status meanings:
 
 - [ ] Tourist: Retro only.
 - [ ] Pilot: Retro and Modern; Modern decal customisation available.
-- [ ] Ace and Moderator: all styles; Futuristic design selection remains Ace-only where specified by the access rules.
-- [ ] Test server-side rejection and UI fallback for unauthorised style/design selections.
-- [ ] Verify signed-out device preference and signed-in profile preference.
-- [ ] Verify Futuristic design persists across login, reload, and devices.
-- [ ] Verify behaviour when access is revoked/restored and when a saved design ID is unknown.
+- [x] Ace and Moderator: all styles; the fixed-design selector is available to accounts with `styleFuturistic` access (Ace, Moderator and Admin).
+- [x] Unit and integration tests cover server-side tier rejection and client fallback for unauthorised style selections.
+- [x] Unit tests cover signed-out device preference and signed-in profile preference.
+- [x] Integration tests verify the saved Futuristic design survives a fresh sign-in; browser/device refresh and cross-device verification remain release checks.
+- [x] Unit/integration tests cover style fallback when access is revoked/restored and safe fallback for unknown saved style/design IDs.
 
 ## 4. Remaining production art
 
@@ -94,10 +94,10 @@ Use `docs/assets/asset-generation-briefs.md`; add every delivered asset to the m
 
 ## 7. Validation and release gates
 
-- [x] Run `npm run validate:all` on the current branch head `c136aa70130025de39960a03db358339ab456732`; both push and pull-request validation runs passed.
+- [ ] Run `npm run validate:all` on the final branch head after the latest account-access and persistence tests.
 - [ ] Confirm coverage remains at or above the established 91.05% baseline.
 - [ ] Confirm TypeScript, ESLint, Knip, Stylelint, HTML, unit/integration, W3C and Playwright checks pass.
-- [x] Review GitHub Actions on the current branch head; push run `49695213052` and pull-request run `49695220461` both completed successfully.
+- [ ] Confirm push and pull-request GitHub Actions both pass on the final branch head.
 - [ ] Browser-test desktop, tablet and mobile layouts; inspect console and network failures.
 - [ ] Review the complete PR diff and confirm migration `0010_futuristic_ship_design.sql` is included.
 - [ ] After explicit approval to merge, verify the deployment workflow applies remote D1 migrations before deploying the Worker.
