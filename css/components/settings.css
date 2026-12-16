@@ -78,7 +78,8 @@
 
 .hangar-section-title {
   color: var(--accent);
-  font-size: 0.8rem;
+  font-family: var(--font-readable);
+  font-size: 1.05rem;
 }
 
 .hangar-section-uses {
@@ -105,8 +106,10 @@
 .hangar-milestone h4 {
   margin: 0 0 0.6rem;
   color: var(--text);
-  font-size: 0.7rem;
-  line-height: 1.6;
+  font-family: var(--font-readable);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .hangar-metrics {
