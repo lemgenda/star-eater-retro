@@ -1018,6 +1018,39 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
   if (!file) return;
   try {
     const imported = JSON.parse(await file.text());
+    if (imported.defaults && imported.futuristic && imported.mounts) {
+      const config = parseShipAppearanceConfig(imported);
+      const designSources = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' };
+      const design = config.defaults.futuristicDesign;
+      const sourceDesign = designSources[design] || design;
+      document.getElementById('visualStyle').value = ({ retro: '8bit', modern: '2d', futuristic: '3d' })[config.defaults.visualStyle];
+      document.getElementById('chassisPreset').value = Object.hasOwn(PRESET_META, sourceDesign) ? sourceDesign : 'hunter';
+      document.getElementById('hullColor').value = config.defaults.hullColor;
+      document.getElementById('decalNone').checked = config.defaults.decalColor === null;
+      if (config.defaults.decalColor !== null) document.getElementById('decalColor').value = config.defaults.decalColor;
+      for (const key of ['comet', 'hunter', 'shadow', 'striker', 'thunder']) {
+        const preset = config.futuristic;
+        assetMapperSettings[key].orientation = preset.orientations[key];
+        assetMapperSettings[key].keyThresh = preset.keyThresholds[key];
+        assetMapperSettings[key].shieldSource = preset.shields[key].source;
+        assetMapperSettings[key].shieldScale = preset.shields[key].scale * 100;
+        assetMapperSettings[key].shieldY = preset.shields[key].yOffset;
+        sheetCache[key].top = { name: preset.sheets[key], pendingRestore: true };
+      }
+      for (const style of ['retro', 'modern', 'futuristic']) {
+        mountSettingsByStyle[style] = mountSettingsFromTable(config.mounts[style]);
+      }
+      activeMountStyle = config.defaults.visualStyle;
+      document.getElementById('mountStyle').value = activeMountStyle;
+      applyMountSettings(mountSettingsByStyle[activeMountStyle]);
+      updateChassisPresetVisibility();
+      applyAssetMapperSettings(getActiveBucketKey());
+      restorePendingSheetAssignments();
+      persistPresetConfig();
+      renderFileMapper();
+      document.getElementById('presetConfigStatus').textContent = 'Production appearance settings imported';
+      return;
+    }
     if (imported.version !== PRESET_CONFIG_VERSION || !imported.settings || !imported.assignments) {
       throw new Error('Unsupported or invalid configuration file.');
     }
@@ -1041,7 +1074,14 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
     const importedDesign = importedLegacy[imported.chassisPreset] || imported.chassisPreset;
     if (Object.hasOwn(PRESET_META, importedDesign)) document.getElementById('chassisPreset').value = importedDesign;
     if (imported.flight) applyFlightSettings(imported.flight);
-    if (imported.mounts) applyMountSettings(imported.mounts);
+    if (imported.mounts) {
+      if (['retro', 'modern', 'futuristic'].every(style => imported.mounts[style])) {
+        Object.assign(mountSettingsByStyle, imported.mounts);
+      } else {
+        for (const style of ['retro', 'modern', 'futuristic']) mountSettingsByStyle[style] = { ...imported.mounts };
+      }
+      applyMountSettings(mountSettingsByStyle[activeMountStyle]);
+    }
     if (imported.appearance) {
       if (/^#[0-9a-f]{6}$/i.test(imported.appearance.hullColor || '')) document.getElementById('hullColor').value = imported.appearance.hullColor;
       if (/^#[0-9a-f]{6}$/i.test(imported.appearance.decalColor || '')) document.getElementById('decalColor').value = imported.appearance.decalColor;
