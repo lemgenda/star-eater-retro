@@ -220,8 +220,8 @@
       </div>
       <div class="row">
         <label>0G Linear Drift %</label>
-        <input type="range" id="driftPct" min="0" max="98" value="58">
-        <span class="val" id="val-driftPct">58</span>
+        <input type="range" id="driftPct" min="0" max="98" step="0.1" value="57.9">
+        <span class="val" id="val-driftPct">57.9</span>
       </div>
       <div class="row">
         <label>Turn Speed (A/D)</label>
@@ -471,7 +471,7 @@ function readFlightSettings() {
 function applyFlightSettings(incoming = FLIGHT_DEFAULTS) {
   const values = {
     zeroG: Boolean(incoming.zeroG ?? FLIGHT_DEFAULTS.zeroG),
-    driftPct: Math.max(0, Math.min(98, Math.round(Number(incoming.driftPct ?? FLIGHT_DEFAULTS.driftPct) * 100))),
+    driftPct: Math.max(0, Math.min(98, Number((Number(incoming.driftPct ?? FLIGHT_DEFAULTS.driftPct) * 100).toFixed(1)))),
     turnSpd: Math.max(10, Math.min(100, Number(incoming.turnSpeed ?? FLIGHT_DEFAULTS.turnSpeed) / 0.085)),
     spinPct: Math.max(0, Math.min(95, Math.round(Number(incoming.spinInertia ?? FLIGHT_DEFAULTS.spinInertia) * 100))),
     flightAcceleration: Math.max(100, Math.min(2000, Number(incoming.acceleration ?? FLIGHT_DEFAULTS.acceleration))),
@@ -1221,7 +1221,7 @@ function loop(now) {
       spinInertia: spinPct,
       zeroG,
       driftPct,
-      acceleration: Number(document.getElementById('flightAcceleration').value) + state.engine * 22,
+      acceleration: Number(document.getElementById('flightAcceleration').value),
       brakeRatio: Number(document.getElementById('flightBrakeRatio').value) / 100,
       maxSpeed: Number(document.getElementById('flightMaxSpeed').value)
     },
