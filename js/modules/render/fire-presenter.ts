@@ -31,12 +31,12 @@ const PROJECTILE_SPRITES = {
 /** StarBlaster shots: short tracers with a hot light core. */
 function playerShots(ctx: CanvasRenderingContext2D, world: World, glow: string, style: SpriteCache['style']): void {
   ctx.save();
-  ctx.globalCompositeOperation = 'lighter';
-  ctx.lineCap = 'round';
+  ctx.globalCompositeOperation = style === 'retro' ? 'source-over' : 'lighter';
+  ctx.lineCap = style === 'retro' ? 'butt' : 'round';
   for (const shot of world.playerShots) {
     if (shot.dead) continue;
     if (style === 'retro') {
-      const px = Math.max(2, Math.max(2, Math.round(world.config.rules.player.size / 12)));
+      const px = Math.max(2, Math.round(world.config.rules.player.size / 12));
       ctx.fillStyle = glow;
       ctx.fillRect(Math.round(shot.pos.x / 2) * 2 - px / 2, Math.round(shot.pos.y / 2) * 2 - px / 2, px, px);
       continue;
