@@ -365,7 +365,7 @@ import shipFlightConfig from '../data/ship-flight.json';
 import { shipAppearanceConfig as shipAppearanceDefaults, parseShipAppearanceConfig } from '../shared/ship-appearance.ts';
 import { buildShipPresentation } from '../shared/ship-presentation.ts';
 
-import { beamWeapon as drawBeamWeapon, engine as drawEngine, engineGlow as drawEngineGlow, projectileWeapon as drawProjectileWeapon, shield as drawShipShield } from '../js/modules/render/ship-module-painter.ts';
+import { beamWeapon as drawBeamWeapon, engine as drawEngine, engineGlow as drawEngineGlow, ionCore as drawIonCore, projectileWeapon as drawProjectileWeapon, shield as drawShipShield } from '../js/modules/render/ship-module-painter.ts';
 
 const SLIDERS = [
   { group: '4. Core Ship Modules', items: [
@@ -1402,6 +1402,7 @@ function loop(now) {
     hullRank: state.hull,
     beamRank: state.beamDmg,
     blasterRank: state.projDmg,
+    ionCoreRank: state.ionPower,
     shieldRank: state.shield,
     beamVisible: true,
     beamAnimation: ship.beamClosing ? 'cooling' : ship.beamOn ? 'firing' : 'idle',
@@ -1763,7 +1764,7 @@ function loop(now) {
       // Row 4: Beam Emitters use the configured nose-emitter mount.
       drawSlicedLayer(activeSheet, 4, presentationById.beamWeapon.variation - 1, hullSize * 0.62, beamY, mirrorX, beamX);
       // Row 5: Dorsal Ion Core
-      drawSlicedLayer(activeSheet, 5, state.ionPower - 1, hullSize * 0.36, 0, mirrorX);
+      drawSlicedLayer(activeSheet, 5, presentationById.ionCore.variation - 1, hullSize * 0.36, 0, mirrorX);
       // Row 1: Sprite Shield
       if (ship.shieldOn && shieldSrc === 'sprite') {
         ctx.save();
@@ -1809,6 +1810,7 @@ function loop(now) {
       ctx.translate(ship.x, ship.y);
       ctx.rotate(ship.angle - Math.PI / 2);
       drawProjectileWeapon(ctx, presentationById.projectileWeapon, activeMountTable, shipSize);
+      drawIonCore(ctx, presentationById.ionCore, shipSize, styleId);
       ctx.restore();
     }
     cssShield.style.display = 'none';
