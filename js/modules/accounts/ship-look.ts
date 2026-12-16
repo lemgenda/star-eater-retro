@@ -24,11 +24,17 @@ export interface ShipLook {
 
 export function loadShipLook(storage: StoragePort): ShipLook {
   const cached = storage.read(STORAGE_KEYS.shipLook, cachedSchema);
-  const useDefaults = cached === null || cached === undefined || cached.useDefaults;
+  if (cached === undefined || cached.useDefaults) {
+    return {
+      hull: shipAppearanceConfig.defaults.hullColor,
+      decal: shipAppearanceConfig.defaults.decalColor,
+      futuristicDesign: cached?.design ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,
+    };
+  }
   return {
-    hull: useDefaults ? shipAppearanceConfig.defaults.hullColor : baseHex(cached?.base ?? null),
-    decal: useDefaults ? shipAppearanceConfig.defaults.decalColor : decalHex(cached?.decal ?? null),
-    futuristicDesign: cached?.design ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,
+    hull: baseHex(cached.base),
+    decal: decalHex(cached.decal),
+    futuristicDesign: cached.design ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,
   };
 }
 
