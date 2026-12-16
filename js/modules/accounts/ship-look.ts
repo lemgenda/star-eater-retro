@@ -28,7 +28,7 @@ export function loadShipLook(storage: StoragePort): ShipLook {
     return {
       hull: shipAppearanceConfig.defaults.hullColor,
       decal: shipAppearanceConfig.defaults.decalColor,
-      futuristicDesign: cached?.design ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,
+      futuristicDesign: DEFAULT_FUTURISTIC_SHIP_DESIGN,
     };
   }
   return {
