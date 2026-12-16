@@ -102,7 +102,7 @@ export class SampleBank {
     let loaded = 0;
     results.forEach((result, i) => {
       if (result?.status === 'fulfilled') loaded += 1;
-      else logger.warning('audio.sampleFailed', { file: names[i], ext, ...errorContext(result?.reason) });
+      else if (result?.status === 'rejected') logger.warning('audio.sampleFailed', { file: names[i], ext, ...errorContext(result.reason) });
     });
     return loaded;
   }
