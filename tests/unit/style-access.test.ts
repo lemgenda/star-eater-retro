@@ -38,7 +38,7 @@ describe('style rights per tier', () => {
 describe('the device setting', () => {
   const storage = (): VersionedStorage => new VersionedStorage(new MemoryStore());
 
-  it('defaults to Retro and keeps a saved style', () => {
+  it('defaults to the configured style and keeps a saved style', () => {
     const s = storage();
     expect(loadSettings(s).visualStyle).toBe(DEFAULT_VISUAL_STYLE);
     saveSettings(s, { ...defaultSettings(), visualStyle: 'modern' });
@@ -50,7 +50,7 @@ describe('the device setting', () => {
     const older: Partial<Settings> = { ...defaultSettings(), musicVolume: 0.2 };
     delete older.visualStyle;
     s.write(STORAGE_KEYS.settings, older);
-    expect(loadSettings(s)).toMatchObject({ visualStyle: 'retro', musicVolume: 0.2 });
+    expect(loadSettings(s)).toMatchObject({ visualStyle: DEFAULT_VISUAL_STYLE, musicVolume: 0.2 });
     s.write(STORAGE_KEYS.settings, { ...older, visualStyle: 'vaporwave' });
     expect(loadSettings(s)).toMatchObject({ visualStyle: 'retro', musicVolume: 0.2 });
   });
