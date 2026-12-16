@@ -29,7 +29,7 @@ function flyWithFlightControls(world: World, dt: number): { x: number; y: number
   const thrust = world.input.thrustHeld ? flip : 0;
   const brake = world.input.brakeHeld ? flip : 0;
   const jets = jetsMultiplier(world);
-  const drag = thrust !== 0 || brake !== 0 ? physics.drag : physics.brakeDrag;
+  const drag = thrust !== 0 || brake !== 0 ? coastDrag(world, physics.drag) : physics.brakeDrag;
   const step = stepShipFlight(
     {
       angle: p.facing,
