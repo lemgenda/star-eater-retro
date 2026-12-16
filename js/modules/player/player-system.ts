@@ -9,7 +9,7 @@ import { clampToArena } from '../world/arena.ts';
 import type { System, World } from '../world/types.ts';
 import { coastDrag } from '../endless/components.ts';
 import { countThrust, jetsMultiplier } from '../endless/ship-mastery.ts';
-import { stepShipFlight } from '../../../shared/ship-flight-physics.mjs';
+import { stepShipFlight } from '../../../shared/ship-flight-physics.js';
 
 /** The stick as a thrust command: length at most 1, mirrored while warped. */
 function thrustCommand(world: World): { x: number; y: number } {
