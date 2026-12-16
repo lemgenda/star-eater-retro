@@ -395,6 +395,11 @@ const PRESET_META = {
   blue:   { hull: '#1d4ed8', decal: '#f97316', orient: 'down' }
 };
 
+// Sheet orientation is remembered independently for each chassis preset.
+const presetOrientations = Object.fromEntries(
+  Object.entries(PRESET_META).map(([key, meta]) => [key, meta.orient])
+);
+
 const sheetCache = {
   white: { top: null, left: null, right: null },
   black: { top: null, left: null, right: null },
@@ -646,7 +651,7 @@ document.getElementById('chassisPreset').addEventListener('change', e => {
   if (m) {
     document.getElementById('hullColor').value = m.hull;
     document.getElementById('decalColor').value = m.decal;
-    document.getElementById('orientation').value = m.orient;
+    document.getElementById('orientation').value = presetOrientations[e.target.value] || m.orient;
   }
   renderFileMapper();
   // Move gameplay focus off the native preset select so WASD keys cannot
@@ -655,6 +660,11 @@ document.getElementById('chassisPreset').addEventListener('change', e => {
   document.getElementById('arena').focus({ preventScroll: true });
 });
 document.getElementById('visualStyle').addEventListener('change', renderFileMapper);
+
+document.getElementById('orientation').addEventListener('change', e => {
+  const preset = document.getElementById('chassisPreset').value;
+  presetOrientations[preset] = e.target.value;
+});
 
 document.getElementById('exportPngBtn').addEventListener('click', () => {
   const thresh = Number(document.getElementById('keyThresh').value);
@@ -1096,19 +1106,24 @@ function loop(now) {
   } else {
     svgRig.style.display = 'none';
     ctx.save();
+    // Keep the ship and attached systems in the standard world orientation.
+    // Sheet Orientation is applied locally to the base hull sprite only.
     ctx.translate(ship.x, ship.y);
-    ctx.rotate(ship.angle + (orient === 'down' ? -Math.PI / 2 : Math.PI / 2));
+    ctx.rotate(ship.angle - Math.PI / 2);
 
     if (useSpriteSheet) {
       const hullSize = 86 + state.hull * 2.2;
-      // Row 2: Engines (Behind Hull)
-      drawSlicedLayer(activeSheet, 2, state.engine - 1, hullSize * 0.62, orient === 'down' ? -24 : 24, mirrorX);
-      // Row 0: Base Hull
+      // Row 2: Engines (Behind Hull), unaffected by hull orientation.
+      drawSlicedLayer(activeSheet, 2, state.engine - 1, hullSize * 0.62, -24, mirrorX);
+      // Row 0: Base Hull. Rotate only this element when the preset faces up.
+      ctx.save();
+      if (orient === 'up') ctx.rotate(Math.PI);
       drawSlicedLayer(activeSheet, 0, state.hull - 1, hullSize, 0, mirrorX);
-      // Row 3: Projectile Blasters
-      drawSlicedLayer(activeSheet, 3, state.projDmg - 1, hullSize * 0.65, orient === 'down' ? 14 : -14, mirrorX);
-      // Row 4: Beam Emitters
-      drawSlicedLayer(activeSheet, 4, state.beamDmg - 1, hullSize * 0.62, orient === 'down' ? 10 : -10, mirrorX);
+      ctx.restore();
+      // Row 3: Projectile Blasters, unaffected by hull orientation.
+      drawSlicedLayer(activeSheet, 3, state.projDmg - 1, hullSize * 0.65, 14, mirrorX);
+      // Row 4: Beam Emitters, unaffected by hull orientation.
+      drawSlicedLayer(activeSheet, 4, state.beamDmg - 1, hullSize * 0.62, 10, mirrorX);
       // Row 5: Dorsal Ion Core
       drawSlicedLayer(activeSheet, 5, state.ionPower - 1, hullSize * 0.36, 0, mirrorX);
       // Row 1: Sprite Shield
