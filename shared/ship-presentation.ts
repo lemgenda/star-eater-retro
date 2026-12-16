@@ -9,7 +9,7 @@ import type { VisualStyleId } from './visual-styles.ts';
 
 export const SHIP_LAYER_IDS = ['engineGlow', 'engine', 'beamWeapon', 'hull', 'projectileWeapon', 'decal', 'shield'] as const;
 export type ShipLayerId = (typeof SHIP_LAYER_IDS)[number];
-export type LayerColour = 'hull' | 'decal';
+type LayerColour = 'hull' | 'decal';
 export type MountModuleId = 'noseBlasters' | 'innerWingBlasters' | 'thirdNoseBlaster' | 'noseEmitter' | 'wingTipLasers';
 export type LayerAnimation = 'idle' | 'thrusting' | 'firing' | 'cooling' | 'locked' | 'raised' | 'hit';
 
@@ -27,7 +27,7 @@ const LAYER_VARIATIONS = 10;
 export const variationFor = (rank: number): number =>
   Math.min(LAYER_VARIATIONS, Math.max(1, Math.floor(rank)));
 
-export interface ShipModule {
+interface ShipModule {
   readonly id: string;
   readonly variation: number;
 }
