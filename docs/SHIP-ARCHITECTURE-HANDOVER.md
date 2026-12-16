@@ -28,6 +28,7 @@ This document is the continuation point for the ship architecture, appearance, r
 - **Validation status:** code and browser assertion are committed on the feature branch; CI/browser run pending.
 
 **Next action:** run full validation for PR #62, inspect browser gate results, then continue the Futuristic six-component runtime parity audit.
+
 ---
 
 ## 2. Completed work
