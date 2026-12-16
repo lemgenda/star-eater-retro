@@ -254,7 +254,7 @@ async function sandbox(browser: Browser): Promise<void> {
     else {
       await page.locator('#presetConfigInput').setInputFiles({ name: 'sandbox-config.json', mimeType: 'application/json', buffer: Buffer.from(config) });
       await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Configuration imported');
-      check((await page.locator('#chassisPreset').inputValue()) === 'comet', 'import should restore the active chassis preset.');
+      check((await page.locator('#chassisPreset').inputValue()) === 'thunder', 'import should restore the active chassis preset.');
     }
 
     page.once('dialog', (dialog) => { dialog.accept().catch((error: unknown) => { problems.push(`${label}: reset confirmation failed: ${String(error)}`); }); });
