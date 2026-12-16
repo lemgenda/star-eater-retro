@@ -287,6 +287,7 @@ describe('input', () => {
     key('keyup', DEFAULT_BINDINGS.fire[0]);
     expect(readSnapshot(kb, null, pad).fireHeld).toBe(false);
     key('keyup', 'KeyD');
+    expect(readSnapshot(kb, null, pad).turnX).toBe(0);
     expect(readSnapshot(kb, null, pad).moveX).toBe(0);
     key('keydown', DEFAULT_BINDINGS.pause[0]);
     expect(actions).toEqual(['pause']);
