@@ -56,6 +56,8 @@ export interface PlayerState extends Body {
   facing: number;
   /** Angular velocity retained by the sandbox-style keyboard steering model. */
   turnVelocity: number;
+  /** Reverse-thruster output this tick, 0 to 0.8. */
+  braking: number;
   /** Thruster output this tick, 0 to 1: drives the flame and engine sound. */
   thrust: number;
   lives: number;
