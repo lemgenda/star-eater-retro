@@ -1,7 +1,15 @@
-# The game folder on the cPanel site (docs/hosting-lemgenda.md). The site's
-# own .htaccess strips ".html" from addresses; its rules would also apply
-# here and send index.html into a redirect loop, so this folder turns
-# rewriting off and serves its files as they are.
+# The game folder on the cPanel site (docs/hosting-lemgenda.md). The
+# site's own rules would otherwise rewrite index.html into a redirect loop.
 RewriteEngine Off
 DirectoryIndex index.html
 Options -Indexes
+
+# HTML contains hashed asset names. Never let a browser keep an old HTML
+# document pointing at bundles that a later deployment has replaced.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header always set Cache-Control "no-cache, no-store, must-revalidate"
+    Header always set Pragma "no-cache"
+    Header always set Expires "0"
+  </FilesMatch>
+</IfModule>
