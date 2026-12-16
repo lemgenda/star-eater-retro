@@ -740,9 +740,10 @@ updateChassisPresetVisibility();
 });
 
 document.getElementById('exportPngBtn').addEventListener('click', () => {
-  const thresh = getActiveAssetMapperSettings().keyThresh;
   if (!loadedFiles.length) return;
   loadedFiles.forEach((entry, idx) => {
+    const { bucket } = classifyFileName(entry.name);
+    const thresh = assetMapperSettings[bucket].keyThresh;
     setTimeout(() => {
       processSheetWithCellCenters(entry.img, thresh).then(proc => {
         const a = document.createElement('a');
