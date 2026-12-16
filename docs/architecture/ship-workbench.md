@@ -59,12 +59,14 @@ The shared `shared/ship-appearance.ts` schema validates:
 4. Mount coordinates for nose blasters, inner-wing blasters, the third
    nose blaster, beam emitter, wing-tip lasers and engine, per style.
    The sandbox exposes normalized coordinate controls and preserves
-   mirrored mount pairs.
+   mirrored mount pairs; the current anchor set is shared across styles.
 
 The game reads these settings in its style defaults, ship-look defaults,
 Futuristic sheet loader, shield renderer and mount table. The sandbox
 exports all twelve sheet assignments and refuses to export while any
-required sheet is missing or still being restored.
+required sheet is missing or still being restored. The JSON contains
+filenames, not image bytes: copy any newly uploaded custom PNGs into
+`sandbox/assets/` with those exact filenames before applying the config.
 
 Profile-owned hull/decal choices and Futuristic design choices continue
 to take precedence over defaults. Account tier checks still decide which
