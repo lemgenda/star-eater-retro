@@ -64,7 +64,6 @@ function beamAnimation(world: World): LayerAnimation {
 
 /** The ship's layers this frame, in the canonical shared draw order. */
 export function shipLayers(world: World, look: ShipLook, style: VisualStyleId = 'modern'): ShipLayer[] {
-  const beam = world.run.arsenal.beam;
   const blasterTracks = trackRanks(world, 'blasterShots');
   const beamTracks = trackRanks(world, 'beamEnergy');
   const beamDamageRank = beamTracks['damagePerSecond'] ?? 0;
