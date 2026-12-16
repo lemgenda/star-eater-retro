@@ -331,7 +331,9 @@
   </div>
 </div>
 
-<script>
+<script type="module">
+import { stepShipFlight } from '../shared/ship-flight-physics.mjs';
+
 const SLIDERS = [
   { group: '4. Core Ship Modules', items: [
     { id: 'hull', label: 'Structural Integrity (Hull)', val: 10 },
@@ -1106,46 +1108,53 @@ function loop(now) {
   document.body.className = vStyle === '8bit' ? 'retro-mode' : '';
   document.getElementById('decalColor').disabled = decalNone;
 
-  // Steering
+  // Shared ship flight physics: controls and tuning remain owned by this sandbox.
   let steer = 0;
   if (keys['KeyA'] || keys['ArrowLeft']) steer -= 1;
   if (keys['KeyD'] || keys['ArrowRight']) steer += 1;
 
-  if (zeroG && spinPct > 0) {
-    ship.angVel += steer * turnSpd * 7.5 * dt;
-    ship.angVel *= Math.pow(spinPct * 0.5, dt);
-    if (Math.abs(ship.angVel) > turnSpd) ship.angVel = Math.sign(ship.angVel) * turnSpd;
-  } else {
-    ship.angVel = steer * turnSpd;
-  }
-  ship.angle += ship.angVel * dt;
-  ship.bank += (steer - ship.bank) * 10 * dt;
+  const flight = stepShipFlight(
+    {
+      angle: ship.angle,
+      angularVelocity: ship.angVel,
+      bank: ship.bank,
+      vx: ship.vx,
+      vy: ship.vy
+    },
+    {
+      steer,
+      thrust: keys['KeyW'] || keys['ArrowUp'] ? 1 : 0,
+      brake: keys['KeyS'] || keys['ArrowDown'] ? 1 : 0
+    },
+    {
+      turnSpeed: turnSpd,
+      spinInertia: spinPct,
+      zeroG,
+      driftPct,
+      acceleration: 210 + state.engine * 22,
+      maxSpeed: 460
+    },
+    dt
+  );
+  ship.angle = flight.angle;
+  ship.angVel = flight.angularVelocity;
+  ship.bank = flight.bank;
+  ship.vx = flight.vx;
+  ship.vy = flight.vy;
 
-  // Thrust & Braking
+  // Exhaust remains a sandbox-only visual effect.
   const cos = Math.cos(ship.angle), sin = Math.sin(ship.angle);
-  const accel = 210 + state.engine * 22;
   if (keys['KeyW'] || keys['ArrowUp']) {
-    ship.vx += cos * accel * dt;
-    ship.vy += sin * accel * dt;
-    const nozzles = state.engine >= 7 ? [-11, 0, 11] : state.engine >= 4 ? [-7, 7] : Array(0);
+    const nozzles = state.engine >= 7 ? [-11, 0, 11] : state.engine >= 4 ? [-7, 7] : [];
     nozzles.forEach(off => {
       spawnParticle(ship.x - cos * 26 - sin * off, ship.y - sin * 26 + cos * off, ship.angle + Math.PI, 150, decalColor, 3);
     });
   }
   if (keys['KeyS'] || keys['ArrowDown']) {
-    ship.vx -= cos * accel * 0.8 * dt;
-    ship.vy -= sin * accel * 0.8 * dt;
     [-9, 9].forEach(off => {
       spawnParticle(ship.x + cos * 18 - sin * off, ship.y + sin * 18 + cos * off, ship.angle, 100, '#f8fafc', 2.2);
     });
   }
-
-  const retain = zeroG ? Math.pow(driftPct, dt * 2.2) : Math.pow(0.02, dt);
-  ship.vx *= retain;
-  ship.vy *= retain;
-  const spd = Math.hypot(ship.vx, ship.vy);
-  if (spd > 460) { ship.vx *= 460 / spd; ship.vy *= 460 / spd; }
-
   ship.x += ship.vx * dt;
   ship.y += ship.vy * dt;
 
