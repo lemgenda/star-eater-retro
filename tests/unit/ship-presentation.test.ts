@@ -42,19 +42,19 @@ describe('shared ship presentation contract', () => {
   it('maps every independent component and weapon track to its own variation', () => {
     const layers = buildShipPresentation(input());
     const byId = Object.fromEntries(layers.map((layer) => [layer.id, layer]));
-    expect(byId.engine?.variation).toBe(10);
-    expect(byId.hull?.variation).toBe(4);
-    expect(byId.beamWeapon?.variation).toBe(8);
-    expect(byId.projectileWeapon?.variation).toBe(6);
-    expect(byId.shield?.variation).toBe(7);
-    expect(byId.projectileWeapon?.modules).toEqual([
+    expect(byId['engine']?.variation).toBe(10);
+    expect(byId['hull']?.variation).toBe(4);
+    expect(byId['beamWeapon']?.variation).toBe(8);
+    expect(byId['projectileWeapon']?.variation).toBe(6);
+    expect(byId['shield']?.variation).toBe(7);
+    expect(byId['projectileWeapon']?.modules).toEqual([
       { id: 'noseBlasters', variation: 6 },
       { id: 'innerWingBlasters', variation: 6 },
       { id: 'fireInterval', variation: 5 },
       { id: 'range', variation: 3 },
       { id: 'bulletSpeed', variation: 2 },
     ]);
-    expect(byId.beamWeapon?.modules).toEqual([
+    expect(byId['beamWeapon']?.modules).toEqual([
       { id: 'noseEmitter', variation: 8 },
       { id: 'wingTipLasers', variation: 8 },
       { id: 'width', variation: 4 },
@@ -72,11 +72,11 @@ describe('shared ship presentation contract', () => {
       beamAnimation: 'locked',
     }));
     const byId = Object.fromEntries(layers.map((layer) => [layer.id, layer]));
-    expect(byId.engineGlow).toMatchObject({ visible: false, animation: 'idle' });
-    expect(byId.beamWeapon).toMatchObject({ visible: false, animation: 'locked' });
-    expect(byId.projectileWeapon?.visible).toBe(false);
-    expect(byId.hull?.animation).toBe('hit');
-    expect(byId.shield?.visible).toBe(false);
+    expect(byId['engine']Glow).toMatchObject({ visible: false, animation: 'idle' });
+    expect(byId['beamWeapon']).toMatchObject({ visible: false, animation: 'locked' });
+    expect(byId['projectileWeapon']?.visible).toBe(false);
+    expect(byId['hull']?.animation).toBe('hit');
+    expect(byId['shield']?.visible).toBe(false);
   });
 
   it('applies the same colour policy for Retro, Modern and Futuristic', () => {
