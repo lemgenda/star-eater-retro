@@ -236,6 +236,11 @@ async function sandbox(browser: Browser): Promise<void> {
     // before testing its chassis and colour-control visibility contract.
     await choose('visualStyle', '3d');
     await waitForActiveSheets();
+    // The sandbox starts three hostile drones automatically. Remove them before
+    // checking full-health shield opacity so their attacks cannot deplete the
+    // shield while the browser gate samples the live canvas.
+    await page.locator('#clearDroneBtn').click();
+    await page.locator('#resetShipBtn').click();
 
     check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
     check(await hidden('hullColorRow') && await hidden('decalColorRow'), 'Futuristic 3D must hide editable hull and decal colours.');
@@ -246,6 +251,8 @@ async function sandbox(browser: Browser): Promise<void> {
     for (const [preset, orientation] of Object.entries(expected)) {
       await choose('chassisPreset', preset);
       await waitForActiveSheets();
+      // Keep every preset assertion at a known full-shield baseline.
+      await page.locator('#resetShipBtn').click();
       await choose('orientation', orientation);
       await setRange('shieldY', preset === 'hunter' ? '12' : '0');
       await setRange('shieldScale', preset === 'striker' ? '160' : '145');
