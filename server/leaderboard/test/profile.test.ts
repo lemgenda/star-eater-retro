@@ -172,6 +172,33 @@ describe('ship colours', () => {
     expect((await profile()).shipDecal).toBeNull();
   });
 
+  it('allows a Moderator to use Futuristic and choose its fixed design', async () => {
+    h.db.raw.run("UPDATE users SET role = 'moderator'");
+    const style = await h.call('PATCH', '/me/profile', { visualStyle: 'futuristic' });
+    expect(profileSchema.parse(await style.json())).toMatchObject({ tier: 'moderator', visualStyle: 'futuristic' });
+    const design = await h.call('PATCH', '/me/profile', { futuristicDesign: 'black' });
+    expect(profileSchema.parse(await design.json()).futuristicDesign).toBe('black');
+  });
+
+  it('persists the Ace design across a fresh sign-in and safely ignores retired design IDs', async () => {
+    h.db.raw.run('UPDATE users SET endless_unlocked = 1');
+    await h.call('PATCH', '/me/profile', { visualStyle: 'futuristic', futuristicDesign: 'cherry' });
+    expect(await profile()).toMatchObject({ tier: 'ace', visualStyle: 'futuristic', futuristicDesign: 'cherry' });
+
+    h.cookie = '';
+    expect((await h.call('POST', '/auth/login', { email: 'ace@example.com', password: PASSWORD })).status).toBe(200);
+    expect(await profile()).toMatchObject({ visualStyle: 'futuristic', futuristicDesign: 'cherry' });
+
+    // A Pilot keeps the saved preference but the client must fall back to Modern.
+    h.db.raw.run('UPDATE users SET endless_unlocked = 0');
+    expect(await profile()).toMatchObject({ tier: 'pilot', visualStyle: 'futuristic', futuristicDesign: 'cherry' });
+    h.db.raw.run('UPDATE users SET endless_unlocked = 1');
+    expect(await profile()).toMatchObject({ tier: 'ace', visualStyle: 'futuristic', futuristicDesign: 'cherry' });
+
+    h.db.raw.run("UPDATE profiles SET futuristic_design = 'retired'");
+    expect((await profile()).futuristicDesign).toBeNull();
+  });
+
   it('stores a custom colour from the free picker in place of a palette id', async () => {
     const res = await h.call('PATCH', '/me/profile', { shipBaseCustom: '#123456' });
     expect(profileSchema.parse(await res.json())).toMatchObject({ shipBase: null, shipBaseCustom: '#123456' });
