@@ -166,6 +166,7 @@ describe('AuthDialogs', () => {
       .on('POST', '/auth/reset', { next: 'signedOut' })
       .on('POST', '/auth/email-change', { next: 'signedIn' });
     const { dialogs, accounts } = make(backend);
+    type('login-email', 'new@example.com');
     await dialogs.handleLink({ purpose: 'login', token: SECRET });
     expect(accounts).toEqual([me()]);
 
