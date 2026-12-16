@@ -1,8 +1,9 @@
 # Asset Gaps
 
 What is missing, duplicated or a stand-in, measured against the code on
-2026-12-13 and the plan in `docs/modular-ship-prompt-pack.md`. Nothing
-here has been changed; each line names the stage that resolves it.
+2026-12-15 and the plan in `docs/modular-ship-prompt-pack.md`. Completed
+style art is recorded as done; remaining owner-dependent work is listed
+as a blocker rather than treated as an implementation task.
 
 ## Broken or Missing Today
 
@@ -57,9 +58,11 @@ Stage 4 registers placeholders for them.
 
 ## Blockers
 
-- **Audio licence:** the 25 recordings came from the JavaScript version
-  (`lemgenda/main`). Their author and licence are not recorded. See
-  `asset-licensing.md`.
+- **Asset provenance and licences:** the manifest flags 107 files for
+  owner review: 75 audio files (25 recordings in three formats) and 32
+  achievement badge icons. Their original source/licence evidence is not
+  recorded. This is an unresolved clearance status, not a finding of
+  infringement. See `asset-licensing.md` for the separate owner actions.
 - **Futuristic reference:** `Futuristic3D.jpg` has not been supplied.
   Two owner reference sheets are in `references/` (2026-12-13); they
   guide the style but carry no recorded licence.
