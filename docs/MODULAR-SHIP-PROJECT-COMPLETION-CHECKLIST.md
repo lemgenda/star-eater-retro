@@ -73,7 +73,8 @@ Use `docs/assets/asset-generation-briefs.md`; add every delivered asset to the m
 
 ## 5. Open design and owner decisions
 
-- [x] D-07 instrumentation: the scripted bot can target and fire an unlocked Nose Beam; telemetry records actual weapon-fire events and includes controlled Nose Beam and Shield Regulator measurement fixtures. Integration assertions pass in CI.\n- [ ] D-07 balance review: use representative natural-play telemetry to set/confirm mastery thresholds and realistic play-time estimates; the controlled fixtures validate measurement, not natural unlock time or long-term mastery balance.
+- [x] D-07 instrumentation: the scripted bot can target and fire an unlocked Nose Beam; telemetry records actual weapon-fire events and includes controlled Nose Beam and Shield Regulator measurement fixtures. Integration assertions pass in CI.
+- [ ] D-07 balance review: use representative natural-play telemetry to set/confirm mastery thresholds and realistic play-time estimates; the controlled fixtures validate measurement, not natural unlock time or long-term mastery balance.
 - [ ] D-16: establish source and licence for the 25 sound recordings, or replace them.
 - [ ] Establish source and licence for the 32 achievement badge icons, or replace them with project-owned art.
 - [ ] Approve or revise mount marks A-F.
