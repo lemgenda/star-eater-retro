@@ -158,6 +158,8 @@ async function sandbox(browser: Browser): Promise<void> {
     const proto = CanvasRenderingContext2D.prototype;
     const stacks = new WeakMap<CanvasRenderingContext2D, number[]>();
     const turns = new WeakMap<CanvasRenderingContext2D, number>();
+    const sourceIds = new WeakMap<HTMLCanvasElement, number>();
+    let nextSourceId = 1;
     const method = (name: string): ((...args: unknown[]) => void) => Object.getOwnPropertyDescriptor(proto, name)?.value as (...args: unknown[]) => void;
     const save = method('save');
     const restore = method('restore');
@@ -180,7 +182,7 @@ async function sandbox(browser: Browser): Promise<void> {
     };
     proto.drawImage = function (image: CanvasImageSource, ...args: number[]) {
       if (image instanceof HTMLCanvasElement) {
-        const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[] };
+        const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[] };
         const rotations = target.__shipDrawRotations ?? [];
         rotations.push(turns.get(this) ?? 0);
         if (rotations.length > 1200) rotations.splice(0, rotations.length - 1200);
@@ -189,6 +191,15 @@ async function sandbox(browser: Browser): Promise<void> {
         alphas.push(this.globalAlpha);
         if (alphas.length > 1200) alphas.splice(0, alphas.length - 1200);
         target.__shipDrawAlphas = alphas;
+        const sources = target.__shipDrawSources ?? [];
+        let sourceId = sourceIds.get(image);
+        if (sourceId === undefined) {
+          sourceId = nextSourceId++;
+          sourceIds.set(image, sourceId);
+        }
+        sources.push(sourceId);
+        if (sources.length > 1200) sources.splice(0, sources.length - 1200);
+        target.__shipDrawSources = sources;
       }
       Reflect.apply(drawImage, this, [image, ...args]);
     };
@@ -237,17 +248,25 @@ async function sandbox(browser: Browser): Promise<void> {
       await page.locator('#showCrosshair').setChecked(preset === 'shadow');
       await page.locator('#orientation').dispatchEvent('change');
       await page.evaluate(() => {
-        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[] };
+        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[] };
         target.__shipDrawRotations.length = 0;
         target.__shipDrawAlphas.length = 0;
+        target.__shipDrawSources.length = 0;
       });
       await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6);
       const draws = await page.evaluate(() => {
-        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[] };
-        return { rotations: target.__shipDrawRotations.slice(-6), alphas: target.__shipDrawAlphas.slice(-6) };
+        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[] };
+        const groups = new Map<number, number[]>();
+        target.__shipDrawSources.forEach((source, index) => {
+          const values = groups.get(source) ?? [];
+          values.push(target.__shipDrawAlphas[index] ?? 0);
+          groups.set(source, values);
+        });
+        const sheetDraws = [...groups.values()].sort((a, b) => b.length - a.length)[0] ?? [];
+        return { rotations: target.__shipDrawRotations.slice(-6), alphas: sheetDraws };
       });
       check(draws.rotations.length === 6, `${preset} should compose all six independently upgradeable ship layers.`);
-      check(draws.alphas.length === 6 && Math.abs((draws.alphas[5] ?? 0) - 1) < 0.001, `${preset} shield sprite should use full opacity at full shield integrity.`);
+      check(draws.alphas.length >= 6 && draws.alphas.every((alpha) => Math.abs(alpha - 1) < 0.001), `${preset} ship sheet layers, including the full-health shield, should draw at full opacity.`);
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
 
       check((await page.locator('#telemetry').textContent())?.includes('View: TOP-DOWN') === true, `${preset} should render the single top-down sheet while banking.`);
