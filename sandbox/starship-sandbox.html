@@ -416,6 +416,7 @@ document.getElementById('sidebar').addEventListener('input', e => {
   } else if (e.target.id && document.getElementById('val-' + e.target.id)) {
     document.getElementById('val-' + e.target.id).textContent = e.target.value;
   }
+  if (FLIGHT_CONTROL_IDS.includes(e.target.id)) persistPresetConfig();
 });
 
 const PRESET_META = {
