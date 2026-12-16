@@ -42,6 +42,12 @@ const appearanceSchema = z.object({
       blue: z.enum(['down', 'up']),
       cherry: z.enum(['down', 'up']),
     }),
+    keyThresholds: z.object({
+      white: z.number().int().min(0).max(80),
+      black: z.number().int().min(0).max(80),
+      blue: z.number().int().min(0).max(80),
+      cherry: z.number().int().min(0).max(80),
+    }),
     shield: z.object({
       source: z.enum(['sprite', 'css']),
       scale: z.number().min(0.8).max(2),
