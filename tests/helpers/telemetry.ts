@@ -42,6 +42,8 @@ export interface TelemetryReport {
   readonly weaponFires: Readonly<{ starBlaster: number; noseBeam: number }>;
   /** True when the measurement fixture starts with the Alien Laser and its base energy cell. */
   readonly beamReadyAtStart: boolean;
+  /** True when a half-depleted shield is measured through a normal cooldown window. */
+  readonly shieldRecoveryProbeAtStart: boolean;
 }
 
 function tally(pickups: Partial<Record<CollectableKind, PickupTally>>, kind: CollectableKind): PickupTally {
@@ -50,11 +52,18 @@ function tally(pickups: Partial<Record<CollectableKind, PickupTally>>, kind: Col
 }
 
 /** Play `minutes` of Endless Mode with the bot and report what happened. */
-export function measureEndless(seed: number, minutes: number, options: { beamReady?: boolean } = {}): TelemetryReport {
+export function measureEndless(seed: number, minutes: number, options: { beamReady?: boolean; shieldRecoveryProbe?: boolean } = {}): TelemetryReport {
   const cfg = config();
   const world = newWorld({ seed, mode: 'endless', invincible: true });
   const pickups: Partial<Record<CollectableKind, PickupTally>> = {};
   const weaponFires = { starBlaster: 0, noseBeam: 0 };
+  if (options.shieldRecoveryProbe === true) {
+    const pool = world.player.health;
+    if (pool === null) throw new Error('Endless telemetry fixture requires a shield pool');
+    pool.shield = pool.shieldMax / 2;
+    world.powers.shield.status = 'cooldown';
+    world.powers.shield.remaining = cfg.rules.powerups.shield.base.cooldown;
+  }
   if (options.beamReady === true) {
     const arsenal = world.run.arsenal;
     arsenal.alienLaser = true;
@@ -93,5 +102,5 @@ export function measureEndless(seed: number, minutes: number, options: { beamRea
       milestonesFor(cfg, c).map((m) => estimate(m.key, c, (m.track.milestone * m.milestone.rank) / cfg.arsenal.masteryRanks)),
     ),
   ];
-  return { seed, minutes, pickups, perMinute, goals, components: { ...world.run.components }, weaponFires, beamReadyAtStart: options.beamReady === true };
+  return { seed, minutes, pickups, perMinute, goals, components: { ...world.run.components }, weaponFires, beamReadyAtStart: options.beamReady === true, shieldRecoveryProbeAtStart: options.shieldRecoveryProbe === true };
 }
