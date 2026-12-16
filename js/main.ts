@@ -414,6 +414,10 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const waitForIntro = (): Promise<string> => {
     const meta = loadMeta(storage);
     endlessRun.sync(meta.endlessUnlocked);
+    const campaignKey = meta.endlessUnlocked ? 'intro.restart' : 'intro.start';
+    const campaignButton = byId('intro-start', HTMLButtonElement);
+    campaignButton.dataset['i18n'] = campaignKey;
+    setText(campaignButton, t(campaignKey));
     levelMap.render(meta);
     introNameField.sync();
     assistInput.checked = settings.assist;
