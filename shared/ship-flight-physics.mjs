@@ -26,6 +26,7 @@ export function stepShipFlight(state, input, settings, dt) {
     angularVelocity = state.angularVelocity + steer * settings.turnSpeed * 7.5 * dt;
     angularVelocity *= Math.pow(settings.spinInertia * 0.5, dt);
     angularVelocity = Math.max(-settings.turnSpeed, Math.min(settings.turnSpeed, angularVelocity));
+    if (Math.abs(angularVelocity) < 0.001) angularVelocity = 0;
   } else {
     angularVelocity = steer * settings.turnSpeed;
   }
