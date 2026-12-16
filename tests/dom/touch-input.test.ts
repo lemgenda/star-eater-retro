@@ -22,9 +22,10 @@ describe('TouchInput', () => {
       x: 10,
       y: 20,
       toJSON: () => ({}),
-    }) as DOMRect);
+    }));
     stick.getBoundingClientRect = rect;
-    stick.setPointerCapture = vi.fn();
+    const capture = vi.fn();
+    stick.setPointerCapture = capture;
 
     new TouchInput({ stick, knob, shield, ion, fire, beam });
     expect(rect).toHaveBeenCalledOnce();
@@ -38,7 +39,7 @@ describe('TouchInput', () => {
     stick.dispatchEvent(down);
 
     expect(rect).toHaveBeenCalledOnce();
-    expect(stick.setPointerCapture).toHaveBeenCalledWith(1);
+    expect(capture).toHaveBeenCalledWith(1);
     expect(knob.style.translate).toBe('0px 0px');
   });
 });
