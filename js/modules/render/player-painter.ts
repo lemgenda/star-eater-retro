@@ -190,7 +190,7 @@ export class PlayerPainter {
         ionCore(f.ctx, layer, f.size, this.#sprites.style);
       },
       decal: () => {
-        if (this.#sprites.style !== 'retro' && layer.tint !== null) this.#sprite(f.ctx, 'player-decal', layer.tint, f.size);
+        if (this.#sprites.style === 'futuristic' && layer.tint !== null) this.#sprite(f.ctx, 'player-decal', layer.tint, f.size);
       },
       // The shield is drawn around the ship, after every layer, by `draw`.
       shield: () => undefined,
