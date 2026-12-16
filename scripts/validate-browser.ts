@@ -232,6 +232,9 @@ async function sandbox(browser: Browser): Promise<void> {
     const setRange = async (id: string, value: string): Promise<void> => page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = next; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value);
     const check = (condition: boolean, message: string): void => { if (!condition) problems.push(`${label}: ${message}`); };
     const waitForActiveSheets = async (): Promise<void> => { await page.waitForFunction(() => document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1, { timeout: 30000 }); };
+    // Style and chassis controls live in the first accordion. Open it before
+    // selecting Futuristic so Playwright interacts with visible controls.
+    await page.locator('.acc-head').filter({ hasText: '1. Style, Colors & 0G Physics' }).click();
     // The game default is configured as Retro. Select Futuristic explicitly
     // before testing its chassis and colour-control visibility contract.
     await choose('visualStyle', '3d');
@@ -244,6 +247,9 @@ async function sandbox(browser: Browser): Promise<void> {
     // shield while the browser gate samples the live canvas.
     await page.locator('#clearDroneBtn').click();
     await page.locator('#resetShipBtn').click();
+    // Only one sidebar accordion can be open at a time. Return to the style
+    // controls; drones are gone, so the full-health baseline remains stable.
+    await page.locator('.acc-head').filter({ hasText: '1. Style, Colors & 0G Physics' }).click();
 
     check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
     check(await hidden('hullColorRow') && await hidden('decalColorRow'), 'Futuristic 3D must hide editable hull and decal colours.');
@@ -254,8 +260,8 @@ async function sandbox(browser: Browser): Promise<void> {
     for (const [preset, orientation] of Object.entries(expected)) {
       await choose('chassisPreset', preset);
       await waitForActiveSheets();
-      // Keep every preset assertion at a known full-shield baseline.
-      await page.locator('#resetShipBtn').click();
+      // Drones and enemy projectiles were cleared above, so shield HP remains
+      // at the repaired baseline throughout the preset loop.
       await choose('orientation', orientation);
       await setRange('shieldY', preset === 'hunter' ? '12' : '0');
       await setRange('shieldScale', preset === 'striker' ? '160' : '145');
