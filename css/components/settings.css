@@ -59,3 +59,176 @@
   grid-column: 2;
   color: var(--muted);
 }
+
+
+/* Hangar: replace the dense seven-column tables with readable, responsive stat cards. */
+#dlg-hangar .modal-body {
+  max-height: min(85dvh, 58rem);
+  overflow-y: auto;
+}
+
+#hangar-tables {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.hangar-section {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1rem;
+  border: 1px solid var(--surface-2);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.hangar-section-title {
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+.hangar-section-uses {
+  color: var(--muted);
+  font-family: var(--font-readable);
+  font-size: 0.9rem;
+}
+
+.hangar-track-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 0.65rem;
+}
+
+.hangar-track {
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--surface-2);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.hangar-track-title,
+.hangar-milestone h4 {
+  margin: 0 0 0.6rem;
+  color: var(--text);
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+
+.hangar-metrics {
+  display: grid;
+  grid-template-columns: minmax(6rem, 0.75fr) minmax(0, 1.25fr);
+  gap: 0.35rem 0.75rem;
+  margin: 0;
+  font-family: var(--font-readable);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.hangar-metrics dt {
+  color: var(--muted);
+}
+
+.hangar-metrics dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.hangar-milestones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--surface-2);
+  list-style: none;
+}
+
+.hangar-milestone {
+  padding: 0.65rem;
+  border: 1px solid var(--surface-2);
+  border-radius: var(--radius);
+  font-family: var(--font-readable);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.hangar-milestone p {
+  margin: 0.2rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.hangar-milestone-rank,
+.hangar-milestone-progress,
+.hangar-milestone-status {
+  color: var(--muted);
+}
+
+/* Ready Pilot: stable, full-width mode actions and compact utility rows. */
+.intro-top-row,
+.intro-tool-row,
+.intro-reference-row,
+.intro-endless-actions {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.intro-top-row,
+.intro-reference-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.intro-tool-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.intro-account-bar {
+  display: contents;
+}
+
+.intro-account-label {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.intro-top-row .button,
+.intro-tool-row .button,
+.intro-reference-row .button {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 0.45rem;
+  overflow-wrap: anywhere;
+}
+
+.intro-endless-actions .button,
+.intro-campaign-button {
+  width: 100%;
+}
+
+@media (width <= 30rem) {
+  .hangar-section {
+    padding: 0.65rem;
+  }
+
+  .hangar-metrics {
+    grid-template-columns: minmax(5.5rem, 0.8fr) minmax(0, 1.2fr);
+    gap: 0.3rem 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .intro-top-row,
+  .intro-tool-row,
+  .intro-reference-row {
+    gap: 0.35rem;
+  }
+
+  .intro-top-row .button,
+  .intro-tool-row .button,
+  .intro-reference-row .button {
+    padding-inline: 0.25rem;
+    font-size: 0.55rem;
+  }
+}
