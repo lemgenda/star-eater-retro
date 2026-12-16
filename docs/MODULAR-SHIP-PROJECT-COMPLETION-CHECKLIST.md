@@ -2,9 +2,12 @@
 
 # Modular Ship Project Completion Checklist
 
-Snapshot: 2026-12-16  
-Branch: `feature/ship-style-customization`  
-Release PR: #36 (open; do not merge until the release gates below are met)
+Snapshot: 2026-12-16 (post-merge)  
+Base branch: `main`  
+Merged release PR: [#36](https://github.com/lemgenda/star-eater-retro/pull/36)  
+Merge commit: `68b2a7500d57ca2b71cfa4cfec2f0b4feefd7fcd`
+
+Deployment evidence: the post-merge cPanel build/deploy, D1/Worker deploy, and GitHub Pages deploy workflows all completed successfully (run IDs `49703018135`, `49703018106`, and `49703018164`). The Worker workflow applied remote D1 migrations before deploying the Worker. This confirms workflow completion, not authenticated production gameplay or account-persistence behaviour.
 
 Status meanings:
 
@@ -95,15 +98,15 @@ Use `docs/assets/asset-generation-briefs.md`; add every delivered asset to the m
 
 ## 7. Validation and release gates
 
-- [ ] Run `npm run validate:all` on the final branch head after the latest account-access and persistence tests.
+- [x] Run `npm run validate:all` on the final feature-branch head after the account-access and persistence tests; the push and pull-request validation runs passed before merge.
 - [ ] Confirm coverage remains at or above the established 91.05% baseline.
-- [ ] Confirm TypeScript, ESLint, Knip, Stylelint, HTML, unit/integration, W3C and Playwright checks pass.
-- [ ] Confirm push and pull-request GitHub Actions both pass on the final branch head.
+- [x] TypeScript, ESLint, Knip, Stylelint, HTML, unit/integration, W3C and Playwright checks passed in the final feature-branch validation workflows.
+- [x] Push and pull-request GitHub Actions passed on the final feature-branch head (runs `49702311885` and `49702317396`).
 - [ ] Browser-test desktop, tablet and mobile layouts; inspect console and network failures.
-- [ ] Review the complete PR diff and confirm migration `0010_futuristic_ship_design.sql` is included.
-- [ ] After explicit approval to merge, verify the deployment workflow applies remote D1 migrations before deploying the Worker.
+- [x] Review the PR diff and confirm migration `0010_futuristic_ship_design.sql` is included.
+- [x] Post-merge deployment workflow applied remote D1 migrations before deploying the Worker (run `49703018106`).
 - [ ] Verify production access, saved preferences, all styles, and server-side profile persistence after deployment.
-- [ ] Update changelog and release notes.
+- [ ] Update changelog and release notes if a release-note destination is established; no root- or `docs/`-level changelog file was present in the inspected repository listing.
 
 ## Definition of done
 
