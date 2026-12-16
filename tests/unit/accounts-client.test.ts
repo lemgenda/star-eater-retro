@@ -22,6 +22,30 @@ describe('parseAuthLink', () => {
 });
 
 describe('AccountsApi', () => {
+  it('accepts the current account contract returned by GET /me', async () => {
+    const api = new AccountsApi('https://lb.example', () =>
+      Promise.resolve(new Response(JSON.stringify({
+        nickname: 'LemGenda',
+        role: 'admin',
+        tier: 'admin',
+        rights: [
+          'playCampaign', 'playEndless', 'cloudProgress', 'shipBaseColour',
+          'shipDecalColour', 'campaignAutosave', 'endlessAutosave', 'saveTokens',
+          'profile', 'styleModern', 'styleFuturistic', 'moderate', 'manageUsers',
+          'sendResetToAny', 'devTools',
+        ],
+        locale: 'en',
+      })),
+    );
+    await expect(api.me()).resolves.toMatchObject({
+      nickname: 'LemGenda',
+      role: 'admin',
+      tier: 'admin',
+      locale: 'en',
+      rights: expect.arrayContaining(['manageUsers', 'devTools']),
+    });
+  });
+
   it('sends credentials and maps a Worker error to its code', async () => {
     const seen: RequestInit[] = [];
     const api = new AccountsApi('https://lb.example/api/', (_url, init) => {
@@ -91,7 +115,7 @@ describe('Pwned Passwords check', () => {
     // SHA-1 of "password" is 5BAA61E4C9B93F3F0682250B6CF8331B7EE68FD8.
     const checker = new PwnedPasswords((url) => {
       asked.push(url);
-      return Promise.resolve(new Response('1E4C9B93F3F0682250B6CF8331B7EE68FD8:3\r\n0000000000000000000000000000000000:0'));
+      return Promise.resolve(new Response('1E4C9B93F3F0682250B6CF8331B7EE68FD8:3\\r\\n0000000000000000000000000000000000:0'));
     });
     expect(await checker.isBreached('password')).toBe(true);
     expect(asked).toEqual(['https://api.pwnedpasswords.com/range/5BAA6']);
