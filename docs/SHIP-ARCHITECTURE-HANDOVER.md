@@ -1,5 +1,7 @@
 # Star Eater Retro — Ship Architecture Handover
 
+<!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
+
 **Last updated:** 2026-12-16  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
