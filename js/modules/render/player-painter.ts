@@ -156,7 +156,10 @@ export class PlayerPainter {
     const projectileOffset = sheetOffset(center(mounts.modules.noseBlasters), -0.06);
     const beamOffset = sheetOffset(mounts.modules.noseEmitter[0] ?? { x: 0.4, y: 0 }, -0.28);
     drawFuturisticSheetLayer(ctx, sheet, 2, variation('engine'), size * 0.62, engineOffset.x, engineOffset.y);
-    ctx.save();\n    if (shipAppearanceConfig.futuristic.orientations[look.futuristicDesign] === 'up') ctx.rotate(Math.PI);\n    drawFuturisticSheetLayer(ctx, sheet, 0, variation('hull'), size);\n    ctx.restore();
+    ctx.save();
+    if (shipAppearanceConfig.futuristic.orientations[look.futuristicDesign] === 'up') ctx.rotate(Math.PI);
+    drawFuturisticSheetLayer(ctx, sheet, 0, variation('hull'), size);
+    ctx.restore();
     if (visible('projectileWeapon')) {
       drawFuturisticSheetLayer(ctx, sheet, 3, variation('projectileWeapon'), size * 0.65, projectileOffset.x, projectileOffset.y);
     }
