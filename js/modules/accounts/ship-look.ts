@@ -2,7 +2,7 @@
  * The signed-in account's ship appearance (design Section 10): palette
  * colours, custom colours and the fixed Futuristic PNG design, cached in
  * the browser so the ship is drawn without a request. Signed out, or a
- * Tourist, flies the default gold Retro ship.
+ * Tourist, flies the configured default Retro ship.
  */
 import * as z from 'zod';
 import type { Profile } from '../../../shared/accounts-contract.ts';
