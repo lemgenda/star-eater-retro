@@ -46,6 +46,6 @@ const appearanceSchema = z.object({
 export const shipAppearanceConfig = appearanceSchema.parse(appearanceJson);
 
 /** Parse imported editor data against the exact production appearance contract. */
-export function parseShipAppearanceConfig(value: unknown) {
+export function parseShipAppearanceConfig(value: unknown): z.infer<typeof appearanceSchema> {
   return appearanceSchema.parse(value);
 }
