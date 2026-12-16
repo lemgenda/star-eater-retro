@@ -23,7 +23,7 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AxeResults } from 'axe-core';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
-import { preview } from 'vite';
+import { createServer, preview } from 'vite';
 
 const root = join(import.meta.dirname, '..');
 const AXE = join(root, 'node_modules', 'axe-core', 'axe.min.js');
@@ -143,6 +143,84 @@ async function dialogsIn(page: Page, label: string, style: CheckedStyle): Promis
 }
 
 /** The game in one language: runtime in a normal context, axe in a CSP-bypassing one. */
+/** Browser smoke tests for the standalone asset-mapping sandbox. */
+async function sandbox(browser: Browser): Promise<void> {
+  const label = 'sandbox/starship-sandbox.html';
+  const dev = await createServer({ root, configFile: join(root, 'vite.config.ts'), logLevel: 'error', server: { host: '127.0.0.1', port: 0, strictPort: false } });
+  await dev.listen();
+  const address = dev.httpServer?.address();
+  if (address === null || typeof address === 'string' || address === undefined) throw new Error('Vite dev server did not expose a TCP port for the sandbox.');
+  const origin = `http://127.0.0.1:${String(address.port)}`;
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const page = await context.newPage();
+  watch(page, label);
+  try {
+    await page.goto(`${origin}/sandbox/starship-sandbox.html`, { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 15, { timeout: 30000 });
+    const hidden = async (id: string): Promise<boolean> => page.locator(`#${id}`).evaluate((el) => (el as HTMLElement).hidden);
+    const choose = async (id: string, value: string): Promise<void> => page.locator(`#${id}`).selectOption(value);
+    const check = async (condition: boolean, message: string): Promise<void> => { if (!condition) problems.push(`${label}: ${message}`); };
+
+    await check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
+    await check(await hidden('hullColorRow') && await hidden('decalColorRow'), 'Futuristic 3D must hide editable hull and decal colours.');
+    await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-white.png') });
+
+    // Each fixed Futuristic chassis owns its own orientation and mapper settings.
+    const expected: Record<string, string> = { white: 'up', black: 'down', cherry: 'up', blue: 'down' };
+    for (const [preset, orientation] of Object.entries(expected)) {
+      await choose('chassisPreset', preset);
+      await choose('orientation', orientation);
+      await page.locator('#shieldY').fill(preset === 'white' ? '12' : '0');
+      await page.locator('#shieldScale').fill(preset === 'cherry' ? '160' : '145');
+      await page.locator('#showCrosshair').setChecked(preset === 'black');
+      await page.locator('#orientation').dispatchEvent('change');
+      await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
+    }
+
+    await choose('visualStyle', '2d');
+    await check(await hidden('chassisPresetRow'), 'Modern 2D must hide the 3D chassis preset.');
+    await check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Modern 2D must show hull and decal colours.');
+    await page.screenshot({ path: join(SHOTS, 'sandbox-modern-2d.png') });
+    await choose('visualStyle', '8bit');
+    await check(await hidden('chassisPresetRow'), 'Retro 8-Bit must hide the 3D chassis preset.');
+    await check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Retro 8-Bit must show hull and decal colours.');
+    await choose('orientation', 'up');
+    await page.screenshot({ path: join(SHOTS, 'sandbox-retro-8bit.png') });
+
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 15, { timeout: 30000 });
+    await check((await page.locator('#visualStyle').inputValue()) === '8bit', 'visual style should persist after reload.');
+    await check((await page.locator('#orientation').inputValue()) === 'up', '8-Bit orientation should persist after reload.');
+    await choose('visualStyle', '3d');
+    for (const [preset, orientation] of Object.entries(expected)) {
+      await choose('chassisPreset', preset);
+      await check((await page.locator('#orientation').inputValue()) === orientation, `${preset} orientation should remain isolated per preset.`);
+      await check((await page.locator('#shieldY').inputValue()) === (preset === 'white' ? '12' : '0'), `${preset} shield Y should remain isolated per preset.`);
+      await check((await page.locator('#shieldScale').inputValue()) === (preset === 'cherry' ? '160' : '145'), `${preset} shield scale should remain isolated per preset.`);
+      await check(await page.locator('#showCrosshair').isChecked() === (preset === 'black'), `${preset} crosshair setting should remain isolated per preset.`);
+    }
+
+    const config = await page.evaluate(() => localStorage.getItem('star-eater-sandbox-preset-config-v1'));
+    if (config === null) problems.push(`${label}: preset configuration was not saved to localStorage.`);
+    else {
+      await page.locator('#presetConfigInput').setInputFiles({ name: 'sandbox-config.json', mimeType: 'application/json', buffer: Buffer.from(config) });
+      await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Configuration imported');
+      await check((await page.locator('#chassisPreset').inputValue()) === 'blue', 'import should restore the active chassis preset.');
+    }
+
+    page.once('dialog', (dialog) => { void dialog.accept(); });
+    await page.locator('#resetPresetConfigBtn').click();
+    await check((await page.locator('#visualStyle').inputValue()) === '3d', 'reset should restore Futuristic 3D.');
+    await check((await page.locator('#chassisPreset').inputValue()) === 'white', 'reset should restore the White chassis preset.');
+    await check((await page.evaluate(() => localStorage.getItem('star-eater-sandbox-preset-config-v1'))) === null, 'reset should clear saved configuration.');
+  } catch (error) {
+    problems.push(`${label}: browser test failed: ${error instanceof Error ? error.message : String(error)}`);
+  } finally {
+    await context.close();
+    await dev.close();
+  }
+}
+
 async function game(browser: Browser, origin: string, locale: string): Promise<void> {
   const label = `index.html (${locale})`;
   const contexts: BrowserContext[] = [
@@ -208,6 +286,7 @@ try {
   const origin = server.resolvedUrls?.local[0];
   if (origin === undefined) throw new Error('vite preview did not report a local URL.');
   await documents(browser, origin);
+  await sandbox(browser);
   for (const locale of ['en-US', 'hr-HR']) await game(browser, origin, locale);
 } finally {
   await browser.close();
