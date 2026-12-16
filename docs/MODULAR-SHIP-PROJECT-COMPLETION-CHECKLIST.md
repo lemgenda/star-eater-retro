@@ -58,13 +58,13 @@ Use `docs/assets/asset-generation-briefs.md`; add every delivered asset to the m
 
 ### Futuristic 3D
 
-- [ ] F-1: production hull and decal art from an approved 3D package/artist.
-- [ ] F-2: five ship layers, ten variations each.
-- [ ] F-3: enemies and bosses.
-- [ ] F-4: small and large six-frame explosion flipbooks.
-- [ ] F-5: shield, Ion Pulse, beam and hit effects.
-- [ ] F-6: arena background.
-- [ ] Keep the complete Futuristic art pack under 1.5 MiB.
+- [x] F-1: four fixed player-ship PNG designs are integrated, each with top-down and left/right banked views; final owner visual approval remains outstanding.
+- [x] F-2: six modular sheet rows with ten tiers per design are integrated into production rendering; final mount/layer alignment review remains outstanding.
+- [x] F-3: the 49-file Futuristic style sprite set is present; visual review remains outstanding.
+- [ ] F-4: small and large six-frame explosion flipbooks (currently code-drawn effects).
+- [ ] F-5: shield, Ion Pulse, beam and hit effects (currently code-drawn; add replacement art only where visual review identifies a gap).
+- [ ] F-6: dedicated arena background (currently CSS starfield and code grid).
+- [ ] Keep the complete Futuristic art pack under 1.5 MiB and verify the production sheet payload.
 
 ### Other assets
 
