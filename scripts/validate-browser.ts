@@ -230,7 +230,6 @@ async function sandbox(browser: Browser): Promise<void> {
     check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Modern 2D must show hull and decal colours.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-2d.png') });
     await choose('visualStyle', '8bit');
-    await waitForActiveSheets();
     check(await hidden('chassisPresetRow'), 'Retro 8-Bit must hide the 3D chassis preset.');
     check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Retro 8-Bit must show hull and decal colours.');
     await choose('orientation', 'up');
