@@ -27,14 +27,14 @@ describe('TouchInput', () => {
     const capture = vi.fn();
     stick.setPointerCapture = capture;
 
-    let frame: FrameRequestCallback | null = null;
+    const scheduled: { callback?: FrameRequestCallback } = {};
     vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
-      frame = callback;
+      scheduled.callback = callback;
       return 1;
     });
     new TouchInput({ stick, knob, shield, ion, fire, beam });
     expect(rect).not.toHaveBeenCalled();
-    frame?.(0);
+    scheduled.callback?.(0);
     expect(rect).toHaveBeenCalledOnce();
 
     const down = new Event('pointerdown') as PointerEvent;
