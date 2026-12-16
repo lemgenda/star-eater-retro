@@ -47,6 +47,7 @@ export const stringsHr = {
   'intro.assist': 'Način pomoći (sporija igra, 2 dodatna života, zasebne ljestvice)',
   'intro.public': 'Imena i rezultati na zajedničkoj ljestvici su javni.',
   'intro.start': 'Pokreni kampanju',
+  'intro.restart': 'Ponovno pokreni kampanju',
   'intro.endless': 'Pokreni beskonačni način',
   'intro.endlessResume': 'Nastavi beskonačnu igru',
   'intro.newEndless': 'Nova beskonačna igra',
