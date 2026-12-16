@@ -40,7 +40,7 @@ describe('ship palette', () => {
     }
   });
 
-  it('falls back to the gold ship and no decal', () => {
+  it('falls back to the configured hull and no decal', () => {
     expect(baseHex(null)).toBe(shipAppearanceConfig.defaults.hullColor);
     expect(baseHex('retired')).toBe(shipAppearanceConfig.defaults.hullColor);
     expect(decalHex(null)).toBeNull();
@@ -59,7 +59,7 @@ describe('ship palette', () => {
 });
 
 describe('ship look cache', () => {
-  it('follows the profile and returns to gold when signed out', () => {
+  it('follows profile choices and returns to configured defaults when signed out', () => {
     const storage = new VersionedStorage(new MemoryStore());
     const defaults = { hull: shipAppearanceConfig.defaults.hullColor, decal: shipAppearanceConfig.defaults.decalColor, futuristicDesign: DEFAULT_FUTURISTIC_SHIP_DESIGN };
     expect(loadShipLook(storage)).toEqual(defaults);
