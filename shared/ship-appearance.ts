@@ -48,10 +48,11 @@ const appearanceSchema = z.object({
       blue: z.number().int().min(0).max(80),
       cherry: z.number().int().min(0).max(80),
     }),
-    shield: z.object({
-      source: z.enum(['sprite', 'css']),
-      scale: z.number().min(0.8).max(2),
-      yOffset: z.number().min(-60).max(60),
+    shields: z.object({
+      white: z.object({ source: z.enum(['sprite', 'css']), scale: z.number().min(0.8).max(2), yOffset: z.number().min(-60).max(60) }),
+      black: z.object({ source: z.enum(['sprite', 'css']), scale: z.number().min(0.8).max(2), yOffset: z.number().min(-60).max(60) }),
+      blue: z.object({ source: z.enum(['sprite', 'css']), scale: z.number().min(0.8).max(2), yOffset: z.number().min(-60).max(60) }),
+      cherry: z.object({ source: z.enum(['sprite', 'css']), scale: z.number().min(0.8).max(2), yOffset: z.number().min(-60).max(60) }),
     }),
   }),
   mounts: z.object({
