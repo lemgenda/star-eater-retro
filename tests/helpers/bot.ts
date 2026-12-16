@@ -2,6 +2,7 @@
 import { distPointSegment, distance, type Vec2 } from '../../js/modules/core/vec2.ts';
 import { beamEnd, isBeamLive, isHazardLive } from '../../js/modules/combat/spawn.ts';
 import { shapeHits } from '../../js/modules/combat/collision-system.ts';
+import { beamStats } from '../../js/modules/weapons/weapon-stats.ts';
 import { clamp, wrapAngle } from '../../js/modules/core/math.ts';
 import type { BeamState, BossState, HazardShape, InputSnapshot, World } from '../../js/modules/world/types.ts';
 
@@ -113,6 +114,26 @@ function enemyAhead(world: World): boolean {
   });
 }
 
+/** A live enemy or boss in the Nose Beam's forward firing lane. */
+function beamTargetAhead(world: World): boolean {
+  const arsenal = world.run.arsenal;
+  const beam = arsenal.beam;
+  if (!arsenal.alienLaser || arsenal.energyCapacity <= 0 || arsenal.energy <= 0) return false;
+  if (beam.status !== 'ready' && beam.status !== 'firing') return false;
+  const p = world.player;
+  const range = beamStats(world).range;
+  const inLane = (at: Vec2, radius: number): boolean => {
+    const dx = at.x - p.pos.x;
+    const dy = at.y - p.pos.y;
+    const d = Math.hypot(dx, dy);
+    if (d > range + radius || d < 1) return false;
+    const offset = wrapAngle(Math.atan2(dy, dx) - p.facing);
+    return Math.abs(offset) <= 0.28 && d * Math.abs(Math.sin(offset)) <= 48 + radius * 0.4;
+  };
+  return world.enemies.some((e) => !e.dead && e.spawning <= 0 && inLane(e.pos, e.def.size / 2)) ||
+    world.bosses.some((b) => !b.dead && b.move.fade <= 0 && inLane(b.pos, b.def.size / 2));
+}
+
 /**
  * The Cosmic Ray turns toward the ship at a fixed rate for its whole life, so
  * fleeing in a straight line loses; circling the boss close in wins (F3).
@@ -181,5 +202,5 @@ export function botInput(world: World): InputSnapshot {
     if (danger(world, exact) <= bestScore) best = escape;
   }
   const threatened = danger(world, p.pos) > 200;
-  return { moveX: best.x, moveY: best.y, shieldPressed: threatened, ionPressed: threatened, fireHeld: enemyAhead(world), beamHeld: false };
+  return { moveX: best.x, moveY: best.y, shieldPressed: threatened, ionPressed: threatened, fireHeld: enemyAhead(world), beamHeld: beamTargetAhead(world) };
 }
