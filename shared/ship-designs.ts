@@ -1,11 +1,8 @@
 /**
- * The four fixed Futuristic ship designs supplied by the sandbox sprite
- * sheets. The IDs are persisted in the player profile and select a complete
- * pre-rendered design; they are not colour presets.
+ * Futuristic ship presets are the top-down layered sheets in sandbox/assets.
+ * Each preset is one 10-column x 6-row sheet; profile values select the preset,
+ * while each ship part keeps its own independent progression variation.
  */
-import { shipAppearanceConfig } from './ship-appearance.ts';
-
-export const FUTURISTIC_SHIP_DESIGN_IDS = ['white', 'black', 'blue', 'cherry'] as const;
+export const FUTURISTIC_SHIP_DESIGN_IDS = ['comet', 'hunter', 'shadow', 'striker', 'thunder'] as const;
 export type FuturisticShipDesign = (typeof FUTURISTIC_SHIP_DESIGN_IDS)[number];
-
-export const DEFAULT_FUTURISTIC_SHIP_DESIGN: FuturisticShipDesign = shipAppearanceConfig.defaults.futuristicDesign;
+export const DEFAULT_FUTURISTIC_SHIP_DESIGN: FuturisticShipDesign = 'hunter';
