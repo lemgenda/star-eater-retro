@@ -1220,8 +1220,9 @@ function loop(now) {
       spinInertia: spinPct,
       zeroG,
       driftPct,
-      acceleration: 210 + state.engine * 22,
-      maxSpeed: 460
+      acceleration: Number(document.getElementById('flightAcceleration').value) + state.engine * 22,
+      brakeRatio: Number(document.getElementById('flightBrakeRatio').value) / 100,
+      maxSpeed: Number(document.getElementById('flightMaxSpeed').value)
     },
     dt
   );
