@@ -16,6 +16,7 @@ import type { Vec2 } from '../core/vec2.ts';
 import type { ShipLayer } from './ship-layers.ts';
 import type { MountTable } from './ship-mounts.ts';
 import type { PaintFrame } from './presenter.ts';
+import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 
 /** Weapon colours when no decal is set: today's StarBlaster orange and Nose Beam magenta. */
 export const WEAPON_COLOUR = { blaster: '#ff9f1c', beam: '#ff4fd8' } as const;
@@ -130,56 +131,44 @@ export function projectileWeapon(ctx: CanvasRenderingContext2D, layer: ShipLayer
 }
 
 /**
- * The shield: a hull-coloured glow and ring with a light core rim, two
- * counter-rotating dashed rings and a sweep. It thickens with the
- * Capacitor's variation. Reduced motion stops the turning and the pulse.
+ * Style-native shield presentation. Retro and Modern use a clean solid
+ * canvas ring; Futuristic shields are supplied by the selected top-down
+ * ship artwork and only use this fallback when that preset has no shield.
+ * Integrity controls both stroke weight and opacity.
  */
-export function shield(f: PaintFrame, layer: ShipLayer, p: Vec2, radius: number, left: number): void {
+export function shield(
+  f: PaintFrame,
+  layer: ShipLayer,
+  p: Vec2,
+  radius: number,
+  left: number,
+  style: VisualStyleId,
+  integrity = 1,
+): void {
   const ctx = f.ctx;
   const hull = layer.tint ?? SHIELD_RIM;
+  const health = Math.min(1, Math.max(0, integrity));
+  if (health <= 0) return;
   const t = f.reducedMotion ? 0 : f.time;
+  const pulse = Math.sin(t * 5);
   const dim = warnOff(left, f.time) ? 0.4 : 1;
-  const r = radius + Math.sin(t * 5) * 1.5;
+  const r = radius + (style === 'modern' ? pulse * 1.5 : 0);
   ctx.save();
-  const fill = ctx.createRadialGradient(p.x, p.y, r * 0.35, p.x, p.y, r);
-  fill.addColorStop(0, withAlpha(hull, 0));
-  fill.addColorStop(0.85, withAlpha(hull, 0.14 * dim));
-  fill.addColorStop(1, withAlpha(hull, 0.32 * dim));
-  ctx.fillStyle = fill;
   ctx.beginPath();
   ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.shadowColor = hull;
-  ctx.shadowBlur = 16 + Math.sin(t * 3) * 6;
-  ctx.globalAlpha = dim;
-  ctx.strokeStyle = hull;
-  ctx.lineWidth = grow(layer.variation, 4, 8);
-  ctx.beginPath();
-  ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.shadowBlur = 0;
-  ctx.strokeStyle = SHIELD_RIM;
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-  ctx.lineWidth = 2;
-  ctx.strokeStyle = withAlpha(SHIELD_RIM, 0.8);
-  for (const [inset, dir, dash] of [
-    [6, 1, [10, 7]],
-    [11, -1, [4, 9]],
-  ] as const) {
-    ctx.setLineDash(dash);
-    ctx.lineDashOffset = dir * t * 40;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, r - inset, 0, Math.PI * 2);
+  if (style === 'retro') {
+    ctx.strokeStyle = withAlpha(hull, health * dim);
+    ctx.lineWidth = Math.max(1, Math.round(grow(layer.variation, 2, 7) * health));
+    ctx.stroke();
+  } else {
+    const brightness = style === 'modern' ? 0.82 + pulse * 0.12 : 0.9;
+    ctx.strokeStyle = withAlpha(hull, health * dim * brightness);
+    ctx.lineWidth = Math.max(1, grow(layer.variation, 2.5, 8) * health);
+    if (style === 'modern') {
+      ctx.shadowColor = hull;
+      ctx.shadowBlur = f.reducedMotion ? 0 : 5 + (pulse + 1) * 2;
+    }
     ctx.stroke();
   }
-  ctx.setLineDash([]);
-  ctx.globalCompositeOperation = 'lighter';
-  ctx.strokeStyle = withAlpha(SHIELD_RIM, 0.9);
-  ctx.lineWidth = 4;
-  const sweep = t * 3;
-  ctx.beginPath();
-  ctx.arc(p.x, p.y, r, sweep, sweep + 0.6);
-  ctx.stroke();
   ctx.restore();
 }
