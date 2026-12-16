@@ -36,8 +36,8 @@ Status meanings:
 
 ## 3. Account access and persistence
 
-- [ ] Tourist: Retro only.
-- [ ] Pilot: Retro and Modern; Modern decal customisation available.
+- [x] Tourist: Retro only (covered by style-access and style-picker tests).
+- [x] Pilot: Retro and Modern; Modern decal customisation available (covered by style-access and ship-colour-picker tests).
 - [x] Ace and Moderator: all styles; the fixed-design selector is available to accounts with `styleFuturistic` access (Ace, Moderator and Admin).
 - [x] Unit and integration tests cover server-side tier rejection and client fallback for unauthorised style selections.
 - [x] Unit tests cover signed-out device preference and signed-in profile preference.
