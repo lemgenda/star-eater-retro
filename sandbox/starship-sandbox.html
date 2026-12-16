@@ -1805,14 +1805,14 @@ function loop(now) {
   if (vStyle === '8bit' || vStyle === '2d') {
     const shipSize = 86 + presentationById.hull.variation * 2.2;
     const styleId = vStyle === '8bit' ? 'retro' : 'modern';
+    ctx.save();
+    ctx.translate(ship.x, ship.y);
+    ctx.rotate(ship.angle - Math.PI / 2);
     if (presentationById.projectileWeapon.visible) {
-      ctx.save();
-      ctx.translate(ship.x, ship.y);
-      ctx.rotate(ship.angle - Math.PI / 2);
       drawProjectileWeapon(ctx, presentationById.projectileWeapon, activeMountTable, shipSize);
-      drawIonCore(ctx, presentationById.ionCore, shipSize, styleId);
-      ctx.restore();
     }
+    drawIonCore(ctx, presentationById.ionCore, shipSize, styleId);
+    ctx.restore();
     cssShield.style.display = 'none';
     if (ship.shieldOn) {
       const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
