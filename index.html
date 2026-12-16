@@ -27,7 +27,7 @@
     <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-SPWj_A93.png">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-BirVAIO7.js"></script>
+    <script type="module" crossorigin src="./js/main-Radc1M3T.js"></script>
     <link rel="stylesheet" crossorigin href="./css/main-CIcE-6IZ.css">
   </head>
   <body>
@@ -551,6 +551,8 @@
 
         <form class="auth-form" id="password-form">
           <h3 data-i18n="profile.passwordHeading">Change password</h3>
+          <label class="visually-hidden" for="password-username">Account email</label>
+          <input id="password-username" class="visually-hidden" type="email" name="username" autocomplete="username" tabindex="-1" aria-hidden="true">
           <p class="field">
             <label for="password-current" data-i18n="profile.currentPassword">Current password</label>
             <input id="password-current" name="current" type="password" required maxlength="128" autocomplete="current-password">
@@ -567,6 +569,8 @@
         </form>
 
         <form class="auth-form" id="email-form">
+          <label class="visually-hidden" for="email-username">Account email</label>
+          <input id="email-username" class="visually-hidden" type="email" name="username" autocomplete="username" tabindex="-1" aria-hidden="true">
           <h3 data-i18n="profile.emailHeading">Change email</h3>
           <p class="field">
             <label for="email-new" data-i18n="profile.newEmail">New email</label>
@@ -613,6 +617,8 @@
         <section class="auth-form" id="staff-mfa" aria-labelledby="mfa-title">
           <h3 id="mfa-title" data-i18n="mfa.heading">Second factor</h3>
           <form class="auth-form-inner" id="mfa-enrol-form" hidden>
+            <label class="visually-hidden" for="mfa-username">Account email</label>
+            <input id="mfa-username" class="visually-hidden" type="email" name="username" autocomplete="username" tabindex="-1" aria-hidden="true">
             <p data-i18n="mfa.enrolBody">Staff tools need an authenticator app. Confirm your password to get a setup key.</p>
             <p class="field">
               <label for="mfa-password" data-i18n="profile.currentPassword">Current password</label>
@@ -740,6 +746,8 @@
     <dialog id="dlg-delete" class="modal" aria-labelledby="delete-title">
       <form class="modal-body auth-form" id="delete-form">
         <h2 id="delete-title" data-i18n="delete.heading">Delete your account?</h2>
+        <label class="visually-hidden" for="delete-username">Account email</label>
+        <input id="delete-username" class="visually-hidden" type="email" name="username" autocomplete="username" tabindex="-1" aria-hidden="true">
         <p data-i18n="delete.body">Your profile, saves, statistics and sign-ins are removed at once and cannot be restored. Leaderboard scores stay, shown as a deleted pilot.</p>
         <p class="field">
           <label for="delete-password" data-i18n="profile.currentPassword">Current password</label>
