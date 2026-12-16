@@ -8,6 +8,8 @@ import { EventBus } from '../../js/modules/core/event-bus.ts';
 import { Announcer } from '../../js/modules/ui/announcer.ts';
 import { MissingElementError, applyStaticText, byId } from '../../js/modules/ui/dom.ts';
 import { Hud } from '../../js/modules/ui/hud.ts';
+import { SettingsModal } from '../../js/modules/ui/settings-modal.ts';
+import { defaultSettings } from '../../js/modules/persistence/settings.ts';
 import { isStringKey, setLocale } from '../../js/modules/ui/i18n.ts';
 import type { GameEvents } from '../../js/modules/world/events.ts';
 import { newWorld } from '../helpers/world.ts';
@@ -41,6 +43,19 @@ describe('index.html', () => {
       const name = (button.getAttribute('aria-label') ?? button.textContent).trim();
       expect(name, button.outerHTML).not.toBe('');
     }
+  });
+
+  it('renders only one key control for Pause, Warp and Mute', () => {
+    const settings = defaultSettings();
+    const modal = new SettingsModal({ get: () => settings, change: () => undefined, admin: () => true });
+    modal.render();
+    const rows = [...byId('keys-body', HTMLElement).querySelectorAll('tr')];
+    const buttonsFor = (action: string): number =>
+      rows.find((row) => row.querySelector('th')?.textContent === action)?.querySelectorAll('button.key-slot').length ?? 0;
+    expect(buttonsFor('Pause')).toBe(1);
+    expect(buttonsFor('Warp (admin)')).toBe(1);
+    expect(buttonsFor('Mute')).toBe(1);
+    expect(buttonsFor('Move up')).toBe(2);
   });
 
   it('has unique ids, a skip link, one h1 and alt text on images', () => {

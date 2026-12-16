@@ -22,14 +22,17 @@ beforeEach(() => {
 });
 
 describe('HangarModal', () => {
-  it('draws one table per owner with campaign, Endless and progress columns', () => {
+  it('draws readable stat-card sections for each owner', () => {
     const fresh = new HangarModal(cfg, defaultProfile);
     fresh.render();
-    const tables = byId('hangar-tables', HTMLElement).querySelectorAll('table');
+    const host = byId('hangar-tables', HTMLElement);
+    const sections = host.querySelectorAll('.hangar-section');
+    const tracks = host.querySelectorAll('.hangar-track');
     const owners = new Set(masteryTracks(cfg).map((ref) => ref.owner));
-    expect(tables).toHaveLength(owners.size);
+    expect(sections).toHaveLength(owners.size);
+    expect(tracks).toHaveLength(masteryTracks(cfg).length);
     expect(byId('hangar-summary', HTMLElement).textContent).toContain('0');
-    expect(tables[0]?.querySelectorAll('thead th')).toHaveLength(7);
+    expect(host.querySelectorAll('.hangar-metrics dt')).toHaveLength(masteryTracks(cfg).length * 6);
     expect(byId('hangar-tables', HTMLElement).querySelector('.badge-earned')).toBeNull();
   });
 

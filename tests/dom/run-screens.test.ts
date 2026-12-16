@@ -117,12 +117,15 @@ describe('hangar detail', () => {
     const goal = cfg.arsenal.starBlaster.stats.fireInterval.milestone;
     const profile = { ...defaultProfile(), counters: { ...defaultProfile().counters, blasterShots: goal * 0.35 } };
     new HangarModal(cfg, () => profile).render();
-    const table = byId('hangar-tables', HTMLElement).querySelector('table');
-    const row = table?.tBodies[0]?.rows[0];
-    expect(row?.cells).toHaveLength(7);
+    const card = byId('hangar-tables', HTMLElement).querySelector('.hangar-track');
+    const metric = (label: string): string | null => {
+      const term = [...(card?.querySelectorAll('dt') ?? [])].find((item) => item.textContent === label);
+      return term?.nextElementSibling?.textContent ?? null;
+    };
     // Rank = min(10, floor(10 * n / N)) (spec 20.5).
-    expect(row?.cells[3]?.textContent).toBe('3 / 10');
-    expect(row?.cells[5]?.textContent).toMatch(/^[\d,]+ \/ [\d,]+ \(35%\), [\d,]+ to go$/);
+    expect(metric('Rank')).toBe('3 / 10');
+    expect(metric('Best')).not.toBeNull();
+    expect(metric('Progress')).toMatch(/^[\d,]+ \/ [\d,]+ \(35%\), [\d,]+ to go$/);
   });
 
   it('lists each rank milestone with the rank that unlocks it', () => {

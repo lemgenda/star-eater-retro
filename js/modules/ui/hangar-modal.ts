@@ -76,44 +76,47 @@ export class HangarModal {
 
   #table(owner: string, refs: readonly MasteryTrackRef[], profile: HangarSnapshot): HTMLElement {
     const count = new Intl.NumberFormat(getLocale());
-    const exponent = this.#config.arsenal.masteryExponent;
     const uses = profile.counters[refs[0]?.counter ?? 'blasterShots'];
-    const table = make('table', undefined, 'score-table hangar-table');
-    const usesText = this.#label(`hangar.uses.${owner}`, { uses: count.format(uses) });
-    table.append(make('caption', `${this.#label(`hangar.owner.${owner}`)}: ${usesText}`));
-    const head = make('tr');
-    for (const key of ['hangar.stat', 'hangar.campaign', 'hangar.endless', 'hangar.rank', 'hangar.best', 'hangar.progress', 'hangar.badge'] as const) {
-      const th = make('th', t(key));
-      th.scope = 'col';
-      head.append(th);
-    }
-    table.append(make('thead'), make('tbody'));
-    table.tHead?.append(head);
+    const section = make('section', undefined, 'hangar-section');
+    section.append(
+      make('h3', this.#label(`hangar.owner.${owner}`), 'hangar-section-title'),
+      make('p', this.#label(`hangar.uses.${owner}`, { uses: count.format(uses) }), 'hangar-section-uses'),
+    );
+    const tracks = make('div', undefined, 'hangar-track-grid');
+    section.append(tracks);
+
+    const exponent = this.#config.arsenal.masteryExponent;
     for (const ref of refs) {
       const n = profile.counters[ref.counter];
       const percent = Math.floor(masteryFraction(ref.track, n, 1) * 100);
       const badge = ref.track.badge;
       const earned = badge !== undefined && profile.badges.includes(badge);
-      const name = make('th', this.#label(`hangar.stat.${ref.stat}`));
-      name.scope = 'row';
-      const progress = make('td', this.#progress(n, ref.track.milestone, percent), 'num');
-      const badgeCell = make('td', badge === undefined ? '-' : `${badge}: ${t(earned ? 'hangar.earned' : 'hangar.locked')}`);
-      if (earned) badgeCell.classList.add('badge-earned');
-      const row = make('tr');
-      row.append(
-        name,
-        make('td', ref.inCampaign ? this.#value(ref.stat, ref.track.start) : '-', 'num'),
-        make('td', this.#value(ref.stat, masteryValue(ref.track, n, exponent)), 'num'),
-        make('td', this.#rank(ref, n), 'num'),
-        make('td', this.#value(ref.stat, ref.track.best), 'num'),
-        progress,
-        badgeCell,
-      );
-      table.tBodies[0]?.append(row);
+      const card = make('article', undefined, 'hangar-track');
+      card.append(make('h4', this.#label(`hangar.stat.${ref.stat}`), 'hangar-track-title'));
+      const metrics = make('dl', undefined, 'hangar-metrics');
+      const values: readonly [string, string, boolean?][] = [
+        ['hangar.campaign', ref.inCampaign ? this.#value(ref.stat, ref.track.start) : '-'],
+        ['hangar.endless', this.#value(ref.stat, masteryValue(ref.track, n, exponent))],
+        ['hangar.rank', this.#rank(ref, n)],
+        ['hangar.best', this.#value(ref.stat, ref.track.best)],
+        ['hangar.progress', this.#progress(n, ref.track.milestone, percent)],
+        ['hangar.badge', badge === undefined ? '-' : `${badge}: ${t(earned ? 'hangar.earned' : 'hangar.locked')}`, earned],
+      ];
+      for (const [label, value, highlighted] of values) {
+        metrics.append(make('dt', this.#label(label)), make('dd', value, highlighted ? 'badge-earned' : undefined));
+      }
+      card.append(metrics);
+      tracks.append(card);
     }
+
     const counter = refs[0]?.counter;
-    if (counter !== undefined) for (const ms of milestonesFor(this.#config, counter)) table.tBodies[0]?.append(this.#milestoneRow(ms, uses, profile));
-    return table;
+    const milestones = counter === undefined ? [] : milestonesFor(this.#config, counter);
+    if (milestones.length > 0) {
+      const list = make('ul', undefined, 'hangar-milestones');
+      for (const milestone of milestones) list.append(this.#milestoneCard(milestone, uses, profile));
+      section.append(list);
+    }
+    return section;
   }
 
   #rank(ref: Pick<MasteryTrackRef, 'track'>, uses: number): string {
@@ -129,29 +132,22 @@ export class HangarModal {
     return left > 0 ? `${shown}, ${t('hangar.toGo', { uses: count.format(left) })}` : shown;
   }
 
-  /** Something a track's rank unlocks, such as the Dual Laser at beam damage rank 8. */
-  #milestoneRow(ref: MilestoneRef, uses: number, profile: HangarSnapshot): HTMLElement {
+  /** A readable milestone card, separate from the mastery stat cards. */
+  #milestoneCard(ref: MilestoneRef, uses: number, profile: HangarSnapshot): HTMLElement {
     const ms = ref.milestone;
     const ranks = this.#config.arsenal.masteryRanks;
     const badge = ms.badge;
     const reached = masteryRank(ref.track, uses, ranks) >= ms.rank || (badge !== undefined && profile.badges.includes(badge));
     const goal = (ref.track.milestone * ms.rank) / ranks;
-    const name = make('th', this.#label(`hangar.milestone.${ms.id}`));
-    name.scope = 'row';
     const percent = Math.floor(Math.min(1, uses / goal) * 100);
+    const card = make('li', undefined, 'hangar-milestone');
     const status = t(reached ? 'hangar.earned' : 'hangar.locked');
-    const badgeCell = make('td', badge === undefined ? '-' : `${badge}: ${status}`);
-    if (reached) badgeCell.classList.add('badge-earned');
-    const row = make('tr');
-    row.append(
-      name,
-      make('td', '-', 'num'),
-      make('td', status, 'num'),
-      make('td', this.#label('hangar.milestone.at', { track: this.#label(`hangar.stat.${ms.track}`), rank: ms.rank.toString() }), 'num'),
-      make('td', '-', 'num'),
-      make('td', this.#progress(uses, goal, percent), 'num'),
-      badgeCell,
+    card.append(
+      make('h4', this.#label(`hangar.milestone.${ms.id}`)),
+      make('p', this.#label('hangar.milestone.at', { track: this.#label(`hangar.stat.${ms.track}`), rank: ms.rank.toString() }), 'hangar-milestone-rank'),
+      make('p', this.#progress(uses, goal, percent), 'hangar-milestone-progress'),
+      make('p', badge === undefined ? status : `${badge}: ${status}`, reached ? 'badge-earned' : 'hangar-milestone-status'),
     );
-    return row;
+    return card;
   }
 }

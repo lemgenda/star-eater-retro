@@ -15,7 +15,7 @@ export const KEY_SETS = 2;
 export type KeyPair = readonly [string, string];
 
 /** Actions with one key only: the set 2 slot stays empty. */
-export const SINGLE_KEY_ACTIONS: ReadonlySet<Action> = new Set<Action>(['mute']);
+export const SINGLE_KEY_ACTIONS: ReadonlySet<Action> = new Set<Action>(['pause', 'warp', 'mute']);
 /** Actions shown and bound only for accounts with the `devTools` right. */
 export const ADMIN_ACTIONS: ReadonlySet<Action> = new Set<Action>(['warp']);
 
@@ -28,8 +28,8 @@ export const DEFAULT_BINDINGS: Readonly<Record<Action, KeyPair>> = {
   ion: ['KeyE', 'Period'],
   fire: ['Space', 'ControlRight'],
   beam: ['KeyF', 'ShiftRight'],
-  pause: ['Escape', 'Enter'],
-  warp: ['KeyR', 'Quote'],
+  pause: ['Escape', ''],
+  warp: ['KeyR', ''],
   mute: ['KeyM', ''],
 };
 

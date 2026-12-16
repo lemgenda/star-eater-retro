@@ -191,7 +191,7 @@
 
     <footer class="site-footer">
       <p>
-        <a href="manual.html" data-i18n="footer.manual" data-i18n-href="link.manual">Manual</a>
+        <a href="manual.html" target="_blank" rel="noopener" data-i18n="footer.manual" data-i18n-href="link.manual">Manual</a>
         <span aria-hidden="true">|</span>
         <a href="src/docs/game-spec.html" data-i18n="footer.spec" data-i18n-href="link.spec">Game specification</a>
       </p>
@@ -215,30 +215,34 @@
           <label for="intro-assist" data-i18n="intro.assist">Assist mode (slower game, 2 extra lives, separate boards)</label>
         </p>
         <p class="note" data-i18n="intro.public">Names and scores on the shared leaderboard are public.</p>
-        <p class="account-bar" id="intro-account-bar" hidden>
-          <span id="intro-account"></span>
-          <button type="button" class="button button-small" id="intro-signin" data-i18n="auth.signin">Sign in</button>
+        <div class="intro-top-row">
+          <p class="account-bar intro-account-bar" id="intro-account-bar" hidden>
+            <span id="intro-account" class="intro-account-label"></span>
+          </p>
           <button type="button" class="button button-small" id="intro-profile" hidden data-i18n="auth.profile">Profile</button>
-          <button type="button" class="button button-small" id="intro-staff" hidden data-i18n="staff.open">Staff tools</button>
+          <button type="button" class="button button-small" id="intro-hangar" data-i18n="intro.hangar">Hangar</button>
+          <button type="button" class="button button-small" id="intro-signin" hidden data-i18n="auth.signin">Sign in</button>
           <button type="button" class="button button-small" id="intro-signout" hidden data-i18n="auth.signout">Sign out</button>
-        </p>
-        <div class="modal-actions">
-          <button type="submit" value="campaign" class="button button-primary" id="intro-start" data-i18n="intro.start">Start campaign</button>
+        </div>
+        <div class="intro-endless-actions">
           <button type="submit" value="endless" class="button" id="intro-endless" hidden data-i18n="intro.endless">Start Endless</button>
           <button type="button" class="button" id="intro-new-endless" hidden data-i18n="intro.newEndless">New Endless run</button>
         </div>
+        <button type="submit" value="campaign" class="button button-primary intro-campaign-button" id="intro-start" data-i18n="intro.start">Start campaign</button>
         <div class="modal-actions" id="intro-saves" hidden>
           <button type="submit" value="auto-campaign" class="button" id="intro-continue-campaign" hidden data-i18n="saves.continueCampaignShort">Continue campaign</button>
           <button type="submit" value="auto-endless" class="button" id="intro-continue-endless" hidden data-i18n="saves.continueEndlessShort">Continue Endless</button>
           <button type="button" class="button" id="intro-load" hidden data-i18n="slots.loadButton">Load game</button>
         </div>
         <p class="form-error" id="intro-saves-error" role="alert"></p>
-        <div class="modal-links">
-          <button type="button" class="button button-small" id="intro-rules" data-i18n="intro.rules">How to play</button>
-          <button type="button" class="button button-small" id="intro-scores" data-i18n="intro.scores">High scores</button>
+        <div class="intro-tool-row">
           <button type="button" class="button button-small" id="intro-settings" data-i18n="intro.settings">Settings</button>
-          <button type="button" class="button button-small" id="intro-hangar" data-i18n="intro.hangar">Hangar</button>
-          <a class="button button-small" href="manual.html" data-i18n="intro.manual" data-i18n-href="link.manual">Full manual</a>
+          <button type="button" class="button button-small" id="intro-staff" hidden data-i18n="staff.open">Staff tools</button>
+        </div>
+        <div class="intro-reference-row">
+          <button type="button" class="button button-small" id="intro-rules" data-i18n="intro.rules">How to play</button>
+          <a class="button button-small" href="manual.html" target="_blank" rel="noopener" data-i18n="intro.manual" data-i18n-href="link.manual">Full manual</a>
+          <button type="button" class="button button-small" id="intro-scores" data-i18n="intro.scores">High scores</button>
         </div>
       </form>
     </dialog>

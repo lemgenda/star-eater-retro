@@ -115,6 +115,15 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
   const endlessRun = new EndlessRunView({ storage, modals, intro });
+  const syncIntroProgress = (): void => {
+    const meta = loadMeta(storage);
+    endlessRun.sync(meta.endlessUnlocked);
+    const campaignKey = meta.endlessUnlocked ? 'intro.restart' : 'intro.start';
+    const campaignButton = byId('intro-start', HTMLButtonElement);
+    campaignButton.dataset['i18n'] = campaignKey;
+    setText(campaignButton, t(campaignKey));
+    levelMap.render(meta);
+  };
   const styles = new StylePresenter({
     sprites,
     root: document.body,
@@ -162,9 +171,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       modals,
       account: () => accountBar.account,
       onMerged: () => {
-        const meta = loadMeta(storage);
-        endlessRun.sync(meta.endlessUnlocked);
-        levelMap.render(meta);
+        syncIntroProgress();
       },
     });
   }
@@ -412,9 +419,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   });
 
   const waitForIntro = (): Promise<string> => {
-    const meta = loadMeta(storage);
-    endlessRun.sync(meta.endlessUnlocked);
-    levelMap.render(meta);
+    syncIntroProgress();
     introNameField.sync();
     assistInput.checked = settings.assist;
     if (intro.open) {
