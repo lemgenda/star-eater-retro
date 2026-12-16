@@ -48,5 +48,4 @@ const appearanceSchema = z.object({
     futuristic: mountSchema,
   }),
 });
-export type ShipAppearanceConfig = z.infer<typeof appearanceSchema>;
-export const shipAppearanceConfig: ShipAppearanceConfig = appearanceSchema.parse(appearanceJson);
+export const shipAppearanceConfig = appearanceSchema.parse(appearanceJson);
