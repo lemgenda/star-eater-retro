@@ -514,7 +514,9 @@ function readMountSettings() {
 }
 
 function applyMountSettings(incoming = {}) {
-  MOUNT_CONTROL_IDS.forEach(id => {
+  document.getElementById('shieldSource').addEventListener('change', saveVisibleAssetMapperSettings);
+
+MOUNT_CONTROL_IDS.forEach(id => {
     const fallback = Number(document.getElementById(id).defaultValue);
     const value = Number.isFinite(Number(incoming[id])) ? Math.max(-0.5, Math.min(0.5, Number(incoming[id]))) : fallback;
     document.getElementById(id).value = String(value);
@@ -1044,6 +1046,7 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
       if (incoming) {
         assetMapperSettings[key] = {
           orientation: incoming.orientation === 'up' ? 'up' : 'down',
+          shieldSource: incoming.shieldSource === 'css' ? 'css' : 'sprite',
           shieldY: Number.isFinite(Number(incoming.shieldY)) ? Math.max(-60, Math.min(60, Number(incoming.shieldY))) : 0,
           shieldScale: Number.isFinite(Number(incoming.shieldScale)) ? Math.max(80, Math.min(200, Number(incoming.shieldScale))) : 145,
           keyThresh: Number.isFinite(Number(incoming.keyThresh)) ? Math.max(0, Math.min(80, Number(incoming.keyThresh))) : 24,
@@ -1141,7 +1144,7 @@ MOUNT_CONTROL_IDS.forEach(id => {
   control.addEventListener('change', persistPresetConfig);
 });
 
-['hullColor', 'decalColor', 'decalNone', 'shieldSource', 'chassisPreset'].forEach(id => {
+['hullColor', 'decalColor', 'decalNone', 'chassisPreset'].forEach(id => {
   const control = document.getElementById(id);
   control.addEventListener('input', persistPresetConfig);
   control.addEventListener('change', persistPresetConfig);
