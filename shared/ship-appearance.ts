@@ -36,7 +36,7 @@ const appearanceSchema = z.object({
       blue: sheetViewsSchema,
       cherry: sheetViewsSchema,
     }),
-    shield: z.object({
+    orientations: z.object({\n      white: z.enum(['down', 'up']),\n      black: z.enum(['down', 'up']),\n      blue: z.enum(['down', 'up']),\n      cherry: z.enum(['down', 'up']),\n    }),\n    shield: z.object({
       source: z.enum(['sprite', 'css']),
       scale: z.number().min(0.8).max(2),
       yOffset: z.number().min(-60).max(60),
