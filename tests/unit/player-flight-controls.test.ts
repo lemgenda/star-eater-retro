@@ -47,6 +47,7 @@ describe('keyboard flight controls', () => {
     expect(world.player.vel.x).toBeLessThan(100);
     expect(world.player.facing).toBeCloseTo(0);
     expect(world.player.thrust).toBe(0);
+    expect(world.player.braking).toBeCloseTo(0.8);
   });
 
   it('A and D rotate the ship in place without applying forward thrust', () => {
