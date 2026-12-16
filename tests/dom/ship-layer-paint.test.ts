@@ -86,7 +86,7 @@ describe('ship layers on the canvas', () => {
     expect(log.some((call) => call.startsWith('sprite '))).toBe(false);
   });
 
-  it('draws engine, beam weapon, hull, projectile weapon and decal back to front in one transform', () => {
+  it('draws Modern hull and attached layers in one transform without a duplicate decal sprite', () => {
     const log = paint(armedEndless(), LOOK);
     const marks = [
       log.indexOf('rotate'),
@@ -96,8 +96,9 @@ describe('ship layers on the canvas', () => {
       log.lastIndexOf(`fillStyle ${LOOK.decal}`),
       log.indexOf(`sprite player-decal ${LOOK.decal}`),
     ];
-    expect(marks.every((m) => m >= 0)).toBe(true);
-    expect([...marks].sort((a, b) => a - b)).toEqual(marks);
+    expect(marks.slice(0, 5).every((m) => m >= 0)).toBe(true);
+    expect(marks[5]).toBe(-1);
+    expect([...marks.slice(0, 5)].sort((a, b) => a - b)).toEqual(marks.slice(0, 5));
     expect(log.filter((c) => c === 'rotate')).toHaveLength(1);
   });
 

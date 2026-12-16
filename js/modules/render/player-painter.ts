@@ -8,6 +8,7 @@
  * near expiry stay at 2 Hz, under the three-flashes limit.
  */
 import { needsOutline } from '../../../shared/ship-colours.ts';
+import { buildModernShipSvg } from '../../../shared/modern-ship-svg.ts';
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 import { starPowerBurns, starPowerStats } from '../powerups/power-stats.ts';
@@ -49,6 +50,7 @@ export class PlayerPainter {
   readonly #look: () => ShipLook;
   readonly #futuristicSheets = new FuturisticShipSheets();
   #requestedSheet: FuturisticShipDesign | null = null;
+  readonly #modernHullImages = new Map<string, HTMLImageElement>();
 
   /** `look` reads the ship colours each frame, so a profile change shows at once. */
   constructor(sprites: SpriteCache, exhaust: Exhaust, look: () => ShipLook) {
@@ -179,7 +181,7 @@ export class PlayerPainter {
         beamWeapon(f.ctx, layer, f.mounts, f.size);
       },
       hull: () => {
-        this.#hull(f.ctx, f.size, look.hull, layer.variation);
+        this.#hull(f.ctx, f.size, look.hull, layer.variation, look.decal);
       },
       projectileWeapon: () => {
         projectileWeapon(f.ctx, layer, f.mounts, f.size);
@@ -188,7 +190,7 @@ export class PlayerPainter {
         ionCore(f.ctx, layer, f.size, this.#sprites.style);
       },
       decal: () => {
-        if (this.#sprites.style !== 'retro' && layer.tint !== null) this.#sprite(f.ctx, 'player-decal', layer.tint, f.size);
+        if (this.#sprites.style === 'futuristic' && layer.tint !== null) this.#sprite(f.ctx, 'player-decal', layer.tint, f.size);
       },
       // The shield is drawn around the ship, after every layer, by `draw`.
       shield: () => undefined,
@@ -197,10 +199,24 @@ export class PlayerPainter {
   }
 
   /** The hull sprite; a custom hull too dark for the arena gets a light outline, the silhouette drawn offset behind it. */
-  #hull(ctx: CanvasRenderingContext2D, size: number, color: string, variation: number): void {
+  #hull(ctx: CanvasRenderingContext2D, size: number, color: string, variation: number, decal: string | null): void {
     if (this.#sprites.style === 'retro') {
       this.#retroHull(ctx, size, color, variation);
       return;
+    }
+    if (this.#sprites.style === 'modern') {
+      const key = `${color}|${decal ?? 'none'}|${variation}`;
+      let image = this.#modernHullImages.get(key);
+      if (image === undefined) {
+        image = new Image();
+        image.decoding = 'async';
+        image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(buildModernShipSvg(color, decal, variation))}`;
+        this.#modernHullImages.set(key, image);
+      }
+      if (image.complete && image.naturalWidth > 0) {
+        ctx.drawImage(image, -size / 2, -size / 2, size, size);
+        return;
+      }
     }
     const sprite = this.#sprites.get('player-avatar', color, size);
     if (sprite === null) {
