@@ -291,6 +291,7 @@
         <button type="button" class="btn sec" id="resetPresetConfigBtn">Reset</button>
         <span id="presetConfigStatus" role="status" aria-live="polite" style="font-size:10px;color:#94a3b8;"></span>
       </div>
+      <div id="file-list" hidden></div>
     </div>
   </div>
 
@@ -1641,7 +1642,7 @@ function loop(now) {
   ctx.globalAlpha = 1;
 
   const spd = Math.hypot(ship.vx, ship.vy);
-  telem.textContent = `Preset: ${bucketKey.toUpperCase()} | Sheet: ${activeSheet ? activeSheet.name : 'NONE (Load /assets)'} | View: ${viewName} | Vel: ${Math.round(spd)} u/s`;
+  telem.textContent = `Preset: ${bucketKey.toUpperCase()} | Sheet: ${activeSheet ? activeSheet.name : 'NO MATCHING PRESET ASSET'} | View: ${viewName} | Vel: ${Math.round(spd)} u/s`;
   requestAnimationFrame(loop);
 }
 
