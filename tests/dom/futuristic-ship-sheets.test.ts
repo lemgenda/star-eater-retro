@@ -55,7 +55,7 @@ describe('Futuristic ship sheets', () => {
     };
     const sourceRects: number[][] = [];
     const drawImage = vi.fn((...args: [CanvasImageSource, number, number, number, number, number, number, number, number]) => {
-      sourceRects.push(args.slice(1, 5));
+      sourceRects.push([args[1], args[2], args[3], args[4]]);
     });
     const context = { drawImage, save: vi.fn(), restore: vi.fn() } as unknown as CanvasRenderingContext2D;
     const components = [
