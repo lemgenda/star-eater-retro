@@ -49,6 +49,31 @@ describe('accessibility (axe-core)', () => {
   }, 30_000);
 });
 
+describe('ready pilot navigation', () => {
+  it('opens both manual links in a safe new tab', () => {
+    load('index.html');
+    const links = [...document.querySelectorAll('a[href="manual.html"]')];
+    expect(links).toHaveLength(2);
+    for (const link of links) {
+      expect(link.getAttribute('target')).toBe('_blank');
+      expect(link.getAttribute('rel')?.split(/\\s+/)).toContain('noopener');
+    }
+  });
+
+  it('keeps the start-screen actions in the requested groups', () => {
+    load('index.html');
+    const intro = document.querySelector('#intro-form');
+    expect(intro?.querySelector('.intro-top-row #intro-hangar')).not.toBeNull();
+    expect(intro?.querySelector('.intro-endless-actions #intro-endless')).not.toBeNull();
+    expect(intro?.querySelector('.intro-campaign-button')).not.toBeNull();
+    expect(intro?.querySelector('.intro-tool-row #intro-settings')).not.toBeNull();
+    expect(intro?.querySelector('.intro-tool-row #intro-staff')).not.toBeNull();
+    expect(intro?.querySelector('.intro-reference-row #intro-rules')).not.toBeNull();
+    expect(intro?.querySelector('.intro-reference-row a[href="manual.html"]')).not.toBeNull();
+    expect(intro?.querySelector('.intro-reference-row #intro-scores')).not.toBeNull();
+  });
+});
+
 describe('screen reader announcements', () => {
   // `<output>` is an implicit polite live region (role status). The HUD
   // values change many times a second in play, so they stay silent and the
