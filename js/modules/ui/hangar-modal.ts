@@ -40,6 +40,9 @@ export class HangarModal {
   readonly #tables = byId('hangar-tables', HTMLElement);
   readonly #config: GameConfig;
   readonly #profile: () => HangarSnapshot;
+  readonly #formatters = new Map<number, Intl.NumberFormat>();
+  #formatLocale = getLocale();
+  #renderGeneration = 0;
 
   constructor(config: GameConfig, profile: () => HangarSnapshot) {
     this.#config = config;
@@ -47,8 +50,28 @@ export class HangarModal {
   }
 
   render(): void {
+    const generation = ++this.#renderGeneration;
     const profile = this.#profile();
-    const count = new Intl.NumberFormat(getLocale());
+    this.#renderSummary(profile);
+    this.#tables.replaceChildren(...[...this.#owners()].map(([owner, refs]) => this.#table(owner, refs, profile)));
+    this.#renderGeneration = generation;
+  }
+
+  /** Open the dialog first, then render one owner section per frame. */
+  async renderAsync(): Promise<void> {
+    const generation = ++this.#renderGeneration;
+    const profile = this.#profile();
+    this.#renderSummary(profile);
+    this.#tables.replaceChildren();
+    for (const [owner, refs] of this.#owners()) {
+      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      if (generation !== this.#renderGeneration) return;
+      this.#tables.append(this.#table(owner, refs, profile));
+    }
+  }
+
+  #renderSummary(profile: HangarSnapshot): void {
+    const count = this.#formatter(0);
     setText(
       this.#summary,
       t('hangar.summary', {
@@ -57,16 +80,37 @@ export class HangarModal {
         energy: count.format(profile.energyCapacity),
       }),
     );
+  }
+
+  #owners(): Map<string, MasteryTrackRef[]> {
     const owners = new Map<string, MasteryTrackRef[]>();
-    for (const ref of masteryTracks(this.#config)) owners.set(ref.owner, [...(owners.get(ref.owner) ?? []), ref]);
-    this.#tables.replaceChildren(...[...owners].map(([owner, refs]) => this.#table(owner, refs, profile)));
+    for (const ref of masteryTracks(this.#config)) {
+      const refs = owners.get(ref.owner);
+      if (refs === undefined) owners.set(ref.owner, [ref]);
+      else refs.push(ref);
+    }
+    return owners;
+  }
+
+  #formatter(digits: number): Intl.NumberFormat {
+    const locale = getLocale();
+    if (locale !== this.#formatLocale) {
+      this.#formatters.clear();
+      this.#formatLocale = locale;
+    }
+    let formatter = this.#formatters.get(digits);
+    if (formatter === undefined) {
+      formatter = new Intl.NumberFormat(locale, { maximumFractionDigits: digits, minimumFractionDigits: digits });
+      this.#formatters.set(digits, formatter);
+    }
+    return formatter;
   }
 
   #value(stat: string, value: number): string {
     const format = STAT_FORMAT[stat];
     const digits = format?.digits ?? 0;
     const shown = value * (format?.scale ?? 1);
-    const text = new Intl.NumberFormat(getLocale(), { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(shown);
+    const text = this.#formatter(digits).format(shown);
     return format === undefined ? text : `${text} ${format.unit}`;
   }
 
@@ -75,7 +119,7 @@ export class HangarModal {
   }
 
   #table(owner: string, refs: readonly MasteryTrackRef[], profile: HangarSnapshot): HTMLElement {
-    const count = new Intl.NumberFormat(getLocale());
+    const count = this.#formatter(0);
     const uses = profile.counters[refs[0]?.counter ?? 'blasterShots'];
     const section = make('section', undefined, 'hangar-section');
     section.append(
@@ -126,7 +170,7 @@ export class HangarModal {
 
   /** Uses toward the milestone, its share, and the uses still needed until it is reached. */
   #progress(uses: number, milestone: number, percent: number): string {
-    const count = new Intl.NumberFormat(getLocale());
+    const count = this.#formatter(0);
     const shown = `${count.format(Math.min(uses, milestone))} / ${count.format(milestone)} (${percent.toString()}%)`;
     const left = Math.ceil(milestone - uses);
     return left > 0 ? `${shown}, ${t('hangar.toGo', { uses: count.format(left) })}` : shown;
