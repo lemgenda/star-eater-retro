@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD013 -->
+
 # Asset Licensing
 
 Sources and licences of every asset, taken from the files and the git
