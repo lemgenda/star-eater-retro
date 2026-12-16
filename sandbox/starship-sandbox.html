@@ -882,12 +882,7 @@ function handleIncomingFiles(fileList) {
   });
 }
 
-const BUILTIN_ASSETS = [...new Set([
-  ...Object.values(shipAppearanceDefaults.futuristic.sheets).flatMap(views => Object.values(views)),
-  'style3_topdown.png',
-  'style3_bank_left.png',
-  'style3_bank_right.png'
-])];
+const BUILTIN_ASSETS = [...new Set(Object.values(shipAppearanceDefaults.futuristic.sheets))];
 
 
 /** Load the checked-in sprite sheets automatically; manual uploads can still replace them. */
@@ -902,9 +897,10 @@ function loadBundledAssets() {
 
     const { name, img } = asset;
     const configured = Object.entries(shipAppearanceDefaults.futuristic.sheets)
-      .flatMap(([bucket, views]) => Object.entries(views).map(([slot, filename]) => ({ bucket, slot, filename })))
-      .find(entry => entry.filename === name);
-    const { bucket, slot } = configured || classifyFileName(name);
+      .find(([, filename]) => filename === name);
+    const { bucket, slot } = configured
+      ? { bucket: classifyFileName(name).bucket, slot: 'top' }
+      : classifyFileName(name);
     processSheetWithCellCenters(img, assetMapperSettings[bucket].keyThresh).then(processed => {
       processed.name = name;
       sheetCache[bucket][slot] = processed;
