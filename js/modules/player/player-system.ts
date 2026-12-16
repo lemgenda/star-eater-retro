@@ -93,7 +93,7 @@ export const playerSystem: System = {
       p.thrust = 0;
       return;
     }
-    const keyboardFlight = (world.input.turnX ?? 0) !== 0 || (world.input.thrustHeld ?? false) || (world.input.brakeHeld ?? false);
+    const keyboardFlight = Boolean((world.input.turnX ?? 0) + Number(world.input.thrustHeld ?? false) + Number(world.input.brakeHeld ?? false));
     const vel = keyboardFlight ? flyWithFlightControls(world, dt) : fly(world, dt);
     countThrust(world, dt);
     const next = { x: p.pos.x + vel.x * dt, y: p.pos.y + vel.y * dt };
