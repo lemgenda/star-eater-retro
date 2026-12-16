@@ -35,7 +35,7 @@ describe('AccountsApi', () => {
           'sendResetToAny', 'devTools',
         ],
         locale: 'en',
-      })),
+      }))),
     );
     await expect(api.me()).resolves.toMatchObject({
       nickname: 'LemGenda',
