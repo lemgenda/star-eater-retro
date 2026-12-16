@@ -45,6 +45,7 @@ export const stringsEn = {
   'intro.assist': 'Assist mode (slower game, 2 extra lives, separate boards)',
   'intro.public': 'Names and scores on the shared leaderboard are public.',
   'intro.start': 'Start campaign',
+  'intro.restart': 'Restart campaign',
   'intro.endless': 'Start Endless',
   'intro.endlessResume': 'Resume Endless run',
   'intro.newEndless': 'New Endless run',
