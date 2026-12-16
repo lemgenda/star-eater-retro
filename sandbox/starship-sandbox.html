@@ -310,7 +310,24 @@
   </div>
 
   <div class="acc-item">
-    <button type="button" class="acc-head"><span>3. Showcase & Enemy Drones</span><span>▼</span></button>
+    <button type="button" class="acc-head"><span>3. Ship Geometry & Mount Positions</span><span>▼</span></button>
+    <div class="acc-body">
+      <div style="font-size:10px;color:#94a3b8;">Positions are normalized to ship size. Mirrored mounts stay symmetric.</div>
+      <div class="row"><label for="mountNoseX">Nose blasters X</label><input type="range" id="mountNoseX" min="-0.5" max="0.5" step="0.01" value="0.22"><span class="val" id="val-mountNoseX">0.22</span></div>
+      <div class="row"><label for="mountNoseY">Nose blasters Y</label><input type="range" id="mountNoseY" min="-0.5" max="0.5" step="0.01" value="0.07"><span class="val" id="val-mountNoseY">0.07</span></div>
+      <div class="row"><label for="mountWingX">Inner wing X</label><input type="range" id="mountWingX" min="-0.5" max="0.5" step="0.01" value="-0.06"><span class="val" id="val-mountWingX">-0.06</span></div>
+      <div class="row"><label for="mountWingY">Inner wing Y</label><input type="range" id="mountWingY" min="-0.5" max="0.5" step="0.01" value="0.22"><span class="val" id="val-mountWingY">0.22</span></div>
+      <div class="row"><label for="mountThirdX">Third nose blaster X</label><input type="range" id="mountThirdX" min="-0.5" max="0.5" step="0.01" value="0.33"><span class="val" id="val-mountThirdX">0.33</span></div>
+      <div class="row"><label for="mountEmitterX">Beam emitter X</label><input type="range" id="mountEmitterX" min="-0.5" max="0.5" step="0.01" value="0.4"><span class="val" id="val-mountEmitterX">0.40</span></div>
+      <div class="row"><label for="mountTipX">Wing tip laser X</label><input type="range" id="mountTipX" min="-0.5" max="0.5" step="0.01" value="-0.2"><span class="val" id="val-mountTipX">-0.20</span></div>
+      <div class="row"><label for="mountTipY">Wing tip laser Y</label><input type="range" id="mountTipY" min="-0.5" max="0.5" step="0.01" value="0.36"><span class="val" id="val-mountTipY">0.36</span></div>
+      <div class="row"><label for="mountEngineX">Engine mount X</label><input type="range" id="mountEngineX" min="-0.5" max="0.5" step="0.01" value="-0.36"><span class="val" id="val-mountEngineX">-0.36</span></div>
+      <div class="row"><label for="mountEngineY">Engine mount Y</label><input type="range" id="mountEngineY" min="-0.5" max="0.5" step="0.01" value="0"><span class="val" id="val-mountEngineY">0.00</span></div>
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <button type="button" class="acc-head"><span>4. Showcase & Enemy Drones</span><span>▼</span></button>
     <div class="acc-body">
       <div class="btn-row">
         <button type="button" class="btn" id="spawnDroneBtn">+ Spawn Drone</button>
@@ -540,6 +557,7 @@ function buildPresetConfig() {
       shieldSource: document.getElementById('shieldSource').value
     },
     flight: readFlightSettings(),
+    mounts: readMountSettings(),
     settings: Object.fromEntries(Object.entries(assetMapperSettings).map(([key, value]) => [key, { ...value }])),
     assignments
   };
@@ -579,7 +597,8 @@ function restoreSavedPresetConfig() {
     });
     if (['3d', '2d', '8bit'].includes(saved.visualStyle)) document.getElementById('visualStyle').value = saved.visualStyle;
     if (['white', 'black', 'cherry', 'blue'].includes(saved.chassisPreset)) document.getElementById('chassisPreset').value = saved.chassisPreset;
-    if (saved.flight) applyFlightSettings(saved.flight);\n    if (saved.mounts) applyMountSettings(saved.mounts);
+    if (saved.flight) applyFlightSettings(saved.flight);
+    if (saved.mounts) applyMountSettings(saved.mounts);\n    if (saved.mounts) applyMountSettings(saved.mounts);
     if (saved.appearance) {
       if (/^#[0-9a-f]{6}$/i.test(saved.appearance.hullColor || '')) document.getElementById('hullColor').value = saved.appearance.hullColor;
       if (/^#[0-9a-f]{6}$/i.test(saved.appearance.decalColor || '')) document.getElementById('decalColor').value = saved.appearance.decalColor;
@@ -1002,7 +1021,8 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
     });
     if (['3d', '2d', '8bit'].includes(imported.visualStyle)) document.getElementById('visualStyle').value = imported.visualStyle;
     if (['white', 'black', 'cherry', 'blue'].includes(imported.chassisPreset)) document.getElementById('chassisPreset').value = imported.chassisPreset;
-    if (imported.flight) applyFlightSettings(imported.flight);\n    if (imported.mounts) applyMountSettings(imported.mounts);
+    if (imported.flight) applyFlightSettings(imported.flight);
+    if (imported.mounts) applyMountSettings(imported.mounts);\n    if (imported.mounts) applyMountSettings(imported.mounts);
     if (imported.appearance) {
       if (/^#[0-9a-f]{6}$/i.test(imported.appearance.hullColor || '')) document.getElementById('hullColor').value = imported.appearance.hullColor;
       if (/^#[0-9a-f]{6}$/i.test(imported.appearance.decalColor || '')) document.getElementById('decalColor').value = imported.appearance.decalColor;
@@ -1032,6 +1052,7 @@ document.getElementById('resetPresetConfigBtn').addEventListener('click', () => 
   document.getElementById('visualStyle').value = '3d';
   document.getElementById('chassisPreset').value = 'white';
   applyFlightSettings(FLIGHT_DEFAULTS);
+  applyMountSettings();
   document.getElementById('hullColor').value = '#cbd5e1';
   document.getElementById('decalColor').value = '#38bdf8';
   document.getElementById('decalNone').checked = false;
