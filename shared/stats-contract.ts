@@ -109,6 +109,7 @@ const achievementsFileSchema = z.object({
   achievements: z
     .array(achievementDefSchema)
     .refine((l) => new Set(l.map((a) => a.id)).size === l.length, { error: 'duplicate achievement' })
+    .refine((l) => new Set(l.map((a) => a.icon)).size === l.length, { error: 'duplicate achievement icon' })
     .refine((l) => l.every((a) => a.condition.type !== 'stat' || statRate(a.condition.key) !== null), {
       error: 'achievement on an unknown stat',
     }),
