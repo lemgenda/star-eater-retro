@@ -424,10 +424,11 @@ function processSheetWithCellCenters(img, threshold) {
 
       let minX = c.width, minY = c.height, maxX = -1, maxY = -1;
       let scanY = 0;
+      const rowsPerChunk = Math.max(1, Math.floor(32768 / c.width));
       const schedule = step => window.setTimeout(step, 0);
 
       function scanPixels() {
-        const endY = Math.min(c.height, scanY + 4);
+        const endY = Math.min(c.height, scanY + rowsPerChunk);
         for (let py = scanY; py < endY; py++) {
           let i = py * c.width * 4;
           for (let px = 0; px < c.width; px++, i += 4) {
