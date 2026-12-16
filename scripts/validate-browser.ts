@@ -236,6 +236,9 @@ async function sandbox(browser: Browser): Promise<void> {
     // before testing its chassis and colour-control visibility contract.
     await choose('visualStyle', '3d');
     await waitForActiveSheets();
+    // Drone controls live inside a collapsed accordion; open it before using
+    // the visible UI controls to isolate the shield-opacity test.
+    await page.locator('.acc-head').filter({ hasText: '4. Showcase & Enemy Drones' }).click();
     // The sandbox starts three hostile drones automatically. Remove them before
     // checking full-health shield opacity so their attacks cannot deplete the
     // shield while the browser gate samples the live canvas.
