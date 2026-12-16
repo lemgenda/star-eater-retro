@@ -362,6 +362,7 @@
 import { stepShipFlight } from '../shared/ship-flight-physics.js';
 import shipFlightConfig from '../data/ship-flight.json';
 import shipAppearanceDefaults from '../data/ship-appearance.json';
+import { buildShipPresentation } from '../shared/ship-presentation.ts';
 
 const SLIDERS = [
   { group: '4. Core Ship Modules', items: [
@@ -1318,6 +1319,41 @@ function loop(now) {
   const droneShoot = document.getElementById('droneShoot').checked;
   const droneWeapon = document.getElementById('droneWeapon').value;
 
+  // Use the production ship-layer contract for all progression-driven visuals.
+  const shipPresentation = buildShipPresentation({
+    style: ({ '8bit': 'retro', '2d': 'modern', '3d': 'futuristic' })[vStyle],
+    hullColour: hullColor,
+    decalColour: decalNone ? null : decalColor,
+    engineRank: state.engine,
+    hullRank: state.hull,
+    beamRank: state.beamDmg,
+    blasterRank: state.projDmg,
+    shieldRank: state.shield,
+    beamVisible: true,
+    beamAnimation: ship.beamClosing ? 'cooling' : ship.beamOn ? 'firing' : 'idle',
+    blasterVisible: true,
+    blasterAnimation: 'idle',
+    shieldVisible: ship.shieldOn,
+    thrusting: Boolean(keys['KeyW'] || keys['ArrowUp']),
+    hullHit: false,
+    blasterTracks: {
+      damage: state.projDmg,
+      fireInterval: state.projRate,
+      range: state.projRange,
+      bulletSpeed: state.projSpeed
+    },
+    beamTracks: {
+      damagePerSecond: state.beamDmg,
+      width: state.beamWidth,
+      range: state.beamReach,
+      reachSpeed: state.beamSpeed
+    },
+    innerWingBlasters: state.projDmg >= 3,
+    thirdNoseBlaster: state.projDmg === 10,
+    wingTipLasers: state.beamDmg >= 8
+  });
+  const presentationById = Object.fromEntries(shipPresentation.map(layer => [layer.id, layer]));
+
   document.body.className = vStyle === '8bit' ? 'retro-mode' : '';
   document.getElementById('decalColor').disabled = decalNone;
 
@@ -1359,7 +1395,8 @@ function loop(now) {
   // Exhaust remains a sandbox-only visual effect.
   const cos = Math.cos(ship.angle), sin = Math.sin(ship.angle);
   if (keys['KeyW'] || keys['ArrowUp']) {
-    const nozzles = state.engine >= 7 ? [-11, 0, 11] : state.engine >= 4 ? [-7, 7] : [];
+    const engineVariation = presentationById.engine.variation;
+    const nozzles = engineVariation >= 7 ? [-11, 0, 11] : engineVariation >= 4 ? [-7, 7] : [];
     nozzles.forEach(off => {
       spawnParticle(ship.x - cos * 26 - sin * off, ship.y - sin * 26 + cos * off, ship.angle + Math.PI, 150, decalColor, 3);
     });
@@ -1612,18 +1649,18 @@ function loop(now) {
       if (state.hull >= 4) { pixel(-18, -24, 6, 12); pixel(12, -24, 6, 12); }
       if (state.hull >= 7) { pixel(-18, 12, 6, 6); pixel(12, 12, 6, 6); }
     } else if (useSpriteSheet) {
-      const hullSize = 86 + state.hull * 2.2;
+      const hullSize = 86 + presentationById.hull.variation * 2.2;
       // Row 2: Engines (Behind Hull), unaffected by hull orientation.
-      drawSlicedLayer(activeSheet, 2, state.engine - 1, hullSize * 0.62, -24, mirrorX);
+      drawSlicedLayer(activeSheet, 2, presentationById.engine.variation - 1, hullSize * 0.62, -24, mirrorX);
       // Row 0: Base Hull. Rotate only this element when the preset faces up.
       ctx.save();
       if (orient === 'up') ctx.rotate(Math.PI);
-      drawSlicedLayer(activeSheet, 0, state.hull - 1, hullSize, 0, mirrorX);
+      drawSlicedLayer(activeSheet, 0, presentationById.hull.variation - 1, hullSize, 0, mirrorX);
       ctx.restore();
       // Row 3: Projectile Blasters, unaffected by hull orientation.
-      drawSlicedLayer(activeSheet, 3, state.projDmg - 1, hullSize * 0.65, 14, mirrorX);
+      drawSlicedLayer(activeSheet, 3, presentationById.projectileWeapon.variation - 1, hullSize * 0.65, 14, mirrorX);
       // Row 4: Beam Emitters, unaffected by hull orientation.
-      drawSlicedLayer(activeSheet, 4, state.beamDmg - 1, hullSize * 0.62, 10, mirrorX);
+      drawSlicedLayer(activeSheet, 4, presentationById.beamWeapon.variation - 1, hullSize * 0.62, 10, mirrorX);
       // Row 5: Dorsal Ion Core
       drawSlicedLayer(activeSheet, 5, state.ionPower - 1, hullSize * 0.36, 0, mirrorX);
       // Row 1: Sprite Shield
@@ -1634,7 +1671,7 @@ function loop(now) {
         ctx.globalAlpha = 0.65 * shieldHealth;
         // The Futuristic Black preset uses a shield sprite facing the opposite direction.
         if (bucketKey === 'shadow') ctx.rotate(Math.PI);
-        drawSlicedLayer(activeSheet, 1, state.shield - 1, hullSize * shieldScale, shieldY, mirrorX);
+        drawSlicedLayer(activeSheet, 1, presentationById.shield.variation - 1, hullSize * shieldScale, shieldY, mirrorX);
         ctx.restore();
       }
     } else {
@@ -1673,7 +1710,7 @@ function loop(now) {
     const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
     // HP controls the base ring weight; shield upgrade level adds a separate bonus.
     const baseThickness = 1 + shieldHealth * 3;
-    const levelBonus = Math.max(0, state.shield - 1) * 0.35;
+    const levelBonus = Math.max(0, presentationById.shield.variation - 1) * 0.35;
     const shieldLine = vStyle === '8bit'
       ? Math.max(1, Math.round(baseThickness + levelBonus))
       : baseThickness + levelBonus;
