@@ -65,7 +65,7 @@ export function shipLayers(world: World, look: ShipLook, style: VisualStyleId = 
   const ionTracks = trackRanks(world, 'ionPulses');
   const beamDamageRank = beamTracks['damagePerSecond'] ?? 0;
   const blasterDamageRank = blasterTracks['damage'] ?? 0;
-  const ionCoreRank = Object.values(ionTracks)[0] ?? 0;
+  const ionCoreRank = ionTracks['damage'] ?? 0;
   return buildShipPresentation({
     style,
     hullColour: look.hull,
