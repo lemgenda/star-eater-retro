@@ -53,5 +53,13 @@ export function stepShipFlight(state, input, settings, dt) {
     vy *= scale;
   }
 
-  return { angle, angularVelocity, bank, vx, vy, thrustOutput: Math.max(0, drive) };
+  return {
+    angle,
+    angularVelocity,
+    bank,
+    vx,
+    vy,
+    thrustOutput: Math.max(0, drive),
+    brakeOutput: Math.max(0, -drive),
+  };
 }
