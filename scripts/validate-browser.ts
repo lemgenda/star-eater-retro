@@ -236,7 +236,7 @@ async function sandbox(browser: Browser): Promise<void> {
       const head = page.locator('.acc-head').filter({ hasText: heading });
       await head.evaluate((el) => {
         const sidebar = document.querySelector('#sidebar');
-        sidebar?.querySelectorAll('.acc-item').forEach((item) => item.classList.remove('open'));
+        sidebar?.querySelectorAll('.acc-item').forEach((item) => { item.classList.remove('open'); });
         el.parentElement?.classList.add('open');
       });
     };
