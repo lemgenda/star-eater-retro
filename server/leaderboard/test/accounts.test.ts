@@ -78,7 +78,7 @@ describe('accounts contract', () => {
     expect(can('tourist', 'playEndless')).toBe(false);
     expect(can('tourist', 'cloudProgress')).toBe(false);
     expect(can('pilot', 'shipBaseColour')).toBe(true);
-    expect(can('pilot', 'shipDecalColour')).toBe(false);
+    expect(can('pilot', 'shipDecalColour')).toBe(true);
     expect(can('pilot', 'saveTokens')).toBe(false);
     expect(can('ace', 'saveTokens')).toBe(true);
     expect(can('ace', 'endlessAutosave')).toBe(true);

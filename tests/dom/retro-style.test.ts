@@ -91,7 +91,7 @@ async function renderOnce(style: VisualStyleId): Promise<Canvas2D[]> {
   const sprites = new SpriteCache(new AssetRegistry({}, {}));
   await sprites.load(style);
   const world = newWorld({ startLevel: 3, seed: 5 });
-  const renderer = new Renderer(byId('arena', HTMLCanvasElement), sprites, new Effects(), () => ({ hull: '#daa520', decal: null }));
+  const renderer = new Renderer(byId('arena', HTMLCanvasElement), sprites, new Effects(), () => ({ hull: '#daa520', decal: null, futuristicDesign: 'white' }));
   renderer.render(world, 0.5, 1 / 60);
   renderer.dispose();
   return canvases;

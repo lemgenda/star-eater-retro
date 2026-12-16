@@ -35,6 +35,58 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.53.1] - 2026-12-15
+
+#### Pathologies & Remediations (v0.53.1)
+
+- **[PATHOLOGY-NEW] Retro Preview Regression Test Used the Modern Decal Rule**
+  (`tests/dom/ship-colour-picker.test.ts`)
+  - **Symptom / Recognition**: the Retro preview test expected the decal to
+    remain gold after selecting a red hull, although Retro applies one
+    selected colour to every visible ship layer.
+  - **Root Cause**: the assertion retained the former separate-decal
+    expectation after the style-specific Retro behaviour was introduced.
+  - **Remediation**: assert that both preview layers use the selected hull
+    colour in Retro; Modern retains its independent decal assertion.
+  - **Verification**: `tests/dom/ship-colour-picker.test.ts`.
+
+- **[PATHOLOGY-NEW] Asset Manifest Omitted Existing Badge Icons**
+  (`docs/assets/asset-manifest.json`, `docs/assets/asset-catalogue.md`)
+  - **Symptom / Recognition**: the inventory test found badge SVG files on
+    disk that had no corresponding manifest entries.
+  - **Root Cause**: the badge-icons directory was omitted from the earlier
+    asset inventory.
+  - **Remediation**: add each existing badge SVG with its measured file size
+    and recorded metadata; flag unknown source and licence details for
+    follow-up rather than inventing attribution.
+  - **Verification**: `tests/unit/asset-manifest.test.ts`.
+
+### [v0.53.0] - 2026-12-15
+
+#### Features & Architecture (v0.53.0)
+
+- **[FEAT] Ship Appearance: Style-Specific Customisation**
+  (`js/modules/ui/ship-colour-picker.ts`, `js/modules/render/player-painter.ts`,
+  `js/modules/render/futuristic-ship-sheets.ts`, `shared/ship-designs.ts`)
+  - **Mechanism**: Retro applies one selected hull colour to all visible ship
+    layers; Modern exposes independent hull and decal colours; Futuristic
+    selects one of four fixed PNG designs (white/gunmetal, black/gold,
+    blue/orange, cherry/chrome). The selected Futuristic design is stored in
+    the account profile and local ship-look cache.
+- **Control Planes**: Ship Appearance in the player profile;
+  Futuristic selection requires Ace access.
+  - **Invariants & Config**: The Futuristic production renderer and
+    standalone sandbox share the checked-in sprite sheets in
+    `sandbox/assets/`. The sandbox now loads those sheets automatically and
+    retains manual upload overrides. Ship movement, hitboxes and simulation
+    remain unchanged.
+  - **Status**: `ACTIVE`
+
+#### Validation (v0.53.0)
+
+- CI validation is pending for
+  `feature/ship-style-customization`; no local test result is claimed here.
+
 ### [v0.52.0] - 2026-12-14
 
 #### Features & Architecture (v0.52.0)

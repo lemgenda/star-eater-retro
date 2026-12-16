@@ -10,6 +10,7 @@ import { MASTERY_COUNTERS, type MasteryCounter } from '../../shared/progress-con
 import type { CollectableKind } from '../../js/modules/config/schemas.ts';
 import { masteryTracks, milestonesFor } from '../../js/modules/mastery/mastery-tracks.ts';
 import type { World } from '../../js/modules/world/types.ts';
+import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
 import { botInput } from './bot.ts';
 import { config, newWorld, run } from './world.ts';
 
@@ -37,6 +38,12 @@ export interface TelemetryReport {
   readonly perMinute: Readonly<Record<MasteryCounter, number>>;
   readonly goals: readonly GoalEstimate[];
   readonly components: World['run']['components'];
+  /** Weapon start events, distinct from trigger holds and energy draw. */
+  readonly weaponFires: Readonly<{ starBlaster: number; noseBeam: number }>;
+  /** True when the measurement fixture starts with the Alien Laser and its base energy cell. */
+  readonly beamReadyAtStart: boolean;
+  /** True when a half-depleted shield is measured through a normal cooldown window. */
+  readonly shieldRecoveryProbeAtStart: boolean;
 }
 
 function tally(pickups: Partial<Record<CollectableKind, PickupTally>>, kind: CollectableKind): PickupTally {
@@ -45,10 +52,34 @@ function tally(pickups: Partial<Record<CollectableKind, PickupTally>>, kind: Col
 }
 
 /** Play `minutes` of Endless Mode with the bot and report what happened. */
-export function measureEndless(seed: number, minutes: number): TelemetryReport {
+export function measureEndless(seed: number, minutes: number, options: { beamReady?: boolean; shieldRecoveryProbe?: boolean } = {}): TelemetryReport {
   const cfg = config();
   const world = newWorld({ seed, mode: 'endless', invincible: true });
   const pickups: Partial<Record<CollectableKind, PickupTally>> = {};
+  const weaponFires = { starBlaster: 0, noseBeam: 0 };
+  if (options.shieldRecoveryProbe === true) {
+    const pool = world.player.health;
+    if (pool === null) throw new Error('Endless telemetry fixture requires a shield pool');
+    pool.shield = pool.shieldMax / 2;
+    world.powers.shield.status = 'cooldown';
+    world.powers.shield.remaining = cfg.rules.powerups.shield.base.cooldown;
+  }
+  if (options.beamReady === true) {
+    const arsenal = world.run.arsenal;
+    arsenal.alienLaser = true;
+    arsenal.energyCapacity = cfg.arsenal.noseBeam.energy.unlockCapacity;
+    arsenal.energy = arsenal.energyCapacity;
+    const def = cfg.enemiesByIndex[0];
+    if (def === undefined) throw new Error('Telemetry fixture requires at least one enemy definition');
+    const p = world.player;
+    const target = createEnemy(world, def, { x: p.pos.x + Math.cos(p.facing) * 180, y: p.pos.y + Math.sin(p.facing) * 180 }, world.run.plan.scaling, false);
+    target.spawning = 0;
+    world.enemies.push(target);
+  }
+  world.events.on('weapon:fired', (e) => {
+    if (e.weapon === 'starBlaster') weaponFires.starBlaster += 1;
+    if (e.weapon === 'noseBeam') weaponFires.noseBeam += 1;
+  });
   world.events.on('collectable:spawned', (e) => (tally(pickups, e.kind).spawned += 1));
   world.events.on('collectable:collected', (e) => (tally(pickups, e.kind).collected += 1));
   world.events.on('collectable:expired', (e) => (tally(pickups, e.kind).expired += 1));
@@ -71,5 +102,5 @@ export function measureEndless(seed: number, minutes: number): TelemetryReport {
       milestonesFor(cfg, c).map((m) => estimate(m.key, c, (m.track.milestone * m.milestone.rank) / cfg.arsenal.masteryRanks)),
     ),
   ];
-  return { seed, minutes, pickups, perMinute, goals, components: { ...world.run.components } };
+  return { seed, minutes, pickups, perMinute, goals, components: { ...world.run.components }, weaponFires, beamReadyAtStart: options.beamReady === true, shieldRecoveryProbeAtStart: options.shieldRecoveryProbe === true };
 }

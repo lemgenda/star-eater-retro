@@ -21,7 +21,7 @@ class LoadedSprites extends SpriteCache {
 function paint(hull: string): { tints: string[]; drawImage: number } {
   const rec = installCanvas();
   const sprites = new LoadedSprites();
-  const painter = new PlayerPainter(sprites, new Exhaust(), () => ({ hull, decal: null }));
+  const painter = new PlayerPainter(sprites, new Exhaust(), () => ({ hull, decal: null, futuristicDesign: 'white' }));
   const world = newWorld();
   const ctx = document.createElement('canvas').getContext('2d');
   if (ctx === null) throw new Error('no context');
@@ -33,12 +33,12 @@ describe('PlayerPainter hull outline', () => {
   it('draws a light outline behind a custom hull too dark for the arena', () => {
     const dark = paint('#030414');
     expect(dark.tints).toContain('player-avatar:#eaf8f8');
-    expect(dark.drawImage).toBe(5);
+    expect(dark.drawImage).toBe(6);
   });
 
   it('draws a palette hull without an outline', () => {
     const gold = paint('#dcc300');
     expect(gold.tints).not.toContain('player-avatar:#eaf8f8');
-    expect(gold.drawImage).toBe(1);
+    expect(gold.drawImage).toBe(2);
   });
 });

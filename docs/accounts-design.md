@@ -125,7 +125,7 @@ out of step. Moderator is a suggested addition (Section 13).
 | Play Endless                        | no      | no    | yes  | yes | yes   |
 | Progress kept beyond this browser   | no      | yes   | yes  | yes | yes   |
 | Ship base colour                    | no      | yes   | yes  | yes | yes   |
-| Ship decal colour                   | no      | no    | yes  | yes | yes   |
+| Ship decal colour                   | no      | yes   | yes  | yes | yes   |
 | Modern 2D style (`styleModern`)     | no      | yes   | yes  | yes | yes   |
 | Futuristic 3D (`styleFuturistic`)   | no      | no    | yes  | yes | yes   |
 | Campaign autosave after a boss      | no      | yes   | yes  | yes | yes   |
@@ -339,9 +339,11 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
   colour picker. A custom colour is the player's own choice and is not
   checked against the rules; a custom hull below 3:1 contrast is drawn
   with a light outline so the ship stays visible.
-- Pilot picks the base colour; Ace also picks the decal colour. Tourists
-  keep the gold ship. The choice is stored in the profile and cached in
-  the browser.
+- Retro exposes one hull colour and applies it to every visible ship layer.
+  Modern exposes independent hull and decal colours to Pilots and Aces.
+  Futuristic exposes four fixed sprite-sheet designs to Aces; those designs
+  are not recolourable. Tourists keep the default gold Retro ship. The
+  choices are stored in the profile and cached in the browser.
 
 ## 11. Privacy and compliance (EU, GDPR)
 
@@ -668,9 +670,10 @@ entry, like the Endless evolution.
   background and stays at least 80 apart (RGB distance) from every
   enemy colour in `data/enemies.json`.
 - Profile: `shipBase` and `shipDecal` (palette ids, null for the gold
-  ship and no decal) in `GET` and `PATCH /me/profile`. A base colour
-  needs `shipBaseColour` (Pilot), a decal needs `shipDecalColour` (Ace);
-  otherwise 403. An id that leaves the palette reads as the default.
+  ship and no decal) in `GET` and `PATCH /me/profile`. Retro uses only
+  `shipBase`; Modern uses both. Both require the Pilot-level colour
+  rights; the decal field is hidden outside Modern. An id that leaves
+  the palette reads as the default.
 - Custom colours (v0.38.0): `shipBaseCustom` and `shipDecalCustom`
   (lower-case `#rrggbb`, null when unset) in `GET` and
   `PATCH /me/profile`, with the same rights. A custom colour is stored
@@ -683,9 +686,12 @@ entry, like the Endless evolution.
   (`star-eater:v1:ship-look`) after sign-in and every profile load or
   save; signed out, the ship is gold. A custom hull below 3:1 contrast
   on the arena gets a light outline (`needsOutline`).
-- The profile form has radio swatches with colour names, a Custom
-  swatch with a colour input per row, and a live preview; the decal row
-  stays disabled below Ace.
+- The profile form changes with the active style: Retro shows one colour
+  group; Modern shows separate hull and decal groups; Futuristic shows a
+  fixed-design selector. The Futuristic design is stored as
+  `futuristicDesign` in `profiles.futuristic_design` (migration
+  `0010_futuristic_ship_design.sql`), accepts `white`, `black`, `blue` or
+  `cherry`, and requires Ace access.
 
 ### 15.10 Presentation style (v0.47.0)
 

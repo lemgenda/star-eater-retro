@@ -2,12 +2,13 @@
  * Draws the player ship and everything worn on it: the thruster flame,
  * the Star Power aura with afterimages, then the ship's layers back to
  * front (spec 20.6) through one ship transform: engine glow, engine, beam
- * weapon, hull, projectile weapon, decal and shield. The hull and decal
- * are today's sprites in the account's palette colours; the other layers
- * are placeholder modules (`ship-module-painter.ts`). Flicker warnings
+ * weapon, hull, projectile weapon, decal and shield. Retro uses one tint
+ * for all ship layers, Modern uses the account's hull and decal colours,
+ * and Futuristic draws the selected PNG sprite-sheet design. Flicker warnings
  * near expiry stay at 2 Hz, under the three-flashes limit.
  */
 import { needsOutline } from '../../../shared/ship-colours.ts';
+import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import { starPowerBurns, starPowerStats } from '../powerups/power-stats.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { World } from '../world/types.ts';
@@ -16,6 +17,10 @@ import type { PaintFrame } from './presenter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 import type { ShipLook } from '../accounts/ship-look.ts';
 import { shipLayers, type ShipLayer, type ShipLayerId } from './ship-layers.ts';
+import { drawFuturisticSheetLayer, FuturisticShipSheets, type ShipSheetView } from './futuristic-ship-sheets.ts';
+import { errorContext, logger } from '../core/logger.ts';
+import { masteryRank } from '../mastery/mastery-curve.ts';
+import { tracksFor } from '../mastery/mastery-tracks.ts';
 import { MOUNT_TABLES, type MountTable } from './ship-mounts.ts';
 import { beamWeapon, engine, engineGlow, projectileWeapon, shield, warnOff } from './ship-module-painter.ts';
 
@@ -43,6 +48,8 @@ export class PlayerPainter {
   readonly #exhaust: Exhaust;
   readonly #trail: { pos: Vec2; facing: number }[] = [];
   readonly #look: () => ShipLook;
+  readonly #futuristicSheets = new FuturisticShipSheets();
+  #requestedSheet: FuturisticShipDesign | null = null;
 
   /** `look` reads the ship colours each frame, so a profile change shows at once. */
   constructor(sprites: SpriteCache, exhaust: Exhaust, look: () => ShipLook) {
@@ -69,10 +76,10 @@ export class PlayerPainter {
     }
     this.#flame(f);
     const look = this.#look();
-    const layers = shipLayers(world, look);
+    const layers = shipLayers(world, look, this.#sprites.style);
     if (!blinking) {
       this.#nozzle(f, p, pl.facing, pl.thrust, size);
-      this.#layers(f.ctx, layers, p, pl.facing, size, look);
+      this.#layers(f.ctx, layers, p, pl.facing, size, look, world);
     }
     const shieldLayer = layers.find((l) => l.id === 'shield');
     if (shieldLayer?.visible === true) {
@@ -82,12 +89,64 @@ export class PlayerPainter {
   }
 
   /** Every visible layer but the shield, back to front, in ship space. */
-  #layers(ctx: CanvasRenderingContext2D, layers: readonly ShipLayer[], p: Vec2, facing: number, size: number, look: ShipLook): void {
+  #layers(ctx: CanvasRenderingContext2D, layers: readonly ShipLayer[], p: Vec2, facing: number, size: number, look: ShipLook, world: World): void {
     const frame: LayerFrame = { ctx, mounts: MOUNT_TABLES[this.#sprites.style], size };
     ctx.save();
     ctx.translate(p.x, p.y);
     ctx.rotate(facing);
+    if (this.#sprites.style === 'futuristic') {
+      this.#requestFuturisticSheets(look.futuristicDesign);
+      const view = this.#bankView(world, facing);
+      const sheet = this.#futuristicSheets.get(look.futuristicDesign, view);
+      if (sheet !== null) {
+        this.#drawFuturisticLayers(ctx, sheet, layers, size, world);
+        ctx.restore();
+        return;
+      }
+    }
     for (const layer of layers) if (layer.visible) this.#layer(frame, layer, look);
+    ctx.restore();
+  }
+
+  #requestFuturisticSheets(design: FuturisticShipDesign): void {
+    if (this.#requestedSheet === design) return;
+    this.#requestedSheet = design;
+    this.#futuristicSheets.load(design).catch((error: unknown) => {
+      if (!(error instanceof Error)) throw error;
+      logger.warning('ship.futuristicSheetLoadFailed', { design, ...errorContext(error) });
+    });
+  }
+
+  #bankView(world: World, facing: number): ShipSheetView {
+    const speed = Math.hypot(world.player.vel.x, world.player.vel.y);
+    if (speed < 12) return 'top';
+    const lateral = (-Math.sin(facing) * world.player.vel.x + Math.cos(facing) * world.player.vel.y) / speed;
+    return lateral < -0.22 ? 'left' : lateral > 0.22 ? 'right' : 'top';
+  }
+
+  #drawFuturisticLayers(
+    ctx: CanvasRenderingContext2D,
+    sheet: NonNullable<ReturnType<FuturisticShipSheets['get']>>,
+    layers: readonly ShipLayer[],
+    size: number,
+    world: World,
+  ): void {
+    const variation = (id: ShipLayerId): number => layers.find((layer) => layer.id === id)?.variation ?? 1;
+    const visible = (id: ShipLayerId): boolean => layers.find((layer) => layer.id === id)?.visible === true;
+    const ionTrack = tracksFor(world.config, 'ionPulses')[0];
+    const ionVariation =
+      ionTrack === undefined
+        ? 1
+        : masteryRank(ionTrack.track, world.run.mastery.counters.ionPulses, world.config.arsenal.masteryRanks);
+    ctx.save();
+    // The sandbox sheets face down-screen; rotate them so ship-space +x is the nose.
+    ctx.rotate(-Math.PI / 2);
+    drawFuturisticSheetLayer(ctx, sheet, 2, variation('engine'), size * 0.62, 0, -size * 0.28);
+    drawFuturisticSheetLayer(ctx, sheet, 0, variation('hull'), size);
+    if (visible('projectileWeapon')) drawFuturisticSheetLayer(ctx, sheet, 3, variation('projectileWeapon'), size * 0.65, 0, size * 0.16);
+    if (visible('beamWeapon')) drawFuturisticSheetLayer(ctx, sheet, 4, variation('beamWeapon'), size * 0.62, 0, size * 0.12);
+    drawFuturisticSheetLayer(ctx, sheet, 5, Math.max(1, ionVariation), size * 0.36);
+    if (visible('shield')) drawFuturisticSheetLayer(ctx, sheet, 1, variation('shield'), size * 1.08);
     ctx.restore();
   }
 
@@ -109,7 +168,7 @@ export class PlayerPainter {
         projectileWeapon(f.ctx, layer, f.mounts, f.size);
       },
       decal: () => {
-        if (look.decal !== null) this.#sprite(f.ctx, 'player-decal', look.decal, f.size);
+        if (layer.tint !== null) this.#sprite(f.ctx, 'player-decal', layer.tint, f.size);
       },
       // The shield is drawn around the ship, after every layer, by `draw`.
       shield: () => undefined,

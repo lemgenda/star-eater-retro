@@ -1,37 +1,40 @@
 /**
- * The ship's colours (design Section 10, phase H): the signed-in account's
- * palette choice, cached in the browser so the ship is drawn without a
- * request. Signed out, or a Tourist, flies the default gold ship. A cached
- * value is a palette id or a custom `#rrggbb` colour.
+ * The signed-in account's ship appearance (design Section 10): palette
+ * colours, custom colours and the fixed Futuristic PNG design, cached in
+ * the browser so the ship is drawn without a request. Signed out, or a
+ * Tourist, flies the default gold Retro ship.
  */
 import * as z from 'zod';
 import type { Profile } from '../../../shared/accounts-contract.ts';
 import { baseHex, decalHex } from '../../../shared/ship-colours.ts';
 import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
+import { DEFAULT_FUTURISTIC_SHIP_DESIGN, FUTURISTIC_SHIP_DESIGN_IDS, type FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 
-const cachedSchema = z.object({ base: z.string().nullable(), decal: z.string().nullable() });
+const cachedSchema = z.object({ base: z.string().nullable(), decal: z.string().nullable(), design: z.enum(FUTURISTIC_SHIP_DESIGN_IDS).nullable().default(null) });
 
-/** The colours the painter draws with. */
+/** The colours and fixed Futuristic design the painter draws with. */
 export interface ShipLook {
   readonly hull: string;
   /** Null draws no decal. */
   readonly decal: string | null;
+  readonly futuristicDesign: FuturisticShipDesign;
 }
 
 export function loadShipLook(storage: StoragePort): ShipLook {
   const cached = storage.read(STORAGE_KEYS.shipLook, cachedSchema);
-  return { hull: baseHex(cached?.base ?? null), decal: decalHex(cached?.decal ?? null) };
+  return { hull: baseHex(cached?.base ?? null), decal: decalHex(cached?.decal ?? null), futuristicDesign: cached?.design ?? DEFAULT_FUTURISTIC_SHIP_DESIGN };
 }
 
 /** Cache the profile's choice; null (signed out) returns to the default ship. */
 export function saveShipLook(
   storage: StoragePort,
-  profile: Pick<Profile, 'shipBase' | 'shipDecal' | 'shipBaseCustom' | 'shipDecalCustom'> | null,
+  profile: Pick<Profile, 'shipBase' | 'shipDecal' | 'shipBaseCustom' | 'shipDecalCustom' | 'futuristicDesign'> | null,
 ): void {
   // A custom colour wins over the palette id; the cache holds whichever applies.
   storage.write(STORAGE_KEYS.shipLook, {
     base: profile?.shipBaseCustom ?? profile?.shipBase ?? null,
     decal: profile?.shipDecalCustom ?? profile?.shipDecal ?? null,
+    design: profile?.futuristicDesign ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,
   });
 }

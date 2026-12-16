@@ -24,6 +24,10 @@ class LoggedSprites extends SpriteCache {
     super();
   }
 
+  override get style(): 'modern' {
+    return 'modern';
+  }
+
   override get(name: string, color: string): HTMLCanvasElement {
     this.log.push(`sprite ${name} ${color}`);
     return document.createElement('canvas');
@@ -55,7 +59,7 @@ function loggingContext(log: string[]): CanvasRenderingContext2D {
   return proxy as CanvasRenderingContext2D;
 }
 
-const LOOK: ShipLook = { hull: '#dcc300', decal: '#ff2299' };
+const LOOK: ShipLook = { hull: '#dcc300', decal: '#ff2299', futuristicDesign: 'white' };
 
 function armedEndless(): World {
   const w = newWorld({ mode: 'endless', startLevel: campaignEnd(config()) + 1 });
@@ -96,7 +100,7 @@ describe('ship layers on the canvas', () => {
   });
 
   it('falls back to the weapons own colours without a decal', () => {
-    const log = paint(armedEndless(), { hull: LOOK.hull, decal: null });
+    const log = paint(armedEndless(), { hull: LOOK.hull, decal: null, futuristicDesign: 'white' });
     expect(log).toContain(`fillStyle ${WEAPON_COLOUR.blaster}`);
     expect(log).toContain(`fillStyle ${WEAPON_COLOUR.beam}`);
     expect(log.some((c) => c.startsWith('sprite player-decal'))).toBe(false);
@@ -106,7 +110,7 @@ describe('ship layers on the canvas', () => {
     const w = armedEndless();
     w.powers.shield.status = 'active';
     w.powers.shield.remaining = 5;
-    const log = paint(w, { hull: '#030414', decal: null });
+    const log = paint(w, { hull: '#030414', decal: null, futuristicDesign: 'white' });
     const decal = log.lastIndexOf('sprite player-avatar #030414');
     const glow = log.indexOf('strokeStyle #030414');
     const rim = log.indexOf(`strokeStyle ${SHIELD_RIM}`);
@@ -156,7 +160,7 @@ describe('player shots and beams (D-15)', () => {
   });
 
   it('keeps todays orange and magenta without a decal', () => {
-    const log = fire({ hull: LOOK.hull, decal: null });
+    const log = fire({ hull: LOOK.hull, decal: null, futuristicDesign: 'white' });
     expect(log).toContain(`strokeStyle ${withAlpha(WEAPON_COLOUR.blaster, 0.85)}`);
     expect(log).toContain(`strokeStyle ${withAlpha(WEAPON_COLOUR.beam, 0.9)}`);
   });

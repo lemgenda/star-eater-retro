@@ -12,12 +12,15 @@ import { byId, setText } from './dom.ts';
 import { t } from './i18n.ts';
 import { detach } from '../core/detach.ts';
 
-const badgeUrls = import.meta.glob<string>('../../../assets/images/design/achievement-*.svg', {
+const badgeUrls = import.meta.glob<string>('../../../assets/images/badge-icons/*.svg', {
   eager: true,
   query: '?url',
   import: 'default',
 });
-const badgeUrl = (icon: string): string => badgeUrls[`../../../assets/images/design/${icon}.svg`] ?? '';
+const badgeUrl = (icon: string): string => {
+  const assetName = icon.replace(/^achievement-/u, '');
+  return badgeUrls[`../../../assets/images/badge-icons/${assetName}.svg`] ?? '';
+};
 
 /** Whole hours and minutes, for play time. */
 export function duration(seconds: number): string {

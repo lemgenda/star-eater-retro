@@ -153,31 +153,60 @@ describe('public profiles', () => {
 });
 
 describe('ship colours', () => {
-  it('lets a Pilot pick a base colour but not a decal', async () => {
+  it('lets a Pilot pick Retro and Modern ship colours, but not a Futuristic design', async () => {
     expect((await profile()).shipBase).toBeNull();
+    expect((await profile()).futuristicDesign).toBeNull();
     const res = await h.call('PATCH', '/me/profile', { shipBase: 'scarlet' });
     expect(profileSchema.parse(await res.json())).toMatchObject({ shipBase: 'scarlet', shipDecal: null });
-    expect(await errorOf(await h.call('PATCH', '/me/profile', { shipDecal: 'ivory' }))).toBe('forbidden');
+    expect(profileSchema.parse(await (await h.call('PATCH', '/me/profile', { shipDecal: 'ivory' })).json())).toMatchObject({ shipDecal: 'ivory' });
+    expect(await errorOf(await h.call('PATCH', '/me/profile', { futuristicDesign: 'blue' }))).toBe('forbidden');
+    expect((await h.call('PATCH', '/me/profile', { futuristicDesign: 'neon' })).status).toBe(400);
     expect((await h.call('PATCH', '/me/profile', { shipBase: 'teal' })).status).toBe(400);
   });
 
-  it('lets an Ace pick a decal and clear it again', async () => {
+  it('lets an Ace choose a fixed Futuristic ship design and clear the decal', async () => {
     h.db.raw.run('UPDATE users SET endless_unlocked = 1');
-    await h.call('PATCH', '/me/profile', { shipBase: 'violet', shipDecal: 'jade' });
-    expect(await profile()).toMatchObject({ shipBase: 'violet', shipDecal: 'jade' });
+    await h.call('PATCH', '/me/profile', { shipBase: 'violet', shipDecal: 'jade', futuristicDesign: 'blue' });
+    expect(await profile()).toMatchObject({ shipBase: 'violet', shipDecal: 'jade', futuristicDesign: 'blue' });
     await h.call('PATCH', '/me/profile', { shipDecal: null });
     expect((await profile()).shipDecal).toBeNull();
+  });
+
+  it('allows a Moderator to use Futuristic and choose its fixed design', async () => {
+    h.db.raw.run("UPDATE users SET role = 'moderator'");
+    const style = await h.call('PATCH', '/me/profile', { visualStyle: 'futuristic' });
+    expect(profileSchema.parse(await style.json())).toMatchObject({ tier: 'moderator', visualStyle: 'futuristic' });
+    const design = await h.call('PATCH', '/me/profile', { futuristicDesign: 'black' });
+    expect(profileSchema.parse(await design.json()).futuristicDesign).toBe('black');
+  });
+
+  it('persists the Ace design across a fresh sign-in and safely ignores retired design IDs', async () => {
+    h.db.raw.run('UPDATE users SET endless_unlocked = 1');
+    await h.call('PATCH', '/me/profile', { visualStyle: 'futuristic', futuristicDesign: 'cherry' });
+    expect(await profile()).toMatchObject({ tier: 'ace', visualStyle: 'futuristic', futuristicDesign: 'cherry' });
+
+    h.cookie = '';
+    expect((await h.call('POST', '/auth/login', { email: 'ace@example.com', password: PASSWORD })).status).toBe(200);
+    expect(await profile()).toMatchObject({ visualStyle: 'futuristic', futuristicDesign: 'cherry' });
+
+    // A Pilot keeps the saved preference but the client must fall back to Modern.
+    h.db.raw.run('UPDATE users SET endless_unlocked = 0');
+    expect(await profile()).toMatchObject({ tier: 'pilot', visualStyle: 'futuristic', futuristicDesign: 'cherry' });
+    h.db.raw.run('UPDATE users SET endless_unlocked = 1');
+    expect(await profile()).toMatchObject({ tier: 'ace', visualStyle: 'futuristic', futuristicDesign: 'cherry' });
+
+    h.db.raw.run("UPDATE profiles SET futuristic_design = 'retired'");
+    expect((await profile()).futuristicDesign).toBeNull();
   });
 
   it('stores a custom colour from the free picker in place of a palette id', async () => {
     const res = await h.call('PATCH', '/me/profile', { shipBaseCustom: '#123456' });
     expect(profileSchema.parse(await res.json())).toMatchObject({ shipBase: null, shipBaseCustom: '#123456' });
-    expect(await errorOf(await h.call('PATCH', '/me/profile', { shipDecalCustom: '#abcdef' }))).toBe('forbidden');
+    expect(profileSchema.parse(await (await h.call('PATCH', '/me/profile', { shipDecalCustom: '#abcdef' })).json())).toMatchObject({ shipDecalCustom: '#abcdef' });
     expect((await h.call('PATCH', '/me/profile', { shipBaseCustom: 'red' })).status).toBe(400);
     expect((await h.call('PATCH', '/me/profile', { shipBaseCustom: '#ABCDEF' })).status).toBe(400);
     await h.call('PATCH', '/me/profile', { shipBase: 'lime' });
     expect(await profile()).toMatchObject({ shipBase: 'lime', shipBaseCustom: null });
-    h.db.raw.run('UPDATE users SET endless_unlocked = 1');
     await h.call('PATCH', '/me/profile', { shipDecalCustom: '#abcdef' });
     expect(await profile()).toMatchObject({ shipDecal: null, shipDecalCustom: '#abcdef' });
     await h.call('PATCH', '/me/profile', { shipDecal: null, shipDecalCustom: null });

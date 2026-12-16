@@ -13,6 +13,7 @@ import { hasMilestone } from '../mastery/mastery-tracker.ts';
 import { tracksFor } from '../mastery/mastery-tracks.ts';
 import { hasNoseBeam } from '../weapons/nose-beam.ts';
 import type { World } from '../world/types.ts';
+import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 import type { MasteryCounter } from '../../../shared/progress-contract.ts';
 
 /** The layers, back to front: the draw order of Part III, Section 11. */
@@ -104,18 +105,23 @@ function beamAnimation(world: World): LayerAnimation {
 }
 
 /** The ship's layers this frame, in draw order. */
-export function shipLayers(world: World, look: ShipLook): ShipLayer[] {
+export function shipLayers(world: World, look: ShipLook, style: VisualStyleId = 'modern'): ShipLayer[] {
   const pl = world.player;
   const arsenal = world.run.arsenal;
   const engine = variationFor(trackRank(world, 'thrustSeconds', 'speed'));
   const blaster = variationFor(trackRank(world, 'blasterShots', 'damage'));
   const beam = variationFor(trackRank(world, 'beamEnergy', 'damagePerSecond'));
+  const tint = (id: ShipLayerId): string | null => {
+    if (style === 'futuristic') return null;
+    if (style === 'retro') return look.hull;
+    return LAYER_COLOUR[id] === 'hull' ? look.hull : look.decal;
+  };
   const layer = (id: ShipLayerId, variation: number, visible: boolean, animation: LayerAnimation, modules: readonly ShipModule[] = []): ShipLayer => ({
     id,
     variation,
     visible,
     animation,
-    tint: LAYER_COLOUR[id] === 'hull' ? look.hull : look.decal,
+    tint: tint(id),
     modules,
   });
   const thrusting = pl.thrust > 0;
@@ -140,7 +146,7 @@ export function shipLayers(world: World, look: ShipLook): ShipLayer[] {
       ),
       ...trackModules(world, 'blasterShots', 'damage'),
     ]),
-    layer('decal', 1, look.decal !== null, 'idle'),
+    layer('decal', 1, style === 'retro' || look.decal !== null, 'idle'),
     layer('shield', variationFor(trackRank(world, 'shieldSeconds', 'capacity')), isShielded(world), 'raised'),
   ];
 }

@@ -59,12 +59,12 @@ describe('ship palette', () => {
 describe('ship look cache', () => {
   it('follows the profile and returns to gold when signed out', () => {
     const storage = new VersionedStorage(new MemoryStore());
-    expect(loadShipLook(storage)).toEqual({ hull: '#dcc300', decal: null });
-    saveShipLook(storage, { shipBase: 'scarlet', shipDecal: 'ivory', shipBaseCustom: null, shipDecalCustom: null });
-    expect(loadShipLook(storage)).toEqual({ hull: '#f53900', decal: '#f3f5f7' });
-    saveShipLook(storage, { shipBase: null, shipDecal: 'ivory', shipBaseCustom: '#030414', shipDecalCustom: '#a0e5ff' });
-    expect(loadShipLook(storage)).toEqual({ hull: '#030414', decal: '#a0e5ff' });
+    expect(loadShipLook(storage)).toEqual({ hull: '#dcc300', decal: null, futuristicDesign: 'white' });
+    saveShipLook(storage, { shipBase: 'scarlet', shipDecal: 'ivory', shipBaseCustom: null, shipDecalCustom: null, futuristicDesign: 'black' });
+    expect(loadShipLook(storage)).toEqual({ hull: '#f53900', decal: '#f3f5f7', futuristicDesign: 'black' });
+    saveShipLook(storage, { shipBase: null, shipDecal: 'ivory', shipBaseCustom: '#030414', shipDecalCustom: '#a0e5ff', futuristicDesign: 'cherry' });
+    expect(loadShipLook(storage)).toEqual({ hull: '#030414', decal: '#a0e5ff', futuristicDesign: 'cherry' });
     saveShipLook(storage, null);
-    expect(loadShipLook(storage).hull).toBe('#dcc300');
+    expect(loadShipLook(storage)).toEqual({ hull: '#dcc300', decal: null, futuristicDesign: 'white' });
   });
 });
