@@ -12,21 +12,33 @@
       "hunter": "hunter_topdown.png",
       "shadow": "shadow_topdown.png",
       "striker": "striker_topdown.png",
-      "thunder": "thunder_topdown.png"
+      "thunder": "thunder_topdown.png",
+      "white": "hunter_topdown.png",
+      "black": "shadow_topdown.png",
+      "blue": "comet_topdown.png",
+      "cherry": "striker_topdown.png"
     },
     "orientations": {
       "comet": "down",
       "hunter": "down",
       "shadow": "down",
       "striker": "down",
-      "thunder": "down"
+      "thunder": "down",
+      "white": "down",
+      "black": "down",
+      "blue": "down",
+      "cherry": "down"
     },
     "keyThresholds": {
       "comet": 24,
       "hunter": 24,
       "shadow": 24,
       "striker": 24,
-      "thunder": 24
+      "thunder": 24,
+      "white": 24,
+      "black": 24,
+      "blue": 24,
+      "cherry": 24
     },
     "shields": {
       "comet": {
@@ -50,6 +62,26 @@
         "yOffset": 0
       },
       "thunder": {
+        "source": "sprite",
+        "scale": 1.08,
+        "yOffset": 0
+      },
+      "white": {
+        "source": "sprite",
+        "scale": 1.08,
+        "yOffset": 0
+      },
+      "black": {
+        "source": "sprite",
+        "scale": 1.08,
+        "yOffset": 0
+      },
+      "blue": {
+        "source": "sprite",
+        "scale": 1.08,
+        "yOffset": 0
+      },
+      "cherry": {
         "source": "sprite",
         "scale": 1.08,
         "yOffset": 0
