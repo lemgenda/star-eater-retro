@@ -23,5 +23,6 @@ export interface FlightSettings {
 export interface FlightStepResult extends FlightState {
   bank: number;
   thrustOutput: number;
+  brakeOutput: number;
 }
 export declare function stepShipFlight(state: FlightState, input: FlightInput, settings: FlightSettings, dt: number): FlightStepResult;
