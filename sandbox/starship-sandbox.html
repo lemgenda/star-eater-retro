@@ -196,11 +196,11 @@
           <option value="blue">Metallic Blue & Bright Orange</option>
         </select>
       </div>
-      <div class="row">
+      <div class="row" id="hullColorRow">
         <label for="hullColor">Hull / Base Colour</label>
         <input type="color" id="hullColor" value="#cbd5e1">
       </div>
-      <div class="row">
+      <div class="row" id="decalColorRow">
         <label for="decalNone">Decal Colour (None)</label>
         <input type="checkbox" id="decalNone">
         <input type="color" id="decalColor" value="#38bdf8">
@@ -717,9 +717,12 @@ document.getElementById('chassisPreset').addEventListener('change', e => {
   document.getElementById('arena').focus({ preventScroll: true });
 });
 function updateChassisPresetVisibility() {
+  const isFuturistic = document.getElementById('visualStyle').value === '3d';
   // Chassis presets belong exclusively to the futuristic 3D visual style.
-  document.getElementById('chassisPresetRow').hidden =
-    document.getElementById('visualStyle').value !== '3d';
+  document.getElementById('chassisPresetRow').hidden = !isFuturistic;
+  // Futuristic chassis use fixed sprite-sheet materials, not editable 2D colours.
+  document.getElementById('hullColorRow').hidden = isFuturistic;
+  document.getElementById('decalColorRow').hidden = isFuturistic;
 }
 
 document.getElementById('visualStyle').addEventListener('change', () => {
