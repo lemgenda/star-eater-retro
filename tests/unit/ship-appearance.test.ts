@@ -3,7 +3,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
 import { VISUAL_STYLE_IDS, DEFAULT_VISUAL_STYLE } from '../../shared/visual-styles.ts';
-import { DEFAULT_FUTURISTIC_SHIP_DESIGN } from '../../shared/ship-designs.ts';
+import { DEFAULT_FUTURISTIC_SHIP_DESIGN, FUTURISTIC_SHIP_DESIGN_IDS } from '../../shared/ship-designs.ts';
+import { parseShipAppearanceConfig } from '../../shared/ship-appearance.ts';
 
 describe('shared ship appearance configuration', () => {
   it('loads the versioned sandbox-authored defaults', () => {
@@ -16,10 +17,26 @@ describe('shared ship appearance configuration', () => {
 
   it('references each checked-in top-down Futuristic sheet asset', () => {
     const assets = new Set(readdirSync(join(process.cwd(), 'sandbox/assets')));
-    for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder'] as const) {
-      expect(shipAppearanceConfig.futuristic.sheets[design]).toBe(`${design}_topdown.png`);
+    for (const design of FUTURISTIC_SHIP_DESIGN_IDS) {
+      expect(typeof shipAppearanceConfig.futuristic.sheets[design]).toBe('string');
       expect(assets.has(shipAppearanceConfig.futuristic.sheets[design])).toBe(true);
     }
+    expect(Object.keys(shipAppearanceConfig.futuristic.sheets)).toEqual([...FUTURISTIC_SHIP_DESIGN_IDS]);
+    expect(Object.keys(shipAppearanceConfig.futuristic.orientations)).toEqual([...FUTURISTIC_SHIP_DESIGN_IDS]);
+    expect(Object.keys(shipAppearanceConfig.futuristic.keyThresholds)).toEqual([...FUTURISTIC_SHIP_DESIGN_IDS]);
+    expect(Object.keys(shipAppearanceConfig.futuristic.shields)).toEqual([...FUTURISTIC_SHIP_DESIGN_IDS]);
+  });
+
+  it('parses production appearance exports and rejects incomplete preset maps', () => {
+    expect(parseShipAppearanceConfig(shipAppearanceConfig)).toEqual(shipAppearanceConfig);
+    const incomplete = {
+      ...shipAppearanceConfig,
+      futuristic: {
+        ...shipAppearanceConfig.futuristic,
+        sheets: { ...shipAppearanceConfig.futuristic.sheets, white: undefined }
+      }
+    };
+    expect(() => parseShipAppearanceConfig(incomplete)).toThrow();
   });
 
   it('defines valid geometry for every visual style and keeps mirrored mounts symmetric', () => {
