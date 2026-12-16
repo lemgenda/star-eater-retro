@@ -449,11 +449,11 @@ const PRESET_META = {
 
 // Every Asset Mapper setting is isolated by the active asset preset/bucket.
 const ASSET_MAPPER_DEFAULTS = {
-  white:  { orientation: 'down', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
-  black:  { orientation: 'down', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
-  cherry: { orientation: 'down', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
-  blue:   { orientation: 'down', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
-  '8bit': { orientation: 'down', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false }
+  white:  { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
+  black:  { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
+  cherry: { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
+  blue:   { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
+  '8bit': { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false }
 };
 const assetMapperSettings = Object.fromEntries(
   Object.entries(ASSET_MAPPER_DEFAULTS).map(([key, value]) => [key, { ...value }])
@@ -530,9 +530,9 @@ function applyAppearanceDefaults() {
   document.getElementById('hullColor').value = defaults.hullColor;
   document.getElementById('decalNone').checked = defaults.decalColor === null;
   if (defaults.decalColor !== null) document.getElementById('decalColor').value = defaults.decalColor;
-  document.getElementById('shieldSource').value = shipAppearanceDefaults.futuristic.shields[defaults.futuristicDesign].source;
   for (const design of ['white', 'black', 'blue', 'cherry']) {
     assetMapperSettings[design].orientation = shipAppearanceDefaults.futuristic.orientations[design];
+    assetMapperSettings[design].shieldSource = shipAppearanceDefaults.futuristic.shields[design].source;
     assetMapperSettings[design].keyThresh = shipAppearanceDefaults.futuristic.keyThresholds[design];
   }
   for (const design of ['white', 'black', 'blue', 'cherry']) {
@@ -621,6 +621,7 @@ function restoreSavedPresetConfig() {
       if (incoming) {
         assetMapperSettings[key] = {
           orientation: incoming.orientation === 'up' ? 'up' : 'down',
+          shieldSource: incoming.shieldSource === 'css' ? 'css' : 'sprite',
           shieldY: Number.isFinite(Number(incoming.shieldY)) ? Math.max(-60, Math.min(60, Number(incoming.shieldY))) : 0,
           shieldScale: Number.isFinite(Number(incoming.shieldScale)) ? Math.max(80, Math.min(200, Number(incoming.shieldScale))) : 145,
           keyThresh: Number.isFinite(Number(incoming.keyThresh)) ? Math.max(0, Math.min(80, Number(incoming.keyThresh))) : 24,
@@ -687,6 +688,7 @@ function getActiveAssetMapperSettings() {
 function saveVisibleAssetMapperSettings() {
   const settings = assetMapperSettings[displayedAssetMapperBucketKey];
   settings.orientation = document.getElementById('orientation').value;
+  settings.shieldSource = document.getElementById('shieldSource').value;
   settings.shieldY = Number(document.getElementById('shieldY').value);
   settings.shieldScale = Number(document.getElementById('shieldScale').value);
   settings.keyThresh = Number(document.getElementById('keyThresh').value);
@@ -698,6 +700,7 @@ function applyAssetMapperSettings(bucketKey) {
   displayedAssetMapperBucketKey = bucketKey;
   const settings = assetMapperSettings[bucketKey];
   document.getElementById('orientation').value = settings.orientation;
+  document.getElementById('shieldSource').value = settings.shieldSource;
   document.getElementById('shieldY').value = settings.shieldY;
   document.getElementById('val-shieldY').textContent = settings.shieldY;
   document.getElementById('shieldScale').value = settings.shieldScale;
@@ -1004,7 +1007,7 @@ document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click
         orientations: Object.fromEntries(['white', 'black', 'blue', 'cherry'].map(key => [key, assetMapperSettings[key].orientation])),
         keyThresholds: Object.fromEntries(['white', 'black', 'blue', 'cherry'].map(key => [key, assetMapperSettings[key].keyThresh])),
         shields: Object.fromEntries(['white', 'black', 'blue', 'cherry'].map(key => [key, {
-          source: document.getElementById('shieldSource').value,
+          source: assetMapperSettings[key].shieldSource,
           scale: assetMapperSettings[key].shieldScale / 100,
           yOffset: assetMapperSettings[key].shieldY
         }]))
