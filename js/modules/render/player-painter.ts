@@ -9,6 +9,7 @@
  */
 import { needsOutline } from '../../../shared/ship-colours.ts';
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
+import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 import { starPowerBurns, starPowerStats } from '../powerups/power-stats.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { World } from '../world/types.ts';
