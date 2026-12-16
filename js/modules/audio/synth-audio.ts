@@ -79,10 +79,19 @@ export class SynthAudio implements AudioPort {
     if (ext === null) {
       logger.warning('audio.noSampleFormat');
     } else {
-      this.#bank = new SampleBank(ctx, sounds);
-      detach(this.#bank.load(ext).then((loaded) => {
-        logger.info('audio.samplesLoaded', { loaded, ext });
-      }), 'audio.bankLoadRejected');
+      const bank = new SampleBank(ctx, sounds);
+      this.#bank = bank;
+      // Do not start a burst of network requests inside the first-gesture handler.
+      const loadSamples = (): void => {
+        detach(bank.load(ext).then((loaded) => {
+          logger.info('audio.samplesLoaded', { loaded, ext });
+        }), 'audio.bankLoadRejected');
+      };
+      const host = globalThis as typeof globalThis & {
+        requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      };
+      if (typeof host.requestIdleCallback === 'function') host.requestIdleCallback(loadSamples, { timeout: 1500 });
+      else setTimeout(loadSamples, 0);
     }
     this.#effects = new EffectPlayer(ctx, sfx, this.#bank, sounds.fadeOut);
     this.#effects.chip = this.#chip;
