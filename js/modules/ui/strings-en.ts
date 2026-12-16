@@ -109,7 +109,6 @@ export const stringsEn = {
   'summary.thrustSeconds': 'Rear Jets: {count} s of thrust',
   'reward.noseBeam': 'Nose Beam',
   'notice.noseBeam': 'Hold {key} to fire. The beam draws energy from the cell and grows with use.',
-  'hangar.stat': 'Stat',
   'hangar.campaign': 'Campaign',
   'hangar.endless': 'Endless now',
   'hangar.progress': 'Progress',
