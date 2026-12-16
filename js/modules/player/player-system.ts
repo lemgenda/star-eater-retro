@@ -1,10 +1,8 @@
 /**
- * Player flight model and personal timers. The stick sets a heading: the
- * ship turns toward it at `physics.turnRate` and its thruster pushes along
- * the nose, scaled by how well the nose is aligned, so a turn while
- * burning carves an arc. Velocity carries over between ticks (inertia),
- * bleeds off through drag (stronger with the stick released: the inertial
- * dampers), gravity pulls constantly, and walls bounce the ship back.
+ * Player flight model and personal timers. Analog input sets a heading;
+ * keyboard flight uses the shared sandbox-style inertial steering and
+ * independent forward/reverse thrusters. Velocity carries over between
+ * ticks, gravity pulls constantly, and walls bounce the ship back.
  */
 import { turnToward, wrapAngle } from '../core/math.ts';
 import { clampToArena } from '../world/arena.ts';
@@ -108,7 +106,13 @@ export const playerSystem: System = {
       p.thrust = 0;
       return;
     }
-    const keyboardFlight = (world.input.turnX ?? 0) !== 0 || world.input.thrustHeld === true || world.input.brakeHeld === true;
+    const analogActive = world.input.moveX !== 0 || world.input.moveY !== 0;
+    const keyboardFlight = !analogActive && (
+      (world.input.turnX ?? 0) !== 0 ||
+      world.input.thrustHeld === true ||
+      world.input.brakeHeld === true ||
+      Math.abs(p.turnVelocity) > 0.001
+    );
     const vel = keyboardFlight ? flyWithFlightControls(world, dt) : fly(world, dt);
     countThrust(world, dt);
     const next = { x: p.pos.x + vel.x * dt, y: p.pos.y + vel.y * dt };
