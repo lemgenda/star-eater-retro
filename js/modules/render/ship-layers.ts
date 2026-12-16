@@ -62,8 +62,10 @@ function beamAnimation(world: World): LayerAnimation {
 export function shipLayers(world: World, look: ShipLook, style: VisualStyleId = 'modern'): ShipLayer[] {
   const blasterTracks = trackRanks(world, 'blasterShots');
   const beamTracks = trackRanks(world, 'beamEnergy');
+  const ionTracks = trackRanks(world, 'ionPulses');
   const beamDamageRank = beamTracks['damagePerSecond'] ?? 0;
   const blasterDamageRank = blasterTracks['damage'] ?? 0;
+  const ionCoreRank = Object.values(ionTracks)[0] ?? 0;
   return buildShipPresentation({
     style,
     hullColour: look.hull,
@@ -72,6 +74,7 @@ export function shipLayers(world: World, look: ShipLook, style: VisualStyleId = 
     hullRank: hullRank(world),
     beamRank: beamDamageRank,
     blasterRank: blasterDamageRank,
+    ionCoreRank,
     shieldRank: trackRank(world, 'shieldSeconds', 'capacity'),
     beamVisible: hasNoseBeam(world),
     beamAnimation: beamAnimation(world),
