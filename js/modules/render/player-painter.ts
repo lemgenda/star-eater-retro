@@ -79,6 +79,7 @@ export class PlayerPainter {
     const layers = shipLayers(world, look, this.#sprites.style);
     if (!blinking) {
       this.#nozzle(f, p, pl.facing, pl.thrust, size);
+      this.#brakeNozzles(f, p, pl.facing, pl.braking, size);
       this.#layers(f.ctx, layers, p, pl.facing, size, look, world);
     }
     const shieldLayer = layers.find((l) => l.id === 'shield');
@@ -306,4 +307,31 @@ export class PlayerPainter {
     ctx.fill();
     ctx.restore();
   }
+  /** Twin forward-facing jets while the ship applies reverse thrust. */
+  #brakeNozzles(f: PaintFrame, p: Vec2, facing: number, braking: number, size: number): void {
+    if (braking <= 0) return;
+    const ctx = f.ctx;
+    const len = size * (0.12 + 0.2 * (braking / 0.8));
+    const width = size * 0.035;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(facing);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const side of [-1, 1]) {
+      const y = side * size * 0.11;
+      const gradient = ctx.createLinearGradient(size * 0.28, y, size * 0.28 + len, y);
+      gradient.addColorStop(0, 'rgba(255,255,255,0.95)');
+      gradient.addColorStop(0.55, 'rgba(190,235,255,0.72)');
+      gradient.addColorStop(1, 'rgba(100,190,255,0)');
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.moveTo(size * 0.28, y - width);
+      ctx.lineTo(size * 0.28 + len, y);
+      ctx.lineTo(size * 0.28, y + width);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
 }
