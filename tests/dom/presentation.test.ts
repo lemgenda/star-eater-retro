@@ -271,8 +271,11 @@ describe('input', () => {
     key('keydown', shieldCode);
     key('keydown', shieldCode, true);
     expect(readSnapshot(kb, null, pad)).toEqual({
-      moveX: 1,
-      moveY: -1,
+      moveX: 0,
+      moveY: 0,
+      turnX: 1,
+      thrustHeld: true,
+      brakeHeld: false,
       shieldPressed: true,
       ionPressed: false,
       fireHeld: false,
