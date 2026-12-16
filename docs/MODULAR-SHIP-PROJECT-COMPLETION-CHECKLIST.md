@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD013 -->
+
 # Modular Ship Project Completion Checklist
 
 Snapshot: 2026-12-16  
@@ -5,6 +7,7 @@ Branch: `feature/ship-style-customization`
 Release PR: #36 (open; do not merge until the release gates below are met)
 
 Status meanings:
+
 - [x] Implemented in the branch; this does not imply browser or release verification.
 - [ ] Still requires implementation, owner input, or verification.
 
@@ -46,6 +49,7 @@ Status meanings:
 Use `docs/assets/asset-generation-briefs.md`; add every delivered asset to the manifest and style matrix in the same change.
 
 ### Modern 2D
+
 - [ ] M-1: five ship layers, ten variations each.
 - [ ] M-2: arena background at 1280x720 and 2560x1440.
 - [ ] M-3: small and large eight-frame explosion flipbooks.
@@ -53,6 +57,7 @@ Use `docs/assets/asset-generation-briefs.md`; add every delivered asset to the m
 - [ ] M-5: ten Modern achievement badges.
 
 ### Futuristic 3D
+
 - [ ] F-1: production hull and decal art from an approved 3D package/artist.
 - [ ] F-2: five ship layers, ten variations each.
 - [ ] F-3: enemies and bosses.
@@ -62,6 +67,7 @@ Use `docs/assets/asset-generation-briefs.md`; add every delivered asset to the m
 - [ ] Keep the complete Futuristic art pack under 1.5 MiB.
 
 ### Other assets
+
 - [ ] Complete Retro ship-layer artwork.
 - [ ] Replace or clear the seven synth-only sound recordings if approved style-specific sound recordings are still required.
 
