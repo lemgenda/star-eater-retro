@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "flight": {
+    "zeroG": true,
+    "driftPct": 0.579,
+    "turnSpeed": 3,
+    "spinInertia": 0.1,
+    "acceleration": 1500,
+    "brakeRatio": 0.8,
+    "maxSpeed": 300
+  }
+}
