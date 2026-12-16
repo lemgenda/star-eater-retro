@@ -42,24 +42,33 @@ the game can load.
 
 ## Ship appearance and design integration
 
-The sandbox already has authoring controls for Retro, Modern and
-Futuristic looks, hull/decal colours, Futuristic chassis presets, sprite
-sheet mapping, orientation, shield placement and scale. The game already
-has separate rendering systems for visual styles, Futuristic sheet
-loading, layer composition and mount positions.
+## Applied appearance configuration
 
-The next integration stage should make these design values data-driven
-through a versioned appearance configuration consumed by both hosts:
+`data/ship-appearance.json` is the game-ready, versioned appearance
+source of truth. The sandbox imports the same defaults and **Export Game
+Appearance Settings** downloads a replacement file. Replace the checked-in
+file with that export, then rebuild and validate the game.
 
-1. Visual-style defaults and per-style presentation parameters.
-2. Futuristic design IDs and the top/left/right sheet assignments.
-3. Hull/decal defaults and shield presentation settings.
-4. Per-style mount geometry and layer offsets.
-5. Validation that referenced sheet assets exist and have the expected
-   10-column by 6-row layout.
+The shared `shared/ship-appearance.ts` schema validates:
 
-Profile-owned colours and design choices must continue to override
-workbench defaults where the account system grants those choices.
-Game progression must continue to control which modules and variations
-are unlocked; the sandbox should configure their design and placement,
-not bypass progression.
+1. The default visual style, Futuristic design, hull colour and decal
+   colour.
+2. The top, left-bank and right-bank sheet filename for each of the four
+   Futuristic designs. The runtime resolves each filename against the
+   bundled `sandbox/assets/*.png` files and reports a missing asset.
+3. Futuristic shield source, scale and vertical offset.
+4. Mount coordinates for nose blasters, inner-wing blasters, the third
+   nose blaster, beam emitter, wing-tip lasers and engine, per style.
+   The sandbox exposes normalized coordinate controls and preserves
+   mirrored mount pairs.
+
+The game reads these settings in its style defaults, ship-look defaults,
+Futuristic sheet loader, shield renderer and mount table. The sandbox
+exports all twelve sheet assignments and refuses to export while any
+required sheet is missing or still being restored.
+
+Profile-owned hull/decal choices and Futuristic design choices continue
+to take precedence over defaults. Account tier checks still decide which
+visual styles are available. Endless mastery and milestone state still
+decide which modules and visual upgrade tiers are unlocked; the sandbox
+changes their design and placement, not progression.
