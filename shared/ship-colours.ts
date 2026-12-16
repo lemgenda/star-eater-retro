@@ -2,10 +2,12 @@
  * The ship palette (docs/accounts-design.md, Section 10, phase H): base and
  * decal colours from data/ship-colours.json, plus a custom `#rrggbb` colour
  * a player may pick freely. Shared by the game (drawing and the picker) and
- * the Worker (validating profile updates).
+ * the Worker (validating profile updates). The workbench supplies the
+ * default hull colour; profile selections take precedence.
  */
 import * as z from 'zod';
 import paletteJson from '../data/ship-colours.json' with { type: 'json' };
+import { shipAppearanceConfig } from './ship-appearance.ts';
 
 const HEX = /^#[0-9a-f]{6}$/u;
 const hex = z.string().regex(HEX);
@@ -30,7 +32,7 @@ export const PALETTE: Palette = paletteSchema.parse(paletteJson);
 export const BASE_IDS = PALETTE.base.map((c) => c.id);
 export const DECAL_IDS = PALETTE.decal.map((c) => c.id);
 
-/** A base colour id, or null for the default gold ship. */
+/** A base colour id, or null for the configured default hull. */
 export const shipBaseSchema = z.string().refine((id) => BASE_IDS.includes(id), { error: 'unknown base colour' }).nullable();
 /** A decal colour id, or null for no decal. */
 export const shipDecalSchema = z.string().refine((id) => DECAL_IDS.includes(id), { error: 'unknown decal colour' }).nullable();
@@ -40,9 +42,9 @@ export const customColourSchema = hex;
 export const isCustomColour = (value: string | null): boolean => value !== null && HEX.test(value);
 
 /** The default ship's hull colour. */
-const DEFAULT_HULL = PALETTE.base.find((c) => c.id === PALETTE.defaultBase)?.hex ?? '#dcc300';
+const DEFAULT_HULL = shipAppearanceConfig.defaults.hullColor;
 
-/** The hull colour of a palette id or a custom colour; null or an unknown id is the default. */
+/** The hull colour of a palette id or a custom colour; null or an unknown id is the configured default. */
 export const baseHex = (id: string | null): string =>
   id !== null && isCustomColour(id) ? id : (PALETTE.base.find((c) => c.id === id)?.hex ?? DEFAULT_HULL);
 /** The decal colour of a palette id or a custom colour; null or an unknown id draws no decal. */

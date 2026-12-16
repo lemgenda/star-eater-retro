@@ -9,6 +9,7 @@
  */
 import { needsOutline } from '../../../shared/ship-colours.ts';
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
+import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 import { starPowerBurns, starPowerStats } from '../powerups/power-stats.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { World } from '../world/types.ts';
@@ -79,17 +80,22 @@ export class PlayerPainter {
     const layers = shipLayers(world, look, this.#sprites.style);
     if (!blinking) {
       this.#nozzle(f, p, pl.facing, pl.thrust, size);
-      this.#layers(f.ctx, layers, p, pl.facing, size, look, world);
+      this.#brakeNozzles(f, p, pl.facing, pl.braking, size);
+      this.#layers(f.ctx, layers, p, pl.facing, size, look, world, pl.health === null || pl.health.shieldMax <= 0 ? 1 : pl.health.shield / pl.health.shieldMax);
     }
     const shieldLayer = layers.find((l) => l.id === 'shield');
     if (shieldLayer?.visible === true) {
       const power = world.powers.shield;
-      shield(f, shieldLayer, p, world.config.rules.powerups.shield.radius, power.status === 'active' ? power.remaining : Infinity);
+      const integrity = pl.health === null || pl.health.shieldMax <= 0 ? 1 : pl.health.shield / pl.health.shieldMax;
+      const futuristicSpriteShield = this.#sprites.style === 'futuristic' && shipAppearanceConfig.futuristic.shields[look.futuristicDesign].source === 'sprite';
+      if (!futuristicSpriteShield) {
+        shield(f, shieldLayer, p, world.config.rules.powerups.shield.radius, power.status === 'active' ? power.remaining : Infinity, this.#sprites.style, integrity);
+      }
     }
   }
 
   /** Every visible layer but the shield, back to front, in ship space. */
-  #layers(ctx: CanvasRenderingContext2D, layers: readonly ShipLayer[], p: Vec2, facing: number, size: number, look: ShipLook, world: World): void {
+  #layers(ctx: CanvasRenderingContext2D, layers: readonly ShipLayer[], p: Vec2, facing: number, size: number, look: ShipLook, world: World, shieldIntegrity: number): void {
     const frame: LayerFrame = { ctx, mounts: MOUNT_TABLES[this.#sprites.style], size };
     ctx.save();
     ctx.translate(p.x, p.y);
@@ -99,7 +105,7 @@ export class PlayerPainter {
       const view = this.#bankView(world, facing);
       const sheet = this.#futuristicSheets.get(look.futuristicDesign, view);
       if (sheet !== null) {
-        this.#drawFuturisticLayers(ctx, sheet, layers, size, world);
+        this.#drawFuturisticLayers(ctx, sheet, layers, size, world, look.futuristicDesign, shieldIntegrity);
         ctx.restore();
         return;
       }
@@ -130,6 +136,8 @@ export class PlayerPainter {
     layers: readonly ShipLayer[],
     size: number,
     world: World,
+    design: FuturisticShipDesign,
+    shieldIntegrity: number,
   ): void {
     const variation = (id: ShipLayerId): number => layers.find((layer) => layer.id === id)?.variation ?? 1;
     const visible = (id: ShipLayerId): boolean => layers.find((layer) => layer.id === id)?.visible === true;
@@ -141,12 +149,37 @@ export class PlayerPainter {
     ctx.save();
     // The sandbox sheets face down-screen; rotate them so ship-space +x is the nose.
     ctx.rotate(-Math.PI / 2);
-    drawFuturisticSheetLayer(ctx, sheet, 2, variation('engine'), size * 0.62, 0, -size * 0.28);
+    const mounts = MOUNT_TABLES.futuristic;
+    const sheetOffset = (point: { readonly x: number; readonly y: number }, legacyNoseOffset: number) => ({
+      x: -point.y * size,
+      y: (point.x + legacyNoseOffset) * size,
+    });
+    const center = (points: readonly { readonly x: number; readonly y: number }[]) => ({
+      x: points.reduce((sum, point) => sum + point.x, 0) / points.length,
+      y: points.reduce((sum, point) => sum + point.y, 0) / points.length,
+    });
+    const engineOffset = sheetOffset(mounts.engine, 0.08);
+    const projectileOffset = sheetOffset(center(mounts.modules.noseBlasters), -0.06);
+    const beamOffset = sheetOffset(mounts.modules.noseEmitter[0] ?? { x: 0.4, y: 0 }, -0.28);
+    drawFuturisticSheetLayer(ctx, sheet, 2, variation('engine'), size * 0.62, engineOffset.x, engineOffset.y);
+    ctx.save();
+    if (shipAppearanceConfig.futuristic.orientations[design] === 'up') ctx.rotate(Math.PI);
     drawFuturisticSheetLayer(ctx, sheet, 0, variation('hull'), size);
-    if (visible('projectileWeapon')) drawFuturisticSheetLayer(ctx, sheet, 3, variation('projectileWeapon'), size * 0.65, 0, size * 0.16);
-    if (visible('beamWeapon')) drawFuturisticSheetLayer(ctx, sheet, 4, variation('beamWeapon'), size * 0.62, 0, size * 0.12);
+    ctx.restore();
+    if (visible('projectileWeapon')) {
+      drawFuturisticSheetLayer(ctx, sheet, 3, variation('projectileWeapon'), size * 0.65, projectileOffset.x, projectileOffset.y);
+    }
+    if (visible('beamWeapon')) {
+      drawFuturisticSheetLayer(ctx, sheet, 4, variation('beamWeapon'), size * 0.62, beamOffset.x, beamOffset.y);
+    }
     drawFuturisticSheetLayer(ctx, sheet, 5, Math.max(1, ionVariation), size * 0.36);
-    if (visible('shield')) drawFuturisticSheetLayer(ctx, sheet, 1, variation('shield'), size * 1.08);
+    if (visible('shield') && shipAppearanceConfig.futuristic.shields[design].source === 'sprite') {
+      const shieldSettings = shipAppearanceConfig.futuristic.shields[design];
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, shieldIntegrity));
+      drawFuturisticSheetLayer(ctx, sheet, 1, variation('shield'), size * shieldSettings.scale, 0, shieldSettings.yOffset);
+      ctx.restore();
+    }
     ctx.restore();
   }
 
@@ -306,4 +339,32 @@ export class PlayerPainter {
     ctx.fill();
     ctx.restore();
   }
+  /** Twin forward-facing jets while the ship applies reverse thrust. */
+  #brakeNozzles(f: PaintFrame, p: Vec2, facing: number, braking: number, size: number): void {
+    if (braking <= 0) return;
+    const ctx = f.ctx;
+    const strength = Math.min(1, braking / 0.8);
+    const len = size * (0.12 + 0.2 * strength);
+    const width = size * 0.035;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(facing);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const side of [-1, 1]) {
+      const y = side * size * 0.11;
+      const gradient = ctx.createLinearGradient(size * 0.28, y, size * 0.28 + len, y);
+      gradient.addColorStop(0, 'rgba(255,255,255,0.95)');
+      gradient.addColorStop(0.55, 'rgba(190,235,255,0.72)');
+      gradient.addColorStop(1, 'rgba(100,190,255,0)');
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.moveTo(size * 0.28, y - width);
+      ctx.lineTo(size * 0.28 + len, y);
+      ctx.lineTo(size * 0.28, y + width);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
 }

@@ -220,18 +220,33 @@
       </div>
       <div class="row">
         <label>0G Linear Drift %</label>
-        <input type="range" id="driftPct" min="0" max="98" value="22">
-        <span class="val" id="val-driftPct">22</span>
+        <input type="range" id="driftPct" min="0" max="98" step="0.1" value="57.9">
+        <span class="val" id="val-driftPct">57.9</span>
       </div>
       <div class="row">
         <label>Turn Speed (A/D)</label>
-        <input type="range" id="turnSpd" min="10" max="100" value="35">
-        <span class="val" id="val-turnSpd">35</span>
+        <input type="range" id="turnSpd" min="0.5" max="8.5" step="0.05" value="3">
+        <span class="val" id="val-turnSpd">3</span>
       </div>
       <div class="row">
         <label>Turn Spin Inertia %</label>
         <input type="range" id="spinPct" min="0" max="95" value="10">
         <span class="val" id="val-spinPct">10</span>
+      </div>
+      <div class="row">
+        <label>Forward Acceleration</label>
+        <input type="range" id="flightAcceleration" min="100" max="2000" step="10" value="1500">
+        <span class="val" id="val-flightAcceleration">1500</span>
+      </div>
+      <div class="row">
+        <label>Reverse Thruster Strength %</label>
+        <input type="range" id="flightBrakeRatio" min="0" max="100" value="80">
+        <span class="val" id="val-flightBrakeRatio">80</span>
+      </div>
+      <div class="row">
+        <label>Maximum Speed</label>
+        <input type="range" id="flightMaxSpeed" min="100" max="600" step="10" value="300">
+        <span class="val" id="val-flightMaxSpeed">300</span>
       </div>
     </div>
   </div>
@@ -239,16 +254,6 @@
   <div class="acc-item open">
     <button type="button" class="acc-head"><span>2. Asset Mapper & Auto-Center</span><span>▼</span></button>
     <div class="acc-body">
-      <div class="btn-row">
-        <label class="btn" style="cursor:pointer;">
-          Pick /assets Folder
-          <input type="file" id="folderInput" webkitdirectory directory multiple style="display:none;">
-        </label>
-        <label class="btn sec" style="cursor:pointer;">
-          Pick Files
-          <input type="file" id="filesInput" accept="image/*" multiple style="display:none;">
-        </label>
-      </div>
       <div class="row">
         <label for="orientation">Sheet Orientation</label>
         <select id="orientation">
@@ -276,24 +281,39 @@
         <input type="checkbox" id="showCrosshair">
       </div>
       <div class="btn-row">
-        <button type="button" class="btn sec" id="exportPngBtn">Download Transparent PNGs</button>
-        <button type="button" class="btn sec" id="exportSvgBtn">Export 2D SVG</button>
+        <button type="button" class="btn" id="exportPresetConfigBtn">Export Workbench Config</button>
+        <button type="button" class="btn sec" id="exportGameFlightConfigBtn">Export Game Flight Settings</button>
+        <button type="button" class="btn sec" id="exportGameAppearanceConfigBtn">Export Game Appearance Settings</button>
       </div>
       <div class="btn-row">
-        <button type="button" class="btn" id="exportPresetConfigBtn">Export Preset Config</button>
-        <button type="button" class="btn sec" id="importPresetConfigBtn">Import Preset Config</button>
+        <button type="button" class="btn sec" id="importPresetConfigBtn">Import</button>
         <input type="file" id="presetConfigInput" accept="application/json,.json" style="display:none;">
-      </div>
-      <div class="row" style="justify-content:flex-start;">
-        <button type="button" class="btn sec" id="resetPresetConfigBtn">Reset Saved Config</button>
+        <button type="button" class="btn sec" id="resetPresetConfigBtn">Reset</button>
         <span id="presetConfigStatus" role="status" aria-live="polite" style="font-size:10px;color:#94a3b8;"></span>
       </div>
-      <div id="file-list"><div style="color:#64748b;padding:4px;">Pick your /assets folder to auto-map sheets...</div></div>
+      <div id="file-list" hidden></div>
     </div>
   </div>
 
   <div class="acc-item">
-    <button type="button" class="acc-head"><span>3. Showcase & Enemy Drones</span><span>▼</span></button>
+    <button type="button" class="acc-head"><span>3. Ship Geometry & Mount Positions</span><span>▼</span></button>
+    <div class="acc-body">
+      <div style="font-size:10px;color:#94a3b8;">Positions are normalized to ship size. Mirrored mounts stay symmetric.</div>
+      <div class="row"><label for="mountNoseX">Nose blasters X</label><input type="range" id="mountNoseX" min="-0.5" max="0.5" step="0.01" value="0.22"><span class="val" id="val-mountNoseX">0.22</span></div>
+      <div class="row"><label for="mountNoseY">Nose blasters Y</label><input type="range" id="mountNoseY" min="-0.5" max="0.5" step="0.01" value="0.07"><span class="val" id="val-mountNoseY">0.07</span></div>
+      <div class="row"><label for="mountWingX">Inner wing X</label><input type="range" id="mountWingX" min="-0.5" max="0.5" step="0.01" value="-0.06"><span class="val" id="val-mountWingX">-0.06</span></div>
+      <div class="row"><label for="mountWingY">Inner wing Y</label><input type="range" id="mountWingY" min="-0.5" max="0.5" step="0.01" value="0.22"><span class="val" id="val-mountWingY">0.22</span></div>
+      <div class="row"><label for="mountThirdX">Third nose blaster X</label><input type="range" id="mountThirdX" min="-0.5" max="0.5" step="0.01" value="0.33"><span class="val" id="val-mountThirdX">0.33</span></div>
+      <div class="row"><label for="mountEmitterX">Beam emitter X</label><input type="range" id="mountEmitterX" min="-0.5" max="0.5" step="0.01" value="0.4"><span class="val" id="val-mountEmitterX">0.40</span></div>
+      <div class="row"><label for="mountTipX">Wing tip laser X</label><input type="range" id="mountTipX" min="-0.5" max="0.5" step="0.01" value="-0.2"><span class="val" id="val-mountTipX">-0.20</span></div>
+      <div class="row"><label for="mountTipY">Wing tip laser Y</label><input type="range" id="mountTipY" min="-0.5" max="0.5" step="0.01" value="0.36"><span class="val" id="val-mountTipY">0.36</span></div>
+      <div class="row"><label for="mountEngineX">Engine mount X</label><input type="range" id="mountEngineX" min="-0.5" max="0.5" step="0.01" value="-0.36"><span class="val" id="val-mountEngineX">-0.36</span></div>
+      <div class="row"><label for="mountEngineY">Engine mount Y</label><input type="range" id="mountEngineY" min="-0.5" max="0.5" step="0.01" value="0"><span class="val" id="val-mountEngineY">0.00</span></div>
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <button type="button" class="acc-head"><span>4. Showcase & Enemy Drones</span><span>▼</span></button>
     <div class="acc-body">
       <div class="btn-row">
         <button type="button" class="btn" id="spawnDroneBtn">+ Spawn Drone</button>
@@ -331,7 +351,11 @@
   </div>
 </div>
 
-<script>
+<script type="module">
+import { stepShipFlight } from '../shared/ship-flight-physics.js';
+import shipFlightConfig from '../data/ship-flight.json';
+import shipAppearanceDefaults from '../data/ship-appearance.json';
+
 const SLIDERS = [
   { group: '4. Core Ship Modules', items: [
     { id: 'hull', label: 'Structural Integrity (Hull)', val: 10 },
@@ -397,6 +421,7 @@ document.getElementById('sidebar').addEventListener('input', e => {
   } else if (e.target.id && document.getElementById('val-' + e.target.id)) {
     document.getElementById('val-' + e.target.id).textContent = e.target.value;
   }
+  if (FLIGHT_CONTROL_IDS.includes(e.target.id)) persistPresetConfig();
 });
 
 const PRESET_META = {
@@ -408,11 +433,11 @@ const PRESET_META = {
 
 // Every Asset Mapper setting is isolated by the active asset preset/bucket.
 const ASSET_MAPPER_DEFAULTS = {
-  white:  { orientation: 'down', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
-  black:  { orientation: 'down', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
-  cherry: { orientation: 'down', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
-  blue:   { orientation: 'down', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
-  '8bit': { orientation: 'down', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false }
+  white:  { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
+  black:  { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
+  cherry: { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
+  blue:   { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
+  '8bit': { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false }
 };
 const assetMapperSettings = Object.fromEntries(
   Object.entries(ASSET_MAPPER_DEFAULTS).map(([key, value]) => [key, { ...value }])
@@ -433,6 +458,108 @@ const loadedFiles = [];
 const PRESET_CONFIG_VERSION = 1;
 const PRESET_CONFIG_STORAGE_KEY = 'star-eater-sandbox-preset-config-v1';
 
+const FLIGHT_DEFAULTS = shipFlightConfig.flight;
+const FLIGHT_CONTROL_IDS = ['zeroG', 'driftPct', 'turnSpd', 'spinPct', 'flightAcceleration', 'flightBrakeRatio', 'flightMaxSpeed'];
+const MOUNT_CONTROL_IDS = ['mountNoseX', 'mountNoseY', 'mountWingX', 'mountWingY', 'mountThirdX', 'mountEmitterX', 'mountTipX', 'mountTipY', 'mountEngineX', 'mountEngineY'];
+
+function readFlightSettings() {
+  return {
+    zeroG: document.getElementById('zeroG').checked,
+    driftPct: Number(document.getElementById('driftPct').value) / 100,
+    turnSpeed: Number(document.getElementById('turnSpd').value),
+    spinInertia: Number(document.getElementById('spinPct').value) / 100,
+    acceleration: Number(document.getElementById('flightAcceleration').value),
+    brakeRatio: Number(document.getElementById('flightBrakeRatio').value) / 100,
+    maxSpeed: Number(document.getElementById('flightMaxSpeed').value)
+  };
+}
+
+function applyFlightSettings(incoming = FLIGHT_DEFAULTS) {
+  const values = {
+    zeroG: Boolean(incoming.zeroG ?? FLIGHT_DEFAULTS.zeroG),
+    driftPct: Math.max(0, Math.min(98, Number((Number(incoming.driftPct ?? FLIGHT_DEFAULTS.driftPct) * 100).toFixed(1)))),
+    turnSpd: Math.max(0.5, Math.min(8.5, Number(incoming.turnSpeed ?? FLIGHT_DEFAULTS.turnSpeed))),
+    spinPct: Math.max(0, Math.min(95, Math.round(Number(incoming.spinInertia ?? FLIGHT_DEFAULTS.spinInertia) * 100))),
+    flightAcceleration: Math.max(100, Math.min(2000, Number(incoming.acceleration ?? FLIGHT_DEFAULTS.acceleration))),
+    flightBrakeRatio: Math.max(0, Math.min(100, Math.round(Number(incoming.brakeRatio ?? FLIGHT_DEFAULTS.brakeRatio) * 100))),
+    flightMaxSpeed: Math.max(100, Math.min(600, Number(incoming.maxSpeed ?? FLIGHT_DEFAULTS.maxSpeed)))
+  };
+  document.getElementById('zeroG').checked = values.zeroG;
+  for (const id of ['driftPct', 'turnSpd', 'spinPct', 'flightAcceleration', 'flightBrakeRatio', 'flightMaxSpeed']) {
+    const key = id === 'driftPct' ? 'driftPct' : id === 'turnSpd' ? 'turnSpd' : id === 'spinPct' ? 'spinPct' : id;
+    const value = values[key];
+    document.getElementById(id).value = String(value);
+    document.getElementById('val-' + id).textContent = String(value);
+  }
+}
+
+function readMountSettings() {
+  return Object.fromEntries(MOUNT_CONTROL_IDS.map(id => [id, Number(document.getElementById(id).value)]));
+}
+
+function applyMountSettings(incoming = {}) {
+  document.getElementById('shieldSource').addEventListener('change', saveVisibleAssetMapperSettings);
+
+MOUNT_CONTROL_IDS.forEach(id => {
+    const fallback = Number(document.getElementById(id).defaultValue);
+    const value = Number.isFinite(Number(incoming[id])) ? Math.max(-0.5, Math.min(0.5, Number(incoming[id]))) : fallback;
+    document.getElementById(id).value = String(value);
+    document.getElementById('val-' + id).textContent = value.toFixed(2);
+  });
+}
+
+function applyAppearanceDefaults() {
+  const defaults = shipAppearanceDefaults.defaults;
+  const styleValue = { retro: '8bit', modern: '2d', futuristic: '3d' }[defaults.visualStyle];
+  document.getElementById('visualStyle').value = styleValue;
+  document.getElementById('chassisPreset').value = defaults.futuristicDesign;
+  document.getElementById('hullColor').value = defaults.hullColor;
+  document.getElementById('decalNone').checked = defaults.decalColor === null;
+  if (defaults.decalColor !== null) document.getElementById('decalColor').value = defaults.decalColor;
+  for (const design of ['white', 'black', 'blue', 'cherry']) {
+    assetMapperSettings[design].orientation = shipAppearanceDefaults.futuristic.orientations[design];
+    assetMapperSettings[design].shieldSource = shipAppearanceDefaults.futuristic.shields[design].source;
+    assetMapperSettings[design].keyThresh = shipAppearanceDefaults.futuristic.keyThresholds[design];
+  }
+  for (const design of ['white', 'black', 'blue', 'cherry']) {
+    const shield = shipAppearanceDefaults.futuristic.shields[design];
+    assetMapperSettings[design].shieldY = shield.yOffset;
+    assetMapperSettings[design].shieldScale = shield.scale * 100;
+  }
+
+  const retro = shipAppearanceDefaults.mounts.retro;
+  const mountDefaults = {
+    mountNoseX: retro.modules.noseBlasters[0].x,
+    mountNoseY: Math.abs(retro.modules.noseBlasters[0].y),
+    mountWingX: retro.modules.innerWingBlasters[0].x,
+    mountWingY: Math.abs(retro.modules.innerWingBlasters[0].y),
+    mountThirdX: retro.modules.thirdNoseBlaster[0].x,
+    mountEmitterX: retro.modules.noseEmitter[0].x,
+    mountTipX: retro.modules.wingTipLasers[0].x,
+    mountTipY: Math.abs(retro.modules.wingTipLasers[0].y),
+    mountEngineX: retro.engine.x,
+    mountEngineY: retro.engine.y
+  };
+  applyMountSettings(mountDefaults);
+}
+
+function mirroredMount(x, y) {
+  return [{ x, y: -y }, { x, y }];
+}
+
+function buildMountTable(settings) {
+  return {
+    modules: {
+      noseBlasters: mirroredMount(settings.mountNoseX, settings.mountNoseY),
+      innerWingBlasters: mirroredMount(settings.mountWingX, settings.mountWingY),
+      thirdNoseBlaster: [{ x: settings.mountThirdX, y: 0 }],
+      noseEmitter: [{ x: settings.mountEmitterX, y: 0 }],
+      wingTipLasers: mirroredMount(settings.mountTipX, settings.mountTipY)
+    },
+    engine: { x: settings.mountEngineX, y: settings.mountEngineY }
+  };
+}
+
 function buildPresetConfig() {
   const assignments = {};
   Object.keys(sheetCache).forEach(key => {
@@ -446,6 +573,14 @@ function buildPresetConfig() {
     exportedAt: new Date().toISOString(),
     visualStyle: document.getElementById('visualStyle').value,
     chassisPreset: document.getElementById('chassisPreset').value,
+    appearance: {
+      hullColor: document.getElementById('hullColor').value,
+      decalColor: document.getElementById('decalColor').value,
+      decalNone: document.getElementById('decalNone').checked,
+      shieldSource: document.getElementById('shieldSource').value
+    },
+    flight: readFlightSettings(),
+    mounts: readMountSettings(),
     settings: Object.fromEntries(Object.entries(assetMapperSettings).map(([key, value]) => [key, { ...value }])),
     assignments
   };
@@ -472,6 +607,7 @@ function restoreSavedPresetConfig() {
       if (incoming) {
         assetMapperSettings[key] = {
           orientation: incoming.orientation === 'up' ? 'up' : 'down',
+          shieldSource: incoming.shieldSource === 'css' ? 'css' : 'sprite',
           shieldY: Number.isFinite(Number(incoming.shieldY)) ? Math.max(-60, Math.min(60, Number(incoming.shieldY))) : 0,
           shieldScale: Number.isFinite(Number(incoming.shieldScale)) ? Math.max(80, Math.min(200, Number(incoming.shieldScale))) : 145,
           keyThresh: Number.isFinite(Number(incoming.keyThresh)) ? Math.max(0, Math.min(80, Number(incoming.keyThresh))) : 24,
@@ -485,6 +621,17 @@ function restoreSavedPresetConfig() {
     });
     if (['3d', '2d', '8bit'].includes(saved.visualStyle)) document.getElementById('visualStyle').value = saved.visualStyle;
     if (['white', 'black', 'cherry', 'blue'].includes(saved.chassisPreset)) document.getElementById('chassisPreset').value = saved.chassisPreset;
+    if (saved.flight) applyFlightSettings(saved.flight);
+    if (saved.mounts) applyMountSettings(saved.mounts);
+    if (saved.appearance) {
+      if (/^#[0-9a-f]{6}$/i.test(saved.appearance.hullColor || '')) document.getElementById('hullColor').value = saved.appearance.hullColor;
+      if (/^#[0-9a-f]{6}$/i.test(saved.appearance.decalColor || '')) document.getElementById('decalColor').value = saved.appearance.decalColor;
+      document.getElementById('decalNone').checked = Boolean(saved.appearance.decalNone);
+      if (['sprite', 'css'].includes(saved.appearance.shieldSource)) {
+        const bucket = ['white', 'black', 'cherry', 'blue'].includes(saved.chassisPreset) ? saved.chassisPreset : '8bit';
+        assetMapperSettings[bucket].shieldSource = saved.appearance.shieldSource;
+      }
+    }
   } catch (error) {
     console.warn('Could not restore saved preset configuration', error);
   }
@@ -510,6 +657,8 @@ function restorePendingSheetAssignments() {
   });
 }
 
+applyFlightSettings(FLIGHT_DEFAULTS);
+applyAppearanceDefaults();
 restoreSavedPresetConfig();
 
 function getActiveBucketKey() {
@@ -527,6 +676,7 @@ function getActiveAssetMapperSettings() {
 function saveVisibleAssetMapperSettings() {
   const settings = assetMapperSettings[displayedAssetMapperBucketKey];
   settings.orientation = document.getElementById('orientation').value;
+  settings.shieldSource = document.getElementById('shieldSource').value;
   settings.shieldY = Number(document.getElementById('shieldY').value);
   settings.shieldScale = Number(document.getElementById('shieldScale').value);
   settings.keyThresh = Number(document.getElementById('keyThresh').value);
@@ -538,6 +688,7 @@ function applyAssetMapperSettings(bucketKey) {
   displayedAssetMapperBucketKey = bucketKey;
   const settings = assetMapperSettings[bucketKey];
   document.getElementById('orientation').value = settings.orientation;
+  document.getElementById('shieldSource').value = settings.shieldSource;
   document.getElementById('shieldY').value = settings.shieldY;
   document.getElementById('val-shieldY').textContent = settings.shieldY;
   document.getElementById('shieldScale').value = settings.shieldScale;
@@ -731,23 +882,13 @@ function handleIncomingFiles(fileList) {
   });
 }
 
-const BUILTIN_ASSETS = [
-  'sheet_topdown.png',
-  'sheet_bank_left.png',
-  'sheet_bank_right.png',
-  'sheet_black_gold_topdown.png',
-  'sheet_black_gold_bank_left.png',
-  'sheet_black_gold_bank_right.png',
-  'sheet_blue_orange_topdown.png',
-  'sheet_blue_orange_bank_left.png',
-  'sheet_blue_orange_bank_right.png',
-  'sheet_cherry_chrome_topdown.png',
-  'sheet_cherry_chrome_bank_left.png',
-  'sheet_cherry_chrome_bank_right.png',
+const BUILTIN_ASSETS = [...new Set([
+  ...Object.values(shipAppearanceDefaults.futuristic.sheets).flatMap(views => Object.values(views)),
   'style3_topdown.png',
   'style3_bank_left.png',
   'style3_bank_right.png'
-];
+])];
+
 
 /** Load the checked-in sprite sheets automatically; manual uploads can still replace them. */
 function loadBundledAssets() {
@@ -760,7 +901,10 @@ function loadBundledAssets() {
     if (!asset) return;
 
     const { name, img } = asset;
-    const { bucket, slot } = classifyFileName(name);
+    const configured = Object.entries(shipAppearanceDefaults.futuristic.sheets)
+      .flatMap(([bucket, views]) => Object.entries(views).map(([slot, filename]) => ({ bucket, slot, filename })))
+      .find(entry => entry.filename === name);
+    const { bucket, slot } = configured || classifyFileName(name);
     processSheetWithCellCenters(img, assetMapperSettings[bucket].keyThresh).then(processed => {
       processed.name = name;
       sheetCache[bucket][slot] = processed;
@@ -795,9 +939,6 @@ function loadBundledAssets() {
   });
 }
 
-document.getElementById('folderInput').addEventListener('change', e => handleIncomingFiles(e.target.files));
-document.getElementById('filesInput').addEventListener('change', e => handleIncomingFiles(e.target.files));
-
 loadBundledAssets();
 
 document.getElementById('exportPresetConfigBtn').addEventListener('click', () => {
@@ -809,6 +950,66 @@ document.getElementById('exportPresetConfigBtn').addEventListener('click', () =>
   link.download = 'star-eater-preset-config.json';
   link.click();
   URL.revokeObjectURL(url);
+});
+
+document.getElementById('exportGameFlightConfigBtn').addEventListener('click', () => {
+  const gameConfig = { version: 1, flight: readFlightSettings() };
+  const blob = new Blob([JSON.stringify(gameConfig, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'ship-flight.json';
+  link.click();
+  URL.revokeObjectURL(url);
+  document.getElementById('presetConfigStatus').textContent = 'Game flight settings exported — replace data/ship-flight.json';
+});
+
+document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click', () => {
+  try {
+    saveVisibleAssetMapperSettings();
+    const design = document.getElementById('chassisPreset').value;
+    const sheets = {};
+    for (const key of ['white', 'black', 'blue', 'cherry']) {
+      sheets[key] = {};
+      for (const view of ['top', 'left', 'right']) {
+        const assignment = sheetCache[key][view];
+        if (!assignment?.name || assignment.pendingRestore) throw new Error('Missing processed ' + view + ' sheet for ' + key + ' design. Load or assign all 12 Futuristic sheets first.');
+        sheets[key][view] = assignment.name;
+      }
+    }
+    const mountSettings = readMountSettings();
+    const mountTable = buildMountTable(mountSettings);
+    const gameConfig = {
+      version: 1,
+      defaults: {
+        visualStyle: ({ '3d': 'futuristic', '2d': 'modern', '8bit': 'retro' })[document.getElementById('visualStyle').value],
+        futuristicDesign: design,
+        hullColor: document.getElementById('hullColor').value,
+        decalColor: document.getElementById('decalNone').checked ? null : document.getElementById('decalColor').value
+      },
+      futuristic: {
+        sheets,
+        orientations: Object.fromEntries(['white', 'black', 'blue', 'cherry'].map(key => [key, assetMapperSettings[key].orientation])),
+        keyThresholds: Object.fromEntries(['white', 'black', 'blue', 'cherry'].map(key => [key, assetMapperSettings[key].keyThresh])),
+        shields: Object.fromEntries(['white', 'black', 'blue', 'cherry'].map(key => [key, {
+          source: assetMapperSettings[key].shieldSource,
+          scale: assetMapperSettings[key].shieldScale / 100,
+          yOffset: assetMapperSettings[key].shieldY
+        }]))
+      },
+      mounts: { retro: mountTable, modern: mountTable, futuristic: mountTable }
+    };
+    const blob = new Blob([JSON.stringify(gameConfig, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'ship-appearance.json';
+    link.click();
+    URL.revokeObjectURL(url);
+    document.getElementById('presetConfigStatus').textContent = 'Game appearance settings exported — replace data/ship-appearance.json';
+  } catch (error) {
+    document.getElementById('presetConfigStatus').textContent = error.message;
+  }
 });
 
 document.getElementById('importPresetConfigBtn').addEventListener('click', () => {
@@ -828,6 +1029,7 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
       if (incoming) {
         assetMapperSettings[key] = {
           orientation: incoming.orientation === 'up' ? 'up' : 'down',
+          shieldSource: incoming.shieldSource === 'css' ? 'css' : 'sprite',
           shieldY: Number.isFinite(Number(incoming.shieldY)) ? Math.max(-60, Math.min(60, Number(incoming.shieldY))) : 0,
           shieldScale: Number.isFinite(Number(incoming.shieldScale)) ? Math.max(80, Math.min(200, Number(incoming.shieldScale))) : 145,
           keyThresh: Number.isFinite(Number(incoming.keyThresh)) ? Math.max(0, Math.min(80, Number(incoming.keyThresh))) : 24,
@@ -841,6 +1043,17 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
     });
     if (['3d', '2d', '8bit'].includes(imported.visualStyle)) document.getElementById('visualStyle').value = imported.visualStyle;
     if (['white', 'black', 'cherry', 'blue'].includes(imported.chassisPreset)) document.getElementById('chassisPreset').value = imported.chassisPreset;
+    if (imported.flight) applyFlightSettings(imported.flight);
+    if (imported.mounts) applyMountSettings(imported.mounts);
+    if (imported.appearance) {
+      if (/^#[0-9a-f]{6}$/i.test(imported.appearance.hullColor || '')) document.getElementById('hullColor').value = imported.appearance.hullColor;
+      if (/^#[0-9a-f]{6}$/i.test(imported.appearance.decalColor || '')) document.getElementById('decalColor').value = imported.appearance.decalColor;
+      document.getElementById('decalNone').checked = Boolean(imported.appearance.decalNone);
+      if (['sprite', 'css'].includes(imported.appearance.shieldSource)) {
+        const bucket = ['white', 'black', 'cherry', 'blue'].includes(imported.chassisPreset) ? imported.chassisPreset : '8bit';
+        assetMapperSettings[bucket].shieldSource = imported.appearance.shieldSource;
+      }
+    }
     updateChassisPresetVisibility();
     applyAssetMapperSettings(getActiveBucketKey());
     restorePendingSheetAssignments();
@@ -861,10 +1074,10 @@ document.getElementById('resetPresetConfigBtn').addEventListener('click', () => 
     assetMapperSettings[key] = { ...ASSET_MAPPER_DEFAULTS[key] };
     sheetCache[key] = { top: null, left: null, right: null };
   });
-  document.getElementById('visualStyle').value = '3d';
-  document.getElementById('chassisPreset').value = 'white';
+  applyFlightSettings(FLIGHT_DEFAULTS);
+  applyAppearanceDefaults();
   updateChassisPresetVisibility();
-  applyAssetMapperSettings('white');
+  applyAssetMapperSettings(getActiveBucketKey());
   loadBundledAssets();
   document.getElementById('presetConfigStatus').textContent = 'Saved configuration reset';
   renderFileMapper();
@@ -904,6 +1117,18 @@ updateChassisPresetVisibility();
 applyAssetMapperSettings(getActiveBucketKey());
 persistPresetConfig();
 
+MOUNT_CONTROL_IDS.forEach(id => {
+  const control = document.getElementById(id);
+  control.addEventListener('input', () => { document.getElementById('val-' + id).textContent = Number(control.value).toFixed(2); persistPresetConfig(); });
+  control.addEventListener('change', persistPresetConfig);
+});
+
+['hullColor', 'decalColor', 'decalNone', 'chassisPreset'].forEach(id => {
+  const control = document.getElementById(id);
+  control.addEventListener('input', persistPresetConfig);
+  control.addEventListener('change', persistPresetConfig);
+});
+
 ['orientation', 'shieldY', 'shieldScale', 'keyThresh', 'showCrosshair'].forEach(id => {
   const control = document.getElementById(id);
   control.addEventListener('input', saveVisibleAssetMapperSettings);
@@ -911,33 +1136,6 @@ persistPresetConfig();
     saveVisibleAssetMapperSettings();
     if (id === 'keyThresh') reprocessBucketSheets(displayedAssetMapperBucketKey);
   });
-});
-
-document.getElementById('exportPngBtn').addEventListener('click', () => {
-  if (!loadedFiles.length) return;
-  loadedFiles.forEach((entry, idx) => {
-    const { bucket } = classifyFileName(entry.name);
-    const thresh = assetMapperSettings[bucket].keyThresh;
-    setTimeout(() => {
-      processSheetWithCellCenters(entry.img, thresh).then(proc => {
-        const a = document.createElement('a');
-        a.download = entry.name.replace(/\.[^.]+$/, '') + '.png';
-        a.href = proc.canvas.toDataURL('image/png');
-        a.click();
-      }).catch(error => console.error('Failed to export sprite sheet', entry.name, error));
-    }, idx * 250);
-  });
-});
-
-document.getElementById('exportSvgBtn').addEventListener('click', () => {
-  const hull = document.getElementById('hullColor').value;
-  const decal = document.getElementById('decalNone').checked ? hull : document.getElementById('decalColor').value;
-  const svg = buildModern2DSvg(hull, decal);
-  const blob = new Blob([svg], { type: 'image/svg+xml' });
-  const a = document.createElement('a');
-  a.download = 'starship-2d-modular.svg';
-  a.href = URL.createObjectURL(blob);
-  a.click();
 });
 
 const arena = document.getElementById('arena');
@@ -1093,7 +1291,7 @@ function loop(now) {
   const shieldSrc = document.getElementById('shieldSource').value;
   const zeroG = document.getElementById('zeroG').checked;
   const driftPct = Number(document.getElementById('driftPct').value) / 100;
-  const turnSpd = Number(document.getElementById('turnSpd').value) * 0.085;
+  const turnSpd = Number(document.getElementById('turnSpd').value);
   const spinPct = Number(document.getElementById('spinPct').value) / 100;
   const mapperSettings = getActiveAssetMapperSettings();
   const orient = mapperSettings.orientation;
@@ -1106,46 +1304,54 @@ function loop(now) {
   document.body.className = vStyle === '8bit' ? 'retro-mode' : '';
   document.getElementById('decalColor').disabled = decalNone;
 
-  // Steering
+  // Shared ship flight physics: controls and tuning remain owned by this sandbox.
   let steer = 0;
   if (keys['KeyA'] || keys['ArrowLeft']) steer -= 1;
   if (keys['KeyD'] || keys['ArrowRight']) steer += 1;
 
-  if (zeroG && spinPct > 0) {
-    ship.angVel += steer * turnSpd * 7.5 * dt;
-    ship.angVel *= Math.pow(spinPct * 0.5, dt);
-    if (Math.abs(ship.angVel) > turnSpd) ship.angVel = Math.sign(ship.angVel) * turnSpd;
-  } else {
-    ship.angVel = steer * turnSpd;
-  }
-  ship.angle += ship.angVel * dt;
-  ship.bank += (steer - ship.bank) * 10 * dt;
+  const flight = stepShipFlight(
+    {
+      angle: ship.angle,
+      angularVelocity: ship.angVel,
+      bank: ship.bank,
+      vx: ship.vx,
+      vy: ship.vy
+    },
+    {
+      steer,
+      thrust: keys['KeyW'] || keys['ArrowUp'] ? 1 : 0,
+      brake: keys['KeyS'] || keys['ArrowDown'] ? 1 : 0
+    },
+    {
+      turnSpeed: turnSpd,
+      spinInertia: spinPct,
+      zeroG,
+      driftPct,
+      acceleration: Number(document.getElementById('flightAcceleration').value),
+      brakeRatio: Number(document.getElementById('flightBrakeRatio').value) / 100,
+      maxSpeed: Number(document.getElementById('flightMaxSpeed').value)
+    },
+    dt
+  );
+  ship.angle = flight.angle;
+  ship.angVel = flight.angularVelocity;
+  ship.bank = flight.bank;
+  ship.vx = flight.vx;
+  ship.vy = flight.vy;
 
-  // Thrust & Braking
+  // Exhaust remains a sandbox-only visual effect.
   const cos = Math.cos(ship.angle), sin = Math.sin(ship.angle);
-  const accel = 210 + state.engine * 22;
   if (keys['KeyW'] || keys['ArrowUp']) {
-    ship.vx += cos * accel * dt;
-    ship.vy += sin * accel * dt;
-    const nozzles = state.engine >= 7 ? [-11, 0, 11] : state.engine >= 4 ? [-7, 7] : Array(0);
+    const nozzles = state.engine >= 7 ? [-11, 0, 11] : state.engine >= 4 ? [-7, 7] : [];
     nozzles.forEach(off => {
       spawnParticle(ship.x - cos * 26 - sin * off, ship.y - sin * 26 + cos * off, ship.angle + Math.PI, 150, decalColor, 3);
     });
   }
   if (keys['KeyS'] || keys['ArrowDown']) {
-    ship.vx -= cos * accel * 0.8 * dt;
-    ship.vy -= sin * accel * 0.8 * dt;
     [-9, 9].forEach(off => {
       spawnParticle(ship.x + cos * 18 - sin * off, ship.y + sin * 18 + cos * off, ship.angle, 100, '#f8fafc', 2.2);
     });
   }
-
-  const retain = zeroG ? Math.pow(driftPct, dt * 2.2) : Math.pow(0.02, dt);
-  ship.vx *= retain;
-  ship.vy *= retain;
-  const spd = Math.hypot(ship.vx, ship.vy);
-  if (spd > 460) { ship.vx *= 460 / spd; ship.vy *= 460 / spd; }
-
   ship.x += ship.vx * dt;
   ship.y += ship.vy * dt;
 
@@ -1435,7 +1641,8 @@ function loop(now) {
   });
   ctx.globalAlpha = 1;
 
-  telem.textContent = `Preset: ${bucketKey.toUpperCase()} | Sheet: ${activeSheet ? activeSheet.name : 'NONE (Load /assets)'} | View: ${viewName} | Vel: ${Math.round(spd)} u/s`;
+  const spd = Math.hypot(ship.vx, ship.vy);
+  telem.textContent = `Preset: ${bucketKey.toUpperCase()} | Sheet: ${activeSheet ? activeSheet.name : 'NO MATCHING PRESET ASSET'} | View: ${viewName} | Vel: ${Math.round(spd)} u/s`;
   requestAnimationFrame(loop);
 }
 

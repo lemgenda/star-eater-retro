@@ -1,15 +1,16 @@
 /**
  * The presentation styles (docs/modular-ship-prompt-pack.md, Part II):
- * one game, three looks. Free of schema code, like locales.ts, so any
- * module (and the asset tooling) can import it. Retro is the default
- * (owner decision D-01).
+ * one game, three looks. IDs stay stable for profile and rights contracts;
+ * the sandbox-authored appearance file supplies the default style.
  */
+import { shipAppearanceConfig } from './ship-appearance.ts';
+
 export const VISUAL_STYLE_IDS = ['retro', 'modern', 'futuristic'] as const;
 
 export type VisualStyleId = (typeof VISUAL_STYLE_IDS)[number];
 
 /** The style every player starts with, and the only one when signed out (D-01). */
-export const DEFAULT_VISUAL_STYLE: VisualStyleId = 'retro';
+export const DEFAULT_VISUAL_STYLE: VisualStyleId = shipAppearanceConfig.defaults.visualStyle;
 
 
 /**

@@ -120,6 +120,8 @@ function newPlayer(config: GameConfig, lives: number, health: HealthPool | null)
     prev: { ...center },
     vel: { x: 0, y: 0 },
     facing: -Math.PI / 2,
+    turnVelocity: 0,
+    braking: 0,
     thrust: 0,
     lives,
     invulnerable: 0,

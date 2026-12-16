@@ -5,6 +5,7 @@
  * and ion core; columns 1 to 10 are the visual upgrade tiers.
  */
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
+import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 
 const FILES = import.meta.glob<string>('../../../sandbox/assets/*.png', { query: '?url', import: 'default', eager: true });
 
@@ -19,17 +20,8 @@ export interface ProcessedSheet {
   readonly centers: readonly (readonly { ox: number; oy: number }[])[];
 }
 
-const PREFIX: Readonly<Record<FuturisticShipDesign, string>> = {
-  white: 'sheet',
-  black: 'sheet_black_gold',
-  blue: 'sheet_blue_orange',
-  cherry: 'sheet_cherry_chrome',
-};
-
 function filename(design: FuturisticShipDesign, view: ShipSheetView): string {
-  const prefix = PREFIX[design];
-  if (view === 'top') return prefix === 'sheet' ? 'sheet_topdown.png' : `${prefix}_topdown.png`;
-  return prefix === 'sheet' ? `sheet_bank_${view}.png` : `${prefix}_bank_${view}.png`;
+  return shipAppearanceConfig.futuristic.sheets[design][view];
 }
 
 function imageUrl(name: string): string {
@@ -39,7 +31,7 @@ function imageUrl(name: string): string {
   return url;
 }
 
-async function processSheet(name: string): Promise<ProcessedSheet> {
+async function processSheet(name: string, keyThreshold: number): Promise<ProcessedSheet> {
   const image = new Image();
   image.decoding = 'async';
   image.src = imageUrl(name);
@@ -60,7 +52,7 @@ async function processSheet(name: string): Promise<ProcessedSheet> {
       const red = data[i] ?? 0;
       const green = data[i + 1] ?? 0;
       const blue = data[i + 2] ?? 0;
-      const visible = alpha > 20 && Math.max(red, green, blue) > 24;
+      const visible = alpha > 20 && Math.max(red, green, blue) > keyThreshold;
       if (visible) {
         minX = Math.min(minX, x); maxX = Math.max(maxX, x);
         minY = Math.min(minY, y); maxY = Math.max(maxY, y);
@@ -114,7 +106,7 @@ export class FuturisticShipSheets {
     if (loaded !== undefined) return Promise.resolve(loaded);
     const pending = this.#pending.get(key);
     if (pending !== undefined) return pending;
-    const task = processSheet(filename(design, view)).then((sheet) => {
+    const task = processSheet(filename(design, view), shipAppearanceConfig.futuristic.keyThresholds[design]).then((sheet) => {
       this.#loaded.set(key, sheet);
       this.#pending.delete(key);
       return sheet;

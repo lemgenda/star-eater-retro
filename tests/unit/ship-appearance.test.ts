@@ -1,0 +1,70 @@
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
+import { VISUAL_STYLE_IDS, DEFAULT_VISUAL_STYLE } from '../../shared/visual-styles.ts';
+import { DEFAULT_FUTURISTIC_SHIP_DESIGN } from '../../shared/ship-designs.ts';
+
+describe('shared ship appearance configuration', () => {
+  it('loads the versioned sandbox-authored defaults', () => {
+    expect(shipAppearanceConfig.version).toBe(1);
+    expect(shipAppearanceConfig.defaults.visualStyle).toBe(DEFAULT_VISUAL_STYLE);
+    expect(shipAppearanceConfig.defaults.futuristicDesign).toBe(DEFAULT_FUTURISTIC_SHIP_DESIGN);
+    expect(shipAppearanceConfig.defaults.hullColor).toMatch(/^#[0-9a-f]{6}$/i);
+    expect(shipAppearanceConfig.defaults.decalColor === null || /^#[0-9a-f]{6}$/i.test(shipAppearanceConfig.defaults.decalColor)).toBe(true);
+  });
+
+  it('references all twelve checked-in Futuristic sheet assets', () => {
+    const assets = new Set(readdirSync(join(process.cwd(), 'sandbox/assets')));
+    for (const design of ['white', 'black', 'blue', 'cherry'] as const) {
+      for (const view of ['top', 'left', 'right'] as const) {
+        expect(assets.has(shipAppearanceConfig.futuristic.sheets[design][view])).toBe(true);
+      }
+    }
+  });
+
+  it('defines valid geometry for every visual style and keeps mirrored mounts symmetric', () => {
+    expect(Object.keys(shipAppearanceConfig.mounts)).toEqual([...VISUAL_STYLE_IDS]);
+    for (const style of VISUAL_STYLE_IDS) {
+      const { modules, engine } = shipAppearanceConfig.mounts[style];
+      expect(modules.noseBlasters).toEqual([
+        { x: 0.22, y: -0.07 },
+        { x: 0.22, y: 0.07 },
+      ]);
+      expect(modules.innerWingBlasters).toHaveLength(2);
+      expect(modules.wingTipLasers).toHaveLength(2);
+      expect(modules.innerWingBlasters.at(0)?.y).toBe(-(modules.innerWingBlasters.at(1)?.y ?? 0));
+      expect(modules.wingTipLasers.at(0)?.y).toBe(-(modules.wingTipLasers.at(1)?.y ?? 0));
+      for (const point of [...Object.values(modules).flat(), engine]) {
+        expect(point.x).toBeGreaterThanOrEqual(-0.5);
+        expect(point.x).toBeLessThanOrEqual(0.5);
+        expect(point.y).toBeGreaterThanOrEqual(-0.5);
+        expect(point.y).toBeLessThanOrEqual(0.5);
+      }
+    }
+  });
+
+  it('validates each Futuristic design orientation', () => {
+    for (const design of ['white', 'black', 'blue', 'cherry'] as const) {
+      expect(['down', 'up']).toContain(shipAppearanceConfig.futuristic.orientations[design]);
+    }
+  });
+
+  it('validates per-design sprite key thresholds', () => {
+    for (const design of ['white', 'black', 'blue', 'cherry'] as const) {
+      expect(shipAppearanceConfig.futuristic.keyThresholds[design]).toBeGreaterThanOrEqual(0);
+      expect(shipAppearanceConfig.futuristic.keyThresholds[design]).toBeLessThanOrEqual(80);
+    }
+  });
+
+  it('keeps every design shield inside the sandbox control range', () => {
+    for (const design of ['white', 'black', 'blue', 'cherry'] as const) {
+      const shield = shipAppearanceConfig.futuristic.shields[design];
+      expect(['sprite', 'css']).toContain(shield.source);
+      expect(shield.scale).toBeGreaterThanOrEqual(0.8);
+      expect(shield.scale).toBeLessThanOrEqual(2);
+      expect(shield.yOffset).toBeGreaterThanOrEqual(-60);
+      expect(shield.yOffset).toBeLessThanOrEqual(60);
+    }
+  });
+});

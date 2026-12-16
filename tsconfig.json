@@ -15,6 +15,7 @@
     "isolatedModules": true,
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
+    "allowJs": true,
     "noEmit": true,
     "skipLibCheck": false,
     "types": ["vite/client", "node"]
@@ -22,6 +23,7 @@
   "include": [
     "js",
     "shared",
+    "shared/ship-flight-physics.js",
     "tests",
     "scripts",
     "tooling",
