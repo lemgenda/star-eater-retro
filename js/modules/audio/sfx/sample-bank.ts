@@ -9,6 +9,9 @@ import { ConfigError } from '../../config/game-config.ts';
 import { soundsFileSchema, type SoundId, type SoundsFile } from '../../config/schemas.ts';
 import { errorContext, logger } from '../../core/logger.ts';
 
+/** Maximum simultaneous asset requests; avoid a burst against the cPanel origin. */
+const MAX_CONCURRENT_LOADS = 4;
+
 /** Every encoded recording, bundled by Vite; keys are paths relative to this module. */
 const FILES: Readonly<Record<string, string>> = import.meta.glob('../../../../assets/audio/design/*.{opus,m4a,mp3}', {
   query: '?url',
@@ -73,21 +76,33 @@ export class SampleBank {
     return { buffer, gain: def.gain, ...(def.maxSeconds === undefined ? {} : { maxSeconds: def.maxSeconds }), maxVoices: def.maxVoices ?? 1 };
   }
 
-  /** Loads every recording in one format; resolves when all have settled. */
+  /** Loads recordings with bounded concurrency; resolves when every attempt has settled. */
   async load(ext: string, fetcher: Fetcher = fetchBytes, files: (name: string, ext: string) => string | undefined = fileUrl): Promise<number> {
-    const names = new Set([...Object.values(this.#sounds.samples).map((s) => s.file), this.#sounds.thrust.file]);
-    const results = await Promise.allSettled(
-      [...names].map(async (name) => {
-        const url = files(name, ext);
-        if (url === undefined) throw new Error(`no ${ext} file for ${name}`);
-        const bytes = await fetcher(url);
-        this.#buffers.set(name, await this.#ctx.decodeAudioData(bytes));
-      }),
-    );
+    const names = [...new Set([...Object.values(this.#sounds.samples).map((s) => s.file), this.#sounds.thrust.file])];
+    const results: PromiseSettledResult<void>[] = new Array(names.length);
+    let next = 0;
+    const worker = async (): Promise<void> => {
+      while (next < names.length) {
+        const index = next++;
+        const name = names[index];
+        if (name === undefined) continue;
+        try {
+          const url = files(name, ext);
+          if (url === undefined) throw new Error(`no ${ext} file for ${name}`);
+          const bytes = await fetcher(url);
+          this.#buffers.set(name, await this.#ctx.decodeAudioData(bytes));
+          results[index] = { status: 'fulfilled', value: undefined };
+        } catch (reason) {
+          results[index] = { status: 'rejected', reason };
+        }
+      }
+    };
+    const workers = Math.min(MAX_CONCURRENT_LOADS, names.length);
+    await Promise.all(Array.from({ length: workers }, () => worker()));
     let loaded = 0;
     results.forEach((result, i) => {
-      if (result.status === 'fulfilled') loaded += 1;
-      else logger.warning('audio.sampleFailed', { file: [...names][i], ext, ...errorContext(result.reason) });
+      if (result?.status === 'fulfilled') loaded += 1;
+      else logger.warning('audio.sampleFailed', { file: names[i], ext, ...errorContext(result?.reason) });
     });
     return loaded;
   }
