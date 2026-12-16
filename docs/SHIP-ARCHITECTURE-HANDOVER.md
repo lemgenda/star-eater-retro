@@ -25,7 +25,7 @@ This document is the continuation point for the ship architecture, appearance, r
 - **Working branch:** `feature/shared-modern-svg-hull`
 - **Scope:** move the Modern SVG hull geometry into a shared helper consumed by both the live game renderer and the sandbox.
 - **Finding:** before this task, the sandbox rendered a custom inline SVG hull while production used the Modern `player-avatar.webp` through `SpriteCache`. This was a real renderer divergence despite the shared presentation contract.
-- **Implementation in progress:** `shared/modern-ship-svg.ts` now owns the recolourable vector geometry; production's `PlayerPainter` draws it to canvas and the sandbox uses the same SVG builder. Structural Integrity variation controls the same hull span in both.
+- **Implementation in progress:** `shared/modern-ship-svg.ts` now owns the recolourable vector geometry; production's `PlayerPainter` draws it to canvas and the sandbox uses the same SVG builder. Structural Integrity variation controls the same hull span in both. The Modern SVG owns its decal geometry, so the production painter no longer overlays a second decal sprite.
 - **Validation status:** unit tests added for independent hull/decal colours, decal-off fallback, progression geometry, and SVG colour sanitization. Full CI and browser parity are not yet confirmed.
 
 **Next action:** finish the Modern SVG parity PR, run full CI, and inspect browser output for the game and sandbox before marking the Modern hull item complete.
@@ -81,6 +81,7 @@ The architecture and tests have been brought together, but the next substantive 
 - [x] Retro hull geometry parity: production and sandbox now call the shared painter (PR #60); browser visual validation remains part of P4.
 - [x] Modern hull parity implementation started: shared SVG geometry is used by production and sandbox on branch `feature/shared-modern-svg-hull`; pending CI/browser verification.
 - [ ] Confirm the Modern SVG remains visually equivalent at all hull ranks and with decal colour disabled; confirm asynchronous SVG image loading has no visible fallback flicker.
+- [x] Avoid duplicate decal rendering: Modern decal details are part of the shared SVG and the production decal-sprite overlay is skipped.
 - [ ] Verify each style uses the same shared layer order, component visibility, mount geometry, component tint, variation selection, and animation/presentation rules.
 - [ ] Verify all six ship components progress independently. No global ship-level value may flatten component-specific progression.
 - [ ] Verify that a component's upgrade level selects its own correct sheet row/column or style-specific equivalent.
