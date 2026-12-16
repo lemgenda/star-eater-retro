@@ -1,8 +1,8 @@
 # Asset Inventory
 
 Stage 0 of `docs/modular-ship-prompt-pack.md`, taken on 2026-12-13 at
-v0.38.2, and kept current since. v0.41.0 added the Retro and Futuristic
-sprite sets (see Style Art below).
+v0.38.2, and kept current since. The manifest below is the current
+inventory snapshot (generated 2026-12-15).
 
 ## Files
 
@@ -29,71 +29,84 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-256 files, 4.44 MiB.
+325 files, 4.71 MiB (files under `assets/`; the sandbox ship sheets are
+maintained separately).
 
-| Category            | Files | Of which                           |
-| ------------------- | ----- | ---------------------------------- |
-| Sound effects       | 75    | 25 sounds x Opus, AAC, MP3         |
-| Collectibles        | 69    | 23 base, 23 Retro, 23 Futuristic   |
-| HUD and gameplay UI | 16    | 13 Font Awesome, 3 drawn here      |
-| Enemies             | 48    | 4 kinds x 4 colours x 3 sets       |
-| Menus and modals    | 10    | Achievement badges, pixel art      |
-| Bosses              | 15    | One per boss in each of 3 sets     |
-| Fonts               | 4     | Press Start 2P and its licence     |
-| Branding            | 4     | Logo, favicon, touch and app icons |
-| Projectiles         | 9     | Meteor, big meteor, burst x 3 sets |
-| Player ship         | 6     | Hull and decal x 3 sets            |
+| Category            | Files | Of which                                      |
+| ------------------- | ----- | --------------------------------------------- |
+| Sound effects       | 75    | 25 sounds x Opus, AAC, MP3                    |
+| Collectibles        | 75    | Base and style-specific collectable artwork   |
+| Enemies             | 64    | Four kinds x four colours across four sets    |
+| Menus and modals    | 42    | 32 badge icons and 10 achievement badges     |
+| Bosses              | 20    | Five bosses across four sets                  |
+| HUD and gameplay UI | 16    | 13 Font Awesome, 3 drawn here                 |
+| Fonts               | 9     | Press Start 2P, Exo 2 and licence files       |
+| Enemy weapons       | 9     | Weapon artwork                                |
+| Player ship         | 8     | Hull and decal artwork                        |
+| Projectiles         | 3     | Projectile artwork                            |
+| Branding            | 4     | Logo, favicon, touch and app icons            |
 
-| Usage status | Files | Note                                           |
-| ------------ | ----- | ---------------------------------------------- |
-| active       | 254   | Loaded and shown or played                     |
-| duplicate    | 1     | `hud-top-star.svg` (same bytes as gold star)   |
-| unused       | 1     | The OFL text, kept because the licence says so |
+| Usage status | Files | Note                                      |
+| ------------ | ----- | ----------------------------------------- |
+| active       | 290   | Loaded and shown or played                |
+| referenced   | 32    | Achievement badge icons                   |
+| duplicate   | 1     | `hud-top-star.svg` (same bytes as gold star) |
+| unused       | 2     | Retained files; see the manifest          |
 
-| Licence       | Files | Note                     |
-| ------------- | ----- | ------------------------ |
-| Not recorded  | 75    | Every recorded sound     |
-| CC BY 4.0     | 44    | Font Awesome Free 7.1.0  |
-| Project-owned | 115   | Drawn in this repository |
-| OFL 1.1       | 4     | Press Start 2P           |
+| Licence       | Files | Note                                                   |
+| ------------- | ----- | ------------------------------------------------------ |
+| Not recorded  | 107   | 75 sound files and 32 badge icons; owner verification  |
+| CC BY 4.0     | 44    | Font Awesome Free 7.1.0                                |
+| Project-owned | 165   | Drawn in this repository                               |
+| OFL 1.1       | 9     | Press Start 2P and Exo 2 font files and licence texts  |
 
-The project has no video, 3D models, shaders, material files, sprite
-sheets or frame sequences. Every animation is code-driven (see the
-catalogue's last section). Music is synthesised; no music file exists.
+The manifest marks all 107 files with unrecorded provenance/licensing
+as `needs-licence`. This is a clearance status, not a finding that the
+files infringe anyone's rights. See `asset-licensing.md` for the
+separate owner actions.
+
+The `assets/` manifest has no video, 3D model, shader or material files.
+Most effects are code-driven; the Futuristic player ship uses pre-rendered
+sprite sheets maintained separately under `sandbox/assets/`. Music is
+synthesised; no music file exists.
 
 ## Style Art
 
-`assets/images/styles/retro/` (PNG pixel art) and
-`assets/images/styles/futuristic/` (lossless WebP renders) hold one
-sprite per logical id the game draws: the player hull and decal, 16
-enemies, 5 bosses, 3 projectiles and 17 collectables. They are original
-art made for this project by `tooling/sprite-art/`:
+`assets/images/styles/retro/` (PNG pixel art),
+`assets/images/styles/modern/` (lossless WebP renders) and
+`assets/images/styles/futuristic/` (lossless WebP renders) hold style
+art under the same logical ids. Retro and Futuristic have dedicated
+player hull and decal, 16 enemies, 5 bosses, 3 projectiles and 17
+collectables. Modern has its own hull and decal, 16 enemies, 5 bosses,
+3 projectiles and 6 collectables.
+
+The original Retro and Futuristic sprite sets and the Modern set were
+made for this project by `tooling/sprite-art/`:
 
 - `designs.py` describes each sprite once, as shapes in a 100-unit box
   (ships point along +x, bosses face down, pickups stand upright).
-- `render.py` renders every design twice: Retro as pixel art on a 24,
-  32 or 48 pixel grid with five grey levels and a dark outline;
-  Futuristic as bevelled, lit metal with panel grooves and glowing
-  lights, at 256 px (384 px for bosses).
-- `sheet.py` draws a tinted preview sheet of either set.
+- `render.py` renders Retro as pixel art on a 24, 32 or 48 pixel grid
+  with five grey levels and a dark outline; Futuristic as bevelled, lit
+  metal with panel grooves and glowing lights; and Modern with flat cel
+  shading, three light bands and a clean outline.
+- `sheet.py` draws a tinted preview sheet of the generated sets.
 
 Run them with Python 3 and `numpy`, `scipy` and `Pillow`:
-`python tooling/sprite-art/render.py <out-dir>`, then copy the two
-folders into `assets/images/styles/` and update the manifest.
+`python tooling/sprite-art/render.py <out-dir>`, then copy the
+appropriate style folder into `assets/images/styles/` and update the
+manifest.
 
-The art is greyscale on purpose. `SpriteCache` multiplies the gameplay
-colour onto it, so enemy colour families and pickup colours keep their
-meaning in every style (spec 9). The Modern style keeps today's
-`assets/images/design/` art. Achievement badges are UI, not sprites, and
-have no style sets.
+The art is greyscale on purpose where gameplay tinting is used.
+`SpriteCache` multiplies the gameplay colour onto it, so enemy colour
+families and pickup colours keep their meaning in every style (spec 9).
+Achievement badges are UI, not sprites, and have no style sets.
 
 ## Reference Material
 
 - `Futuristic3D.jpg` (the Futuristic style reference) is not in the
   repository. On 2026-12-13 the owner supplied two other reference
   sheets instead, kept in `references/` (see its README). They are
-  references, not game assets, and are not in this manifest.
-- No image generation tool (Nano Banana 3 or other) is reachable from
-  the environment where this inventory was taken. No asset in this
-  inventory was generated by such a tool; the style art above is drawn
-  by the project's own scripts.
+  references, not game assets, and are not in the `assets/` manifest.
+- No image generation tool (Nano Banana 3 or other) was reachable from
+  the environment where this inventory was taken. The style art above
+  was drawn by the project's own scripts.
