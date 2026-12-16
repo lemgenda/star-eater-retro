@@ -35,8 +35,8 @@ describe('stats panel', () => {
     expect(badges.textContent).not.toContain('Untouchable');
     const first = badges.querySelector<HTMLInputElement>('input[value=firstBlood]');
     expect(first?.checked).toBe(true);
-    expect(badges.querySelector<HTMLImageElement>('input[value=firstBlood]')?.parentElement?.querySelector('img')?.getAttribute('src')).toContain('/assets/images/design/achievement-first-blood.svg');
-    expect(badges.querySelector<HTMLImageElement>('input[value=bossMeteorCommander]')?.parentElement?.querySelector('img')?.getAttribute('src')).toContain('/assets/images/design/achievement-boss-breaker.svg');
+    expect(badges.querySelector<HTMLInputElement>('input[value=firstBlood]')?.parentElement?.querySelector('img')?.getAttribute('src')).toContain('/assets/images/badge-icons/asteroid.svg');
+    expect(badges.querySelector<HTMLInputElement>('input[value=bossMeteorCommander]')?.parentElement?.querySelector('img')?.getAttribute('src')).toContain('/assets/images/badge-icons/exploding-planet.svg');
     expect(badges.querySelector<HTMLInputElement>('input[value=veteran]')?.disabled).toBe(true);
   });
 });
