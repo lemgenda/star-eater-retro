@@ -67,8 +67,8 @@ export function shipLayers(world: World, look: ShipLook, style: VisualStyleId = 
   const beam = world.run.arsenal.beam;
   const blasterTracks = trackRanks(world, 'blasterShots');
   const beamTracks = trackRanks(world, 'beamEnergy');
-  const beamDamageRank = beamTracks.damagePerSecond ?? 0;
-  const blasterDamageRank = blasterTracks.damage ?? 0;
+  const beamDamageRank = beamTracks['damagePerSecond'] ?? 0;
+  const blasterDamageRank = blasterTracks['damage'] ?? 0;
   return buildShipPresentation({
     style,
     hullColour: look.hull,
