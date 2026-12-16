@@ -336,6 +336,12 @@
           <option value="pulse">Disruptor Ion Pulse</option>
         </select>
       </div>
+      <div class="row"><label for="droneHp">Bot HP</label><input type="range" id="droneHp" min="100" max="2000" step="50" value="600"><span class="val" id="val-droneHp">600</span></div>
+      <div class="row"><label for="shieldMaxHp">Shield HP</label><input type="range" id="shieldMaxHp" min="0" max="2000" step="25" value="600"><span class="val" id="val-shieldMaxHp">600</span></div>
+      <div class="row"><label for="shieldEnabled">Shield Enabled</label><input type="checkbox" id="shieldEnabled" checked></div>
+      <div class="row"><label for="projectileDamage">Projectile Damage</label><input type="range" id="projectileDamage" min="0" max="300" step="5" value="75"><span class="val" id="val-projectileDamage">75</span></div>
+      <div class="row"><label for="beamDamage">Beam Damage / sec</label><input type="range" id="beamDamage" min="0" max="500" step="5" value="120"><span class="val" id="val-beamDamage">120</span></div>
+      <div class="row"><label for="pulseDamage">Ion Pulse Damage</label><input type="range" id="pulseDamage" min="0" max="300" step="5" value="20"><span class="val" id="val-pulseDamage">20</span></div>
     </div>
   </div>
 
@@ -1143,18 +1149,66 @@ window.addEventListener('keyup', e => { keys[e.code] = false; });
 
 const projectiles = [], enemyProjs = [], particles = [], pulses = [], drones = [], floaters = [];
 
+const botCombatSettings = { botHp: 600, projectileDamage: 75, beamDamage: 120, pulseDamage: 20 };
+
+function applyShipDamage(amount) {
+  let remaining = Math.max(0, Number(amount) || 0);
+  if (ship.shieldOn && ship.shieldHp > 0) {
+    const absorbed = Math.min(ship.shieldHp, remaining);
+    ship.shieldHp -= absorbed;
+    remaining -= absorbed;
+  }
+  if (remaining > 0) ship.hp = Math.max(0, ship.hp - remaining);
+}
+
 function spawnDrone() {
   drones.push({
     x: 110 + Math.random() * Math.max(120, W - 220),
     y: 90 + Math.random() * Math.max(120, H - 180),
     vx: (Math.random() - 0.5) * 45,
     vy: (Math.random() - 0.5) * 45,
-    hp: 600, maxHp: 600, r: 24, cd: 1.2 + Math.random() * 1.4, beam: false
+    hp: botCombatSettings.botHp, maxHp: botCombatSettings.botHp, r: 24, cd: 1.2 + Math.random() * 1.4, beam: false
   });
 }
 for (let i = 0; i < 3; i++) spawnDrone();
 
 document.getElementById('spawnDroneBtn').onclick = spawnDrone;
+function bindBotSetting(id, valueId, settingKey, onChange) {
+  const input = document.getElementById(id);
+  const output = document.getElementById(valueId);
+  const apply = () => {
+    const value = Number(input.value);
+    output.textContent = String(value);
+    botCombatSettings[settingKey] = value;
+    if (onChange) onChange(value);
+  };
+  input.addEventListener('input', apply);
+  apply();
+}
+
+bindBotSetting('droneHp', 'val-droneHp', 'botHp', value => {
+  drones.forEach(drone => {
+    const healthRatio = drone.maxHp > 0 ? drone.hp / drone.maxHp : 1;
+    drone.maxHp = value;
+    drone.hp = Math.min(value, Math.max(0, value * healthRatio));
+  });
+});
+bindBotSetting('projectileDamage', 'val-projectileDamage', 'projectileDamage');
+bindBotSetting('beamDamage', 'val-beamDamage', 'beamDamage');
+bindBotSetting('pulseDamage', 'val-pulseDamage', 'pulseDamage');
+
+const shieldMaxHpInput = document.getElementById('shieldMaxHp');
+const shieldMaxHpOutput = document.getElementById('val-shieldMaxHp');
+shieldMaxHpInput.addEventListener('input', () => {
+  const nextMax = Number(shieldMaxHpInput.value);
+  const ratio = ship.maxShieldHp > 0 ? ship.shieldHp / ship.maxShieldHp : 1;
+  ship.maxShieldHp = nextMax;
+  ship.shieldHp = Math.min(nextMax, nextMax * ratio);
+  shieldMaxHpOutput.textContent = String(nextMax);
+});
+document.getElementById('shieldEnabled').addEventListener('change', event => {
+  ship.shieldOn = event.currentTarget.checked;
+});
 document.getElementById('clearDroneBtn').onclick = () => { drones.length = 0; enemyProjs.length = 0; };
 document.getElementById('resetShipBtn').onclick = () => {
   ship.x = W / 2; ship.y = H / 2; ship.vx = 0; ship.vy = 0; ship.angVel = 0; ship.bank = 0;
@@ -1358,7 +1412,8 @@ function loop(now) {
   for (let i = enemyProjs.length - 1; i >= 0; i--) {
     const ep = enemyProjs[i];
     ep.x += ep.vx * dt; ep.y += ep.vy * dt; ep.life -= dt;
-    if (Math.hypot(ep.x - ship.x, ep.y - ship.y) < (ship.shieldOn ? 38 : 22)) {
+    if (Math.hypot(ep.x - ship.x, ep.y - ship.y) < 22) {
+      applyShipDamage(ep.dmg);
       enemyProjs.splice(i, 1); continue;
     }
     if (ep.life <= 0) enemyProjs.splice(i, 1);
@@ -1367,6 +1422,10 @@ function loop(now) {
   for (let i = pulses.length - 1; i >= 0; i--) {
     const p = pulses[i];
     p.r += p.speed * dt;
+    if (p.enemy && !p.hitShip && Math.abs(Math.hypot(ship.x - p.x, ship.y - p.y) - p.r) <= p.speed * dt + 22) {
+      p.hitShip = true;
+      applyShipDamage(p.dmg);
+    }
     if (!p.enemy) {
       drones.forEach((d, idx) => {
         if (!p.hits.has(idx) && Math.hypot(d.x - p.x, d.y - p.y) <= p.r + d.r) {
@@ -1395,13 +1454,16 @@ function loop(now) {
       const a = Math.atan2(ship.y - d.y, ship.x - d.x);
       if (droneWeapon === 'projectile' && d.cd <= 0) {
         d.cd = 1.8;
-        enemyProjs.push({ x: d.x, y: d.y, vx: Math.cos(a) * 260, vy: Math.sin(a) * 260, life: 3 });
+        enemyProjs.push({ x: d.x, y: d.y, vx: Math.cos(a) * 260, vy: Math.sin(a) * 260, life: 3, dmg: botCombatSettings.projectileDamage });
       } else if (droneWeapon === 'beam') {
-        if (d.cd <= 1.1) d.beam = true;
+        if (d.cd <= 1.1) {
+          d.beam = true;
+          applyShipDamage(botCombatSettings.beamDamage * dt);
+        }
         if (d.cd <= 0) d.cd = 3.0;
       } else if (droneWeapon === 'pulse' && d.cd <= 0) {
         d.cd = 3.5;
-        pulses.push({ x: d.x, y: d.y, r: 10, maxR: 200, speed: 180, dmg: 20, push: 120, isEcho: false, enemy: true, hits: new Set() });
+        pulses.push({ x: d.x, y: d.y, r: 10, maxR: 200, speed: 180, dmg: botCombatSettings.pulseDamage, push: 120, isEcho: false, enemy: true, hits: new Set(), hitShip: false });
       }
     }
     if (d.hp <= 0) {
@@ -1568,7 +1630,8 @@ function loop(now) {
       if (ship.shieldOn && shieldSrc === 'sprite') {
         ctx.save();
         ctx.globalCompositeOperation = 'screen';
-        ctx.globalAlpha = 0.65;
+        const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
+        ctx.globalAlpha = 0.65 * shieldHealth;
         // The Futuristic Black preset uses a shield sprite facing the opposite direction.
         if (bucketKey === 'shadow') ctx.rotate(Math.PI);
         drawSlicedLayer(activeSheet, 1, state.shield - 1, hullSize * shieldScale, shieldY, mirrorX);
@@ -1607,10 +1670,17 @@ function loop(now) {
     cssShield.style.top = ship.y + 'px';
     cssShield.style.width = sSize + 'px';
     cssShield.style.height = sSize + 'px';
-    const shieldLine = vStyle === '8bit' ? Math.max(1, Math.round(1 + state.shield * 0.55)) : 2;
+    const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
+    // HP controls the base ring weight; shield upgrade level adds a separate bonus.
+    const baseThickness = 1 + shieldHealth * 3;
+    const levelBonus = Math.max(0, state.shield - 1) * 0.35;
+    const shieldLine = vStyle === '8bit'
+      ? Math.max(1, Math.round(baseThickness + levelBonus))
+      : baseThickness + levelBonus;
     const shieldTint = vStyle === '8bit' ? hullColor : decalColor;
-    cssShield.style.border = `${shieldLine}px solid ${shieldTint}`;
-    cssShield.style.boxShadow = vStyle === '8bit' ? 'none' : `0 0 14px ${shieldTint}, inset 0 0 10px ${shieldTint}`;
+    cssShield.style.border = shieldLine + 'px solid ' + shieldTint;
+    cssShield.style.opacity = String(shieldHealth);
+    cssShield.style.boxShadow = vStyle === '8bit' ? 'none' : '0 0 14px ' + shieldTint + ', inset 0 0 10px ' + shieldTint;
   } else {
     cssShield.style.display = 'none';
   }

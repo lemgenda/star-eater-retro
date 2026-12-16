@@ -156,10 +156,11 @@ export function shield(
   ctx.save();
   ctx.beginPath();
   ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-  const baseWidth =
-    style === 'retro'
-      ? Math.max(1, Math.round(grow(layer.variation, 2, 7) * health))
-      : Math.max(1, grow(layer.variation, 2.5, 8) * health);
+  // HP controls the base ring weight; shield level adds a separate bonus.
+  const baseThickness = 1 + health * 3;
+  const levelBonus = Math.max(0, layer.variation - 1) * 0.35;
+  const requestedWidth = baseThickness + levelBonus;
+  const baseWidth = style === 'retro' ? Math.max(1, Math.round(requestedWidth)) : requestedWidth;
   const glowAlpha = health * dim * (style === 'modern' ? 0.82 + pulse * 0.12 : style === 'retro' ? 1 : 0.9);
   // Keep the hull-coloured outer glow and the light inner rim as distinct
   // passes. The rim preserves shield readability on very dark custom hulls.
