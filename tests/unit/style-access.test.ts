@@ -52,7 +52,7 @@ describe('the device setting', () => {
     s.write(STORAGE_KEYS.settings, older);
     expect(loadSettings(s)).toMatchObject({ visualStyle: DEFAULT_VISUAL_STYLE, musicVolume: 0.2 });
     s.write(STORAGE_KEYS.settings, { ...older, visualStyle: 'vaporwave' });
-    expect(loadSettings(s)).toMatchObject({ visualStyle: 'retro', musicVolume: 0.2 });
+    expect(loadSettings(s)).toMatchObject({ visualStyle: DEFAULT_VISUAL_STYLE, musicVolume: 0.2 });
   });
 });
 
