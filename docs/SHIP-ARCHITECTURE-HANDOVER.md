@@ -205,3 +205,12 @@ The user prefers direct work in the GitHub repository rather than instructions t
 ## 8. First instruction for the next session
 
 **Continue the P1 runtime rendering parity audit from the latest merged `main`.** PR #61 has merged the shared Modern SVG hull. Complete PR #62's Futuristic shield opacity parity validation, then inspect all six Futuristic components, their independent variations/visibility, and the style-specific effects. Never mark implementation complete solely from unit tests.
+
+
+### 2026-12-17 — Browser gate lint correction
+
+- Latest head before this correction: `02c43cefd01d384f29fc9e16469e37bd59508992`.
+- Push run [49933600344](https://github.com/lemgenda/star-eater-retro/actions/runs/49933600344) and PR run [49933608634](https://github.com/lemgenda/star-eater-retro/actions/runs/49933608634) both failed during ESLint, before browser validation.
+- Root cause: `setRange` in `scripts/validate-browser.ts` used an expression-bodied async arrow returning the `void` result of Playwright `evaluate`, violating `@typescript-eslint/no-confusing-void-expression`.
+- Corrected by using a block body and explicitly awaiting `evaluate`. No runtime or shield assertion behavior changed.
+- New CI validation is pending on the correction commit; do not merge until both push and PR workflows pass and the browser shield-opacity assertion is green.
