@@ -134,7 +134,7 @@ export class SettingsModal {
       th.scope = 'row';
       row.append(th);
       if (SINGLE_KEY_ACTIONS.has(action)) {
-        const cell = this.#slotCell(action, 0, s.bindings[action][0] ?? '');
+        const cell = this.#slotCell(action, 0, s.bindings[action][0]);
         cell.colSpan = KEY_SETS;
         row.append(cell);
       } else {
