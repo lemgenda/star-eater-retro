@@ -2,6 +2,8 @@
  * @vitest-environment jsdom
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { FUTURISTIC_SHIP_DESIGN_IDS } from '../../shared/ship-designs.ts';
+import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
 import { drawFuturisticSheetLayer, FuturisticShipSheets, type ProcessedSheet } from '../../js/modules/render/futuristic-ship-sheets.ts';
 
 class FakeImage {
@@ -32,12 +34,47 @@ describe('Futuristic ship sheets', () => {
     vi.stubGlobal('Image', FakeImage);
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context);
     const sheets = new FuturisticShipSheets();
-    for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder'] as const) {
+    for (const design of FUTURISTIC_SHIP_DESIGN_IDS) {
       await sheets.load(design);
-      expect(sheets.get(design)).not.toBeNull();
+      expect(sheets.get(design), `${design} should resolve to a processed sheet`).not.toBeNull();
     }
-    expect(FakeImage.instances).toHaveLength(5);
-    expect(FakeImage.instances.every((image) => image.src.length > 0)).toBe(true);
+    expect(FakeImage.instances).toHaveLength(FUTURISTIC_SHIP_DESIGN_IDS.length);
+    const expectedFiles = FUTURISTIC_SHIP_DESIGN_IDS.map((design) => shipAppearanceConfig.futuristic.sheets[design]);
+    expect(FakeImage.instances.every((image, index) => image.src.includes((expectedFiles[index] ?? '').replace(/\.png$/iu, '')))).toBe(true);
+  });
+
+  it('draws each independently progressed component from its own row and upgrade column', () => {
+    const canvas = document.createElement('canvas');
+    const sheet: ProcessedSheet = {
+      canvas,
+      minX: 10,
+      minY: 20,
+      gridW: 100,
+      gridH: 60,
+      centers: Array.from({ length: 6 }, () => Array.from({ length: 10 }, () => ({ ox: 0, oy: 0 }))),
+    };
+    const sourceRects: number[][] = [];
+    const drawImage = vi.fn((...args: [CanvasImageSource, number, number, number, number, number, number, number, number]) => {
+      sourceRects.push([args[1], args[2], args[3], args[4]]);
+    });
+    const context = { drawImage, save: vi.fn(), restore: vi.fn() } as unknown as CanvasRenderingContext2D;
+    const components = [
+      { row: 2, variation: 10 }, // engine
+      { row: 0, variation: 4 }, // hull
+      { row: 3, variation: 6 }, // projectile weapon
+      { row: 4, variation: 8 }, // beam weapon
+      { row: 5, variation: 3 }, // ion core
+      { row: 1, variation: 7 }, // shield
+    ];
+    for (const component of components) drawFuturisticSheetLayer(context, sheet, component.row, component.variation, 50);
+    expect(sourceRects).toEqual([
+      [100, 40, 10, 10],
+      [40, 20, 10, 10],
+      [60, 50, 10, 10],
+      [80, 60, 10, 10],
+      [30, 70, 10, 10],
+      [70, 30, 10, 10],
+    ]);
   });
 
   it('draws the selected row and upgrade column using the sandbox cell-centre offsets', () => {
