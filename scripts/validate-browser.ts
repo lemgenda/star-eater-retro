@@ -200,7 +200,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await waitForActiveSheets();
 
     check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
-    await check(await hidden('hullColorRow') && await hidden('decalColorRow'), 'Futuristic 3D must hide editable hull and decal colours.');
+    check(await hidden('hullColorRow') && await hidden('decalColorRow'), 'Futuristic 3D must hide editable hull and decal colours.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-white.png') });
 
     // Each fixed Futuristic chassis owns its own orientation and mapper settings.
@@ -219,44 +219,44 @@ async function sandbox(browser: Browser): Promise<void> {
       const expectedRotations = orientation === 'up'
         ? preset === 'black' ? [1, 2, 1, 1, 1, 2] : [1, 2, 1, 1, 1, 1]
         : preset === 'black' ? [1, 1, 1, 1, 1, 2] : [1, 1, 1, 1, 1, 1];
-      await check(JSON.stringify(rotations) === JSON.stringify(expectedRotations), `${preset} orientation should rotate only the hull (and the Black shield's documented 180-degree correction); observed ${JSON.stringify(rotations)}.`);
+      check(JSON.stringify(rotations) === JSON.stringify(expectedRotations), `${preset} orientation should rotate only the hull (and the Black shield's documented 180-degree correction); observed ${JSON.stringify(rotations)}.`);
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
 
       // Exercise the selected design's top-down and two banked sprite sheets.
       await page.locator('#arena').focus();
       await page.keyboard.down('KeyA');
-      await page.waitForFunction(() => document.getElementById('telemetry')?.textContent?.includes('View: LEFT') === true, { timeout: 5000 });
+      await page.waitForFunction(() => document.getElementById('telemetry')?.textContent.includes('View: LEFT') === true, { timeout: 5000 });
       await page.keyboard.up('KeyA');
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}-bank-left.png`) });
       await page.keyboard.down('KeyD');
-      await page.waitForFunction(() => document.getElementById('telemetry')?.textContent?.includes('View: RIGHT') === true, { timeout: 5000 });
+      await page.waitForFunction(() => document.getElementById('telemetry')?.textContent.includes('View: RIGHT') === true, { timeout: 5000 });
       await page.keyboard.up('KeyD');
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}-bank-right.png`) });
-      await page.waitForFunction(() => document.getElementById('telemetry')?.textContent?.includes('View: TOP') === true, { timeout: 5000 });
+      await page.waitForFunction(() => document.getElementById('telemetry')?.textContent.includes('View: TOP') === true, { timeout: 5000 });
     }
 
     await choose('visualStyle', '2d');
-    await check(await hidden('chassisPresetRow'), 'Modern 2D must hide the 3D chassis preset.');
-    await check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Modern 2D must show hull and decal colours.');
+    check(await hidden('chassisPresetRow'), 'Modern 2D must hide the 3D chassis preset.');
+    check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Modern 2D must show hull and decal colours.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-2d.png') });
     await choose('visualStyle', '8bit');
     await waitForActiveSheets();
-    await check(await hidden('chassisPresetRow'), 'Retro 8-Bit must hide the 3D chassis preset.');
-    await check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Retro 8-Bit must show hull and decal colours.');
+    check(await hidden('chassisPresetRow'), 'Retro 8-Bit must hide the 3D chassis preset.');
+    check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Retro 8-Bit must show hull and decal colours.');
     await choose('orientation', 'up');
     await page.screenshot({ path: join(SHOTS, 'sandbox-retro-8bit.png') });
 
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 15, { timeout: 30000 });
-    await check((await page.locator('#visualStyle').inputValue()) === '8bit', 'visual style should persist after reload.');
-    await check((await page.locator('#orientation').inputValue()) === 'up', '8-Bit orientation should persist after reload.');
+    check((await page.locator('#visualStyle').inputValue()) === '8bit', 'visual style should persist after reload.');
+    check((await page.locator('#orientation').inputValue()) === 'up', '8-Bit orientation should persist after reload.');
     await choose('visualStyle', '3d');
     for (const [preset, orientation] of Object.entries(expected)) {
       await choose('chassisPreset', preset);
-      await check((await page.locator('#orientation').inputValue()) === orientation, `${preset} orientation should remain isolated per preset.`);
-      await check((await page.locator('#shieldY').inputValue()) === (preset === 'white' ? '12' : '0'), `${preset} shield Y should remain isolated per preset.`);
-      await check((await page.locator('#shieldScale').inputValue()) === (preset === 'cherry' ? '160' : '145'), `${preset} shield scale should remain isolated per preset.`);
-      await check(await page.locator('#showCrosshair').isChecked() === (preset === 'black'), `${preset} crosshair setting should remain isolated per preset.`);
+      check((await page.locator('#orientation').inputValue()) === orientation, `${preset} orientation should remain isolated per preset.`);
+      check((await page.locator('#shieldY').inputValue()) === (preset === 'white' ? '12' : '0'), `${preset} shield Y should remain isolated per preset.`);
+      check((await page.locator('#shieldScale').inputValue()) === (preset === 'cherry' ? '160' : '145'), `${preset} shield scale should remain isolated per preset.`);
+      check(await page.locator('#showCrosshair').isChecked() === (preset === 'black'), `${preset} crosshair setting should remain isolated per preset.`);
     }
 
     const config = await page.evaluate(() => localStorage.getItem('star-eater-sandbox-preset-config-v1'));
@@ -264,14 +264,14 @@ async function sandbox(browser: Browser): Promise<void> {
     else {
       await page.locator('#presetConfigInput').setInputFiles({ name: 'sandbox-config.json', mimeType: 'application/json', buffer: Buffer.from(config) });
       await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Configuration imported');
-      await check((await page.locator('#chassisPreset').inputValue()) === 'blue', 'import should restore the active chassis preset.');
+      check((await page.locator('#chassisPreset').inputValue()) === 'blue', 'import should restore the active chassis preset.');
     }
 
     page.once('dialog', (dialog) => { dialog.accept().catch((error: unknown) => { problems.push(`${label}: reset confirmation failed: ${String(error)}`); }); });
     await page.locator('#resetPresetConfigBtn').click();
-    await check((await page.locator('#visualStyle').inputValue()) === '3d', 'reset should restore Futuristic 3D.');
-    await check((await page.locator('#chassisPreset').inputValue()) === 'white', 'reset should restore the White chassis preset.');
-    await check((await page.evaluate(() => localStorage.getItem('star-eater-sandbox-preset-config-v1'))) === null, 'reset should clear saved configuration.');
+    check((await page.locator('#visualStyle').inputValue()) === '3d', 'reset should restore Futuristic 3D.');
+    check((await page.locator('#chassisPreset').inputValue()) === 'white', 'reset should restore the White chassis preset.');
+    check((await page.evaluate(() => localStorage.getItem('star-eater-sandbox-preset-config-v1'))) === null, 'reset should clear saved configuration.');
   } catch (error) {
     problems.push(`${label}: browser test failed: ${error instanceof Error ? error.message : String(error)}`);
   } finally {
