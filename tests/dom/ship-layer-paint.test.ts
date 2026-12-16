@@ -14,7 +14,7 @@ import { Exhaust } from '../../js/modules/render/exhaust.ts';
 import { FirePresenter } from '../../js/modules/render/fire-presenter.ts';
 import { PlayerPainter } from '../../js/modules/render/player-painter.ts';
 import type { DrawFrame } from '../../js/modules/render/presenter.ts';
-import { BEAM_CORE, SHIELD_RIM, SHOT_CORE, WEAPON_COLOUR, withAlpha } from '../../js/modules/render/ship-module-painter.ts';
+import { BEAM_CORE, retroHull, SHIELD_RIM, SHOT_CORE, WEAPON_COLOUR, withAlpha } from '../../js/modules/render/ship-module-painter.ts';
 import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 import type { World } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
@@ -79,6 +79,13 @@ function paint(w: World, look: ShipLook, style: VisualStyleId = 'modern'): strin
 }
 
 describe('ship layers on the canvas', () => {
+  it('uses the shared production Retro hull painter with progression geometry', () => {
+    const log: string[] = [];
+    retroHull(loggingContext(log), 100, LOOK.hull, 10);
+    expect(log).toContain(`fillStyle ${LOOK.hull}`);
+    expect(log.filter((call) => call === 'fillRect')).toHaveLength(13);
+  });
+
   it('renders Retro as a recolourable pixel hull without requesting ship sprites', () => {
     const log = paint(armedEndless(), LOOK, 'retro');
     expect(log).toContain(`fillStyle ${LOOK.hull}`);
