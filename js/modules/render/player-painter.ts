@@ -20,10 +20,8 @@ import type { ShipLook } from '../accounts/ship-look.ts';
 import { shipLayers, type ShipLayer, type ShipLayerId } from './ship-layers.ts';
 import { drawFuturisticSheetLayer, FuturisticShipSheets } from './futuristic-ship-sheets.ts';
 import { errorContext, logger } from '../core/logger.ts';
-import { masteryRank } from '../mastery/mastery-curve.ts';
-import { tracksFor } from '../mastery/mastery-tracks.ts';
 import { MOUNT_TABLES, type MountTable } from './ship-mounts.ts';
-import { beamWeapon, engine, engineGlow, projectileWeapon, shield, warnOff } from './ship-module-painter.ts';
+import { beamWeapon, engine, engineGlow, ionCore, projectileWeapon, shield, warnOff } from './ship-module-painter.ts';
 
 const STAR_BLUE = '#1e90ff';
 const TRAIL_LENGTH = 6;
@@ -133,11 +131,6 @@ export class PlayerPainter {
   ): void {
     const variation = (id: ShipLayerId): number => layers.find((layer) => layer.id === id)?.variation ?? 1;
     const visible = (id: ShipLayerId): boolean => layers.find((layer) => layer.id === id)?.visible === true;
-    const ionTrack = tracksFor(world.config, 'ionPulses')[0];
-    const ionVariation =
-      ionTrack === undefined
-        ? 1
-        : masteryRank(ionTrack.track, world.run.mastery.counters.ionPulses, world.config.arsenal.masteryRanks);
     ctx.save();
     // The sandbox sheets face down-screen; rotate them so ship-space +x is the nose.
     ctx.rotate(-Math.PI / 2);
@@ -164,7 +157,7 @@ export class PlayerPainter {
     if (visible('beamWeapon')) {
       drawFuturisticSheetLayer(ctx, sheet, 4, variation('beamWeapon'), size * 0.62, beamOffset.x, beamOffset.y);
     }
-    drawFuturisticSheetLayer(ctx, sheet, 5, Math.max(1, ionVariation), size * 0.36);
+    if (visible('ionCore')) drawFuturisticSheetLayer(ctx, sheet, 5, variation('ionCore'), size * 0.36);
     if (visible('shield') && shipAppearanceConfig.futuristic.shields[design].source === 'sprite') {
       const shieldSettings = shipAppearanceConfig.futuristic.shields[design];
       ctx.save();
@@ -191,6 +184,9 @@ export class PlayerPainter {
       },
       projectileWeapon: () => {
         projectileWeapon(f.ctx, layer, f.mounts, f.size);
+      },
+      ionCore: () => {
+        ionCore(f.ctx, layer, f.size, this.#sprites.style);
       },
       decal: () => {
         if (this.#sprites.style !== 'retro' && layer.tint !== null) this.#sprite(f.ctx, 'player-decal', layer.tint, f.size);
