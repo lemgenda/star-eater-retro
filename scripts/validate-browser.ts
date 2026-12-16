@@ -150,7 +150,7 @@ async function sandbox(browser: Browser): Promise<void> {
   await dev.listen();
   const address = dev.httpServer?.address();
   if (address === null || typeof address === 'string' || address === undefined) throw new Error('Vite dev server did not expose a TCP port for the sandbox.');
-  const origin = `http://127.0.0.1:${String(address.port)}`;
+  const origin = `http://127.0.0.1:${address.port}`;
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   const page = await context.newPage();
   watch(page, label);
@@ -158,24 +158,25 @@ async function sandbox(browser: Browser): Promise<void> {
     const proto = CanvasRenderingContext2D.prototype;
     const stacks = new WeakMap<CanvasRenderingContext2D, number[]>();
     const turns = new WeakMap<CanvasRenderingContext2D, number>();
-    const save = proto.save;
-    const restore = proto.restore;
-    const rotate = proto.rotate;
-    const drawImage = proto.drawImage;
+    const method = (name: string): ((...args: unknown[]) => void) => Object.getOwnPropertyDescriptor(proto, name)?.value as (...args: unknown[]) => void;
+    const save = method('save');
+    const restore = method('restore');
+    const rotate = method('rotate');
+    const drawImage = method('drawImage');
     proto.save = function () {
       const stack = stacks.get(this) ?? [];
       stack.push(turns.get(this) ?? 0);
       stacks.set(this, stack);
-      return save.call(this);
+      Reflect.apply(save, this, []);
     };
     proto.restore = function () {
       const stack = stacks.get(this) ?? [];
       turns.set(this, stack.pop() ?? 0);
-      return restore.call(this);
+      Reflect.apply(restore, this, []);
     };
     proto.rotate = function (angle: number) {
       turns.set(this, (turns.get(this) ?? 0) + 1);
-      return rotate.call(this, angle);
+      Reflect.apply(rotate, this, [angle]);
     };
     proto.drawImage = function (image: CanvasImageSource, ...args: number[]) {
       if (image instanceof HTMLCanvasElement) {
@@ -185,7 +186,7 @@ async function sandbox(browser: Browser): Promise<void> {
         if (rotations.length > 1200) rotations.splice(0, rotations.length - 1200);
         target.__shipDrawRotations = rotations;
       }
-      return Reflect.apply(drawImage, this, [image, ...args]) as void;
+      Reflect.apply(drawImage, this, [image, ...args]);
     };
   });
   try {
@@ -194,11 +195,11 @@ async function sandbox(browser: Browser): Promise<void> {
     const hidden = async (id: string): Promise<boolean> => Boolean(await page.locator(`#${id}`).evaluate((el) => (el as HTMLElement).hidden));
     const choose = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).selectOption(value); };
     const setRange = async (id: string, value: string): Promise<void> => page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = String(next); input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value);
-    const check = async (condition: boolean, message: string): Promise<void> => { if (!condition) problems.push(`${label}: ${message}`); };
+    const check = (condition: boolean, message: string): void => { if (!condition) problems.push(`${label}: ${message}`); };
     const waitForActiveSheets = async (): Promise<void> => page.waitForFunction(() => ['top', 'left', 'right'].every((slot) => document.querySelectorAll(`#file-list .mini-btn.active[data-slot="${slot}"]`).length === 1), { timeout: 30000 });
     await waitForActiveSheets();
 
-    await check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
+    check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
     await check(await hidden('hullColorRow') && await hidden('decalColorRow'), 'Futuristic 3D must hide editable hull and decal colours.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-white.png') });
 
@@ -266,7 +267,7 @@ async function sandbox(browser: Browser): Promise<void> {
       await check((await page.locator('#chassisPreset').inputValue()) === 'blue', 'import should restore the active chassis preset.');
     }
 
-    page.once('dialog', (dialog) => { void dialog.accept(); });
+    page.once('dialog', (dialog) => { dialog.accept().catch((error: unknown) => { problems.push(`${label}: reset confirmation failed: ${String(error)}`); }); });
     await page.locator('#resetPresetConfigBtn').click();
     await check((await page.locator('#visualStyle').inputValue()) === '3d', 'reset should restore Futuristic 3D.');
     await check((await page.locator('#chassisPreset').inputValue()) === 'white', 'reset should restore the White chassis preset.');
