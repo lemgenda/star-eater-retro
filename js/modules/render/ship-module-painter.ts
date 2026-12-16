@@ -123,6 +123,35 @@ export function beamWeapon(ctx: CanvasRenderingContext2D, layer: ShipLayer, moun
   ctx.restore();
 }
 
+export function ionCore(ctx: CanvasRenderingContext2D, layer: ShipLayer, size: number, style: VisualStyleId): void {
+  const radius = size * grow(layer.variation, 0.025, 0.06);
+  const x = -size * 0.04;
+  const y = 0;
+  ctx.save();
+  if (style === 'retro') {
+    const unit = Math.max(2, Math.round(size / 36));
+    const block = Math.max(unit, Math.round((radius * 2) / unit) * unit);
+    ctx.fillStyle = layer.tint ?? '#eaffe0';
+    ctx.fillRect(Math.round((x - block / 2) / unit) * unit, Math.round((y - block / 2) / unit) * unit, block, block);
+    ctx.fillStyle = '#fff6c8';
+    ctx.fillRect(Math.round((x - block / 4) / unit) * unit, Math.round((y - block / 4) / unit) * unit, Math.max(unit, block / 2), Math.max(unit, block / 2));
+  } else {
+    const tint = layer.tint ?? '#eaffe0';
+    ctx.shadowColor = tint;
+    ctx.shadowBlur = 5;
+    ctx.fillStyle = tint;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#fff6c8';
+    ctx.beginPath();
+    ctx.arc(x, y, radius * 0.45, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
 export function projectileWeapon(ctx: CanvasRenderingContext2D, layer: ShipLayer, mounts: MountTable, size: number): void {
   const glow = weaponGlow(layer.tint, 'blaster');
   const length = size * grow(layer.variation, 0.1, 0.17);

@@ -16,6 +16,7 @@ const input = (overrides: Partial<ShipPresentationInput> = {}): ShipPresentation
   hullRank: 4,
   beamRank: 8,
   blasterRank: 6,
+  ionCoreRank: 3,
   shieldRank: 7,
   beamVisible: true,
   beamAnimation: 'firing',
@@ -46,7 +47,7 @@ const MOUNTS: ShipMountTable = {
 describe('shared ship presentation contract', () => {
   it('defines one canonical back-to-front layer order', () => {
     expect(SHIP_LAYER_IDS).toEqual([
-      'engineGlow', 'engine', 'beamWeapon', 'hull', 'projectileWeapon', 'decal', 'shield',
+      'engineGlow', 'engine', 'beamWeapon', 'hull', 'projectileWeapon', 'ionCore', 'decal', 'shield',
     ]);
     expect(buildShipPresentation(input()).map((layer) => layer.id)).toEqual([...SHIP_LAYER_IDS]);
   });
@@ -58,6 +59,7 @@ describe('shared ship presentation contract', () => {
     expect(byId['hull']?.variation).toBe(4);
     expect(byId['beamWeapon']?.variation).toBe(8);
     expect(byId['projectileWeapon']?.variation).toBe(6);
+    expect(byId['ionCore']?.variation).toBe(3);
     expect(byId['shield']?.variation).toBe(7);
     expect(byId['projectileWeapon']?.modules).toEqual([
       { id: 'noseBlasters', variation: 6 },
@@ -79,6 +81,7 @@ describe('shared ship presentation contract', () => {
       beamVisible: false,
       blasterVisible: false,
       shieldVisible: false,
+      ionCoreRank: 9,
       thrusting: false,
       hullHit: true,
       beamAnimation: 'locked',
@@ -87,6 +90,7 @@ describe('shared ship presentation contract', () => {
     expect(byId['engineGlow']).toMatchObject({ visible: false, animation: 'idle' });
     expect(byId['beamWeapon']).toMatchObject({ visible: false, animation: 'locked' });
     expect(byId['projectileWeapon']?.visible).toBe(false);
+    expect(byId['ionCore']).toMatchObject({ visible: true, variation: 9 });
     expect(byId['hull']?.animation).toBe('hit');
     expect(byId['shield']?.visible).toBe(false);
   });

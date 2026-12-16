@@ -7,7 +7,7 @@
  */
 import type { VisualStyleId } from './visual-styles.ts';
 
-export const SHIP_LAYER_IDS = ['engineGlow', 'engine', 'beamWeapon', 'hull', 'projectileWeapon', 'decal', 'shield'] as const;
+export const SHIP_LAYER_IDS = ['engineGlow', 'engine', 'beamWeapon', 'hull', 'projectileWeapon', 'ionCore', 'decal', 'shield'] as const;
 export type ShipLayerId = (typeof SHIP_LAYER_IDS)[number];
 type LayerColour = 'hull' | 'decal';
 export type MountModuleId = 'noseBlasters' | 'innerWingBlasters' | 'thirdNoseBlaster' | 'noseEmitter' | 'wingTipLasers';
@@ -19,6 +19,7 @@ export const LAYER_COLOUR = {
   beamWeapon: 'decal',
   hull: 'hull',
   projectileWeapon: 'decal',
+  ionCore: 'hull',
   decal: 'decal',
   shield: 'hull',
 } as const satisfies Record<ShipLayerId, LayerColour>;
@@ -49,6 +50,7 @@ export interface ShipPresentationInput {
   readonly hullRank: number;
   readonly beamRank: number;
   readonly blasterRank: number;
+  readonly ionCoreRank: number;
   readonly shieldRank: number;
   readonly beamVisible: boolean;
   readonly beamAnimation: LayerAnimation;
@@ -108,6 +110,7 @@ export function buildShipPresentation(input: ShipPresentationInput): ShipLayer[]
       ...blasterMounts,
       ...trackModules(input.blasterTracks, 'damage'),
     ]),
+    layer('ionCore', input.ionCoreRank, true, 'idle'),
     layer('decal', 1, input.style === 'retro' || input.decalColour !== null, 'idle'),
     layer('shield', input.shieldRank, input.shieldVisible, 'raised'),
   ];

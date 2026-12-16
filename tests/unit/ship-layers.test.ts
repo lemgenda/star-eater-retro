@@ -42,7 +42,7 @@ function veteran(w: World): World {
 
 describe('draw order (Part III, Section 11)', () => {
   it('lists the layers back to front as the owner set them', () => {
-    expect(SHIP_LAYER_IDS).toEqual(['engineGlow', 'engine', 'beamWeapon', 'hull', 'projectileWeapon', 'decal', 'shield']);
+    expect(SHIP_LAYER_IDS).toEqual(['engineGlow', 'engine', 'beamWeapon', 'hull', 'projectileWeapon', 'ionCore', 'decal', 'shield']);
     expect(shipLayers(endlessWorld(), LOOK).map((l) => l.id)).toEqual([...SHIP_LAYER_IDS]);
   });
 });
@@ -59,8 +59,9 @@ describe('tier to variation (P-16)', () => {
     recordUse(w, 'beamEnergy', arsenal.noseBeam.stats.damagePerSecond.milestone * 0.3);
     recordUse(w, 'shieldSeconds', arsenal.shieldCapacitor.stats.capacity.milestone * 0.7);
     recordUse(w, 'thrustSeconds', arsenal.rearJets.stats.speed.milestone);
+    recordUse(w, 'ionPulses', arsenal.ionPulse.stats.radius.milestone * 2.4);
     const v = Object.fromEntries(shipLayers(w, LOOK).map((l) => [l.id, l.variation]));
-    expect(v).toEqual({ engineGlow: 10, engine: 10, beamWeapon: 3, hull: 4, projectileWeapon: 6, decal: 1, shield: 7 });
+    expect(v).toEqual({ engineGlow: 10, engine: 10, beamWeapon: 3, hull: 4, projectileWeapon: 6, ionCore: 8, decal: 1, shield: 7 });
   });
 
   it('gives every other weapon track its own module with its own variation', () => {
@@ -118,7 +119,7 @@ describe('tint per layer (Section 11, D-15, P-17)', () => {
   it('tints hull, shield and engine with the hull colour, and weapons and decal with the decal colour', () => {
     const layers = shipLayers(veteran(endlessWorld()), LOOK);
     for (const layer of layers) expect(layer.tint).toBe(LAYER_COLOUR[layer.id] === 'hull' ? LOOK.hull : LOOK.decal);
-    expect(Object.entries(LAYER_COLOUR).filter(([, c]) => c === 'hull').map(([id]) => id)).toEqual(['engineGlow', 'engine', 'hull', 'shield']);
+    expect(Object.entries(LAYER_COLOUR).filter(([, c]) => c === 'hull').map(([id]) => id)).toEqual(['engineGlow', 'engine', 'hull', 'ionCore', 'shield']);
   });
 
   it('leaves weapon layers untinted without a decal colour in Modern, so they keep their own colour', () => {
