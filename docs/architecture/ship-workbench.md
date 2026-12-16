@@ -54,7 +54,8 @@ The shared `shared/ship-appearance.ts` schema validates:
 2. The top, left-bank and right-bank sheet filename for each of the four
    Futuristic designs. The runtime resolves each filename against the
    bundled `sandbox/assets/*.png` files and reports a missing asset.
-3. Futuristic sheet orientation and black-key threshold per design, plus shield source, scale and vertical offset.
+3. Futuristic sheet orientation and black-key threshold per design, plus
+   shield source, scale and vertical offset.
 4. Mount coordinates for nose blasters, inner-wing blasters, the third
    nose blaster, beam emitter, wing-tip lasers and engine, per style.
    The sandbox exposes normalized coordinate controls and preserves
