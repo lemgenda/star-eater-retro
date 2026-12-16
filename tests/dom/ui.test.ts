@@ -55,7 +55,10 @@ describe('index.html', () => {
     expect(buttonsFor('Pause')).toBe(1);
     expect(buttonsFor('Warp (admin)')).toBe(1);
     expect(buttonsFor('Mute')).toBe(1);
-    expect(buttonsFor('Move up')).toBe(2);
+    expect(buttonsFor('Main thruster')).toBe(2);
+    expect(buttonsFor('Brake thrusters')).toBe(2);
+    expect(buttonsFor('Steer left')).toBe(2);
+    expect(buttonsFor('Steer right')).toBe(2);
   });
 
   it('has unique ids, a skip link, one h1 and alt text on images', () => {
