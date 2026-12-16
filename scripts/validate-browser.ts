@@ -272,7 +272,7 @@ async function sandbox(browser: Browser): Promise<void> {
 
     page.once('dialog', (dialog) => { dialog.accept().catch((error: unknown) => { problems.push(`${label}: reset confirmation failed: ${String(error)}`); }); });
     await page.locator('#resetPresetConfigBtn').click();
-    check((await page.locator('#visualStyle').inputValue()) === '3d', 'reset should restore Futuristic 3D.');
+    check((await page.locator('#visualStyle').inputValue()) === '8bit', 'reset should restore the configured Retro default.');
     check((await page.locator('#chassisPreset').inputValue()) === 'white', 'reset should restore the White chassis preset.');
     check((await page.evaluate(() => localStorage.getItem('star-eater-sandbox-preset-config-v1'))) === null, 'reset should clear saved configuration.');
   } catch (error) {
