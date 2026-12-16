@@ -35,6 +35,7 @@ class HeldButton {
 export class TouchInput {
   #pointer: number | null = null;
   #origin = { x: 0, y: 0 };
+  #originFrame: number | null = null;
   #move = { x: 0, y: 0 };
   #shield = false;
   #ion = false;
@@ -44,9 +45,9 @@ export class TouchInput {
 
   constructor(els: TouchElements) {
     this.#els = els;
-    this.#updateOrigin();
-    window.addEventListener('resize', this.#updateOrigin, { passive: true });
-    window.addEventListener('scroll', this.#updateOrigin, { capture: true, passive: true });
+    this.#scheduleOriginUpdate();
+    window.addEventListener('resize', this.#scheduleOriginUpdate, { passive: true });
+    window.addEventListener('scroll', this.#scheduleOriginUpdate, { capture: true, passive: true });
     els.stick.addEventListener('pointerdown', this.#onDown);
     els.stick.addEventListener('pointermove', this.#onMove);
     els.stick.addEventListener('pointerup', this.#onUp);
@@ -71,9 +72,14 @@ export class TouchInput {
     return this.#beam.held;
   }
 
-  readonly #updateOrigin = (): void => {
-    const rect = this.#els.stick.getBoundingClientRect();
-    this.#origin = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  /** Coalesce geometry reads into the next frame, outside input and scroll handlers. */
+  readonly #scheduleOriginUpdate = (): void => {
+    if (this.#originFrame !== null) return;
+    this.#originFrame = window.requestAnimationFrame(() => {
+      this.#originFrame = null;
+      const rect = this.#els.stick.getBoundingClientRect();
+      this.#origin = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    });
   };
 
   readonly #onDown = (event: PointerEvent): void => {
