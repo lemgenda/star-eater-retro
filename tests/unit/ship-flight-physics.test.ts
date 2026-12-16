@@ -35,6 +35,7 @@ describe('shared ship flight physics', () => {
     expect(next.vx).toBeLessThan(100);
     expect(next.angle).toBe(0);
     expect(next.thrustOutput).toBe(0);
+    expect(next.brakeOutput).toBeCloseTo(0.8);
   });
 
   it('retains angular momentum after steering input is released', () => {
