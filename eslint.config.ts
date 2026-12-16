@@ -73,4 +73,11 @@ export default defineConfig(
       ],
     },
   },
+  {
+    files: ['shared/ship-flight-physics.js'],
+    rules: {
+      // The public JSDoc signature and paired .d.ts provide this JavaScript module's boundary types.
+      '@typescript-eslint/explicit-module-boundary-types': 'off',
+    },
+  },
 );
