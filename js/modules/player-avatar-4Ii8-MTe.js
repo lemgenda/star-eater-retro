@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/player-avatar-8h4vM2BV.png`,import.meta.url).href;export{e as default};

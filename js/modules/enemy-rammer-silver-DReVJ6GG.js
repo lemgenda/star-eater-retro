@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/enemy-rammer-silver-DMfL6LvG.png`,import.meta.url).href;export{e as default};

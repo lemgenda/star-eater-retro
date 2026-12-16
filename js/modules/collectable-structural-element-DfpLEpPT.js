@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/collectable-structural-element-CGLjRuA3.png`,import.meta.url).href;export{e as default};

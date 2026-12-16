@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/collectable-shield-generator-prRvC_Wo.png`,import.meta.url).href;export{e as default};

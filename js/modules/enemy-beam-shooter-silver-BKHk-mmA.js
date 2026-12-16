@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/enemy-beam-shooter-silver-C4GPirfV.png`,import.meta.url).href;export{e as default};

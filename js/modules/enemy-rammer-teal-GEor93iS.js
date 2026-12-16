@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/enemy-rammer-blue-BO1SZ4jV.webp`,import.meta.url).href;export{e as default};

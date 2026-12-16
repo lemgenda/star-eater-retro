@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/collectable-hull-plate-BS_g-Zin.png`,import.meta.url).href;export{e as default};

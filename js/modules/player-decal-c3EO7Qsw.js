@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/player-decal-Bf5PVq0E.png`,import.meta.url).href;export{e as default};

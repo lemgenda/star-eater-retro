@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/collectable-azure-bomb-DzCWtvtF.png`,import.meta.url).href;export{e as default};

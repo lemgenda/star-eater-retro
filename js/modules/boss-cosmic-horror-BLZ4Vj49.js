@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/boss-cosmic-horror-D19N1Sd_.png`,import.meta.url).href;export{e as default};

@@ -27,8 +27,8 @@
     <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-SPWj_A93.png">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-CYZcaRRR.js"></script>
-    <link rel="stylesheet" crossorigin href="./css/main-DrMVd8Iq.css">
+    <script type="module" crossorigin src="./js/main-BtES5o4q.js"></script>
+    <link rel="stylesheet" crossorigin href="./css/main-CIcE-6IZ.css">
   </head>
   <body>
     <a class="skip-link" href="#game" data-i18n="nav.skip">Skip to the game</a>
@@ -196,7 +196,7 @@
         <span aria-hidden="true">|</span>
         <a href="src/docs/game-spec.html" data-i18n="footer.spec" data-i18n-href="link.spec">Game specification</a>
       </p>
-      <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0). Font: Press Start 2P (SIL OFL 1.1).</p>
+      <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0). Fonts: Press Start 2P and Exo 2 (SIL OFL 1.1).</p>
     </footer>
 
     <dialog id="dlg-intro" class="modal" aria-labelledby="intro-title">
@@ -535,6 +535,7 @@
             <p id="ship-decal-label" data-i18n="ship.decal">Decal colour</p>
             <div class="swatches" id="ship-decal" role="radiogroup" aria-labelledby="ship-decal-label"></div>
             <p class="field ship-custom"><label for="ship-decal-custom" data-i18n="ship.customDecal">Custom decal colour</label> <input id="ship-decal-custom" type="color" value="#f3f5f7"></p>
+            <p class="field" id="ship-futuristic-design-field" hidden><label for="ship-futuristic-design" data-i18n="ship.design">Futuristic ship design</label> <select id="ship-futuristic-design" name="futuristicDesign"><option value="white" data-i18n="ship.design.white">White and gunmetal</option><option value="black" data-i18n="ship.design.black">Black and gold</option><option value="blue" data-i18n="ship.design.blue">Blue and orange</option><option value="cherry" data-i18n="ship.design.cherry">Cherry red and chrome</option></select></p>
             <p class="note" id="ship-note"></p>
             <p class="note" id="ship-outline-note"></p>
           </fieldset>
@@ -827,7 +828,7 @@
           <li data-i18n="rules.blaster">From level 61 you may find the StarBlaster. Hold Space to fire; bullets are limited.</li>
           <li data-i18n="rules.beam">In Endless Mode hold F to fire the Nose Beam. It uses energy, cools down after each sweep and may overheat.</li>
         </ul>
-        <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0). Font: Press Start 2P (SIL OFL 1.1).</p>
+        <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0). Fonts: Press Start 2P and Exo 2 (SIL OFL 1.1).</p>
         <form method="dialog" class="modal-actions">
           <button type="submit" class="button button-primary" data-i18n="settings.close">Close</button>
         </form>
@@ -880,6 +881,24 @@
           <input id="set-single" name="single" type="checkbox">
           <label for="set-single" data-i18n="settings.singleKey">Single-key shortcuts</label>
         </p>
+        <fieldset class="style-choice" id="set-style">
+          <legend data-i18n="settings.style">Style</legend>
+          <p class="field field-check">
+            <input id="set-style-retro" name="visualStyle" type="radio" value="retro">
+            <label for="set-style-retro" data-i18n="settings.style.retro">Retro 8-bit</label>
+          </p>
+          <p class="field field-check">
+            <input id="set-style-modern" name="visualStyle" type="radio" value="modern" aria-describedby="set-style-modern-lock">
+            <label for="set-style-modern" data-i18n="settings.style.modern">Modern 2D</label>
+            <small id="set-style-modern-lock" class="style-lock" data-i18n="settings.style.lockedModern">Unlocks with a Pilot account: sign up for free</small>
+          </p>
+          <p class="field field-check">
+            <input id="set-style-futuristic" name="visualStyle" type="radio" value="futuristic" aria-describedby="set-style-futuristic-lock">
+            <label for="set-style-futuristic" data-i18n="settings.style.futuristic">Futuristic 3D</label>
+            <small id="set-style-futuristic-lock" class="style-lock" data-i18n="settings.style.lockedFuturistic">Unlocks as an Ace: clear the campaign while signed in</small>
+          </p>
+          <p class="note" data-i18n="settings.style.note">A style changes only how the game looks, never how it plays.</p>
+        </fieldset>
         <fieldset class="admin-tools" id="set-admin" hidden>
           <legend data-i18n="admin.legend">Admin test run (never ranked or saved)</legend>
           <p class="field field-check">

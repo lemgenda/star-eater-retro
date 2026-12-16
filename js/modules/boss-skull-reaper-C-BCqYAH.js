@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/boss-skull-reaper-CqSMLt21.png`,import.meta.url).href;export{e as default};

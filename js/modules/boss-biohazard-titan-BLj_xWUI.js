@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/boss-biohazard-titan-BnOfZs7l.png`,import.meta.url).href;export{e as default};
