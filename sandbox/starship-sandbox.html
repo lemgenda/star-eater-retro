@@ -996,6 +996,12 @@ updateChassisPresetVisibility();
 applyAssetMapperSettings(getActiveBucketKey());
 persistPresetConfig();
 
+['hullColor', 'decalColor', 'decalNone', 'shieldSource', 'chassisPreset'].forEach(id => {
+  const control = document.getElementById(id);
+  control.addEventListener('input', persistPresetConfig);
+  control.addEventListener('change', persistPresetConfig);
+});
+
 ['orientation', 'shieldY', 'shieldScale', 'keyThresh', 'showCrosshair'].forEach(id => {
   const control = document.getElementById(id);
   control.addEventListener('input', saveVisibleAssetMapperSettings);
