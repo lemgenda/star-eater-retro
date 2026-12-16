@@ -4,6 +4,10 @@
  */
 import * as z from 'zod';
 
+// Keep schema validation compatible with the site's strict CSP. This disables
+// Zod's dynamic-code JIT optimization; parsing and validation remain enabled.
+z.config({ jitless: true });
+
 export const API_VERSION = 'v1';
 export const TICKET_TTL_MS = 24 * 60 * 60 * 1000;
 export const NAME_MAX = 12;
@@ -29,11 +33,11 @@ const BOARD_IDS = [
 export const boardIdSchema = z.enum(BOARD_IDS);
 
 /** Letters (any script), digits, space, '-' and '_'; 1 to 12 after trim. */
-export const NAME_PATTERN = new RegExp(`^[\\p{L}\\p{N} _-]{1,${String(NAME_MAX)}}$`, 'u');
+export const NAME_PATTERN = new RegExp(`^[\\\\p{L}\\\\p{N} _-]{1,${String(NAME_MAX)}}$`, 'u');
 
 export const playerNameSchema = z
   .string()
-  .transform((s) => s.trim().replace(/\s+/g, ' '))
+  .transform((s) => s.trim().replace(/\\s+/g, ' '))
   .pipe(z.string().regex(NAME_PATTERN));
 
 export const createRunRequestSchema = z.object({ mode: gameModeSchema });
