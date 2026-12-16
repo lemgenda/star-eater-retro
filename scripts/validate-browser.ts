@@ -180,11 +180,15 @@ async function sandbox(browser: Browser): Promise<void> {
     };
     proto.drawImage = function (image: CanvasImageSource, ...args: number[]) {
       if (image instanceof HTMLCanvasElement) {
-        const target = window as unknown as { __shipDrawRotations?: number[] };
+        const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[] };
         const rotations = target.__shipDrawRotations ?? [];
         rotations.push(turns.get(this) ?? 0);
         if (rotations.length > 1200) rotations.splice(0, rotations.length - 1200);
         target.__shipDrawRotations = rotations;
+        const alphas = target.__shipDrawAlphas ?? [];
+        alphas.push(this.globalAlpha);
+        if (alphas.length > 1200) alphas.splice(0, alphas.length - 1200);
+        target.__shipDrawAlphas = alphas;
       }
       Reflect.apply(drawImage, this, [image, ...args]);
     };
@@ -232,10 +236,18 @@ async function sandbox(browser: Browser): Promise<void> {
       await setRange('shieldScale', preset === 'striker' ? '160' : '145');
       await page.locator('#showCrosshair').setChecked(preset === 'shadow');
       await page.locator('#orientation').dispatchEvent('change');
-      await page.evaluate(() => { (window as unknown as { __shipDrawRotations: number[] }).__shipDrawRotations.length = 0; });
+      await page.evaluate(() => {
+        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[] };
+        target.__shipDrawRotations.length = 0;
+        target.__shipDrawAlphas.length = 0;
+      });
       await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6);
-      const rotations = await page.evaluate(() => (window as unknown as { __shipDrawRotations: number[] }).__shipDrawRotations.slice(-6));
-      check(rotations.length === 6, `${preset} should compose all six independently upgradeable ship layers.`);
+      const draws = await page.evaluate(() => {
+        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[] };
+        return { rotations: target.__shipDrawRotations.slice(-6), alphas: target.__shipDrawAlphas.slice(-6) };
+      });
+      check(draws.rotations.length === 6, `${preset} should compose all six independently upgradeable ship layers.`);
+      check(draws.alphas.length === 6 && Math.abs((draws.alphas[5] ?? 0) - 1) < 0.001, `${preset} shield sprite should use full opacity at full shield integrity.`);
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
 
       check((await page.locator('#telemetry').textContent())?.includes('View: TOP-DOWN') === true, `${preset} should render the single top-down sheet while banking.`);
