@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as z from 'zod';
 import { LOCAL_LIMIT, deviceBest, insertScore, loadHighScores, recordHighScore, type LocalScore } from '../../js/modules/persistence/high-scores.ts';
 import { loadMeta, updateMeta } from '../../js/modules/persistence/meta-progress.ts';
-import { ACTIONS, DEFAULT_BINDINGS, defaultSettings, loadSettings, saveSettings } from '../../js/modules/persistence/settings.ts';
+import { ACTIONS, DEFAULT_BINDINGS, SINGLE_KEY_ACTIONS, defaultSettings, loadSettings, saveSettings } from '../../js/modules/persistence/settings.ts';
 import { STORAGE_KEYS } from '../../js/modules/persistence/storage-keys.ts';
 import { MemoryStore, VersionedStorage, type RawStore } from '../../js/modules/persistence/storage-port.ts';
 import { logRecords } from '../setup.ts';
@@ -83,12 +83,12 @@ describe('settings and meta progress', () => {
     expect(loadSettings(store).locale).toBe('hr');
   });
 
-  it('binds every action in both key sets, no key shared, mute once', () => {
+  it('binds dual-key actions twice and pause, warp and mute once', () => {
     const codes = ACTIONS.flatMap((a) => DEFAULT_BINDINGS[a]).filter((c) => c !== '');
     expect(new Set(codes).size).toBe(codes.length);
     for (const a of ACTIONS) {
       expect(DEFAULT_BINDINGS[a][0]).not.toBe('');
-      expect(DEFAULT_BINDINGS[a][1] === '').toBe(a === 'mute');
+      expect(DEFAULT_BINDINGS[a][1] === '').toBe(SINGLE_KEY_ACTIONS.has(a));
     }
   });
 
@@ -97,11 +97,12 @@ describe('settings and meta progress', () => {
     const old = defaultSettings();
     store.write(STORAGE_KEYS.settings, {
       ...old,
-      bindings: { ...old.bindings, shield: ['KeyQ'], pause: ['KeyP', 'Escape', 'Backspace'], mute: ['KeyM', 'KeyN'] },
+      bindings: { ...old.bindings, shield: ['KeyQ'], pause: ['KeyP', 'Escape', 'Backspace'], warp: ['KeyR', 'Quote'], mute: ['KeyM', 'KeyN'] },
     });
     const loaded = loadSettings(store);
     expect(loaded.bindings.shield).toEqual(['KeyQ', DEFAULT_BINDINGS.shield[1]]);
-    expect(loaded.bindings.pause).toEqual(['KeyP', 'Escape']);
+    expect(loaded.bindings.pause).toEqual(['KeyP', '']);
+    expect(loaded.bindings.warp).toEqual(['KeyR', '']);
     expect(loaded.bindings.mute).toEqual(['KeyM', '']);
     expect(loaded.adminPlay).toEqual({ indestructible: false, warp: false, killerRam: false });
   });
