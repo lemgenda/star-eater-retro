@@ -57,12 +57,14 @@ function flyWithFlightControls(world: World, dt: number): { x: number; y: number
   p.facing = wrapAngle(step.angle);
   p.turnVelocity = step.angularVelocity;
   p.thrust = step.thrustOutput;
+  p.braking = step.brakeOutput;
   return { x: step.vx, y: step.vy };
 }
 /** Advance heading, thrust and velocity by one tick; returns the new velocity. */
 function fly(world: World, dt: number): { x: number; y: number } {
   const p = world.player;
   p.turnVelocity = 0;
+  p.braking = 0;
   const physics = world.config.rules.physics;
   const command = thrustCommand(world);
   const amount = Math.min(1, Math.hypot(command.x, command.y));
@@ -103,6 +105,7 @@ export const playerSystem: System = {
     if (phase === 'gameOver' || phase === 'victory') {
       p.vel = { x: 0, y: 0 };
       p.turnVelocity = 0;
+      p.braking = 0;
       p.thrust = 0;
       return;
     }
