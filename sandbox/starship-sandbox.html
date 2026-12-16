@@ -364,6 +364,7 @@ import { stepShipFlight } from '../shared/ship-flight-physics.js';
 import shipFlightConfig from '../data/ship-flight.json';
 import { shipAppearanceConfig as shipAppearanceDefaults, parseShipAppearanceConfig } from '../shared/ship-appearance.ts';
 import { buildShipPresentation } from '../shared/ship-presentation.ts';
+import { buildModernShipSvg } from '../shared/modern-ship-svg.ts';
 
 import { beamWeapon as drawBeamWeapon, engine as drawEngine, engineGlow as drawEngineGlow, ionCore as drawIonCore, projectileWeapon as drawProjectileWeapon, shield as drawShipShield } from '../js/modules/render/ship-module-painter.ts';
 
@@ -1339,23 +1340,6 @@ function spawnParticle(x, y, ang, spd, color, size) {
   });
 }
 
-function buildModern2DSvg(hullColor, decalColor) {
-  const span = 34 + state.hull * 1.4;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 120 120" width="110" height="110">
-    <g fill="${hullColor}" stroke="#0f172a" stroke-width="2">
-      <path d="M 0,-46 L 14,-22 L ${span},-34 L ${span},14 L 18,34 L -18,34 L -${span},14 L -${span},-34 L -14,-22 Z"/>
-    </g>
-    <g fill="${decalColor}">
-      <polygon points="0,-38 8,-16 -8,-16"/>
-      <rect x="-${span - 3}" y="-26" width="5" height="32" rx="2"/>
-      <rect x="${span - 8}" y="-26" width="5" height="32" rx="2"/>
-      <circle cx="-13" cy="22" r="7" fill="#0f172a" stroke="${decalColor}" stroke-width="2"/>
-      <circle cx="13" cy="22" r="7" fill="#0f172a" stroke="${decalColor}" stroke-width="2"/>
-    </g>
-    <ellipse cx="0" cy="-6" rx="5" ry="11" fill="#0f172a" stroke="${decalColor}" stroke-width="1.5"/>
-  </svg>`;
-}
-
 function drawSlicedLayer(sheet, row, tierIdx, targetSize, yOffset, mirrorX, xOffset = 0) {
   const cw = sheet.gridW / 10;
   const ch = sheet.gridH / 6;
@@ -1711,7 +1695,7 @@ function loop(now) {
     const deg = (ship.angle * 180) / Math.PI + 90;
     const bankScale = 1 - Math.abs(ship.bank) * 0.16;
     svgRig.style.transform = `translate(-50%, -50%) rotate(${deg}deg) scaleX(${bankScale})`;
-    svgRig.innerHTML = buildModern2DSvg(hullColor, decalColor);
+    svgRig.innerHTML = buildModernShipSvg(hullColor, decalNone ? null : decalColor, presentationById.hull.variation);
   } else {
     svgRig.style.display = 'none';
     ctx.save();
