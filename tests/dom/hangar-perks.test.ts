@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PerkId } from '../../js/modules/config/endless-schema.ts';
 import { masteryTracks, milestonesFor } from '../../js/modules/mastery/mastery-tracks.ts';
 import { defaultProfile, type HangarProfile } from '../../js/modules/profile/hangar-profile.ts';
@@ -14,6 +14,10 @@ import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { config } from '../helpers/world.ts';
 
 const cfg = config();
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 beforeEach(() => {
   loadIndexHtml();
@@ -34,6 +38,19 @@ describe('HangarModal', () => {
     expect(byId('hangar-summary', HTMLElement).textContent).toContain('0');
     expect(host.querySelectorAll('.hangar-metrics dt')).toHaveLength(masteryTracks(cfg).length * 6);
     expect(byId('hangar-tables', HTMLElement).querySelector('.badge-earned')).toBeNull();
+  });
+
+
+  it('renders incrementally after the dialog is opened', async () => {
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
+      callback(0);
+      return 1;
+    });
+    const modal = new HangarModal(cfg, defaultProfile);
+    await modal.renderAsync();
+    const host = byId('hangar-tables', HTMLElement);
+    expect(host.querySelectorAll('.hangar-section')).toHaveLength(new Set(masteryTracks(cfg).map((ref) => ref.owner)).size);
+    expect(host.querySelectorAll('.hangar-track')).toHaveLength(masteryTracks(cfg).length);
   });
 
   it('marks earned badges and full progress for a veteran profile', () => {
