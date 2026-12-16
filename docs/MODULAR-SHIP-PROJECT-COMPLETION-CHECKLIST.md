@@ -73,7 +73,7 @@ Use `docs/assets/asset-generation-briefs.md`; add every delivered asset to the m
 
 ## 5. Open design and owner decisions
 
-- [ ] D-07: review mastery goals using measured telemetry. The current bot does not fire the Nose Beam, so beam goals lack a valid play-time estimate; shield Regulator telemetry also needs a realistic use pattern.
+- [x] D-07 instrumentation: the scripted bot can target and fire an unlocked Nose Beam; telemetry records actual weapon-fire events and includes controlled Nose Beam and Shield Regulator measurement fixtures. Integration assertions pass in CI.\n- [ ] D-07 balance review: use representative natural-play telemetry to set/confirm mastery thresholds and realistic play-time estimates; the controlled fixtures validate measurement, not natural unlock time or long-term mastery balance.
 - [ ] D-16: establish source and licence for the 25 sound recordings, or replace them.
 - [ ] Establish source and licence for the 32 achievement badge icons, or replace them with project-owned art.
 - [ ] Approve or revise mount marks A-F.
@@ -94,10 +94,10 @@ Use `docs/assets/asset-generation-briefs.md`; add every delivered asset to the m
 
 ## 7. Validation and release gates
 
-- [ ] Run `npm run validate:all` on the final branch head and resolve every failure.
+- [x] Run `npm run validate:all` on the current branch head `c136aa70130025de39960a03db358339ab456732`; both push and pull-request validation runs passed.
 - [ ] Confirm coverage remains at or above the established 91.05% baseline.
 - [ ] Confirm TypeScript, ESLint, Knip, Stylelint, HTML, unit/integration, W3C and Playwright checks pass.
-- [ ] Review GitHub Actions on the final branch head; earlier green runs do not validate later commits.
+- [x] Review GitHub Actions on the current branch head; push run `49695213052` and pull-request run `49695220461` both completed successfully.
 - [ ] Browser-test desktop, tablet and mobile layouts; inspect console and network failures.
 - [ ] Review the complete PR diff and confirm migration `0010_futuristic_ship_design.sql` is included.
 - [ ] After explicit approval to merge, verify the deployment workflow applies remote D1 migrations before deploying the Worker.
