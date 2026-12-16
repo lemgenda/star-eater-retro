@@ -2,82 +2,210 @@
   "version": 1,
   "defaults": {
     "visualStyle": "retro",
-    "futuristicDesign": "white",
+    "futuristicDesign": "hunter",
     "hullColor": "#dcc300",
     "decalColor": null
   },
   "futuristic": {
     "sheets": {
-      "white": {
-        "top": "sheet_topdown.png",
-        "left": "sheet_bank_left.png",
-        "right": "sheet_bank_right.png"
-      },
-      "black": {
-        "top": "sheet_black_gold_topdown.png",
-        "left": "sheet_black_gold_bank_left.png",
-        "right": "sheet_black_gold_bank_right.png"
-      },
-      "blue": {
-        "top": "sheet_blue_orange_topdown.png",
-        "left": "sheet_blue_orange_bank_left.png",
-        "right": "sheet_blue_orange_bank_right.png"
-      },
-      "cherry": {
-        "top": "sheet_cherry_chrome_topdown.png",
-        "left": "sheet_cherry_chrome_bank_left.png",
-        "right": "sheet_cherry_chrome_bank_right.png"
-      }
+      "comet": "comet_topdown.png",
+      "hunter": "hunter_topdown.png",
+      "shadow": "shadow_topdown.png",
+      "striker": "striker_topdown.png",
+      "thunder": "thunder_topdown.png"
     },
     "orientations": {
-      "white": "down",
-      "black": "down",
-      "blue": "down",
-      "cherry": "down"
+      "comet": "down",
+      "hunter": "down",
+      "shadow": "down",
+      "striker": "down",
+      "thunder": "down"
     },
     "keyThresholds": {
-      "white": 24,
-      "black": 24,
-      "blue": 24,
-      "cherry": 24
+      "comet": 24,
+      "hunter": 24,
+      "shadow": 24,
+      "striker": 24,
+      "thunder": 24
     },
     "shields": {
-      "white": { "source": "sprite", "scale": 1.08, "yOffset": 0 },
-      "black": { "source": "sprite", "scale": 1.08, "yOffset": 0 },
-      "blue": { "source": "sprite", "scale": 1.08, "yOffset": 0 },
-      "cherry": { "source": "sprite", "scale": 1.08, "yOffset": 0 }
+      "comet": {
+        "source": "sprite",
+        "scale": 1.08,
+        "yOffset": 0
+      },
+      "hunter": {
+        "source": "sprite",
+        "scale": 1.08,
+        "yOffset": 0
+      },
+      "shadow": {
+        "source": "sprite",
+        "scale": 1.08,
+        "yOffset": 0
+      },
+      "striker": {
+        "source": "sprite",
+        "scale": 1.08,
+        "yOffset": 0
+      },
+      "thunder": {
+        "source": "sprite",
+        "scale": 1.08,
+        "yOffset": 0
+      }
     }
   },
   "mounts": {
     "retro": {
       "modules": {
-        "noseBlasters": [{"x": 0.22, "y": -0.07}, {"x": 0.22, "y": 0.07}],
-        "innerWingBlasters": [{"x": -0.06, "y": -0.22}, {"x": -0.06, "y": 0.22}],
-        "thirdNoseBlaster": [{"x": 0.33, "y": 0}],
-        "noseEmitter": [{"x": 0.4, "y": 0}],
-        "wingTipLasers": [{"x": -0.2, "y": -0.36}, {"x": -0.2, "y": 0.36}]
+        "noseBlasters": [
+          {
+            "x": 0.22,
+            "y": -0.07
+          },
+          {
+            "x": 0.22,
+            "y": 0.07
+          }
+        ],
+        "innerWingBlasters": [
+          {
+            "x": -0.06,
+            "y": -0.22
+          },
+          {
+            "x": -0.06,
+            "y": 0.22
+          }
+        ],
+        "thirdNoseBlaster": [
+          {
+            "x": 0.33,
+            "y": 0
+          }
+        ],
+        "noseEmitter": [
+          {
+            "x": 0.4,
+            "y": 0
+          }
+        ],
+        "wingTipLasers": [
+          {
+            "x": -0.2,
+            "y": -0.36
+          },
+          {
+            "x": -0.2,
+            "y": 0.36
+          }
+        ]
       },
-      "engine": {"x": -0.36, "y": 0}
+      "engine": {
+        "x": -0.36,
+        "y": 0
+      }
     },
     "modern": {
       "modules": {
-        "noseBlasters": [{"x": 0.22, "y": -0.07}, {"x": 0.22, "y": 0.07}],
-        "innerWingBlasters": [{"x": -0.06, "y": -0.22}, {"x": -0.06, "y": 0.22}],
-        "thirdNoseBlaster": [{"x": 0.33, "y": 0}],
-        "noseEmitter": [{"x": 0.4, "y": 0}],
-        "wingTipLasers": [{"x": -0.2, "y": -0.36}, {"x": -0.2, "y": 0.36}]
+        "noseBlasters": [
+          {
+            "x": 0.22,
+            "y": -0.07
+          },
+          {
+            "x": 0.22,
+            "y": 0.07
+          }
+        ],
+        "innerWingBlasters": [
+          {
+            "x": -0.06,
+            "y": -0.22
+          },
+          {
+            "x": -0.06,
+            "y": 0.22
+          }
+        ],
+        "thirdNoseBlaster": [
+          {
+            "x": 0.33,
+            "y": 0
+          }
+        ],
+        "noseEmitter": [
+          {
+            "x": 0.4,
+            "y": 0
+          }
+        ],
+        "wingTipLasers": [
+          {
+            "x": -0.2,
+            "y": -0.36
+          },
+          {
+            "x": -0.2,
+            "y": 0.36
+          }
+        ]
       },
-      "engine": {"x": -0.36, "y": 0}
+      "engine": {
+        "x": -0.36,
+        "y": 0
+      }
     },
     "futuristic": {
       "modules": {
-        "noseBlasters": [{"x": 0.22, "y": -0.07}, {"x": 0.22, "y": 0.07}],
-        "innerWingBlasters": [{"x": -0.06, "y": -0.22}, {"x": -0.06, "y": 0.22}],
-        "thirdNoseBlaster": [{"x": 0.33, "y": 0}],
-        "noseEmitter": [{"x": 0.4, "y": 0}],
-        "wingTipLasers": [{"x": -0.2, "y": -0.36}, {"x": -0.2, "y": 0.36}]
+        "noseBlasters": [
+          {
+            "x": 0.22,
+            "y": -0.07
+          },
+          {
+            "x": 0.22,
+            "y": 0.07
+          }
+        ],
+        "innerWingBlasters": [
+          {
+            "x": -0.06,
+            "y": -0.22
+          },
+          {
+            "x": -0.06,
+            "y": 0.22
+          }
+        ],
+        "thirdNoseBlaster": [
+          {
+            "x": 0.33,
+            "y": 0
+          }
+        ],
+        "noseEmitter": [
+          {
+            "x": 0.4,
+            "y": 0
+          }
+        ],
+        "wingTipLasers": [
+          {
+            "x": -0.2,
+            "y": -0.36
+          },
+          {
+            "x": -0.2,
+            "y": 0.36
+          }
+        ]
       },
-      "engine": {"x": -0.36, "y": 0}
+      "engine": {
+        "x": -0.36,
+        "y": 0
+      }
     }
   }
 }
