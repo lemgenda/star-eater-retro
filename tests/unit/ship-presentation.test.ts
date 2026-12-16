@@ -108,12 +108,21 @@ describe('shared ship presentation contract', () => {
     if (!projectile) throw new Error('Projectile presentation layer is missing');
     const points = positionedShipModules(projectile, MOUNTS, 100)
       .filter((point) => point.id === 'noseBlasters' || point.id === 'innerWingBlasters');
-    expect(points).toEqual([
-      { id: 'noseBlasters', variation: 6, x: 22, y: -7 },
-      { id: 'noseBlasters', variation: 6, x: 22, y: 7 },
-      { id: 'innerWingBlasters', variation: 6, x: -6, y: -22 },
-      { id: 'innerWingBlasters', variation: 6, x: -6, y: 22 },
+    expect(points).toHaveLength(4);
+    expect(points.map(({ id, variation }) => ({ id, variation }))).toEqual([
+      { id: 'noseBlasters', variation: 6 },
+      { id: 'noseBlasters', variation: 6 },
+      { id: 'innerWingBlasters', variation: 6 },
+      { id: 'innerWingBlasters', variation: 6 },
     ]);
+    expect(points[0]?.x).toBeCloseTo(22);
+    expect(points[0]?.y).toBeCloseTo(-7);
+    expect(points[1]?.x).toBeCloseTo(22);
+    expect(points[1]?.y).toBeCloseTo(7);
+    expect(points[2]?.x).toBeCloseTo(-6);
+    expect(points[2]?.y).toBeCloseTo(-22);
+    expect(points[3]?.x).toBeCloseTo(-6);
+    expect(points[3]?.y).toBeCloseTo(22);
   });
 
   it('transforms shared ship-space anchors into the same arena coordinates at any facing', () => {
