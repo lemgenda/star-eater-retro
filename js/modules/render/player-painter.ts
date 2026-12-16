@@ -18,7 +18,7 @@ import type { PaintFrame } from './presenter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 import type { ShipLook } from '../accounts/ship-look.ts';
 import { shipLayers, type ShipLayer, type ShipLayerId } from './ship-layers.ts';
-import { drawFuturisticSheetLayer, FuturisticShipSheets, type ShipSheetView } from './futuristic-ship-sheets.ts';
+import { drawFuturisticSheetLayer, FuturisticShipSheets } from './futuristic-ship-sheets.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { masteryRank } from '../mastery/mastery-curve.ts';
 import { tracksFor } from '../mastery/mastery-tracks.ts';
@@ -102,8 +102,6 @@ export class PlayerPainter {
     ctx.rotate(facing);
     if (this.#sprites.style === 'futuristic') {
       this.#requestFuturisticSheets(look.futuristicDesign);
-      const view = this.#bankView(world, facing);
-      const sheet = this.#futuristicSheets.get(look.futuristicDesign, view);
       if (sheet !== null) {
         this.#drawFuturisticLayers(ctx, sheet, layers, size, world, look.futuristicDesign, shieldIntegrity);
         ctx.restore();
@@ -121,13 +119,6 @@ export class PlayerPainter {
       if (!(error instanceof Error)) throw error;
       logger.warning('ship.futuristicSheetLoadFailed', { design, ...errorContext(error) });
     });
-  }
-
-  #bankView(world: World, facing: number): ShipSheetView {
-    const speed = Math.hypot(world.player.vel.x, world.player.vel.y);
-    if (speed < 12) return 'top';
-    const lateral = (-Math.sin(facing) * world.player.vel.x + Math.cos(facing) * world.player.vel.y) / speed;
-    return lateral < -0.22 ? 'left' : lateral > 0.22 ? 'right' : 'top';
   }
 
   #drawFuturisticLayers(
