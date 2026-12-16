@@ -91,6 +91,8 @@ export class AccountBar {
     this.#staffButton.addEventListener('click', () => {
       if (this.#me !== null) detach(this.#staff.open(this.#me), 'staff.openRejected');
     });
+    // Keep Sign in available while the initial session lookup is in flight.
+    this.#signIn.hidden = false;
     this.#bar.hidden = false;
   }
 
