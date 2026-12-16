@@ -24,7 +24,11 @@ export interface ShipLook {
 
 export function loadShipLook(storage: StoragePort): ShipLook {
   const cached = storage.read(STORAGE_KEYS.shipLook, cachedSchema);
-  return {\n    hull: cached?.useDefaults ? shipAppearanceConfig.defaults.hullColor : baseHex(cached?.base ?? null),\n    decal: cached?.useDefaults ? shipAppearanceConfig.defaults.decalColor : decalHex(cached?.decal ?? null),\n    futuristicDesign: cached?.design ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,\n  };
+  return {
+    hull: cached?.useDefaults ? shipAppearanceConfig.defaults.hullColor : baseHex(cached?.base ?? null),
+    decal: cached?.useDefaults ? shipAppearanceConfig.defaults.decalColor : decalHex(cached?.decal ?? null),
+    futuristicDesign: cached?.design ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,
+  };
 }
 
 /** Cache the profile's choice; null (signed out) returns to the default ship. */
@@ -36,6 +40,7 @@ export function saveShipLook(
   storage.write(STORAGE_KEYS.shipLook, {
     base: profile?.shipBaseCustom ?? profile?.shipBase ?? null,
     decal: profile?.shipDecalCustom ?? profile?.shipDecal ?? null,
-    design: profile?.futuristicDesign ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,\n    useDefaults: profile === null,
+    design: profile?.futuristicDesign ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,
+    useDefaults: profile === null,
   });
 }
