@@ -885,9 +885,12 @@ function handleIncomingFiles(fileList) {
   });
 }
 
-const BUILTIN_ASSETS = [...new Set(
-  Object.values(shipAppearanceDefaults.futuristic.sheets).flatMap(views => Object.values(views))
-)];
+const BUILTIN_ASSETS = [...new Set([
+  ...Object.values(shipAppearanceDefaults.futuristic.sheets).flatMap(views => Object.values(views)),
+  'style3_topdown.png',
+  'style3_bank_left.png',
+  'style3_bank_right.png'
+])];
 
 
 /** Load the checked-in sprite sheets automatically; manual uploads can still replace them. */
