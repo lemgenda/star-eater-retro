@@ -2,7 +2,7 @@
   "achievements": [
     {
       "id": "firstBlood",
-      "icon": "achievement-asteroid",
+      "icon": "achievement-first-blood",
       "hidden": false,
       "condition": {
         "type": "stat",
@@ -12,7 +12,7 @@
     },
     {
       "id": "bossMeteorCommander",
-      "icon": "achievement-asteroid",
+      "icon": "achievement-boss-breaker",
       "hidden": false,
       "condition": {
         "type": "stat",
