@@ -23,7 +23,9 @@ files drift apart:
 
 - a file is missing from the manifest or listed twice;
 - a listed file is gone, or its size has changed;
-- a sprite or recorded sound named in `data/*.json` is not active.
+- a sprite or recorded sound named in `data/*.json` is not active;
+- an asset with an unrecorded licence is not flagged for owner review;
+- the 32 badge icons with unknown provenance are not flagged for review.
 
 Update the manifest in the same commit as any asset change.
 
