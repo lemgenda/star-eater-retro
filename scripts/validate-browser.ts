@@ -220,6 +220,18 @@ async function sandbox(browser: Browser): Promise<void> {
         : preset === 'black' ? [1, 1, 1, 1, 1, 2] : [1, 1, 1, 1, 1, 1];
       await check(JSON.stringify(rotations) === JSON.stringify(expectedRotations), `${preset} orientation should rotate only the hull (and the Black shield's documented 180-degree correction); observed ${JSON.stringify(rotations)}.`);
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
+
+      // Exercise the selected design's top-down and two banked sprite sheets.
+      await page.locator('#arena').focus();
+      await page.keyboard.down('KeyA');
+      await page.waitForFunction(() => document.getElementById('telemetry')?.textContent?.includes('View: LEFT') === true, { timeout: 5000 });
+      await page.keyboard.up('KeyA');
+      await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}-bank-left.png`) });
+      await page.keyboard.down('KeyD');
+      await page.waitForFunction(() => document.getElementById('telemetry')?.textContent?.includes('View: RIGHT') === true, { timeout: 5000 });
+      await page.keyboard.up('KeyD');
+      await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}-bank-right.png`) });
+      await page.waitForFunction(() => document.getElementById('telemetry')?.textContent?.includes('View: TOP') === true, { timeout: 5000 });
     }
 
     await choose('visualStyle', '2d');
