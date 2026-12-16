@@ -33,7 +33,42 @@ const BOARD_IDS = [
 export const boardIdSchema = z.enum(BOARD_IDS);
 
 /** Letters (any script), digits, space, '-' and '_'; 1 to 12 after trim. */
-export const NAME_PATTERN = new RegExp(`^[\\\\p{L}\\\\p{N} _-]{1,${String(NAME_MAX)}}$`, 'u');
+export const NAME_PATTERN = new RegExp(`^[\\p{L}\\p{N} _-]{1,${String(NAME_MAX)}}/**
+ * Leaderboard wire contract shared by the game client and the Worker.
+ * Free of DOM and Worker APIs (guide Section 5).
+ */
+import * as z from 'zod';
+
+// Keep schema validation compatible with the site's strict CSP. This disables
+// Zod's dynamic-code JIT optimization; parsing and validation remain enabled.
+z.config({ jitless: true });
+
+export const API_VERSION = 'v1';
+export const TICKET_TTL_MS = 24 * 60 * 60 * 1000;
+export const NAME_MAX = 12;
+export const BOARD_LIMIT_MAX = 100;
+
+/**
+ * Rules version of newly stored scores. Endless boards list only scores of
+ * the current ruleset (2 since the shield and hull model); campaign boards
+ * list every ruleset, because the campaign rules did not change.
+ */
+export const SCORE_RULESET = 2;
+
+export const gameModeSchema = z.enum(['campaign', 'endless']);
+
+const BOARD_IDS = [
+  'campaign',
+  'endless',
+  'weekly-campaign',
+  'weekly-endless',
+  'assist-campaign',
+  'assist-endless',
+] as const;
+export const boardIdSchema = z.enum(BOARD_IDS);
+
+/** Letters (any script), digits, space, '-' and '_'; 1 to 12 after trim. */
+export const NAME_PATTERN = , 'u');
 
 export const playerNameSchema = z
   .string()
