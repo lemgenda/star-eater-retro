@@ -1358,7 +1358,9 @@ function loop(now) {
   for (let i = enemyProjs.length - 1; i >= 0; i--) {
     const ep = enemyProjs[i];
     ep.x += ep.vx * dt; ep.y += ep.vy * dt; ep.life -= dt;
-    if (Math.hypot(ep.x - ship.x, ep.y - ship.y) < (ship.shieldOn ? 38 : 22)) {
+    const shieldActive = ship.shieldOn && ship.shieldHp > 0;
+    if (Math.hypot(ep.x - ship.x, ep.y - ship.y) < (shieldActive ? 38 : 22)) {
+      if (shieldActive) ship.shieldHp = Math.max(0, ship.shieldHp - 75);
       enemyProjs.splice(i, 1); continue;
     }
     if (ep.life <= 0) enemyProjs.splice(i, 1);
@@ -1607,10 +1609,14 @@ function loop(now) {
     cssShield.style.top = ship.y + 'px';
     cssShield.style.width = sSize + 'px';
     cssShield.style.height = sSize + 'px';
-    const shieldLine = vStyle === '8bit' ? Math.max(1, Math.round(1 + state.shield * 0.55)) : 2;
+    const shieldHealth = Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp));
+    const shieldLine = vStyle === '8bit'
+      ? Math.max(1, Math.round((1 + state.shield * 0.55) * shieldHealth))
+      : 2;
     const shieldTint = vStyle === '8bit' ? hullColor : decalColor;
-    cssShield.style.border = `${shieldLine}px solid ${shieldTint}`;
-    cssShield.style.boxShadow = vStyle === '8bit' ? 'none' : `0 0 14px ${shieldTint}, inset 0 0 10px ${shieldTint}`;
+    cssShield.style.border = shieldLine + 'px solid ' + shieldTint;
+    cssShield.style.opacity = vStyle === '8bit' ? String(shieldHealth) : '1';
+    cssShield.style.boxShadow = vStyle === '8bit' ? 'none' : '0 0 14px ' + shieldTint + ', inset 0 0 10px ' + shieldTint + ';
   } else {
     cssShield.style.display = 'none';
   }
