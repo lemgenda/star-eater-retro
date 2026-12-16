@@ -201,7 +201,7 @@ async function sandbox(browser: Browser): Promise<void> {
         if (sources.length > 1200) sources.splice(0, sources.length - 1200);
         target.__shipDrawSources = sources;
         const sourceY = target.__shipDrawSourceY ?? [];
-        sourceY.push(args.length >= 8 ? args[1] : 0);
+        sourceY.push(args.length >= 8 ? (args[1] ?? 0) : 0);
         if (sourceY.length > 1200) sourceY.splice(0, sourceY.length - 1200);
         target.__shipDrawSourceY = sourceY;
       }
