@@ -1192,7 +1192,7 @@ function loop(now) {
   const shieldSrc = document.getElementById('shieldSource').value;
   const zeroG = document.getElementById('zeroG').checked;
   const driftPct = Number(document.getElementById('driftPct').value) / 100;
-  const turnSpd = Number(document.getElementById('turnSpd').value) * 0.085;
+  const turnSpd = Number(document.getElementById('turnSpd').value);
   const spinPct = Number(document.getElementById('spinPct').value) / 100;
   const mapperSettings = getActiveAssetMapperSettings();
   const orient = mapperSettings.orientation;
