@@ -425,12 +425,14 @@ function getActiveBucketKey() {
   return document.getElementById('chassisPreset').value;
 }
 
+let displayedAssetMapperBucketKey = getActiveBucketKey();
+
 function getActiveAssetMapperSettings() {
   return assetMapperSettings[getActiveBucketKey()];
 }
 
 function saveVisibleAssetMapperSettings() {
-  const settings = getActiveAssetMapperSettings();
+  const settings = assetMapperSettings[displayedAssetMapperBucketKey];
   settings.orientation = document.getElementById('orientation').value;
   settings.shieldY = Number(document.getElementById('shieldY').value);
   settings.shieldScale = Number(document.getElementById('shieldScale').value);
@@ -439,6 +441,7 @@ function saveVisibleAssetMapperSettings() {
 }
 
 function applyAssetMapperSettings(bucketKey) {
+  displayedAssetMapperBucketKey = bucketKey;
   const settings = assetMapperSettings[bucketKey];
   document.getElementById('orientation').value = settings.orientation;
   document.getElementById('shieldY').value = settings.shieldY;
@@ -729,13 +732,10 @@ updateChassisPresetVisibility();
 
 ['orientation', 'shieldY', 'shieldScale', 'keyThresh', 'showCrosshair'].forEach(id => {
   const control = document.getElementById(id);
-  control.addEventListener('input', () => {
-    saveVisibleAssetMapperSettings();
-    if (id === 'keyThresh') reprocessBucketSheets(getActiveBucketKey());
-  });
+  control.addEventListener('input', saveVisibleAssetMapperSettings);
   control.addEventListener('change', () => {
     saveVisibleAssetMapperSettings();
-    if (id === 'keyThresh') reprocessBucketSheets(getActiveBucketKey());
+    if (id === 'keyThresh') reprocessBucketSheets(displayedAssetMapperBucketKey);
   });
 });
 
