@@ -8,6 +8,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { ShipLook } from '../../js/modules/accounts/ship-look.ts';
+import type { VisualStyleId } from '../../shared/visual-styles.ts';
 import { campaignEnd } from '../../js/modules/progression/level-planner.ts';
 import { Exhaust } from '../../js/modules/render/exhaust.ts';
 import { FirePresenter } from '../../js/modules/render/fire-presenter.ts';
@@ -20,12 +21,12 @@ import { config, newWorld } from '../helpers/world.ts';
 
 /** A sprite cache that always has the sprite, logging each request into the shared log. */
 class LoggedSprites extends SpriteCache {
-  constructor(readonly log: string[]) {
+  constructor(readonly log: string[], private readonly visualStyle: VisualStyleId = 'modern') {
     super();
   }
 
-  override get style(): 'modern' {
-    return 'modern';
+  override get style(): VisualStyleId {
+    return this.visualStyle;
   }
 
   override get(name: string, color: string): HTMLCanvasElement {
@@ -70,14 +71,21 @@ function armedEndless(): World {
   return w;
 }
 
-function paint(w: World, look: ShipLook): string[] {
+function paint(w: World, look: ShipLook, style: VisualStyleId = 'modern'): string[] {
   const log: string[] = [];
-  const painter = new PlayerPainter(new LoggedSprites(log), new Exhaust(), () => look);
+  const painter = new PlayerPainter(new LoggedSprites(log, style), new Exhaust(), () => look);
   painter.draw({ ctx: loggingContext(log), time: 0, reducedMotion: true }, w, w.player.pos, false);
   return log;
 }
 
 describe('ship layers on the canvas', () => {
+  it('renders Retro as a recolourable pixel hull without requesting ship sprites', () => {
+    const log = paint(armedEndless(), LOOK, 'retro');
+    expect(log).toContain(`fillStyle ${LOOK.hull}`);
+    expect(log.filter((call) => call === 'fillRect').length).toBeGreaterThanOrEqual(8);
+    expect(log.some((call) => call.startsWith('sprite '))).toBe(false);
+  });
+
   it('draws engine, beam weapon, hull, projectile weapon and decal back to front in one transform', () => {
     const log = paint(armedEndless(), LOOK);
     const marks = [
