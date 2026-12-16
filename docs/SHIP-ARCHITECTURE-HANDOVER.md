@@ -214,3 +214,11 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Root cause: `setRange` in `scripts/validate-browser.ts` used an expression-bodied async arrow returning the `void` result of Playwright `evaluate`, violating `@typescript-eslint/no-confusing-void-expression`.
 - Corrected by using a block body and explicitly awaiting `evaluate`. No runtime or shield assertion behavior changed.
 - New CI validation is pending on the correction commit; do not merge until both push and PR workflows pass and the browser shield-opacity assertion is green.
+
+
+### 2026-12-17 — Follow-up lint correction
+
+- The first lint correction fixed the expression-bodied `setRange` callback, but the next CI run on head `76ad011cbae90a75e0cb29bd4cc88f378c72e1f4` still failed at `scripts/validate-browser.ts:239`.
+- Exact remaining violation: the `forEach` callback inside `openAccordion` returned the `void` result of `classList.remove` from an expression body.
+- Changed that callback to a block body. This is a lint-only correction; accordion state behavior is unchanged.
+- New head requires fresh push and PR workflow validation; the PR remains unmerged.
