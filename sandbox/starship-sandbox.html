@@ -300,6 +300,7 @@
     <button type="button" class="acc-head"><span>3. Ship Geometry & Mount Positions</span><span>▼</span></button>
     <div class="acc-body">
       <div style="font-size:10px;color:#94a3b8;">Positions are normalized to ship size. Mirrored mounts stay symmetric.</div>
+      <div class="row"><label for="mountStyle">Mount geometry style</label><select id="mountStyle"><option value="retro">Retro</option><option value="modern">Modern</option><option value="futuristic">Futuristic</option></select></div>
       <div class="row"><label for="mountNoseX">Nose blasters X</label><input type="range" id="mountNoseX" min="-0.5" max="0.5" step="0.01" value="0.22"><span class="val" id="val-mountNoseX">0.22</span></div>
       <div class="row"><label for="mountNoseY">Nose blasters Y</label><input type="range" id="mountNoseY" min="-0.5" max="0.5" step="0.01" value="0.07"><span class="val" id="val-mountNoseY">0.07</span></div>
       <div class="row"><label for="mountWingX">Inner wing X</label><input type="range" id="mountWingX" min="-0.5" max="0.5" step="0.01" value="-0.06"><span class="val" id="val-mountWingX">-0.06</span></div>
@@ -361,7 +362,7 @@
 <script type="module">
 import { stepShipFlight } from '../shared/ship-flight-physics.js';
 import shipFlightConfig from '../data/ship-flight.json';
-import shipAppearanceDefaults from '../data/ship-appearance.json';
+import { shipAppearanceConfig as shipAppearanceDefaults, parseShipAppearanceConfig } from '../shared/ship-appearance.ts';
 import { buildShipPresentation } from '../shared/ship-presentation.ts';
 
 import { beamWeapon as drawBeamWeapon, engine as drawEngine, engineGlow as drawEngineGlow, projectileWeapon as drawProjectileWeapon, shield as drawShipShield } from '../js/modules/render/ship-module-painter.ts';
@@ -528,20 +529,9 @@ function applyAppearanceDefaults() {
     assetMapperSettings[design].shieldScale = shield.scale * 100;
   }
 
-  const retro = shipAppearanceDefaults.mounts.retro;
-  const mountDefaults = {
-    mountNoseX: retro.modules.noseBlasters[0].x,
-    mountNoseY: Math.abs(retro.modules.noseBlasters[0].y),
-    mountWingX: retro.modules.innerWingBlasters[0].x,
-    mountWingY: Math.abs(retro.modules.innerWingBlasters[0].y),
-    mountThirdX: retro.modules.thirdNoseBlaster[0].x,
-    mountEmitterX: retro.modules.noseEmitter[0].x,
-    mountTipX: retro.modules.wingTipLasers[0].x,
-    mountTipY: Math.abs(retro.modules.wingTipLasers[0].y),
-    mountEngineX: retro.engine.x,
-    mountEngineY: retro.engine.y
-  };
-  applyMountSettings(mountDefaults);
+  activeMountStyle = 'retro';
+  document.getElementById('mountStyle').value = activeMountStyle;
+  applyMountSettings(mountSettingsByStyle[activeMountStyle]);
 }
 
 function mirroredMount(x, y) {
@@ -561,7 +551,27 @@ function buildMountTable(settings) {
   };
 }
 
+function mountSettingsFromTable(table) {
+  return {
+    mountNoseX: table.modules.noseBlasters[0].x,
+    mountNoseY: Math.abs(table.modules.noseBlasters[0].y),
+    mountWingX: table.modules.innerWingBlasters[0].x,
+    mountWingY: Math.abs(table.modules.innerWingBlasters[0].y),
+    mountThirdX: table.modules.thirdNoseBlaster[0].x,
+    mountEmitterX: table.modules.noseEmitter[0].x,
+    mountTipX: table.modules.wingTipLasers[0].x,
+    mountTipY: Math.abs(table.modules.wingTipLasers[0].y),
+    mountEngineX: table.engine.x,
+    mountEngineY: table.engine.y
+  };
+}
+const mountSettingsByStyle = Object.fromEntries(
+  Object.entries(shipAppearanceDefaults.mounts).map(([style, table]) => [style, mountSettingsFromTable(table)])
+);
+let activeMountStyle = 'retro';
+
 function buildPresetConfig() {
+  mountSettingsByStyle[activeMountStyle] = readMountSettings();
   const assignments = {};
   Object.keys(sheetCache).forEach(key => {
     assignments[key] = { top: sheetCache[key].top?.name || null };
@@ -578,7 +588,7 @@ function buildPresetConfig() {
       shieldSource: document.getElementById('shieldSource').value
     },
     flight: readFlightSettings(),
-    mounts: readMountSettings(),
+    mounts: mountSettingsByStyle,
     settings: Object.fromEntries(Object.entries(assetMapperSettings).map(([key, value]) => [key, { ...value }])),
     assignments
   };
@@ -620,7 +630,14 @@ function restoreSavedPresetConfig() {
     const savedDesign = legacyDesigns[saved.chassisPreset] || saved.chassisPreset;
     if (Object.hasOwn(PRESET_META, savedDesign)) document.getElementById('chassisPreset').value = savedDesign;
     if (saved.flight) applyFlightSettings(saved.flight);
-    if (saved.mounts) applyMountSettings(saved.mounts);
+    if (saved.mounts) {
+      if (['retro', 'modern', 'futuristic'].every(style => saved.mounts[style])) {
+        Object.assign(mountSettingsByStyle, saved.mounts);
+      } else {
+        for (const style of ['retro', 'modern', 'futuristic']) mountSettingsByStyle[style] = { ...saved.mounts };
+      }
+      applyMountSettings(mountSettingsByStyle[activeMountStyle]);
+    }
     if (saved.appearance) {
       if (/^#[0-9a-f]{6}$/i.test(saved.appearance.hullColor || '')) document.getElementById('hullColor').value = saved.appearance.hullColor;
       if (/^#[0-9a-f]{6}$/i.test(saved.appearance.decalColor || '')) document.getElementById('decalColor').value = saved.appearance.decalColor;
@@ -943,14 +960,30 @@ document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click
   try {
     saveVisibleAssetMapperSettings();
     const design = document.getElementById('chassisPreset').value;
+    const designSources = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' };
+    const designIds = Object.keys(shipAppearanceDefaults.futuristic.sheets);
     const sheets = {};
-    for (const key of ['comet', 'hunter', 'shadow', 'striker', 'thunder']) {
-      const assignment = sheetCache[key].top;
-      if (!assignment?.name || assignment.pendingRestore) throw new Error('Missing processed top-down sheet for ' + key + ' preset.');
+    const orientations = {};
+    const keyThresholds = {};
+    const shields = {};
+    for (const key of designIds) {
+      const sourceKey = designSources[key] || key;
+      const assignment = sheetCache[sourceKey]?.top;
+      if (!assignment?.name || assignment.pendingRestore) throw new Error('Missing processed top-down sheet for ' + sourceKey + ' preset.');
       sheets[key] = assignment.name;
+      orientations[key] = assetMapperSettings[sourceKey].orientation;
+      keyThresholds[key] = assetMapperSettings[sourceKey].keyThresh;
+      const sourceShield = assetMapperSettings[sourceKey];
+      shields[key] = {
+        source: sourceShield.shieldSource,
+        scale: sourceShield.shieldScale / 100,
+        yOffset: sourceShield.shieldY
+      };
     }
-    const mountSettings = readMountSettings();
-    const mountTable = buildMountTable(mountSettings);
+    mountSettingsByStyle[activeMountStyle] = readMountSettings();
+    const mounts = Object.fromEntries(
+      ['retro', 'modern', 'futuristic'].map(style => [style, buildMountTable(mountSettingsByStyle[style])])
+    );
     const gameConfig = {
       version: 1,
       defaults: {
@@ -959,18 +992,10 @@ document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click
         hullColor: document.getElementById('hullColor').value,
         decalColor: document.getElementById('decalNone').checked ? null : document.getElementById('decalColor').value
       },
-      futuristic: {
-        sheets,
-        orientations: Object.fromEntries(['comet', 'hunter', 'shadow', 'striker', 'thunder'].map(key => [key, assetMapperSettings[key].orientation])),
-        keyThresholds: Object.fromEntries(['comet', 'hunter', 'shadow', 'striker', 'thunder'].map(key => [key, assetMapperSettings[key].keyThresh])),
-        shields: Object.fromEntries(['comet', 'hunter', 'shadow', 'striker', 'thunder'].map(key => [key, {
-          source: assetMapperSettings[key].shieldSource,
-          scale: assetMapperSettings[key].shieldScale / 100,
-          yOffset: assetMapperSettings[key].shieldY
-        }]))
-      },
-      mounts: { retro: mountTable, modern: mountTable, futuristic: mountTable }
+      futuristic: { sheets, orientations, keyThresholds, shields },
+      mounts
     };
+    parseShipAppearanceConfig(gameConfig);
     const blob = new Blob([JSON.stringify(gameConfig, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -993,6 +1018,39 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
   if (!file) return;
   try {
     const imported = JSON.parse(await file.text());
+    if (imported.defaults && imported.futuristic && imported.mounts) {
+      const config = parseShipAppearanceConfig(imported);
+      const designSources = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' };
+      const design = config.defaults.futuristicDesign;
+      const sourceDesign = designSources[design] || design;
+      document.getElementById('visualStyle').value = ({ retro: '8bit', modern: '2d', futuristic: '3d' })[config.defaults.visualStyle];
+      document.getElementById('chassisPreset').value = Object.hasOwn(PRESET_META, sourceDesign) ? sourceDesign : 'hunter';
+      document.getElementById('hullColor').value = config.defaults.hullColor;
+      document.getElementById('decalNone').checked = config.defaults.decalColor === null;
+      if (config.defaults.decalColor !== null) document.getElementById('decalColor').value = config.defaults.decalColor;
+      for (const key of ['comet', 'hunter', 'shadow', 'striker', 'thunder']) {
+        const preset = config.futuristic;
+        assetMapperSettings[key].orientation = preset.orientations[key];
+        assetMapperSettings[key].keyThresh = preset.keyThresholds[key];
+        assetMapperSettings[key].shieldSource = preset.shields[key].source;
+        assetMapperSettings[key].shieldScale = preset.shields[key].scale * 100;
+        assetMapperSettings[key].shieldY = preset.shields[key].yOffset;
+        sheetCache[key].top = { name: preset.sheets[key], pendingRestore: true };
+      }
+      for (const style of ['retro', 'modern', 'futuristic']) {
+        mountSettingsByStyle[style] = mountSettingsFromTable(config.mounts[style]);
+      }
+      activeMountStyle = config.defaults.visualStyle;
+      document.getElementById('mountStyle').value = activeMountStyle;
+      applyMountSettings(mountSettingsByStyle[activeMountStyle]);
+      updateChassisPresetVisibility();
+      applyAssetMapperSettings(getActiveBucketKey());
+      restorePendingSheetAssignments();
+      persistPresetConfig();
+      renderFileMapper();
+      document.getElementById('presetConfigStatus').textContent = 'Production appearance settings imported';
+      return;
+    }
     if (imported.version !== PRESET_CONFIG_VERSION || !imported.settings || !imported.assignments) {
       throw new Error('Unsupported or invalid configuration file.');
     }
@@ -1016,7 +1074,14 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
     const importedDesign = importedLegacy[imported.chassisPreset] || imported.chassisPreset;
     if (Object.hasOwn(PRESET_META, importedDesign)) document.getElementById('chassisPreset').value = importedDesign;
     if (imported.flight) applyFlightSettings(imported.flight);
-    if (imported.mounts) applyMountSettings(imported.mounts);
+    if (imported.mounts) {
+      if (['retro', 'modern', 'futuristic'].every(style => imported.mounts[style])) {
+        Object.assign(mountSettingsByStyle, imported.mounts);
+      } else {
+        for (const style of ['retro', 'modern', 'futuristic']) mountSettingsByStyle[style] = { ...imported.mounts };
+      }
+      applyMountSettings(mountSettingsByStyle[activeMountStyle]);
+    }
     if (imported.appearance) {
       if (/^#[0-9a-f]{6}$/i.test(imported.appearance.hullColor || '')) document.getElementById('hullColor').value = imported.appearance.hullColor;
       if (/^#[0-9a-f]{6}$/i.test(imported.appearance.decalColor || '')) document.getElementById('decalColor').value = imported.appearance.decalColor;
@@ -1053,6 +1118,13 @@ document.getElementById('resetPresetConfigBtn').addEventListener('click', () => 
   loadBundledAssets();
   document.getElementById('presetConfigStatus').textContent = 'Saved configuration reset';
   renderFileMapper();
+});
+
+document.getElementById('mountStyle').addEventListener('change', e => {
+  mountSettingsByStyle[activeMountStyle] = readMountSettings();
+  activeMountStyle = e.target.value;
+  applyMountSettings(mountSettingsByStyle[activeMountStyle]);
+  persistPresetConfig();
 });
 
 document.getElementById('chassisPreset').addEventListener('change', e => {

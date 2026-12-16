@@ -35,6 +35,30 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.53.2] - 2026-12-16
+
+#### Features & Architecture (v0.53.2)
+
+- **[FEAT] Sandbox Appearance Schema and Mount Geometry Parity**
+  (`sandbox/starship-sandbox.html`, `shared/ship-appearance.ts`)
+  - **Mechanism**: export all nine production Futuristic design IDs by resolving
+    aliases to their five canonical sprite sheets; validate exported JSON with
+    the production Zod schema. Import production appearance JSON directly and
+    edit independent mount geometry for Retro, Modern and Futuristic styles.
+  - **Verification**: `tests/unit/ship-appearance.test.ts`.
+
+#### Pathologies & Remediations (v0.53.2)
+
+- **[PATHOLOGY-NEW] Sandbox Export Omitted Futuristic Design Aliases**
+  (`sandbox/starship-sandbox.html`, `tests/unit/ship-appearance.test.ts`)
+  - **Symptom / Recognition**: exported appearance JSON included only five
+    design keys although the production schema requires all nine.
+  - **Root Cause**: the sandbox exporter enumerated sprite-sheet presets rather
+    than the canonical production design IDs.
+  - **Remediation**: resolve alias designs to their canonical sheets and copy
+    each preset's orientation, key threshold and shield settings.
+  - **Verification**: production-schema parsing and all-design map assertions.
+
 ### [v0.53.1] - 2026-12-15
 
 #### Pathologies & Remediations (v0.53.1)
