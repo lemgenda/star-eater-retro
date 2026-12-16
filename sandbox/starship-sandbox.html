@@ -277,6 +277,15 @@
         <button type="button" class="btn sec" id="exportPngBtn">Download Transparent PNGs</button>
         <button type="button" class="btn sec" id="exportSvgBtn">Export 2D SVG</button>
       </div>
+      <div class="btn-row">
+        <button type="button" class="btn" id="exportPresetConfigBtn">Export Preset Config</button>
+        <button type="button" class="btn sec" id="importPresetConfigBtn">Import Preset Config</button>
+        <input type="file" id="presetConfigInput" accept="application/json,.json" style="display:none;">
+      </div>
+      <div class="row" style="justify-content:flex-start;">
+        <button type="button" class="btn sec" id="resetPresetConfigBtn">Reset Saved Config</button>
+        <span id="presetConfigStatus" role="status" aria-live="polite" style="font-size:10px;color:#94a3b8;"></span>
+      </div>
       <div id="file-list"><div style="color:#64748b;padding:4px;">Pick your /assets folder to auto-map sheets...</div></div>
     </div>
   </div>
@@ -419,6 +428,88 @@ const sheetCache = {
 };
 const loadedFiles = [];
 
+const PRESET_CONFIG_VERSION = 1;
+const PRESET_CONFIG_STORAGE_KEY = 'star-eater-sandbox-preset-config-v1';
+
+function buildPresetConfig() {
+  const assignments = {};
+  Object.keys(sheetCache).forEach(key => {
+    assignments[key] = {};
+    ['top', 'left', 'right'].forEach(slot => {
+      assignments[key][slot] = sheetCache[key][slot]?.name || null;
+    });
+  });
+  return {
+    version: PRESET_CONFIG_VERSION,
+    exportedAt: new Date().toISOString(),
+    visualStyle: document.getElementById('visualStyle').value,
+    chassisPreset: document.getElementById('chassisPreset').value,
+    settings: Object.fromEntries(Object.entries(assetMapperSettings).map(([key, value]) => [key, { ...value }])),
+    assignments
+  };
+}
+
+function persistPresetConfig() {
+  try {
+    localStorage.setItem(PRESET_CONFIG_STORAGE_KEY, JSON.stringify(buildPresetConfig()));
+    const status = document.getElementById('presetConfigStatus');
+    if (status) status.textContent = 'Saved locally';
+  } catch (error) {
+    console.warn('Could not save preset configuration', error);
+    const status = document.getElementById('presetConfigStatus');
+    if (status) status.textContent = 'Local save unavailable';
+  }
+}
+
+function restoreSavedPresetConfig() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PRESET_CONFIG_STORAGE_KEY) || 'null');
+    if (!saved || saved.version !== PRESET_CONFIG_VERSION) return;
+    Object.keys(ASSET_MAPPER_DEFAULTS).forEach(key => {
+      const incoming = saved.settings?.[key];
+      if (incoming) {
+        assetMapperSettings[key] = {
+          orientation: incoming.orientation === 'up' ? 'up' : 'down',
+          shieldY: Number.isFinite(Number(incoming.shieldY)) ? Math.max(-60, Math.min(60, Number(incoming.shieldY))) : 0,
+          shieldScale: Number.isFinite(Number(incoming.shieldScale)) ? Math.max(80, Math.min(200, Number(incoming.shieldScale))) : 145,
+          keyThresh: Number.isFinite(Number(incoming.keyThresh)) ? Math.max(0, Math.min(80, Number(incoming.keyThresh))) : 24,
+          showCrosshair: Boolean(incoming.showCrosshair)
+        };
+      }
+      ['top', 'left', 'right'].forEach(slot => {
+        const name = saved.assignments?.[key]?.[slot];
+        if (typeof name === 'string') sheetCache[key][slot] = { name, pendingRestore: true };
+      });
+    });
+    if (['3d', '2d', '8bit'].includes(saved.visualStyle)) document.getElementById('visualStyle').value = saved.visualStyle;
+    if (['white', 'black', 'cherry', 'blue'].includes(saved.chassisPreset)) document.getElementById('chassisPreset').value = saved.chassisPreset;
+  } catch (error) {
+    console.warn('Could not restore saved preset configuration', error);
+  }
+}
+
+function restorePendingSheetAssignments() {
+  Object.keys(sheetCache).forEach(bucketKey => {
+    ['top', 'left', 'right'].forEach(slot => {
+      const assignment = sheetCache[bucketKey][slot];
+      if (!assignment?.pendingRestore) return;
+      const source = loadedFiles.find(entry => entry.name === assignment.name);
+      if (!source) return;
+      assignment.pendingRestore = false;
+      processSheetWithCellCenters(source.img, assetMapperSettings[bucketKey].keyThresh).then(processed => {
+        processed.name = source.name;
+        sheetCache[bucketKey][slot] = processed;
+        if (getActiveBucketKey() === bucketKey) renderFileMapper();
+      }).catch(error => {
+        assignment.pendingRestore = true;
+        console.error('Could not restore assigned sprite sheet', source.name, error);
+      });
+    });
+  });
+}
+
+restoreSavedPresetConfig();
+
 function getActiveBucketKey() {
   const vs = document.getElementById('visualStyle').value;
   if (vs === '8bit') return '8bit';
@@ -438,6 +529,7 @@ function saveVisibleAssetMapperSettings() {
   settings.shieldScale = Number(document.getElementById('shieldScale').value);
   settings.keyThresh = Number(document.getElementById('keyThresh').value);
   settings.showCrosshair = document.getElementById('showCrosshair').checked;
+  persistPresetConfig();
 }
 
 function applyAssetMapperSettings(bucketKey) {
@@ -601,6 +693,7 @@ function renderFileMapper() {
       processSheetWithCellCenters(entry.img, thresh).then(processed => {
         processed.name = entry.name;
         sheetCache[bucketKey][slot] = processed;
+        persistPresetConfig();
         renderFileMapper();
       }).catch(error => console.error('Failed to process sprite sheet', entry.name, error));
     });
@@ -619,12 +712,14 @@ function handleIncomingFiles(fileList) {
         const entry = { name: file.name, img };
         if (existingIdx >= 0) loadedFiles[existingIdx] = entry;
         else loadedFiles.push(entry);
+        restorePendingSheetAssignments();
 
         const { bucket, slot } = classifyFileName(file.name);
         const thresh = assetMapperSettings[bucket].keyThresh;
         processSheetWithCellCenters(img, thresh).then(processed => {
           processed.name = file.name;
           sheetCache[bucket][slot] = processed;
+          persistPresetConfig();
           renderFileMapper();
         }).catch(error => console.error('Failed to process uploaded sprite sheet', file.name, error));
       };
@@ -687,6 +782,7 @@ function loadBundledAssets() {
       const existingIdx = loadedFiles.findIndex(file => file.name === name);
       if (existingIdx >= 0) loadedFiles[existingIdx] = entry;
       else loadedFiles.push(entry);
+      restorePendingSheetAssignments();
       pending.push(entry);
       scheduleNextAsset();
     };
@@ -701,6 +797,76 @@ document.getElementById('folderInput').addEventListener('change', e => handleInc
 document.getElementById('filesInput').addEventListener('change', e => handleIncomingFiles(e.target.files));
 
 loadBundledAssets();
+
+document.getElementById('exportPresetConfigBtn').addEventListener('click', () => {
+  saveVisibleAssetMapperSettings();
+  const blob = new Blob([JSON.stringify(buildPresetConfig(), null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'star-eater-preset-config.json';
+  link.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById('importPresetConfigBtn').addEventListener('click', () => {
+  document.getElementById('presetConfigInput').click();
+});
+
+document.getElementById('presetConfigInput').addEventListener('change', async event => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  try {
+    const imported = JSON.parse(await file.text());
+    if (imported.version !== PRESET_CONFIG_VERSION || !imported.settings || !imported.assignments) {
+      throw new Error('Unsupported or invalid configuration file.');
+    }
+    Object.keys(ASSET_MAPPER_DEFAULTS).forEach(key => {
+      const incoming = imported.settings[key];
+      if (incoming) {
+        assetMapperSettings[key] = {
+          orientation: incoming.orientation === 'up' ? 'up' : 'down',
+          shieldY: Number.isFinite(Number(incoming.shieldY)) ? Math.max(-60, Math.min(60, Number(incoming.shieldY))) : 0,
+          shieldScale: Number.isFinite(Number(incoming.shieldScale)) ? Math.max(80, Math.min(200, Number(incoming.shieldScale))) : 145,
+          keyThresh: Number.isFinite(Number(incoming.keyThresh)) ? Math.max(0, Math.min(80, Number(incoming.keyThresh))) : 24,
+          showCrosshair: Boolean(incoming.showCrosshair)
+        };
+      }
+      ['top', 'left', 'right'].forEach(slot => {
+        const name = imported.assignments[key]?.[slot];
+        sheetCache[key][slot] = typeof name === 'string' ? { name, pendingRestore: true } : null;
+      });
+    });
+    if (['3d', '2d', '8bit'].includes(imported.visualStyle)) document.getElementById('visualStyle').value = imported.visualStyle;
+    if (['white', 'black', 'cherry', 'blue'].includes(imported.chassisPreset)) document.getElementById('chassisPreset').value = imported.chassisPreset;
+    updateChassisPresetVisibility();
+    applyAssetMapperSettings(getActiveBucketKey());
+    restorePendingSheetAssignments();
+    persistPresetConfig();
+    renderFileMapper();
+    document.getElementById('presetConfigStatus').textContent = 'Configuration imported';
+  } catch (error) {
+    alert('Could not import configuration: ' + error.message);
+  } finally {
+    event.target.value = '';
+  }
+});
+
+document.getElementById('resetPresetConfigBtn').addEventListener('click', () => {
+  if (!confirm('Reset saved settings and sheet assignments to defaults?')) return;
+  localStorage.removeItem(PRESET_CONFIG_STORAGE_KEY);
+  Object.keys(ASSET_MAPPER_DEFAULTS).forEach(key => {
+    assetMapperSettings[key] = { ...ASSET_MAPPER_DEFAULTS[key] };
+    sheetCache[key] = { top: null, left: null, right: null };
+  });
+  document.getElementById('visualStyle').value = '3d';
+  document.getElementById('chassisPreset').value = 'white';
+  updateChassisPresetVisibility();
+  applyAssetMapperSettings('white');
+  loadBundledAssets();
+  document.getElementById('presetConfigStatus').textContent = 'Saved configuration reset';
+  renderFileMapper();
+});
 
 document.getElementById('chassisPreset').addEventListener('change', e => {
   saveVisibleAssetMapperSettings();
@@ -730,8 +896,11 @@ document.getElementById('visualStyle').addEventListener('change', () => {
   updateChassisPresetVisibility();
   applyAssetMapperSettings(getActiveBucketKey());
   renderFileMapper();
+  persistPresetConfig();
 });
 updateChassisPresetVisibility();
+applyAssetMapperSettings(getActiveBucketKey());
+persistPresetConfig();
 
 ['orientation', 'shieldY', 'shieldScale', 'keyThresh', 'showCrosshair'].forEach(id => {
   const control = document.getElementById(id);
