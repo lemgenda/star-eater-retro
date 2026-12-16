@@ -254,16 +254,6 @@
   <div class="acc-item open">
     <button type="button" class="acc-head"><span>2. Asset Mapper & Auto-Center</span><span>▼</span></button>
     <div class="acc-body">
-      <div class="btn-row">
-        <label class="btn" style="cursor:pointer;">
-          Pick /assets Folder
-          <input type="file" id="folderInput" webkitdirectory directory multiple style="display:none;">
-        </label>
-        <label class="btn sec" style="cursor:pointer;">
-          Pick Files
-          <input type="file" id="filesInput" accept="image/*" multiple style="display:none;">
-        </label>
-      </div>
       <div class="row">
         <label for="orientation">Sheet Orientation</label>
         <select id="orientation">
@@ -291,23 +281,16 @@
         <input type="checkbox" id="showCrosshair">
       </div>
       <div class="btn-row">
-        <button type="button" class="btn sec" id="exportPngBtn">Download Transparent PNGs</button>
-        <button type="button" class="btn sec" id="exportSvgBtn">Export 2D SVG</button>
-      </div>
-      <div class="btn-row">
         <button type="button" class="btn" id="exportPresetConfigBtn">Export Workbench Config</button>
         <button type="button" class="btn sec" id="exportGameFlightConfigBtn">Export Game Flight Settings</button>
-        <button type="button" class="btn sec" id="importPresetConfigBtn">Import Preset Config</button>
-        <input type="file" id="presetConfigInput" accept="application/json,.json" style="display:none;">
-      </div>
-      <div class="btn-row">
         <button type="button" class="btn sec" id="exportGameAppearanceConfigBtn">Export Game Appearance Settings</button>
       </div>
-      <div class="row" style="justify-content:flex-start;">
-        <button type="button" class="btn sec" id="resetPresetConfigBtn">Reset Saved Config</button>
+      <div class="btn-row">
+        <button type="button" class="btn sec" id="importPresetConfigBtn">Import</button>
+        <input type="file" id="presetConfigInput" accept="application/json,.json" style="display:none;">
+        <button type="button" class="btn sec" id="resetPresetConfigBtn">Reset</button>
         <span id="presetConfigStatus" role="status" aria-live="polite" style="font-size:10px;color:#94a3b8;"></span>
       </div>
-      <div id="file-list"><div style="color:#64748b;padding:4px;">Pick your /assets folder to auto-map sheets...</div></div>
     </div>
   </div>
 
@@ -955,9 +938,6 @@ function loadBundledAssets() {
   });
 }
 
-document.getElementById('folderInput').addEventListener('change', e => handleIncomingFiles(e.target.files));
-document.getElementById('filesInput').addEventListener('change', e => handleIncomingFiles(e.target.files));
-
 loadBundledAssets();
 
 document.getElementById('exportPresetConfigBtn').addEventListener('click', () => {
@@ -1155,33 +1135,6 @@ MOUNT_CONTROL_IDS.forEach(id => {
     saveVisibleAssetMapperSettings();
     if (id === 'keyThresh') reprocessBucketSheets(displayedAssetMapperBucketKey);
   });
-});
-
-document.getElementById('exportPngBtn').addEventListener('click', () => {
-  if (!loadedFiles.length) return;
-  loadedFiles.forEach((entry, idx) => {
-    const { bucket } = classifyFileName(entry.name);
-    const thresh = assetMapperSettings[bucket].keyThresh;
-    setTimeout(() => {
-      processSheetWithCellCenters(entry.img, thresh).then(proc => {
-        const a = document.createElement('a');
-        a.download = entry.name.replace(/\.[^.]+$/, '') + '.png';
-        a.href = proc.canvas.toDataURL('image/png');
-        a.click();
-      }).catch(error => console.error('Failed to export sprite sheet', entry.name, error));
-    }, idx * 250);
-  });
-});
-
-document.getElementById('exportSvgBtn').addEventListener('click', () => {
-  const hull = document.getElementById('hullColor').value;
-  const decal = document.getElementById('decalNone').checked ? hull : document.getElementById('decalColor').value;
-  const svg = buildModern2DSvg(hull, decal);
-  const blob = new Blob([svg], { type: 'image/svg+xml' });
-  const a = document.createElement('a');
-  a.download = 'starship-2d-modular.svg';
-  a.href = URL.createObjectURL(blob);
-  a.click();
 });
 
 const arena = document.getElementById('arena');
