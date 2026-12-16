@@ -105,8 +105,8 @@ describe('shared ship presentation contract', () => {
 
   it('resolves unlocked weapon modules through the shared configured mount table', () => {
     const projectile = buildShipPresentation(input()).find((layer) => layer.id === 'projectileWeapon');
-    expect(projectile).toBeDefined();
-    const points = positionedShipModules(projectile!, MOUNTS, 100)
+    if (!projectile) throw new Error('Projectile presentation layer is missing');
+    const points = positionedShipModules(projectile, MOUNTS, 100)
       .filter((point) => point.id === 'noseBlasters' || point.id === 'innerWingBlasters');
     expect(points).toEqual([
       { id: 'noseBlasters', variation: 6, x: 22, y: -7 },
