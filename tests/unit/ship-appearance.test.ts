@@ -1,10 +1,9 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
+import { shipAppearanceConfig, parseShipAppearanceConfig } from '../../shared/ship-appearance.ts';
 import { VISUAL_STYLE_IDS, DEFAULT_VISUAL_STYLE } from '../../shared/visual-styles.ts';
 import { DEFAULT_FUTURISTIC_SHIP_DESIGN, FUTURISTIC_SHIP_DESIGN_IDS } from '../../shared/ship-designs.ts';
-import { parseShipAppearanceConfig } from '../../shared/ship-appearance.ts';
 
 describe('shared ship appearance configuration', () => {
   it('loads the versioned sandbox-authored defaults', () => {
