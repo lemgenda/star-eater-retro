@@ -79,4 +79,15 @@ describe('shared ship flight physics', () => {
     expect(next.angularVelocity).toBeCloseTo(-sandboxSettings.turnSpeed);
     expect(next.angle).toBeCloseTo(-sandboxSettings.turnSpeed * 0.1);
   });
+  it('uses the configured reverse-thrust ratio', () => {
+    const next = stepShipFlight(
+      { angle: 0, angularVelocity: 0, vx: 100, vy: 0 },
+      { steer: 0, thrust: 0, brake: 1 },
+      { ...sandboxSettings, brakeRatio: 0.5 },
+      1 / 60,
+    );
+
+    expect(next.brakeOutput).toBeCloseTo(0.5);
+  });
+
 });
