@@ -1680,7 +1680,7 @@ function loop(now) {
     const shieldTint = vStyle === '8bit' ? hullColor : decalColor;
     cssShield.style.border = shieldLine + 'px solid ' + shieldTint;
     cssShield.style.opacity = String(shieldHealth);
-    cssShield.style.boxShadow = vStyle === '8bit' ? 'none' : '0 0 14px ' + shieldTint + ', inset 0 0 10px ' + shieldTint + ';
+    cssShield.style.boxShadow = vStyle === '8bit' ? 'none' : '0 0 14px ' + shieldTint + ', inset 0 0 10px ' + shieldTint;
   } else {
     cssShield.style.display = 'none';
   }
