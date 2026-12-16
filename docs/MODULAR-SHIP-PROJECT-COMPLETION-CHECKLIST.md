@@ -89,8 +89,8 @@ Use `docs/assets/asset-generation-briefs.md`; add every delivered asset to the m
 - [x] Reconcile the asset inventory README totals with the current 325-file manifest.
 - [x] Document the 107 manifest entries with unrecorded licence/provenance: 75 sound files and 32 badge icons.
 - [x] Add tests that keep every unrecorded licence flagged for owner review.
-- [ ] Review all 31 `adapt` entries and any `unused`, `duplicate`, or `referenced` assets against current usage.
-- [ ] Refresh the detailed asset catalogue and usage map to match the current manifest and style loaders.
+- [x] Review all 31 `adapt` entries and the manifest's `unused`, `duplicate`, and `referenced` groups against current code; the two unused entries are font licence texts, the duplicate is the HUD top-star SVG, and the 32 badge icons are loaded by the stats panel but still lack recorded provenance.
+- [x] Regenerate the detailed asset catalogue from the current manifest and refresh the usage map for the active-style registry, badge icons, Futuristic ship sheets, audio loaders and code-drawn presentation.
 - [ ] Record owner decisions and supporting licence/source evidence; do not mark assets cleared based on assumptions.
 
 ## 7. Validation and release gates
