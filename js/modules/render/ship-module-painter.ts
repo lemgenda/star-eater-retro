@@ -156,19 +156,25 @@ export function shield(
   ctx.save();
   ctx.beginPath();
   ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-  if (style === 'retro') {
-    ctx.strokeStyle = withAlpha(hull, health * dim);
-    ctx.lineWidth = Math.max(1, Math.round(grow(layer.variation, 2, 7) * health));
-    ctx.stroke();
-  } else {
-    const brightness = style === 'modern' ? 0.82 + pulse * 0.12 : 0.9;
-    ctx.strokeStyle = withAlpha(hull, health * dim * brightness);
-    ctx.lineWidth = Math.max(1, grow(layer.variation, 2.5, 8) * health);
-    if (style === 'modern') {
-      ctx.shadowColor = hull;
-      ctx.shadowBlur = f.reducedMotion ? 0 : 5 + (pulse + 1) * 2;
-    }
-    ctx.stroke();
+  const baseWidth =
+    style === 'retro'
+      ? Math.max(1, Math.round(grow(layer.variation, 2, 7) * health))
+      : Math.max(1, grow(layer.variation, 2.5, 8) * health);
+  const glowAlpha = health * dim * (style === 'modern' ? 0.82 + pulse * 0.12 : style === 'retro' ? 1 : 0.9);
+  // Keep the hull-coloured outer glow and the light inner rim as distinct
+  // passes. The rim preserves shield readability on very dark custom hulls.
+  ctx.strokeStyle = glowAlpha >= 1 ? hull : withAlpha(hull, glowAlpha);
+  ctx.lineWidth = baseWidth;
+  if (style === 'modern') {
+    ctx.shadowColor = hull;
+    ctx.shadowBlur = f.reducedMotion ? 0 : 5 + (pulse + 1) * 2;
   }
+  ctx.stroke();
+
+  ctx.shadowBlur = 0;
+  ctx.shadowColor = 'transparent';
+  ctx.strokeStyle = health * dim >= 1 ? SHIELD_RIM : withAlpha(SHIELD_RIM, health * dim);
+  ctx.lineWidth = Math.max(1, Math.min(baseWidth * 0.4, style === 'retro' ? 2 : 2.5));
+  ctx.stroke();
   ctx.restore();
 }
