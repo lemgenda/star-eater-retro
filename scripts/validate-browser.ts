@@ -154,6 +154,40 @@ async function sandbox(browser: Browser): Promise<void> {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   const page = await context.newPage();
   watch(page, label);
+  await page.addInitScript(() => {
+    const proto = CanvasRenderingContext2D.prototype;
+    const stacks = new WeakMap<CanvasRenderingContext2D, number[]>();
+    const turns = new WeakMap<CanvasRenderingContext2D, number>();
+    const save = proto.save;
+    const restore = proto.restore;
+    const rotate = proto.rotate;
+    const drawImage = proto.drawImage;
+    proto.save = function () {
+      const stack = stacks.get(this) ?? [];
+      stack.push(turns.get(this) ?? 0);
+      stacks.set(this, stack);
+      return save.call(this);
+    };
+    proto.restore = function () {
+      const stack = stacks.get(this) ?? [];
+      turns.set(this, stack.pop() ?? 0);
+      return restore.call(this);
+    };
+    proto.rotate = function (angle: number) {
+      turns.set(this, (turns.get(this) ?? 0) + 1);
+      return rotate.call(this, angle);
+    };
+    proto.drawImage = function (image: CanvasImageSource, ...args: number[]) {
+      if (image instanceof HTMLCanvasElement) {
+        const target = window as unknown as { __shipDrawRotations?: number[] };
+        const rotations = target.__shipDrawRotations ?? [];
+        rotations.push(turns.get(this) ?? 0);
+        if (rotations.length > 1200) rotations.splice(0, rotations.length - 1200);
+        target.__shipDrawRotations = rotations;
+      }
+      return drawImage.call(this, image, ...args);
+    };
+  });
   try {
     await page.goto(`${origin}/sandbox/starship-sandbox.html`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 15, { timeout: 30000 });
@@ -175,6 +209,13 @@ async function sandbox(browser: Browser): Promise<void> {
       await setRange('shieldScale', preset === 'cherry' ? '160' : '145');
       await page.locator('#showCrosshair').setChecked(preset === 'black');
       await page.locator('#orientation').dispatchEvent('change');
+      await page.evaluate(() => { (window as unknown as { __shipDrawRotations: number[] }).__shipDrawRotations.length = 0; });
+      await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6);
+      const rotations = await page.evaluate(() => (window as unknown as { __shipDrawRotations: number[] }).__shipDrawRotations.slice(-6));
+      const expectedRotations = orientation === 'up'
+        ? preset === 'black' ? [1, 2, 1, 1, 1, 2] : [1, 2, 1, 1, 1, 1]
+        : preset === 'black' ? [1, 1, 1, 1, 1, 2] : [1, 1, 1, 1, 1, 1];
+      await check(JSON.stringify(rotations) === JSON.stringify(expectedRotations), `${preset} orientation should rotate only the hull (and the Black shield's documented 180-degree correction); observed ${JSON.stringify(rotations)}.`);
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
     }
 
