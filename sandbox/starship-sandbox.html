@@ -1754,7 +1754,8 @@ function loop(now) {
         ctx.save();
         ctx.globalCompositeOperation = 'screen';
         const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
-        ctx.globalAlpha = 0.65 * shieldHealth;
+        // Match production PlayerPainter: sprite opacity equals current shield integrity.
+        ctx.globalAlpha = shieldHealth;
         // The Futuristic Black preset uses a shield sprite facing the opposite direction.
         if (bucketKey === 'shadow') ctx.rotate(Math.PI);
         drawSlicedLayer(activeSheet, 1, presentationById.shield.variation - 1, hullSize * shieldScale, shieldY, mirrorX);
