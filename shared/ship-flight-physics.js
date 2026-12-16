@@ -6,7 +6,7 @@
 /**
  * @typedef {{ angle: number, angularVelocity: number, vx: number, vy: number, bank?: number }} FlightState
  * @typedef {{ steer: number, thrust: number, brake: number }} FlightInput
- * @typedef {{ turnSpeed: number, spinInertia: number, zeroG: boolean, driftPct: number, acceleration: number, maxSpeed: number, gravityX?: number, gravityY?: number }} FlightSettings
+ * @typedef {{ turnSpeed: number, spinInertia: number, zeroG: boolean, driftPct: number, acceleration: number, brakeRatio?: number, maxSpeed: number, gravityX?: number, gravityY?: number }} FlightSettings
  */
 
 /**
@@ -17,7 +17,7 @@
  * @param {FlightInput} input
  * @param {FlightSettings} settings
  * @param {number} dt
- * @returns {FlightState & { bank: number, thrustOutput: number }}
+ * @returns {FlightState & { bank: number, thrustOutput: number, brakeOutput: number }}
  */
 export function stepShipFlight(state, input, settings, dt) {
   const steer = Math.max(-1, Math.min(1, input.steer));
@@ -34,7 +34,8 @@ export function stepShipFlight(state, input, settings, dt) {
   const angle = state.angle + angularVelocity * dt;
   const previousBank = state.bank ?? 0;
   const bank = previousBank + (steer - previousBank) * 10 * dt;
-  const drive = input.thrust - input.brake * 0.8;
+  const brakeRatio = settings.brakeRatio ?? 0.8;
+  const drive = input.thrust - input.brake * brakeRatio;
   const cos = Math.cos(angle);
   const sin = Math.sin(angle);
   let vx = state.vx + (cos * drive * settings.acceleration + (settings.gravityX ?? 0)) * dt;
