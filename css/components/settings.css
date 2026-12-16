@@ -74,18 +74,19 @@
   border: 1px solid var(--surface-2);
   border-radius: var(--radius);
   background: var(--bg);
+  box-shadow: var(--style-frame-shadow);
 }
 
 .hangar-section-title {
   color: var(--accent);
-  font-family: var(--font-readable);
-  font-size: 1.05rem;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
 }
 
 .hangar-section-uses {
   color: var(--muted);
-  font-family: var(--font-readable);
-  font-size: 0.9rem;
+  font-family: var(--font-ui);
+  font-size: 0.55rem;
 }
 
 .hangar-track-grid {
@@ -100,16 +101,18 @@
   border: 1px solid var(--surface-2);
   border-radius: var(--radius);
   background: var(--surface);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 16rem;
 }
 
 .hangar-track-title,
 .hangar-milestone h4 {
   margin: 0 0 0.6rem;
   color: var(--text);
-  font-family: var(--font-readable);
-  font-size: 1rem;
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.8;
 }
 
 .hangar-metrics {
@@ -117,9 +120,9 @@
   grid-template-columns: minmax(6rem, 0.75fr) minmax(0, 1.25fr);
   gap: 0.35rem 0.75rem;
   margin: 0;
-  font-family: var(--font-readable);
+  font-family: var(--font-ui);
   font-size: 0.9rem;
-  line-height: 1.45;
+  line-height: 1.8;
 }
 
 .hangar-metrics dt {
@@ -147,7 +150,7 @@
   padding: 0.65rem;
   border: 1px solid var(--surface-2);
   border-radius: var(--radius);
-  font-family: var(--font-readable);
+  font-family: var(--font-ui);
   font-size: 0.9rem;
   line-height: 1.45;
 }
@@ -232,11 +235,90 @@
 }
 
 #dlg-hangar .modal-body > p {
-  font-family: var(--font-readable);
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  line-height: 1.9;
 }
 
 .intro-account-label:empty {
   display: none;
+}
+
+/* Achievements: pixel-framed collectible cards, with a clear showcase selection state. */
+.badge-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 0.65rem;
+}
+
+.badge-list li {
+  min-width: 0;
+  border: 2px solid var(--surface-2);
+  background: var(--bg);
+  box-shadow: var(--style-frame-shadow);
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.badge-list label {
+  min-height: 5.5rem;
+  padding: 0.65rem;
+  grid-template-columns: 1.25rem 2.75rem minmax(0, 1fr);
+  gap: 0.35rem 0.55rem;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 0.55rem;
+  line-height: 1.8;
+}
+
+.badge-list input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.badge-list img {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.2rem;
+  border: 1px solid var(--surface-2);
+  background: var(--surface);
+  image-rendering: pixelated;
+}
+
+.badge-list strong {
+  align-self: end;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.badge-list small {
+  align-self: start;
+  color: var(--muted);
+  font-size: 0.45rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.badge-list li:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.badge-list li:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.badge-locked {
+  opacity: 0.72;
+}
+
+.badge-locked label {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-list li {
+    transition: none;
+  }
 }
