@@ -39,9 +39,8 @@ describe('Futuristic ship sheets', () => {
       expect(sheets.get(design), `${design} should resolve to a processed sheet`).not.toBeNull();
     }
     expect(FakeImage.instances).toHaveLength(FUTURISTIC_SHIP_DESIGN_IDS.length);
-    expect(FakeImage.instances.map((image) => image.src)).toEqual(
-      FUTURISTIC_SHIP_DESIGN_IDS.map((design) => expect.stringContaining(shipAppearanceConfig.futuristic.sheets[design])),
-    );
+    const expectedFiles = FUTURISTIC_SHIP_DESIGN_IDS.map((design) => shipAppearanceConfig.futuristic.sheets[design]);
+    expect(FakeImage.instances.every((image, index) => image.src.includes(expectedFiles[index] ?? ''))).toBe(true);
   });
 
   it('draws each independently progressed component from its own row and upgrade column', () => {
@@ -54,7 +53,10 @@ describe('Futuristic ship sheets', () => {
       gridH: 60,
       centers: Array.from({ length: 6 }, () => Array.from({ length: 10 }, () => ({ ox: 0, oy: 0 }))),
     };
-    const drawImage = vi.fn();
+    const sourceRects: number[][] = [];
+    const drawImage = vi.fn((...args: [CanvasImageSource, number, number, number, number, number, number, number, number]) => {
+      sourceRects.push(args.slice(1, 5));
+    });
     const context = { drawImage, save: vi.fn(), restore: vi.fn() } as unknown as CanvasRenderingContext2D;
     const components = [
       { row: 2, variation: 10 }, // engine
@@ -65,7 +67,7 @@ describe('Futuristic ship sheets', () => {
       { row: 1, variation: 7 }, // shield
     ];
     for (const component of components) drawFuturisticSheetLayer(context, sheet, component.row, component.variation, 50);
-    expect(drawImage.mock.calls.map((call) => call.slice(1, 5))).toEqual([
+    expect(sourceRects).toEqual([
       [100, 40, 10, 10],
       [40, 20, 10, 10],
       [60, 50, 10, 10],
