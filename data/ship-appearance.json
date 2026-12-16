@@ -35,6 +35,12 @@
       "blue": "down",
       "cherry": "down"
     },
+    "keyThresholds": {
+      "white": 24,
+      "black": 24,
+      "blue": 24,
+      "cherry": 24
+    },
     "shield": {
       "source": "sprite",
       "scale": 1.08,
