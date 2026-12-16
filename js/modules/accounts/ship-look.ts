@@ -24,7 +24,7 @@ export interface ShipLook {
 
 export function loadShipLook(storage: StoragePort): ShipLook {
   const cached = storage.read(STORAGE_KEYS.shipLook, cachedSchema);
-  if (cached === undefined || cached.useDefaults) {
+  if (cached === null || cached.useDefaults) {
     return {
       hull: shipAppearanceConfig.defaults.hullColor,
       decal: shipAppearanceConfig.defaults.decalColor,
