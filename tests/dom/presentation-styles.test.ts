@@ -13,7 +13,7 @@ import { Effects } from '../../js/modules/render/effects.ts';
 import { Renderer } from '../../js/modules/render/renderer.ts';
 import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
-import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, pixelGridOf } from '../../shared/visual-styles.ts';
+import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
 import { botInput } from '../helpers/bot.ts';
 import { installCanvas, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { newWorld, run } from '../helpers/world.ts';
