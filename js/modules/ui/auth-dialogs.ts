@@ -146,6 +146,8 @@ export class AuthDialogs {
     try {
       if (link.purpose === 'reset') {
         this.#resetToken = link.token;
+        const username = byId('reset-username', HTMLInputElement);
+        username.value = this.#value('forgot-email') || this.#value('login-email');
         this.#open(this.#reset);
         return;
       }
