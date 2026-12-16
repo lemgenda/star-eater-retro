@@ -395,9 +395,19 @@ const PRESET_META = {
   blue:   { hull: '#1d4ed8', decal: '#f97316', orient: 'down' }
 };
 
-// Sheet orientation is remembered independently for each chassis preset.
-const presetOrientations = Object.fromEntries(
-  Object.entries(PRESET_META).map(([key, meta]) => [key, meta.orient])
+// Every Asset Mapper setting is isolated by the active asset preset/bucket.
+const ASSET_MAPPER_DEFAULTS = {
+  white:  { orientation: 'down', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
+  black:  { orientation: 'down', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
+  cherry: { orientation: 'down', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
+  blue:   { orientation: 'down', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false },
+  '8bit': { orientation: 'down', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false }
+};
+const assetMapperSettings = Object.fromEntries(
+  Object.entries(ASSET_MAPPER_DEFAULTS).map(([key, value]) => [key, { ...value }])
+);
+const assetMapperRevisions = Object.fromEntries(
+  Object.keys(ASSET_MAPPER_DEFAULTS).map(key => [key, 0])
 );
 
 const sheetCache = {
@@ -413,6 +423,48 @@ function getActiveBucketKey() {
   const vs = document.getElementById('visualStyle').value;
   if (vs === '8bit') return '8bit';
   return document.getElementById('chassisPreset').value;
+}
+
+function getActiveAssetMapperSettings() {
+  return assetMapperSettings[getActiveBucketKey()];
+}
+
+function saveVisibleAssetMapperSettings() {
+  const settings = getActiveAssetMapperSettings();
+  settings.orientation = document.getElementById('orientation').value;
+  settings.shieldY = Number(document.getElementById('shieldY').value);
+  settings.shieldScale = Number(document.getElementById('shieldScale').value);
+  settings.keyThresh = Number(document.getElementById('keyThresh').value);
+  settings.showCrosshair = document.getElementById('showCrosshair').checked;
+}
+
+function applyAssetMapperSettings(bucketKey) {
+  const settings = assetMapperSettings[bucketKey];
+  document.getElementById('orientation').value = settings.orientation;
+  document.getElementById('shieldY').value = settings.shieldY;
+  document.getElementById('val-shieldY').textContent = settings.shieldY;
+  document.getElementById('shieldScale').value = settings.shieldScale;
+  document.getElementById('val-shieldScale').textContent = settings.shieldScale;
+  document.getElementById('keyThresh').value = settings.keyThresh;
+  document.getElementById('val-keyThresh').textContent = settings.keyThresh;
+  document.getElementById('showCrosshair').checked = settings.showCrosshair;
+}
+
+function reprocessBucketSheets(bucketKey) {
+  const revision = ++assetMapperRevisions[bucketKey];
+  const settings = assetMapperSettings[bucketKey];
+  const sourceSet = sheetCache[bucketKey];
+  ['top', 'left', 'right'].forEach(slot => {
+    const current = sourceSet[slot];
+    if (!current) return;
+    const source = loadedFiles.find(entry => entry.name === current.name);
+    if (!source) return;
+    processSheetWithCellCenters(source.img, settings.keyThresh).then(processed => {
+      if (assetMapperRevisions[bucketKey] !== revision) return;
+      processed.name = source.name;
+      sheetCache[bucketKey][slot] = processed;
+    }).catch(error => console.error('Failed to reprocess sprite sheet', source.name, error));
+  });
 }
 
 function processSheetWithCellCenters(img, threshold) {
@@ -541,10 +593,11 @@ function renderFileMapper() {
       const btn = e.target.closest('.mini-btn');
       if (!btn) return;
       const slot = btn.dataset.slot;
-      const thresh = Number(document.getElementById('keyThresh').value);
+      const bucketKey = getActiveBucketKey();
+      const thresh = assetMapperSettings[bucketKey].keyThresh;
       processSheetWithCellCenters(entry.img, thresh).then(processed => {
         processed.name = entry.name;
-        sheetCache[getActiveBucketKey()][slot] = processed;
+        sheetCache[bucketKey][slot] = processed;
         renderFileMapper();
       }).catch(error => console.error('Failed to process sprite sheet', entry.name, error));
     });
@@ -553,7 +606,6 @@ function renderFileMapper() {
 }
 
 function handleIncomingFiles(fileList) {
-  const thresh = Number(document.getElementById('keyThresh').value);
   Array.from(fileList).forEach(file => {
     if (!file.type.startsWith('image/')) return;
     const reader = new FileReader();
@@ -566,6 +618,7 @@ function handleIncomingFiles(fileList) {
         else loadedFiles.push(entry);
 
         const { bucket, slot } = classifyFileName(file.name);
+        const thresh = assetMapperSettings[bucket].keyThresh;
         processSheetWithCellCenters(img, thresh).then(processed => {
           processed.name = file.name;
           sheetCache[bucket][slot] = processed;
@@ -608,7 +661,7 @@ function loadBundledAssets() {
 
     const { name, img } = asset;
     const { bucket, slot } = classifyFileName(name);
-    processSheetWithCellCenters(img, Number(document.getElementById('keyThresh').value)).then(processed => {
+    processSheetWithCellCenters(img, assetMapperSettings[bucket].keyThresh).then(processed => {
       processed.name = name;
       sheetCache[bucket][slot] = processed;
       renderFileMapper();
@@ -647,12 +700,13 @@ document.getElementById('filesInput').addEventListener('change', e => handleInco
 loadBundledAssets();
 
 document.getElementById('chassisPreset').addEventListener('change', e => {
+  saveVisibleAssetMapperSettings();
   const m = PRESET_META[e.target.value];
   if (m) {
     document.getElementById('hullColor').value = m.hull;
     document.getElementById('decalColor').value = m.decal;
-    document.getElementById('orientation').value = presetOrientations[e.target.value] || m.orient;
   }
+  applyAssetMapperSettings(e.target.value);
   renderFileMapper();
   // Move gameplay focus off the native preset select so WASD keys cannot
   // trigger the select's type-to-select behavior (e.g. W selecting White).
@@ -666,18 +720,27 @@ function updateChassisPresetVisibility() {
 }
 
 document.getElementById('visualStyle').addEventListener('change', () => {
+  saveVisibleAssetMapperSettings();
   updateChassisPresetVisibility();
+  applyAssetMapperSettings(getActiveBucketKey());
   renderFileMapper();
 });
 updateChassisPresetVisibility();
 
-document.getElementById('orientation').addEventListener('change', e => {
-  const preset = document.getElementById('chassisPreset').value;
-  presetOrientations[preset] = e.target.value;
+['orientation', 'shieldY', 'shieldScale', 'keyThresh', 'showCrosshair'].forEach(id => {
+  const control = document.getElementById(id);
+  control.addEventListener('input', () => {
+    saveVisibleAssetMapperSettings();
+    if (id === 'keyThresh') reprocessBucketSheets(getActiveBucketKey());
+  });
+  control.addEventListener('change', () => {
+    saveVisibleAssetMapperSettings();
+    if (id === 'keyThresh') reprocessBucketSheets(getActiveBucketKey());
+  });
 });
 
 document.getElementById('exportPngBtn').addEventListener('click', () => {
-  const thresh = Number(document.getElementById('keyThresh').value);
+  const thresh = getActiveAssetMapperSettings().keyThresh;
   if (!loadedFiles.length) return;
   loadedFiles.forEach((entry, idx) => {
     setTimeout(() => {
@@ -857,10 +920,11 @@ function loop(now) {
   const driftPct = Number(document.getElementById('driftPct').value) / 100;
   const turnSpd = Number(document.getElementById('turnSpd').value) * 0.085;
   const spinPct = Number(document.getElementById('spinPct').value) / 100;
-  const orient = document.getElementById('orientation').value;
-  const shieldY = Number(document.getElementById('shieldY').value);
-  const shieldScale = Number(document.getElementById('shieldScale').value) / 100;
-  const showCross = document.getElementById('showCrosshair').checked;
+  const mapperSettings = getActiveAssetMapperSettings();
+  const orient = mapperSettings.orientation;
+  const shieldY = mapperSettings.shieldY;
+  const shieldScale = mapperSettings.shieldScale / 100;
+  const showCross = mapperSettings.showCrosshair;
   const droneShoot = document.getElementById('droneShoot').checked;
   const droneWeapon = document.getElementById('droneWeapon').value;
 
