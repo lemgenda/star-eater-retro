@@ -51,6 +51,7 @@ export class ProfileDialog {
   readonly #colours = new ShipColourPicker();
   #profile: Profile | null = null;
   #avatarSeed = 0;
+  #countryOptionsLocale: string | null = null;
 
   constructor(options: ProfileDialogOptions) {
     this.#o = options;
@@ -130,9 +131,12 @@ export class ProfileDialog {
   }
 
   #fillCountries(): void {
-    const names = new Intl.DisplayNames([getLocale()], { type: 'region' });
+    const locale = getLocale();
+    if (this.#countryOptionsLocale === locale) return;
+    this.#countryOptionsLocale = locale;
+    const names = new Intl.DisplayNames([locale], { type: 'region' });
     const options = COUNTRY_CODES.map((code) => ({ code, name: names.of(code) ?? code })).toSorted((a, b) =>
-      a.name.localeCompare(b.name, getLocale()),
+      a.name.localeCompare(b.name, locale),
     );
     const none = new Option(t('profile.noCountry'), '');
     this.#country.replaceChildren(none, ...options.map(({ code, name }) => new Option(name, code)));
