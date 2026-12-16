@@ -1607,6 +1607,19 @@ function loop(now) {
     ctx.restore();
   });
 
+  // Shared back layers: engine glow, engine and beam modules render before the hull.
+  // This is the same painter and mount table used by PlayerPainter in the game.
+  if (vStyle === '8bit' || vStyle === '2d') {
+    const shipSize = 86 + presentationById.hull.variation * 2.2;
+    ctx.save();
+    ctx.translate(ship.x, ship.y);
+    ctx.rotate(ship.angle - Math.PI / 2);
+    if (presentationById.engineGlow.visible) drawEngineGlow(ctx, presentationById.engineGlow, activeMountTable, shipSize);
+    if (presentationById.engine.visible) drawEngine(ctx, presentationById.engine, activeMountTable, shipSize);
+    if (presentationById.beamWeapon.visible) drawBeamWeapon(ctx, presentationById.beamWeapon, activeMountTable, shipSize);
+    ctx.restore();
+  }
+
   // PLAYER SHIP RENDERING
   const bucketKey = getActiveBucketKey();
   const bucket = sheetCache[bucketKey];
@@ -1715,19 +1728,17 @@ function loop(now) {
     ctx.restore();
   }
 
-  // Retro and Modern use the production module painter and configured mounts.
-  // Sandbox physics and weapon firing remain independent from this presentation pass.
+  // Shared front layers: projectile modules and the shield render after the hull.
   if (vStyle === '8bit' || vStyle === '2d') {
     const shipSize = 86 + presentationById.hull.variation * 2.2;
     const styleId = vStyle === '8bit' ? 'retro' : 'modern';
-    ctx.save();
-    ctx.translate(ship.x, ship.y);
-    ctx.rotate(ship.angle - Math.PI / 2);
-    if (presentationById.engineGlow.visible) drawEngineGlow(ctx, presentationById.engineGlow, activeMountTable, shipSize);
-    if (presentationById.engine.visible) drawEngine(ctx, presentationById.engine, activeMountTable, shipSize);
-    if (presentationById.beamWeapon.visible) drawBeamWeapon(ctx, presentationById.beamWeapon, activeMountTable, shipSize);
-    if (presentationById.projectileWeapon.visible) drawProjectileWeapon(ctx, presentationById.projectileWeapon, activeMountTable, shipSize);
-    ctx.restore();
+    if (presentationById.projectileWeapon.visible) {
+      ctx.save();
+      ctx.translate(ship.x, ship.y);
+      ctx.rotate(ship.angle - Math.PI / 2);
+      drawProjectileWeapon(ctx, presentationById.projectileWeapon, activeMountTable, shipSize);
+      ctx.restore();
+    }
     cssShield.style.display = 'none';
     if (ship.shieldOn) {
       const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
