@@ -115,6 +115,10 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
   const endlessRun = new EndlessRunView({ storage, modals, intro });
+  const syncIntroProgress = () => {
+    syncIntroProgress();
+    return meta;
+  };
   const styles = new StylePresenter({
     sprites,
     root: document.body,
@@ -162,9 +166,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       modals,
       account: () => accountBar.account,
       onMerged: () => {
-        const meta = loadMeta(storage);
-        endlessRun.sync(meta.endlessUnlocked);
-        levelMap.render(meta);
+        syncIntroProgress();
       },
     });
   }
