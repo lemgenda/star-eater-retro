@@ -370,6 +370,7 @@
 <script type="module">
 import { stepShipFlight } from '../shared/ship-flight-physics.js';
 import shipFlightConfig from '../data/ship-flight.json';
+import shipAppearanceDefaults from '../data/ship-appearance.json';
 
 const SLIDERS = [
   { group: '4. Core Ship Modules', items: [
@@ -521,6 +522,35 @@ function applyMountSettings(incoming = {}) {
   });
 }
 
+function applyAppearanceDefaults() {
+  const defaults = shipAppearanceDefaults.defaults;
+  const styleValue = { retro: '8bit', modern: '2d', futuristic: '3d' }[defaults.visualStyle];
+  document.getElementById('visualStyle').value = styleValue;
+  document.getElementById('chassisPreset').value = defaults.futuristicDesign;
+  document.getElementById('hullColor').value = defaults.hullColor;
+  document.getElementById('decalNone').checked = defaults.decalColor === null;
+  if (defaults.decalColor !== null) document.getElementById('decalColor').value = defaults.decalColor;
+  document.getElementById('shieldSource').value = shipAppearanceDefaults.futuristic.shield.source;
+  const shield = shipAppearanceDefaults.futuristic.shield;
+  assetMapperSettings[defaults.futuristicDesign].shieldY = shield.yOffset;
+  assetMapperSettings[defaults.futuristicDesign].shieldScale = shield.scale * 100;
+
+  const retro = shipAppearanceDefaults.mounts.retro;
+  const mountDefaults = {
+    mountNoseX: retro.modules.noseBlasters[0].x,
+    mountNoseY: Math.abs(retro.modules.noseBlasters[0].y),
+    mountWingX: retro.modules.innerWingBlasters[0].x,
+    mountWingY: Math.abs(retro.modules.innerWingBlasters[0].y),
+    mountThirdX: retro.modules.thirdNoseBlaster[0].x,
+    mountEmitterX: retro.modules.noseEmitter[0].x,
+    mountTipX: retro.modules.wingTipLasers[0].x,
+    mountTipY: Math.abs(retro.modules.wingTipLasers[0].y),
+    mountEngineX: retro.engine.x,
+    mountEngineY: retro.engine.y
+  };
+  applyMountSettings(mountDefaults);
+}
+
 function mirroredMount(x, y) {
   return [{ x, y: -y }, { x, y }];
 }
@@ -633,6 +663,7 @@ function restorePendingSheetAssignments() {
 }
 
 applyFlightSettings(FLIGHT_DEFAULTS);
+applyAppearanceDefaults();
 restoreSavedPresetConfig();
 
 function getActiveBucketKey() {
@@ -854,23 +885,10 @@ function handleIncomingFiles(fileList) {
   });
 }
 
-const BUILTIN_ASSETS = [
-  'sheet_topdown.png',
-  'sheet_bank_left.png',
-  'sheet_bank_right.png',
-  'sheet_black_gold_topdown.png',
-  'sheet_black_gold_bank_left.png',
-  'sheet_black_gold_bank_right.png',
-  'sheet_blue_orange_topdown.png',
-  'sheet_blue_orange_bank_left.png',
-  'sheet_blue_orange_bank_right.png',
-  'sheet_cherry_chrome_topdown.png',
-  'sheet_cherry_chrome_bank_left.png',
-  'sheet_cherry_chrome_bank_right.png',
-  'style3_topdown.png',
-  'style3_bank_left.png',
-  'style3_bank_right.png'
-];
+const BUILTIN_ASSETS = [...new Set(
+  Object.values(shipAppearanceDefaults.futuristic.sheets).flatMap(views => Object.values(views))
+)];
+
 
 /** Load the checked-in sprite sheets automatically; manual uploads can still replace them. */
 function loadBundledAssets() {
@@ -883,7 +901,10 @@ function loadBundledAssets() {
     if (!asset) return;
 
     const { name, img } = asset;
-    const { bucket, slot } = classifyFileName(name);
+    const configured = Object.entries(shipAppearanceDefaults.futuristic.sheets)
+      .flatMap(([bucket, views]) => Object.entries(views).map(([slot, filename]) => ({ bucket, slot, filename })))
+      .find(entry => entry.filename === name);
+    const { bucket, slot } = configured || classifyFileName(name);
     processSheetWithCellCenters(img, assetMapperSettings[bucket].keyThresh).then(processed => {
       processed.name = name;
       sheetCache[bucket][slot] = processed;
