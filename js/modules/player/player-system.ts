@@ -10,6 +10,7 @@ import type { System, World } from '../world/types.ts';
 import { coastDrag } from '../endless/components.ts';
 import { countThrust, jetsMultiplier } from '../endless/ship-mastery.ts';
 import { stepShipFlight } from '../../../shared/ship-flight-physics.js';
+import { shipFlightSettings } from '../../../shared/ship-flight-settings.ts';
 
 /** The stick as a thrust command: length at most 1, mirrored while warped. */
 function thrustCommand(world: World): { x: number; y: number } {
@@ -30,6 +31,8 @@ function flyWithFlightControls(world: World, dt: number): { x: number; y: number
   const brake = world.input.brakeHeld ? flip : 0;
   const jets = jetsMultiplier(world);
   const drag = thrust !== 0 || brake !== 0 ? coastDrag(world, physics.drag) : physics.brakeDrag;
+  const flightConfig = shipFlightSettings.flight;
+  const driftPct = flightConfig.driftPct * Math.exp(-(drag - physics.drag) / 2.2);
   const step = stepShipFlight(
     {
       angle: p.facing,
@@ -43,12 +46,13 @@ function flyWithFlightControls(world: World, dt: number): { x: number; y: number
       brake,
     },
     {
-      turnSpeed: physics.turnRate / 3,
-      spinInertia: 0.1,
-      zeroG: true,
-      driftPct: Math.exp(-drag / 2.2),
-      acceleration: physics.thrust * jets,
-      maxSpeed: world.config.rules.player.maxSpeed * jets,
+      turnSpeed: flightConfig.turnSpeed,
+      spinInertia: flightConfig.spinInertia,
+      zeroG: flightConfig.zeroG,
+      driftPct,
+      acceleration: flightConfig.acceleration * jets,
+      brakeRatio: flightConfig.brakeRatio,
+      maxSpeed: flightConfig.maxSpeed * jets,
       gravityX: physics.gravity.x,
       gravityY: physics.gravity.y,
     },
