@@ -364,6 +364,8 @@ import shipFlightConfig from '../data/ship-flight.json';
 import shipAppearanceDefaults from '../data/ship-appearance.json';
 import { buildShipPresentation } from '../shared/ship-presentation.ts';
 
+import { beamWeapon as drawBeamWeapon, engine as drawEngine, engineGlow as drawEngineGlow, projectileWeapon as drawProjectileWeapon, shield as drawShipShield } from '../js/modules/render/ship-module-painter.ts';
+
 const SLIDERS = [
   { group: '4. Core Ship Modules', items: [
     { id: 'hull', label: 'Structural Integrity (Hull)', val: 10 },
@@ -1282,7 +1284,7 @@ function buildModern2DSvg(hullColor, decalColor) {
   </svg>`;
 }
 
-function drawSlicedLayer(sheet, row, tierIdx, targetSize, yOffset, mirrorX) {
+function drawSlicedLayer(sheet, row, tierIdx, targetSize, yOffset, mirrorX, xOffset = 0) {
   const cw = sheet.gridW / 10;
   const ch = sheet.gridH / 6;
   const sx = sheet.minX + tierIdx * cw;
@@ -1291,7 +1293,7 @@ function drawSlicedLayer(sheet, row, tierIdx, targetSize, yOffset, mirrorX) {
 
   ctx.save();
   if (mirrorX) ctx.scale(-1, 1);
-  const drawX = -targetSize * 0.5 - cent.ox * targetSize;
+  const drawX = -targetSize * 0.5 - cent.ox * targetSize + xOffset;
   const drawY = -targetSize * 0.5 - cent.oy * targetSize + yOffset;
   ctx.drawImage(sheet.canvas, sx, sy, cw, ch, drawX, drawY, targetSize, targetSize);
   ctx.restore();
@@ -1353,6 +1355,7 @@ function loop(now) {
     wingTipLasers: state.beamDmg >= 8
   });
   const presentationById = Object.fromEntries(shipPresentation.map(layer => [layer.id, layer]));
+  const activeMountTable = buildMountTable(readMountSettings());
 
   document.body.className = vStyle === '8bit' ? 'retro-mode' : '';
   document.getElementById('decalColor').disabled = decalNone;
@@ -1604,6 +1607,19 @@ function loop(now) {
     ctx.restore();
   });
 
+  // Shared back layers: engine glow, engine and beam modules render before the hull.
+  // This is the same painter and mount table used by PlayerPainter in the game.
+  if (vStyle === '8bit' || vStyle === '2d') {
+    const shipSize = 86 + presentationById.hull.variation * 2.2;
+    ctx.save();
+    ctx.translate(ship.x, ship.y);
+    ctx.rotate(ship.angle - Math.PI / 2);
+    if (presentationById.engineGlow.visible) drawEngineGlow(ctx, presentationById.engineGlow, activeMountTable, shipSize);
+    if (presentationById.engine.visible) drawEngine(ctx, presentationById.engine, activeMountTable, shipSize);
+    if (presentationById.beamWeapon.visible) drawBeamWeapon(ctx, presentationById.beamWeapon, activeMountTable, shipSize);
+    ctx.restore();
+  }
+
   // PLAYER SHIP RENDERING
   const bucketKey = getActiveBucketKey();
   const bucket = sheetCache[bucketKey];
@@ -1650,17 +1666,30 @@ function loop(now) {
       if (state.hull >= 7) { pixel(-18, 12, 6, 6); pixel(12, 12, 6, 6); }
     } else if (useSpriteSheet) {
       const hullSize = 86 + presentationById.hull.variation * 2.2;
+      // Place Futuristic layers from the same configured mounts as production.
+      // The canvas is rotated by -PI/2 above, so ship-space anchors map to
+      // (-y, x), matching PlayerPainter's sheet offsets.
+      const engineAnchor = { x: activeMountTable.engine.x * hullSize, y: activeMountTable.engine.y * hullSize };
+      const engineX = -engineAnchor.y;
+      const engineY = engineAnchor.x + hullSize * 0.08;
+      const nose = activeMountTable.modules.noseBlasters;
+      const noseCentre = nose.reduce((point, mount) => ({ x: point.x + mount.x / nose.length, y: point.y + mount.y / nose.length }), { x: 0, y: 0 });
+      const projectileX = -noseCentre.y * hullSize;
+      const projectileY = (noseCentre.x - 0.06) * hullSize;
+      const emitter = activeMountTable.modules.noseEmitter[0];
+      const beamX = emitter ? -emitter.y * hullSize : 0;
+      const beamY = emitter ? (emitter.x - 0.28) * hullSize : -0.28 * hullSize;
       // Row 2: Engines (Behind Hull), unaffected by hull orientation.
-      drawSlicedLayer(activeSheet, 2, presentationById.engine.variation - 1, hullSize * 0.62, -24, mirrorX);
+      drawSlicedLayer(activeSheet, 2, presentationById.engine.variation - 1, hullSize * 0.62, engineY, mirrorX, engineX);
       // Row 0: Base Hull. Rotate only this element when the preset faces up.
       ctx.save();
       if (orient === 'up') ctx.rotate(Math.PI);
       drawSlicedLayer(activeSheet, 0, presentationById.hull.variation - 1, hullSize, 0, mirrorX);
       ctx.restore();
-      // Row 3: Projectile Blasters, unaffected by hull orientation.
-      drawSlicedLayer(activeSheet, 3, presentationById.projectileWeapon.variation - 1, hullSize * 0.65, 14, mirrorX);
-      // Row 4: Beam Emitters, unaffected by hull orientation.
-      drawSlicedLayer(activeSheet, 4, presentationById.beamWeapon.variation - 1, hullSize * 0.62, 10, mirrorX);
+      // Row 3: Projectile Blasters use the configured nose-blaster mount.
+      drawSlicedLayer(activeSheet, 3, presentationById.projectileWeapon.variation - 1, hullSize * 0.65, projectileY, mirrorX, projectileX);
+      // Row 4: Beam Emitters use the configured nose-emitter mount.
+      drawSlicedLayer(activeSheet, 4, presentationById.beamWeapon.variation - 1, hullSize * 0.62, beamY, mirrorX, beamX);
       // Row 5: Dorsal Ion Core
       drawSlicedLayer(activeSheet, 5, state.ionPower - 1, hullSize * 0.36, 0, mirrorX);
       // Row 1: Sprite Shield
@@ -1699,8 +1728,34 @@ function loop(now) {
     ctx.restore();
   }
 
-  // CSS Ring Shield
-  if (ship.shieldOn && (!useSpriteSheet || shieldSrc === 'css' || vStyle === '2d')) {
+  // Shared front layers: projectile modules and the shield render after the hull.
+  if (vStyle === '8bit' || vStyle === '2d') {
+    const shipSize = 86 + presentationById.hull.variation * 2.2;
+    const styleId = vStyle === '8bit' ? 'retro' : 'modern';
+    if (presentationById.projectileWeapon.visible) {
+      ctx.save();
+      ctx.translate(ship.x, ship.y);
+      ctx.rotate(ship.angle - Math.PI / 2);
+      drawProjectileWeapon(ctx, presentationById.projectileWeapon, activeMountTable, shipSize);
+      ctx.restore();
+    }
+    cssShield.style.display = 'none';
+    if (ship.shieldOn) {
+      const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
+      drawShipShield(
+        { ctx, time: now / 1000, reducedMotion: false },
+        presentationById.shield,
+        { x: ship.x, y: ship.y },
+        38 + state.shield * 2.5,
+        Infinity,
+        styleId,
+        shieldHealth
+      );
+    }
+  }
+
+  // CSS shield remains the Futuristic fallback when no sprite shield is used.
+  if (vStyle === '3d' && ship.shieldOn && (!useSpriteSheet || shieldSrc === 'css')) {
     const sSize = 76 + state.shield * 5;
     cssShield.style.display = 'block';
     cssShield.style.left = ship.x + 'px';

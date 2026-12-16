@@ -17,6 +17,7 @@ import type { ShipLayer } from './ship-layers.ts';
 import type { MountTable } from './ship-mounts.ts';
 import type { PaintFrame } from './presenter.ts';
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
+import { positionedShipModules } from '../../../shared/ship-mount-geometry.ts';
 
 /** Weapon colours when no decal is set: today's StarBlaster orange and Nose Beam magenta. */
 export const WEAPON_COLOUR = { blaster: '#ff9f1c', beam: '#ff4fd8' } as const;
@@ -97,10 +98,10 @@ function barrel(ctx: CanvasRenderingContext2D, at: Vec2, length: number, width: 
 }
 
 function mountPoints(layer: ShipLayer, mounts: MountTable, size: number): { id: string; at: Vec2 }[] {
-  return layer.modules.flatMap((m) => {
-    const points = (mounts.modules as Readonly<Record<string, readonly Vec2[] | undefined>>)[m.id] ?? [];
-    return points.map((p) => ({ id: m.id, at: { x: p.x * size, y: p.y * size } }));
-  });
+  return positionedShipModules(layer, mounts, size).map((module) => ({
+    id: module.id,
+    at: { x: module.x, y: module.y },
+  }));
 }
 
 export function beamWeapon(ctx: CanvasRenderingContext2D, layer: ShipLayer, mounts: MountTable, size: number): void {

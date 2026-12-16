@@ -22,7 +22,6 @@ export {
   SHIP_LAYER_IDS,
   LAYER_COLOUR,
   variationFor,
-  type MountModuleId,
   type ShipLayer,
   type ShipLayerId,
 } from '../../../shared/ship-presentation.ts';
