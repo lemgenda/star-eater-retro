@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { positionedShipModules, shipMountToArena, type ShipMountTable } from '../../shared/ship-mount-geometry.ts';
 import {
   buildShipPresentation,
   LAYER_COLOUR,
@@ -30,6 +31,17 @@ const input = (overrides: Partial<ShipPresentationInput> = {}): ShipPresentation
   wingTipLasers: true,
   ...overrides,
 });
+
+const MOUNTS: ShipMountTable = {
+  modules: {
+    noseBlasters: [{ x: 0.22, y: -0.07 }, { x: 0.22, y: 0.07 }],
+    innerWingBlasters: [{ x: -0.06, y: -0.22 }, { x: -0.06, y: 0.22 }],
+    thirdNoseBlaster: [{ x: 0.33, y: 0 }],
+    noseEmitter: [{ x: 0.4, y: 0 }],
+    wingTipLasers: [{ x: -0.2, y: -0.36 }, { x: -0.2, y: 0.36 }],
+  },
+  engine: { x: -0.36, y: 0 },
+};
 
 describe('shared ship presentation contract', () => {
   it('defines one canonical back-to-front layer order', () => {
@@ -89,6 +101,26 @@ describe('shared ship presentation contract', () => {
     expect(retro.find((layer) => layer.id === 'decal')?.visible).toBe(true);
     const futuristic = buildShipPresentation(input({ style: 'futuristic' }));
     expect(futuristic.every((layer) => layer.tint === null)).toBe(true);
+  });
+
+  it('resolves unlocked weapon modules through the shared configured mount table', () => {
+    const projectile = buildShipPresentation(input()).find((layer) => layer.id === 'projectileWeapon');
+    expect(projectile).toBeDefined();
+    const points = positionedShipModules(projectile!, MOUNTS, 100)
+      .filter((point) => point.id === 'noseBlasters' || point.id === 'innerWingBlasters');
+    expect(points).toEqual([
+      { id: 'noseBlasters', variation: 6, x: 22, y: -7 },
+      { id: 'noseBlasters', variation: 6, x: 22, y: 7 },
+      { id: 'innerWingBlasters', variation: 6, x: -6, y: -22 },
+      { id: 'innerWingBlasters', variation: 6, x: -6, y: 22 },
+    ]);
+  });
+
+  it('transforms shared ship-space anchors into the same arena coordinates at any facing', () => {
+    expect(shipMountToArena({ x: 100, y: 200 }, Math.PI / 2, 40, { x: 0.5, y: 0.25 })).toEqual({
+      x: 90,
+      y: 220,
+    });
   });
 
   it('clamps fractional or out-of-range progression to the shared 1-to-10 scale', () => {
