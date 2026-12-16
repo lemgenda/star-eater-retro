@@ -1,0 +1,52 @@
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
+import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
+
+describe('shared ship appearance configuration', () => {
+  it('loads the versioned sandbox-authored defaults', () => {
+    expect(shipAppearanceConfig.version).toBe(1);
+    expect(shipAppearanceConfig.defaults).toEqual({
+      visualStyle: 'retro',
+      futuristicDesign: 'white',
+      hullColor: '#dcc300',
+      decalColor: null,
+    });
+  });
+
+  it('references all twelve checked-in Futuristic sheet assets', () => {
+    const assets = new Set(readdirSync(join(process.cwd(), 'sandbox/assets')));
+    for (const design of ['white', 'black', 'blue', 'cherry'] as const) {
+      for (const view of ['top', 'left', 'right'] as const) {
+        expect(assets.has(shipAppearanceConfig.futuristic.sheets[design][view])).toBe(true);
+      }
+    }
+  });
+
+  it('defines valid geometry for every visual style and keeps mirrored mounts symmetric', () => {
+    expect(Object.keys(shipAppearanceConfig.mounts)).toEqual([...VISUAL_STYLE_IDS]);
+    for (const style of VISUAL_STYLE_IDS) {
+      const { modules, engine } = shipAppearanceConfig.mounts[style];
+      expect(modules.noseBlasters).toEqual([
+        { x: 0.22, y: -0.07 },
+        { x: 0.22, y: 0.07 },
+      ]);
+      expect(modules.innerWingBlasters[0]?.y).toBe(-modules.innerWingBlasters[1]?.y);
+      expect(modules.wingTipLasers[0]?.y).toBe(-modules.wingTipLasers[1]?.y);
+      for (const point of [...Object.values(modules).flat(), engine]) {
+        expect(point.x).toBeGreaterThanOrEqual(-0.5);
+        expect(point.x).toBeLessThanOrEqual(0.5);
+        expect(point.y).toBeGreaterThanOrEqual(-0.5);
+        expect(point.y).toBeLessThanOrEqual(0.5);
+      }
+    }
+  });
+
+  it('keeps shield presentation inside the sandbox control range', () => {
+    expect(shipAppearanceConfig.futuristic.shield.scale).toBeGreaterThanOrEqual(0.8);
+    expect(shipAppearanceConfig.futuristic.shield.scale).toBeLessThanOrEqual(2);
+    expect(shipAppearanceConfig.futuristic.shield.yOffset).toBeGreaterThanOrEqual(-60);
+    expect(shipAppearanceConfig.futuristic.shield.yOffset).toBeLessThanOrEqual(60);
+  });
+});
