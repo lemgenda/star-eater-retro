@@ -72,7 +72,7 @@ describe('shared ship presentation contract', () => {
       beamAnimation: 'locked',
     }));
     const byId = Object.fromEntries(layers.map((layer) => [layer.id, layer]));
-    expect(byId['engine']Glow).toMatchObject({ visible: false, animation: 'idle' });
+    expect(byId['engineGlow']).toMatchObject({ visible: false, animation: 'idle' });
     expect(byId['beamWeapon']).toMatchObject({ visible: false, animation: 'locked' });
     expect(byId['projectileWeapon']?.visible).toBe(false);
     expect(byId['hull']?.animation).toBe('hit');
