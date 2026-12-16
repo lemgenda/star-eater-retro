@@ -45,7 +45,7 @@ describe('shared ship appearance configuration', () => {
     }
   });
 
-  it('keeps shield presentation inside the sandbox control range', () => {
+  it('validates each Futuristic design orientation', () => {\n    for (const design of ['white', 'black', 'blue', 'cherry'] as const) {\n      expect(['down', 'up']).toContain(shipAppearanceConfig.futuristic.orientations[design]);\n    }\n  });\n\n  it('keeps shield presentation inside the sandbox control range', () => {
     expect(shipAppearanceConfig.futuristic.shield.scale).toBeGreaterThanOrEqual(0.8);
     expect(shipAppearanceConfig.futuristic.shield.scale).toBeLessThanOrEqual(2);
     expect(shipAppearanceConfig.futuristic.shield.yOffset).toBeGreaterThanOrEqual(-60);
