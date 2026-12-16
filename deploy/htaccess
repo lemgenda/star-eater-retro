@@ -7,7 +7,7 @@ Options -Indexes
 # HTML contains hashed asset names. Never let a browser keep an old HTML
 # document pointing at bundles that a later deployment has replaced.
 <IfModule mod_headers.c>
-  <FilesMatch "\\.html$">
+  <FilesMatch "\.html$">
     Header always set Cache-Control "no-cache, no-store, must-revalidate"
     Header always set Pragma "no-cache"
     Header always set Expires "0"
