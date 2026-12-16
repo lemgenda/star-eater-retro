@@ -130,6 +130,7 @@ export class ProfileDialog {
   }
 
   #fillCountries(): void {
+    if (this.#country.options.length > 1) return;
     const names = new Intl.DisplayNames([getLocale()], { type: 'region' });
     const options = COUNTRY_CODES.map((code) => ({ code, name: names.of(code) ?? code })).toSorted((a, b) =>
       a.name.localeCompare(b.name, getLocale()),

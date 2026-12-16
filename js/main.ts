@@ -409,8 +409,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     detach(scores.show(), 'scores.showRejected');
   });
   byId('intro-hangar', HTMLButtonElement).addEventListener('click', () => {
-    hangar.render();
     openNested(hangar.dialog);
+    detach(hangar.renderAsync(), 'hangar.renderRejected');
   });
   byId('intro-settings', HTMLButtonElement).addEventListener('click', () => {
     settingsModal.render();

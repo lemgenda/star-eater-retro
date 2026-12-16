@@ -35,8 +35,11 @@ describe('stats panel', () => {
     expect(badges.textContent).not.toContain('Untouchable');
     const first = badges.querySelector<HTMLInputElement>('input[value=firstBlood]');
     expect(first?.checked).toBe(true);
+    expect(first?.closest('li')?.classList.contains('badge-earned')).toBe(true);
+    expect(first?.closest('li')?.querySelector('img')?.loading).toBe('lazy');
     expect(badges.querySelector<HTMLImageElement>('input[value=firstBlood]')?.parentElement?.querySelector('img')?.getAttribute('src')).toContain('/assets/images/badge-icons/asteroid.svg');
     expect(badges.querySelector<HTMLImageElement>('input[value=bossMeteorCommander]')?.parentElement?.querySelector('img')?.getAttribute('src')).toContain('/assets/images/badge-icons/exploding-planet.svg');
     expect(badges.querySelector<HTMLInputElement>('input[value=veteran]')?.disabled).toBe(true);
+    expect(badges.querySelector<HTMLInputElement>('input[value=veteran]')?.closest('li')?.classList.contains('badge-locked')).toBe(true);
   });
 });
