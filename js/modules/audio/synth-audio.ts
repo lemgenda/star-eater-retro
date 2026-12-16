@@ -38,6 +38,9 @@ export class SynthAudio implements AudioPort {
   #bank: SampleBank | null = null;
   #thrust: ThrustLoop | null = null;
   #music: MusicPlayer | null = null;
+  #musicOut: GainNode | null = null;
+  #musicInitScheduled = false;
+  #musicIntensity = 0;
   #wanted: MusicId | null = null;
 
   constructor(canPlay: (mime: string) => boolean = canPlayType) {
@@ -52,7 +55,9 @@ export class SynthAudio implements AudioPort {
       }
       this.#build(new AudioContext());
     }
-    if (this.#silenced() || this.#ctx === null) return;
+    if (this.#ctx === null) return;
+    this.#scheduleMusic(this.#ctx);
+    if (this.#silenced()) return;
     await this.#resume(this.#ctx);
   }
 
@@ -85,8 +90,7 @@ export class SynthAudio implements AudioPort {
     const musicIn = ctx.createGain();
     musicIn.gain.value = MUSIC_LEVEL;
     musicIn.connect(this.#buses.music ?? this.#master);
-    this.#music = new MusicPlayer(ctx, new ChipVoices(ctx, musicIn), gameScore());
-    this.#music.play(this.#wanted);
+    this.#musicOut = musicIn;
   }
 
   async #resume(ctx: AudioContext): Promise<void> {
@@ -107,6 +111,24 @@ export class SynthAudio implements AudioPort {
     }
   }
 
+  #scheduleMusic(ctx: AudioContext): void {
+    if (this.#wanted === null || this.#music !== null || this.#musicInitScheduled || this.#musicOut === null) return;
+    this.#musicInitScheduled = true;
+    const initialise = (): void => {
+      this.#musicInitScheduled = false;
+      const output = this.#musicOut;
+      if (this.#ctx !== ctx || this.#music !== null || output === null || this.#wanted === null) return;
+      this.#music = new MusicPlayer(ctx, new ChipVoices(ctx, output), gameScore());
+      this.#music.play(this.#wanted);
+      this.#music.setIntensity(this.#musicIntensity);
+    };
+    const host = globalThis as typeof globalThis & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+    };
+    if (typeof host.requestIdleCallback === 'function') host.requestIdleCallback(initialise, { timeout: 1000 });
+    else setTimeout(initialise, 0);
+  }
+
   #applyMute(): void {
     if (this.#master !== null) this.#master.gain.value = this.#muted ? 0 : 1;
   }
@@ -119,6 +141,7 @@ export class SynthAudio implements AudioPort {
   playMusic(id: MusicId | null): void {
     this.#wanted = id;
     this.#music?.play(id);
+    if (id !== null && this.#ctx !== null) this.#scheduleMusic(this.#ctx);
   }
 
   get currentMusic(): MusicId | null {
@@ -126,6 +149,7 @@ export class SynthAudio implements AudioPort {
   }
 
   setMusicIntensity(level: number): void {
+    this.#musicIntensity = level;
     this.#music?.setIntensity(level);
   }
 

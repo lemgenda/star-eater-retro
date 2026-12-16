@@ -44,6 +44,9 @@ export class TouchInput {
 
   constructor(els: TouchElements) {
     this.#els = els;
+    this.#updateOrigin();
+    window.addEventListener('resize', this.#updateOrigin, { passive: true });
+    window.addEventListener('scroll', this.#updateOrigin, { capture: true, passive: true });
     els.stick.addEventListener('pointerdown', this.#onDown);
     els.stick.addEventListener('pointermove', this.#onMove);
     els.stick.addEventListener('pointerup', this.#onUp);
@@ -68,10 +71,13 @@ export class TouchInput {
     return this.#beam.held;
   }
 
-  readonly #onDown = (event: PointerEvent): void => {
-    this.#pointer = event.pointerId;
+  readonly #updateOrigin = (): void => {
     const rect = this.#els.stick.getBoundingClientRect();
     this.#origin = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  };
+
+  readonly #onDown = (event: PointerEvent): void => {
+    this.#pointer = event.pointerId;
     this.#els.stick.setPointerCapture(event.pointerId);
     this.#onMove(event);
   };

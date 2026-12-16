@@ -258,6 +258,9 @@ describe('ProfileDialog', () => {
     expect(h.profiles).toHaveLength(1);
     expect(text('profile-title')).toBe('Comet');
     expect(text('profile-meta')).toContain('comet@example.com');
+    for (const id of ['password-username', 'email-username', 'mfa-username', 'delete-username']) {
+      expect(byId(id, HTMLInputElement).value).toBe('comet@example.com');
+    }
     expect(byId('profile-country', HTMLSelectElement).value).toBe('HR');
     expect(byId('profile-nickname', HTMLInputElement).readOnly).toBe(false);
     const items = byId('profile-sessions', HTMLUListElement).querySelectorAll('li');
