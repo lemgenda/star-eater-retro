@@ -4,12 +4,14 @@
  * module (and the asset tooling) can import it. Retro is the default
  * (owner decision D-01).
  */
+import { shipAppearanceConfig } from './ship-appearance.ts';
+
 export const VISUAL_STYLE_IDS = ['retro', 'modern', 'futuristic'] as const;
 
 export type VisualStyleId = (typeof VISUAL_STYLE_IDS)[number];
 
 /** The style every player starts with, and the only one when signed out (D-01). */
-export const DEFAULT_VISUAL_STYLE: VisualStyleId = 'retro';
+export const DEFAULT_VISUAL_STYLE: VisualStyleId = shipAppearanceConfig.defaults.visualStyle;
 
 
 /**
