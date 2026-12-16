@@ -232,3 +232,9 @@
     font-size: 0.55rem;
   }
 }
+
+#dlg-hangar .modal-body > p {
+  font-family: var(--font-readable);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
