@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { stepShipFlight } from '../../shared/ship-flight-physics.mjs';
+import { stepShipFlight } from '../../shared/ship-flight-physics.js';
 
 const sandboxSettings = {
   turnSpeed: 35 * 0.085,
