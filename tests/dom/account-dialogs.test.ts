@@ -171,6 +171,8 @@ describe('AuthDialogs', () => {
 
     await dialogs.handleLink({ purpose: 'reset', token: SECRET });
     expect(isOpen('dlg-reset')).toBe(true);
+    expect(byId('reset-username', HTMLInputElement).value).toBe('new@example.com');
+    expect(byId('reset-username', HTMLInputElement).autocomplete).toBe('username');
     type('reset-password', 'correct horse battery');
     submit('reset-form');
     await vi.waitFor(() => {
