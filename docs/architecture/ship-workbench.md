@@ -40,8 +40,6 @@ configuration. This separation prevents editor-only state (for example,
 a local file assignment or crosshair) from being mistaken for a setting
 the game can load.
 
-## Ship appearance and design integration
-
 ## Applied appearance configuration
 
 `data/ship-appearance.json` is the game-ready, versioned appearance
