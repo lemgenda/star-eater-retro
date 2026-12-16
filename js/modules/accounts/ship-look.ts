@@ -7,11 +7,12 @@
 import * as z from 'zod';
 import type { Profile } from '../../../shared/accounts-contract.ts';
 import { baseHex, decalHex } from '../../../shared/ship-colours.ts';
+import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
 import { DEFAULT_FUTURISTIC_SHIP_DESIGN, FUTURISTIC_SHIP_DESIGN_IDS, type FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 
-const cachedSchema = z.object({ base: z.string().nullable(), decal: z.string().nullable(), design: z.enum(FUTURISTIC_SHIP_DESIGN_IDS).nullable().default(null) });
+const cachedSchema = z.object({ base: z.string().nullable(), decal: z.string().nullable(), design: z.enum(FUTURISTIC_SHIP_DESIGN_IDS).nullable().default(null), useDefaults: z.boolean().default(false) });
 
 /** The colours and fixed Futuristic design the painter draws with. */
 export interface ShipLook {
@@ -23,7 +24,7 @@ export interface ShipLook {
 
 export function loadShipLook(storage: StoragePort): ShipLook {
   const cached = storage.read(STORAGE_KEYS.shipLook, cachedSchema);
-  return { hull: baseHex(cached?.base ?? null), decal: decalHex(cached?.decal ?? null), futuristicDesign: cached?.design ?? DEFAULT_FUTURISTIC_SHIP_DESIGN };
+  return {\n    hull: cached?.useDefaults ? shipAppearanceConfig.defaults.hullColor : baseHex(cached?.base ?? null),\n    decal: cached?.useDefaults ? shipAppearanceConfig.defaults.decalColor : decalHex(cached?.decal ?? null),\n    futuristicDesign: cached?.design ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,\n  };
 }
 
 /** Cache the profile's choice; null (signed out) returns to the default ship. */
@@ -35,6 +36,6 @@ export function saveShipLook(
   storage.write(STORAGE_KEYS.shipLook, {
     base: profile?.shipBaseCustom ?? profile?.shipBase ?? null,
     decal: profile?.shipDecalCustom ?? profile?.shipDecal ?? null,
-    design: profile?.futuristicDesign ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,
+    design: profile?.futuristicDesign ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,\n    useDefaults: profile === null,
   });
 }
