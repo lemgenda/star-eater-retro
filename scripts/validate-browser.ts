@@ -194,9 +194,9 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 15, { timeout: 30000 });
     const hidden = async (id: string): Promise<boolean> => Boolean(await page.locator(`#${id}`).evaluate((el) => (el as HTMLElement).hidden));
     const choose = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).selectOption(value); };
-    const setRange = async (id: string, value: string): Promise<void> => page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = String(next); input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value);
+    const setRange = async (id: string, value: string): Promise<void> => page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = next; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value);
     const check = (condition: boolean, message: string): void => { if (!condition) problems.push(`${label}: ${message}`); };
-    const waitForActiveSheets = async (): Promise<void> => page.waitForFunction(() => ['top', 'left', 'right'].every((slot) => document.querySelectorAll(`#file-list .mini-btn.active[data-slot="${slot}"]`).length === 1), { timeout: 30000 });
+    const waitForActiveSheets = async (): Promise<void> => { await page.waitForFunction(() => ['top', 'left', 'right'].every((slot) => document.querySelectorAll(`#file-list .mini-btn.active[data-slot="${slot}"]`).length === 1), { timeout: 30000 }); };
     await waitForActiveSheets();
 
     check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
