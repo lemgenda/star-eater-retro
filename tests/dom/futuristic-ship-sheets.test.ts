@@ -21,7 +21,7 @@ afterEach(() => {
 });
 
 describe('Futuristic ship sheets', () => {
-  it('loads the three checked-in views for each fixed design', async () => {
+  it('loads one checked-in top-down sheet for each preset', async () => {
     const context = {
       drawImage: vi.fn(),
       getImageData: vi.fn((_x: number, _y: number, width: number, height: number) => ({
@@ -32,13 +32,11 @@ describe('Futuristic ship sheets', () => {
     vi.stubGlobal('Image', FakeImage);
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context);
     const sheets = new FuturisticShipSheets();
-    for (const design of ['white', 'black', 'blue', 'cherry'] as const) {
+    for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder'] as const) {
       await sheets.load(design);
-      expect(sheets.get(design, 'top')).not.toBeNull();
-      expect(sheets.get(design, 'left')).not.toBeNull();
-      expect(sheets.get(design, 'right')).not.toBeNull();
+      expect(sheets.get(design)).not.toBeNull();
     }
-    expect(FakeImage.instances).toHaveLength(12);
+    expect(FakeImage.instances).toHaveLength(5);
     expect(FakeImage.instances.every((image) => image.src.length > 0)).toBe(true);
   });
 

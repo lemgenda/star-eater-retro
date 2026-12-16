@@ -14,12 +14,11 @@ describe('shared ship appearance configuration', () => {
     expect(shipAppearanceConfig.defaults.decalColor === null || /^#[0-9a-f]{6}$/i.test(shipAppearanceConfig.defaults.decalColor)).toBe(true);
   });
 
-  it('references all twelve checked-in Futuristic sheet assets', () => {
+  it('references each checked-in top-down Futuristic sheet asset', () => {
     const assets = new Set(readdirSync(join(process.cwd(), 'sandbox/assets')));
-    for (const design of ['white', 'black', 'blue', 'cherry'] as const) {
-      for (const view of ['top', 'left', 'right'] as const) {
-        expect(assets.has(shipAppearanceConfig.futuristic.sheets[design][view])).toBe(true);
-      }
+    for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder'] as const) {
+      expect(shipAppearanceConfig.futuristic.sheets[design]).toBe(`${design}_topdown.png`);
+      expect(assets.has(shipAppearanceConfig.futuristic.sheets[design])).toBe(true);
     }
   });
 
@@ -45,20 +44,20 @@ describe('shared ship appearance configuration', () => {
   });
 
   it('validates each Futuristic design orientation', () => {
-    for (const design of ['white', 'black', 'blue', 'cherry'] as const) {
+    for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder'] as const) {
       expect(['down', 'up']).toContain(shipAppearanceConfig.futuristic.orientations[design]);
     }
   });
 
   it('validates per-design sprite key thresholds', () => {
-    for (const design of ['white', 'black', 'blue', 'cherry'] as const) {
+    for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder'] as const) {
       expect(shipAppearanceConfig.futuristic.keyThresholds[design]).toBeGreaterThanOrEqual(0);
       expect(shipAppearanceConfig.futuristic.keyThresholds[design]).toBeLessThanOrEqual(80);
     }
   });
 
   it('keeps every design shield inside the sandbox control range', () => {
-    for (const design of ['white', 'black', 'blue', 'cherry'] as const) {
+    for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder'] as const) {
       const shield = shipAppearanceConfig.futuristic.shields[design];
       expect(['sprite', 'css']).toContain(shield.source);
       expect(shield.scale).toBeGreaterThanOrEqual(0.8);
