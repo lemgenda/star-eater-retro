@@ -150,6 +150,19 @@ describe('SynthAudio', () => {
     audio.setVolume('music', 0.2);
   });
 
+  it('defers score compilation and initial note scheduling until idle', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('requestIdleCallback', (callback: () => void) => setTimeout(callback, 0));
+    const calls: string[] = [];
+    vi.stubGlobal('AudioContext', fakeAudioContext(calls));
+    const audio = new SynthAudio();
+    audio.playMusic('level');
+    await audio.unlock();
+    expect(calls.filter((call) => call === 'osc.start')).toHaveLength(0);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(calls.filter((call) => call === 'osc.start').length).toBeGreaterThan(0);
+  });
+
   it('sequences music and switches tracks', async () => {
     vi.useFakeTimers();
     const calls: string[] = [];
