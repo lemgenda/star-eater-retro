@@ -531,6 +531,9 @@ function applyAppearanceDefaults() {
   document.getElementById('decalNone').checked = defaults.decalColor === null;
   if (defaults.decalColor !== null) document.getElementById('decalColor').value = defaults.decalColor;
   document.getElementById('shieldSource').value = shipAppearanceDefaults.futuristic.shield.source;
+  for (const design of ['white', 'black', 'blue', 'cherry']) {
+    assetMapperSettings[design].orientation = shipAppearanceDefaults.futuristic.orientations[design];
+  }
   const shield = shipAppearanceDefaults.futuristic.shield;
   assetMapperSettings[defaults.futuristicDesign].shieldY = shield.yOffset;
   assetMapperSettings[defaults.futuristicDesign].shieldScale = shield.scale * 100;
@@ -996,6 +999,7 @@ document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click
       },
       futuristic: {
         sheets,
+        orientations: Object.fromEntries(['white', 'black', 'blue', 'cherry'].map(key => [key, assetMapperSettings[key].orientation])),
         shield: {
           source: document.getElementById('shieldSource').value,
           scale: selectedMapper.shieldScale / 100,
