@@ -2,10 +2,10 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-16 (22:10 CET)  
+**Last updated:** 2026-12-17 (CI failure triage)  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
-**Current gate:** PRs #57, #59, and #60 are merged. PR #61 (shared Modern SVG hull) is in progress.
+**Current gate:** PRs #57, #59, #60, and #61 are merged. PR #62 (Futuristic shield opacity parity) is in progress.
 
 This document is the continuation point for the ship architecture, appearance, rendering, and sandbox parity work. It records what has been completed, what remains, the design constraints that must not regress, and the required GitHub workflow.
 
@@ -18,17 +18,16 @@ This document is the continuation point for the ship architecture, appearance, r
 - **PR #57 — Expand ship rendering parity coverage:** merged.
 - **PR #59 — Model Ion Core as an independent ship component:** merged.
 - **PR #60 — Share Retro hull rendering between game and sandbox:** merged.
-- The user confirmed that all three PRs have been merged. The current `main` head is `de9012ca578ca03955ac0ab8b42957110c99d656` at the start of the next audit task.
+- PRs #57, #59, #60, and #61 are merged. PR #61 merged at `676a26ef3c1391236a7f2faec04f7cca43bb0f71`.
 
-### Current task — Modern hull renderer parity
+### Current task — Futuristic shield opacity parity
 
-- **Working branch:** `feature/shared-modern-svg-hull`
-- **Scope:** move the Modern SVG hull geometry into a shared helper consumed by both the live game renderer and the sandbox.
-- **Finding:** before this task, the sandbox rendered a custom inline SVG hull while production used the Modern `player-avatar.webp` through `SpriteCache`. This was a real renderer divergence despite the shared presentation contract.
-- **Implementation in progress:** `shared/modern-ship-svg.ts` now owns the recolourable vector geometry; production's `PlayerPainter` draws it to canvas and the sandbox uses the same SVG builder. Structural Integrity variation controls the same hull span in both. The Modern SVG owns its decal geometry, so the production painter no longer overlays a second decal sprite.
-- **Validation status:** unit tests added for independent hull/decal colours, decal-off fallback, progression geometry, and SVG colour sanitization. Full CI and browser parity are not yet confirmed.
+- **Working branch:** `fix/futuristic-sandbox-layer-visibility`
+- **Finding:** production `PlayerPainter` renders the Futuristic shield sprite with `globalAlpha = shieldIntegrity`, but the sandbox multiplied integrity by an extra `0.65`. The same full-health shield therefore appeared 35% dimmer in the sandbox.
+- **Implementation in progress:** removed the extra multiplier so the sandbox matches production's shield opacity rule. Extended the browser gate to record canvas draw alpha and assert the Futuristic shield row is fully opaque at full shield integrity.
+- **Validation status:** the browser gate initially sampled the live sandbox while its three automatically spawned hostile drones were still attacking the player. That made the full-shield-opacity assertion nondeterministic: shield HP could fall below maximum before or during canvas sampling, causing the expected alpha of `1` to be invalid. The browser test now clears the drones/projectiles and resets ship HP/shield HP before the Futuristic checks, then resets shield HP before each preset. The next run exposed a second visibility issue: `#chassisPreset` is inside the first `1. Style, Colors & 0G Physics` accordion. The sidebar permits only one accordion open at a time. The test now explicitly opens the style accordion before selecting Futuristic, opens the drone accordion to clear drones and repair the ship, then reopens the style accordion. Per-preset resets were removed because the hostile drones/projectiles are cleared before sampling, leaving the repaired shield stable. The strict alpha assertion still awaits a passing browser run.
 
-**Next action:** finish the Modern SVG parity PR, run full CI, and inspect browser output for the game and sandbox before marking the Modern hull item complete.
+**Latest CI failure:** push run [49928370826](https://github.com/lemgenda/star-eater-retro/actions/runs/49928370826) and PR run [49928379609](https://github.com/lemgenda/star-eater-retro/actions/runs/49928379609) both failed in `validate:browser`. After opening the drone accordion, Playwright next timed out on hidden `#chassisPreset` because the style/chassis controls live in the first accordion. The latest browser-test change opens the style accordion, switches to the drone accordion to clear/reset, then returns to the style accordion. Do not merge until both push and pull-request workflows pass; then continue the Futuristic six-component runtime parity audit.
 
 ---
 
@@ -46,6 +45,7 @@ The following PRs were confirmed merged by the user or verified in GitHub histor
 | [#57](https://github.com/lemgenda/star-eater-retro/pull/57) | Expand ship rendering parity coverage | Merged; added Futuristic loader/component progression coverage and Retro no-sprite painter coverage. |
 | [#59](https://github.com/lemgenda/star-eater-retro/pull/59) | Model Ion Core as an independent ship component | Merged; Ion Core has an independent presentation layer and follows Ion Pulse damage mastery progression. |
 | [#60](https://github.com/lemgenda/star-eater-retro/pull/60) | Share Retro hull rendering between game and sandbox | Merged; production and sandbox now use the same progression-aware, recolourable Retro hull painter. |
+| [#61](https://github.com/lemgenda/star-eater-retro/pull/61) | Share Modern SVG hull rendering between game and sandbox | Merged; both renderers use the same recolourable, progression-aware SVG hull and decal geometry. |
 
 ### Key merged implementation details
 
@@ -71,7 +71,8 @@ The following PRs were confirmed merged by the user or verified in GitHub histor
 - [x] PR #57 merged; Futuristic design loader and independent component progression coverage is on `main`.
 - [x] PR #59 merged; Ion Core is represented as an independent ship component and maps to Ion Pulse damage mastery.
 - [x] PR #60 merged; production and sandbox share the same Retro hull painter and progression geometry.
-- [x] Refreshed `main` to `de9012ca578ca03955ac0ab8b42957110c99d656` before starting the next task.
+- [x] PR #61 merged; shared Modern SVG hull/decal geometry is on `main`.
+- [x] Refreshed `main` to `676a26ef3c1391236a7f2faec04f7cca43bb0f71` before starting the Futuristic runtime audit.
 
 ### P1 — Runtime rendering parity audit
 
@@ -79,7 +80,8 @@ The architecture and tests have been brought together, but the next substantive 
 
 - [ ] Audit the production game renderer and sandbox renderer side by side for **Retro**, **Modern**, and **Futuristic 3D**.
 - [x] Retro hull geometry parity: production and sandbox now call the shared painter (PR #60); browser visual validation remains part of P4.
-- [x] Modern hull parity implementation started: shared SVG geometry is used by production and sandbox on branch `feature/shared-modern-svg-hull`; pending CI/browser verification.
+- [x] Modern hull parity implementation merged in PR #61: shared SVG geometry and decal artwork are used by production and sandbox.
+- [ ] Verify Modern SVG async loading and visual parity in browser across hull ranks and decal-off mode.
 - [ ] Confirm the Modern SVG remains visually equivalent at all hull ranks and with decal colour disabled; confirm asynchronous SVG image loading has no visible fallback flicker.
 - [x] Avoid duplicate decal rendering: Modern decal details are part of the shared SVG and the production decal-sprite overlay is skipped.
 - [ ] Verify each style uses the same shared layer order, component visibility, mount geometry, component tint, variation selection, and animation/presentation rules.
@@ -120,6 +122,7 @@ Verify the following requirements in the actual game, not only in unit tests or 
 - [ ] The six sheet rows remain independently mapped to the six ship components.
 - [ ] Each component uses its own upgrade/progression column; no single global level drives the whole ship.
 - [ ] Shield sprite fades/responds to current shield HP.
+- [x] Futuristic shield opacity rule aligned: sandbox now uses `globalAlpha = shieldHealth`, matching production `PlayerPainter` (PR #62 pending).
 - [ ] Futuristic projectile sprites load and render correctly.
 - [ ] Laser and ion effects retain the intended Modern-style solid effects.
 - [ ] Confirm the correct top-down assets are used; remove any obsolete dependency on old left/right/three-view sheets.
@@ -191,7 +194,8 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Repository: https://github.com/lemgenda/star-eater-retro
 - Merged Retro parity work: https://github.com/lemgenda/star-eater-retro/pull/60
 - Merged Ion Core component work: https://github.com/lemgenda/star-eater-retro/pull/59
-- Current Modern SVG parity branch: `feature/shared-modern-svg-hull`
+- Merged Modern SVG parity: https://github.com/lemgenda/star-eater-retro/pull/61
+- Current Futuristic shield parity branch: `fix/futuristic-sandbox-layer-visibility`
 - Shared presentation work: https://github.com/lemgenda/star-eater-retro/pull/54
 - Shared mount geometry/rendering: https://github.com/lemgenda/star-eater-retro/pull/55
 - Sandbox/production appearance schema parity: https://github.com/lemgenda/star-eater-retro/pull/56
@@ -200,4 +204,48 @@ The user prefers direct work in the GitHub repository rather than instructions t
 
 ## 8. First instruction for the next session
 
-**Continue the P1 runtime rendering parity audit from the latest merged `main`.** The Retro hull and Ion Core architecture milestones are merged. Complete the in-progress Modern SVG parity work on `feature/shared-modern-svg-hull`, validate it in CI and browser, then proceed to Futuristic runtime parity and the effect/regression matrix. Never mark implementation complete solely from unit tests.
+**Continue the P1 runtime rendering parity audit from the latest merged `main`.** PR #61 has merged the shared Modern SVG hull. Complete PR #62's Futuristic shield opacity parity validation, then inspect all six Futuristic components, their independent variations/visibility, and the style-specific effects. Never mark implementation complete solely from unit tests.
+
+### 2026-12-17 — Browser gate lint correction
+
+- Latest head before this correction: `02c43cefd01d384f29fc9e16469e37bd59508992`.
+- Push run [49933600344](https://github.com/lemgenda/star-eater-retro/actions/runs/49933600344) and PR run [49933608634](https://github.com/lemgenda/star-eater-retro/actions/runs/49933608634) both failed during ESLint, before browser validation.
+- Root cause: `setRange` in `scripts/validate-browser.ts` used an expression-bodied async arrow returning the `void` result of Playwright `evaluate`, violating `@typescript-eslint/no-confusing-void-expression`.
+- Corrected by using a block body and explicitly awaiting `evaluate`. No runtime or shield assertion behavior changed.
+- New CI validation is pending on the correction commit; do not merge until both push and PR workflows pass and the browser shield-opacity assertion is green.
+
+### 2026-12-17 — Follow-up lint correction
+
+- The first lint correction fixed the expression-bodied `setRange` callback, but the next CI run on head `76ad011cbae90a75e0cb29bd4cc88f378c72e1f4` still failed at `scripts/validate-browser.ts:239`.
+- Exact remaining violation: the `forEach` callback inside `openAccordion` returned the `void` result of `classList.remove` from an expression body.
+- Changed that callback to a block body. This is a lint-only correction; accordion state behavior is unchanged.
+- New head requires fresh push and PR workflow validation; the PR remains unmerged.
+
+### 2026-12-17 — Handover Markdown lint correction
+
+- Latest push and PR CI runs on head `38625a78a3530812ddc008bcf9470aedc88bac56` passed the test/coverage stages but failed Markdown lint because this document had duplicate blank lines before the two latest lint-history headings (reported at lines 209 and 218).
+- Removed the extra blank lines only. No code or browser-test behavior changed. Awaiting fresh CI validation on the updated head.
+
+### 2026-12-17 — Browser gate accordion visibility correction
+
+- Latest head `c7c572b6f96a4cd206c03dcfb7225df457d28df7` passed Markdown lint and reached the Playwright browser gate, but both push run [49937872119](https://github.com/lemgenda/star-eater-retro/actions/runs/49937872119) and PR run [49937885478](https://github.com/lemgenda/star-eater-retro/actions/runs/49937885478) failed when Playwright tried to select hidden `#orientation`.
+- `#orientation`, shield placement/scale, and crosshair controls are in accordion 2 (`Asset Mapper & Auto-Center`), not accordion 1 (`Style, Colors & 0G Physics`). The test was leaving accordion 1 open when it edited mapper controls.
+- Updated the browser gate to explicitly open the style accordion before changing style/chassis, and the mapper accordion before changing orientation and mapper settings, including the persistence checks. The test continues to use real visible controls.
+- New head is pending CI; PR #62 remains unmerged until both workflows and the shield-opacity browser assertion pass.
+
+### 2026-12-17 — Browser gate accordion interaction correction
+
+- Push run [49940421188](https://github.com/lemgenda/star-eater-retro/actions/runs/49940421188) and PR run [49940426514](https://github.com/lemgenda/star-eater-retro/actions/runs/49940426514) on head `54ffe028d6cfc665233723a40fb0f9d622e3a669` both passed the build, W3C validation, and earlier validation stages, then failed at the same Playwright action: selecting hidden `#chassisPreset`.
+- Root cause in the test helper: it forced accordion CSS classes directly instead of using the sandbox's actual accordion button behavior. That bypassed the exclusive-toggle interaction and made the helper's assumptions about open state unreliable.
+- Replaced direct class mutation with a state-aware helper: inspect whether the target accordion is open, click its real heading only when closed, then wait for its `.acc-body` to become visible before continuing.
+- This changes browser-test setup only; no production or sandbox rendering behavior was changed. Validate the new head with both push and PR workflows; shield opacity remains unverified until the browser gate completes.
+
+### 2026-12-17 — Markdown lint correction
+
+- Both push run [49947821908](https://github.com/lemgenda/star-eater-retro/actions/runs/49947821908) and PR run [49947827759](https://github.com/lemgenda/star-eater-retro/actions/runs/49947827759) completed tests/coverage but failed `lint:md` at line 236 because of two blank lines between the latest handover entries. The browser gate did not execute in those runs.
+- Removed the extra blank line. The accordion interaction change is still awaiting browser validation; no rendering code changed.
+
+### 2026-12-17 — Latest Markdown lint failure
+
+- Push run [49950942865](https://github.com/lemgenda/star-eater-retro/actions/runs/49950942865) and PR run [49950948864](https://github.com/lemgenda/star-eater-retro/actions/runs/49950948864) on head `5f9ddfbab29062981a1a5a3f1ae19f0c48f75f5c` both failed at `lint:md`: `MD012/no-multiple-blanks` at line 243. The browser gate did not execute.
+- Normalized repeated blank-line sequences throughout this document. No source or browser-test code changed; fresh CI is required before assessing the accordion helper or shield-opacity assertion.

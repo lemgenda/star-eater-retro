@@ -158,6 +158,8 @@ async function sandbox(browser: Browser): Promise<void> {
     const proto = CanvasRenderingContext2D.prototype;
     const stacks = new WeakMap<CanvasRenderingContext2D, number[]>();
     const turns = new WeakMap<CanvasRenderingContext2D, number>();
+    const sourceIds = new WeakMap<HTMLCanvasElement, number>();
+    let nextSourceId = 1;
     const method = (name: string): ((...args: unknown[]) => void) => Object.getOwnPropertyDescriptor(proto, name)?.value as (...args: unknown[]) => void;
     const save = method('save');
     const restore = method('restore');
@@ -180,11 +182,28 @@ async function sandbox(browser: Browser): Promise<void> {
     };
     proto.drawImage = function (image: CanvasImageSource, ...args: number[]) {
       if (image instanceof HTMLCanvasElement) {
-        const target = window as unknown as { __shipDrawRotations?: number[] };
+        const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[]; __shipDrawSourceY?: number[] };
         const rotations = target.__shipDrawRotations ?? [];
         rotations.push(turns.get(this) ?? 0);
         if (rotations.length > 1200) rotations.splice(0, rotations.length - 1200);
         target.__shipDrawRotations = rotations;
+        const alphas = target.__shipDrawAlphas ?? [];
+        alphas.push(this.globalAlpha);
+        if (alphas.length > 1200) alphas.splice(0, alphas.length - 1200);
+        target.__shipDrawAlphas = alphas;
+        const sources = target.__shipDrawSources ?? [];
+        let sourceId = sourceIds.get(image);
+        if (sourceId === undefined) {
+          sourceId = nextSourceId++;
+          sourceIds.set(image, sourceId);
+        }
+        sources.push(sourceId);
+        if (sources.length > 1200) sources.splice(0, sources.length - 1200);
+        target.__shipDrawSources = sources;
+        const sourceY = target.__shipDrawSourceY ?? [];
+        sourceY.push(args.length >= 8 ? (args[1] ?? 0) : 0);
+        if (sourceY.length > 1200) sourceY.splice(0, sourceY.length - 1200);
+        target.__shipDrawSourceY = sourceY;
       }
       Reflect.apply(drawImage, this, [image, ...args]);
     };
@@ -210,13 +229,33 @@ async function sandbox(browser: Browser): Promise<void> {
     if (designAssets.error !== null) problems.push(`${label}: ${designAssets.error}`);
     const hidden = async (id: string): Promise<boolean> => Boolean(await page.locator(`#${id}`).evaluate((el) => (el as HTMLElement).hidden));
     const choose = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).selectOption(value); };
-    const setRange = async (id: string, value: string): Promise<void> => page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = next; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value);
+    const setRange = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = next; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value); };
     const check = (condition: boolean, message: string): void => { if (!condition) problems.push(`${label}: ${message}`); };
     const waitForActiveSheets = async (): Promise<void> => { await page.waitForFunction(() => document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1, { timeout: 30000 }); };
+    const openAccordion = async (heading: string): Promise<void> => {
+      const head = page.locator('.acc-head').filter({ hasText: heading });
+      const item = head.locator('xpath=..');
+      if (!(await item.evaluate((el) => el.classList.contains('open')))) await head.click();
+      await item.locator('.acc-body').waitFor({ state: 'visible' });
+    };
+    // Style and chassis controls live in the first accordion. Open it before
+    // selecting Futuristic so Playwright interacts with visible controls.
+    await openAccordion('1. Style, Colors & 0G Physics');
     // The game default is configured as Retro. Select Futuristic explicitly
     // before testing its chassis and colour-control visibility contract.
     await choose('visualStyle', '3d');
     await waitForActiveSheets();
+    // Drone controls live inside a collapsed accordion; open it before using
+    // the visible UI controls to isolate the shield-opacity test.
+    await openAccordion('4. Showcase & Enemy Drones');
+    // The sandbox starts three hostile drones automatically. Remove them before
+    // checking full-health shield opacity so their attacks cannot deplete the
+    // shield while the browser gate samples the live canvas.
+    await page.locator('#clearDroneBtn').click();
+    await page.locator('#resetShipBtn').click();
+    // Only one sidebar accordion can be open at a time. Return to the style
+    // controls; drones are gone, so the full-health baseline remains stable.
+    await page.locator('.acc-head').filter({ hasText: '1. Style, Colors & 0G Physics' }).click();
 
     check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
     check(await hidden('hullColorRow') && await hidden('decalColorRow'), 'Futuristic 3D must hide editable hull and decal colours.');
@@ -225,22 +264,50 @@ async function sandbox(browser: Browser): Promise<void> {
     // Each fixed Futuristic chassis owns its own orientation and mapper settings.
     const expected: Record<string, string> = { comet: 'down', hunter: 'down', shadow: 'down', striker: 'down', thunder: 'down' };
     for (const [preset, orientation] of Object.entries(expected)) {
+      await openAccordion('1. Style, Colors & 0G Physics');
       await choose('chassisPreset', preset);
       await waitForActiveSheets();
+      // Mapper controls live in the second accordion; open it explicitly
+      // before changing orientation, shield placement, or crosshair settings.
+      await openAccordion('2. Asset Mapper & Auto-Center');
+      // Drones and enemy projectiles were cleared above, so shield HP remains
+      // at the repaired baseline throughout the preset loop.
       await choose('orientation', orientation);
       await setRange('shieldY', preset === 'hunter' ? '12' : '0');
       await setRange('shieldScale', preset === 'striker' ? '160' : '145');
       await page.locator('#showCrosshair').setChecked(preset === 'shadow');
       await page.locator('#orientation').dispatchEvent('change');
-      await page.evaluate(() => { (window as unknown as { __shipDrawRotations: number[] }).__shipDrawRotations.length = 0; });
+      await page.evaluate(() => {
+        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[] };
+        target.__shipDrawRotations.length = 0;
+        target.__shipDrawAlphas.length = 0;
+        target.__shipDrawSources.length = 0;
+        target.__shipDrawSourceY.length = 0;
+      });
       await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6);
-      const rotations = await page.evaluate(() => (window as unknown as { __shipDrawRotations: number[] }).__shipDrawRotations.slice(-6));
-      check(rotations.length === 6, `${preset} should compose all six independently upgradeable ship layers.`);
+      const draws = await page.evaluate(() => {
+        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[] };
+        const groups = new Map<number, { y: number; alpha: number }[]>();
+        target.__shipDrawSources.forEach((source, index) => {
+          const values = groups.get(source) ?? [];
+          values.push({ y: target.__shipDrawSourceY[index] ?? 0, alpha: target.__shipDrawAlphas[index] ?? 0 });
+          groups.set(source, values);
+        });
+        const sheetDraws = [...groups.values()].sort((a, b) => b.length - a.length)[0] ?? [];
+        const rows = [...new Set(sheetDraws.map((draw) => draw.y))].sort((a, b) => a - b);
+        const shieldY = rows[1];
+        const shieldDraws = sheetDraws.filter((draw) => draw.y === shieldY);
+        return { rotations: target.__shipDrawRotations.slice(-6), shieldAlphas: shieldDraws.map((draw) => draw.alpha), sheetRowCount: rows.length };
+      });
+      check(draws.rotations.length === 6, `${preset} should compose all six independently upgradeable ship layers.`);
+      check(draws.sheetRowCount === 6, `${preset} should draw all six distinct ship-sheet component rows.`);
+      check(draws.shieldAlphas.length > 0 && draws.shieldAlphas.every((alpha) => Math.abs(alpha - 1) < 0.001), `${preset} shield sprite should use full opacity at full shield integrity.`);
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
 
       check((await page.locator('#telemetry').textContent())?.includes('View: TOP-DOWN') === true, `${preset} should render the single top-down sheet while banking.`);
     }
 
+    await openAccordion('1. Style, Colors & 0G Physics');
     await choose('visualStyle', '2d');
     check(await hidden('chassisPresetRow'), 'Modern 2D must hide the 3D chassis preset.');
     check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Modern 2D must show hull and decal colours.');
@@ -248,6 +315,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await choose('visualStyle', '8bit');
     check(await hidden('chassisPresetRow'), 'Retro 8-Bit must hide the 3D chassis preset.');
     check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Retro 8-Bit must show hull and decal colours.');
+    await openAccordion('2. Asset Mapper & Auto-Center');
     await choose('orientation', 'up');
     await page.screenshot({ path: join(SHOTS, 'sandbox-retro-8bit.png') });
 
@@ -255,9 +323,11 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 5, { timeout: 30000 });
     check((await page.locator('#visualStyle').inputValue()) === '8bit', 'visual style should persist after reload.');
     check((await page.locator('#orientation').inputValue()) === 'up', '8-Bit orientation should persist after reload.');
+    await openAccordion('1. Style, Colors & 0G Physics');
     await choose('visualStyle', '3d');
     for (const [preset, orientation] of Object.entries(expected)) {
       await choose('chassisPreset', preset);
+      await openAccordion('2. Asset Mapper & Auto-Center');
       check((await page.locator('#orientation').inputValue()) === orientation, `${preset} orientation should remain isolated per preset.`);
       check((await page.locator('#shieldY').inputValue()) === (preset === 'hunter' ? '12' : '0'), `${preset} shield Y should remain isolated per preset.`);
       check((await page.locator('#shieldScale').inputValue()) === (preset === 'striker' ? '160' : '145'), `${preset} shield scale should remain isolated per preset.`);
