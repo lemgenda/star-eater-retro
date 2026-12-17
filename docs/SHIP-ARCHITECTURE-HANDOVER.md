@@ -622,7 +622,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Working branch: `audit/modern-santa-hull-parity`, based on main `576780475883fb49f6844695bb3b9e45b3b33083`.
 - Scope is presentation-only: no ship-selection rules, seasonal dates, saved appearance schema, gameplay, Futuristic sheet assets, or Modern hull geometry changes.
 
-
 ### 2026-12-17 — PR #89 merged; seasonal Santa Modern-hull parity restored
 
 - PR #89 ([Align seasonal Santa hull rendering in Modern sandbox](https://github.com/lemgenda/star-eater-retro/pull/89)) merged to `main` at merge commit `fdefd0a20bbc86c16ad8953a2d638f07e7fbcd3a`.
