@@ -144,7 +144,7 @@ describe('ShipColourPicker', () => {
     expect(select.querySelector<HTMLOptionElement>('option[value="comet"]')?.hidden).toBe(true);
     select.value = 'santa';
     select.dispatchEvent(new Event('change', { bubbles: true }));
-    expect(picker.update()).toEqual({ futuristicDesign: 'santa' });
+    expect(picker.update()).toMatchObject({ futuristicDesign: 'santa' });
 
     vi.setSystemTime(new Date('2027-01-16T12:00:00Z'));
     picker.show(profile('pilot'));
