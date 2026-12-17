@@ -392,3 +392,10 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Both push [#49971794571](https://github.com/lemgenda/star-eater-retro/actions/runs/49971794571) and PR [#49971802520](https://github.com/lemgenda/star-eater-retro/actions/runs/49971802520) passed type-check and ESLint but failed `lint:unused`: `weaponGlow` was exported from `js/modules/render/ship-module-painter.ts` but used only within that module. Browser validation did not run.
 - Changed `weaponGlow` to a module-private helper. Its implementation and all rendering call sites remain unchanged; this removes an unnecessary public API export.
 - Correction commit: `3a9b3fea453b3e4e0ec0281fea9f4b3646cf7fcb`. Revalidate both push and PR workflows on the new head; PR #68 remains draft and unmerged.
+
+
+### 2026-12-17 — PR #68 fifth CI attempt: floating-point assertion
+
+- Both push [#49972068337](https://github.com/lemgenda/star-eater-retro/actions/runs/49972068337) and PR [#49972074307](https://github.com/lemgenda/star-eater-retro/actions/runs/49972074307) failed in the same unit assertion. Type-check and ESLint passed; 995/996 unit tests passed. The tracer endpoint calculation produced `18.799999999999997` while the test required exact equality with `18.8`. Browser validation did not run. The handover-doc push [#49972078301](https://github.com/lemgenda/star-eater-retro/actions/runs/49972078301) also failed on that same branch code.
+- Changed the test to use `toBeCloseTo` for the floating-point endpoint and retained exact equality for the integer destination. No production rendering arithmetic or behavior changed.
+- Test correction commit: `01cb5adfc58c6b432cce757465efdf512a5e6986`. Revalidate both push and PR workflows on the latest head; PR #68 remains draft and unmerged.
