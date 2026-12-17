@@ -547,7 +547,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Regression coverage verifies Shadow's downward hull / upward shield distinction and the editor's import/export/render wiring. This closes the confirmed shield-orientation data-loss defect only; the complete production-schema/workbench round-trip audit remains open for all other fields and assignments.
 - Merge-triggered deployment workflows on main commit `ee35618765a5afb7d9c6f2bcb0d7f0a713d41b01` were still in progress at the time this entry was written; do not treat deployment as complete until both report success.
 
-
 ### 2026-12-17 — PR #83 merged; handover synchronized
 
 - PR #83 ([docs(ship-architecture): record PR #82 merge](https://github.com/lemgenda/star-eater-retro/pull/83)) merged to `main` at merge commit `a152732ea39030b92d79ec7e5f466a9a470187fe`.
