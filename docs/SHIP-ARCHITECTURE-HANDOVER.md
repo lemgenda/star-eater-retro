@@ -202,7 +202,7 @@ This is one priority phase with two workstreams; the former duplicate P1 heading
 - [x] Sandbox browser checks representative ranks 1 and 10, independent hull/decal colours, decal-off, and re-enable (PR #72).
 - [ ] Complete actual in-game visual review of independent hull/decal colour controls and decal visibility.
 - [ ] Verify shield and projectile colour/brightness treatments remain readable and consistent with intended style.
-- [ ] Verify solid expanding laser and Ion Pulse presentation through complete gameplay progression. The post-fire 100° / 1-second rear sweep remains to be implemented and verified in production.
+- [ ] Verify solid expanding laser and Ion Pulse presentation through complete gameplay progression. The rank-10 rear power-down sweep is implemented on the current unmerged branch; CI and in-game visual review are still pending.
 - [ ] Verify component progression and module mounts in the actual game, not only shared builder/unit coverage.
 
 #### Futuristic top-down sheets
