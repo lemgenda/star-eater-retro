@@ -11,7 +11,7 @@ export const FUTURISTIC_SHIP_DESIGN_IDS = [...CANONICAL_FUTURISTIC_SHIP_DESIGN_I
 export type FuturisticShipDesign = (typeof FUTURISTIC_SHIP_DESIGN_IDS)[number];
 
 /** Legacy IDs map to the canonical production sheet presets. */
-export const FUTURISTIC_SHIP_DESIGN_ALIASES = {
+const FUTURISTIC_SHIP_DESIGN_ALIASES = {
   white: 'hunter',
   black: 'shadow',
   blue: 'comet',
