@@ -370,6 +370,7 @@
 <script type="module">
 import { stepShipFlight } from '../shared/ship-flight-physics.js';
 import shipFlightConfig from '../data/ship-flight.json';
+import gameConfig from '../data/game.json';
 import { shipAppearanceConfig as shipAppearanceDefaults, parseShipAppearanceConfig } from '../shared/ship-appearance.ts';
 import { buildShipPresentation, FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/ship-presentation.ts';
 import { buildModernShipSvg } from '../shared/modern-ship-svg.ts';
@@ -1909,7 +1910,7 @@ function loop(now) {
         { ctx, time: now / 1000, reducedMotion: false },
         presentationById.shield,
         { x: ship.x, y: ship.y },
-        38 + state.shield * 2.5,
+        gameConfig.powerups.shield.radius * (shipSize / gameConfig.player.size),
         Infinity,
         styleId,
         shieldHealth
@@ -1924,9 +1925,11 @@ function loop(now) {
     const baseThickness = 1 + shieldHealth * 3;
     const levelBonus = Math.max(0, presentationById.shield.variation - 1) * 0.35;
     const shieldLine = baseThickness + levelBonus;
-    // The production radius is 36. With border-box sizing, adding the stroke
-    // width keeps the CSS border's centreline on that same radius.
-    const sSize = 72 + shieldLine;
+    // Match production's configured shield radius relative to the sandbox's
+    // enlarged ship preview; shield rank changes stroke weight, not radius.
+    const hullSize = 86 + presentationById.hull.variation * 2.2;
+    const shieldRadius = gameConfig.powerups.shield.radius * (hullSize / gameConfig.player.size);
+    const sSize = shieldRadius * 2 + shieldLine;
     const shieldTint = '#eaffe0'; // SHIELD_RIM; Futuristic presentation has no hull/decal tint.
     cssShield.style.display = 'block';
     cssShield.style.left = ship.x + 'px';
