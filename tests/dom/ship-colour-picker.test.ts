@@ -116,7 +116,7 @@ describe('ShipColourPicker', () => {
     expect(picker.update()).toMatchObject({ shipDecal: 'jade', shipDecalCustom: null });
   });
 
-  it('shows the four fixed PNG designs in Futuristic without colour pickers', () => {
+  it('shows the fixed WebP designs, including seasonal Santa, in Futuristic without colour pickers', () => {
     document.body.dataset['style'] = 'futuristic';
     const picker = new ShipColourPicker();
     picker.show(profile('ace', null, null, { futuristicDesign: 'comet' }));
