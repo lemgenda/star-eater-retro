@@ -490,3 +490,11 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Exact head `b9265dbd366989dd192875095abc1e9f050c890e` passed TypeScript and ESLint but both required workflows failed at `npm run lint:unused` (Knip): `FUTURISTIC_SHIP_DESIGN_ALIASES` was reported as an unused export in `shared/ship-designs.ts`.
 - The alias map is an implementation detail consumed only by `canonicalFuturisticShipDesign`; changed it from an exported constant to a module-private constant. The canonicalization helper and accepted legacy IDs remain unchanged.
 - Fix committed on the PR branch as `285b58f54aa375187110d990c873db85d51cbcb6`. Both push and pull-request workflows must be rerun and pass on this exact new head; browser validation remains pending. PR #78 stays draft, and PR #76 remains open for traceability.
+
+
+### 2026-12-17 — PR #78 CI follow-up: canonical picker option values
+
+- Exact head `d2a1654d1c9e0e7bc138380ec4966ef26f95782a` passed type-check, ESLint, and unused-export validation, then failed two DOM assertions in `tests/dom/ship-colour-picker.test.ts`; 1,002/1,004 tests passed.
+- Root cause: `index.html` still declared the Futuristic profile selector with legacy option values `white`, `black`, `blue`, and `cherry`. The updated profile API and picker now use canonical values, so assigning `comet` or `shadow` to that select correctly produced an empty value because no matching option existed.
+- Updated the selector to expose all five canonical IDs (`comet`, `hunter`, `shadow`, `striker`, `thunder`) and replaced the four legacy translation keys with canonical English/Croatian keys. Legacy aliases remain accepted at the API boundary and are normalized before the profile reaches the picker.
+- This fixes the actual UI contract mismatch rather than changing test expectations. Re-run both push and pull-request workflows on the latest branch head; PR #78 remains draft and browser validation is still required.
