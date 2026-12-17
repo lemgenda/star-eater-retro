@@ -497,9 +497,19 @@ async function sandbox(browser: Browser): Promise<void> {
       orientations: Record<string, string>;
       shields: Record<string, { orientation?: string }>;
     };
+    const productionAppearance = JSON.parse(readFileSync(join(root, 'data', 'ship-appearance.json'), 'utf8')) as {
+      futuristic: {
+        shields: Record<string, { orientation: string }>;
+      };
+    };
     for (const design of expectedDesigns) {
-      check(exportedFuturistic.shields[design]?.orientation === exportedFuturistic.orientations[design],
-        `production appearance export should include the ${design} shield orientation matching its preset orientation.`);    }
+      check(exportedFuturistic.shields[design]?.orientation === productionAppearance.futuristic.shields[design]?.orientation,
+        `production appearance export should preserve the configured ${design} shield orientation.`);
+    }
+    check(exportedFuturistic.orientations.shadow === 'down' && exportedFuturistic.shields.shadow?.orientation === 'up',
+      'production appearance export should preserve Shadow’s independent downward hull and upward shield orientation.');
+    check(exportedFuturistic.orientations.black === 'down' && exportedFuturistic.shields.black?.orientation === 'up',
+      'production appearance export should preserve Black’s independent downward hull and upward shield orientation.');
     await page.locator('#presetConfigInput').setInputFiles({      name: 'round-trip-ship-appearance.json',
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(firstAppearanceExport)),
