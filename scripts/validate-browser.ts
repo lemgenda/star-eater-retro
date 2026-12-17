@@ -331,7 +331,7 @@ async function sandbox(browser: Browser): Promise<void> {
     // The game default is configured as Retro. Select Futuristic explicitly
     // before testing its chassis and colour-control visibility contract.
     await choose('visualStyle', '3d');
-    await waitForActiveSheets();
+    await waitForActiveSheets('hunter');
     // Drone controls live inside a collapsed accordion; open it before using
     // the visible UI controls to isolate the shield-opacity test.
     await openAccordion('4. Showcase & Enemy Drones');
