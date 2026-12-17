@@ -264,6 +264,13 @@
         </select>
       </div>
       <div class="row">
+        <label for="shieldOrientation">Shield Orientation</label>
+        <select id="shieldOrientation">
+          <option value="down">Facing Down (Standard)</option>
+          <option value="up">Facing Up</option>
+        </select>
+      </div>
+      <div class="row">
         <label>Shield Y Fine-Tune</label>
         <input type="range" id="shieldY" min="-60" max="60" value="0">
         <span class="val" id="val-shieldY">0</span>
@@ -449,7 +456,7 @@ const PRESET_META = {
 // Each Futuristic preset owns one 10x6 top-down sheet; Retro has no sprite sheet.
 const ASSET_MAPPER_DEFAULTS = Object.fromEntries([
   'comet', 'hunter', 'shadow', 'striker', 'thunder', 'santa', '8bit'
-].map(key => [key, { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false }]));
+].map(key => [key, { orientation: 'down', shieldOrientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false }]));
 const assetMapperSettings = Object.fromEntries(
   Object.entries(ASSET_MAPPER_DEFAULTS).map(([key, value]) => [key, { ...value }])
 );
@@ -528,6 +535,7 @@ function applyAppearanceDefaults() {
     assetMapperSettings[design].shieldSource = shipAppearanceDefaults.futuristic.shields[design].source;
     assetMapperSettings[design].keyThresh = shipAppearanceDefaults.futuristic.keyThresholds[design];
     const shield = shipAppearanceDefaults.futuristic.shields[design];
+    assetMapperSettings[design].shieldOrientation = shield.orientation;
     assetMapperSettings[design].shieldY = shield.yOffset;
     assetMapperSettings[design].shieldScale = shield.scale * 100;
   }
@@ -618,6 +626,7 @@ function restoreSavedPresetConfig() {
       if (incoming) {
         assetMapperSettings[key] = {
           orientation: incoming.orientation === 'up' ? 'up' : 'down',
+          shieldOrientation: incoming.shieldOrientation === 'up' ? 'up' : 'down',
           shieldSource: incoming.shieldSource === 'css' ? 'css' : 'sprite',
           shieldY: Number.isFinite(Number(incoming.shieldY)) ? Math.max(-60, Math.min(60, Number(incoming.shieldY))) : 0,
           shieldScale: Number.isFinite(Number(incoming.shieldScale)) ? Math.max(80, Math.min(200, Number(incoming.shieldScale))) : 145,
@@ -692,6 +701,7 @@ function getActiveAssetMapperSettings() {
 function saveVisibleAssetMapperSettings() {
   const settings = assetMapperSettings[displayedAssetMapperBucketKey];
   settings.orientation = document.getElementById('orientation').value;
+  settings.shieldOrientation = document.getElementById('shieldOrientation').value;
   settings.shieldSource = document.getElementById('shieldSource').value;
   settings.shieldY = Number(document.getElementById('shieldY').value);
   settings.shieldScale = Number(document.getElementById('shieldScale').value);
@@ -704,6 +714,7 @@ function applyAssetMapperSettings(bucketKey) {
   displayedAssetMapperBucketKey = bucketKey;
   const settings = assetMapperSettings[bucketKey];
   document.getElementById('orientation').value = settings.orientation;
+  document.getElementById('shieldOrientation').value = settings.shieldOrientation;
   document.getElementById('shieldSource').value = settings.shieldSource;
   document.getElementById('shieldY').value = settings.shieldY;
   document.getElementById('val-shieldY').textContent = settings.shieldY;
@@ -982,7 +993,7 @@ document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click
       const sourceShield = assetMapperSettings[sourceKey];
       shields[key] = {
         source: sourceShield.shieldSource,
-        orientation: sourceShield.orientation,
+        orientation: sourceShield.shieldOrientation,
         scale: sourceShield.shieldScale / 100,
         yOffset: sourceShield.shieldY
       };
@@ -1038,6 +1049,7 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
       for (const key of ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'santa']) {
         const preset = config.futuristic;
         assetMapperSettings[key].orientation = preset.orientations[key];
+        assetMapperSettings[key].shieldOrientation = preset.shields[key].orientation;
         assetMapperSettings[key].keyThresh = preset.keyThresholds[key];
         assetMapperSettings[key].shieldSource = preset.shields[key].source;
         assetMapperSettings[key].shieldScale = preset.shields[key].scale * 100;
@@ -1066,6 +1078,7 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
       if (incoming) {
         assetMapperSettings[key] = {
           orientation: incoming.orientation === 'up' ? 'up' : 'down',
+          shieldOrientation: incoming.shieldOrientation === 'up' ? 'up' : 'down',
           shieldSource: incoming.shieldSource === 'css' ? 'css' : 'sprite',
           shieldY: Number.isFinite(Number(incoming.shieldY)) ? Math.max(-60, Math.min(60, Number(incoming.shieldY))) : 0,
           shieldScale: Number.isFinite(Number(incoming.shieldScale)) ? Math.max(80, Math.min(200, Number(incoming.shieldScale))) : 145,
@@ -1180,7 +1193,7 @@ MOUNT_CONTROL_IDS.forEach(id => {
   control.addEventListener('change', persistPresetConfig);
 });
 
-['orientation', 'shieldY', 'shieldScale', 'keyThresh', 'showCrosshair'].forEach(id => {
+['orientation', 'shieldOrientation', 'shieldY', 'shieldScale', 'keyThresh', 'showCrosshair'].forEach(id => {
   const control = document.getElementById(id);
   control.addEventListener('input', saveVisibleAssetMapperSettings);
   control.addEventListener('change', () => {
@@ -1763,7 +1776,7 @@ function loop(now) {
               ctx.save();
               const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
               ctx.globalAlpha = shieldHealth;
-              if (shipAppearanceDefaults.futuristic.shields[bucketKey].orientation === 'up') ctx.rotate(Math.PI);
+              if (mapperSettings.shieldOrientation === 'up') ctx.rotate(Math.PI);
               drawSlicedLayer(activeSheet, row, layer.variation - 1, hullSize * shieldScale, shieldY, mirrorX);
               ctx.restore();
             }
