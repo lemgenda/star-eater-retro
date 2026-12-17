@@ -17,7 +17,7 @@ import {
 } from '../../../../shared/accounts-contract.ts';
 import { BASE_IDS, DECAL_IDS, isCustomColour } from '../../../../shared/ship-colours.ts';
 import { VISUAL_STYLE_IDS, type VisualStyleId } from '../../../../shared/visual-styles.ts';
-import { FUTURISTIC_SHIP_DESIGN_IDS, type FuturisticShipDesign } from '../../../../shared/ship-designs.ts';
+import { canonicalFuturisticShipDesign } from '../../../../shared/ship-designs.ts';
 import { anonymiseAccount } from '../accounts/account-deletion.ts';
 import { audit } from '../accounts/audit.ts';
 import { checkEmailSend } from '../accounts/auth-limits.ts';
@@ -69,10 +69,13 @@ export async function getProfile(ctx: AuthContext): Promise<Response> {
     shipDecalCustom: isCustomColour(row.ship_decal) ? row.ship_decal : null,
     // An id that is no longer a style reads as no choice; the game checks the tier itself on every load.
     visualStyle: VISUAL_STYLE_IDS.find((id): id is VisualStyleId => id === row.visual_style) ?? null,
-    futuristicDesign: FUTURISTIC_SHIP_DESIGN_IDS.find((id): id is FuturisticShipDesign => id === row.futuristic_design) ??
-      (row.futuristic_design === null
-        ? null
-        : ({ white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' } as Partial<Record<string, FuturisticShipDesign>>)[row.futuristic_design] ?? null),
+    futuristicDesign: canonicalFuturisticShipDesign(
+      row.futuristic_design !== null && [
+        'comet', 'hunter', 'shadow', 'striker', 'thunder', 'white', 'black', 'blue', 'cherry',
+      ].includes(row.futuristic_design)
+        ? row.futuristic_design as import('../../../../shared/ship-designs.ts').FuturisticShipDesign
+        : null,
+    ),
   };
   return json(profile);
 }
