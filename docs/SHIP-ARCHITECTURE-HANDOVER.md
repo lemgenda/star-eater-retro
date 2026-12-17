@@ -2,10 +2,10 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-17 (PRs #74, #75, #77 and #78 merged; saved player appearance compatibility closed)
+**Last updated:** 2026-12-17 (PRs #74, #75, #77–#80 merged; WebP player sheets and seasonal Santa integration closed)
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
-**Current gate:** PRs #57 and #59–#78 are merged. Production appearance export/import round-trip, account export persistence, cached appearance compatibility, and saved-profile API/database canonicalization are closed. The stale superseded PR #76 is closed unmerged. Next task: continue the P1 cross-style runtime parity audit, beginning with shared layer order, visibility, mount geometry, tint, variation, and animation/presentation rules.
+**Current gate:** PRs #57 and #59–#80 are merged. Production appearance export/import round-trip, account export persistence, cached appearance compatibility, saved-profile API/database canonicalization, player-sheet WebP migration, and seasonal Santa integration are closed. PR #76 was closed unmerged as a superseded predecessor. Current `main` is `54e43ce3afa7e4388714f068678eab8259b3b628`. Next task: P1 cross-style runtime parity audit; the first verified mismatch is Futuristic sheet draw order versus the shared back-to-front layer contract.
 
 This document is the continuation point for the ship architecture, appearance, rendering, and sandbox parity work. It records what has been completed, what remains, the design constraints that must not regress, and the required GitHub workflow.
 
@@ -26,7 +26,7 @@ This document is the continuation point for the ship architecture, appearance, r
 - PR #73 verifies the production sheet loader reuses the canonical asset URL for each legacy alias, and the browser gate imports each alias through the real sandbox workbench-config importer and checks canonical preset selection. It also checks all nine IDs and all five canonical top-down asset files/paths.
 - PR #73's browser check temporarily isolates alias normalization using empty assignments, then restores the original saved sandbox configuration and reloads before testing real sheet rendering. This avoids conflating alias normalization with repeated image processing.
 - PR #73 proves repository/static asset availability and the exercised sandbox/production loader paths; it does not prove a separate production deployment/CDN cache or saved-player-profile migration behavior.
-- Current `main`: `369561777cbea87b7b6eddeeb12e1e6c6a0521f0` (PR #78 merge commit).
+- Current `main` after PR #80: `54e43ce3afa7e4388714f068678eab8259b3b628` (PR #80 merge commit).
 - PR #74 ([Verify production ship appearance config round-trip](https://github.com/lemgenda/star-eater-retro/pull/74)) merged at `ba6722e3780ca97accc74eeb0001989485faaf24`; exact validated head `01395843675915899ba06dbd12fbb780f3a5c02b`. Push CI [#50005120289](https://github.com/lemgenda/star-eater-retro/actions/runs/50005120289) and PR CI [#50005128494](https://github.com/lemgenda/star-eater-retro/actions/runs/50005128494) both passed. The sandbox exporter now includes each Futuristic shield orientation, and Playwright verifies all nine designs plus production-schema import/re-export equality.
 - PR #75 ([Preserve Futuristic ship design in account data exports](https://github.com/lemgenda/star-eater-retro/pull/75)) merged at `73845660e4ed948321ebdc7fdd0fe5aeede549f3`; exact validated head `5e2770da12009b390194afd2a4e2d6921043a399`. Push CI [#50007136121](https://github.com/lemgenda/star-eater-retro/actions/runs/50007136121) and PR CI [#50007152184](https://github.com/lemgenda/star-eater-retro/actions/runs/50007152184) both passed. `/me/export` now includes `profiles.futuristic_design`, and the integration test verifies a saved legacy `cherry` value is exported.
 - Confirmed finding in `js/modules/accounts/ship-look.ts`: `cachedSchema` previously validated `design` against canonical IDs only. Because `VersionedStorage.read` rejects the entire object when any field fails validation, a v1 cache containing a historical alias such as `cherry` (or an unknown retired ID) returned `null`; `loadShipLook` then replaced the whole appearance with defaults, losing the cached hull/decal colours. The fix normalizes the four legacy aliases to canonical IDs and treats unknown design strings as a design-only fallback, preserving valid cached colours. Regression coverage in `tests/unit/persistence.test.ts` checks alias migration, unknown-ID fallback, and canonical profile writes. This is a local-cache compatibility fix only; no profile API, gameplay, or renderer changes.
@@ -505,3 +505,21 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - The final CI regression exposed the stale legacy option values in `index.html`; the selector and both locale dictionaries were corrected to the five canonical IDs. The handover Markdown duplicate-blank-line lint defect was also corrected before final validation.
 - PR #76 was closed unmerged because it is the stale, divergent predecessor and its intended work is superseded by PR #78. No code from #76 was merged independently.
 - Next: resume the P1 cross-style runtime parity audit. First inspect the shared presentation contract and production/sandbox adapters, then add a focused regression/browser test for any demonstrated mismatch. Keep presentation-only changes separate from gameplay simulation and preserve explicit evidence boundaries.
+
+### 2026-12-17 — PR #80 merged; WebP player sheets and seasonal Santa integration closed
+
+- PR #80 ([Migrate player ship sheets to WebP and add seasonal Santa](https://github.com/lemgenda/star-eater-retro/pull/80)) merged to `main` at merge commit `54e43ce3afa7e4388714f068678eab8259b3b628`.
+- Exact validated PR head: `26643f0337725e36cdaa5b2d9f69431d9d5e0df1`. Push CI [#50068088247](https://github.com/lemgenda/star-eater-retro/actions/runs/50068088247) and pull-request CI [#50068104394](https://github.com/lemgenda/star-eater-retro/actions/runs/50068104394) both passed on that exact head, including browser validation.
+- Production Futuristic sheet loading now resolves the organized player and seasonal WebP assets. Santa uses the six-row/ten-column Futuristic sheet and Modern SVG artwork, and is selectable during the inclusive December 15–January 15 window in the `Europe/Zagreb` calendar.
+- Boss/enemy asset organization and general VFX configuration remain deferred; PR #80 intentionally covered player sheets and Santa only.
+- Browser validation initially exposed two stale five-file mapper assertions after the Santa sheet raised the expected count to six. The mapper now renders discovered rows before expensive pixel analysis, and both initial-load and Retro-reload assertions expect all six player sheets.
+
+### 2026-12-17 — P1 audit finding: Futuristic sheet draw order diverges from shared presentation contract
+
+- The shared `SHIP_LAYER_IDS` contract defines back-to-front order as engine glow, engine, beam weapon, hull, projectile weapon, Ion Core, decal, shield.
+- Retro and Modern production rendering iterate that shared layer list. The sandbox's Retro/Modern paths also draw engine glow, engine, and beam modules before the hull, then projectile modules and Ion Core after it.
+- Futuristic production and sandbox instead drew sheet rows in this order: engine (row 2), hull (row 0), projectile weapon (row 3), beam weapon (row 4), Ion Core (row 5), shield (row 1). The beam weapon was therefore composited in front of the hull and projectile weapon, contradicting the shared contract and the stated back-to-front ordering.
+- This is a presentation-only parity defect. The focused correction is to centralize the Futuristic sheet-backed order as engine → beam weapon → hull → projectile weapon → Ion Core → shield, while retaining the existing row mapping, per-component variation, mount offsets, orientation, shield opacity/source, and seasonal asset behavior.
+- Exhaust glow and decal have no dedicated rows in the six-row Futuristic sheet; they remain handled by their existing style-specific effects/presentation paths.
+- Working branch: `audit/futuristic-sheet-layer-order-parity`, based on PR #80 merge commit `54e43ce3afa7e4388714f068678eab8259b3b628`.
+- Validation must cover the shared order mapping, production sheet painter, sandbox renderer, and browser behavior. Keep the change limited to draw order; do not alter gameplay simulation, weapon firing, progression, mount coordinates, or sheet artwork.

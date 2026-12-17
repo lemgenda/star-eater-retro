@@ -4,6 +4,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FUTURISTIC_SHIP_DESIGN_IDS } from '../../shared/ship-designs.ts';
 import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
+import { FUTURISTIC_SHEET_LAYER_ORDER } from '../../shared/ship-presentation.ts';
 import { drawFuturisticSheetLayer, FuturisticShipSheets, type ProcessedSheet } from '../../js/modules/render/futuristic-ship-sheets.ts';
 
 class FakeImage {
@@ -73,20 +74,22 @@ describe('Futuristic ship sheets', () => {
       sourceRects.push([args[1], args[2], args[3], args[4]]);
     });
     const context = { drawImage, save: vi.fn(), restore: vi.fn() } as unknown as CanvasRenderingContext2D;
-    const components = [
-      { row: 2, variation: 10 }, // engine
-      { row: 0, variation: 4 }, // hull
-      { row: 3, variation: 6 }, // projectile weapon
-      { row: 4, variation: 8 }, // beam weapon
-      { row: 5, variation: 3 }, // ion core
-      { row: 1, variation: 7 }, // shield
-    ];
-    for (const component of components) drawFuturisticSheetLayer(context, sheet, component.row, component.variation, 50);
+    const variations = {
+      engine: 10,
+      beamWeapon: 8,
+      hull: 4,
+      projectileWeapon: 6,
+      ionCore: 3,
+      shield: 7,
+    } as const;
+    for (const component of FUTURISTIC_SHEET_LAYER_ORDER) {
+      drawFuturisticSheetLayer(context, sheet, component.row, variations[component.id], 50);
+    }
     expect(sourceRects).toEqual([
       [100, 40, 10, 10],
+      [80, 60, 10, 10],
       [40, 20, 10, 10],
       [60, 50, 10, 10],
-      [80, 60, 10, 10],
       [30, 70, 10, 10],
       [70, 30, 10, 10],
     ]);

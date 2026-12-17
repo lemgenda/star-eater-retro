@@ -364,7 +364,7 @@
 import { stepShipFlight } from '../shared/ship-flight-physics.js';
 import shipFlightConfig from '../data/ship-flight.json';
 import { shipAppearanceConfig as shipAppearanceDefaults, parseShipAppearanceConfig } from '../shared/ship-appearance.ts';
-import { buildShipPresentation } from '../shared/ship-presentation.ts';
+import { buildShipPresentation, FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/ship-presentation.ts';
 import { buildModernShipSvg } from '../shared/modern-ship-svg.ts';
 
 import { beamWeapon as drawBeamWeapon, drawBeamSegment as drawSharedBeamSegment, drawPlayerShot as drawSharedPlayerShot, engine as drawEngine, engineGlow as drawEngineGlow, ionCore as drawIonCore, ionPulseRing as drawIonPulseRing, projectileWeapon as drawProjectileWeapon, shield as drawShipShield } from '../js/modules/render/ship-module-painter.ts';
@@ -1735,39 +1735,40 @@ function loop(now) {
       const emitter = activeMountTable.modules.noseEmitter[0];
       const beamX = emitter ? -emitter.y * hullSize : 0;
       const beamY = emitter ? (emitter.x - 0.28) * hullSize : -0.28 * hullSize;
-      // Row 2: Engines (Behind Hull), unaffected by hull orientation.
-      if (presentationById.engine.visible) {
-        drawSlicedLayer(activeSheet, 2, presentationById.engine.variation - 1, hullSize * 0.62, engineY, mirrorX, engineX);
-      }
-      // Row 0: Base Hull. Rotate only this element when the preset faces up.
-      if (presentationById.hull.visible) {
-        ctx.save();
-        if (orient === 'up') ctx.rotate(Math.PI);
-        drawSlicedLayer(activeSheet, 0, presentationById.hull.variation - 1, hullSize, 0, mirrorX);
-        ctx.restore();
-      }
-      // Row 3: Projectile Blasters use the configured nose-blaster mount.
-      if (presentationById.projectileWeapon.visible) {
-        drawSlicedLayer(activeSheet, 3, presentationById.projectileWeapon.variation - 1, hullSize * 0.65, projectileY, mirrorX, projectileX);
-      }
-      // Row 4: Beam Emitters use the configured nose-emitter mount.
-      if (presentationById.beamWeapon.visible) {
-        drawSlicedLayer(activeSheet, 4, presentationById.beamWeapon.variation - 1, hullSize * 0.62, beamY, mirrorX, beamX);
-      }
-      // Row 5: Dorsal Ion Core
-      if (presentationById.ionCore.visible) {
-        drawSlicedLayer(activeSheet, 5, presentationById.ionCore.variation - 1, hullSize * 0.36, 0, mirrorX);
-      }
-      // Row 1: Sprite Shield
-      if (presentationById.shield.visible && ship.shieldOn && shieldSrc === 'sprite') {
-        ctx.save();
-        const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
-        // Match production PlayerPainter: sprite opacity equals current shield integrity.
-        ctx.globalAlpha = shieldHealth;
-        // Match the production per-design shield orientation setting.
-        if (shipAppearanceDefaults.futuristic.shields[bucketKey].orientation === 'up') ctx.rotate(Math.PI);
-        drawSlicedLayer(activeSheet, 1, presentationById.shield.variation - 1, hullSize * shieldScale, shieldY, mirrorX);
-        ctx.restore();
+      // Use the canonical shared back-to-front order for every sheet-backed component.
+      for (const { id, row } of FUTURISTIC_SHEET_LAYER_ORDER) {
+        const layer = presentationById[id];
+        if (!layer.visible) continue;
+        switch (id) {
+          case 'engine':
+            drawSlicedLayer(activeSheet, row, layer.variation - 1, hullSize * 0.62, engineY, mirrorX, engineX);
+            break;
+          case 'beamWeapon':
+            drawSlicedLayer(activeSheet, row, layer.variation - 1, hullSize * 0.62, beamY, mirrorX, beamX);
+            break;
+          case 'hull':
+            ctx.save();
+            if (orient === 'up') ctx.rotate(Math.PI);
+            drawSlicedLayer(activeSheet, row, layer.variation - 1, hullSize, 0, mirrorX);
+            ctx.restore();
+            break;
+          case 'projectileWeapon':
+            drawSlicedLayer(activeSheet, row, layer.variation - 1, hullSize * 0.65, projectileY, mirrorX, projectileX);
+            break;
+          case 'ionCore':
+            drawSlicedLayer(activeSheet, row, layer.variation - 1, hullSize * 0.36, 0, mirrorX);
+            break;
+          case 'shield':
+            if (ship.shieldOn && shieldSrc === 'sprite') {
+              ctx.save();
+              const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
+              ctx.globalAlpha = shieldHealth;
+              if (shipAppearanceDefaults.futuristic.shields[bucketKey].orientation === 'up') ctx.rotate(Math.PI);
+              drawSlicedLayer(activeSheet, row, layer.variation - 1, hullSize * shieldScale, shieldY, mirrorX);
+              ctx.restore();
+            }
+            break;
+        }
       }
     } else {
       // Clean fallback silhouette when no sheet is loaded for this preset yet
