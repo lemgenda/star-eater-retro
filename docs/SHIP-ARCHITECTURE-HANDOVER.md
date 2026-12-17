@@ -524,7 +524,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Working branch: `audit/futuristic-sheet-layer-order-parity`, based on PR #80 merge commit `54e43ce3afa7e4388714f068678eab8259b3b628`.
 - Validation must cover the shared order mapping, production sheet painter, sandbox renderer, and browser behavior. Keep the change limited to draw order; do not alter gameplay simulation, weapon firing, progression, mount coordinates, or sheet artwork.
 
-
 ### 2026-12-17 — PR #81 merged; Futuristic sheet layer-order parity closed
 
 - PR #81 ([Align Futuristic ship-sheet layer order with shared renderer](https://github.com/lemgenda/star-eater-retro/pull/81)) merged to `main` at merge commit `9fd420e129f0012321fba886696103dae26edea0`.
