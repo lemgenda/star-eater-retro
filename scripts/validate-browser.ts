@@ -558,6 +558,7 @@ async function sandbox(browser: Browser): Promise<void> {
     check(JSON.stringify(asymmetricAfterReload.mounts) === JSON.stringify(expectedAsymmetricMounts),
       'workbench reload should restore every asymmetric mount coordinate and original point order.');
 
+    await openAccordion('3. Ship Geometry & Mount Positions');
     await choose('mountStyle', 'futuristic');
     await setRange('mountNoseX', '0.32');
     const editedAsymmetricExport = await exportGameAppearance() as unknown as BrowserAppearanceWithMounts;
