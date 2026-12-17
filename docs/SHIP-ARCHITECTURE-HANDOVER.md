@@ -506,7 +506,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - PR #76 was closed unmerged because it is the stale, divergent predecessor and its intended work is superseded by PR #78. No code from #76 was merged independently.
 - Next: resume the P1 cross-style runtime parity audit. First inspect the shared presentation contract and production/sandbox adapters, then add a focused regression/browser test for any demonstrated mismatch. Keep presentation-only changes separate from gameplay simulation and preserve explicit evidence boundaries.
 
-
 ### 2026-12-17 — PR #80 merged; WebP player sheets and seasonal Santa integration closed
 
 - PR #80 ([Migrate player ship sheets to WebP and add seasonal Santa](https://github.com/lemgenda/star-eater-retro/pull/80)) merged to `main` at merge commit `54e43ce3afa7e4388714f068678eab8259b3b628`.
