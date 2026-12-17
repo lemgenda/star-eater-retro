@@ -12,7 +12,25 @@ import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
 import { DEFAULT_FUTURISTIC_SHIP_DESIGN, FUTURISTIC_SHIP_DESIGN_IDS, type FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 
-const cachedSchema = z.object({ base: z.string().nullable(), decal: z.string().nullable(), design: z.enum(FUTURISTIC_SHIP_DESIGN_IDS).nullable().default(null), useDefaults: z.boolean().default(false) });
+const LEGACY_DESIGN_IDS: Partial<Record<string, FuturisticShipDesign>> = {
+  white: 'hunter',
+  black: 'shadow',
+  blue: 'comet',
+  cherry: 'striker',
+};
+
+function cachedDesign(value: string | null): FuturisticShipDesign | null {
+  if (value === null) return null;
+  return LEGACY_DESIGN_IDS[value] ??
+    (FUTURISTIC_SHIP_DESIGN_IDS.find((design) => design === value) ?? null);
+}
+
+const cachedSchema = z.object({
+  base: z.string().nullable(),
+  decal: z.string().nullable(),
+  design: z.string().nullable().default(null).transform(cachedDesign),
+  useDefaults: z.boolean().default(false),
+});
 
 /** The colours and fixed Futuristic design the painter draws with. */
 export interface ShipLook {
