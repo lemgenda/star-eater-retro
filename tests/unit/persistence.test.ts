@@ -3,6 +3,7 @@ import * as z from 'zod';
 import { LOCAL_LIMIT, deviceBest, insertScore, loadHighScores, recordHighScore, type LocalScore } from '../../js/modules/persistence/high-scores.ts';
 import { loadMeta, updateMeta } from '../../js/modules/persistence/meta-progress.ts';
 import { ACTIONS, DEFAULT_BINDINGS, SINGLE_KEY_ACTIONS, defaultSettings, loadSettings, saveSettings } from '../../js/modules/persistence/settings.ts';
+import { loadShipLook, saveShipLook } from '../../js/modules/accounts/ship-look.ts';
 import { STORAGE_KEYS } from '../../js/modules/persistence/storage-keys.ts';
 import { MemoryStore, VersionedStorage, type RawStore } from '../../js/modules/persistence/storage-port.ts';
 import { logRecords } from '../setup.ts';
@@ -50,6 +51,39 @@ describe('VersionedStorage', () => {
     store.write(STORAGE_KEYS.meta, { a: 2 });
     expect(store.read(STORAGE_KEYS.meta, z.object({ a: z.number() }))).toEqual({ a: 2 });
     expect(logRecords.some((r) => r.event === 'storage.writeFailed')).toBe(true);
+  });
+});
+
+describe('cached ship look compatibility', () => {
+  it('normalizes a legacy Futuristic alias without losing cached colours', () => {
+    const raw = new MemoryStore();
+    const store = new VersionedStorage(raw);
+    raw.setItem(STORAGE_KEYS.shipLook, JSON.stringify({
+      v: 1,
+      data: { base: '#123456', decal: '#abcdef', design: 'cherry', useDefaults: false },
+    }));
+
+    expect(loadShipLook(store)).toEqual({ hull: '#123456', decal: '#abcdef', futuristicDesign: 'striker' });
+  });
+
+  it('falls back only the design for an unknown cached ID and preserves colours', () => {
+    const store = new VersionedStorage(new MemoryStore());
+    store.write(STORAGE_KEYS.shipLook, { base: '#123456', decal: '#abcdef', design: 'retired-design', useDefaults: false });
+
+    expect(loadShipLook(store)).toEqual({ hull: '#123456', decal: '#abcdef', futuristicDesign: 'hunter' });
+  });
+
+  it('writes canonical profile designs to the cache', () => {
+    const store = new VersionedStorage(new MemoryStore());
+    saveShipLook(store, {
+      shipBase: null,
+      shipDecal: null,
+      shipBaseCustom: '#123456',
+      shipDecalCustom: null,
+      futuristicDesign: 'striker',
+    });
+
+    expect(loadShipLook(store).futuristicDesign).toBe('striker');
   });
 });
 
