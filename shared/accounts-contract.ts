@@ -12,7 +12,7 @@ import { COUNTRY_CODES } from './countries.ts';
 import { NAME_PATTERN } from './leaderboard-contract.ts';
 import { passwordProofSchema, passwordSaltSchema } from './password-proof.ts';
 import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, type VisualStyleId } from './visual-styles.ts';
-import { FUTURISTIC_SHIP_DESIGN_IDS } from './ship-designs.ts';
+import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS, FUTURISTIC_SHIP_DESIGN_IDS } from './ship-designs.ts';
 
 const MINUTE_MS = 60 * 1000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
@@ -235,7 +235,7 @@ export const profileSchema = z.object({
    */
   visualStyle: z.enum(VISUAL_STYLE_IDS).nullable().default(null),
   /** Fixed PNG sprite-sheet design used only by the Futuristic ship renderer. */
-  futuristicDesign: z.enum(FUTURISTIC_SHIP_DESIGN_IDS).nullable().default(null),
+  futuristicDesign: z.enum(CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS).nullable().default(null),
 });
 
 /** PATCH /me/profile: any subset of the editable fields. */
