@@ -2,10 +2,10 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-17 (PR #73 merged; Futuristic appearance persistence audit next)  
+**Last updated:** 2026-12-17 (PR #73 merged; PR #74 production appearance config round-trip audit in progress)  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
-**Current gate:** PRs #57 and #59–#73 are merged; Futuristic alias normalization and canonical asset resolution are verified. Next: verify saved player appearance compatibility and legacy-ID migration across profile persistence.
+**Current gate:** PRs #57 and #59–#73 are merged. PR #74 is auditing the production appearance-config import/export round trip after finding that the sandbox exporter omits a required shield-orientation field. Saved player-profile compatibility remains a subsequent P1 task.
 
 This document is the continuation point for the ship architecture, appearance, rendering, and sandbox parity work. It records what has been completed, what remains, the design constraints that must not regress, and the required GitHub workflow.
 
@@ -27,6 +27,7 @@ This document is the continuation point for the ship architecture, appearance, r
 - PR #73's browser check temporarily isolates alias normalization using empty assignments, then restores the original saved sandbox configuration and reloads before testing real sheet rendering. This avoids conflating alias normalization with repeated image processing.
 - PR #73 proves repository/static asset availability and the exercised sandbox/production loader paths; it does not prove a separate production deployment/CDN cache or saved-player-profile migration behavior.
 - Current `main`: `6a0b0ae684e8ffed26a882e11cb3e550c75801b1` (PR #73 merge commit).
+- PR #74 is open as a draft on `audit/futuristic-appearance-legacy-persistence`. It adds the missing required shield orientation to production appearance exports and a browser-level download/import/re-export regression check. Validation is pending on the exact final head.
 ---
 
 ## 2. Completed work
@@ -472,4 +473,4 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Exact validated PR head: `3e26d2555fad7383a86e63185fe77d5f4b4e8088`. Push workflow [#50000782970](https://github.com/lemgenda/star-eater-retro/actions/runs/50000782970) and pull-request workflow [#50000793654](https://github.com/lemgenda/star-eater-retro/actions/runs/50000793654) both passed on that exact head, including browser validation.
 - The production sheet-loader DOM test confirms each legacy ID resolves to the same canonical asset URL as its canonical design. Playwright verifies all nine IDs, the four expected alias-to-canonical selections through the actual sandbox importer, and all five canonical top-down assets at their static paths.
 - The alias-import test uses empty assignments only while testing ID normalization, then restores the original persisted workbench configuration and reloads before real sheet-rendering assertions. No production renderer, artwork, progression, mount geometry, or gameplay behavior changed.
-- Next focused audit: saved player appearance compatibility and legacy Futuristic design IDs through the profile persistence/load path. Inspect the actual profile schema, API serialization, defaults, and migration behavior before changing code; add regression tests for existing canonical IDs, legacy aliases, missing/unknown IDs, and round-trip persistence. Keep the scope on compatibility; do not alter gameplay or visual rendering formulas.
+- Next focused audit after PR #74: saved player appearance compatibility and legacy Futuristic design IDs through the profile persistence/load path. Inspect the actual profile schema, API serialization, defaults, and migration behavior before changing code; add regression tests for existing canonical IDs, legacy aliases, missing/unknown IDs, and round-trip persistence. Keep the scope on compatibility; do not alter gameplay or visual rendering formulas.
