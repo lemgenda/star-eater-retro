@@ -231,7 +231,7 @@ async function sandbox(browser: Browser): Promise<void> {
   });
   try {
     await page.goto(`${origin}/sandbox/starship-sandbox.html`, { waitUntil: 'networkidle' });
-    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 5, { timeout: 30000 });
+    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
     const designAssets: { designs: string[]; sheets: Record<string, string>; assets: { file: string; ok: boolean }[]; error: string | null } = await page.evaluate(async () => {
       const response = await fetch('/data/ship-appearance.json');
       if (!response.ok) return { designs: [], sheets: {}, assets: [], error: `appearance config returned ${String(response.status)}` };
@@ -243,13 +243,13 @@ async function sandbox(browser: Browser): Promise<void> {
       })));
       return { designs: Object.keys(sheets), sheets, assets, error: null };
     });
-    const expectedDesigns = ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'white', 'black', 'blue', 'cherry'];
-    if (!expectedDesigns.every((design) => designAssets.designs.includes(design))) problems.push(`${label}: the production appearance map should expose all nine Futuristic design IDs.`);
-    if (designAssets.designs.length !== expectedDesigns.length) problems.push(`${label}: the production appearance map should contain exactly nine Futuristic design IDs.`);
-    if (designAssets.assets.length !== 5 || !designAssets.assets.every((asset) => asset.ok)) problems.push(`${label}: all five canonical Futuristic sheet assets should be served for the nine design IDs.`);
+    const expectedDesigns = ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'santa', 'white', 'black', 'blue', 'cherry'];
+    if (!expectedDesigns.every((design) => designAssets.designs.includes(design))) problems.push(`${label}: the production appearance map should expose all ten Futuristic design IDs.`);
+    if (designAssets.designs.length !== expectedDesigns.length) problems.push(`${label}: the production appearance map should contain exactly ten Futuristic design IDs.`);
+    if (designAssets.assets.length !== 6 || !designAssets.assets.every((asset) => asset.ok)) problems.push(`${label}: all six canonical Futuristic sheet assets should be served for the nine design IDs.`);
     if (designAssets.error !== null) problems.push(`${label}: ${designAssets.error}`);
     const expectedAliases: Record<string, string> = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' };
-    const canonicalFiles: Record<string, string> = { comet: 'comet_topdown.png', hunter: 'hunter_topdown.png', shadow: 'shadow_topdown.png', striker: 'striker_topdown.png', thunder: 'thunder_topdown.png' };
+    const canonicalFiles: Record<string, string> = { comet: 'player/comet_topdown.webp', hunter: 'player/hunter_topdown.webp', shadow: 'player/shadow_topdown.webp', striker: 'player/striker_topdown.webp', thunder: 'player/thunder_topdown.webp' };
     for (const [alias, canonical] of Object.entries(expectedAliases)) {
       if (designAssets.sheets[alias] !== canonicalFiles[canonical]) problems.push(`${label}: Futuristic alias ${alias} must resolve to ${canonical} (${canonicalFiles[canonical]}).`);
     }
