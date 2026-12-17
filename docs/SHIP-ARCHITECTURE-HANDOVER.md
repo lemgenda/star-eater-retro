@@ -572,7 +572,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Current `main`: `51d35d8b0b92004ed63104281c57bbec65edaaef`.
 - Next: audit the downloadable workbench-config JSON round-trip. `buildPresetConfig()` exports both slider-oriented `mounts` and authoritative full `mountTables`, but the workbench import branch currently reads `imported.mounts` and does not appear to restore `imported.mountTables`. Reproduce this with asymmetric mount fixtures in the browser before calling it a confirmed defect; if reproduced, make full tables authoritative while preserving compatibility with older configs that contain only slider settings. Cross-style runtime parity remains a later P1 task.
 
-
 ### 2026-12-17 — PR #85 merged; asymmetric mount round-trip verified in browser
 
 - PR #85 ([Verify asymmetric sandbox mount round-trips in browser](https://github.com/lemgenda/star-eater-retro/pull/85)) merged to `main` at merge commit `52f99c49317d0a961bb9161e456b900592dbae7f`.
@@ -593,4 +592,3 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - The new browser regression exports a workbench JSON file while asymmetric Futuristic mounts are loaded, verifies the file contains the exact full tables, resets the editor to the baseline production appearance, imports the workbench file, and checks production-appearance export for exact coordinate and point-order restoration. This reset-before-import step ensures the test detects whether the importer actually restores the tables instead of passing because the same data remains in memory.
 - Initial PR head: `2478af90c0be52c57295f91d4d72d8f4641878bd`. Required push CI [#50111857920](https://github.com/lemgenda/star-eater-retro/actions/runs/50111857920) and pull-request CI [#50111887313](https://github.com/lemgenda/star-eater-retro/actions/runs/50111887313) were still running/queued when this note was prepared. Recheck both on the final identical head after any subsequent handover update.
 - Do not merge PR #86 without explicit user authorization. If the browser test confirms the defect and both workflows pass on the same final head, present the result and wait for the user's merge instruction.
-
