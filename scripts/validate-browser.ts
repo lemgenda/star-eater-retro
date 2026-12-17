@@ -291,6 +291,7 @@ async function sandbox(browser: Browser): Promise<void> {
     // The sandbox mount-geometry selector is intentionally independent of
     // visual style. Match production's Futuristic mount table for this parity
     // pass rather than leaving the sandbox's Retro default selected.
+    await openAccordion('3. Ship Geometry & Mount Positions');
     await choose('mountStyle', 'futuristic');
     check((await page.locator('#mountStyle').inputValue()) === 'futuristic', 'Futuristic sheet parity checks must use the Futuristic mount table.');
 
