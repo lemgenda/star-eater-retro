@@ -1815,25 +1815,25 @@ function loop(now) {
     }
   }
 
-  // CSS shield remains the Futuristic fallback when no sprite shield is used.
+  // CSS shield is the Futuristic fallback when no sprite shield is used.
   if (vStyle === '3d' && ship.shieldOn && (!useSpriteSheet || shieldSrc === 'css')) {
-    const sSize = 76 + state.shield * 5;
+    const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
+    // Match production shield(): HP sets the base weight and component variation adds the upgrade bonus.
+    const baseThickness = 1 + shieldHealth * 3;
+    const levelBonus = Math.max(0, presentationById.shield.variation - 1) * 0.35;
+    const shieldLine = baseThickness + levelBonus;
+    // The production radius is 36. With border-box sizing, adding the stroke
+    // width keeps the CSS border's centreline on that same radius.
+    const sSize = 72 + shieldLine;
+    const shieldTint = '#eaffe0'; // SHIELD_RIM; Futuristic presentation has no hull/decal tint.
     cssShield.style.display = 'block';
     cssShield.style.left = ship.x + 'px';
     cssShield.style.top = ship.y + 'px';
     cssShield.style.width = sSize + 'px';
     cssShield.style.height = sSize + 'px';
-    const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
-    // HP controls the base ring weight; shield upgrade level adds a separate bonus.
-    const baseThickness = 1 + shieldHealth * 3;
-    const levelBonus = Math.max(0, presentationById.shield.variation - 1) * 0.35;
-    const shieldLine = vStyle === '8bit'
-      ? Math.max(1, Math.round(baseThickness + levelBonus))
-      : baseThickness + levelBonus;
-    const shieldTint = vStyle === '8bit' ? hullColor : decalColor;
     cssShield.style.border = shieldLine + 'px solid ' + shieldTint;
     cssShield.style.opacity = String(shieldHealth);
-    cssShield.style.boxShadow = vStyle === '8bit' ? 'none' : '0 0 14px ' + shieldTint + ', inset 0 0 10px ' + shieldTint;
+    cssShield.style.boxShadow = 'none';
   } else {
     cssShield.style.display = 'none';
   }
