@@ -43,6 +43,15 @@ describe('Futuristic ship sheets', () => {
     expect(FakeImage.instances.every((image, index) => image.src.includes((expectedFiles[index] ?? '').replace(/\.png$/iu, '')))).toBe(true);
   });
 
+  it('configures the Shadow shield orientation independently of hull orientation', () => {
+    expect(shipAppearanceConfig.futuristic.orientations.shadow).toBe('down');
+    expect(shipAppearanceConfig.futuristic.shields.shadow.orientation).toBe('up');
+    expect(shipAppearanceConfig.futuristic.shields.black.orientation).toBe('up');
+    for (const design of ['comet', 'hunter', 'striker', 'thunder', 'white', 'blue', 'cherry'] as const) {
+      expect(shipAppearanceConfig.futuristic.shields[design].orientation).toBe('down');
+    }
+  });
+
   it('draws each independently progressed component from its own row and upgrade column', () => {
     const canvas = document.createElement('canvas');
     const sheet: ProcessedSheet = {
