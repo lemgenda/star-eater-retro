@@ -19,7 +19,7 @@
  * Needs a prior `npm run build` and a Playwright Chromium
  * (`npx playwright install chromium`). Prints each problem and exits 1.
  */
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AxeResults } from 'axe-core';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
@@ -338,6 +338,37 @@ async function sandbox(browser: Browser): Promise<void> {
     // before testing its chassis and colour-control visibility contract.
     await choose('visualStyle', '3d');
     await waitForActiveSheets('hunter');
+
+    // Production-schema export must satisfy the shared schema, including the
+    // required per-design shield orientation, and survive import/export intact.
+    const exportGameAppearance = async (): Promise<Record<string, unknown>> => {
+      const [download] = await Promise.all([
+        page.waitForEvent('download'),
+        page.locator('#exportGameAppearanceConfigBtn').click(),
+      ]);
+      const filePath = await download.path();
+      if (filePath === null) throw new Error('Game appearance export did not produce a downloadable file.');
+      return JSON.parse(readFileSync(filePath, 'utf8')) as Record<string, unknown>;
+    };
+    const firstAppearanceExport = await exportGameAppearance();
+    const exportedFuturistic = firstAppearanceExport.futuristic as {
+      orientations: Record<string, string>;
+      shields: Record<string, { orientation?: string }>;
+    };
+    for (const design of expectedDesigns) {
+      check(exportedFuturistic.shields[design]?.orientation === exportedFuturistic.orientations[design],
+        `production appearance export should include the ${design} shield orientation matching its preset orientation.`);
+    }
+    await page.locator('#presetConfigInput').setInputFiles({
+      name: 'round-trip-ship-appearance.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(firstAppearanceExport)),
+    });
+    await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Production appearance settings imported', { timeout: 5000 });
+    const secondAppearanceExport = await exportGameAppearance();
+    check(JSON.stringify(secondAppearanceExport) === JSON.stringify(firstAppearanceExport),
+      'production appearance import/export should preserve defaults, all Futuristic maps, and all three mount tables.');
+
     // Drone controls live inside a collapsed accordion; open it before using
     // the visible UI controls to isolate the shield-opacity test.
     await openAccordion('4. Showcase & Enemy Drones');
