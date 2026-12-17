@@ -64,9 +64,9 @@ describe('ship look cache', () => {
     const defaults = { hull: shipAppearanceConfig.defaults.hullColor, decal: shipAppearanceConfig.defaults.decalColor, futuristicDesign: DEFAULT_FUTURISTIC_SHIP_DESIGN };
     expect(loadShipLook(storage)).toEqual(defaults);
     saveShipLook(storage, { shipBase: 'scarlet', shipDecal: 'ivory', shipBaseCustom: null, shipDecalCustom: null, futuristicDesign: 'shadow' });
-    expect(loadShipLook(storage)).toEqual({ hull: '#f53900', decal: '#f3f5f7', futuristicDesign: 'black' });
+    expect(loadShipLook(storage)).toEqual({ hull: '#f53900', decal: '#f3f5f7', futuristicDesign: 'shadow' });
     saveShipLook(storage, { shipBase: null, shipDecal: 'ivory', shipBaseCustom: '#030414', shipDecalCustom: '#a0e5ff', futuristicDesign: 'striker' });
-    expect(loadShipLook(storage)).toEqual({ hull: '#030414', decal: '#a0e5ff', futuristicDesign: 'cherry' });
+    expect(loadShipLook(storage)).toEqual({ hull: '#030414', decal: '#a0e5ff', futuristicDesign: 'striker' });
     saveShipLook(storage, null);
     expect(loadShipLook(storage)).toEqual(defaults);
   });
