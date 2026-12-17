@@ -682,4 +682,3 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - The production Futuristic renderer sets the sprite shield's `globalAlpha` from the current Endless shield-pool fraction (`shield / shieldMax`, clamped to 0–1). Existing production runtime coverage only asserted alpha at full shield integrity (1.0), so it did not prove that damage to the shield pool is reflected in the rendered sprite opacity.
 - PR #93 adds a focused runtime assertion at 37.5% shield integrity, while retaining the existing all-design checks for independent hull/shield orientation, sprite scale, and sheet-row selection. This is verification-only; no shield gameplay, alpha calculation, geometry, assets, or sandbox behavior changes.
 - Keep this production runtime assertion distinct from the sandbox browser gate and from screenshot/pixel-diff review.
-
