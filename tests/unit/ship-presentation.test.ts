@@ -98,7 +98,7 @@ describe('shared ship presentation contract', () => {
       wingTipLasers: true,
     })).map((layer) => [layer.id, layer]));
     expect(upgraded['projectileWeapon']?.modules.map((module) => module.id)).toEqual([
-      'innerWingBlasters', 'thirdNoseBlaster', 'damage', 'fireInterval', 'range', 'bulletSpeed',
+      'innerWingBlasters', 'thirdNoseBlaster', 'fireInterval', 'range', 'bulletSpeed',
     ]);
     expect(upgraded['beamWeapon']?.modules.map((module) => module.id)).toEqual([
       'wingTipLasers', 'width', 'range',
