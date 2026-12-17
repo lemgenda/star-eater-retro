@@ -653,3 +653,18 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - The production `PlayerPainter` test previously verified only asynchronous SVG image loading/fallback. It did not verify that production simulation Structural Integrity levels are mapped to the expected shared 1-to-10 SVG rank.
 - PR #91 adds a production runtime regression that advances Structural Integrity through all ten Endless levels, captures the actual SVG data URL requested by `PlayerPainter`, and compares it with the shared builder at the corresponding rank and independent hull/decal colours. It supplements (rather than duplicates or replaces) the existing sandbox browser checks.
 - This is verification-only; no hull geometry, colour rules, progression, or sandbox rendering behavior changes.
+
+### 2026-12-17 — PR #91 merged; Modern hull progression runtime coverage
+
+- PR #91 ([Verify Modern hull progression in production renderer](https://github.com/lemgenda/star-eater-retro/pull/91)) merged to `main` at merge commit `f8eebab2d8326c1e365dd6c5d7ca0fe7c820efd5`.
+- Exact validated PR head: `a41c785489a1a799f184f1af0da317d394cca68d`. Push CI [#50138176714](https://github.com/lemgenda/star-eater-retro/actions/runs/50138176714) and pull-request CI [#50138207549](https://github.com/lemgenda/star-eater-retro/actions/runs/50138207549) both passed on that exact head.
+- Merge-triggered cPanel build [#50139363425](https://github.com/lemgenda/star-eater-retro/actions/runs/50139363425) and GitHub Pages deployment [#50139363816](https://github.com/lemgenda/star-eater-retro/actions/runs/50139363816) both completed successfully on the merge commit.
+- PR #91 adds production runtime verification of all ten Endless Structural Integrity levels reaching the expected Modern SVG variation rank and independent hull/decal colours. It changes no production or sandbox rendering behavior.
+- Current `main`: `f8eebab2d8326c1e365dd6c5d7ca0fe7c820efd5`.
+
+### 2026-12-17 — P1 audit: independent Futuristic progression columns in production
+
+- PR #90's production Futuristic runtime test loads all six canonical sheets and checks that all six component rows are drawn, but its default Endless counters leave every row at variation column 1. The existing sandbox browser gate already exercises progression columns; production-side column selection was not yet asserted.
+- The next regression assigns different valid Endless ranks to the six independent component tracks (engine 2, shield 5, hull 6, beam 4, projectile 8, ion core 3) and inspects the actual production `PlayerPainter` sheet draw calls. Each row must select its expected source-X column for every canonical design.
+- The test also retains independent hull/shield orientation, shield geometry, configured asset selection, and all-row assertions. It is verification-only: no progression rules, sheet assets, rendering behavior, or sandbox controls change.
+- Keep this production runtime evidence distinct from the sandbox Playwright gate; it verifies sheet-column selection and does not claim screenshot/pixel-diff equivalence.

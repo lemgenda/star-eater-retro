@@ -239,6 +239,14 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         world.run.arsenal.alienLaser = true;
         world.run.arsenal.energyCapacity = 100;
         world.run.arsenal.beam.status = 'firing';
+        // Give each independent production track a different rank so the
+        // sheet's six rows must select six distinct progression columns.
+        world.run.components.structuralIntegrity = 6;
+        world.run.mastery.counters.thrustSeconds = 3600; // engine rank 2/10
+        world.run.mastery.counters.beamEnergy = 11000; // beam rank 4/10
+        world.run.mastery.counters.blasterShots = 20000; // projectile rank 8/10
+        world.run.mastery.counters.ionPulses = 225; // ion core rank 3/10
+        world.run.mastery.counters.shieldSeconds = 1800; // shield rank 5/10
         world.powers.shield.status = 'active';
         if (world.player.health !== null) {
           world.player.health.shield = world.player.health.shieldMax;
@@ -259,6 +267,21 @@ describe('PlayerPainter Futuristic runtime parity', () => {
 
         const rows = [...new Set(sheetDraws.map((draw) => draw.args[1]))].sort((a, b) => (a ?? 0) - (b ?? 0));
         expect(rows, design + ' must draw all six independent sheet rows').toEqual([0, 100, 200, 300, 400, 500]);
+        const expectedColumns: Record<number, number> = {
+          0: 500, // hull rank 6
+          100: 400, // shield rank 5
+          200: 100, // engine rank 2
+          300: 700, // projectile rank 8
+          400: 300, // beam rank 4
+          500: 200, // ion core rank 3
+        };
+        for (const draw of sheetDraws) {
+          const row = draw.args[1];
+          expect(row, design + ' sheet draw must include a source row').toBeDefined();
+          if (row === undefined) throw new Error('Futuristic sheet draw is missing its source row');
+          expect(draw.args[0], `${design} row ${row} must use its independent progression column`)
+            .toBe(expectedColumns[row]);
+        }
         const image = SheetImage.instances.at(-1);
         expect(image?.src, design + ' must load its configured production sheet').toContain(
           shipAppearanceConfig.futuristic.sheets[design].split('/').at(-1) ?? '',
