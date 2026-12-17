@@ -114,6 +114,13 @@ describe('export and deletion', () => {
     expect(text).not.toContain('id_hash');
   });
 
+  it('includes the saved Futuristic design in the account data export', async () => {
+    h.db.raw.run('UPDATE users SET endless_unlocked = 1');
+    await h.call('PATCH', '/me/profile', { futuristicDesign: 'cherry' });
+    const data = (await (await h.call('GET', '/me/export')).json()) as { profile: Record<string, unknown>[] };
+    expect(data.profile[0]).toHaveProperty('futuristic_design', 'cherry');
+  });
+
   it('anonymises at once and removes the rest after 30 days', async () => {
     expect((await h.call('DELETE', '/me', { password: WRONG_PASSWORD })).status).toBe(401);
     const res = await h.call('DELETE', '/me', { password: PASSWORD });
