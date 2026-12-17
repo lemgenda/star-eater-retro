@@ -576,8 +576,52 @@ function mountSettingsFromTable(table) {
     mountEngineY: table.engine.y
   };
 }
+
+function updateMountTableFromControl(id) {
+  const table = mountTablesByStyle[activeMountStyle];
+  const value = Number(document.getElementById(id).value);
+  const settings = mountSettingsByStyle[activeMountStyle];
+  switch (id) {
+    case 'mountNoseX':
+    case 'mountNoseY':
+      table.modules.noseBlasters = mirroredMount(
+        id === 'mountNoseX' ? value : settings.mountNoseX,
+        id === 'mountNoseY' ? value : settings.mountNoseY
+      );
+      break;
+    case 'mountWingX':
+    case 'mountWingY':
+      table.modules.innerWingBlasters = mirroredMount(
+        id === 'mountWingX' ? value : settings.mountWingX,
+        id === 'mountWingY' ? value : settings.mountWingY
+      );
+      break;
+    case 'mountThirdX':
+      table.modules.thirdNoseBlaster = [{ ...table.modules.thirdNoseBlaster[0], x: value }];
+      break;
+    case 'mountEmitterX':
+      table.modules.noseEmitter = [{ ...table.modules.noseEmitter[0], x: value }];
+      break;
+    case 'mountTipX':
+    case 'mountTipY':
+      table.modules.wingTipLasers = mirroredMount(
+        id === 'mountTipX' ? value : settings.mountTipX,
+        id === 'mountTipY' ? value : settings.mountTipY
+      );
+      break;
+    case 'mountEngineX':
+      table.engine = { ...table.engine, x: value };
+      break;
+    case 'mountEngineY':
+      table.engine = { ...table.engine, y: value };
+      break;
+  }
+}
 const mountSettingsByStyle = Object.fromEntries(
   Object.entries(shipAppearanceDefaults.mounts).map(([style, table]) => [style, mountSettingsFromTable(table)])
+);
+const mountTablesByStyle = Object.fromEntries(
+  Object.entries(shipAppearanceDefaults.mounts).map(([style, table]) => [style, structuredClone(table)])
 );
 let activeMountStyle = 'retro';
 
@@ -600,6 +644,7 @@ function buildPresetConfig() {
     },
     flight: readFlightSettings(),
     mounts: mountSettingsByStyle,
+    mountTables: mountTablesByStyle,
     settings: Object.fromEntries(Object.entries(assetMapperSettings).map(([key, value]) => [key, { ...value }])),
     assignments
   };
@@ -647,6 +692,11 @@ function restoreSavedPresetConfig() {
         Object.assign(mountSettingsByStyle, saved.mounts);
       } else {
         for (const style of ['retro', 'modern', 'futuristic']) mountSettingsByStyle[style] = { ...saved.mounts };
+      }
+      if (saved.mountTables && ['retro', 'modern', 'futuristic'].every(style => saved.mountTables[style])) {
+        for (const style of ['retro', 'modern', 'futuristic']) mountTablesByStyle[style] = structuredClone(saved.mountTables[style]);
+      } else {
+        for (const style of ['retro', 'modern', 'futuristic']) mountTablesByStyle[style] = buildMountTable(mountSettingsByStyle[style]);
       }
       applyMountSettings(mountSettingsByStyle[activeMountStyle]);
     }
@@ -1000,7 +1050,7 @@ document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click
     }
     mountSettingsByStyle[activeMountStyle] = readMountSettings();
     const mounts = Object.fromEntries(
-      ['retro', 'modern', 'futuristic'].map(style => [style, buildMountTable(mountSettingsByStyle[style])])
+      ['retro', 'modern', 'futuristic'].map(style => [style, structuredClone(mountTablesByStyle[style])])
     );
     const gameConfig = {
       version: 1,
@@ -1057,6 +1107,7 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
         sheetCache[key].top = { name: preset.sheets[key], pendingRestore: true };
       }
       for (const style of ['retro', 'modern', 'futuristic']) {
+        mountTablesByStyle[style] = structuredClone(config.mounts[style]);
         mountSettingsByStyle[style] = mountSettingsFromTable(config.mounts[style]);
       }
       activeMountStyle = config.defaults.visualStyle;
@@ -1183,7 +1234,12 @@ persistPresetConfig();
 
 MOUNT_CONTROL_IDS.forEach(id => {
   const control = document.getElementById(id);
-  control.addEventListener('input', () => { document.getElementById('val-' + id).textContent = Number(control.value).toFixed(2); persistPresetConfig(); });
+  control.addEventListener('input', () => {
+    mountSettingsByStyle[activeMountStyle] = readMountSettings();
+    updateMountTableFromControl(id);
+    document.getElementById('val-' + id).textContent = Number(control.value).toFixed(2);
+    persistPresetConfig();
+  });
   control.addEventListener('change', persistPresetConfig);
 });
 
