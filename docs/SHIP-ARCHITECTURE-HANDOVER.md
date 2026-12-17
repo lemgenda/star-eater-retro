@@ -399,3 +399,10 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Both push [#49972068337](https://github.com/lemgenda/star-eater-retro/actions/runs/49972068337) and PR [#49972074307](https://github.com/lemgenda/star-eater-retro/actions/runs/49972074307) failed in the same unit assertion. Type-check and ESLint passed; 995/996 unit tests passed. The tracer endpoint calculation produced `18.799999999999997` while the test required exact equality with `18.8`. Browser validation did not run. The handover-doc push [#49972078301](https://github.com/lemgenda/star-eater-retro/actions/runs/49972078301) also failed on that same branch code.
 - Changed the test to use `toBeCloseTo` for the floating-point endpoint and retained exact equality for the integer destination. No production rendering arithmetic or behavior changed.
 - Test correction commit: `01cb5adfc58c6b432cce757465efdf512a5e6986`. Revalidate both push and PR workflows on the latest head; PR #68 remains draft and unmerged.
+
+
+### 2026-12-17 — PR #68 sixth CI attempt: strict TypeScript indexing
+
+- CI run [#49972652277](https://github.com/lemgenda/star-eater-retro/actions/runs/49972652277) failed during TypeScript checking before lint, unit tests, or browser validation. The new float-tolerant assertions indexed points[0] directly; strict indexed-access checking correctly flagged both coordinates as possibly undefined (TS2532).
+- Updated those assertions to convert optional coordinates with Number(...) before toBeCloseTo. Missing coordinates still become NaN and fail the matcher, while valid floating-point coordinates are compared with tolerance.
+- Correction commit: 91670b38e0bfcfefb1567ad185e25aa132de0f5a. Re-run both push and PR validation on the latest head. PR #68 remains draft and unmerged.
