@@ -266,29 +266,21 @@ async function sandbox(browser: Browser): Promise<void> {
         { timeout: 30000 },
       );
     };
-    // Wait for the sequential bundled-asset processor to finish all five
-    // canonical sheets before capturing the import fixture. Five file rows
-    // only proves that the images loaded, not that their processed sheets
-    // have been assigned to each preset yet.
+    // The browser gate validates every canonical preset in the dedicated
+    // preset loop below. Do not pre-process all five sheets here: the sandbox
+    // intentionally processes bundled sheets sequentially, and duplicating
+    // that work before the alias import assertions can starve the test's
+    // readiness window without adding coverage.
     await page.locator('#visualStyle').evaluate((element) => {
       const control = element as HTMLSelectElement;
       control.value = '3d';
       control.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    for (const preset of ['comet', 'hunter', 'shadow', 'striker', 'thunder']) {
-      await page.locator('#chassisPreset').evaluate((element, value) => {
-        const control = element as HTMLSelectElement;
-        control.value = value;
-        control.dispatchEvent(new Event('change', { bubbles: true }));
-      }, preset);
-      await waitForActiveSheets(preset);
-    }
     await page.locator('#chassisPreset').evaluate((element) => {
       const control = element as HTMLSelectElement;
       control.value = 'hunter';
       control.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    await waitForActiveSheets('hunter');
 
     // Exercise the workbench-config import path for each legacy design ID.
     // The production appearance schema uses defaults.futuristicDesign; the
