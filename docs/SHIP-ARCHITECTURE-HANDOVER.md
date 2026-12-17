@@ -466,7 +466,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Keep this audit limited to asset identity, path resolution, and loading. Do not change component progression, mount geometry, visual formulas, appearance persistence, or gameplay unless a demonstrated defect requires a separately scoped follow-up.
 - Validate both push and pull-request workflows on the exact final head, including browser validation. Do not mark the PR ready or merge without explicit user authorization.
 
-
 ### 2026-12-17 — PR #73 merged; Futuristic alias and asset-resolution audit closed
 
 - PR #73 ([Verify Futuristic legacy aliases and asset resolution](https://github.com/lemgenda/star-eater-retro/pull/73)) merged to `main` at merge commit `6a0b0ae684e8ffed26a882e11cb3e550c75801b1`.
