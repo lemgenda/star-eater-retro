@@ -1829,6 +1829,7 @@ function loop(now) {
     cssShield.style.display = 'block';
     cssShield.style.left = ship.x + 'px';
     cssShield.style.top = ship.y + 'px';
+    cssShield.style.boxSizing = 'border-box';
     cssShield.style.width = sSize + 'px';
     cssShield.style.height = sSize + 'px';
     cssShield.style.border = shieldLine + 'px solid ' + shieldTint;
