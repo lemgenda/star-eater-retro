@@ -256,16 +256,20 @@ async function sandbox(browser: Browser): Promise<void> {
     for (const [alias, canonical] of Object.entries(expectedAliases)) {
       if (designAssets.sheets[alias] !== canonicalFiles[canonical]) problems.push(`${label}: Futuristic alias ${alias} must resolve to ${canonical} (${canonicalFiles[canonical]}).`);
     }
-    // Exercise the real sandbox import path for each legacy design ID.
-    const appearanceConfig = await page.evaluate(async () => await (await fetch('/data/ship-appearance.json')).json() as { defaults: { futuristicDesign: string } });
+    // Exercise the workbench-config import path for each legacy design ID.
+    // The production appearance schema uses defaults.futuristicDesign; the
+    // sandbox workbench importer instead reads chassisPreset and assignments.
+    const workbenchConfig = await page.evaluate(() => JSON.parse(localStorage.getItem('star-eater-sandbox-preset-config-v1') ?? 'null') as { chassisPreset: string; visualStyle: string });
+    if (workbenchConfig === null) throw new Error('Sandbox workbench configuration was not initialized.');
     for (const [alias, canonical] of Object.entries(expectedAliases)) {
-      appearanceConfig.defaults.futuristicDesign = alias;
+      workbenchConfig.chassisPreset = alias;
+      workbenchConfig.visualStyle = '3d';
       await page.locator('#presetConfigInput').setInputFiles({
         name: `legacy-${alias}.json`,
         mimeType: 'application/json',
-        buffer: Buffer.from(JSON.stringify(appearanceConfig)),
+        buffer: Buffer.from(JSON.stringify(workbenchConfig)),
       });
-      await page.waitForFunction(() => document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1, { timeout: 30000 });
+      await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Configuration imported', { timeout: 5000 });
       const selected = await page.locator('#chassisPreset').inputValue();
       if (selected !== canonical) problems.push(`${label}: importing legacy design ${alias} should select canonical preset ${canonical}, received ${selected}.`);
     }
