@@ -521,6 +521,40 @@ async function sandbox(browser: Browser): Promise<void> {
       });
       return JSON.parse(json) as Record<string, unknown>;
     };
+    const exportWorkbenchConfig = async (): Promise<Record<string, unknown>> => {
+      await openAccordion('2. Asset Mapper & Auto-Center');
+      await page.evaluate(() => {
+        const target = window as typeof window & { __lastAppearanceExportBlob?: Blob; __captureAppearanceExport?: boolean };
+        if (!target.__captureAppearanceExport) {
+          const createObjectURL = URL.createObjectURL.bind(URL);
+          URL.createObjectURL = (object) => {
+            if (object instanceof Blob) target.__lastAppearanceExportBlob = object;
+            return createObjectURL(object);
+          };
+          target.__captureAppearanceExport = true;
+        }
+        delete target.__lastAppearanceExportBlob;
+      });
+      await page.locator('#exportPresetConfigBtn').click();
+      await page.waitForFunction(() => {
+        const target = window as typeof window & { __lastAppearanceExportBlob?: Blob };
+        return target.__lastAppearanceExportBlob instanceof Blob;
+      }, null, { timeout: 10000 });
+      const json = await page.evaluate(async () => {
+        const target = window as typeof window & { __lastAppearanceExportBlob?: Blob };
+        if (!(target.__lastAppearanceExportBlob instanceof Blob)) throw new Error('Workbench export did not create a JSON Blob.');
+        return target.__lastAppearanceExportBlob.text();
+      });
+      return JSON.parse(json) as Record<string, unknown>;
+    };
+    const importWorkbenchConfig = async (config: object, filename: string): Promise<void> => {
+      await page.locator('#presetConfigInput').setInputFiles({
+        name: filename,
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(config)),
+      });
+      await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Configuration imported', { timeout: 5000 });
+    };
     const firstAppearanceExport = await exportGameAppearance();
     const exportedFuturistic = firstAppearanceExport['futuristic'] as {
       orientations: Record<string, string>;
@@ -586,6 +620,18 @@ async function sandbox(browser: Browser): Promise<void> {
     const asymmetricAfterReload = await exportGameAppearance() as unknown as BrowserAppearanceWithMounts;
     check(JSON.stringify(asymmetricAfterReload.mounts) === JSON.stringify(expectedAsymmetricMounts),
       'workbench reload should restore every asymmetric mount coordinate and original point order.');
+
+    // The downloadable workbench file must preserve the same authoritative
+    // tables as localStorage. Import it after resetting to baseline so this
+    // catches an importer that silently falls back to the lossy slider view.
+    const exportedWorkbench = await exportWorkbenchConfig();
+    check(JSON.stringify(exportedWorkbench.mountTables) === JSON.stringify(expectedAsymmetricMounts),
+      'workbench JSON export should include every asymmetric mount table and point in order.');
+    await importProductionAppearance(firstAppearanceExport, 'reset-before-workbench-import.json');
+    await importWorkbenchConfig(exportedWorkbench, 'asymmetric-workbench-config.json');
+    const workbenchImportExport = await exportGameAppearance() as unknown as BrowserAppearanceWithMounts;
+    check(JSON.stringify(workbenchImportExport.mounts) === JSON.stringify(expectedAsymmetricMounts),
+      'workbench JSON import should restore asymmetric coordinates and point ordering exactly.');
 
     await openAccordion('3. Ship Geometry & Mount Positions');
     await choose('mountStyle', 'futuristic');
