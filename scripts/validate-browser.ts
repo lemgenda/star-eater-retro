@@ -272,6 +272,12 @@ async function sandbox(browser: Browser): Promise<void> {
     // Only one sidebar accordion can be open at a time. Return to the style
     // controls; drones are gone, so the full-health baseline remains stable.
     await page.locator('.acc-head').filter({ hasText: '1. Style, Colors & 0G Physics' }).click();
+    // The sandbox mount-geometry selector is intentionally independent of
+    // visual style. Match production's Futuristic mount table for this parity
+    // pass rather than leaving the sandbox's Retro default selected.
+    await choose('mountStyle', 'futuristic');
+    check((await page.locator('#mountStyle').inputValue()) === 'futuristic', 'Futuristic sheet parity checks must use the Futuristic mount table.');
+
     // Use six deliberately different ranks so the browser gate proves that
     // each sheet row selects its own component's progression column.
     await setUpgrade('4. Core Ship Modules', 'engine', '2');
