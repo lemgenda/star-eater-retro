@@ -28,4 +28,25 @@ describe('shared Modern ship SVG', () => {
     expect(svg).toContain('fill="#cbd5e1"');
     expect(svg).not.toContain('onload');
   });
+
+  it('produces distinct, clamped geometry for every supported hull rank', () => {
+    const spans = Array.from({ length: 10 }, (_, index) => {
+      const rank = index + 1;
+      const svg = buildModernShipSvg('#123456', '#abcdef', rank);
+      const match = /L (\d+(?:\.\d+)?),-34/u.exec(svg);
+      if (match?.[1] === undefined) throw new Error(`Missing wing span for hull rank ${String(rank)}`);
+      return Number(match[1]);
+    });
+    expect(spans).toEqual([35.4, 36.8, 38.2, 39.6, 41, 42.4, 43.8, 45.2, 46.6, 48]);
+    expect(new Set(spans).size).toBe(10);
+  });
+
+  it('keeps decal-off output independent of a previously selected decal colour', () => {
+    const withDecal = buildModernShipSvg('#123456', '#abcdef', 7);
+    const withoutDecal = buildModernShipSvg('#123456', null, 7);
+    expect(withDecal).toContain('fill="#abcdef"');
+    expect(withoutDecal).not.toContain('#abcdef');
+    expect(withoutDecal).toContain('fill="#123456"');
+    expect(withoutDecal).toContain('stroke="#123456"');
+  });
 });
