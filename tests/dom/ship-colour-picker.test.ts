@@ -119,23 +119,23 @@ describe('ShipColourPicker', () => {
   it('shows the four fixed PNG designs in Futuristic without colour pickers', () => {
     document.body.dataset['style'] = 'futuristic';
     const picker = new ShipColourPicker();
-    picker.show(profile('ace', null, null, { futuristicDesign: 'blue' }));
+    picker.show(profile('ace', null, null, { futuristicDesign: 'comet' }));
     expect(byId('ship-futuristic-design-field', HTMLElement).hidden).toBe(false);
     expect(byId('ship-base-label', HTMLElement).hidden).toBe(true);
     expect(byId('ship-decal-label', HTMLElement).hidden).toBe(true);
-    expect(byId('ship-futuristic-design', HTMLSelectElement).value).toBe('blue');
-    byId('ship-futuristic-design', HTMLSelectElement).value = 'cherry';
-    expect(picker.update()).toEqual({ futuristicDesign: 'cherry' });
+    expect(byId('ship-futuristic-design', HTMLSelectElement).value).toBe('comet');
+    byId('ship-futuristic-design', HTMLSelectElement).value = 'striker';
+    expect(picker.update()).toEqual({ futuristicDesign: 'striker' });
   });
 
   it('also exposes fixed Futuristic designs to a Moderator with style access', () => {
     document.body.dataset['style'] = 'futuristic';
     const picker = new ShipColourPicker();
-    picker.show(profile('moderator', null, null, { futuristicDesign: 'black' }));
+    picker.show(profile('moderator', null, null, { futuristicDesign: 'shadow' }));
     expect(byId('ship-futuristic-design-field', HTMLElement).hidden).toBe(false);
-    expect(byId('ship-futuristic-design', HTMLSelectElement).value).toBe('black');
-    byId('ship-futuristic-design', HTMLSelectElement).value = 'white';
-    expect(picker.update()).toEqual({ futuristicDesign: 'white' });
+    expect(byId('ship-futuristic-design', HTMLSelectElement).value).toBe('shadow');
+    byId('ship-futuristic-design', HTMLSelectElement).value = 'hunter';
+    expect(picker.update()).toEqual({ futuristicDesign: 'hunter' });
   });
 
   it('locks the free pickers for a tourist', () => {

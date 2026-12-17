@@ -118,7 +118,7 @@ describe('export and deletion', () => {
     h.db.raw.run('UPDATE users SET endless_unlocked = 1');
     await h.call('PATCH', '/me/profile', { futuristicDesign: 'cherry' });
     const data = (await (await h.call('GET', '/me/export')).json()) as { profile: Record<string, unknown>[] };
-    expect(data.profile[0]).toHaveProperty('futuristic_design', 'cherry');
+    expect(data.profile[0]).toHaveProperty('futuristic_design', 'striker');
   });
 
   it('anonymises at once and removes the rest after 30 days', async () => {
@@ -174,7 +174,8 @@ describe('ship colours', () => {
   it('lets an Ace choose a fixed Futuristic ship design and clear the decal', async () => {
     h.db.raw.run('UPDATE users SET endless_unlocked = 1');
     await h.call('PATCH', '/me/profile', { shipBase: 'violet', shipDecal: 'jade', futuristicDesign: 'blue' });
-    expect(await profile()).toMatchObject({ shipBase: 'violet', shipDecal: 'jade', futuristicDesign: 'blue' });
+    expect(await profile()).toMatchObject({ shipBase: 'violet', shipDecal: 'jade', futuristicDesign: 'comet' });
+    expect(h.db.raw.exec('SELECT futuristic_design FROM profiles')[0]?.values[0]?.[0]).toBe('comet');
     await h.call('PATCH', '/me/profile', { shipDecal: null });
     expect((await profile()).shipDecal).toBeNull();
   });
@@ -184,25 +185,36 @@ describe('ship colours', () => {
     const style = await h.call('PATCH', '/me/profile', { visualStyle: 'futuristic' });
     expect(profileSchema.parse(await style.json())).toMatchObject({ tier: 'moderator', visualStyle: 'futuristic' });
     const design = await h.call('PATCH', '/me/profile', { futuristicDesign: 'black' });
-    expect(profileSchema.parse(await design.json()).futuristicDesign).toBe('black');
+    expect(profileSchema.parse(await design.json()).futuristicDesign).toBe('shadow');
+    expect(h.db.raw.exec('SELECT futuristic_design FROM profiles')[0]?.values[0]?.[0]).toBe('shadow');
   });
 
   it('persists the Ace design across a fresh sign-in and safely ignores retired design IDs', async () => {
     h.db.raw.run('UPDATE users SET endless_unlocked = 1');
-    await h.call('PATCH', '/me/profile', { visualStyle: 'futuristic', futuristicDesign: 'cherry' });
-    expect(await profile()).toMatchObject({ tier: 'ace', visualStyle: 'futuristic', futuristicDesign: 'cherry' });
+    await h.call('PATCH', '/me/profile', { visualStyle: 'futuristic', futuristicDesign: 'striker' });
+    expect(await profile()).toMatchObject({ tier: 'ace', visualStyle: 'futuristic', futuristicDesign: 'striker' });
 
     h.cookie = '';
     expect((await h.call('POST', '/auth/login', { email: 'ace@example.com', password: PASSWORD })).status).toBe(200);
-    expect(await profile()).toMatchObject({ visualStyle: 'futuristic', futuristicDesign: 'cherry' });
+    expect(await profile()).toMatchObject({ visualStyle: 'futuristic', futuristicDesign: 'striker' });
 
     // A Pilot keeps the saved preference but the client must fall back to Modern.
     h.db.raw.run('UPDATE users SET endless_unlocked = 0');
-    expect(await profile()).toMatchObject({ tier: 'pilot', visualStyle: 'futuristic', futuristicDesign: 'cherry' });
+    expect(await profile()).toMatchObject({ tier: 'pilot', visualStyle: 'futuristic', futuristicDesign: 'striker' });
     h.db.raw.run('UPDATE users SET endless_unlocked = 1');
-    expect(await profile()).toMatchObject({ tier: 'ace', visualStyle: 'futuristic', futuristicDesign: 'cherry' });
+    expect(await profile()).toMatchObject({ tier: 'ace', visualStyle: 'futuristic', futuristicDesign: 'striker' });
 
     h.db.raw.run("UPDATE profiles SET futuristic_design = 'retired'");
+    expect((await profile()).futuristicDesign).toBeNull();
+  });
+
+  it('normalizes legacy aliases in existing profile rows and rejects unknown retired IDs', async () => {
+    const aliases = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' } as const;
+    for (const [legacy, canonical] of Object.entries(aliases)) {
+      h.db.raw.run('UPDATE profiles SET futuristic_design = ?', [legacy]);
+      expect((await profile()).futuristicDesign).toBe(canonical);
+    }
+    h.db.raw.run("UPDATE profiles SET futuristic_design = 'unknown-retired'");
     expect((await profile()).futuristicDesign).toBeNull();
   });
 
