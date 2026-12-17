@@ -88,6 +88,7 @@ export function drawPlayerShot(
 ): void {
   const glow = weaponGlow(tint, 'blaster');
   ctx.save();
+  ctx.globalAlpha *= segment.opacity ?? 1;
   ctx.globalCompositeOperation = style === 'retro' ? 'source-over' : 'lighter';
   ctx.lineCap = style === 'retro' ? 'butt' : 'round';
   if (style === 'retro') {
@@ -115,6 +116,8 @@ export interface BeamVisualSegment {
   readonly from: Vec2;
   readonly to: Vec2;
   readonly width: number;
+  /** Optional render-only fade used by the post-fire beam sweep. */
+  readonly opacity?: number;
 }
 
 /** Shared Nose Beam / Dual Laser visual treatment used by production and the sandbox. */
