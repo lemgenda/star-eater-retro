@@ -81,7 +81,7 @@ export class ShipColourPicker {
     for (const option of Array.from(this.#design.options)) {
       const modernOnlyOption = modern && !['hunter', 'santa'].includes(option.value);
       option.hidden = modernOnlyOption;
-      option.disabled = modernOnlyOption;
+      option.disabled = modernOnlyOption || (option.value === 'santa' && !isSantaShipAvailable());
     }
     const standardOption = this.#design.querySelector<HTMLOptionElement>('option[value="hunter"]');
     if (standardOption !== null) standardOption.textContent = modern ? t('ship.design.standard') : t('ship.design.hunter');
