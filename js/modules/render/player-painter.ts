@@ -163,6 +163,7 @@ export class PlayerPainter {
       const shieldSettings = shipAppearanceConfig.futuristic.shields[design];
       ctx.save();
       ctx.globalAlpha = Math.max(0, Math.min(1, shieldIntegrity));
+      if (shieldSettings.orientation === 'up') ctx.rotate(Math.PI);
       drawFuturisticSheetLayer(ctx, sheet, 1, variation('shield'), size * shieldSettings.scale, 0, shieldSettings.yOffset);
       ctx.restore();
     }

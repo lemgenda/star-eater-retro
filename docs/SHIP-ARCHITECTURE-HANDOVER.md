@@ -2,10 +2,10 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-17 (CI failure triage)  
+**Last updated:** 2026-12-17 (Futuristic shield orientation parity)  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
-**Current gate:** PRs #57, #59, #60, #61, and #62 are merged. The next focused parity fix is Futuristic shield compositing.
+**Current gate:** PRs #57, #59, #60, #61, #62, and #63 are merged. The next focused parity fix is Futuristic shield orientation.
 
 This document is the continuation point for the ship architecture, appearance, rendering, and sandbox parity work. It records what has been completed, what remains, the design constraints that must not regress, and the required GitHub workflow.
 
@@ -20,17 +20,15 @@ This document is the continuation point for the ship architecture, appearance, r
 - **PR #60 — Share Retro hull rendering between game and sandbox:** merged.
 - PRs #57, #59, #60, and #61 are merged. PR #61 merged at `676a26ef3c1391236a7f2faec04f7cca43bb0f71`.
 
-### Current task — Futuristic shield compositing parity
+### Current task — Futuristic shield orientation parity
 
-- **Completed branch:** `fix/futuristic-sandbox-layer-visibility` (PR #62 merged at `ebcbb40dc2efae98f30725dbe9d8c5e6472b61e6`).
-- **Current branch:** `fix/futuristic-shield-compositing-parity`
-- **Finding:** production `PlayerPainter` renders the Futuristic shield sprite with `globalAlpha = shieldIntegrity`, but the sandbox multiplied integrity by an extra `0.65`. The same full-health shield therefore appeared 35% dimmer in the sandbox.
-- **Completed in PR #62:** removed the sandbox-only opacity multiplier; sandbox and production now use shield integrity directly. The merged browser gate asserts full opacity at full shield integrity for all five canonical presets.
-- **New finding:** the sandbox still set `ctx.globalCompositeOperation = 'screen'` before drawing the sprite shield, while production leaves the context at the default `source-over` mode. This changes brightness/blending even when alpha matches. The current branch removes the sandbox-only blend override and extends Playwright instrumentation to assert `source-over` on the shield draw.
-- **Validation status:** the browser gate initially sampled the live sandbox while its three automatically spawned hostile drones were still attacking the player. That made the full-shield-opacity assertion nondeterministic: shield HP could fall below maximum before or during canvas sampling, causing the expected alpha of `1` to be invalid. The browser test now clears the drones/projectiles and resets ship HP/shield HP before the Futuristic checks, then resets shield HP before each preset. The next run exposed a second visibility issue: `#chassisPreset` is inside the first `1. Style, Colors & 0G Physics` accordion. The sidebar permits only one accordion open at a time. The test now explicitly opens the style accordion before selecting Futuristic, opens the drone accordion to clear drones and repair the ship, then reopens the style accordion. Per-preset resets were removed because the hostile drones/projectiles are cleared before sampling, leaving the repaired shield stable. The strict alpha assertion still awaits a passing browser run.
-
-**PR #62 merged:** [PR #62](https://github.com/lemgenda/star-eater-retro/pull/62) merged at `ebcbb40dc2efae98f30725dbe9d8c5e6472b61e6`. Its full-opacity browser assertion passed as part of the merge gate. The six-component runtime parity audit continues after this shield-compositing correction.
-
+- **Completed branch:** `fix/futuristic-shield-compositing-parity` (PR #63 merged at `b7370fb4b97609265c2e206972f575cbacaee6a9`).
+- **PR #62:** merged at `ebcbb40dc2efae98f30725dbe9d8c5e6472b61e6`; removed the sandbox-only 0.65 shield-opacity multiplier and added a full-health opacity browser assertion across the five canonical presets.
+- **PR #63:** merged; removed the sandbox-only `screen` compositing override and asserted `source-over` for the Futuristic shield draw across all five canonical presets.
+- **Validation:** push workflow [#964](https://github.com/lemgenda/star-eater-retro/actions/runs/49953499639) and pull-request workflow [#965](https://github.com/lemgenda/star-eater-retro/actions/runs/49953524425) both completed successfully on head `e0161a532d5240e44c1d6f91f789ad773d3cd26b`.
+- **Current branch:** `fix/futuristic-shadow-shield-orientation-parity`, based on merged `main` at `b7370fb4b97609265c2e206972f575cbacaee6a9`.
+- **Finding and implementation:** the sandbox rotated the Shadow preset's sprite shield by `Math.PI`, but production did not. Added an explicit per-design `orientation` to the shared shield appearance schema; Shadow and its `black` alias are `up`, while other designs remain `down`. Production now applies the configured shield rotation, and the sandbox reads the same setting instead of hard-coding `bucketKey === 'shadow'`. Hull orientation remains independent.
+- **Next audit after this fix:** verify the six independently upgradeable component rows/variations and visibility, then continue mount/orientation and style-specific effect parity.
 ---
 
 ## 2. Completed work
@@ -125,7 +123,8 @@ Verify the following requirements in the actual game, not only in unit tests or 
 - [ ] Each component uses its own upgrade/progression column; no single global level drives the whole ship.
 - [ ] Shield sprite fades/responds to current shield HP.
 - [x] Futuristic shield opacity rule aligned: sandbox now uses `globalAlpha = shieldHealth`, matching production `PlayerPainter` (PR #62 merged).
-- [ ] Futuristic shield compositing parity: remove sandbox-only `screen` blend mode and assert `source-over` in the browser gate (current PR in progress).
+- [x] Futuristic shield compositing parity: sandbox uses the production `source-over` blend mode; browser gate asserts it for all five canonical presets (PR #63 merged).
+- [ ] Futuristic Shadow shield orientation parity: investigate and remove/replace the sandbox-only 180-degree shield rotation with a shared production rule and browser coverage.
 - [ ] Futuristic projectile sprites load and render correctly.
 - [ ] Laser and ion effects retain the intended Modern-style solid effects.
 - [ ] Confirm the correct top-down assets are used; remove any obsolete dependency on old left/right/three-view sheets.
@@ -207,7 +206,7 @@ The user prefers direct work in the GitHub repository rather than instructions t
 
 ## 8. First instruction for the next session
 
-**Continue the P1 runtime rendering parity audit from the latest merged `main`.** PR #61 has merged the shared Modern SVG hull. Complete PR #62's Futuristic shield opacity parity validation, then inspect all six Futuristic components, their independent variations/visibility, and the style-specific effects. Never mark implementation complete solely from unit tests.
+**Continue the P1 runtime rendering parity audit from the latest merged `main`.** PRs #62 and #63 have aligned Futuristic shield opacity and compositing. Resolve the newly confirmed Shadow shield orientation mismatch next, then inspect all six Futuristic components, their independent variations/visibility, and the style-specific effects. Never mark implementation complete solely from unit tests.
 
 ### 2026-12-17 — Browser gate lint correction
 
@@ -257,5 +256,18 @@ The user prefers direct work in the GitHub repository rather than instructions t
 
 - PR #62 merged at `ebcbb40dc2efae98f30725dbe9d8c5e6472b61e6`; the sandbox shield-opacity multiplier was removed and the browser gate verifies full-health opacity across all five canonical Futuristic presets.
 - The next runtime comparison found that the sandbox alone set `globalCompositeOperation = 'screen'` for the Futuristic sprite shield. Production `PlayerPainter` applies only `globalAlpha` and uses the normal canvas `source-over` compositing mode. This could make the sandbox shield appear brighter than the game despite matching opacity.
-- Branch `fix/futuristic-shield-compositing-parity` removes the sandbox-only blend override and extends Playwright draw instrumentation to record/assert the shield draw's composite operation for each preset. No gameplay or production renderer code is changed.
-- Validation is pending on this branch. Keep the PR draft and unmerged until push and pull-request CI pass; then continue the six-component variation/visibility and orientation audit.
+- Branch `fix/futuristic-shield-compositing-parity` removed the sandbox-only blend override and extended Playwright draw instrumentation to assert the shield draw's composite operation for each preset. PR #63 merged after both workflows passed (runs #964 and #965).
+
+### 2026-12-17 — Futuristic shield compositing merged; Shadow orientation mismatch identified
+
+- PR #63 merged to `main` at `b7370fb4b97609265c2e206972f575cbacaee6a9`. Both push workflow [#964](https://github.com/lemgenda/star-eater-retro/actions/runs/49953499639) and pull-request workflow [#965](https://github.com/lemgenda/star-eater-retro/actions/runs/49953524425) passed on the PR head.
+- The merged change removes the sandbox-only `screen` composite operation; the browser gate verifies `source-over` on shield draws for all five canonical Futuristic presets.
+- Next finding from direct renderer comparison: sandbox rotates only the Shadow preset shield by 180 degrees, while production has no equivalent shield-only rotation and all shared hull orientations are currently `down`. This is recorded as the next focused parity task; verify the asset's intended orientation before changing rendering behavior.
+- Created branch `fix/futuristic-shadow-shield-orientation-parity` from the merged main SHA. This branch is for the next narrow correction; no merge or production deployment is authorized.
+
+### 2026-12-17 — Shared Futuristic shield orientation implementation
+
+- Branch `fix/futuristic-shadow-shield-orientation-parity` adds per-design shield orientation to the validated appearance schema and all nine design entries. The Shadow preset and `black` alias are configured as `up`; the remaining presets/aliases are `down`. Hull orientation remains a separate setting.
+- Production `PlayerPainter` and the sandbox now apply the same shared shield orientation setting; the sandbox-only Shadow conditional has been removed.
+- Added a unit test for independent shield-vs-hull orientation and extended the browser gate to assert the shield draw's rotation count for each canonical Futuristic preset.
+- Latest code/test commit before this handover update: `47cad2b5b1c5a6b87f24d8704f8b73eeb6b72e39`. Validation is pending; do not merge until both push and pull-request workflows pass, including the browser gate.

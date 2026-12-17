@@ -20,6 +20,7 @@ const mountSchema = z.object({
 const designRecord = <T extends z.ZodType>(value: T) => z.record(z.enum(FUTURISTIC_SHIP_DESIGN_IDS), value);
 const shieldSchema = z.object({
   source: z.enum(['sprite', 'css']),
+  orientation: z.enum(['down', 'up']),
   scale: z.number().min(0.8).max(2),
   yOffset: z.number().min(-60).max(60),
 });
