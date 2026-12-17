@@ -53,15 +53,13 @@ export class PlayerPainter {
   readonly #futuristicSheets = new FuturisticShipSheets();
   #requestedSheet: FuturisticShipDesign | null = null;
   readonly #modernHullImages = new Map<string, HTMLImageElement>();
-  readonly #santaHullImage = new Image();
+   #santaHullImage: HTMLImageElement | null = null;
 
   /** `look` reads the ship colours each frame, so a profile change shows at once. */
   constructor(sprites: SpriteCache, exhaust: Exhaust, look: () => ShipLook) {
     this.#sprites = sprites;
     this.#exhaust = exhaust;
     this.#look = look;
-    this.#santaHullImage.decoding = 'async';
-    this.#santaHullImage.src = santaAvatarUrl;
   }
 
   reset(): void {
@@ -211,9 +209,14 @@ export class PlayerPainter {
       return;
     }
     if (this.#sprites.style === 'modern') {
-      if (this.#look().futuristicDesign === 'santa' && isSantaShipAvailable() && this.#santaHullImage.complete && this.#santaHullImage.naturalWidth > 0) {
-        ctx.drawImage(this.#santaHullImage, -size / 2, -size / 2, size, size);
-        return;
+      if (this.#look().futuristicDesign === 'santa' && isSantaShipAvailable()) {
+        this.#santaHullImage ??= new Image();
+        this.#santaHullImage.decoding = 'async';
+        if (this.#santaHullImage.src === '') this.#santaHullImage.src = santaAvatarUrl;
+        if (this.#santaHullImage.complete && this.#santaHullImage.naturalWidth > 0) {
+          ctx.drawImage(this.#santaHullImage, -size / 2, -size / 2, size, size);
+          return;
+        }
       }
       const key = `${color}|${decal ?? 'none'}|${variation}`;
       let image = this.#modernHullImages.get(key);
