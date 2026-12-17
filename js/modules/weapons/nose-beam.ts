@@ -8,6 +8,8 @@
  * recharges the cell between sweeps. From beam damage rank 8, the nose
  * emitter is replaced by two wing-tip beams, each drawing its own energy.
  */
+import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
+import { shipMountToArena, type ShipMount } from '../../../shared/ship-mount-geometry.ts';
 import { add, distPointSegment, fromAngle, scale } from '../core/vec2.ts';
 import { damageBossBy, damageEnemy } from '../combat/damage.ts';
 import { isHazardLive } from '../combat/spawn.ts';
@@ -38,12 +40,11 @@ export function resetBeam(beam: NoseBeamState): void {
   beam.dual = false;
 }
 
-function segment(world: World, stats: BeamStats, offset: number): BeamSegment {
+function segment(world: World, stats: BeamStats, mount: ShipMount): BeamSegment {
   const p = world.player;
   const reach = Math.min(stats.range, stats.reachSpeed * world.run.arsenal.beam.timer);
   const dir = fromAngle(p.facing);
-  const side = fromAngle(p.facing + Math.PI / 2, offset);
-  const from = add(add(p.pos, scale(dir, world.config.rules.player.size / 2)), side);
+  const from = shipMountToArena(p.pos, p.facing, world.config.rules.player.size, mount);
   return {
     from,
     to: add(from, scale(dir, reach)),
@@ -147,13 +148,12 @@ function clippedSegment(world: World, s: BeamSegment): BeamSegment {
 export function beamSegments(world: World): BeamSegment[] {
   const beam = world.run.arsenal.beam;
   if (beam.status !== 'firing') return [];
+  // Gameplay uses the shared physical mount anchors. The style tables currently
+  // share these positions; style-specific artwork may still render them differently.
+  const mounts = shipAppearanceConfig.mounts.retro.modules;
   const raw = beam.dual
-    ? (() => {
-      const wing = wingBeamStats(world);
-      const span = world.config.rules.player.size / 2;
-      return [segment(world, wing, -span), segment(world, wing, span)];
-    })()
-    : [segment(world, beamStats(world), 0)];
+    ? mounts.wingTipLasers.map((mount) => segment(world, wingBeamStats(world), mount))
+    : [segment(world, beamStats(world), mounts.noseEmitter[0] ?? { x: 0.4, y: 0 })];
   return raw.map((s) => clippedSegment(world, s));
 }
 

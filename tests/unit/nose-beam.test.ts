@@ -10,6 +10,8 @@ import { campaignEnd } from '../../js/modules/progression/level-planner.ts';
 import { addEnergy, runReactor } from '../../js/modules/weapons/energy-cell.ts';
 import { beamSegments, hasNoseBeam, noseBeamSystem } from '../../js/modules/weapons/nose-beam.ts';
 import { beamStats } from '../../js/modules/weapons/weapon-stats.ts';
+import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
+import { shipMountToArena } from '../../shared/ship-mount-geometry.ts';
 import { NO_INPUT, type EnemyState, type World } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
@@ -121,6 +123,11 @@ describe('Nose Beam (design Section 4.2)', () => {
       return Math.hypot(s.to.x - s.from.x, s.to.y - s.from.y);
     };
     expect(reach()).toBeCloseTo(beamStats(w).reachSpeed * 0.1);
+    const noseMount = shipAppearanceConfig.mounts.retro.modules.noseEmitter[0];
+    if (noseMount === undefined) throw new Error('Configured nose beam mount is missing');
+    expect(beamSegments(w)[0]?.from).toEqual(shipMountToArena(
+      w.player.pos, w.player.facing, w.config.rules.player.size, noseMount,
+    ));
     expect(beamStats(w).reachSpeed).toBeLessThan(beamRules.stats.reachSpeed.start * 1.05);
     noseBeamSystem.update(w, 0.5);
     expect(reach()).toBeCloseTo(beamStats(w).range);
@@ -205,7 +212,10 @@ describe('Nose Beam (design Section 4.2)', () => {
     const beams = beamSegments(w);
     expect(beams).toHaveLength(2);
     expect(beams[0]?.width).toBe(beamRules.stats.width.best);
-    expect(beams[0]?.from).not.toEqual(beams[1]?.from);
+    const wingMounts = shipAppearanceConfig.mounts.retro.modules.wingTipLasers;
+    expect(beams.map((beam) => beam.from)).toEqual(wingMounts.map((mount) =>
+      shipMountToArena(w.player.pos, w.player.facing, w.config.rules.player.size, mount),
+    ));
   });
 
   it('stops at the first enemy and reaches the next target after it is gone', () => {
