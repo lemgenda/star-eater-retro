@@ -4,6 +4,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS } from '../../shared/ship-designs.ts';
 import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
+import { buildModernShipSvg } from '../../shared/modern-ship-svg.ts';
 import { Exhaust } from '../../js/modules/render/exhaust.ts';
 import { PlayerPainter } from '../../js/modules/render/player-painter.ts';
 import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
@@ -93,6 +94,50 @@ describe('PlayerPainter Modern SVG hull loading', () => {
       expect(sprites.tints.filter((tint) => tint === 'player-avatar:#dcc300')).toHaveLength(1);
       expect(recording.calls.filter((call) => call === 'drawImage').length).toBeGreaterThan(drawCallsBeforeLoad);
       expect(ControlledImage.instances).toHaveLength(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('passes every Structural Integrity rank and independent colours to the production SVG hull', () => {
+    class ControlledImage {
+      static readonly instances: ControlledImage[] = [];
+      complete = false;
+      naturalWidth = 0;
+      decoding = '';
+      src = '';
+
+      constructor() {
+        ControlledImage.instances.push(this);
+      }
+    }
+    vi.stubGlobal('Image', ControlledImage);
+    try {
+      installCanvas();
+      const sprites = new LoadedSprites();
+      const hull = '#123456';
+      const decal = '#abcdef';
+      const painter = new PlayerPainter(sprites, new Exhaust(), () => ({
+        hull,
+        decal,
+        futuristicDesign: 'comet',
+      }));
+      const world = newWorld({ mode: 'endless' });
+      const steps = world.config.endless.components.structuralIntegrity.steps;
+      expect(steps).toBe(10);
+      const ctx = document.createElement('canvas').getContext('2d');
+      if (ctx === null) throw new Error('no context');
+
+      for (let level = 1; level <= steps; level += 1) {
+        world.run.components.structuralIntegrity = level;
+        painter.draw({ ctx, time: level / 60, reducedMotion: false }, world, world.player.pos, false);
+        const rank = Math.min(10, Math.max(1, Math.floor((10 * level) / steps)));
+        const image = ControlledImage.instances.at(-1);
+        expect(image, `production Modern hull image should exist at structural level ${level}`).toBeDefined();
+        expect(image?.src, `production Modern hull should use rank ${rank} at structural level ${level}`)
+          .toBe(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(buildModernShipSvg(hull, decal, rank))}`);
+      }
+      expect(ControlledImage.instances).toHaveLength(10);
     } finally {
       vi.unstubAllGlobals();
     }
