@@ -925,6 +925,8 @@ function loadBundledAssets() {
       if (existingIdx >= 0) loadedFiles[existingIdx] = entry;
       else loadedFiles.push(entry);
       restorePendingSheetAssignments();
+      // Show discovered assets immediately; pixel analysis runs asynchronously.
+      renderFileMapper();
       pending.push(entry);
       scheduleNextAsset();
     };
