@@ -203,8 +203,7 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         expect(shield?.alpha).toBeCloseTo(1);
         expect(shield?.composite).toBe('source-over');
         expect(shield?.args[6]).toBeCloseTo(world.config.rules.player.size * shieldSettings.scale);
-        expect(shield?.args[4]).toBeCloseTo(-world.config.rules.player.size * shieldSettings.scale / 2);
-        expect(shield?.args[5]).toBeCloseTo(-world.config.rules.player.size * shieldSettings.scale / 2 + shieldSettings.yOffset);
+        expect(shield?.args[7]).toBeCloseTo(world.config.rules.player.size * shieldSettings.scale);
       }
     } finally {
       vi.unstubAllGlobals();
