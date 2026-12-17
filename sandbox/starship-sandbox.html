@@ -626,7 +626,7 @@ function restoreSavedPresetConfig() {
       if (incoming) {
         assetMapperSettings[key] = {
           orientation: incoming.orientation === 'up' ? 'up' : 'down',
-          shieldOrientation: incoming.shieldOrientation === 'up' ? 'up' : 'down',
+          shieldOrientation: incoming.shieldOrientation === 'up' || incoming.shieldOrientation === 'down' ? incoming.shieldOrientation : (shipAppearanceDefaults.futuristic.shields[key]?.orientation ?? 'down'),
           shieldSource: incoming.shieldSource === 'css' ? 'css' : 'sprite',
           shieldY: Number.isFinite(Number(incoming.shieldY)) ? Math.max(-60, Math.min(60, Number(incoming.shieldY))) : 0,
           shieldScale: Number.isFinite(Number(incoming.shieldScale)) ? Math.max(80, Math.min(200, Number(incoming.shieldScale))) : 145,
@@ -1078,7 +1078,7 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
       if (incoming) {
         assetMapperSettings[key] = {
           orientation: incoming.orientation === 'up' ? 'up' : 'down',
-          shieldOrientation: incoming.shieldOrientation === 'up' ? 'up' : 'down',
+          shieldOrientation: incoming.shieldOrientation === 'up' || incoming.shieldOrientation === 'down' ? incoming.shieldOrientation : (shipAppearanceDefaults.futuristic.shields[key]?.orientation ?? 'down'),
           shieldSource: incoming.shieldSource === 'css' ? 'css' : 'sprite',
           shieldY: Number.isFinite(Number(incoming.shieldY)) ? Math.max(-60, Math.min(60, Number(incoming.shieldY))) : 0,
           shieldScale: Number.isFinite(Number(incoming.shieldScale)) ? Math.max(80, Math.min(200, Number(incoming.shieldScale))) : 145,
