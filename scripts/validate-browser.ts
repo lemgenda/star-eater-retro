@@ -265,7 +265,7 @@ async function sandbox(browser: Browser): Promise<void> {
         mimeType: 'application/json',
         buffer: Buffer.from(JSON.stringify(appearanceConfig)),
       });
-      await waitForActiveSheets();
+      await page.waitForFunction(() => document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1, { timeout: 30000 });
       const selected = await page.locator('#chassisPreset').inputValue();
       if (selected !== canonical) problems.push(`${label}: importing legacy design ${alias} should select canonical preset ${canonical}, received ${selected}.`);
     }
