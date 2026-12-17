@@ -540,6 +540,10 @@ function applyAppearanceDefaults() {
     assetMapperSettings[design].shieldScale = shield.scale * 100;
   }
 
+  for (const style of ['retro', 'modern', 'futuristic']) {
+    mountTablesByStyle[style] = structuredClone(shipAppearanceDefaults.mounts[style]);
+    mountSettingsByStyle[style] = mountSettingsFromTable(mountTablesByStyle[style]);
+  }
   activeMountStyle = 'retro';
   document.getElementById('mountStyle').value = activeMountStyle;
   applyMountSettings(mountSettingsByStyle[activeMountStyle]);
