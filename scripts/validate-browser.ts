@@ -393,7 +393,7 @@ async function sandbox(browser: Browser): Promise<void> {
         const hullSize = (baseline[2]?.dw ?? 0) / 0.62;
         const close = (actual: number, expected: number): boolean => Math.abs(actual - expected) < 0.15;
         check(baseline.length === 6 && moved.length === 6 && hullSize > 0, 'Futuristic mount-offset probe should capture all six sheet rows.');
-        if (baseline[2] !== null && moved[2] !== null && baseline[3] !== null && moved[3] !== null && baseline[4] !== null && moved[4] !== null) {
+        if (baseline[2] != null && moved[2] != null && baseline[3] != null && moved[3] != null && baseline[4] != null && moved[4] != null) {
           check(close(moved[2].dx - baseline[2].dx, -0.10 * hullSize), 'Futuristic engine mount Y should shift the engine sheet layer along canvas X.');
           check(close(moved[2].dy - baseline[2].dy, 0.20 * hullSize), 'Futuristic engine mount X should shift the engine sheet layer along canvas Y.');
           check(close(moved[3].dy - baseline[3].dy, 0.10 * hullSize), 'Futuristic nose-blaster mount X should shift the projectile sheet layer along canvas Y.');
