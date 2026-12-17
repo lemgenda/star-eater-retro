@@ -510,14 +510,73 @@ async function sandbox(browser: Browser): Promise<void> {
       'production appearance export should preserve Shadow’s independent downward hull and upward shield orientation.');
     check(exportedFuturistic.orientations['black'] === 'down' && exportedFuturistic.shields['black']?.orientation === 'up',
       'production appearance export should preserve Black’s independent downward hull and upward shield orientation.');
-    await page.locator('#presetConfigInput').setInputFiles({      name: 'round-trip-ship-appearance.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify(firstAppearanceExport)),
-    });
-    await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Production appearance settings imported', { timeout: 5000 });
+    const importProductionAppearance = async (config: object, filename: string): Promise<void> => {
+      await page.locator('#presetConfigInput').setInputFiles({
+        name: filename,
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(config)),
+      });
+      await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Production appearance settings imported', { timeout: 5000 });
+    };
+    await importProductionAppearance(firstAppearanceExport, 'round-trip-ship-appearance.json');
     const secondAppearanceExport = await exportGameAppearance();
     check(JSON.stringify(secondAppearanceExport) === JSON.stringify(firstAppearanceExport),
       'production appearance import/export should preserve defaults, all Futuristic maps, and all three mount tables.');
+
+    // Exercise asymmetric paired mount coordinates through the actual browser
+    // import, local workbench persistence, reload, targeted edit, and export.
+    interface BrowserMountPoint { x: number; y: number }
+    interface BrowserMountTable {
+      modules: Record<string, BrowserMountPoint[]>;
+      engine: BrowserMountPoint;
+    }
+    interface BrowserAppearanceWithMounts {
+      mounts: Record<'retro' | 'modern' | 'futuristic', BrowserMountTable>;
+    }
+    const asymmetricAppearance = structuredClone(firstAppearanceExport) as unknown as BrowserAppearanceWithMounts & Record<string, unknown>;
+    const asymmetricModules = asymmetricAppearance.mounts.futuristic.modules;
+    asymmetricModules['noseBlasters'] = [{ x: 0.21, y: -0.08 }, { x: 0.34, y: 0.19 }];
+    asymmetricModules['innerWingBlasters'] = [{ x: -0.12, y: 0.2 }, { x: -0.04, y: 0.31 }];
+    asymmetricModules['wingTipLasers'] = [{ x: -0.28, y: 0.33 }, { x: -0.17, y: 0.41 }];
+    const expectedAsymmetricMounts = structuredClone(asymmetricAppearance.mounts);
+
+    await importProductionAppearance(asymmetricAppearance, 'asymmetric-ship-appearance.json');
+    const asymmetricImportExport = await exportGameAppearance() as unknown as BrowserAppearanceWithMounts;
+    check(JSON.stringify(asymmetricImportExport.mounts) === JSON.stringify(expectedAsymmetricMounts),
+      'production appearance import/export should preserve asymmetric paired mount coordinates and point ordering exactly.');
+
+    const savedWorkbench = await page.evaluate(() => JSON.parse(
+      localStorage.getItem('star-eater-sandbox-preset-config-v1') ?? 'null',
+    ) as { mountTables?: BrowserAppearanceWithMounts['mounts'] } | null);
+    check(JSON.stringify(savedWorkbench?.mountTables) === JSON.stringify(expectedAsymmetricMounts),
+      'workbench localStorage should persist the complete asymmetric mount tables.');
+
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
+    await page.waitForFunction(() => document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1, null, { timeout: 30000 });
+    const asymmetricAfterReload = await exportGameAppearance() as unknown as BrowserAppearanceWithMounts;
+    check(JSON.stringify(asymmetricAfterReload.mounts) === JSON.stringify(expectedAsymmetricMounts),
+      'workbench reload should restore every asymmetric mount coordinate and original point order.');
+
+    await choose('mountStyle', 'futuristic');
+    await setRange('mountNoseX', '0.32');
+    const editedAsymmetricExport = await exportGameAppearance() as unknown as BrowserAppearanceWithMounts;
+    const editedModules = editedAsymmetricExport.mounts.futuristic.modules;
+    check(JSON.stringify(editedModules['noseBlasters']) === JSON.stringify([
+      { x: 0.32, y: -0.08 },
+      { x: 0.32, y: 0.08 },
+    ]), 'editing the Futuristic nose-blaster X slider should apply its symmetric control semantics to that module.');
+    for (const moduleId of ['innerWingBlasters', 'wingTipLasers', 'thirdNoseBlaster', 'noseEmitter']) {
+      check(JSON.stringify(editedModules[moduleId]) === JSON.stringify(expectedAsymmetricMounts.futuristic.modules[moduleId]),
+        `editing nose-blaster X should leave Futuristic ${moduleId} geometry untouched.`);
+    }
+    check(JSON.stringify(editedAsymmetricExport.mounts.retro) === JSON.stringify(expectedAsymmetricMounts.retro)
+      && JSON.stringify(editedAsymmetricExport.mounts.modern) === JSON.stringify(expectedAsymmetricMounts.modern),
+    'editing a Futuristic mount should not modify Retro or Modern mount tables.');
+
+    // Restore the baseline appearance before the remaining independent style
+    // and asset-mapper checks continue.
+    await importProductionAppearance(firstAppearanceExport, 'restore-baseline-ship-appearance.json');
 
     // Exercise the CSS fallback independently of the sprite-sheet shield.
     // Production uses radius 36, SHIELD_RIM (#eaffe0), HP-based stroke weight,
