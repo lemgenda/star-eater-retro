@@ -2,31 +2,45 @@
   "version": 1,
   "exportedAt": "2026-12-16T01:02:24.756Z",
   "visualStyle": "8bit",
-  "chassisPreset": "black",
+  "chassisPreset": "shadow",
   "settings": {
-    "white": {
+    "comet": {
+      "orientation": "up",
+      "shieldY": 0,
+      "shieldScale": 145,
+      "keyThresh": 24,
+      "showCrosshair": false
+    },
+    "hunter": {
       "orientation": "down",
       "shieldY": 0,
       "shieldScale": 145,
       "keyThresh": 24,
       "showCrosshair": false
     },
-    "black": {
+    "shadow": {
       "orientation": "up",
       "shieldY": 0,
       "shieldScale": 145,
       "keyThresh": 24,
       "showCrosshair": false
     },
-    "cherry": {
+    "striker": {
       "orientation": "up",
       "shieldY": 0,
       "shieldScale": 145,
       "keyThresh": 24,
       "showCrosshair": false
     },
-    "blue": {
-      "orientation": "up",
+    "thunder": {
+      "orientation": "down",
+      "shieldY": 0,
+      "shieldScale": 145,
+      "keyThresh": 24,
+      "showCrosshair": false
+    },
+    "santa": {
+      "orientation": "down",
       "shieldY": 0,
       "shieldScale": 145,
       "keyThresh": 24,
@@ -41,30 +55,23 @@
     }
   },
   "assignments": {
-    "white": {
-      "top": "player/hunter_topdown.webp",
-      "left": "player/hunter_topdown.webp",
-      "right": "player/hunter_topdown.webp"
+    "comet": {
+      "top": "player/comet_topdown.webp"
     },
-    "black": {
-      "top": "player/shadow_topdown.webp",
-      "left": "player/shadow_topdown.webp",
-      "right": "player/shadow_topdown.webp"
+    "hunter": {
+      "top": "player/hunter_topdown.webp"
     },
-    "cherry": {
-      "top": "player/striker_topdown.webp",
-      "left": "player/striker_topdown.webp",
-      "right": "player/striker_topdown.webp"
+    "shadow": {
+      "top": "player/shadow_topdown.webp"
     },
-    "blue": {
-      "top": "player/comet_topdown.webp",
-      "left": "player/comet_topdown.webp",
-      "right": "player/comet_topdown.webp"
+    "striker": {
+      "top": "player/striker_topdown.webp"
     },
-    "8bit": {
-      "top": "player/hunter_topdown.webp",
-      "left": "player/hunter_topdown.webp",
-      "right": "player/hunter_topdown.webp"
+    "thunder": {
+      "top": "player/thunder_topdown.webp"
+    },
+    "santa": {
+      "top": "player/santa_topdown.webp"
     }
   }
 }
