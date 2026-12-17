@@ -163,7 +163,7 @@ async function sandbox(browser: Browser): Promise<void> {
         if (args.length === 0) super(seasonalNow);
         else super(args[0]);
       }
-      static now(): number { return seasonalNow; }
+      static override now(): number { return seasonalNow; }
     }
     Object.defineProperty(globalThis, 'Date', { value: SeasonalDate });
 
