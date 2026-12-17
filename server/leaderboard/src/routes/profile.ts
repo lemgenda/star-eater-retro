@@ -87,8 +87,11 @@ export async function patchProfile(ctx: AuthContext): Promise<Response> {
   if (update.futuristicDesign === 'santa' && !isSantaShipAvailable(new Date(ctx.deps.now()))) {
     throw new HttpError(403, 'forbidden', 'The Santa ship is available from December 15 through January 15');
   }
-  if (update.futuristicDesign != null && !canUseStyle(tier, 'futuristic')) {
-    throw new HttpError(403, 'forbidden', 'Futuristic ship designs need an Ace account');
+  if (update.futuristicDesign != null) {
+    const canChooseDesign = update.futuristicDesign === 'santa'
+      ? canUseStyle(tier, 'modern') || canUseStyle(tier, 'futuristic')
+      : canUseStyle(tier, 'futuristic');
+    if (!canChooseDesign) throw new HttpError(403, 'forbidden', 'Futuristic ship designs need an Ace account');
   }
   if (update.visualStyle != null && !canUseStyle(tier, update.visualStyle)) {
     throw new HttpError(403, 'forbidden', 'That style needs a higher tier');
