@@ -43,46 +43,55 @@
     "shields": {
       "comet": {
         "source": "sprite",
+        "orientation": "down",
         "scale": 1.08,
         "yOffset": 0
       },
       "hunter": {
         "source": "sprite",
+        "orientation": "down",
         "scale": 1.08,
         "yOffset": 0
       },
       "shadow": {
         "source": "sprite",
+        "orientation": "up",
         "scale": 1.08,
         "yOffset": 0
       },
       "striker": {
         "source": "sprite",
+        "orientation": "down",
         "scale": 1.08,
         "yOffset": 0
       },
       "thunder": {
         "source": "sprite",
+        "orientation": "down",
         "scale": 1.08,
         "yOffset": 0
       },
       "white": {
         "source": "sprite",
+        "orientation": "down",
         "scale": 1.08,
         "yOffset": 0
       },
       "black": {
         "source": "sprite",
+        "orientation": "up",
         "scale": 1.08,
         "yOffset": 0
       },
       "blue": {
         "source": "sprite",
+        "orientation": "down",
         "scale": 1.08,
         "yOffset": 0
       },
       "cherry": {
         "source": "sprite",
+        "orientation": "down",
         "scale": 1.08,
         "yOffset": 0
       }
