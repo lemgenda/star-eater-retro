@@ -19,7 +19,7 @@
  * Needs a prior `npm run build` and a Playwright Chromium
  * (`npx playwright install chromium`). Prints each problem and exits 1.
  */
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AxeResults } from 'axe-core';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
@@ -177,9 +177,7 @@ async function sandbox(browser: Browser): Promise<void> {
       Reflect.apply(restore, this, []);
     };
     proto.rotate = function (angle: number) {
-      turns.set(this, (turns.get(this) ?? 0) + 1);
-      Reflect.apply(rotate, this, [angle]);
-    };
+      turns.set(this, (turns.get(this) ?? 0) + 1);      Reflect.apply(rotate, this, [angle]);    };
     proto.drawImage = function (image: CanvasImageSource, ...args: number[]) {
       if (image instanceof HTMLCanvasElement) {
         const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[]; __shipDrawSourceY?: number[]; __shipDrawSourceX?: number[]; __shipDrawDestinationX?: number[]; __shipDrawDestinationY?: number[]; __shipDrawDestinationW?: number[]; __shipDrawDestinationH?: number[]; __shipDrawCompositeOperations?: GlobalCompositeOperation[] };
@@ -199,8 +197,7 @@ async function sandbox(browser: Browser): Promise<void> {
         }
         sources.push(sourceId);
         if (sources.length > 1200) sources.splice(0, sources.length - 1200);
-        target.__shipDrawSources = sources;
-        const sourceY = target.__shipDrawSourceY ?? [];
+        target.__shipDrawSources = sources;        const sourceY = target.__shipDrawSourceY ?? [];
         sourceY.push(args.length >= 8 ? (args[1] ?? 0) : 0);
         if (sourceY.length > 1200) sourceY.splice(0, sourceY.length - 1200);
         target.__shipDrawSourceY = sourceY;
@@ -338,6 +335,7 @@ async function sandbox(browser: Browser): Promise<void> {
     // before testing its chassis and colour-control visibility contract.
     await choose('visualStyle', '3d');
     await waitForActiveSheets('hunter');
+
     // Drone controls live inside a collapsed accordion; open it before using
     // the visible UI controls to isolate the shield-opacity test.
     await openAccordion('4. Showcase & Enemy Drones');
@@ -371,8 +369,7 @@ async function sandbox(browser: Browser): Promise<void> {
 
     // Each fixed Futuristic chassis owns its own orientation and mapper settings.
     const expected: Record<string, string> = { comet: 'down', hunter: 'down', shadow: 'down', striker: 'down', thunder: 'down' };
-    for (const [preset, orientation] of Object.entries(expected)) {
-      await openAccordion('1. Style, Colors & 0G Physics');
+    for (const [preset, orientation] of Object.entries(expected)) {      await openAccordion('1. Style, Colors & 0G Physics');
       await choose('chassisPreset', preset);
       await waitForActiveSheets(preset);
       // Mapper controls live in the second accordion; open it explicitly
@@ -485,6 +482,33 @@ async function sandbox(browser: Browser): Promise<void> {
       check((await page.locator('#telemetry').textContent())?.includes('View: TOP-DOWN') === true, `${preset} should render the single top-down sheet while banking.`);
     }
 
+    // Production-schema export must satisfy the shared schema, including the
+    // required per-design shield orientation, and survive import/export intact.
+    const exportGameAppearance = async (): Promise<Record<string, unknown>> => {
+      const [download] = await Promise.all([
+        page.waitForEvent('download'),
+        page.locator('#exportGameAppearanceConfigBtn').click(),
+      ]);
+      const filePath = await download.path();
+      return JSON.parse(readFileSync(filePath, 'utf8')) as Record<string, unknown>;
+    };
+    const firstAppearanceExport = await exportGameAppearance();
+    const exportedFuturistic = firstAppearanceExport['futuristic'] as {
+      orientations: Record<string, string>;
+      shields: Record<string, { orientation?: string }>;
+    };
+    for (const design of expectedDesigns) {
+      check(exportedFuturistic.shields[design]?.orientation === exportedFuturistic.orientations[design],
+        `production appearance export should include the ${design} shield orientation matching its preset orientation.`);    }
+    await page.locator('#presetConfigInput').setInputFiles({      name: 'round-trip-ship-appearance.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(firstAppearanceExport)),
+    });
+    await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Production appearance settings imported', { timeout: 5000 });
+    const secondAppearanceExport = await exportGameAppearance();
+    check(JSON.stringify(secondAppearanceExport) === JSON.stringify(firstAppearanceExport),
+      'production appearance import/export should preserve defaults, all Futuristic maps, and all three mount tables.');
+
     // Exercise the CSS fallback independently of the sprite-sheet shield.
     // Production uses radius 36, SHIELD_RIM (#eaffe0), HP-based stroke weight,
     // the shield component's variation bonus, and no Futuristic shadow glow.
@@ -506,11 +530,9 @@ async function sandbox(browser: Browser): Promise<void> {
         boxSizing: style.boxSizing,
         centrelineRadius: (width - border) / 2,
         color: style.borderTopColor,
-        opacity: style.opacity,
-        shadow: style.boxShadow,
+        opacity: style.opacity,        shadow: style.boxShadow,
       };
-    });
-    check(cssShield.boxSizing === 'border-box', `Futuristic CSS shield fallback should use border-box geometry (computed ${JSON.stringify(cssShield)}).`);
+    });    check(cssShield.boxSizing === 'border-box', `Futuristic CSS shield fallback should use border-box geometry (computed ${JSON.stringify(cssShield)}).`);
     check(Math.abs(cssShield.centrelineRadius - 36) < 0.05, `Futuristic CSS shield fallback should match the production radius of 36 (computed ${JSON.stringify(cssShield)}).`);
     check(Math.abs(cssShield.specifiedBorder - 6.1) < 0.01, `Futuristic CSS shield fallback should specify the full-HP base thickness plus the level-7 upgrade bonus (computed ${JSON.stringify(cssShield)}).`);
     check(Math.abs(cssShield.border - cssShield.specifiedBorder) < 0.11, `Futuristic CSS shield fallback should render the specified stroke within Chromium's subpixel border quantization (computed ${JSON.stringify(cssShield)}).`);
@@ -574,7 +596,6 @@ async function sandbox(browser: Browser): Promise<void> {
     await openAccordion('2. Asset Mapper & Auto-Center');
     await choose('orientation', 'up');
     await page.screenshot({ path: join(SHOTS, 'sandbox-retro-8bit.png') });
-
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 5, { timeout: 30000 });
     check((await page.locator('#visualStyle').inputValue()) === '8bit', 'visual style should persist after reload.');
