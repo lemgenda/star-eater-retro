@@ -344,6 +344,7 @@ export const stringsEn = {
   'ship.design.shadow': 'Black and gold',
   'ship.design.striker': 'Cherry red and chrome',
   'ship.design.thunder': 'Thunder',
+  'ship.design.santa': 'Santa (December 15 – January 15)',
   'ship.base': 'Base colour',
   'ship.decal': 'Decal colour',
   'ship.none': 'None',
