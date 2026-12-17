@@ -499,7 +499,7 @@ async function sandbox(browser: Browser): Promise<void> {
           };
           target.__captureAppearanceExport = true;
         }
-        target.__lastAppearanceExportBlob = undefined;
+        delete target.__lastAppearanceExportBlob;
       });
       await page.locator('#exportGameAppearanceConfigBtn').click();
       await page.waitForFunction(() => {
