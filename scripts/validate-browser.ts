@@ -424,7 +424,40 @@ async function sandbox(browser: Browser): Promise<void> {
       check((await page.locator('#telemetry').textContent())?.includes('View: TOP-DOWN') === true, `${preset} should render the single top-down sheet while banking.`);
     }
 
+    // Exercise the CSS fallback independently of the sprite-sheet shield.
+    // Production uses radius 36, SHIELD_RIM (#eaffe0), HP-based stroke weight,
+    // the shield component's variation bonus, and no Futuristic shadow glow.
     await openAccordion('1. Style, Colors & 0G Physics');
+    await choose('shieldSource', 'css');
+    await page.waitForFunction(() => {
+      const shield = document.querySelector<HTMLElement>('#css-shield');
+      return shield !== null && getComputedStyle(shield).display === 'block';
+    });
+    const cssShield = await page.locator('#css-shield').evaluate((element) => {
+      const style = getComputedStyle(element);
+      const width = Number.parseFloat(style.width);
+      const border = Number.parseFloat(style.borderTopWidth);
+      const specifiedBorder = Number.parseFloat((element as HTMLElement).style.borderTopWidth);
+      return {
+        width,
+        border,
+        specifiedBorder,
+        boxSizing: style.boxSizing,
+        centrelineRadius: (width - border) / 2,
+        color: style.borderTopColor,
+        opacity: style.opacity,
+        shadow: style.boxShadow,
+      };
+    });
+    check(cssShield.boxSizing === 'border-box', `Futuristic CSS shield fallback should use border-box geometry (computed ${JSON.stringify(cssShield)}).`);
+    check(Math.abs(cssShield.centrelineRadius - 36) < 0.05, `Futuristic CSS shield fallback should match the production radius of 36 (computed ${JSON.stringify(cssShield)}).`);
+    check(Math.abs(cssShield.specifiedBorder - 6.1) < 0.01, `Futuristic CSS shield fallback should specify the full-HP base thickness plus the level-7 upgrade bonus (computed ${JSON.stringify(cssShield)}).`);
+    check(Math.abs(cssShield.border - cssShield.specifiedBorder) < 0.11, `Futuristic CSS shield fallback should render the specified stroke within Chromium's subpixel border quantization (computed ${JSON.stringify(cssShield)}).`);
+    check(cssShield.color === 'rgb(234, 255, 224)', 'Futuristic CSS shield fallback should use the production SHIELD_RIM tint, not the decal colour.');
+    check(cssShield.opacity === '1', 'Futuristic CSS shield fallback should use current shield integrity as opacity.');
+    check(cssShield.shadow === 'none', 'Futuristic CSS shield fallback should not add a sandbox-only glow shadow.');
+    await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-css-shield-fallback.png') });
+
     await choose('visualStyle', '2d');
     check(await hidden('chassisPresetRow'), 'Modern 2D must hide the 3D chassis preset.');
     check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Modern 2D must show hull and decal colours.');

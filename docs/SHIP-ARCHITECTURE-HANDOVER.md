@@ -400,3 +400,18 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - CI run [#49972652277](https://github.com/lemgenda/star-eater-retro/actions/runs/49972652277) failed during TypeScript checking before lint, unit tests, or browser validation. The new float-tolerant assertions indexed points[0] directly; strict indexed-access checking correctly flagged both coordinates as possibly undefined (TS2532).
 - Updated those assertions to convert optional coordinates with Number(...) before toBeCloseTo. Missing coordinates still become NaN and fail the matcher, while valid floating-point coordinates are compared with tolerance.
 - Correction commit: 91670b38e0bfcfefb1567ad185e25aa132de0f5a. Re-run both push and PR validation on the latest head. PR #68 remains draft and unmerged.
+
+### 2026-12-17 — PR #68 merged; player projectile and beam parity closed
+
+- PR #68 ([Align player projectile and beam effects between game and sandbox](https://github.com/lemgenda/star-eater-retro/pull/68)) merged to `main` at merge commit `dbcfc4191048756b6f98d88b1d88cd1f85f007d0`; exact validated PR head `85339cf312c9ea6f01fb7cbc0c624149ef3a7ad5`.
+- User confirmed both push and pull-request validation passed, including browser validation, before merging.
+- Production and sandbox now share the same player projectile tracer and beam-segment painters. Retro sizing/tint and Modern/Futuristic multi-pass treatment are aligned. Weapon simulation, damage, firing cadence, range, collision, and energy behavior were not changed.
+- The PR #68 handover formatting correction also removed six Markdown MD012 violations before the successful validation.
+
+### Next audit task — Futuristic CSS shield fallback parity
+
+- New branch: `audit/futuristic-css-shield-fallback-parity`, based on merged PR #68 merge commit `dbcfc4191048756b6f98d88b1d88cd1f85f007d0`.
+- Source comparison confirmed production's Futuristic CSS fallback uses the shared `shield()` painter with radius `world.config.rules.powerups.shield.radius = 36`. Futuristic presentation sets the shield layer tint to `null`, so the painter uses `SHIELD_RIM = #eaffe0`; it applies opacity from current shield integrity and stroke thickness `1 + HP × 3 + (variation − 1) × 0.35`, with no Futuristic shadow blur.
+- The sandbox CSS fallback instead used a decal-coloured ring, a 76px plus upgrade-dependent diameter, and an additional CSS box-shadow. These are presentation-only differences; the shield damage/HP simulation remains unchanged.
+- Aligning the sandbox fallback with the production radius, rim tint, HP/upgrade thickness, opacity, and no-shadow treatment. A browser assertion will exercise the explicit CSS fallback source and inspect its computed DOM styles.
+- Next: validate the CSS fallback in browser across the supported Futuristic presets, then continue the remaining runtime parity audit. Keep this PR focused on presentation and do not alter shield capacity, damage absorption, regeneration, or combat rules.
