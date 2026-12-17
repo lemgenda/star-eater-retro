@@ -2,10 +2,10 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-17 (PR #74 merged; saved ship appearance compatibility audit in progress)  
+**Last updated:** 2026-12-17 (PR #75 merged; legacy client ship-look cache audit in progress)  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
-**Current gate:** PRs #57 and #59–#74 are merged. PR #74 fixed the sandbox production appearance exporter and added a browser-verified download/import/re-export round trip. The current P1 audit found that account data export omits the persisted `futuristic_design` profile column; PR #75 adds it and a regression test.
+**Current gate:** PRs #57 and #59–#75 are merged. PR #74 fixed the sandbox production appearance exporter and added a browser-verified download/import/re-export round trip. PR #75 added `futuristic_design` to GDPR account exports and a regression test. The next audit checks backward compatibility of legacy Futuristic IDs in the browser's cached ship-look data.
 
 This document is the continuation point for the ship architecture, appearance, rendering, and sandbox parity work. It records what has been completed, what remains, the design constraints that must not regress, and the required GitHub workflow.
 
@@ -26,9 +26,10 @@ This document is the continuation point for the ship architecture, appearance, r
 - PR #73 verifies the production sheet loader reuses the canonical asset URL for each legacy alias, and the browser gate imports each alias through the real sandbox workbench-config importer and checks canonical preset selection. It also checks all nine IDs and all five canonical top-down asset files/paths.
 - PR #73's browser check temporarily isolates alias normalization using empty assignments, then restores the original saved sandbox configuration and reloads before testing real sheet rendering. This avoids conflating alias normalization with repeated image processing.
 - PR #73 proves repository/static asset availability and the exercised sandbox/production loader paths; it does not prove a separate production deployment/CDN cache or saved-player-profile migration behavior.
-- Current `main`: `ba6722e3780ca97accc74eeb0001989485faaf24` (PR #74 merge commit).
+- Current `main`: `73845660e4ed948321ebdc7fdd0fe5aeede549f3` (PR #75 merge commit).
 - PR #74 ([Verify production ship appearance config round-trip](https://github.com/lemgenda/star-eater-retro/pull/74)) merged at `ba6722e3780ca97accc74eeb0001989485faaf24`; exact validated head `01395843675915899ba06dbd12fbb780f3a5c02b`. Push CI [#50005120289](https://github.com/lemgenda/star-eater-retro/actions/runs/50005120289) and PR CI [#50005128494](https://github.com/lemgenda/star-eater-retro/actions/runs/50005128494) both passed. The sandbox exporter now includes each Futuristic shield orientation, and Playwright verifies all nine designs plus production-schema import/re-export equality.
-- PR #75 is auditing saved ship appearance compatibility. Confirmed finding: `/me/export` omitted `profiles.futuristic_design` from its profile SELECT, even though the field is persisted and returned by `/me/profile`. The branch adds the column to the export query and an integration regression test. Exact-head validation is pending.
+- PR #75 ([Preserve Futuristic ship design in account data exports](https://github.com/lemgenda/star-eater-retro/pull/75)) merged at `73845660e4ed948321ebdc7fdd0fe5aeede549f3`; exact validated head `5e2770da12009b390194afd2a4e2d6921043a399`. Push CI [#50007136121](https://github.com/lemgenda/star-eater-retro/actions/runs/50007136121) and PR CI [#50007152184](https://github.com/lemgenda/star-eater-retro/actions/runs/50007152184) both passed. `/me/export` now includes `profiles.futuristic_design`, and the integration test verifies a saved legacy `cherry` value is exported.
+- Next focused audit: `audit/legacy-client-ship-look-cache`, based on PR #75 merge commit `73845660e4ed948321ebdc7fdd0fe5aeede549f3`. Source inspection found that the account profile route deliberately canonicalizes legacy aliases (`cherry → striker`, etc.) before returning them, while the browser's cached ship-look schema accepts only canonical design IDs. Verify whether historical local cache entries containing aliases are safely normalized or instead invalidate the entire cached ship-look record (including hull/decal colours). Add a narrow regression test and migrate only if the existing cache read semantics demonstrate data loss. Also inspect unknown/missing design fallback behavior. No gameplay or rendering changes.
 ---
 
 ## 2. Completed work
