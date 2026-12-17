@@ -332,7 +332,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - The browser gate now explicitly selects the Futuristic mount geometry table, verifies the per-preset hull orientation as loaded (without forcing it), verifies independent hull/shield rotation, and probes the engine/projectile/beam destination deltas when Futuristic mount anchors are changed. Browser gate reported zero problems.
 - PR #66 remains draft/open/unmerged pending user review and merge. Do not merge without explicit user approval. Once merged, proceed to the next focused audit: effects parity across Retro/Modern/Futuristic (shield HP/thickness, projectile, beam/laser, and ion pulse progression/geometry).
 
-
 ### 2026-12-17 — PR #66 merged; Futuristic mount/orientation/offset audit closed
 
 - PR #66 ([Verify Futuristic mount offsets and orientation parity](https://github.com/lemgenda/star-eater-retro/pull/66)) is confirmed merged to `main` at merge commit `98b88084bee0063eec601ee08feeeca7e2c550c5`.
@@ -340,7 +339,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - The browser gate explicitly selects the Futuristic mount table, checks each preset's configured hull orientation without overriding it, checks shield orientation independently, and verifies engine/projectile/beam destination movement against the rotated Futuristic mount-anchor deltas.
 - This closes the Futuristic mount/orientation/offset audit. The older pending/unmerged notes above describe earlier states and are superseded by this merge record.
 - Next focused branch: `audit/cross-style-effect-parity`, created from the PR #66 merge commit. Scope: compare production and sandbox effect rendering for shield HP/thickness, projectiles, beam/laser, and ion pulse across Retro, Modern, and Futuristic. Preserve simulation/damage semantics and isolate any renderer-only discrepancies.
-
 
 ### Cross-style effect parity audit — Ion Pulse alignment in progress
 
