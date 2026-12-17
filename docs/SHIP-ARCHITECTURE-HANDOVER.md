@@ -233,10 +233,15 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Updated the browser gate to explicitly open the style accordion before changing style/chassis, and the mapper accordion before changing orientation and mapper settings, including the persistence checks. The test continues to use real visible controls.
 - New head is pending CI; PR #62 remains unmerged until both workflows and the shield-opacity browser assertion pass.
 
-
 ### 2026-12-17 — Browser gate accordion interaction correction
 
 - Push run [49940421188](https://github.com/lemgenda/star-eater-retro/actions/runs/49940421188) and PR run [49940426514](https://github.com/lemgenda/star-eater-retro/actions/runs/49940426514) on head `54ffe028d6cfc665233723a40fb0f9d622e3a669` both passed the build, W3C validation, and earlier validation stages, then failed at the same Playwright action: selecting hidden `#chassisPreset`.
 - Root cause in the test helper: it forced accordion CSS classes directly instead of using the sandbox's actual accordion button behavior. That bypassed the exclusive-toggle interaction and made the helper's assumptions about open state unreliable.
 - Replaced direct class mutation with a state-aware helper: inspect whether the target accordion is open, click its real heading only when closed, then wait for its `.acc-body` to become visible before continuing.
 - This changes browser-test setup only; no production or sandbox rendering behavior was changed. Validate the new head with both push and PR workflows; shield opacity remains unverified until the browser gate completes.
+
+
+### 2026-12-17 — Markdown lint correction
+
+- Both push run [49947821908](https://github.com/lemgenda/star-eater-retro/actions/runs/49947821908) and PR run [49947827759](https://github.com/lemgenda/star-eater-retro/actions/runs/49947827759) completed tests/coverage but failed `lint:md` at line 236 because of two blank lines between the latest handover entries. The browser gate did not execute in those runs.
+- Removed the extra blank line. The accordion interaction change is still awaiting browser validation; no rendering code changed.
