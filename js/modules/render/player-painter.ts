@@ -9,6 +9,8 @@
  */
 import { needsOutline } from '../../../shared/ship-colours.ts';
 import { buildModernShipSvg } from '../../../shared/modern-ship-svg.ts';
+import santaAvatarUrl from '../../../sandbox/assets/xmas/santa..svg?url';
+import { isSantaShipAvailable } from '../../../shared/seasonal-ships.ts';
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 import { starPowerBurns, starPowerStats } from '../powerups/power-stats.ts';
@@ -51,6 +53,7 @@ export class PlayerPainter {
   readonly #futuristicSheets = new FuturisticShipSheets();
   #requestedSheet: FuturisticShipDesign | null = null;
   readonly #modernHullImages = new Map<string, HTMLImageElement>();
+  readonly #santaHullImage = new Image();
 
   /** `look` reads the ship colours each frame, so a profile change shows at once. */
   constructor(sprites: SpriteCache, exhaust: Exhaust, look: () => ShipLook) {
