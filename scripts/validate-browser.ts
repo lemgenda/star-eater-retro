@@ -506,9 +506,9 @@ async function sandbox(browser: Browser): Promise<void> {
       check(exportedFuturistic.shields[design]?.orientation === productionAppearance.futuristic.shields[design]?.orientation,
         `production appearance export should preserve the configured ${design} shield orientation.`);
     }
-    check(exportedFuturistic.orientations.shadow === 'down' && exportedFuturistic.shields.shadow?.orientation === 'up',
+    check(exportedFuturistic.orientations['shadow'] === 'down' && exportedFuturistic.shields['shadow']?.orientation === 'up',
       'production appearance export should preserve Shadow’s independent downward hull and upward shield orientation.');
-    check(exportedFuturistic.orientations.black === 'down' && exportedFuturistic.shields.black?.orientation === 'up',
+    check(exportedFuturistic.orientations['black'] === 'down' && exportedFuturistic.shields['black']?.orientation === 'up',
       'production appearance export should preserve Black’s independent downward hull and upward shield orientation.');
     await page.locator('#presetConfigInput').setInputFiles({      name: 'round-trip-ship-appearance.json',
       mimeType: 'application/json',
