@@ -817,9 +817,9 @@ function processSheetWithCellCenters(img, threshold) {
   });
 }
 function classifyFileName(name) {
-  const stem = name.toLowerCase().replace(/\\.[^.]+$/u, '').replace(/_topdown$/u, '');
-  const basename = stem.split('/').pop() || stem;
-  const preset = ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'santa'].find(key => basename === key || basename.startsWith(key + '_'));
+  const basename = name.toLowerCase().split('/').pop() || name.toLowerCase();
+  const stem = basename.replace(/\.[^.]+$/u, '').replace(/_topdown$/u, '');
+  const preset = ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'santa'].find(key => stem === key || stem.startsWith(key + '_'));
   return { bucket: preset || '8bit', slot: 'top' };
 }
 
