@@ -260,7 +260,6 @@ async function sandbox(browser: Browser): Promise<void> {
     // The production appearance schema uses defaults.futuristicDesign; the
     // sandbox workbench importer instead reads chassisPreset and assignments.
     const workbenchConfig = await page.evaluate(() => JSON.parse(localStorage.getItem('star-eater-sandbox-preset-config-v1') ?? 'null') as { chassisPreset: string; visualStyle: string });
-    if (workbenchConfig === null) throw new Error('Sandbox workbench configuration was not initialized.');
     for (const [alias, canonical] of Object.entries(expectedAliases)) {
       workbenchConfig.chassisPreset = alias;
       workbenchConfig.visualStyle = '3d';
