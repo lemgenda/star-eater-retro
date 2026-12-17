@@ -196,7 +196,7 @@ describe('ship colours', () => {
 
     h.cookie = '';
     expect((await h.call('POST', '/auth/login', { email: 'ace@example.com', password: PASSWORD })).status).toBe(200);
-    expect(await profile()).toMatchObject({ visualStyle: 'futuristic', futuristicDesign: 'cherry' });
+    expect(await profile()).toMatchObject({ visualStyle: 'futuristic', futuristicDesign: 'striker' });
 
     // A Pilot keeps the saved preference but the client must fall back to Modern.
     h.db.raw.run('UPDATE users SET endless_unlocked = 0');
