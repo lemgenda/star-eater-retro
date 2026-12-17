@@ -88,7 +88,6 @@ export function drawPlayerShot(
 ): void {
   const glow = weaponGlow(tint, 'blaster');
   ctx.save();
-  ctx.globalAlpha *= segment.opacity ?? 1;
   ctx.globalCompositeOperation = style === 'retro' ? 'source-over' : 'lighter';
   ctx.lineCap = style === 'retro' ? 'butt' : 'round';
   if (style === 'retro') {
@@ -129,6 +128,7 @@ export function drawBeamSegment(
 ): void {
   const glow = weaponGlow(tint, 'beam');
   ctx.save();
+  ctx.globalAlpha *= segment.opacity ?? 1;
   ctx.globalCompositeOperation = style === 'retro' ? 'source-over' : 'lighter';
   ctx.lineCap = style === 'retro' ? 'butt' : 'round';
   ctx.beginPath();
