@@ -151,25 +151,38 @@ export class PlayerPainter {
     const engineOffset = sheetOffset(mounts.engine, 0.08);
     const projectileOffset = sheetOffset(center(mounts.modules.noseBlasters), -0.06);
     const beamOffset = sheetOffset(mounts.modules.noseEmitter[0] ?? { x: 0.4, y: 0 }, -0.28);
-    drawFuturisticSheetLayer(ctx, sheet, 2, variation('engine'), size * 0.62, engineOffset.x, engineOffset.y);
-    ctx.save();
-    if (shipAppearanceConfig.futuristic.orientations[design] === 'up') ctx.rotate(Math.PI);
-    drawFuturisticSheetLayer(ctx, sheet, 0, variation('hull'), size);
-    ctx.restore();
-    if (visible('projectileWeapon')) {
-      drawFuturisticSheetLayer(ctx, sheet, 3, variation('projectileWeapon'), size * 0.65, projectileOffset.x, projectileOffset.y);
-    }
-    if (visible('beamWeapon')) {
-      drawFuturisticSheetLayer(ctx, sheet, 4, variation('beamWeapon'), size * 0.62, beamOffset.x, beamOffset.y);
-    }
-    if (visible('ionCore')) drawFuturisticSheetLayer(ctx, sheet, 5, variation('ionCore'), size * 0.36);
-    if (visible('shield') && shipAppearanceConfig.futuristic.shields[design].source === 'sprite') {
-      const shieldSettings = shipAppearanceConfig.futuristic.shields[design];
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, Math.min(1, shieldIntegrity));
-      if (shieldSettings.orientation === 'up') ctx.rotate(Math.PI);
-      drawFuturisticSheetLayer(ctx, sheet, 1, variation('shield'), size * shieldSettings.scale, 0, shieldSettings.yOffset);
-      ctx.restore();
+    for (const { id, row } of FUTURISTIC_SHEET_LAYER_ORDER) {
+      if (!visible(id)) continue;
+      switch (id) {
+        case 'engine':
+          drawFuturisticSheetLayer(ctx, sheet, row, variation(id), size * 0.62, engineOffset.x, engineOffset.y);
+          break;
+        case 'beamWeapon':
+          drawFuturisticSheetLayer(ctx, sheet, row, variation(id), size * 0.62, beamOffset.x, beamOffset.y);
+          break;
+        case 'hull':
+          ctx.save();
+          if (shipAppearanceConfig.futuristic.orientations[design] === 'up') ctx.rotate(Math.PI);
+          drawFuturisticSheetLayer(ctx, sheet, row, variation(id), size);
+          ctx.restore();
+          break;
+        case 'projectileWeapon':
+          drawFuturisticSheetLayer(ctx, sheet, row, variation(id), size * 0.65, projectileOffset.x, projectileOffset.y);
+          break;
+        case 'ionCore':
+          drawFuturisticSheetLayer(ctx, sheet, row, variation(id), size * 0.36);
+          break;
+        case 'shield': {
+          if (shipAppearanceConfig.futuristic.shields[design].source !== 'sprite') break;
+          const shieldSettings = shipAppearanceConfig.futuristic.shields[design];
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, Math.min(1, shieldIntegrity));
+          if (shieldSettings.orientation === 'up') ctx.rotate(Math.PI);
+          drawFuturisticSheetLayer(ctx, sheet, row, variation(id), size * shieldSettings.scale, 0, shieldSettings.yOffset);
+          ctx.restore();
+          break;
+        }
+      }
     }
     ctx.restore();
   }
