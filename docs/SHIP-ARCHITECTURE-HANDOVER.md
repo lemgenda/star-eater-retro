@@ -265,4 +265,3 @@ The user prefers direct GitHub repository work. Keep technical implementation no
 ## 9. Next-session instruction
 
 Continue the P1 parity audit from the latest merged `main` (`bbfc9bd1fe29c2a2a76c8f41c8aa93fbaa6f0559`). First verify that PR #93's merge-triggered cPanel and GitHub Pages deployments have completed successfully. Then inspect the remaining production/sandbox parity gaps in this order: mounted projectile/beam artwork; component tint/visibility/variation including decal and engine glow; remaining per-preset asset/mapper round-trips; actual-game visual review. Preserve the distinctions between production runtime evidence, sandbox browser evidence, and visual sign-off.
-
