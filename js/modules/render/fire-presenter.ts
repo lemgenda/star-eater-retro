@@ -8,7 +8,7 @@ import type { ShipLook } from '../accounts/ship-look.ts';
 import { beamSegments } from '../weapons/nose-beam.ts';
 import type { World } from '../world/types.ts';
 import { dot, type DrawFrame, type Presenter } from './presenter.ts';
-import { drawBeamSegment, drawPlayerShot, weaponGlow } from './ship-module-painter.ts';
+import { drawBeamSegment, drawPlayerShot } from './ship-module-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
 /** Enemy projectile colours: each must stay brighter than any background detail (spec 20.1). */
