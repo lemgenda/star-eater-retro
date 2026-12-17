@@ -112,7 +112,12 @@ describe('PlayerPainter Futuristic runtime parity', () => {
     const sheetDraws: SheetDraw[] = [];
     let rotation = 0;
     const values = new Map<PropertyKey, unknown>();
-    const stack: number[] = [];
+    interface ContextState {
+      readonly rotation: number;
+      readonly alpha: number;
+      readonly composite: GlobalCompositeOperation;
+    }
+    const stack: ContextState[] = [];
     const context = new Proxy({}, {
       get(_target, key) {
         if (key === 'getImageData') return (_x: number, _y: number, width: number, height: number) => ({
@@ -121,8 +126,21 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         if (key === 'createRadialGradient') return () => ({ addColorStop: () => undefined });
         if (key === 'measureText') return () => ({ width: 10 });
         return (...args: unknown[]) => {
-          if (key === 'save') stack.push(rotation);
-          if (key === 'restore') rotation = stack.pop() ?? 0;
+          if (key === 'save') {
+            stack.push({
+              rotation,
+              alpha: Number(values.get('globalAlpha') ?? 1),
+              composite: (values.get('globalCompositeOperation') ?? 'source-over') as GlobalCompositeOperation,
+            });
+          }
+          if (key === 'restore') {
+            const state = stack.pop();
+            if (state !== undefined) {
+              rotation = state.rotation;
+              values.set('globalAlpha', state.alpha);
+              values.set('globalCompositeOperation', state.composite);
+            }
+          }
           if (key === 'rotate') rotation += Number(args[0] ?? 0);
           if (key === 'drawImage' && args[0] instanceof HTMLCanvasElement && args.length === 9) {
             sheetDraws.push({
