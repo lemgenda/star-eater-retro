@@ -126,8 +126,8 @@ describe('shared ship presentation contract', () => {
     ]);
     expect(points[0]?.x).toBeCloseTo(-6);
     expect(points[0]?.y).toBeCloseTo(-22);
-    expect(points[3]?.x).toBeCloseTo(-6);
-    expect(points[3]?.y).toBeCloseTo(22);
+    expect(points[1]?.x).toBeCloseTo(-6);
+    expect(points[1]?.y).toBeCloseTo(22);
   });
 
   it('transforms shared ship-space anchors into the same arena coordinates at any facing', () => {

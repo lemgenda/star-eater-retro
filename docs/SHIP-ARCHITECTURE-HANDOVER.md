@@ -13,15 +13,16 @@
 - **Newly confirmed weapon defects:** the player beam currently damages every intersecting enemy/boss, does not clip against live environmental hazard shapes, and does not destroy enemy projectiles. Dual Laser currently adds two wing beams while retaining the nose beam. The shared presentation builder likewise keeps the original nose mounts when inner-wing mounts unlock.
 - **Agreed behavior for this follow-up:** initial nose beam expands at mastery-driven `reachSpeed`; Dual Laser replaces it with two wing-tip beams; beam segments stop at the nearest enemy/boss or active environmental hazard; enemy projectiles are destroyed along the reached beam path but never block it. The existing `rearSweep` config is a post-firing 100° / 1-second effect and must not be modelled as a third continuous forward beam.
 - **Sandbox gap confirmed:** the sandbox beam preview currently uses a fixed maximum reach, damages all drones along the full segment, and has no environmental blockers or projectile destruction in its beam simulation. Its closing sweep is separate from production behavior and remains to be brought into parity.
-- **Validation status:** no implementation changes from this branch have been pushed or tested yet. Do not treat this investigation or the branch creation as completed work.
+- **Validation status:** branch commit `5cb517dbd10ceae276224935c8d641b613c03876` contains the first implementation and regression-test pass; push CI [#50170565521](https://github.com/lemgenda/star-eater-retro/actions/runs/50170565521) was queued at the time of this document update. This is not a PR validation and must be rerun against the final branch head.
 
-- **Current `main` at this audit:** `bbfc9bd1fe29c2a2a76c8f41c8aa93fbaa6f0559` (PR #93 merge commit).
-- **Latest completed ship audit:** PR #93 adds production `PlayerPainter` runtime coverage for sprite-shield opacity at 37.5% shield integrity for every canonical Futuristic design.
+- **Current `main` at this audit:** `4451ce2ba8930829f88839d0e36f63fb43473c46` (PR #94 merge commit).
+- **Latest completed ship audit:** PR #94 reconciles this handover document; PR #93 remains the latest production renderer runtime-coverage change.
 - **PR #93 validation:** exact PR head `f7fdc75ed75d759acf1febf208cd6f7a1e28f1b9`; push CI [#50144531339](https://github.com/lemgenda/star-eater-retro/actions/runs/50144531339) and PR CI [#50144538414](https://github.com/lemgenda/star-eater-retro/actions/runs/50144538414) both passed on that exact head.
 - **PR #93 merge:** [PR #93](https://github.com/lemgenda/star-eater-retro/pull/93) merged at `bbfc9bd1fe29c2a2a76c8f41c8aa93fbaa6f0559`.
-- **Post-merge deployments:** cPanel build [#50145959793](https://github.com/lemgenda/star-eater-retro/actions/runs/50145959793) and GitHub Pages deployment [#50145959734](https://github.com/lemgenda/star-eater-retro/actions/runs/50145959734) were still in progress at the time of this document audit. Do not report deployment success until both complete successfully on the merge SHA.
+- **PR #94 merge-triggered deployments:** cPanel build [#50148843530](https://github.com/lemgenda/star-eater-retro/actions/runs/50148843530) and GitHub Pages deployment [#50148843410](https://github.com/lemgenda/star-eater-retro/actions/runs/50148843410) completed successfully on the merge SHA. The merge-triggered CI run [#50170320062](https://github.com/lemgenda/star-eater-retro/actions/runs/50170320062) was still in progress when this branch was created.
 - Earlier failed CI attempts on superseded commits are historical only. They do not invalidate the passing exact PR #93 head, and they must not be confused with the current merge/deployment status.
-- PR #76 was closed unmerged as a superseded predecessor. PR #93 is the latest merged PR in this audit sequence.
+- PR #94 [merged](https://github.com/lemgenda/star-eater-retro/pull/94) at `4451ce2ba8930829f88839d0e36f63fb43473c46`; documentation-only handover consolidation. Its cPanel and GitHub Pages deployments passed.
+- PR #76 was closed unmerged as a superseded predecessor. PR #94 is the latest merged PR in this audit sequence.
 
 This handover is the authoritative continuation point for ship architecture, appearance persistence, production rendering, sandbox parity, asset tooling, and validation. It separates implementation completion from source-contract tests, runtime tests, browser tests, visual review, and deployment evidence.
 
@@ -149,6 +150,7 @@ The following scopes are merged. The evidence column intentionally distinguishes
 | [#91](https://github.com/lemgenda/star-eater-retro/pull/91) | Production Modern hull progression maps all ten Endless Structural Integrity levels to expected SVG ranks and independent colours. | Production runtime test supplements sandbox browser checks. |
 | [#92](https://github.com/lemgenda/star-eater-retro/pull/92) | Production Futuristic component progression selects independent sheet columns for all six components. | Production runtime draw-call test with distinct component ranks; separate from sandbox Playwright evidence. |
 | [#93](https://github.com/lemgenda/star-eater-retro/pull/93) | Production Futuristic sprite-shield alpha verified at 37.5% shield integrity for each canonical Futuristic design. | Production `PlayerPainter` runtime test; verification-only, no gameplay/rendering behavior change. |
+| [#94](https://github.com/lemgenda/star-eater-retro/pull/94) | Full handover audit and reconciliation. | Documentation-only; merged at `4451ce2ba8930829f88839d0e36f63fb43473c46`; cPanel and GitHub Pages deployments passed. |
 
 PR #76 was closed unmerged as a superseded predecessor. Do not list it as completed work.
 
