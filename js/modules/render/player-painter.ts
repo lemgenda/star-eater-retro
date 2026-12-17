@@ -104,10 +104,11 @@ export class PlayerPainter {
     ctx.translate(p.x, p.y);
     ctx.rotate(facing);
     if (this.#sprites.style === 'futuristic') {
-      this.#requestFuturisticSheets(look.futuristicDesign);
-      const sheet = this.#futuristicSheets.get(look.futuristicDesign);
+      const design = look.futuristicDesign === 'santa' && !isSantaShipAvailable() ? 'hunter' : look.futuristicDesign;
+      this.#requestFuturisticSheets(design);
+      const sheet = this.#futuristicSheets.get(design);
       if (sheet !== null) {
-        this.#drawFuturisticLayers(ctx, sheet, layers, size, look.futuristicDesign, shieldIntegrity);
+        this.#drawFuturisticLayers(ctx, sheet, layers, size, design, shieldIntegrity);
         ctx.restore();
         return;
       }
