@@ -257,7 +257,7 @@ async function sandbox(browser: Browser): Promise<void> {
       if (designAssets.sheets[alias] !== canonicalFiles[canonical]) problems.push(`${label}: Futuristic alias ${alias} must resolve to ${canonical} (${canonicalFiles[canonical]}).`);
     }
     const waitForActiveSheets = async (preset: string): Promise<void> => {
-      await page.waitForFunction(
+      await page.waitForFunction<boolean, string>(
         (expectedPreset) => {
           const selected = (document.querySelector('#chassisPreset') as HTMLSelectElement | null)?.value;
           return selected === expectedPreset && document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1;
