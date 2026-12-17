@@ -485,6 +485,9 @@ async function sandbox(browser: Browser): Promise<void> {
     // Production-schema export must satisfy the shared schema, including the
     // required per-design shield orientation, and survive import/export intact.
     const exportGameAppearance = async (): Promise<Record<string, unknown>> => {
+      // Export controls are inside the mapper accordion. Earlier rendering
+      // checks switch among accordions, so reopen it before every export.
+      await openAccordion('2. Asset Mapper & Auto-Center');
       await page.locator('#presetConfigStatus').evaluate((element) => { element.textContent = ''; });
       // Capture the Blob at its creation point instead of depending on
       // Chromium's download event delivery for a synthetic anchor click.
