@@ -977,6 +977,7 @@ document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click
       const sourceShield = assetMapperSettings[sourceKey];
       shields[key] = {
         source: sourceShield.shieldSource,
+        orientation: sourceShield.orientation,
         scale: sourceShield.shieldScale / 100,
         yOffset: sourceShield.shieldY
       };
