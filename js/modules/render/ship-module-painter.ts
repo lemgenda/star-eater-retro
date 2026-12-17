@@ -28,7 +28,7 @@ export const BEAM_CORE = '#fff0fb';
 export const SHIELD_RIM = '#eaffe0';
 
 /** The glow colour of a weapon layer: its tint, or the weapon's own colour. */
-export const weaponGlow = (tint: string | null, weapon: keyof typeof WEAPON_COLOUR): string => tint ?? WEAPON_COLOUR[weapon];
+const weaponGlow = (tint: string | null, weapon: keyof typeof WEAPON_COLOUR): string => tint ?? WEAPON_COLOUR[weapon];
 
 /** `#rrggbb` with an alpha from 0 to 1. */
 export function withAlpha(hex: string, alpha: number): string {
