@@ -546,3 +546,19 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - The sandbox now stores hull orientation and shield orientation independently, preserves both through workbench save/restore and production appearance import/export, and renders the Futuristic shield using the imported per-design shield orientation. Older workbench configs without the new field fall back to the production default for that design.
 - Regression coverage verifies Shadow's downward hull / upward shield distinction and the editor's import/export/render wiring. This closes the confirmed shield-orientation data-loss defect only; the complete production-schema/workbench round-trip audit remains open for all other fields and assignments.
 - Merge-triggered deployment workflows on main commit `ee35618765a5afb7d9c6f2bcb0d7f0a713d41b01` were still in progress at the time this entry was written; do not treat deployment as complete until both report success.
+
+
+### 2026-12-17 — PR #83 merged; handover synchronized
+
+- PR #83 ([docs(ship-architecture): record PR #82 merge](https://github.com/lemgenda/star-eater-retro/pull/83)) merged to `main` at merge commit `a152732ea39030b92d79ec7e5f466a9a470187fe`.
+- Exact validated PR head: `2ff4a15a2ba43b7aba12b3d66d3eccefaf58dc89`. Push CI [#50089491979](https://github.com/lemgenda/star-eater-retro/actions/runs/50089491979) and pull-request CI [#50089507992](https://github.com/lemgenda/star-eater-retro/actions/runs/50089507992) both passed on that exact head.
+- PR #83 is documentation-only. The main branch now points to merge commit `a152732ea39030b92d79ec7e5f466a9a470187fe`.
+
+### 2026-12-17 — P1 audit finding: asymmetric mount geometry is not preserved by sandbox import/export
+
+- Production appearance validation in `shared/ship-appearance.ts` allows one or two independently positioned points for `noseBlasters`, `innerWingBlasters`, and `wingTipLasers`. The two points are not constrained to be mirrored.
+- The sandbox mount editor stores one X/Y pair per paired module. `mountSettingsFromTable()` reads only element zero and reduces Y to its absolute value; `buildMountTable()` then reconstructs a mirrored pair. The production appearance importer therefore discards the second point and any asymmetry or original point ordering. The production appearance exporter serializes the reconstructed symmetric table, not the imported geometry.
+- This is a confirmed round-trip data-loss path even though checked-in defaults are symmetric. A regression must use valid asymmetric production input and verify exact preservation through import, workbench save/restore, and export. Do not change production defaults or weaken the schema/tests.
+- The editor's existing sliders remain symmetric controls. The corrective implementation should retain the complete imported mount tables as authoritative data; editing a particular slider may update only its corresponding module using the existing symmetric control semantics. Unedited modules and their independent point coordinates/order must remain untouched.
+- Scope excludes mount gameplay/rendering behavior, mount coordinate conventions, production schema relaxation, and visual redesign. Browser validation must verify import, save/restore, targeted slider edits, and export.
+- Current `main` after PR #83: `a152732ea39030b92d79ec7e5f466a9a470187fe`.
