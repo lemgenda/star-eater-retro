@@ -603,7 +603,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Current `main`: `01d4d61c70c555a01fadd97af97317355454aa68`.
 - Confirmed next parity finding: production Retro hull rendering uses the normalized, progression-aware `PlayerPainter.#retroHull()` implementation, while the sandbox uses a separate fixed-coordinate pixel silhouette. These are different geometries and scale rules. The focused correction is to extract the production geometry into a shared Retro hull painter used by both production and sandbox, retaining hull tint, structural-integrity variation, bank scaling, and the sprite-free Retro requirement. Browser validation should compare the shared renderer at production and sandbox preview sizes and verify progression endpoints.
 
-
 ### 2026-12-17 — PR #88 merged; production and sandbox share the Retro hull painter
 
 - PR #88 ([Share Retro hull painter between game and sandbox](https://github.com/lemgenda/star-eater-retro/pull/88)) merged to `main` at merge commit `4a843d9f2e740e386eb55515b0edbc0da5aeb1a0`.
@@ -613,7 +612,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Current `main`: `4a843d9f2e740e386eb55515b0edbc0da5aeb1a0`.
 - Merge-triggered cPanel build [#50126429984](https://github.com/lemgenda/star-eater-retro/actions/runs/50126429984) and GitHub Pages deployment [#50126431222](https://github.com/lemgenda/star-eater-retro/actions/runs/50126431222) both completed successfully on the merge commit.
 - Next: continue P1 cross-style runtime parity. Inspect Modern hull geometry/progression in production and sandbox first, then each canonical Futuristic design (`comet`, `hunter`, `shadow`, `striker`, `thunder`). Compare component variation, tint, visibility, mounts, orientation, asset assignment, and animation without flattening component-specific progression or altering intentional style differences.
-
 
 ### 2026-12-17 — P1 audit finding: seasonal Santa artwork is missing from the sandbox Modern hull
 
