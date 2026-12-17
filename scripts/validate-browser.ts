@@ -159,7 +159,7 @@ async function sandbox(browser: Browser): Promise<void> {
     const NativeDate = Date;
     const seasonalNow = NativeDate.UTC(2026, 11, 17, 12);
     class SeasonalDate extends NativeDate {
-      constructor(...args: [string | number | Date] | []) {
+      constructor(...args: [string | number] | []) {
         if (args.length === 0) super(seasonalNow);
         else super(args[0]);
       }
@@ -755,7 +755,10 @@ async function sandbox(browser: Browser): Promise<void> {
       control.value = 'santa';
       control.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    await page.waitForFunction(() => document.querySelector('#svg-rig img[data-ship-art="santa"]')?.getAttribute('src') !== null);
+    await page.waitForFunction(() => {
+      const image = document.querySelector<HTMLImageElement>('#svg-rig img[data-ship-art="santa"]');
+      return image !== null && image.getAttribute('src') !== null;
+    });
     check(await page.locator('#svg-rig img[data-ship-art="santa"]').count() === 1, 'Modern Santa should render the seasonal Santa hull artwork during the availability window.');
     check(await page.locator('#svg-rig svg').count() === 0, 'Modern Santa should not fall back to the generic Modern hull SVG while available.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-santa.png') });
