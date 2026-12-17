@@ -218,6 +218,47 @@ describe('Nose Beam (design Section 4.2)', () => {
     ));
   });
 
+  it('sweeps the two rank-10 wing beams symmetrically rearward after firing stops', () => {
+    const w = endlessWorld();
+    recordUse(w, 'beamEnergy', beamRules.stats.damagePerSecond.milestone);
+    expect(w.run.mastery.badges.has('DualLaser')).toBe(true);
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    expect(w.run.arsenal.beam.dual).toBe(true);
+    hold(w, false);
+    noseBeamSystem.update(w, 0.1);
+    expect(w.run.arsenal.beam).toMatchObject({ status: 'cooldown', powerDown: 1, dual: true });
+    const initial = beamSegments(w);
+    expect(initial).toHaveLength(2);
+    const initialAngles = initial.map(s => Math.atan2(s.to.y - s.from.y, s.to.x - s.from.x));
+    noseBeamSystem.update(w, 0.5);
+    const halfway = beamSegments(w);
+    const halfwayAngles = halfway.map(s => Math.atan2(s.to.y - s.from.y, s.to.x - s.from.x));
+    const delta = 50 * Math.PI / 180;
+    expect(halfwayAngles[0] - initialAngles[0]).toBeCloseTo(-delta);
+    expect(halfwayAngles[1] - initialAngles[1]).toBeCloseTo(delta);
+    expect(halfway.every(s => s.opacity === 0.5)).toBe(true);
+    const reduced = beamSegments(w, true);
+    const reducedAngles = reduced.map(s => Math.atan2(s.to.y - s.from.y, s.to.x - s.from.x));
+    expect(reducedAngles[0]).toBeCloseTo(w.player.facing);
+    expect(reducedAngles[1]).toBeCloseTo(w.player.facing);
+    expect(reduced.every(s => s.opacity === 0.5)).toBe(true);
+    noseBeamSystem.update(w, 0.5);
+    expect(w.run.arsenal.beam).toMatchObject({ powerDown: 0, dual: false });
+    expect(beamSegments(w)).toHaveLength(0);
+  });
+
+  it('does not run the rear sweep before the rank-10 milestone', () => {
+    const w = endlessWorld();
+    recordUse(w, 'beamEnergy', (beamRules.stats.damagePerSecond.milestone * 8) / 10);
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    hold(w, false);
+    noseBeamSystem.update(w, 0.1);
+    expect(w.run.arsenal.beam.powerDown).toBe(0);
+    expect(beamSegments(w)).toHaveLength(0);
+  });
+
   it('stops at the first enemy and reaches the next target after it is gone', () => {
     const w = endlessWorld();
     const near = enemyAhead(w, 90);
