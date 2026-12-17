@@ -2,10 +2,10 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-17 (PR #67 merged; projectile/beam parity implementation under validation)  
+**Last updated:** 2026-12-17 (PR #69 merged; Modern SVG runtime loading audit next)  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
-**Current gate:** PRs #57 and #59–#66 are merged; the next focused audit is cross-style effect parity.
+**Current gate:** PRs #57 and #59–#69 are merged; the next focused audit is Modern SVG runtime loading and visual parity.
 
 This document is the continuation point for the ship architecture, appearance, rendering, and sandbox parity work. It records what has been completed, what remains, the design constraints that must not regress, and the required GitHub workflow.
 
@@ -415,3 +415,19 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - The sandbox CSS fallback instead used a decal-coloured ring, a 76px plus upgrade-dependent diameter, and an additional CSS box-shadow. These are presentation-only differences; the shield damage/HP simulation remains unchanged.
 - Aligning the sandbox fallback with the production radius, rim tint, HP/upgrade thickness, opacity, and no-shadow treatment. A browser assertion will exercise the explicit CSS fallback source and inspect its computed DOM styles.
 - Next: validate the CSS fallback in browser across the supported Futuristic presets, then continue the remaining runtime parity audit. Keep this PR focused on presentation and do not alter shield capacity, damage absorption, regeneration, or combat rules.
+
+
+### 2026-12-17 — PR #69 merged; Futuristic CSS shield fallback parity closed
+
+- PR #69 ([Align Futuristic CSS shield fallback with production](https://github.com/lemgenda/star-eater-retro/pull/69)) merged to `main` at merge commit `871b1e2cda03572f0831022783de9b395eaa1253`.
+- Exact validated PR head: `24f839080fda11f260b8a12a9c6e5a2d0403ee25`. Push workflow [#49978732780](https://github.com/lemgenda/star-eater-retro/actions/runs/49978732780) and pull-request workflow [#49978735471](https://github.com/lemgenda/star-eater-retro/actions/runs/49978735471) both completed successfully, including browser validation.
+- Sandbox Futuristic CSS fallback now matches production radius, rim tint, HP/upgrade thickness, integrity opacity, and no-shadow treatment. The browser gate validates border-box sizing and tolerates Chromium's subpixel border quantization while checking the specified thickness. Shield simulation and damage semantics were not changed.
+- This closes the cross-style effect parity sequence for player Ion Pulse (PR #67), projectile/beam effects (PR #68), and Futuristic CSS shield fallback (PR #69).
+
+### Next focused audit — Modern SVG runtime loading and visual parity
+
+- New branch: `audit/modern-svg-runtime-loading-parity`, based on merged PR #69 commit `871b1e2cda03572f0831022783de9b395eaa1253`.
+- Production Modern hull rendering builds a recolourable SVG data URL and caches an `HTMLImageElement` by hull colour, decal colour, and hull variation. Until the image is complete, `PlayerPainter.#hull` falls through to the legacy `player-avatar` sprite/fallback; subsequent animation frames draw the SVG when it becomes available.
+- Audit the loading lifecycle and first-frame fallback: determine whether the legacy fallback causes visible flicker or incorrect temporary hull artwork; verify cache behavior when colours/ranks change rapidly; verify the Modern SVG is drawn for all hull ranks and with decal colour disabled. Compare production and sandbox at desktop/mobile preview sizes.
+- Add deterministic browser coverage for image load completion and the transition from fallback to SVG, including no failed data-URL loads and no stale image reuse after appearance changes. Do not change player appearance persistence or gameplay.
+- Keep this task presentation-only. Do not claim visual parity based only on SVG string/unit tests; inspect browser output and both exact-head CI workflows.
