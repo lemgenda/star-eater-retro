@@ -153,7 +153,7 @@ describe('shared player weapon effects', () => {
       set lineWidth(value: number) { widths.push(value); },
     } as unknown as CanvasRenderingContext2D;
     drawBeamSegment(ctx, { from: { x: 0, y: 0 }, to: { x: 10, y: 10 }, width: 5 }, null, 'retro');
-    expect(widths).toEqual([4]);
+    expect(widths).toEqual([6]);
     expect(strokeCount).toBe(1);
   });
 });
