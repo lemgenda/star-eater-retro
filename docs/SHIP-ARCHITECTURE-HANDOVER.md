@@ -323,3 +323,10 @@ The user prefers direct work in the GitHub repository rather than instructions t
 
 - On commit `a91125af70502d16f506f88cd1afba40f72075c0`, push workflow [#49962750769](https://github.com/lemgenda/star-eater-retro/actions/runs/49962750769) and PR workflow [#49962757140](https://github.com/lemgenda/star-eater-retro/actions/runs/49962757140) both passed; the PR run's browser gate reported zero problems. The earlier push-only failure was the mount-probe sampling race; the corrected capture order passed in both workflows.
 - Added one final strengthening assertion in commit `28a97e8bb3f047aaa194f0365714f1fd8e4f3c85`: the browser gate now checks each preset's configured hull orientation as loaded from that preset, rather than overwriting the control with the expected value, and verifies the hull draw rotation. This latest change still requires both workflows to pass.
+
+### PR #66 validation complete — Futuristic mount/orientation parity
+
+- Final PR head: `39428c6d3f8f41a16737198ec86b5eb40d42cf5d`.
+- Push workflow [#49963597436](https://github.com/lemgenda/star-eater-retro/actions/runs/49963597436) and pull-request workflow [#49963606852](https://github.com/lemgenda/star-eater-retro/actions/runs/49963606852) both passed on the exact final head, including the browser gate.
+- The browser gate now explicitly selects the Futuristic mount geometry table, verifies the per-preset hull orientation as loaded (without forcing it), verifies independent hull/shield rotation, and probes the engine/projectile/beam destination deltas when Futuristic mount anchors are changed. Browser gate reported zero problems.
+- PR #66 remains draft/open/unmerged pending user review and merge. Do not merge without explicit user approval. Once merged, proceed to the next focused audit: effects parity across Retro/Modern/Futuristic (shield HP/thickness, projectile, beam/laser, and ion pulse progression/geometry).
