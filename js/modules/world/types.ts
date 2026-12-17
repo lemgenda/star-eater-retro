@@ -534,8 +534,6 @@ export interface World {
 
 export interface SimulationOptions {
   readonly disableInversion: boolean;
-  /** Reduce visual beam-sweep motion while preserving its fade-out. */
-  readonly reducedMotion?: boolean;
   /** Testing aid: the player is permanently shielded (admin or dev builds only, never ranked). */
   readonly invincible?: boolean;
   /** Admin testing aid: the warp key may jump to any level of the run (never ranked). */
