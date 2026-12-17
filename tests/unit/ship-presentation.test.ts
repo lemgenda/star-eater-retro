@@ -36,7 +36,7 @@ const input = (overrides: Partial<ShipPresentationInput> = {}): ShipPresentation
 
 const MOUNTS: ShipMountTable = {
   modules: {
-    noseBlasters: [{ x: 0.22, y: -0.07 }, { x: 0.22, y: 0.07 }],
+    noseBlasters: [{ x: 0.22, y: 0 }],
     innerWingBlasters: [{ x: -0.06, y: -0.22 }, { x: -0.06, y: 0.22 }],
     thirdNoseBlaster: [{ x: 0.33, y: 0 }],
     noseEmitter: [{ x: 0.4, y: 0 }],
@@ -90,6 +90,11 @@ describe('shared ship presentation contract', () => {
       wingTipLasers: false,
     })).map((layer) => [layer.id, layer]));
     expect(initial['projectileWeapon']?.modules[0]).toMatchObject({ id: 'noseBlasters' });
+    const initialMount = initial['projectileWeapon'];
+    if (initialMount === undefined) throw new Error('Initial projectile layer is missing');
+    const initialPoints = positionedShipModules(initialMount, MOUNTS, 100);
+    expect(initialPoints).toHaveLength(1);
+    expect(initialPoints[0]).toMatchObject({ id: 'noseBlasters', x: 22, y: 0 });
     expect(initial['beamWeapon']?.modules[0]).toMatchObject({ id: 'noseEmitter' });
 
     const upgraded = Object.fromEntries(buildShipPresentation(input({
