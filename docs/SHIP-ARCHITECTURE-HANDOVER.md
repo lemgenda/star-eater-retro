@@ -416,7 +416,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Aligning the sandbox fallback with the production radius, rim tint, HP/upgrade thickness, opacity, and no-shadow treatment. A browser assertion will exercise the explicit CSS fallback source and inspect its computed DOM styles.
 - Next: validate the CSS fallback in browser across the supported Futuristic presets, then continue the remaining runtime parity audit. Keep this PR focused on presentation and do not alter shield capacity, damage absorption, regeneration, or combat rules.
 
-
 ### 2026-12-17 — PR #69 merged; Futuristic CSS shield fallback parity closed
 
 - PR #69 ([Align Futuristic CSS shield fallback with production](https://github.com/lemgenda/star-eater-retro/pull/69)) merged to `main` at merge commit `871b1e2cda03572f0831022783de9b395eaa1253`.
