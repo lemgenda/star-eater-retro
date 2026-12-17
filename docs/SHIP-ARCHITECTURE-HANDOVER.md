@@ -378,3 +378,10 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - The first setter correction on `b120f848b581e0a90aa9695bc7ef32b4800623d3` removed the empty-function lint error but introduced `@typescript-eslint/no-unused-vars` because the stored `fillStyle` value was never read. Both push [#49970457108](https://github.com/lemgenda/star-eater-retro/actions/runs/49970457108) and PR [#49970462321](https://github.com/lemgenda/star-eater-retro/actions/runs/49970462321) failed at ESLint before tests/browser validation.
 - Replaced the setter body with `void value`: it consumes the assigned value without an unused local and is not an empty function. This is confined to the canvas test double.
 - Correction commit: `5213733aea5bbb84fd08685ca7a135ed4637e6b5`. Awaiting both exact-head validation workflows; PR #68 remains draft and unmerged.
+
+
+### 2026-12-17 — PR #68 third CI attempt: simplify canvas test double
+
+- Both push [#49971034647](https://github.com/lemgenda/star-eater-retro/actions/runs/49971034647) and pull-request [#49971041142](https://github.com/lemgenda/star-eater-retro/actions/runs/49971041142) failed on head `8ebd21760c042d8c3f323d5758ccc20d0cc41489`. ESLint rejected `void value` in the mocked canvas `fillStyle` setter with `@typescript-eslint/no-meaningless-void-operator`; browser validation did not run.
+- Removed the custom setter entirely and replaced it with a normal writable `fillStyle: ''` property on the test double. The production renderer and shared helper are untouched.
+- Correction commit: `091a48c74334897b3d8bcac56c29bc43e04a6819`. Re-run both push and PR workflows on the latest branch head; keep PR #68 draft and unmerged until both pass.
