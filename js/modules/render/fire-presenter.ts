@@ -8,7 +8,7 @@ import type { ShipLook } from '../accounts/ship-look.ts';
 import { beamSegments } from '../weapons/nose-beam.ts';
 import type { World } from '../world/types.ts';
 import { dot, type DrawFrame, type Presenter } from './presenter.ts';
-import { BEAM_CORE, SHOT_CORE, weaponGlow, withAlpha } from './ship-module-painter.ts';
+import { drawBeamSegment, drawPlayerShot, weaponGlow } from './ship-module-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
 /** Enemy projectile colours: each must stay brighter than any background detail (spec 20.1). */
@@ -28,62 +28,17 @@ const PROJECTILE_SPRITES = {
   missile: null,
 } as const;
 
-/** StarBlaster shots: short tracers with a hot light core. */
-function playerShots(ctx: CanvasRenderingContext2D, world: World, glow: string, style: SpriteCache['style']): void {
-  ctx.save();
-  ctx.globalCompositeOperation = style === 'retro' ? 'source-over' : 'lighter';
-  ctx.lineCap = style === 'retro' ? 'butt' : 'round';
+/** StarBlaster shots use the shared game/sandbox style painter. */
+function playerShots(ctx: CanvasRenderingContext2D, world: World, tint: string | null, style: SpriteCache['style']): void {
   for (const shot of world.playerShots) {
     if (shot.dead) continue;
-    if (style === 'retro') {
-      const px = Math.max(2, Math.round(world.config.rules.player.size / 12));
-      ctx.fillStyle = glow;
-      ctx.fillRect(Math.round(shot.pos.x / 2) * 2 - px / 2, Math.round(shot.pos.y / 2) * 2 - px / 2, px, px);
-      continue;
-    }
-    const speed = Math.hypot(shot.vel.x, shot.vel.y) || 1;
-    const tail = { x: shot.pos.x - (shot.vel.x / speed) * 14, y: shot.pos.y - (shot.vel.y / speed) * 14 };
-    ctx.strokeStyle = withAlpha(glow, 0.85);
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.moveTo(tail.x, tail.y);
-    ctx.lineTo(shot.pos.x, shot.pos.y);
-    ctx.stroke();
-    ctx.strokeStyle = SHOT_CORE;
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    drawPlayerShot(ctx, shot, tint, style, world.config.rules.player.size);
   }
-  ctx.restore();
 }
 
-/** Nose Beam and Dual Laser wing beams: a steady glow with a light core, never flashing. */
-function noseBeam(ctx: CanvasRenderingContext2D, world: World, glow: string, style: SpriteCache['style']): void {
-  const segments = beamSegments(world);
-  if (segments.length === 0) return;
-  ctx.save();
-  ctx.globalCompositeOperation = style === 'retro' ? 'source-over' : 'lighter';
-  ctx.lineCap = style === 'retro' ? 'butt' : 'round';
-  for (const s of segments) {
-    ctx.beginPath();
-    ctx.moveTo(s.from.x, s.from.y);
-    ctx.lineTo(s.to.x, s.to.y);
-    if (style === 'retro') {
-      ctx.strokeStyle = glow;
-      ctx.lineWidth = Math.max(2, Math.round(s.width / 2) * 2);
-      ctx.stroke();
-    } else {
-      ctx.strokeStyle = withAlpha(glow, 0.45);
-      ctx.lineWidth = s.width + 8;
-      ctx.stroke();
-      ctx.strokeStyle = withAlpha(glow, 0.9);
-      ctx.lineWidth = s.width;
-      ctx.stroke();
-      ctx.strokeStyle = BEAM_CORE;
-      ctx.lineWidth = Math.max(2, s.width / 3);
-      ctx.stroke();
-    }
-  }
-  ctx.restore();
+/** Nose Beam and Dual Laser wing beams share the same style-specific treatment. */
+function noseBeam(ctx: CanvasRenderingContext2D, world: World, tint: string | null, style: SpriteCache['style']): void {
+  for (const segment of beamSegments(world)) drawBeamSegment(ctx, segment, tint, style);
 }
 
 function purpleWaves(ctx: CanvasRenderingContext2D, world: World): void {
@@ -125,8 +80,8 @@ export class FirePresenter implements Presenter {
   draw(f: DrawFrame, world: World): void {
     const decal = this.#look().decal;
     this.#projectiles(f, world);
-    playerShots(f.ctx, world, weaponGlow(decal, 'blaster'), this.#sprites.style);
-    noseBeam(f.ctx, world, weaponGlow(decal, 'beam'), this.#sprites.style);
+    playerShots(f.ctx, world, decal, this.#sprites.style);
+    noseBeam(f.ctx, world, decal, this.#sprites.style);
     purpleWaves(f.ctx, world);
   }
 
