@@ -243,7 +243,8 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(target.hp).toBe(hp);
     const visible = beamSegments(w)[0];
     expect(visible).toBeDefined();
-    expect(Math.hypot((visible?.to.x ?? 0) - visible!.from.x, (visible?.to.y ?? 0) - visible!.from.y)).toBeLessThan(150);
+    if (visible === undefined) throw new Error('Expected the active beam segment');
+    expect(Math.hypot(visible.to.x - visible.from.x, visible.to.y - visible.from.y)).toBeLessThan(150);
   });
 
   it('destroys enemy projectiles without allowing them to block targets behind', () => {
