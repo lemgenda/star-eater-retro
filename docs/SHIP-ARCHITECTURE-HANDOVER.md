@@ -256,9 +256,7 @@ The user prefers direct work in the GitHub repository rather than instructions t
 
 - PR #62 merged at `ebcbb40dc2efae98f30725dbe9d8c5e6472b61e6`; the sandbox shield-opacity multiplier was removed and the browser gate verifies full-health opacity across all five canonical Futuristic presets.
 - The next runtime comparison found that the sandbox alone set `globalCompositeOperation = 'screen'` for the Futuristic sprite shield. Production `PlayerPainter` applies only `globalAlpha` and uses the normal canvas `source-over` compositing mode. This could make the sandbox shield appear brighter than the game despite matching opacity.
-- Branch `fix/futuristic-shield-compositing-parity` removes the sandbox-only blend override and extends Playwright draw instrumentation to record/assert the shield draw's composite operation for each preset. No gameplay or production renderer code is changed.
-- Validation is pending on this branch. Keep the PR draft and unmerged until push and pull-request CI pass; then continue the six-component variation/visibility and orientation audit.
-
+- Branch `fix/futuristic-shield-compositing-parity` removed the sandbox-only blend override and extended Playwright draw instrumentation to assert the shield draw's composite operation for each preset. PR #63 merged after both workflows passed (runs #964 and #965).
 
 ### 2026-12-17 — Futuristic shield compositing merged; Shadow orientation mismatch identified
 
@@ -266,7 +264,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - The merged change removes the sandbox-only `screen` composite operation; the browser gate verifies `source-over` on shield draws for all five canonical Futuristic presets.
 - Next finding from direct renderer comparison: sandbox rotates only the Shadow preset shield by 180 degrees, while production has no equivalent shield-only rotation and all shared hull orientations are currently `down`. This is recorded as the next focused parity task; verify the asset's intended orientation before changing rendering behavior.
 - Created branch `fix/futuristic-shadow-shield-orientation-parity` from the merged main SHA. This branch is for the next narrow correction; no merge or production deployment is authorized.
-
 
 ### 2026-12-17 — Shared Futuristic shield orientation implementation
 
