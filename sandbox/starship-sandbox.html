@@ -1752,7 +1752,6 @@ function loop(now) {
       // Row 1: Sprite Shield
       if (ship.shieldOn && shieldSrc === 'sprite') {
         ctx.save();
-        ctx.globalCompositeOperation = 'screen';
         const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
         // Match production PlayerPainter: sprite opacity equals current shield integrity.
         ctx.globalAlpha = shieldHealth;
