@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Profile, Tier } from '../../shared/accounts-contract.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
 import { setLocale } from '../../js/modules/ui/i18n.ts';
@@ -39,6 +39,10 @@ const preview = (): CSSStyleDeclaration => byId('ship-preview', HTMLElement).sty
 beforeEach(() => {
   loadIndexHtml();
   setLocale('en');
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 describe('ShipColourPicker', () => {
@@ -126,6 +130,25 @@ describe('ShipColourPicker', () => {
     expect(byId('ship-futuristic-design', HTMLSelectElement).value).toBe('comet');
     byId('ship-futuristic-design', HTMLSelectElement).value = 'striker';
     expect(picker.update()).toEqual({ futuristicDesign: 'striker' });
+  });
+
+  it('offers Santa as the seasonal Modern avatar to Pilots and disables it outside the window', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-20T12:00:00Z'));
+    document.body.dataset['style'] = 'modern';
+    const picker = new ShipColourPicker();
+    picker.show(profile('pilot'));
+    const select = byId('ship-futuristic-design', HTMLSelectElement);
+    expect(byId('ship-futuristic-design-field', HTMLElement).hidden).toBe(false);
+    expect(select.querySelector<HTMLOptionElement>('option[value="santa"]')?.disabled).toBe(false);
+    expect(select.querySelector<HTMLOptionElement>('option[value="comet"]')?.hidden).toBe(true);
+    select.value = 'santa';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+    expect(picker.update()).toEqual({ futuristicDesign: 'santa' });
+
+    vi.setSystemTime(new Date('2027-01-16T12:00:00Z'));
+    picker.show(profile('pilot'));
+    expect(select.querySelector<HTMLOptionElement>('option[value="santa"]')?.disabled).toBe(true);
   });
 
   it('also exposes fixed Futuristic designs to a Moderator with style access', () => {
