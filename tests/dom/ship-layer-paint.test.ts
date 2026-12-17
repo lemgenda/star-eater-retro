@@ -82,7 +82,7 @@ describe('shared Retro hull painter', () => {
   it('scales the same pixel geometry and progression details for any preview size', () => {
     const small: string[] = [];
     const large: string[] = [];
-    const record = (log: string[]) => new Proxy({}, { get: (_target, key) => key === 'fillRect' || key === 'save' || key === 'restore' ? (...args: unknown[]) => log.push(String(key) + (args.length ? ' ' + args.join(',') : '')) : undefined, set: () => true }) as CanvasRenderingContext2D;
+    const record = (log: string[]) => new Proxy({}, { get: (_target, key) => key === 'fillRect' || key === 'save' || key === 'restore' ? (...args: unknown[]) => log.push(key + (args.length ? ' ' + args.join(',') : '')) : undefined, set: () => true }) as CanvasRenderingContext2D;
     retroHull(record(small), 48, LOOK.hull, 1);
     retroHull(record(large), 108, LOOK.hull, 10);
     expect(small.filter((entry) => entry.startsWith('fillRect')).length).toBe(8);
