@@ -4,7 +4,7 @@
  * front (spec 20.6) through one ship transform: engine glow, engine, beam
  * weapon, hull, projectile weapon, decal and shield. Retro uses one tint
  * for all ship layers, Modern uses the account's hull and decal colours,
- * and Futuristic draws the selected PNG sprite-sheet design. Flicker warnings
+ * and Futuristic draws the selected WebP sprite-sheet design. Flicker warnings
  * near expiry stay at 2 Hz, under the three-flashes limit.
  */
 import { needsOutline } from '../../../shared/ship-colours.ts';
