@@ -279,7 +279,7 @@ describe('PlayerPainter Futuristic runtime parity', () => {
           const row = draw.args[1];
           expect(row, design + ' sheet draw must include a source row').toBeDefined();
           if (row === undefined) throw new Error('Futuristic sheet draw is missing its source row');
-          expect(draw.args[0], design + ' row ' + row + ' must use its independent progression column')
+          expect(draw.args[0], `${design} row ${row} must use its independent progression column`)
             .toBe(expectedColumns[row]);
         }
         const image = SheetImage.instances.at(-1);
