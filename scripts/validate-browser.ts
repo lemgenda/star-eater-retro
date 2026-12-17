@@ -266,8 +266,12 @@ async function sandbox(browser: Browser): Promise<void> {
     // Each fixed Futuristic chassis owns its own orientation and mapper settings.
     const expected: Record<string, string> = { comet: 'down', hunter: 'down', shadow: 'down', striker: 'down', thunder: 'down' };
     for (const [preset, orientation] of Object.entries(expected)) {
+      await openAccordion('1. Style, Colors & 0G Physics');
       await choose('chassisPreset', preset);
       await waitForActiveSheets();
+      // Mapper controls live in the second accordion; open it explicitly
+      // before changing orientation, shield placement, or crosshair settings.
+      await openAccordion('2. Asset Mapper & Auto-Center');
       // Drones and enemy projectiles were cleared above, so shield HP remains
       // at the repaired baseline throughout the preset loop.
       await choose('orientation', orientation);
@@ -305,6 +309,7 @@ async function sandbox(browser: Browser): Promise<void> {
       check((await page.locator('#telemetry').textContent())?.includes('View: TOP-DOWN') === true, `${preset} should render the single top-down sheet while banking.`);
     }
 
+    await openAccordion('1. Style, Colors & 0G Physics');
     await choose('visualStyle', '2d');
     check(await hidden('chassisPresetRow'), 'Modern 2D must hide the 3D chassis preset.');
     check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Modern 2D must show hull and decal colours.');
@@ -312,6 +317,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await choose('visualStyle', '8bit');
     check(await hidden('chassisPresetRow'), 'Retro 8-Bit must hide the 3D chassis preset.');
     check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Retro 8-Bit must show hull and decal colours.');
+    await openAccordion('2. Asset Mapper & Auto-Center');
     await choose('orientation', 'up');
     await page.screenshot({ path: join(SHOTS, 'sandbox-retro-8bit.png') });
 
@@ -319,9 +325,11 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 5, { timeout: 30000 });
     check((await page.locator('#visualStyle').inputValue()) === '8bit', 'visual style should persist after reload.');
     check((await page.locator('#orientation').inputValue()) === 'up', '8-Bit orientation should persist after reload.');
+    await openAccordion('1. Style, Colors & 0G Physics');
     await choose('visualStyle', '3d');
     for (const [preset, orientation] of Object.entries(expected)) {
       await choose('chassisPreset', preset);
+      await openAccordion('2. Asset Mapper & Auto-Center');
       check((await page.locator('#orientation').inputValue()) === orientation, `${preset} orientation should remain isolated per preset.`);
       check((await page.locator('#shieldY').inputValue()) === (preset === 'hunter' ? '12' : '0'), `${preset} shield Y should remain isolated per preset.`);
       check((await page.locator('#shieldScale').inputValue()) === (preset === 'striker' ? '160' : '145'), `${preset} shield scale should remain isolated per preset.`);
