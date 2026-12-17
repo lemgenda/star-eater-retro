@@ -239,14 +239,21 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(w.run.arsenal.energy).toBeGreaterThanOrEqual(energyBeforePowerDown);
     const halfway = beamSegments(w);
     const halfwayAngles = halfway.map(s => Math.atan2(s.to.y - s.from.y, s.to.x - s.from.x));
+    const [initialLeft, initialRight] = initialAngles;
+    const [halfwayLeft, halfwayRight] = halfwayAngles;
+    if (initialLeft === undefined || initialRight === undefined || halfwayLeft === undefined || halfwayRight === undefined) {
+      throw new Error('Expected both wing-beam sweep angles');
+    }
     const delta = 50 * Math.PI / 180;
-    expect(halfwayAngles[0] - initialAngles[0]).toBeCloseTo(-delta);
-    expect(halfwayAngles[1] - initialAngles[1]).toBeCloseTo(delta);
+    expect(halfwayLeft - initialLeft).toBeCloseTo(-delta);
+    expect(halfwayRight - initialRight).toBeCloseTo(delta);
     expect(halfway.every(s => s.opacity === 0.5)).toBe(true);
     const reduced = beamSegments(w, true);
     const reducedAngles = reduced.map(s => Math.atan2(s.to.y - s.from.y, s.to.x - s.from.x));
-    expect(reducedAngles[0]).toBeCloseTo(w.player.facing);
-    expect(reducedAngles[1]).toBeCloseTo(w.player.facing);
+    const [reducedLeft, reducedRight] = reducedAngles;
+    if (reducedLeft === undefined || reducedRight === undefined) throw new Error('Expected both reduced-motion wing beams');
+    expect(reducedLeft).toBeCloseTo(w.player.facing);
+    expect(reducedRight).toBeCloseTo(w.player.facing);
     expect(reduced.every(s => s.opacity === 0.5)).toBe(true);
     noseBeamSystem.update(w, 0.5);
     expect(w.run.arsenal.beam).toMatchObject({ powerDown: 0, dual: false });
