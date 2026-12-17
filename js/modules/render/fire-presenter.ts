@@ -38,7 +38,7 @@ function playerShots(ctx: CanvasRenderingContext2D, world: World, tint: string |
 
 /** Nose Beam and Dual Laser wing beams share the same style-specific treatment. */
 function noseBeam(ctx: CanvasRenderingContext2D, world: World, tint: string | null, style: SpriteCache['style']): void {
-  for (const segment of beamSegments(world)) drawBeamSegment(ctx, segment, tint, style);
+  for (const segment of beamSegments(world, world.options.reducedMotion ?? false)) drawBeamSegment(ctx, segment, tint, style);
 }
 
 function purpleWaves(ctx: CanvasRenderingContext2D, world: World): void {
