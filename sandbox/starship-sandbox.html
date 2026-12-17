@@ -437,6 +437,7 @@ document.getElementById('sidebar').addEventListener('input', e => {
 });
 
 const PRESET_META = {
+  santa:   { hull: '#c51f2b', decal: '#f6f0e5', orient: 'down' },
   comet:   { hull: '#38bdf8', decal: '#f97316', orient: 'down' },
   hunter:  { hull: '#cbd5e1', decal: '#38bdf8', orient: 'down' },
   shadow:  { hull: '#1e293b', decal: '#f59e0b', orient: 'down' },
@@ -446,7 +447,7 @@ const PRESET_META = {
 
 // Each Futuristic preset owns one 10x6 top-down sheet; Retro has no sprite sheet.
 const ASSET_MAPPER_DEFAULTS = Object.fromEntries([
-  'comet', 'hunter', 'shadow', 'striker', 'thunder', '8bit'
+  'comet', 'hunter', 'shadow', 'striker', 'thunder', 'santa', '8bit'
 ].map(key => [key, { orientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false }]));
 const assetMapperSettings = Object.fromEntries(
   Object.entries(ASSET_MAPPER_DEFAULTS).map(([key, value]) => [key, { ...value }])
@@ -521,7 +522,7 @@ function applyAppearanceDefaults() {
   document.getElementById('hullColor').value = defaults.hullColor;
   document.getElementById('decalNone').checked = defaults.decalColor === null;
   if (defaults.decalColor !== null) document.getElementById('decalColor').value = defaults.decalColor;
-  for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder']) {
+  for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'santa']) {
     assetMapperSettings[design].orientation = shipAppearanceDefaults.futuristic.orientations[design];
     assetMapperSettings[design].shieldSource = shipAppearanceDefaults.futuristic.shields[design].source;
     assetMapperSettings[design].keyThresh = shipAppearanceDefaults.futuristic.keyThresholds[design];
@@ -817,7 +818,8 @@ function processSheetWithCellCenters(img, threshold) {
 }
 function classifyFileName(name) {
   const stem = name.toLowerCase().replace(/\\.[^.]+$/u, '').replace(/_topdown$/u, '');
-  const preset = ['comet', 'hunter', 'shadow', 'striker', 'thunder'].find(key => stem === key || stem.startsWith(key + '_'));
+  const basename = stem.split('/').pop() || stem;
+  const preset = ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'santa'].find(key => basename === key || basename.startsWith(key + '_'));
   return { bucket: preset || '8bit', slot: 'top' };
 }
 
@@ -1030,7 +1032,7 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
       document.getElementById('hullColor').value = config.defaults.hullColor;
       document.getElementById('decalNone').checked = config.defaults.decalColor === null;
       if (config.defaults.decalColor !== null) document.getElementById('decalColor').value = config.defaults.decalColor;
-      for (const key of ['comet', 'hunter', 'shadow', 'striker', 'thunder']) {
+      for (const key of ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'santa']) {
         const preset = config.futuristic;
         assetMapperSettings[key].orientation = preset.orientations[key];
         assetMapperSettings[key].keyThresh = preset.keyThresholds[key];
