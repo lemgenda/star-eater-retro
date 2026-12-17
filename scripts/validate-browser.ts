@@ -319,7 +319,7 @@ async function sandbox(browser: Browser): Promise<void> {
       await openAccordion('2. Asset Mapper & Auto-Center');
       // Drones and enemy projectiles were cleared above, so shield HP remains
       // at the repaired baseline throughout the preset loop.
-      await choose('orientation', orientation);
+      check((await page.locator('#orientation').inputValue()) === orientation, `${preset} hull orientation should load from its own preset settings.`);
       await setRange('shieldY', preset === 'hunter' ? '12' : '0');
       await setRange('shieldScale', preset === 'striker' ? '160' : '145');
       await page.locator('#showCrosshair').setChecked(preset === 'shadow');
@@ -354,6 +354,8 @@ async function sandbox(browser: Browser): Promise<void> {
         const rowDestinations = rows.map((y) => sheetDraws.filter((draw) => draw.y === y).at(-1) ?? null);
         return { rotations: target.__shipDrawRotations.slice(-6), shieldAlphas: shieldDraws.map((draw) => draw.alpha), shieldComposites: shieldDraws.map((draw) => draw.composite), shieldRotations: shieldDraws.map((draw) => draw.rotation), sheetRowCount: rows.length, rowColumns, rowDestinations };
       });
+      const expectedHullRotation = orientation === 'up' ? 2 : 1;
+      check(draws.rowDestinations[0]?.rotation === expectedHullRotation, `${preset} hull sprite should follow its own configured orientation.`);
       check(draws.rotations.length === 6, `${preset} should compose all six independently upgradeable ship layers.`);
       check(draws.sheetRowCount === 6, `${preset} should draw all six distinct ship-sheet component rows.`);
       check(draws.rowColumns.length === 6 && draws.rowColumns.every((columns) => columns.length === 1), `${preset} should keep one stable progression column per component row.`);
