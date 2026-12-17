@@ -572,7 +572,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Current `main`: `51d35d8b0b92004ed63104281c57bbec65edaaef`.
 - Next: complete the downloadable workbench-config JSON round-trip audit. `buildPresetConfig()` exports both slider-oriented `mounts` and authoritative full `mountTables`; the workbench importer previously consumed only `imported.mounts`. PR #86 is testing a correction that restores complete tables when present, retains the legacy slider-only import path, and adds a browser regression with asymmetric fixtures. Do not treat the defect as closed until the browser test and both CI workflows pass on the same final PR head. Cross-style runtime parity remains a later P1 task.
 
-
 ### 2026-12-17 — PR #85 merged; asymmetric mount round-trip verified in browser
 
 - PR #85 ([Verify asymmetric sandbox mount round-trips in browser](https://github.com/lemgenda/star-eater-retro/pull/85)) merged to `main` at merge commit `52f99c49317d0a961bb9161e456b900592dbae7f`.
@@ -583,3 +582,11 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - This closes the browser-verification gap for the asymmetric mount geometry preservation implemented in PR #84. It does not establish that the separate downloadable workbench-config JSON import/export path preserves asymmetric `mountTables`; that path remains the next audit target.
 - Merge-triggered deployment workflows for main commit `52f99c49317d0a961bb9161e456b900592dbae7f` both completed successfully: GitHub Pages deployment [#50111247503](https://github.com/lemgenda/star-eater-retro/actions/runs/50111247503) and cPanel build [#50111247445](https://github.com/lemgenda/star-eater-retro/actions/runs/50111247445).
 - Current `main` at merge: `52f99c49317d0a961bb9161e456b900592dbae7f`. The handover synchronization commit follows this merge on `main`.
+
+### 2026-12-17 — PR #86: downloadable workbench mount-table round-trip
+
+- PR #86 ([Preserve asymmetric mounts in workbench config round-trips](https://github.com/lemgenda/star-eater-retro/pull/86)) remains open and unmerged on branch `audit/workbench-mount-table-roundtrip`.
+- The importer now treats complete per-style `mountTables` as authoritative when all three style tables are present and derives slider settings from those tables. Older workbench configs without `mountTables` retain the legacy slider-only import path.
+- Browser regression exports a workbench JSON file with asymmetric Futuristic mount data, verifies the full tables and point order, resets to the baseline production appearance, imports the workbench file, and checks exact restoration through production-appearance export.
+- A later CI run on the branch found two MD012 spacing errors in this handover document. The document has been reconciled against the current `main` version and normalized to single blank lines; CI must be rechecked on the new branch head.
+- Do not merge PR #86 without explicit user authorization. Cross-style runtime parity remains a later P1 task.

@@ -1155,12 +1155,28 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
     const importedDesign = importedLegacy[imported.chassisPreset] || imported.chassisPreset;
     if (Object.hasOwn(PRESET_META, importedDesign)) document.getElementById('chassisPreset').value = importedDesign;
     if (imported.flight) applyFlightSettings(imported.flight);
-    if (imported.mounts) {
-      if (['retro', 'modern', 'futuristic'].every(style => imported.mounts[style])) {
-        Object.assign(mountSettingsByStyle, imported.mounts);
-      } else {
-        for (const style of ['retro', 'modern', 'futuristic']) mountSettingsByStyle[style] = { ...imported.mounts };
+    const mountStyles = ['retro', 'modern', 'futuristic'];
+    const hasCompleteMountTables = imported.mountTables
+      && mountStyles.every(style => imported.mountTables[style]);
+    if (hasCompleteMountTables) {
+      // New workbench exports retain the complete production geometry. Keep
+      // those tables authoritative; the slider values are only an editor view
+      // and cannot represent asymmetric paired mounts.
+      for (const style of mountStyles) {
+        mountTablesByStyle[style] = structuredClone(imported.mountTables[style]);
+        mountSettingsByStyle[style] = mountSettingsFromTable(mountTablesByStyle[style]);
       }
+    } else if (imported.mounts) {
+      // Backward compatibility for older workbench files that predate the
+      // full mountTables field and contain only slider-oriented settings.
+      if (mountStyles.every(style => imported.mounts[style])) {
+        for (const style of mountStyles) mountSettingsByStyle[style] = { ...imported.mounts[style] };
+      } else {
+        for (const style of mountStyles) mountSettingsByStyle[style] = { ...imported.mounts };
+      }
+      for (const style of mountStyles) mountTablesByStyle[style] = buildMountTable(mountSettingsByStyle[style]);
+    }
+    if (hasCompleteMountTables || imported.mounts) {
       applyMountSettings(mountSettingsByStyle[activeMountStyle]);
     }
     if (imported.appearance) {
