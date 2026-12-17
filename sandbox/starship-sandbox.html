@@ -1012,7 +1012,9 @@ document.getElementById('exportPresetConfigBtn').addEventListener('click', () =>
   link.href = url;
   link.download = 'star-eater-preset-config.json';
   link.click();
-  URL.revokeObjectURL(url);
+  // Let the browser consume the Blob URL before revoking it; revoking
+  // synchronously after anchor.click() can cancel downloads in Chromium.
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 document.getElementById('exportGameFlightConfigBtn').addEventListener('click', () => {
@@ -1023,7 +1025,9 @@ document.getElementById('exportGameFlightConfigBtn').addEventListener('click', (
   link.href = url;
   link.download = 'ship-flight.json';
   link.click();
-  URL.revokeObjectURL(url);
+  // Let the browser consume the Blob URL before revoking it; revoking
+  // synchronously after anchor.click() can cancel downloads in Chromium.
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   document.getElementById('presetConfigStatus').textContent = 'Game flight settings exported — replace data/ship-flight.json';
 });
 
@@ -1074,7 +1078,9 @@ document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click
     link.href = url;
     link.download = 'ship-appearance.json';
     link.click();
-    URL.revokeObjectURL(url);
+    // Let the browser consume the Blob URL before revoking it; revoking
+  // synchronously after anchor.click() can cancel downloads in Chromium.
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     document.getElementById('presetConfigStatus').textContent = 'Game appearance settings exported — replace data/ship-appearance.json';
   } catch (error) {
     document.getElementById('presetConfigStatus').textContent = error.message;
