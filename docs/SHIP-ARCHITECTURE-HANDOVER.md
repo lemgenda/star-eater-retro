@@ -232,3 +232,11 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - `#orientation`, shield placement/scale, and crosshair controls are in accordion 2 (`Asset Mapper & Auto-Center`), not accordion 1 (`Style, Colors & 0G Physics`). The test was leaving accordion 1 open when it edited mapper controls.
 - Updated the browser gate to explicitly open the style accordion before changing style/chassis, and the mapper accordion before changing orientation and mapper settings, including the persistence checks. The test continues to use real visible controls.
 - New head is pending CI; PR #62 remains unmerged until both workflows and the shield-opacity browser assertion pass.
+
+
+### 2026-12-17 — Browser gate accordion interaction correction
+
+- Push run [49940421188](https://github.com/lemgenda/star-eater-retro/actions/runs/49940421188) and PR run [49940426514](https://github.com/lemgenda/star-eater-retro/actions/runs/49940426514) on head `54ffe028d6cfc665233723a40fb0f9d622e3a669` both passed the build, W3C validation, and earlier validation stages, then failed at the same Playwright action: selecting hidden `#chassisPreset`.
+- Root cause in the test helper: it forced accordion CSS classes directly instead of using the sandbox's actual accordion button behavior. That bypassed the exclusive-toggle interaction and made the helper's assumptions about open state unreliable.
+- Replaced direct class mutation with a state-aware helper: inspect whether the target accordion is open, click its real heading only when closed, then wait for its `.acc-body` to become visible before continuing.
+- This changes browser-test setup only; no production or sandbox rendering behavior was changed. Validate the new head with both push and PR workflows; shield opacity remains unverified until the browser gate completes.
