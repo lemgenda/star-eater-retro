@@ -50,12 +50,18 @@ draws; the first anchors were fitted to the generic icon it replaced.
 
 | Mark | Module              | x     | y     | Added by           |
 | ---- | ------------------- | ----- | ----- | ------------------ |
-| A    | `noseBlasters`      | 0.22  | ±0.07 | the StarBlaster    |
+| A    | `noseBlasters`      | 0.22  | 0     | the StarBlaster    |
 | B    | `innerWingBlasters` | -0.06 | ±0.22 | damage rank 3      |
 | C    | `thirdNoseBlaster`  | 0.33  | 0     | damage rank 10     |
 | D    | `noseEmitter`       | 0.4   | 0     | the Alien Laser    |
 | E    | `wingTipLasers`     | -0.2  | ±0.36 | beam damage rank 8 |
 | F    | `engine`            | -0.36 | 0     | always             |
+
+Progression is replacement-based: mark A is the single centred starter
+blaster; damage rank 3 removes A and uses the two mark B inner-wing blasters;
+damage rank 10 retains B and adds mark C at the nose. For the beam, mark D is
+the initial nose emitter; beam damage rank 8 replaces D with the two mark E
+wing-tip emitters.
 
 ![Mount positions on the ship](modular-ship-mounts.svg)
 
@@ -102,13 +108,14 @@ experimentation.
 1. **Approve marks A to F**, or move them. The diagram uses today's
    Modern sprite; the Retro and Futuristic sprites have other outlines
    and get their own tables with their art.
-2. **Wing beam origin.** The simulation starts the Dual Laser wing beams
-   at `x 0.5, y ±0.5`, beyond the wing tips (`nose-beam.ts`). Starting
-   them at mark E would move where they hit. Recommendation: move the
-   origin to mark E in Stage 12, with the fairness suite as the guard.
-3. **Extra blasters fire?** Marks B and C are drawn but fire nothing:
-   every shot still leaves from the nose, as Stage 6 settled. Extra
-   shots would change balance and the score bounds.
+2. **Wing beam origin.** Resolved in PR #95: combat now takes the initial
+   beam origin from mark D and the Dual Laser origins from mark E using the
+   shared ship-space-to-arena transform. The two wing beams replace the nose
+   beam at the rank-8 milestone.
+3. **Extra blasters fire?** Marks B and C are presentation mounts only:
+   StarBlaster still emits one projectile from its existing nose firing
+   origin, as Stage 6 settled. PR #95 does not change projectile firing
+   behavior or score balance.
 4. **Shield colour.** P-17 puts the shield in the hull colour, so the
    default ship's shield is now gold instead of green.
 

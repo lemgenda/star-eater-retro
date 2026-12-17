@@ -42,10 +42,7 @@ describe('shared ship appearance configuration', () => {
     expect(Object.keys(shipAppearanceConfig.mounts)).toEqual([...VISUAL_STYLE_IDS]);
     for (const style of VISUAL_STYLE_IDS) {
       const { modules, engine } = shipAppearanceConfig.mounts[style];
-      expect(modules.noseBlasters).toEqual([
-        { x: 0.22, y: -0.07 },
-        { x: 0.22, y: 0.07 },
-      ]);
+      expect(modules.noseBlasters).toEqual([{ x: 0.22, y: 0 }]);
       expect(modules.innerWingBlasters).toHaveLength(2);
       expect(modules.wingTipLasers).toHaveLength(2);
       expect(modules.innerWingBlasters.at(0)?.y).toBe(-(modules.innerWingBlasters.at(1)?.y ?? 0));

@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { collect, spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
 import { isEligible } from '../../js/modules/collectables/spawn-table.ts';
 import { killEnemy } from '../../js/modules/combat/damage.ts';
+import { spawnHazard, spawnProjectile } from '../../js/modules/combat/spawn.ts';
 import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
 import { recordUse } from '../../js/modules/mastery/mastery-tracker.ts';
 import { grantReward } from '../../js/modules/powerups/powerup-system.ts';
@@ -9,6 +10,8 @@ import { campaignEnd } from '../../js/modules/progression/level-planner.ts';
 import { addEnergy, runReactor } from '../../js/modules/weapons/energy-cell.ts';
 import { beamSegments, hasNoseBeam, noseBeamSystem } from '../../js/modules/weapons/nose-beam.ts';
 import { beamStats } from '../../js/modules/weapons/weapon-stats.ts';
+import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
+import { shipMountToArena } from '../../shared/ship-mount-geometry.ts';
 import { NO_INPUT, type EnemyState, type World } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
@@ -120,6 +123,11 @@ describe('Nose Beam (design Section 4.2)', () => {
       return Math.hypot(s.to.x - s.from.x, s.to.y - s.from.y);
     };
     expect(reach()).toBeCloseTo(beamStats(w).reachSpeed * 0.1);
+    const noseMount = shipAppearanceConfig.mounts.retro.modules.noseEmitter[0];
+    if (noseMount === undefined) throw new Error('Configured nose beam mount is missing');
+    expect(beamSegments(w)[0]?.from).toEqual(shipMountToArena(
+      w.player.pos, w.player.facing, w.config.rules.player.size, noseMount,
+    ));
     expect(beamStats(w).reachSpeed).toBeLessThan(beamRules.stats.reachSpeed.start * 1.05);
     noseBeamSystem.update(w, 0.5);
     expect(reach()).toBeCloseTo(beamStats(w).range);
@@ -194,7 +202,7 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(c.run.arsenal.beam.status).toBe('ready');
   });
 
-  it('adds two wing beams at beam damage rank 8, the Dual Laser', () => {
+  it('replaces the nose beam with two wing beams at Dual Laser', () => {
     const w = endlessWorld();
     recordUse(w, 'beamEnergy', (beamRules.stats.damagePerSecond.milestone * 8) / 10);
     expect(w.run.mastery.badges.has('DualLaser')).toBe(true);
@@ -202,7 +210,65 @@ describe('Nose Beam (design Section 4.2)', () => {
     hold(w, true);
     noseBeamSystem.update(w, 0);
     const beams = beamSegments(w);
-    expect(beams).toHaveLength(3);
-    expect(beams[1]?.width).toBe(beamRules.stats.width.best);
+    expect(beams).toHaveLength(2);
+    expect(beams[0]?.width).toBe(beamRules.stats.width.best);
+    const wingMounts = shipAppearanceConfig.mounts.retro.modules.wingTipLasers;
+    expect(beams.map((beam) => beam.from)).toEqual(wingMounts.map((mount) =>
+      shipMountToArena(w.player.pos, w.player.facing, w.config.rules.player.size, mount),
+    ));
+  });
+
+  it('stops at the first enemy and reaches the next target after it is gone', () => {
+    const w = endlessWorld();
+    const near = enemyAhead(w, 90);
+    const far = enemyAhead(w, 150);
+    const farHp = far.hp;
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    noseBeamSystem.update(w, 0.3);
+    expect(near.hp).toBeLessThan(near.def.hp);
+    expect(far.hp).toBe(farHp);
+    near.dead = true;
+    noseBeamSystem.update(w, 0.1);
+    expect(far.hp).toBeLessThan(farHp);
+  });
+
+  it('clips at a live environmental hazard shape', () => {
+    const w = endlessWorld();
+    const target = enemyAhead(w, 150);
+    const p = w.player;
+    const x = p.pos.x + Math.cos(p.facing) * 90;
+    const y = p.pos.y + Math.sin(p.facing) * 90;
+    spawnHazard(w, {
+      kind: 'laserLane',
+      owner: 0,
+      shape: { type: 'rect', x: x - 12, y: y - 12, w: 24, h: 24 },
+      telegraph: 0,
+      active: 5,
+    });
+    const hp = target.hp;
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    noseBeamSystem.update(w, 0.3);
+    expect(target.hp).toBe(hp);
+    const visible = beamSegments(w)[0];
+    expect(visible).toBeDefined();
+    if (visible === undefined) throw new Error('Expected the active beam segment');
+    expect(Math.hypot(visible.to.x - visible.from.x, visible.to.y - visible.from.y)).toBeLessThan(150);
+  });
+
+  it('destroys enemy projectiles without allowing them to block targets behind', () => {
+    const w = endlessWorld();
+    const target = enemyAhead(w, 150);
+    const p = w.player;
+    const pos = { x: p.pos.x + Math.cos(p.facing) * 80, y: p.pos.y + Math.sin(p.facing) * 80 };
+    const projectile = spawnProjectile(w, { kind: 'burst', pos, angle: p.facing, speed: 0, fromBoss: false });
+    if (projectile === null) throw new Error('projectile spawn failed');
+    const hp = target.hp;
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    noseBeamSystem.update(w, 0.3);
+    expect(projectile.dead).toBe(true);
+    expect(target.hp).toBeLessThan(hp);
   });
 });

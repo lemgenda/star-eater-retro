@@ -9,13 +9,20 @@
 
 ## 1. Current repository and audit status
 
-- **Current `main` at this audit:** `bbfc9bd1fe29c2a2a76c8f41c8aa93fbaa6f0559` (PR #93 merge commit).
-- **Latest completed ship audit:** PR #93 adds production `PlayerPainter` runtime coverage for sprite-shield opacity at 37.5% shield integrity for every canonical Futuristic design.
+- **Active follow-up branch:** `fix/beam-progression-occlusion`, based on main `4451ce2ba8930829f88839d0e36f63fb43473c46`; implementation is in progress and has not yet been validated or opened as a PR.
+- **Newly confirmed weapon defects:** the player beam currently damages every intersecting enemy/boss, does not clip against live environmental hazard shapes, and does not destroy enemy projectiles. Dual Laser currently adds two wing beams while retaining the nose beam. The shared presentation builder likewise keeps the original nose mounts when inner-wing mounts unlock.
+- **Agreed behavior for this follow-up:** initial nose beam expands at mastery-driven `reachSpeed`; Dual Laser replaces it with two wing-tip beams; beam segments stop at the nearest enemy/boss or active environmental hazard; enemy projectiles are destroyed along the reached beam path but never block it. The existing `rearSweep` config is a post-firing 100° / 1-second effect and must not be modelled as a third continuous forward beam.
+- **Sandbox gap confirmed:** the sandbox beam preview still uses a fixed maximum reach, damages all drones along the full segment, and does not clear enemy projectiles. It has no environmental blocker entities. Its beam source coordinates also remain hardcoded instead of resolving from the configured nose/wing-tip mounts. The sandbox expansion/occlusion/mount parity is still open.
+- **Active PR:** draft [#95](https://github.com/lemgenda/star-eater-retro/pull/95), based on this main SHA. Current PR scope covers beam occlusion/projectile clearing, replacement weapon progression, configured nose/wing-tip beam firing anchors, and the centred starter blaster mount. The latest pushed head at the time of this document update is `c80b6ff7f911dba6186c4f946217095de25e8de1`; push CI [#50171349998](https://github.com/lemgenda/star-eater-retro/actions/runs/50171349998) is in progress. Matching PR CI and any subsequent head must be checked before calling this green. No merge has been requested.
+
+- **Current `main` at this audit:** `4451ce2ba8930829f88839d0e36f63fb43473c46` (PR #94 merge commit).
+- **Latest completed ship audit:** PR #94 reconciles this handover document; PR #93 remains the latest production renderer runtime-coverage change.
 - **PR #93 validation:** exact PR head `f7fdc75ed75d759acf1febf208cd6f7a1e28f1b9`; push CI [#50144531339](https://github.com/lemgenda/star-eater-retro/actions/runs/50144531339) and PR CI [#50144538414](https://github.com/lemgenda/star-eater-retro/actions/runs/50144538414) both passed on that exact head.
 - **PR #93 merge:** [PR #93](https://github.com/lemgenda/star-eater-retro/pull/93) merged at `bbfc9bd1fe29c2a2a76c8f41c8aa93fbaa6f0559`.
-- **Post-merge deployments:** cPanel build [#50145959793](https://github.com/lemgenda/star-eater-retro/actions/runs/50145959793) and GitHub Pages deployment [#50145959734](https://github.com/lemgenda/star-eater-retro/actions/runs/50145959734) were still in progress at the time of this document audit. Do not report deployment success until both complete successfully on the merge SHA.
+- **PR #94 merge validation:** cPanel build [#50148843530](https://github.com/lemgenda/star-eater-retro/actions/runs/50148843530), GitHub Pages deployment [#50148843410](https://github.com/lemgenda/star-eater-retro/actions/runs/50148843410), and merge-triggered CI [#50170320062](https://github.com/lemgenda/star-eater-retro/actions/runs/50170320062) all completed successfully on the merge SHA.
 - Earlier failed CI attempts on superseded commits are historical only. They do not invalidate the passing exact PR #93 head, and they must not be confused with the current merge/deployment status.
-- PR #76 was closed unmerged as a superseded predecessor. PR #93 is the latest merged PR in this audit sequence.
+- PR #94 [merged](https://github.com/lemgenda/star-eater-retro/pull/94) at `4451ce2ba8930829f88839d0e36f63fb43473c46`; documentation-only handover consolidation. Its cPanel and GitHub Pages deployments passed.
+- PR #76 was closed unmerged as a superseded predecessor. PR #94 is the latest merged PR in this audit sequence.
 
 This handover is the authoritative continuation point for ship architecture, appearance persistence, production rendering, sandbox parity, asset tooling, and validation. It separates implementation completion from source-contract tests, runtime tests, browser tests, visual review, and deployment evidence.
 
@@ -143,6 +150,7 @@ The following scopes are merged. The evidence column intentionally distinguishes
 | [#91](https://github.com/lemgenda/star-eater-retro/pull/91) | Production Modern hull progression maps all ten Endless Structural Integrity levels to expected SVG ranks and independent colours. | Production runtime test supplements sandbox browser checks. |
 | [#92](https://github.com/lemgenda/star-eater-retro/pull/92) | Production Futuristic component progression selects independent sheet columns for all six components. | Production runtime draw-call test with distinct component ranks; separate from sandbox Playwright evidence. |
 | [#93](https://github.com/lemgenda/star-eater-retro/pull/93) | Production Futuristic sprite-shield alpha verified at 37.5% shield integrity for each canonical Futuristic design. | Production `PlayerPainter` runtime test; verification-only, no gameplay/rendering behavior change. |
+| [#94](https://github.com/lemgenda/star-eater-retro/pull/94) | Full handover audit and reconciliation. | Documentation-only; merged at `4451ce2ba8930829f88839d0e36f63fb43473c46`; cPanel and GitHub Pages deployments passed. |
 
 PR #76 was closed unmerged as a superseded predecessor. Do not list it as completed work.
 
@@ -156,7 +164,7 @@ The following items are **not** marked complete merely because related shared co
 - [ ] Verify component visibility and tint/colour mapping across all styles and all six ship components, including decal and engine-glow behavior where applicable.
 - [ ] Verify variation/progression selection for every visible component, not only the already-covered Modern hull and Futuristic six-row/six-column cases.
 - [ ] Verify animation/presentation behavior and lifecycle (including loading/fallback states) in the actual game and sandbox.
-- [ ] Verify mounted projectile and beam weapon artwork/placement across the six components and presets. PR #68 covers player projectile tracer and beam-segment effects, not every ship-mounted sheet asset.
+- [ ] Verify mounted projectile and beam weapon artwork/placement across the six components and presets. PR #68 covers player projectile tracer and beam-segment effects, not every ship-mounted sheet asset. PR #95 changes the starter mount and progression contract but does not yet verify all actual firing origins or Futuristic sheet artwork.
 - [ ] Review remaining enemy projectile/beam/Ion Pulse paths separately from player effect helpers.
 - [ ] Perform visual review of actual game output at representative sizes and states. Existing unit/DOM/browser tests are not screenshot/pixel-diff sign-off.
 - [ ] Revisit production deployed asset loading/cache behavior if a deployment/CDN smoke test is required; PR #73 establishes repository paths and exercised loaders, not independent CDN cache verification.
@@ -178,7 +186,7 @@ The following items are **not** marked complete merely because related shared co
 - [ ] Confirm main/hull colour application across the complete in-game ship presentation.
 - [ ] Verify CSS shield ring thickness against base shield HP, shield upgrade level, and current depletion.
 - [ ] Verify shield-off, depleted, and zero-capacity states visually and in damage routing.
-- [ ] Verify complete in-game beam and Ion Pulse expansion/progression behavior; shared player painters alone do not prove the full gameplay effect.
+- [ ] Verify complete in-game beam and Ion Pulse expansion/progression behavior; shared player painters alone do not prove the full gameplay effect. PR #95 adds beam clipping and replacement-source tests; production rear-sweep lifecycle remains open.
 - [ ] Check any remaining enemy projectile/effect paths separately.
 
 #### Modern 2D
@@ -188,7 +196,7 @@ The following items are **not** marked complete merely because related shared co
 - [x] Sandbox browser checks representative ranks 1 and 10, independent hull/decal colours, decal-off, and re-enable (PR #72).
 - [ ] Complete actual in-game visual review of independent hull/decal colour controls and decal visibility.
 - [ ] Verify shield and projectile colour/brightness treatments remain readable and consistent with intended style.
-- [ ] Verify solid expanding laser and Ion Pulse presentation through complete gameplay progression.
+- [ ] Verify solid expanding laser and Ion Pulse presentation through complete gameplay progression. The post-fire 100° / 1-second rear sweep remains to be implemented and verified in production.
 - [ ] Verify component progression and module mounts in the actual game, not only shared builder/unit coverage.
 
 #### Futuristic top-down sheets
@@ -197,7 +205,7 @@ The following items are **not** marked complete merely because related shared co
 - [x] Production runtime covers all six canonical presets including seasonal Santa for sheet composition/orientation/shield behavior (PR #90); PR #92 covers independent columns for each canonical preset.
 - [x] Production runtime verifies sprite-shield alpha at partial integrity (37.5%) for every canonical design (PR #93).
 - [x] Sandbox shield opacity/compositing and CSS fallback parity have dedicated browser coverage (PRs #62, #63, #69).
-- [ ] Verify all mounted projectile/beam weapon artwork, not just sheet rows and player effect segments.
+- [ ] Verify all mounted projectile/beam weapon artwork, not just sheet rows and player effect segments. PR #95 does not yet validate the actual Futuristic sheet cells against mount anchors.
 - [ ] Verify decal and engine-glow visibility/tint/variation in all applicable presets and ranks.
 - [ ] Review Santa sheet integration in the actual game during its availability window; production runtime coverage is not a seasonal visual sign-off.
 - [ ] Confirm no runtime path still attempts to load obsolete three-view assets.
@@ -264,4 +272,4 @@ The user prefers direct GitHub repository work. Keep technical implementation no
 
 ## 9. Next-session instruction
 
-Continue the P1 parity audit from the latest merged `main` (`bbfc9bd1fe29c2a2a76c8f41c8aa93fbaa6f0559`). First verify that PR #93's merge-triggered cPanel and GitHub Pages deployments have completed successfully. Then inspect the remaining production/sandbox parity gaps in this order: mounted projectile/beam artwork; component tint/visibility/variation including decal and engine glow; remaining per-preset asset/mapper round-trips; actual-game visual review. Preserve the distinctions between production runtime evidence, sandbox browser evidence, and visual sign-off.
+Continue from PR #95 on main base `4451ce2ba8930829f88839d0e36f63fb43473c46`. First finish push and PR CI on the exact same latest head; inspect and fix the first actionable failure if either is red. Do not merge without explicit user authorization. After PR #95 is merged, verify merge-triggered cPanel and GitHub Pages deployments on the exact merge commit. Then continue the agreed weapon audit: align sandbox beam origins to configured nose/wing-tip mounts, make sandbox beam reach expand using the beam-speed mastery slider, destroy enemy projectiles without blocking, implement the production post-fire rear sweep using the existing 100° / 1-second config, and verify obstacle occlusion in each actual renderer. Keep production combat tests, sandbox browser tests, Futuristic sheet artwork checks, visual review, and deployment evidence separate.

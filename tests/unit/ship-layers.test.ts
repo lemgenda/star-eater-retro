@@ -74,15 +74,15 @@ describe('tier to variation (P-16)', () => {
 });
 
 describe('mount modules per milestone', () => {
-  it('adds the inner-wing blasters at damage rank 3 and the third nose blaster at rank 10', () => {
+  it('replaces the nose blaster with inner-wing mounts at rank 3 and adds the third nose mount at rank 10', () => {
     const w = endlessWorld();
     w.run.arsenal.blaster = true;
     const goal = arsenal.starBlaster.stats.damage.milestone;
     expect(moduleIds(layerOf(w, 'projectileWeapon'))).toEqual(['noseBlasters', 'fireInterval', 'range', 'bulletSpeed']);
     recordUse(w, 'blasterShots', goal * 0.3);
-    expect(moduleIds(layerOf(w, 'projectileWeapon')).slice(0, 2)).toEqual(['noseBlasters', 'innerWingBlasters']);
+    expect(moduleIds(layerOf(w, 'projectileWeapon')).slice(0, 2)).toEqual(['innerWingBlasters', 'fireInterval']);
     recordUse(w, 'blasterShots', goal);
-    expect(moduleIds(layerOf(w, 'projectileWeapon')).slice(0, 3)).toEqual(['noseBlasters', 'innerWingBlasters', 'thirdNoseBlaster']);
+    expect(moduleIds(layerOf(w, 'projectileWeapon')).slice(0, 3)).toEqual(['innerWingBlasters', 'thirdNoseBlaster', 'fireInterval']);
   });
 
   it('shows the beam only with the Alien Laser, and the wing-tip lasers from damage rank 8', () => {
@@ -93,7 +93,7 @@ describe('mount modules per milestone', () => {
     expect(layerOf(w, 'beamWeapon').visible).toBe(true);
     expect(moduleIds(layerOf(w, 'beamWeapon'))).not.toContain('wingTipLasers');
     recordUse(w, 'beamEnergy', arsenal.noseBeam.stats.damagePerSecond.milestone * 0.8);
-    expect(moduleIds(layerOf(w, 'beamWeapon')).slice(0, 2)).toEqual(['noseEmitter', 'wingTipLasers']);
+    expect(moduleIds(layerOf(w, 'beamWeapon')).slice(0, 2)).toEqual(['wingTipLasers', 'width']);
   });
 
   it('shows the projectile layer only with the StarBlaster and the decal only with a decal colour', () => {
