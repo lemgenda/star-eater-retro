@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Effects, WRECK_TIME } from '../../js/modules/render/effects.ts';
 import { Exhaust, flameColor, type ExhaustSource } from '../../js/modules/render/exhaust.ts';
 import { flashAlpha } from '../../js/modules/render/overlay-presenter.ts';
+import { ionPulseRing } from '../../js/modules/render/ship-module-painter.ts';
 
 const source = (thrust: number): ExhaustSource => ({
   pos: { x: 100, y: 100 },
@@ -87,5 +88,35 @@ describe('boss-defeat flash', () => {
     expect(flashAlpha(1, false)).toBe(0.55);
     expect(flashAlpha(1, true)).toBeLessThan(0.2);
     expect(flashAlpha(0, false)).toBe(0);
+  });
+});
+
+
+describe('shared Ion Pulse presentation', () => {
+  it('uses the same style-specific progression and dissipation in the sandbox and game', () => {
+    const calls: string[] = [];
+    const ctx = {
+      save: () => calls.push('save'),
+      restore: () => calls.push('restore'),
+      beginPath: () => calls.push('beginPath'),
+      arc: () => calls.push('arc'),
+      stroke: () => calls.push('stroke'),
+    } as unknown as CanvasRenderingContext2D;
+    ionPulseRing(ctx, { x: 10, y: 20 }, 50, 100, '#7fd4ff', 'modern');
+    expect(calls).toEqual(['save', 'beginPath', 'arc', 'stroke', 'beginPath', 'arc', 'stroke', 'restore']);
+  });
+
+  it('keeps Retro pixel-weighted and omits the secondary rim', () => {
+    const widths: number[] = [];
+    const ctx = {
+      save: () => undefined,
+      restore: () => undefined,
+      beginPath: () => undefined,
+      arc: () => undefined,
+      stroke: () => undefined,
+      set lineWidth(value: number) { widths.push(value); },
+    } as unknown as CanvasRenderingContext2D;
+    ionPulseRing(ctx, { x: 0, y: 0 }, 50, 100, '#7fd4ff', 'retro');
+    expect(widths).toEqual([4]);
   });
 });

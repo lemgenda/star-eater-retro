@@ -161,6 +161,39 @@ export function projectileWeapon(ctx: CanvasRenderingContext2D, layer: ShipLayer
 }
 
 /**
+ * Shared Ion Pulse ring used by the game and sandbox. The envelope controls
+ * both opacity and dissipation; Retro stays pixel-weighted while Modern and
+ * Futuristic retain a light inner rim.
+ */
+export function ionPulseRing(
+  ctx: CanvasRenderingContext2D,
+  at: Vec2,
+  radius: number,
+  maxRadius: number,
+  decal: string,
+  style: VisualStyleId,
+): void {
+  const progress = Math.max(0, Math.min(1, radius / Math.max(1, maxRadius)));
+  const envelope = Math.min(1, progress * 2.2, Math.max(0, (1 - progress) * 2.4));
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(at.x, at.y, radius, 0, Math.PI * 2);
+  ctx.strokeStyle = withAlpha(decal, envelope * (style === 'retro' ? 0.9 : 0.72));
+  ctx.lineWidth = style === 'retro'
+    ? Math.max(1, Math.round(2 + progress * 4))
+    : 3 + progress * 8;
+  ctx.stroke();
+  if (style !== 'retro') {
+    ctx.beginPath();
+    ctx.arc(at.x, at.y, radius, 0, Math.PI * 2);
+    ctx.strokeStyle = withAlpha('#ffffff', envelope * 0.85);
+    ctx.lineWidth = Math.max(1, style === 'futuristic' ? 2 + progress * 3 : 1.5 + progress * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/**
  * Style-native shield presentation. Retro and Modern use a clean solid
  * canvas ring; Futuristic shields are supplied by the selected top-down
  * ship artwork and only use this fallback when that preset has no shield.
