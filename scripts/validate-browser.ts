@@ -259,7 +259,7 @@ async function sandbox(browser: Browser): Promise<void> {
     const waitForActiveSheets = async (preset: string): Promise<void> => {
       await page.waitForFunction<boolean, string>(
         (expectedPreset) => {
-          const selected = (document.querySelector('#chassisPreset') as HTMLSelectElement | null)?.value;
+          const selected = (document.querySelector<HTMLSelectElement>('#chassisPreset'))?.value;
           return selected === expectedPreset && document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1;
         },
         preset,
