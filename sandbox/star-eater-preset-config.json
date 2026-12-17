@@ -42,29 +42,29 @@
   },
   "assignments": {
     "white": {
-      "top": "sheet_bank_left.png",
-      "left": "sheet_bank_left.png",
-      "right": "sheet_bank_left.png"
+      "top": "player/hunter_topdown.webp",
+      "left": "player/hunter_topdown.webp",
+      "right": "player/hunter_topdown.webp"
     },
     "black": {
-      "top": "sheet_black_gold_topdown.png",
-      "left": "sheet_black_gold_bank_left.png",
-      "right": "sheet_black_gold_bank_right.png"
+      "top": "player/shadow_topdown.webp",
+      "left": "player/shadow_topdown.webp",
+      "right": "player/shadow_topdown.webp"
     },
     "cherry": {
-      "top": "sheet_cherry_chrome_topdown.png",
-      "left": "sheet_cherry_chrome_bank_left.png",
-      "right": "sheet_cherry_chrome_bank_right.png"
+      "top": "player/striker_topdown.webp",
+      "left": "player/striker_topdown.webp",
+      "right": "player/striker_topdown.webp"
     },
     "blue": {
-      "top": "sheet_blue_orange_topdown.png",
-      "left": "sheet_blue_orange_bank_left.png",
-      "right": "sheet_blue_orange_bank_right.png"
+      "top": "player/comet_topdown.webp",
+      "left": "player/comet_topdown.webp",
+      "right": "player/comet_topdown.webp"
     },
     "8bit": {
-      "top": "style3_topdown.png",
-      "left": "style3_bank_left.png",
-      "right": "style3_bank_right.png"
+      "top": "player/hunter_topdown.webp",
+      "left": "player/hunter_topdown.webp",
+      "right": "player/hunter_topdown.webp"
     }
   }
 }
