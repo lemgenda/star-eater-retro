@@ -10,10 +10,10 @@
  */
 import { add, distPointSegment, fromAngle, scale } from '../core/vec2.ts';
 import { damageBossBy, damageEnemy } from '../combat/damage.ts';
+import { isHazardLive } from '../combat/spawn.ts';
 import { hasMilestone, recordUse } from '../mastery/mastery-tracker.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { HazardShape, NoseBeamState, NoseBeamStatus, System, World } from '../world/types.ts';
-import { isHazardLive } from '../combat/spawn.ts';
 import { drawEnergy, runReactor } from './energy-cell.ts';
 import { beamStats, wingBeamStats, type BeamStats } from './weapon-stats.ts';
 

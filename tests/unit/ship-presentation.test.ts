@@ -83,6 +83,28 @@ describe('shared ship presentation contract', () => {
     ]);
   });
 
+  it('replaces initial weapon mounts at the two progression milestones', () => {
+    const initial = Object.fromEntries(buildShipPresentation(input({
+      innerWingBlasters: false,
+      thirdNoseBlaster: false,
+      wingTipLasers: false,
+    })).map((layer) => [layer.id, layer]));
+    expect(initial['projectileWeapon']?.modules[0]).toMatchObject({ id: 'noseBlasters' });
+    expect(initial['beamWeapon']?.modules[0]).toMatchObject({ id: 'noseEmitter' });
+
+    const upgraded = Object.fromEntries(buildShipPresentation(input({
+      innerWingBlasters: true,
+      thirdNoseBlaster: true,
+      wingTipLasers: true,
+    })).map((layer) => [layer.id, layer]));
+    expect(upgraded['projectileWeapon']?.modules.map((module) => module.id)).toEqual([
+      'innerWingBlasters', 'thirdNoseBlaster', 'damage', 'fireInterval', 'range', 'bulletSpeed',
+    ]);
+    expect(upgraded['beamWeapon']?.modules.map((module) => module.id)).toEqual([
+      'wingTipLasers', 'width', 'range',
+    ]);
+  });
+
   it('keeps visibility and animation separate from progression', () => {
     const layers = buildShipPresentation(input({
       beamVisible: false,
