@@ -182,7 +182,7 @@ async function sandbox(browser: Browser): Promise<void> {
     };
     proto.drawImage = function (image: CanvasImageSource, ...args: number[]) {
       if (image instanceof HTMLCanvasElement) {
-        const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[]; __shipDrawSourceY?: number[]; __shipDrawSourceX?: number[]; __shipDrawCompositeOperations?: GlobalCompositeOperation[] };
+        const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[]; __shipDrawSourceY?: number[]; __shipDrawSourceX?: number[]; __shipDrawDestinationX?: number[]; __shipDrawDestinationY?: number[]; __shipDrawDestinationW?: number[]; __shipDrawDestinationH?: number[]; __shipDrawCompositeOperations?: GlobalCompositeOperation[] };
         const rotations = target.__shipDrawRotations ?? [];
         rotations.push(turns.get(this) ?? 0);
         if (rotations.length > 1200) rotations.splice(0, rotations.length - 1200);
@@ -208,6 +208,22 @@ async function sandbox(browser: Browser): Promise<void> {
         sourceX.push(args.length >= 8 ? (args[0] ?? 0) : 0);
         if (sourceX.length > 1200) sourceX.splice(0, sourceX.length - 1200);
         target.__shipDrawSourceX = sourceX;
+        const destinationX = target.__shipDrawDestinationX ?? [];
+        destinationX.push(args.length >= 8 ? (args[4] ?? 0) : 0);
+        if (destinationX.length > 1200) destinationX.splice(0, destinationX.length - 1200);
+        target.__shipDrawDestinationX = destinationX;
+        const destinationY = target.__shipDrawDestinationY ?? [];
+        destinationY.push(args.length >= 8 ? (args[5] ?? 0) : 0);
+        if (destinationY.length > 1200) destinationY.splice(0, destinationY.length - 1200);
+        target.__shipDrawDestinationY = destinationY;
+        const destinationW = target.__shipDrawDestinationW ?? [];
+        destinationW.push(args.length >= 8 ? (args[6] ?? 0) : 0);
+        if (destinationW.length > 1200) destinationW.splice(0, destinationW.length - 1200);
+        target.__shipDrawDestinationW = destinationW;
+        const destinationH = target.__shipDrawDestinationH ?? [];
+        destinationH.push(args.length >= 8 ? (args[7] ?? 0) : 0);
+        if (destinationH.length > 1200) destinationH.splice(0, destinationH.length - 1200);
+        target.__shipDrawDestinationH = destinationH;
         const composites = target.__shipDrawCompositeOperations ?? [];
         composites.push(this.globalCompositeOperation);
         if (composites.length > 1200) composites.splice(0, composites.length - 1200);
@@ -308,21 +324,25 @@ async function sandbox(browser: Browser): Promise<void> {
       await page.locator('#showCrosshair').setChecked(preset === 'shadow');
       await page.locator('#orientation').dispatchEvent('change');
       await page.evaluate(() => {
-        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawSourceX: number[]; __shipDrawCompositeOperations: GlobalCompositeOperation[] };
+        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawSourceX: number[]; __shipDrawDestinationX: number[]; __shipDrawDestinationY: number[]; __shipDrawDestinationW: number[]; __shipDrawDestinationH: number[]; __shipDrawCompositeOperations: GlobalCompositeOperation[] };
         target.__shipDrawRotations.length = 0;
         target.__shipDrawAlphas.length = 0;
         target.__shipDrawSources.length = 0;
         target.__shipDrawSourceY.length = 0;
         target.__shipDrawSourceX.length = 0;
+        target.__shipDrawDestinationX.length = 0;
+        target.__shipDrawDestinationY.length = 0;
+        target.__shipDrawDestinationW.length = 0;
+        target.__shipDrawDestinationH.length = 0;
         target.__shipDrawCompositeOperations.length = 0;
       });
       await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6);
       const draws = await page.evaluate(() => {
-        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawSourceX: number[]; __shipDrawCompositeOperations: GlobalCompositeOperation[] };
+        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawSourceX: number[]; __shipDrawDestinationX: number[]; __shipDrawDestinationY: number[]; __shipDrawDestinationW: number[]; __shipDrawDestinationH: number[]; __shipDrawCompositeOperations: GlobalCompositeOperation[] };
         const groups = new Map<number, { x: number; y: number; alpha: number; composite: GlobalCompositeOperation; rotation: number }[]>();
         target.__shipDrawSources.forEach((source, index) => {
           const values = groups.get(source) ?? [];
-          values.push({ x: target.__shipDrawSourceX[index] ?? 0, y: target.__shipDrawSourceY[index] ?? 0, alpha: target.__shipDrawAlphas[index] ?? 0, composite: target.__shipDrawCompositeOperations[index] ?? 'source-over', rotation: target.__shipDrawRotations[index] ?? 0 });
+          values.push({ x: target.__shipDrawSourceX[index] ?? 0, y: target.__shipDrawSourceY[index] ?? 0, dx: target.__shipDrawDestinationX[index] ?? 0, dy: target.__shipDrawDestinationY[index] ?? 0, dw: target.__shipDrawDestinationW[index] ?? 0, dh: target.__shipDrawDestinationH[index] ?? 0, alpha: target.__shipDrawAlphas[index] ?? 0, composite: target.__shipDrawCompositeOperations[index] ?? 'source-over', rotation: target.__shipDrawRotations[index] ?? 0 });
           groups.set(source, values);
         });
         const sheetDraws = [...groups.values()].sort((a, b) => b.length - a.length)[0] ?? [];
@@ -330,7 +350,8 @@ async function sandbox(browser: Browser): Promise<void> {
         const shieldY = rows[1];
         const shieldDraws = sheetDraws.filter((draw) => draw.y === shieldY);
         const rowColumns = rows.map((y) => [...new Set(sheetDraws.filter((draw) => draw.y === y).map((draw) => draw.x))]);
-        return { rotations: target.__shipDrawRotations.slice(-6), shieldAlphas: shieldDraws.map((draw) => draw.alpha), shieldComposites: shieldDraws.map((draw) => draw.composite), shieldRotations: shieldDraws.map((draw) => draw.rotation), sheetRowCount: rows.length, rowColumns };
+        const rowDestinations = rows.map((y) => sheetDraws.filter((draw) => draw.y === y).at(-1) ?? null);
+        return { rotations: target.__shipDrawRotations.slice(-6), shieldAlphas: shieldDraws.map((draw) => draw.alpha), shieldComposites: shieldDraws.map((draw) => draw.composite), shieldRotations: shieldDraws.map((draw) => draw.rotation), sheetRowCount: rows.length, rowColumns, rowDestinations };
       });
       check(draws.rotations.length === 6, `${preset} should compose all six independently upgradeable ship layers.`);
       check(draws.sheetRowCount === 6, `${preset} should draw all six distinct ship-sheet component rows.`);
