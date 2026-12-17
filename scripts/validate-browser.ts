@@ -234,11 +234,9 @@ async function sandbox(browser: Browser): Promise<void> {
     const waitForActiveSheets = async (): Promise<void> => { await page.waitForFunction(() => document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1, { timeout: 30000 }); };
     const openAccordion = async (heading: string): Promise<void> => {
       const head = page.locator('.acc-head').filter({ hasText: heading });
-      await head.evaluate((el) => {
-        const sidebar = document.querySelector('#sidebar');
-        sidebar?.querySelectorAll('.acc-item').forEach((item) => { item.classList.remove('open'); });
-        el.parentElement?.classList.add('open');
-      });
+      const item = head.locator('xpath=..');
+      if (!(await item.evaluate((el) => el.classList.contains('open')))) await head.click();
+      await item.locator('.acc-body').waitFor({ state: 'visible' });
     };
     // Style and chassis controls live in the first accordion. Open it before
     // selecting Futuristic so Playwright interacts with visible controls.
