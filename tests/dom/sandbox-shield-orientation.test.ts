@@ -13,8 +13,8 @@ const appearance = JSON.parse(readFileSync(join(ROOT, 'data', 'ship-appearance.j
 
 describe('sandbox shield orientation round-trip', () => {
   it('keeps hull and shield orientation as independent production settings', () => {
-    expect(appearance.futuristic.orientations.shadow).toBe('down');
-    expect(appearance.futuristic.shields.shadow?.orientation).toBe('up');
+    expect(appearance.futuristic.orientations['shadow']).toBe('down');
+    expect(appearance.futuristic.shields['shadow']?.orientation).toBe('up');
     expect(sandbox).toContain('id="orientation"');
     expect(sandbox).toContain('id="shieldOrientation"');
   });
