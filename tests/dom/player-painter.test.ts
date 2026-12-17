@@ -102,13 +102,13 @@ describe('PlayerPainter Modern SVG hull loading', () => {
 
 describe('PlayerPainter Futuristic runtime parity', () => {
   it('renders every canonical sheet with independent hull/shield orientation and configured shield geometry', async () => {
-    type SheetDraw = {
+    interface SheetDraw {
       readonly source: CanvasImageSource;
       readonly args: number[];
       readonly rotation: number;
       readonly alpha: number;
       readonly composite: GlobalCompositeOperation;
-    };
+    }
     const sheetDraws: SheetDraw[] = [];
     let rotation = 0;
     const values = new Map<PropertyKey, unknown>();
