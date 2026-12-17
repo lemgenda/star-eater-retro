@@ -346,6 +346,7 @@ export const stringsHr = {
   'ship.design.shadow': 'Crna i zlatna',
   'ship.design.striker': 'Trešnjasto crvena i krom',
   'ship.design.thunder': 'Munja',
+  'ship.design.santa': 'Djed Božićnjak (15. prosinca – 15. siječnja)',
   'ship.base': 'Osnovna boja',
   'ship.decal': 'Boja dekala',
   'ship.none': 'Bez',
