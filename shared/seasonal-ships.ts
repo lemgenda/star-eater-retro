@@ -1,6 +1,11 @@
-/** Seasonal ship availability, evaluated by UTC calendar date on client and server. */
+/** Seasonal ship availability, evaluated in the game's Croatian calendar timezone. */
 export function isSantaShipAvailable(date: Date = new Date()): boolean {
-  const month = date.getUTCMonth();
-  const day = date.getUTCDate();
-  return (month === 11 && day >= 15) || (month === 0 && day <= 15);
+  const parts = new Intl.DateTimeFormat('en', {
+    timeZone: 'Europe/Zagreb',
+    month: 'numeric',
+    day: 'numeric',
+  }).formatToParts(date);
+  const month = Number(parts.find((part) => part.type === 'month')?.value);
+  const day = Number(parts.find((part) => part.type === 'day')?.value);
+  return (month === 12 && day >= 15) || (month === 1 && day <= 15);
 }
