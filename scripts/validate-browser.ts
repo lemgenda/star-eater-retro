@@ -625,7 +625,7 @@ async function sandbox(browser: Browser): Promise<void> {
     // tables as localStorage. Import it after resetting to baseline so this
     // catches an importer that silently falls back to the lossy slider view.
     const exportedWorkbench = await exportWorkbenchConfig();
-    check(JSON.stringify(exportedWorkbench.mountTables) === JSON.stringify(expectedAsymmetricMounts),
+    check(JSON.stringify(exportedWorkbench['mountTables']) === JSON.stringify(expectedAsymmetricMounts),
       'workbench JSON export should include every asymmetric mount table and point in order.');
     await importProductionAppearance(firstAppearanceExport, 'reset-before-workbench-import.json');
     await importWorkbenchConfig(exportedWorkbench, 'asymmetric-workbench-config.json');
