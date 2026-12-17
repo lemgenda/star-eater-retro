@@ -151,7 +151,7 @@ async function sandbox(browser: Browser): Promise<void> {
   const address = dev.httpServer?.address();
   if (address === null || typeof address === 'string' || address === undefined) throw new Error('Vite dev server did not expose a TCP port for the sandbox.');
   const origin = `http://127.0.0.1:${address.port}`;
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
   const page = await context.newPage();
   watch(page, label);
   await page.addInitScript(() => {
