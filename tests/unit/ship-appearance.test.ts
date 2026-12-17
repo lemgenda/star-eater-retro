@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { shipAppearanceConfig, parseShipAppearanceConfig } from '../../shared/ship-appearance.ts';
@@ -15,10 +15,10 @@ describe('shared ship appearance configuration', () => {
   });
 
   it('references each checked-in top-down Futuristic sheet asset', () => {
-    const assets = new Set(readdirSync(join(process.cwd(), 'sandbox/assets')));
+    const assets = join(process.cwd(), 'sandbox/assets');
     for (const design of FUTURISTIC_SHIP_DESIGN_IDS) {
       expect(typeof shipAppearanceConfig.futuristic.sheets[design]).toBe('string');
-      expect(assets.has(shipAppearanceConfig.futuristic.sheets[design])).toBe(true);
+      expect(existsSync(join(assets, shipAppearanceConfig.futuristic.sheets[design]))).toBe(true);
     }
     expect(Object.keys(shipAppearanceConfig.futuristic.sheets)).toEqual([...FUTURISTIC_SHIP_DESIGN_IDS]);
     expect(Object.keys(shipAppearanceConfig.futuristic.orientations)).toEqual([...FUTURISTIC_SHIP_DESIGN_IDS]);
