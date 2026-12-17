@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Effects, WRECK_TIME } from '../../js/modules/render/effects.ts';
 import { Exhaust, flameColor, type ExhaustSource } from '../../js/modules/render/exhaust.ts';
 import { flashAlpha } from '../../js/modules/render/overlay-presenter.ts';
-import { ionPulseRing } from '../../js/modules/render/ship-module-painter.ts';
+import { drawBeamSegment, drawPlayerShot, ionPulseRing } from '../../js/modules/render/ship-module-painter.ts';
 
 const source = (thrust: number): ExhaustSource => ({
   pos: { x: 100, y: 100 },
@@ -91,6 +91,72 @@ describe('boss-defeat flash', () => {
   });
 });
 
+
+describe('shared player weapon effects', () => {
+  it('draws Modern/Futuristic player shots as a two-pass tracer with a light core', () => {
+    const widths: number[] = [];
+    const points: number[][] = [];
+    const ctx = {
+      save: () => undefined,
+      restore: () => undefined,
+      beginPath: () => undefined,
+      moveTo: (x: number, y: number) => points.push([x, y]),
+      lineTo: (x: number, y: number) => points.push([x, y]),
+      stroke: () => undefined,
+      set lineWidth(value: number) { widths.push(value); },
+    } as unknown as CanvasRenderingContext2D;
+    drawPlayerShot(ctx, { pos: { x: 20, y: 30 }, vel: { x: 3, y: 4 } }, null, 'modern', 44);
+    expect(widths).toEqual([5, 2]);
+    expect(points).toEqual([[11.6, 18.8], [20, 30]]);
+  });
+
+  it('keeps Retro player shots pixel-aligned and uses the weapon default tint', () => {
+    const rects: number[][] = [];
+    const ctx = {
+      save: () => undefined,
+      restore: () => undefined,
+      set fillStyle(_value: string) {},
+      fillRect: (x: number, y: number, w: number, h: number) => rects.push([x, y, w, h]),
+    } as unknown as CanvasRenderingContext2D;
+    drawPlayerShot(ctx, { pos: { x: 20, y: 30 }, vel: { x: 3, y: 4 } }, null, 'retro', 44);
+    expect(rects).toEqual([[18, 28, 4, 4]]);
+  });
+
+  it('uses the same three-pass Modern/Futuristic beam glow and core', () => {
+    const widths: number[] = [];
+    const strokes: string[] = [];
+    const ctx = {
+      save: () => undefined,
+      restore: () => undefined,
+      beginPath: () => undefined,
+      moveTo: () => undefined,
+      lineTo: () => undefined,
+      stroke: () => undefined,
+      set lineWidth(value: number) { widths.push(value); },
+      set strokeStyle(value: string) { strokes.push(value); },
+    } as unknown as CanvasRenderingContext2D;
+    drawBeamSegment(ctx, { from: { x: 1, y: 2 }, to: { x: 30, y: 40 }, width: 6 }, null, 'futuristic');
+    expect(widths).toEqual([14, 6, 2]);
+    expect(strokes).toEqual(['#ff4fd878', '#ff4fd8e6', '#fff0fb']);
+  });
+
+  it('keeps Retro beams as a single solid pixel-weighted pass', () => {
+    const widths: number[] = [];
+    let strokeCount = 0;
+    const ctx = {
+      save: () => undefined,
+      restore: () => undefined,
+      beginPath: () => undefined,
+      moveTo: () => undefined,
+      lineTo: () => undefined,
+      stroke: () => { strokeCount += 1; },
+      set lineWidth(value: number) { widths.push(value); },
+    } as unknown as CanvasRenderingContext2D;
+    drawBeamSegment(ctx, { from: { x: 0, y: 0 }, to: { x: 10, y: 10 }, width: 5 }, null, 'retro');
+    expect(widths).toEqual([4]);
+    expect(strokeCount).toBe(1);
+  });
+});
 
 describe('shared Ion Pulse presentation', () => {
   it('uses the same style-specific progression and dissipation in the sandbox and game', () => {
