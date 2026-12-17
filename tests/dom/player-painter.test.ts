@@ -175,6 +175,8 @@ describe('PlayerPainter Futuristic runtime parity', () => {
           new Exhaust(),
           () => ({ hull: '#dcc300', decal: '#ffffff', futuristicDesign: design }),
         );
+        const ctx = document.createElement('canvas').getContext('2d');
+        if (ctx === null) throw new Error('no context');
         const frame = { ctx, time: 0, reducedMotion: false };
         painter.draw(frame, world, world.player.pos, false);
         await vi.waitFor(() => {
@@ -182,7 +184,7 @@ describe('PlayerPainter Futuristic runtime parity', () => {
           expect(sheetDraws).toHaveLength(6);
         });
 
-        const rows = [...new Set(sheetDraws.map((draw) => draw.args[1]))].sort((a, b) => a - b);
+        const rows = [...new Set(sheetDraws.map((draw) => draw.args[1]))].sort((a, b) => (a ?? 0) - (b ?? 0));
         expect(rows, design + ' must draw all six independent sheet rows').toEqual([0, 100, 200, 300, 400, 500]);
         const image = SheetImage.instances.at(-1);
         expect(image?.src, design + ' must load its configured production sheet').toContain(
