@@ -486,19 +486,37 @@ async function sandbox(browser: Browser): Promise<void> {
     // required per-design shield orientation, and survive import/export intact.
     const exportGameAppearance = async (): Promise<Record<string, unknown>> => {
       await page.locator('#presetConfigStatus').evaluate((element) => { element.textContent = ''; });
-      const downloadEvent = page.waitForEvent('download', { timeout: 10000 });
+      // Capture the Blob at its creation point instead of depending on
+      // Chromium's download event delivery for a synthetic anchor click.
+      // The export handler still runs normally and produces the real JSON Blob.
+      await page.evaluate(() => {
+        const target = window as typeof window & { __lastAppearanceExportBlob?: Blob; __captureAppearanceExport?: boolean };
+        if (!target.__captureAppearanceExport) {
+          const createObjectURL = URL.createObjectURL.bind(URL);
+          URL.createObjectURL = (object) => {
+            if (object instanceof Blob) target.__lastAppearanceExportBlob = object;
+            return createObjectURL(object);
+          };
+          target.__captureAppearanceExport = true;
+        }
+        target.__lastAppearanceExportBlob = undefined;
+      });
       await page.locator('#exportGameAppearanceConfigBtn').click();
       await page.waitForFunction(() => {
         const status = document.querySelector('#presetConfigStatus')?.textContent ?? '';
-        return status.length > 0;
+        const target = window as typeof window & { __lastAppearanceExportBlob?: Blob };
+        return status.length > 0 && target.__lastAppearanceExportBlob instanceof Blob;
       }, null, { timeout: 10000 });
       const status = await page.locator('#presetConfigStatus').textContent();
       if (!status?.startsWith('Game appearance settings exported')) {
         throw new Error(`Game appearance export failed: ${status ?? 'no export status was reported'}`);
       }
-      const download = await downloadEvent;
-      const filePath = await download.path();
-      return JSON.parse(readFileSync(filePath, 'utf8')) as Record<string, unknown>;
+      const json = await page.evaluate(async () => {
+        const target = window as typeof window & { __lastAppearanceExportBlob?: Blob };
+        if (!(target.__lastAppearanceExportBlob instanceof Blob)) throw new Error('Appearance export did not create a JSON Blob.');
+        return target.__lastAppearanceExportBlob.text();
+      });
+      return JSON.parse(json) as Record<string, unknown>;
     };
     const firstAppearanceExport = await exportGameAppearance();
     const exportedFuturistic = firstAppearanceExport['futuristic'] as {
