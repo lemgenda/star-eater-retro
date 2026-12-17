@@ -285,11 +285,12 @@ async function sandbox(browser: Browser): Promise<void> {
     // Exercise the workbench-config import path for each legacy design ID.
     // The production appearance schema uses defaults.futuristicDesign; the
     // sandbox workbench importer instead reads chassisPreset and assignments.
-    const workbenchConfig = await page.evaluate(() => JSON.parse(localStorage.getItem('star-eater-sandbox-preset-config-v1') ?? 'null') as { chassisPreset: string; visualStyle: string; assignments: Record<string, { top: string | null }> });
+    const originalWorkbenchConfig = await page.evaluate(() => localStorage.getItem('star-eater-sandbox-preset-config-v1'));
+    const workbenchConfig = JSON.parse(originalWorkbenchConfig ?? 'null') as { chassisPreset: string; visualStyle: string; assignments: Record<string, { top: string | null }> };
     // These imports test only legacy-ID normalization. Keep assignments empty
     // so each import does not restart expensive image processing for all five
-    // bundled sheets; the sandbox's own bundled loader remains responsible
-    // for preparing the real sheets used by the rendering assertions below.
+    // bundled sheets. Restore the original persisted config and reload after
+    // the alias checks so the rendering assertions start from real assignments.
     workbenchConfig.assignments = Object.fromEntries(
       Object.keys(workbenchConfig.assignments).map((preset) => [preset, { top: null }]),
     );
@@ -305,6 +306,12 @@ async function sandbox(browser: Browser): Promise<void> {
       const selected = await page.locator('#chassisPreset').inputValue();
       if (selected !== canonical) problems.push(`${label}: importing legacy design ${alias} should select canonical preset ${canonical}, received ${selected}.`);
     }
+    await page.evaluate((config) => {
+      if (config === null) localStorage.removeItem('star-eater-sandbox-preset-config-v1');
+      else localStorage.setItem('star-eater-sandbox-preset-config-v1', config);
+    }, originalWorkbenchConfig);
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 5, { timeout: 30000 });
     const hidden = async (id: string): Promise<boolean> => Boolean(await page.locator(`#${id}`).evaluate((el) => (el as HTMLElement).hidden));
     const choose = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).selectOption(value); };
     const setRange = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = next; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value); };
