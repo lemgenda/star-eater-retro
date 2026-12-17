@@ -249,7 +249,7 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         world.run.mastery.counters.shieldSeconds = 1800; // shield rank 5/10
         world.powers.shield.status = 'active';
         if (world.player.health !== null) {
-          world.player.health.shield = world.player.health.shieldMax;
+          world.player.health.shield = world.player.health.shieldMax * 0.375;
         }
         const painter = new PlayerPainter(
           new FuturisticSprites(),
@@ -299,7 +299,7 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         const expectedShieldRotation = shieldSettings.orientation === 'up' ? baseSheetRotation + Math.PI : baseSheetRotation;
         expect(hull?.rotation).toBeCloseTo(expectedHullRotation);
         expect(shield?.rotation).toBeCloseTo(expectedShieldRotation);
-        expect(shield?.alpha).toBeCloseTo(1);
+        expect(shield?.alpha).toBeCloseTo(0.375);
         expect(shield?.composite).toBe('source-over');
         expect(shield?.args[6]).toBeCloseTo(world.config.rules.player.size * shieldSettings.scale);
         expect(shield?.args[7]).toBeCloseTo(world.config.rules.player.size * shieldSettings.scale);

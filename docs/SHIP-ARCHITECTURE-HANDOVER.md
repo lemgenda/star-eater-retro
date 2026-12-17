@@ -668,3 +668,17 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - The next regression assigns different valid Endless ranks to the six independent component tracks (engine 2, shield 5, hull 6, beam 4, projectile 8, ion core 3) and inspects the actual production `PlayerPainter` sheet draw calls. Each row must select its expected source-X column for every canonical design.
 - The test also retains independent hull/shield orientation, shield geometry, configured asset selection, and all-row assertions. It is verification-only: no progression rules, sheet assets, rendering behavior, or sandbox controls change.
 - Keep this production runtime evidence distinct from the sandbox Playwright gate; it verifies sheet-column selection and does not claim screenshot/pixel-diff equivalence.
+
+### 2026-12-17 — PR #92 merged; independent Futuristic production progression columns verified
+
+- PR #92 ([Verify Futuristic production progression columns](https://github.com/lemgenda/star-eater-retro/pull/92)) merged to `main` at merge commit `814dff19a276aad17319dcba67a3204d01872ce3`.
+- Exact validated PR head: `549134a1068f9e95a673a6a77e5212bef7344812`. Push CI [#50140898503](https://github.com/lemgenda/star-eater-retro/actions/runs/50140898503) and pull-request CI [#50140912742](https://github.com/lemgenda/star-eater-retro/actions/runs/50140912742) both passed on that exact head.
+- The production `PlayerPainter` runtime test assigns distinct Endless ranks to hull, shield, engine, projectile weapon, beam weapon, and ion core, then checks the actual sheet source-X columns for every canonical Futuristic design. This supplements the sandbox progression browser gate; it is not screenshot/pixel-diff evidence.
+- Merge-triggered cPanel build [#50142571374](https://github.com/lemgenda/star-eater-retro/actions/runs/50142571374) and GitHub Pages deployment [#50142571520](https://github.com/lemgenda/star-eater-retro/actions/runs/50142571520) both completed successfully on the merge commit.
+- Current `main`: `814dff19a276aad17319dcba67a3204d01872ce3`.
+
+### 2026-12-17 — Next P1 audit: Futuristic sprite-shield integrity opacity
+
+- The production Futuristic renderer sets the sprite shield's `globalAlpha` from the current Endless shield-pool fraction (`shield / shieldMax`, clamped to 0–1). Existing production runtime coverage only asserted alpha at full shield integrity (1.0), so it did not prove that damage to the shield pool is reflected in the rendered sprite opacity.
+- PR #93 adds a focused runtime assertion at 37.5% shield integrity, while retaining the existing all-design checks for independent hull/shield orientation, sprite scale, and sheet-row selection. This is verification-only; no shield gameplay, alpha calculation, geometry, assets, or sandbox behavior changes.
+- Keep this production runtime assertion distinct from the sandbox browser gate and from screenshot/pixel-diff review.
