@@ -372,6 +372,10 @@ async function sandbox(browser: Browser): Promise<void> {
           noseX: await page.locator('#mountNoseX').inputValue(),
           emitterX: await page.locator('#mountEmitterX').inputValue(),
         };
+        await setRange('mountEngineX', '-0.16');
+        await setRange('mountEngineY', '0.10');
+        await setRange('mountNoseX', '0.32');
+        await setRange('mountEmitterX', '0.50');
         await page.evaluate(() => {
           const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawSourceX: number[]; __shipDrawDestinationX: number[]; __shipDrawDestinationY: number[]; __shipDrawDestinationW: number[]; __shipDrawDestinationH: number[]; __shipDrawCompositeOperations: GlobalCompositeOperation[] };
           target.__shipDrawRotations.length = 0;
@@ -385,10 +389,6 @@ async function sandbox(browser: Browser): Promise<void> {
           target.__shipDrawDestinationH.length = 0;
           target.__shipDrawCompositeOperations.length = 0;
         });
-        await setRange('mountEngineX', '-0.16');
-        await setRange('mountEngineY', '0.10');
-        await setRange('mountNoseX', '0.32');
-        await setRange('mountEmitterX', '0.50');
         await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6, null, { timeout: 5000 });
         const moved = await page.evaluate(() => {
           const target = window as unknown as { __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawDestinationX: number[]; __shipDrawDestinationY: number[]; __shipDrawDestinationW: number[]; __shipDrawDestinationH: number[] };
