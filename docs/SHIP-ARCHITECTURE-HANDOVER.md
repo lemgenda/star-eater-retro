@@ -2,10 +2,10 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-17 (PR #73 merged; PR #74 production appearance config round-trip audit in progress)  
+**Last updated:** 2026-12-17 (PR #74 merged; saved ship appearance compatibility audit in progress)  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
-**Current gate:** PRs #57 and #59–#73 are merged. PR #74 is auditing the production appearance-config import/export round trip after finding that the sandbox exporter omits a required shield-orientation field. Saved player-profile compatibility remains a subsequent P1 task.
+**Current gate:** PRs #57 and #59–#74 are merged. PR #74 fixed the sandbox production appearance exporter and added a browser-verified download/import/re-export round trip. The current P1 audit found that account data export omits the persisted `futuristic_design` profile column; PR #75 adds it and a regression test.
 
 This document is the continuation point for the ship architecture, appearance, rendering, and sandbox parity work. It records what has been completed, what remains, the design constraints that must not regress, and the required GitHub workflow.
 
@@ -26,8 +26,9 @@ This document is the continuation point for the ship architecture, appearance, r
 - PR #73 verifies the production sheet loader reuses the canonical asset URL for each legacy alias, and the browser gate imports each alias through the real sandbox workbench-config importer and checks canonical preset selection. It also checks all nine IDs and all five canonical top-down asset files/paths.
 - PR #73's browser check temporarily isolates alias normalization using empty assignments, then restores the original saved sandbox configuration and reloads before testing real sheet rendering. This avoids conflating alias normalization with repeated image processing.
 - PR #73 proves repository/static asset availability and the exercised sandbox/production loader paths; it does not prove a separate production deployment/CDN cache or saved-player-profile migration behavior.
-- Current `main`: `6a0b0ae684e8ffed26a882e11cb3e550c75801b1` (PR #73 merge commit).
-- PR #74 is open as a draft on `audit/futuristic-appearance-legacy-persistence`. It adds the missing required shield orientation to production appearance exports and a browser-level download/import/re-export regression check. Validation is pending on the exact final head.
+- Current `main`: `ba6722e3780ca97accc74eeb0001989485faaf24` (PR #74 merge commit).
+- PR #74 ([Verify production ship appearance config round-trip](https://github.com/lemgenda/star-eater-retro/pull/74)) merged at `ba6722e3780ca97accc74eeb0001989485faaf24`; exact validated head `01395843675915899ba06dbd12fbb780f3a5c02b`. Push CI [#50005120289](https://github.com/lemgenda/star-eater-retro/actions/runs/50005120289) and PR CI [#50005128494](https://github.com/lemgenda/star-eater-retro/actions/runs/50005128494) both passed. The sandbox exporter now includes each Futuristic shield orientation, and Playwright verifies all nine designs plus production-schema import/re-export equality.
+- PR #75 is auditing saved ship appearance compatibility. Confirmed finding: `/me/export` omitted `profiles.futuristic_design` from its profile SELECT, even though the field is persisted and returned by `/me/profile`. The branch adds the column to the export query and an integration regression test. Exact-head validation is pending.
 ---
 
 ## 2. Completed work
