@@ -35,6 +35,7 @@ export class ShipColourPicker {
   #mayBase = false;
   #mayDecal = false;
   #mayDesign = false;
+  #initialDesign = 'hunter';
 
   constructor() {
     this.#preview.style.setProperty('--ship-hull-mask', `url("${hullUrl}")`);
@@ -76,6 +77,7 @@ export class ShipColourPicker {
     const santaOption = this.#design.querySelector<HTMLOptionElement>('option[value="santa"]');
     if (santaOption !== null) santaOption.disabled = !isSantaShipAvailable();
     this.#design.value = profile.futuristicDesign ?? 'hunter';
+    this.#initialDesign = this.#design.value;
     const base = profile.shipBaseCustom ?? profile.shipBase;
     const decal = profile.shipDecalCustom ?? profile.shipDecal;
     this.#fill(this.#base, 'ship-base', PALETTE.base, base ?? PALETTE.defaultBase, !this.#mayBase, false);
@@ -100,7 +102,7 @@ export class ShipColourPicker {
       ...(this.#mayDecal
         ? { shipDecal: decalCustom || decal === NONE ? null : decal, shipDecalCustom: decalCustom ? decal : null }
         : {}),
-      ...(this.#mayDesign && (this.#design.value !== 'santa' || isSantaShipAvailable()) ? { futuristicDesign: this.#design.value as FuturisticShipDesign } : {}),
+      ...(this.#mayDesign && (document.body.dataset['style'] !== 'modern' || this.#design.value !== this.#initialDesign) && (this.#design.value !== 'santa' || isSantaShipAvailable()) ? { futuristicDesign: this.#design.value as FuturisticShipDesign } : {}),
     };
   }
 
