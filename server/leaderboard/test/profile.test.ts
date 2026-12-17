@@ -171,6 +171,18 @@ describe('ship colours', () => {
     expect((await h.call('PATCH', '/me/profile', { shipBase: 'teal' })).status).toBe(400);
   });
 
+  it('allows a Pilot to select Santa in Modern only during the seasonal window', async () => {
+    expect(await errorOf(await h.call('PATCH', '/me/profile', { futuristicDesign: 'santa' }))).toBe('forbidden');
+    h.deps.clock = Date.UTC(2026, 11, 15, 12, 0);
+    const response = await h.call('PATCH', '/me/profile', { futuristicDesign: 'santa' });
+    expect(response.status).toBe(200);
+    expect(profileSchema.parse(await response.json()).futuristicDesign).toBe('santa');
+    h.deps.clock = Date.UTC(2027, 0, 16, 12, 0);
+    h.cookie = '';
+    await h.call('POST', '/auth/login', { email: 'ace@example.com', password: PASSWORD });
+    expect(await errorOf(await h.call('PATCH', '/me/profile', { futuristicDesign: 'santa' }))).toBe('forbidden');
+  });
+
   it('lets an Ace choose a fixed Futuristic ship design and clear the decal', async () => {
     h.db.raw.run('UPDATE users SET endless_unlocked = 1');
     await h.call('PATCH', '/me/profile', { shipBase: 'violet', shipDecal: 'jade', futuristicDesign: 'blue' });

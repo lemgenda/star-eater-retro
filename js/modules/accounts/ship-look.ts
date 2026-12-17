@@ -1,6 +1,6 @@
 /**
  * The signed-in account's ship appearance (design Section 10): palette
- * colours, custom colours and the fixed Futuristic PNG design, cached in
+ * colours, custom colours and the fixed Futuristic WebP design, cached in
  * the browser so the ship is drawn without a request. Signed out, or a
  * Tourist, flies the configured default Retro ship.
  */

@@ -4,11 +4,13 @@
  * front (spec 20.6) through one ship transform: engine glow, engine, beam
  * weapon, hull, projectile weapon, decal and shield. Retro uses one tint
  * for all ship layers, Modern uses the account's hull and decal colours,
- * and Futuristic draws the selected PNG sprite-sheet design. Flicker warnings
+ * and Futuristic draws the selected WebP sprite-sheet design. Flicker warnings
  * near expiry stay at 2 Hz, under the three-flashes limit.
  */
 import { needsOutline } from '../../../shared/ship-colours.ts';
 import { buildModernShipSvg } from '../../../shared/modern-ship-svg.ts';
+import santaAvatarUrl from '../../../sandbox/assets/xmas/santa..svg?url';
+import { isSantaShipAvailable } from '../../../shared/seasonal-ships.ts';
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 import { starPowerBurns, starPowerStats } from '../powerups/power-stats.ts';
@@ -51,6 +53,7 @@ export class PlayerPainter {
   readonly #futuristicSheets = new FuturisticShipSheets();
   #requestedSheet: FuturisticShipDesign | null = null;
   readonly #modernHullImages = new Map<string, HTMLImageElement>();
+   #santaHullImage: HTMLImageElement | null = null;
 
   /** `look` reads the ship colours each frame, so a profile change shows at once. */
   constructor(sprites: SpriteCache, exhaust: Exhaust, look: () => ShipLook) {
@@ -101,10 +104,11 @@ export class PlayerPainter {
     ctx.translate(p.x, p.y);
     ctx.rotate(facing);
     if (this.#sprites.style === 'futuristic') {
-      this.#requestFuturisticSheets(look.futuristicDesign);
-      const sheet = this.#futuristicSheets.get(look.futuristicDesign);
+      const design = look.futuristicDesign === 'santa' && !isSantaShipAvailable() ? 'hunter' : look.futuristicDesign;
+      this.#requestFuturisticSheets(design);
+      const sheet = this.#futuristicSheets.get(design);
       if (sheet !== null) {
-        this.#drawFuturisticLayers(ctx, sheet, layers, size, look.futuristicDesign, shieldIntegrity);
+        this.#drawFuturisticLayers(ctx, sheet, layers, size, design, shieldIntegrity);
         ctx.restore();
         return;
       }
@@ -206,6 +210,15 @@ export class PlayerPainter {
       return;
     }
     if (this.#sprites.style === 'modern') {
+      if (this.#look().futuristicDesign === 'santa' && isSantaShipAvailable()) {
+        this.#santaHullImage ??= new Image();
+        this.#santaHullImage.decoding = 'async';
+        if (this.#santaHullImage.src === '') this.#santaHullImage.src = santaAvatarUrl;
+        if (this.#santaHullImage.complete && this.#santaHullImage.naturalWidth > 0) {
+          ctx.drawImage(this.#santaHullImage, -size / 2, -size / 2, size, size);
+          return;
+        }
+      }
       const key = `${color}|${decal ?? 'none'}|${variation}`;
       let image = this.#modernHullImages.get(key);
       if (image === undefined) {

@@ -2,31 +2,45 @@
   "version": 1,
   "exportedAt": "2026-12-16T01:02:24.756Z",
   "visualStyle": "8bit",
-  "chassisPreset": "black",
+  "chassisPreset": "shadow",
   "settings": {
-    "white": {
+    "comet": {
+      "orientation": "up",
+      "shieldY": 0,
+      "shieldScale": 145,
+      "keyThresh": 24,
+      "showCrosshair": false
+    },
+    "hunter": {
       "orientation": "down",
       "shieldY": 0,
       "shieldScale": 145,
       "keyThresh": 24,
       "showCrosshair": false
     },
-    "black": {
+    "shadow": {
       "orientation": "up",
       "shieldY": 0,
       "shieldScale": 145,
       "keyThresh": 24,
       "showCrosshair": false
     },
-    "cherry": {
+    "striker": {
       "orientation": "up",
       "shieldY": 0,
       "shieldScale": 145,
       "keyThresh": 24,
       "showCrosshair": false
     },
-    "blue": {
-      "orientation": "up",
+    "thunder": {
+      "orientation": "down",
+      "shieldY": 0,
+      "shieldScale": 145,
+      "keyThresh": 24,
+      "showCrosshair": false
+    },
+    "santa": {
+      "orientation": "down",
       "shieldY": 0,
       "shieldScale": 145,
       "keyThresh": 24,
@@ -41,30 +55,23 @@
     }
   },
   "assignments": {
-    "white": {
-      "top": "sheet_bank_left.png",
-      "left": "sheet_bank_left.png",
-      "right": "sheet_bank_left.png"
+    "comet": {
+      "top": "player/comet_topdown.webp"
     },
-    "black": {
-      "top": "sheet_black_gold_topdown.png",
-      "left": "sheet_black_gold_bank_left.png",
-      "right": "sheet_black_gold_bank_right.png"
+    "hunter": {
+      "top": "player/hunter_topdown.webp"
     },
-    "cherry": {
-      "top": "sheet_cherry_chrome_topdown.png",
-      "left": "sheet_cherry_chrome_bank_left.png",
-      "right": "sheet_cherry_chrome_bank_right.png"
+    "shadow": {
+      "top": "player/shadow_topdown.webp"
     },
-    "blue": {
-      "top": "sheet_blue_orange_topdown.png",
-      "left": "sheet_blue_orange_bank_left.png",
-      "right": "sheet_blue_orange_bank_right.png"
+    "striker": {
+      "top": "player/striker_topdown.webp"
     },
-    "8bit": {
-      "top": "style3_topdown.png",
-      "left": "style3_bank_left.png",
-      "right": "style3_bank_right.png"
+    "thunder": {
+      "top": "player/thunder_topdown.webp"
+    },
+    "santa": {
+      "top": "xmas/santa_topdown.webp"
     }
   }
 }
