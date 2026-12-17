@@ -646,3 +646,10 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Merge-triggered cPanel build [#50137425486](https://github.com/lemgenda/star-eater-retro/actions/runs/50137425486) and GitHub Pages deployment [#50137425653](https://github.com/lemgenda/star-eater-retro/actions/runs/50137425653) both completed successfully on the merge commit.
 - Current `main`: `50c1866830c57d27f16b8d06880b6601937fc624`.
 - Next audit: continue P1 cross-style runtime parity, starting with Modern hull geometry and progression in production versus sandbox. Then compare each canonical Futuristic design for component variation, tint, visibility, mounts, orientation, asset assignment, and animation. Preserve intentional style-specific differences and keep source-contract assertions distinct from runtime/browser evidence.
+
+### 2026-12-17 — P1 audit: Modern hull progression runtime parity
+
+- The production Modern hull and sandbox preview both call `buildModernShipSvg()`, so their vector geometry and colour interpolation share one implementation. The browser gate already inspects live sandbox SVG output at Structural Integrity ranks 1 and 10, verifies independent hull/decal colours, and checks decal-off/re-enable updates.
+- The production `PlayerPainter` test previously verified only asynchronous SVG image loading/fallback. It did not verify that production simulation Structural Integrity levels are mapped to the expected shared 1-to-10 SVG rank.
+- PR #91 adds a production runtime regression that advances Structural Integrity through all ten Endless levels, captures the actual SVG data URL requested by `PlayerPainter`, and compares it with the shared builder at the corresponding rank and independent hull/decal colours. It supplements (rather than duplicates or replaces) the existing sandbox browser checks.
+- This is verification-only; no hull geometry, colour rules, progression, or sandbox rendering behavior changes.
