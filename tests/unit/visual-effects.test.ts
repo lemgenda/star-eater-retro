@@ -107,8 +107,8 @@ describe('shared player weapon effects', () => {
     } as unknown as CanvasRenderingContext2D;
     drawPlayerShot(ctx, { pos: { x: 20, y: 30 }, vel: { x: 3, y: 4 } }, null, 'modern', 44);
     expect(widths).toEqual([5, 2]);
-    expect(points[0][0]).toBeCloseTo(11.6);
-    expect(points[0][1]).toBeCloseTo(18.8);
+    expect(Number(points[0]?.[0])).toBeCloseTo(11.6);
+    expect(Number(points[0]?.[1])).toBeCloseTo(18.8);
     expect(points[1]).toEqual([20, 30]);
   });
 
