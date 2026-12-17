@@ -2,10 +2,10 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-17 (PRs #74, #75 and #77 merged; saved player appearance compatibility audit active)
+**Last updated:** 2026-12-17 (PRs #74, #75, #77 and #78 merged; saved player appearance compatibility closed)
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
-**Current gate:** PRs #57 and #59–#77 are merged. Production appearance export/import round-trip, account export persistence, and cached appearance compatibility are closed. Active task: normalize legacy Futuristic design IDs at the saved-profile API and database persistence boundary.
+**Current gate:** PRs #57 and #59–#78 are merged. Production appearance export/import round-trip, account export persistence, cached appearance compatibility, and saved-profile API/database canonicalization are closed. The stale superseded PR #76 is closed unmerged. Next task: continue the P1 cross-style runtime parity audit, beginning with shared layer order, visibility, mount geometry, tint, variation, and animation/presentation rules.
 
 This document is the continuation point for the ship architecture, appearance, rendering, and sandbox parity work. It records what has been completed, what remains, the design constraints that must not regress, and the required GitHub workflow.
 
@@ -15,7 +15,7 @@ This document is the continuation point for the ship architecture, appearance, r
 
 ### Current merged milestones
 
-- PRs #57 and #59–#77 are merged to `main`.
+- PRs #57 and #59–#78 are merged to `main`.
 - PR #65 verified six distinct Futuristic component ranks map to six independent sheet rows/columns and that the sandbox honours each layer's visibility.
 - PR #66 verified Futuristic mount offsets plus independent hull/shield orientation.
 - PRs #67–#69 aligned player Ion Pulse, projectile/beam rendering, and the Futuristic CSS shield fallback between production and sandbox.
@@ -26,7 +26,7 @@ This document is the continuation point for the ship architecture, appearance, r
 - PR #73 verifies the production sheet loader reuses the canonical asset URL for each legacy alias, and the browser gate imports each alias through the real sandbox workbench-config importer and checks canonical preset selection. It also checks all nine IDs and all five canonical top-down asset files/paths.
 - PR #73's browser check temporarily isolates alias normalization using empty assignments, then restores the original saved sandbox configuration and reloads before testing real sheet rendering. This avoids conflating alias normalization with repeated image processing.
 - PR #73 proves repository/static asset availability and the exercised sandbox/production loader paths; it does not prove a separate production deployment/CDN cache or saved-player-profile migration behavior.
-- Current `main`: `947e720bf66bd031d07f487d435d3de75126a409` (PR #77 merge commit).
+- Current `main`: `369561777cbea87b7b6eddeeb12e1e6c6a0521f0` (PR #78 merge commit).
 - PR #74 ([Verify production ship appearance config round-trip](https://github.com/lemgenda/star-eater-retro/pull/74)) merged at `ba6722e3780ca97accc74eeb0001989485faaf24`; exact validated head `01395843675915899ba06dbd12fbb780f3a5c02b`. Push CI [#50005120289](https://github.com/lemgenda/star-eater-retro/actions/runs/50005120289) and PR CI [#50005128494](https://github.com/lemgenda/star-eater-retro/actions/runs/50005128494) both passed. The sandbox exporter now includes each Futuristic shield orientation, and Playwright verifies all nine designs plus production-schema import/re-export equality.
 - PR #75 ([Preserve Futuristic ship design in account data exports](https://github.com/lemgenda/star-eater-retro/pull/75)) merged at `73845660e4ed948321ebdc7fdd0fe5aeede549f3`; exact validated head `5e2770da12009b390194afd2a4e2d6921043a399`. Push CI [#50007136121](https://github.com/lemgenda/star-eater-retro/actions/runs/50007136121) and PR CI [#50007152184](https://github.com/lemgenda/star-eater-retro/actions/runs/50007152184) both passed. `/me/export` now includes `profiles.futuristic_design`, and the integration test verifies a saved legacy `cherry` value is exported.
 - Confirmed finding in `js/modules/accounts/ship-look.ts`: `cachedSchema` previously validated `design` against canonical IDs only. Because `VersionedStorage.read` rejects the entire object when any field fails validation, a v1 cache containing a historical alias such as `cherry` (or an unknown retired ID) returned `null`; `loadShipLook` then replaced the whole appearance with defaults, losing the cached hull/decal colours. The fix normalizes the four legacy aliases to canonical IDs and treats unknown design strings as a design-only fallback, preserving valid cached colours. Regression coverage in `tests/unit/persistence.test.ts` checks alias migration, unknown-ID fallback, and canonical profile writes. This is a local-cache compatibility fix only; no profile API, gameplay, or renderer changes.
@@ -103,7 +103,7 @@ The architecture and tests have been brought together, but the next substantive 
 - [x] Verify that each Futuristic component selects its own sheet row and progression column (PR #65 browser coverage).
 - [x] Verify aliases resolve to their intended canonical Futuristic sheet assets in the production loader and sandbox importer (PR #73).
 - [x] Verify all five canonical Futuristic assets are present and served under the repository's game/sandbox static asset paths (PR #73). A separate production CDN/deployment-cache smoke test is not claimed.
-- [ ] Check that appearance selection and saved player appearance remain compatible with existing profile data and legacy IDs.
+- [x] Check that appearance selection and saved player appearance remain compatible with existing profile data and legacy IDs (PR #78: canonical profile responses/writes; legacy PATCH aliases accepted; existing rows normalized; canonical picker option values and EN/HR labels).
 - [ ] Check that sandbox import/export round-trips the complete production schema without dropping fields or resetting unrelated settings.
 
 ### P2 — Visual and gameplay-facing effect verification
@@ -482,13 +482,13 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Reapplied the intended profile-compatibility scope onto current `main` as `audit/saved-player-appearance-compatibility-v2`; the account-export implementation is not repeated because PR #75 already owns it.
 - The API response now emits only canonical Futuristic IDs. PATCH input continues accepting the four legacy aliases for compatibility. Both existing database rows and newly saved profile values resolve aliases to canonical IDs; unknown/retired values read as null.
 - Regression coverage checks canonical DB writes, response values, fresh sign-in persistence, legacy-row normalization, unknown retired IDs, and canonical design values in the ship-colour picker fixtures.
-- First exact-head CI run failed lint in `shared/ship-designs.ts`: the resolver used `?? null` after a key cast that made TypeScript consider the lookup non-nullable. Replaced that expression with an explicit own-property guard so arbitrary stored IDs safely return null without a redundant nullish fallback. Re-run both workflows on the new exact head. Keep PR #76 open for traceability until the replacement PR is validated; do not merge either PR without explicit approval.
+- First exact-head CI run failed lint in `shared/ship-designs.ts`: the resolver used `?? null` after a key cast that made TypeScript consider the lookup non-nullable. Replaced that expression with an explicit own-property guard so arbitrary stored IDs safely return null without a redundant nullish fallback. Re-run both workflows on the new exact head. Keep PR #76 separate from the replacement; it was closed unmerged after PR #78 passed and merged.
 
 ### 2026-12-17 — PR #78 CI follow-up: alias-map export cleanup
 
 - Exact head `b9265dbd366989dd192875095abc1e9f050c890e` passed TypeScript and ESLint but both required workflows failed at `npm run lint:unused` (Knip): `FUTURISTIC_SHIP_DESIGN_ALIASES` was reported as an unused export in `shared/ship-designs.ts`.
 - The alias map is an implementation detail consumed only by `canonicalFuturisticShipDesign`; changed it from an exported constant to a module-private constant. The canonicalization helper and accepted legacy IDs remain unchanged.
-- Fix committed on the PR branch as `285b58f54aa375187110d990c873db85d51cbcb6`. Both push and pull-request workflows must be rerun and pass on this exact new head; browser validation remains pending. PR #78 stays draft, and PR #76 remains open for traceability.
+- Fix committed on the PR branch as `285b58f54aa375187110d990c873db85d51cbcb6`. At that historical point, validation was still pending. This state was superseded by the successful final validation and merge recorded below; PR #76 was subsequently closed unmerged.
 
 ### 2026-12-17 — PR #78 CI follow-up: canonical picker option values
 
@@ -496,3 +496,12 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Root cause: `index.html` still declared the Futuristic profile selector with legacy option values `white`, `black`, `blue`, and `cherry`. The updated profile API and picker now use canonical values, so assigning `comet` or `shadow` to that select correctly produced an empty value because no matching option existed.
 - Updated the selector to expose all five canonical IDs (`comet`, `hunter`, `shadow`, `striker`, `thunder`) and replaced the four legacy translation keys with canonical English/Croatian keys. Legacy aliases remain accepted at the API boundary and are normalized before the profile reaches the picker.
 - This fixes the actual UI contract mismatch rather than changing test expectations. Re-run both push and pull-request workflows on the latest branch head; PR #78 remains draft and browser validation is still required.
+
+### 2026-12-17 — PR #78 merged; saved player appearance compatibility closed
+
+- PR #78 ([Normalize legacy Futuristic IDs in saved player profiles](https://github.com/lemgenda/star-eater-retro/pull/78)) merged to `main` at merge commit `369561777cbea87b7b6eddeeb12e1e6c6a0521f0`.
+- Exact validated PR head: `93ac34724424c6a811620fba37ec9fd8fb0ce0cc`. Push CI [#50024967098](https://github.com/lemgenda/star-eater-retro/actions/runs/50024967098) and pull-request CI [#50024975348](https://github.com/lemgenda/star-eater-retro/actions/runs/50024975348) both passed on that exact head, including browser validation.
+- Canonical Futuristic design IDs are now used by the profile selector, English/Croatian labels, profile API responses, and persisted profile writes. Legacy aliases remain accepted at the API boundary and are normalized when reading existing rows. Unknown/retired values safely resolve to null.
+- The final CI regression exposed the stale legacy option values in `index.html`; the selector and both locale dictionaries were corrected to the five canonical IDs. The handover Markdown duplicate-blank-line lint defect was also corrected before final validation.
+- PR #76 was closed unmerged because it is the stale, divergent predecessor and its intended work is superseded by PR #78. No code from #76 was merged independently.
+- Next: resume the P1 cross-style runtime parity audit. First inspect the shared presentation contract and production/sandbox adapters, then add a focused regression/browser test for any demonstrated mismatch. Keep presentation-only changes separate from gameplay simulation and preserve explicit evidence boundaries.
