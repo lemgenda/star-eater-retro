@@ -2,10 +2,10 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-17 (PRs #74, #75, #77–#81 merged; Futuristic sheet layer-order parity closed)
+**Last updated:** 2026-12-17 (PRs #74, #75, #77–#82 merged; independent Futuristic shield orientation round-trip defect closed)
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
-**Current gate:** PRs #57 and #59–#81 are merged. Production appearance export/import round-trip, account export persistence, cached appearance compatibility, saved-profile API/database canonicalization, player-sheet WebP migration, seasonal Santa integration, and Futuristic sheet draw-order parity are closed. PR #76 was closed unmerged as a superseded predecessor. Current `main` is `9fd420e129f0012321fba886696103dae26edea0`. Next task: continue P1 cross-style runtime parity, then close the remaining sandbox production-appearance import/export round-trip gaps.
+**Current gate:** PRs #57 and #59–#82 are merged. Account export persistence, cached appearance compatibility, saved-profile API/database canonicalization, player-sheet WebP migration, seasonal Santa integration, Futuristic sheet draw-order parity, and independent hull/shield orientation preservation are closed. The broader sandbox production-appearance/workbench round-trip audit remains open; earlier appearance-schema coverage does not establish preservation of every imported field and bundled asset assignment. PR #76 was closed unmerged as a superseded predecessor. Current `main` is `ee35618765a5afb7d9c6f2bcb0d7f0a713d41b01`. Next task: continue the P1 sandbox production-appearance/workbench round-trip audit, then finish cross-style runtime parity.
 
 This document is the continuation point for the ship architecture, appearance, rendering, and sandbox parity work. It records what has been completed, what remains, the design constraints that must not regress, and the required GitHub workflow.
 
@@ -15,7 +15,7 @@ This document is the continuation point for the ship architecture, appearance, r
 
 ### Current merged milestones
 
-- PRs #57 and #59–#81 are merged to `main`.
+- PRs #57 and #59–#82 are merged to `main`.
 - PR #65 verified six distinct Futuristic component ranks map to six independent sheet rows/columns and that the sandbox honours each layer's visibility.
 - PR #66 verified Futuristic mount offsets plus independent hull/shield orientation.
 - PRs #67–#69 aligned player Ion Pulse, projectile/beam rendering, and the Futuristic CSS shield fallback between production and sandbox.
@@ -26,7 +26,7 @@ This document is the continuation point for the ship architecture, appearance, r
 - PR #73 verifies the production sheet loader reuses the canonical asset URL for each legacy alias, and the browser gate imports each alias through the real sandbox workbench-config importer and checks canonical preset selection. It also checks all nine IDs and all five canonical top-down asset files/paths.
 - PR #73's browser check temporarily isolates alias normalization using empty assignments, then restores the original saved sandbox configuration and reloads before testing real sheet rendering. This avoids conflating alias normalization with repeated image processing.
 - PR #73 proves repository/static asset availability and the exercised sandbox/production loader paths; it does not prove a separate production deployment/CDN cache or saved-player-profile migration behavior.
-- Current `main` after PR #81: `9fd420e129f0012321fba886696103dae26edea0` (PR #81 merge commit).
+- Current `main` after PR #82: `ee35618765a5afb7d9c6f2bcb0d7f0a713d41b01` (PR #82 merge commit).
 - PR #74 ([Verify production ship appearance config round-trip](https://github.com/lemgenda/star-eater-retro/pull/74)) merged at `ba6722e3780ca97accc74eeb0001989485faaf24`; exact validated head `01395843675915899ba06dbd12fbb780f3a5c02b`. Push CI [#50005120289](https://github.com/lemgenda/star-eater-retro/actions/runs/50005120289) and PR CI [#50005128494](https://github.com/lemgenda/star-eater-retro/actions/runs/50005128494) both passed. The sandbox exporter now includes each Futuristic shield orientation, and Playwright verifies all nine designs plus production-schema import/re-export equality.
 - PR #75 ([Preserve Futuristic ship design in account data exports](https://github.com/lemgenda/star-eater-retro/pull/75)) merged at `73845660e4ed948321ebdc7fdd0fe5aeede549f3`; exact validated head `5e2770da12009b390194afd2a4e2d6921043a399`. Push CI [#50007136121](https://github.com/lemgenda/star-eater-retro/actions/runs/50007136121) and PR CI [#50007152184](https://github.com/lemgenda/star-eater-retro/actions/runs/50007152184) both passed. `/me/export` now includes `profiles.futuristic_design`, and the integration test verifies a saved legacy `cherry` value is exported.
 - Confirmed finding in `js/modules/accounts/ship-look.ts`: `cachedSchema` previously validated `design` against canonical IDs only. Because `VersionedStorage.read` rejects the entire object when any field fails validation, a v1 cache containing a historical alias such as `cherry` (or an unknown retired ID) returned `null`; `loadShipLook` then replaced the whole appearance with defaults, losing the cached hull/decal colours. The fix normalizes the four legacy aliases to canonical IDs and treats unknown design strings as a design-only fallback, preserving valid cached colours. Regression coverage in `tests/unit/persistence.test.ts` checks alias migration, unknown-ID fallback, and canonical profile writes. This is a local-cache compatibility fix only; no profile API, gameplay, or renderer changes.
@@ -538,3 +538,12 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Shadow is a concrete regression case: its hull faces `down` while its shield faces `up`. A sandbox export therefore changed the shield orientation to `down`, and importing a production config could not preserve the independent shield orientation.
 - The focused correction adds a separate Shield Orientation control and `shieldOrientation` workbench setting, carries it through local save/restore and production appearance import/export, and uses it when rendering the Futuristic shield sheet row. Hull orientation remains independent.
 - Added `tests/dom/sandbox-shield-orientation.test.ts` to guard Shadow's divergent values and the editor's restore, import, export, and render wiring, including backward-compatible defaults for older workbench configs. This is source-contract regression coverage; browser verification is still required. The complete production-schema/workbench round-trip audit remains open beyond this specific defect.
+
+
+### 2026-12-17 — PR #82 merged; independent Futuristic shield orientation round-trip closed
+
+- PR #82 ([Preserve independent Futuristic shield orientation in sandbox](https://github.com/lemgenda/star-eater-retro/pull/82)) merged to `main` at merge commit `ee35618765a5afb7d9c6f2bcb0d7f0a713d41b01`.
+- Exact validated PR head: `90eef5a990a24205381da7eac1899d2a5b2e434b`. Push CI [#50080640259](https://github.com/lemgenda/star-eater-retro/actions/runs/50080640259) and pull-request CI [#50080650371](https://github.com/lemgenda/star-eater-retro/actions/runs/50080650371) both passed on that exact head, including browser validation.
+- The sandbox now stores hull orientation and shield orientation independently, preserves both through workbench save/restore and production appearance import/export, and renders the Futuristic shield using the imported per-design shield orientation. Older workbench configs without the new field fall back to the production default for that design.
+- Regression coverage verifies Shadow's downward hull / upward shield distinction and the editor's import/export/render wiring. This closes the confirmed shield-orientation data-loss defect only; the complete production-schema/workbench round-trip audit remains open for all other fields and assignments.
+- Merge-triggered deployment workflows on main commit `ee35618765a5afb7d9c6f2bcb0d7f0a713d41b01` were still in progress at the time this entry was written; do not treat deployment as complete until both report success.
