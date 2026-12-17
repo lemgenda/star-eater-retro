@@ -13,6 +13,7 @@ import santaAvatarUrl from '../../../sandbox/assets/xmas/santa..svg?url';
 import { isSantaShipAvailable } from '../../../shared/seasonal-ships.ts';
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
+import { FUTURISTIC_SHEET_LAYER_ORDER } from '../../../shared/ship-presentation.ts';
 import { starPowerBurns, starPowerStats } from '../powerups/power-stats.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { World } from '../world/types.ts';
