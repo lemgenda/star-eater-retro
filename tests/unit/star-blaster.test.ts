@@ -134,13 +134,17 @@ describe('firing (design 4.1, campaign base stats)', () => {
   it('replaces the centre-nose projectile with an inner-wing pair, then adds a third nose projectile in Endless', () => {
     const mounts = shipAppearanceConfig.mounts.retro.modules;
     const positions = (w: World) => w.playerShots.map((shot) => shot.pos);
+    const fireOnce = (w: World) => {
+      w.input = { ...NO_INPUT, fireHeld: true };
+      starBlasterSystem.update(w, 0);
+    };
     const expected = (w: World, points: readonly { x: number; y: number }[]) => points.map((point) =>
       shipMountToArena(w.player.pos, w.player.facing, w.config.rules.player.size, point),
     );
 
     const starter = armed();
     starter.run.mode = 'endless';
-    hold(starter, STEP * 2);
+    fireOnce(starter);
     expect(positions(starter)).toEqual(expected(starter, mounts.noseBlasters));
     expect(starter.run.arsenal).toMatchObject({ bullets: 19, shotsFired: 1 });
     expect(starter.run.mastery.counters.blasterShots).toBe(1);
@@ -148,7 +152,7 @@ describe('firing (design 4.1, campaign base stats)', () => {
     const wingPair = armed();
     wingPair.run.mode = 'endless';
     wingPair.run.mastery.counters.blasterShots = 7500; // rank 3 of the damage track
-    hold(wingPair, STEP * 2);
+    fireOnce(wingPair);
     expect(positions(wingPair)).toEqual(expected(wingPair, mounts.innerWingBlasters));
     expect(positions(wingPair)).toHaveLength(2);
     expect(wingPair.run.arsenal).toMatchObject({ bullets: 19, shotsFired: 1 });
@@ -157,7 +161,7 @@ describe('firing (design 4.1, campaign base stats)', () => {
     const fullVolley = armed();
     fullVolley.run.mode = 'endless';
     fullVolley.run.mastery.counters.blasterShots = 25000; // rank 10 of the damage track
-    hold(fullVolley, STEP * 2);
+    fireOnce(fullVolley);
     expect(positions(fullVolley)).toEqual(expected(fullVolley, [
       ...mounts.innerWingBlasters,
       ...mounts.thirdNoseBlaster,
@@ -170,7 +174,7 @@ describe('firing (design 4.1, campaign base stats)', () => {
   it('keeps the single centre-nose projectile in Campaign even if mastery data is present', () => {
     const w = armed();
     w.run.mastery.counters.blasterShots = 25000;
-    hold(w, STEP * 2);
+    fireOnce(w);
     expect(w.playerShots).toHaveLength(1);
     expect(w.playerShots[0]?.pos).toEqual(shipMountToArena(
       w.player.pos,
