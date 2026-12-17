@@ -112,11 +112,10 @@ describe('shared player weapon effects', () => {
 
   it('keeps Retro player shots pixel-aligned and uses the weapon default tint', () => {
     const rects: number[][] = [];
-    let fillStyle = '';
     const ctx = {
       save: () => undefined,
       restore: () => undefined,
-      set fillStyle(value: string) { fillStyle = value; },
+      set fillStyle(value: string) { void value; },
       fillRect: (x: number, y: number, w: number, h: number) => rects.push([x, y, w, h]),
     } as unknown as CanvasRenderingContext2D;
     drawPlayerShot(ctx, { pos: { x: 20, y: 30 }, vel: { x: 3, y: 4 } }, null, 'retro', 44);
