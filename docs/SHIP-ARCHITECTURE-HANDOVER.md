@@ -594,7 +594,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Current `main`: `849acaad123e084072e4b9ab47bc823e9c6d2d31`.
 - Next audit: cross-style runtime parity (P1). PR #87 closed the measured shield-geometry discrepancy: the sandbox now scales the production-configured shield radius to its larger preview hull, while shield progression affects stroke weight. Continue with hull geometry and progression across Retro, Modern, and all five Futuristic designs, then compare mounts, orientation, asset assignments, visibility, tint, and animation. Preserve intentional style-specific differences.
 
-
 ### 2026-12-17 — PR #87 merged; sandbox shield geometry aligned
 
 - PR #87 ([Align sandbox shield geometry with production across styles](https://github.com/lemgenda/star-eater-retro/pull/87)) merged to `main` at `01d4d61c70c555a01fadd97af97317355454aa68`.
