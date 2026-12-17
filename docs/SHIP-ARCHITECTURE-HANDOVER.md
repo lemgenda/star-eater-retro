@@ -539,7 +539,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - The focused correction adds a separate Shield Orientation control and `shieldOrientation` workbench setting, carries it through local save/restore and production appearance import/export, and uses it when rendering the Futuristic shield sheet row. Hull orientation remains independent.
 - Added `tests/dom/sandbox-shield-orientation.test.ts` to guard Shadow's divergent values and the editor's restore, import, export, and render wiring, including backward-compatible defaults for older workbench configs. This is source-contract regression coverage; browser verification is still required. The complete production-schema/workbench round-trip audit remains open beyond this specific defect.
 
-
 ### 2026-12-17 — PR #82 merged; independent Futuristic shield orientation round-trip closed
 
 - PR #82 ([Preserve independent Futuristic shield orientation in sandbox](https://github.com/lemgenda/star-eater-retro/pull/82)) merged to `main` at merge commit `ee35618765a5afb7d9c6f2bcb0d7f0a713d41b01`.
