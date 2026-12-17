@@ -8,15 +8,16 @@
   },
   "futuristic": {
     "sheets": {
-      "comet": "comet_topdown.png",
-      "hunter": "hunter_topdown.png",
-      "shadow": "shadow_topdown.png",
-      "striker": "striker_topdown.png",
-      "thunder": "thunder_topdown.png",
-      "white": "hunter_topdown.png",
-      "black": "shadow_topdown.png",
-      "blue": "comet_topdown.png",
-      "cherry": "striker_topdown.png"
+      "comet": "player/comet_topdown.webp",
+      "hunter": "player/hunter_topdown.webp",
+      "shadow": "player/shadow_topdown.webp",
+      "striker": "player/striker_topdown.webp",
+      "thunder": "player/thunder_topdown.webp",
+      "white": "player/hunter_topdown.webp",
+      "black": "player/shadow_topdown.webp",
+      "blue": "player/comet_topdown.webp",
+      "cherry": "player/striker_topdown.webp",
+      "santa": "player/santa_topdown.webp"
     },
     "orientations": {
       "comet": "down",
@@ -27,7 +28,8 @@
       "white": "down",
       "black": "down",
       "blue": "down",
-      "cherry": "down"
+      "cherry": "down",
+      "santa": "down"
     },
     "keyThresholds": {
       "comet": 24,
@@ -38,7 +40,8 @@
       "white": 24,
       "black": 24,
       "blue": 24,
-      "cherry": 24
+      "cherry": 24,
+      "santa": 24
     },
     "shields": {
       "comet": {
@@ -90,6 +93,12 @@
         "yOffset": 0
       },
       "cherry": {
+        "source": "sprite",
+        "orientation": "down",
+        "scale": 1.08,
+        "yOffset": 0
+      },
+      "santa": {
         "source": "sprite",
         "orientation": "down",
         "scale": 1.08,
