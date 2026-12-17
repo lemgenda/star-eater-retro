@@ -155,6 +155,16 @@ describe('PlayerPainter Futuristic runtime parity', () => {
       override get style() { return 'futuristic' as const; }
     }
 
+    const NativeDate = Date;
+    const seasonalNow = NativeDate.UTC(2026, 11, 17, 12);
+    class SeasonalDate extends NativeDate {
+      constructor(...args: [string | number] | []) {
+        if (args.length === 0) super(seasonalNow);
+        else super(args[0]);
+      }
+      static override now(): number { return seasonalNow; }
+    }
+    vi.stubGlobal('Date', SeasonalDate);
     vi.stubGlobal('Image', SheetImage);
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context);
     try {
