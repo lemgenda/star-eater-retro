@@ -286,6 +286,13 @@ async function sandbox(browser: Browser): Promise<void> {
     // The production appearance schema uses defaults.futuristicDesign; the
     // sandbox workbench importer instead reads chassisPreset and assignments.
     const workbenchConfig = await page.evaluate(() => JSON.parse(localStorage.getItem('star-eater-sandbox-preset-config-v1') ?? 'null') as { chassisPreset: string; visualStyle: string; assignments: Record<string, { top: string | null }> });
+    // These imports test only legacy-ID normalization. Keep assignments empty
+    // so each import does not restart expensive image processing for all five
+    // bundled sheets; the sandbox's own bundled loader remains responsible
+    // for preparing the real sheets used by the rendering assertions below.
+    workbenchConfig.assignments = Object.fromEntries(
+      Object.keys(workbenchConfig.assignments).map((preset) => [preset, { top: null }]),
+    );
     for (const [alias, canonical] of Object.entries(expectedAliases)) {
       workbenchConfig.chassisPreset = alias;
       workbenchConfig.visualStyle = '3d';
