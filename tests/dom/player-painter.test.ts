@@ -111,7 +111,6 @@ describe('PlayerPainter Futuristic runtime parity', () => {
     };
     const sheetDraws: SheetDraw[] = [];
     let rotation = 0;
-    const rotations: number[] = [];
     const values = new Map<PropertyKey, unknown>();
     const stack: number[] = [];
     const context = new Proxy({}, {
@@ -161,7 +160,6 @@ describe('PlayerPainter Futuristic runtime parity', () => {
     try {
       for (const design of CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS) {
         sheetDraws.length = 0;
-        rotations.length = 0;
         rotation = 0;
         const world = newWorld({ mode: 'endless' });
         world.run.arsenal.blaster = true;
@@ -246,6 +244,8 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         new Exhaust(),
         () => ({ hull: '#dcc300', decal: null, futuristicDesign: 'comet' }),
       );
+      const ctx = document.createElement('canvas').getContext('2d');
+      if (ctx === null) throw new Error('no context');
       const frame = { ctx, time: 0, reducedMotion: false };
       painter.draw(frame, world, world.player.pos, false);
       await vi.waitFor(() => {
