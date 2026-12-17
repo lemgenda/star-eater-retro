@@ -225,3 +225,10 @@ The user prefers direct work in the GitHub repository rather than instructions t
 
 - Latest push and PR CI runs on head `38625a78a3530812ddc008bcf9470aedc88bac56` passed the test/coverage stages but failed Markdown lint because this document had duplicate blank lines before the two latest lint-history headings (reported at lines 209 and 218).
 - Removed the extra blank lines only. No code or browser-test behavior changed. Awaiting fresh CI validation on the updated head.
+
+### 2026-12-17 — Browser gate accordion visibility correction
+
+- Latest head `c7c572b6f96a4cd206c03dcfb7225df457d28df7` passed Markdown lint and reached the Playwright browser gate, but both push run [49937872119](https://github.com/lemgenda/star-eater-retro/actions/runs/49937872119) and PR run [49937885478](https://github.com/lemgenda/star-eater-retro/actions/runs/49937885478) failed when Playwright tried to select hidden `#orientation`.
+- `#orientation`, shield placement/scale, and crosshair controls are in accordion 2 (`Asset Mapper & Auto-Center`), not accordion 1 (`Style, Colors & 0G Physics`). The test was leaving accordion 1 open when it edited mapper controls.
+- Updated the browser gate to explicitly open the style accordion before changing style/chassis, and the mapper accordion before changing orientation and mapper settings, including the persistence checks. The test continues to use real visible controls.
+- New head is pending CI; PR #62 remains unmerged until both workflows and the shield-opacity browser assertion pass.
