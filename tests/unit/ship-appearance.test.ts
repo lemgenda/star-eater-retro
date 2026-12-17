@@ -14,7 +14,7 @@ describe('shared ship appearance configuration', () => {
     expect(shipAppearanceConfig.defaults.decalColor === null || /^#[0-9a-f]{6}$/i.test(shipAppearanceConfig.defaults.decalColor)).toBe(true);
   });
 
-  it('references each checked-in top-down Futuristic sheet asset', () => {
+  it('references each checked-in top-down WebP Futuristic sheet asset', () => {
     const assets = join(process.cwd(), 'sandbox/assets');
     for (const design of FUTURISTIC_SHIP_DESIGN_IDS) {
       expect(typeof shipAppearanceConfig.futuristic.sheets[design]).toBe('string');
