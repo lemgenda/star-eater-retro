@@ -485,10 +485,18 @@ async function sandbox(browser: Browser): Promise<void> {
     // Production-schema export must satisfy the shared schema, including the
     // required per-design shield orientation, and survive import/export intact.
     const exportGameAppearance = async (): Promise<Record<string, unknown>> => {
-      const [download] = await Promise.all([
-        page.waitForEvent('download'),
-        page.locator('#exportGameAppearanceConfigBtn').click(),
-      ]);
+      await page.locator('#presetConfigStatus').evaluate((element) => { element.textContent = ''; });
+      const downloadEvent = page.waitForEvent('download', { timeout: 10000 });
+      await page.locator('#exportGameAppearanceConfigBtn').click();
+      await page.waitForFunction(() => {
+        const status = document.querySelector('#presetConfigStatus')?.textContent ?? '';
+        return status.length > 0;
+      }, null, { timeout: 10000 });
+      const status = await page.locator('#presetConfigStatus').textContent();
+      if (!status?.startsWith('Game appearance settings exported')) {
+        throw new Error(`Game appearance export failed: ${status || 'no export status was reported'}`);
+      }
+      const download = await downloadEvent;
       const filePath = await download.path();
       return JSON.parse(readFileSync(filePath, 'utf8')) as Record<string, unknown>;
     };
