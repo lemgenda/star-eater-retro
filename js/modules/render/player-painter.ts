@@ -25,7 +25,7 @@ import { shipLayers, type ShipLayer, type ShipLayerId } from './ship-layers.ts';
 import { drawFuturisticSheetLayer, FuturisticShipSheets } from './futuristic-ship-sheets.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { MOUNT_TABLES, type MountTable } from './ship-mounts.ts';
-import { beamWeapon, engine, engineGlow, ionCore, projectileWeapon, shield, warnOff } from './ship-module-painter.ts';
+import { beamWeapon, engine, engineGlow, ionCore, projectileWeapon, retroHull, shield, warnOff } from './ship-module-painter.ts';
 
 const STAR_BLUE = '#1e90ff';
 const TRAIL_LENGTH = 6;
@@ -220,7 +220,7 @@ export class PlayerPainter {
   /** The hull sprite; a custom hull too dark for the arena gets a light outline, the silhouette drawn offset behind it. */
   #hull(ctx: CanvasRenderingContext2D, size: number, color: string, variation: number, decal: string | null): void {
     if (this.#sprites.style === 'retro') {
-      this.#retroHull(ctx, size, color, variation);
+      retroHull(ctx, size, color, variation);
       return;
     }
     if (this.#sprites.style === 'modern') {
@@ -259,43 +259,6 @@ export class PlayerPainter {
     ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
   }
 
-  /** Sprite-free, colourable pixel hull. Coordinates are ship-space (+x is the nose). */
-  #retroHull(ctx: CanvasRenderingContext2D, size: number, color: string, variation: number): void {
-    const unit = Math.max(2, Math.round(size / 18));
-    const block = (x: number, y: number, w: number, h: number): void => {
-      const left = Math.round(x * size / unit) * unit;
-      const top = Math.round(y * size / unit) * unit;
-      const width = Math.max(unit, Math.round(w * size / unit) * unit);
-      const height = Math.max(unit, Math.round(h * size / unit) * unit);
-      ctx.fillRect(left, top, width, height);
-    };
-    ctx.save();
-    ctx.fillStyle = color;
-    ctx.strokeStyle = 'rgba(0, 0, 0, 0.7)';
-    ctx.lineWidth = unit;
-    // Central fuselage and stepped nose.
-    block(-0.25, -0.105, 0.57, 0.21);
-    block(0.18, -0.07, 0.20, 0.14);
-    block(0.34, -0.035, 0.11, 0.07);
-    // Broad wing roots and stepped outer tips.
-    block(-0.18, -0.27, 0.30, 0.16);
-    block(-0.18, 0.11, 0.30, 0.16);
-    block(-0.31, -0.22, 0.17, 0.12);
-    block(-0.31, 0.10, 0.17, 0.12);
-    // Rear stabiliser grows with Structural Integrity progression.
-    block(-0.39, -0.055, 0.15, 0.11);
-    if (variation >= 4) {
-      block(-0.24, -0.34, 0.13, 0.08);
-      block(-0.24, 0.26, 0.13, 0.08);
-    }
-    if (variation >= 7) {
-      block(-0.04, -0.32, 0.12, 0.07);
-      block(-0.04, 0.25, 0.12, 0.07);
-    }
-    if (variation >= 10) block(0.05, -0.045, 0.20, 0.09);
-    ctx.restore();
-  }
-
   #sprite(ctx: CanvasRenderingContext2D, name: string, color: string, size: number): void {
     const sprite = this.#sprites.get(name, color, size);
     if (sprite !== null) ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
@@ -307,7 +270,7 @@ export class PlayerPainter {
     ctx.globalAlpha = alpha;
     ctx.translate(p.x, p.y);
     ctx.rotate(facing);
-    if (this.#sprites.style === 'retro') this.#retroHull(ctx, size, STAR_BLUE, 1);
+    if (this.#sprites.style === 'retro') retroHull(ctx, size, STAR_BLUE, 1);
     else {
       const sprite = this.#sprites.get('player-avatar', STAR_BLUE, size);
       if (sprite !== null) ctx.drawImage(sprite, -size / 2, -size / 2, size, size);

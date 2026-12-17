@@ -14,7 +14,7 @@ import { Exhaust } from '../../js/modules/render/exhaust.ts';
 import { FirePresenter } from '../../js/modules/render/fire-presenter.ts';
 import { PlayerPainter } from '../../js/modules/render/player-painter.ts';
 import type { DrawFrame } from '../../js/modules/render/presenter.ts';
-import { BEAM_CORE, SHIELD_RIM, SHOT_CORE, WEAPON_COLOUR, withAlpha } from '../../js/modules/render/ship-module-painter.ts';
+import { BEAM_CORE, SHIELD_RIM, SHOT_CORE, WEAPON_COLOUR, retroHull, withAlpha } from '../../js/modules/render/ship-module-painter.ts';
 import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 import type { World } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
@@ -77,6 +77,20 @@ function paint(w: World, look: ShipLook, style: VisualStyleId = 'modern'): strin
   painter.draw({ ctx: loggingContext(log), time: 0, reducedMotion: true }, w, w.player.pos, false);
   return log;
 }
+
+describe('shared Retro hull painter', () => {
+  it('scales the same pixel geometry and progression details for any preview size', () => {
+    const small: string[] = [];
+    const large: string[] = [];
+    const record = (log: string[]) => new Proxy({}, { get: (_target, key) => key === 'fillRect' || key === 'save' || key === 'restore' ? (...args: unknown[]) => log.push(key + (args.length ? ' ' + args.join(',') : '')) : undefined, set: () => true }) as CanvasRenderingContext2D;
+    retroHull(record(small), 48, LOOK.hull, 1);
+    retroHull(record(large), 108, LOOK.hull, 10);
+    expect(small.filter((entry) => entry.startsWith('fillRect')).length).toBe(8);
+    expect(large.filter((entry) => entry.startsWith('fillRect')).length).toBe(13);
+    expect(small.find((entry) => entry.startsWith('fillRect'))).toBe('fillRect -12,-6,27,9');
+    expect(large.find((entry) => entry.startsWith('fillRect'))).toBe('fillRect -24,-12,60,24');
+  });
+});
 
 describe('ship layers on the canvas', () => {
   it('renders Retro as a recolourable pixel hull without requesting ship sprites', () => {
