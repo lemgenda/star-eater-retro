@@ -488,7 +488,7 @@ The user prefers direct work in the GitHub repository rather than instructions t
 
 - Exact head `b9265dbd366989dd192875095abc1e9f050c890e` passed TypeScript and ESLint but both required workflows failed at `npm run lint:unused` (Knip): `FUTURISTIC_SHIP_DESIGN_ALIASES` was reported as an unused export in `shared/ship-designs.ts`.
 - The alias map is an implementation detail consumed only by `canonicalFuturisticShipDesign`; changed it from an exported constant to a module-private constant. The canonicalization helper and accepted legacy IDs remain unchanged.
-- Fix committed on the PR branch as `285b58f54aa375187110d990c873db85d51cbcb6`. Both push and pull-request workflows must be rerun and pass on this exact new head; browser validation remains pending. PR #78 stays draft, and PR #76 remains open for traceability.
+- Fix committed on the PR branch as `285b58f54aa375187110d990c873db85d51cbcb6`. At that historical point, validation was still pending. This state was superseded by the successful final validation and merge recorded below; PR #76 was subsequently closed unmerged.
 
 ### 2026-12-17 — PR #78 CI follow-up: canonical picker option values
 
