@@ -37,6 +37,11 @@ function hold(w: World, seconds: number, fire = true): void {
   for (let t = 0; t < seconds; t += STEP) starBlasterSystem.update(w, STEP);
 }
 
+function fireOnce(w: World): void {
+  w.input = { ...NO_INPUT, fireHeld: true };
+  starBlasterSystem.update(w, 0);
+}
+
 const ahead = (w: World, dist: number) => ({ x: w.player.pos.x, y: w.player.pos.y - dist });
 
 describe('StarBlaster unlock (design 3.2)', () => {
@@ -134,10 +139,6 @@ describe('firing (design 4.1, campaign base stats)', () => {
   it('replaces the centre-nose projectile with an inner-wing pair, then adds a third nose projectile in Endless', () => {
     const mounts = shipAppearanceConfig.mounts.retro.modules;
     const positions = (w: World) => w.playerShots.map((shot) => shot.pos);
-    const fireOnce = (w: World) => {
-      w.input = { ...NO_INPUT, fireHeld: true };
-      starBlasterSystem.update(w, 0);
-    };
     const expected = (w: World, points: readonly { x: number; y: number }[]) => points.map((point) =>
       shipMountToArena(w.player.pos, w.player.facing, w.config.rules.player.size, point),
     );
