@@ -9,6 +9,12 @@
 
 ## 1. Current repository and audit status
 
+- **Active follow-up branch:** `fix/beam-progression-occlusion`, based on main `4451ce2ba8930829f88839d0e36f63fb43473c46`; implementation is in progress and has not yet been validated or opened as a PR.
+- **Newly confirmed weapon defects:** the player beam currently damages every intersecting enemy/boss, does not clip against live environmental hazard shapes, and does not destroy enemy projectiles. Dual Laser currently adds two wing beams while retaining the nose beam. The shared presentation builder likewise keeps the original nose mounts when inner-wing mounts unlock.
+- **Agreed behavior for this follow-up:** initial nose beam expands at mastery-driven `reachSpeed`; Dual Laser replaces it with two wing-tip beams; beam segments stop at the nearest enemy/boss or active environmental hazard; enemy projectiles are destroyed along the reached beam path but never block it. The existing `rearSweep` config is a post-firing 100° / 1-second effect and must not be modelled as a third continuous forward beam.
+- **Sandbox gap confirmed:** the sandbox beam preview currently uses a fixed maximum reach, damages all drones along the full segment, and has no environmental blockers or projectile destruction in its beam simulation. Its closing sweep is separate from production behavior and remains to be brought into parity.
+- **Validation status:** no implementation changes from this branch have been pushed or tested yet. Do not treat this investigation or the branch creation as completed work.
+
 - **Current `main` at this audit:** `bbfc9bd1fe29c2a2a76c8f41c8aa93fbaa6f0559` (PR #93 merge commit).
 - **Latest completed ship audit:** PR #93 adds production `PlayerPainter` runtime coverage for sprite-shield opacity at 37.5% shield integrity for every canonical Futuristic design.
 - **PR #93 validation:** exact PR head `f7fdc75ed75d759acf1febf208cd6f7a1e28f1b9`; push CI [#50144531339](https://github.com/lemgenda/star-eater-retro/actions/runs/50144531339) and PR CI [#50144538414](https://github.com/lemgenda/star-eater-retro/actions/runs/50144538414) both passed on that exact head.

@@ -103,11 +103,13 @@ export function buildShipPresentation(input: ShipPresentationInput): ShipLayer[]
     tint: tint(id),
     modules,
   });
-  const blasterMounts: ShipModule[] = [{ id: 'noseBlasters', variation: variationFor(input.blasterRank) }];
-  if (input.innerWingBlasters) blasterMounts.push({ id: 'innerWingBlasters', variation: variationFor(input.blasterRank) });
+  const blasterMounts: ShipModule[] = input.innerWingBlasters
+    ? [{ id: 'innerWingBlasters', variation: variationFor(input.blasterRank) }]
+    : [{ id: 'noseBlasters', variation: variationFor(input.blasterRank) }];
   if (input.thirdNoseBlaster) blasterMounts.push({ id: 'thirdNoseBlaster', variation: variationFor(input.blasterRank) });
-  const beamMounts: ShipModule[] = [{ id: 'noseEmitter', variation: variationFor(input.beamRank) }];
-  if (input.wingTipLasers) beamMounts.push({ id: 'wingTipLasers', variation: variationFor(input.beamRank) });
+  const beamMounts: ShipModule[] = input.wingTipLasers
+    ? [{ id: 'wingTipLasers', variation: variationFor(input.beamRank) }]
+    : [{ id: 'noseEmitter', variation: variationFor(input.beamRank) }];
   return [
     layer('engineGlow', input.engineRank, input.thrusting, input.thrusting ? 'thrusting' : 'idle'),
     layer('engine', input.engineRank, true, input.thrusting ? 'thrusting' : 'idle'),

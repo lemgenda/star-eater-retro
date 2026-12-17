@@ -5,15 +5,15 @@
  * the beam cools down; its reach grows at `reachSpeed` from the nose. When
  * a sweep ends an overheat roll may lock it for `overheatLock` cooldowns.
  * Every energy unit drawn counts toward the beam's mastery; the reactor
- * recharges the cell between sweeps. From beam damage rank 8 (the Dual
- * Laser) two wing beams at the best stats fire alongside, each drawing its
- * own energy.
+ * recharges the cell between sweeps. From beam damage rank 8, the nose
+ * emitter is replaced by two wing-tip beams, each drawing its own energy.
  */
 import { add, distPointSegment, fromAngle, scale } from '../core/vec2.ts';
 import { damageBossBy, damageEnemy } from '../combat/damage.ts';
 import { hasMilestone, recordUse } from '../mastery/mastery-tracker.ts';
 import type { Vec2 } from '../core/vec2.ts';
-import type { NoseBeamState, NoseBeamStatus, System, World } from '../world/types.ts';
+import type { HazardShape, NoseBeamState, NoseBeamStatus, System, World } from '../world/types.ts';
+import { isHazardLive } from '../combat/spawn.ts';
 import { drawEnergy, runReactor } from './energy-cell.ts';
 import { beamStats, wingBeamStats, type BeamStats } from './weapon-stats.ts';
 
@@ -53,15 +53,108 @@ function segment(world: World, stats: BeamStats, offset: number): BeamSegment {
   };
 }
 
-/** The beams a firing ship projects this tick: the Nose Beam, plus wing beams with the Dual Laser. */
+function rayCircleEntry(s: BeamSegment, center: Vec2, radius: number): number | null {
+  const dx = s.to.x - s.from.x;
+  const dy = s.to.y - s.from.y;
+  const length = Math.hypot(dx, dy);
+  if (length === 0) return null;
+  const ux = dx / length;
+  const uy = dy / length;
+  const ox = center.x - s.from.x;
+  const oy = center.y - s.from.y;
+  const along = ox * ux + oy * uy;
+  const perpendicularSquared = ox * ox + oy * oy - along * along;
+  const radiusSquared = radius * radius;
+  if (perpendicularSquared > radiusSquared) return null;
+  const entry = Math.max(0, along - Math.sqrt(Math.max(0, radiusSquared - perpendicularSquared)));
+  return entry <= length ? entry : null;
+}
+
+function rayRectEntry(s: BeamSegment, x: number, y: number, w: number, h: number): number | null {
+  const dx = s.to.x - s.from.x;
+  const dy = s.to.y - s.from.y;
+  const length = Math.hypot(dx, dy);
+  if (length === 0) return null;
+  let low = 0;
+  let high = 1;
+  const axis = (origin: number, delta: number, min: number, max: number): boolean => {
+    if (Math.abs(delta) < 1e-9) return origin >= min && origin <= max;
+    const a = (min - origin) / delta;
+    const b = (max - origin) / delta;
+    low = Math.max(low, Math.min(a, b));
+    high = Math.min(high, Math.max(a, b));
+    return low <= high;
+  };
+  return axis(s.from.x, dx, x, x + w) && axis(s.from.y, dy, y, y + h) && high >= 0 && low <= 1
+    ? Math.max(0, low) * length
+    : null;
+}
+
+function hazardEntry(s: BeamSegment, shape: HazardShape): number | null {
+  const pad = s.width / 2;
+  switch (shape.type) {
+    case 'circle':
+      return rayCircleEntry(s, { x: shape.x, y: shape.y }, shape.r + pad);
+    case 'rect':
+      return rayRectEntry(s, shape.x - pad, shape.y - pad, shape.w + pad * 2, shape.h + pad * 2);
+    case 'band': {
+      const arenaWidth = Infinity;
+      const left = shape.gapX > 0
+        ? rayRectEntry(s, -pad, shape.y - shape.h / 2 - pad, shape.gapX + pad, shape.h + pad * 2)
+        : null;
+      const right = rayRectEntry(s, shape.gapX + shape.gapW - pad, shape.y - shape.h / 2 - pad, arenaWidth, shape.h + pad * 2);
+      if (left === null) return right;
+      if (right === null) return left;
+      return Math.min(left, right);
+    }
+  }
+}
+
+function nearestTargetEntry(world: World, s: BeamSegment): { distance: number; enemy?: World['enemies'][number]; boss?: World['bosses'][number] } | null {
+  let nearest: { distance: number; enemy?: World['enemies'][number]; boss?: World['bosses'][number] } | null = null;
+  for (const enemy of world.enemies) {
+    if (enemy.dead || enemy.spawning > 0) continue;
+    const distance = rayCircleEntry(s, enemy.pos, enemy.def.size * 0.4 + s.width / 2);
+    if (distance !== null && (nearest === null || distance < nearest.distance)) nearest = { distance, enemy };
+  }
+  for (const boss of world.bosses) {
+    if (boss.dead || boss.move.fade > 0) continue;
+    const distance = rayCircleEntry(s, boss.pos, boss.def.size * 0.4 + s.width / 2);
+    if (distance !== null && (nearest === null || distance < nearest.distance)) nearest = { distance, boss };
+  }
+  return nearest;
+}
+
+function clippedSegment(world: World, s: BeamSegment): BeamSegment {
+  let nearest = Math.hypot(s.to.x - s.from.x, s.to.y - s.from.y);
+  for (const hazard of world.hazards) {
+    if (hazard.dead || !isHazardLive(hazard)) continue;
+    const distance = hazardEntry(s, hazard.shape);
+    if (distance !== null) nearest = Math.min(nearest, distance);
+  }
+  const target = nearestTargetEntry(world, s);
+  if (target !== null) nearest = Math.min(nearest, target.distance);
+  const length = Math.hypot(s.to.x - s.from.x, s.to.y - s.from.y);
+  if (length === 0 || nearest >= length) return s;
+  const ratio = nearest / length;
+  return { ...s, to: {
+    x: s.from.x + (s.to.x - s.from.x) * ratio,
+    y: s.from.y + (s.to.y - s.from.y) * ratio,
+  } };
+}
+
+/** The live beams: one nose beam initially, replaced by two wing-tip beams at Dual Laser. */
 export function beamSegments(world: World): BeamSegment[] {
   const beam = world.run.arsenal.beam;
   if (beam.status !== 'firing') return [];
-  const nose = segment(world, beamStats(world), 0);
-  if (!beam.dual) return [nose];
-  const wing = wingBeamStats(world);
-  const span = world.config.rules.player.size / 2;
-  return [nose, segment(world, wing, -span), segment(world, wing, span)];
+  const raw = beam.dual
+    ? (() => {
+      const wing = wingBeamStats(world);
+      const span = world.config.rules.player.size / 2;
+      return [segment(world, wing, -span), segment(world, wing, span)];
+    })()
+    : [segment(world, beamStats(world), 0)];
+  return raw.map((s) => clippedSegment(world, s));
 }
 
 function setStatus(world: World, status: NoseBeamStatus, timer: number, overheated = false): void {
@@ -88,19 +181,18 @@ function endSweep(world: World): void {
   setStatus(world, overheated ? 'locked' : 'cooldown', stats.cooldown * lock, overheated);
 }
 
-/** Burn everything a beam touches for `dt` seconds, scaled by the energy it got. */
+/** Burn only the first target; projectiles are destroyed but never occlude the beam. */
 function burn(world: World, s: BeamSegment, dt: number, share: number): void {
-  const amount = s.damagePerSecond * dt * share;
-  for (const enemy of world.enemies) {
-    if (enemy.dead || enemy.spawning > 0) continue;
-    if (distPointSegment(enemy.pos, s.from, s.to) <= s.width / 2 + enemy.def.size * 0.4) {
-      damageEnemy(world, enemy, amount, 'noseBeam');
+  for (const projectile of world.projectiles) {
+    if (!projectile.dead && distPointSegment(projectile.pos, s.from, s.to) <= s.width / 2 + projectile.radius) {
+      projectile.dead = true;
     }
   }
-  for (const boss of world.bosses) {
-    if (boss.dead || boss.move.fade > 0) continue;
-    if (distPointSegment(boss.pos, s.from, s.to) <= s.width / 2 + boss.def.size * 0.4) damageBossBy(world, boss, amount);
-  }
+  const target = nearestTargetEntry(world, s);
+  if (target === null) return;
+  const amount = s.damagePerSecond * dt * share;
+  if (target.enemy !== undefined) damageEnemy(world, target.enemy, amount, 'noseBeam');
+  else if (target.boss !== undefined) damageBossBy(world, target.boss, amount);
 }
 
 function fireTick(world: World, dt: number): void {

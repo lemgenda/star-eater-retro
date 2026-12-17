@@ -71,14 +71,12 @@ describe('shared ship presentation contract', () => {
     expect(byId['ionCore']?.variation).toBe(3);
     expect(byId['shield']?.variation).toBe(7);
     expect(byId['projectileWeapon']?.modules).toEqual([
-      { id: 'noseBlasters', variation: 6 },
       { id: 'innerWingBlasters', variation: 6 },
       { id: 'fireInterval', variation: 5 },
       { id: 'range', variation: 3 },
       { id: 'bulletSpeed', variation: 2 },
     ]);
     expect(byId['beamWeapon']?.modules).toEqual([
-      { id: 'noseEmitter', variation: 8 },
       { id: 'wingTipLasers', variation: 8 },
       { id: 'width', variation: 4 },
       { id: 'range', variation: 3 },
@@ -121,19 +119,13 @@ describe('shared ship presentation contract', () => {
     if (!projectile) throw new Error('Projectile presentation layer is missing');
     const points = positionedShipModules(projectile, MOUNTS, 100)
       .filter((point) => point.id === 'noseBlasters' || point.id === 'innerWingBlasters');
-    expect(points).toHaveLength(4);
+    expect(points).toHaveLength(2);
     expect(points.map(({ id, variation }) => ({ id, variation }))).toEqual([
-      { id: 'noseBlasters', variation: 6 },
-      { id: 'noseBlasters', variation: 6 },
       { id: 'innerWingBlasters', variation: 6 },
       { id: 'innerWingBlasters', variation: 6 },
     ]);
-    expect(points[0]?.x).toBeCloseTo(22);
-    expect(points[0]?.y).toBeCloseTo(-7);
-    expect(points[1]?.x).toBeCloseTo(22);
-    expect(points[1]?.y).toBeCloseTo(7);
-    expect(points[2]?.x).toBeCloseTo(-6);
-    expect(points[2]?.y).toBeCloseTo(-22);
+    expect(points[0]?.x).toBeCloseTo(-6);
+    expect(points[0]?.y).toBeCloseTo(-22);
     expect(points[3]?.x).toBeCloseTo(-6);
     expect(points[3]?.y).toBeCloseTo(22);
   });
