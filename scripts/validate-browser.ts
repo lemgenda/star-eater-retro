@@ -361,6 +361,49 @@ async function sandbox(browser: Browser): Promise<void> {
       check(draws.shieldComposites.length > 0 && draws.shieldComposites.every((composite) => composite === 'source-over'), `${preset} shield sprite should use normal source-over compositing like the production renderer.`);
       const expectedShieldRotation = preset === 'shadow' ? 2 : 1;
       check(draws.shieldRotations.length > 0 && draws.shieldRotations.every((rotation) => rotation === expectedShieldRotation), `${preset} shield sprite should follow its configured orientation independently of the hull.`);
+      if (preset === 'hunter') {
+        // Perturb the Futuristic mount anchors and verify that the rendered
+        // engine/projectile/beam sheet destinations move by the expected
+        // (-y, x) transform. This catches stale or wrong-style mount tables.
+        const original = {
+          engineX: await page.locator('#mountEngineX').inputValue(),
+          engineY: await page.locator('#mountEngineY').inputValue(),
+          noseX: await page.locator('#mountNoseX').inputValue(),
+          emitterX: await page.locator('#mountEmitterX').inputValue(),
+        };
+        const beforeCount = await page.evaluate(() => (window as unknown as { __shipDrawRotations: number[] }).__shipDrawRotations.length);
+        await setRange('mountEngineX', '-0.16');
+        await setRange('mountEngineY', '0.10');
+        await setRange('mountNoseX', '0.32');
+        await setRange('mountEmitterX', '0.50');
+        await page.waitForFunction((minimum) => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= minimum, beforeCount + 6);
+        const moved = await page.evaluate(() => {
+          const target = window as unknown as { __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawDestinationX: number[]; __shipDrawDestinationY: number[]; __shipDrawDestinationW: number[]; __shipDrawDestinationH: number[] };
+          const groups = new Map<number, { y: number; dx: number; dy: number; dw: number; dh: number }[]>();
+          target.__shipDrawSources.forEach((source, index) => {
+            const values = groups.get(source) ?? [];
+            values.push({ y: target.__shipDrawSourceY[index] ?? 0, dx: target.__shipDrawDestinationX[index] ?? 0, dy: target.__shipDrawDestinationY[index] ?? 0, dw: target.__shipDrawDestinationW[index] ?? 0, dh: target.__shipDrawDestinationH[index] ?? 0 });
+            groups.set(source, values);
+          });
+          const sheetDraws = [...groups.values()].sort((a, b) => b.length - a.length)[0] ?? [];
+          const rows = [...new Set(sheetDraws.map((draw) => draw.y))].sort((a, b) => a - b);
+          return rows.map((y) => sheetDraws.filter((draw) => draw.y === y).at(-1) ?? null);
+        });
+        const baseline = draws.rowDestinations;
+        const hullSize = (baseline[2]?.dw ?? 0) / 0.62;
+        const close = (actual: number, expected: number): boolean => Math.abs(actual - expected) < 0.15;
+        check(baseline.length === 6 && moved.length === 6 && hullSize > 0, 'Futuristic mount-offset probe should capture all six sheet rows.');
+        if (baseline[2] !== null && moved[2] !== null && baseline[3] !== null && moved[3] !== null && baseline[4] !== null && moved[4] !== null) {
+          check(close(moved[2].dx - baseline[2].dx, -0.10 * hullSize), 'Futuristic engine mount Y should shift the engine sheet layer along canvas X.');
+          check(close(moved[2].dy - baseline[2].dy, 0.20 * hullSize), 'Futuristic engine mount X should shift the engine sheet layer along canvas Y.');
+          check(close(moved[3].dy - baseline[3].dy, 0.10 * hullSize), 'Futuristic nose-blaster mount X should shift the projectile sheet layer along canvas Y.');
+          check(close(moved[4].dy - baseline[4].dy, 0.10 * hullSize), 'Futuristic nose-emitter mount X should shift the beam sheet layer along canvas Y.');
+        }
+        await setRange('mountEngineX', original.engineX);
+        await setRange('mountEngineY', original.engineY);
+        await setRange('mountNoseX', original.noseX);
+        await setRange('mountEmitterX', original.emitterX);
+      }
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
 
       check((await page.locator('#telemetry').textContent())?.includes('View: TOP-DOWN') === true, `${preset} should render the single top-down sheet while banking.`);
