@@ -76,8 +76,15 @@ export class ShipColourPicker {
     this.#visibility('ship-futuristic-design-field', this.#mayDesign);
     const santaOption = this.#design.querySelector<HTMLOptionElement>('option[value="santa"]');
     if (santaOption !== null) santaOption.disabled = !isSantaShipAvailable();
-    this.#design.value = profile.futuristicDesign ?? 'hunter';
+    this.#design.value = modern ? (profile.futuristicDesign === 'santa' ? 'santa' : 'hunter') : profile.futuristicDesign ?? 'hunter';
     this.#initialDesign = this.#design.value;
+    for (const option of Array.from(this.#design.options)) {
+      const modernOnlyOption = modern && !['hunter', 'santa'].includes(option.value);
+      option.hidden = modernOnlyOption;
+      option.disabled = modernOnlyOption;
+    }
+    const standardOption = this.#design.querySelector<HTMLOptionElement>('option[value="hunter"]');
+    if (standardOption !== null) standardOption.textContent = modern ? t('ship.design.standard') : t('ship.design.hunter');
     const base = profile.shipBaseCustom ?? profile.shipBase;
     const decal = profile.shipDecalCustom ?? profile.shipDecal;
     this.#fill(this.#base, 'ship-base', PALETTE.base, base ?? PALETTE.defaultBase, !this.#mayBase, false);
@@ -102,7 +109,7 @@ export class ShipColourPicker {
       ...(this.#mayDecal
         ? { shipDecal: decalCustom || decal === NONE ? null : decal, shipDecalCustom: decalCustom ? decal : null }
         : {}),
-      ...(this.#mayDesign && (document.body.dataset['style'] !== 'modern' || this.#design.value !== this.#initialDesign) && (this.#design.value !== 'santa' || isSantaShipAvailable()) ? { futuristicDesign: this.#design.value as FuturisticShipDesign } : {}),
+      ...(this.#mayDesign && (document.body.dataset['style'] !== 'modern' || this.#design.value !== this.#initialDesign) && (this.#design.value !== 'santa' || isSantaShipAvailable()) ? { futuristicDesign: (document.body.dataset['style'] === 'modern' && this.#design.value === 'hunter' ? null : this.#design.value) as FuturisticShipDesign | null } : {}),
     };
   }
 
