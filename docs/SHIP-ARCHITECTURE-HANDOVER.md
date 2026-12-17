@@ -5,7 +5,7 @@
 **Last updated:** 2026-12-17 (PR #66 merged; cross-style effect parity audit started)  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
-**Current gate:** PRs #57–#66 are merged (including #58 if applicable in repository history); the next focused audit is cross-style effect parity.
+**Current gate:** PRs #57 and #59–#66 are merged; the next focused audit is cross-style effect parity.
 
 This document is the continuation point for the ship architecture, appearance, rendering, and sandbox parity work. It records what has been completed, what remains, the design constraints that must not regress, and the required GitHub workflow.
 
@@ -340,3 +340,12 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - The browser gate explicitly selects the Futuristic mount table, checks each preset's configured hull orientation without overriding it, checks shield orientation independently, and verifies engine/projectile/beam destination movement against the rotated Futuristic mount-anchor deltas.
 - This closes the Futuristic mount/orientation/offset audit. The older pending/unmerged notes above describe earlier states and are superseded by this merge record.
 - Next focused branch: `audit/cross-style-effect-parity`, created from the PR #66 merge commit. Scope: compare production and sandbox effect rendering for shield HP/thickness, projectiles, beam/laser, and ion pulse across Retro, Modern, and Futuristic. Preserve simulation/damage semantics and isolate any renderer-only discrepancies.
+
+
+### Cross-style effect parity audit — Ion Pulse alignment in progress
+
+- Production and sandbox were using different player Ion Pulse rendering formulas. Production derives a two-part opacity envelope from normalized radius, scales the main ring width by progression through the pulse, and adds a white inner rim for Modern/Futuristic. The sandbox instead used a linear fade and a separate fixed/upgrade-derived width formula.
+- Added a shared `ionPulseRing` painter in `js/modules/render/ship-module-painter.ts`. Production `PlayerPresenter` and the sandbox now call the same helper for the player's pulse. Enemy pulse rendering remains separate and unchanged.
+- Added unit coverage for the shared draw sequence and Retro's single pixel-weighted ring. This is a presentation-only change; pulse radius, speed, collision checks, damage, pushback, and echo behavior are untouched.
+- Current branch: `audit/cross-style-effect-parity`. The Ion Pulse alignment is implemented but not validated until both push and PR workflows pass on the final head.
+- Remaining effect audit after this narrow change: compare player projectile tracers and beam segments, then Futuristic CSS shield fallback tint/opacity/thickness; verify shield HP base thickness plus upgrade bonus and keep sprite-shield opacity tied to current integrity.
