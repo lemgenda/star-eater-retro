@@ -73,7 +73,7 @@ export async function updateProfile(
   if (base !== undefined) fields.push(['ship_base', base]);
   if (decal !== undefined) fields.push(['ship_decal', decal]);
   if (update.visualStyle !== undefined) fields.push(['visual_style', update.visualStyle]);
-  if (update.futuristicDesign !== undefined) fields.push(['futuristic_design', update.futuristicDesign]);
+  if (update.futuristicDesign !== undefined) fields.push(['futuristic_design', canonicalFuturisticShipDesign(update.futuristicDesign)]);
   if (fields.length > 0) {
     const set = fields.map(([column]) => `${column} = ?`).join(', ');
     statements.push(
