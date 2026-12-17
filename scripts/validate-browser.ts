@@ -235,27 +235,88 @@ async function sandbox(browser: Browser): Promise<void> {
   try {
     await page.goto(`${origin}/sandbox/starship-sandbox.html`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 5, { timeout: 30000 });
-    const designAssets: { designs: string[]; assets: { file: string; ok: boolean }[]; error: string | null } = await page.evaluate(async () => {
+    const designAssets: { designs: string[]; sheets: Record<string, string>; assets: { file: string; ok: boolean }[]; error: string | null } = await page.evaluate(async () => {
       const response = await fetch('/data/ship-appearance.json');
-      if (!response.ok) return { designs: [], assets: [], error: `appearance config returned ${String(response.status)}` };
+      if (!response.ok) return { designs: [], sheets: {}, assets: [], error: `appearance config returned ${String(response.status)}` };
       const config = await response.json() as { futuristic?: { sheets?: Record<string, string> } };
       const sheets = config.futuristic?.sheets ?? {};
       const assets = await Promise.all([...new Set(Object.values(sheets))].map(async (file) => ({
         file,
         ok: (await fetch(`/sandbox/assets/${file}`)).ok,
       })));
-      return { designs: Object.keys(sheets), assets, error: null };
+      return { designs: Object.keys(sheets), sheets, assets, error: null };
     });
     const expectedDesigns = ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'white', 'black', 'blue', 'cherry'];
     if (!expectedDesigns.every((design) => designAssets.designs.includes(design))) problems.push(`${label}: the production appearance map should expose all nine Futuristic design IDs.`);
     if (designAssets.designs.length !== expectedDesigns.length) problems.push(`${label}: the production appearance map should contain exactly nine Futuristic design IDs.`);
     if (designAssets.assets.length !== 5 || !designAssets.assets.every((asset) => asset.ok)) problems.push(`${label}: all five canonical Futuristic sheet assets should be served for the nine design IDs.`);
     if (designAssets.error !== null) problems.push(`${label}: ${designAssets.error}`);
+    const expectedAliases: Record<string, string> = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' };
+    const canonicalFiles: Record<string, string> = { comet: 'comet_topdown.png', hunter: 'hunter_topdown.png', shadow: 'shadow_topdown.png', striker: 'striker_topdown.png', thunder: 'thunder_topdown.png' };
+    for (const [alias, canonical] of Object.entries(expectedAliases)) {
+      if (designAssets.sheets[alias] !== canonicalFiles[canonical]) problems.push(`${label}: Futuristic alias ${alias} must resolve to ${canonical} (${canonicalFiles[canonical]}).`);
+    }
+    const waitForActiveSheets = async (preset: string): Promise<void> => {
+      await page.waitForFunction<boolean, string>(
+        (expectedPreset) => {
+          const selected = (document.querySelector<HTMLSelectElement>('#chassisPreset'))?.value;
+          return selected === expectedPreset && document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1;
+        },
+        preset,
+        { timeout: 30000 },
+      );
+    };
+    // The browser gate validates every canonical preset in the dedicated
+    // preset loop below. Do not pre-process all five sheets here: the sandbox
+    // intentionally processes bundled sheets sequentially, and duplicating
+    // that work before the alias import assertions can starve the test's
+    // readiness window without adding coverage.
+    await page.locator('#visualStyle').evaluate((element) => {
+      const control = element as HTMLSelectElement;
+      control.value = '3d';
+      control.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await page.locator('#chassisPreset').evaluate((element) => {
+      const control = element as HTMLSelectElement;
+      control.value = 'hunter';
+      control.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+
+    // Exercise the workbench-config import path for each legacy design ID.
+    // The production appearance schema uses defaults.futuristicDesign; the
+    // sandbox workbench importer instead reads chassisPreset and assignments.
+    const originalWorkbenchConfig = await page.evaluate(() => localStorage.getItem('star-eater-sandbox-preset-config-v1'));
+    const workbenchConfig = JSON.parse(originalWorkbenchConfig ?? 'null') as { chassisPreset: string; visualStyle: string; assignments: Record<string, { top: string | null }> };
+    // These imports test only legacy-ID normalization. Keep assignments empty
+    // so each import does not restart expensive image processing for all five
+    // bundled sheets. Restore the original persisted config and reload after
+    // the alias checks so the rendering assertions start from real assignments.
+    workbenchConfig.assignments = Object.fromEntries(
+      Object.keys(workbenchConfig.assignments).map((preset) => [preset, { top: null }]),
+    );
+    for (const [alias, canonical] of Object.entries(expectedAliases)) {
+      workbenchConfig.chassisPreset = alias;
+      workbenchConfig.visualStyle = '3d';
+      await page.locator('#presetConfigInput').setInputFiles({
+        name: `legacy-${alias}.json`,
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(workbenchConfig)),
+      });
+      await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Configuration imported', { timeout: 5000 });
+      const selected = await page.locator('#chassisPreset').inputValue();
+      if (selected !== canonical) problems.push(`${label}: importing legacy design ${alias} should select canonical preset ${canonical}, received ${selected}.`);
+    }
+    await page.evaluate((config) => {
+      if (config === null) localStorage.removeItem('star-eater-sandbox-preset-config-v1');
+      else localStorage.setItem('star-eater-sandbox-preset-config-v1', config);
+    }, originalWorkbenchConfig);
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 5, { timeout: 30000 });
     const hidden = async (id: string): Promise<boolean> => Boolean(await page.locator(`#${id}`).evaluate((el) => (el as HTMLElement).hidden));
     const choose = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).selectOption(value); };
     const setRange = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = next; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value); };
     const check = (condition: boolean, message: string): void => { if (!condition) problems.push(`${label}: ${message}`); };
-    const waitForActiveSheets = async (): Promise<void> => { await page.waitForFunction(() => document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1, { timeout: 30000 }); };
+
     const openAccordion = async (heading: string): Promise<void> => {
       const head = page.locator('.acc-head').filter({ hasText: heading });
       const item = head.locator('xpath=..');
@@ -276,7 +337,7 @@ async function sandbox(browser: Browser): Promise<void> {
     // The game default is configured as Retro. Select Futuristic explicitly
     // before testing its chassis and colour-control visibility contract.
     await choose('visualStyle', '3d');
-    await waitForActiveSheets();
+    await waitForActiveSheets('hunter');
     // Drone controls live inside a collapsed accordion; open it before using
     // the visible UI controls to isolate the shield-opacity test.
     await openAccordion('4. Showcase & Enemy Drones');
@@ -313,7 +374,7 @@ async function sandbox(browser: Browser): Promise<void> {
     for (const [preset, orientation] of Object.entries(expected)) {
       await openAccordion('1. Style, Colors & 0G Physics');
       await choose('chassisPreset', preset);
-      await waitForActiveSheets();
+      await waitForActiveSheets(preset);
       // Mapper controls live in the second accordion; open it explicitly
       // before changing orientation, shield placement, or crosshair settings.
       await openAccordion('2. Asset Mapper & Auto-Center');

@@ -41,6 +41,11 @@ describe('Futuristic ship sheets', () => {
     expect(FakeImage.instances).toHaveLength(FUTURISTIC_SHIP_DESIGN_IDS.length);
     const expectedFiles = FUTURISTIC_SHIP_DESIGN_IDS.map((design) => shipAppearanceConfig.futuristic.sheets[design]);
     expect(FakeImage.instances.every((image, index) => image.src.includes((expectedFiles[index] ?? '').replace(/\.png$/iu, '')))).toBe(true);
+    const loadedByDesign = Object.fromEntries(FUTURISTIC_SHIP_DESIGN_IDS.map((design, index) => [design, FakeImage.instances[index]?.src]));
+    expect(loadedByDesign['white']).toBe(loadedByDesign['hunter']);
+    expect(loadedByDesign['black']).toBe(loadedByDesign['shadow']);
+    expect(loadedByDesign['blue']).toBe(loadedByDesign['comet']);
+    expect(loadedByDesign['cherry']).toBe(loadedByDesign['striker']);
   });
 
   it('configures the Shadow shield orientation independently of hull orientation', () => {
