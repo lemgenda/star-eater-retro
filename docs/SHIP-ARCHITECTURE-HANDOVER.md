@@ -483,3 +483,10 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - The API response now emits only canonical Futuristic IDs. PATCH input continues accepting the four legacy aliases for compatibility. Both existing database rows and newly saved profile values resolve aliases to canonical IDs; unknown/retired values read as null.
 - Regression coverage checks canonical DB writes, response values, fresh sign-in persistence, legacy-row normalization, unknown retired IDs, and canonical design values in the ship-colour picker fixtures.
 - First exact-head CI run failed lint in `shared/ship-designs.ts`: the resolver used `?? null` after a key cast that made TypeScript consider the lookup non-nullable. Replaced that expression with an explicit own-property guard so arbitrary stored IDs safely return null without a redundant nullish fallback. Re-run both workflows on the new exact head. Keep PR #76 open for traceability until the replacement PR is validated; do not merge either PR without explicit approval.
+
+
+### 2026-12-17 — PR #78 CI follow-up: alias-map export cleanup
+
+- Exact head `b9265dbd366989dd192875095abc1e9f050c890e` passed TypeScript and ESLint but both required workflows failed at `npm run lint:unused` (Knip): `FUTURISTIC_SHIP_DESIGN_ALIASES` was reported as an unused export in `shared/ship-designs.ts`.
+- The alias map is an implementation detail consumed only by `canonicalFuturisticShipDesign`; changed it from an exported constant to a module-private constant. The canonicalization helper and accepted legacy IDs remain unchanged.
+- Fix committed on the PR branch as `285b58f54aa375187110d990c873db85d51cbcb6`. Both push and pull-request workflows must be rerun and pass on this exact new head; browser validation remains pending. PR #78 stays draft, and PR #76 remains open for traceability.
