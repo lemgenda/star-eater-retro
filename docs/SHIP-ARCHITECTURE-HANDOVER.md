@@ -385,3 +385,10 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Both push [#49971034647](https://github.com/lemgenda/star-eater-retro/actions/runs/49971034647) and pull-request [#49971041142](https://github.com/lemgenda/star-eater-retro/actions/runs/49971041142) failed on head `8ebd21760c042d8c3f323d5758ccc20d0cc41489`. ESLint rejected `void value` in the mocked canvas `fillStyle` setter with `@typescript-eslint/no-meaningless-void-operator`; browser validation did not run.
 - Removed the custom setter entirely and replaced it with a normal writable `fillStyle: ''` property on the test double. The production renderer and shared helper are untouched.
 - Correction commit: `091a48c74334897b3d8bcac56c29bc43e04a6819`. Re-run both push and PR workflows on the latest branch head; keep PR #68 draft and unmerged until both pass.
+
+
+### 2026-12-17 — PR #68 fourth CI attempt: unused export
+
+- Both push [#49971794571](https://github.com/lemgenda/star-eater-retro/actions/runs/49971794571) and PR [#49971802520](https://github.com/lemgenda/star-eater-retro/actions/runs/49971802520) passed type-check and ESLint but failed `lint:unused`: `weaponGlow` was exported from `js/modules/render/ship-module-painter.ts` but used only within that module. Browser validation did not run.
+- Changed `weaponGlow` to a module-private helper. Its implementation and all rendering call sites remain unchanged; this removes an unnecessary public API export.
+- Correction commit: `3a9b3fea453b3e4e0ec0281fea9f4b3646cf7fcb`. Revalidate both push and PR workflows on the new head; PR #68 remains draft and unmerged.
