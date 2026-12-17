@@ -20,10 +20,11 @@ const shotRules = (world: World) => world.config.arsenal.starBlaster.shot;
 
 function firingMounts(world: World) {
   const modules = shipAppearanceConfig.mounts.retro.modules;
-  const mounts = hasMilestone(world, 'blasterShots', 'innerWingBlasters')
+  const endless = world.run.mode === 'endless';
+  const mounts = endless && hasMilestone(world, 'blasterShots', 'innerWingBlasters')
     ? [...modules.innerWingBlasters]
     : [...modules.noseBlasters];
-  if (hasMilestone(world, 'blasterShots', 'thirdNoseBlaster')) mounts.push(...modules.thirdNoseBlaster);
+  if (endless && hasMilestone(world, 'blasterShots', 'thirdNoseBlaster')) mounts.push(...modules.thirdNoseBlaster);
   return mounts;
 }
 
