@@ -28,7 +28,7 @@ export const BEAM_CORE = '#fff0fb';
 export const SHIELD_RIM = '#eaffe0';
 
 /** The glow colour of a weapon layer: its tint, or the weapon's own colour. */
-export const weaponGlow = (tint: string | null, weapon: keyof typeof WEAPON_COLOUR): string => tint ?? WEAPON_COLOUR[weapon];
+const weaponGlow = (tint: string | null, weapon: keyof typeof WEAPON_COLOUR): string => tint ?? WEAPON_COLOUR[weapon];
 
 /** `#rrggbb` with an alpha from 0 to 1. */
 export function withAlpha(hex: string, alpha: number): string {
@@ -36,6 +36,83 @@ export function withAlpha(hex: string, alpha: number): string {
     .toString(16)
     .padStart(2, '0');
   return `${hex.slice(0, 7)}${a}`;
+}
+
+/** One player projectile's render-only position and velocity. */
+export interface PlayerShotVisual {
+  readonly pos: Vec2;
+  readonly vel: Vec2;
+}
+
+/** Shared StarBlaster tracer used by production and the sandbox. */
+export function drawPlayerShot(
+  ctx: CanvasRenderingContext2D,
+  shot: PlayerShotVisual,
+  tint: string | null,
+  style: VisualStyleId,
+  playerSize: number,
+): void {
+  const glow = weaponGlow(tint, 'blaster');
+  ctx.save();
+  ctx.globalCompositeOperation = style === 'retro' ? 'source-over' : 'lighter';
+  ctx.lineCap = style === 'retro' ? 'butt' : 'round';
+  if (style === 'retro') {
+    const px = Math.max(2, Math.round(playerSize / 12));
+    ctx.fillStyle = glow;
+    ctx.fillRect(Math.round(shot.pos.x / 2) * 2 - px / 2, Math.round(shot.pos.y / 2) * 2 - px / 2, px, px);
+  } else {
+    const speed = Math.hypot(shot.vel.x, shot.vel.y) || 1;
+    const tail = { x: shot.pos.x - (shot.vel.x / speed) * 14, y: shot.pos.y - (shot.vel.y / speed) * 14 };
+    ctx.strokeStyle = withAlpha(glow, 0.85);
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(tail.x, tail.y);
+    ctx.lineTo(shot.pos.x, shot.pos.y);
+    ctx.stroke();
+    ctx.strokeStyle = SHOT_CORE;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** Render-only beam geometry; simulation, reach, width and damage stay with the caller. */
+export interface BeamVisualSegment {
+  readonly from: Vec2;
+  readonly to: Vec2;
+  readonly width: number;
+}
+
+/** Shared Nose Beam / Dual Laser visual treatment used by production and the sandbox. */
+export function drawBeamSegment(
+  ctx: CanvasRenderingContext2D,
+  segment: BeamVisualSegment,
+  tint: string | null,
+  style: VisualStyleId,
+): void {
+  const glow = weaponGlow(tint, 'beam');
+  ctx.save();
+  ctx.globalCompositeOperation = style === 'retro' ? 'source-over' : 'lighter';
+  ctx.lineCap = style === 'retro' ? 'butt' : 'round';
+  ctx.beginPath();
+  ctx.moveTo(segment.from.x, segment.from.y);
+  ctx.lineTo(segment.to.x, segment.to.y);
+  if (style === 'retro') {
+    ctx.strokeStyle = glow;
+    ctx.lineWidth = Math.max(2, Math.round(segment.width / 2) * 2);
+    ctx.stroke();
+  } else {
+    ctx.strokeStyle = withAlpha(glow, 0.45);
+    ctx.lineWidth = segment.width + 8;
+    ctx.stroke();
+    ctx.strokeStyle = withAlpha(glow, 0.9);
+    ctx.lineWidth = segment.width;
+    ctx.stroke();
+    ctx.strokeStyle = BEAM_CORE;
+    ctx.lineWidth = Math.max(2, segment.width / 3);
+    ctx.stroke();
+  }
+  ctx.restore();
 }
 
 const WARN_LEFT = 2;

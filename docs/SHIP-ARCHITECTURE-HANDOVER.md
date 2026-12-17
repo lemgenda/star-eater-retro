@@ -2,7 +2,7 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-17 (PR #66 merged; cross-style effect parity audit started)  
+**Last updated:** 2026-12-17 (PR #67 merged; projectile/beam parity implementation under validation)  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
 **Current gate:** PRs #57 and #59–#66 are merged; the next focused audit is cross-style effect parity.
@@ -347,3 +347,56 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Added unit coverage for the shared draw sequence and Retro's single pixel-weighted ring. This is a presentation-only change; pulse radius, speed, collision checks, damage, pushback, and echo behavior are untouched.
 - Current branch: `audit/cross-style-effect-parity`. The Ion Pulse alignment is implemented but not validated until both push and PR workflows pass on the final head.
 - Remaining effect audit after this narrow change: compare player projectile tracers and beam segments, then Futuristic CSS shield fallback tint/opacity/thickness; verify shield HP base thickness plus upgrade bonus and keep sprite-shield opacity tied to current integrity.
+
+### 2026-12-17 — PR #67 merged; Ion Pulse parity closed
+
+- PR #67 ([Align Ion Pulse rendering between game and sandbox](https://github.com/lemgenda/star-eater-retro/pull/67)) merged to `main` at `71ded925afd84d680c104984c6c0c80f9668fb37`.
+- Exact PR head: `5ff91343de05680da6a4279b0599133eac7165f2`. Push workflow [#49967539703](https://github.com/lemgenda/star-eater-retro/actions/runs/49967539703) and pull-request workflow [#49967549609](https://github.com/lemgenda/star-eater-retro/actions/runs/49967549609) both passed, including browser validation.
+- Production and sandbox now use the same `ionPulseRing` painter for player pulses. Enemy pulse presentation and all pulse simulation/damage semantics remain unchanged.
+
+### Player projectile and beam parity — implementation in progress
+
+- New branch: `audit/projectile-beam-effect-parity`, based on merged PR #67 commit `71ded925afd84d680c104984c6c0c80f9668fb37`.
+- Source comparison found player projectile mismatches: production Modern/Futuristic shots are 14px directional tracers with a 5px tinted glow and 2px light core; sandbox shots were 12×4 solid rectangles without the core. Retro sandbox shots were fixed at 6×6 while production derives pixel size from player size.
+- Source comparison found beam mismatches: production Modern/Futuristic beams use three passes (outer tinted glow, inner tinted line, light core), while sandbox used a tinted outer line and a white inner line. Retro beam tint also differed when no decal was selected.
+- Added shared `drawPlayerShot` and `drawBeamSegment` presentation helpers in `js/modules/render/ship-module-painter.ts`. Production `FirePresenter` and the sandbox now call those helpers. Sandbox Futuristic player weapons use the same default orange/magenta tints as production, which intentionally suppresses profile decal tint in Futuristic mode.
+- Added unit tests for Modern/Futuristic tracer geometry and beam passes, plus Retro pixel sizing and single-pass beam rendering.
+- These changes are renderer-only. Projectile velocity, damage, firing cadence, range, beam reach, width inputs, collision, and energy/damage simulation remain owned by their existing systems and are not changed.
+- Validation is pending. Run both push and pull-request workflows on the final branch head and inspect the browser validation results before declaring parity complete. Next remaining effect task after this PR: Futuristic CSS shield fallback tint/opacity/thickness and final HP/upgrade-level behavior checks.
+
+### 2026-12-17 — PR #68 first CI attempt: test-double lint failure
+
+- PR #68 branch head `b3c5d75091cb239f3d026477b5c891497e44a70f` failed both push workflow [#49969357620](https://github.com/lemgenda/star-eater-retro/actions/runs/49969357620) and pull-request workflow [#49969372717](https://github.com/lemgenda/star-eater-retro/actions/runs/49969372717).
+- Both runs installed dependencies and reached `npm run validate:all`; ESLint stopped at `tests/unit/visual-effects.test.ts:118` because the Retro projectile test used an empty `fillStyle` setter (`@typescript-eslint/no-empty-function`). Type-check had passed; unit/browser tests had not run.
+- Replaced the empty setter with a setter that stores the assigned value. This changes only the test double and does not alter rendering behavior.
+- Correction commit: `060f7b1b93bb794808ceb6ca4df98c0f7cd038d3`. Both push and pull-request workflows must be rerun against the final head; PR #68 remains draft and unmerged.
+
+### 2026-12-17 — PR #68 second CI attempt: test-double setter lint correction
+
+- The first setter correction on `b120f848b581e0a90aa9695bc7ef32b4800623d3` removed the empty-function lint error but introduced `@typescript-eslint/no-unused-vars` because the stored `fillStyle` value was never read. Both push [#49970457108](https://github.com/lemgenda/star-eater-retro/actions/runs/49970457108) and PR [#49970462321](https://github.com/lemgenda/star-eater-retro/actions/runs/49970462321) failed at ESLint before tests/browser validation.
+- Replaced the setter body with `void value`: it consumes the assigned value without an unused local and is not an empty function. This is confined to the canvas test double.
+- Correction commit: `5213733aea5bbb84fd08685ca7a135ed4637e6b5`. Awaiting both exact-head validation workflows; PR #68 remains draft and unmerged.
+
+### 2026-12-17 — PR #68 third CI attempt: simplify canvas test double
+
+- Both push [#49971034647](https://github.com/lemgenda/star-eater-retro/actions/runs/49971034647) and pull-request [#49971041142](https://github.com/lemgenda/star-eater-retro/actions/runs/49971041142) failed on head `8ebd21760c042d8c3f323d5758ccc20d0cc41489`. ESLint rejected `void value` in the mocked canvas `fillStyle` setter with `@typescript-eslint/no-meaningless-void-operator`; browser validation did not run.
+- Removed the custom setter entirely and replaced it with a normal writable `fillStyle: ''` property on the test double. The production renderer and shared helper are untouched.
+- Correction commit: `091a48c74334897b3d8bcac56c29bc43e04a6819`. Re-run both push and PR workflows on the latest branch head; keep PR #68 draft and unmerged until both pass.
+
+### 2026-12-17 — PR #68 fourth CI attempt: unused export
+
+- Both push [#49971794571](https://github.com/lemgenda/star-eater-retro/actions/runs/49971794571) and PR [#49971802520](https://github.com/lemgenda/star-eater-retro/actions/runs/49971802520) passed type-check and ESLint but failed `lint:unused`: `weaponGlow` was exported from `js/modules/render/ship-module-painter.ts` but used only within that module. Browser validation did not run.
+- Changed `weaponGlow` to a module-private helper. Its implementation and all rendering call sites remain unchanged; this removes an unnecessary public API export.
+- Correction commit: `3a9b3fea453b3e4e0ec0281fea9f4b3646cf7fcb`. Revalidate both push and PR workflows on the new head; PR #68 remains draft and unmerged.
+
+### 2026-12-17 — PR #68 fifth CI attempt: floating-point assertion
+
+- Both push [#49972068337](https://github.com/lemgenda/star-eater-retro/actions/runs/49972068337) and PR [#49972074307](https://github.com/lemgenda/star-eater-retro/actions/runs/49972074307) failed in the same unit assertion. Type-check and ESLint passed; 995/996 unit tests passed. The tracer endpoint calculation produced `18.799999999999997` while the test required exact equality with `18.8`. Browser validation did not run. The handover-doc push [#49972078301](https://github.com/lemgenda/star-eater-retro/actions/runs/49972078301) also failed on that same branch code.
+- Changed the test to use `toBeCloseTo` for the floating-point endpoint and retained exact equality for the integer destination. No production rendering arithmetic or behavior changed.
+- Test correction commit: `01cb5adfc58c6b432cce757465efdf512a5e6986`. Revalidate both push and PR workflows on the latest head; PR #68 remains draft and unmerged.
+
+### 2026-12-17 — PR #68 sixth CI attempt: strict TypeScript indexing
+
+- CI run [#49972652277](https://github.com/lemgenda/star-eater-retro/actions/runs/49972652277) failed during TypeScript checking before lint, unit tests, or browser validation. The new float-tolerant assertions indexed points[0] directly; strict indexed-access checking correctly flagged both coordinates as possibly undefined (TS2532).
+- Updated those assertions to convert optional coordinates with Number(...) before toBeCloseTo. Missing coordinates still become NaN and fail the matcher, while valid floating-point coordinates are compared with tolerance.
+- Correction commit: 91670b38e0bfcfefb1567ad185e25aa132de0f5a. Re-run both push and PR validation on the latest head. PR #68 remains draft and unmerged.
