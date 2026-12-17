@@ -678,7 +678,7 @@ async function sandbox(browser: Browser): Promise<void> {
         opacity: style.opacity,        shadow: style.boxShadow,
       };
     });    check(cssShield.boxSizing === 'border-box', `Futuristic CSS shield fallback should use border-box geometry (computed ${JSON.stringify(cssShield)}).`);
-    check(Math.abs(cssShield.centrelineRadius - 36) < 0.08, `Futuristic CSS shield fallback should match the production radius of 36 (computed ${JSON.stringify(cssShield)}).`);
+    check(Math.abs(cssShield.centrelineRadius - 81) < 0.08, `Futuristic CSS shield fallback should scale the production radius 36 by the preview hull ratio 108/48 (computed ${JSON.stringify(cssShield)}).`);
     check(Math.abs(cssShield.specifiedBorder - 7.15) < 0.01, `Futuristic CSS shield fallback should specify the full-HP base thickness plus the level-7 upgrade bonus (computed ${JSON.stringify(cssShield)}).`);
     check(Math.abs(cssShield.border - cssShield.specifiedBorder) < 0.16, `Futuristic CSS shield fallback should render the specified stroke within Chromium's subpixel border quantization (computed ${JSON.stringify(cssShield)}).`);
     check(cssShield.color === 'rgb(234, 255, 224)', 'Futuristic CSS shield fallback should use the production SHIELD_RIM tint, not the decal colour.');
