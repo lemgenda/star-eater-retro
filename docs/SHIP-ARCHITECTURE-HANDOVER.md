@@ -2,10 +2,10 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-17 (PRs #74, #75, #77–#87 merged; sandbox shield geometry aligned; Retro hull parity audit in progress)
+**Last updated:** 2026-12-17 (PRs #74, #75, #77–#88 merged; shared Retro hull painter aligned)
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
-**Current gate:** PRs #57 and #59–#87 are merged. Account export persistence, cached appearance compatibility, saved-profile API/database canonicalization, player-sheet WebP migration, seasonal Santa integration, Futuristic sheet draw-order parity, independent hull/shield orientation preservation, asymmetric mount geometry preservation, and browser-verified workbench mount-table round-trips are closed. The broader sandbox production-appearance/workbench round-trip audit remains open; earlier appearance-schema coverage does not establish preservation of every imported field and bundled asset assignment. PR #76 was closed unmerged as a superseded predecessor. Current `main` is `01d4d61c70c555a01fadd97af97317355454aa68`. PR #87 aligned sandbox shield geometry with production and both merge-triggered deployments passed. Next task: finish cross-style runtime parity, beginning with the confirmed Retro hull painter mismatch between production and sandbox.
+**Current gate:** PRs #57 and #59–#88 are merged. Account export persistence, cached appearance compatibility, saved-profile API/database canonicalization, player-sheet WebP migration, seasonal Santa integration, Futuristic sheet draw-order parity, independent hull/shield orientation preservation, asymmetric mount geometry preservation, browser-verified workbench mount-table round-trips, sandbox shield geometry parity, and shared Retro hull painting are closed. The broader sandbox production-appearance/workbench round-trip audit remains open; earlier appearance-schema coverage does not establish preservation of every imported field and bundled asset assignment. PR #76 was closed unmerged as a superseded predecessor. Current `main` is `4a843d9f2e740e386eb55515b0edbc0da5aeb1a0`. PR #88 makes production and sandbox use the same normalized, progression-aware Retro hull painter. Merge-triggered cPanel and GitHub Pages deployments are being checked. Next task: continue cross-style runtime parity, beginning with Modern hull geometry/progression and then all five Futuristic designs; preserve intentional style-specific differences.
 
 This document is the continuation point for the ship architecture, appearance, rendering, and sandbox parity work. It records what has been completed, what remains, the design constraints that must not regress, and the required GitHub workflow.
 
@@ -91,8 +91,8 @@ The following PRs were confirmed merged by the user or verified in GitHub histor
 
 The architecture and tests have been brought together, but the next substantive task is to verify the actual runtime output across the supported styles and ensure the shared rules are applied consistently.
 
-- [ ] Audit the production game renderer and sandbox renderer side by side for **Retro**, **Modern**, and **Futuristic 3D**.
-- [x] Retro hull geometry parity: production and sandbox now call the shared painter (PR #60); browser visual validation remains part of P4.
+- [ ] Continue the production game renderer vs sandbox runtime audit for **Retro**, **Modern**, and **Futuristic 3D**. Retro now shares the same hull painter (PR #88); remaining work is actual runtime verification and cross-style checks for progression, tint, visibility, mounts, orientation, assets, and animation.
+- [x] Retro hull geometry parity: production and sandbox now call the shared normalized `retroHull()` painter, including structural-integrity variation and preview-size scaling (PR #88). The painter is also reused for Retro Star Power afterimages. This closes the duplicated-geometry implementation mismatch; it does not by itself establish exhaustive in-game pixel parity or visual sign-off.
 - [x] Modern hull parity implementation merged in PR #61: shared SVG geometry and decal artwork are used by production and sandbox.
 - [x] Verify Modern SVG loading-to-ready transition and cached-image reuse in the production painter (PR #70 DOM test; full browser visual parity remains open).
 - [x] Verify all ten SVG hull ranks are distinct and clamped; decal-off output does not retain the prior decal colour (PR #71 unit tests).
@@ -602,3 +602,14 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Merge-triggered cPanel build [#50120324384](https://github.com/lemgenda/star-eater-retro/actions/runs/50120324384) and GitHub Pages deployment [#50120324092](https://github.com/lemgenda/star-eater-retro/actions/runs/50120324092) both completed successfully on merge commit `01d4d61c70c555a01fadd97af97317355454aa68`.
 - Current `main`: `01d4d61c70c555a01fadd97af97317355454aa68`.
 - Confirmed next parity finding: production Retro hull rendering uses the normalized, progression-aware `PlayerPainter.#retroHull()` implementation, while the sandbox uses a separate fixed-coordinate pixel silhouette. These are different geometries and scale rules. The focused correction is to extract the production geometry into a shared Retro hull painter used by both production and sandbox, retaining hull tint, structural-integrity variation, bank scaling, and the sprite-free Retro requirement. Browser validation should compare the shared renderer at production and sandbox preview sizes and verify progression endpoints.
+
+
+### 2026-12-17 — PR #88 merged; production and sandbox share the Retro hull painter
+
+- PR #88 ([Share Retro hull painter between game and sandbox](https://github.com/lemgenda/star-eater-retro/pull/88)) merged to `main` at merge commit `4a843d9f2e740e386eb55515b0edbc0da5aeb1a0`.
+- Exact validated PR head: `5162b1e5059f61c34289312ce8dfad81c03cf50f`. Push CI [#50125352848](https://github.com/lemgenda/star-eater-retro/actions/runs/50125352848) and pull-request CI [#50125362038](https://github.com/lemgenda/star-eater-retro/actions/runs/50125362038) both passed on that exact head, including the repository's full validation workflow.
+- The production Retro painter and sandbox now call the same exported `retroHull()` implementation. It retains normalized ship-space geometry, pixel-grid quantization, hull tint, structural-integrity variation, and sandbox bank scaling. Retro Star Power afterimages also reuse the shared painter. Retro remains sprite-free.
+- Regression coverage compares the same normalized geometry at production and enlarged sandbox preview sizes and checks the base and maximum progression block counts. This verifies shared painter geometry and scaling; it is not a substitute for exhaustive in-game visual review.
+- Current `main`: `4a843d9f2e740e386eb55515b0edbc0da5aeb1a0`.
+- Merge-triggered cPanel build [#50126429984](https://github.com/lemgenda/star-eater-retro/actions/runs/50126429984) and GitHub Pages deployment [#50126431222](https://github.com/lemgenda/star-eater-retro/actions/runs/50126431222) were still running when this entry was recorded. Update this status only after both workflows complete.
+- Next: continue P1 cross-style runtime parity. Inspect Modern hull geometry/progression in production and sandbox first, then each canonical Futuristic design (`comet`, `hunter`, `shadow`, `striker`, `thunder`). Compare component variation, tint, visibility, mounts, orientation, asset assignment, and animation without flattening component-specific progression or altering intentional style differences.
