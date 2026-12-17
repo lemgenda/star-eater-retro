@@ -2,7 +2,7 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-17 (PR #66 merged; cross-style effect parity audit started)  
+**Last updated:** 2026-12-17 (PR #67 merged; projectile/beam parity implementation under validation)  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
 **Current gate:** PRs #57 and #59–#66 are merged; the next focused audit is cross-style effect parity.
@@ -363,3 +363,11 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Added unit tests for Modern/Futuristic tracer geometry and beam passes, plus Retro pixel sizing and single-pass beam rendering.
 - These changes are renderer-only. Projectile velocity, damage, firing cadence, range, beam reach, width inputs, collision, and energy/damage simulation remain owned by their existing systems and are not changed.
 - Validation is pending. Run both push and pull-request workflows on the final branch head and inspect the browser validation results before declaring parity complete. Next remaining effect task after this PR: Futuristic CSS shield fallback tint/opacity/thickness and final HP/upgrade-level behavior checks.
+
+
+### 2026-12-17 — PR #68 first CI attempt: test-double lint failure
+
+- PR #68 branch head `b3c5d75091cb239f3d026477b5c891497e44a70f` failed both push workflow [#49969357620](https://github.com/lemgenda/star-eater-retro/actions/runs/49969357620) and pull-request workflow [#49969372717](https://github.com/lemgenda/star-eater-retro/actions/runs/49969372717).
+- Both runs installed dependencies and reached `npm run validate:all`; ESLint stopped at `tests/unit/visual-effects.test.ts:118` because the Retro projectile test used an empty `fillStyle` setter (`@typescript-eslint/no-empty-function`). Type-check had passed; unit/browser tests had not run.
+- Replaced the empty setter with a setter that stores the assigned value. This changes only the test double and does not alter rendering behavior.
+- Correction commit: `060f7b1b93bb794808ceb6ca4df98c0f7cd038d3`. Both push and pull-request workflows must be rerun against the final head; PR #68 remains draft and unmerged.
