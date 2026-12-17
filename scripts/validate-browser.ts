@@ -256,10 +256,44 @@ async function sandbox(browser: Browser): Promise<void> {
     for (const [alias, canonical] of Object.entries(expectedAliases)) {
       if (designAssets.sheets[alias] !== canonicalFiles[canonical]) problems.push(`${label}: Futuristic alias ${alias} must resolve to ${canonical} (${canonicalFiles[canonical]}).`);
     }
+    const waitForActiveSheets = async (preset: string): Promise<void> => {
+      await page.waitForFunction(
+        (expectedPreset) => {
+          const selected = (document.querySelector('#chassisPreset') as HTMLSelectElement | null)?.value;
+          return selected === expectedPreset && document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1;
+        },
+        preset,
+        { timeout: 30000 },
+      );
+    };
+    // Wait for the sequential bundled-asset processor to finish all five
+    // canonical sheets before capturing the import fixture. Five file rows
+    // only proves that the images loaded, not that their processed sheets
+    // have been assigned to each preset yet.
+    await page.locator('#visualStyle').evaluate((element) => {
+      const control = element as HTMLSelectElement;
+      control.value = '3d';
+      control.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    for (const preset of ['comet', 'hunter', 'shadow', 'striker', 'thunder']) {
+      await page.locator('#chassisPreset').evaluate((element, value) => {
+        const control = element as HTMLSelectElement;
+        control.value = value;
+        control.dispatchEvent(new Event('change', { bubbles: true }));
+      }, preset);
+      await waitForActiveSheets(preset);
+    }
+    await page.locator('#chassisPreset').evaluate((element) => {
+      const control = element as HTMLSelectElement;
+      control.value = 'hunter';
+      control.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await waitForActiveSheets('hunter');
+
     // Exercise the workbench-config import path for each legacy design ID.
     // The production appearance schema uses defaults.futuristicDesign; the
     // sandbox workbench importer instead reads chassisPreset and assignments.
-    const workbenchConfig = await page.evaluate(() => JSON.parse(localStorage.getItem('star-eater-sandbox-preset-config-v1') ?? 'null') as { chassisPreset: string; visualStyle: string });
+    const workbenchConfig = await page.evaluate(() => JSON.parse(localStorage.getItem('star-eater-sandbox-preset-config-v1') ?? 'null') as { chassisPreset: string; visualStyle: string; assignments: Record<string, { top: string | null }> });
     for (const [alias, canonical] of Object.entries(expectedAliases)) {
       workbenchConfig.chassisPreset = alias;
       workbenchConfig.visualStyle = '3d';
@@ -276,7 +310,7 @@ async function sandbox(browser: Browser): Promise<void> {
     const choose = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).selectOption(value); };
     const setRange = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = next; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value); };
     const check = (condition: boolean, message: string): void => { if (!condition) problems.push(`${label}: ${message}`); };
-    const waitForActiveSheets = async (): Promise<void> => { await page.waitForFunction(() => document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1, { timeout: 30000 }); };
+
     const openAccordion = async (heading: string): Promise<void> => {
       const head = page.locator('.acc-head').filter({ hasText: heading });
       const item = head.locator('xpath=..');
@@ -334,7 +368,7 @@ async function sandbox(browser: Browser): Promise<void> {
     for (const [preset, orientation] of Object.entries(expected)) {
       await openAccordion('1. Style, Colors & 0G Physics');
       await choose('chassisPreset', preset);
-      await waitForActiveSheets();
+      await waitForActiveSheets(preset);
       // Mapper controls live in the second accordion; open it explicitly
       // before changing orientation, shield placement, or crosshair settings.
       await openAccordion('2. Asset Mapper & Auto-Center');
