@@ -15,6 +15,8 @@ import { startRun } from '../../js/modules/simulation/simulation.ts';
 import { unlockChance, updateBlasterUnlock } from '../../js/modules/weapons/blaster-unlock.ts';
 import { equipBlaster } from '../../js/modules/weapons/magazine.ts';
 import { starBlasterSystem } from '../../js/modules/weapons/star-blaster.ts';
+import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
+import { shipMountToArena } from '../../shared/ship-mount-geometry.ts';
 import { NO_INPUT, type World } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
@@ -127,6 +129,55 @@ describe('firing (design 4.1, campaign base stats)', () => {
     w.run.arsenal.bullets = 0;
     hold(w, 2);
     expect(w.run.arsenal.shotsFired).toBe(3);
+  });
+
+  it('replaces the centre-nose projectile with an inner-wing pair, then adds a third nose projectile in Endless', () => {
+    const mounts = shipAppearanceConfig.mounts.retro.modules;
+    const positions = (w: World) => w.playerShots.map((shot) => shot.pos);
+    const expected = (w: World, points: readonly { x: number; y: number }[]) => points.map((point) =>
+      shipMountToArena(w.player.pos, w.player.facing, w.config.rules.player.size, point),
+    );
+
+    const starter = armed();
+    starter.run.mode = 'endless';
+    hold(starter, STEP * 2);
+    expect(positions(starter)).toEqual(expected(starter, mounts.noseBlasters));
+    expect(starter.run.arsenal).toMatchObject({ bullets: 19, shotsFired: 1 });
+    expect(starter.run.mastery.counters.blasterShots).toBe(1);
+
+    const wingPair = armed();
+    wingPair.run.mode = 'endless';
+    wingPair.run.mastery.counters.blasterShots = 7500; // rank 3 of the damage track
+    hold(wingPair, STEP * 2);
+    expect(positions(wingPair)).toEqual(expected(wingPair, mounts.innerWingBlasters));
+    expect(positions(wingPair)).toHaveLength(2);
+    expect(wingPair.run.arsenal).toMatchObject({ bullets: 19, shotsFired: 1 });
+    expect(wingPair.run.mastery.counters.blasterShots).toBe(7501);
+
+    const fullVolley = armed();
+    fullVolley.run.mode = 'endless';
+    fullVolley.run.mastery.counters.blasterShots = 25000; // rank 10 of the damage track
+    hold(fullVolley, STEP * 2);
+    expect(positions(fullVolley)).toEqual(expected(fullVolley, [
+      ...mounts.innerWingBlasters,
+      ...mounts.thirdNoseBlaster,
+    ]));
+    expect(positions(fullVolley)).toHaveLength(3);
+    expect(fullVolley.run.arsenal).toMatchObject({ bullets: 19, shotsFired: 1 });
+    expect(fullVolley.run.mastery.counters.blasterShots).toBe(25001);
+  });
+
+  it('keeps the single centre-nose projectile in Campaign even if mastery data is present', () => {
+    const w = armed();
+    w.run.mastery.counters.blasterShots = 25000;
+    hold(w, STEP * 2);
+    expect(w.playerShots).toHaveLength(1);
+    expect(w.playerShots[0]?.pos).toEqual(shipMountToArena(
+      w.player.pos,
+      w.player.facing,
+      w.config.rules.player.size,
+      shipAppearanceConfig.mounts.retro.modules.noseBlasters[0]!,
+    ));
   });
 
   it('does not fire outside active play', () => {
