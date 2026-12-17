@@ -240,8 +240,12 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Replaced direct class mutation with a state-aware helper: inspect whether the target accordion is open, click its real heading only when closed, then wait for its `.acc-body` to become visible before continuing.
 - This changes browser-test setup only; no production or sandbox rendering behavior was changed. Validate the new head with both push and PR workflows; shield opacity remains unverified until the browser gate completes.
 
-
 ### 2026-12-17 — Markdown lint correction
 
 - Both push run [49947821908](https://github.com/lemgenda/star-eater-retro/actions/runs/49947821908) and PR run [49947827759](https://github.com/lemgenda/star-eater-retro/actions/runs/49947827759) completed tests/coverage but failed `lint:md` at line 236 because of two blank lines between the latest handover entries. The browser gate did not execute in those runs.
 - Removed the extra blank line. The accordion interaction change is still awaiting browser validation; no rendering code changed.
+
+### 2026-12-17 — Latest Markdown lint failure
+
+- Push run [49950942865](https://github.com/lemgenda/star-eater-retro/actions/runs/49950942865) and PR run [49950948864](https://github.com/lemgenda/star-eater-retro/actions/runs/49950948864) on head `5f9ddfbab29062981a1a5a3f1ae19f0c48f75f5c` both failed at `lint:md`: `MD012/no-multiple-blanks` at line 243. The browser gate did not execute.
+- Normalized repeated blank-line sequences throughout this document. No source or browser-test code changed; fresh CI is required before assessing the accordion helper or shield-opacity assertion.
