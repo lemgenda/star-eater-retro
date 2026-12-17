@@ -2,6 +2,8 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, it, vi } from 'vitest';
+import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS } from '../../shared/ship-designs.ts';
+import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
 import { Exhaust } from '../../js/modules/render/exhaust.ts';
 import { PlayerPainter } from '../../js/modules/render/player-painter.ts';
 import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
@@ -92,6 +94,199 @@ describe('PlayerPainter Modern SVG hull loading', () => {
       expect(recording.calls.filter((call) => call === 'drawImage').length).toBeGreaterThan(drawCallsBeforeLoad);
       expect(ControlledImage.instances).toHaveLength(1);
     } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
+
+describe('PlayerPainter Futuristic runtime parity', () => {
+  it('renders every canonical sheet with independent hull/shield orientation and configured shield geometry', async () => {
+    interface SheetDraw {
+      readonly source: CanvasImageSource;
+      readonly args: number[];
+      readonly rotation: number;
+      readonly alpha: number;
+      readonly composite: GlobalCompositeOperation;
+    }
+    const sheetDraws: SheetDraw[] = [];
+    let rotation = 0;
+    const values = new Map<PropertyKey, unknown>();
+    interface ContextState {
+      readonly rotation: number;
+      readonly alpha: number;
+      readonly composite: GlobalCompositeOperation;
+    }
+    const stack: ContextState[] = [];
+    const context = new Proxy({}, {
+      get(_target, key) {
+        if (key === 'getImageData') return (_x: number, _y: number, width: number, height: number) => ({
+          data: new Uint8ClampedArray(width * height * 4).fill(255),
+        });
+        if (key === 'createRadialGradient') return () => ({ addColorStop: () => undefined });
+        if (key === 'measureText') return () => ({ width: 10 });
+        return (...args: unknown[]) => {
+          if (key === 'save') {
+            stack.push({
+              rotation,
+              alpha: Number(values.get('globalAlpha') ?? 1),
+              composite: (values.get('globalCompositeOperation') ?? 'source-over') as GlobalCompositeOperation,
+            });
+          }
+          if (key === 'restore') {
+            const state = stack.pop();
+            if (state !== undefined) {
+              rotation = state.rotation;
+              values.set('globalAlpha', state.alpha);
+              values.set('globalCompositeOperation', state.composite);
+            }
+          }
+          if (key === 'rotate') rotation += Number(args[0] ?? 0);
+          if (key === 'drawImage' && args[0] instanceof HTMLCanvasElement && args.length === 9) {
+            sheetDraws.push({
+              source: args[0],
+              args: args.slice(1).map(Number),
+              rotation,
+              alpha: Number(values.get('globalAlpha') ?? 1),
+              composite: (values.get('globalCompositeOperation') ?? 'source-over') as GlobalCompositeOperation,
+            });
+          }
+          return undefined;
+        };
+      },
+      set(_target, key, value) {
+        values.set(key, value);
+        return true;
+      },
+    }) as unknown as CanvasRenderingContext2D;
+
+    class SheetImage {
+      static readonly instances: SheetImage[] = [];
+      readonly naturalWidth = 1000;
+      readonly naturalHeight = 600;
+      decoding = 'async';
+      src = '';
+      constructor() { SheetImage.instances.push(this); }
+      decode(): Promise<void> { return Promise.resolve(); }
+    }
+    class FuturisticSprites extends SpriteCache {
+      override get style() { return 'futuristic' as const; }
+    }
+
+    const NativeDate = Date;
+    const seasonalNow = NativeDate.UTC(2026, 11, 17, 12);
+    class SeasonalDate extends NativeDate {
+      constructor(...args: [string | number] | []) {
+        if (args.length === 0) super(seasonalNow);
+        else super(args[0]);
+      }
+      static override now(): number { return seasonalNow; }
+    }
+    vi.stubGlobal('Date', SeasonalDate);
+    vi.stubGlobal('Image', SheetImage);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context);
+    try {
+      for (const design of CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS) {
+        sheetDraws.length = 0;
+        rotation = 0;
+        const world = newWorld({ mode: 'endless' });
+        world.run.arsenal.blaster = true;
+        world.run.arsenal.alienLaser = true;
+        world.run.arsenal.energyCapacity = 100;
+        world.run.arsenal.beam.status = 'firing';
+        world.powers.shield.status = 'active';
+        if (world.player.health !== null) {
+          world.player.health.shield = world.player.health.shieldMax;
+        }
+        const painter = new PlayerPainter(
+          new FuturisticSprites(),
+          new Exhaust(),
+          () => ({ hull: '#dcc300', decal: '#ffffff', futuristicDesign: design }),
+        );
+        const ctx = document.createElement('canvas').getContext('2d');
+        if (ctx === null) throw new Error('no context');
+        const frame = { ctx, time: 0, reducedMotion: false };
+        painter.draw(frame, world, world.player.pos, false);
+        await vi.waitFor(() => {
+          painter.draw(frame, world, world.player.pos, false);
+          expect(sheetDraws).toHaveLength(6);
+        });
+
+        const rows = [...new Set(sheetDraws.map((draw) => draw.args[1]))].sort((a, b) => (a ?? 0) - (b ?? 0));
+        expect(rows, design + ' must draw all six independent sheet rows').toEqual([0, 100, 200, 300, 400, 500]);
+        const image = SheetImage.instances.at(-1);
+        expect(image?.src, design + ' must load its configured production sheet').toContain(
+          shipAppearanceConfig.futuristic.sheets[design].split('/').at(-1) ?? '',
+        );
+
+        const engine = sheetDraws.find((draw) => draw.args[1] === 200);
+        const hull = sheetDraws.find((draw) => draw.args[1] === 0);
+        const shield = sheetDraws.find((draw) => draw.args[1] === 100);
+        expect(engine, design + ' engine row must be drawn').toBeDefined();
+        expect(hull, design + ' hull row must be drawn').toBeDefined();
+        expect(shield, design + ' sprite shield row must be drawn').toBeDefined();
+        const baseSheetRotation = engine?.rotation ?? 0;
+        const expectedHullRotation = shipAppearanceConfig.futuristic.orientations[design] === 'up' ? baseSheetRotation + Math.PI : baseSheetRotation;
+        const shieldSettings = shipAppearanceConfig.futuristic.shields[design];
+        const expectedShieldRotation = shieldSettings.orientation === 'up' ? baseSheetRotation + Math.PI : baseSheetRotation;
+        expect(hull?.rotation).toBeCloseTo(expectedHullRotation);
+        expect(shield?.rotation).toBeCloseTo(expectedShieldRotation);
+        expect(shield?.alpha).toBeCloseTo(1);
+        expect(shield?.composite).toBe('source-over');
+        expect(shield?.args[6]).toBeCloseTo(world.config.rules.player.size * shieldSettings.scale);
+        expect(shield?.args[7]).toBeCloseTo(world.config.rules.player.size * shieldSettings.scale);
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('uses the production CSS shield fallback when a Futuristic preset is configured for CSS', async () => {
+    const calls: string[] = [];
+    const context = new Proxy({}, {
+      get(_target, key) {
+        if (key === 'getImageData') return (_x: number, _y: number, width: number, height: number) => ({
+          data: new Uint8ClampedArray(width * height * 4).fill(255),
+        });
+        if (key === 'createRadialGradient') return () => ({ addColorStop: () => undefined });
+        return () => { calls.push(String(key)); };
+      },
+      set() { return true; },
+    }) as unknown as CanvasRenderingContext2D;
+    class SheetImage {
+      readonly naturalWidth = 1000;
+      readonly naturalHeight = 600;
+      decoding = 'async';
+      src = '';
+      decode(): Promise<void> { return Promise.resolve(); }
+    }
+    class FuturisticSprites extends SpriteCache {
+      override get style() { return 'futuristic' as const; }
+    }
+    const settings = shipAppearanceConfig.futuristic.shields.comet;
+    const originalSource = settings.source;
+    vi.stubGlobal('Image', SheetImage);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context);
+    try {
+      settings.source = 'css';
+      const world = newWorld();
+      world.powers.shield.status = 'active';
+      const painter = new PlayerPainter(
+        new FuturisticSprites(),
+        new Exhaust(),
+        () => ({ hull: '#dcc300', decal: null, futuristicDesign: 'comet' }),
+      );
+      const ctx = document.createElement('canvas').getContext('2d');
+      if (ctx === null) throw new Error('no context');
+      const frame = { ctx, time: 0, reducedMotion: false };
+      painter.draw(frame, world, world.player.pos, false);
+      await vi.waitFor(() => {
+        painter.draw(frame, world, world.player.pos, false);
+        expect(calls).toContain('arc');
+      });
+      expect(calls).toContain('stroke');
+    } finally {
+      settings.source = originalSource;
       vi.unstubAllGlobals();
     }
   });
