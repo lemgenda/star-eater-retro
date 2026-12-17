@@ -177,8 +177,7 @@ async function sandbox(browser: Browser): Promise<void> {
       Reflect.apply(restore, this, []);
     };
     proto.rotate = function (angle: number) {
-      turns.set(this, (turns.get(this) ?? 0) + 1);      Reflect.apply(rotate, this, [angle]);
-    };
+      turns.set(this, (turns.get(this) ?? 0) + 1);      Reflect.apply(rotate, this, [angle]);    };
     proto.drawImage = function (image: CanvasImageSource, ...args: number[]) {
       if (image instanceof HTMLCanvasElement) {
         const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[]; __shipDrawSourceY?: number[]; __shipDrawSourceX?: number[]; __shipDrawDestinationX?: number[]; __shipDrawDestinationY?: number[]; __shipDrawDestinationW?: number[]; __shipDrawDestinationH?: number[]; __shipDrawCompositeOperations?: GlobalCompositeOperation[] };
@@ -346,7 +345,6 @@ async function sandbox(browser: Browser): Promise<void> {
         page.locator('#exportGameAppearanceConfigBtn').click(),
       ]);
       const filePath = await download.path();
-      if (filePath === null) throw new Error('Game appearance export did not produce a downloadable file.');
       return JSON.parse(readFileSync(filePath, 'utf8')) as Record<string, unknown>;
     };
     const firstAppearanceExport = await exportGameAppearance();
@@ -357,8 +355,7 @@ async function sandbox(browser: Browser): Promise<void> {
     for (const design of expectedDesigns) {
       check(exportedFuturistic.shields[design]?.orientation === exportedFuturistic.orientations[design],
         `production appearance export should include the ${design} shield orientation matching its preset orientation.`);    }
-    await page.locator('#presetConfigInput').setInputFiles({
-      name: 'round-trip-ship-appearance.json',
+    await page.locator('#presetConfigInput').setInputFiles({      name: 'round-trip-ship-appearance.json',
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(firstAppearanceExport)),
     });
@@ -537,8 +534,7 @@ async function sandbox(browser: Browser): Promise<void> {
         color: style.borderTopColor,
         opacity: style.opacity,        shadow: style.boxShadow,
       };
-    });
-    check(cssShield.boxSizing === 'border-box', `Futuristic CSS shield fallback should use border-box geometry (computed ${JSON.stringify(cssShield)}).`);
+    });    check(cssShield.boxSizing === 'border-box', `Futuristic CSS shield fallback should use border-box geometry (computed ${JSON.stringify(cssShield)}).`);
     check(Math.abs(cssShield.centrelineRadius - 36) < 0.05, `Futuristic CSS shield fallback should match the production radius of 36 (computed ${JSON.stringify(cssShield)}).`);
     check(Math.abs(cssShield.specifiedBorder - 6.1) < 0.01, `Futuristic CSS shield fallback should specify the full-HP base thickness plus the level-7 upgrade bonus (computed ${JSON.stringify(cssShield)}).`);
     check(Math.abs(cssShield.border - cssShield.specifiedBorder) < 0.11, `Futuristic CSS shield fallback should render the specified stroke within Chromium's subpixel border quantization (computed ${JSON.stringify(cssShield)}).`);
