@@ -347,3 +347,19 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Added unit coverage for the shared draw sequence and Retro's single pixel-weighted ring. This is a presentation-only change; pulse radius, speed, collision checks, damage, pushback, and echo behavior are untouched.
 - Current branch: `audit/cross-style-effect-parity`. The Ion Pulse alignment is implemented but not validated until both push and PR workflows pass on the final head.
 - Remaining effect audit after this narrow change: compare player projectile tracers and beam segments, then Futuristic CSS shield fallback tint/opacity/thickness; verify shield HP base thickness plus upgrade bonus and keep sprite-shield opacity tied to current integrity.
+
+### 2026-12-17 — PR #67 merged; Ion Pulse parity closed
+
+- PR #67 ([Align Ion Pulse rendering between game and sandbox](https://github.com/lemgenda/star-eater-retro/pull/67)) merged to `main` at `71ded925afd84d680c104984c6c0c80f9668fb37`.
+- Exact PR head: `5ff91343de05680da6a4279b0599133eac7165f2`. Push workflow [#49967539703](https://github.com/lemgenda/star-eater-retro/actions/runs/49967539703) and pull-request workflow [#49967549609](https://github.com/lemgenda/star-eater-retro/actions/runs/49967549609) both passed, including browser validation.
+- Production and sandbox now use the same `ionPulseRing` painter for player pulses. Enemy pulse presentation and all pulse simulation/damage semantics remain unchanged.
+
+### Player projectile and beam parity — implementation in progress
+
+- New branch: `audit/projectile-beam-effect-parity`, based on merged PR #67 commit `71ded925afd84d680c104984c6c0c80f9668fb37`.
+- Source comparison found player projectile mismatches: production Modern/Futuristic shots are 14px directional tracers with a 5px tinted glow and 2px light core; sandbox shots were 12×4 solid rectangles without the core. Retro sandbox shots were fixed at 6×6 while production derives pixel size from player size.
+- Source comparison found beam mismatches: production Modern/Futuristic beams use three passes (outer tinted glow, inner tinted line, light core), while sandbox used a tinted outer line and a white inner line. Retro beam tint also differed when no decal was selected.
+- Added shared `drawPlayerShot` and `drawBeamSegment` presentation helpers in `js/modules/render/ship-module-painter.ts`. Production `FirePresenter` and the sandbox now call those helpers. Sandbox Futuristic player weapons use the same default orange/magenta tints as production, which intentionally suppresses profile decal tint in Futuristic mode.
+- Added unit tests for Modern/Futuristic tracer geometry and beam passes, plus Retro pixel sizing and single-pass beam rendering.
+- These changes are renderer-only. Projectile velocity, damage, firing cadence, range, beam reach, width inputs, collision, and energy/damage simulation remain owned by their existing systems and are not changed.
+- Validation is pending. Run both push and pull-request workflows on the final branch head and inspect the browser validation results before declaring parity complete. Next remaining effect task after this PR: Futuristic CSS shield fallback tint/opacity/thickness and final HP/upgrade-level behavior checks.
