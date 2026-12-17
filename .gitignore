@@ -14,6 +14,6 @@
 # Logs and editor or OS files
 npm-debug.log*
 .DS_Store
-
+*.log
 # Cloudflare Wrangler local state
 .wrangler/
