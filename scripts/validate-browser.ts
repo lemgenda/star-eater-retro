@@ -597,7 +597,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await choose('orientation', 'up');
     await page.screenshot({ path: join(SHOTS, 'sandbox-retro-8bit.png') });
     await page.reload({ waitUntil: 'networkidle' });
-    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 5, { timeout: 30000 });
+    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
     check((await page.locator('#visualStyle').inputValue()) === '8bit', 'visual style should persist after reload.');
     check((await page.locator('#orientation').inputValue()) === 'up', '8-Bit orientation should persist after reload.');
     await openAccordion('1. Style, Colors & 0G Physics');
