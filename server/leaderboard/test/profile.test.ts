@@ -178,6 +178,8 @@ describe('ship colours', () => {
     expect(response.status).toBe(200);
     expect(profileSchema.parse(await response.json()).futuristicDesign).toBe('santa');
     h.deps.clock = Date.UTC(2027, 0, 16, 12, 0);
+    h.cookie = '';
+    await h.call('POST', '/auth/login', { email: 'ace@example.com', password: PASSWORD });
     expect(await errorOf(await h.call('PATCH', '/me/profile', { futuristicDesign: 'santa' }))).toBe('forbidden');
   });
 
