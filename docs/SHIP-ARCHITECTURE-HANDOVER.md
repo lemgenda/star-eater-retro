@@ -2,10 +2,10 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-17 (Futuristic shield orientation parity)  
+**Last updated:** 2026-12-17 (six-component progression/visibility audit)  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
-**Current gate:** PRs #57, #59, #60, #61, #62, and #63 are merged. The next focused parity fix is Futuristic shield orientation.
+**Current gate:** PRs #57, #59, #60, #61, #62, #63, and #64 are merged. The next focused audit is six-component progression and visibility parity.
 
 This document is the continuation point for the ship architecture, appearance, rendering, and sandbox parity work. It records what has been completed, what remains, the design constraints that must not regress, and the required GitHub workflow.
 
@@ -20,15 +20,16 @@ This document is the continuation point for the ship architecture, appearance, r
 - **PR #60 — Share Retro hull rendering between game and sandbox:** merged.
 - PRs #57, #59, #60, and #61 are merged. PR #61 merged at `676a26ef3c1391236a7f2faec04f7cca43bb0f71`.
 
-### Current task — Futuristic shield orientation parity
+### Completed task — Futuristic shield orientation parity
 
 - **Completed branch:** `fix/futuristic-shield-compositing-parity` (PR #63 merged at `b7370fb4b97609265c2e206972f575cbacaee6a9`).
 - **PR #62:** merged at `ebcbb40dc2efae98f30725dbe9d8c5e6472b61e6`; removed the sandbox-only 0.65 shield-opacity multiplier and added a full-health opacity browser assertion across the five canonical presets.
 - **PR #63:** merged; removed the sandbox-only `screen` compositing override and asserted `source-over` for the Futuristic shield draw across all five canonical presets.
 - **Validation:** push workflow [#964](https://github.com/lemgenda/star-eater-retro/actions/runs/49953499639) and pull-request workflow [#965](https://github.com/lemgenda/star-eater-retro/actions/runs/49953524425) both completed successfully on head `e0161a532d5240e44c1d6f91f789ad773d3cd26b`.
-- **Current branch:** `fix/futuristic-shadow-shield-orientation-parity`, based on merged `main` at `b7370fb4b97609265c2e206972f575cbacaee6a9`.
-- **Finding and implementation:** the sandbox rotated the Shadow preset's sprite shield by `Math.PI`, but production did not. Added an explicit per-design `orientation` to the shared shield appearance schema; Shadow and its `black` alias are `up`, while other designs remain `down`. Production now applies the configured shield rotation, and the sandbox reads the same setting instead of hard-coding `bucketKey === 'shadow'`. Hull orientation remains independent.
-- **Next audit after this fix:** verify the six independently upgradeable component rows/variations and visibility, then continue mount/orientation and style-specific effect parity.
+- **PR #64:** [Align Futuristic Shadow shield orientation between game and sandbox](https://github.com/lemgenda/star-eater-retro/pull/64), merged at `92057526a26cbf163bf0dcf3e36c2748332fe458`.
+- **Finding and implementation:** the sandbox previously rotated the Shadow preset's sprite shield by `Math.PI`, but production did not. PR #64 adds explicit per-design shield `orientation` to the shared appearance schema; Shadow and its `black` alias are `up`, while other designs remain `down`. Production and sandbox now apply the same configured rotation. Hull orientation remains independent.
+- **Validation:** push workflow [#976](https://github.com/lemgenda/star-eater-retro/actions/runs/49956713492) and pull-request workflow [#977](https://github.com/lemgenda/star-eater-retro/actions/runs/49956719234) both completed successfully on PR head `c404cc5c3a2a95132cb1fded4589399b86ef1a4b`.
+- **Next audit:** verify the six independently upgradeable component rows/variations and visibility, then continue mount/orientation and style-specific effect parity.
 ---
 
 ## 2. Completed work
@@ -124,7 +125,7 @@ Verify the following requirements in the actual game, not only in unit tests or 
 - [ ] Shield sprite fades/responds to current shield HP.
 - [x] Futuristic shield opacity rule aligned: sandbox now uses `globalAlpha = shieldHealth`, matching production `PlayerPainter` (PR #62 merged).
 - [x] Futuristic shield compositing parity: sandbox uses the production `source-over` blend mode; browser gate asserts it for all five canonical presets (PR #63 merged).
-- [ ] Futuristic Shadow shield orientation parity: investigate and remove/replace the sandbox-only 180-degree shield rotation with a shared production rule and browser coverage.
+- [x] Futuristic Shadow shield orientation parity: PR #64 moves the per-design shield orientation into shared validated appearance data and applies it in both production and sandbox; push/PR CI and browser validation passed.
 - [ ] Futuristic projectile sprites load and render correctly.
 - [ ] Laser and ion effects retain the intended Modern-style solid effects.
 - [ ] Confirm the correct top-down assets are used; remove any obsolete dependency on old left/right/three-view sheets.
@@ -206,7 +207,7 @@ The user prefers direct work in the GitHub repository rather than instructions t
 
 ## 8. First instruction for the next session
 
-**Continue the P1 runtime rendering parity audit from the latest merged `main`.** PRs #62 and #63 have aligned Futuristic shield opacity and compositing. Resolve the newly confirmed Shadow shield orientation mismatch next, then inspect all six Futuristic components, their independent variations/visibility, and the style-specific effects. Never mark implementation complete solely from unit tests.
+**Continue the P1 runtime rendering parity audit from the latest merged `main`.** PR #62 aligned Futuristic shield opacity, PR #63 aligned compositing, and PR #64 aligned Shadow shield orientation. Next inspect all six Futuristic component rows, independent variation selection, visibility, and mounts in both production and sandbox. Follow with Modern SVG async loading and style-specific effect parity. Never mark implementation complete solely from unit tests.
 
 ### 2026-12-17 — Browser gate lint correction
 
@@ -271,3 +272,30 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Production `PlayerPainter` and the sandbox now apply the same shared shield orientation setting; the sandbox-only Shadow conditional has been removed.
 - Added a unit test for independent shield-vs-hull orientation and extended the browser gate to assert the shield draw's rotation count for each canonical Futuristic preset.
 - Latest code/test commit before this handover update: `47cad2b5b1c5a6b87f24d8704f8b73eeb6b72e39`. Validation is pending; do not merge until both push and pull-request workflows pass, including the browser gate.
+
+### 2026-12-17 — Futuristic Shadow shield orientation merged; six-component audit started
+
+- PR #64 ([Align Futuristic Shadow shield orientation between game and sandbox](https://github.com/lemgenda/star-eater-retro/pull/64)) merged to `main` at `92057526a26cbf163bf0dcf3e36c2748332fe458`.
+- The exact PR head was `c404cc5c3a2a95132cb1fded4589399b86ef1a4b`. Push workflow [#976](https://github.com/lemgenda/star-eater-retro/actions/runs/49956713492) and pull-request workflow [#977](https://github.com/lemgenda/star-eater-retro/actions/runs/49956719234) both completed successfully, including the browser validation gate.
+- The shared appearance schema now owns each Futuristic shield's orientation. Shadow and the `black` alias use `up`; the other designs use `down`. Production `PlayerPainter` and the sandbox consume the same setting. This is separate from hull orientation.
+- Started the next focused work branch from the merge commit: `audit/six-component-progression-visibility`.
+- Source inspection confirms the shared presentation contract models six independently ranked layers: engine, hull, projectile weapon, beam weapon, ion core, and shield. Beam/projectile/shield visibility is explicit; engine, hull, and ion core are always visible in the current builder. Production maps six Futuristic sheet rows independently (engine row 2, shield row 1, hull row 0, projectile row 3, beam row 4, ion core row 5), using each layer's own variation.
+- The existing browser gate counted six distinct sheet rows but did not vary the six component levels independently or verify their selected source columns. Added browser instrumentation for source X coordinates and set six distinct component ranks before sampling each canonical preset. The gate now checks one stable progression column per row and six distinct columns overall.
+- The sandbox's Futuristic sheet painter previously drew every component row unconditionally (except the shield), even though production checks the shared layer's `visible` flag for projectile, beam, ion core, and shield. Updated the sandbox to gate each sheet row on the corresponding shared presentation layer visibility. Current sandbox inputs still model the projectile and beam systems as installed, while shield visibility follows the shield toggle; the change makes rendering honor the contract rather than bypass it.
+- This focused visibility-parity correction and expanded browser coverage are committed on `audit/six-component-progression-visibility`; CI/browser validation is pending. The six-component progression/visibility audit remains open until the new browser gate passes.
+
+### 2026-12-17 — Six-component progression and visibility parity follow-up
+
+- Branch: `audit/six-component-progression-visibility`, based on PR #64 merge commit `92057526a26cbf163bf0dcf3e36c2748332fe458`.
+- Commit `e5db56a77663734e42533a551008d9137407bf17` extends `scripts/validate-browser.ts`: it records source X as well as source Y, sets engine/hull/shield/projectile/beam/ion ranks to six distinct values, and checks that all six Futuristic sheet rows use stable, distinct progression columns across the canonical preset loop.
+- Commit `6ae1e7b3b26706ba5a7d9652af61b807748f588e` updates the sandbox Futuristic painter to honor each shared presentation layer's `visible` property for engine, hull, projectile weapon, beam weapon, ion core, and shield. This matches production's visibility-gated drawing contract; the current builder keeps engine/hull/ion core visible and sandbox keeps its projectile/beam systems installed.
+- Pending validation: run the complete push and pull-request workflows against the final branch head, inspect browser-gate failures at their root cause, and do not call the branch green until both pass.
+
+### 2026-12-17 — PR #65 first validation attempt: red
+
+- Push workflow [#982](https://github.com/lemgenda/star-eater-retro/actions/runs/49958163096) reached `npm run validate:all` and failed only at Markdown lint: `docs/SHIP-ARCHITECTURE-HANDOVER.md` had MD012 duplicate-blank-line errors at lines 276 and 288. The validation run did not establish the browser gate result.
+- Pull-request workflow [#983](https://github.com/lemgenda/star-eater-retro/actions/runs/49958182682) failed earlier during `npx playwright install --with-deps chromium`: the Microsoft Ubuntu package feed returned HTTP 403, causing apt to exit 100. Tests were skipped; this is a runner dependency-installation failure, not a product assertion.
+- Corrected the duplicate blank lines in this handover. Rerun both workflows after this commit. If the Microsoft package feed failure repeats, adjust CI's Playwright dependency installation to avoid the failing third-party apt feed while preserving required Chromium system dependencies; do not skip browser validation.
+- PR #65 remains draft and unmerged until push and pull-request workflows both pass, including the browser gate.
+
+- Follow-up CI runs #984 (push) and #985 (pull request) both passed Playwright installation and the test suite but stopped at the same remaining MD012 issue at line 294 (an extra blank line before this validation-attempt heading). Removed that final duplicate blank line in commit `94292225808edf6bef963a7d2381ff03ad880bd5`; both workflows must be rerun on the new head, and browser-gate status remains unverified until they complete.
