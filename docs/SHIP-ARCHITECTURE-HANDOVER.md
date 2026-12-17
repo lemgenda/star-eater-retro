@@ -497,7 +497,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Updated the selector to expose all five canonical IDs (`comet`, `hunter`, `shadow`, `striker`, `thunder`) and replaced the four legacy translation keys with canonical English/Croatian keys. Legacy aliases remain accepted at the API boundary and are normalized before the profile reaches the picker.
 - This fixes the actual UI contract mismatch rather than changing test expectations. Re-run both push and pull-request workflows on the latest branch head; PR #78 remains draft and browser validation is still required.
 
-
 ### 2026-12-17 — PR #78 merged; saved player appearance compatibility closed
 
 - PR #78 ([Normalize legacy Futuristic IDs in saved player profiles](https://github.com/lemgenda/star-eater-retro/pull/78)) merged to `main` at merge commit `369561777cbea87b7b6eddeeb12e1e6c6a0521f0`.
