@@ -177,8 +177,7 @@ async function sandbox(browser: Browser): Promise<void> {
       Reflect.apply(restore, this, []);
     };
     proto.rotate = function (angle: number) {
-      turns.set(this, (turns.get(this) ?? 0) + 1);
-      Reflect.apply(rotate, this, [angle]);
+      turns.set(this, (turns.get(this) ?? 0) + 1);      Reflect.apply(rotate, this, [angle]);
     };
     proto.drawImage = function (image: CanvasImageSource, ...args: number[]) {
       if (image instanceof HTMLCanvasElement) {
@@ -351,14 +350,13 @@ async function sandbox(browser: Browser): Promise<void> {
       return JSON.parse(readFileSync(filePath, 'utf8')) as Record<string, unknown>;
     };
     const firstAppearanceExport = await exportGameAppearance();
-    const exportedFuturistic = firstAppearanceExport.futuristic as {
+    const exportedFuturistic = firstAppearanceExport['futuristic'] as {
       orientations: Record<string, string>;
       shields: Record<string, { orientation?: string }>;
     };
     for (const design of expectedDesigns) {
       check(exportedFuturistic.shields[design]?.orientation === exportedFuturistic.orientations[design],
-        `production appearance export should include the ${design} shield orientation matching its preset orientation.`);
-    }
+        `production appearance export should include the ${design} shield orientation matching its preset orientation.`);    }
     await page.locator('#presetConfigInput').setInputFiles({
       name: 'round-trip-ship-appearance.json',
       mimeType: 'application/json',
@@ -537,8 +535,7 @@ async function sandbox(browser: Browser): Promise<void> {
         boxSizing: style.boxSizing,
         centrelineRadius: (width - border) / 2,
         color: style.borderTopColor,
-        opacity: style.opacity,
-        shadow: style.boxShadow,
+        opacity: style.opacity,        shadow: style.boxShadow,
       };
     });
     check(cssShield.boxSizing === 'border-box', `Futuristic CSS shield fallback should use border-box geometry (computed ${JSON.stringify(cssShield)}).`);
