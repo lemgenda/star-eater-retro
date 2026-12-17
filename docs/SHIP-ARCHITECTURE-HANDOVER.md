@@ -27,7 +27,7 @@ This document is the continuation point for the ship architecture, appearance, r
 - **PR #63:** merged; removed the sandbox-only `screen` compositing override and asserted `source-over` for the Futuristic shield draw across all five canonical presets.
 - **Validation:** push workflow [#964](https://github.com/lemgenda/star-eater-retro/actions/runs/49953499639) and pull-request workflow [#965](https://github.com/lemgenda/star-eater-retro/actions/runs/49953524425) both completed successfully on head `e0161a532d5240e44c1d6f91f789ad773d3cd26b`.
 - **Current branch:** `fix/futuristic-shadow-shield-orientation-parity`, based on merged `main` at `b7370fb4b97609265c2e206972f575cbacaee6a9`.
-- **New finding:** the sandbox rotates the Shadow preset's sprite shield by `Math.PI` through a `bucketKey === 'shadow'` special case. Production `PlayerPainter` applies no such shield-only rotation; the shared appearance configuration currently sets every design's hull orientation to `down`. This is a concrete game/sandbox parity mismatch. The next change should make the shield transform follow an explicit shared production rule (or remove the sandbox-only rotation if asset inspection confirms that is correct), with a browser regression assertion. Do not silently change the hull orientation to compensate.
+- **Finding and implementation:** the sandbox rotated the Shadow preset's sprite shield by `Math.PI`, but production did not. Added an explicit per-design `orientation` to the shared shield appearance schema; Shadow and its `black` alias are `up`, while other designs remain `down`. Production now applies the configured shield rotation, and the sandbox reads the same setting instead of hard-coding `bucketKey === 'shadow'`. Hull orientation remains independent.
 - **Next audit after this fix:** verify the six independently upgradeable component rows/variations and visibility, then continue mount/orientation and style-specific effect parity.
 ---
 
@@ -266,3 +266,11 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - The merged change removes the sandbox-only `screen` composite operation; the browser gate verifies `source-over` on shield draws for all five canonical Futuristic presets.
 - Next finding from direct renderer comparison: sandbox rotates only the Shadow preset shield by 180 degrees, while production has no equivalent shield-only rotation and all shared hull orientations are currently `down`. This is recorded as the next focused parity task; verify the asset's intended orientation before changing rendering behavior.
 - Created branch `fix/futuristic-shadow-shield-orientation-parity` from the merged main SHA. This branch is for the next narrow correction; no merge or production deployment is authorized.
+
+
+### 2026-12-17 — Shared Futuristic shield orientation implementation
+
+- Branch `fix/futuristic-shadow-shield-orientation-parity` adds per-design shield orientation to the validated appearance schema and all nine design entries. The Shadow preset and `black` alias are configured as `up`; the remaining presets/aliases are `down`. Hull orientation remains a separate setting.
+- Production `PlayerPainter` and the sandbox now apply the same shared shield orientation setting; the sandbox-only Shadow conditional has been removed.
+- Added a unit test for independent shield-vs-hull orientation and extended the browser gate to assert the shield draw's rotation count for each canonical Futuristic preset.
+- Latest code/test commit before this handover update: `47cad2b5b1c5a6b87f24d8704f8b73eeb6b72e39`. Validation is pending; do not merge until both push and pull-request workflows pass, including the browser gate.
