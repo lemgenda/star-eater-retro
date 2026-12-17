@@ -2,10 +2,10 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-17 (PR #70 merged; Modern SVG rank/decal/cache audit next)  
+**Last updated:** 2026-12-17 (PR #71 merged; Modern SVG browser visual parity next)  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
-**Current gate:** PRs #57 and #59–#70 are merged; next: complete Modern SVG rank/decal/cache parity verification.
+**Current gate:** PRs #57 and #59–#71 are merged; next: verify Modern SVG output in the browser across ranks, colours, and decal-off transitions.
 
 This document is the continuation point for the ship architecture, appearance, rendering, and sandbox parity work. It records what has been completed, what remains, the design constraints that must not regress, and the required GitHub workflow.
 
@@ -15,12 +15,13 @@ This document is the continuation point for the ship architecture, appearance, r
 
 ### Current merged milestones
 
-- PRs #57 and #59–#70 are merged to `main`.
+- PRs #57 and #59–#71 are merged to `main`.
 - PR #65 verified six distinct Futuristic component ranks map to six independent sheet rows/columns and that the sandbox honours each layer's visibility.
 - PR #66 verified Futuristic mount offsets plus independent hull/shield orientation.
 - PRs #67–#69 aligned player Ion Pulse, projectile/beam rendering, and the Futuristic CSS shield fallback between production and sandbox.
 - PR #70 verified the Modern SVG loading-to-ready transition and reuse of the cached image.
-- Current `main`: `0be5b1b04a7d03604cd41daa8ccace2b65a462b0` (PR #70 merge commit).
+- PR #71 added coverage for all ten clamped Modern hull ranks and confirmed decal-off SVG output does not retain a previously selected decal colour.
+- Current `main`: `b2d8aa81ce9277a1e29486aad8afcecebe2de752` (PR #71 merge commit).
 ---
 
 ## 2. Completed work
@@ -47,6 +48,7 @@ The following PRs were confirmed merged by the user or verified in GitHub histor
 | [#68](https://github.com/lemgenda/star-eater-retro/pull/68) | Align player projectile and beam effects between game and sandbox | Player tracer and beam-segment rendering use shared production helpers. |
 | [#69](https://github.com/lemgenda/star-eater-retro/pull/69) | Align Futuristic CSS shield fallback with production | Sandbox CSS fallback matches production radius, rim tint, HP/upgrade thickness, integrity opacity, and no-shadow treatment. |
 | [#70](https://github.com/lemgenda/star-eater-retro/pull/70) | Verify Modern SVG hull runtime loading and fallback | DOM test verifies fallback while loading, SVG draw after completion, and cached image reuse. |
+| [#71](https://github.com/lemgenda/star-eater-retro/pull/71) | Verify Modern SVG hull ranks and decal-off rendering | Unit tests cover all ten clamped hull ranks and decal-off SVG output after a decal-enabled build. |
 
 ### Key merged implementation details
 
@@ -83,7 +85,8 @@ The architecture and tests have been brought together, but the next substantive 
 - [x] Retro hull geometry parity: production and sandbox now call the shared painter (PR #60); browser visual validation remains part of P4.
 - [x] Modern hull parity implementation merged in PR #61: shared SVG geometry and decal artwork are used by production and sandbox.
 - [x] Verify Modern SVG loading-to-ready transition and cached-image reuse in the production painter (PR #70 DOM test; full browser visual parity remains open).
-- [ ] Verify Modern SVG output across all hull ranks, decal enabled/disabled, and rapid hull/decal/variation changes; confirm no stale cached image or visible fallback artefact in browser.
+- [x] Verify all ten SVG hull ranks are distinct and clamped; decal-off output does not retain the prior decal colour (PR #71 unit tests).
+- [ ] Verify actual Modern SVG browser output across hull ranks, hull/decal colour changes, decal-off transitions, and rapid variation changes; confirm no stale visible artwork or fallback artefact.
 - [x] Avoid duplicate decal rendering: Modern decal details are part of the shared SVG and the production decal-sprite overlay is skipped.
 - [ ] Verify each style uses the same shared layer order, component visibility, mount geometry, component tint, variation selection, and animation/presentation rules. Futuristic component visibility, mounts, and hull/shield orientation are covered by PRs #65–#66; cross-style full parity remains open.
 - [x] Verify all six ship components progress independently in the Futuristic sheet model; PR #65 browser coverage assigns six distinct ranks/columns. No global ship-level value may flatten component-specific progression.
@@ -431,10 +434,17 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - This closes the loading-state/cache-reuse transition covered by the test. It does **not** by itself prove browser visual equivalence across all hull ranks, decal-off mode, or rapid appearance changes; those remain open.
 - No appearance persistence, hull geometry, colour selection, progression, or gameplay behavior changed.
 
-### Next focused audit — Modern SVG rank, decal, and cache invalidation parity
+### 2026-12-17 — PR #71 merged; Modern SVG rank/decal unit audit closed
 
-- New branch: `audit/modern-svg-rank-decal-cache-parity`, based on current `main` at `0be5b1b04a7d03604cd41daa8ccace2b65a462b0`.
-- Inspect the production SVG generation/cache key and sandbox preview inputs. Verify all hull variations, decal enabled/disabled, and rapid changes to hull colour, decal colour, and hull variation cannot reuse stale artwork.
-- Add focused browser/runtime assertions for the actual generated image and rendered output; retain the PR #70 loading-transition test.
-- Compare production and sandbox at representative desktop/mobile preview sizes. Keep the work presentation-only; do not alter profile persistence, progression, geometry, or gameplay.
-- Do not claim full Modern parity from DOM loading tests alone. Validate both push and pull-request workflows on the exact final head, including browser validation.
+- PR #71 ([Verify Modern SVG hull ranks and decal-off rendering](https://github.com/lemgenda/star-eater-retro/pull/71)) merged to `main` at merge commit `b2d8aa81ce9277a1e29486aad8afcecebe2de752`.
+- Exact validated PR head: `63892c422b19187ee06b4c8ceb4915a4faec25b9`. Push workflow [#49983365239](https://github.com/lemgenda/star-eater-retro/actions/runs/49983365239) and pull-request workflow [#49983371104](https://github.com/lemgenda/star-eater-retro/actions/runs/49983371104) both completed successfully.
+- Added unit coverage for all ten distinct hull ranks and for decal-off output after a decal-enabled SVG build. No production rendering or gameplay code changed.
+- This closes the SVG string/rank/decal unit-test scope; it does not establish actual browser visual parity across all rank and colour transitions.
+
+### Next focused audit — Modern SVG browser visual parity
+
+- New branch: `audit/modern-svg-browser-visual-parity`, based on PR #71 merge commit `b2d8aa81ce9277a1e29486aad8afcecebe2de752`.
+- Extend the Playwright sandbox browser gate to inspect the live `#svg-rig` SVG after switching to Modern 2D. Exercise all ten hull ranks, independent hull/decal colours, decal-off mode, and rapid changes back to decal-on with a different colour/rank.
+- Assert the rendered SVG path span and colour attributes update immediately and that a previously selected decal colour does not remain in the DOM after decal-off. Capture representative rank-1/rank-10 and decal-off screenshots.
+- Keep production painter loading/cache behavior covered by PR #70 DOM tests and the SVG builder covered by PR #71 unit tests. Do not claim production canvas visual parity from sandbox DOM assertions alone.
+- Keep this audit presentation-only; do not change appearance persistence, hull geometry formulas, progression, or gameplay. Validate both push and pull-request workflows on the exact final head, including browser validation.

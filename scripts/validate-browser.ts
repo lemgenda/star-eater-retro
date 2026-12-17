@@ -459,8 +459,53 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-css-shield-fallback.png') });
 
     await choose('visualStyle', '2d');
+    // The Futuristic default intentionally has decals disabled. Enable them
+    // explicitly before testing independent Modern hull/decal colour editing.
+    await page.locator('#decalNone').uncheck();
     check(await hidden('chassisPresetRow'), 'Modern 2D must hide the 3D chassis preset.');
     check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Modern 2D must show hull and decal colours.');
+
+    // Inspect the live SVG output rather than relying only on the unit-tested
+    // SVG builder. Exercise rank, independent colours, and rapid decal toggles.
+    await openAccordion('1. Style, Colors & 0G Physics');
+    const readModernSvg = async (): Promise<{ path: string; markup: string }> => page.locator('#svg-rig svg').evaluate((svg) => ({
+      path: svg.querySelector('path')?.getAttribute('d') ?? '',
+      markup: svg.outerHTML,
+    }));
+    await page.locator('#hullColor').fill('#112233');
+    await page.locator('#decalColor').fill('#445566');
+    await setUpgrade('4. Core Ship Modules', 'hull', '1');
+    await openAccordion('1. Style, Colors & 0G Physics');
+    await page.waitForFunction(() => document.querySelector('#svg-rig path')?.getAttribute('d')?.includes('35.4') === true);
+    let modernSvg = await readModernSvg();
+    check(modernSvg.path.includes('35.4'), 'Modern rank 1 should render the rank-1 hull span.');
+    check(modernSvg.markup.includes('#112233') && modernSvg.markup.includes('#445566'), 'Modern SVG should apply independent hull and decal colours.');
+    await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-1.png') });
+
+    await page.locator('#hullColor').fill('#223344');
+    await page.locator('#decalColor').fill('#667788');
+    await setUpgrade('4. Core Ship Modules', 'hull', '10');
+    await openAccordion('1. Style, Colors & 0G Physics');
+    await page.waitForFunction(() => document.querySelector('#svg-rig path')?.getAttribute('d')?.includes('48') === true);
+    modernSvg = await readModernSvg();
+    check(modernSvg.path.includes('48'), 'Modern rank 10 should render the maximum hull span.');
+    check(modernSvg.markup.includes('#223344') && modernSvg.markup.includes('#667788'), 'Rapid hull/decal colour changes should update the live SVG.');
+    await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-10.png') });
+
+    await page.locator('#decalNone').check();
+    await page.waitForFunction(() => {
+      const markup = document.querySelector('#svg-rig svg')?.outerHTML ?? '';
+      return markup.includes('#223344') && !markup.includes('#667788');
+    });
+    modernSvg = await readModernSvg();
+    check(modernSvg.markup.includes('#223344') && !modernSvg.markup.includes('#667788'), 'Decal-off mode must remove the previous decal colour from live SVG artwork.');
+    await page.screenshot({ path: join(SHOTS, 'sandbox-modern-decal-off.png') });
+
+    await page.locator('#decalNone').uncheck();
+    await page.locator('#decalColor').fill('#aabbcc');
+    await page.waitForFunction(() => document.querySelector('#svg-rig svg')?.outerHTML.includes('#aabbcc') === true);
+    modernSvg = await readModernSvg();
+    check(modernSvg.markup.includes('#aabbcc') && !modernSvg.markup.includes('#667788'), 'Re-enabling decals should use the new colour, not stale artwork.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-2d.png') });
     await choose('visualStyle', '8bit');
     check(await hidden('chassisPresetRow'), 'Retro 8-Bit must hide the 3D chassis preset.');
