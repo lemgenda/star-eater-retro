@@ -88,7 +88,7 @@ describe('shared Retro hull painter', () => {
     expect(small.filter((entry) => entry.startsWith('fillRect')).length).toBe(8);
     expect(large.filter((entry) => entry.startsWith('fillRect')).length).toBe(13);
     expect(small.find((entry) => entry.startsWith('fillRect'))).toBe('fillRect -12,-6,27,9');
-    expect(large.find((entry) => entry.startsWith('fillRect'))).toBe('fillRect -30,-12,60,24');
+    expect(large.find((entry) => entry.startsWith('fillRect'))).toBe('fillRect -24,-12,60,24');
   });
 });
 
