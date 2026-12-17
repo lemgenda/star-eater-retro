@@ -374,6 +374,8 @@ import gameConfig from '../data/game.json';
 import { shipAppearanceConfig as shipAppearanceDefaults, parseShipAppearanceConfig } from '../shared/ship-appearance.ts';
 import { buildShipPresentation, FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/ship-presentation.ts';
 import { buildModernShipSvg } from '../shared/modern-ship-svg.ts';
+import santaAvatarUrl from './assets/xmas/santa..svg?url';
+import { isSantaShipAvailable } from '../shared/seasonal-ships.ts';
 
 import { beamWeapon as drawBeamWeapon, drawBeamSegment as drawSharedBeamSegment, drawPlayerShot as drawSharedPlayerShot, engine as drawEngine, engineGlow as drawEngineGlow, ionCore as drawIonCore, ionPulseRing as drawIonPulseRing, projectileWeapon as drawProjectileWeapon, retroHull as drawRetroHull, shield as drawShipShield } from '../js/modules/render/ship-module-painter.ts';
 
@@ -1790,7 +1792,12 @@ function loop(now) {
     const deg = (ship.angle * 180) / Math.PI + 90;
     const bankScale = 1 - Math.abs(ship.bank) * 0.16;
     svgRig.style.transform = `translate(-50%, -50%) rotate(${deg}deg) scaleX(${bankScale})`;
-    svgRig.innerHTML = buildModernShipSvg(hullColor, decalNone ? null : decalColor, presentationById.hull.variation);
+    if (document.getElementById('chassisPreset').value === 'santa' && isSantaShipAvailable()) {
+      // Match PlayerPainter's seasonal Modern hull artwork, not the generic SVG.
+      svgRig.innerHTML = `<img data-ship-art="santa" src="${santaAvatarUrl}" alt="" style="width:100%;height:100%;object-fit:contain">`;
+    } else {
+      svgRig.innerHTML = buildModernShipSvg(hullColor, decalNone ? null : decalColor, presentationById.hull.variation);
+    }
   } else {
     svgRig.style.display = 'none';
     ctx.save();
