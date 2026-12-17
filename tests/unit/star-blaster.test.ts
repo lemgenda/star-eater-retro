@@ -177,11 +177,13 @@ describe('firing (design 4.1, campaign base stats)', () => {
     w.run.mastery.counters.blasterShots = 25000;
     fireOnce(w);
     expect(w.playerShots).toHaveLength(1);
+    const noseMount = shipAppearanceConfig.mounts.retro.modules.noseBlasters[0];
+    if (!noseMount) throw new Error('Expected the configured centre-nose blaster mount');
     expect(w.playerShots[0]?.pos).toEqual(shipMountToArena(
       w.player.pos,
       w.player.facing,
       w.config.rules.player.size,
-      shipAppearanceConfig.mounts.retro.modules.noseBlasters[0]!,
+      noseMount,
     ));
   });
 
