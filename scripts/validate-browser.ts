@@ -459,6 +459,9 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-css-shield-fallback.png') });
 
     await choose('visualStyle', '2d');
+    // The Futuristic default intentionally has decals disabled. Enable them
+    // explicitly before testing independent Modern hull/decal colour editing.
+    await page.locator('#decalNone').uncheck();
     check(await hidden('chassisPresetRow'), 'Modern 2D must hide the 3D chassis preset.');
     check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Modern 2D must show hull and decal colours.');
 
