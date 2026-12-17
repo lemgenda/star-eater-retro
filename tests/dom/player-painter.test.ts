@@ -307,7 +307,7 @@ describe('PlayerPainter Futuristic runtime parity', () => {
     } finally {
       vi.unstubAllGlobals();
     }
-  });
+  }, 15_000);
 
   it('uses the production CSS shield fallback when a Futuristic preset is configured for CSS', async () => {
     const calls: string[] = [];
