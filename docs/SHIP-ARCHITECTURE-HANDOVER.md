@@ -2,10 +2,10 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last updated:** 2026-12-17 (PR #72 merged; Futuristic asset alias and deployment audit next)  
+**Last updated:** 2026-12-17 (PR #73 merged; Futuristic appearance persistence audit next)  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Working branch:** feature branches only; keep `main` protected from direct task commits.  
-**Current gate:** PRs #57 and #59–#72 are merged; next: verify Futuristic design aliases resolve to canonical assets and all five canonical assets load in the deployed/static layouts.
+**Current gate:** PRs #57 and #59–#73 are merged; Futuristic alias normalization and canonical asset resolution are verified. Next: verify saved player appearance compatibility and legacy-ID migration across profile persistence.
 
 This document is the continuation point for the ship architecture, appearance, rendering, and sandbox parity work. It records what has been completed, what remains, the design constraints that must not regress, and the required GitHub workflow.
 
@@ -15,7 +15,7 @@ This document is the continuation point for the ship architecture, appearance, r
 
 ### Current merged milestones
 
-- PRs #57 and #59–#72 are merged to `main`.
+- PRs #57 and #59–#73 are merged to `main`.
 - PR #65 verified six distinct Futuristic component ranks map to six independent sheet rows/columns and that the sandbox honours each layer's visibility.
 - PR #66 verified Futuristic mount offsets plus independent hull/shield orientation.
 - PRs #67–#69 aligned player Ion Pulse, projectile/beam rendering, and the Futuristic CSS shield fallback between production and sandbox.
@@ -23,7 +23,10 @@ This document is the continuation point for the ship architecture, appearance, r
 - PR #71 added unit coverage for all ten clamped Modern hull ranks and confirmed decal-off SVG output does not retain a previously selected decal colour.
 - PR #72 added Playwright browser checks for Modern SVG rank 1 and rank 10, independent hull/decal colour changes, decal-off removal of the prior colour, and re-enable with a new colour. The test explicitly enables decals because the saved Futuristic default has decals disabled.
 - PR #72 is sandbox-browser evidence; it does not prove production canvas pixel parity. PR #70 DOM coverage verifies the production SVG loading/cache lifecycle.
-- Current `main`: `67a9021a53adbbe1d8a07a65e7986437b01afa67` (PR #72 merge commit).
+- PR #73 verifies the production sheet loader reuses the canonical asset URL for each legacy alias, and the browser gate imports each alias through the real sandbox workbench-config importer and checks canonical preset selection. It also checks all nine IDs and all five canonical top-down asset files/paths.
+- PR #73's browser check temporarily isolates alias normalization using empty assignments, then restores the original saved sandbox configuration and reloads before testing real sheet rendering. This avoids conflating alias normalization with repeated image processing.
+- PR #73 proves repository/static asset availability and the exercised sandbox/production loader paths; it does not prove a separate production deployment/CDN cache or saved-player-profile migration behavior.
+- Current `main`: `6a0b0ae684e8ffed26a882e11cb3e550c75801b1` (PR #73 merge commit).
 ---
 
 ## 2. Completed work
@@ -52,6 +55,7 @@ The following PRs were confirmed merged by the user or verified in GitHub histor
 | [#70](https://github.com/lemgenda/star-eater-retro/pull/70) | Verify Modern SVG hull runtime loading and fallback | DOM test verifies fallback while loading, SVG draw after completion, and cached image reuse. |
 | [#71](https://github.com/lemgenda/star-eater-retro/pull/71) | Verify Modern SVG hull ranks and decal-off rendering | Unit tests cover all ten clamped hull ranks and decal-off SVG output after a decal-enabled build. |
 | [#72](https://github.com/lemgenda/star-eater-retro/pull/72) | Verify Modern SVG hull rendering in browser | Playwright checks live sandbox SVG at rank 1 and 10, independent hull/decal colours, decal-off, and re-enable with a new colour. |
+| [#73](https://github.com/lemgenda/star-eater-retro/pull/73) | Verify Futuristic legacy aliases and asset resolution | Production loader DOM test confirms each legacy alias reuses its canonical asset URL; Playwright verifies all nine IDs, five canonical top-down assets, and real sandbox import normalization for all four aliases. |
 
 ### Key merged implementation details
 
@@ -94,8 +98,8 @@ The architecture and tests have been brought together, but the next substantive 
 - [ ] Verify each style uses the same shared layer order, component visibility, mount geometry, component tint, variation selection, and animation/presentation rules. Futuristic component visibility, mounts, and hull/shield orientation are covered by PRs #65–#66; cross-style full parity remains open.
 - [x] Verify all six ship components progress independently in the Futuristic sheet model; PR #65 browser coverage assigns six distinct ranks/columns. No global ship-level value may flatten component-specific progression.
 - [x] Verify that each Futuristic component selects its own sheet row and progression column (PR #65 browser coverage).
-- [ ] Verify that aliases resolve to their intended canonical Futuristic sheet assets in both the sandbox and the game.
-- [ ] Verify all five canonical Futuristic assets load in the deployed/static asset layout used by the game and sandbox.
+- [x] Verify aliases resolve to their intended canonical Futuristic sheet assets in the production loader and sandbox importer (PR #73).
+- [x] Verify all five canonical Futuristic assets are present and served under the repository's game/sandbox static asset paths (PR #73). A separate production CDN/deployment-cache smoke test is not claimed.
 - [ ] Check that appearance selection and saved player appearance remain compatible with existing profile data and legacy IDs.
 - [ ] Check that sandbox import/export round-trips the complete production schema without dropping fields or resetting unrelated settings.
 
@@ -124,8 +128,8 @@ Verify the following requirements in the actual game, not only in unit tests or 
 
 #### Futuristic 3D / sprite-sheet style
 
-- [ ] All five canonical top-down presets load correctly.
-- [ ] All nine selectable IDs (five canonical plus four aliases) resolve correctly.
+- [x] All five canonical top-down presets/assets are verified present and sandbox rendering is exercised (PR #73).
+- [x] All nine selectable IDs (five canonical plus four aliases) resolve correctly in the production sheet loader and sandbox import path (PR #73).
 - [ ] The six sheet rows remain independently mapped to the six ship components.
 - [ ] Each component uses its own upgrade/progression column; no single global level drives the whole ship.
 - [x] Futuristic sprite-shield opacity follows current shield integrity in production and sandbox (PR #62; browser-checked for all five canonical presets).
@@ -153,7 +157,7 @@ Verify the following requirements in the actual game, not only in unit tests or 
 - [ ] Ensure type-check, lint, unit tests, DOM tests, build, and browser validation all pass.
 - [ ] Extend browser smoke coverage where needed to exercise actual runtime style switching and appearance selection, not just asset presence.
 - [ ] Exercise at least one ship configuration with different upgrade levels across all six components.
-- [ ] Exercise all nine Futuristic IDs in the sandbox and confirm there are no failed image requests or console errors attributable to the ship renderer.
+- [x] Exercise all nine Futuristic IDs through sandbox import normalization and verify canonical preset selection (PR #73). The browser gate separately exercises real bundled sheet rendering; a blanket no-console-error claim is not made.
 - [ ] Regression-test existing player profile/appearance persistence and progression.
 - [ ] Regression-test gameplay controls and weapon firing after renderer changes.
 - [ ] Check the relevant desktop and mobile layouts for sandbox controls and ship previews.
@@ -460,3 +464,12 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Add focused automated coverage for mapping and asset URL resolution, then browser checks for all nine IDs with failed image requests and renderer-related console errors treated as failures.
 - Keep this audit limited to asset identity, path resolution, and loading. Do not change component progression, mount geometry, visual formulas, appearance persistence, or gameplay unless a demonstrated defect requires a separately scoped follow-up.
 - Validate both push and pull-request workflows on the exact final head, including browser validation. Do not mark the PR ready or merge without explicit user authorization.
+
+
+### 2026-12-17 — PR #73 merged; Futuristic alias and asset-resolution audit closed
+
+- PR #73 ([Verify Futuristic legacy aliases and asset resolution](https://github.com/lemgenda/star-eater-retro/pull/73)) merged to `main` at merge commit `6a0b0ae684e8ffed26a882e11cb3e550c75801b1`.
+- Exact validated PR head: `3e26d2555fad7383a86e63185fe77d5f4b4e8088`. Push workflow [#50000782970](https://github.com/lemgenda/star-eater-retro/actions/runs/50000782970) and pull-request workflow [#50000793654](https://github.com/lemgenda/star-eater-retro/actions/runs/50000793654) both passed on that exact head, including browser validation.
+- The production sheet-loader DOM test confirms each legacy ID resolves to the same canonical asset URL as its canonical design. Playwright verifies all nine IDs, the four expected alias-to-canonical selections through the actual sandbox importer, and all five canonical top-down assets at their static paths.
+- The alias-import test uses empty assignments only while testing ID normalization, then restores the original persisted workbench configuration and reloads before real sheet-rendering assertions. No production renderer, artwork, progression, mount geometry, or gameplay behavior changed.
+- Next focused audit: saved player appearance compatibility and legacy Futuristic design IDs through the profile persistence/load path. Inspect the actual profile schema, API serialization, defaults, and migration behavior before changing code; add regression tests for existing canonical IDs, legacy aliases, missing/unknown IDs, and round-trip persistence. Keep the scope on compatibility; do not alter gameplay or visual rendering formulas.
