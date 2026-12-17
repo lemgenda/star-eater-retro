@@ -282,7 +282,7 @@ async function sandbox(browser: Browser): Promise<void> {
       await page.locator('#showCrosshair').setChecked(preset === 'shadow');
       await page.locator('#orientation').dispatchEvent('change');
       await page.evaluate(() => {
-        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[] };
+        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawCompositeOperations: GlobalCompositeOperation[] };
         target.__shipDrawRotations.length = 0;
         target.__shipDrawAlphas.length = 0;
         target.__shipDrawSources.length = 0;
