@@ -446,6 +446,7 @@ async function sandbox(browser: Browser): Promise<void> {
         shadow: style.boxShadow,
       };
     });
+    console.log('Futuristic CSS shield computed metrics:', JSON.stringify(cssShield));
     check(Math.abs(cssShield.centrelineRadius - 36) < 0.01, 'Futuristic CSS shield fallback should match the production radius of 36.');
     check(Math.abs(cssShield.border - 6.1) < 0.01, 'Futuristic CSS shield fallback should combine full-HP base thickness with the level-7 upgrade bonus.');
     check(cssShield.color === 'rgb(234, 255, 224)', 'Futuristic CSS shield fallback should use the production SHIELD_RIM tint, not the decal colour.');
