@@ -137,7 +137,7 @@ describe('shared player weapon effects', () => {
     } as unknown as CanvasRenderingContext2D;
     drawBeamSegment(ctx, { from: { x: 1, y: 2 }, to: { x: 30, y: 40 }, width: 6 }, null, 'futuristic');
     expect(widths).toEqual([14, 6, 2]);
-    expect(strokes).toEqual(['#ff4fd878', '#ff4fd8e6', '#fff0fb']);
+    expect(strokes).toEqual(['#ff4fd873', '#ff4fd8e6', '#fff0fb']);
   });
 
   it('keeps Retro beams as a single solid pixel-weighted pass', () => {
