@@ -182,7 +182,7 @@ async function sandbox(browser: Browser): Promise<void> {
     };
     proto.drawImage = function (image: CanvasImageSource, ...args: number[]) {
       if (image instanceof HTMLCanvasElement) {
-        const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[]; __shipDrawSourceY?: number[] };
+        const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[]; __shipDrawSourceY?: number[]; __shipDrawCompositeOperations?: GlobalCompositeOperation[] };
         const rotations = target.__shipDrawRotations ?? [];
         rotations.push(turns.get(this) ?? 0);
         if (rotations.length > 1200) rotations.splice(0, rotations.length - 1200);
@@ -204,6 +204,10 @@ async function sandbox(browser: Browser): Promise<void> {
         sourceY.push(args.length >= 8 ? (args[1] ?? 0) : 0);
         if (sourceY.length > 1200) sourceY.splice(0, sourceY.length - 1200);
         target.__shipDrawSourceY = sourceY;
+        const composites = target.__shipDrawCompositeOperations ?? [];
+        composites.push(this.globalCompositeOperation);
+        if (composites.length > 1200) composites.splice(0, composites.length - 1200);
+        target.__shipDrawCompositeOperations = composites;
       }
       Reflect.apply(drawImage, this, [image, ...args]);
     };
@@ -283,25 +287,27 @@ async function sandbox(browser: Browser): Promise<void> {
         target.__shipDrawAlphas.length = 0;
         target.__shipDrawSources.length = 0;
         target.__shipDrawSourceY.length = 0;
+        target.__shipDrawCompositeOperations.length = 0;
       });
       await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6);
       const draws = await page.evaluate(() => {
-        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[] };
-        const groups = new Map<number, { y: number; alpha: number }[]>();
+        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawCompositeOperations: GlobalCompositeOperation[] };
+        const groups = new Map<number, { y: number; alpha: number; composite: GlobalCompositeOperation }[]>();
         target.__shipDrawSources.forEach((source, index) => {
           const values = groups.get(source) ?? [];
-          values.push({ y: target.__shipDrawSourceY[index] ?? 0, alpha: target.__shipDrawAlphas[index] ?? 0 });
+          values.push({ y: target.__shipDrawSourceY[index] ?? 0, alpha: target.__shipDrawAlphas[index] ?? 0, composite: target.__shipDrawCompositeOperations[index] ?? 'source-over' });
           groups.set(source, values);
         });
         const sheetDraws = [...groups.values()].sort((a, b) => b.length - a.length)[0] ?? [];
         const rows = [...new Set(sheetDraws.map((draw) => draw.y))].sort((a, b) => a - b);
         const shieldY = rows[1];
         const shieldDraws = sheetDraws.filter((draw) => draw.y === shieldY);
-        return { rotations: target.__shipDrawRotations.slice(-6), shieldAlphas: shieldDraws.map((draw) => draw.alpha), sheetRowCount: rows.length };
+        return { rotations: target.__shipDrawRotations.slice(-6), shieldAlphas: shieldDraws.map((draw) => draw.alpha), shieldComposites: shieldDraws.map((draw) => draw.composite), sheetRowCount: rows.length };
       });
       check(draws.rotations.length === 6, `${preset} should compose all six independently upgradeable ship layers.`);
       check(draws.sheetRowCount === 6, `${preset} should draw all six distinct ship-sheet component rows.`);
       check(draws.shieldAlphas.length > 0 && draws.shieldAlphas.every((alpha) => Math.abs(alpha - 1) < 0.001), `${preset} shield sprite should use full opacity at full shield integrity.`);
+      check(draws.shieldComposites.length > 0 && draws.shieldComposites.every((composite) => composite === 'source-over'), `${preset} shield sprite should use normal source-over compositing like the production renderer.`);
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
 
       check((await page.locator('#telemetry').textContent())?.includes('View: TOP-DOWN') === true, `${preset} should render the single top-down sheet while banking.`);
