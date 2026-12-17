@@ -3,7 +3,7 @@
  * Each preset is one 10-column x 6-row sheet; profile values select the preset,
  * while each ship part keeps its own independent progression variation.
  */
-export const CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS = ['comet', 'hunter', 'shadow', 'striker', 'thunder'] as const;
+export const CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS = ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'santa'] as const;
 export type CanonicalFuturisticShipDesign = (typeof CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS)[number];
 
 /** All IDs accepted by appearance config and older clients. */
