@@ -205,9 +205,10 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         const shield = sheetDraws.find((draw) => draw.args[1] === 100);
         expect(hull, design + ' hull row must be drawn').toBeDefined();
         expect(shield, design + ' sprite shield row must be drawn').toBeDefined();
-        const expectedHullRotation = shipAppearanceConfig.futuristic.orientations[design] === 'up' ? -Math.PI / 2 + Math.PI : -Math.PI / 2;
+        const baseSheetRotation = world.player.facing - Math.PI / 2;
+        const expectedHullRotation = shipAppearanceConfig.futuristic.orientations[design] === 'up' ? baseSheetRotation + Math.PI : baseSheetRotation;
         const shieldSettings = shipAppearanceConfig.futuristic.shields[design];
-        const expectedShieldRotation = shieldSettings.orientation === 'up' ? -Math.PI / 2 + Math.PI : -Math.PI / 2;
+        const expectedShieldRotation = shieldSettings.orientation === 'up' ? baseSheetRotation + Math.PI : baseSheetRotation;
         expect(hull?.rotation).toBeCloseTo(expectedHullRotation);
         expect(shield?.rotation).toBeCloseTo(expectedShieldRotation);
         expect(shield?.alpha).toBeCloseTo(1);
