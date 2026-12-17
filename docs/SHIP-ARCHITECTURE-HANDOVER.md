@@ -371,3 +371,10 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Both runs installed dependencies and reached `npm run validate:all`; ESLint stopped at `tests/unit/visual-effects.test.ts:118` because the Retro projectile test used an empty `fillStyle` setter (`@typescript-eslint/no-empty-function`). Type-check had passed; unit/browser tests had not run.
 - Replaced the empty setter with a setter that stores the assigned value. This changes only the test double and does not alter rendering behavior.
 - Correction commit: `060f7b1b93bb794808ceb6ca4df98c0f7cd038d3`. Both push and pull-request workflows must be rerun against the final head; PR #68 remains draft and unmerged.
+
+
+### 2026-12-17 — PR #68 second CI attempt: test-double setter lint correction
+
+- The first setter correction on `b120f848b581e0a90aa9695bc7ef32b4800623d3` removed the empty-function lint error but introduced `@typescript-eslint/no-unused-vars` because the stored `fillStyle` value was never read. Both push [#49970457108](https://github.com/lemgenda/star-eater-retro/actions/runs/49970457108) and PR [#49970462321](https://github.com/lemgenda/star-eater-retro/actions/runs/49970462321) failed at ESLint before tests/browser validation.
+- Replaced the setter body with `void value`: it consumes the assigned value without an unused local and is not an empty function. This is confined to the canvas test double.
+- Correction commit: `5213733aea5bbb84fd08685ca7a135ed4637e6b5`. Awaiting both exact-head validation workflows; PR #68 remains draft and unmerged.
