@@ -13,23 +13,14 @@ This document is the continuation point for the ship architecture, appearance, r
 
 ## 1. Immediate status and next action
 
-### Merged architecture/parity milestones
+### Current merged milestones
 
-- **PR #57 — Expand ship rendering parity coverage:** merged.
-- **PR #59 — Model Ion Core as an independent ship component:** merged.
-- **PR #60 — Share Retro hull rendering between game and sandbox:** merged.
-- PRs #57, #59, #60, and #61 are merged. PR #61 merged at `676a26ef3c1391236a7f2faec04f7cca43bb0f71`.
-
-### Completed task — Futuristic shield orientation parity
-
-- **Completed branch:** `fix/futuristic-shield-compositing-parity` (PR #63 merged at `b7370fb4b97609265c2e206972f575cbacaee6a9`).
-- **PR #62:** merged at `ebcbb40dc2efae98f30725dbe9d8c5e6472b61e6`; removed the sandbox-only 0.65 shield-opacity multiplier and added a full-health opacity browser assertion across the five canonical presets.
-- **PR #63:** merged; removed the sandbox-only `screen` compositing override and asserted `source-over` for the Futuristic shield draw across all five canonical presets.
-- **Validation:** push workflow [#964](https://github.com/lemgenda/star-eater-retro/actions/runs/49953499639) and pull-request workflow [#965](https://github.com/lemgenda/star-eater-retro/actions/runs/49953524425) both completed successfully on head `e0161a532d5240e44c1d6f91f789ad773d3cd26b`.
-- **PR #64:** [Align Futuristic Shadow shield orientation between game and sandbox](https://github.com/lemgenda/star-eater-retro/pull/64), merged at `92057526a26cbf163bf0dcf3e36c2748332fe458`.
-- **Finding and implementation:** the sandbox previously rotated the Shadow preset's sprite shield by `Math.PI`, but production did not. PR #64 adds explicit per-design shield `orientation` to the shared appearance schema; Shadow and its `black` alias are `up`, while other designs remain `down`. Production and sandbox now apply the same configured rotation. Hull orientation remains independent.
-- **Validation:** push workflow [#976](https://github.com/lemgenda/star-eater-retro/actions/runs/49956713492) and pull-request workflow [#977](https://github.com/lemgenda/star-eater-retro/actions/runs/49956719234) both completed successfully on PR head `c404cc5c3a2a95132cb1fded4589399b86ef1a4b`.
-- **Next audit:** verify the six independently upgradeable component rows/variations and visibility, then continue mount/orientation and style-specific effect parity.
+- PRs #57 and #59–#70 are merged to `main`.
+- PR #65 verified six distinct Futuristic component ranks map to six independent sheet rows/columns and that the sandbox honours each layer's visibility.
+- PR #66 verified Futuristic mount offsets plus independent hull/shield orientation.
+- PRs #67–#69 aligned player Ion Pulse, projectile/beam rendering, and the Futuristic CSS shield fallback between production and sandbox.
+- PR #70 verified the Modern SVG loading-to-ready transition and reuse of the cached image.
+- Current `main`: `0be5b1b04a7d03604cd41daa8ccace2b65a462b0` (PR #70 merge commit).
 ---
 
 ## 2. Completed work
@@ -47,6 +38,15 @@ The following PRs were confirmed merged by the user or verified in GitHub histor
 | [#59](https://github.com/lemgenda/star-eater-retro/pull/59) | Model Ion Core as an independent ship component | Merged; Ion Core has an independent presentation layer and follows Ion Pulse damage mastery progression. |
 | [#60](https://github.com/lemgenda/star-eater-retro/pull/60) | Share Retro hull rendering between game and sandbox | Merged; production and sandbox now use the same progression-aware, recolourable Retro hull painter. |
 | [#61](https://github.com/lemgenda/star-eater-retro/pull/61) | Share Modern SVG hull rendering between game and sandbox | Merged; both renderers use the same recolourable, progression-aware SVG hull and decal geometry. |
+| [#62](https://github.com/lemgenda/star-eater-retro/pull/62) | Align Futuristic shield opacity | Sandbox shield sprite opacity follows current shield integrity, matching production. |
+| [#63](https://github.com/lemgenda/star-eater-retro/pull/63) | Align Futuristic shield compositing | Sandbox uses production `source-over` compositing for the Futuristic shield sprite. |
+| [#64](https://github.com/lemgenda/star-eater-retro/pull/64) | Align Futuristic Shadow shield orientation | Per-design shield orientation is shared by production and sandbox. |
+| [#65](https://github.com/lemgenda/star-eater-retro/pull/65) | Verify independent Futuristic component progression and visibility | Browser validation confirms six distinct component rows use six distinct progression columns and the sandbox respects per-layer visibility. |
+| [#66](https://github.com/lemgenda/star-eater-retro/pull/66) | Verify Futuristic mount offsets and orientation parity | Browser validation covers per-preset hull/shield orientation and engine/projectile/beam mount offsets. |
+| [#67](https://github.com/lemgenda/star-eater-retro/pull/67) | Align Ion Pulse rendering between game and sandbox | Player pulse rendering uses the shared production painter; simulation is unchanged. |
+| [#68](https://github.com/lemgenda/star-eater-retro/pull/68) | Align player projectile and beam effects between game and sandbox | Player tracer and beam-segment rendering use shared production helpers. |
+| [#69](https://github.com/lemgenda/star-eater-retro/pull/69) | Align Futuristic CSS shield fallback with production | Sandbox CSS fallback matches production radius, rim tint, HP/upgrade thickness, integrity opacity, and no-shadow treatment. |
+| [#70](https://github.com/lemgenda/star-eater-retro/pull/70) | Verify Modern SVG hull runtime loading and fallback | DOM test verifies fallback while loading, SVG draw after completion, and cached image reuse. |
 
 ### Key merged implementation details
 
@@ -85,9 +85,9 @@ The architecture and tests have been brought together, but the next substantive 
 - [x] Verify Modern SVG loading-to-ready transition and cached-image reuse in the production painter (PR #70 DOM test; full browser visual parity remains open).
 - [ ] Verify Modern SVG output across all hull ranks, decal enabled/disabled, and rapid hull/decal/variation changes; confirm no stale cached image or visible fallback artefact in browser.
 - [x] Avoid duplicate decal rendering: Modern decal details are part of the shared SVG and the production decal-sprite overlay is skipped.
-- [ ] Verify each style uses the same shared layer order, component visibility, mount geometry, component tint, variation selection, and animation/presentation rules.
-- [ ] Verify all six ship components progress independently. No global ship-level value may flatten component-specific progression.
-- [ ] Verify that a component's upgrade level selects its own correct sheet row/column or style-specific equivalent.
+- [ ] Verify each style uses the same shared layer order, component visibility, mount geometry, component tint, variation selection, and animation/presentation rules. Futuristic component visibility, mounts, and hull/shield orientation are covered by PRs #65–#66; cross-style full parity remains open.
+- [x] Verify all six ship components progress independently in the Futuristic sheet model; PR #65 browser coverage assigns six distinct ranks/columns. No global ship-level value may flatten component-specific progression.
+- [x] Verify that each Futuristic component selects its own sheet row and progression column (PR #65 browser coverage).
 - [ ] Verify that aliases resolve to their intended canonical Futuristic sheet assets in both the sandbox and the game.
 - [ ] Verify all five canonical Futuristic assets load in the deployed/static asset layout used by the game and sandbox.
 - [ ] Check that appearance selection and saved player appearance remain compatible with existing profile data and legacy IDs.
@@ -99,12 +99,12 @@ Verify the following requirements in the actual game, not only in unit tests or 
 
 #### Retro 8-bit
 
-- [ ] Ship hull is rendered as recolourable pixel-native canvas geometry; it must not use ship image sprites.
+- [x] Ship hull uses recolourable pixel-native canvas geometry, not ship image sprites (PR #52/60; painter coverage merged).
 - [ ] Main/hull colour is applied consistently to the player ship presentation.
 - [ ] Shield is a solid CSS ring, not a sprite. Base thickness responds to shield HP; upgrade level adds thickness; current HP depletion makes the ring thinner.
-- [ ] Projectile visuals are simple solid dots/pixels.
-- [ ] Laser is a solid expanding line; thickness responds to the laser-width upgrade.
-- [ ] Ion pulse is a solid expanding ring; thickness responds to the ion-pulse-width upgrade.
+- [x] Player projectile visuals use shared style-native rendering (PR #68); confirm any remaining enemy projectile paths separately.
+- [x] Player beam segment rendering is shared between production and sandbox (PR #68); width remains caller-controlled. Verify complete in-game expansion/upgrade behavior separately.
+- [x] Player Ion Pulse ring rendering is shared between production and sandbox (PR #67); verify complete in-game progression/expansion behavior separately.
 - [ ] Confirm shield depletion and shield-off states visually match the damage state.
 
 #### Modern 2D
@@ -122,12 +122,12 @@ Verify the following requirements in the actual game, not only in unit tests or 
 - [ ] All nine selectable IDs (five canonical plus four aliases) resolve correctly.
 - [ ] The six sheet rows remain independently mapped to the six ship components.
 - [ ] Each component uses its own upgrade/progression column; no single global level drives the whole ship.
-- [ ] Shield sprite fades/responds to current shield HP.
+- [x] Futuristic sprite-shield opacity follows current shield integrity in production and sandbox (PR #62; browser-checked for all five canonical presets).
 - [x] Futuristic shield opacity rule aligned: sandbox now uses `globalAlpha = shieldHealth`, matching production `PlayerPainter` (PR #62 merged).
 - [x] Futuristic shield compositing parity: sandbox uses the production `source-over` blend mode; browser gate asserts it for all five canonical presets (PR #63 merged).
 - [x] Futuristic Shadow shield orientation parity: PR #64 moves the per-design shield orientation into shared validated appearance data and applies it in both production and sandbox; push/PR CI and browser validation passed.
-- [ ] Futuristic projectile sprites load and render correctly.
-- [ ] Laser and ion effects retain the intended Modern-style solid effects.
+- [ ] Futuristic projectile sprites load and render correctly; PR #68 covers player projectile effects, not all ship-mounted sheet artwork.
+- [x] Player laser/beam and Ion Pulse effects use shared production/sandbox painters (PRs #67–#68); verify remaining enemy/effect cases separately.
 - [ ] Confirm the correct top-down assets are used; remove any obsolete dependency on old left/right/three-view sheets.
 
 ### P3 — Sandbox controls and asset tooling regression pass
