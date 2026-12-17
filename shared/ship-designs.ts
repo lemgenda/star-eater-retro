@@ -24,7 +24,10 @@ export function canonicalFuturisticShipDesign(design: string | null): CanonicalF
   if ((CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS as readonly string[]).includes(design)) {
     return design as CanonicalFuturisticShipDesign;
   }
-  return FUTURISTIC_SHIP_DESIGN_ALIASES[design as keyof typeof FUTURISTIC_SHIP_DESIGN_ALIASES] ?? null;
+  if (Object.hasOwn(FUTURISTIC_SHIP_DESIGN_ALIASES, design)) {
+    return FUTURISTIC_SHIP_DESIGN_ALIASES[design as keyof typeof FUTURISTIC_SHIP_DESIGN_ALIASES];
+  }
+  return null;
 }
 
 export const DEFAULT_FUTURISTIC_SHIP_DESIGN: CanonicalFuturisticShipDesign = 'hunter';
