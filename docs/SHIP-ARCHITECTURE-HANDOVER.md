@@ -299,3 +299,10 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - PR #65 remains draft and unmerged until push and pull-request workflows both pass, including the browser gate.
 
 - Follow-up CI runs #984 (push) and #985 (pull request) both passed Playwright installation and the test suite but stopped at the same remaining MD012 issue at line 294 (an extra blank line before this validation-attempt heading). Removed that final duplicate blank line in commit `94292225808edf6bef963a7d2381ff03ad880bd5`; both workflows must be rerun on the new head, and browser-gate status remains unverified until they complete.
+
+### 2026-12-17 — PR #65 merged; six-component progression/visibility audit closed
+
+- PR #65 ([Verify independent Futuristic component progression and visibility](https://github.com/lemgenda/star-eater-retro/pull/65)) merged to `main` at merge commit `f4011d6e4ba221ffab93d09b9eddac179f854a09`; PR head was `4856e285a61a242d45945949b5f3b58efad09d80`.
+- Push workflow [#49959720632](https://github.com/lemgenda/star-eater-retro/actions/runs/49959720632) and pull-request workflow [#49959728815](https://github.com/lemgenda/star-eater-retro/actions/runs/49959728815) both completed successfully on the exact PR head. The browser gate passed; PR #65 is merged, not draft or pending.
+- The branch now verifies six independently ranked Futuristic component rows through distinct, stable source columns and makes sandbox sheet rendering honor each component's shared visibility flag. The earlier red attempts (#982–#985) were superseded by the successful final runs; their lint and runner issues are resolved.
+- Next audit: compare production and sandbox Futuristic mount geometry, per-design sheet orientation, and preset-specific offsets. Trace the shared appearance/mount schema and both draw paths, then add focused tests/browser assertions for parity. Keep this as a separate narrow branch/PR; do not merge without explicit user approval.
