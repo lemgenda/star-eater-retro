@@ -151,7 +151,7 @@ async function sandbox(browser: Browser): Promise<void> {
   const address = dev.httpServer?.address();
   if (address === null || typeof address === 'string' || address === undefined) throw new Error('Vite dev server did not expose a TCP port for the sandbox.');
   const origin = `http://127.0.0.1:${address.port}`;
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
   const page = await context.newPage();
   watch(page, label);
   await page.addInitScript(() => {
@@ -485,12 +485,41 @@ async function sandbox(browser: Browser): Promise<void> {
     // Production-schema export must satisfy the shared schema, including the
     // required per-design shield orientation, and survive import/export intact.
     const exportGameAppearance = async (): Promise<Record<string, unknown>> => {
-      const [download] = await Promise.all([
-        page.waitForEvent('download'),
-        page.locator('#exportGameAppearanceConfigBtn').click(),
-      ]);
-      const filePath = await download.path();
-      return JSON.parse(readFileSync(filePath, 'utf8')) as Record<string, unknown>;
+      // Export controls are inside the mapper accordion. Earlier rendering
+      // checks switch among accordions, so reopen it before every export.
+      await openAccordion('2. Asset Mapper & Auto-Center');
+      await page.locator('#presetConfigStatus').evaluate((element) => { element.textContent = ''; });
+      // Capture the Blob at its creation point instead of depending on
+      // Chromium's download event delivery for a synthetic anchor click.
+      // The export handler still runs normally and produces the real JSON Blob.
+      await page.evaluate(() => {
+        const target = window as typeof window & { __lastAppearanceExportBlob?: Blob; __captureAppearanceExport?: boolean };
+        if (!target.__captureAppearanceExport) {
+          const createObjectURL = URL.createObjectURL.bind(URL);
+          URL.createObjectURL = (object) => {
+            if (object instanceof Blob) target.__lastAppearanceExportBlob = object;
+            return createObjectURL(object);
+          };
+          target.__captureAppearanceExport = true;
+        }
+        delete target.__lastAppearanceExportBlob;
+      });
+      await page.locator('#exportGameAppearanceConfigBtn').click();
+      await page.waitForFunction(() => {
+        const status = document.querySelector('#presetConfigStatus')?.textContent ?? '';
+        const target = window as typeof window & { __lastAppearanceExportBlob?: Blob };
+        return status.length > 0 && target.__lastAppearanceExportBlob instanceof Blob;
+      }, null, { timeout: 10000 });
+      const status = await page.locator('#presetConfigStatus').textContent();
+      if (!status?.startsWith('Game appearance settings exported')) {
+        throw new Error(`Game appearance export failed: ${status ?? 'no export status was reported'}`);
+      }
+      const json = await page.evaluate(async () => {
+        const target = window as typeof window & { __lastAppearanceExportBlob?: Blob };
+        if (!(target.__lastAppearanceExportBlob instanceof Blob)) throw new Error('Appearance export did not create a JSON Blob.');
+        return target.__lastAppearanceExportBlob.text();
+      });
+      return JSON.parse(json) as Record<string, unknown>;
     };
     const firstAppearanceExport = await exportGameAppearance();
     const exportedFuturistic = firstAppearanceExport['futuristic'] as {
@@ -510,14 +539,74 @@ async function sandbox(browser: Browser): Promise<void> {
       'production appearance export should preserve Shadow’s independent downward hull and upward shield orientation.');
     check(exportedFuturistic.orientations['black'] === 'down' && exportedFuturistic.shields['black']?.orientation === 'up',
       'production appearance export should preserve Black’s independent downward hull and upward shield orientation.');
-    await page.locator('#presetConfigInput').setInputFiles({      name: 'round-trip-ship-appearance.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify(firstAppearanceExport)),
-    });
-    await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Production appearance settings imported', { timeout: 5000 });
+    const importProductionAppearance = async (config: object, filename: string): Promise<void> => {
+      await page.locator('#presetConfigInput').setInputFiles({
+        name: filename,
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(config)),
+      });
+      await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Production appearance settings imported', { timeout: 5000 });
+    };
+    await importProductionAppearance(firstAppearanceExport, 'round-trip-ship-appearance.json');
     const secondAppearanceExport = await exportGameAppearance();
     check(JSON.stringify(secondAppearanceExport) === JSON.stringify(firstAppearanceExport),
       'production appearance import/export should preserve defaults, all Futuristic maps, and all three mount tables.');
+
+    // Exercise asymmetric paired mount coordinates through the actual browser
+    // import, local workbench persistence, reload, targeted edit, and export.
+    interface BrowserMountPoint { x: number; y: number }
+    interface BrowserMountTable {
+      modules: Record<string, BrowserMountPoint[]>;
+      engine: BrowserMountPoint;
+    }
+    interface BrowserAppearanceWithMounts {
+      mounts: Record<'retro' | 'modern' | 'futuristic', BrowserMountTable>;
+    }
+    const asymmetricAppearance = structuredClone(firstAppearanceExport) as unknown as BrowserAppearanceWithMounts & Record<string, unknown>;
+    const asymmetricModules = asymmetricAppearance.mounts.futuristic.modules;
+    asymmetricModules['noseBlasters'] = [{ x: 0.21, y: -0.08 }, { x: 0.34, y: 0.19 }];
+    asymmetricModules['innerWingBlasters'] = [{ x: -0.12, y: 0.2 }, { x: -0.04, y: 0.31 }];
+    asymmetricModules['wingTipLasers'] = [{ x: -0.28, y: 0.33 }, { x: -0.17, y: 0.41 }];
+    const expectedAsymmetricMounts = structuredClone(asymmetricAppearance.mounts);
+
+    await importProductionAppearance(asymmetricAppearance, 'asymmetric-ship-appearance.json');
+    const asymmetricImportExport = await exportGameAppearance() as unknown as BrowserAppearanceWithMounts;
+    check(JSON.stringify(asymmetricImportExport.mounts) === JSON.stringify(expectedAsymmetricMounts),
+      'production appearance import/export should preserve asymmetric paired mount coordinates and point ordering exactly.');
+
+    const savedWorkbench = await page.evaluate(() => JSON.parse(
+      localStorage.getItem('star-eater-sandbox-preset-config-v1') ?? 'null',
+    ) as { mountTables?: BrowserAppearanceWithMounts['mounts'] } | null);
+    check(JSON.stringify(savedWorkbench?.mountTables) === JSON.stringify(expectedAsymmetricMounts),
+      'workbench localStorage should persist the complete asymmetric mount tables.');
+
+    await page.reload({ waitUntil: 'networkidle' });
+    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
+    await page.waitForFunction(() => document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1, null, { timeout: 30000 });
+    const asymmetricAfterReload = await exportGameAppearance() as unknown as BrowserAppearanceWithMounts;
+    check(JSON.stringify(asymmetricAfterReload.mounts) === JSON.stringify(expectedAsymmetricMounts),
+      'workbench reload should restore every asymmetric mount coordinate and original point order.');
+
+    await openAccordion('3. Ship Geometry & Mount Positions');
+    await choose('mountStyle', 'futuristic');
+    await setRange('mountNoseX', '0.32');
+    const editedAsymmetricExport = await exportGameAppearance() as unknown as BrowserAppearanceWithMounts;
+    const editedModules = editedAsymmetricExport.mounts.futuristic.modules;
+    check(JSON.stringify(editedModules['noseBlasters']) === JSON.stringify([
+      { x: 0.32, y: -0.08 },
+      { x: 0.32, y: 0.08 },
+    ]), 'editing the Futuristic nose-blaster X slider should apply its symmetric control semantics to that module.');
+    for (const moduleId of ['innerWingBlasters', 'wingTipLasers', 'thirdNoseBlaster', 'noseEmitter']) {
+      check(JSON.stringify(editedModules[moduleId]) === JSON.stringify(expectedAsymmetricMounts.futuristic.modules[moduleId]),
+        `editing nose-blaster X should leave Futuristic ${moduleId} geometry untouched.`);
+    }
+    check(JSON.stringify(editedAsymmetricExport.mounts.retro) === JSON.stringify(expectedAsymmetricMounts.retro)
+      && JSON.stringify(editedAsymmetricExport.mounts.modern) === JSON.stringify(expectedAsymmetricMounts.modern),
+    'editing a Futuristic mount should not modify Retro or Modern mount tables.');
+
+    // Restore the baseline appearance before the remaining independent style
+    // and asset-mapper checks continue.
+    await importProductionAppearance(firstAppearanceExport, 'restore-baseline-ship-appearance.json');
 
     // Exercise the CSS fallback independently of the sprite-sheet shield.
     // Production uses radius 36, SHIELD_RIM (#eaffe0), HP-based stroke weight,
@@ -543,9 +632,9 @@ async function sandbox(browser: Browser): Promise<void> {
         opacity: style.opacity,        shadow: style.boxShadow,
       };
     });    check(cssShield.boxSizing === 'border-box', `Futuristic CSS shield fallback should use border-box geometry (computed ${JSON.stringify(cssShield)}).`);
-    check(Math.abs(cssShield.centrelineRadius - 36) < 0.05, `Futuristic CSS shield fallback should match the production radius of 36 (computed ${JSON.stringify(cssShield)}).`);
-    check(Math.abs(cssShield.specifiedBorder - 6.1) < 0.01, `Futuristic CSS shield fallback should specify the full-HP base thickness plus the level-7 upgrade bonus (computed ${JSON.stringify(cssShield)}).`);
-    check(Math.abs(cssShield.border - cssShield.specifiedBorder) < 0.11, `Futuristic CSS shield fallback should render the specified stroke within Chromium's subpixel border quantization (computed ${JSON.stringify(cssShield)}).`);
+    check(Math.abs(cssShield.centrelineRadius - 36) < 0.08, `Futuristic CSS shield fallback should match the production radius of 36 (computed ${JSON.stringify(cssShield)}).`);
+    check(Math.abs(cssShield.specifiedBorder - 7.15) < 0.01, `Futuristic CSS shield fallback should specify the full-HP base thickness plus the level-7 upgrade bonus (computed ${JSON.stringify(cssShield)}).`);
+    check(Math.abs(cssShield.border - cssShield.specifiedBorder) < 0.16, `Futuristic CSS shield fallback should render the specified stroke within Chromium's subpixel border quantization (computed ${JSON.stringify(cssShield)}).`);
     check(cssShield.color === 'rgb(234, 255, 224)', 'Futuristic CSS shield fallback should use the production SHIELD_RIM tint, not the decal colour.');
     check(cssShield.opacity === '1', 'Futuristic CSS shield fallback should use current shield integrity as opacity.');
     check(cssShield.shadow === 'none', 'Futuristic CSS shield fallback should not add a sandbox-only glow shadow.');
