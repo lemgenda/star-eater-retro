@@ -182,7 +182,7 @@ async function sandbox(browser: Browser): Promise<void> {
     };
     proto.drawImage = function (image: CanvasImageSource, ...args: number[]) {
       if (image instanceof HTMLCanvasElement) {
-        const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[]; __shipDrawSourceY?: number[]; __shipDrawSourceX?: number[]; __shipDrawCompositeOperations?: GlobalCompositeOperation[] };
+        const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[]; __shipDrawSourceY?: number[]; __shipDrawSourceX?: number[]; __shipDrawDestinationX?: number[]; __shipDrawDestinationY?: number[]; __shipDrawDestinationW?: number[]; __shipDrawDestinationH?: number[]; __shipDrawCompositeOperations?: GlobalCompositeOperation[] };
         const rotations = target.__shipDrawRotations ?? [];
         rotations.push(turns.get(this) ?? 0);
         if (rotations.length > 1200) rotations.splice(0, rotations.length - 1200);
@@ -208,6 +208,22 @@ async function sandbox(browser: Browser): Promise<void> {
         sourceX.push(args.length >= 8 ? (args[0] ?? 0) : 0);
         if (sourceX.length > 1200) sourceX.splice(0, sourceX.length - 1200);
         target.__shipDrawSourceX = sourceX;
+        const destinationX = target.__shipDrawDestinationX ?? [];
+        destinationX.push(args.length >= 8 ? (args[4] ?? 0) : 0);
+        if (destinationX.length > 1200) destinationX.splice(0, destinationX.length - 1200);
+        target.__shipDrawDestinationX = destinationX;
+        const destinationY = target.__shipDrawDestinationY ?? [];
+        destinationY.push(args.length >= 8 ? (args[5] ?? 0) : 0);
+        if (destinationY.length > 1200) destinationY.splice(0, destinationY.length - 1200);
+        target.__shipDrawDestinationY = destinationY;
+        const destinationW = target.__shipDrawDestinationW ?? [];
+        destinationW.push(args.length >= 8 ? (args[6] ?? 0) : 0);
+        if (destinationW.length > 1200) destinationW.splice(0, destinationW.length - 1200);
+        target.__shipDrawDestinationW = destinationW;
+        const destinationH = target.__shipDrawDestinationH ?? [];
+        destinationH.push(args.length >= 8 ? (args[7] ?? 0) : 0);
+        if (destinationH.length > 1200) destinationH.splice(0, destinationH.length - 1200);
+        target.__shipDrawDestinationH = destinationH;
         const composites = target.__shipDrawCompositeOperations ?? [];
         composites.push(this.globalCompositeOperation);
         if (composites.length > 1200) composites.splice(0, composites.length - 1200);
@@ -272,6 +288,13 @@ async function sandbox(browser: Browser): Promise<void> {
     // Only one sidebar accordion can be open at a time. Return to the style
     // controls; drones are gone, so the full-health baseline remains stable.
     await page.locator('.acc-head').filter({ hasText: '1. Style, Colors & 0G Physics' }).click();
+    // The sandbox mount-geometry selector is intentionally independent of
+    // visual style. Match production's Futuristic mount table for this parity
+    // pass rather than leaving the sandbox's Retro default selected.
+    await openAccordion('3. Ship Geometry & Mount Positions');
+    await choose('mountStyle', 'futuristic');
+    check((await page.locator('#mountStyle').inputValue()) === 'futuristic', 'Futuristic sheet parity checks must use the Futuristic mount table.');
+
     // Use six deliberately different ranks so the browser gate proves that
     // each sheet row selects its own component's progression column.
     await setUpgrade('4. Core Ship Modules', 'engine', '2');
@@ -296,27 +319,31 @@ async function sandbox(browser: Browser): Promise<void> {
       await openAccordion('2. Asset Mapper & Auto-Center');
       // Drones and enemy projectiles were cleared above, so shield HP remains
       // at the repaired baseline throughout the preset loop.
-      await choose('orientation', orientation);
+      check((await page.locator('#orientation').inputValue()) === orientation, `${preset} hull orientation should load from its own preset settings.`);
       await setRange('shieldY', preset === 'hunter' ? '12' : '0');
       await setRange('shieldScale', preset === 'striker' ? '160' : '145');
       await page.locator('#showCrosshair').setChecked(preset === 'shadow');
       await page.locator('#orientation').dispatchEvent('change');
       await page.evaluate(() => {
-        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawSourceX: number[]; __shipDrawCompositeOperations: GlobalCompositeOperation[] };
+        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawSourceX: number[]; __shipDrawDestinationX: number[]; __shipDrawDestinationY: number[]; __shipDrawDestinationW: number[]; __shipDrawDestinationH: number[]; __shipDrawCompositeOperations: GlobalCompositeOperation[] };
         target.__shipDrawRotations.length = 0;
         target.__shipDrawAlphas.length = 0;
         target.__shipDrawSources.length = 0;
         target.__shipDrawSourceY.length = 0;
         target.__shipDrawSourceX.length = 0;
+        target.__shipDrawDestinationX.length = 0;
+        target.__shipDrawDestinationY.length = 0;
+        target.__shipDrawDestinationW.length = 0;
+        target.__shipDrawDestinationH.length = 0;
         target.__shipDrawCompositeOperations.length = 0;
       });
       await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6);
       const draws = await page.evaluate(() => {
-        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawSourceX: number[]; __shipDrawCompositeOperations: GlobalCompositeOperation[] };
-        const groups = new Map<number, { x: number; y: number; alpha: number; composite: GlobalCompositeOperation; rotation: number }[]>();
+        const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawSourceX: number[]; __shipDrawDestinationX: number[]; __shipDrawDestinationY: number[]; __shipDrawDestinationW: number[]; __shipDrawDestinationH: number[]; __shipDrawCompositeOperations: GlobalCompositeOperation[] };
+        const groups = new Map<number, { x: number; y: number; dx: number; dy: number; dw: number; dh: number; alpha: number; composite: GlobalCompositeOperation; rotation: number }[]>();
         target.__shipDrawSources.forEach((source, index) => {
           const values = groups.get(source) ?? [];
-          values.push({ x: target.__shipDrawSourceX[index] ?? 0, y: target.__shipDrawSourceY[index] ?? 0, alpha: target.__shipDrawAlphas[index] ?? 0, composite: target.__shipDrawCompositeOperations[index] ?? 'source-over', rotation: target.__shipDrawRotations[index] ?? 0 });
+          values.push({ x: target.__shipDrawSourceX[index] ?? 0, y: target.__shipDrawSourceY[index] ?? 0, dx: target.__shipDrawDestinationX[index] ?? 0, dy: target.__shipDrawDestinationY[index] ?? 0, dw: target.__shipDrawDestinationW[index] ?? 0, dh: target.__shipDrawDestinationH[index] ?? 0, alpha: target.__shipDrawAlphas[index] ?? 0, composite: target.__shipDrawCompositeOperations[index] ?? 'source-over', rotation: target.__shipDrawRotations[index] ?? 0 });
           groups.set(source, values);
         });
         const sheetDraws = [...groups.values()].sort((a, b) => b.length - a.length)[0] ?? [];
@@ -324,8 +351,11 @@ async function sandbox(browser: Browser): Promise<void> {
         const shieldY = rows[1];
         const shieldDraws = sheetDraws.filter((draw) => draw.y === shieldY);
         const rowColumns = rows.map((y) => [...new Set(sheetDraws.filter((draw) => draw.y === y).map((draw) => draw.x))]);
-        return { rotations: target.__shipDrawRotations.slice(-6), shieldAlphas: shieldDraws.map((draw) => draw.alpha), shieldComposites: shieldDraws.map((draw) => draw.composite), shieldRotations: shieldDraws.map((draw) => draw.rotation), sheetRowCount: rows.length, rowColumns };
+        const rowDestinations = rows.map((y) => sheetDraws.filter((draw) => draw.y === y).at(-1) ?? null);
+        return { rotations: target.__shipDrawRotations.slice(-6), shieldAlphas: shieldDraws.map((draw) => draw.alpha), shieldComposites: shieldDraws.map((draw) => draw.composite), shieldRotations: shieldDraws.map((draw) => draw.rotation), sheetRowCount: rows.length, rowColumns, rowDestinations };
       });
+      const expectedHullRotation = orientation === 'up' ? 2 : 1;
+      check(draws.rowDestinations[0]?.rotation === expectedHullRotation, `${preset} hull sprite should follow its own configured orientation.`);
       check(draws.rotations.length === 6, `${preset} should compose all six independently upgradeable ship layers.`);
       check(draws.sheetRowCount === 6, `${preset} should draw all six distinct ship-sheet component rows.`);
       check(draws.rowColumns.length === 6 && draws.rowColumns.every((columns) => columns.length === 1), `${preset} should keep one stable progression column per component row.`);
@@ -334,6 +364,61 @@ async function sandbox(browser: Browser): Promise<void> {
       check(draws.shieldComposites.length > 0 && draws.shieldComposites.every((composite) => composite === 'source-over'), `${preset} shield sprite should use normal source-over compositing like the production renderer.`);
       const expectedShieldRotation = preset === 'shadow' ? 2 : 1;
       check(draws.shieldRotations.length > 0 && draws.shieldRotations.every((rotation) => rotation === expectedShieldRotation), `${preset} shield sprite should follow its configured orientation independently of the hull.`);
+      if (preset === 'hunter') {
+        // Perturb the Futuristic mount anchors and verify that the rendered
+        // engine/projectile/beam sheet destinations move by the expected
+        // (-y, x) transform. This catches stale or wrong-style mount tables.
+        const original = {
+          engineX: await page.locator('#mountEngineX').inputValue(),
+          engineY: await page.locator('#mountEngineY').inputValue(),
+          noseX: await page.locator('#mountNoseX').inputValue(),
+          emitterX: await page.locator('#mountEmitterX').inputValue(),
+        };
+        await setRange('mountEngineX', '-0.16');
+        await setRange('mountEngineY', '0.10');
+        await setRange('mountNoseX', '0.32');
+        await setRange('mountEmitterX', '0.50');
+        await page.evaluate(() => {
+          const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawSourceX: number[]; __shipDrawDestinationX: number[]; __shipDrawDestinationY: number[]; __shipDrawDestinationW: number[]; __shipDrawDestinationH: number[]; __shipDrawCompositeOperations: GlobalCompositeOperation[] };
+          target.__shipDrawRotations.length = 0;
+          target.__shipDrawAlphas.length = 0;
+          target.__shipDrawSources.length = 0;
+          target.__shipDrawSourceY.length = 0;
+          target.__shipDrawSourceX.length = 0;
+          target.__shipDrawDestinationX.length = 0;
+          target.__shipDrawDestinationY.length = 0;
+          target.__shipDrawDestinationW.length = 0;
+          target.__shipDrawDestinationH.length = 0;
+          target.__shipDrawCompositeOperations.length = 0;
+        });
+        await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6, null, { timeout: 5000 });
+        const moved = await page.evaluate(() => {
+          const target = window as unknown as { __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawDestinationX: number[]; __shipDrawDestinationY: number[]; __shipDrawDestinationW: number[]; __shipDrawDestinationH: number[] };
+          const groups = new Map<number, { y: number; dx: number; dy: number; dw: number; dh: number }[]>();
+          target.__shipDrawSources.forEach((source, index) => {
+            const values = groups.get(source) ?? [];
+            values.push({ y: target.__shipDrawSourceY[index] ?? 0, dx: target.__shipDrawDestinationX[index] ?? 0, dy: target.__shipDrawDestinationY[index] ?? 0, dw: target.__shipDrawDestinationW[index] ?? 0, dh: target.__shipDrawDestinationH[index] ?? 0 });
+            groups.set(source, values);
+          });
+          const sheetDraws = [...groups.values()].sort((a, b) => b.length - a.length)[0] ?? [];
+          const rows = [...new Set(sheetDraws.map((draw) => draw.y))].sort((a, b) => a - b);
+          return rows.map((y) => sheetDraws.filter((draw) => draw.y === y).at(-1) ?? null);
+        });
+        const baseline = draws.rowDestinations;
+        const hullSize = (baseline[2]?.dw ?? 0) / 0.62;
+        const close = (actual: number, expected: number): boolean => Math.abs(actual - expected) < 0.15;
+        check(baseline.length === 6 && moved.length === 6 && hullSize > 0, 'Futuristic mount-offset probe should capture all six sheet rows.');
+        if (baseline[2] != null && moved[2] != null && baseline[3] != null && moved[3] != null && baseline[4] != null && moved[4] != null) {
+          check(close(moved[2].dx - baseline[2].dx, -0.10 * hullSize), 'Futuristic engine mount Y should shift the engine sheet layer along canvas X.');
+          check(close(moved[2].dy - baseline[2].dy, 0.20 * hullSize), 'Futuristic engine mount X should shift the engine sheet layer along canvas Y.');
+          check(close(moved[3].dy - baseline[3].dy, 0.10 * hullSize), 'Futuristic nose-blaster mount X should shift the projectile sheet layer along canvas Y.');
+          check(close(moved[4].dy - baseline[4].dy, 0.10 * hullSize), 'Futuristic nose-emitter mount X should shift the beam sheet layer along canvas Y.');
+        }
+        await setRange('mountEngineX', original.engineX);
+        await setRange('mountEngineY', original.engineY);
+        await setRange('mountNoseX', original.noseX);
+        await setRange('mountEmitterX', original.emitterX);
+      }
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
 
       check((await page.locator('#telemetry').textContent())?.includes('View: TOP-DOWN') === true, `${preset} should render the single top-down sheet while banking.`);
