@@ -291,7 +291,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Commit `6ae1e7b3b26706ba5a7d9652af61b807748f588e` updates the sandbox Futuristic painter to honor each shared presentation layer's `visible` property for engine, hull, projectile weapon, beam weapon, ion core, and shield. This matches production's visibility-gated drawing contract; the current builder keeps engine/hull/ion core visible and sandbox keeps its projectile/beam systems installed.
 - Pending validation: run the complete push and pull-request workflows against the final branch head, inspect browser-gate failures at their root cause, and do not call the branch green until both pass.
 
-
 ### 2026-12-17 — PR #65 first validation attempt: red
 
 - Push workflow [#982](https://github.com/lemgenda/star-eater-retro/actions/runs/49958163096) reached `npm run validate:all` and failed only at Markdown lint: `docs/SHIP-ARCHITECTURE-HANDOVER.md` had MD012 duplicate-blank-line errors at lines 276 and 288. The validation run did not establish the browser gate result.
