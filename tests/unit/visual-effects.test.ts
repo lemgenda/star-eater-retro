@@ -115,7 +115,7 @@ describe('shared player weapon effects', () => {
     const ctx = {
       save: () => undefined,
       restore: () => undefined,
-      set fillStyle(value: string) { void value; },
+      fillStyle: '',
       fillRect: (x: number, y: number, w: number, h: number) => rects.push([x, y, w, h]),
     } as unknown as CanvasRenderingContext2D;
     drawPlayerShot(ctx, { pos: { x: 20, y: 30 }, vel: { x: 3, y: 4 } }, null, 'retro', 44);
