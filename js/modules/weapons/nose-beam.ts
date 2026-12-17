@@ -26,6 +26,8 @@ export interface BeamSegment {
   readonly width: number;
   readonly damagePerSecond: number;
   readonly energyUse: number;
+  /** Render-only opacity for the post-fire power-down sweep. */
+  readonly opacity?: number;
 }
 
 const playing = (world: World): boolean => world.flow.phase === 'active' || world.flow.phase === 'bossFight';
@@ -38,13 +40,19 @@ export function resetBeam(beam: NoseBeamState): void {
   beam.status = 'ready';
   beam.timer = 0;
   beam.dual = false;
+  beam.powerDown = 0;
 }
 
-function segment(world: World, stats: BeamStats, mount: ShipMount): BeamSegment {
+function segment(
+  world: World,
+  stats: BeamStats,
+  mount: ShipMount,
+  angle = world.player.facing,
+  reach = Math.min(stats.range, stats.reachSpeed * world.run.arsenal.beam.timer),
+): BeamSegment {
   const p = world.player;
-  const reach = Math.min(stats.range, stats.reachSpeed * world.run.arsenal.beam.timer);
-  const dir = fromAngle(p.facing);
-  const from = shipMountToArena(p.pos, p.facing, world.config.rules.player.size, mount);
+  const dir = fromAngle(angle);
+  const from = shipMountToArena(p.pos, angle, world.config.rules.player.size, mount);
   return {
     from,
     to: add(from, scale(dir, reach)),
@@ -144,13 +152,28 @@ function clippedSegment(world: World, s: BeamSegment): BeamSegment {
   } };
 }
 
-/** The live beams: one nose beam initially, replaced by two wing-tip beams at Dual Laser. */
-export function beamSegments(world: World): BeamSegment[] {
+/**
+ * Live beams and the rank-10 visual power-down. The latter is cosmetic only:
+ * two wing beams sweep in opposite directions, symmetrically toward the rear.
+ */
+export function beamSegments(world: World, reducedMotion = false): BeamSegment[] {
   const beam = world.run.arsenal.beam;
+  const mounts = shipAppearanceConfig.mounts.retro.modules;
+  if (beam.powerDown > 0 && beam.dual) {
+    const sweep = world.config.arsenal.noseBeam.rearSweep;
+    const progress = Math.max(0, Math.min(1, 1 - beam.powerDown / sweep.seconds));
+    const angle = reducedMotion ? 0 : progress * sweep.degrees * Math.PI / 180;
+    const opacity = 1 - progress;
+    const stats = wingBeamStats(world);
+    return mounts.wingTipLasers.map((mount, index) => {
+      const direction = index === 0 ? -1 : 1;
+      const facing = world.player.facing + direction * angle;
+      return clippedSegment(world, { ...segment(world, stats, mount, facing, stats.range), opacity });
+    });
+  }
   if (beam.status !== 'firing') return [];
   // Gameplay uses the shared physical mount anchors. The style tables currently
   // share these positions; style-specific artwork may still render them differently.
-  const mounts = shipAppearanceConfig.mounts.retro.modules;
   const raw = beam.dual
     ? mounts.wingTipLasers.map((mount) => segment(world, wingBeamStats(world), mount))
     : [segment(world, beamStats(world), mounts.noseEmitter[0] ?? { x: 0.4, y: 0 })];
@@ -177,7 +200,10 @@ function endSweep(world: World): void {
   const stats = beamStats(world);
   const overheated = world.rng.chance(stats.overheatChance);
   const lock = overheated ? world.config.arsenal.noseBeam.overheatLock : 1;
-  world.run.arsenal.beam.dual = false;
+  const beam = world.run.arsenal.beam;
+  const rearSweep = beam.dual && hasMilestone(world, 'beamEnergy', 'rearSweep');
+  beam.powerDown = rearSweep ? world.config.arsenal.noseBeam.rearSweep.seconds : 0;
+  if (!rearSweep) beam.dual = false;
   setStatus(world, overheated ? 'locked' : 'cooldown', stats.cooldown * lock, overheated);
 }
 
@@ -209,9 +235,13 @@ function fireTick(world: World, dt: number): void {
 export const noseBeamSystem: System = {
   id: 'noseBeam',
   update(world, dt) {
-    if (!hasNoseBeam(world)) return;
     const a = world.run.arsenal;
     const beam = a.beam;
+    if (beam.powerDown > 0) {
+      beam.powerDown = Math.max(0, beam.powerDown - dt);
+      if (beam.powerDown === 0) beam.dual = false;
+    }
+    if (!hasNoseBeam(world)) return;
     // The reactor charges between sweeps, so an empty cell ends a sweep.
     if (playing(world) && beam.status !== 'firing') runReactor(world, dt);
     if (beam.status === 'cooldown' || beam.status === 'locked') {

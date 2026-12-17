@@ -8,7 +8,7 @@ import { recordUse } from '../../js/modules/mastery/mastery-tracker.ts';
 import { grantReward } from '../../js/modules/powerups/powerup-system.ts';
 import { campaignEnd } from '../../js/modules/progression/level-planner.ts';
 import { addEnergy, runReactor } from '../../js/modules/weapons/energy-cell.ts';
-import { beamSegments, hasNoseBeam, noseBeamSystem } from '../../js/modules/weapons/nose-beam.ts';
+import { beamSegments, hasNoseBeam, noseBeamSystem, resetBeam } from '../../js/modules/weapons/nose-beam.ts';
 import { beamStats } from '../../js/modules/weapons/weapon-stats.ts';
 import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
 import { shipMountToArena } from '../../shared/ship-mount-geometry.ts';
@@ -216,6 +216,72 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(beams.map((beam) => beam.from)).toEqual(wingMounts.map((mount) =>
       shipMountToArena(w.player.pos, w.player.facing, w.config.rules.player.size, mount),
     ));
+  });
+
+  it('sweeps the two rank-10 wing beams symmetrically rearward after firing stops', () => {
+    const w = endlessWorld();
+    recordUse(w, 'beamEnergy', beamRules.stats.damagePerSecond.milestone);
+    expect(w.run.mastery.badges.has('DualLaser')).toBe(true);
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    expect(w.run.arsenal.beam.dual).toBe(true);
+    const target = enemyAhead(w, 120);
+    const targetHp = target.hp;
+    const energyBeforePowerDown = w.run.arsenal.energy;
+    hold(w, false);
+    noseBeamSystem.update(w, 0.1);
+    expect(w.run.arsenal.beam).toMatchObject({ status: 'cooldown', powerDown: 1, dual: true });
+    const initial = beamSegments(w);
+    expect(initial).toHaveLength(2);
+    const initialAngles = initial.map(s => Math.atan2(s.to.y - s.from.y, s.to.x - s.from.x));
+    noseBeamSystem.update(w, 0.5);
+    expect(target.hp).toBe(targetHp);
+    expect(w.run.arsenal.energy).toBeGreaterThanOrEqual(energyBeforePowerDown);
+    const halfway = beamSegments(w);
+    const halfwayAngles = halfway.map(s => Math.atan2(s.to.y - s.from.y, s.to.x - s.from.x));
+    const [initialLeft, initialRight] = initialAngles;
+    const [halfwayLeft, halfwayRight] = halfwayAngles;
+    if (initialLeft === undefined || initialRight === undefined || halfwayLeft === undefined || halfwayRight === undefined) {
+      throw new Error('Expected both wing-beam sweep angles');
+    }
+    const delta = 50 * Math.PI / 180;
+    expect(halfwayLeft - initialLeft).toBeCloseTo(-delta);
+    expect(halfwayRight - initialRight).toBeCloseTo(delta);
+    expect(halfway.every(s => s.opacity === 0.5)).toBe(true);
+    const reduced = beamSegments(w, true);
+    const reducedAngles = reduced.map(s => Math.atan2(s.to.y - s.from.y, s.to.x - s.from.x));
+    const [reducedLeft, reducedRight] = reducedAngles;
+    if (reducedLeft === undefined || reducedRight === undefined) throw new Error('Expected both reduced-motion wing beams');
+    expect(reducedLeft).toBeCloseTo(w.player.facing);
+    expect(reducedRight).toBeCloseTo(w.player.facing);
+    expect(reduced.every(s => s.opacity === 0.5)).toBe(true);
+    noseBeamSystem.update(w, 0.5);
+    expect(w.run.arsenal.beam).toMatchObject({ powerDown: 0, dual: false });
+    expect(beamSegments(w)).toHaveLength(0);
+  });
+
+  it('cancels the post-fire sweep when the beam state is reset', () => {
+    const w = endlessWorld();
+    recordUse(w, 'beamEnergy', beamRules.stats.damagePerSecond.milestone);
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    hold(w, false);
+    noseBeamSystem.update(w, 0.1);
+    expect(w.run.arsenal.beam.powerDown).toBe(1);
+    resetBeam(w.run.arsenal.beam);
+    expect(w.run.arsenal.beam).toMatchObject({ status: 'ready', timer: 0, dual: false, powerDown: 0 });
+    expect(beamSegments(w)).toHaveLength(0);
+  });
+
+  it('does not run the rear sweep before the rank-10 milestone', () => {
+    const w = endlessWorld();
+    recordUse(w, 'beamEnergy', (beamRules.stats.damagePerSecond.milestone * 8) / 10);
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    hold(w, false);
+    noseBeamSystem.update(w, 0.1);
+    expect(w.run.arsenal.beam.powerDown).toBe(0);
+    expect(beamSegments(w)).toHaveLength(0);
   });
 
   it('stops at the first enemy and reaches the next target after it is gone', () => {

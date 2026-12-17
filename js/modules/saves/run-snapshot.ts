@@ -194,7 +194,7 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
     alienLaser,
     cooldown: 0,
     unlockTimer: null,
-    beam: { status: 'ready', timer: 0, dual: false },
+    beam: { status: 'ready', timer: 0, dual: false, powerDown: 0 },
   };
   const table = newSpawnTable(config, mode);
   for (const [kind, clock] of Object.entries(snap.spawnTable.clocks)) {

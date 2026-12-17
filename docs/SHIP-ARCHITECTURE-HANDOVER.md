@@ -9,25 +9,18 @@
 
 ## 1. Current repository and audit status
 
-- **Active follow-up branch:** `fix/sandbox-beam-preview-parity`, based on main `8eddda462c6d1a31680ab7d350f1cbae19e12527`. It updates the sandbox beam preview to use configured mount anchors, mastery-driven reach growth, first-drone occlusion, and instant enemy-projectile clearing. Shared beam geometry helpers and unit/DOM contract tests are included. CI is pending; this is not yet a PR.
-- **PR #95 resolved:** production beams now clip against the nearest active environmental hazard or enemy/boss; damage only the first target; destroy enemy projectiles along the reached beam path without projectile occlusion; use configured nose/wing-tip mounts; and replace rather than add beam/blaster presentation mounts at progression milestones. The starter blaster mount is a single centre-nose point. This does not change StarBlaster projectile firing counts.
-- **Agreed beam behavior:** initial nose beam expands from its mount at mastery-driven `reachSpeed`; Dual Laser replaces it with two wing-tip beams; beam segments stop at the nearest enemy/boss or active environmental hazard; enemy projectiles are destroyed along the reached beam path but never block it. Crossing beams do not trigger any special interaction. The existing `rearSweep` config is a post-firing 100° / 1-second effect and must not be modelled as a third continuous forward beam. Production rear-sweep behavior remains open.
-- **Sandbox gap at PR #95 merge:** the preview used fixed reach, damaged all drones along the full segment, did not clear enemy projectiles, and used hardcoded beam origins. The active branch now addresses expansion, configured origins, first-drone clipping, and projectile clearing. The sandbox still has no environmental obstacle entities, so environmental-hazard occlusion is only covered by production combat tests at present.
-- **Active implementation:** `fix/sandbox-beam-preview-parity`, based on main `8eddda462c6d1a31680ab7d350f1cbae19e12527`. This branch is not yet a PR; verify CI against its final head before opening one.
-
-- **Current `main` at this audit:** `8eddda462c6d1a31680ab7d350f1cbae19e12527` (PR #95 merge commit).
-- **Latest completed ship audit:** PR #95 implements production beam occlusion/projectile clearing and replacement weapon progression; PR #94 reconciled the prior handover.
-- **PR #93 validation:** exact PR head `f7fdc75ed75d759acf1febf208cd6f7a1e28f1b9`; push CI [#50144531339](https://github.com/lemgenda/star-eater-retro/actions/runs/50144531339) and PR CI [#50144538414](https://github.com/lemgenda/star-eater-retro/actions/runs/50144538414) both passed on that exact head.
-- **PR #93 merge:** [PR #93](https://github.com/lemgenda/star-eater-retro/pull/93) merged at `bbfc9bd1fe29c2a2a76c8f41c8aa93fbaa6f0559`.
-- **PR #95 validation:** exact PR head `769a85f8e20f8b71f38e771f8652fb43cbd1e3be`; push CI [#50172084549](https://github.com/lemgenda/star-eater-retro/actions/runs/50172084549) and PR CI [#50172097084](https://github.com/lemgenda/star-eater-retro/actions/runs/50172097084) both passed on that exact head.
-- **PR #95 merge:** [PR #95](https://github.com/lemgenda/star-eater-retro/pull/95) merged at `8eddda462c6d1a31680ab7d350f1cbae19e12527`.
-- **PR #95 merge-triggered release:** cPanel build [#50173347882](https://github.com/lemgenda/star-eater-retro/actions/runs/50173347882), GitHub Pages deployment [#50173348018](https://github.com/lemgenda/star-eater-retro/actions/runs/50173348018), and leaderboard Worker deployment [#50173348004](https://github.com/lemgenda/star-eater-retro/actions/runs/50173348004) all completed successfully on the merge SHA.
-- Earlier failed CI attempts on superseded PR #95 commits were corrected before the final head; only the passing exact PR #95 head and the merge-triggered deployment results above establish its release status.
-- PR #94 [merged](https://github.com/lemgenda/star-eater-retro/pull/94) at `4451ce2ba8930829f88839d0e36f63fb43473c46`; documentation-only handover consolidation. Its cPanel and GitHub Pages deployments passed.
-- PR #95 [merged](https://github.com/lemgenda/star-eater-retro/pull/95) at `8eddda462c6d1a31680ab7d350f1cbae19e12527`; production beam occlusion/projectile clearing, configured beam mounts, replacement beam/blaster presentation progression, centred starter blaster mount, and regression coverage. Push/PR CI and cPanel, GitHub Pages, and Worker deployments all passed.
-- PR #76 was closed unmerged as a superseded predecessor. PR #95 is the latest merged PR in this audit sequence.
-
-This handover is the authoritative continuation point for ship architecture, appearance persistence, production rendering, sandbox parity, asset tooling, and validation. It separates implementation completion from source-contract tests, runtime tests, browser tests, visual review, and deployment evidence.
+- **Current main:** `075adfedf0c59317bd97e171737576092d58d919` (PR #96 merge commit).
+- **Current work branch:** `docs/reconcile-ship-handover-after-pr-96`, based on that main commit. It contains the handover reconciliation and an unmerged production rank-10 beam power-down implementation; validate the latest branch head before opening its PR.
+- **Latest merged implementation:** PR #96 brings the sandbox beam preview closer to production: configured nose/wing-tip mounts, mastery-driven beam extension, first-drone clipping, and enemy-projectile clearing. It adds shared beam geometry helpers plus unit and DOM source-contract tests.
+- **PR #96 validation:** exact PR head `7647b94400b2b80fb940eed642829bc6d7e02422`; push CI [#50174361786](https://github.com/lemgenda/star-eater-retro/actions/runs/50174361786) and PR CI [#50175414395](https://github.com/lemgenda/star-eater-retro/actions/runs/50175414395) both passed on that exact head.
+- **PR #96 merge:** [PR #96](https://github.com/lemgenda/star-eater-retro/pull/96) merged at `075adfedf0c59317bd97e171737576092d58d919`.
+- **PR #96 merge-triggered release:** cPanel build [#50176451186](https://github.com/lemgenda/star-eater-retro/actions/runs/50176451186), GitHub Pages deployment [#50176451193](https://github.com/lemgenda/star-eater-retro/actions/runs/50176451193), and leaderboard Worker deployment [#50176450995](https://github.com/lemgenda/star-eater-retro/actions/runs/50176450995) all completed successfully on merge commit `075adfedf0c59317bd97e171737576092d58d919`.
+- **PR #95 resolved:** production beams clip against the nearest active environmental hazard or enemy/boss; damage only the first target; destroy enemy projectiles along the reached beam path without projectile occlusion; use configured nose/wing-tip mounts; and replace rather than add beam/blaster presentation mounts at progression milestones. The starter blaster mount is a single centre-nose point. This does not change StarBlaster projectile firing counts.
+- **Agreed beam behavior:** one centre-nose beam initially; at the independent Dual Laser mastery milestone, replace it with two wing-tip beams. Beam reach grows from the active mount at `reachSpeed`; it does not appear at maximum length. The beam stops at the first blocking enemy/boss or environmental obstacle. Enemy projectiles are destroyed along the reached path and do not block it. Crossing beams have no special interaction. At beam damage rank 10, releasing or otherwise ending the dual-beam firing cycle starts a visual-only power-down: the two wing beams sweep symmetrically in opposite directions toward the rear, each at 100°/s for one second. It is not a third forward beam and does not deal damage or consume energy. With Reduced Motion enabled, both beams stay in place and fade out over the same second.
+- **Agreed projectile-blaster presentation progression:** one centre-nose blaster initially; at the next blaster mastery milestone replace it with two inner-wing blasters; at the final milestone retain the pair and add a third centre-nose blaster. Beam and projectile progression are independent.
+- **Sandbox parity now covered by PR #96:** beam origins use configured mount tables; reach extends over time using the beam-speed control; a drone clips the beam and only the first drone is damaged; enemy projectiles on the reached path are cleared. The sandbox still has no environmental obstacle entities, so obstacle occlusion remains production-only. PR #96's DOM test is a source-contract check, not a browser-rendered visual test.
+- **Important gameplay boundary:** the presentation/mount progression does not by itself prove actual projectile spawn counts or every weapon's firing origin. StarBlaster firing-count changes remain separate gameplay work and must not be silently bundled into presentation fixes.
+- **Current follow-up:** validate and merge the symmetric rank-10 rear power-down implementation on this branch. Then continue the production/sandbox weapon-mount and actual firing-origin audit, and decide whether sandbox environmental obstacles are needed for direct parity testing.
 
 ## 2. Canonical ship model and invariants
 
@@ -155,6 +148,7 @@ The following scopes are merged. The evidence column intentionally distinguishes
 | [#93](https://github.com/lemgenda/star-eater-retro/pull/93) | Production Futuristic sprite-shield alpha verified at 37.5% shield integrity for each canonical Futuristic design. | Production `PlayerPainter` runtime test; verification-only, no gameplay/rendering behavior change. |
 | [#94](https://github.com/lemgenda/star-eater-retro/pull/94) | Full handover audit and reconciliation. | Documentation-only; merged at `4451ce2ba8930829f88839d0e36f63fb43473c46`; cPanel and GitHub Pages deployments passed. |
 | [#95](https://github.com/lemgenda/star-eater-retro/pull/95) | Production beam clipping against environmental hazards/first enemy, instant enemy-projectile clearing, configured beam origins, replacement weapon presentation progression, and centred starter blaster mount. | Production combat and presentation regression tests; push/PR CI passed on exact head; cPanel, GitHub Pages, and Worker deployments passed on merge SHA. Does not implement production rear sweep or sandbox environmental obstacle entities. |
+| [#96](https://github.com/lemgenda/star-eater-retro/pull/96) | Sandbox beam preview uses configured nose/wing-tip mounts, mastery-driven reach growth, first-drone clipping, and enemy-projectile clearing; adds shared beam geometry helpers. | Unit geometry tests plus DOM source-contract checks; push CI [#50174361786](https://github.com/lemgenda/star-eater-retro/actions/runs/50174361786) and PR CI [#50175414395](https://github.com/lemgenda/star-eater-retro/actions/runs/50175414395) passed on exact head `7647b94400b2b80fb940eed642829bc6d7e02422`. cPanel, Pages, and Worker deployments passed on merge SHA. Sandbox environmental obstacle occlusion and visual pixel-diff sign-off remain open. |
 
 PR #76 was closed unmerged as a superseded predecessor. Do not list it as completed work.
 
@@ -162,18 +156,26 @@ PR #76 was closed unmerged as a superseded predecessor. Do not list it as comple
 
 The following items are **not** marked complete merely because related shared code or partial tests exist. Reassess each against the current source and evidence before closing it.
 
-### P1 — Finish production/sandbox runtime parity
+### P1 — Close remaining ship runtime and persistence parity gaps
+
+This is one priority phase with two workstreams; the former duplicate P1 headings are consolidated here.
+
+#### Workstream A — Production/sandbox runtime and weapon parity
 
 - [ ] Complete a cross-style audit of actual production and sandbox output for Retro, Modern, and Futuristic. Shared helpers reduce divergence but do not prove every runtime path is equivalent.
 - [ ] Verify component visibility and tint/colour mapping across all styles and all six ship components, including decal and engine-glow behavior where applicable.
 - [ ] Verify variation/progression selection for every visible component, not only the already-covered Modern hull and Futuristic six-row/six-column cases.
 - [ ] Verify animation/presentation behavior and lifecycle (including loading/fallback states) in the actual game and sandbox.
-- [ ] Verify mounted projectile and beam weapon artwork/placement across the six components and presets. PR #68 covers player projectile tracer and beam-segment effects, not every ship-mounted sheet asset. PR #95 changes the starter mount and progression contract but does not yet verify all actual firing origins or Futuristic sheet artwork.
+- [ ] Verify mounted projectile and beam weapon artwork/placement across styles and presets, including Futuristic sheet cells against configured mount anchors.
+- [ ] Verify actual gameplay firing origins match the intended mount progression: single centre-nose blaster; replacement by inner-wing pair; final inner-wing pair plus centre-nose third blaster. Separately verify beam progression: centre-nose beam replaced by two wing-tip beams at the independent Dual Laser milestone.
+- [ ] Verify actual projectile spawn counts and firing behavior separately from presentation mounts. Do not change StarBlaster firing counts without an explicit gameplay scope.
 - [ ] Review remaining enemy projectile/beam/Ion Pulse paths separately from player effect helpers.
+- [ ] Validate the rank-10 production post-fire power-down sweep: two wing beams rotate symmetrically in opposite directions, each 100° over one second, without damage or energy use; Reduced Motion fades them in place. Implementation and regression tests are on the current unmerged branch.
+- [ ] Decide whether sandbox environmental obstacle entities are needed to exercise beam occlusion parity. Production obstacle occlusion is implemented; PR #96's sandbox drone clipping does not test environmental obstacles.
 - [ ] Perform visual review of actual game output at representative sizes and states. Existing unit/DOM/browser tests are not screenshot/pixel-diff sign-off.
 - [ ] Revisit production deployed asset loading/cache behavior if a deployment/CDN smoke test is required; PR #73 establishes repository paths and exercised loaders, not independent CDN cache verification.
 
-### P1 — Complete appearance and workbench round-trip audit
+#### Workstream B — Appearance and workbench round-trip
 
 - [ ] Audit every production appearance field against sandbox import, export, local save/restore, and downloadable workbench-config import/export. Verify unknown/older optional fields and defaults without resetting unrelated settings.
 - [x] Independent hull and shield orientation defect closed (PRs #82 and #85).
@@ -190,7 +192,7 @@ The following items are **not** marked complete merely because related shared co
 - [ ] Confirm main/hull colour application across the complete in-game ship presentation.
 - [ ] Verify CSS shield ring thickness against base shield HP, shield upgrade level, and current depletion.
 - [ ] Verify shield-off, depleted, and zero-capacity states visually and in damage routing.
-- [ ] Verify complete in-game beam and Ion Pulse expansion/progression behavior; shared player painters alone do not prove the full gameplay effect. PR #95 adds beam clipping and replacement-source tests; production rear-sweep lifecycle remains open.
+- [ ] Verify complete in-game beam and Ion Pulse expansion/progression behavior; shared player painters alone do not prove the full gameplay effect. PR #95 adds beam clipping and replacement-source tests; the rank-10 power-down behavior has dedicated lifecycle and reduced-motion regression coverage on the current unmerged branch, pending CI and visual review.
 - [ ] Check any remaining enemy projectile/effect paths separately.
 
 #### Modern 2D
@@ -200,7 +202,7 @@ The following items are **not** marked complete merely because related shared co
 - [x] Sandbox browser checks representative ranks 1 and 10, independent hull/decal colours, decal-off, and re-enable (PR #72).
 - [ ] Complete actual in-game visual review of independent hull/decal colour controls and decal visibility.
 - [ ] Verify shield and projectile colour/brightness treatments remain readable and consistent with intended style.
-- [ ] Verify solid expanding laser and Ion Pulse presentation through complete gameplay progression. The post-fire 100° / 1-second rear sweep remains to be implemented and verified in production.
+- [ ] Verify solid expanding laser and Ion Pulse presentation through complete gameplay progression. The rank-10 rear power-down sweep is implemented on the current unmerged branch; CI and in-game visual review are still pending.
 - [ ] Verify component progression and module mounts in the actual game, not only shared builder/unit coverage.
 
 #### Futuristic top-down sheets
@@ -276,4 +278,8 @@ The user prefers direct GitHub repository work. Keep technical implementation no
 
 ## 9. Next-session instruction
 
-Continue from branch `fix/sandbox-beam-preview-parity` based on main `8eddda462c6d1a31680ab7d350f1cbae19e12527`. Finish push CI on the final branch head and fix the first actionable failure before opening a PR. This branch should verify sandbox beam reach growth, configured nose/wing-tip origins, first-drone occlusion, and enemy-projectile clearing. Do not merge without explicit user authorization. After it merges, implement the production post-fire rear sweep using the existing 100° / 1-second config; do not model it as a third forward beam. Then decide whether sandbox environmental obstacle entities are needed for direct parity testing; production environmental-hazard occlusion is already covered. Keep production combat tests, sandbox source/DOM tests, visual review, and deployment evidence distinct.
+Start from main `075adfedf0c59317bd97e171737576092d58d919` after confirming the PR #96 release workflows (all three passed). The current unmerged branch adds the rank-10 production rear power-down effect: after the dual-beam firing cycle ends, two wing beams sweep symmetrically in opposite directions at 100°/s for one second. It is cosmetic only; Reduced Motion keeps both beams in place and fades them out. Verify CI, merge only with explicit user authorization, and perform an in-game visual check.
+
+Continue the weapon-mount audit: verify actual blaster and beam spawn origins against the configured progression mounts in production, including the independent beam and projectile mastery tracks. Keep actual projectile firing-count changes separate and do not alter them without explicit user authorization. Then assess whether adding environmental obstacle entities to the sandbox is worthwhile for direct preview occlusion testing. PR #96 verifies configured mount use, beam growth, drone clipping, and projectile clearing through unit and DOM source-contract tests; it does not provide sandbox obstacle coverage or visual pixel-diff sign-off.
+
+Keep the single P1 phase split into the two workstreams above. Update this document in the same branch as every subsequent implementation change and before opening its PR.

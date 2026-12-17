@@ -245,6 +245,8 @@ export interface NoseBeamState {
   timer: number;
   /** Whether the Dual Laser wing beams fire with this sweep. */
   dual: boolean;
+  /** Seconds remaining in the non-damaging, post-fire rear sweep; 0 when inactive. */
+  powerDown: number;
 }
 
 export interface ArsenalState {
