@@ -8,7 +8,7 @@ import { recordUse } from '../../js/modules/mastery/mastery-tracker.ts';
 import { grantReward } from '../../js/modules/powerups/powerup-system.ts';
 import { campaignEnd } from '../../js/modules/progression/level-planner.ts';
 import { addEnergy, runReactor } from '../../js/modules/weapons/energy-cell.ts';
-import { beamSegments, hasNoseBeam, noseBeamSystem } from '../../js/modules/weapons/nose-beam.ts';
+import { beamSegments, hasNoseBeam, noseBeamSystem, resetBeam } from '../../js/modules/weapons/nose-beam.ts';
 import { beamStats } from '../../js/modules/weapons/weapon-stats.ts';
 import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
 import { shipMountToArena } from '../../shared/ship-mount-geometry.ts';
@@ -225,6 +225,9 @@ describe('Nose Beam (design Section 4.2)', () => {
     hold(w, true);
     noseBeamSystem.update(w, 0);
     expect(w.run.arsenal.beam.dual).toBe(true);
+    const target = enemyAhead(w, 120);
+    const targetHp = target.hp;
+    const energyBeforePowerDown = w.run.arsenal.energy;
     hold(w, false);
     noseBeamSystem.update(w, 0.1);
     expect(w.run.arsenal.beam).toMatchObject({ status: 'cooldown', powerDown: 1, dual: true });
@@ -232,6 +235,8 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(initial).toHaveLength(2);
     const initialAngles = initial.map(s => Math.atan2(s.to.y - s.from.y, s.to.x - s.from.x));
     noseBeamSystem.update(w, 0.5);
+    expect(target.hp).toBe(targetHp);
+    expect(w.run.arsenal.energy).toBeGreaterThanOrEqual(energyBeforePowerDown);
     const halfway = beamSegments(w);
     const halfwayAngles = halfway.map(s => Math.atan2(s.to.y - s.from.y, s.to.x - s.from.x));
     const delta = 50 * Math.PI / 180;
@@ -245,6 +250,19 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(reduced.every(s => s.opacity === 0.5)).toBe(true);
     noseBeamSystem.update(w, 0.5);
     expect(w.run.arsenal.beam).toMatchObject({ powerDown: 0, dual: false });
+    expect(beamSegments(w)).toHaveLength(0);
+  });
+
+  it('cancels the post-fire sweep when the beam state is reset', () => {
+    const w = endlessWorld();
+    recordUse(w, 'beamEnergy', beamRules.stats.damagePerSecond.milestone);
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    hold(w, false);
+    noseBeamSystem.update(w, 0.1);
+    expect(w.run.arsenal.beam.powerDown).toBe(1);
+    resetBeam(w.run.arsenal.beam);
+    expect(w.run.arsenal.beam).toMatchObject({ status: 'ready', timer: 0, dual: false, powerDown: 0 });
     expect(beamSegments(w)).toHaveLength(0);
   });
 
