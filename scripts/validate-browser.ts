@@ -494,7 +494,7 @@ async function sandbox(browser: Browser): Promise<void> {
       }, null, { timeout: 10000 });
       const status = await page.locator('#presetConfigStatus').textContent();
       if (!status?.startsWith('Game appearance settings exported')) {
-        throw new Error(`Game appearance export failed: ${status || 'no export status was reported'}`);
+        throw new Error(`Game appearance export failed: ${status ?? 'no export status was reported'}`);
       }
       const download = await downloadEvent;
       const filePath = await download.path();
