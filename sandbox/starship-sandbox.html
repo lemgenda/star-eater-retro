@@ -1624,15 +1624,16 @@ function loop(now) {
         if (Math.hypot(d.x - (sx + t * dx), d.y - (sy + t * dy)) <= d.r + width * 0.5) d.hp -= dps;
       });
       const effectStyle = vStyle === '8bit' ? 'retro' : vStyle === '2d' ? 'modern' : 'futuristic';
-      drawSharedBeamSegment(ctx, { from: { x: sx, y: sy }, to: { x: ex, y: ey }, width }, decalNone ? null : decalColor, effectStyle);
+      drawSharedBeamSegment(ctx, { from: { x: sx, y: sy }, to: { x: ex, y: ey }, width }, vStyle === '3d' || decalNone ? null : decalColor, effectStyle);
     });
   }
 
   const effectStyle = vStyle === '8bit' ? 'retro' : vStyle === '2d' ? 'modern' : 'futuristic';
+  const effectTint = vStyle === '3d' || decalNone ? null : decalColor;
   projectiles.forEach(p => drawSharedPlayerShot(
     ctx,
     { pos: { x: p.x, y: p.y }, vel: { x: p.vx, y: p.vy } },
-    decalNone ? null : decalColor,
+    effectTint,
     effectStyle,
     44
   ));
