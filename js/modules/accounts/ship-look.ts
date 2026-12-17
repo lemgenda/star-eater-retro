@@ -9,6 +9,7 @@ import type { Profile } from '../../../shared/accounts-contract.ts';
 import { baseHex, decalHex } from '../../../shared/ship-colours.ts';
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
+import { isSantaShipAvailable } from '../../../shared/seasonal-ships.ts';
 import { DEFAULT_FUTURISTIC_SHIP_DESIGN, FUTURISTIC_SHIP_DESIGN_IDS, type FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 
@@ -52,7 +53,7 @@ export function loadShipLook(storage: StoragePort): ShipLook {
   return {
     hull: baseHex(cached.base),
     decal: decalHex(cached.decal),
-    futuristicDesign: cached.design ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,
+    futuristicDesign: cached.design === 'santa' && !isSantaShipAvailable() ? DEFAULT_FUTURISTIC_SHIP_DESIGN : cached.design ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,
   };
 }
 
