@@ -364,7 +364,6 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - These changes are renderer-only. Projectile velocity, damage, firing cadence, range, beam reach, width inputs, collision, and energy/damage simulation remain owned by their existing systems and are not changed.
 - Validation is pending. Run both push and pull-request workflows on the final branch head and inspect the browser validation results before declaring parity complete. Next remaining effect task after this PR: Futuristic CSS shield fallback tint/opacity/thickness and final HP/upgrade-level behavior checks.
 
-
 ### 2026-12-17 — PR #68 first CI attempt: test-double lint failure
 
 - PR #68 branch head `b3c5d75091cb239f3d026477b5c891497e44a70f` failed both push workflow [#49969357620](https://github.com/lemgenda/star-eater-retro/actions/runs/49969357620) and pull-request workflow [#49969372717](https://github.com/lemgenda/star-eater-retro/actions/runs/49969372717).
@@ -372,13 +371,11 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Replaced the empty setter with a setter that stores the assigned value. This changes only the test double and does not alter rendering behavior.
 - Correction commit: `060f7b1b93bb794808ceb6ca4df98c0f7cd038d3`. Both push and pull-request workflows must be rerun against the final head; PR #68 remains draft and unmerged.
 
-
 ### 2026-12-17 — PR #68 second CI attempt: test-double setter lint correction
 
 - The first setter correction on `b120f848b581e0a90aa9695bc7ef32b4800623d3` removed the empty-function lint error but introduced `@typescript-eslint/no-unused-vars` because the stored `fillStyle` value was never read. Both push [#49970457108](https://github.com/lemgenda/star-eater-retro/actions/runs/49970457108) and PR [#49970462321](https://github.com/lemgenda/star-eater-retro/actions/runs/49970462321) failed at ESLint before tests/browser validation.
 - Replaced the setter body with `void value`: it consumes the assigned value without an unused local and is not an empty function. This is confined to the canvas test double.
 - Correction commit: `5213733aea5bbb84fd08685ca7a135ed4637e6b5`. Awaiting both exact-head validation workflows; PR #68 remains draft and unmerged.
-
 
 ### 2026-12-17 — PR #68 third CI attempt: simplify canvas test double
 
@@ -386,20 +383,17 @@ The user prefers direct work in the GitHub repository rather than instructions t
 - Removed the custom setter entirely and replaced it with a normal writable `fillStyle: ''` property on the test double. The production renderer and shared helper are untouched.
 - Correction commit: `091a48c74334897b3d8bcac56c29bc43e04a6819`. Re-run both push and PR workflows on the latest branch head; keep PR #68 draft and unmerged until both pass.
 
-
 ### 2026-12-17 — PR #68 fourth CI attempt: unused export
 
 - Both push [#49971794571](https://github.com/lemgenda/star-eater-retro/actions/runs/49971794571) and PR [#49971802520](https://github.com/lemgenda/star-eater-retro/actions/runs/49971802520) passed type-check and ESLint but failed `lint:unused`: `weaponGlow` was exported from `js/modules/render/ship-module-painter.ts` but used only within that module. Browser validation did not run.
 - Changed `weaponGlow` to a module-private helper. Its implementation and all rendering call sites remain unchanged; this removes an unnecessary public API export.
 - Correction commit: `3a9b3fea453b3e4e0ec0281fea9f4b3646cf7fcb`. Revalidate both push and PR workflows on the new head; PR #68 remains draft and unmerged.
 
-
 ### 2026-12-17 — PR #68 fifth CI attempt: floating-point assertion
 
 - Both push [#49972068337](https://github.com/lemgenda/star-eater-retro/actions/runs/49972068337) and PR [#49972074307](https://github.com/lemgenda/star-eater-retro/actions/runs/49972074307) failed in the same unit assertion. Type-check and ESLint passed; 995/996 unit tests passed. The tracer endpoint calculation produced `18.799999999999997` while the test required exact equality with `18.8`. Browser validation did not run. The handover-doc push [#49972078301](https://github.com/lemgenda/star-eater-retro/actions/runs/49972078301) also failed on that same branch code.
 - Changed the test to use `toBeCloseTo` for the floating-point endpoint and retained exact equality for the integer destination. No production rendering arithmetic or behavior changed.
 - Test correction commit: `01cb5adfc58c6b432cce757465efdf512a5e6986`. Revalidate both push and PR workflows on the latest head; PR #68 remains draft and unmerged.
-
 
 ### 2026-12-17 — PR #68 sixth CI attempt: strict TypeScript indexing
 
