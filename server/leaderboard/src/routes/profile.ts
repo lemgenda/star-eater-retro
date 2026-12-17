@@ -18,6 +18,7 @@ import {
 import { BASE_IDS, DECAL_IDS, isCustomColour } from '../../../../shared/ship-colours.ts';
 import { VISUAL_STYLE_IDS, type VisualStyleId } from '../../../../shared/visual-styles.ts';
 import { canonicalFuturisticShipDesign } from '../../../../shared/ship-designs.ts';
+import { isSantaShipAvailable } from '../../../../shared/seasonal-ships.ts';
 import { anonymiseAccount } from '../accounts/account-deletion.ts';
 import { audit } from '../accounts/audit.ts';
 import { checkEmailSend } from '../accounts/auth-limits.ts';
@@ -83,6 +84,9 @@ export async function patchProfile(ctx: AuthContext): Promise<Response> {
   const decal = update.shipDecal !== undefined || update.shipDecalCustom !== undefined;
   if (base && !can(tier, 'shipBaseColour')) throw new HttpError(403, 'forbidden', 'Ship colours need a Pilot account');
   if (decal && !can(tier, 'shipDecalColour')) throw new HttpError(403, 'forbidden', 'The decal colour needs a Pilot account');
+  if (update.futuristicDesign === 'santa' && !isSantaShipAvailable(new Date(ctx.deps.now()))) {
+    throw new HttpError(403, 'forbidden', 'The Santa ship is available from December 15 through January 15');
+  }
   if (update.futuristicDesign != null && !canUseStyle(tier, 'futuristic')) {
     throw new HttpError(403, 'forbidden', 'Futuristic ship designs need an Ace account');
   }
