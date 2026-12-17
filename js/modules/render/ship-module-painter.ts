@@ -27,6 +27,40 @@ export const BEAM_CORE = '#fff0fb';
 /** The light rim the shield always keeps (P-17). */
 export const SHIELD_RIM = '#eaffe0';
 
+/** Shared pixel-native Retro hull painter used by the game and sandbox. Coordinates are normalized ship-space (+x is the nose). */
+export function retroHull(ctx: CanvasRenderingContext2D, size: number, color: string, variation: number): void {
+  const unit = Math.max(2, Math.round(size / 18));
+  const block = (x: number, y: number, w: number, h: number): void => {
+    const left = Math.round(x * size / unit) * unit;
+    const top = Math.round(y * size / unit) * unit;
+    const width = Math.max(unit, Math.round(w * size / unit) * unit);
+    const height = Math.max(unit, Math.round(h * size / unit) * unit);
+    ctx.fillRect(left, top, width, height);
+  };
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.strokeStyle = 'rgba(0, 0, 0, 0.7)';
+  ctx.lineWidth = unit;
+  block(-0.25, -0.105, 0.57, 0.21);
+  block(0.18, -0.07, 0.20, 0.14);
+  block(0.34, -0.035, 0.11, 0.07);
+  block(-0.18, -0.27, 0.30, 0.16);
+  block(-0.18, 0.11, 0.30, 0.16);
+  block(-0.31, -0.22, 0.17, 0.12);
+  block(-0.31, 0.10, 0.17, 0.12);
+  block(-0.39, -0.055, 0.15, 0.11);
+  if (variation >= 4) {
+    block(-0.24, -0.34, 0.13, 0.08);
+    block(-0.24, 0.26, 0.13, 0.08);
+  }
+  if (variation >= 7) {
+    block(-0.04, -0.32, 0.12, 0.07);
+    block(-0.04, 0.25, 0.12, 0.07);
+  }
+  if (variation >= 10) block(0.05, -0.045, 0.20, 0.09);
+  ctx.restore();
+}
+
 /** The glow colour of a weapon layer: its tint, or the weapon's own colour. */
 const weaponGlow = (tint: string | null, weapon: keyof typeof WEAPON_COLOUR): string => tint ?? WEAPON_COLOUR[weapon];
 
