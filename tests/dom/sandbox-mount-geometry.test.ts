@@ -4,7 +4,23 @@ import { describe, expect, it } from 'vitest';
 
 const ROOT = process.cwd();
 const sandbox = readFileSync(join(ROOT, 'sandbox', 'starship-sandbox.html'), 'utf8');
-const appearance = JSON.parse(readFileSync(join(ROOT, 'data', 'ship-appearance.json'), 'utf8'));
+type MountPoint = { x: number; y: number };
+type MountTable = {
+  modules: {
+    noseBlasters: MountPoint[];
+    innerWingBlasters: MountPoint[];
+    wingTipLasers: MountPoint[];
+    [moduleId: string]: MountPoint[];
+  };
+};
+type AppearanceConfig = {
+  mounts: {
+    futuristic: MountTable;
+  };
+};
+const appearance = JSON.parse(
+  readFileSync(join(ROOT, 'data', 'ship-appearance.json'), 'utf8')
+) as unknown as AppearanceConfig;
 
 describe('sandbox mount geometry round-trip', () => {
   it('uses full production mount tables as the import/export source of truth', () => {
