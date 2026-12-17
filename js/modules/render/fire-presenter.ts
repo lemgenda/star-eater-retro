@@ -37,8 +37,8 @@ function playerShots(ctx: CanvasRenderingContext2D, world: World, tint: string |
 }
 
 /** Nose Beam and Dual Laser wing beams share the same style-specific treatment. */
-function noseBeam(ctx: CanvasRenderingContext2D, world: World, tint: string | null, style: SpriteCache['style']): void {
-  for (const segment of beamSegments(world, world.options.reducedMotion ?? false)) drawBeamSegment(ctx, segment, tint, style);
+function noseBeam(ctx: CanvasRenderingContext2D, world: World, tint: string | null, style: SpriteCache['style'], reducedMotion: boolean): void {
+  for (const segment of beamSegments(world, reducedMotion)) drawBeamSegment(ctx, segment, tint, style);
 }
 
 function purpleWaves(ctx: CanvasRenderingContext2D, world: World): void {
@@ -81,7 +81,7 @@ export class FirePresenter implements Presenter {
     const decal = this.#look().decal;
     this.#projectiles(f, world);
     playerShots(f.ctx, world, decal, this.#sprites.style);
-    noseBeam(f.ctx, world, decal, this.#sprites.style);
+    noseBeam(f.ctx, world, decal, this.#sprites.style, f.reducedMotion);
     purpleWaves(f.ctx, world);
   }
 
