@@ -262,7 +262,6 @@ describe('PlayerPainter Futuristic sheet fallback transition', () => {
       expect(sprites.requested).toContain('player-avatar:#dcc300');
       expect(finishDecode).toBeDefined();
 
-      const beforeSheet = recording.calls.filter((call) => call === 'drawImage').length;
       finishDecode?.();
       await vi.waitFor(() => {
         painter.draw({ ...frame, time: 0.016 }, world, world.player.pos, false);
