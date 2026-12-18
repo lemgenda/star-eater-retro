@@ -134,15 +134,24 @@ export function bossDamageAmount(world: World, boss: BossState, source: BossDama
   return hits * boss.def.bombDamage * multiplier;
 }
 
-/** Damage a boss; returns the amount applied (0 while in a transition). */
-export function damageBoss(world: World, boss: BossState, source: BossDamageSource): number {
-  return damageBossBy(world, boss, bossDamageAmount(world, boss, source));
-}
-
-/** Remove `amount` HP from a boss; returns the amount applied (0 while in a transition). */
-export function damageBossBy(world: World, boss: BossState, amount: number): number {
+/** Apply a resolved boss-damage amount; returns 0 during a transition. */
+function applyBossDamage(world: World, boss: BossState, amount: number): number {
   if (boss.dead || boss.transition > 0) return 0;
   boss.hp = Math.max(0, boss.hp - amount);
   world.events.enqueue('boss:damaged', { boss: boss.def.id, hp: boss.hp, max: boss.maxHp, amount });
   return amount;
+}
+
+/** Damage a boss; the source calculation already includes its vulnerability multiplier. */
+export function damageBoss(world: World, boss: BossState, source: BossDamageSource): number {
+  return applyBossDamage(world, boss, bossDamageAmount(world, boss, source));
+}
+
+/**
+ * Apply a continuous/raw amount to a boss. Unlike bossDamageAmount, the
+ * caller supplies the base amount, so apply the vulnerability window here.
+ */
+export function damageBossBy(world: World, boss: BossState, amount: number): number {
+  const multiplier = boss.vulnerable > 0 ? world.config.rules.bossRules.vulnerableMultiplier : 1;
+  return applyBossDamage(world, boss, amount * multiplier);
 }
