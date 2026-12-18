@@ -11,6 +11,8 @@ function canvasRecorder() {
   const dashes: number[][] = [];
   const strokes: string[] = [];
   const fillStyles: (string | CanvasGradient | CanvasPattern)[] = [];
+  const lineWidths: number[] = [];
+  const alphaValues: number[] = [];
   const arcs: unknown[][] = [];
   const rects: unknown[][] = [];
   const fillRects: unknown[][] = [];
@@ -34,12 +36,12 @@ function canvasRecorder() {
       return { addColorStop: noop };
     },
     set strokeStyle(value: string) { strokes.push(value); },
-    set lineWidth(_value: number) {},
-    set globalAlpha(_value: number) {},
+    set lineWidth(value: number) { lineWidths.push(value); },
+    set globalAlpha(value: number) { alphaValues.push(value); },
     set fillStyle(value: string | CanvasGradient | CanvasPattern) { fillStyles.push(value); },
   } as unknown as CanvasRenderingContext2D;
   return {
-    ctx, dashes, strokes, fillStyles, arcs, rects, fillRects,
+    ctx, dashes, strokes, fillStyles, arcs, rects, fillRects, lineWidths, alphaValues,
     get gradients() { return gradients; },
     get fills() { return fills; },
   };
