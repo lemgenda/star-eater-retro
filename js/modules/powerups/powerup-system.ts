@@ -64,6 +64,7 @@ function fireIon(world: World, secondary = false): void {
   const share = secondary ? world.config.arsenal.ionPulse.secondary.share : 1;
   world.powers.pulseCounter += 1;
   world.powers.ring = {
+    origin: { ...world.player.pos },
     radius: 0,
     maxRadius: stats.radius,
     age: 0,
@@ -100,7 +101,7 @@ function updateRing(world: World, dt: number): void {
   if (ring === null) return;
   ring.age += dt;
   ring.radius = ring.maxRadius * Math.min(1, ring.age / ring.expand);
-  const center = world.player.pos;
+  const center = ring.origin;
   const damage = ring.damage;
   for (const enemy of world.enemies) {
     if (enemy.dead || enemy.spawning > 0 || enemy.lastPulse === ring.pulseId) continue;
@@ -139,8 +140,10 @@ export const powerupSystem: System = {
     const input = world.input;
     tick(world, 'shield', world.powers.shield, input.shieldPressed, dt);
     if (tick(world, 'ionPulse', world.powers.ionPulse, input.ionPressed, dt)) fireIon(world);
-    updateRing(world, dt);
+    // Tick an already-scheduled echo before updateRing can schedule a new
+    // one. This preserves the full configured delay after the primary fades.
     updateSecondary(world, dt);
+    updateRing(world, dt);
     if (world.player.starPower > 0 && world.player.starPower <= dt) {
       world.events.enqueue('powerup:changed', { id: 'starPower', status: 'ready' });
     }
