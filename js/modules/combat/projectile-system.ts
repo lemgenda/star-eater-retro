@@ -89,7 +89,12 @@ function updateHazard(world: World, hazard: HazardState, dt: number): void {
   }
   if (hazard.kind === 'sweep' && sh.type === 'band' && hazard.age >= hazard.telegraph) {
     sh.y += hazard.speed * dt * slow;
-    if (sh.y - sh.h > world.config.rules.arena.height) hazard.dead = true;
+    // Keep the first off-screen tick available to collision resolution: the
+    // sweep may have crossed the player before leaving the arena. Retire it
+    // only after its previous and current shapes are both beyond the boundary.
+    const wasOutside = hazard.prevShape.type === 'band' &&
+      hazard.prevShape.y - hazard.prevShape.h > world.config.rules.arena.height;
+    if (wasOutside && sh.y - sh.h > world.config.rules.arena.height) hazard.dead = true;
   }
   if (hazard.kind === 'blackHole' && sh.type === 'circle' && hazard.age >= hazard.telegraph) {
     const dx = sh.x - world.player.pos.x;
