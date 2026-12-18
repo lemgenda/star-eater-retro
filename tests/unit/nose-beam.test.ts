@@ -370,4 +370,88 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(projectile.dead).toBe(true);
     expect(target.hp).toBeLessThan(hp);
   });
+
+  it('clips a live circular hazard at the exact beam-width-expanded entry point', () => {
+    const w = endlessWorld();
+    const target = enemyAhead(w, 150);
+    const p = w.player;
+    const hazard = spawnHazard(w, {
+      kind: 'blackHole',
+      owner: 0,
+      shape: { type: 'circle', x: p.pos.x + 90, y: p.pos.y, r: 10 },
+      telegraph: 0,
+      active: 5,
+    });
+    const hp = target.hp;
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    noseBeamSystem.update(w, 0.3);
+    const visible = beamSegments(w)[0];
+    if (visible === undefined) throw new Error('Expected the active beam segment');
+    expect(visible.to.x).toBeCloseTo(hazard.shape.type === 'circle'
+      ? hazard.shape.x - hazard.shape.r - visible.width / 2
+      : Number.NaN);
+    expect(target.hp).toBe(hp);
+  });
+
+  it('clips a band at the beam-width-expanded edge and preserves targets inside its safe gap', () => {
+    const blocked = endlessWorld();
+    const blockedTarget = enemyAhead(blocked, 150);
+    const band = spawnHazard(blocked, {
+      kind: 'sweep',
+      owner: 0,
+      shape: { type: 'band', y: blocked.player.pos.y, h: 30, gapX: blocked.player.pos.x + 100, gapW: 40 },
+      telegraph: 0,
+      active: 5,
+    });
+    const blockedHp = blockedTarget.hp;
+    hold(blocked, true);
+    noseBeamSystem.update(blocked, 0);
+    noseBeamSystem.update(blocked, 0.3);
+    const clipped = beamSegments(blocked)[0];
+    if (clipped === undefined) throw new Error('Expected the active beam segment');
+    expect(clipped.to.x).toBeCloseTo(
+      band.shape.type === 'band' ? band.shape.gapX + clipped.width / 2 : Number.NaN,
+    );
+    expect(blockedTarget.hp).toBe(blockedHp);
+
+    const safe = endlessWorld();
+    const safeTarget = enemyAhead(safe, 120);
+    spawnHazard(safe, {
+      kind: 'sweep',
+      owner: 0,
+      shape: { type: 'band', y: safe.player.pos.y, h: 30, gapX: safe.player.pos.x + 60, gapW: 120 },
+      telegraph: 0,
+      active: 5,
+    });
+    const safeHp = safeTarget.hp;
+    hold(safe, true);
+    noseBeamSystem.update(safe, 0);
+    noseBeamSystem.update(safe, 0.3);
+    expect(safeTarget.hp).toBeLessThan(safeHp);
+  });
+
+  it('ignores a telegraphing hazard, blocks when it becomes live, and resumes after expiry', () => {
+    const w = endlessWorld();
+    const target = enemyAhead(w, 150);
+    const hazard = spawnHazard(w, {
+      kind: 'blackHole',
+      owner: 0,
+      shape: { type: 'circle', x: w.player.pos.x + 90, y: w.player.pos.y, r: 10 },
+      telegraph: 1,
+      active: 5,
+    });
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    noseBeamSystem.update(w, 0.3);
+    const fullLength = beamSegments(w)[0]?.to.x ?? 0;
+    expect(target.hp).toBeLessThan(target.def.hp);
+    hazard.age = 1;
+    const blockedLength = beamSegments(w)[0]?.to.x ?? 0;
+    expect(blockedLength).toBeLessThan(fullLength);
+    hazard.age = 6;
+    const expiredLength = beamSegments(w)[0]?.to.x ?? 0;
+    expect(expiredLength).toBeCloseTo(fullLength);
+  });
+
 });
