@@ -11,7 +11,7 @@ function canvasRecorder() {
   const strokes: string[] = [];
   const lineWidths: number[] = [];
   const alphaValues: number[] = [];
-  const fillStyles: Array<string | CanvasGradient | CanvasPattern> = [];
+  const fillStyles: (string | CanvasGradient | CanvasPattern)[] = [];
   let gradients = 0;
   let fills = 0;
   const ctx = {
