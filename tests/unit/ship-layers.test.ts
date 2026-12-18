@@ -11,6 +11,7 @@ import { recordUse, EMPTY_HANGAR } from '../../js/modules/mastery/mastery-tracke
 import { campaignEnd } from '../../js/modules/progression/level-planner.ts';
 import { LAYER_COLOUR, SHIP_LAYER_IDS, shipLayers, variationFor, type ShipLayer, type ShipLayerId } from '../../js/modules/render/ship-layers.ts';
 import { MOUNT_TABLES, shipToArena } from '../../js/modules/render/ship-mounts.ts';
+import { centeredShipModuleMount } from '../../shared/ship-mount-geometry.ts';
 import { startRun } from '../../js/modules/simulation/simulation.ts';
 import type { World } from '../../js/modules/world/types.ts';
 import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
@@ -45,6 +46,33 @@ describe('draw order (Part III, Section 11)', () => {
     expect(SHIP_LAYER_IDS).toEqual(['engineGlow', 'engine', 'beamWeapon', 'hull', 'projectileWeapon', 'ionCore', 'decal', 'shield']);
     expect(shipLayers(endlessWorld(), LOOK).map((l) => l.id)).toEqual([...SHIP_LAYER_IDS]);
   });
+  it('centres weapon artwork on the active physical mounts after progression unlocks', () => {
+    const table = MOUNT_TABLES.futuristic;
+    const projectile = (ids: string[]) => centeredShipModuleMount({
+      id: 'projectileWeapon',
+      variation: 1,
+      visible: true,
+      animation: 'idle',
+      tint: null,
+      modules: ids.map((id) => ({ id, variation: 1 })),
+    }, table);
+    const beam = (ids: string[]) => centeredShipModuleMount({
+      id: 'beamWeapon',
+      variation: 1,
+      visible: true,
+      animation: 'idle',
+      tint: null,
+      modules: ids.map((id) => ({ id, variation: 1 })),
+    }, table);
+
+    expect(projectile(['noseBlasters'])?.x).toBeCloseTo(0.22);
+    expect(projectile(['innerWingBlasters'])?.x).toBeCloseTo(-0.06);
+    expect(projectile(['innerWingBlasters', 'thirdNoseBlaster'])?.x).toBeCloseTo(0.05);
+    expect(beam(['noseEmitter'])?.x).toBeCloseTo(0.4);
+    expect(beam(['wingTipLasers'])?.x).toBeCloseTo(-0.2);
+    expect(beam(['width']) ).toBeNull();
+  });
+
 });
 
 describe('tier to variation (P-16)', () => {
