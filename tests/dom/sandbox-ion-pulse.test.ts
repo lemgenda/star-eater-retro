@@ -1,0 +1,38 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const sandbox = readFileSync(join(process.cwd(), 'sandbox', 'starship-sandbox.html'), 'utf8');
+
+describe('sandbox Ion Pulse parity contract', () => {
+  it('clears hostile projectiles reached by the player pulse before resolving ship contact', () => {
+    expect(sandbox).toContain('Ion Pulse clears every hostile projectile the front reaches.');
+    expect(sandbox).toContain('Math.hypot(ep.x - p.x, ep.y - p.y) <= p.r + 4');
+    expect(sandbox.indexOf('Ion Pulse clears every hostile projectile')).toBeLessThan(
+      sandbox.indexOf('Resolve any surviving hostile shots after pulse clearing'),
+    );
+  });
+
+  it('defers hostile projectile contact until after the pulse update', () => {
+    const move = sandbox.indexOf('Move hostile shots first');
+    const pulse = sandbox.indexOf('for (let i = pulses.length - 1; i >= 0; i--)');
+    const contact = sandbox.indexOf('Resolve any surviving hostile shots after pulse clearing');
+    expect(move).toBeGreaterThan(-1);
+    expect(move).toBeLessThan(pulse);
+    expect(pulse).toBeLessThan(contact);
+  });
+
+  it('uses the production secondary-pulse timing and half-strength contract', () => {
+    expect(sandbox).toContain('pendingIonEcho = 0.25');
+    expect(sandbox).toContain('pendingIonEcho -= dt');
+    expect(sandbox).toContain('fireIon(true)');
+    expect(sandbox).toContain('dmg: (30 + state.ionPower * 25) * (isEcho ? 0.5 : 1)');
+    expect(sandbox).toContain('push: (120 + state.ionPower * 45) * (isEcho ? 0.5 : 1)');
+    expect(sandbox).not.toContain('(isEcho ? 0.65 : 1)');
+    expect(sandbox).not.toContain('(isEcho ? 0.85 : 1)');
+  });
+
+  it('starts the preview ring at zero radius like production', () => {
+    expect(sandbox).toContain('x: ship.x, y: ship.y, r: 0, maxR');
+  });
+});
