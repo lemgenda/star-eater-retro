@@ -1372,6 +1372,8 @@ window.addEventListener('keydown', e => {
 window.addEventListener('keyup', e => { keys[e.code] = false; });
 
 const projectiles = [], enemyProjs = [], particles = [], pulses = [], drones = [], floaters = [], environmentalObstacles = [];
+const beamPreviewDebug = { segments: [], obstacles: environmentalObstacles, drones, ship };
+window.__sandboxBeamPreviewDebug = beamPreviewDebug;
 let pendingIonEcho = null;
 
 const botCombatSettings = { botHp: 600, projectileDamage: 75, beamDamage: 120, pulseDamage: 20 };
@@ -1777,6 +1779,7 @@ function loop(now) {
   }
 
   // RENDER
+  beamPreviewDebug.segments.length = 0;
   ctx.clearRect(0, 0, W, H);
   ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
   ctx.lineWidth = 1;
@@ -1847,6 +1850,7 @@ function loop(now) {
       const angle = ship.angle + (ship.beamClosing ? ship.beamSweep * sweepDirection : 0);
       const fullTo = { x: from.x + Math.cos(angle) * reach, y: from.y + Math.sin(angle) * reach };
       let firstDrone = null;
+      let firstObstacle = null;
       let firstDistance = Infinity;
       for (const obstacle of environmentalObstacles) {
         if (obstacle.state !== 'live') continue;
@@ -1873,13 +1877,17 @@ function loop(now) {
             gapWidth: obstacle.gapWidth
           }, width * 0.5);
         }
-        if (entry !== null && entry < firstDistance) firstDistance = entry;
+        if (entry !== null && entry < firstDistance) {
+          firstDistance = entry;
+          firstObstacle = obstacle;
+        }
       }
       for (const drone of drones) {
         const entry = nearestCircleEntry(from, fullTo, { x: drone.x, y: drone.y, radius: drone.r + width * 0.5 });
         if (entry !== null && entry < firstDistance) {
           firstDistance = entry;
           firstDrone = drone;
+          firstObstacle = null;
         }
       }
       const clippedTo = firstDistance < Math.hypot(fullTo.x - from.x, fullTo.y - from.y)
@@ -1892,6 +1900,7 @@ function loop(now) {
           enemyProjs.splice(i, 1);
         }
       }
+      beamPreviewDebug.segments.push({ from: { ...from }, to: { ...clippedTo }, blocker: firstDrone !== null ? 'drone' : firstObstacle?.type ?? null });
       drawSharedBeamSegment(ctx, { from, to: clippedTo, width }, vStyle === '3d' || decalNone ? null : decalColor, effectStyle);
     });
   }
