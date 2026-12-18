@@ -45,11 +45,21 @@ describe('Ion Pulse runtime', () => {
     powerupSystem.update(world, STEP);
 
     expect(world.powers.ring?.origin).toEqual(origin);
-    world.player.pos = { x: origin.x + 120, y: origin.y + 40 };
+    const enemy = enemyAt(world, origin.x + 40, origin.y);
+    const ring = world.powers.ring;
+    if (ring === null) throw new Error('expected the activated Ion Pulse ring');
+    ring.radius = 50;
+    ring.maxRadius = 100;
+    ring.age = 0.5;
+    ring.expand = 1;
+    ring.damage = 20;
+    ring.push = 0;
+    world.player.pos = { x: origin.x + 500, y: origin.y + 40 };
     world.input = NO_INPUT;
-    powerupSystem.update(world, STEP);
+    powerupSystem.update(world, 0.01);
 
     expect(world.powers.ring?.origin).toEqual(origin);
+    expect(enemy.hp).toBe(980);
   });
 
   it('clears every enemy projectile kind reached by the expanding ring', () => {
