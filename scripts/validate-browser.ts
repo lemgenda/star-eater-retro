@@ -412,6 +412,9 @@ async function sandbox(browser: Browser): Promise<void> {
 
     // Drone controls live inside a collapsed accordion; open it before using
     // the visible UI controls to isolate the shield-opacity test.
+    // Use the starter single-nose beam for deterministic centre-line obstacle probes;
+    // the sandbox's default rank-10 dual beams originate at the separated wing tips.
+    await setUpgrade('6. Beam Weapon', 'beamDmg', '1');
     await openAccordion('4. Showcase & Enemy Drones');
     // The sandbox starts three hostile drones automatically. Remove them before
     // checking full-health shield opacity so their attacks cannot deplete the
