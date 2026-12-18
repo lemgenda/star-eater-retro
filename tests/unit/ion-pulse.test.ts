@@ -150,7 +150,7 @@ describe('Ion Pulse runtime', () => {
     powerupSystem.update(world, 0.01);
     const afterFirstHit = boss.hp;
     const firstPushDistance = Math.hypot(boss.pos.x - world.player.pos.x, boss.pos.y - world.player.pos.y);
-    const firstRingRadius = world.powers.ring?.radius ?? 0;
+    const firstRingRadius = world.powers.ring.radius;
     powerupSystem.update(world, 0.01);
 
     expect(before - afterFirstHit).toBe(20 * world.config.rules.bossRules.vulnerableMultiplier);
