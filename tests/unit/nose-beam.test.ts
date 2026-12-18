@@ -369,7 +369,9 @@ describe('Nose Beam (design Section 4.2)', () => {
     hold(baseline, true);
     noseBeamSystem.update(baseline, 0);
     noseBeamSystem.update(baseline, 0.3);
-    const normalDamage = baselineHp - baselineBoss.hp;
+    const hpAfterFirstTick = baselineBoss.hp;
+    noseBeamSystem.update(baseline, 0.3);
+    const normalDamage = hpAfterFirstTick - baselineBoss.hp;
     expect(normalDamage).toBeGreaterThan(0);
 
     const blocked = endlessWorld();
