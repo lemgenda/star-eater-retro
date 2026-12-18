@@ -504,12 +504,22 @@ async function sandbox(browser: Browser): Promise<void> {
           engineX: await page.locator('#mountEngineX').inputValue(),
           engineY: await page.locator('#mountEngineY').inputValue(),
           noseX: await page.locator('#mountNoseX').inputValue(),
+          wingX: await page.locator('#mountWingX').inputValue(),
+          thirdX: await page.locator('#mountThirdX').inputValue(),
           emitterX: await page.locator('#mountEmitterX').inputValue(),
+          tipX: await page.locator('#mountTipX').inputValue(),
         };
+        const shifted = (value: string): string => String(Number(value) + 0.10);
         await setRange('mountEngineX', '-0.16');
         await setRange('mountEngineY', '0.10');
-        await setRange('mountNoseX', '0.32');
-        await setRange('mountEmitterX', '0.50');
+        // Move every physical anchor for each active weapon layer equally.
+        // The sheet artwork is now centred on the active module set, which
+        // may be nose, wing, or combined mounts depending on progression.
+        await setRange('mountNoseX', shifted(original.noseX));
+        await setRange('mountWingX', shifted(original.wingX));
+        await setRange('mountThirdX', shifted(original.thirdX));
+        await setRange('mountEmitterX', shifted(original.emitterX));
+        await setRange('mountTipX', shifted(original.tipX));
         await page.evaluate(() => {
           const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawSourceX: number[]; __shipDrawDestinationX: number[]; __shipDrawDestinationY: number[]; __shipDrawDestinationW: number[]; __shipDrawDestinationH: number[]; __shipDrawCompositeOperations: GlobalCompositeOperation[] };
           target.__shipDrawRotations.length = 0;
@@ -549,7 +559,10 @@ async function sandbox(browser: Browser): Promise<void> {
         await setRange('mountEngineX', original.engineX);
         await setRange('mountEngineY', original.engineY);
         await setRange('mountNoseX', original.noseX);
+        await setRange('mountWingX', original.wingX);
+        await setRange('mountThirdX', original.thirdX);
         await setRange('mountEmitterX', original.emitterX);
+        await setRange('mountTipX', original.tipX);
       }
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
 
