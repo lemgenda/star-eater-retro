@@ -65,12 +65,46 @@ function projectileContacts(world: World): void {
   }
 }
 
+function segmentsIntersect(a: { x: number; y: number }, b: { x: number; y: number }, c: { x: number; y: number }, d: { x: number; y: number }): boolean {
+  const cross = (p: typeof a, q: typeof a, r: typeof a): number =>
+    (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+  const onSegment = (p: typeof a, q: typeof a, r: typeof a): boolean =>
+    q.x >= Math.min(p.x, r.x) - 1e-9 && q.x <= Math.max(p.x, r.x) + 1e-9 &&
+    q.y >= Math.min(p.y, r.y) - 1e-9 && q.y <= Math.max(p.y, r.y) + 1e-9;
+  const abC = cross(a, b, c);
+  const abD = cross(a, b, d);
+  const cdA = cross(c, d, a);
+  const cdB = cross(c, d, b);
+  if (((abC > 0 && abD < 0) || (abC < 0 && abD > 0)) &&
+      ((cdA > 0 && cdB < 0) || (cdA < 0 && cdB > 0))) return true;
+  return (Math.abs(abC) <= 1e-9 && onSegment(a, c, b)) ||
+    (Math.abs(abD) <= 1e-9 && onSegment(a, d, b)) ||
+    (Math.abs(cdA) <= 1e-9 && onSegment(c, a, d)) ||
+    (Math.abs(cdB) <= 1e-9 && onSegment(c, b, d));
+}
+
+/** Minimum distance between the ship's swept path and a beam segment. */
+function sweptPathToBeamDistance(
+  pathStart: { x: number; y: number },
+  pathEnd: { x: number; y: number },
+  beamStart: { x: number; y: number },
+  beamEndPoint: { x: number; y: number },
+): number {
+  if (segmentsIntersect(pathStart, pathEnd, beamStart, beamEndPoint)) return 0;
+  return Math.min(
+    distPointSegment(pathStart, beamStart, beamEndPoint),
+    distPointSegment(pathEnd, beamStart, beamEndPoint),
+    distPointSegment(beamStart, pathStart, pathEnd),
+    distPointSegment(beamEndPoint, pathStart, pathEnd),
+  );
+}
+
 function beamAndHazardContacts(world: World, dt: number): void {
   const p = world.player;
   const r = world.config.rules.player.hurtRadius;
   for (const beam of world.beams) {
     if (beam.dead || !isBeamLive(beam)) continue;
-    if (distPointSegment(p.pos, beam.origin, beamEnd(beam)) > beam.hitWidth / 2 + r) continue;
+    if (sweptPathToBeamDistance(p.prev, p.pos, beam.origin, beamEnd(beam)) > beam.hitWidth / 2 + r) continue;
     // A beam that costs a life discharges (spec 5.3), so one beam can never
     // outlast the invulnerability and take a second life. Rotating laser arms
     // are arena structure and keep turning.

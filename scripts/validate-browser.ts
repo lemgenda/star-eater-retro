@@ -822,6 +822,13 @@ async function sandbox(browser: Browser): Promise<void> {
     // and asset-mapper checks continue.
     await importProductionAppearance(firstAppearanceExport, 'restore-baseline-ship-appearance.json');
 
+    // The obstacle and beam-preview probes above can run long enough for
+    // transient sandbox damage to occur. Reset through the visible controls so
+    // this independent CSS fallback assertion starts at full shield integrity.
+    await openAccordion('4. Showcase & Enemy Drones');
+    await page.locator('#clearDroneBtn').click();
+    await page.locator('#resetShipBtn').click();
+
     // Exercise the CSS fallback independently of the sprite-sheet shield.
     // Production uses radius 36, SHIELD_RIM (#eaffe0), HP-based stroke weight,
     // the shield component's variation bonus, and no Futuristic shadow glow.
@@ -841,7 +848,7 @@ async function sandbox(browser: Browser): Promise<void> {
         border,
         specifiedBorder,
         boxSizing: style.boxSizing,
-        centrelineRadius: (width - border) / 2,
+        centrelineRadius: (width - specifiedBorder) / 2,
         color: style.borderTopColor,
         opacity: style.opacity,        shadow: style.boxShadow,
       };
