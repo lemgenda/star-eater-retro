@@ -42,6 +42,7 @@ export function resetBeam(beam: NoseBeamState): void {
   beam.timer = 0;
   beam.dual = false;
   beam.powerDown = 0;
+  beam.previousSegments = [];
 }
 
 function segment(
@@ -173,12 +174,41 @@ function endSweep(world: World): void {
   setStatus(world, overheated ? 'locked' : 'cooldown', stats.cooldown * lock, overheated);
 }
 
+function lerpPoint(a: Vec2, b: Vec2, t: number): Vec2 {
+  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+}
+
+/** Test a projectile's whole tick against the beam as it extends and moves. */
+function sweptProjectileHitsBeam(
+  projectile: World['projectiles'][number],
+  previous: NoseBeamSegmentState | undefined,
+  current: BeamSegment,
+): boolean {
+  const radius = current.width / 2 + projectile.radius;
+  if (previous === undefined) {
+    // A newly activated beam begins after projectile motion in this tick.
+    return distPointSegment(projectile.pos, current.from, current.to) <= radius;
+  }
+  const movement = Math.max(
+    Math.hypot(projectile.pos.x - projectile.prev.x, projectile.pos.y - projectile.prev.y),
+    Math.hypot(current.from.x - previous.from.x, current.from.y - previous.from.y),
+    Math.hypot(current.to.x - previous.to.x, current.to.y - previous.to.y),
+  );
+  const steps = Math.max(1, Math.min(512, Math.ceil(movement / Math.max(1, radius * 0.5))));
+  for (let step = 0; step <= steps; step++) {
+    const t = step / steps;
+    const point = lerpPoint(projectile.prev, projectile.pos, t);
+    const from = lerpPoint(previous.from, current.from, t);
+    const to = lerpPoint(previous.to, current.to, t);
+    if (distPointSegment(point, from, to) <= radius) return true;
+  }
+  return false;
+}
+
 /** Burn only the first target; projectiles are destroyed but never occlude the beam. */
-function burn(world: World, s: BeamSegment, dt: number, share: number): void {
+function burn(world: World, s: BeamSegment, previous: NoseBeamSegmentState | undefined, dt: number, share: number): void {
   for (const projectile of world.projectiles) {
-    if (!projectile.dead && distPointSegment(projectile.pos, s.from, s.to) <= s.width / 2 + projectile.radius) {
-      projectile.dead = true;
-    }
+    if (!projectile.dead && sweptProjectileHitsBeam(projectile, previous, s)) projectile.dead = true;
   }
   const target = nearestTargetEntry(world, s);
   if (target === null) return;
@@ -195,7 +225,8 @@ function fireTick(world: World, dt: number): void {
   const drawn = drawEnergy(world, wanted);
   if (drawn > 0) recordUse(world, 'beamEnergy', drawn);
   const share = wanted > 0 ? drawn / wanted : 0;
-  for (const s of segments) burn(world, s, dt, share);
+  for (const [index, s] of segments.entries()) burn(world, s, beam.previousSegments[index], dt, share);
+  beam.previousSegments = segments.map((s) => ({ from: { ...s.from }, to: { ...s.to }, width: s.width }));
 }
 
 export const noseBeamSystem: System = {
@@ -203,6 +234,7 @@ export const noseBeamSystem: System = {
   update(world, dt) {
     const a = world.run.arsenal;
     const beam = a.beam;
+    if (beam.status !== 'firing') beam.previousSegments = [];
     if (beam.powerDown > 0) {
       beam.powerDown = Math.max(0, beam.powerDown - dt);
       if (beam.powerDown === 0) beam.dual = false;
