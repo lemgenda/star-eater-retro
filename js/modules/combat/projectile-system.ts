@@ -79,6 +79,8 @@ function updateBeam(world: World, beam: BeamState, dt: number): void {
 }
 
 function updateHazard(world: World, hazard: HazardState, dt: number): void {
+  hazard.prevShape = { ...hazard.shape };
+  hazard.prevAge = hazard.age;
   const slow = world.bossSlow > 0 ? world.config.rules.powerups.freeze.bossSlow : 1;
   hazard.age += dt * slow;
   const sh = hazard.shape;
@@ -101,7 +103,8 @@ function updateHazard(world: World, hazard: HazardState, dt: number): void {
       };
     }
   }
-  if (hazard.age >= hazard.telegraph + hazard.active) hazard.dead = true;
+  // Keep the final partial active tick available to collision resolution.
+  if (hazard.prevAge >= hazard.telegraph + hazard.active) hazard.dead = true;
 }
 
 export const projectileSystem: System = {

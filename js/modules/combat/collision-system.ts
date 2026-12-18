@@ -6,7 +6,6 @@ import { collect } from '../collectables/collectable-effects.ts';
 import { isEnemyHarmful } from '../enemies/enemy-system.ts';
 import type { BeamState, HazardShape, System, World } from '../world/types.ts';
 import { damageBoss, isShielded, killEnemy, knockPlayer, ramBoss, resolvePlayerHit, shieldBlocks } from './damage.ts';
-import { isHazardLive } from './spawn.ts';
 import { hitDamage, projectileDamageKind } from '../endless/endless-damage.ts';
 import { perkBonus } from '../endless/perks.ts';
 
@@ -142,6 +141,63 @@ function sweptPathToMovingBeamContact(
   return false;
 }
 
+function interpolateHazardShape(from: HazardShape, to: HazardShape, t: number): HazardShape {
+  const mix = (a: number, b: number): number => a + (b - a) * t;
+  switch (from.type) {
+    case 'circle':
+      if (to.type !== 'circle') return to;
+      return { type: 'circle', x: mix(from.x, to.x), y: mix(from.y, to.y), r: mix(from.r, to.r) };
+    case 'rect':
+      if (to.type !== 'rect') return to;
+      return { type: 'rect', x: mix(from.x, to.x), y: mix(from.y, to.y), w: mix(from.w, to.w), h: mix(from.h, to.h) };
+    case 'band':
+      if (to.type !== 'band') return to;
+      return { type: 'band', y: mix(from.y, to.y), h: mix(from.h, to.h), gapX: mix(from.gapX, to.gapX), gapW: mix(from.gapW, to.gapW) };
+  }
+}
+
+function hazardShapeTravel(from: HazardShape, to: HazardShape): number {
+  switch (from.type) {
+    case 'circle':
+      if (to.type !== 'circle') return 0;
+      return Math.hypot(to.x - from.x, to.y - from.y) + Math.abs(to.r - from.r);
+    case 'rect':
+      if (to.type !== 'rect') return 0;
+      return Math.hypot(to.x - from.x, to.y - from.y) + Math.abs(to.w - from.w) + Math.abs(to.h - from.h);
+    case 'band':
+      if (to.type !== 'band') return 0;
+      return Math.abs(to.y - from.y) + Math.abs(to.gapX - from.gapX) + Math.abs(to.h - from.h) + Math.abs(to.gapW - from.gapW);
+  }
+}
+
+/** Sweep the ship's path against interpolated hazard geometry for this tick. */
+function sweptPathToMovingHazardContact(
+  pathStart: { x: number; y: number },
+  pathEnd: { x: number; y: number },
+  hazard: World['hazards'][number],
+  radius: number,
+  intervalStart: number,
+  intervalEnd: number,
+): boolean {
+  const playerTravel = distance(pathStart, pathEnd) * (intervalEnd - intervalStart);
+  const hazardTravel = hazardShapeTravel(hazard.prevShape, hazard.shape) * (intervalEnd - intervalStart);
+  const totalTravel = playerTravel + hazardTravel;
+  const steps = Math.max(1, Math.min(512, Math.ceil(totalTravel / 4)));
+  const movementMargin = totalTravel / (2 * steps);
+  for (let i = 0; i < steps; i++) {
+    const t0 = intervalStart + (intervalEnd - intervalStart) * i / steps;
+    const t1 = intervalStart + (intervalEnd - intervalStart) * (i + 1) / steps;
+    const mid = (t0 + t1) / 2;
+    const ship = {
+      x: pathStart.x + (pathEnd.x - pathStart.x) * mid,
+      y: pathStart.y + (pathEnd.y - pathStart.y) * mid,
+    };
+    const shape = interpolateHazardShape(hazard.prevShape, hazard.shape, mid);
+    if (shapeHits(shape, ship.x, ship.y, radius + movementMargin)) return true;
+  }
+  return false;
+}
+
 function beamAndHazardContacts(world: World, dt: number): void {
   const p = world.player;
   const r = world.config.rules.player.hurtRadius;
@@ -165,8 +221,17 @@ function beamAndHazardContacts(world: World, dt: number): void {
     }
   }
   for (const hazard of world.hazards) {
-    if (hazard.dead || !isHazardLive(hazard) || hazard.kind === 'blackHole') continue;
-    if (shapeHits(hazard.shape, p.pos.x, p.pos.y, r)) resolvePlayerHit(world, 'hazard', null, hitDamage(world, 'beam', dt), dt);
+    if (hazard.dead || hazard.kind === 'blackHole') continue;
+    const ageDelta = hazard.age - hazard.prevAge;
+    if (ageDelta <= 0) continue;
+    const activeStart = Math.max(hazard.prevAge, hazard.telegraph);
+    const activeEnd = Math.min(hazard.age, hazard.telegraph + hazard.active);
+    if (activeEnd <= activeStart) continue;
+    const intervalStart = (activeStart - hazard.prevAge) / ageDelta;
+    const intervalEnd = (activeEnd - hazard.prevAge) / ageDelta;
+    if (!sweptPathToMovingHazardContact(p.prev, p.pos, hazard, r, intervalStart, intervalEnd)) continue;
+    const activeDt = dt * (intervalEnd - intervalStart);
+    resolvePlayerHit(world, 'hazard', null, hitDamage(world, 'beam', activeDt), activeDt);
   }
 }
 

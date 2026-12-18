@@ -195,9 +195,13 @@ export interface HazardState {
   readonly kind: HazardKind;
   readonly owner: EntityId;
   shape: HazardShape;
+  /** Hazard geometry at the start of the most recent simulation tick. */
+  prevShape: HazardShape;
   telegraph: number;
   active: number;
   age: number;
+  /** Hazard age at the start of the most recent simulation tick. */
+  prevAge: number;
   speed: number;
   pull: number;
   /** Seconds the shape follows the player before locking (orbital). */
