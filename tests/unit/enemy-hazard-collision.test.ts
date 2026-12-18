@@ -114,6 +114,50 @@ describe('moving environmental hazard collision', () => {
     expect(health.hull).toBeLessThan(hullBefore);
   });
 
+  it('applies only live-window damage and resolves the final active fraction for circle, rectangle, and band hazards', () => {
+    const fixtures = [
+      { kind: 'toxicCloud' as const, shape: { type: 'circle' as const, x: 640, y: 360, r: 24 } },
+      { kind: 'laserLane' as const, shape: { type: 'rect' as const, x: 620, y: 340, w: 40, h: 40 } },
+      { kind: 'sweep' as const, shape: { type: 'band' as const, y: 360, h: 24, gapX: 0, gapW: 0 } },
+    ];
+
+    for (const fixture of fixtures) {
+      const { world, health } = endlessWorldAt(640, 360);
+      const hazard = spawnHazard(world, {
+        kind: fixture.kind,
+        owner: 0,
+        shape: fixture.shape,
+        telegraph: 0.2,
+        active: 0.02,
+      });
+      hazard.age = 0.18;
+      hazard.prevAge = 0.18;
+      const total = () => health.shield + health.hull;
+
+      const beforeTelegraphEnd = total();
+      projectileSystem.update(world, 0.01);
+      collisionSystem.update(world, 0.01);
+      expect(total()).toBe(beforeTelegraphEnd);
+
+      const beforeFirstLiveFraction = total();
+      projectileSystem.update(world, 0.02);
+      collisionSystem.update(world, 0.02);
+      expect(total()).toBeLessThan(beforeFirstLiveFraction);
+
+      const beforeFinalLiveFraction = total();
+      projectileSystem.update(world, 0.02);
+      collisionSystem.update(world, 0.02);
+      expect(hazard.dead).toBe(false);
+      expect(total()).toBeLessThan(beforeFinalLiveFraction);
+
+      const afterExpiry = total();
+      projectileSystem.update(world, 0.02);
+      collisionSystem.update(world, 0.02);
+      expect(hazard.dead).toBe(true);
+      expect(total()).toBe(afterExpiry);
+    }
+  });
+
   it('does not collide with a hazard that only crosses during its telegraph interval', () => {
     const { world, health } = endlessWorldAt(640, 360);
     const hullBefore = health.hull;
