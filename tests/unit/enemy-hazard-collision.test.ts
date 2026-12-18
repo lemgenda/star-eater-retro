@@ -4,18 +4,22 @@ import { projectileSystem } from '../../js/modules/combat/projectile-system.ts';
 import { spawnHazard } from '../../js/modules/combat/spawn.ts';
 import { newWorld } from '../helpers/world.ts';
 
+function endlessWorldAt(x: number, y: number) {
+  const world = newWorld({ mode: 'endless' });
+  world.flow.phase = 'active';
+  world.player.pos = { x, y };
+  world.player.prev = { x, y };
+  world.player.invulnerable = 0;
+  const health = world.player.health;
+  if (health === null) throw new Error('Endless world has no health pool');
+  health.contactGrace = 0;
+  return { world, health };
+}
+
 describe('moving environmental hazard collision', () => {
   it('catches a moving band that crosses a stationary ship between ticks', () => {
-    const world = newWorld({ mode: 'endless' });
-    world.flow.phase = 'active';
-    world.player.pos = { x: 640, y: 360 };
-    world.player.prev = { ...world.player.pos };
-    world.player.invulnerable = 0;
-    const health = world.player.health;
-    if (health === null) throw new Error('Endless world has no health pool');
-    health.contactGrace = 0;
+    const { world, health } = endlessWorldAt(640, 360);
     const hullBefore = health.hull;
-
     const hazard = spawnHazard(world, {
       kind: 'sweep',
       owner: 0,
@@ -33,17 +37,65 @@ describe('moving environmental hazard collision', () => {
     expect(health.hull).toBeLessThan(hullBefore);
   });
 
-  it('does not collide with a hazard that only crosses during its telegraph interval', () => {
-    const world = newWorld({ mode: 'endless' });
-    world.flow.phase = 'active';
-    world.player.pos = { x: 640, y: 360 };
-    world.player.prev = { ...world.player.pos };
-    world.player.invulnerable = 0;
-    const health = world.player.health;
-    if (health === null) throw new Error('Endless world has no health pool');
-    health.contactGrace = 0;
+  it('catches a moving circle that crosses a stationary ship between ticks', () => {
+    const { world, health } = endlessWorldAt(640, 360);
     const hullBefore = health.hull;
+    const hazard = spawnHazard(world, {
+      kind: 'sweep',
+      owner: 0,
+      shape: { type: 'circle', x: 500, y: 360, r: 12 },
+      telegraph: 0,
+      active: 1,
+    });
 
+    projectileSystem.update(world, 0.1);
+    hazard.shape = { type: 'circle', x: 780, y: 360, r: 12 };
+    collisionSystem.update(world, 0.1);
+
+    expect(health.hull).toBeLessThan(hullBefore);
+  });
+
+  it('catches a moving rectangle that crosses a stationary ship between ticks', () => {
+    const { world, health } = endlessWorldAt(640, 360);
+    const hullBefore = health.hull;
+    const hazard = spawnHazard(world, {
+      kind: 'sweep',
+      owner: 0,
+      shape: { type: 'rect', x: 500, y: 350, w: 20, h: 20 },
+      telegraph: 0,
+      active: 1,
+    });
+
+    projectileSystem.update(world, 0.1);
+    hazard.shape = { type: 'rect', x: 780, y: 350, w: 20, h: 20 };
+    collisionSystem.update(world, 0.1);
+
+    expect(health.hull).toBeLessThan(hullBefore);
+  });
+
+  it('catches a moving ship and moving circle whose paths cross between ticks', () => {
+    const { world, health } = endlessWorldAt(800, 360);
+    const hullBefore = health.hull;
+    const hazard = spawnHazard(world, {
+      kind: 'sweep',
+      owner: 0,
+      shape: { type: 'circle', x: 500, y: 360, r: 12 },
+      telegraph: 0,
+      active: 1,
+    });
+
+    projectileSystem.update(world, 0.1);
+    hazard.shape = { type: 'circle', x: 900, y: 360, r: 12 };
+    world.player.prev = { x: 800, y: 360 };
+    world.player.pos = { x: 600, y: 360 };
+    collisionSystem.update(world, 0.1);
+
+    expect(health.hull).toBeLessThan(hullBefore);
+  });
+
+  it('does not collide with a hazard that only crosses during its telegraph interval', () => {
+    const { world, health } = endlessWorldAt(640, 360);
+    const hullBefore = health.hull;
     const hazard = spawnHazard(world, {
       kind: 'sweep',
       owner: 0,
