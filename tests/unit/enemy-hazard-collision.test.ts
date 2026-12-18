@@ -85,7 +85,7 @@ describe('moving environmental hazard collision', () => {
     });
 
     projectileSystem.update(world, 0.1);
-    hazard.shape = { type: 'circle', x: 700, y: 360, r: 12 };
+    hazard.shape = { type: 'circle', x: 900, y: 360, r: 12 };
     world.player.prev = { x: 800, y: 360 };
     world.player.pos = { x: 600, y: 360 };
     collisionSystem.update(world, 0.1);
