@@ -143,7 +143,6 @@ function sweptPathToMovingBeamContact(
 
 function interpolateHazardShape(from: HazardShape, to: HazardShape, t: number): HazardShape {
   const mix = (a: number, b: number): number => a + (b - a) * t;
-  if (from.type !== to.type) return to;
   switch (from.type) {
     case 'circle':
       if (to.type !== 'circle') return to;
@@ -158,13 +157,15 @@ function interpolateHazardShape(from: HazardShape, to: HazardShape, t: number): 
 }
 
 function hazardShapeTravel(from: HazardShape, to: HazardShape): number {
-  if (from.type !== to.type) return 0;
   switch (from.type) {
     case 'circle':
+      if (to.type !== 'circle') return 0;
       return Math.hypot(to.x - from.x, to.y - from.y) + Math.abs(to.r - from.r);
     case 'rect':
+      if (to.type !== 'rect') return 0;
       return Math.hypot(to.x - from.x, to.y - from.y) + Math.abs(to.w - from.w) + Math.abs(to.h - from.h);
     case 'band':
+      if (to.type !== 'band') return 0;
       return Math.abs(to.y - from.y) + Math.abs(to.gapX - from.gapX) + Math.abs(to.h - from.h) + Math.abs(to.gapW - from.gapW);
   }
 }
