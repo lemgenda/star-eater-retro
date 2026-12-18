@@ -62,25 +62,25 @@ function recordsFor(draw: (ctx: CanvasRenderingContext2D, records: DrawRecord[])
 describe('production ship component variation progression', () => {
   it('scales each visible module painter output monotonically from rank 1 through rank 10', () => {
     const ranks = Array.from({ length: 10 }, (_, index) => index + 1);
-    const engineGlowRadii = ranks.map((rank) => recordsFor((ctx) =>
-      engineGlow(ctx, layer('engineGlow', rank), MOUNT_TABLES.modern, 100),
-    ).find((record) => record.method === 'arc')?.args[2] as number);
-    const engineWidths = ranks.map((rank) => recordsFor((ctx) =>
-      engine(ctx, layer('engine', rank), MOUNT_TABLES.modern, 100),
-    ).find((record) => record.method === 'fillRect')?.args[2] as number);
-    const beamRadii = ranks.map((rank) => recordsFor((ctx) =>
-      beamWeapon(ctx, layer('beamWeapon', rank), MOUNT_TABLES.modern, 100),
-    ).find((record) => record.method === 'arc')?.args[2] as number);
-    const projectileWidths = ranks.map((rank) => recordsFor((ctx) =>
-      projectileWeapon(ctx, layer('projectileWeapon', rank, 'noseBlasters'), MOUNT_TABLES.modern, 100),
-    ).find((record) => record.method === 'fillRect')?.args[2] as number);
-    const ionCoreRadii = ranks.map((rank) => recordsFor((ctx) =>
-      ionCore(ctx, layer('ionCore', rank), 100, 'modern'),
-    ).find((record) => record.method === 'arc')?.args[2] as number);
+    const engineGlowRadii = ranks.map((rank) => recordsFor((ctx) => {
+      engineGlow(ctx, layer('engineGlow', rank), MOUNT_TABLES.modern, 100);
+    }).find((record) => record.method === 'arc')?.args[2] as number);
+    const engineWidths = ranks.map((rank) => recordsFor((ctx) => {
+      engine(ctx, layer('engine', rank), MOUNT_TABLES.modern, 100);
+    }).find((record) => record.method === 'fillRect')?.args[2] as number);
+    const beamRadii = ranks.map((rank) => recordsFor((ctx) => {
+      beamWeapon(ctx, layer('beamWeapon', rank), MOUNT_TABLES.modern, 100);
+    }).find((record) => record.method === 'arc')?.args[2] as number);
+    const projectileWidths = ranks.map((rank) => recordsFor((ctx) => {
+      projectileWeapon(ctx, layer('projectileWeapon', rank, 'noseBlasters'), MOUNT_TABLES.modern, 100);
+    }).find((record) => record.method === 'fillRect')?.args[2] as number);
+    const ionCoreRadii = ranks.map((rank) => recordsFor((ctx) => {
+      ionCore(ctx, layer('ionCore', rank), 100, 'modern');
+    }).find((record) => record.method === 'arc')?.args[2] as number);
     const shieldWidths = ranks.map((rank) => recordsFor((ctx) => {
       const frame: PaintFrame = { ctx, time: 0, reducedMotion: true };
       shield(frame, layer('shield', rank), { x: 0, y: 0 }, 30, 10, 'modern', 1);
-    }).filter((record) => record.method === 'stroke').at(0)?.values.get('lineWidth') as number);
+    }).find((record) => record.method === 'stroke')?.values.get('lineWidth') as number);
 
     for (const [component, values] of Object.entries({
       engineGlow: engineGlowRadii,
