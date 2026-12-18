@@ -109,7 +109,7 @@ function hazardEntry(s: BeamSegment, shape: HazardShape): number | null {
     case 'band': {
       const arenaWidth = Infinity;
       const left = shape.gapX > 0
-        ? rayRectEntry(s, -pad, shape.y - shape.h / 2 - pad, shape.gapX + pad, shape.h + pad * 2)
+        ? rayRectEntry(s, -pad, shape.y - shape.h / 2 - pad, shape.gapX + pad * 2, shape.h + pad * 2)
         : null;
       const right = rayRectEntry(s, shape.gapX + shape.gapW - pad, shape.y - shape.h / 2 - pad, arenaWidth, shape.h + pad * 2);
       if (left === null) return right;
