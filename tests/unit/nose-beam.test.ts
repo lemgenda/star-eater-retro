@@ -365,7 +365,6 @@ describe('Nose Beam (design Section 4.2)', () => {
   it('keeps a live environmental hazard ahead of a boss as the blocker, then applies vulnerable boss damage after removal', () => {
     const baseline = endlessWorld();
     const baselineBoss = bossAhead(baseline, 150);
-    const baselineHp = baselineBoss.hp;
     hold(baseline, true);
     noseBeamSystem.update(baseline, 0);
     noseBeamSystem.update(baseline, 0.3);
