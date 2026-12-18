@@ -60,12 +60,24 @@ function hazard(ctx: CanvasRenderingContext2D, hz: HazardState, world: World): v
     }
   };
   if (hz.kind === 'blackHole' && sh.type === 'circle') {
-    const g = ctx.createRadialGradient(sh.x, sh.y, 4, sh.x, sh.y, sh.r);
-    g.addColorStop(0, 'rgba(0,0,0,0.95)');
-    g.addColorStop(1, 'rgba(120,60,200,0.05)');
-    ctx.fillStyle = g;
+    if (live) {
+      const g = ctx.createRadialGradient(sh.x, sh.y, 4, sh.x, sh.y, sh.r);
+      g.addColorStop(0, 'rgba(0,0,0,0.95)');
+      g.addColorStop(1, 'rgba(120,60,200,0.05)');
+      ctx.fillStyle = g;
+      path();
+      ctx.fill();
+    } else {
+      // A black hole is still a hazard during its wind-up: keep its danger
+      // boundary visible without showing the active singularity early.
+      hatch(ctx, path, color);
+    }
+    ctx.setLineDash(live ? [] : [10, 8]);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
     path();
-    ctx.fill();
+    ctx.stroke();
+    ctx.setLineDash([]);
     return;
   }
   if (sh.type === 'band' && !live) {
