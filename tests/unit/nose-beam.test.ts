@@ -1,4 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
+import { createBoss } from '../../js/modules/bosses/boss-system.ts';
+import { bossDef } from '../../js/modules/config/game-config.ts';
 import { collect, spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
 import { isEligible } from '../../js/modules/collectables/spawn-table.ts';
 import { killEnemy } from '../../js/modules/combat/damage.ts';
@@ -41,6 +43,17 @@ function enemyAhead(w: World, distance: number): EnemyState {
   const enemy = createEnemy(w, def, pos, w.run.plan.scaling, false);
   enemy.spawning = 0;
   return enemy;
+}
+
+/** A boss positioned directly along the ship's current beam axis. */
+function bossAhead(w: World, distance: number) {
+  const boss = createBoss(w, bossDef(w.config, 'meteorCommander'), false, 0, 1);
+  boss.pos = {
+    x: w.player.pos.x + Math.cos(w.player.facing) * distance,
+    y: w.player.pos.y + Math.sin(w.player.facing) * distance,
+  };
+  boss.prev = { ...boss.pos };
+  return boss;
 }
 
 describe('energy cell (design Sections 2.2 and 3.1)', () => {
@@ -317,19 +330,79 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(beamSegments(w)).toHaveLength(0);
   });
 
-  it('stops at the first enemy and reaches the next target after it is gone', () => {
+  it('stops at the first enemy, then advances after the beam destroys that blocker', () => {
     const w = endlessWorld();
     const near = enemyAhead(w, 90);
     const far = enemyAhead(w, 150);
+    near.hp = 0.01;
     const farHp = far.hp;
     hold(w, true);
     noseBeamSystem.update(w, 0);
     noseBeamSystem.update(w, 0.3);
-    expect(near.hp).toBeLessThan(near.def.hp);
+    expect(near.dead).toBe(true);
     expect(far.hp).toBe(farHp);
-    near.dead = true;
     noseBeamSystem.update(w, 0.1);
     expect(far.hp).toBeLessThan(farHp);
+  });
+
+  it('selects the nearest target across enemy and boss types, then advances after enemy destruction', () => {
+    const w = endlessWorld();
+    const near = enemyAhead(w, 80);
+    const boss = bossAhead(w, 145);
+    const bossHp = boss.hp;
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    noseBeamSystem.update(w, 0.3);
+
+    expect(near.hp).toBeLessThan(near.def.hp);
+    expect(boss.hp).toBe(bossHp);
+
+    near.dead = true;
+    noseBeamSystem.update(w, 0.3);
+    expect(boss.hp).toBeLessThan(bossHp);
+  });
+
+  it('keeps a live environmental hazard ahead of a boss as the blocker, then applies vulnerable boss damage after removal', () => {
+    const baseline = endlessWorld();
+    const baselineBoss = bossAhead(baseline, 150);
+    hold(baseline, true);
+    noseBeamSystem.update(baseline, 0);
+    noseBeamSystem.update(baseline, 0.3);
+    const hpAfterFirstTick = baselineBoss.hp;
+    noseBeamSystem.update(baseline, 0.3);
+    const normalDamage = hpAfterFirstTick - baselineBoss.hp;
+    expect(normalDamage).toBeGreaterThan(0);
+
+    const blocked = endlessWorld();
+    const boss = bossAhead(blocked, 150);
+    const originalHp = boss.hp;
+    const mount = shipAppearanceConfig.mounts.retro.modules.noseEmitter[0];
+    if (mount === undefined) throw new Error('Configured nose beam mount is missing');
+    const origin = shipMountToArena(blocked.player.pos, blocked.player.facing, blocked.config.rules.player.size, mount);
+    const hazard = spawnHazard(blocked, {
+      kind: 'laserLane',
+      owner: 0,
+      shape: {
+        type: 'rect',
+        x: origin.x + Math.cos(blocked.player.facing) * 90 - 10,
+        y: origin.y + Math.sin(blocked.player.facing) * 90 - 10,
+        w: 20,
+        h: 20,
+      },
+      telegraph: 0,
+      active: 5,
+    });
+    hold(blocked, true);
+    noseBeamSystem.update(blocked, 0);
+    noseBeamSystem.update(blocked, 0.3);
+    expect(boss.hp).toBe(originalHp);
+
+    hazard.dead = true;
+    boss.vulnerable = 1;
+    noseBeamSystem.update(blocked, 0.3);
+    const vulnerableDamage = originalHp - boss.hp;
+    expect(vulnerableDamage).toBeGreaterThan(normalDamage);
+    expect(vulnerableDamage).toBeCloseTo(normalDamage * blocked.config.rules.bossRules.vulnerableMultiplier);
   });
 
   it('clips at a live environmental hazard shape', () => {
