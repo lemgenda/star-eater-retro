@@ -1,11 +1,12 @@
 /** Narrow-phase collision and contact resolution (spec 8.7). */
+import { wrapAngle } from '../core/math.ts';
 import { distPointSegment, distance } from '../core/vec2.ts';
 import { checkComboReward } from '../collectables/collectable-system.ts';
 import { collect } from '../collectables/collectable-effects.ts';
 import { isEnemyHarmful } from '../enemies/enemy-system.ts';
-import type { HazardShape, System, World } from '../world/types.ts';
+import type { BeamState, HazardShape, System, World } from '../world/types.ts';
 import { damageBoss, isShielded, killEnemy, knockPlayer, ramBoss, resolvePlayerHit, shieldBlocks } from './damage.ts';
-import { beamEnd, isBeamLive, isHazardLive } from './spawn.ts';
+import { isBeamLive, isHazardLive } from './spawn.ts';
 import { hitDamage, projectileDamageKind } from '../endless/endless-damage.ts';
 import { perkBonus } from '../endless/perks.ts';
 
@@ -99,12 +100,52 @@ function sweptPathToBeamDistance(
   );
 }
 
+/**
+ * Test the ship's swept path against the beam's swept geometry for this tick.
+ * Subdivide beam motion so each midpoint segment is bounded by a conservative
+ * movement margin; this covers translating origins and rotating/sweeping rays.
+ */
+function sweptPathToMovingBeamContact(
+  pathStart: { x: number; y: number },
+  pathEnd: { x: number; y: number },
+  beam: BeamState,
+  radius: number,
+): boolean {
+  const angleDelta = wrapAngle(beam.angle - beam.prevAngle);
+  const originTravel = distance(beam.prevOrigin, beam.origin);
+  const angularTravel = Math.abs(angleDelta) * beam.length;
+  const totalTravel = originTravel + angularTravel;
+  const steps = Math.max(1, Math.min(512, Math.ceil(totalTravel / 4)));
+  const movementMargin = totalTravel / (2 * steps);
+  const interpolate = (from: number, to: number, t: number): number => from + (to - from) * t;
+  const pointAt = (from: { x: number; y: number }, to: { x: number; y: number }, t: number) => ({
+    x: interpolate(from.x, to.x, t),
+    y: interpolate(from.y, to.y, t),
+  });
+
+  for (let i = 0; i < steps; i++) {
+    const t0 = i / steps;
+    const t1 = (i + 1) / steps;
+    const mid = (t0 + t1) / 2;
+    const shipStart = pointAt(pathStart, pathEnd, t0);
+    const shipEnd = pointAt(pathStart, pathEnd, t1);
+    const beamOrigin = pointAt(beam.prevOrigin, beam.origin, mid);
+    const angle = beam.prevAngle + angleDelta * mid;
+    const beamTip = {
+      x: beamOrigin.x + Math.cos(angle) * beam.length,
+      y: beamOrigin.y + Math.sin(angle) * beam.length,
+    };
+    if (sweptPathToBeamDistance(shipStart, shipEnd, beamOrigin, beamTip) <= radius + movementMargin) return true;
+  }
+  return false;
+}
+
 function beamAndHazardContacts(world: World, dt: number): void {
   const p = world.player;
   const r = world.config.rules.player.hurtRadius;
   for (const beam of world.beams) {
     if (beam.dead || !isBeamLive(beam)) continue;
-    if (sweptPathToBeamDistance(p.prev, p.pos, beam.origin, beamEnd(beam)) > beam.hitWidth / 2 + r) continue;
+    if (!sweptPathToMovingBeamContact(p.prev, p.pos, beam, beam.hitWidth / 2 + r)) continue;
     // A beam that costs a life discharges (spec 5.3), so one beam can never
     // outlast the invulnerability and take a second life. Rotating laser arms
     // are arena structure and keep turning.

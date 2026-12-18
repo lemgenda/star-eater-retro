@@ -1,40 +1,102 @@
 import { describe, expect, it } from 'vitest';
+import { bossDef } from '../../js/modules/config/game-config.ts';
 import { collisionSystem } from '../../js/modules/combat/collision-system.ts';
+import { projectileSystem } from '../../js/modules/combat/projectile-system.ts';
 import { spawnBeam } from '../../js/modules/combat/spawn.ts';
+import { createBoss } from '../../js/modules/bosses/boss-system.ts';
+import { spawnEnemyOfType } from '../../js/modules/enemies/director.ts';
 import { newWorld } from '../helpers/world.ts';
 
-describe('enemy beam collision', () => {
-  it('catches a ship that crosses a live beam between simulation ticks', () => {
-    const world = newWorld({ mode: 'endless' });
-    world.flow.phase = 'active';
-    world.player.invulnerable = 0;
-    const health = world.player.health;
-    if (health === null) throw new Error('Endless world has no health pool');
-    health.contactGrace = 0;
-    const hullBefore = health.hull;
-    const centre = { ...world.player.pos };
-    world.player.prev = { x: centre.x, y: centre.y - 100 };
-    world.player.pos = { x: centre.x, y: centre.y + 100 };
+function endlessWorldAt(x: number, y: number) {
+  const world = newWorld({ mode: 'endless' });
+  world.flow.phase = 'active';
+  world.player.invulnerable = 0;
+  world.player.pos = { x, y };
+  world.player.prev = { x, y };
+  const health = world.player.health;
+  if (health === null) throw new Error('Endless world has no health pool');
+  health.contactGrace = 0;
+  return { world, health };
+}
 
-    const owner = world.enemies[0];
+describe('enemy beam collision', () => {
+  it('catches a ship that crosses a live stationary beam between simulation ticks', () => {
+    const { world, health } = endlessWorldAt(640, 360);
+    const hullBefore = health.hull;
+    const owner = spawnEnemyOfType(world, 'beamShooter.teal', false);
+    owner.pos = { x: 540, y: 360 };
     const beam = spawnBeam(world, {
-      kind: 'enemy',
-      owner: owner?.id ?? 0,
-      ownerIsBoss: false,
-      origin: { x: centre.x - 100, y: centre.y },
-      angle: 0,
-      length: 200,
-      width: 8,
-      hitWidth: 12,
-      telegraph: 0.2,
-      active: 1,
+      kind: 'enemy', owner: owner.id, ownerIsBoss: false,
+      origin: owner.pos, angle: 0, length: 200, width: 8, hitWidth: 12,
+      telegraph: 0.2, active: 1,
     });
     beam.age = beam.telegraph;
+    world.player.prev = { x: 640, y: 260 };
+    world.player.pos = { x: 640, y: 460 };
 
-    // The final ship position is clear of the beam; only the swept path crosses it.
     collisionSystem.update(world, 0.02);
 
     expect(health.hull).toBeLessThan(hullBefore);
     expect(beam.dead).toBe(false);
+  });
+
+  it('catches a live enemy beam sweeping across a stationary ship', () => {
+    const angle = Math.PI / 8;
+    const { world, health } = endlessWorldAt(640, 360);
+    const hullBefore = health.hull;
+    const owner = spawnEnemyOfType(world, 'beamShooter.teal', false);
+    owner.pos = { x: 640 - 100 * Math.cos(angle), y: 360 - 100 * Math.sin(angle) };
+    const beam = spawnBeam(world, {
+      kind: 'enemy', owner: owner.id, ownerIsBoss: false,
+      origin: owner.pos, angle: 0, length: 200, width: 8, hitWidth: 12,
+      telegraph: 0, active: 0.2, sweep: Math.PI / 2,
+    });
+
+    projectileSystem.update(world, 0.1);
+    collisionSystem.update(world, 0.1);
+
+    expect(beam.angle).toBeCloseTo(Math.PI / 4);
+    expect(health.hull).toBeLessThan(hullBefore);
+  });
+
+  it('catches a rotating boss laser arm sweeping across a stationary ship', () => {
+    const { world, health } = endlessWorldAt(640, 360);
+    const hullBefore = health.hull;
+    const boss = createBoss(world, bossDef(world.config, 'meteorCommander'), false, 0, 1);
+    boss.pos = { x: 540, y: 260 };
+    const beam = spawnBeam(world, {
+      kind: 'rotLaser', owner: boss.id, ownerIsBoss: true,
+      origin: boss.pos, angle: 0, length: 200, width: 10, hitWidth: 10,
+      telegraph: 0, active: 2, spin: Math.PI / 2 / 0.1,
+    });
+    world.player.pos = { x: 540 + 100 / Math.SQRT2, y: 260 + 100 / Math.SQRT2 };
+    world.player.prev = { ...world.player.pos };
+
+    projectileSystem.update(world, 0.1);
+    collisionSystem.update(world, 0.1);
+
+    expect(beam.angle).toBeCloseTo(Math.PI / 2);
+    expect(health.hull).toBeLessThan(hullBefore);
+    expect(beam.dead).toBe(false);
+  });
+
+  it('catches a beam whose owner moves its origin across a stationary ship', () => {
+    const { world, health } = endlessWorldAt(640, 360);
+    const hullBefore = health.hull;
+    const owner = spawnEnemyOfType(world, 'beamShooter.teal', false);
+    owner.pos = { x: 540, y: 260 };
+    const beam = spawnBeam(world, {
+      kind: 'enemy', owner: owner.id, ownerIsBoss: false,
+      origin: owner.pos, angle: 0, length: 200, width: 8, hitWidth: 12,
+      telegraph: 0, active: 2,
+    });
+    owner.pos = { x: 540, y: 460 };
+
+    projectileSystem.update(world, 0.1);
+    collisionSystem.update(world, 0.1);
+
+    expect(beam.prevOrigin).toEqual({ x: 540, y: 260 });
+    expect(beam.origin).toEqual({ x: 540, y: 460 });
+    expect(health.hull).toBeLessThan(hullBefore);
   });
 });

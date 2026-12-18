@@ -49,6 +49,8 @@ function ownerPosition(world: World, beam: BeamState): { x: number; y: number } 
 }
 
 function updateBeam(world: World, beam: BeamState, dt: number): void {
+  beam.prevOrigin = { ...beam.origin };
+  beam.prevAngle = beam.angle;
   const owner = ownerPosition(world, beam);
   if (owner === null) {
     beam.dead = true;

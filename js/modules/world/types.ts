@@ -156,7 +156,10 @@ export interface BeamState {
   readonly owner: EntityId;
   readonly ownerIsBoss: boolean;
   origin: Vec2;
+  /** Beam geometry at the start of the most recent simulation tick. */
+  prevOrigin: Vec2;
   angle: number;
+  prevAngle: number;
   baseAngle: number;
   length: number;
   width: number;
