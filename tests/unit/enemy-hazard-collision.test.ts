@@ -93,6 +93,27 @@ describe('moving environmental hazard collision', () => {
     expect(health.hull).toBeLessThan(hullBefore);
   });
 
+  it('resolves a sweep crossing the player on the same tick it exits the arena', () => {
+    const { world, health } = endlessWorldAt(640, 710);
+    const hullBefore = health.hull;
+    const arenaHeight = world.config.rules.arena.height;
+    const hazard = spawnHazard(world, {
+      kind: 'sweep',
+      owner: 0,
+      shape: { type: 'band', y: arenaHeight - 50, h: 8, gapX: 0, gapW: 0 },
+      telegraph: 0,
+      active: 1,
+      speed: 1000,
+    });
+
+    projectileSystem.update(world, 0.1);
+    expect(hazard.shape).toEqual({ type: 'band', y: arenaHeight + 50, h: 8, gapX: 0, gapW: 0 });
+    expect(hazard.dead).toBe(false);
+    collisionSystem.update(world, 0.1);
+
+    expect(health.hull).toBeLessThan(hullBefore);
+  });
+
   it('does not collide with a hazard that only crosses during its telegraph interval', () => {
     const { world, health } = endlessWorldAt(640, 360);
     const hullBefore = health.hull;
