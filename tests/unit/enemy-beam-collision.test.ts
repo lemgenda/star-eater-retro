@@ -149,4 +149,39 @@ describe('enemy beam collision', () => {
     expect(health.hull).toBe(hullAfterActiveTick);
   });
 
+
+  it('keeps a boss Cosmic Ray attached to its owner and tracks smoothly through telegraph before owner death', () => {
+    const world = newWorld();
+    const boss = createBoss(world, bossDef(world.config, 'meteorCommander'), false, 0, 1);
+    boss.pos = { x: 420, y: 240 };
+    const beam = spawnBeam(world, {
+      kind: 'cosmicRay',
+      owner: boss.id,
+      ownerIsBoss: true,
+      origin: boss.pos,
+      angle: 0,
+      length: 420,
+      width: 14,
+      hitWidth: 18,
+      telegraph: 0.5,
+      active: 1.2,
+      trackRate: 1,
+    });
+    world.player.pos = { x: boss.pos.x, y: boss.pos.y + 200 };
+
+    boss.pos = { x: 450, y: 260 };
+    projectileSystem.update(world, 0.1);
+
+    expect(beam.prevOrigin).toEqual({ x: 420, y: 240 });
+    expect(beam.origin).toEqual({ x: 450, y: 260 });
+    expect(beam.prevAngle).toBe(0);
+    expect(beam.angle).toBeCloseTo(0.1);
+    expect(beam.age).toBeCloseTo(0.1);
+    expect(beam.dead).toBe(false);
+
+    boss.dead = true;
+    projectileSystem.update(world, 0.1);
+    expect(beam.dead).toBe(true);
+  });
+
 });
