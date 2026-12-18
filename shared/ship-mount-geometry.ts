@@ -54,3 +54,20 @@ export function shipMountToArena(
     y: position.y + (sin * mount.x + cos * mount.y) * size,
   };
 }
+
+
+/**
+ * Return the centroid of the physical anchors represented by a presentation
+ * layer. Progression-only stat modules are ignored because they have no mount.
+ */
+export function centeredShipModuleMount(
+  layer: ShipLayer,
+  mounts: ShipMountTable,
+): ShipMount | null {
+  const points = positionedShipModules(layer, mounts, 1);
+  if (points.length === 0) return null;
+  return {
+    x: points.reduce((sum, point) => sum + point.x, 0) / points.length,
+    y: points.reduce((sum, point) => sum + point.y, 0) / points.length,
+  };
+}
