@@ -172,14 +172,14 @@ describe('Ion Pulse runtime', () => {
     }
 
     const echo = world.powers.ring;
+    if (echo === null) throw new Error('expected the secondary Ion Pulse ring');
     const stats = ionPulseStats(world);
-    expect(echo).not.toBeNull();
-    expect(echo?.secondary).toBe(true);
+    expect(echo.secondary).toBe(true);
     expect(echoWait).toBeGreaterThanOrEqual(world.config.arsenal.ionPulse.secondary.delay - 0.01);
-    expect(echo?.maxRadius).toBe(stats.radius);
-    expect(echo?.expand).toBe(stats.expandTime);
-    expect(echo?.damage).toBeCloseTo(stats.damage * world.config.arsenal.ionPulse.secondary.share, 8);
-    expect(echo?.push).toBeCloseTo(stats.push * world.config.arsenal.ionPulse.secondary.share, 8);
+    expect(echo.maxRadius).toBe(stats.radius);
+    expect(echo.expand).toBe(stats.expandTime);
+    expect(echo.damage).toBeCloseTo(stats.damage * world.config.arsenal.ionPulse.secondary.share, 8);
+    expect(echo.push).toBeCloseTo(stats.push * world.config.arsenal.ionPulse.secondary.share, 8);
     expect(world.run.mastery.counters.ionPulses).toBe(primaryUses);
   });
 });
