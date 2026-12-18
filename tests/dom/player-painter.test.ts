@@ -202,6 +202,61 @@ describe('PlayerPainter Futuristic sheet recovery', () => {
 });
 
 
+
+describe('PlayerPainter Futuristic sheet fallback transition', () => {
+  it('uses the regular Futuristic painter while the sheet is pending, then switches to sheet rows', async () => {
+    let finishDecode: (() => void) | undefined;
+    class PendingSheetImage {
+      readonly naturalWidth = 1000;
+      readonly naturalHeight = 600;
+      decoding = 'async';
+      src = '';
+      decode(): Promise<void> {
+        return new Promise((resolve) => { finishDecode = resolve; });
+      }
+    }
+    class FuturisticSprites extends SpriteCache {
+      readonly requested: string[] = [];
+      override get style() { return 'futuristic' as const; }
+      override get(name: string, color: string): HTMLCanvasElement {
+        this.requested.push(`${name}:${color}`);
+        return document.createElement('canvas');
+      }
+    }
+
+    const recording = installCanvas();
+    vi.stubGlobal('Image', PendingSheetImage);
+    try {
+      const sprites = new FuturisticSprites();
+      const painter = new PlayerPainter(sprites, new Exhaust(), () => ({
+        hull: '#dcc300',
+        decal: null,
+        futuristicDesign: 'white',
+      }));
+      const world = newWorld({ mode: 'endless' });
+      const ctx = document.createElement('canvas').getContext('2d');
+      if (ctx === null) throw new Error('no context');
+      const frame = { ctx, time: 0, reducedMotion: false };
+
+      painter.draw(frame, world, world.player.pos, false);
+      expect(sprites.requested).toContain('player-avatar:#dcc300');
+      expect(finishDecode).toBeDefined();
+
+      const beforeSheet = recording.calls.filter((call) => call === 'drawImage').length;
+      finishDecode?.();
+      await vi.waitFor(() => {
+        painter.draw({ ...frame, time: 0.016 }, world, world.player.pos, false);
+        expect(recording.calls.filter((call) => call === 'drawImage').length).toBeGreaterThan(beforeSheet);
+      });
+      // Once the sheet is ready, the sheet-backed path replaces the fallback;
+      // it must not request another tinted hull sprite.
+      expect(sprites.requested.filter((entry) => entry === 'player-avatar:#dcc300')).toHaveLength(1);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
 describe('PlayerPainter Futuristic runtime parity', () => {
   it('renders every canonical sheet with independent hull/shield orientation and configured shield geometry', async () => {
     interface SheetDraw {
