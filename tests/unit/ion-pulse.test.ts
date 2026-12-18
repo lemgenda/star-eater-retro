@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createBoss } from '../../js/modules/bosses/boss-system.ts';
+import { damageBoss, bossDamageAmount } from '../../js/modules/combat/damage.ts';
 import { bossDef } from '../../js/modules/config/game-config.ts';
 import { spawnProjectile } from '../../js/modules/combat/spawn.ts';
 import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
@@ -104,6 +105,18 @@ describe('Ion Pulse runtime', () => {
     expect(enemy.hp).toBe(afterFirstHit);
     expect(afterFirstPush).toBeCloseTo(world.player.pos.x + 160, 6);
     expect(enemy.pos.x).toBe(afterFirstPush);
+  });
+
+  it('does not apply the boss vulnerability multiplier twice to fixed-source damage', () => {
+    const world = newWorld({ startLevel: 15 });
+    const boss = world.bosses[0];
+    if (boss === undefined) throw new Error('expected the level-15 boss');
+    boss.vulnerable = 1;
+    const expected = bossDamageAmount(world, boss, 'ionPulse');
+    const before = boss.hp;
+
+    expect(damageBoss(world, boss, 'ionPulse')).toBe(expected);
+    expect(before - boss.hp).toBe(expected);
   });
 
   it('applies the boss vulnerability multiplier to Endless Ion Pulse damage', () => {
