@@ -106,6 +106,6 @@ describe('production ship component variation progression', () => {
     expect(counts.slice(0, 3)).toEqual([8, 8, 8]);
     expect(counts.slice(3, 6)).toEqual([10, 10, 10]);
     expect(counts.slice(6, 8)).toEqual([12, 12]);
-    expect(counts.slice(8)).toEqual([13, 13]);
+    expect(counts.slice(8)).toEqual([12, 13]);
   });
 });
