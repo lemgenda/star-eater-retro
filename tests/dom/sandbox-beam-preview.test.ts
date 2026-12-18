@@ -21,7 +21,8 @@ describe('sandbox beam preview contract', () => {
 
   it('clips at the first drone and clears enemy projectiles along the reached segment', () => {
     expect(sandbox).toContain('nearestCircleEntry(from, fullTo');
-    expect(sandbox).toContain('clippedTo = pointAlongSegment(from, fullTo, firstDistance)');
+    expect(sandbox).toContain('const clippedTo = firstDistance < Math.hypot(fullTo.x - from.x, fullTo.y - from.y)');
+    expect(sandbox).toContain('pointAlongSegment(from, fullTo, firstDistance)');
     expect(sandbox).toContain('distancePointToSegment({ x: projectile.x, y: projectile.y }, from, clippedTo)');
     expect(sandbox).toContain('enemyProjs.splice(i, 1)');
   });
