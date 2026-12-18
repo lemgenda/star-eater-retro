@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const sandbox = readFileSync(join(process.cwd(), 'sandbox', 'starship-sandbox.html'), 'utf8');
+const productionBeam = readFileSync(join(process.cwd(), 'js', 'modules', 'weapons', 'nose-beam.ts'), 'utf8');
 
 describe('sandbox beam preview contract', () => {
   it('uses configured production mounts for beam origins', () => {
@@ -36,4 +37,13 @@ describe('sandbox beam preview contract', () => {
     expect(sandbox).toContain('nearestBandEntry(from, fullTo');
     expect(sandbox).toContain('if (firstDrone !== null) firstDrone.hp -= dps');
   });
+  it('uses the same shared circle, rectangle, and band geometry in production', () => {
+    expect(productionBeam).toContain("import { nearestBandEntry, nearestCircleEntry, nearestRectEntry } from '../../../shared/beam-geometry.ts'");
+    expect(productionBeam).toContain('nearestCircleEntry(s.from, s.to');
+    expect(productionBeam).toContain('nearestRectEntry(s.from, s.to');
+    expect(productionBeam).toContain('nearestBandEntry(s.from, s.to');
+    expect(productionBeam).not.toContain('function rayRectEntry');
+    expect(productionBeam).not.toContain('function rayCircleEntry');
+  });
+
 });
