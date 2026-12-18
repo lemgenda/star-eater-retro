@@ -50,7 +50,11 @@ function projectileContacts(world: World): void {
   const shielded = shieldBlocks(world);
   const r = contactRadius(world);
   for (const proj of world.projectiles) {
-    if (proj.dead || distance(proj.pos, p.pos) > r + proj.radius) continue;
+    // Resolve the projectile's whole tick of travel, not just its endpoint.
+    // Relative motion keeps fast shots from tunnelling through a moving ship.
+    const relativeStart = { x: proj.prev.x - p.prev.x, y: proj.prev.y - p.prev.y };
+    const relativeEnd = { x: proj.pos.x - p.pos.x, y: proj.pos.y - p.pos.y };
+    if (proj.dead || distPointSegment({ x: 0, y: 0 }, relativeStart, relativeEnd) > r + proj.radius) continue;
     if (shielded) {
       proj.dead = true;
       world.events.enqueue('player:absorbed', { source: 'projectile' });
