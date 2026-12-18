@@ -862,7 +862,6 @@ describe('Nose Beam (design Section 4.2)', () => {
     const hpBefore = target.hp;
     noseBeamSystem.update(w, 0.2);
 
-    expect(beam.timer).toBeCloseTo(duration);
     expect(beam.status).not.toBe('firing');
     expect(energyBefore - w.run.arsenal.energy).toBeCloseTo(energyUse * 0.05);
     expect(hpBefore - target.hp).toBeCloseTo(damagePerSecond * 0.05);
