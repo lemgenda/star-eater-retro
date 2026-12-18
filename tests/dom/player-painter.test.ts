@@ -261,6 +261,10 @@ describe('PlayerPainter Futuristic sheet fallback transition', () => {
       painter.draw(frame, world, world.player.pos, false);
       expect(sprites.requested).toContain('player-avatar:#dcc300');
       expect(finishDecode).toBeDefined();
+      // The pending-frame fallback can be requested more than once (for
+      // example by auxiliary hull passes); record its count before readiness.
+      const fallbackRequestsWhilePending = sprites.requested
+        .filter((entry) => entry === 'player-avatar:#dcc300').length;
 
       finishDecode?.();
       await vi.waitFor(() => {
@@ -269,7 +273,8 @@ describe('PlayerPainter Futuristic sheet fallback transition', () => {
       });
       // Once the sheet is ready, the sheet-backed path replaces the fallback;
       // it must not request another tinted hull sprite.
-      expect(sprites.requested.filter((entry) => entry === 'player-avatar:#dcc300')).toHaveLength(1);
+      expect(sprites.requested.filter((entry) => entry === 'player-avatar:#dcc300'))
+        .toHaveLength(fallbackRequestsWhilePending);
     } finally {
       vi.unstubAllGlobals();
     }
