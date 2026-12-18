@@ -183,49 +183,80 @@ function sweptProjectileHitsBeam(
   projectile: World['projectiles'][number],
   previous: NoseBeamSegmentState | undefined,
   current: BeamSegment,
+  activeFraction = 1,
 ): boolean {
   const radius = current.width / 2 + projectile.radius;
   if (previous === undefined) {
     // A newly activated beam begins after projectile motion in this tick.
     return distPointSegment(projectile.pos, current.from, current.to) <= radius;
   }
+  const fraction = Math.max(0, Math.min(1, activeFraction));
   const movement = Math.max(
-    Math.hypot(projectile.pos.x - projectile.prev.x, projectile.pos.y - projectile.prev.y),
+    Math.hypot(projectile.pos.x - projectile.prev.x, projectile.pos.y - projectile.prev.y) * fraction,
     Math.hypot(current.from.x - previous.from.x, current.from.y - previous.from.y),
     Math.hypot(current.to.x - previous.to.x, current.to.y - previous.to.y),
   );
   const steps = Math.max(1, Math.min(512, Math.ceil(movement / Math.max(1, radius * 0.5))));
   for (let step = 0; step <= steps; step++) {
-    const t = step / steps;
-    const point = lerpPoint(projectile.prev, projectile.pos, t);
-    const from = lerpPoint(previous.from, current.from, t);
-    const to = lerpPoint(previous.to, current.to, t);
+    // Projectile motion spans the full tick, while the beam may be active only
+    // for the funded fraction of it. Map that interval onto the beam snapshots.
+    const tickFraction = fraction * step / steps;
+    const beamFraction = fraction > 0 ? tickFraction / fraction : 0;
+    const point = lerpPoint(projectile.prev, projectile.pos, tickFraction);
+    const from = lerpPoint(previous.from, current.from, beamFraction);
+    const to = lerpPoint(previous.to, current.to, beamFraction);
     if (distPointSegment(point, from, to) <= radius) return true;
   }
   return false;
 }
 
 /** Burn only the first target; projectiles are destroyed but never occlude the beam. */
-function burn(world: World, s: BeamSegment, previous: NoseBeamSegmentState | undefined, dt: number, share: number): void {
+function burn(
+  world: World,
+  s: BeamSegment,
+  previous: NoseBeamSegmentState | undefined,
+  activeDt: number,
+  reachStart: number,
+  reachSpeed: number,
+  activeFraction: number,
+): void {
   for (const projectile of world.projectiles) {
-    if (!projectile.dead && sweptProjectileHitsBeam(projectile, previous, s)) projectile.dead = true;
+    if (!projectile.dead && sweptProjectileHitsBeam(projectile, previous, s, activeFraction)) projectile.dead = true;
   }
   const target = nearestTargetEntry(world, s);
-  if (target === null) return;
-  const amount = s.damagePerSecond * dt * share;
+  if (target === null || activeDt <= 0) return;
+  // The target only takes DPS after the expanding beam front reaches its entry
+  // point. If energy runs out mid-tick, activeDt ends the exposure at depletion.
+  const timeToReach = target.distance <= reachStart || reachSpeed <= 0
+    ? 0
+    : (target.distance - reachStart) / reachSpeed;
+  const exposure = Math.max(0, activeDt - timeToReach);
+  const amount = s.damagePerSecond * exposure;
+  if (amount <= 0) return;
   if (target.enemy !== undefined) damageEnemy(world, target.enemy, amount, 'noseBeam');
   else if (target.boss !== undefined) damageBossBy(world, target.boss, amount);
 }
 
 function fireTick(world: World, dt: number): void {
   const beam = world.run.arsenal.beam;
+  const previousTimer = beam.timer;
+  const stats = beam.dual ? wingBeamStats(world) : beamStats(world);
   beam.timer += dt;
-  const segments = beamSegments(world);
-  const wanted = segments.reduce((sum, s) => sum + s.energyUse * dt, 0);
+  const provisionalSegments = beamSegments(world);
+  const wanted = provisionalSegments.reduce((sum, s) => sum + s.energyUse * dt, 0);
   const drawn = drawEnergy(world, wanted);
-  if (drawn > 0) recordUse(world, 'beamEnergy', drawn);
   const share = wanted > 0 ? drawn / wanted : 0;
-  for (const [index, s] of segments.entries()) burn(world, s, beam.previousSegments[index], dt, share);
+  const activeDt = dt * share;
+  if (activeDt < dt) beam.timer = previousTimer + activeDt;
+  // Rebuild after clamping the timer so an underfunded tick cannot extend the
+  // beam beyond the time its remaining energy actually supports.
+  const segments = activeDt < dt ? beamSegments(world) : provisionalSegments;
+  if (drawn > 0) recordUse(world, 'beamEnergy', drawn);
+  const reachStart = Math.min(stats.range, stats.reachSpeed * previousTimer);
+  const activeFraction = dt > 0 ? activeDt / dt : 0;
+  for (const [index, s] of segments.entries()) {
+    burn(world, s, beam.previousSegments[index], activeDt, reachStart, stats.reachSpeed, activeFraction);
+  }
   beam.previousSegments = segments.map((s) => ({ from: { ...s.from }, to: { ...s.to }, width: s.width }));
 }
 
