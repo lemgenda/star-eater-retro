@@ -186,7 +186,9 @@ describe('PlayerPainter Futuristic sheet recovery', () => {
 
       painter.draw(frame, world, world.player.pos, false);
       expect(RetryImage.instances).toHaveLength(1);
-      await vi.waitFor(() => expect(sprites.requested).toContain('player-avatar:#dcc300'));
+      await vi.waitFor(() => {
+        expect(sprites.requested).toContain('player-avatar:#dcc300');
+      });
 
       // The first decode rejection must clear PlayerPainter's request guard.
       await vi.waitFor(() => {
