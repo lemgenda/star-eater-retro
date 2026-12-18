@@ -24,4 +24,17 @@ describe('sandbox beam preview contract', () => {
     expect(sandbox).toContain('distancePointToSegment({ x: projectile.x, y: projectile.y }, from, clippedTo)');
     expect(sandbox).toContain('enemyProjs.splice(i, 1)');
   });
+
+  it('shares production rectangle and band occlusion geometry with sandbox obstacles', () => {
+    expect(sandbox).toContain("import { distancePointToSegment, nearestBandEntry, nearestCircleEntry, nearestRectEntry, pointAlongSegment } from '../shared/beam-geometry.ts'");
+    expect(sandbox).toContain('const projectiles = [], enemyProjs = [], particles = [], pulses = [], drones = [], floaters = [], environmentalObstacles = []');
+    expect(sandbox).toContain("document.getElementById('spawnCircleObstacleBtn')");
+    expect(sandbox).toContain("document.getElementById('spawnRectObstacleBtn')");
+    expect(sandbox).toContain("document.getElementById('spawnBandObstacleBtn')");
+    expect(sandbox).toContain("if (obstacle.state !== 'live') continue");
+    expect(sandbox).toContain('nearestRectEntry(from, fullTo');
+    expect(sandbox).toContain('nearestBandEntry(from, fullTo');
+    expect(sandbox).toContain('if (firstDrone !== null) firstDrone.hp -= dps');
+  });
+  });
 });
