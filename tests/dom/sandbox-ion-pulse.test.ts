@@ -32,7 +32,8 @@ describe('sandbox Ion Pulse parity contract', () => {
     expect(sandbox).not.toContain('(isEcho ? 0.85 : 1)');
   });
 
-  it('starts the preview ring at zero radius like production', () => {
+  it('starts at zero radius and clamps expansion to the configured maximum', () => {
     expect(sandbox).toContain('x: ship.x, y: ship.y, r: 0, maxR');
+    expect(sandbox).toContain('p.r = Math.min(p.maxR, p.r + p.speed * dt)');
   });
 });
