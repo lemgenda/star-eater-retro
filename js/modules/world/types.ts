@@ -451,6 +451,8 @@ export interface PowerState {
 }
 
 interface IonRing {
+  /** Fixed arena-space centre captured when this pulse fires. */
+  readonly origin: Vec2;
   radius: number;
   maxRadius: number;
   age: number;

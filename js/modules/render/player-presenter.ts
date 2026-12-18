@@ -51,7 +51,7 @@ export class PlayerPresenter implements Presenter {
     if (world.powers.ring !== null) {
       const ring = world.powers.ring;
       const decal = this.#look().decal ?? '#7fd4ff';
-      ionPulseRing(ctx, p, ring.radius, ring.maxRadius, decal, this.#sprites.style);
+      ionPulseRing(ctx, ring.origin, ring.radius, ring.maxRadius, decal, this.#sprites.style);
     }
     const blinking = pl.sinceHit < rules.player.invulnerability && Math.floor(f.time * 5) % 2 === 0;
     this.#painter.draw(f, world, p, blinking);

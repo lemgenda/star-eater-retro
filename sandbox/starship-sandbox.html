@@ -1348,6 +1348,7 @@ window.addEventListener('keydown', e => {
 window.addEventListener('keyup', e => { keys[e.code] = false; });
 
 const projectiles = [], enemyProjs = [], particles = [], pulses = [], drones = [], floaters = [];
+let pendingIonEcho = null;
 
 const botCombatSettings = { botHp: 600, projectileDamage: 75, beamDamage: 120, pulseDamage: 20 };
 
@@ -1421,10 +1422,10 @@ document.getElementById('showcaseBtn').onclick = () => {
 
 function fireIon(isEcho) {
   if (!isEcho && ship.ionCd > 0) return;
-  const maxR = Math.min(W, H) * (0.12 + state.ionRadius * 0.032 + (state.ionSpeed === 10 ? 0.05 : 0)) * (isEcho ? 0.65 : 1);
+  const maxR = Math.min(W, H) * (0.12 + state.ionRadius * 0.032 + (state.ionSpeed === 10 ? 0.05 : 0));
   pulses.push({
-    x: ship.x, y: ship.y, r: 10, maxR,
-    speed: (150 + state.ionSpeed * 35) * (isEcho ? 0.85 : 1),
+    x: ship.x, y: ship.y, r: 0, maxR,
+    speed: 150 + state.ionSpeed * 35,
     dmg: (30 + state.ionPower * 25) * (isEcho ? 0.5 : 1),
     push: (120 + state.ionPower * 45) * (isEcho ? 0.5 : 1),
     isEcho, enemy: false, hits: new Set()
@@ -1631,24 +1632,37 @@ function loop(now) {
     if (hit || p.dist >= p.maxDist) projectiles.splice(i, 1);
   }
 
+  // Move hostile shots first, but defer ship contact until the Ion Pulse
+  // has had a chance to clear any projectiles reached by its expanding front.
   for (let i = enemyProjs.length - 1; i >= 0; i--) {
     const ep = enemyProjs[i];
     ep.x += ep.vx * dt; ep.y += ep.vy * dt; ep.life -= dt;
-    if (Math.hypot(ep.x - ship.x, ep.y - ship.y) < 22) {
-      applyShipDamage(ep.dmg);
-      enemyProjs.splice(i, 1); continue;
-    }
     if (ep.life <= 0) enemyProjs.splice(i, 1);
+  }
+
+  // The secondary ring starts only after the full 0.25 s delay from the
+  // primary ring's completion; it then uses the same radius and expansion.
+  if (pendingIonEcho !== null) {
+    pendingIonEcho -= dt;
+    if (pendingIonEcho <= 0) {
+      pendingIonEcho = null;
+      fireIon(true);
+    }
   }
 
   for (let i = pulses.length - 1; i >= 0; i--) {
     const p = pulses[i];
-    p.r += p.speed * dt;
+    p.r = Math.min(p.maxR, p.r + p.speed * dt);
     if (p.enemy && !p.hitShip && Math.abs(Math.hypot(ship.x - p.x, ship.y - p.y) - p.r) <= p.speed * dt + 22) {
       p.hitShip = true;
       applyShipDamage(p.dmg);
     }
     if (!p.enemy) {
+      // Ion Pulse clears every hostile projectile the front reaches.
+      for (let j = enemyProjs.length - 1; j >= 0; j--) {
+        const ep = enemyProjs[j];
+        if (Math.hypot(ep.x - p.x, ep.y - p.y) <= p.r + 4) enemyProjs.splice(j, 1);
+      }
       drones.forEach((d, idx) => {
         if (!p.hits.has(idx) && Math.hypot(d.x - p.x, d.y - p.y) <= p.r + d.r) {
           p.hits.add(idx);
@@ -1659,8 +1673,18 @@ function loop(now) {
       });
     }
     if (p.r >= p.maxR) {
-      if (!p.enemy && !p.isEcho && state.ionPower === 10) fireIon(true);
+      if (!p.enemy && !p.isEcho && state.ionPower === 10) pendingIonEcho = 0.25;
       pulses.splice(i, 1);
+    }
+  }
+
+  // Resolve any surviving hostile shots after pulse clearing, so a projectile
+  // cannot damage the ship on the same frame the expanding ring destroys it.
+  for (let i = enemyProjs.length - 1; i >= 0; i--) {
+    const ep = enemyProjs[i];
+    if (Math.hypot(ep.x - ship.x, ep.y - ship.y) < 22) {
+      applyShipDamage(ep.dmg);
+      enemyProjs.splice(i, 1);
     }
   }
 
