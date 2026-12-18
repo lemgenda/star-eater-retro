@@ -1862,7 +1862,7 @@ function loop(now) {
       const beamMount = centeredShipModuleMount(presentationById.beamWeapon, activeMountTable)
         ?? activeMountTable.modules.noseEmitter[0];
       const projectileX = projectileMount ? -projectileMount.y * hullSize : 0;
-      const projectileY = (projectileMount?.x ?? 0 - 0.06) * hullSize;
+      const projectileY = ((projectileMount?.x ?? 0) - 0.06) * hullSize;
       const beamX = beamMount ? -beamMount.y * hullSize : 0;
       const beamY = ((beamMount?.x ?? 0.4) - 0.28) * hullSize;
       // Use the canonical shared back-to-front order for every sheet-backed component.
