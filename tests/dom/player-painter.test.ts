@@ -303,6 +303,44 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         expect(shield?.composite).toBe('source-over');
         expect(shield?.args[6]).toBeCloseTo(world.config.rules.player.size * shieldSettings.scale);
         expect(shield?.args[7]).toBeCloseTo(world.config.rules.player.size * shieldSettings.scale);
+
+        // The hull, engine and ion core are always-present sheet rows. The
+        // projectile, beam and shield rows must follow their live production
+        // visibility gates independently, not merely appear in the all-on case.
+        sheetDraws.length = 0;
+        world.run.arsenal.blaster = false;
+        world.run.arsenal.alienLaser = false;
+        world.run.arsenal.energyCapacity = 0;
+        world.powers.shield.status = 'ready';
+        painter.draw(frame, world, world.player.pos, false);
+        const drawnRows = () => [...new Set(sheetDraws.map((draw) => draw.args[1]))]
+          .sort((a, b) => (a ?? 0) - (b ?? 0));
+        expect(drawnRows(), design + ' must retain only always-visible rows when weapons and shield are unavailable')
+          .toEqual([0, 200, 500]);
+
+        sheetDraws.length = 0;
+        world.run.arsenal.blaster = true;
+        painter.draw(frame, world, world.player.pos, false);
+        expect(drawnRows(), design + ' projectile row must appear when the blaster is available')
+          .toEqual([0, 200, 300, 500]);
+
+        sheetDraws.length = 0;
+        world.run.arsenal.blaster = false;
+        world.run.arsenal.alienLaser = true;
+        world.run.arsenal.energyCapacity = 100;
+        painter.draw(frame, world, world.player.pos, false);
+        expect(drawnRows(), design + ' beam row must appear when the Endless Alien Laser and energy cell are available')
+          .toEqual([0, 200, 400, 500]);
+
+        sheetDraws.length = 0;
+        world.run.arsenal.alienLaser = false;
+        world.run.arsenal.energyCapacity = 0;
+        world.powers.shield.status = 'active';
+        painter.draw(frame, world, world.player.pos, false);
+        expect(drawnRows(), design + ' shield row must appear when the shield is active')
+          .toEqual(shipAppearanceConfig.futuristic.shields[design].source === 'sprite'
+            ? [0, 100, 200, 500]
+            : [0, 200, 500]);
       }
     } finally {
       vi.unstubAllGlobals();
