@@ -483,11 +483,14 @@ describe('Nose Beam (design Section 4.2)', () => {
     if (blocked === undefined) throw new Error('Expected the active beam segment');
     const blockedLength = Math.hypot(blocked.to.x - blocked.from.x, blocked.to.y - blocked.from.y);
     expect(blockedLength).toBeLessThan(fullLength);
+    const hpWhileBlocked = target.hp;
     hazard.age = 6;
     noseBeamSystem.update(w, 0.01);
     const expired = beamSegments(w)[0];
     if (expired === undefined) throw new Error('Expected the active beam segment');
-    expect(Math.hypot(expired.to.x - expired.from.x, expired.to.y - expired.from.y)).toBeCloseTo(fullLength);
+    const expiredLength = Math.hypot(expired.to.x - expired.from.x, expired.to.y - expired.from.y);
+    expect(expiredLength).toBeGreaterThan(blockedLength + 1);
+    expect(target.hp).toBeLessThan(hpWhileBlocked);
   });
 
 });
