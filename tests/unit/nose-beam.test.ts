@@ -10,7 +10,7 @@ import { recordUse } from '../../js/modules/mastery/mastery-tracker.ts';
 import { grantReward } from '../../js/modules/powerups/powerup-system.ts';
 import { campaignEnd } from '../../js/modules/progression/level-planner.ts';
 import { addEnergy, runReactor } from '../../js/modules/weapons/energy-cell.ts';
-import { beamSegments, hasNoseBeam, noseBeamSystem, resetBeam } from '../../js/modules/weapons/nose-beam.ts';
+import { beamSegments, hasNoseBeam, noseBeamSystem, resetBeam, type BeamSegment } from '../../js/modules/weapons/nose-beam.ts';
 import { beamStats } from '../../js/modules/weapons/weapon-stats.ts';
 import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
 import { shipMountToArena } from '../../shared/ship-mount-geometry.ts';
@@ -54,6 +54,27 @@ function bossAhead(w: World, distance: number) {
   };
   boss.prev = { ...boss.pos };
   return boss;
+}
+
+/** Distance from a beam origin to the near edge of an enemy on its centreline. */
+function beamEntryDistance(beam: BeamSegment, enemy: EnemyState, angle: number): number {
+  const direction = { x: Math.cos(angle), y: Math.sin(angle) };
+  const dx = enemy.pos.x - beam.from.x;
+  const dy = enemy.pos.y - beam.from.y;
+  return Math.max(0, dx * direction.x + dy * direction.y - enemy.def.size * 0.4 - beam.width / 2);
+}
+
+/** DPS earned only after the expanding beam front reaches the target. */
+function expectedBeamDamage(
+  beam: BeamSegment,
+  enemy: EnemyState,
+  angle: number,
+  damagePerSecond: number,
+  reachSpeed: number,
+  activeDt: number,
+): number {
+  const timeToReach = beamEntryDistance(beam, enemy, angle) / reachSpeed;
+  return damagePerSecond * Math.max(0, activeDt - timeToReach);
 }
 
 describe('energy cell (design Sections 2.2 and 3.1)', () => {
@@ -110,7 +131,7 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(beamStats(endlessWorld())).toMatchObject({ range: 300, width: 6, energyUse: 10, duration: 2, cooldown: 8, damagePerSecond: 30 });
   });
 
-  it('fires while held, burns enemies in its path and draws energy', () => {
+  it('fires while held and damages only for the time the extending beam reaches the target', () => {
     const w = endlessWorld();
     const near = enemyAhead(w, 150);
     const far = enemyAhead(w, 500);
@@ -118,9 +139,14 @@ describe('Nose Beam (design Section 4.2)', () => {
     hold(w, true);
     noseBeamSystem.update(w, 0);
     expect(w.run.arsenal.beam.status).toBe('firing');
-    // The reach grows at 600 px/s (P-12): 180 px after 0.3 s, past the near enemy only.
+    const startBeam = beamSegments(w)[0];
+    if (startBeam === undefined) throw new Error('Missing starter beam');
+    const stats = beamStats(w);
+    // The reach grows at 600 px/s (P-12); the near target is exposed only
+    // during the portion of the tick after the beam front reaches its edge.
+    const expected = expectedBeamDamage(startBeam, near, w.player.facing, stats.damagePerSecond, stats.reachSpeed, 0.3);
     noseBeamSystem.update(w, 0.3);
-    expect(near.hp).toBeCloseTo(hp - 9);
+    expect(near.hp).toBeCloseTo(hp - expected);
     expect(far.hp).toBe(hp);
     expect(w.run.arsenal.energy).toBeCloseTo(47);
     expect(w.run.mastery.counters.beamEnergy).toBeCloseTo(3);
@@ -283,13 +309,25 @@ describe('Nose Beam (design Section 4.2)', () => {
       return enemy;
     });
     const hpBefore = targets.map((enemy) => enemy.hp);
+    const expected = targets.map((enemy, index) => {
+      const beam = beams[index];
+      if (beam === undefined) throw new Error('Missing wing beam');
+      return expectedBeamDamage(
+        beam,
+        enemy,
+        w.player.facing,
+        beamRules.stats.damagePerSecond.best,
+        beamRules.stats.reachSpeed.best,
+        0.3,
+      );
+    });
     const energyBefore = w.run.arsenal.energy;
     const masteryBefore = w.run.mastery.counters.beamEnergy;
 
     noseBeamSystem.update(w, 0.3);
 
     for (let i = 0; i < targets.length; i++) {
-      expect(targets[i]?.hp).toBeCloseTo((hpBefore[i] ?? 0) - 120 * 0.3);
+      expect(targets[i]?.hp).toBeCloseTo((hpBefore[i] ?? 0) - (expected[i] ?? 0));
     }
     // Each best-rank wing emitter draws 4 energy per second.
     expect(energyBefore - w.run.arsenal.energy).toBeCloseTo(2 * 4 * 0.3);
@@ -305,22 +343,37 @@ describe('Nose Beam (design Section 4.2)', () => {
     const beams = beamSegments(w);
     expect(beams).toHaveLength(2);
     const direction = { x: Math.cos(w.player.facing), y: Math.sin(w.player.facing) };
-    const targets = beams.map((beam) => {
-      const enemy = enemyAhead(w, 120);
+    const targets = beams.map((beam, index) => {
+      const distance = index === 0 ? 120 : 250;
+      const enemy = enemyAhead(w, distance);
       enemy.pos = {
-        x: beam.from.x + direction.x * 120,
-        y: beam.from.y + direction.y * 120,
+        x: beam.from.x + direction.x * distance,
+        y: beam.from.y + direction.y * distance,
       };
       enemy.prev = { ...enemy.pos };
       return enemy;
     });
     const hpBefore = targets.map((enemy) => enemy.hp);
+    // 0.5 energy funds 0.0625 s of two 4-energy/s emitters. The second
+    // target lies beyond the distance those funded 62.5 ms can reach.
+    const activeDt = 0.5 / (2 * beamRules.stats.energyUse.best);
+    const expected = targets.map((enemy, index) => {
+      const beam = beams[index];
+      if (beam === undefined) throw new Error('Missing wing beam');
+      return expectedBeamDamage(
+        beam,
+        enemy,
+        w.player.facing,
+        beamRules.stats.damagePerSecond.best,
+        beamRules.stats.reachSpeed.best,
+        activeDt,
+      );
+    });
 
     noseBeamSystem.update(w, 0.3);
 
-    // 0.5 energy funds 0.0625 s of two 4-energy/s emitters.
     for (let i = 0; i < targets.length; i++) {
-      expect(targets[i]?.hp).toBeCloseTo((hpBefore[i] ?? 0) - 120 * 0.0625);
+      expect(targets[i]?.hp).toBeCloseTo((hpBefore[i] ?? 0) - (expected[i] ?? 0));
     }
     expect(w.run.arsenal.energy).toBe(0);
     expect(w.run.mastery.counters.beamEnergy).toBeCloseTo(
@@ -790,6 +843,35 @@ describe('Nose Beam (design Section 4.2)', () => {
     projectile.pos = { x: crossing.x, y: crossing.y - 190 };
     noseBeamSystem.update(w, 0.1);
     expect(projectile.dead).toBe(false);
+  });
+
+  it('does not clear a projectile that crosses only after the cell is depleted mid-tick', () => {
+    const w = endlessWorld();
+    w.player.facing = 0;
+    w.run.arsenal.energy = 0.5;
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    const beam = beamSegments(w)[0];
+    if (beam === undefined) throw new Error('Expected the active nose beam');
+    const crossing = { x: beam.from.x + 20, y: beam.from.y };
+    const projectile = spawnProjectile(w, {
+      kind: 'burst',
+      pos: { x: crossing.x, y: crossing.y - 10 },
+      angle: Math.PI / 2,
+      speed: 0,
+      fromBoss: false,
+    });
+    if (projectile === null) throw new Error('projectile spawn failed');
+    // 0.5 energy funds only 0.05 s of this 0.3 s tick. The projectile
+    // crosses the beam line near the end of the tick, after the beam stops.
+    projectile.prev = { x: crossing.x, y: crossing.y + 190 };
+    projectile.pos = { x: crossing.x, y: crossing.y - 10 };
+    noseBeamSystem.update(w, 0.3);
+    expect(w.run.arsenal.energy).toBe(0);
+    expect(projectile.dead).toBe(false);
+    const fundedBeam = beamSegments(w)[0];
+    if (fundedBeam === undefined) throw new Error('Expected the funded beam segment');
+    expect(Math.hypot(fundedBeam.to.x - fundedBeam.from.x, fundedBeam.to.y - fundedBeam.from.y)).toBeCloseTo(beamStats(w).reachSpeed * 0.05);
   });
 
   it('sweeps projectile contact across a rotating and moving beam mount', () => {
