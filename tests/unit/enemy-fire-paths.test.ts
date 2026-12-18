@@ -11,6 +11,8 @@ import type { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
 import { newWorld } from '../helpers/world.ts';
 
+const noOp = (): void => undefined;
+
 interface RecordedCanvas {
   readonly context: CanvasRenderingContext2D;
   readonly arcs: number[];
@@ -25,16 +27,16 @@ function recordingCanvas(): RecordedCanvas {
   const lineWidths: number[] = [];
   const dashes: number[][] = [];
   const context = {
-    save() {},
-    restore() {},
-    beginPath() {},
+    save: noOp,
+    restore: noOp,
+    beginPath: noOp,
     arc(_x: number, _y: number, radius: number) {
       arcs.push(radius);
     },
-    fill() {},
-    stroke() {},
-    moveTo() {},
-    lineTo() {},
+    fill: noOp,
+    stroke: noOp,
+    moveTo: noOp,
+    lineTo: noOp,
     setLineDash(values: number[]) {
       dashes.push([...values]);
     },
@@ -44,10 +46,10 @@ function recordingCanvas(): RecordedCanvas {
     set lineWidth(value: number) {
       lineWidths.push(value);
     },
-    set globalAlpha(_value: number) {},
-    set lineCap(_value: CanvasLineCap) {},
-    set fillStyle(_value: string) {},
-    set globalCompositeOperation(_value: GlobalCompositeOperation) {},
+    set globalAlpha(value: number) { void value; },
+    set lineCap(value: CanvasLineCap) { void value; },
+    set fillStyle(value: string) { void value; },
+    set globalCompositeOperation(value: GlobalCompositeOperation) { void value; },
   } as unknown as CanvasRenderingContext2D;
   return { context, arcs, strokeStyles, lineWidths, dashes };
 }
