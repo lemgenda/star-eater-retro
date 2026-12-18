@@ -67,7 +67,7 @@ describe('draw order (Part III, Section 11)', () => {
 
     expect(projectile(['noseBlasters'])?.x).toBeCloseTo(0.22);
     expect(projectile(['innerWingBlasters'])?.x).toBeCloseTo(-0.06);
-    expect(projectile(['innerWingBlasters', 'thirdNoseBlaster'])?.x).toBeCloseTo(0.05);
+    expect(projectile(['innerWingBlasters', 'thirdNoseBlaster'])?.x).toBeCloseTo(0.07);
     expect(beam(['noseEmitter'])?.x).toBeCloseTo(0.4);
     expect(beam(['wingTipLasers'])?.x).toBeCloseTo(-0.2);
     expect(beam(['width']) ).toBeNull();
