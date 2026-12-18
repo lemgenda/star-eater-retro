@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createBoss } from '../../js/modules/bosses/boss-system.ts';
+import { bossSystem, createBoss } from '../../js/modules/bosses/boss-system.ts';
 import { bossDef } from '../../js/modules/config/game-config.ts';
 import { collect, spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
 import { isEligible } from '../../js/modules/collectables/spawn-table.ts';
@@ -360,6 +360,27 @@ describe('Nose Beam (design Section 4.2)', () => {
     near.dead = true;
     noseBeamSystem.update(w, 0.3);
     expect(boss.hp).toBeLessThan(bossHp);
+  });
+
+  it('advances past a boss blocker after the boss death lifecycle marks it dead', () => {
+    const w = endlessWorld();
+    w.flow.phase = 'bossFight';
+    const boss = bossAhead(w, 80);
+    const enemy = enemyAhead(w, 170);
+    boss.hp = 0.01;
+    const enemyHp = enemy.hp;
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    noseBeamSystem.update(w, 0.3);
+
+    expect(boss.hp).toBe(0);
+    expect(boss.dead).toBe(false);
+    expect(enemy.hp).toBe(enemyHp);
+
+    bossSystem.update(w, 0);
+    expect(boss.dead).toBe(true);
+    noseBeamSystem.update(w, 0.1);
+    expect(enemy.hp).toBeLessThan(enemyHp);
   });
 
   it('keeps a live environmental hazard ahead of a boss as the blocker, then applies vulnerable boss damage after removal', () => {
