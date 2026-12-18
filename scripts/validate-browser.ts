@@ -418,6 +418,58 @@ async function sandbox(browser: Browser): Promise<void> {
     // shield while the browser gate samples the live canvas.
     await page.locator('#clearDroneBtn').click();
     await page.locator('#resetShipBtn').click();
+
+    // Exercise live circle/rectangle/band occlusion and telegraph/expired pass-through
+    // against the real canvas frame loop. The sandbox exposes only this focused
+    // collision trace so the browser gate can assert the segment actually drawn.
+    type BeamPreviewDebug = {
+      ship: { x: number; y: number; angle: number; vx: number; vy: number; beamOn: boolean; beamTimer: number };
+      segments: { from: { x: number; y: number }; to: { x: number; y: number }; blocker: string | null }[];
+    };
+    const previewDebug = (): Promise<void> => page.evaluate(() => {
+      const debug = (window as unknown as { __sandboxBeamPreviewDebug: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
+      debug.ship.x = window.innerWidth - 365 + 365 / 2;
+      debug.ship.y = window.innerHeight / 2;
+      debug.ship.angle = -Math.PI / 2;
+      debug.ship.vx = 0;
+      debug.ship.vy = 0;
+      debug.ship.beamOn = false;
+      debug.ship.beamTimer = 0;
+    });
+    const checkBeamPreview = async (type: 'circle' | 'rect' | 'band', state: 'live' | 'telegraph' | 'expired', gap: 'blocking' | 'aligned', expectedBlocker: string | null): Promise<void> => {
+      await page.locator('#clearObstaclesBtn').click();
+      await page.locator('#obstacleState').selectOption(state);
+      await page.locator('#bandGapMode').selectOption(gap);
+      await previewDebug();
+      await page.locator(type === 'circle' ? '#spawnCircleObstacleBtn' : type === 'rect' ? '#spawnRectObstacleBtn' : '#spawnBandObstacleBtn').click();
+      await page.keyboard.press('Alt');
+      await page.waitForFunction((expected) => {
+        const debug = (window as unknown as { __sandboxBeamPreviewDebug?: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
+        return debug?.segments.some((segment) => segment.blocker === expected) === true
+          || (expected === null && debug?.segments.some((segment) => segment.blocker === null) === true);
+      }, expectedBlocker, { timeout: 5000 });
+      const trace = await page.evaluate(() => {
+        const debug = (window as unknown as { __sandboxBeamPreviewDebug: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
+        const segment = debug.segments.at(-1);
+        return segment === undefined ? null : {
+          blocker: segment.blocker,
+          length: Math.hypot(segment.to.x - segment.from.x, segment.to.y - segment.from.y),
+        };
+      });
+      check(trace !== null && trace.blocker === expectedBlocker, `${type} obstacle in ${state} state should resolve blocker ${String(expectedBlocker)}.`);
+      if (trace !== null && expectedBlocker === null) check(trace.length > 140, `${type} ${state} obstacle should not truncate the beam.`);
+      if (trace !== null && expectedBlocker !== null) check(trace.length < 150, `${type} live obstacle should truncate the beam before its target.`);
+      await previewDebug();
+    };
+    await checkBeamPreview('circle', 'live', 'blocking', 'circle');
+    await checkBeamPreview('rect', 'live', 'blocking', 'rect');
+    await checkBeamPreview('band', 'live', 'blocking', 'band');
+    await checkBeamPreview('band', 'live', 'aligned', null);
+    await checkBeamPreview('circle', 'telegraph', 'blocking', null);
+    await checkBeamPreview('circle', 'expired', 'blocking', null);
+    await page.locator('#clearObstaclesBtn').click();
+    await page.screenshot({ path: join(SHOTS, 'sandbox-beam-environmental-obstacles.png') });
+
     // Only one sidebar accordion can be open at a time. Return to the style
     // controls; drones are gone, so the full-health baseline remains stable.
     await page.locator('.acc-head').filter({ hasText: '1. Style, Colors & 0G Physics' }).click();
