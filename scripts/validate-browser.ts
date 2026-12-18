@@ -422,11 +422,11 @@ async function sandbox(browser: Browser): Promise<void> {
     // Exercise live circle/rectangle/band occlusion and telegraph/expired pass-through
     // against the real canvas frame loop. The sandbox exposes only this focused
     // collision trace so the browser gate can assert the segment actually drawn.
-    type BeamPreviewDebug = {
+    interface BeamPreviewDebug {
       ship: { x: number; y: number; angle: number; vx: number; vy: number; beamOn: boolean; beamTimer: number };
       segments: { from: { x: number; y: number }; to: { x: number; y: number }; blocker: string | null }[];
       drones: { x: number; y: number; vx: number; vy: number; hp: number; maxHp: number; r: number; cd: number; beam: boolean }[];
-    };
+    }
     const previewDebug = (): Promise<void> => page.evaluate(() => {
       const debug = (window as unknown as { __sandboxBeamPreviewDebug: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
       debug.ship.x = (window.innerWidth - 365) / 2;
