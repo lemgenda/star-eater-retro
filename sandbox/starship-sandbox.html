@@ -1820,10 +1820,13 @@ function loop(now) {
       ctx.strokeRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
     } else {
       const top = obstacle.y - obstacle.height / 2;
-      ctx.fillRect(0, top, Math.max(0, obstacle.gapX), obstacle.height);
-      ctx.fillRect(obstacle.gapX + obstacle.gapWidth, top, Math.max(0, W - obstacle.gapX - obstacle.gapWidth), obstacle.height);
-      ctx.strokeRect(0, top, W, obstacle.height);
-      ctx.clearRect(obstacle.gapX, top - 1, obstacle.gapWidth, obstacle.height + 2);
+      const leftWidth = Math.max(0, Math.min(W, obstacle.gapX));
+      const rightX = Math.max(0, obstacle.gapX + obstacle.gapWidth);
+      const rightWidth = Math.max(0, W - rightX);
+      ctx.fillRect(0, top, leftWidth, obstacle.height);
+      ctx.strokeRect(0, top, leftWidth, obstacle.height);
+      ctx.fillRect(rightX, top, rightWidth, obstacle.height);
+      ctx.strokeRect(rightX, top, rightWidth, obstacle.height);
     }
     ctx.restore();
   });
