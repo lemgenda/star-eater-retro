@@ -428,7 +428,7 @@ async function sandbox(browser: Browser): Promise<void> {
     };
     const previewDebug = (): Promise<void> => page.evaluate(() => {
       const debug = (window as unknown as { __sandboxBeamPreviewDebug: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
-      debug.ship.x = window.innerWidth - 365 + 365 / 2;
+      debug.ship.x = (window.innerWidth - 365) / 2;
       debug.ship.y = window.innerHeight / 2;
       debug.ship.angle = -Math.PI / 2;
       debug.ship.vx = 0;
@@ -457,6 +457,7 @@ async function sandbox(browser: Browser): Promise<void> {
         };
       });
       check(trace !== null && trace.blocker === expectedBlocker, `${type} obstacle in ${state} state should resolve blocker ${String(expectedBlocker)}.`);
+      if (type === 'circle' && state === 'live') await page.screenshot({ path: join(SHOTS, 'sandbox-beam-live-circle-occlusion.png') });
       if (trace !== null && expectedBlocker === null) check(trace.length > 140, `${type} ${state} obstacle should not truncate the beam.`);
       if (trace !== null && expectedBlocker !== null) check(trace.length < 150, `${type} live obstacle should truncate the beam before its target.`);
       await previewDebug();
