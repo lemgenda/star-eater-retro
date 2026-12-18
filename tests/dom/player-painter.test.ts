@@ -231,7 +231,7 @@ describe('PlayerPainter Futuristic sheet fallback transition', () => {
           data: new Uint8ClampedArray(width * height * 4).fill(255),
         });
         if (key === 'putImageData') return () => undefined;
-        return Reflect.get(target, key, receiver);
+        return Reflect.get(target, key, receiver) as unknown;
       },
     });
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => canvasContext);
