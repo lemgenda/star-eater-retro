@@ -9,6 +9,9 @@ const noop = (): void => undefined;
 function canvasRecorder() {
   const dashes: number[][] = [];
   const strokes: string[] = [];
+  const lineWidths: number[] = [];
+  const alphaValues: number[] = [];
+  const fillStyles: Array<string | CanvasGradient | CanvasPattern> = [];
   let gradients = 0;
   let fills = 0;
   const ctx = {
@@ -28,11 +31,11 @@ function canvasRecorder() {
       return { addColorStop: noop };
     },
     set strokeStyle(value: string) { strokes.push(value); },
-    set lineWidth(_value: number) {},
-    set globalAlpha(_value: number) {},
-    set fillStyle(_value: string | CanvasGradient | CanvasPattern) {},
+    set lineWidth(value: number) { lineWidths.push(value); },
+    set globalAlpha(value: number) { alphaValues.push(value); },
+    set fillStyle(value: string | CanvasGradient | CanvasPattern) { fillStyles.push(value); },
   } as unknown as CanvasRenderingContext2D;
-  return { ctx, dashes, strokes, get gradients() { return gradients; }, get fills() { return fills; } };
+  return { ctx, dashes, strokes, lineWidths, alphaValues, fillStyles, get gradients() { return gradients; }, get fills() { return fills; } };
 }
 
 function drawBlackHole(age: number) {
