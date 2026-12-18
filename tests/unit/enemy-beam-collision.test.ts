@@ -99,4 +99,53 @@ describe('enemy beam collision', () => {
     expect(beam.origin).toEqual({ x: 540, y: 460 });
     expect(health.hull).toBeLessThan(hullBefore);
   });
+  it('does not apply contact from the telegraph portion of a tick that becomes live later', () => {
+    const { world, health } = endlessWorldAt(640, 360);
+    const hullBefore = health.hull;
+    const owner = spawnEnemyOfType(world, 'beamShooter.teal', false);
+    owner.pos = { x: 540, y: 360 };
+    const beam = spawnBeam(world, {
+      kind: 'enemy', owner: owner.id, ownerIsBoss: false,
+      origin: owner.pos, angle: 0, length: 200, width: 8, hitWidth: 12,
+      telegraph: 0.2, active: 1,
+    });
+    beam.age = 0.19;
+    beam.prevAge = 0.19;
+    world.player.prev = { x: 640, y: 340 };
+    world.player.pos = { x: 640, y: 460 };
+
+    projectileSystem.update(world, 0.02);
+    collisionSystem.update(world, 0.02);
+
+    expect(beam.age).toBeCloseTo(0.21);
+    expect(health.hull).toBe(hullBefore);
+  });
+
+  it('resolves the final active fraction before expiring a beam', () => {
+    const { world, health } = endlessWorldAt(640, 360);
+    const hullBefore = health.hull;
+    const owner = spawnEnemyOfType(world, 'beamShooter.teal', false);
+    owner.pos = { x: 540, y: 360 };
+    const beam = spawnBeam(world, {
+      kind: 'enemy', owner: owner.id, ownerIsBoss: false,
+      origin: owner.pos, angle: 0, length: 200, width: 8, hitWidth: 12,
+      telegraph: 0, active: 1,
+    });
+    beam.age = 0.99;
+    beam.prevAge = 0.99;
+
+    projectileSystem.update(world, 0.02);
+    collisionSystem.update(world, 0.02);
+
+    expect(beam.dead).toBe(false);
+    expect(health.hull).toBeLessThan(hullBefore);
+    const hullAfterActiveTick = health.hull;
+
+    projectileSystem.update(world, 0.02);
+    collisionSystem.update(world, 0.02);
+
+    expect(beam.dead).toBe(true);
+    expect(health.hull).toBe(hullAfterActiveTick);
+  });
+
 });
