@@ -845,6 +845,35 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(projectile.dead).toBe(false);
   });
 
+  it('does not clear a projectile that crosses only after the cell is depleted mid-tick', () => {
+    const w = endlessWorld();
+    w.player.facing = 0;
+    w.run.arsenal.energy = 0.5;
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    const beam = beamSegments(w)[0];
+    if (beam === undefined) throw new Error('Expected the active nose beam');
+    const crossing = { x: beam.from.x + 20, y: beam.from.y };
+    const projectile = spawnProjectile(w, {
+      kind: 'burst',
+      pos: { x: crossing.x, y: crossing.y - 10 },
+      angle: Math.PI / 2,
+      speed: 0,
+      fromBoss: false,
+    });
+    if (projectile === null) throw new Error('projectile spawn failed');
+    // 0.5 energy funds only 0.05 s of this 0.3 s tick. The projectile
+    // crosses the beam line near the end of the tick, after the beam stops.
+    projectile.prev = { x: crossing.x, y: crossing.y + 190 };
+    projectile.pos = { x: crossing.x, y: crossing.y - 10 };
+    noseBeamSystem.update(w, 0.3);
+    expect(w.run.arsenal.energy).toBe(0);
+    expect(projectile.dead).toBe(false);
+    const fundedBeam = beamSegments(w)[0];
+    if (fundedBeam === undefined) throw new Error('Expected the funded beam segment');
+    expect(Math.hypot(fundedBeam.to.x - fundedBeam.from.x, fundedBeam.to.y - fundedBeam.from.y)).toBeCloseTo(30);
+  });
+
   it('sweeps projectile contact across a rotating and moving beam mount', () => {
     const w = endlessWorld();
     w.player.facing = 0;
