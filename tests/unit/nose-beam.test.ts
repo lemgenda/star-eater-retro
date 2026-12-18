@@ -12,6 +12,7 @@ import { beamSegments, hasNoseBeam, noseBeamSystem, resetBeam } from '../../js/m
 import { beamStats } from '../../js/modules/weapons/weapon-stats.ts';
 import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
 import { shipMountToArena } from '../../shared/ship-mount-geometry.ts';
+import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
 import { NO_INPUT, type EnemyState, type World } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
@@ -200,6 +201,38 @@ describe('Nose Beam (design Section 4.2)', () => {
     hold(c, true);
     noseBeamSystem.update(c, 0.1);
     expect(c.run.arsenal.beam.status).toBe('ready');
+  });
+
+  it('keeps live starter and dual-beam origins aligned with every visual style mount table', () => {
+    const starter = endlessWorld();
+    starter.player.facing = 0.73;
+    hold(starter, true);
+    noseBeamSystem.update(starter, 0);
+    noseBeamSystem.update(starter, 0.1);
+    const starterOrigin = beamSegments(starter)[0]?.from;
+    if (starterOrigin === undefined) throw new Error('Expected the live starter nose beam');
+    for (const style of VISUAL_STYLE_IDS) {
+      const mount = shipAppearanceConfig.mounts[style].modules.noseEmitter[0];
+      if (mount === undefined) throw new Error(`Missing ${style} nose emitter mount`);
+      expect(starterOrigin).toEqual(shipMountToArena(
+        starter.player.pos, starter.player.facing, starter.config.rules.player.size, mount,
+      ));
+    }
+
+    const dual = endlessWorld();
+    dual.player.facing = 1.13;
+    recordUse(dual, 'beamEnergy', (beamRules.stats.damagePerSecond.milestone * 8) / 10);
+    addEnergy(dual, 50);
+    hold(dual, true);
+    noseBeamSystem.update(dual, 0);
+    const dualOrigins = beamSegments(dual).map((beam) => beam.from);
+    expect(dualOrigins).toHaveLength(2);
+    for (const style of VISUAL_STYLE_IDS) {
+      const mounts = shipAppearanceConfig.mounts[style].modules.wingTipLasers;
+      expect(dualOrigins).toEqual(mounts.map((mount) => shipMountToArena(
+        dual.player.pos, dual.player.facing, dual.config.rules.player.size, mount,
+      )));
+    }
   });
 
   it('replaces the nose beam with two wing beams at Dual Laser', () => {
