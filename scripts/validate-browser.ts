@@ -155,6 +155,43 @@ async function sandbox(browser: Browser): Promise<void> {
   const page = await context.newPage();
   watch(page, label);
   await page.addInitScript(() => {
+    const target = window as unknown as {
+      __sandboxCometLoadAttempts?: number;
+      __sandboxCometFirstLoadFailed?: boolean;
+      __sandboxFrameCount?: number;
+      __sandboxSheetDrawCount?: number;
+    };
+    // Force one transient bundled-sheet failure, then let the native browser
+    // loader handle the retry. This exercises the actual sandbox Image path.
+    const imageSrc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+    if (imageSrc?.get === undefined || imageSrc.set === undefined) throw new Error('HTMLImageElement.src descriptor is unavailable.');
+    Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      configurable: true,
+      enumerable: imageSrc.enumerable ?? false,
+      get() { return imageSrc.get?.call(this) as string; },
+      set(value: string) {
+        const url = value;
+        if (url.endsWith('/player/comet_topdown.webp')) {
+          target.__sandboxCometLoadAttempts = (target.__sandboxCometLoadAttempts ?? 0) + 1;
+          if (target.__sandboxCometLoadAttempts === 1) {
+            target.__sandboxCometFirstLoadFailed = true;
+            const imageElement = this as HTMLImageElement;
+            window.setTimeout(() => imageElement.dispatchEvent(new Event('error')), 0);
+            return;
+          }
+        }
+        imageSrc.set?.call(this, url);
+      },
+    });
+
+    const requestFrame = window.requestAnimationFrame.bind(window);
+    let frameCount = 0;
+    window.requestAnimationFrame = (callback) => requestFrame((time) => {
+      frameCount += 1;
+      target.__sandboxFrameCount = frameCount;
+      callback(time);
+    });
+
     // Keep the seasonal-hull browser assertion deterministic outside December/January.
     const NativeDate = Date;
     const seasonalNow = NativeDate.UTC(2026, 11, 17, 12);
@@ -193,6 +230,8 @@ async function sandbox(browser: Browser): Promise<void> {
     proto.drawImage = function (image: CanvasImageSource, ...args: number[]) {
       if (image instanceof HTMLCanvasElement) {
         const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[]; __shipDrawSourceY?: number[]; __shipDrawSourceX?: number[]; __shipDrawDestinationX?: number[]; __shipDrawDestinationY?: number[]; __shipDrawDestinationW?: number[]; __shipDrawDestinationH?: number[]; __shipDrawCompositeOperations?: GlobalCompositeOperation[] };
+        const sandboxTarget = window as unknown as { __sandboxSheetDrawCount?: number };
+        if (args.length >= 8) sandboxTarget.__sandboxSheetDrawCount = (sandboxTarget.__sandboxSheetDrawCount ?? 0) + 1;
         const rotations = target.__shipDrawRotations ?? [];
         rotations.push(turns.get(this) ?? 0);
         if (rotations.length > 1200) rotations.splice(0, rotations.length - 1200);
@@ -244,6 +283,11 @@ async function sandbox(browser: Browser): Promise<void> {
   try {
     await page.goto(`${origin}/sandbox/starship-sandbox.html`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
+    await page.waitForFunction(() => {
+      const state = window as unknown as { __sandboxCometFirstLoadFailed?: boolean; __sandboxFrameCount?: number };
+      return state.__sandboxCometFirstLoadFailed === true && (state.__sandboxFrameCount ?? 0) >= 3;
+    }, null, { timeout: 10000 });
+    await page.waitForFunction(() => (window as unknown as { __sandboxCometLoadAttempts?: number }).__sandboxCometLoadAttempts === 2, null, { timeout: 10000 });
     const designAssets: { designs: string[]; sheets: Record<string, string>; assets: { file: string; ok: boolean }[]; error: string | null } = await page.evaluate(async () => {
       const response = await fetch('/data/ship-appearance.json');
       if (!response.ok) return { designs: [], sheets: {}, assets: [], error: `appearance config returned ${String(response.status)}` };
@@ -346,6 +390,24 @@ async function sandbox(browser: Browser): Promise<void> {
     // The game default is configured as Retro. Select Futuristic explicitly
     // before testing its chassis and colour-control visibility contract.
     await choose('visualStyle', '3d');
+    await waitForActiveSheets('hunter');
+
+    // The Comet sheet intentionally failed its first browser image load above.
+    // Selecting it now proves the bounded retry delivered a processed sheet,
+    // rather than merely leaving a filename row in the mapper.
+    await choose('chassisPreset', 'comet');
+    await waitForActiveSheets('comet');
+    const recoveredSheetAnimation = await page.evaluate(() => {
+      const state = window as unknown as { __sandboxFrameCount?: number; __sandboxSheetDrawCount?: number };
+      return { frames: state.__sandboxFrameCount ?? 0, draws: state.__sandboxSheetDrawCount ?? 0 };
+    });
+    check(recoveredSheetAnimation.draws > 0, 'a retried Futuristic sheet should reach the live canvas renderer.');
+    await page.waitForFunction((previous) => {
+      const state = window as unknown as { __sandboxFrameCount?: number; __sandboxSheetDrawCount?: number };
+      return (state.__sandboxFrameCount ?? 0) >= previous.frames + 5
+        && (state.__sandboxSheetDrawCount ?? 0) > previous.draws;
+    }, recoveredSheetAnimation, { timeout: 5000 });
+    await choose('chassisPreset', 'hunter');
     await waitForActiveSheets('hunter');
 
     // Drone controls live inside a collapsed accordion; open it before using
