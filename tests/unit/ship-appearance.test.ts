@@ -56,6 +56,15 @@ describe('shared ship appearance configuration', () => {
     }
   });
 
+  it('keeps combat mount anchors style-independent until gameplay has an explicit style adapter', () => {
+    // Combat currently uses the Retro mount table as its canonical geometry.
+    // Keep every rendered style on the same anchors so changing ship artwork
+    // cannot silently change projectile or beam origins.
+    for (const style of VISUAL_STYLE_IDS) {
+      expect(shipAppearanceConfig.mounts[style]).toEqual(shipAppearanceConfig.mounts.retro);
+    }
+  });
+
   it('validates each Futuristic design orientation', () => {
     for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder'] as const) {
       expect(['down', 'up']).toContain(shipAppearanceConfig.futuristic.orientations[design]);
