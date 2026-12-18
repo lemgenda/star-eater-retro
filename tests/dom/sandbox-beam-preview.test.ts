@@ -6,7 +6,7 @@ const sandbox = readFileSync(join(process.cwd(), 'sandbox', 'starship-sandbox.ht
 
 describe('sandbox beam preview contract', () => {
   it('uses configured production mounts for beam origins', () => {
-    expect(sandbox).toContain("import { shipMountToArena } from '../shared/ship-mount-geometry.ts'");
+    expect(sandbox).toContain("import { centeredShipModuleMount, shipMountToArena } from '../shared/ship-mount-geometry.ts'");
     expect(sandbox).toContain('activeMountTable.modules.wingTipLasers');
     expect(sandbox).toContain('activeMountTable.modules.noseEmitter');
     expect(sandbox).toContain('shipMountToArena({ x: ship.x, y: ship.y }, ship.angle, hullSize, mount)');
