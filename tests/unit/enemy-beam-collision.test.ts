@@ -34,6 +34,7 @@ describe('enemy beam collision', () => {
     world.player.prev = { x: 640, y: 260 };
     world.player.pos = { x: 640, y: 460 };
 
+    projectileSystem.update(world, 0.02);
     collisionSystem.update(world, 0.02);
 
     expect(health.hull).toBeLessThan(hullBefore);
