@@ -48,7 +48,8 @@ export function nearestCircleEntry(from: BeamPoint, to: BeamPoint, circle: BeamC
   const perpendicularSquared = ox * ox + oy * oy - along * along;
   if (perpendicularSquared > circle.radius * circle.radius) return null;
   const entry = Math.max(0, along - Math.sqrt(Math.max(0, circle.radius * circle.radius - perpendicularSquared)));
-  return entry <= length ? entry : null;
+  // Match production collision resolution when a segment ends at the target's entry point.
+  return entry <= length + 1e-6 ? Math.min(entry, length) : null;
 }
 
 
