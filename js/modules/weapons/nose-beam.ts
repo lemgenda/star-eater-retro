@@ -76,7 +76,9 @@ function rayCircleEntry(s: BeamSegment, center: Vec2, radius: number): number | 
   const radiusSquared = radius * radius;
   if (perpendicularSquared > radiusSquared) return null;
   const entry = Math.max(0, along - Math.sqrt(Math.max(0, radiusSquared - perpendicularSquared)));
-  return entry <= length ? entry : null;
+  // A segment may already be clipped to this target's entry point for rendering.
+  // Allow a tiny floating-point tolerance so burn() can still resolve that same hit.
+  return entry <= length + 1e-6 ? Math.min(entry, length) : null;
 }
 
 function rayRectEntry(s: BeamSegment, x: number, y: number, w: number, h: number): number | null {
