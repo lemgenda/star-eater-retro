@@ -845,6 +845,28 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(projectile.dead).toBe(false);
   });
 
+  it('limits energy draw and damage to the remaining beam duration', () => {
+    const w = endlessWorld();
+    const target = enemyAhead(w, 150);
+    const beam = w.run.arsenal.beam;
+    const duration = beamStats(w).duration;
+    const damagePerSecond = beamStats(w).damagePerSecond;
+    const energyUse = beamStats(w).energyUse;
+    beam.status = 'firing';
+    beam.timer = duration - 0.05;
+    beam.dual = false;
+    beam.previousSegments = [];
+    hold(w, true);
+
+    const energyBefore = w.run.arsenal.energy;
+    const hpBefore = target.hp;
+    noseBeamSystem.update(w, 0.2);
+
+    expect(beam.status).not.toBe('firing');
+    expect(energyBefore - w.run.arsenal.energy).toBeCloseTo(energyUse * 0.05);
+    expect(hpBefore - target.hp).toBeCloseTo(damagePerSecond * 0.05);
+  });
+
   it('does not clear a projectile that crosses only after the cell is depleted mid-tick', () => {
     const w = endlessWorld();
     w.player.facing = 0;
