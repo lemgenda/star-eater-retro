@@ -116,6 +116,22 @@ describe('ship layers on the canvas', () => {
     expect(log.filter((c) => c === 'rotate')).toHaveLength(1);
   });
 
+  it('keeps the Retro single-colour and Modern split-colour policies on attached ship components', () => {
+    const retroWorld = armedEndless();
+    retroWorld.player.thrust = 1;
+    const retro = paint(retroWorld, LOOK, 'retro');
+    expect(retro).toContain(`stop ${withAlpha(LOOK.hull, 0.55)}`);
+    expect(retro).toContain(`fillStyle ${LOOK.hull}`);
+    expect(retro).not.toContain(`fillStyle ${LOOK.decal}`);
+
+    const modernWorld = armedEndless();
+    modernWorld.player.thrust = 1;
+    const modern = paint(modernWorld, LOOK, 'modern');
+    expect(modern).toContain(`stop ${withAlpha(LOOK.hull, 0.55)}`);
+    expect(modern).toContain(`fillStyle ${LOOK.hull}`);
+    expect(modern).toContain(`fillStyle ${LOOK.decal}`);
+  });
+
   it('keeps every weapon part a glow around a light core', () => {
     const log = paint(armedEndless(), LOOK);
     expect(log).toContain(`fillStyle ${SHOT_CORE}`);
