@@ -167,7 +167,7 @@ async function sandbox(browser: Browser): Promise<void> {
     if (imageSrc?.get === undefined || imageSrc.set === undefined) throw new Error('HTMLImageElement.src descriptor is unavailable.');
     Object.defineProperty(HTMLImageElement.prototype, 'src', {
       configurable: true,
-      enumerable: imageSrc.enumerable,
+      enumerable: imageSrc.enumerable ?? false,
       get() { return imageSrc.get?.call(this) ?? ''; },
       set(value: string) {
         const url = String(value);
