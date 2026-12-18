@@ -225,6 +225,16 @@ describe('PlayerPainter Futuristic sheet fallback transition', () => {
     }
 
     const recording = installCanvas();
+    const canvasContext = new Proxy(recording.context, {
+      get(target, key, receiver) {
+        if (key === 'getImageData') return (_x: number, _y: number, width: number, height: number) => ({
+          data: new Uint8ClampedArray(width * height * 4).fill(255),
+        });
+        if (key === 'putImageData') return () => undefined;
+        return Reflect.get(target, key, receiver);
+      },
+    });
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => canvasContext);
     vi.stubGlobal('Image', PendingSheetImage);
     try {
       const sprites = new FuturisticSprites();
