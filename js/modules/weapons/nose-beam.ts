@@ -241,18 +241,23 @@ function fireTick(world: World, dt: number): void {
   const beam = world.run.arsenal.beam;
   const previousTimer = beam.timer;
   const stats = beam.dual ? wingBeamStats(world) : beamStats(world);
-  beam.timer += dt;
+  // A tick may cross the configured sweep duration. Only its remaining active
+  // interval can draw energy, extend the beam, clear projectiles, or deal DPS.
+  const activeWindowDt = Math.min(dt, Math.max(0, stats.duration - previousTimer));
+  beam.timer = previousTimer + activeWindowDt;
   const provisionalSegments = beamSegments(world);
-  const wanted = provisionalSegments.reduce((sum, s) => sum + s.energyUse * dt, 0);
+  const wanted = provisionalSegments.reduce((sum, s) => sum + s.energyUse * activeWindowDt, 0);
   const drawn = drawEnergy(world, wanted);
   const share = wanted > 0 ? drawn / wanted : 0;
-  const activeDt = dt * share;
-  if (activeDt < dt) beam.timer = previousTimer + activeDt;
-  // Rebuild after clamping the timer so an underfunded tick cannot extend the
-  // beam beyond the time its remaining energy actually supports.
+  const activeDt = activeWindowDt * share;
+  if (activeDt < activeWindowDt) beam.timer = previousTimer + activeDt;
+  // Rebuild after clamping the timer so an underfunded or duration-limited
+  // tick cannot extend the beam beyond the interval it actually supports.
   const segments = activeDt < dt ? beamSegments(world) : provisionalSegments;
   if (drawn > 0) recordUse(world, 'beamEnergy', drawn);
   const reachStart = Math.min(stats.range, stats.reachSpeed * previousTimer);
+  // Projectiles move for the full simulation tick, so retain the active
+  // interval as a fraction of that full tick when sweeping their paths.
   const activeFraction = dt > 0 ? activeDt / dt : 0;
   for (const [index, s] of segments.entries()) {
     burn(world, s, beam.previousSegments[index], activeDt, reachStart, stats.reachSpeed, activeFraction);
@@ -282,10 +287,12 @@ export const noseBeamSystem: System = {
       if (world.input.beamHeld && playing(world) && a.energy > 0) startSweep(world);
       else return;
     }
-    if (!world.input.beamHeld || !playing(world) || a.energy <= 0 || beam.timer >= beamStats(world).duration) {
+    const duration = beam.dual ? wingBeamStats(world).duration : beamStats(world).duration;
+    if (!world.input.beamHeld || !playing(world) || a.energy <= 0 || beam.timer >= duration) {
       endSweep(world);
       return;
     }
     fireTick(world, dt);
+    if (beam.timer >= duration) endSweep(world);
   },
 };
