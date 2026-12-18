@@ -31,6 +31,11 @@ describe('sandbox mount geometry round-trip', () => {
     expect(sandbox).toContain('saved.mountTables &&');
   });
 
+  it('positions Futuristic weapon sheet layers from the active presentation modules', () => {
+    expect(sandbox).toContain('centeredShipModuleMount(presentationById.projectileWeapon, activeMountTable)');
+    expect(sandbox).toContain('centeredShipModuleMount(presentationById.beamWeapon, activeMountTable)');
+  });
+
   it('preserves asymmetric paired points until that specific module is edited', () => {
     const asymmetric = structuredClone(appearance.mounts.futuristic);
     asymmetric.modules.noseBlasters = [{ x: 0.21, y: -0.08 }, { x: 0.34, y: 0.19 }];

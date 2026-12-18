@@ -373,7 +373,7 @@ import shipFlightConfig from '../data/ship-flight.json';
 import gameConfig from '../data/game.json';
 import { shipAppearanceConfig as shipAppearanceDefaults, parseShipAppearanceConfig } from '../shared/ship-appearance.ts';
 import { buildShipPresentation, FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/ship-presentation.ts';
-import { shipMountToArena } from '../shared/ship-mount-geometry.ts';
+import { centeredShipModuleMount, shipMountToArena } from '../shared/ship-mount-geometry.ts';
 import { distancePointToSegment, nearestCircleEntry, pointAlongSegment } from '../shared/beam-geometry.ts';
 import { buildModernShipSvg } from '../shared/modern-ship-svg.ts';
 import santaAvatarUrl from './assets/xmas/santa..svg?url';
@@ -1857,13 +1857,14 @@ function loop(now) {
       const engineAnchor = { x: activeMountTable.engine.x * hullSize, y: activeMountTable.engine.y * hullSize };
       const engineX = -engineAnchor.y;
       const engineY = engineAnchor.x + hullSize * 0.08;
-      const nose = activeMountTable.modules.noseBlasters;
-      const noseCentre = nose.reduce((point, mount) => ({ x: point.x + mount.x / nose.length, y: point.y + mount.y / nose.length }), { x: 0, y: 0 });
-      const projectileX = -noseCentre.y * hullSize;
-      const projectileY = (noseCentre.x - 0.06) * hullSize;
-      const emitter = activeMountTable.modules.noseEmitter[0];
-      const beamX = emitter ? -emitter.y * hullSize : 0;
-      const beamY = emitter ? (emitter.x - 0.28) * hullSize : -0.28 * hullSize;
+      const projectileMount = centeredShipModuleMount(presentationById.projectileWeapon, activeMountTable)
+        ?? activeMountTable.modules.noseBlasters[0];
+      const beamMount = centeredShipModuleMount(presentationById.beamWeapon, activeMountTable)
+        ?? activeMountTable.modules.noseEmitter[0];
+      const projectileX = projectileMount ? -projectileMount.y * hullSize : 0;
+      const projectileY = ((projectileMount?.x ?? 0) - 0.06) * hullSize;
+      const beamX = beamMount ? -beamMount.y * hullSize : 0;
+      const beamY = ((beamMount?.x ?? 0.4) - 0.28) * hullSize;
       // Use the canonical shared back-to-front order for every sheet-backed component.
       for (const { id, row } of FUTURISTIC_SHEET_LAYER_ORDER) {
         const layer = presentationById[id];
