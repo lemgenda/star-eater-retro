@@ -379,7 +379,7 @@ describe('Nose Beam (design Section 4.2)', () => {
     if (mount === undefined) throw new Error('Configured nose beam mount is missing');
     const origin = shipMountToArena(p.pos, p.facing, w.config.rules.player.size, mount);
     const direction = { x: Math.cos(p.facing), y: Math.sin(p.facing) };
-    const hazard = spawnHazard(w, {
+    spawnHazard(w, {
       kind: 'blackHole',
       owner: 0,
       shape: {
@@ -409,7 +409,7 @@ describe('Nose Beam (design Section 4.2)', () => {
     const mount = shipAppearanceConfig.mounts.retro.modules.noseEmitter[0];
     if (mount === undefined) throw new Error('Configured nose beam mount is missing');
     const origin = shipMountToArena(p.pos, p.facing, blocked.config.rules.player.size, mount);
-    const band = spawnHazard(blocked, {
+    spawnHazard(blocked, {
       kind: 'sweep',
       owner: 0,
       shape: { type: 'band', y: origin.y + Math.sin(p.facing) * 90, h: 30, gapX: 0, gapW: 10 },
