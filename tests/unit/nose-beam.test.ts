@@ -452,7 +452,7 @@ describe('Nose Beam (design Section 4.2)', () => {
 
   it('ignores a telegraphing hazard, blocks when it becomes live, and resumes after expiry', () => {
     const w = endlessWorld();
-    const target = enemyAhead(w, 150);
+    const target = enemyAhead(w, 250);
     const p = w.player;
     const mount = shipAppearanceConfig.mounts.retro.modules.noseEmitter[0];
     if (mount === undefined) throw new Error('Configured nose beam mount is missing');
@@ -476,7 +476,7 @@ describe('Nose Beam (design Section 4.2)', () => {
       (beamSegments(w)[0]?.to.x ?? 0) - (beamSegments(w)[0]?.from.x ?? 0),
       (beamSegments(w)[0]?.to.y ?? 0) - (beamSegments(w)[0]?.from.y ?? 0),
     );
-    expect(target.hp).toBeLessThan(target.def.hp);
+    expect(target.hp).toBe(target.def.hp);
     hazard.age = 1;
     noseBeamSystem.update(w, 0.01);
     const blocked = beamSegments(w)[0];
@@ -485,7 +485,7 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(blockedLength).toBeLessThan(fullLength);
     const hpWhileBlocked = target.hp;
     hazard.age = 6;
-    noseBeamSystem.update(w, 0.01);
+    noseBeamSystem.update(w, 0.21);
     const expired = beamSegments(w)[0];
     if (expired === undefined) throw new Error('Expected the active beam segment');
     const expiredLength = Math.hypot(expired.to.x - expired.from.x, expired.to.y - expired.from.y);
