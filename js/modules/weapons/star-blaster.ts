@@ -9,32 +9,52 @@ import { distance, fromAngle, add, scale } from '../core/vec2.ts';
 import { damageBossBy, damageEnemy } from '../combat/damage.ts';
 import { allocateId } from '../world/world.ts';
 import type { PlayerShot, System, World } from '../world/types.ts';
-import { recordUse } from '../mastery/mastery-tracker.ts';
+import { hasMilestone, recordUse } from '../mastery/mastery-tracker.ts';
+import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
+import { shipMountToArena } from '../../../shared/ship-mount-geometry.ts';
 import { blasterStats } from './weapon-stats.ts';
 
 const firing = (world: World): boolean => world.flow.phase === 'active' || world.flow.phase === 'bossFight';
 
 const shotRules = (world: World) => world.config.arsenal.starBlaster.shot;
 
+function firingMounts(world: World) {
+  const modules = shipAppearanceConfig.mounts.retro.modules;
+  const endless = world.run.mode === 'endless';
+  const mounts = endless && hasMilestone(world, 'blasterShots', 'innerWingBlasters')
+    ? [...modules.innerWingBlasters]
+    : [...modules.noseBlasters];
+  if (endless && hasMilestone(world, 'blasterShots', 'thirdNoseBlaster')) mounts.push(...modules.thirdNoseBlaster);
+  return mounts;
+}
+
 function fire(world: World): void {
   const a = world.run.arsenal;
   const p = world.player;
   const stats = blasterStats(world);
   const dir = fromAngle(p.facing);
-  const nose = add(p.pos, scale(dir, world.config.rules.player.size / 2));
-  world.playerShots.push({
-    id: allocateId(world),
-    pos: nose,
-    vel: add(scale(dir, stats.bulletSpeed), p.vel),
-    life: stats.range / stats.bulletSpeed,
-    damage: stats.damage,
-    dead: false,
-  });
+  const mounts = firingMounts(world);
+  const origins = mounts.map((mount) => shipMountToArena(
+    p.pos, p.facing, world.config.rules.player.size, mount,
+  ));
+  for (const origin of origins) {
+    world.playerShots.push({
+      id: allocateId(world),
+      pos: origin,
+      vel: add(scale(dir, stats.bulletSpeed), p.vel),
+      life: stats.range / stats.bulletSpeed,
+      damage: stats.damage,
+      dead: false,
+    });
+  }
+  // One trigger pull consumes one round and advances mastery once, regardless
+  // of how many physical projectiles the unlocked mount layout creates.
   a.bullets -= 1;
   a.cooldown = stats.fireInterval;
   a.shotsFired += 1;
   recordUse(world, 'blasterShots', 1);
-  world.events.enqueue('weapon:fired', { weapon: 'starBlaster', pos: { ...nose }, angle: p.facing });
+  const eventOrigin = origins[0] ?? p.pos;
+  world.events.enqueue('weapon:fired', { weapon: 'starBlaster', pos: { ...eventOrigin }, angle: p.facing });
   world.events.enqueue('ammo:changed', { bullets: a.bullets, capacity: a.capacity });
 }
 
@@ -42,13 +62,14 @@ function fire(world: World): void {
 function canFire(world: World): boolean {
   const a = world.run.arsenal;
   const live = world.playerShots.reduce((n, s) => n + (s.dead ? 0 : 1), 0);
+  const volleySize = firingMounts(world).length;
   return (
     a.blaster &&
     world.input.fireHeld &&
     firing(world) &&
     a.cooldown <= 0 &&
     a.bullets > 0 &&
-    live < shotRules(world).maxShots
+    live + volleySize <= shotRules(world).maxShots
   );
 }
 
