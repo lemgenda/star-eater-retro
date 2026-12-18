@@ -168,14 +168,15 @@ async function sandbox(browser: Browser): Promise<void> {
     Object.defineProperty(HTMLImageElement.prototype, 'src', {
       configurable: true,
       enumerable: imageSrc.enumerable ?? false,
-      get() { return imageSrc.get?.call(this) ?? ''; },
+      get() { return imageSrc.get?.call(this) as string; },
       set(value: string) {
-        const url = String(value);
+        const url = value;
         if (url.endsWith('/player/comet_topdown.webp')) {
           target.__sandboxCometLoadAttempts = (target.__sandboxCometLoadAttempts ?? 0) + 1;
           if (target.__sandboxCometLoadAttempts === 1) {
             target.__sandboxCometFirstLoadFailed = true;
-            window.setTimeout(() => this.dispatchEvent(new Event('error')), 0);
+            const imageElement = this as HTMLImageElement;
+            window.setTimeout(() => imageElement.dispatchEvent(new Event('error')), 0);
             return;
           }
         }
