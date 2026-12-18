@@ -398,7 +398,7 @@ describe('Nose Beam (design Section 4.2)', () => {
     const visible = beamSegments(w)[0];
     if (visible === undefined) throw new Error('Expected the active beam segment');
     const length = Math.hypot(visible.to.x - visible.from.x, visible.to.y - visible.from.y);
-    expect(length).toBeCloseTo(90 - hazard.shape.r - visible.width / 2);
+    expect(length).toBeCloseTo(90 - 10 - visible.width / 2);
     expect(target.hp).toBe(hp);
   });
 
