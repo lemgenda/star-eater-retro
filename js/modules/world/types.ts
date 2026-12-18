@@ -244,8 +244,16 @@ export interface MasteryState {
  */
 export type NoseBeamStatus = 'ready' | 'firing' | 'cooldown' | 'locked';
 
+export interface NoseBeamSegmentState {
+  from: Vec2;
+  to: Vec2;
+  width: number;
+}
+
 export interface NoseBeamState {
   status: NoseBeamStatus;
+  /** Last tick's clipped live geometry, used to sweep hostile projectiles against the moving beam. */
+  previousSegments: NoseBeamSegmentState[];
   /** Firing: seconds fired this sweep. Cooldown and locked: seconds left. */
   timer: number;
   /** Whether the Dual Laser wing beams fire with this sweep. */

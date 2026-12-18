@@ -80,7 +80,7 @@ function newArsenal(
     energy,
     energyCapacity: energy,
     alienLaser: false,
-    beam: { status: 'ready', timer: 0, dual: false, powerDown: 0 },
+    beam: { status: 'ready', timer: 0, dual: false, powerDown: 0, previousSegments: [] },
     unlockRolled: 0,
     unlockTimer: null,
   };

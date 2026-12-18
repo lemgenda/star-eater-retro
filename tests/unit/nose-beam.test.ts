@@ -585,4 +585,81 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(target.hp).toBeLessThan(hp);
   });
 
+  it('destroys a fast projectile that crosses the growing beam between ticks', () => {
+    const w = endlessWorld();
+    w.player.facing = 0;
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    noseBeamSystem.update(w, 0.1);
+    const beam = beamSegments(w)[0];
+    if (beam === undefined) throw new Error('Expected the active nose beam');
+    const crossing = { x: beam.from.x + 40, y: beam.from.y };
+    const projectile = spawnProjectile(w, {
+      kind: 'burst',
+      pos: { x: crossing.x, y: crossing.y - 10 },
+      angle: Math.PI / 2,
+      speed: 0,
+      fromBoss: false,
+    });
+    if (projectile === null) throw new Error('projectile spawn failed');
+    projectile.prev = { x: crossing.x, y: crossing.y + 10 };
+    projectile.pos = { x: crossing.x, y: crossing.y - 10 };
+    noseBeamSystem.update(w, 0.1);
+    expect(projectile.dead).toBe(true);
+  });
+
+  it('does not destroy a projectile that crosses before the extending beam reaches it', () => {
+    const w = endlessWorld();
+    w.player.facing = 0;
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    noseBeamSystem.update(w, 0.1);
+    const beam = beamSegments(w)[0];
+    if (beam === undefined) throw new Error('Expected the active nose beam');
+    const crossing = { x: beam.from.x + 110, y: beam.from.y };
+    const projectile = spawnProjectile(w, {
+      kind: 'burst',
+      pos: { x: crossing.x, y: crossing.y - 20 },
+      angle: Math.PI / 2,
+      speed: 0,
+      fromBoss: false,
+    });
+    if (projectile === null) throw new Error('projectile spawn failed');
+    // Cross the beam axis early in the tick, while the extending beam is
+    // still well short of this point; then continue far enough away that the
+    // later beam growth cannot catch the projectile.
+    projectile.prev = { x: crossing.x, y: crossing.y + 10 };
+    projectile.pos = { x: crossing.x, y: crossing.y - 190 };
+    noseBeamSystem.update(w, 0.1);
+    expect(projectile.dead).toBe(false);
+  });
+
+  it('sweeps projectile contact across a rotating and moving beam mount', () => {
+    const w = endlessWorld();
+    w.player.facing = 0;
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    noseBeamSystem.update(w, 0.1);
+    const mount = shipAppearanceConfig.mounts.retro.modules.noseEmitter[0];
+    if (mount === undefined) throw new Error('Configured nose beam mount is missing');
+    const halfwayOrigin = shipMountToArena(w.player.pos, Math.PI / 4, w.config.rules.player.size, mount);
+    const projectilePos = {
+      x: halfwayOrigin.x + Math.cos(Math.PI / 4) * 25,
+      y: halfwayOrigin.y + Math.sin(Math.PI / 4) * 25,
+    };
+    const projectile = spawnProjectile(w, {
+      kind: 'burst',
+      pos: projectilePos,
+      angle: 0,
+      speed: 0,
+      fromBoss: false,
+    });
+    if (projectile === null) throw new Error('projectile spawn failed');
+    projectile.prev = { ...projectilePos };
+    w.player.pos = { x: w.player.pos.x + 8, y: w.player.pos.y - 5 };
+    w.player.facing = Math.PI / 2;
+    noseBeamSystem.update(w, 0.1);
+    expect(projectile.dead).toBe(true);
+  });
+
 });
