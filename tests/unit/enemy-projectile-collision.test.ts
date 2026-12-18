@@ -28,7 +28,6 @@ describe('enemy projectile collision', () => {
       // Production order: projectile motion precedes collision resolution.
       projectileSystem.update(world, 0.02);
       expect(projectile.pos.x).toBeGreaterThan(world.player.pos.x);
-      expect(Math.abs(projectile.pos.y - world.player.pos.y)).toBeGreaterThanOrEqual(0);
 
       collisionSystem.update(world, 0.02);
 
