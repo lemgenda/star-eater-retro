@@ -10,7 +10,7 @@
  */
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 import { shipMountToArena, type ShipMount } from '../../../shared/ship-mount-geometry.ts';
-import { nearestBandEntry, nearestRectEntry } from '../../../shared/beam-geometry.ts';
+import { nearestBandEntry, nearestCircleEntry, nearestRectEntry } from '../../../shared/beam-geometry.ts';
 import { add, distPointSegment, fromAngle, scale } from '../core/vec2.ts';
 import { damageBossBy, damageEnemy } from '../combat/damage.ts';
 import { isHazardLive } from '../combat/spawn.ts';
@@ -63,30 +63,11 @@ function segment(
   };
 }
 
-function rayCircleEntry(s: BeamSegment, center: Vec2, radius: number): number | null {
-  const dx = s.to.x - s.from.x;
-  const dy = s.to.y - s.from.y;
-  const length = Math.hypot(dx, dy);
-  if (length === 0) return null;
-  const ux = dx / length;
-  const uy = dy / length;
-  const ox = center.x - s.from.x;
-  const oy = center.y - s.from.y;
-  const along = ox * ux + oy * uy;
-  const perpendicularSquared = ox * ox + oy * oy - along * along;
-  const radiusSquared = radius * radius;
-  if (perpendicularSquared > radiusSquared) return null;
-  const entry = Math.max(0, along - Math.sqrt(Math.max(0, radiusSquared - perpendicularSquared)));
-  // A segment may already be clipped to this target's entry point for rendering.
-  // Allow a tiny floating-point tolerance so burn() can still resolve that same hit.
-  return entry <= length + 1e-6 ? Math.min(entry, length) : null;
-}
-
 function hazardEntry(s: BeamSegment, shape: HazardShape): number | null {
   const pad = s.width / 2;
   switch (shape.type) {
     case 'circle':
-      return rayCircleEntry(s, { x: shape.x, y: shape.y }, shape.r + pad);
+      return nearestCircleEntry(s.from, s.to, { x: shape.x, y: shape.y, radius: shape.r + pad });
     case 'rect':
       return nearestRectEntry(s.from, s.to, {
         x: shape.x - pad,
@@ -108,12 +89,12 @@ function nearestTargetEntry(world: World, s: BeamSegment): { distance: number; e
   let nearest: { distance: number; enemy?: World['enemies'][number]; boss?: World['bosses'][number] } | null = null;
   for (const enemy of world.enemies) {
     if (enemy.dead || enemy.spawning > 0) continue;
-    const distance = rayCircleEntry(s, enemy.pos, enemy.def.size * 0.4 + s.width / 2);
+    const distance = nearestCircleEntry(s.from, s.to, { ...enemy.pos, radius: enemy.def.size * 0.4 + s.width / 2 });
     if (distance !== null && (nearest === null || distance < nearest.distance)) nearest = { distance, enemy };
   }
   for (const boss of world.bosses) {
     if (boss.dead || boss.move.fade > 0) continue;
-    const distance = rayCircleEntry(s, boss.pos, boss.def.size * 0.4 + s.width / 2);
+    const distance = nearestCircleEntry(s.from, s.to, { ...boss.pos, radius: boss.def.size * 0.4 + s.width / 2 });
     if (distance !== null && (nearest === null || distance < nearest.distance)) nearest = { distance, boss };
   }
   return nearest;
