@@ -987,23 +987,36 @@ function loadBundledAssets() {
     window.setTimeout(processNextAsset, 0);
   }
 
+  const maxLoadAttempts = 3;
+
   BUILTIN_ASSETS.forEach(name => {
     const img = new Image();
-    img.onload = () => {
-      const entry = { name, img };
-      const existingIdx = loadedFiles.findIndex(file => file.name === name);
-      if (existingIdx >= 0) loadedFiles[existingIdx] = entry;
-      else loadedFiles.push(entry);
-      restorePendingSheetAssignments();
-      // Show discovered assets immediately; pixel analysis runs asynchronously.
-      renderFileMapper();
-      pending.push(entry);
-      scheduleNextAsset();
+    let loadAttempts = 0;
+    const load = () => {
+      loadAttempts += 1;
+      img.onload = () => {
+        const entry = { name, img };
+        const existingIdx = loadedFiles.findIndex(file => file.name === name);
+        if (existingIdx >= 0) loadedFiles[existingIdx] = entry;
+        else loadedFiles.push(entry);
+        restorePendingSheetAssignments();
+        // Show discovered assets immediately; pixel analysis runs asynchronously.
+        renderFileMapper();
+        pending.push(entry);
+        scheduleNextAsset();
+      };
+      img.onerror = () => {
+        if (loadAttempts < maxLoadAttempts) {
+          // A transient CDN/cache/network failure must not permanently strand
+          // this preset on the fallback silhouette. Retry with bounded delay.
+          window.setTimeout(load, 250 * loadAttempts);
+          return;
+        }
+        console.error('Sandbox sprite sheet failed to load after retries', { name, attempts: loadAttempts });
+      };
+      img.src = `./assets/${name}`;
     };
-    img.onerror = () => {
-      console.error('Sandbox sprite sheet failed to load', { name });
-    };
-    img.src = `./assets/${name}`;
+    load();
   });
 }
 
