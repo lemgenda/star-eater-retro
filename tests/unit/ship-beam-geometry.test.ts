@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { distancePointToSegment, nearestCircleEntry, pointAlongSegment } from '../../shared/beam-geometry.ts';
+import { distancePointToSegment, nearestBandEntry, nearestCircleEntry, nearestRectEntry, pointAlongSegment } from '../../shared/beam-geometry.ts';
 
 describe('sandbox beam geometry', () => {
   const from = { x: 0, y: 0 };
@@ -23,4 +23,17 @@ describe('sandbox beam geometry', () => {
     expect(distancePointToSegment({ x: 120, y: 0 }, from, to)).toBe(20);
     expect(distancePointToSegment({ x: 45, y: 0 }, from, from)).toBe(45);
   });
+  it('finds the first entry into an expanded rectangle and rejects misses', () => {
+    expect(nearestRectEntry(from, to, { x: 40, y: -10, width: 20, height: 20 })).toBe(40);
+    expect(nearestRectEntry(from, to, { x: 40, y: 5, width: 20, height: 20 })).toBeNull();
+    expect(nearestRectEntry(from, from, { x: -1, y: -1, width: 2, height: 2 })).toBeNull();
+  });
+
+  it('blocks both solid sides of a band but leaves its safe gap open', () => {
+    const band = { y: 0, height: 20, gapX: 40, gapWidth: 20 };
+    expect(nearestBandEntry({ x: 30, y: -50 }, { x: 30, y: 50 }, band, 2)).toBe(38);
+    expect(nearestBandEntry({ x: 50, y: -50 }, { x: 50, y: 50 }, band, 2)).toBeNull();
+    expect(nearestBandEntry({ x: 70, y: -50 }, { x: 70, y: 50 }, band, 2)).toBe(38);
+  });
+
 });
