@@ -10,6 +10,7 @@
  */
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 import { shipMountToArena, type ShipMount } from '../../../shared/ship-mount-geometry.ts';
+import { nearestBandEntry, nearestRectEntry } from '../../../shared/beam-geometry.ts';
 import { add, distPointSegment, fromAngle, scale } from '../core/vec2.ts';
 import { damageBossBy, damageEnemy } from '../combat/damage.ts';
 import { isHazardLive } from '../combat/spawn.ts';
@@ -81,43 +82,25 @@ function rayCircleEntry(s: BeamSegment, center: Vec2, radius: number): number | 
   return entry <= length + 1e-6 ? Math.min(entry, length) : null;
 }
 
-function rayRectEntry(s: BeamSegment, x: number, y: number, w: number, h: number): number | null {
-  const dx = s.to.x - s.from.x;
-  const dy = s.to.y - s.from.y;
-  const length = Math.hypot(dx, dy);
-  if (length === 0) return null;
-  let low = 0;
-  let high = 1;
-  const axis = (origin: number, delta: number, min: number, max: number): boolean => {
-    if (Math.abs(delta) < 1e-9) return origin >= min && origin <= max;
-    const a = (min - origin) / delta;
-    const b = (max - origin) / delta;
-    low = Math.max(low, Math.min(a, b));
-    high = Math.min(high, Math.max(a, b));
-    return low <= high;
-  };
-  return axis(s.from.x, dx, x, x + w) && axis(s.from.y, dy, y, y + h) && high >= 0 && low <= 1
-    ? Math.max(0, low) * length
-    : null;
-}
-
 function hazardEntry(s: BeamSegment, shape: HazardShape): number | null {
   const pad = s.width / 2;
   switch (shape.type) {
     case 'circle':
       return rayCircleEntry(s, { x: shape.x, y: shape.y }, shape.r + pad);
     case 'rect':
-      return rayRectEntry(s, shape.x - pad, shape.y - pad, shape.w + pad * 2, shape.h + pad * 2);
-    case 'band': {
-      const arenaWidth = Infinity;
-      const left = shape.gapX > 0
-        ? rayRectEntry(s, -pad, shape.y - shape.h / 2 - pad, shape.gapX + pad, shape.h + pad * 2)
-        : null;
-      const right = rayRectEntry(s, shape.gapX + shape.gapW - pad, shape.y - shape.h / 2 - pad, arenaWidth, shape.h + pad * 2);
-      if (left === null) return right;
-      if (right === null) return left;
-      return Math.min(left, right);
-    }
+      return nearestRectEntry(s.from, s.to, {
+        x: shape.x - pad,
+        y: shape.y - pad,
+        width: shape.w + pad * 2,
+        height: shape.h + pad * 2,
+      });
+    case 'band':
+      return nearestBandEntry(s.from, s.to, {
+        y: shape.y,
+        height: shape.h,
+        gapX: shape.gapX,
+        gapWidth: shape.gapW,
+      }, pad);
   }
 }
 
