@@ -134,6 +134,39 @@ describe('enemy beam runtime and presentation', () => {
     expect(beam.dead).toBe(true);
   });
 
+  it('renders a boss cosmic ray as a dashed telegraph, then a violet live glow with a white core', () => {
+    const world = newWorld();
+    const owner = spawnEnemyOfType(world, 'beamShooter.teal', false);
+    const beam = spawnBeam(world, {
+      kind: 'cosmicRay',
+      owner: owner.id,
+      ownerIsBoss: true,
+      origin: { x: 180, y: 220 },
+      angle: Math.PI / 4,
+      length: 420,
+      width: 14,
+      hitWidth: 18,
+      telegraph: 0.8,
+      active: 1.2,
+    });
+    const rec = recordingCanvas();
+    const presenter = new ArenaPresenter();
+
+    presenter.draw(frame(rec.context, world), world);
+    expect(rec.strokeStyles).toEqual([TELEGRAPH]);
+    expect(rec.dashes).toEqual([[12, 10]]);
+    expect(rec.lineWidths).toEqual([2]);
+
+    beam.age = beam.telegraph;
+    rec.strokeStyles.length = 0;
+    rec.dashes.length = 0;
+    rec.lineWidths.length = 0;
+    presenter.draw(frame(rec.context, world), world);
+    expect(rec.strokeStyles).toEqual(['#c77dff', '#ffffff']);
+    expect(rec.lineWidths).toEqual([beam.width + 6, Math.max(2, beam.width / 2)]);
+    expect(rec.dashes).toHaveLength(0);
+  });
+
   it('renders the enemy beam as a dashed warning, then a live danger ray', () => {
     const world = newWorld();
     const owner = spawnEnemyOfType(world, 'beamShooter.teal', false);
