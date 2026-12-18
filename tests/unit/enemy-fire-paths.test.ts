@@ -88,7 +88,7 @@ describe('enemy projectile presentation', () => {
         return null;
       },
     } as unknown as SpriteCache;
-    const look = (): ShipLook => ({ decal: null } as ShipLook);
+    const look = (): ShipLook => ({ hull: '#ffffff', decal: null, futuristicDesign: 'comet' });
     const rec = recordingCanvas();
     const presenter = new FirePresenter(sprites, look);
     presenter.draw(frame(rec.context, world), world);
