@@ -537,7 +537,9 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(target.hp).toBe(hp);
 
     farther.dead = true;
-    noseBeamSystem.update(w, 0.01);
+    // The target is deliberately behind the farther blocker; allow the beam
+    // to extend to that distance after the final obstruction is removed.
+    noseBeamSystem.update(w, 0.3);
     expect(target.hp).toBeLessThan(hp);
   });
 
