@@ -625,8 +625,11 @@ describe('Nose Beam (design Section 4.2)', () => {
       fromBoss: false,
     });
     if (projectile === null) throw new Error('projectile spawn failed');
-    projectile.prev = { x: crossing.x, y: crossing.y + 20 };
-    projectile.pos = { x: crossing.x, y: crossing.y - 20 };
+    // Cross the beam axis early in the tick, while the extending beam is
+    // still well short of this point; then continue far enough away that the
+    // later beam growth cannot catch the projectile.
+    projectile.prev = { x: crossing.x, y: crossing.y + 10 };
+    projectile.pos = { x: crossing.x, y: crossing.y - 190 };
     noseBeamSystem.update(w, 0.1);
     expect(projectile.dead).toBe(false);
   });
