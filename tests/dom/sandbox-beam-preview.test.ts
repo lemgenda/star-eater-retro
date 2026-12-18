@@ -36,5 +36,4 @@ describe('sandbox beam preview contract', () => {
     expect(sandbox).toContain('nearestBandEntry(from, fullTo');
     expect(sandbox).toContain('if (firstDrone !== null) firstDrone.hp -= dps');
   });
-  });
 });
