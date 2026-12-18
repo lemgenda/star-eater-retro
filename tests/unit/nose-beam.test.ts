@@ -493,4 +493,94 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(target.hp).toBeLessThan(hpWhileBlocked);
   });
 
+
+  it('clips to the nearest of multiple live environmental hazards, then advances when it expires', () => {
+    const w = endlessWorld();
+    const target = enemyAhead(w, 250);
+    const p = w.player;
+    const mount = shipAppearanceConfig.mounts.retro.modules.noseEmitter[0];
+    if (mount === undefined) throw new Error('Configured nose beam mount is missing');
+    const origin = shipMountToArena(p.pos, p.facing, w.config.rules.player.size, mount);
+    const dx = Math.cos(p.facing);
+    const dy = Math.sin(p.facing);
+    const farther = spawnHazard(w, {
+      kind: 'blackHole',
+      owner: 0,
+      shape: { type: 'circle', x: origin.x + dx * 130, y: origin.y + dy * 130, r: 10 },
+      telegraph: 0,
+      active: 5,
+    });
+    const nearer = spawnHazard(w, {
+      kind: 'laserLane',
+      owner: 0,
+      shape: { type: 'rect', x: origin.x + dx * 80 - 8, y: origin.y + dy * 80 - 8, w: 16, h: 16 },
+      telegraph: 0,
+      active: 5,
+    });
+    const hp = target.hp;
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    noseBeamSystem.update(w, 0.3);
+    const first = beamSegments(w)[0];
+    if (first === undefined) throw new Error('Expected the active beam segment');
+    const firstLength = Math.hypot(first.to.x - first.from.x, first.to.y - first.from.y);
+    expect(firstLength).toBeLessThan(80);
+    expect(target.hp).toBe(hp);
+
+    nearer.dead = true;
+    noseBeamSystem.update(w, 0.01);
+    const second = beamSegments(w)[0];
+    if (second === undefined) throw new Error('Expected the active beam segment');
+    const secondLength = Math.hypot(second.to.x - second.from.x, second.to.y - second.from.y);
+    expect(secondLength).toBeGreaterThan(firstLength + 30);
+    expect(secondLength).toBeLessThan(130);
+    expect(target.hp).toBe(hp);
+
+    farther.dead = true;
+    noseBeamSystem.update(w, 0.01);
+    expect(target.hp).toBeLessThan(hp);
+  });
+
+  it('recomputes beam occlusion when a live hazard moves away from the beam path', () => {
+    const w = endlessWorld();
+    const target = enemyAhead(w, 150);
+    const p = w.player;
+    const mount = shipAppearanceConfig.mounts.retro.modules.noseEmitter[0];
+    if (mount === undefined) throw new Error('Configured nose beam mount is missing');
+    const origin = shipMountToArena(p.pos, p.facing, w.config.rules.player.size, mount);
+    const hazard = spawnHazard(w, {
+      kind: 'blackHole',
+      owner: 0,
+      shape: {
+        type: 'circle',
+        x: origin.x + Math.cos(p.facing) * 90,
+        y: origin.y + Math.sin(p.facing) * 90,
+        r: 10,
+      },
+      telegraph: 0,
+      active: 5,
+    });
+    const hp = target.hp;
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    noseBeamSystem.update(w, 0.3);
+    const blocked = beamSegments(w)[0];
+    if (blocked === undefined) throw new Error('Expected the active beam segment');
+    const blockedLength = Math.hypot(blocked.to.x - blocked.from.x, blocked.to.y - blocked.from.y);
+    expect(target.hp).toBe(hp);
+
+    hazard.shape = {
+      type: 'circle',
+      x: origin.x - Math.sin(p.facing) * 90,
+      y: origin.y + Math.cos(p.facing) * 90,
+      r: 10,
+    };
+    noseBeamSystem.update(w, 0.1);
+    const unblocked = beamSegments(w)[0];
+    if (unblocked === undefined) throw new Error('Expected the active beam segment');
+    const unblockedLength = Math.hypot(unblocked.to.x - unblocked.from.x, unblocked.to.y - unblocked.from.y);
+    expect(unblockedLength).toBeGreaterThan(blockedLength + 30);
+    expect(target.hp).toBeLessThan(hp);
+  });
+
 });
