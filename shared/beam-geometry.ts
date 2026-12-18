@@ -10,6 +10,20 @@ export interface BeamCircle {
   readonly radius: number;
 }
 
+export interface BeamRect {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+export interface BeamBand {
+  readonly y: number;
+  readonly height: number;
+  readonly gapX: number;
+  readonly gapWidth: number;
+}
+
 /** Distance from a point to a finite segment, including both end caps. */
 export function distancePointToSegment(point: BeamPoint, from: BeamPoint, to: BeamPoint): number {
   const dx = to.x - from.x;
@@ -34,7 +48,55 @@ export function nearestCircleEntry(from: BeamPoint, to: BeamPoint, circle: BeamC
   const perpendicularSquared = ox * ox + oy * oy - along * along;
   if (perpendicularSquared > circle.radius * circle.radius) return null;
   const entry = Math.max(0, along - Math.sqrt(Math.max(0, circle.radius * circle.radius - perpendicularSquared)));
-  return entry <= length ? entry : null;
+  // Match production collision resolution when a segment ends at the target's entry point.
+  return entry <= length + 1e-6 ? Math.min(entry, length) : null;
+}
+
+
+/** First distance along a finite segment that enters an axis-aligned rectangle, or null. */
+export function nearestRectEntry(from: BeamPoint, to: BeamPoint, rect: BeamRect): number | null {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const length = Math.hypot(dx, dy);
+  if (length === 0) return null;
+  let low = 0;
+  let high = 1;
+  const axis = (origin: number, delta: number, min: number, max: number): boolean => {
+    if (Math.abs(delta) < 1e-9) return origin >= min && origin <= max;
+    const a = (min - origin) / delta;
+    const b = (max - origin) / delta;
+    low = Math.max(low, Math.min(a, b));
+    high = Math.min(high, Math.max(a, b));
+    return low <= high;
+  };
+  return axis(from.x, dx, rect.x, rect.x + rect.width)
+    && axis(from.y, dy, rect.y, rect.y + rect.height)
+    && high >= 0 && low <= 1
+    ? Math.max(0, low) * length
+    : null;
+}
+
+/** First distance into the solid part of a horizontal band, expanded by beam half-width. */
+export function nearestBandEntry(from: BeamPoint, to: BeamPoint, band: BeamBand, padding = 0): number | null {
+  const top = band.y - band.height / 2 - padding;
+  const height = band.height + padding * 2;
+  const left = band.gapX > 0
+    ? nearestRectEntry(from, to, {
+      x: -padding,
+      y: top,
+      width: band.gapX + padding,
+      height,
+    })
+    : null;
+  const right = nearestRectEntry(from, to, {
+    x: band.gapX + band.gapWidth - padding,
+    y: top,
+    width: Infinity,
+    height,
+  });
+  if (left === null) return right;
+  if (right === null) return left;
+  return Math.min(left, right);
 }
 
 /** Point at a clamped distance from the segment's start. */
