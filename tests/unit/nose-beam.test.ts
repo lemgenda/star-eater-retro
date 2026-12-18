@@ -264,6 +264,70 @@ describe('Nose Beam (design Section 4.2)', () => {
     ));
   });
 
+  it('applies each dual wing beam DPS independently and charges energy per emitter', () => {
+    const w = endlessWorld();
+    recordUse(w, 'beamEnergy', (beamRules.stats.damagePerSecond.milestone * 8) / 10);
+    addEnergy(w, 50);
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    const beams = beamSegments(w);
+    expect(beams).toHaveLength(2);
+    const direction = { x: Math.cos(w.player.facing), y: Math.sin(w.player.facing) };
+    const targets = beams.map((beam) => {
+      const enemy = enemyAhead(w, 120);
+      enemy.pos = {
+        x: beam.from.x + direction.x * 120,
+        y: beam.from.y + direction.y * 120,
+      };
+      enemy.prev = { ...enemy.pos };
+      return enemy;
+    });
+    const hpBefore = targets.map((enemy) => enemy.hp);
+    const energyBefore = w.run.arsenal.energy;
+    const masteryBefore = w.run.mastery.counters.beamEnergy;
+
+    noseBeamSystem.update(w, 0.3);
+
+    for (let i = 0; i < targets.length; i++) {
+      expect(targets[i]?.hp).toBeCloseTo((hpBefore[i] ?? 0) - 120 * 0.3);
+    }
+    // Each best-rank wing emitter draws 4 energy per second.
+    expect(energyBefore - w.run.arsenal.energy).toBeCloseTo(2 * 4 * 0.3);
+    expect(w.run.mastery.counters.beamEnergy - masteryBefore).toBeCloseTo(2 * 4 * 0.3);
+  });
+
+  it('scales both dual wing beams proportionally when the cell cannot fund the full tick', () => {
+    const w = endlessWorld();
+    recordUse(w, 'beamEnergy', (beamRules.stats.damagePerSecond.milestone * 8) / 10);
+    w.run.arsenal.energy = 0.5;
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    const beams = beamSegments(w);
+    expect(beams).toHaveLength(2);
+    const direction = { x: Math.cos(w.player.facing), y: Math.sin(w.player.facing) };
+    const targets = beams.map((beam) => {
+      const enemy = enemyAhead(w, 120);
+      enemy.pos = {
+        x: beam.from.x + direction.x * 120,
+        y: beam.from.y + direction.y * 120,
+      };
+      enemy.prev = { ...enemy.pos };
+      return enemy;
+    });
+    const hpBefore = targets.map((enemy) => enemy.hp);
+
+    noseBeamSystem.update(w, 0.3);
+
+    // 0.5 energy funds 0.0625 s of two 4-energy/s emitters.
+    for (let i = 0; i < targets.length; i++) {
+      expect(targets[i]?.hp).toBeCloseTo((hpBefore[i] ?? 0) - 120 * 0.0625);
+    }
+    expect(w.run.arsenal.energy).toBe(0);
+    expect(w.run.mastery.counters.beamEnergy).toBeCloseTo(
+      (beamRules.stats.damagePerSecond.milestone * 8) / 10 + 0.5,
+    );
+  });
+
   it('sweeps the two rank-10 wing beams symmetrically rearward after firing stops', () => {
     const w = endlessWorld();
     recordUse(w, 'beamEnergy', beamRules.stats.damagePerSecond.milestone);
