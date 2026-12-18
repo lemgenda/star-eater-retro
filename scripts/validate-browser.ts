@@ -425,6 +425,7 @@ async function sandbox(browser: Browser): Promise<void> {
     type BeamPreviewDebug = {
       ship: { x: number; y: number; angle: number; vx: number; vy: number; beamOn: boolean; beamTimer: number };
       segments: { from: { x: number; y: number }; to: { x: number; y: number }; blocker: string | null }[];
+      drones: { x: number; y: number; vx: number; vy: number; hp: number; maxHp: number; r: number; cd: number; beam: boolean }[];
     };
     const previewDebug = (): Promise<void> => page.evaluate(() => {
       const debug = (window as unknown as { __sandboxBeamPreviewDebug: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
@@ -442,11 +443,27 @@ async function sandbox(browser: Browser): Promise<void> {
       await page.locator('#bandGapMode').selectOption(gap);
       await previewDebug();
       await page.locator(type === 'circle' ? '#spawnCircleObstacleBtn' : type === 'rect' ? '#spawnRectObstacleBtn' : '#spawnBandObstacleBtn').click();
+      if (type === 'circle' && state === 'live') {
+        await page.evaluate(() => {
+          const debug = (window as unknown as { __sandboxBeamPreviewDebug: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
+          debug.drones.push({
+            x: debug.ship.x,
+            y: debug.ship.y - 200,
+            vx: 0,
+            vy: 0,
+            hp: 500,
+            maxHp: 500,
+            r: 12,
+            cd: 99,
+            beam: false,
+          });
+        });
+      }
       await page.keyboard.press('Alt');
       await page.waitForFunction((expected) => {
         const debug = (window as unknown as { __sandboxBeamPreviewDebug?: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
-        return debug?.segments.some((segment) => segment.blocker === expected) === true
-          || (expected === null && debug?.segments.some((segment) => segment.blocker === null) === true);
+        return debug?.segments.some((segment) => segment.blocker === expected
+          && (expected !== null || Math.hypot(segment.to.x - segment.from.x, segment.to.y - segment.from.y) > 140)) === true;
       }, expectedBlocker, { timeout: 5000 });
       const trace = await page.evaluate(() => {
         const debug = (window as unknown as { __sandboxBeamPreviewDebug: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
@@ -460,6 +477,14 @@ async function sandbox(browser: Browser): Promise<void> {
       if (type === 'circle' && state === 'live') await page.screenshot({ path: join(SHOTS, 'sandbox-beam-live-circle-occlusion.png') });
       if (trace !== null && expectedBlocker === null) check(trace.length > 140, `${type} ${state} obstacle should not truncate the beam.`);
       if (trace !== null && expectedBlocker !== null) check(trace.length < 150, `${type} live obstacle should truncate the beam before its target.`);
+      if (type === 'circle' && state === 'live') {
+        const behindHp = await page.evaluate(() => {
+          const debug = (window as unknown as { __sandboxBeamPreviewDebug: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
+          return debug.drones[0]?.hp ?? -1;
+        });
+        check(behindHp === 500, 'a drone behind a live environmental obstacle must not take beam damage.');
+        await page.locator('#clearDroneBtn').click();
+      }
       await previewDebug();
     };
     await checkBeamPreview('circle', 'live', 'blocking', 'circle');
