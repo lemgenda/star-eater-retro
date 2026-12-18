@@ -51,6 +51,7 @@ function ownerPosition(world: World, beam: BeamState): { x: number; y: number } 
 function updateBeam(world: World, beam: BeamState, dt: number): void {
   beam.prevOrigin = { ...beam.origin };
   beam.prevAngle = beam.angle;
+  beam.prevAge = beam.age;
   const owner = ownerPosition(world, beam);
   if (owner === null) {
     beam.dead = true;
@@ -72,7 +73,9 @@ function updateBeam(world: World, beam: BeamState, dt: number): void {
     if (beam.sweep > 0) beam.angle = beam.baseAngle + beam.sweep * Math.min(1, activeTime / beam.active);
     if (beam.spin !== 0) beam.angle += beam.spin * dt * slow;
   }
-  if (beam.age >= beam.telegraph + beam.active) beam.dead = true;
+  // Keep the final partial active tick available to collision resolution.
+  // The next update marks the beam dead once the whole prior tick was expired.
+  if (beam.prevAge >= beam.telegraph + beam.active) beam.dead = true;
 }
 
 function updateHazard(world: World, hazard: HazardState, dt: number): void {

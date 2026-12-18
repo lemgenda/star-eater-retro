@@ -6,7 +6,7 @@ import { collect } from '../collectables/collectable-effects.ts';
 import { isEnemyHarmful } from '../enemies/enemy-system.ts';
 import type { BeamState, HazardShape, System, World } from '../world/types.ts';
 import { damageBoss, isShielded, killEnemy, knockPlayer, ramBoss, resolvePlayerHit, shieldBlocks } from './damage.ts';
-import { isBeamLive, isHazardLive } from './spawn.ts';
+import { isHazardLive } from './spawn.ts';
 import { hitDamage, projectileDamageKind } from '../endless/endless-damage.ts';
 import { perkBonus } from '../endless/perks.ts';
 
@@ -110,10 +110,12 @@ function sweptPathToMovingBeamContact(
   pathEnd: { x: number; y: number },
   beam: BeamState,
   radius: number,
+  intervalStart = 0,
+  intervalEnd = 1,
 ): boolean {
   const angleDelta = wrapAngle(beam.angle - beam.prevAngle);
-  const originTravel = distance(beam.prevOrigin, beam.origin);
-  const angularTravel = Math.abs(angleDelta) * beam.length;
+  const originTravel = distance(beam.prevOrigin, beam.origin) * (intervalEnd - intervalStart);
+  const angularTravel = Math.abs(angleDelta) * beam.length * (intervalEnd - intervalStart);
   const totalTravel = originTravel + angularTravel;
   const steps = Math.max(1, Math.min(512, Math.ceil(totalTravel / 4)));
   const movementMargin = totalTravel / (2 * steps);
@@ -124,8 +126,8 @@ function sweptPathToMovingBeamContact(
   });
 
   for (let i = 0; i < steps; i++) {
-    const t0 = i / steps;
-    const t1 = (i + 1) / steps;
+    const t0 = intervalStart + (intervalEnd - intervalStart) * i / steps;
+    const t1 = intervalStart + (intervalEnd - intervalStart) * (i + 1) / steps;
     const mid = (t0 + t1) / 2;
     const shipStart = pointAt(pathStart, pathEnd, t0);
     const shipEnd = pointAt(pathStart, pathEnd, t1);
@@ -144,13 +146,21 @@ function beamAndHazardContacts(world: World, dt: number): void {
   const p = world.player;
   const r = world.config.rules.player.hurtRadius;
   for (const beam of world.beams) {
-    if (beam.dead || !isBeamLive(beam)) continue;
-    if (!sweptPathToMovingBeamContact(p.prev, p.pos, beam, beam.hitWidth / 2 + r)) continue;
+    if (beam.dead) continue;
+    const ageDelta = beam.age - beam.prevAge;
+    if (ageDelta <= 0) continue;
+    const activeStart = Math.max(beam.prevAge, beam.telegraph);
+    const activeEnd = Math.min(beam.age, beam.telegraph + beam.active);
+    if (activeEnd <= activeStart) continue;
+    const intervalStart = (activeStart - beam.prevAge) / ageDelta;
+    const intervalEnd = (activeEnd - beam.prevAge) / ageDelta;
+    if (!sweptPathToMovingBeamContact(p.prev, p.pos, beam, beam.hitWidth / 2 + r, intervalStart, intervalEnd)) continue;
+    const activeDt = dt * (intervalEnd - intervalStart);
     // A beam that costs a life discharges (spec 5.3), so one beam can never
     // outlast the invulnerability and take a second life. Rotating laser arms
     // are arena structure and keep turning.
     // In Endless Mode beams burn per second instead (design 5.2).
-    if (resolvePlayerHit(world, 'beam', null, hitDamage(world, 'beam', dt), dt) === 'lifeLost' && beam.kind !== 'rotLaser') {
+    if (resolvePlayerHit(world, 'beam', null, hitDamage(world, 'beam', activeDt), activeDt) === 'lifeLost' && beam.kind !== 'rotLaser') {
       beam.dead = true;
     }
   }

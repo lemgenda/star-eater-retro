@@ -97,6 +97,7 @@ export function spawnBeam(world: World, spec: BeamSpec): BeamState {
     telegraph: spec.telegraph,
     active: spec.active,
     age: 0,
+    prevAge: 0,
     trackRate: spec.trackRate ?? 0,
     sweep: spec.sweep ?? 0,
     spin: spec.spin ?? 0,

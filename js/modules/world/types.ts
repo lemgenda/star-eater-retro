@@ -167,6 +167,8 @@ export interface BeamState {
   telegraph: number;
   active: number;
   age: number;
+  /** Beam age at the start of the most recent simulation tick. */
+  prevAge: number;
   trackRate: number;
   sweep: number;
   spin: number;
