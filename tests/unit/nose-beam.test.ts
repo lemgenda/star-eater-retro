@@ -871,7 +871,7 @@ describe('Nose Beam (design Section 4.2)', () => {
     expect(projectile.dead).toBe(false);
     const fundedBeam = beamSegments(w)[0];
     if (fundedBeam === undefined) throw new Error('Expected the funded beam segment');
-    expect(Math.hypot(fundedBeam.to.x - fundedBeam.from.x, fundedBeam.to.y - fundedBeam.from.y)).toBeCloseTo(30);
+    expect(Math.hypot(fundedBeam.to.x - fundedBeam.from.x, fundedBeam.to.y - fundedBeam.from.y)).toBeCloseTo(beamStats(w).reachSpeed * 0.05);
   });
 
   it('sweeps projectile contact across a rotating and moving beam mount', () => {
