@@ -26,10 +26,7 @@ function recordingCanvas(): RecordedCanvas {
   const strokeStyles: string[] = [];
   const lineWidths: number[] = [];
   const dashes: number[][] = [];
-  let globalAlpha = 1;
-  let lineCap: CanvasLineCap = 'butt';
-  let fillStyle = '';
-  let compositeOperation: GlobalCompositeOperation = 'source-over';
+  const assignedProperties: unknown[] = [];
   const context = {
     save: noOp,
     restore: noOp,
@@ -50,10 +47,10 @@ function recordingCanvas(): RecordedCanvas {
     set lineWidth(value: number) {
       lineWidths.push(value);
     },
-    set globalAlpha(value: number) { globalAlpha = value; },
-    set lineCap(value: CanvasLineCap) { lineCap = value; },
-    set fillStyle(value: string) { fillStyle = value; },
-    set globalCompositeOperation(value: GlobalCompositeOperation) { compositeOperation = value; },
+    set globalAlpha(value: number) { assignedProperties.push(value); },
+    set lineCap(value: CanvasLineCap) { assignedProperties.push(value); },
+    set fillStyle(value: string) { assignedProperties.push(value); },
+    set globalCompositeOperation(value: GlobalCompositeOperation) { assignedProperties.push(value); },
   } as unknown as CanvasRenderingContext2D;
   return { context, arcs, strokeStyles, lineWidths, dashes };
 }
