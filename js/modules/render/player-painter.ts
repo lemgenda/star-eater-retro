@@ -122,6 +122,9 @@ export class PlayerPainter {
     if (this.#requestedSheet === design) return;
     this.#requestedSheet = design;
     this.#futuristicSheets.load(design).catch((error: unknown) => {
+      // Permit a later frame to retry after a transient decode/processing failure.
+      // Do not clear a newer design request if the player changed presets meanwhile.
+      if (this.#requestedSheet === design) this.#requestedSheet = null;
       if (!(error instanceof Error)) throw error;
       logger.warning('ship.futuristicSheetLoadFailed', { design, ...errorContext(error) });
     });
