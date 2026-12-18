@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { createBoss } from '../../js/modules/bosses/boss-system.ts';
-import { damageBoss, bossDamageAmount } from '../../js/modules/combat/damage.ts';
-import { bossDef } from '../../js/modules/config/game-config.ts';
+import { bossDamageAmount, damageBoss } from '../../js/modules/combat/damage.ts';
 import { spawnProjectile } from '../../js/modules/combat/spawn.ts';
-import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
-import { powerupSystem, grantReward } from '../../js/modules/powerups/powerup-system.ts';
-import { ionPulseStats } from '../../js/modules/powerups/power-stats.ts';
+import { bossDef } from '../../js/modules/config/game-config.ts';
 import { STEP } from '../../js/modules/core/game-loop.ts';
+import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
+import { ionPulseStats } from '../../js/modules/powerups/power-stats.ts';
+import { grantReward, powerupSystem } from '../../js/modules/powerups/powerup-system.ts';
 import { stepWorld } from '../../js/modules/simulation/simulation.ts';
 import { NO_INPUT, type ProjectileKind, type World } from '../../js/modules/world/types.ts';
 import { newWorld } from '../helpers/world.ts';
