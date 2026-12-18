@@ -202,6 +202,86 @@ describe('PlayerPainter Futuristic sheet recovery', () => {
 });
 
 
+
+describe('PlayerPainter Futuristic sheet fallback transition', () => {
+  it('uses the regular Futuristic painter while the sheet is pending, then switches to sheet rows', async () => {
+    let finishDecode: (() => void) | undefined;
+    class PendingSheetImage {
+      readonly naturalWidth = 1000;
+      readonly naturalHeight = 600;
+      decoding = 'async';
+      src = '';
+      decode(): Promise<void> {
+        return new Promise((resolve) => { finishDecode = resolve; });
+      }
+    }
+    class FuturisticSprites extends SpriteCache {
+      readonly requested: string[] = [];
+      override get style() { return 'futuristic' as const; }
+      override get(name: string, color: string): HTMLCanvasElement {
+        this.requested.push(`${name}:${color}`);
+        return document.createElement('canvas');
+      }
+    }
+
+    const recording = installCanvas();
+    let sheetDrawCalls = 0;
+    const canvasContext = new Proxy(recording.context, {
+      get(target, key, receiver) {
+        if (key === 'getImageData') return (_x: number, _y: number, width: number, height: number) => ({
+          data: new Uint8ClampedArray(width * height * 4).fill(255),
+        });
+        if (key === 'putImageData') return () => undefined;
+        if (key === 'drawImage') {
+          const drawImage = Reflect.get(target, key, receiver) as (...args: unknown[]) => unknown;
+          return (...args: unknown[]) => {
+            // Processed Futuristic sheet cells use the nine-argument source-rectangle
+            // overload; the temporary tinted-sprite fallback uses the five-argument form.
+            if (args.length === 9) sheetDrawCalls += 1;
+            return drawImage(...args);
+          };
+        }
+        return Reflect.get(target, key, receiver) as unknown;
+      },
+    });
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => canvasContext);
+    vi.stubGlobal('Image', PendingSheetImage);
+    try {
+      const sprites = new FuturisticSprites();
+      const painter = new PlayerPainter(sprites, new Exhaust(), () => ({
+        hull: '#dcc300',
+        decal: null,
+        futuristicDesign: 'white',
+      }));
+      const world = newWorld({ mode: 'endless' });
+      const ctx = document.createElement('canvas').getContext('2d');
+      if (ctx === null) throw new Error('no context');
+      const frame = { ctx, time: 0, reducedMotion: false };
+
+      painter.draw(frame, world, world.player.pos, false);
+      expect(sprites.requested).toContain('player-avatar:#dcc300');
+      expect(finishDecode).toBeDefined();
+      finishDecode?.();
+      await vi.waitFor(() => {
+        painter.draw({ ...frame, time: 0.016 }, world, world.player.pos, false);
+        expect(sheetDrawCalls).toBeGreaterThan(0);
+      });
+
+      // The first frame after decode may still use the fallback while sheet
+      // processing finishes. Once a sheet-row draw is observed, take the
+      // baseline and verify subsequent frames stay on the sheet-backed path.
+      const fallbackRequestsAfterSheetReady = sprites.requested
+        .filter((entry) => entry === 'player-avatar:#dcc300').length;
+      painter.draw({ ...frame, time: 0.032 }, world, world.player.pos, false);
+      expect(sheetDrawCalls).toBeGreaterThan(0);
+      expect(sprites.requested.filter((entry) => entry === 'player-avatar:#dcc300'))
+        .toHaveLength(fallbackRequestsAfterSheetReady);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
 describe('PlayerPainter Futuristic runtime parity', () => {
   it('renders every canonical sheet with independent hull/shield orientation and configured shield geometry', async () => {
     interface SheetDraw {
