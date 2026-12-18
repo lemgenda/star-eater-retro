@@ -13,6 +13,7 @@ import santaAvatarUrl from '../../../sandbox/assets/xmas/santa..svg?url';
 import { isSantaShipAvailable } from '../../../shared/seasonal-ships.ts';
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
+import { centeredShipModuleMount } from '../../../shared/ship-mount-geometry.ts';
 import { FUTURISTIC_SHEET_LAYER_ORDER } from '../../../shared/ship-presentation.ts';
 import { starPowerBurns, starPowerStats } from '../powerups/power-stats.ts';
 import type { Vec2 } from '../core/vec2.ts';
@@ -153,8 +154,16 @@ export class PlayerPainter {
       y: points.reduce((sum, point) => sum + point.y, 0) / points.length,
     });
     const engineOffset = sheetOffset(mounts.engine, 0.08);
-    const projectileOffset = sheetOffset(center(mounts.modules.noseBlasters), -0.06);
-    const beamOffset = sheetOffset(mounts.modules.noseEmitter[0] ?? { x: 0.4, y: 0 }, -0.28);
+    const projectileLayer = layers.find((layer) => layer.id === 'projectileWeapon');
+    const beamLayer = layers.find((layer) => layer.id === 'beamWeapon');
+    const projectileMount = projectileLayer === undefined
+      ? null
+      : centeredShipModuleMount(projectileLayer, mounts);
+    const beamMount = beamLayer === undefined
+      ? null
+      : centeredShipModuleMount(beamLayer, mounts);
+    const projectileOffset = sheetOffset(projectileMount ?? center(mounts.modules.noseBlasters), -0.06);
+    const beamOffset = sheetOffset(beamMount ?? mounts.modules.noseEmitter[0] ?? { x: 0.4, y: 0 }, -0.28);
     for (const { id, row } of FUTURISTIC_SHEET_LAYER_ORDER) {
       if (!visible(id)) continue;
       switch (id) {
