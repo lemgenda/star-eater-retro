@@ -225,12 +225,22 @@ describe('PlayerPainter Futuristic sheet fallback transition', () => {
     }
 
     const recording = installCanvas();
+    let sheetDrawCalls = 0;
     const canvasContext = new Proxy(recording.context, {
       get(target, key, receiver) {
         if (key === 'getImageData') return (_x: number, _y: number, width: number, height: number) => ({
           data: new Uint8ClampedArray(width * height * 4).fill(255),
         });
         if (key === 'putImageData') return () => undefined;
+        if (key === 'drawImage') {
+          const drawImage = Reflect.get(target, key, receiver) as (...args: unknown[]) => unknown;
+          return (...args: unknown[]) => {
+            // Processed Futuristic sheet cells use the nine-argument source-rectangle
+            // overload; the temporary tinted-sprite fallback uses the five-argument form.
+            if (args.length === 9) sheetDrawCalls += 1;
+            return drawImage(...args);
+          };
+        }
         return Reflect.get(target, key, receiver) as unknown;
       },
     });
@@ -256,7 +266,7 @@ describe('PlayerPainter Futuristic sheet fallback transition', () => {
       finishDecode?.();
       await vi.waitFor(() => {
         painter.draw({ ...frame, time: 0.016 }, world, world.player.pos, false);
-        expect(recording.calls.filter((call) => call === 'drawImage').length).toBeGreaterThan(beforeSheet);
+        expect(sheetDrawCalls).toBeGreaterThan(0);
       });
       // Once the sheet is ready, the sheet-backed path replaces the fallback;
       // it must not request another tinted hull sprite.
