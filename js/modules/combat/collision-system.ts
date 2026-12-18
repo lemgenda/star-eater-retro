@@ -6,7 +6,7 @@ import { collect } from '../collectables/collectable-effects.ts';
 import { isEnemyHarmful } from '../enemies/enemy-system.ts';
 import type { BeamState, HazardShape, System, World } from '../world/types.ts';
 import { damageBoss, isShielded, killEnemy, knockPlayer, ramBoss, resolvePlayerHit, shieldBlocks } from './damage.ts';
-import { isBeamLive, isHazardLive } from './spawn.ts';
+import { isHazardLive } from './spawn.ts';
 import { hitDamage, projectileDamageKind } from '../endless/endless-damage.ts';
 import { perkBonus } from '../endless/perks.ts';
 
