@@ -145,6 +145,63 @@ describe('PlayerPainter Modern SVG hull loading', () => {
 });
 
 
+
+describe('PlayerPainter Futuristic sheet recovery', () => {
+  it('retries the selected sheet after a transient decode failure', async () => {
+    class RetryImage {
+      static readonly instances: RetryImage[] = [];
+      readonly naturalWidth = 1000;
+      readonly naturalHeight = 600;
+      decoding = 'async';
+      src = '';
+      constructor() { RetryImage.instances.push(this); }
+      decode(): Promise<void> {
+        return RetryImage.instances.length === 1
+          ? Promise.reject(new Error('temporary sheet decode failure'))
+          : Promise.resolve();
+      }
+    }
+    class FuturisticSprites extends SpriteCache {
+      readonly requested: string[] = [];
+      override get style() { return 'futuristic' as const; }
+      override get(name: string, color: string): HTMLCanvasElement {
+        this.requested.push(`${name}:${color}`);
+        return document.createElement('canvas');
+      }
+    }
+
+    installCanvas();
+    vi.stubGlobal('Image', RetryImage);
+    try {
+      const sprites = new FuturisticSprites();
+      const painter = new PlayerPainter(sprites, new Exhaust(), () => ({
+        hull: '#dcc300',
+        decal: '#ffffff',
+        futuristicDesign: 'white',
+      }));
+      const world = newWorld({ mode: 'endless' });
+      const ctx = document.createElement('canvas').getContext('2d');
+      if (ctx === null) throw new Error('no context');
+      const frame = { ctx, time: 0, reducedMotion: false };
+
+      painter.draw(frame, world, world.player.pos, false);
+      expect(RetryImage.instances).toHaveLength(1);
+      await vi.waitFor(() => {
+        expect(sprites.requested).toContain('player-avatar:#dcc300');
+      });
+
+      // The first decode rejection must clear PlayerPainter's request guard.
+      await vi.waitFor(() => {
+        painter.draw(frame, world, world.player.pos, false);
+        expect(RetryImage.instances).toHaveLength(2);
+      });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+});
+
+
 describe('PlayerPainter Futuristic runtime parity', () => {
   it('renders every canonical sheet with independent hull/shield orientation and configured shield geometry', async () => {
     interface SheetDraw {
