@@ -14,13 +14,15 @@ class FakeImage {
   decoding: 'async' | 'sync' | 'auto' = 'auto';
   src = '';
   constructor() { FakeImage.instances.push(this); }
-  decode(): Promise<void> { return Promise.resolve(); }
+  static decodeResult: () => Promise<void> = () => Promise.resolve();
+  decode(): Promise<void> { return FakeImage.decodeResult(); }
 }
 
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   FakeImage.instances = [];
+  FakeImage.decodeResult = () => Promise.resolve();
 });
 
 describe('Futuristic ship sheets', () => {
@@ -48,6 +50,58 @@ describe('Futuristic ship sheets', () => {
     expect(loadedByDesign['black']).toBe(loadedByDesign['shadow']);
     expect(loadedByDesign['blue']).toBe(loadedByDesign['comet']);
     expect(loadedByDesign['cherry']).toBe(loadedByDesign['striker']);
+  });
+
+  it('deduplicates concurrent requests, caches the processed sheet, and reuses it', async () => {
+    let finishDecode: (() => void) | undefined;
+    FakeImage.decodeResult = () => new Promise<void>((resolve) => { finishDecode = resolve; });
+    const context = {
+      drawImage: vi.fn(),
+      getImageData: vi.fn((_x: number, _y: number, width: number, height: number) => ({
+        data: new Uint8ClampedArray(width * height * 4).fill(255),
+      })),
+      putImageData: vi.fn(),
+    } as unknown as CanvasRenderingContext2D;
+    vi.stubGlobal('Image', FakeImage);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context);
+    const sheets = new FuturisticShipSheets();
+
+    const first = sheets.load('white');
+    const second = sheets.load('white');
+    expect(FakeImage.instances).toHaveLength(1);
+    expect(sheets.get('white')).toBeNull();
+
+    finishDecode?.();
+    await Promise.all([first, second]);
+    expect(sheets.get('white')).not.toBeNull();
+
+    await sheets.load('white');
+    expect(FakeImage.instances).toHaveLength(1);
+  });
+
+  it('clears a failed in-flight request so a later load can retry', async () => {
+    let attempts = 0;
+    FakeImage.decodeResult = () => {
+      attempts += 1;
+      return attempts === 1 ? Promise.reject(new Error('temporary decode failure')) : Promise.resolve();
+    };
+    const context = {
+      drawImage: vi.fn(),
+      getImageData: vi.fn((_x: number, _y: number, width: number, height: number) => ({
+        data: new Uint8ClampedArray(width * height * 4).fill(255),
+      })),
+      putImageData: vi.fn(),
+    } as unknown as CanvasRenderingContext2D;
+    vi.stubGlobal('Image', FakeImage);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context);
+    const sheets = new FuturisticShipSheets();
+
+    await expect(sheets.load('white')).rejects.toThrow('temporary decode failure');
+    expect(sheets.get('white')).toBeNull();
+
+    await expect(sheets.load('white')).resolves.toBeUndefined();
+    expect(sheets.get('white')).not.toBeNull();
+    expect(FakeImage.instances).toHaveLength(2);
   });
 
   it('configures the Shadow shield orientation independently of hull orientation', () => {
