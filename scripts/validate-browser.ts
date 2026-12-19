@@ -45,7 +45,7 @@ const STYLE_CHECKS = {
 } as const;
 type CheckedStyle = keyof typeof STYLE_CHECKS;
 
-type ShipFixtureControls = { hull: number; shield: number; engine: number; projDmg: number; projRate: number; projRange: number; projSpeed: number; beamDmg: number; beamWidth: number; beamReach: number; beamSpeed: number; ionPower: number };
+interface ShipFixtureControls { hull: number; shield: number; engine: number; projDmg: number; projRate: number; projRange: number; projSpeed: number; beamDmg: number; beamWidth: number; beamReach: number; beamSpeed: number; ionPower: number }
 const productionShipFixtures = new Map<string, { signature: string; controls: ShipFixtureControls }>();
 
 const problems: string[] = [];
