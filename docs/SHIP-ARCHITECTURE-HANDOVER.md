@@ -47,7 +47,7 @@ These definitions are the authority for implementation, asset decisions and visu
 #### Modern 2D — Nova Drift-like clean vector presentation
 
 - **Ship components, game sprites and objects:** Iconify SVG or pure CSS only. No additional raster or other prepared image assets (including PNG, WebP, JPEG or image-sheet animation frames).
-- **Effects:** HTML/CSS or code-generated presentation only; no effect image sheets.
+- **Effects:** HTML/CSS only (including CSS animation); no canvas-drawn, raster-image or image-sheet effects.
 - **Animation and cut-scenes:** gameplay-like.
 - **HUD and dialogs:** HTML/CSS, clean and sharp, with straight lines and solid colours. Gradients are not allowed.
 - **Icons:** Iconify SVG or CSS equivalents; preserve each icon's meaning and accessible label.
@@ -239,7 +239,7 @@ These are completed focused regression scopes, not substitutes for A1–A8 or a 
 - [ ] **Retro:** confirm complete in-game hull colour application; CSS shield thickness against base HP/upgrade/depletion; shield-off/depleted/zero-capacity visuals and damage routing; full beam/Ion Pulse progression; remaining enemy effects.
 - [ ] **Retro HUD conformance:** audit every HUD surface and draw it on canvas wherever practical (icons, meters, counters, panels and decorative UI). Retain HTML/CSS only where required for semantic/accessibility behavior, text input, keyboard operation or robust controls; verify the result still has the pixelated arcade aesthetic.
 - [ ] **Modern:** review independent hull/decal colour and decal visibility in-game; shield/projectile colour and brightness; complete laser/Ion Pulse progression; component progression and mounts.
-- [ ] **Modern no-image conformance:** inventory all Modern ship, object, collectable, badge, background, HUD and effect rendering. Replace or remove any raster/prepared-image dependency; ship components and game objects must use Iconify SVG or pure CSS, and effects must use HTML/CSS or code. Verify no gradients and no image fallback path remains. Existing raster assets are not grandfathered in by the older asset brief.
+- [ ] **Modern no-image conformance:** inventory all Modern ship, object, collectable, badge, background, HUD and effect rendering. Replace or remove any raster/prepared-image dependency; ship components and game objects must use Iconify SVG or pure CSS, and effects must use HTML/CSS only. Verify no gradients and no image fallback path remains. Existing raster assets are not grandfathered in by the older asset brief.
 - [ ] **Futuristic:** verify mounted projectile/beam artwork; decal and engine-glow tint/variation; seasonal Santa in-game; confirm obsolete three-view assets are not loaded.
 - [ ] **Futuristic HUD coverage:** inventory every HUD and modal element, including buttons, meters, counters, panels and modal controls; verify each has the required prepared-image treatment in all relevant states and layouts. Background-only image coverage does not satisfy this requirement.
 - [ ] **Futuristic effects:** use prepared WebP sheets for major/complex effects; small transient effects may remain CSS/code-generated. Review actual output and do not commission sheets for exempt transient effects without a demonstrated visual need.
