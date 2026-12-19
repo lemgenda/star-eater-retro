@@ -15,6 +15,7 @@ describe('sandbox ship presentation contract integration', () => {
     expect(sandbox).toContain('beamVisible: state.beamUnlocked && state.hull >= 5');
     expect(sandbox).toContain("blasterAnimation: ship.fireTimer > 0 ? 'firing' : 'idle'");
     expect(sandbox).toContain('hullHit: ship.hitTimer > 0');
+    expect(sandbox).toContain('ship.hitTimer = gameConfig.player.invulnerability');
     expect(sandbox).not.toContain('beamVisible: true');
     expect(sandbox).not.toContain("blasterAnimation: 'idle'");
     expect(sandbox).not.toContain('hullHit: false');

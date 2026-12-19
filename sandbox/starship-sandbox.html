@@ -1404,7 +1404,7 @@ function applyShipDamage(amount) {
   }
   if (remaining > 0) {
     ship.hp = Math.max(0, ship.hp - remaining);
-    ship.hitTimer = gameConfig.rules.player.invulnerability;
+    ship.hitTimer = gameConfig.player.invulnerability;
   }
 }
 
