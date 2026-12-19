@@ -971,20 +971,19 @@ async function mockAdminAccount(context: BrowserContext, locale: string): Promis
   const language = locale === 'hr-HR' ? 'hr' : 'en';
   const me = {
     nickname: 'BROWSERTEST',
-    role: 'admin',
-    tier: 'admin',
+    role: 'player',
+    tier: 'ace',
     locale: language,
     rights: [
-      'playCampaign', 'playEndless', 'cloudProgress', 'shipBaseColour',
-      'shipDecalColour', 'campaignAutosave', 'endlessAutosave', 'saveTokens',
-      'profile', 'styleModern', 'styleFuturistic', 'moderate', 'manageUsers',
-      'sendResetToAny', 'devTools',
+      'playCampaign', 'playEndless', 'shipBaseColour', 'shipDecalColour',
+      'campaignAutosave', 'endlessAutosave', 'saveTokens', 'profile',
+      'styleModern', 'styleFuturistic',
     ],
   };
   let profile = {
     nickname: 'BROWSERTEST',
     email: 'browser-visual@example.test',
-    tier: 'admin',
+    tier: 'ace',
     avatarSeed: 12345,
     country: null,
     locale: language,
