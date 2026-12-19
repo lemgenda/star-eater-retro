@@ -109,6 +109,9 @@ confirmation.
   built-in source for this chassis loader.
 - The other nested ship, boss, enemy and VFX images are not consumed by this
   chassis loader; see the inventory-only section above.
+- If a preset does not provide a sprite shield, both production and sandbox
+  now call the shared canvas `shield()` painter; the former CSS-ring fallback
+  has been removed.
 
 ## HUD, controls and branding
 
