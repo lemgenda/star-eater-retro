@@ -452,6 +452,18 @@ async function sandbox(browser: Browser): Promise<void> {
       });
       if (sandboxSignature !== fixture.signature) problems.push(label + ': ' + style + ' sandbox ship layers differ from production at mastery rank ' + String(rank));
     };
+    const resetSandboxPresentation = async (): Promise<void> => {
+      await page.evaluate(() => {
+        const ship = (window as unknown as { __sandboxBeamPreviewDebug?: { ship: { beamOn: boolean; beamClosing: boolean; beamSweep: number; beamTimer: number; fireTimer: number } } }).__sandboxBeamPreviewDebug?.ship;
+        if (ship !== undefined) {
+          ship.beamOn = false;
+          ship.beamClosing = false;
+          ship.beamSweep = 0;
+          ship.beamTimer = 0;
+          ship.fireTimer = 0;
+        }
+      });
+    };
     // Style and chassis controls live in the first accordion. Open it before
     // selecting Futuristic so Playwright interacts with visible controls.
     await openAccordion('1. Style, Colors & 0G Physics');
@@ -1014,6 +1026,7 @@ async function sandbox(browser: Browser): Promise<void> {
     check(await page.locator('#svg-rig svg').count() === 0, 'Modern Santa should not fall back to the generic Modern hull SVG while available.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-santa.png') });
 
+    await resetSandboxPresentation();
     await choose('visualStyle', '8bit');
     check(await hidden('chassisPresetRow'), 'Retro 8-Bit must hide the 3D chassis preset.');
     check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Retro 8-Bit must show hull and decal colours.');
