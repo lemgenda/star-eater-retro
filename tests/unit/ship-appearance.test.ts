@@ -15,7 +15,7 @@ describe('shared ship appearance configuration', () => {
   });
 
   it('references each checked-in top-down WebP Futuristic sheet asset', () => {
-    const assets = join(process.cwd(), 'sandbox/assets');
+    const assets = join(process.cwd(), 'assets/images/styles/futuristic');
     for (const design of FUTURISTIC_SHIP_DESIGN_IDS) {
       expect(typeof shipAppearanceConfig.futuristic.sheets[design]).toBe('string');
       expect(existsSync(join(assets, shipAppearanceConfig.futuristic.sheets[design]))).toBe(true);

@@ -6493,9 +6493,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/ship-appearance.json",
+        "js/modules/render/futuristic-ship-sheets.ts",
+        "sandbox/starship-sandbox.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -6504,7 +6511,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime mapping verified: production and sandbox load this sheet through the shared ship appearance configuration. Creator and licence remain unrecorded; owner review required."
     },
     {
       "id": "futuristic.ships-player-hunter-topdown",
@@ -6526,9 +6533,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/ship-appearance.json",
+        "js/modules/render/futuristic-ship-sheets.ts",
+        "sandbox/starship-sandbox.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -6537,7 +6551,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime mapping verified: production and sandbox load this sheet through the shared ship appearance configuration. Creator and licence remain unrecorded; owner review required."
     },
     {
       "id": "futuristic.ships-player-shadow-topdown",
@@ -6559,9 +6573,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/ship-appearance.json",
+        "js/modules/render/futuristic-ship-sheets.ts",
+        "sandbox/starship-sandbox.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -6570,7 +6591,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime mapping verified: production and sandbox load this sheet through the shared ship appearance configuration. Creator and licence remain unrecorded; owner review required."
     },
     {
       "id": "futuristic.ships-player-striker-topdown",
@@ -6592,9 +6613,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/ship-appearance.json",
+        "js/modules/render/futuristic-ship-sheets.ts",
+        "sandbox/starship-sandbox.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -6603,7 +6631,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime mapping verified: production and sandbox load this sheet through the shared ship appearance configuration. Creator and licence remain unrecorded; owner review required."
     },
     {
       "id": "futuristic.ships-player-thunder-topdown",
@@ -6625,9 +6653,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/ship-appearance.json",
+        "js/modules/render/futuristic-ship-sheets.ts",
+        "sandbox/starship-sandbox.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -6636,7 +6671,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime mapping verified: production and sandbox load this sheet through the shared ship appearance configuration. Creator and licence remain unrecorded; owner review required."
     },
     {
       "id": "futuristic.ships-player-vfx-vfx-beam",
@@ -6955,9 +6990,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/ship-appearance.json",
+        "js/modules/render/futuristic-ship-sheets.ts",
+        "sandbox/starship-sandbox.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -6966,7 +7008,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime mapping verified: production and sandbox load this sheet through the shared ship appearance configuration. Creator and licence remain unrecorded; owner review required."
     },
     {
       "id": "futuristic.ships-xmas-vfx-vfx-xmas-beam-green",

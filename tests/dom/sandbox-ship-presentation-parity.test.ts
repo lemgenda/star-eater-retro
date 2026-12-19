@@ -24,6 +24,11 @@ describe('sandbox ship presentation contract integration', () => {
     expect(sandbox).toContain('drawShipShield(');
   });
 
+  it('loads bundled Futuristic sheets from the canonical shared asset directory', () => {
+    expect(sandbox).toContain("img.src = `../assets/images/styles/futuristic/${name}`");
+    expect(sandbox).not.toContain("img.src = `./assets/${name}`");
+  });
+
   it('keeps hull/decal colour ownership style-specific', () => {
     expect(sandbox).toContain('drawRetroHull(ctx, 86 + presentationById.hull.variation * 2.2, hullColor');
     expect(sandbox).toContain('buildModernShipSvg(hullColor, decalNone ? null : decalColor, presentationById.hull.variation)');

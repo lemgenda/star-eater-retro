@@ -33,7 +33,7 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-384 files, 69.93 MiB (files under `assets/`; the sandbox ship sheets are maintained separately).
+384 files, 69.93 MiB (files under `assets/`; sandbox support files outside this directory are excluded).
 
 | Category                     | Files | Of which                                      |
 | ---------------------------- | ----- | --------------------------------------------- |
@@ -56,11 +56,11 @@ Update the manifest in the same commit as any asset change.
 
 | Usage status | Files | Note                                      |
 | ------------ | ----- | ----------------------------------------- |
-| active       | 241   | Loaded and shown or played                |
+| active       | 247   | Loaded and shown or played                |
 | referenced   | 32    | Achievement badge icons                   |
 | duplicate    | 2     | `hud-top-star.svg` and one exact duplicate Futuristic VFX sheet |
 | unused       | 2     | Retained files; see the manifest          |
-| needs_review | 107   | New Futuristic sheets pending runtime mapping |
+| needs_review | 101   | Remaining Futuristic sheets pending runtime mapping |
 
 | Licence       | Files | Note                                                   |
 | ------------- | ----- | ------------------------------------------------------ |
@@ -89,9 +89,10 @@ sprite IDs. The Futuristic directory is a separate, nested asset collection:
 17 background assets, 10 HUD/radar assets, 7 supporting extras, six player
 hulls, 16 enemy hull variants, five boss hulls, eight enemy projectile sheets,
 26 boss/enemy attack-effect sheets, six player weapon/effect sheets, six
-explosion sheets and one Ion Core effect. These 108 files are inventoried
-separately; the manifest marks their runtime mapping and licensing for review.
-Their presence does not mean they are already loaded by production or sandbox.
+explosion sheets and one Ion Core effect. The six player top-down sheets are
+loaded by production and sandbox from this directory. The remaining 102 files
+are inventoried separately, with one exact duplicate and the rest pending
+runtime mapping. All 108 still require owner confirmation of source/licensing.
 
 `tooling/sprite-art/` generates the generic Retro and Modern sprite sets:
 
