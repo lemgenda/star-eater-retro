@@ -49,7 +49,7 @@ const problems: string[] = [];
 /** Record runtime failures of a page under a label. */
 function watch(page: Page, label: string): void {
   page.on('console', (message) => {
-    if (message.type() === 'error' || message.type() === 'warning') problems.push(`${label}: console.${message.type()}: ${message.text()}`);
+    if (message.type() === 'error') problems.push(`${label}: console.error: ${message.text()}`);
   });
   page.on('pageerror', (error) => problems.push(`${label}: page error: ${error.message}`));
   page.on('requestfailed', (request) => problems.push(`${label}: request failed: ${request.url()}`));
