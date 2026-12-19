@@ -994,6 +994,11 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     await page.waitForTimeout(300);
     await page.keyboard.up(key);
   }
+  await page.screenshot({ path: join(SHOTS, `${label}-production-gameplay-retro-desktop.png`) });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: join(SHOTS, `${label}-production-gameplay-retro-mobile.png`) });
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.click('#btn-pause');
   if (!(await opened(page, '#dlg-pause'))) problems.push(`${label}: the pause dialog did not open`);
   await page.click('#dlg-pause button[value="quit"]');
