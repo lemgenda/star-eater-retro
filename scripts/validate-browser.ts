@@ -1042,6 +1042,34 @@ async function mockAceAccount(context: BrowserContext, locale: string): Promise<
       : { stats: {}, streak: { current: 0, best: 0 }, longestSessionS: 0, achievements: [] };
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
   });
+  let runSequence = 0;
+  await context.route('**/api/v1/boards/**', async (route) => {
+    const board = route.request().url().includes('/boards/endless') ? 'endless' : 'campaign';
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ board, entries: [] }),
+    });
+  });
+  await context.route('**/api/v1/runs', async (route) => {
+    const payload = JSON.parse(route.request().postData() ?? '{}') as { mode: 'campaign' | 'endless' };
+    runSequence += 1;
+    const issuedAt = Math.floor(Date.now() / 1000);
+    const runId = `00000000-0000-4000-8000-${String(runSequence).padStart(12, '0')}`;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ runId, seed: 12345, mode: payload.mode, issuedAt, expiresAt: issuedAt + 3600 }),
+    });
+  });
+  await context.route('**/api/v1/scores', async (route) => {
+    const payload = JSON.parse(route.request().postData() ?? '{}') as { name: string; mode: 'campaign' | 'endless' };
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ accepted: true, name: payload.name, board: payload.mode, rank: null, weeklyRank: null }),
+    });
+  });
 }
 
 async function game(browser: Browser, origin: string, locale: string): Promise<void> {
