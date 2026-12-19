@@ -8291,7 +8291,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8330,7 +8331,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8369,7 +8371,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8408,7 +8411,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8447,7 +8451,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8486,7 +8491,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8525,7 +8531,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8564,7 +8571,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8603,7 +8611,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8642,7 +8651,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8681,7 +8691,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8720,7 +8731,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1344,
-        "height": 756
+        "height": 756,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8759,7 +8771,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1344,
-        "height": 756
+        "height": 756,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8798,7 +8811,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1344,
-        "height": 756
+        "height": 756,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8837,7 +8851,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1344,
-        "height": 756
+        "height": 756,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8876,7 +8891,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1344,
-        "height": 756
+        "height": 756,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8915,7 +8931,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1344,
-        "height": 756
+        "height": 756,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8954,7 +8971,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -8993,7 +9011,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -9032,7 +9051,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -9071,7 +9091,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -9110,7 +9131,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -9149,7 +9171,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -9188,7 +9211,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -9227,7 +9251,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1024,
-        "height": 1024
+        "height": 1024,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -9626,7 +9651,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 500,
-        "height": 500
+        "height": 500,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -9669,7 +9695,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1222,
-        "height": 186
+        "height": 186,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -9708,7 +9735,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1349,
-        "height": 238
+        "height": 238,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -9747,7 +9775,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1318,
-        "height": 237
+        "height": 237,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -9786,7 +9815,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 500,
-        "height": 500
+        "height": 500,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -9829,7 +9859,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1411,
-        "height": 126
+        "height": 126,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -9868,7 +9899,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 946,
-        "height": 126
+        "height": 126,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -9907,7 +9939,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1344,
-        "height": 126
+        "height": 126,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -9946,7 +9979,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1101,
-        "height": 126
+        "height": 126,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -9985,7 +10019,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1101,
-        "height": 126
+        "height": 126,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10024,7 +10059,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1488,
-        "height": 126
+        "height": 126,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10063,7 +10099,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 500,
-        "height": 500
+        "height": 500,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10106,7 +10143,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1512,
-        "height": 217
+        "height": 217,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10145,7 +10183,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1392,
-        "height": 215
+        "height": 215,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10184,7 +10223,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1596,
-        "height": 256
+        "height": 256,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10223,7 +10263,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 500,
-        "height": 500
+        "height": 500,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10266,7 +10307,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1399,
-        "height": 236
+        "height": 236,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10305,7 +10347,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1344,
-        "height": 230
+        "height": 230,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10344,7 +10387,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1399,
-        "height": 252
+        "height": 252,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10383,7 +10427,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 500,
-        "height": 500
+        "height": 500,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10426,7 +10471,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1471,
-        "height": 228
+        "height": 228,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10465,7 +10511,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1429,
-        "height": 252
+        "height": 252,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10504,7 +10551,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1452,
-        "height": 224
+        "height": 224,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10543,7 +10591,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 300,
-        "height": 300
+        "height": 300,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10586,7 +10635,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 300,
-        "height": 300
+        "height": 300,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10629,7 +10679,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 300,
-        "height": 300
+        "height": 300,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10672,7 +10723,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 300,
-        "height": 300
+        "height": 300,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10715,7 +10767,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1200,
-        "height": 40
+        "height": 40,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10754,7 +10807,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1200,
-        "height": 40
+        "height": 40,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10793,7 +10847,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1200,
-        "height": 40
+        "height": 40,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10832,7 +10887,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1200,
-        "height": 40
+        "height": 40,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10871,7 +10927,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 300,
-        "height": 300
+        "height": 300,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10914,7 +10971,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 300,
-        "height": 300
+        "height": 300,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -10957,7 +11015,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 300,
-        "height": 300
+        "height": 300,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11000,7 +11059,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 300,
-        "height": 300
+        "height": 300,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11043,7 +11103,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1200,
-        "height": 40
+        "height": 40,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11082,7 +11143,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1200,
-        "height": 40
+        "height": 40,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11121,7 +11183,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1200,
-        "height": 40
+        "height": 40,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11160,7 +11223,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1200,
-        "height": 40
+        "height": 40,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11199,7 +11263,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1052,
-        "height": 171
+        "height": 171,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11238,7 +11303,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1064,
-        "height": 162
+        "height": 162,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11277,7 +11343,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 956,
-        "height": 162
+        "height": 162,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11316,7 +11383,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 913,
-        "height": 170
+        "height": 170,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11355,7 +11423,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 300,
-        "height": 300
+        "height": 300,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11398,7 +11467,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 300,
-        "height": 300
+        "height": 300,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11441,7 +11511,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 300,
-        "height": 300
+        "height": 300,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11484,7 +11555,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 300,
-        "height": 300
+        "height": 300,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11527,7 +11599,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 300,
-        "height": 300
+        "height": 300,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11570,7 +11643,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 300,
-        "height": 300
+        "height": 300,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11613,7 +11687,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 300,
-        "height": 300
+        "height": 300,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11656,7 +11731,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 300,
-        "height": 300
+        "height": 300,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11699,7 +11775,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1052,
-        "height": 171
+        "height": 171,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11738,7 +11815,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 913,
-        "height": 170
+        "height": 170,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11777,7 +11855,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 956,
-        "height": 162
+        "height": 162,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11816,7 +11895,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1064,
-        "height": 162
+        "height": 162,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11855,7 +11935,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1279,
-        "height": 768
+        "height": 768,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11898,7 +11979,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1279,
-        "height": 768
+        "height": 768,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11941,7 +12023,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1344,
-        "height": 756
+        "height": 756,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -11984,7 +12067,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1279,
-        "height": 768
+        "height": 768,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -12027,7 +12111,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1279,
-        "height": 768
+        "height": 768,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -12070,7 +12155,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1200,
-        "height": 500
+        "height": 500,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -12109,7 +12195,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1064,
-        "height": 162
+        "height": 162,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -12148,7 +12235,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1089,
-        "height": 196
+        "height": 196,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -12187,7 +12275,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1125,
-        "height": 180
+        "height": 180,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -12226,7 +12315,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1125,
-        "height": 180
+        "height": 180,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -12265,7 +12355,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1125,
-        "height": 180
+        "height": 180,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -12304,7 +12395,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1125,
-        "height": 180
+        "height": 180,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -12343,7 +12435,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1101,
-        "height": 191
+        "height": 191,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -12382,7 +12475,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1125,
-        "height": 180
+        "height": 180,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -12421,7 +12515,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1750,
-        "height": 1098
+        "height": 1098,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -12464,7 +12559,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1292,
-        "height": 168
+        "height": 168,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -12503,7 +12599,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1294,
-        "height": 184
+        "height": 184,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -12542,7 +12639,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1240,
-        "height": 205
+        "height": 205,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
@@ -12581,7 +12679,8 @@
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
         "width": 1373,
-        "height": 233
+        "height": 233,
+        "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
