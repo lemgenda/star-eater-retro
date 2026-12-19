@@ -25,9 +25,15 @@ describe('sandbox ship presentation contract integration', () => {
     expect(sandbox).toContain('img.src = `../assets/images/styles/futuristic/ships/${name}`');
   });
 
+  it('uses the production canvas shield painter for the Futuristic missing-sheet fallback', () => {
+    expect(sandbox).toContain("if (vStyle === '3d' && ship.shieldOn && (!useSpriteSheet || shieldSrc === 'css'))");
+    expect(sandbox).toContain('drawShipShield(');
+    expect(sandbox).not.toContain('cssShield.style.border');
+  });
+
   it('keeps hull/decal colour ownership style-specific', () => {
     expect(sandbox).toContain('drawRetroHull(ctx, 86 + presentationById.hull.variation * 2.2, hullColor');
     expect(sandbox).toContain('buildModernShipSvg(hullColor, decalNone ? null : decalColor, presentationById.hull.variation)');
-    expect(sandbox).toContain('const shieldTint = \'#eaffe0\'');
+
   });
 });
