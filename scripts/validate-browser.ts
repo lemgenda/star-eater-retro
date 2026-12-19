@@ -954,7 +954,10 @@ async function sandbox(browser: Browser): Promise<void> {
     }));
     await page.locator('#hullColor').fill('#112233');
     await page.locator('#decalColor').fill('#445566');
-    await setUpgrade('4. Core Ship Modules', 'hull', '1');
+    await page.keyboard.down('KeyW');
+    await page.keyboard.down('AltLeft');
+    await page.keyboard.down('Space');
+    await compareProductionFixture('modern', 1);
     await openAccordion('1. Style, Colors & 0G Physics');
     await page.waitForFunction(() => document.querySelector('#svg-rig path')?.getAttribute('d')?.includes('35.4') === true);
     let modernSvg = await readModernSvg();
@@ -962,19 +965,22 @@ async function sandbox(browser: Browser): Promise<void> {
     check(modernSvg.markup.includes('#112233') && modernSvg.markup.includes('#445566'), 'Modern SVG should apply independent hull and decal colours.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-1.png') });
 
-    await setUpgrade('4. Core Ship Modules', 'hull', '5');
+    await compareProductionFixture('modern', 5);
     await openAccordion('1. Style, Colors & 0G Physics');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-5.png') });
 
     await page.locator('#hullColor').fill('#223344');
     await page.locator('#decalColor').fill('#667788');
-    await setUpgrade('4. Core Ship Modules', 'hull', '10');
+    await compareProductionFixture('modern', 10);
     await openAccordion('1. Style, Colors & 0G Physics');
     await page.waitForFunction(() => document.querySelector('#svg-rig path')?.getAttribute('d')?.includes('48') === true);
     modernSvg = await readModernSvg();
     check(modernSvg.path.includes('48'), 'Modern rank 10 should render the maximum hull span.');
     check(modernSvg.markup.includes('#223344') && modernSvg.markup.includes('#667788'), 'Rapid hull/decal colour changes should update the live SVG.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-10.png') });
+    await page.keyboard.up('Space');
+    await page.keyboard.up('AltLeft');
+    await page.keyboard.up('KeyW');
 
     await page.locator('#decalNone').check();
     await page.waitForFunction(() => {
