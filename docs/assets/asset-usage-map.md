@@ -51,8 +51,9 @@ contract, not proof of visual parity.
 ## Nested Futuristic image inventory — not yet integrated
 
 The 108 files added under `assets/images/styles/futuristic/` are tracked in
-the manifest, but source inspection found no runtime references to their
-nested paths. Their groups are:
+the manifest. Six player/Xmas chassis sheets are now loaded by production
+and sandbox through the shared Futuristic sheet path. The other 102 files
+have no discovered runtime references and remain inventory-only. Their groups are:
 
 - 17 background images (spawnable objects, tiled layers and untiled maps);
 - 8 extras sheets (radar, markers, orbital objects, resources, selectors and
@@ -60,17 +61,20 @@ nested paths. Their groups are:
 - 9 HUD sheets/images;
 - 23 boss images and boss VFX;
 - 32 enemy images and enemy beam/projectile VFX;
-- 8 player ship/weapon VFX images;
+- 8 player ship/weapon VFX images (five chassis sheets are used; three VFX
+  images remain unintegrated);
 - 6 explosion VFX images;
-- 5 seasonal Santa ship/VFX images.
+- 5 seasonal Santa ship/VFX images (the Santa chassis sheet is used; four
+  seasonal VFX images remain unintegrated).
 
 The generic asset registry only globs the top level of the Futuristic folder;
-the dedicated player chassis loader reads the separate `sandbox/assets/
-` folders. The new nested inventory is therefore not currently loaded by
-production or sandbox gameplay. All 108 entries have unknown runtime use,
-dimensions/transparency/animation metadata and original provenance/licence;
-they are marked for review. The two exact duplicate files are flagged in the
-manifest and retained pending owner confirmation.
+its zero generic overrides mean generic entities still fall back to base SVGs.
+The dedicated player chassis loader now reads the six chassis sheets from the
+nested style directory, and the sandbox points at those same files. The other
+102 nested images remain unintegrated. Their dimensions/transparency/animation
+metadata and original provenance/licence are still under review. The two
+exact duplicate files are flagged in the manifest and retained pending owner
+confirmation.
 
 ## Achievement badge icons
 
