@@ -478,18 +478,18 @@ async function sandbox(browser: Browser): Promise<void> {
     await choose('chassisPreset', 'hunter');
     await waitForActiveSheets('hunter');
 
-    // Match the production 1/5/10 progression fixtures against the sandbox's
-    // own live ship presentation controls.
+    // Match production progression, mounts and live animation states in the
+    // sandbox's independently adapted presentation model.
+    await page.keyboard.down('KeyW');
+    await page.keyboard.down('AltLeft');
+    await page.keyboard.down('Space');
     for (const rank of [1, 5, 10]) {
-      await setUpgrade('4. Core Ship Modules', 'hull', String(rank));
-      await setUpgrade('4. Core Ship Modules', 'shield', String(rank));
-      await setUpgrade('4. Core Ship Modules', 'engine', String(rank));
-      await setUpgrade('5. Projectile Weapon', 'projDmg', String(rank));
-      await setUpgrade('6. Beam Weapon', 'beamDmg', String(rank));
-      await setUpgrade('7. Ion Pulse', 'ionPower', String(rank));
-      await page.waitForTimeout(120);
+      await compareProductionFixture('futuristic', rank);
       await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-rank-' + String(rank) + '.png') });
     }
+    await page.keyboard.up('Space');
+    await page.keyboard.up('AltLeft');
+    await page.keyboard.up('KeyW');
 
     // Drone controls live inside a collapsed accordion; open it before using
     // the visible UI controls to isolate the shield-opacity test.
