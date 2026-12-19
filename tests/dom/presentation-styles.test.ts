@@ -83,7 +83,7 @@ describe('asset registry', () => {
     });
     const futuristicFiles = nestedFiles(futuristicRoot);
     expect(futuristicFiles.length).toBeGreaterThan(0);
-    expect(futuristicFiles.every((path) => /\\.(?:png|jpe?g|webp)$/iu.test(path))).toBe(true);
+    expect(futuristicFiles.every((path) => /\.(?:png|jpe?g|webp)$/iu.test(path))).toBe(true);
     expect(assetRegistry.ownIds('futuristic')).toEqual([]);
   });
 
