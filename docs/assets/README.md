@@ -85,14 +85,18 @@ lossless WebP sprite set. Both use the generic logical-id registry.
 
 `assets/images/styles/futuristic/` now contains 108 nested images: 17
 backgrounds, 8 extras, 9 HUD images, boss and enemy art, player/Xmas ship
-art, and VFX. These files are inventoried separately; they are not generic
-logical-id registry entries. The old 49 top-level Futuristic logical-id
-sprites were removed by the asset update. As a result, the generic
-Futuristic registry currently falls back to the base design SVGs. This is
-a known presentation gap, not evidence that the nested images are already
-used by gameplay. The existing six-layer player chassis sheets remain in
-`sandbox/assets/` and are loaded by the dedicated Futuristic ship-sheet
-loader.
+art, and VFX. Twenty-one boss/enemy sprites (five bosses and 16 enemy
+variants) are mapped to game-data logical IDs; six player/Xmas chassis
+sheets are loaded by production and sandbox. The remaining 81 nested images
+are not yet integrated. The old 49 top-level Futuristic logical-ID sprites
+were removed by the asset update, so other generic IDs (including projectiles
+and collectables) still fall back to base design SVGs. This is a known
+presentation gap, not evidence that the full nested inventory is in use.
+
+The six chassis sheets are loaded from
+`assets/images/styles/futuristic/ships/player/` and
+`assets/images/styles/futuristic/ships/xmas/`. Byte-identical copies remain
+under `sandbox/assets/` pending cleanup.
 
 The original Retro and Modern sprite sets were made for this project by
 `tooling/sprite-art/`:
