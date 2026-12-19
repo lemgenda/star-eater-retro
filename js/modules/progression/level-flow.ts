@@ -227,8 +227,6 @@ export const levelFlowSystem: System = {
     // The first Endless sector opens with a perk choice; the session holds play until one is chosen.
     if (awaitsOpeningPerk(world)) offerPerks(world, 'endlessStart');
     world.run.playTime += dt;
-    world.freeze = Math.max(0, world.freeze - dt);
-    world.bossSlow = Math.max(0, world.bossSlow - dt);
     // The combo window runs only in play: a level change never breaks a chain.
     if (world.flow.phase === 'active' || world.flow.phase === 'bossFight') updateCombo(world, dt);
     world.flow.timer -= dt;
