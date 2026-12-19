@@ -4,7 +4,7 @@
 
 Current inventory snapshot: 2026-12-19 (384 files under `assets/`).
 Runtime loading and style coverage were rechecked against the branch source
-on 2026-12-16. The manifest is the file-level source of truth; this document
+on 2026-12-19. The manifest is the file-level source of truth; this document
 tracks genuine gaps, duplication and owner decisions rather than repeating
 the full catalogue.
 
