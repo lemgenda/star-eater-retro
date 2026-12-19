@@ -323,7 +323,7 @@ async function sandbox(browser: Browser): Promise<void> {
     };
   });
   try {
-    await page.goto(`${origin}/sandbox/starship-sandbox.html`, { waitUntil: 'networkidle' });
+    await page.goto(`${origin}/sandbox/starship-sandbox.html?a1test=1`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
     await page.waitForFunction(() => {
       const state = window as unknown as { __sandboxCometFirstLoadFailed?: boolean; __sandboxFrameCount?: number };
@@ -425,6 +425,32 @@ async function sandbox(browser: Browser): Promise<void> {
         input.value = next;
         input.dispatchEvent(new Event('input', { bubbles: true }));
       }, value);
+    };
+    const compareProductionFixture = async (style: 'retro' | 'modern' | 'futuristic', rank: number): Promise<void> => {
+      const fixture = productionShipFixtures.get(style + '|' + String(rank));
+      if (fixture === undefined) {
+        problems.push(label + ': missing production ship fixture for ' + style + ' rank ' + String(rank));
+        return;
+      }
+      const c = fixture.controls;
+      await setUpgrade('4. Core Ship Modules', 'hull', String(c.hull));
+      await setUpgrade('4. Core Ship Modules', 'shield', String(c.shield));
+      await setUpgrade('4. Core Ship Modules', 'engine', String(c.engine));
+      await setUpgrade('5. Projectile Weapon', 'projDmg', String(c.projDmg));
+      await setUpgrade('5. Projectile Weapon', 'projRate', String(c.projRate));
+      await setUpgrade('5. Projectile Weapon', 'projRange', String(c.projRange));
+      await setUpgrade('5. Projectile Weapon', 'projSpeed', String(c.projSpeed));
+      await setUpgrade('6. Beam Weapon', 'beamDmg', String(c.beamDmg));
+      await setUpgrade('6. Beam Weapon', 'beamWidth', String(c.beamWidth));
+      await setUpgrade('6. Beam Weapon', 'beamReach', String(c.beamReach));
+      await setUpgrade('6. Beam Weapon', 'beamSpeed', String(c.beamSpeed));
+      await setUpgrade('7. Ion Pulse', 'ionPower', String(c.ionPower));
+      await page.waitForTimeout(150);
+      const sandboxSignature = await page.evaluate(() => {
+        const layers = (window as unknown as { __sandboxShipPresentation?: { id: string; variation: number; visible: boolean; animation: string; modules: { id: string; variation: number }[] }[] }).__sandboxShipPresentation ?? [];
+        return layers.filter((layer) => layer.id !== 'decal').map((layer) => [layer.id, layer.variation, layer.visible, layer.animation, layer.modules.map((module) => module.id + ':' + String(module.variation)).join(',')].join(':')).join('|');
+      });
+      if (sandboxSignature !== fixture.signature) problems.push(label + ': ' + style + ' sandbox ship layers differ from production at mastery rank ' + String(rank));
     };
     // Style and chassis controls live in the first accordion. Open it before
     // selecting Futuristic so Playwright interacts with visible controls.
