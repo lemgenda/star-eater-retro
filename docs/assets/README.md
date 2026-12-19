@@ -33,53 +33,55 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-325 files, 4.71 MiB (files under `assets/`; the sandbox ship sheets are
+433 files, 70.47 MiB (files under `assets/`; the sandbox ship sheets are
 maintained separately).
 
-| Category            | Files | Of which                                      |
-| ------------------- | ----- | --------------------------------------------- |
-| Sound effects       | 75    | 25 sounds x Opus, AAC, MP3                    |
-| Collectibles        | 75    | Base and style-specific collectable artwork   |
-| Enemies             | 64    | Four kinds x four colours across four sets    |
-| Menus and modals    | 42    | 32 badge icons and 10 achievement badges     |
-| Bosses              | 20    | Five bosses across four sets                  |
-| HUD and gameplay UI | 16    | 13 Font Awesome, 3 drawn here                 |
-| Fonts               | 9     | Press Start 2P, Exo 2 and licence files       |
-| Enemy weapons       | 9     | Weapon artwork                                |
-| Player ship         | 8     | Hull and decal artwork                        |
-| Projectiles         | 3     | Projectile artwork                            |
-| Branding            | 4     | Logo, favicon, touch and app icons            |
+| Category | Files | Notes |
+| --- | ---: | --- |
+| Enemies | 80 | |
+| Sound effects | 75 | |
+| Collectibles | 75 | |
+| Menus and modals | 42 | |
+| HUD and gameplay UI | 25 | |
+| Bosses | 25 | |
+| Enemy weapons | 25 | |
+| Animation and particle definitions | 18 | |
+| Backgrounds and environments | 17 | |
+| Player ship | 14 | |
+| Fonts | 9 | |
+| Other media | 8 | |
+| Player weapons | 7 | |
+| Explosions and impacts | 6 | |
+| Branding | 4 | |
+| Projectiles | 3 | |
 
-| Usage status | Files | Note                                      |
-| ------------ | ----- | ----------------------------------------- |
-| active       | 290   | Loaded and shown or played                |
-| referenced   | 32    | Achievement badge icons                   |
-| duplicate   | 1     | `hud-top-star.svg` (same bytes as gold star) |
-| unused       | 2     | Retained files; see the manifest          |
+| Usage status | Files | Note |
+| --- | ---: | --- |
+| active | 290 | Loaded and shown or played |
+| needs_review | 108 | Runtime use not yet verified |
+| referenced | 32 | See the manifest |
+| unused | 2 | See the manifest |
+| duplicate | 1 | See the manifest |
 
-| Licence       | Files | Note                                                   |
-| ------------- | ----- | ------------------------------------------------------ |
-| Not recorded  | 107   | 75 sound files and 32 badge icons; owner verification  |
-| CC BY 4.0     | 44    | Font Awesome Free 7.1.0                                |
-| Project-owned | 165   | Drawn in this repository                               |
-| OFL 1.1       | 9     | Press Start 2P and Exo 2 font files and licence texts  |
+| Licence | Files | Note |
+| --- | ---: | --- |
+| Not recorded | 215 | Owner verification required |
+| project-owned | 165 | See the manifest |
+| CC-BY-4.0 | 44 | See the manifest |
+| OFL-1.1 | 9 | See the manifest |
 
-The manifest marks all 107 files with unrecorded provenance/licensing
+The manifest marks all 215 files with unrecorded provenance/licensing
 as `needs-licence`. This is a clearance status, not a finding that the
 files infringe anyone's rights. See `asset-licensing.md` for the
 separate owner actions.
 
-The `assets/` manifest has no video, 3D model, shader or material files.
-Most effects are code-driven; the Futuristic player ship uses pre-rendered
-sprite sheets maintained separately under `sandbox/assets/`. Music is
-synthesised; no music file exists.
+The `assets/` manifest now includes the Futuristic image inventory, including background, HUD, extra, ship and effect artwork. File paths and sizes are recorded; dimensions, transparency, animation metadata, runtime usage and provenance for the newly added files remain unverified. The configured Futuristic player chassis sheets remain separately maintained under `sandbox/assets/`. Music is synthesised; no music file exists.
 
 ## Style Art
 
 `assets/images/styles/retro/` (PNG pixel art),
 `assets/images/styles/modern/` (lossless WebP renders) and
-`assets/images/styles/futuristic/` (lossless WebP renders) hold style
-art under the same logical ids. Retro and Futuristic have dedicated
+`assets/images/styles/futuristic/` holds the new Futuristic image inventory (WebP, PNG and JPEG), including nested backgrounds, HUD, extras, ship art and effects. The original top-level logical-id sprite set remains separate. Retro and Futuristic have dedicated
 player hull and decal, 16 enemies, 5 bosses, 3 projectiles and 23
 collectables each. Modern has its own hull and decal, 16 enemies, 5 bosses,
 3 projectiles and 6 collectables.
