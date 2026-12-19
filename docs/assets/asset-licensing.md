@@ -11,16 +11,19 @@ generated 2026-12-15. Where a fact could not be established, it says so.
 | Group                   | Files | Licence / status             | Credited where            |
 | ----------------------- | ----- | ---------------------------- | ------------------------- |
 | Font Awesome Free 7.1.0 | 44    | CC BY 4.0                    | Legal pages, file headers |
-| Drawn in this repo      | 165   | Project-owned                | Not needed                |
+| Drawn in this repo      | 116   | Project-owned                | Not needed                |
+| Nested Futuristic pack  | 108   | Not recorded; needs review   | Not recorded              |
 | Press Start 2P          | 4     | OFL 1.1                      | Legal pages, licence file |
 | Exo 2                   | 5     | OFL 1.1                      | Legal pages, licence file |
 | Recorded sounds         | 75    | Not recorded; needs review   | Nowhere                   |
 | Achievement badge icons | 32    | Not recorded; needs review   | Nowhere                   |
 
-The 107 files marked `needs-licence` in the manifest are 75 sound files
-and 32 badge icons. This status means provenance or licence evidence is
-missing; it is not a conclusion that the files infringe third-party
-rights. The owner must resolve the two groups separately.
+The 215 files marked `needs-licence` in the manifest are 75 sound files,
+32 badge icons and 108 newly added nested Futuristic assets. The new pack's
+source and licence are not recorded in repository files or the commit
+metadata available to this audit. This status means provenance or licence
+evidence is missing; it is not a conclusion that the files infringe
+third-party rights. The owner must resolve each group separately.
 
 ## Font Awesome Free
 
@@ -48,8 +51,9 @@ rights. The owner must resolve the two groups separately.
 
 These assets carry no third-party notice and were added in this
 repository's history. Ownership follows the project. The manifest's
-165 project-owned files are the authoritative count across all asset
-formats and style variants.
+116 project-owned files are the authoritative count across all asset
+formats and style variants. The previous 49-file top-level Futuristic
+sprite set is no longer present in the current tree.
 
 ## Press Start 2P
 
