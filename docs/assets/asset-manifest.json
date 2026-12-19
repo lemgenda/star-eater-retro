@@ -9812,7 +9812,7 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "duplicate",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -9826,7 +9826,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Exact Git blob duplicate of assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_reality_warp.webp; retained pending owner confirmation. Original creator, source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-bosses-cosmic-horror-vfx-vfx-cosmic-reality-warp",
@@ -11468,7 +11468,7 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "duplicate",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -11482,7 +11482,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Exact Git blob duplicate of assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_pink.webp; retained pending owner confirmation. Original creator, source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-player-comet-topdown",
