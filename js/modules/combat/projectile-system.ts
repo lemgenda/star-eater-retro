@@ -103,8 +103,8 @@ function updateHazard(world: World, hazard: HazardState, dt: number): void {
     if (dist > 1 && dist < sh.r) {
       const strength = hazard.pull * (1 - dist / sh.r);
       world.player.pos = {
-        x: world.player.pos.x + (dx / dist) * strength * dt,
-        y: world.player.pos.y + (dy / dist) * strength * dt,
+        x: world.player.pos.x + (dx / dist) * strength * dt * slow,
+        y: world.player.pos.y + (dy / dist) * strength * dt * slow,
       };
     }
   }
