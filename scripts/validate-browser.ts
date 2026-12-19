@@ -950,6 +950,7 @@ async function sandbox(browser: Browser): Promise<void> {
     }
     await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-canvas-shield-fallback.png') });
 
+    await resetSandboxPresentation();
     await choose('visualStyle', '2d');
     // The Futuristic default intentionally has decals disabled. Enable them
     // explicitly before testing independent Modern hull/decal colour editing.
