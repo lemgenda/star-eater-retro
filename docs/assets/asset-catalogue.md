@@ -496,4 +496,3 @@ The 108-file nested Futuristic pack is included below. Its inventory does not im
 | `assets/images/branding/favicon.ico` | 16 × 16 | 15.0 KiB | Project-owned | active | keep |
 | `assets/images/branding/icon-512.png` | 512 × 512 | 249.6 KiB | Project-owned | active | keep |
 | `assets/images/branding/logo.svg` | 64 × 64 | 521 B | Project-owned | active | keep |
-

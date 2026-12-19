@@ -55,6 +55,7 @@ output during P1-A.
 - **Production player sheets:** `js/modules/render/futuristic-ship-sheets.ts` still imports the configured sheets from `sandbox/assets/player/` and `sandbox/assets/xmas/`; it does not load this nested pack.
 - **HUD and effects:** the presence of prepared HUD and effect images does not establish that production HUD/effect presenters use them. Trace each file family before marking it active.
 - **Licence:** source and licence are not recorded; all 108 are `unknown` usage and `needs-licence` pending owner confirmation.
+
 ## Achievement badge icons
 
 - The ten in-game achievement emblems under

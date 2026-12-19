@@ -63,7 +63,7 @@ Key:
   - Modern: Iconify SVG or pure CSS.
   - Futuristic: configured WebP sheet presets.
 - **Ship layers (5 x 10)**
-  - Retro: canvas-drawn; Modern: Iconify SVG or pure CSS; Futuristic: WebP sheet rows 1–6.
+  - Retro: canvas-drawn. Modern: Iconify SVG/CSS. Futuristic: WebP rows 1–6.
 - **Enemies (4 shapes)**
   - Retro: new; Modern: adapt; Futuristic: new.
 - **Bosses (5)**
@@ -77,13 +77,15 @@ Key:
 - **HUD and controls**
   - Retro: canvas-first, with functional DOM exceptions.
   - Modern: HTML/CSS and Iconify SVG; no gradients or extra raster images.
-  - Futuristic: prepared image elements for every HUD element, button, meter, counter, panel and modal control.
+  - Futuristic: prepared images for all HUD elements, buttons, meters,
+    counters, panels and modal controls.
 - **Branding and dialogs**
   - Branding: keep in all styles; dialogs and HUD skin use CSS themes.
 - **Background**
   - New in all three styles.
 - **Shots, beams, effects**
-  - Retro: canvas pixel art; Modern: SVG/CSS only; Futuristic: WebP sheets for major effects, CSS/code for small transient effects.
+  - Retro: canvas pixel art; Modern: SVG/CSS only; Futuristic: WebP for
+    major effects, CSS/code for small transient effects.
 - **Exhaust, shield, aura**
   - Retro: code (pixel); Modern: code; Futuristic: code + frames.
 - **UI font**
