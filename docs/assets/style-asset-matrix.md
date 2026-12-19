@@ -1,15 +1,11 @@
 # Style Asset Matrix
 
-What each presentation style can take from today's assets and what it
-must get new (owner decision D-01: Retro is the default, and today's
-art is the base of Modern). Until a style has its own file for an
-asset, it falls back to today's file (Stage 2), so every style is
-always complete.
-
-Since v0.41.0 Retro and Futuristic have their own sprites for the
-player hull and decal, enemies, bosses, projectiles and collectables
-(made by `tooling/sprite-art/`, see `README.md`); the rows below show
-what each style needed before that.
+What each presentation style has, what the runtime actually loads, and
+what remains to be integrated. The base SVG set remains a per-ID fallback.
+Retro currently has 49 generic registry assets and Modern has 32. The
+Futuristic generic registry currently has zero style-owned logical-ID
+sprites; its 108 nested image files are a separate inventory and are not
+yet wired into production or sandbox gameplay.
 
 Since v0.48.0 (Stage 9) Retro is complete in code: the arena is drawn
 on one 2-unit pixel grid, so drawn shots, beams, exhaust, shield, aura,
@@ -28,11 +24,15 @@ rounded panels with a soft shadow. Its drawn collectables, badges,
 ship layers, background and explosions keep today's art or code, with
 briefs in `asset-generation-briefs.md`.
 
-Since v0.53.0 Futuristic also uses the sandbox's four fixed player-ship PNG
-designs, each with top-down and banked views and six modular rows. The
-design is selected in the account profile and is not recoloured. The sheets
-are shared between the standalone sandbox and production renderer. The other
-49 Futuristic sprites (556 KiB) and the existing UI theme remain unchanged.
+Futuristic player chassis presentation uses five standard designs
+(Comet, Hunter, Shadow, Striker and Thunder) plus seasonal Santa. The
+production and sandbox loaders consume separate 10-column by 6-row WebP
+sheets from `sandbox/assets/player/` and `sandbox/assets/xmas/`. The 108
+new nested images under `assets/images/styles/futuristic/` include ship,
+enemy, boss, VFX, background, extras and HUD artwork, but no current
+runtime loader references them. The 49 former top-level Futuristic
+logical-ID sprite files were removed in commit `60775342`; generic entities
+therefore fall back to base SVGs until the nested assets are integrated.
 
 How a style gets its own art (since v0.40.0): put the file in
 `assets/images/styles/<style>/` under the logical id of the asset it
@@ -60,25 +60,25 @@ Key:
 - **Ship layers (5 x 10)**
   - Retro: new; Modern: new; Futuristic: PNG sheet rows 1–6.
 - **Enemies (4 shapes)**
-  - Retro: new; Modern: adapt; Futuristic: new.
+  - Retro: new; Modern: adapt; Futuristic: 16 nested WebP variants present but not integrated; generic fallback currently uses base SVGs.
 - **Bosses (5)**
-  - Retro: new; Modern: adapt; Futuristic: new.
+  - Retro: new; Modern: adapt; Futuristic: five nested WebP boss images present but not integrated.
 - **Projectiles (3)**
-  - Retro: new; Modern: adapt; Futuristic: new.
+  - Retro: new; Modern: adapt; Futuristic: no nested generic projectile sprite replacements; base SVG fallback remains. Separate enemy/player projectile VFX sheets are present but not integrated.
 - **Collectables (17 + 6)**
-  - Retro: new; Modern: adapt, new 6; Futuristic: new.
+  - Retro: new; Modern: adapt, new 6; Futuristic: no nested collectable replacements; base SVG fallback remains.
 - **Achievement badges**
   - Retro: keep; Modern: adapt; Futuristic: new.
 - **HUD icons (16)**
-  - Retro: adapt (pixel); Modern: keep; Futuristic: adapt.
+  - Retro: adapt (pixel); Modern: keep; Futuristic: nine nested HUD images present but not integrated into the production or sandbox HUD.
 - **Branding and dialogs**
   - Branding: keep in all styles; dialogs and HUD skin use CSS themes.
 - **Background**
-  - New in all three styles.
+  - Retro/Modern: current CSS/canvas presentation. Futuristic: 17 nested background images present but not integrated.
 - **Shots, beams, effects**
-  - Retro: code; Modern: code; Futuristic: code + frames.
+  - Retro: code; Modern: code; Futuristic: 32 nested enemy/player weapon VFX and boss VFX assets present, but not integrated; small transient CSS/code effects remain allowed.
 - **Exhaust, shield, aura**
-  - Retro: code (pixel); Modern: code; Futuristic: code + frames.
+  - Retro: code (pixel); Modern: code; Futuristic: chassis sheet rows plus nested VFX inventory; integration and visual parity remain open.
 - **UI font**
   - Retro: keep; Modern: new; Futuristic: new.
 - **Sound effects (25)**
