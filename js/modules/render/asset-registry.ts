@@ -25,7 +25,7 @@ const byId = <T>(entries: Record<string, T>): Map<string, T> =>
 
 /** The nested Futuristic ship files are mapped onto the logical IDs in data/*.json. */
 const futuristicShipFiles = import.meta.glob<string>(
-  '../../../assets/images/styles/futuristic/ships/{bosses,enemies}/**/*.webp',
+  '../../../assets/images/styles/futuristic/ships/{bosses,enemies}/*/*.webp',
   { query: '?url', import: 'default' },
 );
 
