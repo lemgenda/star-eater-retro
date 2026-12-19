@@ -303,15 +303,15 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 | `assets/images/branding/hud-player-star-power.svg` | 640 × 640 viewBox | 584 B | CC-BY-4.0 | active | keep |
 | `assets/images/branding/hud-top-highscore.svg` | 640 × 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | keep |
 | `assets/images/branding/hud-top-star.svg` | 640 × 640 viewBox | 696 B | CC-BY-4.0 | duplicate | keep |
-| `assets/images/styles/futuristic/hud/hud-dialogs-labeled.png` | not measured | 2068.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-dialogs.png` | not measured | 2066.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements-game-empty.png` | not measured | 1937.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements-game-fillings.png` | not measured | 2250.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements-game-labeled.png` | not measured | 2167.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements-game.png` | not measured | 2107.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements-general-labeled.png` | not measured | 2319.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-frames.png` | not measured | 305.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/image_1eecbf96.png` | not measured | 1889.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-dialogs-labeled.png` | 1024×1024 | 2068.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-dialogs.png` | 1024×1024 | 2066.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements-game-empty.png` | 1024×1024 | 1937.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements-game-fillings.png` | 1024×1024 | 2250.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements-game-labeled.png` | 1024×1024 | 2167.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements-game.png` | 864×1152 | 2107.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements-general-labeled.png` | 864×1152 | 2319.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-frames.png` | 1024×250 | 305.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/image_1eecbf96.png` | 1024×1024 | 1889.5 KiB | Not recorded | needs_review | needs-licence |
 
 ## Menus and Modals
 
