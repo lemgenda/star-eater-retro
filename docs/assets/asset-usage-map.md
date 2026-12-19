@@ -22,8 +22,9 @@ document describes how those files are loaded, selected and drawn.
   base art.
 - **Tinting:** `SpriteCache.get(name, colour, size)` creates and caches a
   canvas raster keyed by sprite, colour and pixel size. Base single-colour
-  SVGs use source-in tinting; style-owned shaded artwork uses multiply plus
-  destination-in, preserving its light and shadow.
+  SVGs use source-in tinting; Retro/Modern shaded art uses multiply plus
+  destination-in. Futuristic boss/enemy WebP art is already colour-coded and
+  is drawn without a second tint.
 - **References:** collectable, enemy, boss and achievement IDs come from the
   JSON data files; projectile and player sprite IDs are also used by render
   modules. See each manifest entry's `usageReferences` for the recorded
@@ -48,7 +49,7 @@ still fall back to base SVG art. This remains a gap against the approved
 Futuristic WebP object-art contract.
 
 
-## Nested Futuristic image inventory — not yet integrated
+## Nested Futuristic image inventory — partially integrated
 
 The 108 files added under `assets/images/styles/futuristic/` are tracked in
 the manifest. Six player/Xmas chassis sheets are now loaded by production
