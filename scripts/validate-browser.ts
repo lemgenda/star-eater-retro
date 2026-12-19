@@ -1265,6 +1265,14 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       return api?.world()?.bosses.some((boss) => !boss.dead) ?? false;
     }, undefined, { timeout: 12000 }).then(() => true).catch(() => false);
     if (!bossLoaded) problems.push(label + ': first boss did not enter the production world for ' + style);
+    if (style === 'futuristic') {
+      const loaded = await bossPage.evaluate(() => {
+        const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean; def: { sprite: string; color: string; size: number } }[] } | null; spriteAvailable: (name: string, color: string, size: number) => boolean } }).__STAR_EATER_TEST__;
+        const boss = api?.world()?.bosses.find((entry) => !entry.dead);
+        return boss !== undefined && api?.spriteAvailable(boss.def.sprite, boss.def.color, boss.def.size) === true;
+      });
+      if (!loaded) problems.push(label + ': first Futuristic boss sprite did not load through SpriteCache');
+    }
     await bossPage.waitForTimeout(900);
     await bossPage.screenshot({ path: join(SHOTS, label + '-production-boss-' + style + '-intro.png') });
     await bossPage.waitForTimeout(2800);
