@@ -22,6 +22,7 @@ describe('sandbox ship presentation contract integration', () => {
     expect(sandbox).toContain('if (presentationById.projectileWeapon.visible) {');
     expect(sandbox).toContain('drawIonCore(ctx, presentationById.ionCore');
     expect(sandbox).toContain('drawShipShield(');
+    expect(sandbox).toContain('img.src = `../assets/images/styles/futuristic/ships/${name}`');
   });
 
   it('keeps hull/decal colour ownership style-specific', () => {
