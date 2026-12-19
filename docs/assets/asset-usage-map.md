@@ -52,8 +52,9 @@ Futuristic WebP object-art contract.
 ## Nested Futuristic image inventory — partially integrated
 
 The 108 files added under `assets/images/styles/futuristic/` are tracked in
-the manifest. Six player/Xmas chassis sheets are now loaded by production
-and sandbox through the shared Futuristic sheet path. The other 81 files
+the manifest. Six player/Xmas chassis sheets and 21 boss/enemy sprites are now loaded by
+production and sandbox through the shared Futuristic asset paths. The other
+81 files
 have no discovered gameplay references and remain inventory-only. Their groups are:
 
 - 17 background images (spawnable objects, tiled layers and untiled maps);
