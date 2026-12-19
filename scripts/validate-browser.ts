@@ -1017,15 +1017,16 @@ async function sandbox(browser: Browser): Promise<void> {
     await choose('visualStyle', '8bit');
     check(await hidden('chassisPresetRow'), 'Retro 8-Bit must hide the 3D chassis preset.');
     check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Retro 8-Bit must show hull and decal colours.');
+    await page.keyboard.down('KeyW');
+    await page.keyboard.down('AltLeft');
+    await page.keyboard.down('Space');
     for (const rank of [1, 5, 10]) {
-      await setUpgrade('4. Core Ship Modules', 'hull', String(rank));
-      await setUpgrade('4. Core Ship Modules', 'shield', String(rank));
-      await setUpgrade('4. Core Ship Modules', 'engine', String(rank));
-      await setUpgrade('5. Projectile Weapon', 'projDmg', String(rank));
-      await setUpgrade('6. Beam Weapon', 'beamDmg', String(rank));
-      await setUpgrade('7. Ion Pulse', 'ionPower', String(rank));
+      await compareProductionFixture('retro', rank);
       await page.screenshot({ path: join(SHOTS, 'sandbox-retro-rank-' + String(rank) + '.png') });
     }
+    await page.keyboard.up('Space');
+    await page.keyboard.up('AltLeft');
+    await page.keyboard.up('KeyW');
     await openAccordion('2. Asset Mapper & Auto-Center');
     await choose('orientation', 'up');
     await page.screenshot({ path: join(SHOTS, 'sandbox-retro-8bit.png') });
