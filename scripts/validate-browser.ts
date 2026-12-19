@@ -1136,6 +1136,27 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     }
     await page.click('#intro-start');
     await page.waitForTimeout(1800);
+    // Freeze the run and render deterministic live-world fixtures at three
+    // mastery ranks; these exercise the production presenter stack, not a
+    // screenshot-only mock of the ship.
+    await page.evaluate(() => {
+      const api = (window as unknown as { __STAR_EATER_TEST__?: { pause: () => void } }).__STAR_EATER_TEST__;
+      if (api === undefined) throw new Error('Browser-test state fixture API is unavailable');
+      api.pause();
+    });
+    for (const rank of [1, 5, 10]) {
+      await page.evaluate((fixtureRank) => {
+        const api = (window as unknown as { __STAR_EATER_TEST__?: { applyFixture: (rank: number) => void } }).__STAR_EATER_TEST__;
+        if (api === undefined) throw new Error('Browser-test state fixture API is unavailable');
+        api.applyFixture(fixtureRank);
+      }, rank);
+      await page.screenshot({ path: join(SHOTS, label + '-production-state-' + style + '-rank-' + String(rank) + '.png') });
+    }
+    await page.evaluate(() => {
+      const api = (window as unknown as { __STAR_EATER_TEST__?: { resume: () => void } }).__STAR_EATER_TEST__;
+      if (api === undefined) throw new Error('Browser-test state fixture API is unavailable');
+      api.resume();
+    });
     for (const key of ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown']) {
       await page.keyboard.down(key);
       await page.waitForTimeout(180);
