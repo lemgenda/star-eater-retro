@@ -1,8 +1,7 @@
 /**
- * Futuristic 3D (prompt pack Stage 11): the style pack stays within its
- * size budget and loads only when an Ace shows it, combat stays readable
- * against the dimmed starfield, and the ship's mount points sit on the
- * hull every style draws.
+ * Futuristic 3D: the nested asset inventory and active payload are measured
+ * against the recorded budget; combat readability and ship mount placement
+ * remain regression-tested across the style's rendering paths.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
