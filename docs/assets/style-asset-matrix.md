@@ -3,9 +3,9 @@
 What each presentation style has, what the runtime actually loads, and
 what remains to be integrated. The base SVG set remains a per-ID fallback.
 Retro currently has 49 generic registry assets and Modern has 32. The
-Futuristic generic registry currently has zero style-owned logical-ID
-sprites; its 108 nested image files are a separate inventory and are not
-yet wired into production or sandbox gameplay.
+Futuristic generic registry has 21 style-owned logical-ID sprites (five
+bosses and 16 enemies) mapped from nested WebP files. Other generic IDs still
+fall back to base SVGs; the remaining nested image families are not yet wired.
 
 Since v0.48.0 (Stage 9) Retro is complete in code: the arena is drawn
 on one 2-unit pixel grid, so drawn shots, beams, exhaust, shield, aura,
@@ -29,11 +29,11 @@ Futuristic player chassis presentation uses five standard designs
 production and sandbox loaders consume the same six 10-column by 6-row WebP
 sheets from `assets/images/styles/futuristic/ships/player/` and
 `assets/images/styles/futuristic/ships/xmas/`. Byte-identical copies remain
-under `sandbox/assets/`. The other 102 nested images include enemy, boss,
-VFX, background, extras and HUD artwork and remain unintegrated. The 49
-former top-level Futuristic logical-ID sprite files were removed in commit
-`60775342`; generic entities therefore fall back to base SVGs until the
-remaining art is integrated.
+under `sandbox/assets/`. The 21 nested boss/enemy sprites are also mapped to
+generic logical IDs. The other 81 nested images are VFX, background, extras
+and HUD artwork and remain unintegrated. The 49 former top-level Futuristic
+logical-ID sprite files were removed in commit `60775342`; projectiles and
+collectables still fall back to base SVGs.
 
 How a style gets its own art (since v0.40.0): put the file in
 `assets/images/styles/<style>/` under the logical id of the asset it
@@ -61,9 +61,9 @@ Key:
 - **Ship layers (5 x 10)**
   - Retro: new; Modern: new; Futuristic: PNG sheet rows 1–6.
 - **Enemies (4 shapes)**
-  - Retro: new; Modern: adapt; Futuristic: 16 nested WebP variants present but not integrated; generic fallback currently uses base SVGs.
+  - Retro: new; Modern: adapt; Futuristic: 16 nested WebP variants mapped to logical IDs; browser visual review pending.
 - **Bosses (5)**
-  - Retro: new; Modern: adapt; Futuristic: five nested WebP boss images present but not integrated.
+  - Retro: new; Modern: adapt; Futuristic: five nested WebP boss images mapped to logical IDs; browser visual review pending.
 - **Projectiles (3)**
   - Retro: new; Modern: adapt; Futuristic: no nested generic projectile sprite replacements; base SVG fallback remains. Separate enemy/player projectile VFX sheets are present but not integrated.
 - **Collectables (17 + 6)**
@@ -77,9 +77,9 @@ Key:
 - **Background**
   - Retro/Modern: current CSS/canvas presentation. Futuristic: 17 nested background images present but not integrated.
 - **Shots, beams, effects**
-  - Retro: code; Modern: code; Futuristic: 32 nested enemy/player weapon VFX and boss VFX assets present, but not integrated; small transient CSS/code effects remain allowed.
+  - Retro: code; Modern: code; Futuristic: 47 nested boss/enemy/player/explosion VFX images present but not integrated; small transient CSS/code effects remain allowed.
 - **Exhaust, shield, aura**
-  - Retro: code (pixel); Modern: code; Futuristic: chassis sheet rows plus nested VFX inventory; integration and visual parity remain open.
+  - Retro: code (pixel); Modern: code; Futuristic: chassis sheet rows integrated; nested VFX inventory remains unintegrated and visual parity remains open.
 - **UI font**
   - Retro: keep; Modern: new; Futuristic: new.
 - **Sound effects (25)**
