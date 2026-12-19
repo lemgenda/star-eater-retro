@@ -312,6 +312,20 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       world.powers.ionPulse.remaining = 2;
       const center = { x: world.config.rules.arena.width / 2, y: world.config.rules.arena.height / 2 };
       const nextId = (): number => world.nextId++;
+      if (world.config.enemiesByIndex.length !== 16) throw new Error('Expected all 16 Futuristic enemy variants in the browser fixture');
+      world.enemies = world.config.enemiesByIndex.map((def, index) => {
+        const pos = { x: 140 + (index % 4) * 330, y: 80 + Math.floor(index / 4) * 130 };
+        return {
+          id: nextId(), def, pos, prev: { ...pos }, vel: { x: 0, y: 0 }, hp: 100, heading: 0,
+          frozen: 0, spawning: 0, speedScale: 1, cooldownScale: 1, pointsScale: 1, summoned: false,
+          lastPulse: 0,
+          brain: { timer: 0, heading: 0, toggle: false, slot: null, phase: 0, side: 1 as const },
+          attack: { phase: 'idle' as const, timer: 0, cooldown: 1, hasToken: false, tokenWait: 0, aim: 0, chosen: 'burst' as const, travelled: 0, beamId: null },
+          dead: false,
+        };
+      });
+      world.player.pos = { x: center.x, y: center.y + 250 };
+      world.player.prev = { ...world.player.pos };
       world.playerShots = [{ id: nextId(), pos: { x: center.x + 70, y: center.y - 100 }, vel: { x: 0, y: -520 }, life: 1, damage: 10, dead: false }];
       world.projectiles = [{ id: nextId(), kind: 'meteor', radius: 12, fromBoss: true, pos: { x: center.x - 100, y: center.y - 80 }, prev: { x: center.x - 100, y: center.y - 80 }, vel: { x: 20, y: 80 }, life: 4, age: 1, turnRate: 0, splitAfter: 0, splitCount: 0, splitSpeed: 0, dead: false }];
       world.beams = [{ id: nextId(), kind: 'enemy', owner: 0, ownerIsBoss: false, origin: { x: center.x - 180, y: center.y - 160 }, prevOrigin: { x: center.x - 180, y: center.y - 160 }, angle: Math.PI / 2, prevAngle: Math.PI / 2, baseAngle: Math.PI / 2, length: 300, width: 18, hitWidth: 18, telegraph: 0, active: 2, age: 1, prevAge: 1, trackRate: 0, sweep: 0, spin: 0, dead: false }];
