@@ -1136,7 +1136,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   watch(page, label);
   await page.addInitScript(() => {
     const state = window as unknown as { __futuristicDecodeAttempts?: number; __futuristicDecodeFirstFailed?: boolean };
-    const originalDecode = HTMLImageElement.prototype.decode;
+    const originalDecode = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'decode')?.value as (this: HTMLImageElement) => Promise<void>;
     Object.defineProperty(HTMLImageElement.prototype, 'decode', {
       configurable: true,
       writable: true,
@@ -1149,7 +1149,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
             return Promise.reject(new Error('synthetic transient Futuristic player-sheet decode failure'));
           }
         }
-        return originalDecode.call(this);
+        return Reflect.apply(originalDecode, this, []);
       },
     });
   });
