@@ -90,19 +90,21 @@ confirmation.
 
 ## Futuristic player ship sheets
 
-- Production loads the PNG files in `sandbox/assets/*.png` through
-  `js/modules/render/futuristic-ship-sheets.ts`; this separate sandbox
-  directory is not included in the 325-file `assets/` manifest total.
-- Four fixed designs are supported: White/Gunmetal, Black/Gold,
-  Blue/Orange and Cherry/Chrome.
-- Each design has top-down, left-bank and right-bank views (12 production
-  sheets total). A sheet contains ten columns (visual upgrade tiers) and six
-  rows: hull, shield, engine, projectile weapon, beam weapon and ion core.
-- The loader decodes a selected design's three views, removes transparent
-  background pixels, calculates the occupied grid and per-cell centres, then
-  draws the selected row/column through `drawFuturisticSheetLayer`.
-- Sheet orientation is applied to the hull element; the Black shield's
-  separate 180-degree correction is handled independently.
+- Production loads the six WebP files matched by
+  `assets/images/styles/futuristic/ships/player/*.webp` and
+  `assets/images/styles/futuristic/ships/xmas/*.webp` through
+  `js/modules/render/futuristic-ship-sheets.ts`.
+- Five standard designs are supported (Comet, Hunter, Shadow, Striker and
+  Thunder), plus the seasonal Santa design.
+- Each design is a single top-down 10-column by 6-row sheet. The rows are
+  hull, shield, engine, projectile weapon, beam weapon and Ion Core; each
+  column is one visual upgrade tier.
+- Production and sandbox now load the same six files from the nested style
+  directory. The old byte-identical copies under `sandbox/assets/player/`
+  and `sandbox/assets/xmas/` remain in the repository but are no longer the
+  built-in source for this chassis loader.
+- The other nested ship, boss, enemy and VFX images are not consumed by this
+  chassis loader; see the inventory-only section above.
 
 ## HUD, controls and branding
 
