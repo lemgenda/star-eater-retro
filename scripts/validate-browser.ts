@@ -1010,7 +1010,7 @@ async function mockBrowserAccount(page: Page, style: CheckedStyle): Promise<void
       holdToggle: false,
       landscapeLock: true,
       assist: false,
-      playerName: '',
+      playerName: 'TESTER',
       bindings: {
         up: ['KeyW', 'ArrowUp'],
         down: ['KeyS', 'ArrowDown'],
@@ -1076,7 +1076,9 @@ async function productionStyles(browser: Browser, origin: string): Promise<void>
     await page.goto(origin, { waitUntil: 'networkidle' });
     await page.waitForFunction((wanted) => document.body.dataset['style'] === wanted, style, { timeout: 15000 });
     if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the intro dialog did not open`);
-    await page.fill('#intro-name', 'TESTER');
+    if ((await page.locator('#intro-name').inputValue()) !== 'TESTER') {
+      problems.push(`${label}: signed-in pilot nickname did not populate the intro field`);
+    }
     await page.click('#intro-start');
     await page.waitForFunction(() => {
       const canvas = document.querySelector<HTMLCanvasElement>('#arena');
@@ -1206,7 +1208,9 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     await page.keyboard.press('Escape');
     if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the intro did not return after ${dialog}`);
   }
-  await page.fill('#intro-name', 'TESTER');
+  if ((await page.locator('#intro-name').inputValue()) !== 'TESTER') {
+      problems.push(`${label}: signed-in pilot nickname did not populate the intro field`);
+    }
   await page.click('#intro-start');
   for (const key of ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown']) {
     await page.keyboard.down(key);
