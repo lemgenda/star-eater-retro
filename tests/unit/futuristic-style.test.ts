@@ -10,6 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { stylesFor, TIERS } from '../../shared/accounts-contract.ts';
 import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
 import { PROJECTILE_COLORS } from '../../js/modules/render/fire-presenter.ts';
+import { enemySpriteRotation } from '../../js/modules/render/entity-presenter.ts';
 import { MOUNT_TABLES } from '../../js/modules/render/ship-mounts.ts';
 
 const ROOT = process.cwd();
@@ -67,6 +68,15 @@ function luminance(hex: string): number {
 
 const contrast = (a: number, b: number): number => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 const grey = (level: number): string => `#${Math.round(Math.min(1, level) * 255).toString(16).padStart(2, '0').repeat(3)}`;
+
+describe('Futuristic enemy avatar orientation', () => {
+  it('uses the downward-facing source-art basis without changing simulation headings', () => {
+    expect(enemySpriteRotation(0, 'futuristic')).toBeCloseTo(-Math.PI / 2);
+    expect(enemySpriteRotation(Math.PI / 2, 'futuristic')).toBeCloseTo(0);
+    expect(enemySpriteRotation(0, 'modern')).toBe(0);
+    expect(enemySpriteRotation(0, 'retro')).toBe(0);
+  });
+});
 
 describe('combat readability in Futuristic', () => {
   const starfield = read('css', 'components', 'starfield.css');
