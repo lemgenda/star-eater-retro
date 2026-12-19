@@ -149,6 +149,8 @@ A fresh recursive Git-tree comparison at head `f8714b4626e2987b24ca3c07aa3f4bf73
 
 The latest merged image delta includes four additional ten-row beam sheets (`ships/vfx/beams/vfx_beam_alien.webp`, `vfx_beam_electric7.webp`, `vfx_beam_ice.webp`, `vfx_beam_void.webp`) and updated Santa green/red beam sheets. The six sheets remain unapproved for runtime use: previews show horizontal rectangular bands or blocks, and native alpha bounds, row geometry, per-row widths and edge continuity have not been verified. Their manifest entries intentionally retain unknown dimensions/frame/alpha metadata pending binary measurement. No VFX binary was changed by this reconciliation.
 
+A schema-level metadata audit of the current 99 Futuristic manifest entries found 74 with unknown dimensions, all 99 with unknown frame counts, 90 with unknown transparency, 99 without a verified licence, and 72 still marked for usage review. These are explicit open data-quality/provenance gaps, not inferred image properties. In particular, do not treat the prior historical statement that all 108 files had measured dimensions as valid for the current 99-file tree.
+
 ##### A1 Futuristic asset visual inspection — 2026-12-19
 
 Inspection was performed against the actual WebP binaries at A1 head `85a42bb95be53823e81174d3cf22a6c773d27dcf`, not just filenames or manifest metadata. These are source-art observations, not runtime integration or visual sign-off.
