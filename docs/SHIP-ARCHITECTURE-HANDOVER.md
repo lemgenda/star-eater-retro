@@ -9,11 +9,11 @@
 
 ## 1. Current repository state
 
-- **Current `main`:** `18a840bb5c8326a589b0bae5fc83bb01853e65a1` — merge commit for PR #167.
-- **Latest merged implementation:** [PR #167](https://github.com/lemgenda/star-eater-retro/pull/167), `fix: complete boss Freeze runtime parity`.
-- **PR #167 exact-head validation:** push CI [#50430494969](https://github.com/lemgenda/star-eater-retro/actions/runs/50430494969) and PR CI [#50430499364](https://github.com/lemgenda/star-eater-retro/actions/runs/50430499364) both passed on head `ba431ca21a0aebb0bd34b3b933af06b0aaffaec4`.
-- **PR #167 merge:** `18a840bb5c8326a589b0bae5fc83bb01853e65a1`.
-- **Merge-triggered deployment:** GitHub Pages [#50431177440](https://github.com/lemgenda/star-eater-retro/actions/runs/50431177440) and cPanel [#50431177458](https://github.com/lemgenda/star-eater-retro/actions/runs/50431177458) both completed successfully on that merge SHA.
+- **Current `main`:** `8878fca44fb7eb703521977ab1a177efe2031fba` — merge commit for documentation PR #168.
+- **Latest merged change:** [PR #168](https://github.com/lemgenda/star-eater-retro/pull/168), `docs: rebuild ship architecture handover as ordered SSOT`.
+- **PR #168 exact-head validation:** push CI [#50432338892](https://github.com/lemgenda/star-eater-retro/actions/runs/50432338892) and PR CI [#50432342051](https://github.com/lemgenda/star-eater-retro/actions/runs/50432342051) both passed on head `510747dede4119bc6ee6a037b997a9bb0e63c52c`.
+- **PR #168 merge:** `8878fca44fb7eb703521977ab1a177efe2031fba`.
+- **Merge-triggered deployment:** cPanel [#50434807364](https://github.com/lemgenda/star-eater-retro/actions/runs/50434807364) and GitHub Pages [#50434807372](https://github.com/lemgenda/star-eater-retro/actions/runs/50434807372) both completed successfully on that merge SHA.
 - **Current audit phase:** P1-A — production/sandbox runtime and weapon parity. P1-A remains open. P1-B, P2, P3 and P4 are not the active workstream.
 - **Immediate next task:** P1-A / Workstream A / item 1 — complete the cross-style audit of actual production and sandbox output for Retro, Modern and Futuristic. Do not start item 2 until item 1 is closed with evidence.
 - **No open implementation PR is carried forward by this handover.** Start the next task from the current `main` SHA above and use a focused branch. Do not merge on the user's behalf.
@@ -32,11 +32,42 @@ This does **not** close the ordered cross-style production/sandbox audit, actual
 
 ## 2. Scope, architecture and invariants
 
-### Rendering styles
+### Definitive visual-style contract — owner-approved 2026-12-19
 
-- **Retro 8-bit:** pixel-native, recolourable canvas hull; no hull sprite dependency.
-- **Modern 2D:** recolourable SVG hull with independent hull and decal colours.
-- **Futuristic 3D:** top-down sprite-sheet rendering; a presentation style over the same simulation model.
+These definitions are the authority for implementation, asset decisions and visual acceptance. The reference games below communicate visual direction only; do not copy their art or assets. All three styles retain the same gameplay/simulation rules. They are distinct rendering and UI systems, not interchangeable colour themes.
+
+#### Retro 8-bit — Galaga-like arcade pixel art
+
+- **Ship, game sprites, objects and gameplay effects:** pixel-art forms drawn directly on canvas; no dependency on prepared hull/component sprite sheets.
+- **Animation and cut-scenes:** gameplay-like, integrated with play rather than separate cinematic sequences.
+- **HUD:** canvas-drawn as much as practical, including icons, meters, counters, panels and decorative UI. HTML/CSS may remain where needed for semantic controls, keyboard/accessibility behavior, text input or robust layout; this is an implementation accommodation, not the preferred visual renderer.
+- **Fonts and dialogs:** retro pixelated arcade styling, including pixel-style icons and typography.
+- **Visual reference:** Galaga.
+
+#### Modern 2D — Nova Drift-like clean vector presentation
+
+- **Ship components, game sprites and objects:** Iconify SVG or pure CSS only. No additional raster or other prepared image assets (including PNG, WebP, JPEG or image-sheet animation frames).
+- **Effects:** HTML/CSS only (including CSS animation); no canvas-drawn, raster-image or image-sheet effects.
+- **Animation and cut-scenes:** gameplay-like.
+- **HUD and dialogs:** HTML/CSS, clean and sharp, with straight lines and solid colours. Gradients are not allowed.
+- **Icons:** Iconify SVG or CSS equivalents; preserve each icon's meaning and accessible label.
+- **Visual reference:** Nova Drift.
+
+#### Futuristic 3D — AstroMenace-like futuristic presentation
+
+- **Ship components, game sprites and game objects:** prepared WebP image-sheet sprites.
+- **Effects:** prepared WebP image sheets for major/complex effects. Small transient effects (for example brief muzzle flashes, impact sparks and shield-hit flashes) may use CSS or code-generated rendering; they do not require WebP sheets.
+- **Animation and cut-scenes:** gameplay-like.
+- **HUD:** prepared image elements are required throughout the HUD, not merely for backgrounds or framing. This includes buttons, meters, counters, panels and modal controls.
+- **Fonts and dialogs:** futuristic typography and presentation, with prepared image elements used as backgrounds.
+- **Visual reference:** AstroMenace.
+
+#### Cross-style rules
+
+- Do not use the visual reference games as asset sources; create or license original project assets.
+- Keep gameplay, hitboxes, damage, firing, movement, score bounds and progression independent of visual style.
+- Dynamic gameplay state must continue to drive the correct visual state; a prepared image must not become a substitute for live gameplay data.
+- The owner-approved exceptions above are deliberate: Retro HUD is canvas-first but may retain functional DOM controls; Modern has no additional image assets; Futuristic small transient effects may be CSS/code-generated.
 
 ### Canonical Futuristic designs
 
@@ -75,10 +106,12 @@ Progression columns are independent. Do not conflate component visibility, rank 
 5. Preserve complete asymmetric mount tables and point ordering through every persistence/import/export route.
 6. Keep shared layer order and sheet-row mapping authoritative.
 7. Presentation-only changes must not alter simulation, damage, firing, movement or progression.
-8. Keep Retro pixel-native/sprite-free, Modern SVG-based and Futuristic top-down-sheet-based.
-9. Modern decal artwork is already part of shared SVG output; do not add a duplicate decal overlay.
-10. Shield capacity/upgrade, current shield pool, sprite opacity, CSS fallback thickness, geometry and compositing are distinct concerns.
-11. Never treat asset existence, source-contract tests, unit tests, DOM tests, browser tests, screenshot/pixel-diff review and deployed-CDN smoke tests as interchangeable evidence.
+8. Enforce the complete owner-approved style contract in Section 2: Retro canvas/pixel-art with canvas-first HUD; Modern Iconify SVG or CSS only with no additional images and no gradients; Futuristic WebP-sheet ship/object art and complete prepared-image HUD, with CSS/code permitted for small transient effects.
+9. Modern ship components and game objects must not acquire raster-image fallbacks. Modern decal output remains part of the shared SVG/component rendering; do not add a duplicate decal overlay.
+10. Retro HUD implementation should use canvas wherever practical while retaining accessible/semantic DOM controls where functionally required.
+11. Futuristic prepared-image HUD coverage includes buttons, meters, counters, panels and modal controls; it is not satisfied by image-backed backgrounds alone.
+12. Shield capacity/upgrade, current shield pool, sprite opacity, CSS fallback thickness, geometry and compositing are distinct concerns.
+13. Never treat asset existence, source-contract tests, unit tests, DOM tests, browser tests, screenshot/pixel-diff review and deployed-CDN smoke tests as interchangeable evidence.
 
 ## 3. Evidence and completion policy
 
@@ -198,14 +231,20 @@ These are completed focused regression scopes, not substitutes for A1–A8 or a 
 - [x] PRs #82 and #85: independent hull/shield orientation persistence and asymmetric mount-table round-trips through production appearance and local browser persistence.
 - [x] PR #86: downloadable workbench-config asymmetric mount-table round-trip.
 - [ ] Verify remaining asset assignments and per-preset mapper settings survive all round-trip paths.
+- [ ] Reconcile stale workbench/art documentation against the actual shared schema and runtime loader: `docs/architecture/ship-workbench.md` and the Futuristic section of `docs/assets/asset-generation-briefs.md` must describe the current one-top-down-WebP-sheet-per-design structure (six rows × ten tiers), canonical design IDs/aliases and current file assignments; remove obsolete three-view/top-left-right PNG instructions. Verify every statement against `shared/ship-appearance.ts`, `js/modules/render/futuristic-ship-sheets.ts` and the sandbox before marking complete.
 - [ ] Verify custom uploaded image assignments after import. Workbench JSON stores filenames/assignments, not image binary data; confirm the UI clearly requires the custom files to be uploaded again and that re-uploaded files reconnect to the intended assignments without resetting unrelated settings.
 - [ ] Verify all five standard Futuristic designs plus seasonal Santa through selection, save/restore, import/export and style switching. Do not infer Santa coverage from tests that enumerate only standard presets.
 
 ### P2 — Visual and gameplay-facing verification (deferred)
 
-- [ ] Retro: confirm complete in-game hull colour application; CSS shield thickness against base HP/upgrade/depletion; shield-off/depleted/zero-capacity visuals and damage routing; full beam/Ion Pulse progression; remaining enemy effects.
-- [ ] Modern: review independent hull/decal colour and decal visibility in-game; shield/projectile colour and brightness; complete laser/Ion Pulse progression; component progression and mounts.
-- [ ] Futuristic: verify mounted projectile/beam artwork; decal and engine-glow tint/variation; seasonal Santa in-game; confirm obsolete three-view assets are not loaded.
+- [ ] **Retro:** confirm complete in-game hull colour application; CSS shield thickness against base HP/upgrade/depletion; shield-off/depleted/zero-capacity visuals and damage routing; full beam/Ion Pulse progression; remaining enemy effects.
+- [ ] **Retro HUD conformance:** audit every HUD surface and draw it on canvas wherever practical (icons, meters, counters, panels and decorative UI). Retain HTML/CSS only where required for semantic/accessibility behavior, text input, keyboard operation or robust controls; verify the result still has the pixelated arcade aesthetic.
+- [ ] **Modern:** review independent hull/decal colour and decal visibility in-game; shield/projectile colour and brightness; complete laser/Ion Pulse progression; component progression and mounts.
+- [ ] **Modern no-image conformance:** inventory all Modern ship, object, collectable, badge, background, HUD and effect rendering. Replace or remove any raster/prepared-image dependency; ship components and game objects must use Iconify SVG or pure CSS, and effects must use HTML/CSS only. Verify no gradients and no image fallback path remains. Existing raster assets are not grandfathered in by the older asset brief.
+- [ ] **Futuristic:** verify mounted projectile/beam artwork; decal and engine-glow tint/variation; seasonal Santa in-game; confirm obsolete three-view assets are not loaded.
+- [ ] **Futuristic HUD coverage:** inventory every HUD and modal element, including buttons, meters, counters, panels and modal controls; verify each has the required prepared-image treatment in all relevant states and layouts. Background-only image coverage does not satisfy this requirement.
+- [ ] **Futuristic effects:** use prepared WebP sheets for major/complex effects; small transient effects may remain CSS/code-generated. Review actual output and do not commission sheets for exempt transient effects without a demonstrated visual need.
+- [ ] **Animation/cut-scene conformance:** verify all three styles keep animations and cut-scenes gameplay-like while using their own rendering technologies.
 - [ ] Verify changing ship style/design does not alter hitboxes, weapon balance, score bounds or simulation state; presentation-only differences must remain presentation-only.
 - [ ] Do not start until P1-A and P1-B are closed.
 
@@ -240,19 +279,22 @@ These are completed focused regression scopes, not substitutes for A1–A8 or a 
 
 This section reconciles the older `MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md` against the current ship audit. It is intentionally deferred and must not interrupt the strict P1-A sequence. Items already represented in A1–A8, P1-B, P2, P3 or P4 are cross-referenced there rather than duplicated as a second competing checklist.
 
-#### Production art still listed as missing in the current asset-generation brief
+#### Style assets and legacy briefs — reconciled against the owner-approved contract
 
-- [ ] **Modern M-1:** produce five ship-layer families with ten variations each (engine, beam weapon, projectile weapon, shield emitter and decal) at the defined mount scale; add each delivered asset to the manifest and style-asset matrix.
-- [ ] **Modern M-2:** produce arena backgrounds at 1280×720 and 2560×1440, meeting the brief's HUD contrast and enemy-colour constraints.
-- [ ] **Modern M-3:** produce small and large eight-frame explosion flipbooks at the dimensions/frame rates in `docs/assets/asset-generation-briefs.md`.
-- [ ] **Modern M-4:** restyle the 17 currently drawn collectables to the Modern art brief.
-- [ ] **Modern M-5:** produce ten full-colour Modern achievement badges, readable at 32×32.
-- [ ] **Futuristic F-4 (optional after visual review):** decide whether code-drawn explosions have a demonstrated visual gap; only then commission the small/large six-frame flipbooks in the asset brief.
-- [ ] **Futuristic F-5 (conditional):** review shield, Ion Pulse, beam-start and hit effects; add replacement art only for gaps identified in actual visual review.
-- [ ] **Futuristic F-6 (optional):** decide whether the CSS starfield/code grid needs a dedicated arena background after reviewing actual gameplay output.
-- [ ] **Retro ship-layer art (owner decision):** decide whether dedicated Retro ship-layer artwork is still required. Retro currently has a pixel-native/procedural hull path; do not create a parallel sprite-layer system unless that is an explicit design decision.
+The older Modern M-1 through M-5 briefs prescribe image assets or image-sheet effects and are superseded wherever they conflict with the definitive style contract in Section 2. They are **not** approval to generate Modern raster art.
 
-The Futuristic F-1 hull designs, F-2 six-row modular sheets and F-3 49-file style sprite set are already integrated. Their outstanding owner visual/mount review is tracked in A1, A2, A4 and A7; do not reopen their implementation as if the assets were absent.
+- [ ] **Modern M-1 (redefined):** replace the proposed five raster ship-layer families with Iconify SVG or pure-CSS ship-component rendering and ten progression variations where the design requires them. No additional images.
+- [ ] **Modern M-2 (superseded):** do not generate the proposed arena background images. Keep the Modern background CSS-based unless the owner explicitly changes the no-additional-images rule.
+- [ ] **Modern M-3 (superseded):** do not generate explosion flipbooks. Implement Modern effects with HTML/CSS only.
+- [ ] **Modern M-4 (redefined):** audit the 17 collectables and ensure each Modern rendering is Iconify SVG or pure CSS; no raster artwork.
+- [ ] **Modern M-5 (redefined):** audit achievement badges and ensure Modern presentation uses Iconify SVG or pure CSS; no raster artwork.
+- [ ] **Modern existing-asset migration:** inspect the current 32-file Modern style pack and every runtime reference. Identify and remove/replace any raster-image dependency that violates the approved contract; update the manifest, style-asset matrix and relevant documentation to reflect the SVG/CSS implementation. Do not mark this complete until runtime references and browser output are verified.
+- [ ] **Futuristic F-4 (conditional):** review major/complex explosion presentation. Commission WebP sheets only if the actual output has a demonstrated gap; small transient effects may remain CSS/code-generated.
+- [ ] **Futuristic F-5 (conditional):** review shield, Ion Pulse, beam-start and hit effects. Major/complex effects may use WebP sheets; small transient effects may remain CSS/code-generated. Add art only for demonstrated gaps.
+- [ ] **Futuristic F-6 (optional):** decide whether the CSS starfield/code grid needs a dedicated arena background after reviewing actual gameplay output; this is separate from the mandatory prepared-image HUD.
+- [ ] **Futuristic HUD asset coverage:** inventory and provide prepared-image coverage for every HUD element, including buttons, meters, counters, panels and modal controls. Include all required visual states and responsive/layout variants identified during implementation; a background-only treatment is insufficient.
+
+The Futuristic F-1 hull designs, F-2 six-row modular sheets and F-3 49-file sprite set are already integrated. Their outstanding owner visual/mount review is tracked in A1, A2, A4 and A7; do not reopen their implementation as if the assets were absent.
 
 #### Asset provenance and sound decisions
 
@@ -266,8 +308,8 @@ The Futuristic F-1 hull designs, F-2 six-row modular sheets and F-3 49-file styl
 - [ ] **D-07 balance:** review representative natural-play telemetry to confirm mastery thresholds and realistic play-time estimates. Existing controlled telemetry fixtures validate measurement only, not natural unlock time or long-term balance.
 - [ ] **Mount marks A–F:** approve the final artwork mount marks or provide revised coordinates; reconcile approved artwork with configured mount anchors and visual review in A4/A5.
 - [ ] **Dual Laser wing-beam origin:** decide whether wing beams should originate at visual wing-tip mounts. This changes gameplay hit positions; do not implement a visual-only assumption as a simulation change.
-- [ ] **Additional blaster mounts:** decide whether the additional mounts should fire; this affects weapon balance and score bounds.
 - [ ] **Shield colour rule:** explicitly confirm hull-coloured shield versus the former green default and reconcile the decision with the shared tint contract.
+- [ ] **Additional blaster mounts:** decide whether the additional mounts should fire; this affects weapon balance and score bounds.
 - [ ] **Futuristic3D.jpg reference:** locate the intended reference or formally accept the supplied replacement reference sheets; do not treat a missing reference as an implementation defect if the replacements are approved.
 - [ ] **Retro fractional pixel scaling and Exo 2 fallback:** review fractional scaling in Retro and the Exo 2 font fallback in Modern/Futuristic; record accepted behaviour or a reproducible defect before changing rendering/font logic.
 - [ ] **Dual wing-beam same-target overlap:** the current ship audit records that the design specification does not define whether overlapping wing-beam hits on one target stack. Obtain an explicit design decision or document the accepted policy; do not invent damage semantics.
@@ -412,6 +454,6 @@ PR #76 was closed unmerged as a superseded predecessor; it is not completed work
 
 ## 8. Next-session instruction
 
-Start from `main` at `18a840bb5c8326a589b0bae5fc83bb01853e65a1`. The next and only active task is **P1 / Workstream A / A1: complete the cross-style production/sandbox runtime audit for Retro, Modern and Futuristic**. Do not start A2 until A1 is closed. Do not start Workstream B, P2, P3 or P4 before the P1-A exit criteria are satisfied.
+Start from `main` at `8878fca44fb7eb703521977ab1a177efe2031fba` (PR #168 merge). The next and only active task is **P1 / Workstream A / A1: complete the cross-style production/sandbox runtime audit for Retro, Modern and Futuristic**. Do not start A2 until A1 is closed. Do not start Workstream B, P2, P3 or P4 before the P1-A exit criteria are satisfied.
 
-For A1, first inspect the current shared presentation contract, production adapter, sandbox adapter and actual rendering entry points. Build the production-versus-sandbox state matrix before making code changes. Identify and document each mismatch; then fix one mismatch at a time with focused tests. Do not infer visual equivalence from shared helpers or unit tests. No screenshot/pixel-diff or full browser visual sign-off is currently claimed.
+For A1, first inspect the current shared presentation contract, production adapter, sandbox adapter and actual rendering entry points. Use the owner-approved three-style contract in Section 2 as the acceptance baseline. Build the production-versus-sandbox state matrix before making code changes. Identify and document each mismatch; then fix one mismatch at a time with focused tests. Do not infer visual equivalence from shared helpers or unit tests. No screenshot/pixel-diff or full browser visual sign-off is currently claimed.
