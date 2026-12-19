@@ -89,9 +89,9 @@ base SVG fallback.
 
 ## Blockers and Owner Decisions
 
-- **Asset provenance and licences:** 107 files are marked
-  `needs-licence`: 75 recorded sound files (25 stems in three formats)
-  and 32 achievement badge icons. Their original source/licence evidence
+- **Asset provenance and licences:** 215 files are marked
+  `needs-licence`: 75 recorded sound files (25 stems in three formats),
+  32 achievement badge icons and 108 nested Futuristic images. Their original source/licence evidence
   is not recorded. This is an unresolved clearance status, not a finding
   of infringement. See `asset-licensing.md` for separate owner actions.
 - **Reference material:** `Futuristic3D.jpg` has not been supplied.
