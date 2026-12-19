@@ -9,6 +9,9 @@
 
 ## 1. Current repository state
 
+**A1 branch reconciliation — verified against the current Git tree at `f8714b4626e2987b24ca3c07aa3f4bf73ff761ac` (2026-12-19):** the earlier 384-file / 108-Futuristic-image inventory snapshot below is historical and has been superseded by subsequent main-branch image changes. The current branch contains **375 tracked files under `assets/`**, including **99 files under `assets/images/styles/futuristic/`**. The current `docs/assets/asset-manifest.json` has 375 entries and matches the tracked asset tree exactly: zero missing paths, zero stale paths and zero size mismatches. Do not use the earlier 108-image totals or the 95-image intermediate count as the current inventory baseline. The latest A1 branch head is `f8714b4626e2987b24ca3c07aa3f4bf73ff761ac`; both exact-head push CI (`50539198986`) and PR CI (`50539203867`) passed. PR #171 remains draft. These green checks validate the current code/test baseline; they do not close A1's outstanding rendering-contract and visual-evidence requirements.
+
+
 - **Current `main`:** `a4f3a7037626e56f84343e97e5074da450df00ff` — latest image cleanup/update commit (merged into the active A1 branch).
 - **Latest merged PR:** [PR #170](https://github.com/lemgenda/star-eater-retro/pull/170), `docs: record initial A1 cross-style runtime matrix`; subsequent image cleanup is commit `a4f3a7037626e56f84343e97e5074da450df00ff`.
 - **PR #169 exact-head validation:** initial checks failed at `a1c74c4a49b52407a616f2eb026853f37b506cc3` on Markdown ordered-list lint; corrected at `9807194e9435edcbec4a18b341aeec1d0c77b8df`, then merged.
@@ -139,6 +142,12 @@ Progression columns are independent. Do not conflate component visibility, rank 
   - [ ] Complete every matrix cell with reproducible live state, production and sandbox observations, and browser-rendered evidence at representative viewport sizes.
   - [x] Trace the principal production and sandbox entry points and record confirmed contract mismatches below; detailed per-state tracing and visual review remain open.
   - [ ] Trace each remaining matrix case through both adapters to actual rendered output; identify additional bypass paths or different defaults.
+
+##### A1 latest asset-tree delta — 2026-12-19
+
+A fresh recursive Git-tree comparison at head `f8714b4626e2987b24ca3c07aa3f4bf73ff761ac` supersedes the earlier 384/108 and 371/95 inventory snapshots: 375 tracked asset files, 99 nested Futuristic files, and 375 manifest entries with exact path and byte-size parity. The current manifest therefore passes inventory reconciliation, but this is not a substitute for re-measuring invalidated image metadata or approving the art.
+
+The latest merged image delta includes four additional ten-row beam sheets (`ships/vfx/beams/vfx_beam_alien.webp`, `vfx_beam_electric7.webp`, `vfx_beam_ice.webp`, `vfx_beam_void.webp`) and updated Santa green/red beam sheets. The six sheets remain unapproved for runtime use: previews show horizontal rectangular bands or blocks, and native alpha bounds, row geometry, per-row widths and edge continuity have not been verified. Their manifest entries intentionally retain unknown dimensions/frame/alpha metadata pending binary measurement. No VFX binary was changed by this reconciliation.
 
 ##### A1 Futuristic asset visual inspection — 2026-12-19
 
