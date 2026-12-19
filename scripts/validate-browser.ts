@@ -153,6 +153,13 @@ async function sandbox(browser: Browser): Promise<void> {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
   const page = await context.newPage();
   watch(page, label);
+  const captureMobile = async (filename: string): Promise<void> => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: join(SHOTS, filename) });
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.waitForTimeout(250);
+  };
   await page.addInitScript(() => {
     const target = window as unknown as {
       __sandboxCometLoadAttempts?: number;
@@ -671,6 +678,7 @@ async function sandbox(browser: Browser): Promise<void> {
         await setRange('mountTipX', original.tipX);
       }
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
+      if (preset === 'comet') await captureMobile('sandbox-futuristic-comet-mobile.png');
 
       check((await page.locator('#telemetry').textContent())?.includes('View: TOP-DOWN') === true, `${preset} should render the single top-down sheet while banking.`);
     }
@@ -930,6 +938,7 @@ async function sandbox(browser: Browser): Promise<void> {
     modernSvg = await readModernSvg();
     check(modernSvg.markup.includes('#aabbcc') && !modernSvg.markup.includes('#667788'), 'Re-enabling decals should use the new colour, not stale artwork.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-2d.png') });
+    await captureMobile('sandbox-modern-2d-mobile.png');
 
     // Production PlayerPainter uses the seasonal Santa SVG for the Modern hull.
     // The sandbox must retain the selected chassis and show the same artwork.
@@ -952,6 +961,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await openAccordion('2. Asset Mapper & Auto-Center');
     await choose('orientation', 'up');
     await page.screenshot({ path: join(SHOTS, 'sandbox-retro-8bit.png') });
+    await captureMobile('sandbox-retro-8bit-mobile.png');
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
     check((await page.locator('#visualStyle').inputValue()) === '8bit', 'visual style should persist after reload.');
