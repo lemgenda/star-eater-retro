@@ -4,7 +4,7 @@
 
 Stage 0 of `docs/modular-ship-prompt-pack.md`, taken on 2026-12-13 at
 v0.38.2, and kept current since. The manifest below is the current
-inventory snapshot (generated 2026-12-15).
+inventory snapshot (generated 2026-12-19).
 
 ## Files
 
@@ -33,8 +33,7 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-325 files, 4.71 MiB (files under `assets/`; the sandbox ship sheets are
-maintained separately).
+433 files, 70.47 MiB (files under `assets/`; the sandbox ship sheets are maintained separately).
 
 | Category            | Files | Of which                                      |
 | ------------------- | ----- | --------------------------------------------- |
@@ -49,30 +48,41 @@ maintained separately).
 | Player ship         | 8     | Hull and decal artwork                        |
 | Projectiles         | 3     | Projectile artwork                            |
 | Branding            | 4     | Logo, favicon, touch and app icons            |
+| Backgrounds and environments |    17 | Futuristic background layers and spawnable objects |
+| Other media           |     7 | Futuristic extras and supporting sheets |
+| Explosions and impacts |     6 | Futuristic explosion sprite sheets |
+| Shield and energy effects |     1 | Futuristic Ion Core effect |
+| Player weapons        |     6 | Player, seasonal and weapon effects |
+| Enemy weapons         |    26 | Boss and enemy attack/effect sheets |
+| Player ship           |     6 | Futuristic player and seasonal hull sheets |
+| Enemies               |    16 | Futuristic enemy hull variants |
+| Bosses                |     5 | Futuristic boss hull sheets |
+| HUD and gameplay UI   |    10 | Prepared HUD and radar/UI sheets |
 
 | Usage status | Files | Note                                      |
 | ------------ | ----- | ----------------------------------------- |
 | active       | 290   | Loaded and shown or played                |
 | referenced   | 32    | Achievement badge icons                   |
-| duplicate   | 1     | `hud-top-star.svg` (same bytes as gold star) |
+| duplicate   | 2     | `hud-top-star.svg` and one exact duplicate Futuristic VFX sheet |
 | unused       | 2     | Retained files; see the manifest          |
 
 | Licence       | Files | Note                                                   |
 | ------------- | ----- | ------------------------------------------------------ |
-| Not recorded  | 107   | 75 sound files and 32 badge icons; owner verification  |
+| Not recorded  | 215   | 75 sound files, 32 badge icons and 108 Futuristic files; owner verification  |
 | CC BY 4.0     | 44    | Font Awesome Free 7.1.0                                |
 | Project-owned | 165   | Drawn in this repository                               |
 | OFL 1.1       | 9     | Press Start 2P and Exo 2 font files and licence texts  |
 
-The manifest marks all 107 files with unrecorded provenance/licensing
+The manifest marks all 215 files with unrecorded provenance/licensing
 as `needs-licence`. This is a clearance status, not a finding that the
 files infringe anyone's rights. See `asset-licensing.md` for the
 separate owner actions.
 
 The `assets/` manifest has no video, 3D model, shader or material files.
-Most effects are code-driven; the Futuristic player ship uses pre-rendered
-sprite sheets maintained separately under `sandbox/assets/`. Music is
-synthesised; no music file exists.
+The nested Futuristic style directory now inventories its background, HUD,
+ship, enemy, boss and effect sheets. Their runtime wiring and visual metadata
+remain under review; the manifest does not imply that every sheet is loaded
+by production. Music is synthesised; no music file exists.
 
 ## Style Art
 

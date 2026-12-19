@@ -49,6 +49,17 @@ describe('asset manifest', () => {
     }
   });
 
+  it('includes every nested Futuristic style asset in the authoritative inventory', () => {
+    const futuristicRoot = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
+    const nestedFiles = filesUnder(futuristicRoot).sort();
+    const inventoried = manifest.assets
+      .filter((asset) => asset.path.startsWith('assets/images/styles/futuristic/'))
+      .map((asset) => asset.path)
+      .sort();
+    expect(inventoried).toEqual(nestedFiles);
+    expect(nestedFiles.length).toBeGreaterThan(0);
+  });
+
   it('lists every sprite the data names as an active design SVG', () => {
     const named = new Set(data.flatMap((d) => [...sprites(d)]));
     expect(named.size).toBeGreaterThan(0);

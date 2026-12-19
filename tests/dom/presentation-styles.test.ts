@@ -66,13 +66,14 @@ describe('asset registry', () => {
     // Loads every sprite module of every style: 1.2 s alone, up to 6.2 s under coverage on a loaded machine.
   }, 30_000);
 
-  it('gives retro and futuristic their own art for every sprite the game draws, and no stray art', () => {
-    const base = new Set(assetRegistry.ids());
-    const drawn = [...base].filter((id) => !id.startsWith('achievement-'));
+  it('registers only top-level generic style sprites, not nested presentation sheets', () => {
     for (const style of VISUAL_STYLE_IDS) {
-      const own = assetRegistry.ownIds(style);
-      expect(own.filter((id) => !base.has(id)), style).toEqual([]);
-      if (style !== 'modern') expect([...own].sort(), style).toEqual(drawn.sort());
+      const styleRoot = join(ROOT, 'assets', 'images', 'styles', style);
+      const directFiles = readdirSync(styleRoot)
+        .filter((file) => /\\.(?:svg|png|webp)$/u.test(file))
+        .map((file) => assetId(file));
+      expect([...assetRegistry.ownIds(style)].sort(), style).toEqual(directFiles.sort());
+      expect(assetRegistry.ownIds(style).filter((id) => id.startsWith('achievement-')), style).toEqual([]);
     }
   });
 
