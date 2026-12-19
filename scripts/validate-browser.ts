@@ -46,6 +46,20 @@ type CheckedStyle = keyof typeof STYLE_CHECKS;
 
 const problems: string[] = [];
 
+async function responsiveShots(page: Page, stem: string): Promise<void> {
+  const viewports = [
+    { name: 'tablet', width: 768, height: 1024 },
+    { name: 'mobile', width: 390, height: 844 },
+  ] as const;
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await page.waitForTimeout(150);
+    await page.screenshot({ path: join(SHOTS, `${stem}-${viewport.name}.png`) });
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.waitForTimeout(150);
+}
+
 /** Record runtime failures of a page under a label. */
 function watch(page: Page, label: string): void {
   page.on('console', (message) => {
@@ -573,6 +587,7 @@ async function sandbox(browser: Browser): Promise<void> {
     check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
     check(await hidden('hullColorRow') && await hidden('decalColorRow'), 'Futuristic 3D must hide editable hull and decal colours.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-hunter.png') });
+    await responsiveShots(page, 'sandbox-futuristic-hunter');
 
     // Each fixed Futuristic chassis owns its own orientation and mapper settings.
     const expected: Record<string, string> = { comet: 'down', hunter: 'down', shadow: 'down', striker: 'down', thunder: 'down' };
@@ -962,6 +977,7 @@ async function sandbox(browser: Browser): Promise<void> {
     modernSvg = await readModernSvg();
     check(modernSvg.markup.includes('#aabbcc') && !modernSvg.markup.includes('#667788'), 'Re-enabling decals should use the new colour, not stale artwork.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-2d.png') });
+    await responsiveShots(page, 'sandbox-modern-2d');
 
     // Production PlayerPainter uses the seasonal Santa SVG for the Modern hull.
     // The sandbox must retain the selected chassis and show the same artwork.
@@ -984,6 +1000,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await openAccordion('2. Asset Mapper & Auto-Center');
     await choose('orientation', 'up');
     await page.screenshot({ path: join(SHOTS, 'sandbox-retro-8bit.png') });
+    await responsiveShots(page, 'sandbox-retro-8bit');
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
     check((await page.locator('#visualStyle').inputValue()) === '8bit', 'visual style should persist after reload.');
@@ -1047,6 +1064,14 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     await page.waitForTimeout(300);
     await page.keyboard.up(key);
   }
+  const shownStyle = await page.locator('body').getAttribute('data-style');
+  if (shownStyle !== 'retro') problems.push(`${label}: expected the signed-out production game to show Retro, received ${String(shownStyle)}.`);
+  await page.screenshot({ path: join(SHOTS, `production-game-retro-${locale}-desktop.png`) });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(180);
+  await page.screenshot({ path: join(SHOTS, `production-game-retro-${locale}-mobile.png`) });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.waitForTimeout(120);
   await page.click('#btn-pause');
   if (!(await opened(page, '#dlg-pause'))) problems.push(`${label}: the pause dialog did not open`);
   await page.click('#dlg-pause button[value="quit"]');
