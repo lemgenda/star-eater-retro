@@ -70,7 +70,7 @@ describe('asset registry', () => {
     for (const style of VISUAL_STYLE_IDS) {
       const styleRoot = join(ROOT, 'assets', 'images', 'styles', style);
       const directFiles = readdirSync(styleRoot)
-        .filter((file) => /\\.(?:svg|png|webp)$/u.test(file))
+        .filter((file) => /\.(?:svg|png|webp)$/u.test(file))
         .map((file) => assetId(file));
       expect([...assetRegistry.ownIds(style)].sort(), style).toEqual(directFiles.sort());
       expect(assetRegistry.ownIds(style).filter((id) => id.startsWith('achievement-')), style).toEqual([]);

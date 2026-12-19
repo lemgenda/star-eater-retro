@@ -35,36 +35,32 @@ Update the manifest in the same commit as any asset change.
 
 433 files, 70.47 MiB (files under `assets/`; the sandbox ship sheets are maintained separately).
 
-| Category            | Files | Of which                                      |
-| ------------------- | ----- | --------------------------------------------- |
-| Sound effects       | 75    | 25 sounds x Opus, AAC, MP3                    |
-| Collectibles        | 75    | Base and style-specific collectable artwork   |
-| Enemies             | 64    | Four kinds x four colours across four sets    |
-| Menus and modals    | 42    | 32 badge icons and 10 achievement badges     |
-| Bosses              | 20    | Five bosses across four sets                  |
-| HUD and gameplay UI | 16    | 13 Font Awesome, 3 drawn here                 |
-| Fonts               | 9     | Press Start 2P, Exo 2 and licence files       |
-| Enemy weapons       | 9     | Weapon artwork                                |
-| Player ship         | 8     | Hull and decal artwork                        |
-| Projectiles         | 3     | Projectile artwork                            |
-| Branding            | 4     | Logo, favicon, touch and app icons            |
-| Backgrounds and environments |    17 | Futuristic background layers and spawnable objects |
-| Other media           |     7 | Futuristic extras and supporting sheets |
-| Explosions and impacts |     6 | Futuristic explosion sprite sheets |
-| Shield and energy effects |     1 | Futuristic Ion Core effect |
-| Player weapons        |     6 | Player, seasonal and weapon effects |
-| Enemy weapons         |    26 | Boss and enemy attack/effect sheets |
-| Player ship           |     6 | Futuristic player and seasonal hull sheets |
-| Enemies               |    16 | Futuristic enemy hull variants |
-| Bosses                |     5 | Futuristic boss hull sheets |
-| HUD and gameplay UI   |    10 | Prepared HUD and radar/UI sheets |
+| Category                    | Files | Of which                                      |
+| --------------------------- | ----- | --------------------------------------------- |
+| Sound effects               | 75    | 25 sounds x Opus, AAC, MP3                    |
+| Collectibles                | 75    | Base and style-specific collectable artwork   |
+| Enemies                     | 80    | Four kinds x four colours across four sets; 16 Futuristic hulls |
+| Menus and modals            | 42    | 32 badge icons and 10 achievement badges     |
+| Bosses                      | 25    | Five bosses across four sets; five Futuristic hulls |
+| HUD and gameplay UI         | 26    | 13 Font Awesome, 3 drawn here; 10 Futuristic sheets |
+| Fonts                       | 9     | Press Start 2P, Exo 2 and licence files       |
+| Enemy weapons               | 35    | Existing weapon art and 26 Futuristic attack/effect sheets |
+| Player ship                 | 14    | Existing hull/decal and six Futuristic hulls  |
+| Projectiles                 | 11    | Existing projectiles and eight Futuristic projectile sheets |
+| Branding                    | 4     | Logo, favicon, touch and app icons            |
+| Backgrounds and environments | 17   | Futuristic background layers and spawnable objects |
+| Other media                 | 7     | Futuristic extras and supporting sheets       |
+| Explosions and impacts      | 6     | Futuristic explosion sprite sheets            |
+| Shield and energy effects   | 1     | Futuristic Ion Core effect                     |
+| Player weapons              | 6     | Player and seasonal weapon/effect sheets       |
 
 | Usage status | Files | Note                                      |
 | ------------ | ----- | ----------------------------------------- |
 | active       | 290   | Loaded and shown or played                |
 | referenced   | 32    | Achievement badge icons                   |
-| duplicate   | 2     | `hud-top-star.svg` and one exact duplicate Futuristic VFX sheet |
+| duplicate    | 2     | `hud-top-star.svg` and one exact duplicate Futuristic VFX sheet |
 | unused       | 2     | Retained files; see the manifest          |
+| needs_review | 107   | New Futuristic sheets pending runtime mapping |
 
 | Licence       | Files | Note                                                   |
 | ------------- | ----- | ------------------------------------------------------ |
