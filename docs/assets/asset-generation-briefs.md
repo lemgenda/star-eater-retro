@@ -64,7 +64,7 @@ Still needed:
 The current Futuristic player chassis implementation uses five standard
 designs (Comet, Hunter, Shadow, Striker and Thunder) plus seasonal Santa.
 Each is a single top-down WebP sheet with ten upgrade columns and six
-modular rows, loaded by production and sandbox from `sandbox/assets/`.
+modular rows, loaded by production and sandbox from `assets/images/styles/futuristic/ships/player/` and `ships/xmas/`. Byte-identical copies remain under `sandbox/assets/`.
 The 49 former top-level generic Futuristic sprites were removed in commit
 `60775342`, so generic entities now fall back to base SVGs. A separate
 108-file nested inventory was added under `assets/images/styles/futuristic/`
@@ -78,7 +78,7 @@ art integrated or F-3/F-4/F-5/F-6 complete based on file presence alone.
 
 |Id|Placeholder today|Brief|
 |---|---|---|
-|Player hull and fixed design|Five standard plus Santa 10×6 WebP sheets in `sandbox/assets/`|F-1 integrated; verify owner-approved visual output|
+|Player hull and fixed design|Five standard plus Santa 10×6 WebP sheets in `assets/images/styles/futuristic/ships/`|F-1 integrated; verify owner-approved visual output|
 |Modular ship layers|Six rows, ten tiers per design|F-2 integrated; verify mounts and all ranks|
 |`enemy-*`, `boss-*`|Nested ship images exist; generic registry has zero Futuristic overrides|F-3 assets not integrated; map each image to entity IDs and runtime presenters|
 |Explosions|Six nested WebP files exist; frame metadata unknown|F-4 not integrated; inspect frame layout, timing and reduce-motion behavior|
