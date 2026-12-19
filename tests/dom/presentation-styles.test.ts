@@ -30,6 +30,13 @@ afterEach(() => {
 const ROOT = process.cwd();
 const RENDER = join(ROOT, 'js', 'modules', 'render');
 
+function filesUnder(dir: string): string[] {
+  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(dir, entry.name);
+    return entry.isDirectory() ? filesUnder(path) : [entry.name];
+  });
+}
+
 describe('asset registry', () => {
   const registry = new AssetRegistry(
     { 'design/ship.svg': 'base-ship', 'design/enemy.svg': 'base-enemy' },
@@ -80,12 +87,9 @@ describe('asset registry', () => {
   it('keeps the nested Futuristic pack outside the flat logical sprite registry', () => {
     const root = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
     const rootFiles = readdirSync(root).filter((file) => /\\.(svg|png|webp)$/iu.test(file));
-    expect(assetRegistry.ownIds('futuristic').sort()).toEqual(rootFiles.map((file) => assetId(file)).sort());
+    expect([...assetRegistry.ownIds('futuristic')].sort()).toEqual(rootFiles.map((file) => assetId(file)).sort());
     expect(rootFiles).toEqual([]);
-    const nestedFiles = readdirSync(root, { withFileTypes: true })
-      .flatMap((entry) => entry.isDirectory()
-        ? readdirSync(join(root, entry.name), { recursive: true })
-        : [entry.name]);
+    const nestedFiles = filesUnder(root);
     expect(nestedFiles.length).toBeGreaterThan(0);
   });
 
