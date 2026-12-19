@@ -20,13 +20,14 @@ the full catalogue.
 - The 32 achievement badge icons are present and loaded by the statistics
   panel, but their provenance/licence evidence is not recorded. This is a
   clearance blocker, not a missing-file issue.
-- The Futuristic production ship chassis sheets are in `sandbox/assets/` and
-  remain intentionally inventoried separately from the 384 files under
-  `assets/`.
-- The 108 new nested Futuristic images are present in the manifest but are
-  six chassis sheets are now loaded by production and sandbox; the other 102
-  nested images are not loaded. Their intended runtime roles and visual state
-  mappings remain open.
+- The six player/Xmas chassis sheets are loaded from
+  `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
+  sandbox. Byte-identical copies remain under `sandbox/assets/` but are no
+  longer the built-in source for this chassis loader.
+- The 108 nested Futuristic images are present in the manifest: six chassis
+  sheets are active, 100 remain under usage review and two exact duplicates
+  are separately flagged. The other 102 files are not loaded by gameplay;
+  their intended runtime roles and visual state mappings remain open.
 - The new Futuristic directory totals 65.76 MiB, far above the previous
   1.5 MiB style-art budget. Most of the size is in PNG/JPEG background, HUD
   and extras sheets; dimensions, atlas layout, compression and actual use
@@ -73,7 +74,7 @@ the full catalogue.
 | Modern sprite set | 32 generic style assets present | Visual review and verify fallbacks; enforce SVG/CSS-only contract |
 | Futuristic generic sprite set | 0 generic style assets; base SVG fallback active | Integrate the nested art by logical entity and verify in production/sandbox |
 | Futuristic nested image inventory | 108 files; 65.76 MiB; 6 chassis sheets loaded, 102 other images not integrated | Inspect dimensions/atlas layouts, identify intended roles, compress/optimize and wire only approved assets |
-| Futuristic player ship | Five standard plus seasonal Santa; 10×6 WebP sheets in `sandbox/assets/` | Verify all layers, mounts and animation in production and sandbox |
+| Futuristic player ship | Five standard plus seasonal Santa; 10×6 WebP sheets under `assets/images/styles/futuristic/ships/` | Verify all layers, mounts and animation in production and sandbox |
 | Retro and Modern modular ship layers | Code-drawn placeholders | Supply five layers with ten variations and approved mount alignment |
 | Modern background | CSS starfield and code grid | Optional commissioned 1280×720 and 2560×1440 art |
 | Modern explosions | Code particles and rings | Optional eight-frame small/large flipbooks |
