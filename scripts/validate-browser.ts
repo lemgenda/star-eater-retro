@@ -1142,11 +1142,11 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       writable: true,
       value: function (this: HTMLImageElement): Promise<void> {
         const source = this.currentSrc || this.src;
-        if (source.includes('/player/comet_topdown.webp')) {
+        if (source.includes('/ships/player/') && source.includes('_topdown.webp')) {
           state.__futuristicDecodeAttempts = (state.__futuristicDecodeAttempts ?? 0) + 1;
           if (state.__futuristicDecodeAttempts === 1) {
             state.__futuristicDecodeFirstFailed = true;
-            return Promise.reject(new Error('synthetic transient Futuristic sheet decode failure'));
+            return Promise.reject(new Error('synthetic transient Futuristic player-sheet decode failure'));
           }
         }
         return originalDecode.call(this);
@@ -1192,7 +1192,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
         const state = window as unknown as { __futuristicDecodeAttempts?: number; __futuristicDecodeFirstFailed?: boolean };
         return { attempts: state.__futuristicDecodeAttempts ?? 0, failed: state.__futuristicDecodeFirstFailed ?? false };
       });
-      if (!retry.failed || retry.attempts < 2) problems.push(label + ': production Futuristic ship sheet should retry after one transient decode failure (attempts=' + String(retry.attempts) + ').');
+      if (!retry.failed || retry.attempts < 2) problems.push(label + ': production Futuristic player sheet should retry after one transient decode failure (attempts=' + String(retry.attempts) + ').');
     }
     // Freeze the run and render deterministic live-world fixtures at three
     // mastery ranks; these exercise the production presenter stack, not a
