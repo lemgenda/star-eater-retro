@@ -306,6 +306,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
           if (world === null) throw new Error('A browser test scenario requires an active run.');
 
           world.run.mode = 'campaign';
+          world.player.health = null;
           world.player.thrust = 0;
           world.player.braking = 0;
           world.player.turnVelocity = 0;
@@ -354,6 +355,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
               break;
             case 'beam':
               world.run.mode = 'endless';
+              world.player.health = { shield: 100, shieldMax: 100, shieldRegen: 0, hull: 100, hullMax: 100, contactGrace: 0 };
               world.run.arsenal.alienLaser = true;
               world.run.arsenal.energyCapacity = 100;
               world.run.arsenal.energy = 100;
@@ -370,6 +372,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
               break;
             case 'progression':
               world.run.mode = 'endless';
+              world.player.health = { shield: 100, shieldMax: 100, shieldRegen: 0, hull: 100, hullMax: 100, contactGrace: 0 };
               world.run.components.structuralIntegrity = world.config.endless.components.structuralIntegrity.steps;
               world.run.mastery.counters.blasterShots = 1_000_000_000;
               world.run.mastery.counters.beamEnergy = 1_000_000_000;
