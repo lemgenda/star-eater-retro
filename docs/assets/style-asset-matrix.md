@@ -29,9 +29,9 @@ Futuristic player chassis presentation uses five standard designs
 production and sandbox loaders consume separate 10-column by 6-row WebP
 sheets from `sandbox/assets/player/` and `sandbox/assets/xmas/`. The 108
 new nested images under `assets/images/styles/futuristic/` include ship,
-enemy, boss, VFX, background, extras and HUD artwork, but no current
-runtime loader references them. The 49 former top-level Futuristic
-logical-ID sprite files were removed in commit `60775342`; generic entities
+enemy, boss, VFX, background, extras and HUD artwork, and the six player/Xmas chassis sheets are now loaded by production and
+sandbox. The other 102 images remain unintegrated. The 49 former top-level
+Futuristic logical-ID sprite files were removed in commit `60775342`; generic entities
 therefore fall back to base SVGs until the nested assets are integrated.
 
 How a style gets its own art (since v0.40.0): put the file in
