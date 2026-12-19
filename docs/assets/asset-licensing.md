@@ -2,9 +2,9 @@
 
 # Asset Licensing
 
-Sources and licences of every asset, taken from the files and the git
-history on 2026-12-13, with inventory counts reconciled to the manifest
-generated 2026-12-15. Where a fact could not be established, it says so.
+Sources and licences of every asset, taken from repository files and
+available git history, with inventory counts reconciled to the manifest
+generated 2026-12-19. Where a fact could not be established, it says so.
 
 ## Summary
 
@@ -45,9 +45,10 @@ third-party rights. The owner must resolve each group separately.
 - 3 HUD icons: ammo, Nose Beam, StarBlaster.
 - The player decal and the logo, plus the favicon, touch icon and app
   icon made from the logo.
-- The Retro and Futuristic sprite sets and the Modern set, drawn by
-  `tooling/sprite-art/` from shapes written for this project. No
-  third-party art or image model went into those generated style sets.
+- The current Retro and Modern sprite sets, drawn by `tooling/sprite-art/`
+  from shapes written for this project. The previous top-level Futuristic
+  sprite set is no longer present. The separate 108-file nested Futuristic
+  pack has unrecorded source and licence; it is not counted as project-owned.
 
 These assets carry no third-party notice and were added in this
 repository's history. Ownership follows the project. The manifest's
