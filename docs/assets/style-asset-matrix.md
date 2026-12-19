@@ -6,10 +6,14 @@ art is the base of Modern). Until a style has its own file for an
 asset, it falls back to today's file (Stage 2), so every style is
 always complete.
 
-Since v0.41.0 Retro and Futuristic have their own sprites for the
-player hull and decal, enemies, bosses, projectiles and collectables
-(made by `tooling/sprite-art/`, see `README.md`); the rows below show
-what each style needed before that.
+Current inventory distinction (2026-12-19): Retro has 49 flat sprite
+replacements and Modern has 32. The former 49-file top-level Futuristic
+sprite set is no longer present. A new 108-file nested Futuristic pack is
+inventoried, but is not matched by the flat `AssetRegistry` glob and has
+not yet been traced to production/sandbox loaders. Do not treat inventory
+presence as runtime integration. The owner-approved style contract in
+`docs/SHIP-ARCHITECTURE-HANDOVER.md` supersedes conflicting legacy rows
+below.
 
 Since v0.48.0 (Stage 9) Retro is complete in code: the arena is drawn
 on one 2-unit pixel grid, so drawn shots, beams, exhaust, shield, aura,
@@ -28,11 +32,12 @@ rounded panels with a soft shadow. Its drawn collectables, badges,
 ship layers, background and explosions keep today's art or code, with
 briefs in `asset-generation-briefs.md`.
 
-Since v0.53.0 Futuristic also uses the sandbox's four fixed player-ship PNG
-designs, each with top-down and banked views and six modular rows. The
-design is selected in the account profile and is not recoloured. The sheets
-are shared between the standalone sandbox and production renderer. The other
-49 Futuristic sprites (556 KiB) and the existing UI theme remain unchanged.
+Futuristic production and sandbox currently share the configured six
+canonical top-down WebP ship sheets (Comet, Hunter, Shadow, Striker,
+Thunder and seasonal Santa), each with ten columns and six modular rows.
+Legacy White/Black/Blue/Cherry aliases remain mapped to canonical designs.
+The 108 nested Futuristic assets under `assets/images/styles/futuristic/`
+are a separate pack; runtime integration and visual use remain open.
 
 How a style gets its own art (since v0.40.0): put the file in
 `assets/images/styles/<style>/` under the logical id of the asset it
@@ -54,11 +59,11 @@ Key:
 ## Asset matrix
 
 - **Player hull and decal**
-  - Retro: new (pixel).
-  - Modern: adapt.
-  - Futuristic: fixed PNG sheet presets.
+  - Retro: canvas pixel art.
+  - Modern: Iconify SVG or pure CSS.
+  - Futuristic: configured WebP sheet presets.
 - **Ship layers (5 x 10)**
-  - Retro: new; Modern: new; Futuristic: PNG sheet rows 1–6.
+  - Retro: canvas-drawn; Modern: Iconify SVG or pure CSS; Futuristic: WebP sheet rows 1–6.
 - **Enemies (4 shapes)**
   - Retro: new; Modern: adapt; Futuristic: new.
 - **Bosses (5)**
@@ -69,14 +74,16 @@ Key:
   - Retro: new; Modern: adapt, new 6; Futuristic: new.
 - **Achievement badges**
   - Retro: keep; Modern: adapt; Futuristic: new.
-- **HUD icons (16)**
-  - Retro: adapt (pixel); Modern: keep; Futuristic: adapt.
+- **HUD and controls**
+  - Retro: canvas-first, with functional DOM exceptions.
+  - Modern: HTML/CSS and Iconify SVG; no gradients or extra raster images.
+  - Futuristic: prepared image elements for every HUD element, button, meter, counter, panel and modal control.
 - **Branding and dialogs**
   - Branding: keep in all styles; dialogs and HUD skin use CSS themes.
 - **Background**
   - New in all three styles.
 - **Shots, beams, effects**
-  - Retro: code; Modern: code; Futuristic: code + frames.
+  - Retro: canvas pixel art; Modern: SVG/CSS only; Futuristic: WebP sheets for major effects, CSS/code for small transient effects.
 - **Exhaust, shield, aura**
   - Retro: code (pixel); Modern: code; Futuristic: code + frames.
 - **UI font**
