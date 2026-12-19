@@ -32,11 +32,42 @@ This does **not** close the ordered cross-style production/sandbox audit, actual
 
 ## 2. Scope, architecture and invariants
 
-### Rendering styles
+### Definitive visual-style contract — owner-approved 2026-12-19
 
-- **Retro 8-bit:** pixel-native, recolourable canvas hull; no hull sprite dependency.
-- **Modern 2D:** recolourable SVG hull with independent hull and decal colours.
-- **Futuristic 3D:** top-down sprite-sheet rendering; a presentation style over the same simulation model.
+These definitions are the authority for implementation, asset decisions and visual acceptance. The reference games below communicate visual direction only; do not copy their art or assets. All three styles retain the same gameplay/simulation rules. They are distinct rendering and UI systems, not interchangeable colour themes.
+
+#### Retro 8-bit — Galaga-like arcade pixel art
+
+- **Ship, game sprites, objects and gameplay effects:** pixel-art forms drawn directly on canvas; no dependency on prepared hull/component sprite sheets.
+- **Animation and cut-scenes:** gameplay-like, integrated with play rather than separate cinematic sequences.
+- **HUD:** canvas-drawn as much as practical, including icons, meters, counters, panels and decorative UI. HTML/CSS may remain where needed for semantic controls, keyboard/accessibility behavior, text input or robust layout; this is an implementation accommodation, not the preferred visual renderer.
+- **Fonts and dialogs:** retro pixelated arcade styling, including pixel-style icons and typography.
+- **Visual reference:** Galaga.
+
+#### Modern 2D — Nova Drift-like clean vector presentation
+
+- **Ship components, game sprites and objects:** Iconify SVG or pure CSS only. No additional raster or other prepared image assets (including PNG, WebP, JPEG or image-sheet animation frames).
+- **Effects:** HTML/CSS or code-generated presentation only; no effect image sheets.
+- **Animation and cut-scenes:** gameplay-like.
+- **HUD and dialogs:** HTML/CSS, clean and sharp, with straight lines and solid colours. Gradients are not allowed.
+- **Icons:** Iconify SVG or CSS equivalents; preserve each icon's meaning and accessible label.
+- **Visual reference:** Nova Drift.
+
+#### Futuristic 3D — AstroMenace-like futuristic presentation
+
+- **Ship components, game sprites and game objects:** prepared WebP image-sheet sprites.
+- **Effects:** prepared WebP image sheets for major/complex effects. Small transient effects (for example brief muzzle flashes, impact sparks and shield-hit flashes) may use CSS or code-generated rendering; they do not require WebP sheets.
+- **Animation and cut-scenes:** gameplay-like.
+- **HUD:** prepared image elements are required throughout the HUD, not merely for backgrounds or framing. This includes buttons, meters, counters, panels and modal controls.
+- **Fonts and dialogs:** futuristic typography and presentation, with prepared image elements used as backgrounds.
+- **Visual reference:** AstroMenace.
+
+#### Cross-style rules
+
+- Do not use the visual reference games as asset sources; create or license original project assets.
+- Keep gameplay, hitboxes, damage, firing, movement, score bounds and progression independent of visual style.
+- Dynamic gameplay state must continue to drive the correct visual state; a prepared image must not become a substitute for live gameplay data.
+- The owner-approved exceptions above are deliberate: Retro HUD is canvas-first but may retain functional DOM controls; Modern has no additional image assets; Futuristic small transient effects may be CSS/code-generated.
 
 ### Canonical Futuristic designs
 
