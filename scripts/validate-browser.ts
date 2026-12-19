@@ -213,6 +213,32 @@ async function sandbox(browser: Browser): Promise<void> {
     const restore = method('restore');
     const rotate = method('rotate');
     const drawImage = method('drawImage');
+    const arc = method('arc');
+    const stroke = method('stroke');
+    const arcRadii = new WeakMap<CanvasRenderingContext2D, number>();
+    const shieldTarget = window as unknown as {
+      __sandboxShieldStrokes?: Array<{ radius: number; width: number; alpha: number; color: string; shadowBlur: number }>;
+    };
+    proto.arc = function (x: number, y: number, radius: number, ...args: number[]) {
+      arcRadii.set(this, radius);
+      Reflect.apply(arc, this, [x, y, radius, ...args]);
+    };
+    proto.stroke = function (...args: unknown[]) {
+      const radius = arcRadii.get(this);
+      if (radius !== undefined) {
+        const strokes = shieldTarget.__sandboxShieldStrokes ?? [];
+        strokes.push({
+          radius,
+          width: this.lineWidth,
+          alpha: this.globalAlpha,
+          color: String(this.strokeStyle),
+          shadowBlur: this.shadowBlur,
+        });
+        if (strokes.length > 200) strokes.splice(0, strokes.length - 200);
+        shieldTarget.__sandboxShieldStrokes = strokes;
+      }
+      Reflect.apply(stroke, this, args);
+    };
     proto.save = function () {
       const stack = stacks.get(this) ?? [];
       stack.push(turns.get(this) ?? 0);
@@ -828,37 +854,32 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.locator('#clearDroneBtn').click();
     await page.locator('#resetShipBtn').click();
 
-    // Exercise the CSS fallback independently of the sprite-sheet shield.
-    // Production uses radius 36, SHIELD_RIM (#eaffe0), HP-based stroke weight,
-    // the shield component's variation bonus, and no Futuristic shadow glow.
+    // Exercise the missing-sheet fallback and verify the same canvas painter
+    // used by production, rather than a separate CSS approximation.
     await openAccordion('1. Style, Colors & 0G Physics');
     await choose('shieldSource', 'css');
     await page.waitForFunction(() => {
       const shield = document.querySelector<HTMLElement>('#css-shield');
-      return shield !== null && getComputedStyle(shield).display === 'block';
+      const strokes = (window as unknown as { __sandboxShieldStrokes?: Array<{ radius: number; width: number }> }).__sandboxShieldStrokes ?? [];
+      return shield !== null && getComputedStyle(shield).display === 'none'
+        && strokes.some((entry) => Math.abs(entry.radius - 81) < 0.08 && Math.abs(entry.width - 7.15) < 0.08);
     });
-    const cssShield = await page.locator('#css-shield').evaluate((element) => {
-      const style = getComputedStyle(element);
-      const width = Number.parseFloat(style.width);
-      const border = Number.parseFloat(style.borderTopWidth);
-      const specifiedBorder = Number.parseFloat((element as HTMLElement).style.borderTopWidth);
-      return {
-        width,
-        border,
-        specifiedBorder,
-        boxSizing: style.boxSizing,
-        centrelineRadius: (width - specifiedBorder) / 2,
-        color: style.borderTopColor,
-        opacity: style.opacity,        shadow: style.boxShadow,
-      };
-    });    check(cssShield.boxSizing === 'border-box', `Futuristic CSS shield fallback should use border-box geometry (computed ${JSON.stringify(cssShield)}).`);
-    check(Math.abs(cssShield.centrelineRadius - 81) < 0.08, `Futuristic CSS shield fallback should scale the production radius 36 by the preview hull ratio 108/48 (computed ${JSON.stringify(cssShield)}).`);
-    check(Math.abs(cssShield.specifiedBorder - 7.15) < 0.01, `Futuristic CSS shield fallback should specify the full-HP base thickness plus the level-7 upgrade bonus (computed ${JSON.stringify(cssShield)}).`);
-    check(Math.abs(cssShield.border - cssShield.specifiedBorder) < 0.16, `Futuristic CSS shield fallback should render the specified stroke within Chromium's subpixel border quantization (computed ${JSON.stringify(cssShield)}).`);
-    check(cssShield.color === 'rgb(234, 255, 224)', 'Futuristic CSS shield fallback should use the production SHIELD_RIM tint, not the decal colour.');
-    check(cssShield.opacity === '1', 'Futuristic CSS shield fallback should use current shield integrity as opacity.');
-    check(cssShield.shadow === 'none', 'Futuristic CSS shield fallback should not add a sandbox-only glow shadow.');
-    await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-css-shield-fallback.png') });
+    const shieldFallback = await page.evaluate(() => {
+      const strokes = (window as unknown as {
+        __sandboxShieldStrokes?: Array<{ radius: number; width: number; alpha: number; color: string; shadowBlur: number }>;
+      }).__sandboxShieldStrokes ?? [];
+      return strokes.filter((entry) => Math.abs(entry.radius - 81) < 0.08);
+    });
+    const baseShieldStroke = shieldFallback.find((entry) => Math.abs(entry.width - 7.15) < 0.08);
+    const innerShieldStroke = shieldFallback.find((entry) => Math.abs(entry.width - 2.5) < 0.08);
+    check(baseShieldStroke !== undefined, 'Futuristic canvas shield fallback should preserve the full-HP base thickness plus the level-10 variation bonus.');
+    check(innerShieldStroke !== undefined, 'Futuristic canvas shield fallback should draw the shared inner rim.');
+    if (baseShieldStroke !== undefined) {
+      check(baseShieldStroke.color === '#eaffe0', 'Futuristic canvas shield fallback should use the shared SHIELD_RIM tint.');
+      check(Math.abs(baseShieldStroke.alpha - 0.9) < 0.01, 'Futuristic canvas shield fallback should use the shared Futuristic glow alpha.');
+      check(baseShieldStroke.shadowBlur === 0, 'Futuristic canvas shield fallback should not add a shadow glow.');
+    }
+    await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-canvas-shield-fallback.png') });
 
     await choose('visualStyle', '2d');
     // The Futuristic default intentionally has decals disabled. Enable them
