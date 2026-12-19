@@ -73,7 +73,7 @@ describe('asset registry', () => {
     // Loads every sprite module of every style: 1.2 s alone, up to 6.2 s under coverage on a loaded machine.
   }, 30_000);
 
-  it('gives retro and futuristic their own art for every sprite the game draws, and no stray art', () => {
+  it('gives Retro its own art for every sprite it draws, and no stray art', () => {
     const base = new Set(assetRegistry.ids());
     const drawn = [...base].filter((id) => !id.startsWith('achievement-'));
     for (const style of VISUAL_STYLE_IDS) {
@@ -86,7 +86,7 @@ describe('asset registry', () => {
 
   it('keeps the nested Futuristic pack outside the flat logical sprite registry', () => {
     const root = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
-    const rootFiles = readdirSync(root).filter((file) => /\\.(svg|png|webp)$/iu.test(file));
+    const rootFiles = readdirSync(root).filter((file) => /\.(svg|png|webp)$/iu.test(file));
     expect([...assetRegistry.ownIds('futuristic')].sort()).toEqual(rootFiles.map((file) => assetId(file)).sort());
     expect(rootFiles).toEqual([]);
     const nestedFiles = filesUnder(root);
