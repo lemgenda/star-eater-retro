@@ -3,7 +3,7 @@
 # Asset Usage Map
 
 Runtime loading and presentation paths verified against the branch source on
-2026-12-16. The file-level source of truth is `asset-manifest.json`; this
+2026-12-19. The file-level source of truth is `asset-manifest.json`; this
 document describes how those files are loaded, selected and drawn.
 
 ## Sprite assets
@@ -35,16 +35,26 @@ The registry resolves these folders only for the active visual style:
 
 | Style | Files | Runtime folder |
 | --- | ---: | --- |
-| Retro | 49 | `assets/images/styles/retro/` |
-| Modern | 32 | `assets/images/styles/modern/` |
-| Futuristic | 49 | `assets/images/styles/futuristic/` |
+| Retro | 49 | `assets/images/styles/retro/*` |
+| Modern | 32 | `assets/images/styles/modern/*` |
+| Futuristic | 0 flat-registry overrides | No top-level files; nested pack is separate (below) |
 
-The sets contain style-specific enemies, bosses, projectiles, collectables,
-player-ship art and enemy-weapon artwork as recorded in the manifest. The
-registry uses the logical filename (without extension) to replace the base
-sprite one asset at a time. Missing style-specific IDs fall back to the base
-set, so an incomplete style pack does not create missing sprites.
+Retro and Modern contain flat logical-id overrides. The Futuristic folder
+currently has no top-level files matching the registry glob, so
+`assetRegistry.ownIds('futuristic')` is empty and the generic registry falls
+back to base art for those logical IDs. The 108 nested Futuristic files listed
+in the manifest are not part of this flat registry. Their presence does not
+prove runtime loading; each family must be traced to its loader and rendered
+output during P1-A.
 
+## Nested Futuristic asset pack — inventory only
+
+- **Inventory:** 108 files under `assets/images/styles/futuristic/`, in nested `background/`, `extras/`, `hud/` and `ships/` directories.
+- **Formats:** PNG, JPEG and WebP. Exact byte sizes are recorded in the manifest; dimensions, frame counts, animation timing, runtime references and provenance remain unverified.
+- **Generic registry:** `js/modules/render/asset-registry.ts` uses a non-recursive top-level glob, so these nested files are not registered by `AssetRegistry`.
+- **Production player sheets:** `js/modules/render/futuristic-ship-sheets.ts` still imports the configured sheets from `sandbox/assets/player/` and `sandbox/assets/xmas/`; it does not load this nested pack.
+- **HUD and effects:** the presence of prepared HUD and effect images does not establish that production HUD/effect presenters use them. Trace each file family before marking it active.
+- **Licence:** source and licence are not recorded; all 108 are `unknown` usage and `needs-licence` pending owner confirmation.
 ## Achievement badge icons
 
 - The ten in-game achievement emblems under
@@ -59,19 +69,20 @@ set, so an incomplete style pack does not create missing sprites.
 
 ## Futuristic player ship sheets
 
-- Production loads the PNG files in `sandbox/assets/*.png` through
-  `js/modules/render/futuristic-ship-sheets.ts`; this separate sandbox
-  directory is not included in the 325-file `assets/` manifest total.
-- Four fixed designs are supported: White/Gunmetal, Black/Gold,
-  Blue/Orange and Cherry/Chrome.
-- Each design has top-down, left-bank and right-bank views (12 production
-  sheets total). A sheet contains ten columns (visual upgrade tiers) and six
+- Production loads the WebP files matched by
+  `sandbox/assets/player/*.webp` and `sandbox/assets/xmas/*.webp`
+  through `js/modules/render/futuristic-ship-sheets.ts`. These workbench
+  source sheets remain outside the `assets/` manifest.
+- Six canonical designs are configured: Comet, Hunter, Shadow, Striker,
+  Thunder and seasonal Santa. Legacy White/Black/Blue/Cherry aliases map to
+  Hunter/Shadow/Comet/Striker.
+- Each configured sheet contains ten columns (visual upgrade tiers) and six
   rows: hull, shield, engine, projectile weapon, beam weapon and ion core.
-- The loader decodes a selected design's three views, removes transparent
-  background pixels, calculates the occupied grid and per-cell centres, then
-  draws the selected row/column through `drawFuturisticSheetLayer`.
-- Sheet orientation is applied to the hull element; the Black shield's
-  separate 180-degree correction is handled independently.
+  Production decodes the selected sheet, keys its background, calculates the
+  occupied grid and per-cell centres, then draws the selected row/column
+  through `drawFuturisticSheetLayer`.
+- Sheet orientation and shield orientation/scale/offset are read from
+  `data/ship-appearance.json`.
 
 ## HUD, controls and branding
 
