@@ -22,7 +22,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AxeResults } from 'axe-core';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
-import { build, preview } from 'vite';
+import { build, createServer, preview } from 'vite';
 
 const root = join(import.meta.dirname, '..');
 const AXE = join(root, 'node_modules', 'axe-core', 'axe.min.js');
@@ -1111,7 +1111,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
 }
 
 mkdirSync(SHOTS, { recursive: true });
-process.env.VITE_LEADERBOARD_URL = 'http://127.0.0.1:4173/api';
+process.env['VITE_LEADERBOARD_URL'] = 'http://127.0.0.1:4173/api';
 await build({ root, mode: 'browser-test', build: { outDir: 'dist-browser-test', emptyOutDir: true } });
 const server = await preview({
   root,
