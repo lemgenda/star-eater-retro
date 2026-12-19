@@ -217,7 +217,7 @@ async function sandbox(browser: Browser): Promise<void> {
     const stroke = method('stroke');
     const arcRadii = new WeakMap<CanvasRenderingContext2D, number>();
     const shieldTarget = window as unknown as {
-      __sandboxShieldStrokes?: Array<{ radius: number; width: number; alpha: number; color: string; shadowBlur: number }>;
+      __sandboxShieldStrokes?: { radius: number; width: number; alpha: number; color: string; shadowBlur: number }[];
     };
     proto.arc = function (x: number, y: number, radius: number, ...args: unknown[]) {
       arcRadii.set(this, radius);
@@ -231,7 +231,7 @@ async function sandbox(browser: Browser): Promise<void> {
           radius,
           width: this.lineWidth,
           alpha: this.globalAlpha,
-          color: String(this.strokeStyle),
+          color: typeof this.strokeStyle === 'string' ? this.strokeStyle : 'non-solid',
           shadowBlur: this.shadowBlur,
         });
         if (strokes.length > 200) strokes.splice(0, strokes.length - 200);
@@ -860,13 +860,13 @@ async function sandbox(browser: Browser): Promise<void> {
     await choose('shieldSource', 'css');
     await page.waitForFunction(() => {
       const shield = document.querySelector<HTMLElement>('#css-shield');
-      const strokes = (window as unknown as { __sandboxShieldStrokes?: Array<{ radius: number; width: number }> }).__sandboxShieldStrokes ?? [];
+      const strokes = (window as unknown as { __sandboxShieldStrokes?: { radius: number; width: number }[] }).__sandboxShieldStrokes ?? [];
       return shield !== null && getComputedStyle(shield).display === 'none'
         && strokes.some((entry) => Math.abs(entry.radius - 81) < 0.08 && Math.abs(entry.width - 7.15) < 0.08);
     });
     const shieldFallback = await page.evaluate(() => {
       const strokes = (window as unknown as {
-        __sandboxShieldStrokes?: Array<{ radius: number; width: number; alpha: number; color: string; shadowBlur: number }>;
+        __sandboxShieldStrokes?: { radius: number; width: number; alpha: number; color: string; shadowBlur: number }[];
       }).__sandboxShieldStrokes ?? [];
       return strokes.filter((entry) => Math.abs(entry.radius - 81) < 0.08);
     });
@@ -875,7 +875,7 @@ async function sandbox(browser: Browser): Promise<void> {
     check(baseShieldStroke !== undefined, 'Futuristic canvas shield fallback should preserve the full-HP base thickness plus the level-10 variation bonus.');
     check(innerShieldStroke !== undefined, 'Futuristic canvas shield fallback should draw the shared inner rim.');
     if (baseShieldStroke !== undefined) {
-      check(baseShieldStroke.color === '#eaffe0', 'Futuristic canvas shield fallback should use the shared SHIELD_RIM tint.');
+      check(baseShieldStroke.color === '#eaffe0' || baseShieldStroke.color === 'rgb(234, 255, 224)', 'Futuristic canvas shield fallback should use the shared SHIELD_RIM tint.');
       check(Math.abs(baseShieldStroke.alpha - 0.9) < 0.01, 'Futuristic canvas shield fallback should use the shared Futuristic glow alpha.');
       check(baseShieldStroke.shadowBlur === 0, 'Futuristic canvas shield fallback should not add a shadow glow.');
     }
