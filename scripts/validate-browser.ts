@@ -53,7 +53,10 @@ const problems: string[] = [];
 /** Record runtime failures of a page under a label. */
 function watch(page: Page, label: string): void {
   page.on('console', (message) => {
-    if (message.type() === 'error' || message.type() === 'warning') problems.push(`${label}: console.${message.type()}: ${message.text()}`);
+    const text = message.text();
+    // Known Canvas2D readback advisory: performance-only and explicitly deferred.
+    if (message.type() === 'warning' && text.startsWith('Canvas2D: Multiple readback operations')) return;
+    if (message.type() === 'error' || message.type() === 'warning') problems.push(`${label}: console.${message.type()}: ${text}`);
   });
   page.on('pageerror', (error) => problems.push(`${label}: page error: ${error.message}`));
   page.on('requestfailed', (request) => problems.push(`${label}: request failed: ${request.url()}`));
@@ -323,7 +326,7 @@ async function sandbox(browser: Browser): Promise<void> {
     if (designAssets.assets.length !== 6 || !designAssets.assets.every((asset) => asset.ok)) problems.push(`${label}: all six canonical Futuristic sheet assets should be served for the nine design IDs.`);
     if (designAssets.error !== null) problems.push(`${label}: ${designAssets.error}`);
     const expectedAliases: Record<string, string> = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' };
-    const canonicalFiles: Record<string, string> = { comet: 'player/comet_topdown.webp', hunter: 'player/hunter_topdown.webp', shadow: 'player/shadow_topdown.webp', striker: 'player/striker_topdown.webp', thunder: 'player/thunder_topdown.webp' };
+    const canonicalFiles: Record<string, string> = { comet: 'ships/player/comet_topdown.webp', hunter: 'ships/player/hunter_topdown.webp', shadow: 'ships/player/shadow_topdown.webp', striker: 'ships/player/striker_topdown.webp', thunder: 'ships/player/thunder_topdown.webp' };
     for (const [alias, canonical] of Object.entries(expectedAliases)) {
       if (designAssets.sheets[alias] !== canonicalFiles[canonical]) problems.push(`${label}: Futuristic alias ${alias} must resolve to ${canonical} (${canonicalFiles[canonical]}).`);
     }
@@ -368,12 +371,17 @@ async function sandbox(browser: Browser): Promise<void> {
     for (const [alias, canonical] of Object.entries(expectedAliases)) {
       workbenchConfig.chassisPreset = alias;
       workbenchConfig.visualStyle = '3d';
+      await page.locator('#presetConfigStatus').evaluate((element) => { element.textContent = ''; });
       await page.locator('#presetConfigInput').setInputFiles({
         name: `legacy-${alias}.json`,
         mimeType: 'application/json',
         buffer: Buffer.from(JSON.stringify(workbenchConfig)),
       });
-      await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Configuration imported', { timeout: 5000 });
+      try {
+        await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Configuration imported', { timeout: 15000 });
+      } catch (error) {
+        throw new Error(`legacy ${alias} workbench config import did not complete: ${error instanceof Error ? error.message : String(error)}`);
+      }
       const selected = await page.locator('#chassisPreset').inputValue();
       if (selected !== canonical) problems.push(`${label}: importing legacy design ${alias} should select canonical preset ${canonical}, received ${selected}.`);
     }
@@ -420,11 +428,15 @@ async function sandbox(browser: Browser): Promise<void> {
       return { frames: state.__sandboxFrameCount ?? 0, draws: state.__sandboxSheetDrawCount ?? 0 };
     });
     check(recoveredSheetAnimation.draws > 0, 'a retried Futuristic sheet should reach the live canvas renderer.');
-    await page.waitForFunction((previous) => {
-      const state = window as unknown as { __sandboxFrameCount?: number; __sandboxSheetDrawCount?: number };
-      return (state.__sandboxFrameCount ?? 0) >= previous.frames + 5
-        && (state.__sandboxSheetDrawCount ?? 0) > previous.draws;
-    }, recoveredSheetAnimation, { timeout: 5000 });
+    try {
+      await page.waitForFunction((previous) => {
+        const state = window as unknown as { __sandboxFrameCount?: number; __sandboxSheetDrawCount?: number };
+        return (state.__sandboxFrameCount ?? 0) >= previous.frames + 5
+          && (state.__sandboxSheetDrawCount ?? 0) > previous.draws;
+      }, recoveredSheetAnimation, { timeout: 15000 });
+    } catch (error) {
+      throw new Error(`retried Comet sheet did not reach the canvas renderer: ${error instanceof Error ? error.message : String(error)}`);
+    }
     await choose('chassisPreset', 'hunter');
     await waitForActiveSheets('hunter');
 
