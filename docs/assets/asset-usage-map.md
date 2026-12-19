@@ -48,7 +48,6 @@ IDs. Other Futuristic logical IDs (including projectiles and collectables)
 still fall back to base SVG art. This remains a gap against the approved
 Futuristic WebP object-art contract.
 
-
 ## Nested Futuristic image inventory — partially integrated
 
 The 108 files added under `assets/images/styles/futuristic/` are tracked in
