@@ -1422,8 +1422,8 @@ try {
   const origin = server.resolvedUrls?.local[0];
   if (origin === undefined) throw new Error('vite preview did not report a local URL.');
   await documents(browser, origin);
-  await sandbox(browser);
   for (const locale of ['en-US', 'hr-HR']) await game(browser, origin, locale);
+  await sandbox(browser);
 } finally {
   await browser.close();
   await server.close();
