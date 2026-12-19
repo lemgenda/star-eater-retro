@@ -29,10 +29,12 @@ the full catalogue.
   and two exact duplicates are separately flagged. The other 81 files are
   not loaded by gameplay; their intended runtime roles and visual state
   mappings remain open.
-- The new Futuristic directory totals 65.76 MiB, far above the previous
-  1.5 MiB style-art budget. Most of the size is in PNG/JPEG background, HUD
-  and extras sheets; dimensions, atlas layout, compression and actual use
-  require inspection before they can be approved for production loading.
+- The new Futuristic directory totals 65.76 MiB. The 27 currently integrated
+  player/boss/enemy images total 1.68 MiB (about 0.18 MiB above the recorded
+  1.5 MiB budget); the remaining 64.08 MiB is not currently loaded by
+  gameplay. Most of the unintegrated size is in PNG/JPEG background, HUD and
+  extras sheets; dimensions, atlas layout, compression and actual use need
+  inspection before those files can be approved for production loading.
 
 ## Duplicates and Near-Duplicates
 
