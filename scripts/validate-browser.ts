@@ -1268,6 +1268,33 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     await bossPage.close();
   }
 
+  // Exercise the remaining four real boss definitions in the prepared-image
+  // Futuristic style. The level IDs come from data/progression.json.
+  for (const [level, bossId] of [[30, 'skullReaper'], [45, 'theMachine'], [60, 'biohazardTitan'], [75, 'cosmicHorror']] as const) {
+    const bossPage = await play.newPage();
+    watch(bossPage, label + ' boss ' + bossId);
+    await bossPage.goto(origin + '?invincible&level=' + String(level), { waitUntil: 'networkidle' });
+    if (!(await opened(bossPage, '#dlg-intro'))) problems.push(label + ': boss fixture intro did not open for ' + bossId);
+    await bossPage.click('#intro-settings');
+    if (!(await opened(bossPage, '#dlg-settings'))) problems.push(label + ': boss fixture settings did not open for ' + bossId);
+    await bossPage.check('#set-style-futuristic');
+    await bossPage.waitForFunction(() => document.body.dataset['style'] === 'futuristic');
+    await bossPage.keyboard.press('Escape');
+    await bossPage.click('#intro-start');
+    const bossLoaded = await bossPage.waitForFunction((wanted) => {
+      const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean; def: { id: string } }[] } | null } }).__STAR_EATER_TEST__;
+      return api?.world()?.bosses.some((boss) => !boss.dead && boss.def.id === wanted) ?? false;
+    }, bossId, { timeout: 12000 }).then(() => true).catch(() => false);
+    if (!bossLoaded) problems.push(label + ': expected boss ' + bossId + ' did not enter the Futuristic production world at level ' + String(level));
+    const attackStarted = await bossPage.waitForFunction((wanted) => {
+      const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean; def: { id: string }; running: unknown }[] } | null } }).__STAR_EATER_TEST__;
+      return api?.world()?.bosses.some((boss) => !boss.dead && boss.def.id === wanted && boss.running !== null) ?? false;
+    }, bossId, { timeout: 10000 }).then(() => true).catch(() => false);
+    if (!attackStarted) problems.push(label + ': expected boss ' + bossId + ' did not start an attack in the fixture window');
+    await bossPage.screenshot({ path: join(SHOTS, label + '-production-boss-' + bossId + '-active.png') });
+    await bossPage.close();
+  }
+
   const axePage = await axe.newPage();
   await axePage.goto(origin, { waitUntil: 'networkidle' });
   await opened(axePage, '#dlg-intro');
