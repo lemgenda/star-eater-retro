@@ -445,11 +445,24 @@ async function sandbox(browser: Browser): Promise<void> {
       await setUpgrade('6. Beam Weapon', 'beamReach', String(c.beamReach));
       await setUpgrade('6. Beam Weapon', 'beamSpeed', String(c.beamSpeed));
       await setUpgrade('7. Ion Pulse', 'ionPower', String(c.ionPower));
+      // Match the live production fixture's active presentation flags as well
+      // as its progression ranks: thrusting, shield raised, blaster firing and
+      // beam firing. The sandbox owns these transient demo states separately.
+      await page.evaluate(() => {
+        const ship = (window as unknown as { __sandboxBeamPreviewDebug?: { ship: { shieldOn: boolean; beamOn: boolean; beamClosing: boolean; fireTimer: number } } }).__sandboxBeamPreviewDebug?.ship;
+        if (ship === undefined) throw new Error('Sandbox live ship fixture is unavailable');
+        ship.shieldOn = true;
+        ship.beamOn = true;
+        ship.beamClosing = false;
+        ship.fireTimer = 1;
+        window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyW', bubbles: true }));
+      });
       await page.waitForTimeout(150);
       const sandboxSignature = await page.evaluate(() => {
         const layers = (window as unknown as { __sandboxShipPresentation?: { id: string; variation: number; visible: boolean; animation: string; modules: { id: string; variation: number }[] }[] }).__sandboxShipPresentation ?? [];
         return layers.filter((layer) => layer.id !== 'decal').map((layer) => [layer.id, layer.variation, layer.visible, layer.animation, layer.modules.map((module) => module.id + ':' + String(module.variation)).join(',')].join(':')).join('|');
       });
+      await page.evaluate(() => window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyW', bubbles: true })));
       if (sandboxSignature !== fixture.signature) problems.push(label + ': ' + style + ' sandbox ship layers differ from production at mastery rank ' + String(rank));
     };
     const resetSandboxPresentation = async (): Promise<void> => {
@@ -1193,7 +1206,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       writable: true,
       value: function (this: HTMLImageElement): Promise<void> {
         const source = this.currentSrc || this.src;
-        if (source.includes('/ships/player/') && source.includes('_topdown.webp')) {
+        if (source.includes('topdown')) {
           state.__futuristicDecodeAttempts = (state.__futuristicDecodeAttempts ?? 0) + 1;
           if (state.__futuristicDecodeAttempts === 1) {
             state.__futuristicDecodeFirstFailed = true;
