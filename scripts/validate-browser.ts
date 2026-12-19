@@ -1101,14 +1101,16 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   if (await nameInput.isEditable()) await nameInput.fill('TESTER');
   await page.waitForFunction(() => {
     const name = document.getElementById('intro-name') as HTMLInputElement | null;
-    const modern = document.getElementById('set-style-modern') as HTMLInputElement | null;
-    const futuristic = document.getElementById('set-style-futuristic') as HTMLInputElement | null;
-    return (name?.value === 'BROWSERTEST' || name?.value === 'TESTER') && modern?.disabled === false && futuristic?.disabled === false;
+    return name?.value === 'BROWSERTEST' || name?.value === 'TESTER';
   });
   for (const style of ['retro', 'modern', 'futuristic'] as const) {
     if (style !== 'retro') {
       await page.click('#intro-settings');
       if (!(await opened(page, '#dlg-settings'))) problems.push(`${label}: settings did not open to select ${style}`);
+      await page.waitForFunction((wanted) => {
+        const option = document.getElementById(`set-style-${wanted}`) as HTMLInputElement | null;
+        return option?.disabled === false;
+      }, style);
       await page.check(`#set-style-${style}`);
       await page.waitForFunction((wanted) => document.body.dataset['style'] === wanted, style);
       await page.keyboard.press('Escape');
