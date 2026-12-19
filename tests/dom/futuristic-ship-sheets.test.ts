@@ -140,12 +140,12 @@ describe('Futuristic ship sheets', () => {
       drawFuturisticSheetLayer(context, sheet, component.row, variations[component.id], 50);
     }
     expect(sourceRects).toEqual([
+      [70, 30, 10, 10],
       [100, 40, 10, 10],
       [80, 60, 10, 10],
       [40, 20, 10, 10],
       [60, 50, 10, 10],
       [30, 70, 10, 10],
-      [70, 30, 10, 10],
     ]);
   });
 
