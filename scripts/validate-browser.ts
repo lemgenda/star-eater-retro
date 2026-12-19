@@ -1198,7 +1198,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     const bossLoaded = await bossPage.waitForFunction(() => {
       const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean }[] } | null } }).__STAR_EATER_TEST__;
       return api?.world()?.bosses.some((boss) => !boss.dead) ?? false;
-    }, { timeout: 12000 }).then(() => true).catch(() => false);
+    }, undefined, { timeout: 12000 }).then(() => true).catch(() => false);
     if (!bossLoaded) problems.push(label + ': first boss did not enter the production world for ' + style);
     await bossPage.waitForTimeout(900);
     await bossPage.screenshot({ path: join(SHOTS, label + '-production-boss-' + style + '-intro.png') });
