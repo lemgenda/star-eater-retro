@@ -35,7 +35,7 @@ jobs:
       # production styles; this URL is baked into the test build only.
       - run: npm run validate:all
         env:
-          VITE_LEADERBOARD_URL: /__browser-test-api
+          VITE_LEADERBOARD_URL: http://127.0.0.1:4173/__browser-test-api
       # Screenshots of every dialog in the Retro style, from the browser gate.
       - uses: actions/upload-artifact@v4
         if: always()

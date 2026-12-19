@@ -973,7 +973,8 @@ async function sandbox(browser: Browser): Promise<void> {
 
 /**
  * Give the built browser gate an isolated Ace account without contacting a
- * real API. The test build points at /__browser-test-api; only this page's
+ * real API. The test build points at the local preview server's
+ * /__browser-test-api path; only this page's
  * Playwright routes answer it. The profile right is intentionally omitted:
  * the device's stored style is therefore the source of truth for this run.
  */
@@ -1144,14 +1145,14 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
 }
 
 mkdirSync(SHOTS, { recursive: true });
-const server = await preview({ root, logLevel: 'error', preview: { host: '127.0.0.1', port: 0, strictPort: false, open: false } });
+const server = await preview({ root, logLevel: 'error', preview: { host: '127.0.0.1', port: 4173, strictPort: true, open: false } });
 const browser = await chromium.launch();
 try {
   const origin = server.resolvedUrls?.local[0];
   if (origin === undefined) throw new Error('vite preview did not report a local URL.');
   await documents(browser, origin);
   await sandbox(browser);
-  await productionStyles(browser, origin);
+  if (process.env['VITE_LEADERBOARD_URL']?.endsWith('/__browser-test-api') === true) await productionStyles(browser, origin);
   for (const locale of ['en-US', 'hr-HR']) await game(browser, origin, locale);
 } finally {
   await browser.close();
