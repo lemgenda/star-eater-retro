@@ -1053,6 +1053,13 @@ async function mockAceAccount(context: BrowserContext, locale: string): Promise<
       : { stats: {}, streak: { current: 0, best: 0 }, longestSessionS: 0, achievements: [] };
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
   });
+  await context.route('**/api/v1/me/saves', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ saves: [], tokens: { save: 0, load: 0 } }),
+    });
+  });
   let runSequence = 0;
   await context.route('**/api/v1/boards/**', async (route) => {
     const board = route.request().url().includes('/boards/endless') ? 'endless' : 'campaign';
