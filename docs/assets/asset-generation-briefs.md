@@ -69,7 +69,7 @@ The 49 former top-level generic Futuristic sprites were removed in commit
 `60775342`, so generic entities now fall back to base SVGs. A separate
 108-file nested inventory was added under `assets/images/styles/futuristic/`
 (65.76 MiB: PNG/JPEG/WebP backgrounds, HUD, extras, ship art and VFX), and the six player/Xmas chassis sheets are now used by production and
-sandbox. The other 102 nested images have no discovered runtime references.
+sandbox. The other 81 nested images have no discovered gameplay references.
 Their source,
 licence, dimensions, transparency, animation metadata and intended mappings
 remain under review. The previous 1.5 MiB art-pack budget is still recorded
@@ -80,7 +80,7 @@ art integrated or F-3/F-4/F-5/F-6 complete based on file presence alone.
 |---|---|---|
 |Player hull and fixed design|Five standard plus Santa 10×6 WebP sheets in `assets/images/styles/futuristic/ships/`|F-1 integrated; verify owner-approved visual output|
 |Modular ship layers|Six rows, ten tiers per design|F-2 integrated; verify mounts and all ranks|
-|`enemy-*`, `boss-*`|Nested ship images exist; generic registry has zero Futuristic overrides|F-3 assets not integrated; map each image to entity IDs and runtime presenters|
+|`enemy-*`, `boss-*`|21 nested WebP sprites mapped to game-data logical IDs|F-3 integrated in source; browser visual review and colour-family validation remain open|
 |Explosions|Six nested WebP files exist; frame metadata unknown|F-4 not integrated; inspect frame layout, timing and reduce-motion behavior|
 |Skill effects|Nested boss/enemy/player VFX files exist; not referenced|F-5 not integrated; classify major vs small transient effects and wire with tests|
 |Background|17 nested background images exist; not referenced|F-6 not integrated; inspect atlas layouts, compression, contrast and loading budget|
