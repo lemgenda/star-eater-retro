@@ -9,11 +9,11 @@
 
 ## 1. Current repository state
 
-- **Current `main`:** `18a840bb5c8326a589b0bae5fc83bb01853e65a1` — merge commit for PR #167.
-- **Latest merged implementation:** [PR #167](https://github.com/lemgenda/star-eater-retro/pull/167), `fix: complete boss Freeze runtime parity`.
-- **PR #167 exact-head validation:** push CI [#50430494969](https://github.com/lemgenda/star-eater-retro/actions/runs/50430494969) and PR CI [#50430499364](https://github.com/lemgenda/star-eater-retro/actions/runs/50430499364) both passed on head `ba431ca21a0aebb0bd34b3b933af06b0aaffaec4`.
-- **PR #167 merge:** `18a840bb5c8326a589b0bae5fc83bb01853e65a1`.
-- **Merge-triggered deployment:** GitHub Pages [#50431177440](https://github.com/lemgenda/star-eater-retro/actions/runs/50431177440) and cPanel [#50431177458](https://github.com/lemgenda/star-eater-retro/actions/runs/50431177458) both completed successfully on that merge SHA.
+- **Current `main`:** `8878fca44fb7eb703521977ab1a177efe2031fba` — merge commit for documentation PR #168.
+- **Latest merged change:** [PR #168](https://github.com/lemgenda/star-eater-retro/pull/168), `docs: rebuild ship architecture handover as ordered SSOT`.
+- **PR #168 exact-head validation:** push CI [#50432338892](https://github.com/lemgenda/star-eater-retro/actions/runs/50432338892) and PR CI [#50432342051](https://github.com/lemgenda/star-eater-retro/actions/runs/50432342051) both passed on head `510747dede4119bc6ee6a037b997a9bb0e63c52c`.
+- **PR #168 merge:** `8878fca44fb7eb703521977ab1a177efe2031fba`.
+- **Merge-triggered deployment:** cPanel [#50434807364](https://github.com/lemgenda/star-eater-retro/actions/runs/50434807364) and GitHub Pages [#50434807372](https://github.com/lemgenda/star-eater-retro/actions/runs/50434807372) both completed successfully on that merge SHA.
 - **Current audit phase:** P1-A — production/sandbox runtime and weapon parity. P1-A remains open. P1-B, P2, P3 and P4 are not the active workstream.
 - **Immediate next task:** P1-A / Workstream A / item 1 — complete the cross-style audit of actual production and sandbox output for Retro, Modern and Futuristic. Do not start item 2 until item 1 is closed with evidence.
 - **No open implementation PR is carried forward by this handover.** Start the next task from the current `main` SHA above and use a focused branch. Do not merge on the user's behalf.
