@@ -66,10 +66,11 @@ mount point lies on the hull.
   top-level logical-ID sprites (556 KiB) were removed in commit `60775342`.
   The budget remains the recorded owner decision until explicitly changed.
 - **Loading.** The generic style registry only globs the top-level folder;
-  it currently registers zero Futuristic generic sprites. The new nested
-  images are not loaded by production or sandbox gameplay. The separate
-  player chassis sheets are loaded from `sandbox/assets/player/` and
-  `sandbox/assets/xmas/` through `futuristic-ship-sheets.ts`. Verify access
+  it currently registers zero Futuristic generic sprites. The six player/Xmas chassis sheets are loaded from
+  `assets/images/styles/futuristic/ships/player/` and
+  `assets/images/styles/futuristic/ships/xmas/` through
+  `futuristic-ship-sheets.ts`; the sandbox uses the same files. The other
+  102 nested images are not yet loaded by gameplay. Verify access
   gating and lazy-loading behavior for each new asset family before wiring
   any of the large files into production.
 
