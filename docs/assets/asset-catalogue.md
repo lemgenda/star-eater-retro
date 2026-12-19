@@ -66,11 +66,11 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 | `assets/images/design/boss-meteor-commander.svg` | 640 × 640 viewBox | 1.8 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/design/boss-skull-reaper.svg` | 640 × 640 viewBox | 876 B | CC-BY-4.0 | active | adapt |
 | `assets/images/design/boss-the-machine.svg` | 640 × 640 viewBox | 1.3 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/styles/futuristic/ships/bosses/biohazard-titan/biohazard-titan.webp` | not measured | 36.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/cosmic-horror.webp` | not measured | 45.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp` | not measured | 34.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/skull-reaper/skull-reaper.webp` | not measured | 35.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/the-machine/the-machine.webp` | not measured | 38.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/biohazard-titan/biohazard-titan.webp` | not measured | 36.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/cosmic-horror.webp` | not measured | 45.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp` | not measured | 34.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/skull-reaper/skull-reaper.webp` | not measured | 35.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/the-machine/the-machine.webp` | not measured | 38.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/boss-biohazard-titan.webp` | 192 × 192 px | 11.4 KiB | project-owned | active | keep |
 | `assets/images/styles/modern/boss-cosmic-horror.webp` | 192 × 192 px | 12.4 KiB | project-owned | active | keep |
 | `assets/images/styles/modern/boss-meteor-commander.webp` | 192 × 192 px | 7.7 KiB | project-owned | active | keep |
@@ -174,22 +174,22 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 | `assets/images/design/enemy-shooter-pink.svg` | 640 × 640 viewBox | 964 B | CC-BY-4.0 | active | adapt |
 | `assets/images/design/enemy-shooter-silver.svg` | 640 × 640 viewBox | 964 B | CC-BY-4.0 | active | adapt |
 | `assets/images/design/enemy-shooter-teal.svg` | 640 × 640 viewBox | 964 B | CC-BY-4.0 | active | adapt |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/blue-beam-shooter.webp` | not measured | 11.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/pink-beam-shooter.webp` | not measured | 11.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/silver-beam-shooter.webp` | not measured | 12.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/teal-beam-shooter.webp` | not measured | 11.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/blue-destroyer.webp` | not measured | 10.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/pink-destroyer.webp` | not measured | 10.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/silver-destroyer.webp` | not measured | 10.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/teal-destroyer.webp` | not measured | 10.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/rammer/blue-rammer.webp` | not measured | 12.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/rammer/pink-rammer.webp` | not measured | 12.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/rammer/silver-rammer.webp` | not measured | 13.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/rammer/teal-rammer.webp` | not measured | 12.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/blue-shooter.webp` | not measured | 10.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/pink-shooter.webp` | not measured | 10.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/silver-shooter.webp` | not measured | 12.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/teal-shooter.webp` | not measured | 10.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/blue-beam-shooter.webp` | not measured | 11.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/pink-beam-shooter.webp` | not measured | 11.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/silver-beam-shooter.webp` | not measured | 12.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/teal-beam-shooter.webp` | not measured | 11.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/blue-destroyer.webp` | not measured | 10.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/pink-destroyer.webp` | not measured | 10.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/silver-destroyer.webp` | not measured | 10.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/teal-destroyer.webp` | not measured | 10.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/rammer/blue-rammer.webp` | not measured | 12.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/rammer/pink-rammer.webp` | not measured | 12.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/rammer/silver-rammer.webp` | not measured | 13.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/rammer/teal-rammer.webp` | not measured | 12.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/blue-shooter.webp` | not measured | 10.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/pink-shooter.webp` | not measured | 10.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/silver-shooter.webp` | not measured | 12.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/teal-shooter.webp` | not measured | 10.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/enemy-beam-shooter-blue.webp` | 128 × 128 px | 3.1 KiB | project-owned | active | keep |
 | `assets/images/styles/modern/enemy-beam-shooter-pink.webp` | 128 × 128 px | 3.1 KiB | project-owned | active | keep |
 | `assets/images/styles/modern/enemy-beam-shooter-silver.webp` | 128 × 128 px | 3.1 KiB | project-owned | active | keep |
@@ -505,6 +505,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 ## Inventory notes
 
 - `asset-manifest.json` is authoritative and contains one entry per tracked file under `assets/`.
-- The 108 nested Futuristic files have verified paths and byte sizes. Six player/Xmas chassis sheets are loaded by production and sandbox; dimensions, transparency, animation metadata, provenance and licence remain unverified.
+- The 108 nested Futuristic files have verified paths and byte sizes. Six player/Xmas chassis sheets and 21 boss/enemy sprites are loaded by production and sandbox; dimensions, transparency, animation metadata, provenance and licence remain unverified.
 - The exact duplicates `vfx_cosmic_reality_warp (1).webp` and `vfx_proj_tieal.webp` are retained and flagged pending owner confirmation.
-- The remaining 102 nested Futuristic images are not yet integrated into runtime rendering; see `asset-usage-map.md`.
+- The remaining 81 nested Futuristic images are not yet integrated into runtime rendering; see `asset-usage-map.md`.
