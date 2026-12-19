@@ -304,7 +304,7 @@ These are completed focused regression scopes, not substitutes for A1–A8 or a 
 - [ ] Confirm measured coverage remains at or above the established 91.05% baseline; if the baseline is no longer applicable, record the current baseline and rationale rather than silently changing the threshold.
 - [ ] Browser-test desktop, tablet and mobile layouts; inspect console errors, failed network requests and relevant asset responses.
 - [ ] After deployment, verify real account access for each tier, saved style/design preferences, all styles, and server-side profile persistence. Workflow success and integration tests alone do not prove this production smoke test.
-- [ ] Verify the complete Futuristic art pack remains under 1.5 MiB and record the actual production sheet payload/transfer size.
+- [ ] Review the 65.76 MiB Futuristic pack against the legacy 1.5 MiB budget; obtain an owner-approved revised budget or measured compression plan and record actual production sheet payload/transfer size. Do not delete or downsample owner-supplied assets without approval.
 - [ ] Update changelog/release notes if an established destination is identified; do not create an arbitrary release-note destination just to close this item.
 - [ ] Record deferred issues explicitly. Performance warnings remain deferred unless reproducible blockers.
 - [ ] Verify merge-triggered cPanel and GitHub Pages workflows complete on the actual merge commit.
@@ -328,12 +328,13 @@ The older Modern M-1 through M-5 briefs prescribe image assets or image-sheet ef
 - [ ] **Futuristic F-6 (optional):** decide whether the CSS starfield/code grid needs a dedicated arena background after reviewing actual gameplay output; this is separate from the mandatory prepared-image HUD.
 - [ ] **Futuristic HUD asset coverage:** inventory and provide prepared-image coverage for every HUD element, including buttons, meters, counters, panels and modal controls. Include all required visual states and responsive/layout variants identified during implementation; a background-only treatment is insufficient.
 
-The Futuristic F-1 hull designs, F-2 six-row modular sheets and F-3 49-file sprite set are already integrated. Their outstanding owner visual/mount review is tracked in A1, A2, A4 and A7; do not reopen their implementation as if the assets were absent.
+The six Futuristic F-1 player top-down sheets and F-2 six-row modular layers are loaded by production and sandbox from the canonical shared path; their owner visual/mount review is tracked in A1, A2, A4 and A7. The remaining 101 nested assets plus one exact duplicate are catalogued but not yet mapped to runtime consumers. The former 49-file generic Futuristic sprite pack is not evidence that the new 108-file nested collection is integrated.
 
 #### Asset provenance and sound decisions
 
 - [ ] Resolve provenance/licensing for the **25 logical recorded sound effects (75 encoded files across Opus, M4A and MP3)**. The current `docs/assets/asset-licensing.md` and manifest mark these as `needs-licence`; identify author/source/licence, record evidence and add required legal-page attribution, or replace the recordings.
 - [ ] Resolve provenance/licensing for the **32 referenced achievement badge SVGs**. Identify source/licence and required attribution, or replace them with project-owned icons; update manifest status only with evidence.
+- [ ] Resolve provenance/licensing for the **108 nested Futuristic files**, including the six active player sheets. Identify creator/source/licence and required attribution, or replace the affected files; keep `needs-licence` until evidence is recorded.
 - [ ] Reconcile the legacy checklist's separate reference to **seven synth-only sound recordings** with the current 25-recording inventory. Establish whether these are a distinct requirement or stale wording before commissioning/replacing anything; do not count them as seven additional assets without evidence.
 - [ ] Record the owner's decisions and supporting evidence in the asset licensing/inventory documentation; a manifest flag or an unverified assumption is not licence clearance.
 
