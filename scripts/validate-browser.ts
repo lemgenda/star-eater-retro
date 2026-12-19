@@ -1067,9 +1067,9 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   const shownStyle = await page.locator('body').getAttribute('data-style');
   if (shownStyle !== 'retro') problems.push(`${label}: expected the signed-out production game to show Retro, received ${String(shownStyle)}.`);
   await page.screenshot({ path: join(SHOTS, `production-game-retro-${locale}-desktop.png`) });
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({ width: 844, height: 390 });
   await page.waitForTimeout(180);
-  await page.screenshot({ path: join(SHOTS, `production-game-retro-${locale}-mobile.png`) });
+  await page.screenshot({ path: join(SHOTS, `production-game-retro-${locale}-mobile-landscape.png`) });
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.waitForTimeout(120);
   await page.click('#btn-pause');
