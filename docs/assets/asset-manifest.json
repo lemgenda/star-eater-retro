@@ -9524,8 +9524,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/bosses.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9533,12 +9537,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "boss",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-bosses-biohazard-titan-vfx-vfx-biohazard-acid-puddle",
@@ -9668,8 +9672,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/bosses.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9677,12 +9685,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "boss",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-bosses-cosmic-horror-vfx-vfx-cosmic-black-hole",
@@ -9920,8 +9928,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/bosses.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9929,12 +9941,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "boss",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-bosses-meteor-commander-vfx-vfx-big-meteor-split-topdown",
@@ -10064,8 +10076,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/bosses.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10073,12 +10089,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "boss",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-bosses-skull-reaper-vfx-vfx-death-spiral",
@@ -10208,8 +10224,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/bosses.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10217,12 +10237,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "boss",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-bosses-the-machine-vfx-vfx-machine-laser-grid",
@@ -10352,8 +10372,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/enemies.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10361,12 +10385,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "enemy",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-beam-shooter-pink-beam-shooter",
@@ -10388,8 +10412,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/enemies.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10397,12 +10425,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "enemy",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-beam-shooter-silver-beam-shooter",
@@ -10424,8 +10452,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/enemies.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10433,12 +10465,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "enemy",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-beam-shooter-teal-beam-shooter",
@@ -10460,8 +10492,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/enemies.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10469,12 +10505,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "enemy",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-beam-shooter-vfx-vfx-beam-blue",
@@ -10640,8 +10676,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/enemies.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10649,12 +10689,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "enemy",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-destroyer-pink-destroyer",
@@ -10676,8 +10716,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/enemies.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10685,12 +10729,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "enemy",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-destroyer-silver-destroyer",
@@ -10712,8 +10756,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/enemies.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10721,12 +10769,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "enemy",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-destroyer-teal-destroyer",
@@ -10748,8 +10796,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/enemies.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10757,12 +10809,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "enemy",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-destroyer-vfx-vfx-beam-blue",
@@ -11072,8 +11124,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/enemies.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11081,12 +11137,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "enemy",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-rammer-pink-rammer",
@@ -11108,8 +11164,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/enemies.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11117,12 +11177,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "enemy",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-rammer-silver-rammer",
@@ -11144,8 +11204,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/enemies.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11153,12 +11217,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "enemy",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-rammer-teal-rammer",
@@ -11180,8 +11244,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/enemies.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11189,12 +11257,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "enemy",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-shooter-blue-shooter",
@@ -11216,8 +11284,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/enemies.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11225,12 +11297,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "enemy",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-shooter-pink-shooter",
@@ -11252,8 +11324,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/enemies.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11261,12 +11337,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "enemy",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-shooter-silver-shooter",
@@ -11288,8 +11364,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/enemies.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11297,12 +11377,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "enemy",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-shooter-teal-shooter",
@@ -11324,8 +11404,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/enemies.json",
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11333,12 +11417,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "enemy",
       "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "customizationDependency": "Futuristic visual style",
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded through the Futuristic logical-ID sprite registry. Full-colour WebP artwork is preserved without a second gameplay tint. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-shooter-vfx-vfx-proj-blue",
