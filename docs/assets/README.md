@@ -4,7 +4,7 @@
 
 Stage 0 of `docs/modular-ship-prompt-pack.md`, taken on 2026-12-13 at
 v0.38.2, and kept current since. The manifest below is the current
-inventory snapshot (generated 2026-12-15).
+inventory snapshot (updated 2026-12-19).
 
 ## Files
 
@@ -75,13 +75,19 @@ as `needs-licence`. This is a clearance status, not a finding that the
 files infringe anyone's rights. See `asset-licensing.md` for the
 separate owner actions.
 
-The `assets/` manifest now includes the Futuristic image inventory, including background, HUD, extra, ship and effect artwork. File paths and sizes are recorded; dimensions, transparency, animation metadata, runtime usage and provenance for the newly added files remain unverified. The six configured Futuristic player/Xmas chassis sheets are now loaded from `assets/images/styles/futuristic/ships/` by production and sandbox; byte-identical copies remain under `sandbox/assets/` pending cleanup. Music is synthesised; no music file exists.
+The `assets/` manifest now includes the complete 108-file nested Futuristic inventory. Paths and byte sizes are recorded. The nine HUD PNGs have confirmed dimensions and alpha channels plus broad atlas-role descriptions; their coordinate maps and runtime integration remain open. The other 99 new files still need dimensions, transparency/animation metadata, runtime-use and provenance review. The six configured Futuristic player/Xmas chassis sheets are loaded from `assets/images/styles/futuristic/ships/` by production and sandbox; byte-identical copies remain under `sandbox/assets/` pending cleanup. Music is synthesised; no music file exists.
 
 ## Style Art
 
-`assets/images/styles/retro/` contains the project-generated PNG pixel-art
-sprite set. `assets/images/styles/modern/` contains the project-generated
-lossless WebP sprite set. Both use the generic logical-id registry.
+`assets/images/styles/retro/` still contains a legacy project-generated PNG
+pixel-art sprite set. The current Retro contract is canvas-drawn pixel art for
+ships, objects and effects, with the HUD drawn on canvas as much as possible;
+remaining runtime references to this raster pack must be audited.
+
+`assets/images/styles/modern/` contains 32 legacy WebP sprites still mapped by
+the generic registry. The current Modern contract permits Iconify SVG or pure
+CSS only, with no additional raster images. Replacing these runtime references
+is an open A1 style-contract task.
 
 `assets/images/styles/futuristic/` now contains 108 nested images: 17
 backgrounds, 8 extras, 9 HUD images, boss and enemy art, player/Xmas ship
