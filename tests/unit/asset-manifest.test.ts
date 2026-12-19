@@ -49,6 +49,20 @@ describe('asset manifest', () => {
     }
   });
 
+  it('inventories the nested Futuristic pack without claiming unverified runtime use', () => {
+    const futuristicFiles = filesUnder(join(ROOT, 'assets', 'images', 'styles', 'futuristic')).sort();
+    expect(futuristicFiles.length).toBeGreaterThan(0);
+    for (const path of futuristicFiles) {
+      const asset = byPath.get(path);
+      expect(asset, path).toBeDefined();
+      expect(asset?.visualStyles, path).toContain('futuristic');
+      expect(asset?.usageStatus, path).toBe('unknown');
+      expect(asset?.usageReferences, path).toEqual([]);
+      expect(asset?.license, path).toBeNull();
+      expect(asset?.replacementStatus, path).toBe('needs-licence');
+    }
+  });
+
   it('lists every sprite the data names as an active design SVG', () => {
     const named = new Set(data.flatMap((d) => [...sprites(d)]));
     expect(named.size).toBeGreaterThan(0);
