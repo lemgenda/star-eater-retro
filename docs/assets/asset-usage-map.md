@@ -37,41 +37,43 @@ The registry resolves these folders only for the active visual style:
 | --- | ---: | --- |
 | Retro | 49 | `assets/images/styles/retro/` |
 | Modern | 32 | `assets/images/styles/modern/` |
-| Futuristic | 0 | No top-level generic logical-ID files; 108 nested images are inventoried separately |
+| Futuristic | 21 | 5 boss and 16 enemy WebP sprites are mapped from nested paths to logical IDs; other IDs fall back |
 
-The generic registry uses the logical filename (without extension) to replace
-the base sprite one asset at a time. Retro and Modern have the counts above.
-The 49 former top-level Futuristic logical-ID sprites were removed in commit
-`60775342`; the nested image inventory is not registered by the generic glob.
-Consequently Futuristic generic game entities currently fall back to the base
-SVG art. This is a confirmed gap against the approved Futuristic WebP object-art
-contract, not proof of visual parity.
+The generic registry uses logical IDs to replace base sprites one asset at a
+time. Retro and Modern use top-level files. The 49 former top-level Futuristic
+logical-ID sprites were removed in commit `60775342`; 5 nested boss images and
+16 nested enemy images are now mapped explicitly to their `data/*.json` sprite
+IDs. Other Futuristic logical IDs (including projectiles and collectables)
+still fall back to base SVG art. This remains a gap against the approved
+Futuristic WebP object-art contract.
 
 
 ## Nested Futuristic image inventory — not yet integrated
 
 The 108 files added under `assets/images/styles/futuristic/` are tracked in
 the manifest. Six player/Xmas chassis sheets are now loaded by production
-and sandbox through the shared Futuristic sheet path. The other 102 files
-have no discovered runtime references and remain inventory-only. Their groups are:
+and sandbox through the shared Futuristic sheet path. The other 81 files
+have no discovered gameplay references and remain inventory-only. Their groups are:
 
 - 17 background images (spawnable objects, tiled layers and untiled maps);
 - 8 extras sheets (radar, markers, orbital objects, resources, selectors and
   faction ship sheets);
 - 9 HUD sheets/images;
-- 23 boss images and boss VFX;
-- 32 enemy images and enemy beam/projectile VFX;
-- 8 player ship/weapon VFX images (five chassis sheets are used; three VFX
+- 23 boss images and boss VFX (five boss sprites are loaded; 18 boss VFX
   images remain unintegrated);
-- 6 explosion VFX images;
-- 5 seasonal Santa ship/VFX images (the Santa chassis sheet is used; four
-  seasonal VFX images remain unintegrated).
+- 32 enemy images and enemy beam/projectile VFX (16 enemy sprites are loaded;
+  16 weapon VFX images remain unintegrated);
+- 8 player ship/weapon VFX images (five chassis sheets are used; three weapon
+  VFX images remain unintegrated);
+- 6 explosion VFX images, not yet integrated;
+- 5 seasonal Santa ship/VFX images (the chassis sheet is used; four seasonal
+  VFX images remain unintegrated).
 
-The generic asset registry only globs the top level of the Futuristic folder;
-its zero generic overrides mean generic entities still fall back to base SVGs.
-The dedicated player chassis loader now reads the six chassis sheets from the
+The generic asset registry maps the 21 nested boss/enemy sprites onto the
+logical IDs used by game data. Other generic IDs still fall back to base SVGs.
+The dedicated player chassis loader reads the six chassis sheets from the
 nested style directory, and the sandbox points at those same files. The other
-102 nested images remain unintegrated. Their dimensions/transparency/animation
+81 nested images remain unintegrated. Their dimensions/transparency/animation
 metadata and original provenance/licence are still under review. The two
 exact duplicate files are flagged in the manifest and retained pending owner
 confirmation.
