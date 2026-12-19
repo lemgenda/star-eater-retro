@@ -1119,7 +1119,7 @@ async function productionStyles(browser: Browser, origin: string): Promise<void>
             shotCount: number;
             beamStatus: string;
             hullHit: boolean;
-            layers: Array<{ id: string; visible: boolean; variation: number; animation: string; modules: string[] }>;
+            layers: { id: string; visible: boolean; variation: number; animation: string; modules: string[] }[];
           } };
         }).__STAR_EATER_BROWSER_TEST__;
         if (hooks === undefined) throw new Error('The test-only production world hook is missing.');
@@ -1141,7 +1141,7 @@ async function productionStyles(browser: Browser, origin: string): Promise<void>
       if (scenario.name === 'beam' && (snapshot.mode !== 'endless' || snapshot.beamStatus !== 'firing' || layer('beamWeapon')?.visible !== true)) {
         problems.push(`${label}: F did not activate the Endless Nose Beam presentation`);
       }
-      if (scenario.name === 'damage' && (snapshot.hullHit !== true || layer('hull')?.animation !== 'hit')) {
+      if (scenario.name === 'damage' && (!snapshot.hullHit || layer('hull')?.animation !== 'hit')) {
         problems.push(`${label}: damage scenario did not activate the hull-hit presentation`);
       }
       if (scenario.name === 'progression') {
