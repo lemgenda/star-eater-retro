@@ -27,6 +27,7 @@ import { NO_ADMIN_PLAY, loadSettings, saveSettings, type Settings } from './modu
 import { browserStorage } from './modules/persistence/storage-port.ts';
 import { Effects } from './modules/render/effects.ts';
 import { Renderer } from './modules/render/renderer.ts';
+import { shipLayers } from './modules/render/ship-layers.ts';
 import { FrozenThrottle } from './modules/render/frozen-throttle.ts';
 import { SpriteCache } from './modules/render/sprite-cache.ts';
 import { Announcer } from './modules/ui/announcer.ts';
@@ -353,6 +354,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       enumerable: false,
       value: {
         world: () => session.world,
+        shipLayers: () => session.world === null ? [] : shipLayers(session.world, shipLook, sprites.style),
         spriteAvailable: (name: string, color: string, size: number) => sprites.get(name, color, size) !== null,
         enemySpriteStatus: () => session.world?.config.enemiesByIndex.map((def) => ({ id: def.id, loaded: sprites.get(def.sprite, def.color, def.size) !== null })) ?? [],
         applyFixture,
