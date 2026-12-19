@@ -72,8 +72,21 @@ describe('asset registry', () => {
     for (const style of VISUAL_STYLE_IDS) {
       const own = assetRegistry.ownIds(style);
       expect(own.filter((id) => !base.has(id)), style).toEqual([]);
-      if (style !== 'modern') expect([...own].sort(), style).toEqual(drawn.sort());
+      if (style === 'retro') expect([...own].sort(), style).toEqual(drawn.sort());
+      if (style === 'futuristic') expect([...own].sort(), style).toEqual([]);
     }
+  });
+
+  it('keeps the nested Futuristic pack outside the flat logical sprite registry', () => {
+    const root = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
+    const rootFiles = readdirSync(root).filter((file) => /\\.(svg|png|webp)$/iu.test(file));
+    expect(assetRegistry.ownIds('futuristic').sort()).toEqual(rootFiles.map((file) => assetId(file)).sort());
+    expect(rootFiles).toEqual([]);
+    const nestedFiles = readdirSync(root, { withFileTypes: true })
+      .flatMap((entry) => entry.isDirectory()
+        ? readdirSync(join(root, entry.name), { recursive: true })
+        : [entry.name]);
+    expect(nestedFiles.length).toBeGreaterThan(0);
   });
 
   it('gives modern its own art for every sprite that was a generic icon, and the decal on its hull (Stage 10)', () => {
