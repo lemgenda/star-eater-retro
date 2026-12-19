@@ -169,6 +169,7 @@ On branch `feature/a1-runtime-audit`, the first inventory reconciliation now rec
 - [x] Route the six Futuristic player/Xmas chassis sheets through the shared nested style-asset paths in production and sandbox, with focused source-path regression tests.
 - [x] Align the Futuristic missing-sheet shield fallback to the shared production canvas `shield()` painter in sandbox; add a focused regression assertion. Browser-rendered comparison remains pending.
 - [x] Extend the browser gate with a dedicated mocked-Ace build that selects Retro, Modern and Futuristic in the production style picker and captures gameplay at 1280×800 and 390×844. Exact-head CI and screenshot inspection remain pending.
+- [ ] Bring the 27-image integrated Futuristic payload (1.68 MiB) under the recorded 1.5 MiB cap, or obtain explicit owner approval for a revised cap; the recursive inventory test records this as an open budget item.
 - [ ] Integrate the remaining 81 nested Futuristic VFX, background, extras and HUD assets into their intended production and sandbox rendering paths, with focused tests. Add approved Futuristic projectile/collectable sprites or explicitly accept the base fallback. Preserve base fallback only where an intentional exception is documented.
 - [ ] Verify asset dimensions, transparency, animation metadata, provenance and licensing; confirm duplicate handling with the owner.
 - [ ] Record each remaining mismatch with reproducible state, expected output, observed output and owning module; fix each mismatch with focused regression coverage.
