@@ -1015,6 +1015,12 @@ async function mockAdminAccount(context: BrowserContext, locale: string): Promis
       await route.continue();
     }
   });
+  await context.route('**/api/v1/me/stats', async (route) => {
+    const body = route.request().method() === 'POST'
+      ? { earned: [] }
+      : { stats: {}, streak: { current: 0, best: 0 }, longestSessionS: 0, achievements: [] };
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+  });
 }
 
 async function game(browser: Browser, origin: string, locale: string): Promise<void> {
