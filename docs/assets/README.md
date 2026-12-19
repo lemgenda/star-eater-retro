@@ -33,21 +33,21 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-433 files, 70.47 MiB (files under `assets/`; the sandbox ship sheets are
+384 files, 69.93 MiB (files under `assets/`; the sandbox ship sheets are
 maintained separately).
 
 | Category | Files | Notes |
 | --- | ---: | --- |
-| Enemies | 80 | |
 | Sound effects | 75 | |
-| Collectibles | 75 | |
+| Enemies | 64 | |
+| Collectibles | 52 | |
 | Menus and modals | 42 | |
 | HUD and gameplay UI | 25 | |
-| Bosses | 25 | |
-| Enemy weapons | 25 | |
+| Enemy weapons | 22 | |
+| Bosses | 20 | |
 | Animation and particle definitions | 18 | |
 | Backgrounds and environments | 17 | |
-| Player ship | 14 | |
+| Player ship | 12 | |
 | Fonts | 9 | |
 | Other media | 8 | |
 | Player weapons | 7 | |
@@ -57,7 +57,7 @@ maintained separately).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 290 | Loaded and shown or played |
+| active | 241 | Loaded and shown or played |
 | needs_review | 108 | Runtime use not yet verified |
 | referenced | 32 | See the manifest |
 | unused | 2 | See the manifest |
@@ -66,7 +66,7 @@ maintained separately).
 | Licence | Files | Note |
 | --- | ---: | --- |
 | Not recorded | 215 | Owner verification required |
-| project-owned | 165 | See the manifest |
+| project-owned | 116 | See the manifest |
 | CC-BY-4.0 | 44 | See the manifest |
 | OFL-1.1 | 9 | See the manifest |
 
