@@ -8,15 +8,15 @@ established, it says so.
 
 ## Summary
 
-| Group                   | Files | Licence / status             | Credited where            |
-| ----------------------- | ----- | ---------------------------- | ------------------------- |
-| Font Awesome Free 7.1.0 | 44    | CC BY 4.0                    | Legal pages, file headers |
-| Drawn in this repo      | 116   | Project-owned                | Not needed                |
-| Press Start 2P          | 4     | OFL 1.1                      | Legal pages, licence file |
-| Exo 2                   | 5     | OFL 1.1                      | Legal pages, licence file |
-| Recorded sounds         | 75    | Not recorded; needs review   | Nowhere                   |
-| Achievement badge icons | 32    | Not recorded; needs review   | Nowhere                   |
-| Futuristic nested images | 108  | Not recorded; needs review   | Nowhere                   |
+| Group                    | Files | Licence / status             | Credited where             |
+| ------------------------ | ----- | ---------------------------- | -------------------------- |
+| Font Awesome Free 7.1.0  | 44    | CC BY 4.0                    | Legal pages, file headers  |
+| Drawn in this repo       | 116   | Project-owned                | Not needed                 |
+| Press Start 2P           | 4     | OFL 1.1                      | Legal pages, licence file  |
+| Exo 2                    | 5     | OFL 1.1                      | Legal pages, licence file  |
+| Recorded sounds          | 75    | Not recorded; needs review   | Nowhere                    |
+| Achievement badge icons | 32    | Not recorded; needs review   | Nowhere                    |
+| Futuristic nested images | 108   | Not recorded; needs review   | Nowhere                    |
 
 The 215 files marked `needs-licence` in the manifest are 75 sound files,
 32 badge icons and 108 nested Futuristic images. The original source and
