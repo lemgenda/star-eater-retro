@@ -1564,7 +1564,7 @@ function loop(now) {
     beamVisible: true,
     beamAnimation: ship.beamClosing ? 'cooling' : ship.beamOn ? 'firing' : 'idle',
     blasterVisible: true,
-    blasterAnimation: 'idle',
+    blasterAnimation: ship.fireTimer > 0 ? 'firing' : 'idle',
     shieldVisible: ship.shieldOn,
     thrusting: Boolean(keys['KeyW'] || keys['ArrowUp']),
     hullHit: false,
@@ -1584,6 +1584,7 @@ function loop(now) {
     thirdNoseBlaster: state.projDmg === 10,
     wingTipLasers: state.beamDmg >= 8
   });
+  if (new URLSearchParams(location.search).has('a1test')) window.__sandboxShipPresentation = shipPresentation;
   const presentationById = Object.fromEntries(shipPresentation.map(layer => [layer.id, layer]));
   const activeMountTable = buildMountTable(readMountSettings());
 
