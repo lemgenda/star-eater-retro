@@ -113,9 +113,10 @@ describe('Futuristic sprite colour handling', () => {
       src = '';
       decode(): Promise<void> { return Promise.resolve(); }
     }
+    const fillRect = vi.fn();
     const context = {
       drawImage: vi.fn(),
-      fillRect: vi.fn(),
+      fillRect,
       globalCompositeOperation: 'source-over',
       imageSmoothingEnabled: true,
     } as unknown as CanvasRenderingContext2D;
@@ -128,7 +129,7 @@ describe('Futuristic sprite colour handling', () => {
     const sprites = new SpriteCache(registry);
     await sprites.load('futuristic');
     expect(sprites.get('boss-biohazard-titan', '#20b2aa', 32)).not.toBeNull();
-    expect(context.fillRect).not.toHaveBeenCalled();
+    expect(fillRect).not.toHaveBeenCalled();
     expect(context.globalCompositeOperation).toBe('source-over');
   });
 });
