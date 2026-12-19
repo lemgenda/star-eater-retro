@@ -1144,12 +1144,16 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       if (api === undefined) throw new Error('Browser-test state fixture API is unavailable');
       api.pause();
     });
+    const rankFrames: string[] = [];
     for (const rank of [1, 5, 10]) {
       await page.evaluate((fixtureRank) => {
         const api = (window as unknown as { __STAR_EATER_TEST__?: { applyFixture: (rank: number) => void } }).__STAR_EATER_TEST__;
         if (api === undefined) throw new Error('Browser-test state fixture API is unavailable');
         api.applyFixture(fixtureRank);
       }, rank);
+      const frame = await page.locator('#arena').evaluate((node) => (node as HTMLCanvasElement).toDataURL());
+      if (rankFrames.includes(frame)) problems.push(`${label}: ${style} ship output did not change between mastery ranks`);
+      rankFrames.push(frame);
       await page.screenshot({ path: join(SHOTS, label + '-production-state-' + style + '-rank-' + String(rank) + '.png') });
     }
     await page.evaluate(() => {
