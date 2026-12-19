@@ -6,6 +6,7 @@
     "server/leaderboard/src/worker.ts",
     "scripts/*.ts",
     "tests/**/*.test.ts",
+    "tests/fixtures/production-presentation.ts",
     "server/leaderboard/test/**/*.test.ts"
   ],
   "project": [
