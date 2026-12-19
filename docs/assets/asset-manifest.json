@@ -9592,7 +9592,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/biohazard-titan/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1222,
+        "height": 186
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9628,7 +9631,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/biohazard-titan/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1349,
+        "height": 238
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9664,7 +9670,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/biohazard-titan/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1318,
+        "height": 237
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9743,7 +9752,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1411,
+        "height": 126
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9779,7 +9791,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 946,
+        "height": 126
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9815,7 +9830,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1344,
+        "height": 126
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9851,7 +9869,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1101,
+        "height": 126
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9887,7 +9908,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1101,
+        "height": 126
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9923,7 +9947,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1488,
+        "height": 126
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10002,7 +10029,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/meteor-commander/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1512,
+        "height": 217
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10038,7 +10068,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/meteor-commander/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1392,
+        "height": 215
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10074,7 +10107,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/meteor-commander/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1596,
+        "height": 256
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10153,7 +10189,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/skull-reaper/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1399,
+        "height": 236
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10189,7 +10228,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/skull-reaper/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1344,
+        "height": 230
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10225,7 +10267,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/skull-reaper/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1399,
+        "height": 252
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10304,7 +10349,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/the-machine/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1471,
+        "height": 228
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10340,7 +10388,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/the-machine/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1429,
+        "height": 252
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10376,7 +10427,10 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/the-machine/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1452,
+        "height": 224
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10584,7 +10638,10 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/beam-shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 40
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10620,7 +10677,10 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/beam-shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 40
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10656,7 +10716,10 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/beam-shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 40
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10692,7 +10755,10 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/beam-shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 40
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10900,7 +10966,10 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 40
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10936,7 +11005,10 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 40
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10972,7 +11044,10 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 40
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11008,7 +11083,10 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 40
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11044,7 +11122,10 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1052,
+        "height": 171
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11080,7 +11161,10 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1064,
+        "height": 162
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11116,7 +11200,10 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 956,
+        "height": 162
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11152,7 +11239,10 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 913,
+        "height": 170
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11532,7 +11622,10 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1052,
+        "height": 171
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11568,7 +11661,10 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 913,
+        "height": 170
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11604,7 +11700,10 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 956,
+        "height": 162
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11640,7 +11739,10 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1064,
+        "height": 162
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11891,7 +11993,10 @@
       "category": "player-weapons",
       "subcategory": "ships/player/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1200,
+        "height": 500
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11927,7 +12032,10 @@
       "category": "player-weapons",
       "subcategory": "ships/player/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1064,
+        "height": 162
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11963,7 +12071,10 @@
       "category": "player-weapons",
       "subcategory": "ships/player/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1089,
+        "height": 196
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11999,7 +12110,10 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1125,
+        "height": 180
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -12035,7 +12149,10 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1125,
+        "height": 180
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -12071,7 +12188,10 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1125,
+        "height": 180
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -12107,7 +12227,10 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1125,
+        "height": 180
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -12143,7 +12266,10 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1101,
+        "height": 191
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -12179,7 +12305,10 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1125,
+        "height": 180
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -12258,7 +12387,10 @@
       "category": "player-weapons",
       "subcategory": "ships/xmas/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1292,
+        "height": 168
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -12294,7 +12426,10 @@
       "category": "player-weapons",
       "subcategory": "ships/xmas/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1294,
+        "height": 184
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -12330,7 +12465,10 @@
       "category": "player-weapons",
       "subcategory": "ships/xmas/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1240,
+        "height": 205
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -12366,7 +12504,10 @@
       "category": "player-weapons",
       "subcategory": "ships/xmas/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1373,
+        "height": 233
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
