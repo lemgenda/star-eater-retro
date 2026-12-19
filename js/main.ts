@@ -339,8 +339,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       enumerable: false,
       value: {
         applyFixture,
-        pause: () => session.pause(),
-        resume: () => session.resume(),
+        pause: () => { session.pause(); },
+        resume: () => { session.resume(); },
         render: () => {
           renderer.render(session.world, 1, 0);
           if (session.world !== null) hud.update(session.world);
