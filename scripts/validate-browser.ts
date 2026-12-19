@@ -1134,6 +1134,25 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   await mockAceAccount(axe, locale);
   const page = await play.newPage();
   watch(page, label);
+  await page.addInitScript(() => {
+    const state = window as unknown as { __futuristicDecodeAttempts?: number; __futuristicDecodeFirstFailed?: boolean };
+    const originalDecode = HTMLImageElement.prototype.decode;
+    Object.defineProperty(HTMLImageElement.prototype, 'decode', {
+      configurable: true,
+      writable: true,
+      value: function (this: HTMLImageElement): Promise<void> {
+        const source = this.currentSrc || this.src;
+        if (source.includes('/player/comet_topdown.webp')) {
+          state.__futuristicDecodeAttempts = (state.__futuristicDecodeAttempts ?? 0) + 1;
+          if (state.__futuristicDecodeAttempts === 1) {
+            state.__futuristicDecodeFirstFailed = true;
+            return Promise.reject(new Error('synthetic transient Futuristic sheet decode failure'));
+          }
+        }
+        return originalDecode.call(this);
+      },
+    });
+  });
   const profileLoaded = page.waitForResponse((response) =>
     response.url().endsWith('/api/v1/me/profile') && response.request().method() === 'GET' && response.status() === 200,
   );
@@ -1168,6 +1187,13 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     }
     await page.click('#intro-start');
     await page.waitForTimeout(1800);
+    if (style === 'futuristic') {
+      const retry = await page.evaluate(() => {
+        const state = window as unknown as { __futuristicDecodeAttempts?: number; __futuristicDecodeFirstFailed?: boolean };
+        return { attempts: state.__futuristicDecodeAttempts ?? 0, failed: state.__futuristicDecodeFirstFailed ?? false };
+      });
+      if (!retry.failed || retry.attempts < 2) problems.push(label + ': production Futuristic ship sheet should retry after one transient decode failure (attempts=' + String(retry.attempts) + ').');
+    }
     // Freeze the run and render deterministic live-world fixtures at three
     // mastery ranks; these exercise the production presenter stack, not a
     // screenshot-only mock of the ship.
