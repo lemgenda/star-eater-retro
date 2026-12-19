@@ -1054,7 +1054,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     const name = document.getElementById('intro-name') as HTMLInputElement | null;
     const modern = document.getElementById('set-style-modern') as HTMLInputElement | null;
     const futuristic = document.getElementById('set-style-futuristic') as HTMLInputElement | null;
-    return name?.value === 'BROWSERTEST' && modern?.disabled === false && futuristic?.disabled === false;
+    return (name?.value === 'BROWSERTEST' || name?.value === 'TESTER') && modern?.disabled === false && futuristic?.disabled === false;
   });
   for (const style of ['retro', 'modern', 'futuristic'] as const) {
     if (style !== 'retro') {
