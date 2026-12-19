@@ -198,6 +198,7 @@ These are completed focused regression scopes, not substitutes for A1–A8 or a 
 - [x] PRs #82 and #85: independent hull/shield orientation persistence and asymmetric mount-table round-trips through production appearance and local browser persistence.
 - [x] PR #86: downloadable workbench-config asymmetric mount-table round-trip.
 - [ ] Verify remaining asset assignments and per-preset mapper settings survive all round-trip paths.
+- [ ] Verify custom uploaded image assignments after import. Workbench JSON stores filenames/assignments, not image binary data; confirm the UI clearly requires the custom files to be uploaded again and that re-uploaded files reconnect to the intended assignments without resetting unrelated settings.
 - [ ] Verify all five standard Futuristic designs plus seasonal Santa through selection, save/restore, import/export and style switching. Do not infer Santa coverage from tests that enumerate only standard presets.
 
 ### P2 — Visual and gameplay-facing verification (deferred)
@@ -205,6 +206,7 @@ These are completed focused regression scopes, not substitutes for A1–A8 or a 
 - [ ] Retro: confirm complete in-game hull colour application; CSS shield thickness against base HP/upgrade/depletion; shield-off/depleted/zero-capacity visuals and damage routing; full beam/Ion Pulse progression; remaining enemy effects.
 - [ ] Modern: review independent hull/decal colour and decal visibility in-game; shield/projectile colour and brightness; complete laser/Ion Pulse progression; component progression and mounts.
 - [ ] Futuristic: verify mounted projectile/beam artwork; decal and engine-glow tint/variation; seasonal Santa in-game; confirm obsolete three-view assets are not loaded.
+- [ ] Verify changing ship style/design does not alter hitboxes, weapon balance, score bounds or simulation state; presentation-only differences must remain presentation-only.
 - [ ] Do not start until P1-A and P1-B are closed.
 
 ### P3 — Sandbox controls and asset tooling (deferred)
@@ -216,6 +218,8 @@ These are completed focused regression scopes, not substitutes for A1–A8 or a 
 - [ ] Confirm shared production schema, geometry and presentation logic remain authoritative.
 - [ ] Audit Asset Mapper layout: remove “Pick folder/files” and “Download PNG/Export SVG”; place three Export buttons on one row; put Import/Reset below; remove explanatory help text while preserving required behavior.
 - [ ] Check desktop/mobile sandbox control and preview layouts.
+- [ ] Verify custom uploaded image assignments after importing workbench JSON; JSON does not contain the image bytes, so test the documented re-upload/relink workflow and its failure messaging.
+- [ ] Recheck browser console and long `requestIdleCallback` tasks after incremental image/sheet processing changes. Treat this as a performance investigation; do not claim a regression without measured evidence.
 
 ### P4 — Regression and release gates (deferred)
 
@@ -224,8 +228,53 @@ These are completed focused regression scopes, not substitutes for A1–A8 or a 
 - [ ] Report source-contract, production runtime, sandbox browser, visual review and deployment smoke evidence separately.
 - [ ] Regression-test saved appearance, profile API/database compatibility and progression persistence after appearance changes.
 - [ ] Regression-test gameplay controls, movement, weapon firing and shield/hull damage after renderer changes.
+- [ ] Confirm measured coverage remains at or above the established 91.05% baseline; if the baseline is no longer applicable, record the current baseline and rationale rather than silently changing the threshold.
+- [ ] Browser-test desktop, tablet and mobile layouts; inspect console errors, failed network requests and relevant asset responses.
+- [ ] After deployment, verify real account access for each tier, saved style/design preferences, all styles, and server-side profile persistence. Workflow success and integration tests alone do not prove this production smoke test.
+- [ ] Verify the complete Futuristic art pack remains under 1.5 MiB and record the actual production sheet payload/transfer size.
+- [ ] Update changelog/release notes if an established destination is identified; do not create an arbitrary release-note destination just to close this item.
 - [ ] Record deferred issues explicitly. Performance warnings remain deferred unless reproducible blockers.
 - [ ] Verify merge-triggered cPanel and GitHub Pages workflows complete on the actual merge commit.
+
+### P5 — Legacy project-completion backlog: art delivery, licensing and owner decisions (deferred)
+
+This section reconciles the older `MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md` against the current ship audit. It is intentionally deferred and must not interrupt the strict P1-A sequence. Items already represented in A1–A8, P1-B, P2, P3 or P4 are cross-referenced there rather than duplicated as a second competing checklist.
+
+#### Production art still listed as missing in the current asset-generation brief
+
+- [ ] **Modern M-1:** produce five ship-layer families with ten variations each (engine, beam weapon, projectile weapon, shield emitter and decal) at the defined mount scale; add each delivered asset to the manifest and style-asset matrix.
+- [ ] **Modern M-2:** produce arena backgrounds at 1280×720 and 2560×1440, meeting the brief's HUD contrast and enemy-colour constraints.
+- [ ] **Modern M-3:** produce small and large eight-frame explosion flipbooks at the dimensions/frame rates in `docs/assets/asset-generation-briefs.md`.
+- [ ] **Modern M-4:** restyle the 17 currently drawn collectables to the Modern art brief.
+- [ ] **Modern M-5:** produce ten full-colour Modern achievement badges, readable at 32×32.
+- [ ] **Futuristic F-4 (optional after visual review):** decide whether code-drawn explosions have a demonstrated visual gap; only then commission the small/large six-frame flipbooks in the asset brief.
+- [ ] **Futuristic F-5 (conditional):** review shield, Ion Pulse, beam-start and hit effects; add replacement art only for gaps identified in actual visual review.
+- [ ] **Futuristic F-6 (optional):** decide whether the CSS starfield/code grid needs a dedicated arena background after reviewing actual gameplay output.
+- [ ] **Retro ship-layer art (owner decision):** decide whether dedicated Retro ship-layer artwork is still required. Retro currently has a pixel-native/procedural hull path; do not create a parallel sprite-layer system unless that is an explicit design decision.
+
+The Futuristic F-1 hull designs, F-2 six-row modular sheets and F-3 49-file style sprite set are already integrated. Their outstanding owner visual/mount review is tracked in A1, A2, A4 and A7; do not reopen their implementation as if the assets were absent.
+
+#### Asset provenance and sound decisions
+
+- [ ] Resolve provenance/licensing for the **25 logical recorded sound effects (75 encoded files across Opus, M4A and MP3)**. The current `docs/assets/asset-licensing.md` and manifest mark these as `needs-licence`; identify author/source/licence, record evidence and add required legal-page attribution, or replace the recordings.
+- [ ] Resolve provenance/licensing for the **32 referenced achievement badge SVGs**. Identify source/licence and required attribution, or replace them with project-owned icons; update manifest status only with evidence.
+- [ ] Reconcile the legacy checklist's separate reference to **seven synth-only sound recordings** with the current 25-recording inventory. Establish whether these are a distinct requirement or stale wording before commissioning/replacing anything; do not count them as seven additional assets without evidence.
+- [ ] Record the owner's decisions and supporting evidence in the asset licensing/inventory documentation; a manifest flag or an unverified assumption is not licence clearance.
+
+#### Open gameplay, presentation and product-owner decisions
+
+- [ ] **D-07 balance:** review representative natural-play telemetry to confirm mastery thresholds and realistic play-time estimates. Existing controlled telemetry fixtures validate measurement only, not natural unlock time or long-term balance.
+- [ ] **Mount marks A–F:** approve the final artwork mount marks or provide revised coordinates; reconcile approved artwork with configured mount anchors and visual review in A4/A5.
+- [ ] **Dual Laser wing-beam origin:** decide whether wing beams should originate at visual wing-tip mounts. This changes gameplay hit positions; do not implement a visual-only assumption as a simulation change.
+- [ ] **Additional blaster mounts:** decide whether the additional mounts should fire; this affects weapon balance and score bounds.
+- [ ] **Shield colour rule:** explicitly confirm hull-coloured shield versus the former green default and reconcile the decision with the shared tint contract.
+- [ ] **Futuristic3D.jpg reference:** locate the intended reference or formally accept the supplied replacement reference sheets; do not treat a missing reference as an implementation defect if the replacements are approved.
+- [ ] **Retro fractional pixel scaling and Exo 2 fallback:** review fractional scaling in Retro and the Exo 2 font fallback in Modern/Futuristic; record accepted behaviour or a reproducible defect before changing rendering/font logic.
+- [ ] **Dual wing-beam same-target overlap:** the current ship audit records that the design specification does not define whether overlapping wing-beam hits on one target stack. Obtain an explicit design decision or document the accepted policy; do not invent damage semantics.
+
+#### Release documentation
+
+- [ ] Determine whether the project has an established changelog/release-notes destination. If it does, update it for the completed release scope; if not, record that no release-note destination is defined rather than inventing one.
 
 ## 5. Merged work and evidence register
 
