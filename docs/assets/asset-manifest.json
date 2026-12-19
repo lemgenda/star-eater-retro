@@ -8289,7 +8289,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/spawnable-objects",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8325,7 +8328,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/spawnable-objects",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8361,7 +8367,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8397,7 +8406,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8433,7 +8445,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8469,7 +8484,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8505,7 +8523,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8541,7 +8562,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8577,7 +8601,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8613,7 +8640,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8649,7 +8679,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8685,7 +8718,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/untiled",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1344,
+        "height": 756
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8721,7 +8757,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/untiled",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1344,
+        "height": 756
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8757,7 +8796,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/untiled",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1344,
+        "height": 756
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8793,7 +8835,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/untiled",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1344,
+        "height": 756
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8829,7 +8874,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/untiled",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1344,
+        "height": 756
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8865,7 +8913,10 @@
       "category": "backgrounds-and-environments",
       "subcategory": "background/untiled",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1344,
+        "height": 756
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8901,7 +8952,10 @@
       "category": "other-media",
       "subcategory": "extras",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8937,7 +8991,10 @@
       "category": "other-media",
       "subcategory": "extras",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -8973,7 +9030,10 @@
       "category": "other-media",
       "subcategory": "extras",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9009,7 +9069,10 @@
       "category": "other-media",
       "subcategory": "extras",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9045,7 +9108,10 @@
       "category": "other-media",
       "subcategory": "extras",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9081,7 +9147,10 @@
       "category": "other-media",
       "subcategory": "extras",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9117,7 +9186,10 @@
       "category": "other-media",
       "subcategory": "extras",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9153,7 +9225,10 @@
       "category": "other-media",
       "subcategory": "extras",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
