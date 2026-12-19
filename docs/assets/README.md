@@ -75,7 +75,7 @@ as `needs-licence`. This is a clearance status, not a finding that the
 files infringe anyone's rights. See `asset-licensing.md` for the
 separate owner actions.
 
-The `assets/` manifest now includes the Futuristic image inventory, including background, HUD, extra, ship and effect artwork. File paths and sizes are recorded; dimensions, transparency, animation metadata, runtime usage and provenance for the newly added files remain unverified. The configured Futuristic player chassis sheets remain separately maintained under `sandbox/assets/`. Music is synthesised; no music file exists.
+The `assets/` manifest now includes the Futuristic image inventory, including background, HUD, extra, ship and effect artwork. File paths and sizes are recorded; dimensions, transparency, animation metadata, runtime usage and provenance for the newly added files remain unverified. The six configured Futuristic player/Xmas chassis sheets are now loaded from `assets/images/styles/futuristic/ships/` by production and sandbox; byte-identical copies remain under `sandbox/assets/` pending cleanup. Music is synthesised; no music file exists.
 
 ## Style Art
 
