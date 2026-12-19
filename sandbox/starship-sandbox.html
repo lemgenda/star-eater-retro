@@ -2086,28 +2086,22 @@ function loop(now) {
     }
   }
 
-  // CSS shield is the Futuristic fallback when no sprite shield is used.
+  // Match production's canvas shield painter when the Futuristic sheet
+  // has no shield layer; do not use a separate CSS approximation.
   if (vStyle === '3d' && ship.shieldOn && (!useSpriteSheet || shieldSrc === 'css')) {
     const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
-    // Match production shield(): HP sets the base weight and component variation adds the upgrade bonus.
-    const baseThickness = 1 + shieldHealth * 3;
-    const levelBonus = Math.max(0, presentationById.shield.variation - 1) * 0.35;
-    const shieldLine = baseThickness + levelBonus;
-    // Match production's configured shield radius relative to the sandbox's
-    // enlarged ship preview; shield rank changes stroke weight, not radius.
     const hullSize = 86 + presentationById.hull.variation * 2.2;
     const shieldRadius = gameConfig.powerups.shield.radius * (hullSize / gameConfig.player.size);
-    const sSize = shieldRadius * 2 + shieldLine;
-    const shieldTint = '#eaffe0'; // SHIELD_RIM; Futuristic presentation has no hull/decal tint.
-    cssShield.style.display = 'block';
-    cssShield.style.left = ship.x + 'px';
-    cssShield.style.top = ship.y + 'px';
-    cssShield.style.boxSizing = 'border-box';
-    cssShield.style.width = sSize + 'px';
-    cssShield.style.height = sSize + 'px';
-    cssShield.style.border = shieldLine + 'px solid ' + shieldTint;
-    cssShield.style.opacity = String(shieldHealth);
-    cssShield.style.boxShadow = 'none';
+    cssShield.style.display = 'none';
+    drawShipShield(
+      { ctx, time: now / 1000, reducedMotion: false },
+      presentationById.shield,
+      { x: ship.x, y: ship.y },
+      shieldRadius,
+      Infinity,
+      styleId,
+      shieldHealth
+    );
   } else {
     cssShield.style.display = 'none';
   }
