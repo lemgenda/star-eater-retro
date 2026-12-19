@@ -13,8 +13,11 @@
  *   then again in Modern and in Futuristic, set on the page because they
  *   need a Pilot or Ace account (rounded corners, Exo 2 loaded, no dialog
  *   text below 12 px). Every dialog in each style is saved as a
- *   screenshot under
- *   `test-results/browser-gate/`.
+ *   screenshot under `test-results/browser-gate/`.
+ * - production gameplay: a Playwright-only Ace account and local API stub
+ *   exercise the real production style presenter, sprite cache and renderer
+ *   in all three styles, saving live gameplay at desktop, tablet and mobile
+ *   landscape viewports. No test account or API endpoint is deployed.
  *
  * Needs a prior `npm run build` and a Playwright Chromium
  * (`npx playwright install chromium`). Prints each problem and exits 1.
@@ -968,6 +971,118 @@ async function sandbox(browser: Browser): Promise<void> {
   }
 }
 
+/**
+ * Give the built browser gate an isolated Ace account without contacting a
+ * real API. The test build points at /__browser-test-api; only this page's
+ * Playwright routes answer it. The profile right is intentionally omitted:
+ * the device's stored style is therefore the source of truth for this run.
+ */
+async function mockBrowserAccount(page: Page, style: CheckedStyle): Promise<void> {
+  await page.addInitScript((visualStyle) => {
+    const data = {
+      locale: null,
+      musicVolume: 0.5,
+      sfxVolume: 0.7,
+      muted: false,
+      reducedMotion: true,
+      disableInversion: false,
+      readableFont: false,
+      singleKeyShortcuts: true,
+      holdToggle: false,
+      landscapeLock: true,
+      assist: false,
+      playerName: '',
+      bindings: {
+        up: ['KeyW', 'ArrowUp'],
+        down: ['KeyS', 'ArrowDown'],
+        left: ['KeyA', 'ArrowLeft'],
+        right: ['KeyD', 'ArrowRight'],
+        shield: ['KeyQ', 'Slash'],
+        ion: ['KeyE', 'Period'],
+        fire: ['Space', 'ControlRight'],
+        beam: ['KeyF', 'ShiftRight'],
+        pause: ['Escape', ''],
+        warp: ['KeyR', ''],
+        mute: ['KeyM', ''],
+      },
+      adminPlay: { indestructible: false, warp: false, killerRam: false },
+      visualStyle,
+    };
+    localStorage.setItem('star-eater:v1:settings', JSON.stringify({ v: 1, data }));
+  }, style);
+  await page.route('**/__browser-test-api/v1/me', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        nickname: 'TESTER',
+        role: 'admin',
+        tier: 'admin',
+        rights: ['playCampaign', 'styleModern', 'styleFuturistic'],
+        locale: 'en',
+      }),
+    }),
+  );
+  await page.route('**/__browser-test-api/v1/runs', (route) => {
+    const request = route.request().postDataJSON() as { mode?: 'campaign' | 'endless' };
+    const mode = request.mode === 'endless' ? 'endless' : 'campaign';
+    const issuedAt = Date.now();
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        runId: '00000000-0000-4000-8000-000000000001',
+        seed: 20261219,
+        mode,
+        issuedAt,
+        expiresAt: issuedAt + 86_400_000,
+      }),
+    });
+  });
+}
+
+/** Capture real production gameplay for each style at representative viewports. */
+async function productionStyles(browser: Browser, origin: string): Promise<void> {
+  const viewports = [
+    { name: 'desktop', width: 1440, height: 900 },
+    { name: 'tablet', width: 1024, height: 768 },
+    { name: 'mobile-landscape', width: 844, height: 390 },
+  ] as const;
+  for (const style of Object.keys(STYLE_CHECKS) as CheckedStyle[]) {
+    const context = await browser.newContext({ locale: 'en-US', viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+    const label = `production gameplay ${style}`;
+    watch(page, label);
+    await mockBrowserAccount(page, style);
+    await page.goto(origin, { waitUntil: 'networkidle' });
+    await page.waitForFunction((wanted) => document.body.dataset['style'] === wanted, style, { timeout: 15000 });
+    if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the intro dialog did not open`);
+    await page.fill('#intro-name', 'TESTER');
+    await page.click('#intro-start');
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector<HTMLCanvasElement>('#arena');
+      return canvas !== null && canvas.width > 0 && canvas.height > 0;
+    }, null, { timeout: 10000 });
+    await page.waitForTimeout(1000);
+    for (const viewport of viewports) {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.waitForTimeout(350);
+      const canvasSize = await page.locator('#arena').evaluate((element) => {
+        const canvas = element as HTMLCanvasElement;
+        return { width: canvas.width, height: canvas.height, visible: canvas.getBoundingClientRect().width > 0 && canvas.getBoundingClientRect().height > 0 };
+      });
+      if (!canvasSize.visible || canvasSize.width === 0 || canvasSize.height === 0) {
+        problems.push(`${label}: game canvas is not visible at ${viewport.name} (${viewport.width}x${viewport.height})`);
+      }
+      await page.screenshot({ path: join(SHOTS, `production-${style}-${viewport.name}-playing.png`) });
+    }
+    await page.click('#btn-pause');
+    if (!(await opened(page, '#dlg-pause'))) problems.push(`${label}: the pause dialog did not open`);
+    await page.screenshot({ path: join(SHOTS, `production-${style}-paused.png`) });
+    await context.close();
+  }
+}
+
 async function game(browser: Browser, origin: string, locale: string): Promise<void> {
   const label = `index.html (${locale})`;
   const contexts: BrowserContext[] = [
@@ -978,6 +1093,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   if (play === undefined || axe === undefined) throw new Error('Browser contexts did not open.');
   const page = await play.newPage();
   watch(page, label);
+  await mockBrowserAccount(page, 'retro');
   await page.goto(origin, { waitUntil: 'networkidle' });
   if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the intro dialog did not open`);
   await checkLinks(page, origin, label);
@@ -1000,6 +1116,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: quitting did not return to the title`);
 
   const axePage = await axe.newPage();
+  await mockBrowserAccount(axePage, 'retro');
   await axePage.goto(origin, { waitUntil: 'networkidle' });
   await opened(axePage, '#dlg-intro');
   await axePage.click('#intro-settings');
@@ -1034,6 +1151,7 @@ try {
   if (origin === undefined) throw new Error('vite preview did not report a local URL.');
   await documents(browser, origin);
   await sandbox(browser);
+  await productionStyles(browser, origin);
   for (const locale of ['en-US', 'hr-HR']) await game(browser, origin, locale);
 } finally {
   await browser.close();
