@@ -106,8 +106,10 @@ Progression columns are independent. Do not conflate component visibility, rank 
 5. Preserve complete asymmetric mount tables and point ordering through every persistence/import/export route.
 6. Keep shared layer order and sheet-row mapping authoritative.
 7. Presentation-only changes must not alter simulation, damage, firing, movement or progression.
-8. Keep Retro pixel-native/sprite-free, Modern SVG-based and Futuristic top-down-sheet-based.
-9. Modern decal artwork is already part of shared SVG output; do not add a duplicate decal overlay.
+8. Enforce the complete owner-approved style contract in Section 2: Retro canvas/pixel-art with canvas-first HUD; Modern Iconify SVG or CSS only with no additional images and no gradients; Futuristic WebP-sheet ship/object art and complete prepared-image HUD, with CSS/code permitted for small transient effects.
+9. Modern ship components and game objects must not acquire raster-image fallbacks. Modern decal output remains part of the shared SVG/component rendering; do not add a duplicate decal overlay.
+10. Retro HUD implementation should use canvas wherever practical while retaining accessible/semantic DOM controls where functionally required.
+11. Futuristic prepared-image HUD coverage includes buttons, meters, counters, panels and modal controls; it is not satisfied by image-backed backgrounds alone.
 10. Shield capacity/upgrade, current shield pool, sprite opacity, CSS fallback thickness, geometry and compositing are distinct concerns.
 11. Never treat asset existence, source-contract tests, unit tests, DOM tests, browser tests, screenshot/pixel-diff review and deployed-CDN smoke tests as interchangeable evidence.
 
