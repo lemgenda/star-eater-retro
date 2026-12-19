@@ -1080,9 +1080,15 @@ async function productionStyles(browser: Browser, origin: string): Promise<void>
       const hooks = (window as unknown as {
         __STAR_EATER_BROWSER_TEST__?: { inspect: () => { phase: string } };
       }).__STAR_EATER_BROWSER_TEST__;
-      const phase = hooks?.inspect().phase;
-      return phase === 'active' || phase === 'bossFight';
-    }, null, { timeout: 10000 });
+      if (!hooks) return false;
+      try {
+        const phase = hooks.inspect().phase;
+        return phase === 'active' || phase === 'bossFight';
+      } catch {
+        // The game session is created asynchronously after Start is clicked.
+        return false;
+      }
+    }, null, { timeout: 15000 });
     await page.waitForTimeout(250);
     await page.screenshot({ path: join(SHOTS, `production-${style}-desktop-default.png`) });
 
