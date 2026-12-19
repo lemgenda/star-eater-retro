@@ -11504,8 +11504,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/ship-appearance.json",
+        "js/modules/render/futuristic-ship-sheets.ts",
+        "sandbox/starship-sandbox.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11513,12 +11517,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "layer": "six-layer-sheet",
+      "progressionDependency": "independent component visual ranks (10 columns)",
+      "customizationDependency": "selected Futuristic chassis design",
+      "animationState": "static sprite atlas",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded as the selected 10-column by 6-row Futuristic chassis sheet by production and sandbox. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-player-hunter-topdown",
@@ -11540,8 +11544,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/ship-appearance.json",
+        "js/modules/render/futuristic-ship-sheets.ts",
+        "sandbox/starship-sandbox.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11549,12 +11557,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "layer": "six-layer-sheet",
+      "progressionDependency": "independent component visual ranks (10 columns)",
+      "customizationDependency": "selected Futuristic chassis design",
+      "animationState": "static sprite atlas",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded as the selected 10-column by 6-row Futuristic chassis sheet by production and sandbox. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-player-shadow-topdown",
@@ -11576,8 +11584,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/ship-appearance.json",
+        "js/modules/render/futuristic-ship-sheets.ts",
+        "sandbox/starship-sandbox.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11585,12 +11597,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "layer": "six-layer-sheet",
+      "progressionDependency": "independent component visual ranks (10 columns)",
+      "customizationDependency": "selected Futuristic chassis design",
+      "animationState": "static sprite atlas",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded as the selected 10-column by 6-row Futuristic chassis sheet by production and sandbox. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-player-striker-topdown",
@@ -11612,8 +11624,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/ship-appearance.json",
+        "js/modules/render/futuristic-ship-sheets.ts",
+        "sandbox/starship-sandbox.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11621,12 +11637,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "layer": "six-layer-sheet",
+      "progressionDependency": "independent component visual ranks (10 columns)",
+      "customizationDependency": "selected Futuristic chassis design",
+      "animationState": "static sprite atlas",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded as the selected 10-column by 6-row Futuristic chassis sheet by production and sandbox. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-player-thunder-topdown",
@@ -11648,8 +11664,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/ship-appearance.json",
+        "js/modules/render/futuristic-ship-sheets.ts",
+        "sandbox/starship-sandbox.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11657,12 +11677,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "layer": "six-layer-sheet",
+      "progressionDependency": "independent component visual ranks (10 columns)",
+      "customizationDependency": "selected Futuristic chassis design",
+      "animationState": "static sprite atlas",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded as the selected 10-column by 6-row Futuristic chassis sheet by production and sandbox. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-player-vfx-vfx-beam",
@@ -12008,8 +12028,12 @@
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/ship-appearance.json",
+        "js/modules/render/futuristic-ship-sheets.ts",
+        "sandbox/starship-sandbox.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -12017,12 +12041,12 @@
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
+      "layer": "six-layer-sheet",
+      "progressionDependency": "independent component visual ranks (10 columns)",
+      "customizationDependency": "selected Futuristic chassis design",
+      "animationState": "static sprite atlas",
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified."
+      "notes": "Loaded as the selected 10-column by 6-row Futuristic chassis sheet by production and sandbox. Original creator/source and licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-xmas-vfx-vfx-xmas-beam-green",
