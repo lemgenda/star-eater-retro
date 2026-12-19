@@ -153,13 +153,6 @@
     font-size: 10px;
     color: #38bdf8;
   }
-  #css-shield {
-    position: absolute;
-    pointer-events: none;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    display: none;
-  }
   #svg-rig {
     position: absolute;
     pointer-events: none;
@@ -371,7 +364,7 @@
       </div>
       <div class="row"><label for="droneHp">Bot HP</label><input type="range" id="droneHp" min="100" max="2000" step="50" value="600"><span class="val" id="val-droneHp">600</span></div>
       <div class="row"><label for="shieldMaxHp">Shield HP</label><input type="range" id="shieldMaxHp" min="0" max="2000" step="25" value="600"><span class="val" id="val-shieldMaxHp">600</span></div>
-      <div class="row"><label for="shieldEnabled">Shield Enabled</label><input type="checkbox" id="shieldEnabled" checked></div>
+      <div class="row"><label for="shieldEnabled">Shield Enabled</label><input type="checkbox" id="shieldEnabled"></div>
       <div class="row"><label for="projectileDamage">Projectile Damage</label><input type="range" id="projectileDamage" min="0" max="300" step="5" value="75"><span class="val" id="val-projectileDamage">75</span></div>
       <div class="row"><label for="beamDamage">Beam Damage / sec</label><input type="range" id="beamDamage" min="0" max="500" step="5" value="120"><span class="val" id="val-beamDamage">120</span></div>
       <div class="row"><label for="pulseDamage">Ion Pulse Damage</label><input type="range" id="pulseDamage" min="0" max="300" step="5" value="20"><span class="val" id="val-pulseDamage">20</span></div>
@@ -383,7 +376,6 @@
 
 <div id="arena" tabindex="0" aria-label="Starship game arena">
   <canvas id="gameCanvas"></canvas>
-  <div id="css-shield"></div>
   <div id="svg-rig"></div>
   <div id="hud">
     <div><kbd>W</kbd> Thrusters &nbsp;|&nbsp; <kbd>S</kbd> Retro Brakes &nbsp;|&nbsp; <kbd>A</kbd>/<kbd>D</kbd> Steer &nbsp;|&nbsp; <kbd>Q</kbd> Shield &nbsp;|&nbsp; <kbd>Space</kbd> Fire &nbsp;|&nbsp; <kbd>Alt</kbd> Beam &nbsp;|&nbsp; <kbd>E</kbd> Ion Pulse</div>
@@ -407,31 +399,33 @@ import { beamWeapon as drawBeamWeapon, drawBeamSegment as drawSharedBeamSegment,
 
 const SLIDERS = [
   { group: '4. Core Ship Modules', items: [
-    { id: 'hull', label: 'Structural Integrity (Hull)', val: 10 },
-    { id: 'shield', label: 'Shield Capacitor', val: 10 },
-    { id: 'engine', label: 'Rear Jets (Engines)', val: 10 }
+    { id: 'hull', label: 'Structural Integrity (Hull)', val: 1 },
+    { id: 'shield', label: 'Shield Capacitor', val: 1 },
+    { id: 'engine', label: 'Rear Jets (Engines)', val: 1 }
   ]},
   { group: '5. Projectile Weapon', items: [
-    { id: 'projDmg', label: 'Customized Projectiles (Tier)', val: 10 },
-    { id: 'projRate', label: 'Loading Belt (Fire Rate)', val: 10 },
+    { id: 'projDmg', label: 'Customized Projectiles (Tier)', val: 1 },
+    { id: 'projRate', label: 'Loading Belt (Fire Rate)', val: 1 },
     { id: 'projRange', label: 'Targeting Sensor (Range)', val: 1 },
-    { id: 'projSpeed', label: 'Blaster Barrel (Speed)', val: 10 }
+    { id: 'projSpeed', label: 'Blaster Barrel (Speed)', val: 1 }
   ]},
   { group: '6. Beam Weapon', items: [
-    { id: 'beamDmg', label: 'Laser Amplifier (Tier/DPS)', val: 10 },
+    { id: 'beamDmg', label: 'Laser Amplifier (Tier/DPS)', val: 1 },
     { id: 'beamWidth', label: 'Laser Regulator (Width)', val: 1 },
     { id: 'beamReach', label: 'Focus Adjuster (Reach)', val: 1 },
-    { id: 'beamSpeed', label: 'Collider (Sweep Speed)', val: 10 }
+    { id: 'beamSpeed', label: 'Collider (Sweep Speed)', val: 1 }
   ]},
   { group: '7. Ion Pulse', items: [
     { id: 'ionRadius', label: 'Pulse Generator (Radius)', val: 1 },
-    { id: 'ionSpeed', label: 'Frequency Modulator (Speed)', val: 10 },
-    { id: 'ionPower', label: 'Ionizer (Damage/Echo)', val: 10 },
-    { id: 'ionCool', label: 'Coolant Plasma (Cooldown)', val: 10 }
+    { id: 'ionSpeed', label: 'Frequency Modulator (Speed)', val: 1 },
+    { id: 'ionPower', label: 'Ionizer (Damage/Echo)', val: 1 },
+    { id: 'ionCool', label: 'Coolant Plasma (Cooldown)', val: 1 }
   ]}
 ];
 
-const state = {};
+const state = { beamUnlocked: false };
+const browserTestMode = new URLSearchParams(location.search).get('browserTest') === '1';
+if (browserTestMode) window.__sandboxFuturisticShieldFallbackCalls = 0;
 const upgContainer = document.getElementById('upgrade-accordions');
 SLIDERS.forEach(sec => {
   const item = document.createElement('div');
@@ -453,6 +447,10 @@ SLIDERS.forEach(sec => {
   item.appendChild(body);
   upgContainer.appendChild(item);
 });
+const beamUnlockRow = document.createElement('div');
+beamUnlockRow.className = 'row';
+beamUnlockRow.innerHTML = `<label for="beamUnlocked">Alien Laser collected (Hull level 5+)</label><input type="checkbox" id="beamUnlocked" data-k="beamUnlocked" disabled>`;
+upgContainer.appendChild(beamUnlockRow);
 
 document.getElementById('sidebar').addEventListener('click', e => {
   const h = e.target.closest('.acc-head');
@@ -465,8 +463,25 @@ document.getElementById('sidebar').addEventListener('click', e => {
 
 document.getElementById('sidebar').addEventListener('input', e => {
   if (e.target.dataset.k) {
-    state[e.target.dataset.k] = Number(e.target.value);
-    document.getElementById('val-' + e.target.dataset.k).textContent = e.target.value;
+    const key = e.target.dataset.k;
+    if (e.target.type === 'checkbox') {
+      state[key] = e.target.checked;
+      if (key === 'beamUnlocked' && !state.beamUnlocked) ship.beamOn = false;
+    } else {
+      state[key] = Number(e.target.value);
+      const output = document.getElementById('val-' + key);
+      if (output) output.textContent = e.target.value;
+    }
+    if (key === 'hull') {
+      const beamUnlock = document.getElementById('beamUnlocked');
+      const canUnlockBeam = state.hull >= 5;
+      beamUnlock.disabled = !canUnlockBeam;
+      if (!canUnlockBeam) {
+        beamUnlock.checked = false;
+        state.beamUnlocked = false;
+        ship.beamOn = false;
+      }
+    }
   } else if (e.target.id && document.getElementById('val-' + e.target.id)) {
     document.getElementById('val-' + e.target.id).textContent = e.target.value;
   }
@@ -1329,7 +1344,6 @@ MOUNT_CONTROL_IDS.forEach(id => {
 const arena = document.getElementById('arena');
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
-const cssShield = document.getElementById('css-shield');
 const svgRig = document.getElementById('svg-rig');
 const telem = document.getElementById('telemetry');
 
@@ -1347,16 +1361,19 @@ const ship = {
   x: W / 2, y: H / 2, vx: 0, vy: 0,
   angle: -Math.PI / 2, angVel: 0, bank: 0,
   hp: 1000, maxHp: 1000, shieldHp: 600, maxShieldHp: 600,
-  shieldOn: true, beamOn: false, beamTimer: 0, beamSweep: 0, beamClosing: false,
-  fireTimer: 0, ionCd: 0
+  shieldOn: false, beamOn: false, beamTimer: 0, beamSweep: 0, beamClosing: false,
+  fireTimer: 0, hitTimer: 0, ionCd: 0
 };
 
 const keys = {};
 window.addEventListener('keydown', e => {
   if (['AltLeft', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
   if (!keys[e.code]) {
-    if (e.code === 'KeyQ') ship.shieldOn = !ship.shieldOn;
-    if (e.code === 'AltLeft') {
+    if (e.code === 'KeyQ') {
+      ship.shieldOn = !ship.shieldOn;
+      document.getElementById('shieldEnabled').checked = ship.shieldOn;
+    }
+    if (e.code === 'AltLeft' && state.beamUnlocked && state.hull >= 5) {
       if (ship.beamOn && state.beamDmg === 10) ship.beamClosing = true;
       else {
         ship.beamOn = !ship.beamOn;
@@ -1385,7 +1402,10 @@ function applyShipDamage(amount) {
     ship.shieldHp -= absorbed;
     remaining -= absorbed;
   }
-  if (remaining > 0) ship.hp = Math.max(0, ship.hp - remaining);
+  if (remaining > 0) {
+    ship.hp = Math.max(0, ship.hp - remaining);
+    ship.hitTimer = gameConfig.rules.player.invulnerability;
+  }
 }
 
 function spawnDrone() {
@@ -1462,9 +1482,28 @@ document.getElementById('clearDroneBtn').onclick = () => { drones.length = 0; en
 document.getElementById('resetShipBtn').onclick = () => {
   ship.x = W / 2; ship.y = H / 2; ship.vx = 0; ship.vy = 0; ship.angVel = 0; ship.bank = 0;
   ship.hp = ship.maxHp; ship.shieldHp = ship.maxShieldHp;
+  ship.shieldOn = false; ship.beamOn = false; ship.beamTimer = 0; ship.beamSweep = 0; ship.beamClosing = false;
+  ship.fireTimer = 0; ship.hitTimer = 0; state.beamUnlocked = false;
+  document.getElementById('shieldEnabled').checked = false;
+  const beamUnlock = document.getElementById('beamUnlocked');
+  beamUnlock.checked = false;
+  beamUnlock.disabled = state.hull < 5;
 };
 document.getElementById('showcaseBtn').onclick = () => {
-  ship.shieldOn = true; ship.beamOn = true; ship.beamTimer = 0; ship.beamSweep = 0; ship.beamClosing = false;
+  if (state.hull < 5) {
+    state.hull = 5;
+    const hullSlider = document.querySelector('#sidebar input[data-k="hull"]');
+    hullSlider.value = '5';
+    document.getElementById('val-hull').textContent = '5';
+  }
+  state.beamUnlocked = true;
+  const beamUnlock = document.getElementById('beamUnlocked');
+  beamUnlock.disabled = false;
+  beamUnlock.checked = true;
+  ship.shieldOn = true;
+  document.getElementById('shieldEnabled').checked = true;
+  ship.beamOn = true; ship.beamTimer = 0; ship.beamSweep = 0; ship.beamClosing = false;
+  ship.fireTimer = Math.max(ship.fireTimer, 0.1);
   fireIon(false); fireProjectiles();
 };
 
@@ -1532,6 +1571,7 @@ let lastT = performance.now();
 function loop(now) {
   const dt = Math.min(0.05, (now - lastT) / 1000);
   lastT = now;
+  if (ship.hitTimer > 0) ship.hitTimer = Math.max(0, ship.hitTimer - dt);
 
   const vStyle = document.getElementById('visualStyle').value;
   const hullColor = document.getElementById('hullColor').value;
@@ -1561,13 +1601,13 @@ function loop(now) {
     blasterRank: state.projDmg,
     ionCoreRank: state.ionPower,
     shieldRank: state.shield,
-    beamVisible: true,
+    beamVisible: state.beamUnlocked && state.hull >= 5,
     beamAnimation: ship.beamClosing ? 'cooling' : ship.beamOn ? 'firing' : 'idle',
     blasterVisible: true,
-    blasterAnimation: 'idle',
+    blasterAnimation: ship.fireTimer > 0 ? 'firing' : 'idle',
     shieldVisible: ship.shieldOn,
     thrusting: Boolean(keys['KeyW'] || keys['ArrowUp']),
-    hullHit: false,
+    hullHit: ship.hitTimer > 0,
     blasterTracks: {
       damage: state.projDmg,
       fireInterval: state.projRate,
@@ -2071,7 +2111,6 @@ function loop(now) {
     }
     drawIonCore(ctx, presentationById.ionCore, shipSize, styleId);
     ctx.restore();
-    cssShield.style.display = 'none';
     if (ship.shieldOn) {
       const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
       drawShipShield(
@@ -2086,30 +2125,21 @@ function loop(now) {
     }
   }
 
-  // CSS shield is the Futuristic fallback when no sprite shield is used.
+  // Match production: use the shared canvas shield painter when the Futuristic sheet is unavailable or the fallback is selected.
   if (vStyle === '3d' && ship.shieldOn && (!useSpriteSheet || shieldSrc === 'css')) {
     const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
-    // Match production shield(): HP sets the base weight and component variation adds the upgrade bonus.
-    const baseThickness = 1 + shieldHealth * 3;
-    const levelBonus = Math.max(0, presentationById.shield.variation - 1) * 0.35;
-    const shieldLine = baseThickness + levelBonus;
-    // Match production's configured shield radius relative to the sandbox's
-    // enlarged ship preview; shield rank changes stroke weight, not radius.
     const hullSize = 86 + presentationById.hull.variation * 2.2;
     const shieldRadius = gameConfig.powerups.shield.radius * (hullSize / gameConfig.player.size);
-    const sSize = shieldRadius * 2 + shieldLine;
-    const shieldTint = '#eaffe0'; // SHIELD_RIM; Futuristic presentation has no hull/decal tint.
-    cssShield.style.display = 'block';
-    cssShield.style.left = ship.x + 'px';
-    cssShield.style.top = ship.y + 'px';
-    cssShield.style.boxSizing = 'border-box';
-    cssShield.style.width = sSize + 'px';
-    cssShield.style.height = sSize + 'px';
-    cssShield.style.border = shieldLine + 'px solid ' + shieldTint;
-    cssShield.style.opacity = String(shieldHealth);
-    cssShield.style.boxShadow = 'none';
-  } else {
-    cssShield.style.display = 'none';
+    drawShipShield(
+      { ctx, time: now / 1000, reducedMotion: false },
+      presentationById.shield,
+      { x: ship.x, y: ship.y },
+      shieldRadius,
+      Infinity,
+      'futuristic',
+      shieldHealth
+    );
+    if (browserTestMode) window.__sandboxFuturisticShieldFallbackCalls += 1;
   }
 
   floaters.forEach(f => {

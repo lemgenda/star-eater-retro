@@ -12,6 +12,12 @@ describe('sandbox ship presentation contract integration', () => {
     expect(sandbox).toContain("style: ({ '8bit': 'retro', '2d': 'modern', '3d': 'futuristic' })[vStyle]");
     expect(sandbox).toContain('decalColour: decalNone ? null : decalColor');
     expect(sandbox).toContain('const presentationById = Object.fromEntries(shipPresentation.map(layer => [layer.id, layer]))');
+    expect(sandbox).toContain('beamVisible: state.beamUnlocked && state.hull >= 5');
+    expect(sandbox).toContain("blasterAnimation: ship.fireTimer > 0 ? 'firing' : 'idle'");
+    expect(sandbox).toContain('hullHit: ship.hitTimer > 0');
+    expect(sandbox).not.toContain('beamVisible: true');
+    expect(sandbox).not.toContain("blasterAnimation: 'idle'");
+    expect(sandbox).not.toContain('hullHit: false');
   });
 
   it('gates shared component painters and Futuristic sheet rows by canonical layer visibility', () => {
@@ -32,6 +38,7 @@ describe('sandbox ship presentation contract integration', () => {
   it('keeps hull/decal colour ownership style-specific', () => {
     expect(sandbox).toContain('drawRetroHull(ctx, 86 + presentationById.hull.variation * 2.2, hullColor');
     expect(sandbox).toContain('buildModernShipSvg(hullColor, decalNone ? null : decalColor, presentationById.hull.variation)');
-    expect(sandbox).toContain('const shieldTint = \'#eaffe0\'');
+    expect(sandbox).not.toContain('css-shield');
+    expect(sandbox).toContain("'futuristic',\n      shieldHealth");
   });
 });
