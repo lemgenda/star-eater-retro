@@ -288,8 +288,9 @@ function updateBoss(world: World, boss: BossState, dt: number): void {
 export const bossSystem: System = {
   id: 'bosses',
   update(world, dt) {
+    const eyeSlow = world.bossSlow > 0 ? world.config.rules.powerups.freeze.bossSlow : 1;
     for (const eye of world.eyes) {
-      eye.life -= dt;
+      eye.life -= dt * eyeSlow;
       if (eye.life <= 0) eye.dead = true;
     }
     if (world.flow.phase !== 'bossFight') return;
