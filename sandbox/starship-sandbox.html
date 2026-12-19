@@ -1578,7 +1578,13 @@ function loop(now) {
       damagePerSecond: state.beamDmg,
       width: state.beamWidth,
       range: state.beamReach,
-      reachSpeed: state.beamSpeed
+      reachSpeed: state.beamSpeed,
+      // Match the production Endless mastery adapter: each beam stat advances
+      // against its own milestone using the shared beam-use counter.
+      energyUse: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 10500)),
+      cooldown: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 15750)),
+      overheatChance: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 13000)),
+      duration: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 19000))
     },
     innerWingBlasters: state.projDmg >= 3,
     thirdNoseBlaster: state.projDmg === 10,
