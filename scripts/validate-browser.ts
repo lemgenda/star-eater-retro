@@ -489,6 +489,7 @@ async function sandbox(browser: Browser): Promise<void> {
     }, recoveredSheetAnimation, { timeout: 5000 });
     await choose('chassisPreset', 'hunter');
     await waitForActiveSheets('hunter');
+    await resetSandboxPresentation();
 
     // Match production progression, mounts and live animation states in the
     // sandbox's independently adapted presentation model.
