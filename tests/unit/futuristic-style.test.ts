@@ -28,10 +28,10 @@ describe('the Futuristic style pack', () => {
     });
     const files = walk(dir);
     const manifest = JSON.parse(read('docs', 'assets', 'asset-manifest.json')) as {
-      assets: Array<{ path: string; fileSize: number; usageStatus: string }>;
+      assets: { path: string; fileSize: number; usageStatus: string }[];
     };
     const entries = manifest.assets.filter((asset) => asset.path.startsWith('assets/images/styles/futuristic/'));
-    const relativePaths = files.map((file) => file.slice(ROOT.length + 1).replaceAll('\\\\', '/')).sort();
+    const relativePaths = files.map((file) => file.slice(ROOT.length + 1).replaceAll('\\', '/')).sort();
     expect(entries).toHaveLength(108);
     expect(relativePaths).toEqual(entries.map((asset) => asset.path).sort());
     const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0);
