@@ -1203,6 +1203,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       api.pause();
     });
     const rankFrames: string[] = [];
+    const layerFrames: string[] = [];
     for (const rank of [1, 5, 10]) {
       await page.evaluate((fixtureRank) => {
         const api = (window as unknown as { __STAR_EATER_TEST__?: { applyFixture: (rank: number) => void } }).__STAR_EATER_TEST__;
@@ -1216,8 +1217,14 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
         });
         if (status.length !== 16 || status.some((enemy) => !enemy.loaded)) problems.push(label + ': all 16 Futuristic enemy sprites must load through the production asset registry');
       }
+      const layerSignature = await page.evaluate(() => {
+        const api = (window as unknown as { __STAR_EATER_TEST__?: { shipLayers: () => { id: string; variation: number; visible: boolean; animation: string; modules: { id: string; variation: number }[] }[] } }).__STAR_EATER_TEST__;
+        return api?.shipLayers().map((layer) => [layer.id, layer.variation, layer.visible, layer.animation, layer.modules.map((module) => module.id + ':' + String(module.variation)).join(',')].join(':')).join('|') ?? '';
+      });
+      if (layerFrames.includes(layerSignature)) problems.push(label + ': ' + style + ' canonical ship layers did not change between mastery ranks');
+      layerFrames.push(layerSignature);
       const frame = await page.locator('#arena').evaluate((node) => (node as HTMLCanvasElement).toDataURL());
-      if (rankFrames.includes(frame)) problems.push(`${label}: ${style} ship output did not change between mastery ranks`);
+      if (rankFrames.includes(frame)) problems.push(label + ': ' + style + ' ship output did not change between mastery ranks');
       rankFrames.push(frame);
       await page.screenshot({ path: join(SHOTS, label + '-production-state-' + style + '-rank-' + String(rank) + '.png') });
     }
