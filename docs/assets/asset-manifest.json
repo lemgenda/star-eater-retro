@@ -11693,7 +11693,10 @@
       "category": "player-ship",
       "subcategory": "ships/player",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1344,
+        "height": 756
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11733,7 +11736,10 @@
       "category": "player-ship",
       "subcategory": "ships/player",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1279,
+        "height": 768
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -12137,7 +12143,10 @@
       "category": "player-ship",
       "subcategory": "ships/xmas",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1750,
+        "height": 1098
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
