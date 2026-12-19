@@ -967,7 +967,7 @@ async function sandbox(browser: Browser): Promise<void> {
   }
 }
 
-async function mockAdminAccount(context: BrowserContext, locale: string): Promise<void> {
+async function mockAceAccount(context: BrowserContext, locale: string): Promise<void> {
   const language = locale === 'hr-HR' ? 'hr' : 'en';
   const me = {
     nickname: 'BROWSERTEST',
@@ -1031,8 +1031,8 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   ];
   const [play, axe] = contexts;
   if (play === undefined || axe === undefined) throw new Error('Browser contexts did not open.');
-  await mockAdminAccount(play, locale);
-  await mockAdminAccount(axe, locale);
+  await mockAceAccount(play, locale);
+  await mockAceAccount(axe, locale);
   const page = await play.newPage();
   watch(page, label);
   const profileLoaded = page.waitForResponse((response) =>
