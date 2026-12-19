@@ -169,6 +169,14 @@ This matrix records what current main source establishes. “Source confirmed”
 
 This source trace narrows the Modern/Retro/Futuristic mismatch owners and paths. It does not mark a matrix cell complete: each row still needs controlled live-state fixtures, actual production/sandbox browser captures, observed-output notes and mismatch remediation.
 
+##### A1 sandbox adapter source trace — source inspection, not visual sign-off
+
+- `sandbox/starship-sandbox.html` imports the production `buildShipPresentation`, `ship-module-painter.ts` helpers, mount geometry and flight-physics helper. This is genuine shared-contract use for ship progression and component painting, but not a shared production world adapter: the sandbox synthesizes demo state from its own controls and runs its own `loop(now)`.
+- The sandbox `loop(now)` maps `8bit/2d/3d` to `retro/modern/futuristic`, builds the ship presentation from local slider state, derives a local mount table, steps its own flight state, and spawns its own thrust/brake particles. It draws its own demo weapon fire, beam preview, Ion Pulse, drones, obstacles, floaters and shields into the sandbox canvas.
+- Sandbox HUD/telemetry is a DOM overlay (`#hud` / `#telemetry`), not part of the production `Hud` class. Its current visible telemetry reports preset, selected sheet, view and velocity; it does not represent the full production score/progression/power/boss HUD.
+- Futuristic player sheets are separately processed by the sandbox sheet cache and frame loop. The fallback shield now calls the production `drawShipShield` painter, but sheet loading, failure recovery, cache lifecycle and the demo state adapter remain sandbox-owned.
+- Therefore production/sandbox parity is presently strongest at the shared ship-presentation contract, mount helpers and selected painter calls. Movement, fire/effect simulation, HUD, image processing and state defaults remain separate and must be fixture-tested independently.
+
 ##### A1 confirmed source-level mismatches requiring resolution
 
 1. **Modern is not SVG/CSS-only in either runtime.** Production Renderer is a Canvas 2D scene renderer; PlayerPainter and ship-module-painter draw attached engine, beam, projectile, Ion Core and shield components on canvas. FirePresenter draws player projectiles and beams on canvas. Sandbox calls the same canvas module/weapon painters for Modern. Generated inline SVG hull does not make the complete Modern ship or game SVG/CSS-only. SpriteCache also loads/tints raster assets for scene entities. Inventory these conflicts by game-object/effect class before remediation.
