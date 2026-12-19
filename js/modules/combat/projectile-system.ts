@@ -115,7 +115,8 @@ function updateHazard(world: World, hazard: HazardState, dt: number): void {
 export const projectileSystem: System = {
   id: 'projectiles',
   update(world, dt) {
-    for (const proj of world.projectiles) if (!proj.dead) updateProjectile(world, proj, dt);
+    // Snapshot before updating: projectiles spawned by a split start moving on the next tick.
+    for (const proj of [...world.projectiles]) if (!proj.dead) updateProjectile(world, proj, dt);
     for (const beam of world.beams) if (!beam.dead) updateBeam(world, beam, dt);
     for (const hazard of world.hazards) if (!hazard.dead) updateHazard(world, hazard, dt);
   },
