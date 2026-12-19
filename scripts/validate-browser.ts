@@ -970,7 +970,7 @@ async function sandbox(browser: Browser): Promise<void> {
 async function mockAdminAccount(context: BrowserContext, locale: string): Promise<void> {
   const language = locale === 'hr-HR' ? 'hr' : 'en';
   const me = {
-    nickname: 'BROWSER_VISUAL',
+    nickname: 'BROWSERTEST',
     role: 'admin',
     tier: 'admin',
     locale: language,
@@ -982,7 +982,7 @@ async function mockAdminAccount(context: BrowserContext, locale: string): Promis
     ],
   };
   let profile = {
-    nickname: 'BROWSER_VISUAL',
+    nickname: 'BROWSERTEST',
     email: 'browser-visual@example.test',
     tier: 'admin',
     avatarSeed: 12345,
