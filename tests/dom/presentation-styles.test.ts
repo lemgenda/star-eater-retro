@@ -73,9 +73,9 @@ describe('asset registry', () => {
     expect(retro.filter((id) => !base.has(id)), 'retro stray ids').toEqual([]);
     expect([...retro].sort()).toEqual(drawn.sort());
 
-    // The new Futuristic files are nested ship, VFX, background, HUD and
-    // extras assets, not generic logical-id sprites. They must be inventoried
-    // separately rather than being mistaken for replacements for every SVG.
+    // Nested boss/enemy WebP files are mapped onto the logical IDs consumed
+    // by data/*.json. Other nested VFX, chassis, background, HUD and extras
+    // assets remain separate from this generic registry.
     const futuristicRoot = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
     const nestedFiles = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
       const path = join(dir, entry.name);
@@ -84,7 +84,9 @@ describe('asset registry', () => {
     const futuristicFiles = nestedFiles(futuristicRoot);
     expect(futuristicFiles.length).toBeGreaterThan(0);
     expect(futuristicFiles.every((path) => /\.(?:png|jpe?g|webp)$/iu.test(path))).toBe(true);
-    expect(assetRegistry.ownIds('futuristic')).toEqual([]);
+    const futuristic = assetRegistry.ownIds('futuristic');
+    const bossAndEnemyIds = drawn.filter((id) => id.startsWith('boss-') || id.startsWith('enemy-'));
+    expect([...futuristic].sort()).toEqual(bossAndEnemyIds.sort());
   });
 
   it('gives modern its own art for every sprite that was a generic icon, and the decal on its hull (Stage 10)', () => {
@@ -99,6 +101,35 @@ describe('asset registry', () => {
   it('starts on the default style', () => {
     expect(DEFAULT_VISUAL_STYLE).toBe('retro');
     expect(new SpriteCache().style).toBe(DEFAULT_VISUAL_STYLE);
+  });
+});
+
+describe('Futuristic sprite colour handling', () => {
+  it('preserves full-colour boss and enemy WebP art instead of applying a second gameplay tint', async () => {
+    class FullColourImage {
+      readonly naturalWidth = 10;
+      readonly naturalHeight = 10;
+      decoding: 'async' | 'sync' | 'auto' = 'auto';
+      src = '';
+      decode(): Promise<void> { return Promise.resolve(); }
+    }
+    const context = {
+      drawImage: vi.fn(),
+      fillRect: vi.fn(),
+      globalCompositeOperation: 'source-over',
+      imageSmoothingEnabled: true,
+    } as unknown as CanvasRenderingContext2D;
+    vi.stubGlobal('Image', FullColourImage);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context);
+    const registry = new AssetRegistry(
+      { 'design/base.svg': 'base-url' },
+      { futuristic: { 'boss-biohazard-titan.webp': () => Promise.resolve('futuristic-boss-url') } },
+    );
+    const sprites = new SpriteCache(registry);
+    await sprites.load('futuristic');
+    expect(sprites.get('boss-biohazard-titan', '#20b2aa', 32)).not.toBeNull();
+    expect(context.fillRect).not.toHaveBeenCalled();
+    expect(context.globalCompositeOperation).toBe('source-over');
   });
 });
 
