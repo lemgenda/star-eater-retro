@@ -85,7 +85,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   }
   const storage = browserStorage();
   let settings: Settings = loadSettings(storage);
-  const dev = readDevOptions(location.search, import.meta.env.DEV);
+  const dev = readDevOptions(location.search, import.meta.env.DEV || import.meta.env.MODE === 'browser-test');
   if (dev.invincible) logger.info('dev.invincible', { ranked: false });
   if (dev.startLevel !== null) logger.info('dev.startLevel', { level: dev.startLevel, ranked: false });
   const audio = new SynthAudio();
@@ -338,6 +338,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       configurable: false,
       enumerable: false,
       value: {
+        world: () => session.world,
         applyFixture,
         pause: () => { session.pause(); },
         resume: () => { session.resume(); },
