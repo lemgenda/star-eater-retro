@@ -197,6 +197,14 @@ async function productionRenderer(browser: Browser): Promise<void> {
       }
     }
     if (outputs.size !== 3) problems.push(`${label}: Retro, Modern and Futuristic did not produce three distinct renderer outputs.`);
+    const fallback = await page.evaluate(async () => {
+      const probe = window as unknown as {
+        __productionPresentationCheckFallback?: () => Promise<{ current: string; dataset: string }>;
+      };
+      if (probe.__productionPresentationCheckFallback === undefined) throw new Error('Production style fallback check is not ready.');
+      return probe.__productionPresentationCheckFallback();
+    });
+    if (fallback.current !== 'retro' || fallback.dataset !== 'retro') problems.push(`${label}: a Tourist account did not fall back from Futuristic to Retro.`);
     await page.evaluate(() => {
       const probe = window as unknown as { __productionPresentationDispose?: () => void };
       probe.__productionPresentationDispose?.();

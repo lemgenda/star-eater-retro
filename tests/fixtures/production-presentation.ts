@@ -1,6 +1,7 @@
 import type { VisualStyleId } from '../../shared/visual-styles.ts';
 import { botInput } from '../helpers/bot.ts';
 import { newWorld, run } from '../helpers/world.ts';
+import { StylePresenter } from '../../js/modules/app/style-presenter.ts';
 import { Effects } from '../../js/modules/render/effects.ts';
 import { Renderer } from '../../js/modules/render/renderer.ts';
 import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
@@ -15,6 +16,7 @@ interface PresentationProbe extends Window {
   __productionPresentationSetStyle?: (style: VisualStyleId) => Promise<Capture>;
   __productionPresentationRender?: () => { readonly width: number; readonly height: number };
   __productionPresentationDispose?: () => void;
+  __productionPresentationCheckFallback?: () => Promise<{ readonly current: VisualStyleId; readonly dataset: string }>;
 }
 
 const canvas = document.getElementById('arena');
@@ -54,6 +56,17 @@ const snapshot = (): string => JSON.stringify({
 });
 const initialState = snapshot();
 let renderer: Renderer | null = null;
+let selectedStyle: VisualStyleId = 'retro';
+const sprites = new SpriteCache();
+const styles = new StylePresenter({
+  sprites,
+  root: document.body,
+  device: () => selectedStyle,
+  saveDevice: (style) => {
+    selectedStyle = style;
+  },
+  saveProfile: async () => {},
+});
 const look = () => ({ hull: '#d9a441', decal: '#f4f4f4', futuristicDesign: 'hunter' as const });
 const render = (): void => {
   if (renderer === null) throw new Error('Production renderer is not initialised.');
@@ -68,10 +81,9 @@ const probe = window as PresentationProbe;
 
 probe.__productionPresentationSetStyle = async (style: VisualStyleId): Promise<Capture> => {
   renderer?.dispose();
-  const sprites = new SpriteCache();
-  await sprites.load(style);
+  await styles.profile(style);
+  if (styles.current !== style || document.body.dataset['style'] !== style) throw new Error(`StylePresenter did not show ${style}.`);
   renderer = new Renderer(canvas, sprites, new Effects(), look);
-  document.body.dataset['style'] = style;
   for (let i = 0; i < 10; i++) {
     render();
     await frame();
@@ -93,6 +105,13 @@ probe.__productionPresentationRender = () => {
 probe.__productionPresentationDispose = () => {
   renderer?.dispose();
 };
+probe.__productionPresentationCheckFallback = async () => {
+  selectedStyle = 'futuristic';
+  await styles.account('tourist', false);
+  return { current: styles.current, dataset: document.body.dataset['style'] ?? '' };
+};
 
+await styles.account('admin', true);
+await styles.profile('retro');
 await frame();
 probe.__productionPresentationReady = true;
