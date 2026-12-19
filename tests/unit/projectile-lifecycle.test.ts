@@ -132,3 +132,55 @@ describe('missile guidance lifecycle', () => {
     expect(Math.hypot(missile.vel.x, missile.vel.y)).toBeCloseTo(100);
   });
 });
+
+
+describe('Freeze projectile lifecycle', () => {
+  it.each(['burst', 'meteor', 'bigMeteor', 'skull', 'missile'] as const)(
+    'pauses %s position, age, lifetime, and guidance while Freeze is active',
+    (kind) => {
+      const world = newWorld();
+      const projectile = spawnProjectile(world, {
+        kind,
+        pos: { x: 200, y: 200 },
+        angle: 0,
+        speed: 200,
+        turnRate: Math.PI,
+        fromBoss: true,
+        ...(kind === 'bigMeteor' ? { split: { after: 0.1, count: 3, speed: 180 } } : {}),
+      });
+      if (projectile === null) throw new Error(`${kind} spawn was rejected`);
+
+      const startPos = { ...projectile.pos };
+      const startVelocity = { ...projectile.vel };
+      const startLife = projectile.life;
+      world.player.pos = { x: 200, y: 400 };
+      world.freeze = 0.5;
+
+      projectileSystem.update(world, 0.25);
+
+      expect(projectile.pos).toEqual(startPos);
+      expect(projectile.prev).toEqual(startPos);
+      expect(projectile.vel).toEqual(startVelocity);
+      expect(projectile.age).toBe(0);
+      expect(projectile.life).toBe(startLife);
+      expect(projectile.dead).toBe(false);
+      expect(world.projectiles).toHaveLength(1);
+
+      world.freeze = 0;
+      projectileSystem.update(world, 0.25);
+
+      if (kind === 'bigMeteor') {
+        expect(projectile.dead).toBe(true);
+        expect(world.projectiles).toHaveLength(4);
+        expect(world.projectiles.slice(1).every((child) => child.age === 0)).toBe(true);
+      } else {
+        expect(projectile.age).toBeCloseTo(0.25);
+        expect(projectile.life).toBeCloseTo(startLife - 0.25);
+        expect(projectile.pos).not.toEqual(startPos);
+        if (kind === 'missile') {
+          expect(Math.atan2(projectile.vel.y, projectile.vel.x)).toBeCloseTo(Math.PI / 4);
+        }
+      }
+    },
+  );
+});
