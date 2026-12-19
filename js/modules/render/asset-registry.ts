@@ -23,6 +23,32 @@ export function assetId(path: string): string {
 const byId = <T>(entries: Record<string, T>): Map<string, T> =>
   new Map(Object.entries(entries).map(([path, value]) => [assetId(path), value]));
 
+/** The nested Futuristic ship files are mapped onto the logical IDs in data/*.json. */
+const futuristicShipFiles = import.meta.glob<string>(
+  '../../../assets/images/styles/futuristic/ships/{bosses,enemies}/**/*.webp',
+  { query: '?url', import: 'default' },
+);
+
+function futuristicLogicalSprites(files: Record<string, AssetLoader>): Record<string, AssetLoader> {
+  const entries: [string, AssetLoader][] = [];
+  for (const [path, load] of Object.entries(files)) {
+    const boss = path.match(/\/ships\/bosses\/([^/]+)\/([^/]+)\.webp$/u);
+    if (boss !== null && boss[1] === boss[2]) {
+      entries.push([`boss-${boss[1]}.webp`, load]);
+      continue;
+    }
+    const enemy = path.match(/\/ships\/enemies\/([^/]+)\/(blue|pink|silver|teal)-(.+)\.webp$/u);
+    if (enemy !== null && enemy[1] === enemy[3]) {
+      entries.push([`enemy-${enemy[1]}-${enemy[2]}.webp`, load]);
+      continue;
+    }
+    throw new Error(`Unmapped Futuristic gameplay sprite path: ${path}`);
+  }
+  return Object.fromEntries(entries);
+}
+
+const FUTURISTIC_LOGICAL_SPRITES = futuristicLogicalSprites(futuristicShipFiles);
+
 export class AssetRegistry {
   readonly #base: ReadonlyMap<string, string>;
   readonly #styles: ReadonlyMap<VisualStyleId, ReadonlyMap<string, AssetLoader>>;
@@ -63,9 +89,6 @@ export const assetRegistry = new AssetRegistry(
   {
     modern: import.meta.glob<string>('../../../assets/images/styles/modern/*.{svg,png,webp}', { query: '?url', import: 'default' }),
     retro: import.meta.glob<string>('../../../assets/images/styles/retro/*.{svg,png}', { query: '?url', import: 'default' }),
-    futuristic: import.meta.glob<string>('../../../assets/images/styles/futuristic/*.{svg,png,webp}', {
-      query: '?url',
-      import: 'default',
-    }),
+    futuristic: FUTURISTIC_LOGICAL_SPRITES,
   },
 );
