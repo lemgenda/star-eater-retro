@@ -5,12 +5,12 @@ import { Effects } from '../../js/modules/render/effects.ts';
 import { Renderer } from '../../js/modules/render/renderer.ts';
 import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 
-type Capture = {
+interface Capture {
   readonly dataUrl: string;
   readonly worldUnchanged: boolean;
 };
 
-type PresentationProbe = Window & {
+interface PresentationProbe extends Window {
   __productionPresentationReady?: boolean;
   __productionPresentationSetStyle?: (style: VisualStyleId) => Promise<Capture>;
   __productionPresentationRender?: () => { readonly width: number; readonly height: number };
@@ -59,7 +59,11 @@ const render = (): void => {
   if (renderer === null) throw new Error('Production renderer is not initialised.');
   renderer.render(world, 0.5, 1 / 60);
 };
-const frame = (): Promise<void> => new Promise((resolve) => requestAnimationFrame(() => resolve()));
+const frame = (): Promise<void> => new Promise((resolve) => {
+  requestAnimationFrame(() => {
+    resolve();
+  });
+});
 const probe = window as PresentationProbe;
 
 probe.__productionPresentationSetStyle = async (style: VisualStyleId): Promise<Capture> => {
@@ -74,7 +78,11 @@ probe.__productionPresentationSetStyle = async (style: VisualStyleId): Promise<C
   }
   // The Futuristic sheet and Modern inline SVG hull decode asynchronously
   // after their first production-renderer frame.
-  await new Promise((resolve) => window.setTimeout(resolve, 700));
+  await new Promise<void>((resolve) => {
+    window.setTimeout(() => {
+      resolve();
+    }, 700);
+  });
   render();
   return { dataUrl: canvas.toDataURL(), worldUnchanged: snapshot() === initialState };
 };
@@ -82,7 +90,9 @@ probe.__productionPresentationRender = () => {
   render();
   return { width: canvas.width, height: canvas.height };
 };
-probe.__productionPresentationDispose = () => renderer?.dispose();
+probe.__productionPresentationDispose = () => {
+  renderer?.dispose();
+};
 
 await frame();
 probe.__productionPresentationReady = true;
