@@ -29,9 +29,9 @@ describe('big meteor split lifecycle', () => {
     expect(children.every((child) => child.pos.x === parent.pos.x && child.pos.y === parent.pos.y)).toBe(true);
     expect(children.every((child) => child.age === 0)).toBe(true);
     const childAngles = children.map((child) => Math.atan2(child.vel.y, child.vel.x));
-    expect(childAngles[0]).toBeCloseTo(-Math.PI / 3);
+    expect(childAngles[0]).toBeCloseTo((-2 * Math.PI) / 3);
     expect(childAngles[1]).toBeCloseTo(0);
-    expect(childAngles[2]).toBeCloseTo(Math.PI / 3);
+    expect(childAngles[2]).toBeCloseTo((2 * Math.PI) / 3);
     for (const child of children) expect(Math.hypot(child.vel.x, child.vel.y)).toBeCloseTo(180);
 
     projectileSystem.update(world, 0.02);
