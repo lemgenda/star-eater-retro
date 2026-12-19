@@ -8,14 +8,14 @@ import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 interface Capture {
   readonly dataUrl: string;
   readonly worldUnchanged: boolean;
-};
+}
 
 interface PresentationProbe extends Window {
   __productionPresentationReady?: boolean;
   __productionPresentationSetStyle?: (style: VisualStyleId) => Promise<Capture>;
   __productionPresentationRender?: () => { readonly width: number; readonly height: number };
   __productionPresentationDispose?: () => void;
-};
+}
 
 const canvas = document.getElementById('arena');
 if (!(canvas instanceof HTMLCanvasElement)) throw new Error('Production renderer canvas is missing.');
