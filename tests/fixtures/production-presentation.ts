@@ -1,0 +1,86 @@
+import type { VisualStyleId } from '../../shared/visual-styles.ts';
+import { botInput } from '../helpers/bot.ts';
+import { newWorld, run } from '../helpers/world.ts';
+import { Effects } from '../../js/modules/render/effects.ts';
+import { Renderer } from '../../js/modules/render/renderer.ts';
+import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
+
+type Capture = {
+  readonly dataUrl: string;
+  readonly worldUnchanged: boolean;
+};
+
+type PresentationProbe = Window & {
+  __productionPresentationReady?: boolean;
+  __productionPresentationSetStyle?: (style: VisualStyleId) => Promise<Capture>;
+  __productionPresentationRender?: () => { readonly width: number; readonly height: number };
+  __productionPresentationDispose?: () => void;
+};
+
+const canvas = document.getElementById('arena');
+if (!(canvas instanceof HTMLCanvasElement)) throw new Error('Production renderer canvas is missing.');
+
+const world = newWorld({ seed: 7319, startLevel: 30 });
+run(world, 12, botInput);
+
+// Pin the same visible ship state for every style so the captures compare
+// presentation, not progression or a different simulation snapshot.
+world.run.arsenal.blaster = true;
+world.run.arsenal.bullets = 12;
+world.run.arsenal.cooldown = 0.1;
+world.run.arsenal.alienLaser = true;
+world.run.arsenal.energy = 100;
+world.run.arsenal.energyCapacity = 100;
+world.run.arsenal.beam.status = 'firing';
+world.run.arsenal.beam.timer = 1;
+world.run.arsenal.beam.dual = true;
+world.powers.shield.status = 'active';
+world.powers.shield.remaining = 1;
+world.player.thrust = 1;
+world.player.braking = 0.5;
+world.player.sinceHit = 0.1;
+world.player.invulnerable = 0;
+
+const snapshot = (): string => JSON.stringify({
+  player: world.player,
+  run: world.run,
+  powers: world.powers,
+  enemies: world.enemies,
+  projectiles: world.projectiles,
+  beams: world.beams,
+  hazards: world.hazards,
+  collectables: world.collectables,
+  bosses: world.bosses,
+});
+const initialState = snapshot();
+const sprites = new SpriteCache();
+const effects = new Effects();
+const look = () => ({ hull: '#d9a441', decal: '#f4f4f4', futuristicDesign: 'hunter' as const });
+const renderer = new Renderer(canvas, sprites, effects, look);
+const render = (): void => renderer.render(world, 0.5, 1 / 60);
+const frame = (): Promise<void> => new Promise((resolve) => requestAnimationFrame(() => resolve()));
+const probe = window as PresentationProbe;
+
+probe.__productionPresentationSetStyle = async (style: VisualStyleId): Promise<Capture> => {
+  await sprites.load(style);
+  document.body.dataset['style'] = style;
+  for (let i = 0; i < 10; i++) {
+    render();
+    await frame();
+  }
+  // The Futuristic sheet and Modern inline SVG hull decode asynchronously
+  // after their first production-renderer frame.
+  await new Promise((resolve) => window.setTimeout(resolve, 700));
+  render();
+  return { dataUrl: canvas.toDataURL(), worldUnchanged: snapshot() === initialState };
+};
+probe.__productionPresentationRender = () => {
+  render();
+  return { width: canvas.width, height: canvas.height };
+};
+probe.__productionPresentationDispose = () => renderer.dispose();
+
+await sprites.load('retro');
+await frame();
+render();
+probe.__productionPresentationReady = true;

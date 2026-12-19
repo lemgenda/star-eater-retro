@@ -143,6 +143,60 @@ async function dialogsIn(page: Page, label: string, style: CheckedStyle): Promis
 }
 
 /** The game in one language: runtime in a normal context, axe in a CSP-bypassing one. */
+/** Browser captures from the production Renderer, using one pinned live World. */
+async function productionRenderer(browser: Browser): Promise<void> {
+  const label = 'production-renderer-presentation';
+  const dev = await createServer({ root, configFile: join(root, 'vite.config.ts'), logLevel: 'error', server: { host: '127.0.0.1', port: 0, strictPort: false } });
+  await dev.listen();
+  const address = dev.httpServer?.address();
+  if (address === null || typeof address === 'string' || address === undefined) throw new Error('Vite dev server did not expose a TCP port for the production renderer fixture.');
+  const origin = `http://127.0.0.1:${address.port}`;
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await context.newPage();
+  watch(page, label);
+  try {
+    await page.goto(`${origin}/tests/fixtures/production-presentation.html`, { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => (window as unknown as { __productionPresentationReady?: boolean }).__productionPresentationReady === true);
+    const outputs = new Set<string>();
+    const viewports = [
+      { name: 'desktop', width: 1440, height: 900 },
+      { name: 'tablet', width: 768, height: 1024 },
+      { name: 'mobile', width: 390, height: 844 },
+    ] as const;
+    for (const style of ['retro', 'modern', 'futuristic'] as const) {
+      const capture = await page.evaluate(async (nextStyle) => {
+        const probe = window as unknown as {
+          __productionPresentationSetStyle?: (value: string) => Promise<{ dataUrl: string; worldUnchanged: boolean }>;
+        };
+        if (probe.__productionPresentationSetStyle === undefined) throw new Error('Production presentation capture is not ready.');
+        return probe.__productionPresentationSetStyle(nextStyle);
+      }, style);
+      outputs.add(capture.dataUrl);
+      if (!capture.worldUnchanged) problems.push(`${label}: rendering ${style} mutated the pinned World state.`);
+      for (const viewport of viewports) {
+        await page.setViewportSize({ width: viewport.width, height: viewport.height });
+        await page.waitForTimeout(120);
+        const size = await page.evaluate(() => {
+          const probe = window as unknown as { __productionPresentationRender?: () => { width: number; height: number } };
+          return probe.__productionPresentationRender?.() ?? { width: 0, height: 0 };
+        });
+        if (size.width <= 0 || size.height <= 0) problems.push(`${label}: ${style} produced an empty canvas at ${viewport.name}.`);
+        await page.screenshot({ path: join(SHOTS, `production-renderer-${style}-${viewport.name}.png`) });
+      }
+    }
+    if (outputs.size !== 3) problems.push(`${label}: Retro, Modern and Futuristic did not produce three distinct renderer outputs.`);
+    await page.evaluate(() => {
+      const probe = window as unknown as { __productionPresentationDispose?: () => void };
+      probe.__productionPresentationDispose?.();
+    });
+  } catch (error) {
+    problems.push(`${label}: browser capture failed: ${error instanceof Error ? error.message : String(error)}`);
+  } finally {
+    await context.close();
+    await dev.close();
+  }
+}
+
 /** Browser smoke tests for the standalone asset-mapping sandbox. */
 async function sandbox(browser: Browser): Promise<void> {
   const label = 'sandbox/starship-sandbox.html';
@@ -1034,6 +1088,7 @@ try {
   if (origin === undefined) throw new Error('vite preview did not report a local URL.');
   await documents(browser, origin);
   await sandbox(browser);
+  await productionRenderer(browser);
   for (const locale of ['en-US', 'hr-HR']) await game(browser, origin, locale);
 } finally {
   await browser.close();
