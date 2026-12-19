@@ -231,6 +231,7 @@ These are completed focused regression scopes, not substitutes for A1–A8 or a 
 - [x] PRs #82 and #85: independent hull/shield orientation persistence and asymmetric mount-table round-trips through production appearance and local browser persistence.
 - [x] PR #86: downloadable workbench-config asymmetric mount-table round-trip.
 - [ ] Verify remaining asset assignments and per-preset mapper settings survive all round-trip paths.
+- [ ] Reconcile stale workbench/art documentation against the actual shared schema and runtime loader: `docs/architecture/ship-workbench.md` and the Futuristic section of `docs/assets/asset-generation-briefs.md` must describe the current one-top-down-WebP-sheet-per-design structure (six rows × ten tiers), canonical design IDs/aliases and current file assignments; remove obsolete three-view/top-left-right PNG instructions. Verify every statement against `shared/ship-appearance.ts`, `js/modules/render/futuristic-ship-sheets.ts` and the sandbox before marking complete.
 - [ ] Verify custom uploaded image assignments after import. Workbench JSON stores filenames/assignments, not image binary data; confirm the UI clearly requires the custom files to be uploaded again and that re-uploaded files reconnect to the intended assignments without resetting unrelated settings.
 - [ ] Verify all five standard Futuristic designs plus seasonal Santa through selection, save/restore, import/export and style switching. Do not infer Santa coverage from tests that enumerate only standard presets.
 
