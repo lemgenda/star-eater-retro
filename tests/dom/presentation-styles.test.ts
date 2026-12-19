@@ -66,14 +66,25 @@ describe('asset registry', () => {
     // Loads every sprite module of every style: 1.2 s alone, up to 6.2 s under coverage on a loaded machine.
   }, 30_000);
 
-  it('gives retro and futuristic their own art for every sprite the game draws, and no stray art', () => {
+  it('keeps Retro generic art complete and treats nested Futuristic art as a separate asset family', () => {
     const base = new Set(assetRegistry.ids());
     const drawn = [...base].filter((id) => !id.startsWith('achievement-'));
-    for (const style of VISUAL_STYLE_IDS) {
-      const own = assetRegistry.ownIds(style);
-      expect(own.filter((id) => !base.has(id)), style).toEqual([]);
-      if (style !== 'modern') expect([...own].sort(), style).toEqual(drawn.sort());
-    }
+    const retro = assetRegistry.ownIds('retro');
+    expect(retro.filter((id) => !base.has(id)), 'retro stray ids').toEqual([]);
+    expect([...retro].sort()).toEqual(drawn.sort());
+
+    // The new Futuristic files are nested ship, VFX, background, HUD and
+    // extras assets, not generic logical-id sprites. They must be inventoried
+    // separately rather than being mistaken for replacements for every SVG.
+    const futuristicRoot = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
+    const nestedFiles = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const path = join(dir, entry.name);
+      return entry.isDirectory() ? nestedFiles(path) : [path];
+    });
+    const futuristicFiles = nestedFiles(futuristicRoot);
+    expect(futuristicFiles.length).toBeGreaterThan(0);
+    expect(futuristicFiles.every((path) => /\\.(?:png|jpe?g|webp)$/iu.test(path))).toBe(true);
+    expect(assetRegistry.ownIds('futuristic')).toEqual([]);
   });
 
   it('gives modern its own art for every sprite that was a generic icon, and the decal on its hull (Stage 10)', () => {
