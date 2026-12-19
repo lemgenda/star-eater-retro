@@ -155,7 +155,7 @@ async function sandbox(browser: Browser): Promise<void> {
   watch(page, label);
   const captureMobile = async (filename: string): Promise<void> => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.evaluate(() => { window.scrollTo(0, 0); });
     await page.waitForTimeout(300);
     await page.screenshot({ path: join(SHOTS, filename) });
     await page.setViewportSize({ width: 1440, height: 1000 });
