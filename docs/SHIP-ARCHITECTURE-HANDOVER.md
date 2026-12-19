@@ -110,8 +110,8 @@ Progression columns are independent. Do not conflate component visibility, rank 
 9. Modern ship components and game objects must not acquire raster-image fallbacks. Modern decal output remains part of the shared SVG/component rendering; do not add a duplicate decal overlay.
 10. Retro HUD implementation should use canvas wherever practical while retaining accessible/semantic DOM controls where functionally required.
 11. Futuristic prepared-image HUD coverage includes buttons, meters, counters, panels and modal controls; it is not satisfied by image-backed backgrounds alone.
-10. Shield capacity/upgrade, current shield pool, sprite opacity, CSS fallback thickness, geometry and compositing are distinct concerns.
-11. Never treat asset existence, source-contract tests, unit tests, DOM tests, browser tests, screenshot/pixel-diff review and deployed-CDN smoke tests as interchangeable evidence.
+12. Shield capacity/upgrade, current shield pool, sprite opacity, CSS fallback thickness, geometry and compositing are distinct concerns.
+13. Never treat asset existence, source-contract tests, unit tests, DOM tests, browser tests, screenshot/pixel-diff review and deployed-CDN smoke tests as interchangeable evidence.
 
 ## 3. Evidence and completion policy
 
