@@ -307,6 +307,7 @@ The Futuristic F-1 hull designs, F-2 six-row modular sheets and F-3 49-file spri
 - [ ] **D-07 balance:** review representative natural-play telemetry to confirm mastery thresholds and realistic play-time estimates. Existing controlled telemetry fixtures validate measurement only, not natural unlock time or long-term balance.
 - [ ] **Mount marks A–F:** approve the final artwork mount marks or provide revised coordinates; reconcile approved artwork with configured mount anchors and visual review in A4/A5.
 - [ ] **Dual Laser wing-beam origin:** decide whether wing beams should originate at visual wing-tip mounts. This changes gameplay hit positions; do not implement a visual-only assumption as a simulation change.
+- [ ] **Shield colour rule:** explicitly confirm hull-coloured shield versus the former green default and reconcile the decision with the shared tint contract.
 - [ ] **Additional blaster mounts:** decide whether the additional mounts should fire; this affects weapon balance and score bounds.
 - [ ] **Futuristic3D.jpg reference:** locate the intended reference or formally accept the supplied replacement reference sheets; do not treat a missing reference as an implementation defect if the replacements are approved.
 - [ ] **Retro fractional pixel scaling and Exo 2 fallback:** review fractional scaling in Retro and the Exo 2 font fallback in Modern/Futuristic; record accepted behaviour or a reproducible defect before changing rendering/font logic.
