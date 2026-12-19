@@ -1030,7 +1030,11 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   await mockAdminAccount(axe, locale);
   const page = await play.newPage();
   watch(page, label);
+  const profileLoaded = page.waitForResponse((response) =>
+    response.url().endsWith('/api/v1/me/profile') && response.request().method() === 'GET' && response.status() === 200,
+  );
   await page.goto(origin, { waitUntil: 'networkidle' });
+  await profileLoaded;
   if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the intro dialog did not open`);
   await checkLinks(page, origin, label);
   for (const [button, dialog] of INTRO_DIALOGS) {
