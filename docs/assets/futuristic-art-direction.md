@@ -65,20 +65,22 @@ mount point lies on the hull.
   11 JPEG and 74 WebP), approximately 43.8 times the budget. The former 49
   top-level logical-ID sprites (556 KiB) were removed in commit `60775342`.
   The budget remains the recorded owner decision until explicitly changed.
-- **Loading.** The generic style registry only globs the top-level folder;
-  it currently registers zero Futuristic generic sprites. The six player/Xmas chassis sheets are loaded from
+- **Loading.** The generic style registry maps five nested boss and 16
+  enemy WebP files to their logical IDs. Other generic IDs still fall back
+  to base SVGs. The six player/Xmas chassis sheets load from
   `assets/images/styles/futuristic/ships/player/` and
   `assets/images/styles/futuristic/ships/xmas/` through
   `futuristic-ship-sheets.ts`; the sandbox uses the same files. The other
-  102 nested images are not yet loaded by gameplay. Verify access
-  gating and lazy-loading behavior for each new asset family before wiring
-  any of the large files into production.
+  81 nested images are not loaded by gameplay. Verify access gating and
+  lazy-loading behavior before wiring any of the large files into production.
 
 ## Combat Readability
 
-- **Enemy colour families stay.** Sprites are greyscale and the game
-  multiplies the gameplay colour on top (`sprite-cache.ts`), so teal,
-  silver, blue and pink still tell the enemy kind.
+- **Enemy colour families stay.** The newly integrated Futuristic enemy
+  variants are baked-colour WebP sprites; `sprite-cache.ts` preserves their
+  source colours rather than applying a second gameplay tint. Base fallback
+  art remains tinted. Teal, silver, blue and pink must remain distinct and
+  continue to communicate the enemy kind.
 - **Projectiles stand out.** Every enemy projectile colour keeps 3:1 or
   more against the arena background.
 - **No background detail at projectile brightness.** The Futuristic
