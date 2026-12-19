@@ -443,6 +443,19 @@ async function sandbox(browser: Browser): Promise<void> {
     await choose('chassisPreset', 'hunter');
     await waitForActiveSheets('hunter');
 
+    // Match the production 1/5/10 progression fixtures against the sandbox's
+    // own live ship presentation controls.
+    for (const rank of [1, 5, 10]) {
+      await setUpgrade('4. Core Ship Modules', 'hull', String(rank));
+      await setUpgrade('4. Core Ship Modules', 'shield', String(rank));
+      await setUpgrade('4. Core Ship Modules', 'engine', String(rank));
+      await setUpgrade('5. Projectile Weapon', 'projDmg', String(rank));
+      await setUpgrade('6. Beam Weapon', 'beamDmg', String(rank));
+      await setUpgrade('7. Ion Pulse', 'ionPower', String(rank));
+      await page.waitForTimeout(120);
+      await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-rank-' + String(rank) + '.png') });
+    }
+
     // Drone controls live inside a collapsed accordion; open it before using
     // the visible UI controls to isolate the shield-opacity test.
     // Use the starter single-nose beam for deterministic centre-line obstacle probes;
@@ -914,6 +927,10 @@ async function sandbox(browser: Browser): Promise<void> {
     check(modernSvg.markup.includes('#112233') && modernSvg.markup.includes('#445566'), 'Modern SVG should apply independent hull and decal colours.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-1.png') });
 
+    await setUpgrade('4. Core Ship Modules', 'hull', '5');
+    await openAccordion('1. Style, Colors & 0G Physics');
+    await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-5.png') });
+
     await page.locator('#hullColor').fill('#223344');
     await page.locator('#decalColor').fill('#667788');
     await setUpgrade('4. Core Ship Modules', 'hull', '10');
@@ -959,6 +976,15 @@ async function sandbox(browser: Browser): Promise<void> {
     await choose('visualStyle', '8bit');
     check(await hidden('chassisPresetRow'), 'Retro 8-Bit must hide the 3D chassis preset.');
     check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Retro 8-Bit must show hull and decal colours.');
+    for (const rank of [1, 5, 10]) {
+      await setUpgrade('4. Core Ship Modules', 'hull', String(rank));
+      await setUpgrade('4. Core Ship Modules', 'shield', String(rank));
+      await setUpgrade('4. Core Ship Modules', 'engine', String(rank));
+      await setUpgrade('5. Projectile Weapon', 'projDmg', String(rank));
+      await setUpgrade('6. Beam Weapon', 'beamDmg', String(rank));
+      await setUpgrade('7. Ion Pulse', 'ionPower', String(rank));
+      await page.screenshot({ path: join(SHOTS, 'sandbox-retro-rank-' + String(rank) + '.png') });
+    }
     await openAccordion('2. Asset Mapper & Auto-Center');
     await choose('orientation', 'up');
     await page.screenshot({ path: join(SHOTS, 'sandbox-retro-8bit.png') });
