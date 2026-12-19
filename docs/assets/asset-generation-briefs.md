@@ -68,8 +68,9 @@ modular rows, loaded by production and sandbox from `sandbox/assets/`.
 The 49 former top-level generic Futuristic sprites were removed in commit
 `60775342`, so generic entities now fall back to base SVGs. A separate
 108-file nested inventory was added under `assets/images/styles/futuristic/`
-(65.76 MiB: PNG/JPEG/WebP backgrounds, HUD, extras, ship art and VFX), but
-none of those nested paths has a discovered runtime reference. Their source,
+(65.76 MiB: PNG/JPEG/WebP backgrounds, HUD, extras, ship art and VFX), and the six player/Xmas chassis sheets are now used by production and
+sandbox. The other 102 nested images have no discovered runtime references.
+Their source,
 licence, dimensions, transparency, animation metadata and intended mappings
 remain under review. The previous 1.5 MiB art-pack budget is still recorded
 and the new inventory exceeds it by approximately 43.8×. Do not mark the new
