@@ -1041,7 +1041,12 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   }
   const nameInput = page.locator('#intro-name');
   if (await nameInput.isEnabled()) await nameInput.fill('TESTER');
-  await page.waitForFunction(() => document.body.dataset['style'] === 'retro');
+  await page.waitForFunction(() => {
+    const name = document.getElementById('intro-name') as HTMLInputElement | null;
+    const modern = document.getElementById('set-style-modern') as HTMLInputElement | null;
+    const futuristic = document.getElementById('set-style-futuristic') as HTMLInputElement | null;
+    return name?.value === 'BROWSERTEST' && modern?.disabled === false && futuristic?.disabled === false;
+  });
   for (const style of ['retro', 'modern', 'futuristic'] as const) {
     if (style !== 'retro') {
       await page.click('#intro-settings');
