@@ -162,9 +162,9 @@ This matrix records what current main source establishes. “Source confirmed”
 5. **The shared adapter boundary is not identical.** Production derives ShipLayer[] through shipLayers(world, look, style); sandbox derives it from local demo state through buildShipPresentation(...). Shared builders and painter calls are parity controls, but adapters and fallback paths still need case-by-case comparison.
 
 No production or sandbox code was changed as part of this source-level audit. No browser screenshot, pixel-diff, actual production playthrough, or complete visual sign-off has been performed. Do not mark A1 complete or proceed to A2 until remaining matrix cells, mismatch remediation and visual review are closed.
-  - [ ] Record mismatches with reproducible state, expected output, observed output and owning module; fix each mismatch with focused regression coverage.
-  - [ ] Verify actual game and sandbox rendering in browser for each style and representative viewport sizes. Keep visual observations separate from automated assertions.
-  - [ ] Close only after all three styles have a reviewed comparison record and all identified discrepancies are fixed or explicitly accepted as intentional.
+- [ ] Record mismatches with reproducible state, expected output, observed output and owning module; fix each mismatch with focused regression coverage.
+- [ ] Verify actual game and sandbox rendering in browser for each style and representative viewport sizes. Keep visual observations separate from automated assertions.
+- [ ] Close only after all three styles have a reviewed comparison record and all identified discrepancies are fixed or explicitly accepted as intentional.
 
 #### A2. Component visibility and tint/colour mapping
 
