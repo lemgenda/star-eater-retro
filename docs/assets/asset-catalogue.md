@@ -385,12 +385,12 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 | --- | --- | ---: | --- | --- | --- |
 | `assets/images/design/player-avatar.svg` | 640 × 640 viewBox | 960 B | CC-BY-4.0 | active | adapt |
 | `assets/images/design/player-decal.svg` | 640 × 640 viewBox | 196 B | project-owned | active | keep |
-| `assets/images/styles/futuristic/ships/player/comet_topdown.webp` | not measured | 107.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/player/hunter_topdown.webp` | not measured | 111.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/player/shadow_topdown.webp` | not measured | 134.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/player/striker_topdown.webp` | not measured | 140.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/player/thunder_topdown.webp` | not measured | 117.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/xmas/santa_topdown.webp` | not measured | 738.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/player/comet_topdown.webp` | not measured | 107.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/hunter_topdown.webp` | not measured | 111.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/shadow_topdown.webp` | not measured | 134.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/striker_topdown.webp` | not measured | 140.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/thunder_topdown.webp` | not measured | 117.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/xmas/santa_topdown.webp` | not measured | 738.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/player-avatar.webp` | 128 × 128 px | 4.0 KiB | project-owned | active | keep |
 | `assets/images/styles/modern/player-decal.webp` | 128 × 128 px | 1.2 KiB | project-owned | active | keep |
 | `assets/images/styles/retro/player-avatar.png` | 24 × 24 px | 333 B | project-owned | active | keep |
@@ -505,6 +505,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 ## Inventory notes
 
 - `asset-manifest.json` is authoritative and contains one entry per tracked file under `assets/`.
-- The 108 nested Futuristic files have verified paths and byte sizes, but dimensions, transparency, animation metadata, runtime usage, provenance and licence remain unverified.
+- The 108 nested Futuristic files have verified paths and byte sizes. Six player/Xmas chassis sheets are loaded by production and sandbox; dimensions, transparency, animation metadata, provenance and licence remain unverified.
 - The exact duplicates `vfx_cosmic_reality_warp (1).webp` and `vfx_proj_tieal.webp` are retained and flagged pending owner confirmation.
-- The nested Futuristic files are not generic logical-ID registry entries; see `asset-usage-map.md` for current runtime findings.
+- The remaining 102 nested Futuristic images are not yet integrated into runtime rendering; see `asset-usage-map.md`.
