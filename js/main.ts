@@ -62,6 +62,7 @@ import { SettingsModal } from './modules/ui/settings-modal.ts';
 import { StylePicker } from './modules/ui/style-picker.ts';
 import { StylePresenter } from './modules/app/style-presenter.ts';
 import type { World } from './modules/world/types.ts';
+import { shipLayers } from './modules/render/ship-layers.ts';
 import { detach } from './modules/core/detach.ts';
 
 function readConfig(): GameConfig | null {
@@ -269,6 +270,162 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       detach(cloud?.writer.gainToken({ ticket }, kind, world.run.playTime), 'cloud.gainTokenRejected');
     },
   });
+
+  // This world-state hook is compiled only into the dedicated browser-validation build.
+  // It is never enabled in production/deployment builds.
+  if (import.meta.env.VITE_BROWSER_TESTS === 'true') {
+    Object.defineProperty(window, '__STAR_EATER_BROWSER_TEST__', {
+      configurable: false,
+      value: {
+        setScenario(scenario: string) {
+          const world = session.world;
+          if (world === null) throw new Error('A browser test scenario requires an active run.');
+
+          world.run.mode = 'campaign';
+          world.player.thrust = 0;
+          world.player.braking = 0;
+          world.player.turnVelocity = 0;
+          world.player.sinceHit = world.config.rules.player.invulnerability;
+          world.player.invulnerable = 0;
+          world.player.glow = 0;
+          world.powers.shield.status = 'ready';
+          world.powers.shield.remaining = 0;
+          world.playerShots.length = 0;
+          world.run.components.structuralIntegrity = 0;
+          world.run.mastery.counters.blasterShots = 0;
+          world.run.mastery.counters.beamEnergy = 0;
+          world.run.mastery.counters.ionPulses = 0;
+          world.run.mastery.counters.shieldSeconds = 0;
+          world.run.mastery.counters.thrustSeconds = 0;
+          world.run.arsenal.blaster = false;
+          world.run.arsenal.bullets = 0;
+          world.run.arsenal.capacity = 0;
+          world.run.arsenal.cooldown = 0;
+          world.run.arsenal.alienLaser = false;
+          world.run.arsenal.energy = 0;
+          world.run.arsenal.energyCapacity = 0;
+          world.run.arsenal.beam.status = 'ready';
+          world.run.arsenal.beam.timer = 0;
+          world.run.arsenal.beam.dual = false;
+          world.run.arsenal.beam.powerDown = 0;
+          world.run.arsenal.beam.previousSegments.length = 0;
+
+          const addPlayerShot = (): void => {
+            const speed = 220;
+            world.playerShots.push({
+              id: world.nextId++,
+              pos: { ...world.player.pos },
+              vel: { x: Math.cos(world.player.facing) * speed, y: Math.sin(world.player.facing) * speed },
+              life: 3,
+              damage: 1,
+              dead: false,
+            });
+            world.run.arsenal.blaster = true;
+            world.run.arsenal.bullets = 1;
+            world.run.arsenal.capacity = 10;
+            world.run.arsenal.shotsFired += 1;
+            world.events.enqueue('weapon:fired', {
+              weapon: 'starBlaster',
+              pos: { ...world.player.pos },
+              angle: world.player.facing,
+            });
+          };
+
+          switch (scenario) {
+            case 'movement-thrust':
+              world.player.thrust = 1;
+              break;
+            case 'movement-brake':
+              world.player.braking = 1;
+              break;
+            case 'shield':
+              world.powers.shield.status = 'active';
+              world.powers.shield.remaining = 5;
+              world.events.enqueue('player:absorbed', { source: 'projectile' });
+              break;
+            case 'fire':
+              addPlayerShot();
+              break;
+            case 'beam':
+              world.run.mode = 'endless';
+              world.run.arsenal.alienLaser = true;
+              world.run.arsenal.energyCapacity = 100;
+              world.run.arsenal.energy = 100;
+              world.run.arsenal.beam.status = 'firing';
+              world.run.arsenal.beam.timer = 1;
+              world.events.enqueue('weapon:fired', {
+                weapon: 'noseBeam',
+                pos: { ...world.player.pos },
+                angle: world.player.facing,
+              });
+              break;
+            case 'damage':
+              world.player.sinceHit = 0;
+              world.player.invulnerable = world.config.rules.player.invulnerability;
+              world.player.glow = 1;
+              world.events.enqueue('player:hit', {
+                livesLeft: world.player.lives,
+                source: 'contact',
+                hullDestroyed: false,
+              });
+              break;
+            case 'progression': {
+              world.run.mode = 'endless';
+              world.run.components.structuralIntegrity = world.config.endless.components.structuralIntegrity.steps;
+              world.run.mastery.counters.blasterShots = 1_000_000_000;
+              world.run.mastery.counters.beamEnergy = 1_000_000_000;
+              world.run.mastery.counters.ionPulses = 1_000_000_000;
+              world.run.mastery.counters.shieldSeconds = 1_000_000_000;
+              world.run.mastery.counters.thrustSeconds = 1_000_000_000;
+              world.run.arsenal.blaster = true;
+              world.run.arsenal.bullets = 100;
+              world.run.arsenal.capacity = 100;
+              world.run.arsenal.alienLaser = true;
+              world.run.arsenal.energyCapacity = 100;
+              world.run.arsenal.energy = 100;
+              world.run.arsenal.beam.status = 'firing';
+              world.run.arsenal.beam.timer = 1;
+              world.run.arsenal.beam.dual = true;
+              world.player.thrust = 1;
+              world.powers.shield.status = 'active';
+              world.powers.shield.remaining = 5;
+              world.player.sinceHit = 0;
+              world.player.invulnerable = world.config.rules.player.invulnerability;
+              addPlayerShot();
+              world.events.enqueue('player:absorbed', { source: 'projectile' });
+              world.events.enqueue('player:hit', {
+                livesLeft: world.player.lives,
+                source: 'contact',
+                hullDestroyed: false,
+              });
+              break;
+            }
+            default:
+              throw new Error(`Unknown browser test scenario: ${scenario}`);
+          }
+
+          const layers = shipLayers(world, shipLook, styles.current);
+          return {
+            mode: world.run.mode,
+            thrust: world.player.thrust,
+            braking: world.player.braking,
+            shieldStatus: world.powers.shield.status,
+            shotCount: world.playerShots.length,
+            beamStatus: world.run.arsenal.beam.status,
+            hullHit: world.player.sinceHit < world.config.rules.player.invulnerability,
+            structuralIntegrity: world.run.components.structuralIntegrity,
+            layers: layers.map((layer) => ({
+              id: layer.id,
+              visible: layer.visible,
+              variation: layer.variation,
+              animation: layer.animation,
+              modules: layer.modules.map((module) => module.id),
+            })),
+          };
+        },
+      },
+    });
+  }
 
   const pauseSave = byId('pause-save', HTMLButtonElement);
   const renderPauseSave = (): void => {

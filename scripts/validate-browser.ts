@@ -1083,6 +1083,67 @@ async function productionStyles(browser: Browser, origin: string): Promise<void>
       return canvas !== null && canvas.width > 0 && canvas.height > 0;
     }, null, { timeout: 10000 });
     await page.waitForTimeout(1000);
+    await page.screenshot({ path: join(SHOTS, `production-${style}-desktop-default.png`) });
+
+    const scenarios = [
+      'movement-thrust',
+      'movement-brake',
+      'shield',
+      'fire',
+      'beam',
+      'damage',
+      'progression',
+    ] as const;
+    for (const scenario of scenarios) {
+      const snapshot = await page.evaluate((name) => {
+        const hooks = (window as unknown as {
+          __STAR_EATER_BROWSER_TEST__?: { setScenario: (scenario: string) => {
+            mode: string;
+            thrust: number;
+            braking: number;
+            shieldStatus: string;
+            shotCount: number;
+            beamStatus: string;
+            hullHit: boolean;
+            structuralIntegrity: number;
+            layers: Array<{ id: string; visible: boolean; variation: number; animation: string; modules: string[] }>;
+          } };
+        }).__STAR_EATER_BROWSER_TEST__;
+        if (hooks === undefined) throw new Error('The test-only production world hook is missing.');
+        return hooks.setScenario(name);
+      }, scenario);
+      const layer = (id: string) => snapshot.layers.find((item) => item.id === id);
+      if (scenario === 'movement-thrust' && (snapshot.thrust !== 1 || layer('engineGlow')?.visible !== true)) {
+        problems.push(`${label}: thrust scenario did not activate the engine presentation`);
+      }
+      if (scenario === 'movement-brake' && snapshot.braking !== 1) problems.push(`${label}: brake scenario was not applied`);
+      if (scenario === 'shield' && (snapshot.shieldStatus !== 'active' || layer('shield')?.visible !== true)) {
+        problems.push(`${label}: shield scenario did not activate the shield presentation`);
+      }
+      if (scenario === 'fire' && (snapshot.shotCount === 0 || layer('projectileWeapon')?.visible !== true)) {
+        problems.push(`${label}: StarBlaster fire scenario did not produce a live shot`);
+      }
+      if (scenario === 'beam' && (snapshot.mode !== 'endless' || snapshot.beamStatus !== 'firing' || layer('beamWeapon')?.visible !== true)) {
+        problems.push(`${label}: Nose Beam scenario did not activate the beam presentation`);
+      }
+      if (scenario === 'damage' && (snapshot.hullHit !== true || layer('hull')?.animation !== 'hit')) {
+        problems.push(`${label}: damage scenario did not activate the hull-hit presentation`);
+      }
+      if (scenario === 'progression') {
+        const projectile = layer('projectileWeapon');
+        const beam = layer('beamWeapon');
+        if (layer('hull')?.variation !== 10 || projectile?.variation !== 10 || beam?.variation !== 10) {
+          problems.push(`${label}: max-progression scenario did not reach rank 10 on hull and weapons`);
+        }
+        if (!projectile?.modules.includes('innerWingBlasters') || !projectile.modules.includes('thirdNoseBlaster')) {
+          problems.push(`${label}: max-progression scenario did not expose both blaster mount milestones`);
+        }
+        if (!beam?.modules.includes('wingTipLasers')) problems.push(`${label}: max-progression scenario did not expose wing-tip lasers`);
+      }
+      await page.waitForTimeout(300);
+      await page.screenshot({ path: join(SHOTS, `production-${style}-${scenario}.png`) });
+    }
+
     for (const viewport of viewports) {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await page.waitForTimeout(350);
@@ -1093,7 +1154,7 @@ async function productionStyles(browser: Browser, origin: string): Promise<void>
       if (!canvasSize.visible || canvasSize.width === 0 || canvasSize.height === 0) {
         problems.push(`${label}: game canvas is not visible at ${viewport.name} (${viewport.width}x${viewport.height})`);
       }
-      await page.screenshot({ path: join(SHOTS, `production-${style}-${viewport.name}-playing.png`) });
+      await page.screenshot({ path: join(SHOTS, `production-${style}-${viewport.name}-progression.png`) });
     }
     await page.click('#btn-pause');
     if (!(await opened(page, '#dlg-pause'))) problems.push(`${label}: the pause dialog did not open`);
