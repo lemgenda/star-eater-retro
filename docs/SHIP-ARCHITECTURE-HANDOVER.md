@@ -272,10 +272,6 @@ The Futuristic F-1 hull designs, F-2 six-row modular sheets and F-3 49-file styl
 - [ ] **Retro fractional pixel scaling and Exo 2 fallback:** review fractional scaling in Retro and the Exo 2 font fallback in Modern/Futuristic; record accepted behaviour or a reproducible defect before changing rendering/font logic.
 - [ ] **Dual wing-beam same-target overlap:** the current ship audit records that the design specification does not define whether overlapping wing-beam hits on one target stack. Obtain an explicit design decision or document the accepted policy; do not invent damage semantics.
 
-#### Release documentation
-
-- [ ] Determine whether the project has an established changelog/release-notes destination. If it does, update it for the completed release scope; if not, record that no release-note destination is defined rather than inventing one.
-
 ## 5. Merged work and evidence register
 
 The register is ordered numerically by PR number. It records merged work only; closed-unmerged PRs are excluded. The detail in each row is scoped to what that PR actually changed or tested. Current remaining work is defined only by Section 4.
