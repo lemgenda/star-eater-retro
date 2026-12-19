@@ -23,6 +23,7 @@ import { join } from 'node:path';
 import type { AxeResults } from 'axe-core';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 import { build, createServer, preview } from 'vite';
+import { FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/ship-presentation.ts';
 
 const root = join(import.meta.dirname, '..');
 const AXE = join(root, 'node_modules', 'axe-core', 'axe.min.js');
@@ -45,6 +46,11 @@ const STYLE_CHECKS = {
 type CheckedStyle = keyof typeof STYLE_CHECKS;
 
 const problems: string[] = [];
+const futuristicShieldIndex = FUTURISTIC_SHEET_LAYER_ORDER.findIndex((layer) => layer.id === 'shield');
+const futuristicHullIndex = FUTURISTIC_SHEET_LAYER_ORDER.findIndex((layer) => layer.id === 'hull');
+if (futuristicShieldIndex < 0 || futuristicHullIndex < 0 || futuristicShieldIndex > futuristicHullIndex) {
+  problems.push('Futuristic shield sprite must be composited behind the hull so the prepared hull sheet remains visible.');
+}
 
 /** Record runtime failures of a page under a label. */
 function watch(page: Page, label: string): void {
