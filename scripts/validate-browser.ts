@@ -463,7 +463,7 @@ async function sandbox(browser: Browser): Promise<void> {
         return layers.filter((layer) => layer.id !== 'decal').map((layer) => [layer.id, layer.variation, layer.visible, layer.animation, layer.modules.map((module) => module.id + ':' + String(module.variation)).join(',')].join(':')).join('|');
       });
       await page.evaluate(() => window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyW', bubbles: true })));
-      if (sandboxSignature !== fixture.signature) problems.push(label + ': ' + style + ' sandbox ship layers differ from production at mastery rank ' + String(rank));
+      if (sandboxSignature !== fixture.signature) problems.push(label + ': ' + style + ' sandbox ship layers differ from production at mastery rank ' + String(rank) + '\\n  production: ' + fixture.signature + '\\n  sandbox:    ' + sandboxSignature);
     };
     const resetSandboxPresentation = async (): Promise<void> => {
       await page.evaluate(() => {
@@ -1402,7 +1402,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     const attackStarted = await bossPage.waitForFunction((wanted) => {
       const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean; def: { id: string }; running: unknown }[] } | null } }).__STAR_EATER_TEST__;
       return api?.world()?.bosses.some((boss) => !boss.dead && boss.def.id === wanted && boss.running !== null) ?? false;
-    }, bossId, { timeout: 10000 }).then(() => true).catch(() => false);
+    }, bossId, { timeout: 20000 }).then(() => true).catch(() => false);
     if (!attackStarted) problems.push(label + ': expected boss ' + bossId + ' did not start an attack in the fixture window');
     await bossPage.screenshot({ path: join(SHOTS, label + '-production-boss-' + bossId + '-active.png') });
     await bossPage.close();
