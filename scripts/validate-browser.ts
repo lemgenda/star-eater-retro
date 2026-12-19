@@ -157,6 +157,21 @@ async function sandbox(browser: Browser): Promise<void> {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
   const page = await context.newPage();
   watch(page, label);
+  const captureViewports = async (name: string): Promise<void> => {
+    const original = page.viewportSize() ?? { width: 1440, height: 1000 };
+    const viewports = [
+      { name: 'desktop', width: 1440, height: 900 },
+      { name: 'tablet', width: 1024, height: 768 },
+      { name: 'mobile-landscape', width: 844, height: 390 },
+    ] as const;
+    for (const viewport of viewports) {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.waitForTimeout(250);
+      await page.screenshot({ path: join(SHOTS, `sandbox-${name}-${viewport.name}.png`) });
+    }
+    await page.setViewportSize(original);
+    await page.waitForTimeout(250);
+  };
   await page.addInitScript(() => {
     const target = window as unknown as {
       __sandboxCometLoadAttempts?: number;
@@ -524,6 +539,7 @@ async function sandbox(browser: Browser): Promise<void> {
     check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
     check(await hidden('hullColorRow') && await hidden('decalColorRow'), 'Futuristic 3D must hide editable hull and decal colours.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-hunter.png') });
+    await captureViewports('futuristic-hunter');
 
     // Each fixed Futuristic chassis owns its own orientation and mapper settings.
     const expected: Record<string, string> = { comet: 'down', hunter: 'down', shadow: 'down', striker: 'down', thunder: 'down' };
@@ -913,6 +929,7 @@ async function sandbox(browser: Browser): Promise<void> {
     modernSvg = await readModernSvg();
     check(modernSvg.markup.includes('#aabbcc') && !modernSvg.markup.includes('#667788'), 'Re-enabling decals should use the new colour, not stale artwork.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-2d.png') });
+    await captureViewports('modern');
 
     // Production PlayerPainter uses the seasonal Santa SVG for the Modern hull.
     // The sandbox must retain the selected chassis and show the same artwork.
@@ -935,6 +952,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await openAccordion('2. Asset Mapper & Auto-Center');
     await choose('orientation', 'up');
     await page.screenshot({ path: join(SHOTS, 'sandbox-retro-8bit.png') });
+    await captureViewports('retro');
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
     check((await page.locator('#visualStyle').inputValue()) === '8bit', 'visual style should persist after reload.');
