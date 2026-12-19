@@ -44,11 +44,15 @@ describe('the Futuristic style pack', () => {
 
   it.todo('Bring the integrated Futuristic payload back under 1.5 MiB or record an owner-approved budget change.');
 
-  it('is loaded on demand, and only Ace and above may show it', () => {
+  it('loads Futuristic gameplay sprites from nested paths on demand, and only Ace and above may show the style', () => {
     const registry = read('js', 'modules', 'render', 'asset-registry.ts');
-    const glob = /futuristic: import\.meta\.glob<string>\([^)]*\)/su.exec(registry)?.[0] ?? '';
-    expect(glob).toContain('styles/futuristic/');
+    const glob = /const futuristicShipFiles = import\.meta\.glob<string>\([^)]*\)/su.exec(registry)?.[0] ?? '';
+    expect(glob).toContain('styles/futuristic/ships/{bosses,enemies}/*/*.webp');
     expect(glob).not.toContain('eager');
+    const sheets = read('js', 'modules', 'render', 'futuristic-ship-sheets.ts');
+    expect(sheets).toContain('styles/futuristic/ships/player/*.webp');
+    expect(sheets).toContain('styles/futuristic/ships/xmas/*.webp');
+    expect(sheets).toContain('eager: true');
     expect(TIERS.filter((tier) => stylesFor(tier).includes('futuristic'))).toEqual(['ace', 'moderator', 'admin']);
   });
 });
