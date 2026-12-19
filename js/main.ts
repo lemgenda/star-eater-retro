@@ -274,10 +274,34 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   // This world-state hook is compiled only into the dedicated browser-validation build.
   // It is never enabled in production/deployment builds.
   if (import.meta.env.VITE_BROWSER_TESTS === 'true') {
+    const browserTestSnapshot = () => {
+      const world = session.world;
+      if (world === null) throw new Error('A browser test scenario requires an active run.');
+      const layers = shipLayers(world, shipLook, styles.current);
+      return {
+        mode: world.run.mode,
+        thrust: world.player.thrust,
+        braking: world.player.braking,
+        turnVelocity: world.player.turnVelocity,
+        facing: world.player.facing,
+        shieldStatus: world.powers.shield.status,
+        shotCount: world.playerShots.filter((shot) => !shot.dead).length,
+        beamStatus: world.run.arsenal.beam.status,
+        hullHit: world.player.sinceHit < world.config.rules.player.invulnerability,
+        structuralIntegrity: world.run.components.structuralIntegrity,
+        layers: layers.map((layer) => ({
+          id: layer.id,
+          visible: layer.visible,
+          variation: layer.variation,
+          animation: layer.animation,
+          modules: layer.modules.map((module) => module.id),
+        })),
+      };
+    };
     Object.defineProperty(window, '__STAR_EATER_BROWSER_TEST__', {
       configurable: false,
       value: {
-        setScenario(scenario: string) {
+        prepareScenario(scenario: string) {
           const world = session.world;
           if (world === null) throw new Error('A browser test scenario requires an active run.');
 
@@ -301,6 +325,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
           world.run.arsenal.bullets = 0;
           world.run.arsenal.capacity = 0;
           world.run.arsenal.cooldown = 0;
+          world.run.arsenal.shotsFired = 0;
           world.run.arsenal.alienLaser = false;
           world.run.arsenal.energy = 0;
           world.run.arsenal.energyCapacity = 0;
@@ -310,33 +335,12 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
           world.run.arsenal.beam.powerDown = 0;
           world.run.arsenal.beam.previousSegments.length = 0;
 
-          const addPlayerShot = (): void => {
-            const speed = 220;
-            world.playerShots.push({
-              id: world.nextId++,
-              pos: { ...world.player.pos },
-              vel: { x: Math.cos(world.player.facing) * speed, y: Math.sin(world.player.facing) * speed },
-              life: 3,
-              damage: 1,
-              dead: false,
-            });
-            world.run.arsenal.blaster = true;
-            world.run.arsenal.bullets = 1;
-            world.run.arsenal.capacity = 10;
-            world.run.arsenal.shotsFired += 1;
-            world.events.enqueue('weapon:fired', {
-              weapon: 'starBlaster',
-              pos: { ...world.player.pos },
-              angle: world.player.facing,
-            });
-          };
-
           switch (scenario) {
             case 'movement-thrust':
-              world.player.thrust = 1;
-              break;
             case 'movement-brake':
-              world.player.braking = 1;
+            case 'movement-left':
+            case 'movement-right':
+              // Playwright holds the real configured key for this state.
               break;
             case 'shield':
               world.powers.shield.status = 'active';
@@ -344,20 +348,15 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
               world.events.enqueue('player:absorbed', { source: 'projectile' });
               break;
             case 'fire':
-              addPlayerShot();
+              world.run.arsenal.blaster = true;
+              world.run.arsenal.bullets = 10;
+              world.run.arsenal.capacity = 10;
               break;
             case 'beam':
               world.run.mode = 'endless';
               world.run.arsenal.alienLaser = true;
               world.run.arsenal.energyCapacity = 100;
               world.run.arsenal.energy = 100;
-              world.run.arsenal.beam.status = 'firing';
-              world.run.arsenal.beam.timer = 1;
-              world.events.enqueue('weapon:fired', {
-                weapon: 'noseBeam',
-                pos: { ...world.player.pos },
-                angle: world.player.facing,
-              });
               break;
             case 'damage':
               world.player.sinceHit = 0;
@@ -369,7 +368,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
                 hullDestroyed: false,
               });
               break;
-            case 'progression': {
+            case 'progression':
               world.run.mode = 'endless';
               world.run.components.structuralIntegrity = world.config.endless.components.structuralIntegrity.steps;
               world.run.mastery.counters.blasterShots = 1_000_000_000;
@@ -383,46 +382,17 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
               world.run.arsenal.alienLaser = true;
               world.run.arsenal.energyCapacity = 100;
               world.run.arsenal.energy = 100;
-              world.run.arsenal.beam.status = 'firing';
-              world.run.arsenal.beam.timer = 1;
-              world.run.arsenal.beam.dual = true;
-              world.player.thrust = 1;
               world.powers.shield.status = 'active';
               world.powers.shield.remaining = 5;
               world.player.sinceHit = 0;
               world.player.invulnerable = world.config.rules.player.invulnerability;
-              addPlayerShot();
-              world.events.enqueue('player:absorbed', { source: 'projectile' });
-              world.events.enqueue('player:hit', {
-                livesLeft: world.player.lives,
-                source: 'contact',
-                hullDestroyed: false,
-              });
+              world.player.glow = 1;
               break;
-            }
             default:
               throw new Error(`Unknown browser test scenario: ${scenario}`);
           }
-
-          const layers = shipLayers(world, shipLook, styles.current);
-          return {
-            mode: world.run.mode,
-            thrust: world.player.thrust,
-            braking: world.player.braking,
-            shieldStatus: world.powers.shield.status,
-            shotCount: world.playerShots.length,
-            beamStatus: world.run.arsenal.beam.status,
-            hullHit: world.player.sinceHit < world.config.rules.player.invulnerability,
-            structuralIntegrity: world.run.components.structuralIntegrity,
-            layers: layers.map((layer) => ({
-              id: layer.id,
-              visible: layer.visible,
-              variation: layer.variation,
-              animation: layer.animation,
-              modules: layer.modules.map((module) => module.id),
-            })),
-          };
         },
+        inspect: browserTestSnapshot,
       },
     });
   }

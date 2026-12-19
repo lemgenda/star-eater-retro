@@ -1086,50 +1086,63 @@ async function productionStyles(browser: Browser, origin: string): Promise<void>
     await page.screenshot({ path: join(SHOTS, `production-${style}-desktop-default.png`) });
 
     const scenarios = [
-      'movement-thrust',
-      'movement-brake',
-      'shield',
-      'fire',
-      'beam',
-      'damage',
-      'progression',
+      { name: 'movement-thrust', keys: ['W'] },
+      { name: 'movement-brake', keys: ['S'] },
+      { name: 'movement-left', keys: ['A'] },
+      { name: 'movement-right', keys: ['D'] },
+      { name: 'shield', keys: [] },
+      { name: 'fire', keys: ['Space'] },
+      { name: 'beam', keys: ['F'] },
+      { name: 'damage', keys: [] },
+      { name: 'progression', keys: ['W', 'Space', 'F'] },
     ] as const;
     for (const scenario of scenarios) {
-      const snapshot = await page.evaluate((name) => {
+      await page.evaluate((name) => {
         const hooks = (window as unknown as {
-          __STAR_EATER_BROWSER_TEST__?: { setScenario: (scenario: string) => {
+          __STAR_EATER_BROWSER_TEST__?: { prepareScenario: (scenario: string) => void };
+        }).__STAR_EATER_BROWSER_TEST__;
+        if (hooks === undefined) throw new Error('The test-only production world hook is missing.');
+        hooks.prepareScenario(name);
+      }, scenario.name);
+      for (const key of scenario.keys) await page.keyboard.down(key);
+      await page.waitForTimeout(350);
+      const snapshot = await page.evaluate(() => {
+        const hooks = (window as unknown as {
+          __STAR_EATER_BROWSER_TEST__?: { inspect: () => {
             mode: string;
             thrust: number;
             braking: number;
+            turnVelocity: number;
             shieldStatus: string;
             shotCount: number;
             beamStatus: string;
             hullHit: boolean;
-            structuralIntegrity: number;
             layers: Array<{ id: string; visible: boolean; variation: number; animation: string; modules: string[] }>;
           } };
         }).__STAR_EATER_BROWSER_TEST__;
         if (hooks === undefined) throw new Error('The test-only production world hook is missing.');
-        return hooks.setScenario(name);
-      }, scenario);
+        return hooks.inspect();
+      });
       const layer = (id: string) => snapshot.layers.find((item) => item.id === id);
-      if (scenario === 'movement-thrust' && (snapshot.thrust !== 1 || layer('engineGlow')?.visible !== true)) {
-        problems.push(`${label}: thrust scenario did not activate the engine presentation`);
+      if (scenario.name === 'movement-thrust' && (snapshot.thrust <= 0 || layer('engineGlow')?.visible !== true)) {
+        problems.push(`${label}: W did not activate the engine presentation`);
       }
-      if (scenario === 'movement-brake' && snapshot.braking !== 1) problems.push(`${label}: brake scenario was not applied`);
-      if (scenario === 'shield' && (snapshot.shieldStatus !== 'active' || layer('shield')?.visible !== true)) {
+      if (scenario.name === 'movement-brake' && snapshot.braking <= 0) problems.push(`${label}: S did not activate the brake thrusters`);
+      if (scenario.name === 'movement-left' && snapshot.turnVelocity === 0) problems.push(`${label}: A did not steer the ship`);
+      if (scenario.name === 'movement-right' && snapshot.turnVelocity === 0) problems.push(`${label}: D did not steer the ship`);
+      if (scenario.name === 'shield' && (snapshot.shieldStatus !== 'active' || layer('shield')?.visible !== true)) {
         problems.push(`${label}: shield scenario did not activate the shield presentation`);
       }
-      if (scenario === 'fire' && (snapshot.shotCount === 0 || layer('projectileWeapon')?.visible !== true)) {
-        problems.push(`${label}: StarBlaster fire scenario did not produce a live shot`);
+      if (scenario.name === 'fire' && (snapshot.shotCount === 0 || layer('projectileWeapon')?.visible !== true)) {
+        problems.push(`${label}: Space did not produce a live StarBlaster shot`);
       }
-      if (scenario === 'beam' && (snapshot.mode !== 'endless' || snapshot.beamStatus !== 'firing' || layer('beamWeapon')?.visible !== true)) {
-        problems.push(`${label}: Nose Beam scenario did not activate the beam presentation`);
+      if (scenario.name === 'beam' && (snapshot.mode !== 'endless' || snapshot.beamStatus !== 'firing' || layer('beamWeapon')?.visible !== true)) {
+        problems.push(`${label}: F did not activate the Endless Nose Beam presentation`);
       }
-      if (scenario === 'damage' && (snapshot.hullHit !== true || layer('hull')?.animation !== 'hit')) {
+      if (scenario.name === 'damage' && (snapshot.hullHit !== true || layer('hull')?.animation !== 'hit')) {
         problems.push(`${label}: damage scenario did not activate the hull-hit presentation`);
       }
-      if (scenario === 'progression') {
+      if (scenario.name === 'progression') {
         const projectile = layer('projectileWeapon');
         const beam = layer('beamWeapon');
         if (layer('hull')?.variation !== 10 || projectile?.variation !== 10 || beam?.variation !== 10) {
@@ -1140,10 +1153,17 @@ async function productionStyles(browser: Browser, origin: string): Promise<void>
         }
         if (!beam?.modules.includes('wingTipLasers')) problems.push(`${label}: max-progression scenario did not expose wing-tip lasers`);
       }
-      await page.waitForTimeout(300);
-      await page.screenshot({ path: join(SHOTS, `production-${style}-${scenario}.png`) });
+      await page.screenshot({ path: join(SHOTS, `production-${style}-${scenario.name}.png`) });
+      for (const key of [...scenario.keys].reverse()) await page.keyboard.up(key);
     }
 
+    await page.evaluate(() => {
+      const hooks = (window as unknown as {
+        __STAR_EATER_BROWSER_TEST__?: { prepareScenario: (scenario: string) => void };
+      }).__STAR_EATER_BROWSER_TEST__;
+      hooks?.prepareScenario('progression');
+    });
+    for (const key of ['W', 'Space', 'F']) await page.keyboard.down(key);
     for (const viewport of viewports) {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await page.waitForTimeout(350);
@@ -1156,6 +1176,9 @@ async function productionStyles(browser: Browser, origin: string): Promise<void>
       }
       await page.screenshot({ path: join(SHOTS, `production-${style}-${viewport.name}-progression.png`) });
     }
+    for (const key of ['F', 'Space', 'W']) await page.keyboard.up(key);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.waitForTimeout(250);
     await page.click('#btn-pause');
     if (!(await opened(page, '#dlg-pause'))) problems.push(`${label}: the pause dialog did not open`);
     await page.screenshot({ path: join(SHOTS, `production-${style}-paused.png`) });
