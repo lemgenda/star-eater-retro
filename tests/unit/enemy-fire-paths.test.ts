@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { spawnBeam, spawnProjectile } from '../../js/modules/combat/spawn.ts';
+import { collect, spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
 import { projectileSystem } from '../../js/modules/combat/projectile-system.ts';
 import { spawnEnemyOfType } from '../../js/modules/enemies/director.ts';
 import { updateAttack } from '../../js/modules/enemies/attacks.ts';
@@ -105,6 +106,57 @@ describe('enemy projectile presentation', () => {
 });
 
 describe('enemy beam runtime and presentation', () => {
+  it('cancels a regular enemy beam immediately when Freeze is collected', () => {
+    const world = newWorld();
+    world.flow.phase = 'active';
+    const enemy = spawnEnemyOfType(world, 'beamShooter.teal', false);
+    enemy.pos = { x: world.player.pos.x - 100, y: world.player.pos.y };
+    enemy.attack.phase = 'idle';
+    enemy.attack.chosen = 'beam';
+    enemy.attack.cooldown = 0;
+    enemy.attack.tokenWait = 0;
+
+    expect(updateAttack(world, enemy, 0.01)).toBe(true);
+    const beam = world.beams[0];
+    if (beam === undefined) throw new Error('beam shooter did not create its telegraph beam');
+    expect(beam.dead).toBe(false);
+
+    collect(world, spawnCollectable(world, 'greenStar', world.player.pos));
+
+    expect(world.freeze).toBe(world.config.rules.powerups.freeze.duration);
+    expect(beam.dead).toBe(true);
+    expect(enemy.attack.phase).toBe('recover');
+  });
+
+  it('slows rather than cancels a boss-owned beam during Freeze', () => {
+    const world = newWorld({ startLevel: 45 });
+    const boss = world.bosses[0];
+    if (boss === undefined) throw new Error('expected a boss on level 45');
+    const beam = spawnBeam(world, {
+      kind: 'cosmicRay',
+      owner: boss.id,
+      ownerIsBoss: true,
+      origin: boss.pos,
+      angle: 0,
+      length: 420,
+      width: 14,
+      hitWidth: 18,
+      telegraph: 0,
+      active: 2,
+      spin: Math.PI,
+    });
+
+    collect(world, spawnCollectable(world, 'greenStar', world.player.pos));
+    expect(world.bossSlow).toBe(world.config.rules.powerups.freeze.duration);
+    expect(beam.dead).toBe(false);
+
+    projectileSystem.update(world, 0.2);
+
+    expect(beam.dead).toBe(false);
+    expect(beam.age).toBeCloseTo(0.2 * world.config.rules.powerups.freeze.bossSlow);
+    expect(beam.angle).toBeCloseTo(Math.PI * 0.2 * world.config.rules.powerups.freeze.bossSlow);
+  });
+
   it('starts a configured shooter beam, follows its owner, and ends when the owner disappears', () => {
     const world = newWorld();
     world.flow.phase = 'active';
