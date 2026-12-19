@@ -280,6 +280,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       const layers = shipLayers(world, shipLook, styles.current);
       return {
         mode: world.run.mode,
+        phase: world.flow.phase,
         thrust: world.player.thrust,
         braking: world.player.braking,
         turnVelocity: world.player.turnVelocity,

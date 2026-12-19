@@ -313,7 +313,7 @@ async function sandbox(browser: Browser): Promise<void> {
       const sheets = config.futuristic?.sheets ?? {};
       const assets = await Promise.all([...new Set(Object.values(sheets))].map(async (file) => ({
         file,
-        ok: (await fetch(`/sandbox/assets/${file}`)).ok,
+        ok: (await fetch(`/assets/images/styles/futuristic/${file}`)).ok,
       })));
       return { designs: Object.keys(sheets), sheets, assets, error: null };
     });
@@ -1042,6 +1042,14 @@ async function mockBrowserAccount(page: Page, style: CheckedStyle): Promise<void
       }),
     }),
   );
+  await page.route('**/__browser-test-api/v1/boards/**', (route) => {
+    const board = new URL(route.request().url()).pathname.split('/').pop() ?? 'campaign';
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ board, entries: [] }),
+    });
+  });
   await page.route('**/__browser-test-api/v1/runs', (route) => {
     const request = route.request().postDataJSON() as { mode?: 'campaign' | 'endless' };
     const mode = request.mode === 'endless' ? 'endless' : 'campaign';
@@ -1084,7 +1092,14 @@ async function productionStyles(browser: Browser, origin: string): Promise<void>
       const canvas = document.querySelector<HTMLCanvasElement>('#arena');
       return canvas !== null && canvas.width > 0 && canvas.height > 0;
     }, null, { timeout: 10000 });
-    await page.waitForTimeout(1000);
+    await page.waitForFunction(() => {
+      const hooks = (window as unknown as {
+        __STAR_EATER_BROWSER_TEST__?: { inspect: () => { phase: string } };
+      }).__STAR_EATER_BROWSER_TEST__;
+      const phase = hooks?.inspect().phase;
+      return phase === 'active' || phase === 'bossFight';
+    }, null, { timeout: 10000 });
+    await page.waitForTimeout(250);
     await page.screenshot({ path: join(SHOTS, `production-${style}-desktop-default.png`) });
 
     const scenarios = [
@@ -1112,6 +1127,7 @@ async function productionStyles(browser: Browser, origin: string): Promise<void>
         const hooks = (window as unknown as {
           __STAR_EATER_BROWSER_TEST__?: { inspect: () => {
             mode: string;
+            phase: string;
             thrust: number;
             braking: number;
             turnVelocity: number;
