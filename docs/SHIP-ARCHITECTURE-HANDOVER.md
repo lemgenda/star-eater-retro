@@ -236,9 +236,14 @@ These are completed focused regression scopes, not substitutes for A1–A8 or a 
 
 ### P2 — Visual and gameplay-facing verification (deferred)
 
-- [ ] Retro: confirm complete in-game hull colour application; CSS shield thickness against base HP/upgrade/depletion; shield-off/depleted/zero-capacity visuals and damage routing; full beam/Ion Pulse progression; remaining enemy effects.
-- [ ] Modern: review independent hull/decal colour and decal visibility in-game; shield/projectile colour and brightness; complete laser/Ion Pulse progression; component progression and mounts.
-- [ ] Futuristic: verify mounted projectile/beam artwork; decal and engine-glow tint/variation; seasonal Santa in-game; confirm obsolete three-view assets are not loaded.
+- [ ] **Retro:** confirm complete in-game hull colour application; CSS shield thickness against base HP/upgrade/depletion; shield-off/depleted/zero-capacity visuals and damage routing; full beam/Ion Pulse progression; remaining enemy effects.
+- [ ] **Retro HUD conformance:** audit every HUD surface and draw it on canvas wherever practical (icons, meters, counters, panels and decorative UI). Retain HTML/CSS only where required for semantic/accessibility behavior, text input, keyboard operation or robust controls; verify the result still has the pixelated arcade aesthetic.
+- [ ] **Modern:** review independent hull/decal colour and decal visibility in-game; shield/projectile colour and brightness; complete laser/Ion Pulse progression; component progression and mounts.
+- [ ] **Modern no-image conformance:** inventory all Modern ship, object, collectable, badge, background, HUD and effect rendering. Replace or remove any raster/prepared-image dependency; ship components and game objects must use Iconify SVG or pure CSS, and effects must use HTML/CSS or code. Verify no gradients and no image fallback path remains. Existing raster assets are not grandfathered in by the older asset brief.
+- [ ] **Futuristic:** verify mounted projectile/beam artwork; decal and engine-glow tint/variation; seasonal Santa in-game; confirm obsolete three-view assets are not loaded.
+- [ ] **Futuristic HUD coverage:** inventory every HUD and modal element, including buttons, meters, counters, panels and modal controls; verify each has the required prepared-image treatment in all relevant states and layouts. Background-only image coverage does not satisfy this requirement.
+- [ ] **Futuristic effects:** use prepared WebP sheets for major/complex effects; small transient effects may remain CSS/code-generated. Review actual output and do not commission sheets for exempt transient effects without a demonstrated visual need.
+- [ ] **Animation/cut-scene conformance:** verify all three styles keep animations and cut-scenes gameplay-like while using their own rendering technologies.
 - [ ] Verify changing ship style/design does not alter hitboxes, weapon balance, score bounds or simulation state; presentation-only differences must remain presentation-only.
 - [ ] Do not start until P1-A and P1-B are closed.
 
