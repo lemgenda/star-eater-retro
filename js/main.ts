@@ -290,8 +290,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       world.flow.timer = 0;
       world.player.lives = 1;
       world.player.health = { shield: 76, shieldMax: 100, shieldRegen: 2, hull: 82, hullMax: 100, contactGrace: 0 };
-      world.player.sinceHit = 0.2;
-      world.player.starPower = 5;
+      world.player.sinceHit = Infinity;
+      world.player.starPower = 0;
       world.player.thrust = 1;
       world.player.braking = 1;
       world.player.vel = { x: 65, y: -35 };
@@ -321,7 +321,13 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       }));
       world.purpleWaves = [{ origin: { x: center.x, y: center.y }, radius: 90, maxRadius: 180 }];
       world.spawners.radar = [{ pos: { x: center.x + 230, y: center.y - 170 }, timer: 2 }];
-      effects.burst({ x: center.x - 70, y: center.y + 20 }, '#ff8a1f', 18, 180, 5);
+      effects.particles.length = 0;
+      effects.rings.length = 0;
+      effects.popups.length = 0;
+      effects.flyers.length = 0;
+      effects.wrecks.length = 0;
+      effects.shake = 0;
+      effects.flash = 0;
       effects.ring({ x: center.x + 80, y: center.y - 20 }, '#7fd4ff', 12, 110, 0.8, 5);
       effects.popup({ x: center.x + 100, y: center.y + 100 }, '+250');
       effects.hitTint = 0.35;
