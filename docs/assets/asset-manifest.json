@@ -9549,7 +9549,10 @@
       "category": "bosses",
       "subcategory": "ships/bosses/biohazard-titan",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 500,
+        "height": 500
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9697,7 +9700,10 @@
       "category": "bosses",
       "subcategory": "ships/bosses/cosmic-horror",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 500,
+        "height": 500
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9953,7 +9959,10 @@
       "category": "bosses",
       "subcategory": "ships/bosses/meteor-commander",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 500,
+        "height": 500
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10101,7 +10110,10 @@
       "category": "bosses",
       "subcategory": "ships/bosses/skull-reaper",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 500,
+        "height": 500
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10249,7 +10261,10 @@
       "category": "bosses",
       "subcategory": "ships/bosses/the-machine",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 500,
+        "height": 500
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10397,7 +10412,10 @@
       "category": "enemies",
       "subcategory": "ships/enemies/beam-shooter",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 300,
+        "height": 300
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10437,7 +10455,10 @@
       "category": "enemies",
       "subcategory": "ships/enemies/beam-shooter",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 300,
+        "height": 300
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10477,7 +10498,10 @@
       "category": "enemies",
       "subcategory": "ships/enemies/beam-shooter",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 300,
+        "height": 300
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10517,7 +10541,10 @@
       "category": "enemies",
       "subcategory": "ships/enemies/beam-shooter",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 300,
+        "height": 300
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10701,7 +10728,10 @@
       "category": "enemies",
       "subcategory": "ships/enemies/destroyer",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 300,
+        "height": 300
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10741,7 +10771,10 @@
       "category": "enemies",
       "subcategory": "ships/enemies/destroyer",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 300,
+        "height": 300
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10781,7 +10814,10 @@
       "category": "enemies",
       "subcategory": "ships/enemies/destroyer",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 300,
+        "height": 300
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -10821,7 +10857,10 @@
       "category": "enemies",
       "subcategory": "ships/enemies/destroyer",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 300,
+        "height": 300
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11149,7 +11188,10 @@
       "category": "enemies",
       "subcategory": "ships/enemies/rammer",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 300,
+        "height": 300
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11189,7 +11231,10 @@
       "category": "enemies",
       "subcategory": "ships/enemies/rammer",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 300,
+        "height": 300
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11229,7 +11274,10 @@
       "category": "enemies",
       "subcategory": "ships/enemies/rammer",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 300,
+        "height": 300
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11269,7 +11317,10 @@
       "category": "enemies",
       "subcategory": "ships/enemies/rammer",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 300,
+        "height": 300
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11309,7 +11360,10 @@
       "category": "enemies",
       "subcategory": "ships/enemies/shooter",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 300,
+        "height": 300
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11349,7 +11403,10 @@
       "category": "enemies",
       "subcategory": "ships/enemies/shooter",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 300,
+        "height": 300
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11389,7 +11446,10 @@
       "category": "enemies",
       "subcategory": "ships/enemies/shooter",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 300,
+        "height": 300
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11429,7 +11489,10 @@
       "category": "enemies",
       "subcategory": "ships/enemies/shooter",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 300,
+        "height": 300
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11613,7 +11676,10 @@
       "category": "player-ship",
       "subcategory": "ships/player",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1279,
+        "height": 768
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11653,7 +11719,10 @@
       "category": "player-ship",
       "subcategory": "ships/player",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1279,
+        "height": 768
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -11779,7 +11848,10 @@
       "category": "player-ship",
       "subcategory": "ships/player",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1279,
+        "height": 768
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
