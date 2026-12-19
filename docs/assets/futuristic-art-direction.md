@@ -62,9 +62,12 @@ mount point lies on the hull.
 
 - **Budget: 1.5 MiB** for `assets/images/styles/futuristic/`, agreed in
   the Stage 11 report. The 108 nested images now occupy 65.76 MiB (23 PNG,
-  11 JPEG and 74 WebP), approximately 43.8 times the budget. The former 49
-  top-level logical-ID sprites (556 KiB) were removed in commit `60775342`.
-  The budget remains the recorded owner decision until explicitly changed.
+  11 JPEG and 74 WebP), approximately 43.8 times the budget. The 27 assets
+  currently loaded for player chassis, bosses and enemies total 1.68 MiB,
+  about 0.18 MiB above the recorded cap; the other 64.08 MiB is not loaded
+  by gameplay. The former 49 top-level logical-ID sprites (556 KiB) were
+  removed in commit `60775342`. The 1.5 MiB budget remains the recorded
+  owner decision until explicitly changed.
 - **Loading.** The generic style registry maps five nested boss and 16
   enemy WebP files to their logical IDs. Other generic IDs still fall back
   to base SVGs. The six player/Xmas chassis sheets load from
