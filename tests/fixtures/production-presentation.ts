@@ -53,16 +53,20 @@ const snapshot = (): string => JSON.stringify({
   bosses: world.bosses,
 });
 const initialState = snapshot();
-const sprites = new SpriteCache();
-const effects = new Effects();
+let renderer: Renderer | null = null;
 const look = () => ({ hull: '#d9a441', decal: '#f4f4f4', futuristicDesign: 'hunter' as const });
-const renderer = new Renderer(canvas, sprites, effects, look);
-const render = (): void => renderer.render(world, 0.5, 1 / 60);
+const render = (): void => {
+  if (renderer === null) throw new Error('Production renderer is not initialised.');
+  renderer.render(world, 0.5, 1 / 60);
+};
 const frame = (): Promise<void> => new Promise((resolve) => requestAnimationFrame(() => resolve()));
 const probe = window as PresentationProbe;
 
 probe.__productionPresentationSetStyle = async (style: VisualStyleId): Promise<Capture> => {
+  renderer?.dispose();
+  const sprites = new SpriteCache();
   await sprites.load(style);
+  renderer = new Renderer(canvas, sprites, new Effects(), look);
   document.body.dataset['style'] = style;
   for (let i = 0; i < 10; i++) {
     render();
@@ -78,9 +82,7 @@ probe.__productionPresentationRender = () => {
   render();
   return { width: canvas.width, height: canvas.height };
 };
-probe.__productionPresentationDispose = () => renderer.dispose();
+probe.__productionPresentationDispose = () => renderer?.dispose();
 
-await sprites.load('retro');
 await frame();
-render();
 probe.__productionPresentationReady = true;

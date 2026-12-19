@@ -7,14 +7,13 @@
  *   dialogs open and close, a run starts, pauses and quits to the title);
  * - accessibility: axe-core (WCAG 2.2 A and AA, best practices) on every
  *   page and dialog, including colour contrast, which needs a real layout;
- * - the styles' page themes (Stages 9 to 11): the axe pass runs with
- *   Reduce motion on, first in Retro, the style a signed-out player sees
- *   (square corners, no dialog text below the pixel font's native 8 px),
- *   then again in Modern and in Futuristic, set on the page because they
- *   need a Pilot or Ace account (rounded corners, Exo 2 loaded, no dialog
- *   text below 12 px). Every dialog in each style is saved as a
- *   screenshot under
- *   `test-results/browser-gate/`.
+ * - style themes: the axe pass checks dialogs in Retro, Modern and
+ *   Futuristic. These are page-theme checks, not claims that the account-
+ *   gated live app was switched to those styles;
+ * - production renderer: one pinned World is drawn through the actual
+ *   Renderer in all three styles at desktop, tablet and mobile viewports.
+ *   The gate asserts rendering does not mutate simulation state and saves
+ *   every scene under `test-results/browser-gate/`.
  *
  * Needs a prior `npm run build` and a Playwright Chromium
  * (`npx playwright install chromium`). Prints each problem and exits 1.
@@ -142,7 +141,6 @@ async function dialogsIn(page: Page, label: string, style: CheckedStyle): Promis
   }
 }
 
-/** The game in one language: runtime in a normal context, axe in a CSP-bypassing one. */
 /** Browser captures from the production Renderer, using one pinned live World. */
 async function productionRenderer(browser: Browser): Promise<void> {
   const label = 'production-renderer-presentation';
@@ -1022,6 +1020,7 @@ async function sandbox(browser: Browser): Promise<void> {
   }
 }
 
+/** The game in one language: runtime in a normal context, axe in a CSP-bypassing one. */
 async function game(browser: Browser, origin: string, locale: string): Promise<void> {
   const label = `index.html (${locale})`;
   const contexts: BrowserContext[] = [
