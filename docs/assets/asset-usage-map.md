@@ -2,8 +2,8 @@
 
 # Asset Usage Map
 
-Runtime loading and presentation paths verified against the branch source on
-2026-12-16. The file-level source of truth is `asset-manifest.json`; this
+Runtime loading and presentation paths rechecked against the branch source on
+2026-12-19. The file-level source of truth is `asset-manifest.json`; this
 document describes how those files are loaded, selected and drawn.
 
 ## Sprite assets
@@ -33,17 +33,44 @@ document describes how those files are loaded, selected and drawn.
 
 The registry resolves these folders only for the active visual style:
 
-| Style | Files | Runtime folder |
+| Style | Generic registry files | Runtime folder / status |
 | --- | ---: | --- |
 | Retro | 49 | `assets/images/styles/retro/` |
 | Modern | 32 | `assets/images/styles/modern/` |
-| Futuristic | 49 | `assets/images/styles/futuristic/` |
+| Futuristic | 0 | No top-level generic logical-ID files; 108 nested images are inventoried separately |
 
-The sets contain style-specific enemies, bosses, projectiles, collectables,
-player-ship art and enemy-weapon artwork as recorded in the manifest. The
-registry uses the logical filename (without extension) to replace the base
-sprite one asset at a time. Missing style-specific IDs fall back to the base
-set, so an incomplete style pack does not create missing sprites.
+The generic registry uses the logical filename (without extension) to replace
+the base sprite one asset at a time. Retro and Modern have the counts above.
+The 49 former top-level Futuristic logical-ID sprites were removed in commit
+`60775342`; the nested image inventory is not registered by the generic glob.
+Consequently Futuristic generic game entities currently fall back to the base
+SVG art. This is a confirmed gap against the approved Futuristic WebP object-art
+contract, not proof of visual parity.
+
+
+## Nested Futuristic image inventory — not yet integrated
+
+The 108 files added under `assets/images/styles/futuristic/` are tracked in
+the manifest, but source inspection found no runtime references to their
+nested paths. Their groups are:
+
+- 17 background images (spawnable objects, tiled layers and untiled maps);
+- 8 extras sheets (radar, markers, orbital objects, resources, selectors and
+  faction ship sheets);
+- 9 HUD sheets/images;
+- 23 boss images and boss VFX;
+- 32 enemy images and enemy beam/projectile VFX;
+- 8 player ship/weapon VFX images;
+- 6 explosion VFX images;
+- 5 seasonal Santa ship/VFX images.
+
+The generic asset registry only globs the top level of the Futuristic folder;
+the dedicated player chassis loader reads the separate `sandbox/assets/
+` folders. The new nested inventory is therefore not currently loaded by
+production or sandbox gameplay. All 108 entries have unknown runtime use,
+dimensions/transparency/animation metadata and original provenance/licence;
+they are marked for review. The two exact duplicate files are flagged in the
+manifest and retained pending owner confirmation.
 
 ## Achievement badge icons
 
@@ -78,6 +105,8 @@ set, so an incomplete style pack does not create missing sprites.
 - HUD and control SVGs are referenced by HTML image elements in
   `index.html`; the sound toggle swaps its on/off image in
   `js/modules/app/settings-presenter.ts`.
+- The nine nested Futuristic HUD images are currently inventory-only; the
+  shared production HUD and sandbox telemetry do not load them.
 - Branding files are referenced by the document metadata, app UI and
   supporting account/legal surfaces. Their individual references are listed
   in the manifest.
