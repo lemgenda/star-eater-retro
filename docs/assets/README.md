@@ -75,10 +75,12 @@ files infringe anyone's rights. See `asset-licensing.md` for the
 separate owner actions.
 
 The `assets/` manifest has no video, 3D model, shader or material files.
-The nested Futuristic style directory inventories its background, HUD,
-extras, ship, enemy, boss and effect sheets. The six player top-down sheets
-are loaded by production and sandbox; the other 102 files remain under
-runtime-mapping review, and their presence does not imply production loading.
+The nested Futuristic style directory inventories 108 files (65.76 MiB):
+backgrounds, HUD, extras, ship, enemy, boss and effect sheets. The six player
+top-down sheets are loaded by production and sandbox; the other 102 files
+remain under runtime-mapping review, and their presence does not imply
+production loading. This exceeds the legacy 1.5 MiB art-pack budget; owner
+review is required before treating that budget as current or removing assets.
 Music is synthesised; no music file exists.
 
 ## Style Art

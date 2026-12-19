@@ -11709,8 +11709,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.boss-cosmic-horror",
@@ -11753,8 +11753,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.boss-meteor-commander",
@@ -11797,8 +11797,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.boss-skull-reaper",
@@ -11841,8 +11841,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.boss-the-machine",
@@ -11885,8 +11885,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.collectable-azure-bomb",
@@ -11929,8 +11929,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.collectable-blue-star",
@@ -11973,8 +11973,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.collectable-gold-star",
@@ -12017,8 +12017,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.collectable-green-star",
@@ -12061,8 +12061,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.collectable-purple-star",
@@ -12105,8 +12105,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.collectable-red-rocket",
@@ -12149,8 +12149,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.enemy-beam-shooter-blue",
@@ -12193,8 +12193,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.enemy-beam-shooter-pink",
@@ -12237,8 +12237,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.enemy-beam-shooter-silver",
@@ -12281,8 +12281,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.enemy-beam-shooter-teal",
@@ -12325,8 +12325,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.enemy-destroyer-blue",
@@ -12369,8 +12369,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.enemy-destroyer-pink",
@@ -12413,8 +12413,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.enemy-destroyer-silver",
@@ -12457,8 +12457,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.enemy-destroyer-teal",
@@ -12501,8 +12501,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.enemy-rammer-blue",
@@ -12545,8 +12545,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.enemy-rammer-pink",
@@ -12589,8 +12589,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.enemy-rammer-silver",
@@ -12633,8 +12633,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.enemy-rammer-teal",
@@ -12677,8 +12677,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.enemy-shooter-blue",
@@ -12721,8 +12721,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.enemy-shooter-pink",
@@ -12765,8 +12765,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.enemy-shooter-silver",
@@ -12809,8 +12809,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.enemy-shooter-teal",
@@ -12853,8 +12853,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.player-avatar",
@@ -12896,8 +12896,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.player-decal",
@@ -12939,8 +12939,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.projectile-big-meteor",
@@ -12982,8 +12982,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.projectile-burst",
@@ -13025,8 +13025,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.modern.projectile-meteor",
@@ -13068,8 +13068,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "replacementStatus": "adapt",
+      "notes": "Legacy Modern raster sprite still loaded by the generic registry. The approved Modern contract requires Iconify SVG or pure CSS only; replace the raster consumer and remove this image from active runtime use. Do not generate additional Modern raster art."
     },
     {
       "id": "images.player-avatar",
