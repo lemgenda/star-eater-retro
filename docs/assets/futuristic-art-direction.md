@@ -49,21 +49,29 @@ mount point lies on the hull.
   (`futuristic()`): height fields from the shapes in `designs.py`,
   lit as above, with grooves, rim and bloom. Art from a 3D package or
   an artist replaces a file one at a time under the same id.
-- **Format.** Greyscale lossless WebP with alpha; animation as a
-  horizontal sprite sheet of equal frames.
-- **No 3D tool here.** No 3D package is installed in this project, so
-  the parts that need one (F-1 to F-5) are briefs until the owner
-  supplies art.
+- **Target format.** Greyscale lossless WebP with alpha for game sprites;
+  animation as a horizontal sprite sheet of equal frames. Small transient
+  effects may be CSS/code-generated under the approved style contract.
+- **Current nested inventory differs from this target.** The 108 files added
+  on 2026-12-19 include PNG, JPEG and WebP assets. Their dimensions, atlas
+  layouts, transparency, animation metadata, provenance and licence have
+  not yet been verified. They are inventoried but not integrated into the
+  game or sandbox rendering paths.
 
 ## Budget and Loading
 
 - **Budget: 1.5 MiB** for `assets/images/styles/futuristic/`, agreed in
-  the Stage 11 report. Today the 49 sprites take 556 KiB. A test fails
-  above the budget.
-- **Loading.** The files are fetched only when the Futuristic style is
-  shown (`import.meta.glob` without `eager`), and only Ace players and
-  above may show it (`stylesFor`). Tourists and Pilots never download
-  them.
+  the Stage 11 report. The 108 nested images now occupy 65.76 MiB (23 PNG,
+  11 JPEG and 74 WebP), approximately 43.8 times the budget. The former 49
+  top-level logical-ID sprites (556 KiB) were removed in commit `60775342`.
+  The budget remains the recorded owner decision until explicitly changed.
+- **Loading.** The generic style registry only globs the top-level folder;
+  it currently registers zero Futuristic generic sprites. The new nested
+  images are not loaded by production or sandbox gameplay. The separate
+  player chassis sheets are loaded from `sandbox/assets/player/` and
+  `sandbox/assets/xmas/` through `futuristic-ship-sheets.ts`. Verify access
+  gating and lazy-loading behavior for each new asset family before wiring
+  any of the large files into production.
 
 ## Combat Readability
 
@@ -75,6 +83,9 @@ mount point lies on the hull.
 - **No background detail at projectile brightness.** The Futuristic
   theme dims the starfield to 40 % (`css/components/style-futuristic.css`),
   so the whitest star at its brightest twinkle stays at least 1.5:1
-  darker than the dimmest projectile. Both rules are tested.
+  darker than the dimmest projectile. Existing rules are tested for the
+  previous generated sprite set; the new nested background and projectile
+  images have not been assessed against them.
 - **Glows do not hide hits.** Bloom stays inside the sprite canvas and
-  under 85 % opacity, so a projectile over a ship is still seen.
+  under 85 % opacity, so a projectile over a ship is still seen. The new
+  VFX sheets need frame-by-frame contrast and overlap review before use.
