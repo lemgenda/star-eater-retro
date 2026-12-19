@@ -74,7 +74,7 @@ top-level Futuristic sprite pack is absent from the current tree.
 |---|---|---|
 |Player hull and design|Six canonical WebP sheets|F-1 configured; review|
 |Modular ship layers|Six rows, ten tiers per design|F-2 done; verify mounts|
-|Nested enemies/bosses|Images inventoried; runtime unknown|F-3 integration and review open|
+|Nested enemies/bosses|Images inventoried; runtime unknown|F-3 open|
 |`explosion-<small,large>`|Code particles and rings|F-4 optional new flipbooks|
 |Skill effects|Code rings and beams|F-5 review; add art for identified gaps|
 |`background-arena`|Dimmed CSS starfield|F-6 optional background artwork|
