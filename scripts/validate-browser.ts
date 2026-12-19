@@ -219,7 +219,7 @@ async function sandbox(browser: Browser): Promise<void> {
     const shieldTarget = window as unknown as {
       __sandboxShieldStrokes?: Array<{ radius: number; width: number; alpha: number; color: string; shadowBlur: number }>;
     };
-    proto.arc = function (x: number, y: number, radius: number, ...args: number[]) {
+    proto.arc = function (x: number, y: number, radius: number, ...args: unknown[]) {
       arcRadii.set(this, radius);
       Reflect.apply(arc, this, [x, y, radius, ...args]);
     };
