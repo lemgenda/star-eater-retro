@@ -11,6 +11,7 @@ function bossWorld() {
   const world = newWorld();
   world.flow.phase = 'bossFight';
   const def = world.config.bossOrder[0];
+  if (def === undefined) throw new Error('first boss definition is missing');
   const boss = createBoss(world, def, false, 0, 1);
   return { world, boss };
 }
