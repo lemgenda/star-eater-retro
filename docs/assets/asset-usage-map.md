@@ -2,50 +2,73 @@
 
 # Asset Usage Map
 
-Runtime loading and presentation paths verified against the branch source on
-2026-12-16. The file-level source of truth is `asset-manifest.json`; this
-document describes how those files are loaded, selected and drawn.
+Runtime map snapshot: 2026-12-19. The file-level source of truth is
+`asset-manifest.json`; this document describes what is actually loaded,
+what is only inventoried and what remains unverified.
 
-## Sprite assets
+## Sprite Assets
 
 ### Base sprite set: `assets/images/design/*.svg`
 
 - **Inventory:** 59 files, including the ten project-owned achievement
   emblems and the shared logical sprite set.
 - **Registry:** `js/modules/render/asset-registry.ts` eagerly registers the
-  base SVG URLs and registers style-specific files through separate Vite
-  globs.
+  base SVG URLs and registers direct-child style files through separate
+  Vite globs.
 - **Loading:** `SpriteCache.load(style)` resolves the active style's URLs
   through `AssetRegistry.resolve(style)`, clears old image and tint caches,
   then decodes the resolved sprite set. A style-specific file overrides the
-  base file for the same logical ID; IDs without an override fall back to the
-  base art.
+  base file for the same logical ID; IDs without an override fall back to
+  the base art.
 - **Tinting:** `SpriteCache.get(name, colour, size)` creates and caches a
   canvas raster keyed by sprite, colour and pixel size. Base single-colour
   SVGs use source-in tinting; style-owned shaded artwork uses multiply plus
   destination-in, preserving its light and shadow.
 - **References:** collectable, enemy, boss and achievement IDs come from the
   JSON data files; projectile and player sprite IDs are also used by render
-  modules. See each manifest entry's `usageReferences` for the recorded
+  modules. See each manifest entry's `usageReferences` for recorded
   code/data references.
 
-### Style-specific sprite sets
+### Generic style-specific sprite sets
 
-The registry resolves these folders only for the active visual style:
-
-| Style | Files | Runtime folder |
+| Style | Direct files | Runtime folder |
 | --- | ---: | --- |
 | Retro | 49 | `assets/images/styles/retro/` |
 | Modern | 32 | `assets/images/styles/modern/` |
-| Futuristic | 49 | `assets/images/styles/futuristic/` |
+| Futuristic | 0 | `assets/images/styles/futuristic/` |
 
-The sets contain style-specific enemies, bosses, projectiles, collectables,
-player-ship art and enemy-weapon artwork as recorded in the manifest. The
-registry uses the logical filename (without extension) to replace the base
-sprite one asset at a time. Missing style-specific IDs fall back to the base
-set, so an incomplete style pack does not create missing sprites.
+The registry's Vite glob is direct-child only, not recursive. Modern's 32
+WebP files are still loaded today, but they are legacy raster assets and
+conflict with the approved Modern SVG/CSS-only contract. They must be
+replaced by Iconify SVG or pure CSS and removed from the active registry.
+Futuristic's zero direct files means generic Futuristic IDs currently fall
+back to the base sprite set; the nested Futuristic collection is not loaded
+by this registry.
 
-## Achievement badge icons
+## Nested Futuristic Asset Collection
+
+- **Inventory:** 108 files, 65.76 MiB, under
+  `assets/images/styles/futuristic/`: 17 backgrounds, 17 HUD/radar and
+  supporting-extra files, and 74 ship/enemy/boss/projectile/effect files.
+- **Player sheets:** six top-down WebP sheets (Comet, Hunter, Shadow,
+  Striker, Thunder and seasonal Santa) are loaded by production and sandbox
+  from the same canonical directory. `data/ship-appearance.json` stores
+  paths under `ships/player/` and `ships/xmas/`.
+- **Production:** `js/modules/render/futuristic-ship-sheets.ts` resolves
+  `assets/images/styles/futuristic/ships/player/*.webp` and
+  `ships/xmas/*.webp`; the sheet layout is ten columns by six rows.
+- **Sandbox:** `sandbox/starship-sandbox.html` resolves the same configured
+  paths through `../assets/images/styles/futuristic/`. It retains a separate
+  processed-image cache and fallback path.
+- **Not yet mapped:** the remaining 102 files comprise 101 entries marked
+  `needs_review` and one exact duplicate. Background, HUD, extras,
+  enemy/boss, projectile and effect assets must each be traced to a real
+  consumer or explicitly classified as unused. The manifest does not imply
+  that they are loaded.
+- **Budget:** the current folder is 65.76 MiB, exceeding the legacy 1.5 MiB
+  budget. Owner approval or a measured compression plan is required.
+
+## Achievement Badge Icons
 
 - The ten in-game achievement emblems under
   `assets/images/design/achievement-*.svg` are part of the sprite registry
@@ -57,32 +80,21 @@ set, so an incomplete style pack does not create missing sprites.
   marked `needs-licence` in the manifest and require owner confirmation or
   replacement. This is separate from the ten project-owned in-game emblems.
 
-## Futuristic player ship sheets
+## HUD, Controls and Branding
 
-- Production loads the PNG files in `sandbox/assets/*.png` through
-  `js/modules/render/futuristic-ship-sheets.ts`; this separate sandbox
-  directory is not included in the 325-file `assets/` manifest total.
-- Four fixed designs are supported: White/Gunmetal, Black/Gold,
-  Blue/Orange and Cherry/Chrome.
-- Each design has top-down, left-bank and right-bank views (12 production
-  sheets total). A sheet contains ten columns (visual upgrade tiers) and six
-  rows: hull, shield, engine, projectile weapon, beam weapon and ion core.
-- The loader decodes a selected design's three views, removes transparent
-  background pixels, calculates the occupied grid and per-cell centres, then
-  draws the selected row/column through `drawFuturisticSheetLayer`.
-- Sheet orientation is applied to the hull element; the Black shield's
-  separate 180-degree correction is handled independently.
-
-## HUD, controls and branding
-
-- HUD and control SVGs are referenced by HTML image elements in
-  `index.html`; the sound toggle swaps its on/off image in
-  `js/modules/app/settings-presenter.ts`.
-- Branding files are referenced by the document metadata, app UI and
-  supporting account/legal surfaces. Their individual references are listed
-  in the manifest.
-- Decorative HUD images use text labels for their meaning; they do not
-  replace the accessible text.
+- Production gameplay HUD is DOM-driven in `js/modules/ui/hud.ts`, with
+  HTML elements and SVG file icons supplied by `index.html`.
+- Retro's approved contract is canvas-first; the current DOM HUD is a
+  documented implementation gap, not a completed canvas HUD.
+- Modern's approved HUD is HTML/CSS with Iconify SVG icons; no raster art
+  should be introduced.
+- Futuristic requires prepared image elements for every HUD component,
+  including buttons, meters, counters, panels and modal controls. The nested
+  Futuristic HUD assets are catalogued but not yet wired into the production
+  HUD.
+- Branding files are referenced by document metadata, app UI and supporting
+  account/legal surfaces. Their individual references are listed in the
+  manifest. Decorative HUD images must retain accessible text labels.
 
 ## Fonts
 
@@ -93,21 +105,21 @@ set, so an incomplete style pack does not create missing sprites.
 - The readable-font preference switches applicable UI text to the system
   readable face through the `--font-readable` token.
 
-## Recorded sound effects
+## Recorded Sound Effects
 
 - **Inventory:** 25 sound stems, each in Opus, AAC/M4A and MP3 (75 files).
-- **Map:** `data/sounds.json` defines the supported sound IDs, file stems,
-  gain/voice limits and format ladder.
+- **Map:** `data/sounds.json` defines supported sound IDs, file stems,
+  gain/voice limits and the format ladder.
 - **Loader:** `js/modules/audio/sfx/sample-bank.ts` bundles all formats with
   a Vite glob, chooses the first browser-supported format in the configured
   ladder (Opus, M4A, MP3), fetches and decodes that format.
 - **Fallback:** `js/modules/audio/sfx/patches.ts` defines synthesised patches
   for every sound ID. A missing, loading or failed recording uses its patch.
-- The recorded files have no licence/provenance evidence in the manifest;
-  all 75 remain an owner review item. This is a provenance issue, not a
-  determination of infringement.
+- The recorded files have no licence/provenance evidence; all 75 remain an
+  owner review item. This is a provenance issue, not a determination of
+  infringement.
 
-## Synthesised music and effects
+## Synthesised Music and Effects
 
 - Music is generated by the Web Audio music engine from `data/music.json`
   and the modules under `js/modules/audio/music/`; it does not depend on
@@ -117,7 +129,7 @@ set, so an incomplete style pack does not create missing sprites.
 - Thrust-loop synthesis and audio routing are implemented in the SFX audio
   modules. See the source modules for scheduling and playback details.
 
-## Code-drawn gameplay presentation
+## Code-Drawn Gameplay Presentation
 
 These elements are produced by render code rather than individual image
 files. Their style treatment is implemented by the renderer and painter
@@ -136,10 +148,10 @@ modules:
 | Rare markers and Endless fallback cues | `js/modules/render/arena-cues.ts` |
 | HUD, menus and dialogs | `index.html`, `css/components/` |
 
-## By game mode
+## By Game Mode
 
 Campaign and Endless share the core sprite, ship, enemy, boss, projectile,
 HUD, badge, branding and audio systems. Endless additionally exposes its
-progression-dependent collectables and modular ship upgrades; the actual
-availability of an item is driven by game configuration and progression
-logic, not by whether its asset file is bundled.
+progression-dependent collectables and modular ship upgrades; availability
+is driven by game configuration and progression logic, not by whether an
+asset file is bundled.
