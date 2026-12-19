@@ -28,6 +28,22 @@ describe('boss Freeze runtime parity', () => {
     expect(boss.cooldown).toBeCloseTo(0.15);
   });
 
+
+  it('preserves an in-progress boss attack and advances its scheduler at 50 percent', () => {
+    const { world, boss } = bossWorld();
+    boss.cooldown = 0;
+    bossSystem.update(world, 0.01);
+    const running = boss.running;
+    if (running === null) throw new Error('boss attack did not start');
+
+    const startTimer = running.timer;
+    world.bossSlow = 3;
+    bossSystem.update(world, 0.2);
+
+    expect(boss.running).toBe(running);
+    expect(running.timer - startTimer).toBeCloseTo(0.1);
+  });
+
   it('slows boss-owned Black Hole pull force along with its age', () => {
     const { world, boss } = bossWorld();
     const center = { x: world.config.rules.arena.width / 2, y: world.config.rules.arena.height * 0.55 };
