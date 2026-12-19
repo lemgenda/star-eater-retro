@@ -273,7 +273,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
 
   // This world-state hook is compiled only into the dedicated browser-validation build.
   // It is never enabled in production/deployment builds.
-  if (import.meta.env.VITE_BROWSER_TESTS === 'true') {
+  if (import.meta.env['VITE_BROWSER_TESTS'] === 'true') {
     const browserTestSnapshot = () => {
       const world = session.world;
       if (world === null) throw new Error('A browser test scenario requires an active run.');
