@@ -77,13 +77,13 @@ describe('asset registry', () => {
     }
   });
 
-  it('gives modern its own art for every sprite that was a generic icon, and the decal on its hull (Stage 10)', () => {
+  it('tracks the 32 legacy Modern raster sprites pending SVG/CSS migration', () => {
     const own = new Set(assetRegistry.ownIds('modern'));
     const icons = assetRegistry
       .ids()
       .filter((id) => /^(player|enemy|boss|projectile)-/u.test(id) || /^collectable-(gold|green|blue|purple)-star$|^collectable-(red-rocket|azure-bomb)$/u.test(id));
     expect(icons).toHaveLength(32);
-    expect([...own].sort()).toEqual(icons.sort());
+    expect([...own].sort()).toEqual([...icons].sort());
   });
 
   it('starts on the default style', () => {
