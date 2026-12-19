@@ -27,6 +27,7 @@ and clean outlines. The UI uses Exo 2.
 
 Still needed:
 
+<!-- markdownlint-disable MD013 -->
 |Id|Placeholder today|Brief|
 |---|---|---|
 |`ship-layer-<layer>-<1..10>`|Code-drawn modules|M-1|
@@ -64,17 +65,20 @@ Still needed:
 The current Futuristic player chassis implementation uses five standard
 designs (Comet, Hunter, Shadow, Striker and Thunder) plus seasonal Santa.
 Each is a single top-down WebP sheet with ten upgrade columns and six
-modular rows, loaded by production and sandbox from `assets/images/styles/futuristic/ships/player/` and `ships/xmas/`. Byte-identical copies remain under `sandbox/assets/`.
+modular rows. Production and sandbox load them from
+`assets/images/styles/futuristic/ships/player/` and `ships/xmas/`.
+Byte-identical copies remain under `sandbox/assets/`.
 The 49 former top-level generic Futuristic sprites were removed in commit
 `60775342`, so generic entities now fall back to base SVGs. A separate
 108-file nested inventory was added under `assets/images/styles/futuristic/`
-(65.76 MiB: PNG/JPEG/WebP backgrounds, HUD, extras, ship art and VFX), and the six player/Xmas chassis sheets are now used by production and
-sandbox. The other 81 nested images have no discovered gameplay references.
-Their source,
-licence, dimensions, transparency, animation metadata and intended mappings
-remain under review. The previous 1.5 MiB art-pack budget is still recorded
-and the new inventory exceeds it by approximately 43.8×. Do not mark the new
-art integrated or F-3/F-4/F-5/F-6 complete based on file presence alone.
+(65.76 MiB: PNG/JPEG/WebP backgrounds, HUD, extras, ship art and VFX).
+The six player/Xmas chassis sheets are now used by production and sandbox.
+The other 81 nested images have no discovered gameplay references. Their
+source, licence, dimensions, transparency, animation metadata and intended
+mappings remain under review. The previous 1.5 MiB art-pack budget is still
+recorded, and the new inventory exceeds it by approximately 43.8×. Do not
+mark the new art integrated or F-3/F-4/F-5/F-6 complete based on file presence
+alone.
 
 |Id|Placeholder today|Brief|
 |---|---|---|
@@ -84,6 +88,7 @@ art integrated or F-3/F-4/F-5/F-6 complete based on file presence alone.
 |Explosions|Six nested WebP files exist; frame metadata unknown|F-4 not integrated; inspect frame layout, timing and reduce-motion behavior|
 |Skill effects|Nested boss/enemy/player VFX files exist; not referenced|F-5 not integrated; classify major vs small transient effects and wire with tests|
 |Background|17 nested background images exist; not referenced|F-6 not integrated; inspect atlas layouts, compression, contrast and loading budget|
+<!-- markdownlint-enable MD013 -->
 
 - **F-1, hull.** Implemented as five standard designs plus seasonal Santa
   in single top-down WebP sheets loaded by `FuturisticShipSheets` and
