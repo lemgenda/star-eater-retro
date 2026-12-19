@@ -353,6 +353,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       enumerable: false,
       value: {
         world: () => session.world,
+        spriteAvailable: (name: string, color: string, size: number) => sprites.get(name, color, size) !== null,
+        enemySpriteStatus: () => session.world?.config.enemiesByIndex.map((def) => ({ id: def.id, loaded: sprites.get(def.sprite, def.color, def.size) !== null })) ?? [],
         applyFixture,
         pause: () => { session.pause(); },
         resume: () => { session.resume(); },
