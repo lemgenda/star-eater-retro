@@ -27,6 +27,7 @@ describe('big meteor split lifecycle', () => {
     expect(children.map((child) => child.kind)).toEqual(['meteor', 'meteor', 'meteor']);
     expect(children.every((child) => child.fromBoss)).toBe(true);
     expect(children.every((child) => child.pos.x === parent.pos.x && child.pos.y === parent.pos.y)).toBe(true);
+    expect(children.every((child) => child.age === 0)).toBe(true);
     const childAngles = children.map((child) => Math.atan2(child.vel.y, child.vel.x));
     expect(childAngles[0]).toBeCloseTo(-Math.PI / 3);
     expect(childAngles[1]).toBeCloseTo(0);
