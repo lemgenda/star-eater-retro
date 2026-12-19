@@ -283,8 +283,8 @@ This section reconciles the older `MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`
 The older Modern M-1 through M-5 briefs prescribe image assets or image-sheet effects and are superseded wherever they conflict with the definitive style contract in Section 2. They are **not** approval to generate Modern raster art.
 
 - [ ] **Modern M-1 (redefined):** replace the proposed five raster ship-layer families with Iconify SVG or pure-CSS ship-component rendering and ten progression variations where the design requires them. No additional images.
-- [ ] **Modern M-2 (superseded):** do not generate the proposed arena background images. Keep the Modern background in CSS/code unless the owner explicitly changes the no-additional-images rule.
-- [ ] **Modern M-3 (superseded):** do not generate explosion flipbooks. Implement Modern effects with HTML/CSS or code.
+- [ ] **Modern M-2 (superseded):** do not generate the proposed arena background images. Keep the Modern background CSS-based unless the owner explicitly changes the no-additional-images rule.
+- [ ] **Modern M-3 (superseded):** do not generate explosion flipbooks. Implement Modern effects with HTML/CSS only.
 - [ ] **Modern M-4 (redefined):** audit the 17 collectables and ensure each Modern rendering is Iconify SVG or pure CSS; no raster artwork.
 - [ ] **Modern M-5 (redefined):** audit achievement badges and ensure Modern presentation uses Iconify SVG or pure CSS; no raster artwork.
 - [ ] **Modern existing-asset migration:** inspect the current 32-file Modern style pack and every runtime reference. Identify and remove/replace any raster-image dependency that violates the approved contract; update the manifest, style-asset matrix and relevant documentation to reflect the SVG/CSS implementation. Do not mark this complete until runtime references and browser output are verified.
