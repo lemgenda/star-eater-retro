@@ -17,7 +17,7 @@
 - **Latest `main` push validation:** Pages [#50451559970](https://github.com/lemgenda/star-eater-retro/actions/runs/50451559970) and cPanel [#50451559980](https://github.com/lemgenda/star-eater-retro/actions/runs/50451559980) failed on `60775342ba3e12f34d6666b23191f76fa9374cfa`; `npm run check` exposed the obsolete generic Futuristic registry expectation and the manifest's 49 stale/108 missing asset paths. The current A1 branch addresses those inventory/test failures; exact-head CI is still required.
 - **Current audit phase:** P1-A — production/sandbox runtime and weapon parity. P1-A remains open. P1-B, P2, P3 and P4 are not the active workstream.
 - **Immediate next task:** P1-A / Workstream A / item 1 — complete the cross-style audit of actual production and sandbox output for Retro, Modern and Futuristic. Do not start item 2 until item 1 is closed with evidence.
-- **Active implementation branch:** `feature/a1-runtime-audit`, created from `60775342ba3e12f34d6666b23191f76fa9374cfa`. Inventory/test reconciliation is in progress; no PR has been opened yet. Do not merge on the user's behalf.
+- **Active implementation branch:** `feature/a1-runtime-audit`, created from `60775342ba3e12f34d6666b23191f76fa9374cfa`. Draft PR [#171](https://github.com/lemgenda/star-eater-retro/pull/171) is open and remains not ready to merge. The branch now reconciles the 384-file manifest, routes six chassis sheets through shared production/sandbox paths, maps 21 boss/enemy sprites, and aligns the Futuristic shield fallback painter. The remaining 81 nested images, Modern/Retro style-contract mismatches, complete state tracing and visual review remain open. Do not merge on the user's behalf.
 
 ### What PR #167 actually closed
 
