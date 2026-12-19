@@ -65,7 +65,7 @@ const styles = new StylePresenter({
   saveDevice: (style) => {
     selectedStyle = style;
   },
-  saveProfile: async () => {},
+  saveProfile: () => Promise.resolve(),
 });
 const look = () => ({ hull: '#d9a441', decal: '#f4f4f4', futuristicDesign: 'hunter' as const });
 const render = (): void => {
