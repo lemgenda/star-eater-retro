@@ -7,17 +7,16 @@
  *   dialogs open and close, a run starts, pauses and quits to the title);
  * - accessibility: axe-core (WCAG 2.2 A and AA, best practices) on every
  *   page and dialog, including colour contrast, which needs a real layout;
- * - the styles' page themes (Stages 9 to 11): the axe pass runs with
- *   Reduce motion on, first in Retro, the style a signed-out player sees
- *   (square corners, no dialog text below the pixel font's native 8 px),
- *   then again in Modern and in Futuristic, set on the page because they
- *   need a Pilot or Ace account (rounded corners, Exo 2 loaded, no dialog
- *   text below 12 px). Every dialog in each style is saved as a
- *   screenshot under
+ * - style themes and actual gameplay: a browser-test build supplies a mocked
+ *   admin account so the production style picker can select Retro, Modern
+ *   and Futuristic. Gameplay is captured at desktop (1280×800) and mobile
+ *   (390×844) viewports for both locales. The axe pass also checks the
+ *   style-specific dialog themes and saves screenshots under
  *   `test-results/browser-gate/`.
  *
- * Needs a prior `npm run build` and a Playwright Chromium
- * (`npx playwright install chromium`). Prints each problem and exits 1.
+ * Builds a dedicated browser-test bundle with a same-origin mocked account
+ * API and requires Playwright Chromium (`npx playwright install chromium`).
+ * Prints each problem and exits 1.
  */
 import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
