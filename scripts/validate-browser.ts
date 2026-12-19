@@ -1098,7 +1098,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the intro did not return after ${dialog}`);
   }
   const nameInput = page.locator('#intro-name');
-  if (await nameInput.isEnabled()) await nameInput.fill('TESTER');
+  if (await nameInput.isEditable()) await nameInput.fill('TESTER');
   await page.waitForFunction(() => {
     const name = document.getElementById('intro-name') as HTMLInputElement | null;
     const modern = document.getElementById('set-style-modern') as HTMLInputElement | null;
