@@ -58,10 +58,10 @@ maintained separately).
 | Usage status | Files | Note |
 | --- | ---: | --- |
 | active | 241 | Loaded and shown or played |
-| needs_review | 108 | Runtime use not yet verified |
+| needs_review | 106 | Runtime use not yet verified |
 | referenced | 32 | See the manifest |
 | unused | 2 | See the manifest |
-| duplicate | 1 | See the manifest |
+| duplicate | 3 | Exact duplicate content; retained pending owner review |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
@@ -79,32 +79,33 @@ The `assets/` manifest now includes the Futuristic image inventory, including ba
 
 ## Style Art
 
-`assets/images/styles/retro/` (PNG pixel art),
-`assets/images/styles/modern/` (lossless WebP renders) and
-`assets/images/styles/futuristic/` holds the new Futuristic image inventory (WebP, PNG and JPEG), including nested backgrounds, HUD, extras, ship art and effects. The original top-level logical-id sprite set remains separate. Retro and Futuristic have dedicated
-player hull and decal, 16 enemies, 5 bosses, 3 projectiles and 23
-collectables each. Modern has its own hull and decal, 16 enemies, 5 bosses,
-3 projectiles and 6 collectables.
+`assets/images/styles/retro/` contains the project-generated PNG pixel-art
+sprite set. `assets/images/styles/modern/` contains the project-generated
+lossless WebP sprite set. Both use the generic logical-id registry.
 
-The original Retro and Futuristic sprite sets and the Modern set were
-made for this project by `tooling/sprite-art/`:
+`assets/images/styles/futuristic/` now contains 108 nested images: 17
+backgrounds, 8 extras, 9 HUD images, boss and enemy art, player/Xmas ship
+art, and VFX. These files are inventoried separately; they are not generic
+logical-id registry entries. The old 49 top-level Futuristic logical-id
+sprites were removed by the asset update. As a result, the generic
+Futuristic registry currently falls back to the base design SVGs. This is
+a known presentation gap, not evidence that the nested images are already
+used by gameplay. The existing six-layer player chassis sheets remain in
+`sandbox/assets/` and are loaded by the dedicated Futuristic ship-sheet
+loader.
 
-- `designs.py` describes each sprite once, as shapes in a 100-unit box
-  (ships point along +x, bosses face down, pickups stand upright).
-- `render.py` renders Retro as pixel art on a 24, 32 or 48 pixel grid
-  with five grey levels and a dark outline; Futuristic as bevelled, lit
-  metal with panel grooves and glowing lights; and Modern with flat cel
-  shading, three light bands and a clean outline.
+The original Retro and Modern sprite sets were made for this project by
+`tooling/sprite-art/`:
+
+- `designs.py` describes each sprite once, as shapes in a 100-unit box.
+- `render.py` renders Retro as pixel art and Modern with flat cel shading.
 - `sheet.py` draws a tinted preview sheet of the generated sets.
 
 Run them with Python 3 and `numpy`, `scipy` and `Pillow`:
 `python tooling/sprite-art/render.py <out-dir>`, then copy the
-appropriate style folder into `assets/images/styles/` and update the
-manifest.
+appropriate Retro or Modern style folder into `assets/images/styles/`
+and update the manifest.
 
-The art is greyscale on purpose where gameplay tinting is used.
-`SpriteCache` multiplies the gameplay colour onto it, so enemy colour
-families and pickup colours keep their meaning in every style (spec 9).
 Achievement badges are UI, not sprites, and have no style sets.
 
 ## Reference Material
