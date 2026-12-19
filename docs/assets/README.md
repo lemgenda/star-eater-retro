@@ -42,17 +42,17 @@ Update the manifest in the same commit as any asset change.
 | Enemies                     |    64 | Four kinds x four colours across four sets |
 | Menus and modals            |    42 | 32 badge icons and 10 achievement badges |
 | Bosses                      |    20 | Five bosses across four sets |
-| HUD and gameplay UI         |    26 | 13 Font Awesome, 3 drawn here; 10 Futuristic sheets |
+| HUD and gameplay UI         |    26 | 13 Font Awesome, 3 drawn here; 10 Futuristic HUD/radar assets |
 | Fonts                       |     9 | Press Start 2P, Exo 2 and licence files |
-| Enemy weapons               |    32 | Existing weapon art and Futuristic attack/effect sheets |
+| Enemy weapons               |    32 | Existing weapon art and Futuristic attack/effect assets |
 | Player ship                 |    12 | Existing hull/decal and six Futuristic hulls |
-| Projectiles                 |    11 | Existing projectiles and Futuristic projectile sheets |
+| Projectiles                 |    11 | Existing projectiles and Futuristic projectile assets |
 | Branding                    |     4 | Logo, favicon, touch and app icons |
 | Backgrounds and environments |    17 | Futuristic background layers and spawnable objects |
-| Other media                 |     7 | Futuristic extras and supporting sheets |
-| Explosions and impacts      |     6 | Futuristic explosion sprite sheets |
+| Other media                 |     7 | Futuristic extras and supporting assets |
+| Explosions and impacts      |     6 | Futuristic explosion assets; frame metadata pending |
 | Shield and energy effects   |     1 | Futuristic Ion Core effect |
-| Player weapons              |     6 | Player and seasonal weapon/effect sheets |
+| Player weapons              |     6 | Player and seasonal weapon/effect assets |
 
 | Usage status | Files | Note                                      |
 | ------------ | ----- | ----------------------------------------- |
@@ -60,7 +60,7 @@ Update the manifest in the same commit as any asset change.
 | referenced   | 32    | Achievement badge icons                   |
 | duplicate    | 2     | `hud-top-star.svg` and one exact duplicate Futuristic VFX sheet |
 | unused       | 2     | Retained files; see the manifest          |
-| needs_review | 101   | Remaining Futuristic sheets pending runtime mapping |
+| needs_review | 101   | Remaining Futuristic assets pending runtime mapping |
 
 | Licence       | Files | Note                                                   |
 | ------------- | ----- | ------------------------------------------------------ |
@@ -86,16 +86,17 @@ Music is synthesised; no music file exists.
 ## Style Art
 
 `assets/images/styles/retro/` (PNG pixel art) and
-`assets/images/styles/modern/` (lossless WebP renders) contain generic
+`assets/images/styles/modern/` (legacy lossless WebP renders) contain generic
 per-sprite art loaded by the style asset registry under the base logical
 sprite IDs. The Futuristic directory is a separate, nested asset collection:
 17 background assets, 10 HUD/radar assets, 7 supporting extras, six player
-hulls, 16 enemy hull variants, five boss hulls, eight enemy projectile sheets,
-26 boss/enemy attack-effect sheets, six player weapon/effect sheets, six
-explosion sheets and one Ion Core effect. The six player top-down sheets are
-loaded by production and sandbox from this directory. The remaining 102 files
-are inventoried separately, with one exact duplicate and the rest pending
-runtime mapping. All 108 still require owner confirmation of source/licensing.
+top-down sheets, 16 enemy hull variants, five boss hulls, eight enemy
+projectile assets, 26 boss/enemy attack-effect assets, six player
+weapon/effect assets, six explosion assets and one Ion Core effect. The six
+player top-down sheets are loaded by production and sandbox from this
+directory. The remaining 102 files are inventoried separately, with one exact
+duplicate and the rest pending runtime mapping. Their frame counts and timing
+are not assumed. All 108 still require owner confirmation of source/licensing.
 
 `tooling/sprite-art/` generates the generic Retro and Modern sprite sets:
 
@@ -114,6 +115,11 @@ and update the manifest.
 The generated generic sprite art is greyscale where gameplay tinting is
 used. `SpriteCache` multiplies gameplay colour onto those sprites, so
 enemy colour families and pickup colours keep their meaning (spec 9).
+
+The 32 Modern WebP files are legacy raster output and remain active in the
+generic registry, but the approved Modern contract requires Iconify SVG or
+pure CSS only. Replace their runtime consumers and remove them from the
+Modern registry; do not generate new Modern raster files.
 Achievement badges are UI, not sprites, and have no style sets.
 
 ## Reference Material
