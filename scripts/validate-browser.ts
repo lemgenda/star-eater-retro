@@ -1177,6 +1177,39 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: quitting did not return to the title after ${style}`);
   }
 
+  // Start at the first real boss level in a browser-test-only practice run.
+  // This exercises production boss sprites and attack presentation, not a
+  // hand-built boss mock.
+  for (const style of ['retro', 'modern', 'futuristic'] as const) {
+    const bossPage = await play.newPage();
+    watch(bossPage, label + ' boss ' + style);
+    await bossPage.goto(origin + '?invincible&level=15', { waitUntil: 'networkidle' });
+    if (!(await opened(bossPage, '#dlg-intro'))) problems.push(label + ': boss fixture intro did not open for ' + style);
+    await bossPage.click('#intro-settings');
+    if (!(await opened(bossPage, '#dlg-settings'))) problems.push(label + ': boss fixture settings did not open for ' + style);
+    await bossPage.waitForFunction((wanted) => {
+      const option = document.getElementById('set-style-' + wanted) as HTMLInputElement | null;
+      return option?.disabled === false;
+    }, style);
+    await bossPage.check('#set-style-' + style);
+    await bossPage.waitForFunction((wanted) => document.body.dataset['style'] === wanted, style);
+    await bossPage.keyboard.press('Escape');
+    await bossPage.click('#intro-start');
+    const bossLoaded = await bossPage.waitForFunction(() => {
+      const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean }[] } | null } }).__STAR_EATER_TEST__;
+      return api?.world()?.bosses.some((boss) => !boss.dead) ?? false;
+    }, { timeout: 12000 }).then(() => true).catch(() => false);
+    if (!bossLoaded) problems.push(label + ': first boss did not enter the production world for ' + style);
+    await bossPage.waitForTimeout(900);
+    await bossPage.screenshot({ path: join(SHOTS, label + '-production-boss-' + style + '-intro.png') });
+    await bossPage.waitForTimeout(2800);
+    await bossPage.screenshot({ path: join(SHOTS, label + '-production-boss-' + style + '-active.png') });
+    await bossPage.setViewportSize({ width: 390, height: 844 });
+    await bossPage.waitForTimeout(350);
+    await bossPage.screenshot({ path: join(SHOTS, label + '-production-boss-' + style + '-mobile.png') });
+    await bossPage.close();
+  }
+
   const axePage = await axe.newPage();
   await axePage.goto(origin, { waitUntil: 'networkidle' });
   await opened(axePage, '#dlg-intro');
