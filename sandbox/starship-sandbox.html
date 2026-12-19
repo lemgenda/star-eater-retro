@@ -2060,9 +2060,9 @@ function loop(now) {
   }
 
   // Shared front layers: projectile modules and the shield render after the hull.
+  const styleId = vStyle === '8bit' ? 'retro' : vStyle === '2d' ? 'modern' : 'futuristic';
   if (vStyle === '8bit' || vStyle === '2d') {
     const shipSize = 86 + presentationById.hull.variation * 2.2;
-    const styleId = vStyle === '8bit' ? 'retro' : 'modern';
     ctx.save();
     ctx.translate(ship.x, ship.y);
     ctx.rotate(ship.angle - Math.PI / 2);
