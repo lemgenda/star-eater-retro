@@ -44,7 +44,7 @@ describe('Futuristic ship sheets', () => {
     expect(FakeImage.instances).toHaveLength(FUTURISTIC_SHIP_DESIGN_IDS.length);
     const expectedFiles = FUTURISTIC_SHIP_DESIGN_IDS.map((design) => shipAppearanceConfig.futuristic.sheets[design]);
     expect(expectedFiles.every((name) => name.endsWith('.webp'))).toBe(true);
-    expect(FakeImage.instances.every((image, index) => image.src.includes((expectedFiles[index] ?? '').replace(/\.webp$/iu, '')))).toBe(true);
+    expect(FakeImage.instances.every((image, index) => image.src.includes(`/assets/images/styles/futuristic/ships/${expectedFiles[index] ?? ''}`))).toBe(true);
     const loadedByDesign = Object.fromEntries(FUTURISTIC_SHIP_DESIGN_IDS.map((design, index) => [design, FakeImage.instances[index]?.src]));
     expect(loadedByDesign['white']).toBe(loadedByDesign['hunter']);
     expect(loadedByDesign['black']).toBe(loadedByDesign['shadow']);
@@ -140,12 +140,12 @@ describe('Futuristic ship sheets', () => {
       drawFuturisticSheetLayer(context, sheet, component.row, variations[component.id], 50);
     }
     expect(sourceRects).toEqual([
+      [70, 30, 10, 10],
       [100, 40, 10, 10],
       [80, 60, 10, 10],
       [40, 20, 10, 10],
       [60, 50, 10, 10],
       [30, 70, 10, 10],
-      [70, 30, 10, 10],
     ]);
   });
 

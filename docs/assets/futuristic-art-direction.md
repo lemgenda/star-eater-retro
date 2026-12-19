@@ -49,32 +49,49 @@ mount point lies on the hull.
   (`futuristic()`): height fields from the shapes in `designs.py`,
   lit as above, with grooves, rim and bloom. Art from a 3D package or
   an artist replaces a file one at a time under the same id.
-- **Format.** Greyscale lossless WebP with alpha; animation as a
-  horizontal sprite sheet of equal frames.
-- **No 3D tool here.** No 3D package is installed in this project, so
-  the parts that need one (F-1 to F-5) are briefs until the owner
-  supplies art.
+- **Target format.** Greyscale lossless WebP with alpha for game sprites;
+  animation as a horizontal sprite sheet of equal frames. Small transient
+  effects may be CSS/code-generated under the approved style contract.
+- **Current nested inventory differs from this target.** The 108 files added
+  on 2026-12-19 include PNG, JPEG and WebP assets. Their dimensions, atlas
+  layouts, transparency, animation metadata, provenance and licence have
+  not yet been verified. They are inventoried but not integrated into the
+  game or sandbox rendering paths.
 
 ## Budget and Loading
 
 - **Budget: 1.5 MiB** for `assets/images/styles/futuristic/`, agreed in
-  the Stage 11 report. Today the 49 sprites take 556 KiB. A test fails
-  above the budget.
-- **Loading.** The files are fetched only when the Futuristic style is
-  shown (`import.meta.glob` without `eager`), and only Ace players and
-  above may show it (`stylesFor`). Tourists and Pilots never download
-  them.
+  the Stage 11 report. The 108 nested images now occupy 65.76 MiB (23 PNG,
+  11 JPEG and 74 WebP), approximately 43.8 times the budget. The 27 assets
+  currently loaded for player chassis, bosses and enemies total 1.68 MiB,
+  about 0.18 MiB above the recorded cap; the other 64.08 MiB is not loaded
+  by gameplay. The former 49 top-level logical-ID sprites (556 KiB) were
+  removed in commit `60775342`. The 1.5 MiB budget remains the recorded
+  owner decision until explicitly changed.
+- **Loading.** The generic style registry maps five nested boss and 16
+  enemy WebP files to their logical IDs. Other generic IDs still fall back
+  to base SVGs. The six player/Xmas chassis sheets load from
+  `assets/images/styles/futuristic/ships/player/` and
+  `assets/images/styles/futuristic/ships/xmas/` through
+  `futuristic-ship-sheets.ts`; the sandbox uses the same files. The other
+  81 nested images are not loaded by gameplay. Verify access gating and
+  lazy-loading behavior before wiring any of the large files into production.
 
 ## Combat Readability
 
-- **Enemy colour families stay.** Sprites are greyscale and the game
-  multiplies the gameplay colour on top (`sprite-cache.ts`), so teal,
-  silver, blue and pink still tell the enemy kind.
+- **Enemy colour families stay.** The newly integrated Futuristic enemy
+  variants are baked-colour WebP sprites; `sprite-cache.ts` preserves their
+  source colours rather than applying a second gameplay tint. Base fallback
+  art remains tinted. Teal, silver, blue and pink must remain distinct and
+  continue to communicate the enemy kind.
 - **Projectiles stand out.** Every enemy projectile colour keeps 3:1 or
   more against the arena background.
 - **No background detail at projectile brightness.** The Futuristic
   theme dims the starfield to 40 % (`css/components/style-futuristic.css`),
   so the whitest star at its brightest twinkle stays at least 1.5:1
-  darker than the dimmest projectile. Both rules are tested.
+  darker than the dimmest projectile. Existing rules are tested for the
+  previous generated sprite set; the new nested background and projectile
+  images have not been assessed against them.
 - **Glows do not hide hits.** Bloom stays inside the sprite canvas and
-  under 85 % opacity, so a projectile over a ship is still seen.
+  under 85 % opacity, so a projectile over a ship is still seen. The new
+  VFX sheets need frame-by-frame contrast and overlap review before use.

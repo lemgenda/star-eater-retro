@@ -48,12 +48,12 @@ const MOUNTS: ShipMountTable = {
 describe('shared ship presentation contract', () => {
   it('defines one canonical back-to-front layer order', () => {
     expect(FUTURISTIC_SHEET_LAYER_ORDER).toEqual([
+      { id: 'shield', row: 1 },
       { id: 'engine', row: 2 },
       { id: 'beamWeapon', row: 4 },
       { id: 'hull', row: 0 },
       { id: 'projectileWeapon', row: 3 },
       { id: 'ionCore', row: 5 },
-      { id: 'shield', row: 1 },
     ]);
     expect(SHIP_LAYER_IDS).toEqual([
       'engineGlow', 'engine', 'beamWeapon', 'hull', 'projectileWeapon', 'ionCore', 'decal', 'shield',

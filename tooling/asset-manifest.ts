@@ -61,7 +61,7 @@ const dimensions = z.object({
 const entry = z.object({
   id: z.string().regex(/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/u),
   name: z.string().min(1),
-  path: z.string().regex(/^assets\/[a-z0-9/.-]+$/u),
+  path: z.string().regex(/^assets\/[a-z0-9/(). _-]+$/u),
   fileType: z.string().min(1),
   mediaType: z.string().min(1),
   category: z.enum(ASSET_CATEGORIES),
