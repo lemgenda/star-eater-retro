@@ -1,98 +1,56 @@
+<!-- markdownlint-disable MD013 MD060 -->
+
 # Style Asset Matrix
 
-What each presentation style can take from today's assets and what it
-must get new (owner decision D-01: Retro is the default, and today's
-art is the base of Modern). Until a style has its own file for an
-asset, it falls back to today's file (Stage 2), so every style is
-always complete.
+This matrix records the owner-approved presentation contracts and the
+current implementation state. A file's presence in the repository does
+not prove that it is loaded or visually compliant.
 
-Since v0.41.0 Retro and Futuristic have their own sprites for the
-player hull and decal, enemies, bosses, projectiles and collectables
-(made by `tooling/sprite-art/`, see `README.md`); the rows below show
-what each style needed before that.
+## Owner-Approved Style Contracts
 
-Since v0.48.0 (Stage 9) Retro is complete in code: the arena is drawn
-on one 2-unit pixel grid, so drawn shots, beams, exhaust, shield, aura,
-particles and the background grid are pixel art too, and its sprites are
-made at their drawn size on that grid (`python render.py OUT_DIR retro`).
-Dialogs and HUD use the Retro CSS theme, and sound effects are the
-synth's chip patches. Still on today's art, with briefs kept: the
-achievement badges (keep), the HUD icons (adapt), and the ship layer
-art, which the code draws until art exists.
+| Style | Required rendering technology | HUD and effects |
+| --- | --- | --- |
+| Retro 8-bit | Pixel art drawn/rendered on canvas; canvas-first presentation | HUD drawn directly on canvas as much as practical; HTML/CSS only for accessibility, input and layout |
+| Modern 2D | Iconify SVG or pure CSS for every game object and ship component; no additional raster images | HTML/CSS HUD with sharp Iconify icons; effects CSS/code-generated; solid colours, no gradients |
+| Futuristic 3D | Prepared WebP image-sheet sprites for ship components, game objects and major effects | Prepared image elements for every HUD element; small transient effects may use CSS/code |
 
-Since v0.49.0 (Stage 10) Modern has its own sprites for every object
-that was a generic icon (player hull and decal, enemies, bosses,
-projectiles, the six star and weapon collectables: 32 files,
-`python render.py OUT_DIR modern`), uses Exo 2 as its UI font, and gets
-rounded panels with a soft shadow. Its drawn collectables, badges,
-ship layers, background and explosions keep today's art or code, with
-briefs in `asset-generation-briefs.md`.
+These are three distinct rendering technologies, not colour themes.
 
-Since v0.53.0 Futuristic also uses the sandbox's four fixed player-ship PNG
-designs, each with top-down and banked views and six modular rows. The
-design is selected in the account profile and is not recoloured. The sheets
-are shared between the standalone sandbox and production renderer. The other
-49 Futuristic sprites (556 KiB) and the existing UI theme remain unchanged.
+## Current Runtime and Asset State
 
-How a style gets its own art (since v0.40.0): put the file in
-`assets/images/styles/<style>/` under the logical id of the asset it
-replaces (`player-avatar.png` replaces `design/player-avatar.svg`).
-`js/modules/render/asset-registry.ts` loads it only while that style is
-active; every id without a style file keeps today's art. The style id
-lives in `shared/visual-styles.ts`, and `body[data-style]` names it for
-CSS tokens (`css/above-the-fold.css`). Each new file needs its manifest
-entry in the same change.
+| Area | Retro | Modern | Futuristic |
+| --- | --- | --- | --- |
+| Generic style assets | 49 direct style files | 32 direct WebP files, currently active but legacy/non-compliant | 0 direct files in generic registry |
+| Ship hull/components | Canvas pixel-art layers | Generated SVG hull plus canvas-painted attached modules; violates SVG/CSS-only contract | Six top-down WebP sheets loaded by production and sandbox |
+| Enemies and bosses | Pixel-art canvas sprites | Legacy WebP sprites still loaded; replace with Iconify SVG/CSS | Nested assets exist but are not yet mapped by generic registry or a verified specialized loader |
+| Projectiles and major effects | Canvas/code pixel art | Canvas/code paths remain; migrate to CSS/code or SVG as approved | Nested projectile/effect assets exist; map major effects to prepared WebP images |
+| Small transient effects | Canvas/code pixel art | CSS/code-generated | CSS/code-generated allowed |
+| HUD | Production HUD is DOM-driven; canvas-first requirement remains open | HTML/CSS with SVG icon files; replace raster object art with Iconify/CSS | Production HUD remains DOM-driven; nested prepared HUD images are not yet wired |
+| Background | Canvas/code pixel-grid and starfield | CSS starfield and code grid | Seventeen nested background files exist but are not yet wired |
 
-Key:
+## Futuristic Nested Pack
 
-- **keep:** use the file as it is.
-- **adapt:** restyle the existing file.
-- **new:** needs new art.
-- **code:** drawn or synthesised in code; the style supplies
-  parameters (colours, shapes, timing).
+The nested directory contains 108 files and 65.76 MiB: 17 backgrounds,
+17 HUD/radar and supporting-extra files, and 74 ship/enemy/boss/projectile/
+effect files. Six player top-down sheets are active in both runtimes; the
+other 102 entries are 101 pending runtime mapping and one exact duplicate.
+All 108 need creator/source/licence confirmation. The legacy 1.5 MiB budget
+is exceeded and requires an owner decision or measured compression plan.
 
-## Asset matrix
+The six active sheets are Comet, Hunter, Shadow, Striker, Thunder and
+seasonal Santa. Each sheet has ten visual tiers and six rows: hull, shield,
+engine, projectile weapon, beam weapon and ion core. Production and sandbox
+resolve the same canonical paths through `data/ship-appearance.json`.
 
-- **Player hull and decal**
-  - Retro: new (pixel).
-  - Modern: adapt.
-  - Futuristic: fixed PNG sheet presets.
-- **Ship layers (5 x 10)**
-  - Retro: new; Modern: new; Futuristic: PNG sheet rows 1–6.
-- **Enemies (4 shapes)**
-  - Retro: new; Modern: adapt; Futuristic: new.
-- **Bosses (5)**
-  - Retro: new; Modern: adapt; Futuristic: new.
-- **Projectiles (3)**
-  - Retro: new; Modern: adapt; Futuristic: new.
-- **Collectables (17 + 6)**
-  - Retro: new; Modern: adapt, new 6; Futuristic: new.
-- **Achievement badges**
-  - Retro: keep; Modern: adapt; Futuristic: new.
-- **HUD icons (16)**
-  - Retro: adapt (pixel); Modern: keep; Futuristic: adapt.
-- **Branding and dialogs**
-  - Branding: keep in all styles; dialogs and HUD skin use CSS themes.
-- **Background**
-  - New in all three styles.
-- **Shots, beams, effects**
-  - Retro: code; Modern: code; Futuristic: code + frames.
-- **Exhaust, shield, aura**
-  - Retro: code (pixel); Modern: code; Futuristic: code + frames.
-- **UI font**
-  - Retro: keep; Modern: new; Futuristic: new.
-- **Sound effects (25)**
-  - Retro: adapt or keep; Modern: keep; Futuristic: new or keep.
-- **Music**
-  - Implemented in code for all three styles.
+## Replacement and Review Rules
 
-Rules that hold in every style:
-
-- Enemy colour families (teal, silver, blue, pink) and the colour
-  rules in `data/enemies.json` stay, because colour tells the player
-  what an enemy is.
-- Hitboxes come from data, never from art size.
-- HUD text keeps 4.5:1 contrast and HUD graphics 3:1, and reduced
-  motion and the 3 flashes per second limit apply.
-- Ship parts in one style share one scale, one camera angle and one
-  mount table (Stage 7).
+- Do not generate new Modern raster assets. Replace the 32 legacy Modern
+  WebP consumers with Iconify SVG or pure CSS.
+- Keep Retro canvas-first and move HUD presentation to canvas where practical;
+  preserve accessible HTML controls and labels.
+- Map Futuristic HUD images to every button, meter, counter, panel and modal
+  control before claiming HUD coverage.
+- Map each nested Futuristic enemy, boss, projectile, effect and background
+  file to a runtime consumer or explicitly classify it as unused.
+- Review browser screenshots and actual loading/fallback behavior before
+  declaring any style complete.
