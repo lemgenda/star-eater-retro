@@ -33,30 +33,30 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-433 files, 70.47 MiB (files under `assets/`; the sandbox ship sheets are maintained separately).
+384 files, 69.93 MiB (files under `assets/`; the sandbox ship sheets are maintained separately).
 
-| Category                    | Files | Of which                                      |
-| --------------------------- | ----- | --------------------------------------------- |
-| Sound effects               | 75    | 25 sounds x Opus, AAC, MP3                    |
-| Collectibles                | 75    | Base and style-specific collectable artwork   |
-| Enemies                     | 80    | Four kinds x four colours across four sets; 16 Futuristic hulls |
-| Menus and modals            | 42    | 32 badge icons and 10 achievement badges     |
-| Bosses                      | 25    | Five bosses across four sets; five Futuristic hulls |
-| HUD and gameplay UI         | 26    | 13 Font Awesome, 3 drawn here; 10 Futuristic sheets |
-| Fonts                       | 9     | Press Start 2P, Exo 2 and licence files       |
-| Enemy weapons               | 35    | Existing weapon art and 26 Futuristic attack/effect sheets |
-| Player ship                 | 14    | Existing hull/decal and six Futuristic hulls  |
-| Projectiles                 | 11    | Existing projectiles and eight Futuristic projectile sheets |
-| Branding                    | 4     | Logo, favicon, touch and app icons            |
-| Backgrounds and environments | 17   | Futuristic background layers and spawnable objects |
-| Other media                 | 7     | Futuristic extras and supporting sheets       |
-| Explosions and impacts      | 6     | Futuristic explosion sprite sheets            |
-| Shield and energy effects   | 1     | Futuristic Ion Core effect                     |
-| Player weapons              | 6     | Player and seasonal weapon/effect sheets       |
+| Category                     | Files | Of which                                      |
+| ---------------------------- | ----- | --------------------------------------------- |
+| Sound effects               |    75 | 25 sounds x Opus, AAC, MP3 |
+| Collectibles                |    52 | Base and style-specific collectable artwork |
+| Enemies                     |    64 | Four kinds x four colours across four sets |
+| Menus and modals            |    42 | 32 badge icons and 10 achievement badges |
+| Bosses                      |    20 | Five bosses across four sets |
+| HUD and gameplay UI         |    26 | 13 Font Awesome, 3 drawn here; 10 Futuristic sheets |
+| Fonts                       |     9 | Press Start 2P, Exo 2 and licence files |
+| Enemy weapons               |    32 | Existing weapon art and Futuristic attack/effect sheets |
+| Player ship                 |    12 | Existing hull/decal and six Futuristic hulls |
+| Projectiles                 |    11 | Existing projectiles and Futuristic projectile sheets |
+| Branding                    |     4 | Logo, favicon, touch and app icons |
+| Backgrounds and environments |    17 | Futuristic background layers and spawnable objects |
+| Other media                 |     7 | Futuristic extras and supporting sheets |
+| Explosions and impacts      |     6 | Futuristic explosion sprite sheets |
+| Shield and energy effects   |     1 | Futuristic Ion Core effect |
+| Player weapons              |     6 | Player and seasonal weapon/effect sheets |
 
 | Usage status | Files | Note                                      |
 | ------------ | ----- | ----------------------------------------- |
-| active       | 290   | Loaded and shown or played                |
+| active       | 241   | Loaded and shown or played                |
 | referenced   | 32    | Achievement badge icons                   |
 | duplicate    | 2     | `hud-top-star.svg` and one exact duplicate Futuristic VFX sheet |
 | unused       | 2     | Retained files; see the manifest          |
@@ -64,9 +64,9 @@ Update the manifest in the same commit as any asset change.
 
 | Licence       | Files | Note                                                   |
 | ------------- | ----- | ------------------------------------------------------ |
-| Not recorded  | 215   | 75 sound files, 32 badge icons and 108 Futuristic files; owner verification  |
+| Not recorded  | 215   | 75 sound files, 32 badge icons and 108 Futuristic files; owner verification |
 | CC BY 4.0     | 44    | Font Awesome Free 7.1.0                                |
-| Project-owned | 165   | Drawn in this repository                               |
+| Project-owned | 116   | Drawn in this repository                               |
 | OFL 1.1       | 9     | Press Start 2P and Exo 2 font files and licence texts  |
 
 The manifest marks all 215 files with unrecorded provenance/licensing
@@ -82,33 +82,34 @@ by production. Music is synthesised; no music file exists.
 
 ## Style Art
 
-`assets/images/styles/retro/` (PNG pixel art),
-`assets/images/styles/modern/` (lossless WebP renders) and
-`assets/images/styles/futuristic/` (lossless WebP renders) hold style
-art under the same logical ids. Retro and Futuristic have dedicated
-player hull and decal, 16 enemies, 5 bosses, 3 projectiles and 23
-collectables each. Modern has its own hull and decal, 16 enemies, 5 bosses,
-3 projectiles and 6 collectables.
+`assets/images/styles/retro/` (PNG pixel art) and
+`assets/images/styles/modern/` (lossless WebP renders) contain generic
+per-sprite art loaded by the style asset registry under the base logical
+sprite IDs. The Futuristic directory is a separate, nested asset collection:
+17 background assets, 10 HUD/radar assets, 7 supporting extras, six player
+hulls, 16 enemy hull variants, five boss hulls, eight enemy projectile sheets,
+26 boss/enemy attack-effect sheets, six player weapon/effect sheets, six
+explosion sheets and one Ion Core effect. These 108 files are inventoried
+separately; the manifest marks their runtime mapping and licensing for review.
+Their presence does not mean they are already loaded by production or sandbox.
 
-The original Retro and Futuristic sprite sets and the Modern set were
-made for this project by `tooling/sprite-art/`:
+`tooling/sprite-art/` generates the generic Retro and Modern sprite sets:
 
 - `designs.py` describes each sprite once, as shapes in a 100-unit box
   (ships point along +x, bosses face down, pickups stand upright).
 - `render.py` renders Retro as pixel art on a 24, 32 or 48 pixel grid
-  with five grey levels and a dark outline; Futuristic as bevelled, lit
-  metal with panel grooves and glowing lights; and Modern with flat cel
+  with five grey levels and a dark outline, and Modern with flat cel
   shading, three light bands and a clean outline.
 - `sheet.py` draws a tinted preview sheet of the generated sets.
 
 Run them with Python 3 and `numpy`, `scipy` and `Pillow`:
 `python tooling/sprite-art/render.py <out-dir>`, then copy the
-appropriate style folder into `assets/images/styles/` and update the
-manifest.
+appropriate Retro or Modern style folder into `assets/images/styles/`
+and update the manifest.
 
-The art is greyscale on purpose where gameplay tinting is used.
-`SpriteCache` multiplies the gameplay colour onto it, so enemy colour
-families and pickup colours keep their meaning in every style (spec 9).
+The generated generic sprite art is greyscale where gameplay tinting is
+used. `SpriteCache` multiplies gameplay colour onto those sprites, so
+enemy colour families and pickup colours keep their meaning (spec 9).
 Achievement badges are UI, not sprites, and have no style sets.
 
 ## Reference Material
