@@ -49,7 +49,13 @@ export function stepWorld(world: World, input: InputSnapshot, dt: number): void 
   world.input = input;
   const scaled = world.run.assist ? dt * world.config.rules.player.assistSpeed : dt;
   world.player.prev = { ...world.player.pos };
+  const freezeAtStepStart = world.freeze;
+  const bossSlowAtStepStart = world.bossSlow;
   for (const system of SYSTEMS) system.update(world, scaled);
+  // Freeze/slow apply to the entire tick that began while active. Expire the
+  // timers only after every system has observed that tick's active state.
+  if (freezeAtStepStart > 0) world.freeze = Math.max(0, world.freeze - scaled);
+  if (bossSlowAtStepStart > 0) world.bossSlow = Math.max(0, world.bossSlow - scaled);
   world.time += scaled;
   world.tick += 1;
   world.events.flush();
