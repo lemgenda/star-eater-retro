@@ -1209,6 +1209,13 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
         if (api === undefined) throw new Error('Browser-test state fixture API is unavailable');
         api.applyFixture(fixtureRank);
       }, rank);
+      if (style === 'futuristic' && rank === 1) {
+        const status = await page.evaluate(() => {
+          const api = (window as unknown as { __STAR_EATER_TEST__?: { enemySpriteStatus: () => { id: string; loaded: boolean }[] } }).__STAR_EATER_TEST__;
+          return api?.enemySpriteStatus() ?? [];
+        });
+        if (status.length !== 16 || status.some((enemy) => !enemy.loaded)) problems.push(label + ': all 16 Futuristic enemy sprites must load through the production asset registry');
+      }
       const frame = await page.locator('#arena').evaluate((node) => (node as HTMLCanvasElement).toDataURL());
       if (rankFrames.includes(frame)) problems.push(`${label}: ${style} ship output did not change between mastery ranks`);
       rankFrames.push(frame);
@@ -1286,6 +1293,12 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       return api?.world()?.bosses.some((boss) => !boss.dead && boss.def.id === wanted) ?? false;
     }, bossId, { timeout: 12000 }).then(() => true).catch(() => false);
     if (!bossLoaded) problems.push(label + ': expected boss ' + bossId + ' did not enter the Futuristic production world at level ' + String(level));
+    const bossSpriteLoaded = await bossPage.evaluate((wanted) => {
+      const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean; def: { id: string; sprite: string; color: string; size: number } }[] } | null; spriteAvailable: (name: string, color: string, size: number) => boolean } }).__STAR_EATER_TEST__;
+      const boss = api?.world()?.bosses.find((entry) => !entry.dead && entry.def.id === wanted);
+      return boss !== undefined && api?.spriteAvailable(boss.def.sprite, boss.def.color, boss.def.size) === true;
+    }, bossId);
+    if (!bossSpriteLoaded) problems.push(label + ': Futuristic boss sprite did not load for ' + bossId);
     const attackStarted = await bossPage.waitForFunction((wanted) => {
       const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean; def: { id: string }; running: unknown }[] } | null } }).__STAR_EATER_TEST__;
       return api?.world()?.bosses.some((boss) => !boss.dead && boss.def.id === wanted && boss.running !== null) ?? false;
