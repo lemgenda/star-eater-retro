@@ -23,7 +23,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AxeResults } from 'axe-core';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
-import { createServer, preview } from 'vite';
+import { build, preview } from 'vite';
 
 const root = join(import.meta.dirname, '..');
 const AXE = join(root, 'node_modules', 'axe-core', 'axe.min.js');
@@ -968,6 +968,57 @@ async function sandbox(browser: Browser): Promise<void> {
   }
 }
 
+async function mockAdminAccount(context: BrowserContext, locale: string): Promise<void> {
+  const language = locale === 'hr-HR' ? 'hr' : 'en';
+  const me = {
+    nickname: 'BROWSER_VISUAL',
+    role: 'admin',
+    tier: 'admin',
+    locale: language,
+    rights: [
+      'playCampaign', 'playEndless', 'cloudProgress', 'shipBaseColour',
+      'shipDecalColour', 'campaignAutosave', 'endlessAutosave', 'saveTokens',
+      'profile', 'styleModern', 'styleFuturistic', 'moderate', 'manageUsers',
+      'sendResetToAny', 'devTools',
+    ],
+  };
+  let profile = {
+    nickname: 'BROWSER_VISUAL',
+    email: 'browser-visual@example.test',
+    tier: 'admin',
+    avatarSeed: 12345,
+    country: null,
+    locale: language,
+    public: false,
+    joinedAt: 1766000000,
+    nicknameChangeAt: null,
+    shipBase: 'gold',
+    shipDecal: null,
+    shipBaseCustom: null,
+    shipDecalCustom: null,
+    visualStyle: 'retro',
+    futuristicDesign: 'comet',
+  };
+  await context.route('**/api/v1/me', async (route) => {
+    if (route.request().method() === 'GET') {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(me) });
+    } else {
+      await route.continue();
+    }
+  });
+  await context.route('**/api/v1/me/profile', async (route) => {
+    if (route.request().method() === 'PATCH') {
+      const update = JSON.parse(route.request().postData() ?? '{}') as Partial<typeof profile>;
+      profile = { ...profile, ...update };
+    }
+    if (route.request().method() === 'GET' || route.request().method() === 'PATCH') {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(profile) });
+    } else {
+      await route.continue();
+    }
+  });
+}
+
 async function game(browser: Browser, origin: string, locale: string): Promise<void> {
   const label = `index.html (${locale})`;
   const contexts: BrowserContext[] = [
@@ -976,6 +1027,8 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   ];
   const [play, axe] = contexts;
   if (play === undefined || axe === undefined) throw new Error('Browser contexts did not open.');
+  await mockAdminAccount(play, locale);
+  await mockAdminAccount(axe, locale);
   const page = await play.newPage();
   watch(page, label);
   await page.goto(origin, { waitUntil: 'networkidle' });
@@ -987,22 +1040,35 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     await page.keyboard.press('Escape');
     if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the intro did not return after ${dialog}`);
   }
-  await page.fill('#intro-name', 'TESTER');
-  await page.click('#intro-start');
-  for (const key of ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown']) {
-    await page.keyboard.down(key);
-    await page.waitForTimeout(300);
-    await page.keyboard.up(key);
+  const nameInput = page.locator('#intro-name');
+  if (await nameInput.isEnabled()) await nameInput.fill('TESTER');
+  await page.waitForFunction(() => document.body.dataset['style'] === 'retro');
+  for (const style of ['retro', 'modern', 'futuristic'] as const) {
+    if (style !== 'retro') {
+      await page.click('#intro-settings');
+      if (!(await opened(page, '#dlg-settings'))) problems.push(`${label}: settings did not open to select ${style}`);
+      await page.check(`#set-style-${style}`);
+      await page.waitForFunction((wanted) => document.body.dataset['style'] === wanted, style);
+      await page.keyboard.press('Escape');
+      if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: settings did not return to the intro after selecting ${style}`);
+    }
+    await page.click('#intro-start');
+    await page.waitForTimeout(1800);
+    for (const key of ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown']) {
+      await page.keyboard.down(key);
+      await page.waitForTimeout(180);
+      await page.keyboard.up(key);
+    }
+    await page.screenshot({ path: join(SHOTS, `${label}-production-gameplay-${style}-desktop.png`) });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(350);
+    await page.screenshot({ path: join(SHOTS, `${label}-production-gameplay-${style}-mobile.png`) });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.click('#btn-pause');
+    if (!(await opened(page, '#dlg-pause'))) problems.push(`${label}: the pause dialog did not open in ${style}`);
+    await page.click('#dlg-pause button[value="quit"]');
+    if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: quitting did not return to the title after ${style}`);
   }
-  await page.screenshot({ path: join(SHOTS, `${label}-production-gameplay-retro-desktop.png`) });
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForTimeout(250);
-  await page.screenshot({ path: join(SHOTS, `${label}-production-gameplay-retro-mobile.png`) });
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.click('#btn-pause');
-  if (!(await opened(page, '#dlg-pause'))) problems.push(`${label}: the pause dialog did not open`);
-  await page.click('#dlg-pause button[value="quit"]');
-  if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: quitting did not return to the title`);
 
   const axePage = await axe.newPage();
   await axePage.goto(origin, { waitUntil: 'networkidle' });
@@ -1032,7 +1098,15 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
 }
 
 mkdirSync(SHOTS, { recursive: true });
-const server = await preview({ root, logLevel: 'error', preview: { host: '127.0.0.1', port: 0, strictPort: false, open: false } });
+process.env.VITE_LEADERBOARD_URL = 'http://127.0.0.1:4173/api';
+await build({ root, mode: 'browser-test', build: { outDir: 'dist-browser-test', emptyOutDir: true } });
+const server = await preview({
+  root,
+  mode: 'browser-test',
+  logLevel: 'error',
+  build: { outDir: 'dist-browser-test' },
+  preview: { host: '127.0.0.1', port: 4173, strictPort: true, open: false },
+});
 const browser = await chromium.launch();
 try {
   const origin = server.resolvedUrls?.local[0];
