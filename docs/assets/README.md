@@ -57,8 +57,8 @@ maintained separately).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 241 | Loaded and shown or played |
-| needs_review | 106 | Runtime use not yet verified |
+| active | 247 | Loaded and shown or played |
+| needs_review | 100 | Runtime use not yet verified |
 | referenced | 32 | See the manifest |
 | unused | 2 | See the manifest |
 | duplicate | 3 | Exact duplicate content; retained pending owner review |
