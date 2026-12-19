@@ -45,6 +45,9 @@ const STYLE_CHECKS = {
 } as const;
 type CheckedStyle = keyof typeof STYLE_CHECKS;
 
+type ShipFixtureControls = { hull: number; shield: number; engine: number; projDmg: number; projRate: number; projRange: number; projSpeed: number; beamDmg: number; beamWidth: number; beamReach: number; beamSpeed: number; ionPower: number };
+const productionShipFixtures = new Map<string, { signature: string; controls: ShipFixtureControls }>();
+
 const problems: string[] = [];
 const futuristicShieldIndex = FUTURISTIC_SHEET_LAYER_ORDER.findIndex((layer) => layer.id === 'shield');
 const futuristicHullIndex = FUTURISTIC_SHEET_LAYER_ORDER.findIndex((layer) => layer.id === 'hull');
@@ -1217,12 +1220,33 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
         });
         if (status.length !== 16 || status.some((enemy) => !enemy.loaded)) problems.push(label + ': all 16 Futuristic enemy sprites must load through the production asset registry');
       }
-      const layerSignature = await page.evaluate(() => {
+      const fixture = await page.evaluate(() => {
         const api = (window as unknown as { __STAR_EATER_TEST__?: { shipLayers: () => { id: string; variation: number; visible: boolean; animation: string; modules: { id: string; variation: number }[] }[] } }).__STAR_EATER_TEST__;
-        return api?.shipLayers().map((layer) => [layer.id, layer.variation, layer.visible, layer.animation, layer.modules.map((module) => module.id + ':' + String(module.variation)).join(',')].join(':')).join('|') ?? '';
+        const layers = api?.shipLayers() ?? [];
+        const layer = (id: string) => layers.find((entry) => entry.id === id);
+        const module = (layerId: string, moduleId: string) => layer(layerId)?.modules.find((entry) => entry.id === moduleId)?.variation ?? 1;
+        const signature = layers.filter((entry) => entry.id !== 'decal').map((entry) => [entry.id, entry.variation, entry.visible, entry.animation, entry.modules.map((item) => item.id + ':' + String(item.variation)).join(',')].join(':')).join('|');
+        return {
+          signature,
+          controls: {
+            hull: layer('hull')?.variation ?? 1,
+            shield: layer('shield')?.variation ?? 1,
+            engine: layer('engine')?.variation ?? 1,
+            projDmg: layer('projectileWeapon')?.variation ?? 1,
+            projRate: module('projectileWeapon', 'fireInterval'),
+            projRange: module('projectileWeapon', 'range'),
+            projSpeed: module('projectileWeapon', 'bulletSpeed'),
+            beamDmg: layer('beamWeapon')?.variation ?? 1,
+            beamWidth: module('beamWeapon', 'width'),
+            beamReach: module('beamWeapon', 'range'),
+            beamSpeed: module('beamWeapon', 'reachSpeed'),
+            ionPower: layer('ionCore')?.variation ?? 1,
+          },
+        };
       });
-      if (layerFrames.includes(layerSignature)) problems.push(label + ': ' + style + ' canonical ship layers did not change between mastery ranks');
-      layerFrames.push(layerSignature);
+      productionShipFixtures.set(style + '|' + String(rank), fixture);
+      if (layerFrames.includes(fixture.signature)) problems.push(label + ': ' + style + ' canonical ship layers did not change between mastery ranks');
+      layerFrames.push(fixture.signature);
       const frame = await page.locator('#arena').evaluate((node) => (node as HTMLCanvasElement).toDataURL());
       if (rankFrames.includes(frame)) problems.push(label + ': ' + style + ' ship output did not change between mastery ranks');
       rankFrames.push(frame);
