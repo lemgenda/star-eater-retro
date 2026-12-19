@@ -61,25 +61,36 @@ Key:
 - **Ship layers (5 x 10)**
   - Retro: new; Modern: new; Futuristic: PNG sheet rows 1–6.
 - **Enemies (4 shapes)**
-  - Retro: new; Modern: adapt; Futuristic: 16 nested WebP variants mapped to logical IDs; browser visual review pending.
+  - Retro: new; Modern: adapt; Futuristic: 16 nested WebP variants mapped
+    to logical IDs; browser visual review pending.
 - **Bosses (5)**
-  - Retro: new; Modern: adapt; Futuristic: five nested WebP boss images mapped to logical IDs; browser visual review pending.
+  - Retro: new; Modern: adapt; Futuristic: five nested WebP boss images
+    mapped to logical IDs; browser visual review pending.
 - **Projectiles (3)**
-  - Retro: new; Modern: adapt; Futuristic: no nested generic projectile sprite replacements; base SVG fallback remains. Separate enemy/player projectile VFX sheets are present but not integrated.
+  - Retro: new; Modern: adapt; Futuristic: no nested generic projectile
+    replacements; base SVG fallback remains. Separate enemy/player projectile
+    VFX sheets are present but not integrated.
 - **Collectables (17 + 6)**
-  - Retro: new; Modern: adapt, new 6; Futuristic: no nested collectable replacements; base SVG fallback remains.
+  - Retro: new; Modern: adapt, new 6; Futuristic: no nested collectable
+    replacements; base SVG fallback remains.
 - **Achievement badges**
   - Retro: keep; Modern: adapt; Futuristic: new.
 - **HUD icons (16)**
-  - Retro: adapt (pixel); Modern: keep; Futuristic: nine nested HUD images present but not integrated into the production or sandbox HUD.
+  - Retro: adapt (pixel); Modern: keep; Futuristic: nine nested HUD images
+    present but not integrated into the production or sandbox HUD.
 - **Branding and dialogs**
   - Branding: keep in all styles; dialogs and HUD skin use CSS themes.
 - **Background**
-  - Retro/Modern: current CSS/canvas presentation. Futuristic: 17 nested background images present but not integrated.
+  - Retro/Modern: current CSS/canvas presentation. Futuristic: 17 nested
+    background images present but not integrated.
 - **Shots, beams, effects**
-  - Retro: code; Modern: code; Futuristic: 47 nested boss/enemy/player/explosion VFX images present but not integrated; small transient CSS/code effects remain allowed.
+  - Retro: code; Modern: code; Futuristic: 47 nested boss/enemy/player/
+    explosion VFX images present but not integrated; small transient CSS/code
+    effects remain allowed.
 - **Exhaust, shield, aura**
-  - Retro: code (pixel); Modern: code; Futuristic: chassis sheet rows integrated; nested VFX inventory remains unintegrated and visual parity remains open.
+  - Retro: code (pixel); Modern: code; Futuristic: chassis sheet rows
+    integrated; nested VFX inventory remains unintegrated and visual parity
+    remains open.
 - **UI font**
   - Retro: keep; Modern: new; Futuristic: new.
 - **Sound effects (25)**
