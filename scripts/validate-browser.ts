@@ -843,7 +843,7 @@ async function sandbox(browser: Browser): Promise<void> {
 
     // The obstacle and beam-preview probes above can run long enough for
     // transient sandbox damage to occur. Reset through the visible controls so
-    // this independent CSS fallback assertion starts at full shield integrity.
+    // this shared shield fallback assertion starts at full shield integrity.
     await openAccordion('4. Showcase & Enemy Drones');
     await page.locator('#clearDroneBtn').click();
     await page.locator('#resetShipBtn').click();
@@ -862,12 +862,7 @@ async function sandbox(browser: Browser): Promise<void> {
     }));
     check(shieldFallback.calls > 0, 'Futuristic sandbox fallback should call the same shared canvas shield painter as production.');
     check(!shieldFallback.cssOverlayPresent, 'Futuristic shield fallback must not use a separate CSS ring overlay.');
-    check(Math.abs(cssShield.specifiedBorder - 7.15) < 0.01, `Futuristic CSS shield fallback should specify the full-HP base thickness plus the level-7 upgrade bonus (computed ${JSON.stringify(cssShield)}).`);
-    check(Math.abs(cssShield.border - cssShield.specifiedBorder) < 0.16, `Futuristic CSS shield fallback should render the specified stroke within Chromium's subpixel border quantization (computed ${JSON.stringify(cssShield)}).`);
-    check(cssShield.color === 'rgb(234, 255, 224)', 'Futuristic CSS shield fallback should use the production SHIELD_RIM tint, not the decal colour.');
-    check(cssShield.opacity === '1', 'Futuristic CSS shield fallback should use current shield integrity as opacity.');
-    check(cssShield.shadow === 'none', 'Futuristic CSS shield fallback should not add a sandbox-only glow shadow.');
-    await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-css-shield-fallback.png') });
+    await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-shared-shield-fallback.png') });
 
     await choose('visualStyle', '2d');
     // The Futuristic default intentionally has decals disabled. Enable them
