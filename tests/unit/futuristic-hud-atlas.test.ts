@@ -26,6 +26,7 @@ describe('Futuristic HUD atlas presentation', () => {
     expect(renderer).toContain('futuristic-hud-atlas');
     expect(renderer).toContain('futuristic-topbar-atlas');
     expect(renderer).toContain('hud-dialogs.png');
+    expect(renderer).toContain('x: 48, y: 38, width: 928, height: 442, insetX: 112, insetY: 96');
     expect(renderer).toContain('futuristic-dialog-atlas');
     expect(renderer).toContain('#drawDialogs');
     expect(renderer).toContain('source.width - sourceX * 2');
