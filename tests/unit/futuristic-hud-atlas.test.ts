@@ -1,0 +1,45 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const ROOT = process.cwd();
+const read = (...path: string[]): string => readFileSync(join(ROOT, ...path), 'utf8');
+
+describe('Futuristic HUD atlas presentation', () => {
+  const renderer = read('js', 'modules', 'ui', 'futuristic-hud-atlas.ts');
+  const html = read('index.html');
+  const css = read('css', 'components', 'style-futuristic.css');
+
+  it('keeps live HUD values and controls in semantic DOM elements', () => {
+    for (const id of ['hud-score', 'hud-level', 'hud-lives-item', 'hud-stars-item', 'hud-shield-item', 'hud-hull-item', 'hud-energy-item', 'hud-ammo-item', 'hud-combo-item', 'hud-miniboss-item']) {
+      expect(html, id).toContain(`id="${id}"`);
+    }
+    expect(html).toContain('id="btn-pause"');
+    expect(html).toContain('id="btn-mute"');
+    expect(renderer).toContain("closest<HTMLElement>('.hud-item')");
+    expect(renderer).toContain("getAttribute('aria-pressed') === 'true'");
+  });
+
+  it('uses the unlabeled production atlas and dedicated decorative canvases', () => {
+    expect(renderer).toContain('hud-elements-game-empty.png');
+    expect(renderer).not.toContain('hud-elements-game-labeled.png');
+    expect(renderer).toContain('futuristic-hud-atlas');
+    expect(renderer).toContain('futuristic-topbar-atlas');
+    expect(renderer).not.toContain('SpriteCache');
+    expect(css).toContain('.futuristic-hud-atlas');
+    expect(css).toContain('.futuristic-topbar-atlas');
+  });
+
+  it('maps lives and stars to their dedicated segmented meters', () => {
+    expect(renderer).toContain("'hud-lives-item': FUTURISTIC_HUD_ATLAS.lives");
+    expect(renderer).toContain("'hud-stars-item': FUTURISTIC_HUD_ATLAS.stars");
+    expect(renderer).not.toContain("'hud-lives-item': FUTURISTIC_HUD_ATLAS.level");
+    expect(renderer).not.toContain("'hud-stars-item': FUTURISTIC_HUD_ATLAS.goldScore");
+  });
+
+  it('keeps atlas canvases non-interactive and behind semantic controls', () => {
+    expect(renderer).toContain("setAttribute('aria-hidden', 'true')");
+    expect(css).toContain('pointer-events: none');
+    expect(css).toContain('z-index: 1');
+  });
+});
