@@ -97,7 +97,9 @@ describe('asset registry', () => {
         return `collectable-${filename.replace(/\.webp$/u, '').replaceAll('_', '-')}`;
       });
     expect(collectableIds).toHaveLength(25);
-    expect([...futuristic].sort()).toEqual([...bossAndEnemyIds, ...collectableIds].sort());
+    // The player blaster is a separately mapped Futuristic projectile, not a boss/enemy or collectable sprite.
+    const playerProjectileIds = ['projectile-player-blaster'];
+    expect([...futuristic].sort()).toEqual([...bossAndEnemyIds, ...collectableIds, ...playerProjectileIds].sort());
 
     // Standard game rules use 23 collectables. The two additional assets are
     // reserved for the seasonal Santa event and must not enter standard gameplay
