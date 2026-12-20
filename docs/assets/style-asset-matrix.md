@@ -59,8 +59,7 @@ from the same `data/ship-appearance.json` paths in production and sandbox.
 - Integrate Modern collectable SVGs and player/enemy inline SVGs into the
   actual Modern game renderer.
 - Slice and integrate all Futuristic HUD atlas elements and controls.
-- Map Futuristic collectable sprites and prepared VFX/projectile sheets into
-  production presenters.
+- Map prepared Futuristic VFX/projectile sheets into production presenters.
 - Complete binary-level checks for dimensions, alpha bounds, frame geometry,
   orientation and edge continuity.
 - Capture production and sandbox screenshots across all styles and required
