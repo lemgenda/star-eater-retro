@@ -11,6 +11,61 @@ import { dot, type DrawFrame, type Presenter } from './presenter.ts';
 import { drawBeamSegment, drawPlayerShot } from './ship-module-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
+const FUTURISTIC_BEAM_FILES = import.meta.glob<string>(
+  '../../../assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_alien.webp',
+  { query: '?url', import: 'default', eager: true },
+);
+const futuristicBeamUrl = Object.values(FUTURISTIC_BEAM_FILES)[0];
+let futuristicBeamImage: HTMLImageElement | null = null;
+
+function futuristicBeamSprite(): HTMLImageElement | null {
+  if (futuristicBeamUrl === undefined) return null;
+  futuristicBeamImage ??= new Image();
+  if (futuristicBeamImage.src === '') {
+    futuristicBeamImage.decoding = 'async';
+    futuristicBeamImage.src = futuristicBeamUrl;
+  }
+  return futuristicBeamImage.complete && futuristicBeamImage.naturalWidth === 256 && futuristicBeamImage.naturalHeight === 1280
+    ? futuristicBeamImage
+    : null;
+}
+
+/** Draw one of the ten vertically stacked, horizontally tileable beam-width strips. */
+function drawFuturisticBeam(
+  ctx: CanvasRenderingContext2D,
+  segment: ReturnType<typeof beamSegments>[number],
+  widthTrack: { readonly start: number; readonly best: number },
+): boolean {
+  const sprite = futuristicBeamSprite();
+  if (sprite === null) return false;
+  const length = Math.hypot(segment.to.x - segment.from.x, segment.to.y - segment.from.y);
+  if (length <= 0 || segment.width <= 0) return true;
+  const progress = widthTrack.best > widthTrack.start
+    ? (segment.width - widthTrack.start) / (widthTrack.best - widthTrack.start)
+    : 0;
+  const row = Math.max(0, Math.min(9, Math.round(progress * 9)));
+  const scale = segment.width / 128;
+  const tileLength = 256 * scale;
+  const count = Math.ceil(length / tileLength);
+  const angle = Math.atan2(segment.to.y - segment.from.y, segment.to.x - segment.from.x);
+  ctx.save();
+  ctx.translate(segment.from.x, segment.from.y);
+  ctx.rotate(angle);
+  ctx.globalAlpha *= segment.opacity ?? 1;
+  ctx.globalCompositeOperation = 'lighter';
+  for (let tile = 0; tile < count; tile++) {
+    const remaining = length - tile * tileLength;
+    const fraction = Math.min(1, remaining / tileLength);
+    ctx.drawImage(
+      sprite,
+      0, row * 128, 256 * fraction, 128,
+      tile * tileLength, -segment.width / 2, tileLength * fraction, segment.width,
+    );
+  }
+  ctx.restore();
+  return true;
+}
+
 /** Enemy projectile colours: each must stay brighter than any background detail (spec 20.1). */
 export const PROJECTILE_COLORS = {
   burst: '#ff6b6b',
@@ -52,7 +107,12 @@ function playerShots(ctx: CanvasRenderingContext2D, world: World, tint: string |
 
 /** Nose Beam and Dual Laser wing beams share the same style-specific treatment. */
 function noseBeam(ctx: CanvasRenderingContext2D, world: World, tint: string | null, style: SpriteCache['style'], reducedMotion: boolean): void {
-  for (const segment of beamSegments(world, reducedMotion)) drawBeamSegment(ctx, segment, tint, style);
+  const widthTrack = world.config.arsenal.noseBeam.stats.width;
+  for (const segment of beamSegments(world, reducedMotion)) {
+    if (style !== 'futuristic' || !drawFuturisticBeam(ctx, segment, widthTrack)) {
+      drawBeamSegment(ctx, segment, tint, style);
+    }
+  }
 }
 
 function purpleWaves(ctx: CanvasRenderingContext2D, world: World): void {
