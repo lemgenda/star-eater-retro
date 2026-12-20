@@ -14,7 +14,7 @@
 
 1. **Asset registry:** preserve A1's Futuristic enemy/boss and 23 standard collectable logical IDs, using the current main nested file tree. Modern's generic registry remains `modern: {}`; its 16 HUD SVGs are loaded by the dedicated Modern HUD module, and the Santa SVG remains referenced by production and sandbox. Futuristic style-owned sprites retain their authored palette; base fallback art keeps the tint path.
 2. **Ship layer order:** preserve A1's order, which places beam and projectile weapons above the hull. Main's beam-before-hull ordering could occlude the beam emitter. Production and sandbox consume the shared sheet-layer contract and the unit/DOM tests assert the A1 order.
-3. **Player sheet paths:** retain the A1 data format paired with its current production/sandbox loader. Do not mix main's relative-to-`ships/` format with A1's full `ships/` prefix.
+3. **Player sheet paths:** adopt main's relative-to-`ships/` data format. Production resolves the configured `player/...` or `xmas/...` suffix against its nested Vite glob; sandbox prepends the single `ships/` directory. The browser gate fetches the same canonical paths. This removes the `ships/ships/` 404 regression.
 4. **Application orchestration:** retain current main's AI-agent bridge and browser-test fixture API while integrating A1's Futuristic HUD atlas renderer. The production HUD keeps semantic DOM controls and the atlas is decorative.
 5. **Sandbox and fallback:** preserve A1's shared canvas shield fallback, beam-unlock and hit-state parity, canonical asset directory and browser-test instrumentation.
 

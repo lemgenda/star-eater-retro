@@ -44,7 +44,7 @@ describe('Futuristic ship sheets', () => {
     expect(FakeImage.instances).toHaveLength(FUTURISTIC_SHIP_DESIGN_IDS.length);
     const expectedFiles = FUTURISTIC_SHIP_DESIGN_IDS.map((design) => shipAppearanceConfig.futuristic.sheets[design]);
     expect(expectedFiles.every((name) => name.endsWith('.webp'))).toBe(true);
-    expect(FakeImage.instances.every((image, index) => image.src.includes(`/assets/images/styles/futuristic/${expectedFiles[index] ?? ''}`))).toBe(true);
+    expect(FakeImage.instances.every((image, index) => image.src.includes(`/assets/images/styles/futuristic/ships/${expectedFiles[index] ?? ''}`))).toBe(true);
     const loadedByDesign = Object.fromEntries(FUTURISTIC_SHIP_DESIGN_IDS.map((design, index) => [design, FakeImage.instances[index]?.src]));
     expect(loadedByDesign['white']).toBe(loadedByDesign['hunter']);
     expect(loadedByDesign['black']).toBe(loadedByDesign['shadow']);

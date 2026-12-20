@@ -8,16 +8,16 @@
   },
   "futuristic": {
     "sheets": {
-      "comet": "ships/player/comet_topdown.webp",
-      "hunter": "ships/player/hunter_topdown.webp",
-      "shadow": "ships/player/shadow_topdown.webp",
-      "striker": "ships/player/striker_topdown.webp",
-      "thunder": "ships/player/thunder_topdown.webp",
-      "santa": "ships/xmas/santa_topdown.webp",
-      "white": "ships/player/hunter_topdown.webp",
-      "black": "ships/player/shadow_topdown.webp",
-      "blue": "ships/player/comet_topdown.webp",
-      "cherry": "ships/player/striker_topdown.webp"
+      "comet": "player/comet_topdown.webp",
+      "hunter": "player/hunter_topdown.webp",
+      "shadow": "player/shadow_topdown.webp",
+      "striker": "player/striker_topdown.webp",
+      "thunder": "player/thunder_topdown.webp",
+      "santa": "xmas/santa_topdown.webp",
+      "white": "player/hunter_topdown.webp",
+      "black": "player/shadow_topdown.webp",
+      "blue": "player/comet_topdown.webp",
+      "cherry": "player/striker_topdown.webp"
     },
     "orientations": {
       "comet": "down",
