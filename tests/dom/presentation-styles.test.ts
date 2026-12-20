@@ -105,6 +105,42 @@ describe('asset registry', () => {
   });
 });
 
+describe('Futuristic sprite colour handling', () => {
+  it('preserves prepared boss, enemy and collectable palettes instead of applying a second gameplay tint', async () => {
+    class FullColourImage {
+      readonly naturalWidth = 10;
+      readonly naturalHeight = 10;
+      decoding: 'async' | 'sync' | 'auto' = 'auto';
+      src = '';
+      decode(): Promise<void> { return Promise.resolve(); }
+    }
+    const fillRect = vi.fn();
+    const context = {
+      drawImage: vi.fn(),
+      fillRect,
+      globalCompositeOperation: 'source-over',
+      imageSmoothingEnabled: true,
+    } as unknown as CanvasRenderingContext2D;
+    vi.stubGlobal('Image', FullColourImage);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context);
+    const registry = new AssetRegistry(
+      { 'design/base.svg': 'base-url' },
+      {
+        futuristic: {
+          'boss-biohazard-titan.webp': () => Promise.resolve('futuristic-boss-url'),
+          'collectable-gold-star.webp': () => Promise.resolve('futuristic-collectable-url'),
+        },
+      },
+    );
+    const sprites = new SpriteCache(registry);
+    await sprites.load('futuristic');
+    expect(sprites.get('boss-biohazard-titan', '#20b2aa', 32)).not.toBeNull();
+    expect(sprites.get('collectable-gold-star', '#ffd700', 32)).not.toBeNull();
+    expect(fillRect).not.toHaveBeenCalled();
+    expect(context.globalCompositeOperation).toBe('source-over');
+  });
+});
+
 describe('style independence', () => {
   it('renders the same world with every style and leaves the world as it was', async () => {
     for (const style of VISUAL_STYLE_IDS) {
