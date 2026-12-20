@@ -2,105 +2,38 @@
 
 # Asset Gaps
 
-Current inventory snapshot: 2026-12-20 (432 files under `assets/`, 71.76 MiB).
-The manifest is the file-level source of truth; this document records runtime
-and style-contract gaps rather than repeating every asset row.
+Canonical inventory snapshot: 2026-12-20. The manifest contains 479 files (37.07 MiB) and matches the current `assets/` tree exactly. This document tracks runtime and style-contract gaps, not missing inventory rows.
 
-## Inventory Integrity
+## Inventory integrity
 
-- Every tracked file under `assets/` has exactly one manifest entry; the
-  432 paths and byte sizes match the Git tree.
-- The nested Futuristic collection contains 155 files (67.57 MiB): 42
-  backgrounds/environment assets, 23 standard collectables, eight extras,
-  nine HUD atlases and 73 ship, enemy, boss and effect assets.
-- Six player top-down sheets are loaded by production and sandbox. Runtime
-  mapping also covers 16 enemy hull variants, five boss hulls, 23 standard
-  collectables, 25 tiled background layers and two spawnable-object atlases.
-  Of the 155 Futuristic files, 77 are active, 58 remain `needs_review` and 20 are marked `unused` (15 legacy backgrounds plus five superseded VFX paths).
-  Their presence in the manifest is not evidence that all are loaded.
-- The 32 achievement badge icons are present and referenced by the statistics
-  panel, but their provenance/licence evidence is not recorded. This is a
-  clearance blocker, not a missing-file issue.
+- All 479 files under `assets/` have exactly one manifest entry; there are no missing paths, stale paths, duplicate IDs or file-size mismatches.
+- The current `assets/images/` tree has 395 files and matches `main` byte-for-byte at the integration baseline.
+- The Futuristic directory contains 161 files (32.63 MiB): 77 mapped to current runtime consumers and 84 still under review.
+- 32 achievement badge icons are referenced by the statistics panel but have no recorded provenance/licence evidence.
 
-## Duplicates and Reuse
+## Runtime and style gaps
 
-- The duplicate `assets/images/branding/hud-top-star.svg` is byte-identical
-  to `assets/images/design/collectable-gold-star.svg`; the two files retain
-  separate runtime roles pending an owner-approved consolidation.
-- The exact duplicate Futuristic Cosmic Reality Warp copy was removed and
-  its manifest record deleted. Other byte-identical payloads across colour
-  families retain separate logical paths pending runtime/owner review; do
-  not consolidate by hash alone.
-- The 16 base enemy SVGs represent four silhouettes in four colour families.
-  `SpriteCache` tints base sprites and shaded Retro/Modern art. Futuristic
-  style-owned variants are pre-coloured and bypass tinting. A future
-  consolidation must preserve those logical IDs and verify fallback
-  behaviour across styles.
+- **Retro HUD:** the approved contract is canvas-first, but the production HUD remains DOM-driven. Move canvas-capable presentation to canvas while preserving semantic controls, keyboard operation and accessibility.
+- **Modern 2D:** the approved contract is Iconify SVG or pure CSS only, with no additional raster images and no gradients. The generic registry is intentionally `modern: {}`; 32 legacy Modern WebP files remain in the repository as non-registered inventory and require reference/obsolescence verification.
+- **Futuristic 3D:** 21 enemy/boss hulls, 23 standard collectables, six player/Xmas chassis sheets, 25 tiled background layers and two spawnable-object atlases are mapped. 84 additional Futuristic files remain under review, including HUD atlases, VFX and extras. Do not claim those are integrated merely because they exist in the manifest.
+- **Futuristic HUD:** primary frame, topbar controls and dialog frame artwork are wired behind semantic DOM. Fill masks, cooldown rings, power buttons and general modal controls remain incomplete and need state mapping plus responsive visual review.
+- **Runtime parity:** production and sandbox share the ship-presentation contract and painter helpers, but exact desktop/tablet/mobile visual parity still requires browser evidence and screenshot review.
 
-## Generic Registry and Nested Futuristic Assets
+## Asset and licensing decisions
 
-- The generic style registry maps 49 Retro IDs and 32 Modern IDs from their
-  style folders. Futuristic maps 44 logical IDs: 21 enemy/boss sprites and
-  23 standard collectables from explicit nested paths.
-- The six player top-down sheets are a separate shared loader path;
-  production and sandbox both use the canonical files under
-  `assets/images/styles/futuristic/ships/{player,xmas}`.
-- Futuristic projectiles and most VFX, extras and HUD components remain
-  unintegrated. The manifest distinguishes those 58 pending assets from the
-  77 files with verified runtime mappings and 20 retained unused assets.
+- Main's current image tree is canonical. No A1-only legacy background, extras or VFX files remain in the integrated image tree; main's newer image versions are preserved.
+- The two seasonal-only Futuristic collectables remain excluded from the runtime allowlist pending event rules.
+- The historical Futuristic 1.5 MiB budget is exceeded by the current 32.63 MiB folder. Owner approval or measured compression/remediation is required; do not silently delete or downsample assets.
+- 342 files have unrecorded provenance/licence evidence and are flagged `needs-licence`. This is a clearance blocker, not a finding of infringement.
 
-## Style-Contract Gaps
-
-- **Retro HUD:** the approved contract is canvas-first, but the production HUD
-  remains DOM-driven. Move HUD presentation to canvas where practical while
-  retaining HTML/CSS for accessibility and input functionality.
-- **Modern 2D:** the approved contract is Iconify SVG or pure CSS only, with
-  no additional raster images. The 32 legacy Modern WebP files remain active
-  in the generic registry and must be replaced/removed from runtime use.
-- **Futuristic 3D HUD:** the primary HUD frame atlas, topbar controls and
-  dialog frame artwork are wired behind semantic DOM. Fill masks, cooldown
-  rings, power buttons and general modal controls remain incomplete and need
-  a full asset/state mapping plus responsive visual review.
-- **Futuristic game art:** six player sheets, 16 enemy hulls, five boss hulls,
-  23 standard collectables and the randomized tiled background compositor
-  are mapped. Projectile VFX, major effects, remaining extras and HUD
-  components still need consumer mapping and visual review; 20 legacy background/superseded VFX paths are retained as unused.
-- The two seasonal-only Futuristic collectables are intentionally excluded
-  until their event rules are supplied.
-
-## Remaining Work
+## Remaining work
 
 | Need | Current state | Remaining action |
 | --- | --- | --- |
-| Retro sprite set | 49 direct style assets | Visual review and verify fallbacks |
-| Retro HUD | DOM-driven production HUD | Move canvas-capable presentation to canvas; preserve accessible HTML controls |
-| Modern sprite set | 32 legacy WebP files still active | Replace with Iconify SVG/CSS; do not commission raster assets |
-| Futuristic asset pack | 155 files, 67.57 MiB; 77 active; 58 needs review; 20 unused | Trace remaining VFX/HUD/extras, review budget and provenance |
-| Futuristic HUD | Primary frame/topbar/dialog atlases wired; fills, cooldowns and general controls pending | Complete meter, cooldown, power-button and modal-control mapping |
-| Futuristic enemies/bosses/effects | 21 enemy/boss hulls mapped; projectile and major VFX sheets pending | Integrate only after source, frame layout and ownership review |
-| Modern background/effects | Existing CSS/code paths | Keep CSS/code; no additional raster art |
-| Sound recordings | 25 stems in three formats | Establish provenance/licence or replace the 75 files |
-| Achievement badge icons | 32 referenced SVGs | Establish provenance/licence or replace the icons |
-
-The six additional collectables (Structural Element, Armour Plate,
-Shield Generator, Engine Parts, Star Energy and Alien Laser) are represented
-in the current inventory; they are not missing-file work.
-
-## Blockers and Owner Decisions
-
-- **Asset provenance and licences:** 263 files are marked `needs-licence`:
-  75 recorded sound files, 32 achievement badge icons, 155 Futuristic files
-  and the referenced Modern Santa icon. Their source/licence evidence is
-  not recorded. This is an unresolved clearance status, not a finding of
-  infringement.
-- **Futuristic asset budget:** the former 1.5 MiB budget was based on the
-  previous 49-file pack. The current nested collection is 67.57 MiB. Confirm
-  a new budget or approve a compression/remediation plan; do not delete or
-  silently downsample owner-supplied assets.
-- **Reference material:** `Futuristic3D.jpg` has not been supplied.
-  Existing owner reference sheets in `references/` guide visual direction
-  but have no recorded licence. Confirm whether these references remain
-  approved for internal art direction.
-- **Art production:** final replacement art requires owner-supplied,
-  commissioned or appropriately licensed assets. Do not treat generated
-  placeholders or reference images as production-cleared art.
+| Retro HUD | DOM-driven | Complete canvas-first visual coverage without losing accessible controls |
+| Modern assets | No style-owned raster registry | Verify all 32 legacy WebPs have no active runtime/sandbox consumers; retain or classify accordingly |
+| Futuristic VFX/extras | 84 assets under review | Trace consumers, frame layouts, dimensions, source and licence before integration |
+| Futuristic HUD | Primary frame/topbar/dialog artwork wired | Map fills, cooldowns, powers and modal controls; run responsive visual review |
+| Runtime parity | Shared contract and painter modules | Run browser parity checks and compare screenshots at desktop/tablet/mobile sizes |
+| Provenance | 342 files unrecorded | Obtain owner source/licence evidence or replace affected assets |
+| Asset budget | 32.63 MiB vs historical 1.5 MiB | Obtain owner-approved budget or measured remediation plan |
