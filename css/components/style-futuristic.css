@@ -84,6 +84,17 @@ body[data-style="futuristic"] .hud-label {
   text-transform: uppercase;
 }
 
+body[data-style="futuristic"] #hud-lives-item,
+body[data-style="futuristic"] #hud-stars-item,
+body[data-style="futuristic"] #hud-shield-item,
+body[data-style="futuristic"] #hud-hull-item,
+body[data-style="futuristic"] #hud-energy-item,
+body[data-style="futuristic"] #hud-ammo-item {
+  padding-left: 2rem;
+}
+
+body[data-style="futuristic"] #hud-lives-item .hud-label,
+body[data-style="futuristic"] #hud-stars-item .hud-label,
 body[data-style="futuristic"] #hud-shield-item .hud-label,
 body[data-style="futuristic"] #hud-hull-item .hud-label,
 body[data-style="futuristic"] #hud-energy-item .hud-label,
