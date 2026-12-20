@@ -295,7 +295,7 @@ async function sandbox(browser: Browser): Promise<void> {
       const sheets = config.futuristic?.sheets ?? {};
       const assets = await Promise.all([...new Set(Object.values(sheets))].map(async (file) => ({
         file,
-        ok: (await fetch(`/sandbox/assets/${file}`)).ok,
+        ok: (await fetch(`/assets/images/styles/futuristic/ships/${file}`)).ok,
       })));
       return { designs: Object.keys(sheets), sheets, assets, error: null };
     });
