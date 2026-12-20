@@ -11,7 +11,7 @@ Audit baseline: `main` at `143505ac95e463d34bdad6d2da465c3310fc9c5e`.
 | Folder | Contents | Runtime status |
 | --- | --- | --- |
 | `collectables/` | 25 SVGs: 23 current `COLLECTABLE_KINDS` plus `present` and `nick_changer_token`; SCSS source and CSS mask output | Mask CSS now references the SVG files directly rather than embedding duplicate data URIs. The canvas collectable renderer still needs the separate Modern SVG/DOM rendering path. |
-| `player-enemies/` | 11 SVGs: player ship, Santa, four enemy archetypes and five bosses; nine per-entity path CSS files | Entity SVGs with class-only paths require inline SVG plus their sibling CSS; loading them as ordinary `img` sources would not apply the `d: path(...)` geometry rules. |
+| `player-enemies/` | 11 SVGs: player ship, Santa, four enemy archetypes and five bosses; nine per-entity path CSS files | `santa.svg` is used by the production player painter and sandbox preview. Nine enemy/boss SVGs with class-only paths require inline SVG plus their sibling CSS; loading them as ordinary `img` sources would not apply the `d: path(...)` geometry rules. |
 | `hud/` | 16 SVGs covering every distinct HUD image icon currently referenced by `index.html`; SCSS source and CSS mask output | HUD image tags are marked with `data-style-icon`; Modern style selection switches them to these style-local files. |
 | Modal icons | No current `<img>` or inline SVG icons inside dialog markup | No missing modal icon assets for the existing UI. Modal controls are text-labelled. |
 
