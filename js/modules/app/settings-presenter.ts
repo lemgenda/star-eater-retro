@@ -10,8 +10,8 @@ import { pickLocale, setLocale, t } from '../ui/i18n.ts';
 // Literal paths, so Vite rewrites them to the hashed build assets.
 const SOUND_ON_ICON = new URL('../../../assets/images/branding/hud-controls-sound-on.svg', import.meta.url).href;
 const SOUND_OFF_ICON = new URL('../../../assets/images/branding/hud-controls-sound-off.svg', import.meta.url).href;
-const MODERN_SOUND_ON_ICON = new URL('../../../assets/images/styles/modern/hud/hud-controls-sound-on.svg', import.meta.url).href;
-const MODERN_SOUND_OFF_ICON = new URL('../../../assets/images/styles/modern/hud/hud-controls-sound-off.svg', import.meta.url).href;
+const MODERN_SOUND_ON_ICON = new URL('../../../assets/images/styles/modern/hud/sound-on.svg', import.meta.url).href;
+const MODERN_SOUND_OFF_ICON = new URL('../../../assets/images/styles/modern/hud/sound-off.svg', import.meta.url).href;
 
 export interface SettingsTargets {
   readonly audio: Pick<AudioPort, 'setVolume' | 'setMuted'>;
