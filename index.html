@@ -27,7 +27,7 @@
     <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-SPWj_A93.png">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-xVqthHJZ.js"></script>
+    <script type="module" crossorigin src="./js/main-C4AH8AsT.js"></script>
     <link rel="stylesheet" crossorigin href="./css/main-CIcE-6IZ.css">
   </head>
   <body>
@@ -38,16 +38,16 @@
         <span itemprop="name" data-i18n="app.title">Star Eater Retro</span>
       </h1>
       <p class="topbar-best">
-        <img src="./assets/images/branding/hud-top-highscore-DK-b7LxF.svg" alt="" width="20" height="20">
+        <img src="./assets/images/branding/hud-top-highscore-DK-b7LxF.svg" data-hud-icon="hud-top-highscore.svg" alt="" width="20" height="20">
         <span><span data-i18n="hud.best">Best</span>:</span>
         <span id="global-best" data-i18n="hud.bestNone">No scores yet</span>
       </p>
       <nav class="topbar-actions" aria-label="Game controls">
         <button type="button" id="btn-pause" class="icon-button" aria-label="Pause" data-i18n-label="hud.pause">
-          <img src="./assets/images/branding/hud-controls-pause-D662u-DA.svg" alt="" width="24" height="24">
+          <img src="./assets/images/branding/hud-controls-pause-D662u-DA.svg" data-hud-icon="hud-controls-pause.svg" alt="" width="24" height="24">
         </button>
         <button type="button" id="btn-mute" class="icon-button" aria-label="Mute" aria-pressed="false" data-i18n-label="hud.mute">
-          <img id="mute-icon" src="./assets/images/branding/hud-controls-sound-on-CA68SY9n.svg" alt="" width="24" height="24">
+          <img id="mute-icon" src="./assets/images/branding/hud-controls-sound-on-CA68SY9n.svg" data-hud-icon="hud-controls-sound-on.svg" alt="" width="24" height="24">
         </button>
       </nav>
     </header>
@@ -57,44 +57,44 @@
       <h3 class="visually-hidden" data-i18n="hud.status">Status</h3>
       <ul class="hud">
         <li class="hud-item">
-          <img src="./assets/images/branding/hud-player-score-CIJzBxsU.svg" alt="" width="20" height="20">
+          <img src="./assets/images/branding/hud-player-score-CIJzBxsU.svg" data-hud-icon="hud-player-score.svg" alt="" width="20" height="20">
           <span class="hud-label" data-i18n="hud.score">Score</span>
           <output id="hud-score" class="hud-value" aria-live="off">0</output>
         </li>
         <li class="hud-item">
-          <img src="./assets/images/branding/hud-player-level-DJGBVltD.svg" alt="" width="20" height="20">
+          <img src="./assets/images/branding/hud-player-level-DJGBVltD.svg" data-hud-icon="hud-player-level.svg" alt="" width="20" height="20">
           <span class="hud-label" data-i18n="hud.level">Level</span>
           <output id="hud-level" class="hud-value" aria-live="off">1</output>
         </li>
         <li class="hud-item" id="hud-lives-item">
-          <img src="./assets/images/branding/hud-player-life-DYtYGW8d.svg" alt="" width="20" height="20">
+          <img src="./assets/images/branding/hud-player-life-DYtYGW8d.svg" data-hud-icon="hud-player-life.svg" alt="" width="20" height="20">
           <span class="hud-label" data-i18n="hud.lives">Lives</span>
           <output id="hud-lives" class="hud-value" aria-live="off">3</output>
         </li>
         <li class="hud-item" id="hud-shield-item" hidden>
-          <img src="./assets/images/branding/hud-player-shield-Cq-NcKWs.svg" alt="" width="20" height="20">
+          <img src="./assets/images/branding/hud-player-shield-Cq-NcKWs.svg" data-hud-icon="hud-player-shield.svg" alt="" width="20" height="20">
           <label class="hud-label" for="hud-shield-meter" data-i18n="hud.shieldPool">Shield</label>
           <meter id="hud-shield-meter" class="hud-meter" data-pool="shield" min="0" max="100" value="100"></meter>
           <output id="hud-shield" class="hud-value" aria-live="off" for="hud-shield-meter">100 / 100</output>
         </li>
         <li class="hud-item" id="hud-hull-item" hidden>
-          <img src="./assets/images/branding/hud-player-life-DYtYGW8d.svg" alt="" width="20" height="20">
+          <img src="./assets/images/branding/hud-player-life-DYtYGW8d.svg" data-hud-icon="hud-player-life.svg" alt="" width="20" height="20">
           <label class="hud-label" for="hud-hull-meter" data-i18n="hud.hull">Hull</label>
           <meter id="hud-hull-meter" class="hud-meter" data-pool="hull" min="0" max="100" value="100"></meter>
           <output id="hud-hull" class="hud-value" aria-live="off" for="hud-hull-meter">100 / 100</output>
         </li>
         <li class="hud-item">
-          <img src="./assets/images/branding/hud-top-star-BRngGWlA.svg" alt="" width="20" height="20">
+          <img src="./assets/images/branding/hud-top-star-BRngGWlA.svg" data-hud-icon="hud-top-star.svg" alt="" width="20" height="20">
           <span class="hud-label" id="hud-stars-label" data-i18n="hud.stars">Stars</span>
           <output id="hud-stars" class="hud-value" aria-live="off">0 / 10</output>
         </li>
         <li class="hud-item" id="hud-ammo-item" hidden>
-          <img src="./assets/images/branding/hud-player-ammo-BQH4brFf.svg" alt="" width="20" height="20">
+          <img src="./assets/images/branding/hud-player-ammo-BQH4brFf.svg" data-hud-icon="hud-player-ammo.svg" alt="" width="20" height="20">
           <span class="hud-label" data-i18n="hud.ammo">Ammo</span>
           <output id="hud-ammo" class="hud-value" aria-live="off">0 / 0</output>
         </li>
         <li class="hud-item" id="hud-energy-item" hidden>
-          <img src="./assets/images/branding/hud-player-nose-beam-HISz4wmI.svg" alt="" width="20" height="20">
+          <img src="./assets/images/branding/hud-player-nose-beam-HISz4wmI.svg" data-hud-icon="hud-player-nose-beam.svg" alt="" width="20" height="20">
           <label class="hud-label" for="hud-energy-meter" data-i18n="hud.energy">Energy</label>
           <meter id="hud-energy-meter" class="hud-meter" min="0" max="50" value="50"></meter>
           <output id="hud-energy" class="hud-value" aria-live="off" for="hud-energy-meter">50 / 50</output>
@@ -112,33 +112,33 @@
       <h3 class="visually-hidden" data-i18n="hud.powers">Power-ups</h3>
       <ul class="powers">
         <li class="power" id="power-starPower" data-status="ready" hidden>
-          <img src="./assets/images/branding/hud-player-star-power-B-a595Oj.svg" alt="" width="24" height="24">
+          <img src="./assets/images/branding/hud-player-star-power-B-a595Oj.svg" data-hud-icon="hud-player-star-power.svg" alt="" width="24" height="24">
           <span data-i18n="hud.starPower">Star Power</span>
           <span class="power-status"></span>
         </li>
         <li class="power" id="power-radar" data-status="locked">
-          <img src="./assets/images/branding/hud-player-radar-DWD1y9XO.svg" alt="" width="24" height="24">
+          <img src="./assets/images/branding/hud-player-radar-DWD1y9XO.svg" data-hud-icon="hud-player-radar.svg" alt="" width="24" height="24">
           <span data-i18n="hud.radar">Radar</span>
           <span class="power-status"></span>
         </li>
         <li class="power" id="power-shield" data-status="locked">
-          <img src="./assets/images/branding/hud-player-shield-Cq-NcKWs.svg" alt="" width="24" height="24">
+          <img src="./assets/images/branding/hud-player-shield-Cq-NcKWs.svg" data-hud-icon="hud-player-shield.svg" alt="" width="24" height="24">
           <span data-i18n="hud.shield">Shield</span>
           <span class="power-status"></span>
         </li>
         <li class="power" id="power-ionPulse" data-status="locked">
-          <img src="./assets/images/branding/hud-player-ion-pulse-BMfLEWaE.svg" alt="" width="24" height="24">
+          <img src="./assets/images/branding/hud-player-ion-pulse-BMfLEWaE.svg" data-hud-icon="hud-player-ion-pulse.svg" alt="" width="24" height="24">
           <span data-i18n="hud.ionPulse">Ion Pulse</span>
           <span class="power-status"></span>
         </li>
         <li class="power" id="power-noseBeam" data-status="ready" hidden>
-          <img src="./assets/images/branding/hud-player-nose-beam-HISz4wmI.svg" alt="" width="24" height="24">
+          <img src="./assets/images/branding/hud-player-nose-beam-HISz4wmI.svg" data-hud-icon="hud-player-nose-beam.svg" alt="" width="24" height="24">
           <label for="hud-heat" data-i18n="hud.noseBeam">Nose Beam</label>
           <meter id="hud-heat" class="hud-meter" min="0" max="1" value="0"></meter>
           <span class="power-status"></span>
         </li>
         <li class="power" id="power-endless" data-status="locked" hidden>
-          <img src="./assets/images/branding/hud-player-endless-mode-D-lKffRK.svg" alt="" width="24" height="24">
+          <img src="./assets/images/branding/hud-player-endless-mode-D-lKffRK.svg" data-hud-icon="hud-player-endless-mode.svg" alt="" width="24" height="24">
           <span data-i18n="hud.endless">Endless</span>
         </li>
       </ul>
@@ -173,16 +173,16 @@
           </div>
           <div class="touch-buttons">
             <button type="button" class="touch-button" id="touch-shield" aria-label="Activate shield" data-i18n-label="touch.shield">
-              <img src="./assets/images/branding/hud-player-shield-Cq-NcKWs.svg" alt="" width="28" height="28">
+              <img src="./assets/images/branding/hud-player-shield-Cq-NcKWs.svg" data-hud-icon="hud-player-shield.svg" alt="" width="28" height="28">
             </button>
             <button type="button" class="touch-button" id="touch-ion" aria-label="Fire Ion Pulse" data-i18n-label="touch.ion">
-              <img src="./assets/images/branding/hud-player-ion-pulse-BMfLEWaE.svg" alt="" width="28" height="28">
+              <img src="./assets/images/branding/hud-player-ion-pulse-BMfLEWaE.svg" data-hud-icon="hud-player-ion-pulse.svg" alt="" width="28" height="28">
             </button>
             <button type="button" class="touch-button" id="touch-fire" aria-label="Fire StarBlaster" data-i18n-label="touch.fire" hidden>
-              <img src="./assets/images/branding/hud-player-star-blaster-D84nJIGe.svg" alt="" width="28" height="28">
+              <img src="./assets/images/branding/hud-player-star-blaster-D84nJIGe.svg" data-hud-icon="hud-player-star-blaster.svg" alt="" width="28" height="28">
             </button>
             <button type="button" class="touch-button" id="touch-beam" aria-label="Fire Nose Beam" data-i18n-label="touch.beam" hidden>
-              <img src="./assets/images/branding/hud-player-nose-beam-HISz4wmI.svg" alt="" width="28" height="28">
+              <img src="./assets/images/branding/hud-player-nose-beam-HISz4wmI.svg" data-hud-icon="hud-player-nose-beam.svg" alt="" width="28" height="28">
             </button>
           </div>
         </div>
