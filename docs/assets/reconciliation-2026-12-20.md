@@ -93,6 +93,7 @@ There are 62 shared Futuristic image paths with different Git blob SHAs. The exa
 - [x] Mapped 16 Futuristic enemy variants and five boss hulls to stable logical IDs. Futuristic style-owned sprites preserve their authored palette.
 - [x] Wired 25 tiled background layers and two spawnable-object atlases into the per-level compositor.
 - [x] Searched all 15 A1-only legacy non-WebP backgrounds for exact filename references. No production or sandbox consumers were found; they are marked `unused` and retained, not deleted.
+- [x] Searched all five branch-only Futuristic VFX paths for exact filename references. No consumers were found; main contains canonical counterparts, so the A1-only variants are marked `unused` and retained.
 - [x] Refreshed the A1 manifest, catalogue, usage map, gap report, licensing notes and handover counts from the 432-file A1 inventory.
 - [ ] The 62 shared changed image paths have not yet been individually approved; main remains the integration default.
 
@@ -102,7 +103,8 @@ There are 62 shared Futuristic image paths with different Git blob SHAs. The exa
 - [ ] Compare all 62 changed image blobs for dimensions, frame count/layout, alpha, and visual content; confirm the consumer's expected path and orientation.
 - [x] Classify the 15 legacy background files as unused after reference checks; retain them pending owner review.
 - [ ] Decide the eight extras atlas files individually; preserve any still required by runtime or tooling.
-- [ ] Resolve the five branch-only VFX paths against their main replacements/renames and consumer references; inspect frame layout before choosing a replacement.
+- [x] Resolve the five branch-only VFX paths against main's canonical replacements; the obsolete A1-only variants are unused and retained.
+- [ ] Audit the 32 main-only Futuristic ship/VFX paths and integrate only those with verified runtime consumers and frame metadata. Keep the two seasonal collectables deferred.
 - [ ] Verify all 32 legacy Modern WebP files are unreferenced before classifying them obsolete.
 - [ ] Regenerate the canonical manifest from the reconciled tree and verify exact path/size parity.
 - [x] Refresh the A1 asset catalogue, usage map, gaps, licensing, and handover using the current A1 manifest. Final canonical regeneration remains open after reconciliation.
