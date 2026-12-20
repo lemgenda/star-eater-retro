@@ -10969,13 +10969,17 @@
       "category": "bosses",
       "subcategory": "vfx",
       "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 15602,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Repository asset update on main; source provenance requires confirmation.",
       "license": null,
@@ -10994,7 +10998,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "New image path. Inspect visual content, alpha, orientation, frame bounds, frame order and intended runtime role before integrating or repairing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×256 px, alpha channel present. Single static large-meteor sprite. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "futuristic.ships-bosses-meteor-commander-vfx-vfx-meteor-spread",
@@ -11034,7 +11038,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Binary inspected: WebP VP8X, alpha channel present, 256×256 px. Visual inspection shows a single meteor-spread composition rather than a multi-frame strip. Runtime trigger/timing and source/licence remain pending."
+      "notes": "Binary header and visual layout inspected: WebP, 256×256 px, alpha channel present. Single static meteor-spread sprite. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "futuristic.ships-bosses-meteor-commander-vfx-vfx-orbital-strike",
@@ -11045,13 +11049,17 @@
       "category": "bosses",
       "subcategory": "vfx",
       "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 350484,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Repository asset update on main; source provenance requires confirmation.",
       "license": null,
@@ -11070,7 +11078,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "New image path. Inspect visual content, alpha, orientation, frame bounds, frame order and intended runtime role before integrating or repairing."
+      "notes": "Binary header and visual layout inspected: WebP, 3072×512 px, alpha channel present. Six orbital-strike targeting/impact stages arranged horizontally; individual crop widths vary. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "images.futuristic.ships-bosses-skull-reaper-skull-reaper",
@@ -11121,13 +11129,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/skull-reaper/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 388814,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -11146,7 +11158,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 3072×512 px, alpha channel present. Six death-spiral visual stages arranged horizontally; individual crop widths vary. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "images.futuristic.ships-bosses-skull-reaper-vfx-vfx-reaper-sweep-beam",
@@ -11157,13 +11169,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/skull-reaper/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 128,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 12474,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -11182,7 +11198,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×128 px, alpha channel present. Single horizontal sweep-beam graphic. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "images.futuristic.ships-bosses-skull-reaper-vfx-vfx-skull-barrage",
@@ -11193,13 +11209,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/skull-reaper/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 18520,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -11218,7 +11238,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×256 px, alpha channel present. Single static skull projectile sprite. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "images.futuristic.ships-bosses-the-machine-the-machine",
@@ -11269,13 +11289,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/the-machine/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 278990,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -11294,7 +11318,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 3072×512 px, alpha channel present. Six laser-grid states/attack patterns arranged horizontally; individual crop widths vary. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "images.futuristic.ships-bosses-the-machine-vfx-vfx-machine-missile-barrage",
@@ -11305,13 +11329,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/the-machine/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 7986,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -11330,7 +11358,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×256 px, alpha channel present. Single static missile sprite. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "images.futuristic.ships-bosses-the-machine-vfx-vfx-machine-rotating-lasers",
@@ -11341,13 +11369,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/the-machine/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 257950,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -11366,7 +11398,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 3072×512 px, alpha channel present. Six rotating-laser attack stages arranged horizontally; individual crop widths vary. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "images.futuristic.ships-enemies-beam-shooter-blue-beam-shooter",
