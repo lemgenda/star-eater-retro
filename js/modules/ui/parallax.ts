@@ -72,7 +72,7 @@ export class Parallax {
 
   #layer(name: 'stars' | 'gasses' | 'galaxy-objects', file: string): HTMLSpanElement {
     const layer = this.#root.ownerDocument.createElement('span');
-    layer.className = `futuristic-background__layer futuristic-background-layer-${name}`;
+    layer.className = `futuristic-background-layer futuristic-background-layer-${name}`;
     layer.style.backgroundImage = this.#asset(file);
     return layer;
   }
