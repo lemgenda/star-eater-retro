@@ -16,11 +16,11 @@ established, it says so.
 | Exo 2                    | 5     | OFL 1.1                      | Legal pages, licence file  |
 | Recorded sounds          | 75    | Not recorded; needs review   | Nowhere                    |
 | Achievement badge icons  | 32    | Not recorded; needs review   | Nowhere                    |
-| Futuristic nested images | 108   | Not recorded; needs review   | Nowhere                    |
+| Futuristic nested images | 99   | Not recorded; needs review   | Nowhere                    |
 
-The 215 files marked `needs-licence` in the manifest are 75 sound files,
-32 badge icons and 108 nested Futuristic images. The original source and
-licence evidence for the 108 images is not recorded; their addition to the
+The 206 files marked `needs-licence` in the manifest are 75 sound files,
+32 badge icons and 99 nested Futuristic images. The original source and
+licence evidence for the 99 images is not recorded; their addition to the
 repository does not establish authorship or licence. This status means
 evidence is missing; it is not a conclusion that the files infringe
 third-party rights. The owner must resolve the groups separately.
@@ -47,7 +47,7 @@ third-party rights. The owner must resolve the groups separately.
   icon made from the logo.
 - The Retro and Modern sprite sets, drawn by `tooling/sprite-art/` from
   shapes written for this project. No third-party art or image model went
-  into those generated style sets. The 108 newly added nested Futuristic
+  into those generated style sets. The 99 newly added nested Futuristic
   images are a separate set with unverified original source and licence.
 
 These assets carry no third-party notice and were added in this
@@ -57,12 +57,12 @@ formats and style variants.
 
 ## Nested Futuristic Images: Needs the Owner
 
-The 108 images under `assets/images/styles/futuristic/` were added in
+The 99 images under `assets/images/styles/futuristic/` were added in
 repository commit `60775342ba3e12f34d6666b23191f76fa9374cfa`. The commit
 establishes when the files entered this repository, not who created them,
 where they originated, or what licence applies. The manifest records exact
 paths and Git-tracked byte sizes; dimensions, transparency, animation
-metadata and runtime use remain under review. All 108 have
+metadata and runtime use remain under review. All 99 have
 `license: null` and `replacementStatus: "needs-licence"` until evidence is
 provided. Two byte-identical copies are separately flagged as duplicates;
 they are retained pending owner confirmation.
