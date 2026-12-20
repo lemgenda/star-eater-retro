@@ -4,7 +4,7 @@
 
 Stage 0 of `docs/modular-ship-prompt-pack.md`, taken on 2026-12-13 at
 v0.38.2, and kept current since. The manifest below is the current
-inventory snapshot (updated 2026-12-19).
+inventory snapshot (updated 2026-12-20).
 
 ## Files
 
@@ -33,7 +33,7 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-375 files, 42.54 MiB (files under `assets/`; the sandbox ship sheets are
+503 files, 46.41 MiB (files under `assets/`; the sandbox ship sheets are
 maintained separately).
 
 | Category | Files | Notes |
@@ -69,7 +69,7 @@ maintained separately).
 | CC-BY-4.0 | 44 | See the manifest |
 | OFL-1.1 | 9 | See the manifest |
 
-The manifest marks all 206 files with unrecorded provenance/licensing
+The manifest marks all 334 files with unrecorded provenance/licensing
 as `needs-licence`. This is a clearance status, not a finding that the
 files infringe anyone's rights. See `asset-licensing.md` for the
 separate owner actions.
