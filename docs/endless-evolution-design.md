@@ -1,8 +1,11 @@
 # Endless Evolution: Arsenal, Hull and Mastery
 
 Status: **APPROVED DESIGN**, all owner decisions taken on 2026-12-11
-(Section 12). Nothing here is implemented yet. Supersedes the player gun
-proposal.
+(Section 12). This is the design decision record, not an implementation
+status report. The game-design specification is the canonical consolidated
+design baseline; current implementation status must be checked against
+`data/*.json`, runtime code and the tracking manifests. Supersedes the
+player gun proposal.
 
 ## 1. Vision
 
