@@ -84,8 +84,11 @@ present in the repository.
 
 ### Remaining prepared-image groups
 
-- `assets/images/styles/futuristic/collectables/` contains 25 sprites but
-  is not yet mapped into the production collectable renderer.
+- `assets/images/styles/futuristic/collectables/` contains 25 sprites.
+  The 23 gameplay sprites are mapped to the `collectable-*` logical IDs in
+  `AssetRegistry` and rendered by `CollectablePainter`; `SpriteCache` keeps
+  their prepared colours intact. `present` and `nick_changer_token` are not
+  current `CollectableKind`s and remain unused.
 - `futuristic/hud/` contains nine prepared HUD atlases; slicing metadata and
   style-specific DOM integration for all HUD elements/controls remain open.
 - Most of the 52 nested VFX sheets are not yet connected to production
