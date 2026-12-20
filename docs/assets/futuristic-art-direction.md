@@ -61,12 +61,14 @@ mount point lies on the hull.
 ## Budget and Loading
 
 - **Budget: 1.5 MiB** for `assets/images/styles/futuristic/`, agreed in
-  the Stage 11 report. The 161 nested images occupy approximately 32.63 MiB in the Git tree,
+the Stage 11 report. The 161 nested images occupy approximately 32.63 MiB in
+the Git tree,
   approximately 21.8 times the 1.5 MiB budget. The 27 images marked active
   for player chassis, bosses and enemies total approximately 1.61 MiB,
   about 0.11 MiB above the recorded cap; the remaining 134 images account
   for approximately 31.02 MiB and are not integrated into the current
-  runtime presentation paths. The former 49 top-level logical-ID sprites (556 KiB) were
+runtime presentation paths. The former 49 top-level logical-ID sprites (556
+KiB) were
   removed in commit `60775342`. The 1.5 MiB budget remains the recorded
   owner decision until explicitly changed.
 - **Loading.** The generic style registry maps five nested boss and 16
@@ -75,7 +77,8 @@ mount point lies on the hull.
   `assets/images/styles/futuristic/ships/player/` and
   `assets/images/styles/futuristic/ships/xmas/` through
   `futuristic-ship-sheets.ts`; the sandbox uses the same files. The other
-  134 nested images are not integrated into the current gameplay paths. Verify access gating and
+134 nested images are not integrated into the current gameplay paths. Verify
+access gating and
   lazy-loading behavior before wiring any of the large files into production.
 
 ## Combat Readability
