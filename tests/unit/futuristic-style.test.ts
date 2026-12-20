@@ -36,8 +36,8 @@ describe('the Futuristic style pack', () => {
     expect(TIERS.filter((tier) => stylesFor(tier).includes('futuristic'))).toEqual(['ace', 'moderator', 'admin']);
   });
 
-  it('resolves every configured Futuristic enemy and boss sprite to its own nested artwork', () => {
-    const ids = new Set(assetRegistry.ownIds('futuristic'));
+  it('resolves every configured Futuristic enemy and boss sprite to its own nested artwork', async () => {
+    const resolved = await assetRegistry.resolve('futuristic');
     const expected = [
       'enemy-rammer-teal', 'enemy-rammer-silver', 'enemy-rammer-blue', 'enemy-rammer-pink',
       'enemy-shooter-teal', 'enemy-shooter-silver', 'enemy-shooter-blue', 'enemy-shooter-pink',
@@ -45,7 +45,10 @@ describe('the Futuristic style pack', () => {
       'enemy-destroyer-teal', 'enemy-destroyer-silver', 'enemy-destroyer-blue', 'enemy-destroyer-pink',
       'boss-meteor-commander', 'boss-skull-reaper', 'boss-the-machine', 'boss-biohazard-titan', 'boss-cosmic-horror',
     ];
-    for (const id of expected) expect(ids, id).toContain(id);
+    for (const id of expected) {
+      expect(resolved.has(id), id).toBe(true);
+      expect(resolved.get(id), id).toMatch(/^https?:|^data:|^\/|^assets\//u);
+    }
   });
 });
 
