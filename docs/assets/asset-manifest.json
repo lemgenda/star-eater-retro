@@ -15680,7 +15680,8 @@
       "attribution": null,
       "usageStatus": "active",
       "usageReferences": [
-        "sandbox/starship-sandbox.html"
+        "sandbox/starship-sandbox.html",
+        "js/modules/render/player-painter.ts"
       ],
       "gameModes": [
         "campaign",
