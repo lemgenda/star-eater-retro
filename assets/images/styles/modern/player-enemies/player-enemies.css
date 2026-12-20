@@ -1,0 +1,14 @@
+/* Compiled from _player-enemies.scss. */
+.modern-entity-art {
+  display: inline-block;
+  inline-size: 2rem;
+  block-size: 2rem;
+  color: currentColor;
+}
+
+.modern-entity-art svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
