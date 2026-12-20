@@ -611,7 +611,7 @@ js/modules/audio/sfx/sample-bank.ts, sprite names in data/*.json, CSS
 url() and HTML src/href.
 
 Create docs/assets/ with README.md, asset-catalogue.md,
-asset-usage-map.md, asset-gaps.md, asset-licensing.md,
+asset-usage-map.md, asset-gaps.md (historical; later consolidated), asset-licensing.md,
 style-asset-matrix.md and asset-manifest.json. Each manifest entry has
 the fields of the original pack (id, name, path, fileType, mediaType,
 category, subcategory, description, dimensions, frameCount, frameRate,
