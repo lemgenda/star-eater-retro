@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD013 -->
+
 # Style Asset Matrix
 
 Current source and runtime baseline: 2026-12-20. Asset presence is not proof of integration or visual parity; production and sandbox must both be checked.
