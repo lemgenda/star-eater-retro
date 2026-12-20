@@ -10569,13 +10569,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/biohazard-titan/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 351568,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -10594,7 +10598,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 3072×512 px, alpha channel present. Six boss-effect stages arranged horizontally; individual crop widths vary. Exact per-stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "images.futuristic.ships-bosses-biohazard-titan-vfx-vfx-biohazard-summon-pod",
@@ -10605,13 +10609,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/biohazard-titan/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 324516,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -10630,7 +10638,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 3072×512 px, alpha channel present. Six summon-pod transformation stages arranged horizontally; individual crop widths vary. Exact per-stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "images.futuristic.ships-bosses-biohazard-titan-vfx-vfx-biohazard-toxic-cloud",
@@ -10641,13 +10649,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/biohazard-titan/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 247144,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -10666,7 +10678,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 3072×512 px, alpha channel present. Six toxic-cloud growth/fade stages arranged horizontally; individual crop widths vary. Exact per-stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "images.futuristic.ships-bosses-cosmic-horror-cosmic-horror",
@@ -10717,13 +10729,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 166596,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -10742,7 +10758,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 3072×512 px, alpha channel present. Six black-hole visual stages arranged horizontally; individual crop widths vary. Exact per-stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "images.futuristic.ships-bosses-cosmic-horror-vfx-vfx-cosmic-eye",
@@ -10753,13 +10769,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 13762,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -10778,7 +10798,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×256 px, alpha channel present. Single static eye graphic, not an animation strip. Exact per-stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "images.futuristic.ships-bosses-cosmic-horror-vfx-vfx-cosmic-ray",
@@ -10789,13 +10809,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 128,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 5956,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -10814,7 +10838,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×128 px, alpha channel present. Single horizontal ray/beam graphic, not an animation strip. Exact per-stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "images.futuristic.ships-bosses-cosmic-horror-vfx-vfx-cosmic-reality-warp",
@@ -10825,13 +10849,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 208788,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -10850,7 +10878,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 3072×512 px, alpha channel present. Six reality-warp ring stages arranged horizontally; individual crop widths vary. Exact per-stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "images.futuristic.ships-bosses-cosmic-horror-vfx-vfx-cosmic-void-blast",
@@ -10861,13 +10889,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 220828,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -10886,7 +10918,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 3072×512 px, alpha channel present. Six void-blast ring stages arranged horizontally; individual crop widths vary. Exact per-stage crop bounds, playback rate, runtime trigger and source/licence remain unverified; do not assume equal-width cells."
     },
     {
       "id": "images.futuristic.ships-bosses-meteor-commander-meteor-commander",
