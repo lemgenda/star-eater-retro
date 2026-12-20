@@ -338,13 +338,13 @@ async function sandbox(browser: Browser): Promise<void> {
         await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
       } catch (error) {
         const state = await page.evaluate(() => ({
-          rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => row.textContent?.trim() ?? ''),
-          listText: document.querySelector('#file-list')?.textContent?.trim() ?? null,
-          preset: (document.querySelector('#chassisPreset') as HTMLSelectElement | null)?.value ?? null,
-          style: (document.querySelector('#visualStyle') as HTMLSelectElement | null)?.value ?? null,
+          rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => row.textContent.trim()),
+          listText: document.querySelector('#file-list')?.textContent.trim() ?? null,
+          preset: document.querySelector<HTMLSelectElement>('#chassisPreset')?.value ?? null,
+          style: document.querySelector<HTMLSelectElement>('#visualStyle')?.value ?? null,
           bodyText: document.body.innerText.slice(0, 1200),
         }));
-        throw new Error(`sandbox ${stage}: expected six file rows; observed ${JSON.stringify(state)}; cause=${String(error)}`);
+        throw new Error(`sandbox ${stage}: expected six file rows; observed ${JSON.stringify(state)}`, { cause: error });
       }
     };
     await waitForSixFileRows('initial load');
@@ -376,7 +376,7 @@ async function sandbox(browser: Browser): Promise<void> {
     }
     const waitForActiveSheets = async (preset: string): Promise<void> => {
       try {
-        await page.waitForFunction<boolean, string>(
+        await page.waitForFunction(
           (expectedPreset) => {
             const selected = (document.querySelector<HTMLSelectElement>('#chassisPreset'))?.value;
             return selected === expectedPreset && document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1;
@@ -386,10 +386,10 @@ async function sandbox(browser: Browser): Promise<void> {
         );
       } catch (error) {
         const state = await page.evaluate(() => ({
-          selectedPreset: (document.querySelector('#chassisPreset') as HTMLSelectElement | null)?.value ?? null,
-          visualStyle: (document.querySelector('#visualStyle') as HTMLSelectElement | null)?.value ?? null,
+          selectedPreset: document.querySelector<HTMLSelectElement>('#chassisPreset')?.value ?? null,
+          visualStyle: document.querySelector<HTMLSelectElement>('#visualStyle')?.value ?? null,
           rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => ({
-            text: row.textContent?.trim() ?? '',
+            text: row.textContent.trim(),
             buttons: [...row.querySelectorAll('.mini-btn')].map((button) => ({
               slot: (button as HTMLElement).dataset['slot'] ?? null,
               active: button.classList.contains('active'),
@@ -399,7 +399,7 @@ async function sandbox(browser: Browser): Promise<void> {
           status: document.querySelector('#status')?.textContent?.trim() ?? null,
           errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent?.trim() ?? ''),
         }));
-        throw new Error(`sandbox preset ${preset}: active sheet did not become ready; observed ${JSON.stringify(state)}; cause=${String(error)}`);
+        throw new Error(`sandbox preset ${preset}: active sheet did not become ready; observed ${JSON.stringify(state)}`, { cause: error });
       }
     };
     // The browser gate validates every canonical preset in the dedicated
