@@ -3,6 +3,7 @@
 
 # Build output and test coverage
 /dist
+/dist-browser-test
 /coverage
 /test-results
 

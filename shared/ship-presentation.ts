@@ -11,12 +11,12 @@ export const SHIP_LAYER_IDS = ['engineGlow', 'engine', 'beamWeapon', 'hull', 'pr
 
 /** Futuristic sheet rows drawn back-to-front; exhaust glow and decals are not sheet rows. */
 export const FUTURISTIC_SHEET_LAYER_ORDER = [
+  { id: 'shield', row: 1 },
   { id: 'engine', row: 2 },
   { id: 'beamWeapon', row: 4 },
   { id: 'hull', row: 0 },
   { id: 'projectileWeapon', row: 3 },
   { id: 'ionCore', row: 5 },
-  { id: 'shield', row: 1 },
 ] as const;
 export type ShipLayerId = (typeof SHIP_LAYER_IDS)[number];
 type LayerColour = 'hull' | 'decal';

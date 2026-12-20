@@ -400,7 +400,7 @@ import { buildShipPresentation, FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/s
 import { centeredShipModuleMount, shipMountToArena } from '../shared/ship-mount-geometry.ts';
 import { distancePointToSegment, nearestBandEntry, nearestCircleEntry, nearestRectEntry, pointAlongSegment } from '../shared/beam-geometry.ts';
 import { buildModernShipSvg } from '../shared/modern-ship-svg.ts';
-import santaAvatarUrl from './assets/xmas/santa..svg?url';
+import santaAvatarUrl from '../assets/images/styles/modern/player-enemies/santa.svg?url';
 import { isSantaShipAvailable } from '../shared/seasonal-ships.ts';
 
 import { beamWeapon as drawBeamWeapon, drawBeamSegment as drawSharedBeamSegment, drawPlayerShot as drawSharedPlayerShot, engine as drawEngine, engineGlow as drawEngineGlow, ionCore as drawIonCore, ionPulseRing as drawIonPulseRing, projectileWeapon as drawProjectileWeapon, retroHull as drawRetroHull, shield as drawShipShield } from '../js/modules/render/ship-module-painter.ts';
@@ -1038,7 +1038,7 @@ function loadBundledAssets() {
         }
         console.error('Sandbox sprite sheet failed to load after retries', { name, attempts: loadAttempts });
       };
-      img.src = `./assets/${name}`;
+      img.src = `../assets/images/styles/futuristic/ships/${name}`;
     };
     load();
   });
@@ -1564,7 +1564,7 @@ function loop(now) {
     beamVisible: true,
     beamAnimation: ship.beamClosing ? 'cooling' : ship.beamOn ? 'firing' : 'idle',
     blasterVisible: true,
-    blasterAnimation: 'idle',
+    blasterAnimation: ship.fireTimer > 0 ? 'firing' : 'idle',
     shieldVisible: ship.shieldOn,
     thrusting: Boolean(keys['KeyW'] || keys['ArrowUp']),
     hullHit: false,
@@ -1578,12 +1578,19 @@ function loop(now) {
       damagePerSecond: state.beamDmg,
       width: state.beamWidth,
       range: state.beamReach,
-      reachSpeed: state.beamSpeed
+      reachSpeed: state.beamSpeed,
+      // Match the production Endless mastery adapter: each beam stat advances
+      // against its own milestone using the shared beam-use counter.
+      energyUse: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 10500)),
+      cooldown: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 15750)),
+      overheatChance: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 13000)),
+      duration: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 19000))
     },
     innerWingBlasters: state.projDmg >= 3,
     thirdNoseBlaster: state.projDmg === 10,
     wingTipLasers: state.beamDmg >= 8
   });
+  if (new URLSearchParams(location.search).has('a1test')) window.__sandboxShipPresentation = shipPresentation;
   const presentationById = Object.fromEntries(shipPresentation.map(layer => [layer.id, layer]));
   const activeMountTable = buildMountTable(readMountSettings());
 
@@ -2060,9 +2067,9 @@ function loop(now) {
   }
 
   // Shared front layers: projectile modules and the shield render after the hull.
+  const styleId = vStyle === '8bit' ? 'retro' : vStyle === '2d' ? 'modern' : 'futuristic';
   if (vStyle === '8bit' || vStyle === '2d') {
     const shipSize = 86 + presentationById.hull.variation * 2.2;
-    const styleId = vStyle === '8bit' ? 'retro' : 'modern';
     ctx.save();
     ctx.translate(ship.x, ship.y);
     ctx.rotate(ship.angle - Math.PI / 2);
@@ -2086,28 +2093,22 @@ function loop(now) {
     }
   }
 
-  // CSS shield is the Futuristic fallback when no sprite shield is used.
+  // Match production's canvas shield painter when the Futuristic sheet
+  // has no shield layer; do not use a separate CSS approximation.
   if (vStyle === '3d' && ship.shieldOn && (!useSpriteSheet || shieldSrc === 'css')) {
     const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
-    // Match production shield(): HP sets the base weight and component variation adds the upgrade bonus.
-    const baseThickness = 1 + shieldHealth * 3;
-    const levelBonus = Math.max(0, presentationById.shield.variation - 1) * 0.35;
-    const shieldLine = baseThickness + levelBonus;
-    // Match production's configured shield radius relative to the sandbox's
-    // enlarged ship preview; shield rank changes stroke weight, not radius.
     const hullSize = 86 + presentationById.hull.variation * 2.2;
     const shieldRadius = gameConfig.powerups.shield.radius * (hullSize / gameConfig.player.size);
-    const sSize = shieldRadius * 2 + shieldLine;
-    const shieldTint = '#eaffe0'; // SHIELD_RIM; Futuristic presentation has no hull/decal tint.
-    cssShield.style.display = 'block';
-    cssShield.style.left = ship.x + 'px';
-    cssShield.style.top = ship.y + 'px';
-    cssShield.style.boxSizing = 'border-box';
-    cssShield.style.width = sSize + 'px';
-    cssShield.style.height = sSize + 'px';
-    cssShield.style.border = shieldLine + 'px solid ' + shieldTint;
-    cssShield.style.opacity = String(shieldHealth);
-    cssShield.style.boxShadow = 'none';
+    cssShield.style.display = 'none';
+    drawShipShield(
+      { ctx, time: now / 1000, reducedMotion: false },
+      presentationById.shield,
+      { x: ship.x, y: ship.y },
+      shieldRadius,
+      Infinity,
+      styleId,
+      shieldHealth
+    );
   } else {
     cssShield.style.display = 'none';
   }

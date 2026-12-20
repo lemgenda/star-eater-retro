@@ -2,25 +2,28 @@
 
 # Asset Licensing
 
-Sources and licences of every asset, taken from the files and the git
-history on 2026-12-13, with inventory counts reconciled to the manifest
-generated 2026-12-15. Where a fact could not be established, it says so.
+Sources and licences of every asset, taken from the files and git history available on 2026-12-19, with counts
+reconciled to the manifest generated 2026-12-19. Where a fact could not be
+established, it says so.
 
 ## Summary
 
-| Group                   | Files | Licence / status             | Credited where            |
-| ----------------------- | ----- | ---------------------------- | ------------------------- |
-| Font Awesome Free 7.1.0 | 44    | CC BY 4.0                    | Legal pages, file headers |
-| Drawn in this repo      | 165   | Project-owned                | Not needed                |
-| Press Start 2P          | 4     | OFL 1.1                      | Legal pages, licence file |
-| Exo 2                   | 5     | OFL 1.1                      | Legal pages, licence file |
-| Recorded sounds         | 75    | Not recorded; needs review   | Nowhere                   |
-| Achievement badge icons | 32    | Not recorded; needs review   | Nowhere                   |
+| Group                    | Files | Licence / status             | Credited where             |
+| ------------------------ | ----- | ---------------------------- | -------------------------- |
+| Font Awesome Free 7.1.0  | 44    | CC BY 4.0                    | Legal pages, file headers  |
+| Drawn in this repo       | 116   | Project-owned                | Not needed                 |
+| Press Start 2P           | 4     | OFL 1.1                      | Legal pages, licence file  |
+| Exo 2                    | 5     | OFL 1.1                      | Legal pages, licence file  |
+| Recorded sounds          | 75    | Not recorded; needs review   | Nowhere                    |
+| Achievement badge icons  | 32    | Not recorded; needs review   | Nowhere                    |
+| Futuristic nested images | 99    | Not recorded; needs review   | Nowhere                    |
 
-The 107 files marked `needs-licence` in the manifest are 75 sound files
-and 32 badge icons. This status means provenance or licence evidence is
-missing; it is not a conclusion that the files infringe third-party
-rights. The owner must resolve the two groups separately.
+The 206 files marked `needs-licence` in the manifest are 75 sound files,
+32 badge icons and 99 nested Futuristic images. The original source and
+licence evidence for the 99 images is not recorded; their addition to the
+repository does not establish authorship or licence. This status means
+evidence is missing; it is not a conclusion that the files infringe
+third-party rights. The owner must resolve the groups separately.
 
 ## Font Awesome Free
 
@@ -42,14 +45,32 @@ rights. The owner must resolve the two groups separately.
 - 3 HUD icons: ammo, Nose Beam, StarBlaster.
 - The player decal and the logo, plus the favicon, touch icon and app
   icon made from the logo.
-- The Retro and Futuristic sprite sets and the Modern set, drawn by
-  `tooling/sprite-art/` from shapes written for this project. No
-  third-party art or image model went into those generated style sets.
+- The Retro and Modern sprite sets, drawn by `tooling/sprite-art/` from
+  shapes written for this project. No third-party art or image model went
+  into those generated style sets. The 99 newly added nested Futuristic
+  images are a separate set with unverified original source and licence.
 
 These assets carry no third-party notice and were added in this
 repository's history. Ownership follows the project. The manifest's
-165 project-owned files are the authoritative count across all asset
+116 project-owned files are the authoritative count across all asset
 formats and style variants.
+
+## Nested Futuristic Images: Needs the Owner
+
+The 99 images under `assets/images/styles/futuristic/` were added in
+repository commit `60775342ba3e12f34d6666b23191f76fa9374cfa`. The commit
+establishes when the files entered this repository, not who created them,
+where they originated, or what licence applies. The manifest records exact
+paths and Git-tracked byte sizes; dimensions, transparency, animation
+metadata and runtime use remain under review. All 99 have
+`license: null` and `replacementStatus: "needs-licence"` until evidence is
+provided. Two byte-identical copies are separately flagged as duplicates;
+they are retained pending owner confirmation.
+
+Owner action: identify the original creator/source and applicable licence,
+confirm permission for modification and redistribution, and provide any
+required attribution. Do not treat the repository commit as proof of
+project ownership or clearance.
 
 ## Press Start 2P
 

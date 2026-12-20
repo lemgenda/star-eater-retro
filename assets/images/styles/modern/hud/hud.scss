@@ -1,0 +1,13 @@
+// Modern HUD icon treatment. SVG geometry is kept in the sibling icon files.
+$hud-icon-glow: rgb(0 229 255 / 35%);
+
+img[data-hud-icon] {
+  inline-size: auto;
+  block-size: 1em;
+  vertical-align: middle;
+  object-fit: contain;
+}
+
+body[data-style="modern"] img[data-hud-icon] {
+  filter: drop-shadow(0 0 0.18em $hud-icon-glow);
+}
