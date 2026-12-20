@@ -104,6 +104,12 @@ describe('asset manifest', () => {
       ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_teal.webp', 1536, 256],
       ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_skull_barrage.webp', 1536, 256],
       ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_xmas_present_projectile.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_alien.webp', 256, 1280],
+      ['assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_electric7.webp', 256, 1280],
+      ['assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_ice.webp', 256, 1280],
+      ['assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_plasma.webp', 256, 1280],
+      ['assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_tachyon.webp', 256, 1280],
+      ['assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_void.webp', 256, 1280],
     ] as const;
 
     for (const [path, width, height] of verified) {
