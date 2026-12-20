@@ -230,16 +230,16 @@ Generated 2026-12-20 from `asset-manifest.json`.
 | `assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp` | 29410 | not recorded | active | futuristic |
 | `assets/images/styles/futuristic/ships/bosses/skull-reaper/skull-reaper.webp` | 32378 | not recorded | active | futuristic |
 | `assets/images/styles/futuristic/ships/bosses/the-machine/the-machine.webp` | 33738 | not recorded | active | futuristic |
-| `assets/images/styles/modern/player-enemies/biohazard-titan.css` | 2833 | project-owned | referenced | modern |
-| `assets/images/styles/modern/player-enemies/biohazard-titan.svg` | 120 | not recorded | needs_review | modern |
-| `assets/images/styles/modern/player-enemies/cosmic-horror.css` | 1352 | project-owned | referenced | modern |
-| `assets/images/styles/modern/player-enemies/cosmic-horror.svg` | 120 | not recorded | needs_review | modern |
-| `assets/images/styles/modern/player-enemies/meteor-commander.css` | 993 | project-owned | referenced | modern |
-| `assets/images/styles/modern/player-enemies/meteor-commander.svg` | 120 | not recorded | needs_review | modern |
-| `assets/images/styles/modern/player-enemies/skull-reaper.css` | 620 | project-owned | referenced | modern |
-| `assets/images/styles/modern/player-enemies/skull-reaper.svg` | 120 | not recorded | needs_review | modern |
-| `assets/images/styles/modern/player-enemies/the-machine.css` | 3327 | project-owned | referenced | modern |
-| `assets/images/styles/modern/player-enemies/the-machine.svg` | 120 | not recorded | needs_review | modern |
+| `assets/images/styles/modern/player-enemies/biohazard-titan.css` | 35 | project-owned | referenced | modern |
+| `assets/images/styles/modern/player-enemies/biohazard-titan.svg` | 2908 | not recorded | needs_review | modern |
+| `assets/images/styles/modern/player-enemies/cosmic-horror.css` | 35 | project-owned | referenced | modern |
+| `assets/images/styles/modern/player-enemies/cosmic-horror.svg` | 1427 | not recorded | needs_review | modern |
+| `assets/images/styles/modern/player-enemies/meteor-commander.css` | 35 | project-owned | referenced | modern |
+| `assets/images/styles/modern/player-enemies/meteor-commander.svg` | 1068 | not recorded | needs_review | modern |
+| `assets/images/styles/modern/player-enemies/skull-reaper.css` | 35 | project-owned | referenced | modern |
+| `assets/images/styles/modern/player-enemies/skull-reaper.svg` | 695 | not recorded | needs_review | modern |
+| `assets/images/styles/modern/player-enemies/the-machine.css` | 35 | project-owned | referenced | modern |
+| `assets/images/styles/modern/player-enemies/the-machine.svg` | 3402 | not recorded | needs_review | modern |
 | `assets/images/styles/retro/boss-biohazard-titan.png` | 1163 | project-owned | active | retro |
 | `assets/images/styles/retro/boss-cosmic-horror.png` | 1615 | project-owned | active | retro |
 | `assets/images/styles/retro/boss-meteor-commander.png` | 700 | project-owned | active | retro |
@@ -390,15 +390,15 @@ Generated 2026-12-20 from `asset-manifest.json`.
 | `assets/images/styles/futuristic/ships/enemies/shooter/silver-shooter.webp` | 9410 | not recorded | active | futuristic |
 | `assets/images/styles/futuristic/ships/enemies/shooter/teal-shooter.webp` | 8030 | not recorded | active | futuristic |
 | `assets/images/styles/modern/player-enemies/_player-enemies.scss` | 360 | project-owned | referenced | modern |
-| `assets/images/styles/modern/player-enemies/beam-shooter.css` | 604 | project-owned | referenced | modern |
-| `assets/images/styles/modern/player-enemies/beam-shooter.svg` | 120 | not recorded | needs_review | modern |
-| `assets/images/styles/modern/player-enemies/destroyer.css` | 962 | project-owned | referenced | modern |
-| `assets/images/styles/modern/player-enemies/destroyer.svg` | 120 | not recorded | needs_review | modern |
+| `assets/images/styles/modern/player-enemies/beam-shooter.css` | 35 | project-owned | referenced | modern |
+| `assets/images/styles/modern/player-enemies/beam-shooter.svg` | 679 | not recorded | needs_review | modern |
+| `assets/images/styles/modern/player-enemies/destroyer.css` | 35 | project-owned | referenced | modern |
+| `assets/images/styles/modern/player-enemies/destroyer.svg` | 1037 | not recorded | needs_review | modern |
 | `assets/images/styles/modern/player-enemies/player-enemies.css` | 262 | project-owned | referenced | modern |
-| `assets/images/styles/modern/player-enemies/rammer.css` | 3654 | project-owned | referenced | modern |
-| `assets/images/styles/modern/player-enemies/rammer.svg` | 120 | not recorded | needs_review | modern |
-| `assets/images/styles/modern/player-enemies/shooter.css` | 526 | project-owned | referenced | modern |
-| `assets/images/styles/modern/player-enemies/shooter.svg` | 123 | not recorded | needs_review | modern |
+| `assets/images/styles/modern/player-enemies/rammer.css` | 35 | project-owned | referenced | modern |
+| `assets/images/styles/modern/player-enemies/rammer.svg` | 3729 | not recorded | needs_review | modern |
+| `assets/images/styles/modern/player-enemies/shooter.css` | 35 | project-owned | referenced | modern |
+| `assets/images/styles/modern/player-enemies/shooter.svg` | 604 | not recorded | needs_review | modern |
 | `assets/images/styles/retro/enemy-beam-shooter-blue.png` | 225 | project-owned | active | retro |
 | `assets/images/styles/retro/enemy-beam-shooter-pink.png` | 225 | project-owned | active | retro |
 | `assets/images/styles/retro/enemy-beam-shooter-silver.png` | 250 | project-owned | active | retro |
