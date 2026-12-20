@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are manifest values. Four Futuristic ion-burst WebP sizes are known to be stale against the Git tree; do not treat the total as final until PR #174 is merged and the catalogue regenerated. Unknown dimensions are explicitly shown as unmeasured.
 
-**479 files · 37434.7 KiB total.**
+**479 files · 37954.7 KiB total.**
 
 ## Animation and Particle Definitions
 
