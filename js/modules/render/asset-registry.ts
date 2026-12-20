@@ -33,9 +33,18 @@ const futuristicCollectableFiles = import.meta.glob<string>(
   { query: '?url', import: 'default' },
 );
 
+const futuristicPlayerVfxFiles = import.meta.glob<string>(
+  '../../../assets/images/styles/futuristic/ships/player/vfx/vfx_blaster.webp',
+  { query: '?url', import: 'default' },
+);
+
 function futuristicLogicalSprites(files: Record<string, AssetLoader>): Record<string, AssetLoader> {
   const entries: [string, AssetLoader][] = [];
   for (const [path, load] of Object.entries(files)) {
+    if (path.endsWith('/ships/player/vfx/vfx_blaster.webp')) {
+      entries.push(['projectile-player-blaster.webp', load]);
+      continue;
+    }
     const collectable = /\/collectables\/([^/]+)\.webp$/u.exec(path);
     if (collectable !== null) {
       const name = collectable[1];
@@ -58,7 +67,7 @@ function futuristicLogicalSprites(files: Record<string, AssetLoader>): Record<st
   return Object.fromEntries(entries);
 }
 
-const FUTURISTIC_LOGICAL_SPRITES = futuristicLogicalSprites({ ...futuristicShipFiles, ...futuristicCollectableFiles });
+const FUTURISTIC_LOGICAL_SPRITES = futuristicLogicalSprites({ ...futuristicShipFiles, ...futuristicCollectableFiles, ...futuristicPlayerVfxFiles });
 
 export class AssetRegistry {
   readonly #base: ReadonlyMap<string, string>;
