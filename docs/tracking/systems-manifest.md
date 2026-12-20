@@ -1,5 +1,9 @@
 # Systems Manifest
 
+> Derived snapshot originally measured at v0.30.1. Runtime data, registries
+> and code are authoritative; historical planned/not-implemented labels may
+> be stale and must be checked before being treated as open work.
+
 Everything else worth tracking besides upgrades and item spawns: level
 plans, enemies, bosses, scoring, survival, progression state, saves,
 boards, achievements, statistics and the measures to watch when
