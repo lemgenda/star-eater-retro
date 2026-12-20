@@ -560,7 +560,8 @@ async function sandbox(browser: Browser): Promise<void> {
     // each sheet row selects its own component's progression column.
     // The six-layer assertion includes the shield sprite row; activate the
     // shield explicitly because the sandbox starts with shields switched off.
-    await page.check('#shieldEnabled');
+    await page.keyboard.press('q');
+    check(await page.locator('#shieldEnabled').isChecked(), 'Q must enable the sandbox shield through the real keyboard control.');
     await setUpgrade('4. Core Ship Modules', 'engine', '2');
     await setUpgrade('4. Core Ship Modules', 'hull', '4');
     await setUpgrade('4. Core Ship Modules', 'shield', '7');
@@ -882,7 +883,8 @@ async function sandbox(browser: Browser): Promise<void> {
 
     // Exercise the shared production canvas shield painter as the Futuristic fallback.
     await openAccordion('1. Style, Colors & 0G Physics');
-    await page.check('#shieldEnabled');
+    await page.keyboard.press('q');
+    check(await page.locator('#shieldEnabled').isChecked(), 'Q must enable the sandbox shield through the real keyboard control.');
     await choose('shieldSource', 'css');
     await page.waitForFunction(() => {
       const state = window as unknown as { __sandboxFuturisticShieldFallbackCalls?: number };
