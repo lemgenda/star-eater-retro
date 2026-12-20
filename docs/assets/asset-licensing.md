@@ -99,8 +99,10 @@ repository ownership as evidence of copyright ownership.
 - Existing HUD icon meanings remain consistent across styles. Modern now has
   style-local SVG copies and style switching; Futuristic still needs its
   prepared HUD atlases sliced and integrated.
-- The current modal markup has no image or inline-SVG icons, so no additional
-  modal icon set is required for the existing controls.
+- The stats/profile dialog inserts 32 shared achievement badge SVGs from
+  `assets/images/badge-icons/`. They are cross-style assets and should remain
+  in the shared folder rather than being copied into Modern. Other modal
+  controls are text-labelled; no additional modal icon set is missing.
 - Game-object art is separate from UI iconography. Modern enemy/boss SVGs
   with CSS path geometry must be inserted inline; Futuristic prepared art
   still needs runtime mapping and visual verification.
