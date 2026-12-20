@@ -88,8 +88,9 @@ const futuristicCollectableAliases: Record<string, AssetLoader> = Object.fromEnt
     ['collectable-star-energy', 'star_energy.webp'],
     ['collectable-alien-laser', 'alien_laser.webp'],
   ].flatMap(([id, file]) => {
-    const path = `../../../assets/images/styles/futuristic/collectables/${file}`;
-    const load = futuristicCollectableFiles[path];
+    const load = Object.entries(futuristicCollectableFiles).find(([path]) =>
+      path.endsWith(`/collectables/${file}`),
+    )?.[1];
     return load === undefined ? [] : [[`${id}.webp`, load]];
   }),
 );
