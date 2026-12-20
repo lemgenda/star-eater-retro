@@ -2,8 +2,9 @@
 
 # Asset Usage Map
 
-Runtime loading and presentation paths rechecked against the branch source on
-2026-12-19. The file-level source of truth is `asset-manifest.json`; this
+Runtime loading and presentation paths rechecked against main on
+2026-12-20. The manifest and complete Git tree were compared; four byte-size
+mismatches remain in the ion-burst WebP entries and are tracked separately. The file-level source of truth is `asset-manifest.json`; this
 document describes how those files are loaded, selected and drawn.
 
 ## Sprite assets
@@ -50,16 +51,17 @@ Futuristic WebP object-art contract.
 
 ## Nested Futuristic image inventory — partially integrated
 
-The current recursive inventory contains 99 files under
+The current recursive inventory contains 161 files under
 `assets/images/styles/futuristic/`. Six player/Xmas chassis sheets and 21
 boss/enemy sprites are loaded by production and sandbox through shared
-Futuristic asset paths. The remaining 72 files are not yet integrated into
+Futuristic asset paths. The remaining 134 files are not yet integrated into
 runtime presentation. Their groups are:
 
-- 11 background and spawnable-object images;
+- 27 background/environment images;
+- 25 collectable images;
 - 9 HUD sheets/images;
-- 52 VFX images across boss, enemy, player, explosion, beam and seasonal
-  families.
+- 73 VFX, projectile, weapon and effect images across boss, enemy, player,
+  explosion, beam and seasonal families.
 
 The generic asset registry maps the 21 nested boss/enemy sprites onto the
 logical IDs used by game data. Other generic IDs still fall back to base SVGs,
@@ -68,8 +70,8 @@ reads the six chassis sheets from the nested style directory, and the sandbox
 points at those same files. The remaining 72 images require individual
 metadata, source-integrity, runtime-use and provenance/licence review before
 they can be considered production-ready. The manifest currently records
-unknown dimensions for 74 files, unknown frame counts for all 99 files,
-unknown transparency for 90 files, and unverified licensing for all 99 files.
+unknown dimensions for 144 files, unknown frame counts for all 161 files,
+unknown transparency for 152 files, and unverified licensing for all 161 files.
 Known corrupted or striped source sheets must be repaired and re-inspected
 before slicing or integration. Exact duplicates remain flagged pending owner
 confirmation.
