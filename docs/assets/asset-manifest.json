@@ -13129,13 +13129,17 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 155878,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -13154,7 +13158,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 1536×256 px, alpha channel present. Six horizontal explosion stages in equal 256×256 cells. Precise per-frame crop bounds, playback rate, runtime trigger and source/licence remain unverified; runtime slicing must use measured alpha/content bounds, not equal-width assumptions."
     },
     {
       "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-fire",
@@ -13165,13 +13169,17 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 123170,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -13190,7 +13198,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 1536×256 px, alpha channel present. Six horizontal explosion stages in equal 256×256 cells. Precise per-frame crop bounds, playback rate, runtime trigger and source/licence remain unverified; runtime slicing must use measured alpha/content bounds, not equal-width assumptions."
     },
     {
       "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-gas",
@@ -13201,13 +13209,17 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 132018,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -13226,7 +13238,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 1536×256 px, alpha channel present. Six horizontal explosion stages in equal 256×256 cells. Precise per-frame crop bounds, playback rate, runtime trigger and source/licence remain unverified; runtime slicing must use measured alpha/content bounds, not equal-width assumptions."
     },
     {
       "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-ice",
@@ -13266,7 +13278,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Binary inspected: WebP VP8X, alpha channel present, 1536×256 px. Visual inspection shows six sequential ice-explosion stages arranged horizontally in equal 256×256 cells. Playback rate and runtime mapping remain unverified; source/licence still pending."
+      "notes": "Binary header and visual layout inspected: WebP, 1536×256 px, alpha channel present. Six horizontal explosion stages in equal 256×256 cells. Precise per-frame crop bounds, playback rate, runtime trigger and source/licence remain unverified; runtime slicing must use measured alpha/content bounds, not equal-width assumptions."
     },
     {
       "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-organic",
@@ -13277,13 +13289,17 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 88468,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -13302,7 +13318,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 1536×256 px, alpha channel present. Six horizontal organic explosion stages in equal 256×256 cells. Precise per-frame crop bounds, playback rate, runtime trigger and source/licence remain unverified; runtime slicing must use measured alpha/content bounds, not equal-width assumptions."
     },
     {
       "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-plasma",
@@ -13313,13 +13329,17 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 143766,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -13338,7 +13358,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 1536×256 px, alpha channel present. Six horizontal explosion stages in equal 256×256 cells. Precise per-frame crop bounds, playback rate, runtime trigger and source/licence remain unverified; runtime slicing must use measured alpha/content bounds, not equal-width assumptions."
     },
     {
       "id": "asset.images-styles-futuristic-ships-vfx-ion-burst-vfx-burst-electric",
@@ -13349,13 +13369,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ion-burst",
       "description": "Owner-supplied asset added during shared style integration; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1089,
+        "height": 194,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 196986,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the project repository by the owner; original source and provenance not independently recorded.",
       "license": null,
@@ -13374,7 +13398,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Newly inventoried repository asset. Verify runtime mapping, technical properties, and source/licence before use."
+      "notes": "Binary header and visual layout inspected: WebP, 1089×194 px, alpha channel present. Six progressively expanding electric ring stages arranged horizontally; individual frame widths are not uniform. Precise per-frame crop bounds, playback rate, runtime trigger and source/licence remain unverified; runtime slicing must use measured alpha/content bounds, not equal-width assumptions."
     },
     {
       "id": "asset.images-styles-futuristic-ships-vfx-ion-burst-vfx-burst-fire",
@@ -13385,13 +13409,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ion-burst",
       "description": "Owner-supplied asset added during shared style integration; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1089,
+        "height": 202,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 197886,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the project repository by the owner; original source and provenance not independently recorded.",
       "license": null,
@@ -13410,7 +13438,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Newly inventoried repository asset. Verify runtime mapping, technical properties, and source/licence before use."
+      "notes": "Binary header and visual layout inspected: WebP, 1089×202 px, alpha channel present. Six progressively expanding fire ring stages arranged horizontally; individual frame widths are not uniform. Precise per-frame crop bounds, playback rate, runtime trigger and source/licence remain unverified; runtime slicing must use measured alpha/content bounds, not equal-width assumptions."
     },
     {
       "id": "asset.images-styles-futuristic-ships-vfx-ion-burst-vfx-burst-ice",
@@ -13421,13 +13449,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ion-burst",
       "description": "Owner-supplied asset added during shared style integration; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1089,
+        "height": 201,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 192600,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the project repository by the owner; original source and provenance not independently recorded.",
       "license": null,
@@ -13446,7 +13478,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Newly inventoried repository asset. Verify runtime mapping, technical properties, and source/licence before use."
+      "notes": "Binary header and visual layout inspected: WebP, 1089×201 px, alpha channel present. Six progressively expanding ice ring stages arranged horizontally; individual frame widths are not uniform. Precise per-frame crop bounds, playback rate, runtime trigger and source/licence remain unverified; runtime slicing must use measured alpha/content bounds, not equal-width assumptions."
     },
     {
       "id": "asset.images-styles-futuristic-ships-vfx-ion-burst-vfx-burst-ion",
@@ -13497,13 +13529,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ion-burst",
       "description": "Owner-supplied asset added during shared style integration; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1089,
+        "height": 196,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 184370,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the project repository by the owner; original source and provenance not independently recorded.",
       "license": null,
@@ -13522,7 +13558,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Newly inventoried repository asset. Verify runtime mapping, technical properties, and source/licence before use."
+      "notes": "Binary header and visual layout inspected: WebP, 1089×196 px, alpha channel present. Six progressively expanding void ring stages arranged horizontally; individual frame widths are not uniform. Precise per-frame crop bounds, playback rate, runtime trigger and source/licence remain unverified; runtime slicing must use measured alpha/content bounds, not equal-width assumptions."
     },
     {
       "id": "asset.images-styles-futuristic-ships-vfx-projectiles-vfx-big-meteor-split-webp",
