@@ -62,7 +62,10 @@ describe('asset registry', () => {
     const files = readdirSync(join(ROOT, 'assets', 'images', 'design')).filter((f) => f.endsWith('.svg'));
     expect([...assetRegistry.ids()].sort()).toEqual(files.map((f) => assetId(f)).sort());
     const resolved = await Promise.all(VISUAL_STYLE_IDS.map(async (style) => [style, await assetRegistry.resolve(style)] as const));
-    for (const [style, urls] of resolved) expect([...urls.keys()].sort(), style).toEqual([...assetRegistry.ids()].sort());
+    for (const [style, urls] of resolved) {
+      const expected = [...new Set([...assetRegistry.ids(), ...assetRegistry.ownIds(style)])].sort();
+      expect([...urls.keys()].sort(), style).toEqual(expected);
+    }
     // Loads every sprite module of every style: 1.2 s alone, up to 6.2 s under coverage on a loaded machine.
   }, 30_000);
 
@@ -86,7 +89,11 @@ describe('asset registry', () => {
     expect(futuristicFiles.every((path) => /\.(?:png|jpe?g|webp)$/iu.test(path))).toBe(true);
     const futuristic = assetRegistry.ownIds('futuristic');
     const bossAndEnemyIds = drawn.filter((id) => id.startsWith('boss-') || id.startsWith('enemy-'));
-    expect([...futuristic].sort()).toEqual(bossAndEnemyIds.sort());
+    const collectableIds = futuristicFiles
+      .filter((path) => path.includes('/collectables/') && path.endsWith('.webp'))
+      .map((path) => `collectable-${path.split('/').at(-1)!.replace(/\\.webp$/u, '').replaceAll('_', '-')}`);
+    expect(collectableIds).toHaveLength(23);
+    expect([...futuristic].sort()).toEqual([...bossAndEnemyIds, ...collectableIds].sort());
   });
 
   it('keeps Modern free of prepared raster sprites and resolves its objects to vector base art', async () => {
