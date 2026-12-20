@@ -463,26 +463,26 @@ Generated 2026-12-20 from `asset-manifest.json`.
 | --- | ---: | --- | --- | --- |
 | `assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects1.png` | 2309327 | not recorded | needs_review | futuristic |
 | `assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects2.png` | 2353799 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-01.jpg` | 972815 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-02.jpg` | 1050104 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-03.jpg` | 1123834 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-04.jpg` | 1201852 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-05.jpg` | 448505 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-06.jpg` | 990093 | not recorded | referenced | futuristic |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-01.jpg` | 972815 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-02.jpg` | 1050104 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-03.jpg` | 1123834 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-04.jpg` | 1201852 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-05.jpg` | 448505 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-06.jpg` | 990093 | not recorded | active | futuristic |
 | `assets/images/styles/futuristic/background/tiled/image_68282227.jpg` | 1131605 | not recorded | needs_review | futuristic |
 | `assets/images/styles/futuristic/background/tiled/image_8706802b.jpg` | 819941 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/background/tiled/parallax-layer-galaxy-object-tile-01.jpg` | 245442 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/background/tiled/parallax-layer-galaxy-object-tile-02.jpg` | 417589 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/background/tiled/parallax-layer-galaxy-object-tile-03.jpg` | 241178 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/background/tiled/parallax-layer-galaxy-object-tile-04.jpg` | 343006 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/background/tiled/parallax-layer-gas-tile-01.jpg` | 424111 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/background/tiled/parallax-layer-gas-tile-02.jpg` | 326087 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/background/tiled/parallax-layer-gas-tile-03.jpg` | 421855 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/background/tiled/parallax-layer-gas-tile-04.jpg` | 361592 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/background/tiled/parallax-layer-stars-tile-01.jpg` | 657706 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/background/tiled/parallax-layer-stars-tile-02.jpg` | 364639 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/background/tiled/parallax-layer-stars-tile-03.jpg` | 541724 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/background/tiled/parallax-layer-stars-tile-04.jpg` | 178715 | not recorded | referenced | futuristic |
+| `assets/images/styles/futuristic/background/tiled/parallax-layer-galaxy-object-tile-01.jpg` | 245442 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/background/tiled/parallax-layer-galaxy-object-tile-02.jpg` | 417589 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/background/tiled/parallax-layer-galaxy-object-tile-03.jpg` | 241178 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/background/tiled/parallax-layer-galaxy-object-tile-04.jpg` | 343006 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/background/tiled/parallax-layer-gas-tile-01.jpg` | 424111 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/background/tiled/parallax-layer-gas-tile-02.jpg` | 326087 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/background/tiled/parallax-layer-gas-tile-03.jpg` | 421855 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/background/tiled/parallax-layer-gas-tile-04.jpg` | 361592 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/background/tiled/parallax-layer-stars-tile-01.jpg` | 657706 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/background/tiled/parallax-layer-stars-tile-02.jpg` | 364639 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/background/tiled/parallax-layer-stars-tile-03.jpg` | 541724 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/background/tiled/parallax-layer-stars-tile-04.jpg` | 178715 | not recorded | active | futuristic |
 
 ## Explosions and impacts
 
