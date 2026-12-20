@@ -29,7 +29,7 @@ describe('the Futuristic style pack', () => {
 
   it('is loaded on demand, and only Ace and above may show it', () => {
     const registry = read('js', 'modules', 'render', 'asset-registry.ts');
-    const glob = /futuristic: import\.meta\.glob<string>\([^)]*\)/su.exec(registry)?.[0] ?? '';
+    const glob = /futuristic:\s*\{[^}]*\}/su.exec(registry)?.[0] ?? '';
     expect(glob).toContain('styles/futuristic/');
     expect(glob).not.toContain('eager');
     expect(TIERS.filter((tier) => stylesFor(tier).includes('futuristic'))).toEqual(['ace', 'moderator', 'admin']);
