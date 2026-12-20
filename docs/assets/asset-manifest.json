@@ -8372,9 +8372,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -8389,7 +8390,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.background-layer-extension-tile-02.jpg",
@@ -8411,9 +8412,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -8428,7 +8430,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.background-layer-extension-tile-03.jpg",
@@ -8450,9 +8452,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -8467,7 +8470,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.background-layer-extension-tile-04.jpg",
@@ -8489,9 +8492,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -8506,7 +8510,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.background-layer-extension-tile-05.jpg",
@@ -8528,9 +8532,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -8545,7 +8550,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.background-layer-extension-tile-06.jpg",
@@ -8567,9 +8572,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -8584,7 +8590,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.image-68282227.jpg",
@@ -8606,8 +8612,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
+        "css/components/starfield.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8620,7 +8630,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.image-8706802b.jpg",
@@ -8642,8 +8652,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
+        "css/components/starfield.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8656,7 +8670,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.parallax-layer-galaxy-object-tile-01.jpg",
@@ -8678,9 +8692,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -8695,7 +8710,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.parallax-layer-galaxy-object-tile-02.jpg",
@@ -8717,9 +8732,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -8734,7 +8750,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.parallax-layer-galaxy-object-tile-03.jpg",
@@ -8756,9 +8772,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -8773,7 +8790,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.parallax-layer-galaxy-object-tile-04.jpg",
@@ -8795,9 +8812,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -8812,7 +8830,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.parallax-layer-gas-tile-01.jpg",
@@ -8834,9 +8852,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -8851,7 +8870,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.parallax-layer-gas-tile-02.jpg",
@@ -8873,9 +8892,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -8890,7 +8910,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.parallax-layer-gas-tile-03.jpg",
@@ -8912,9 +8932,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -8929,7 +8950,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.parallax-layer-gas-tile-04.jpg",
@@ -8951,9 +8972,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -8968,7 +8990,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.parallax-layer-stars-tile-01.jpg",
@@ -8990,9 +9012,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -9007,7 +9030,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.parallax-layer-stars-tile-02.jpg",
@@ -9029,9 +9052,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -9046,7 +9070,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.parallax-layer-stars-tile-03.jpg",
@@ -9068,9 +9092,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -9085,7 +9110,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.background.tiled.parallax-layer-stars-tile-04.jpg",
@@ -9107,9 +9132,10 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
         "js/modules/ui/futuristic-background.ts",
+        "js/modules/ui/parallax.ts",
         "css/components/starfield.css"
       ],
       "gameModes": [
@@ -9124,7 +9150,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.alien-laser.webp",
