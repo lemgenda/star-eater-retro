@@ -58,26 +58,39 @@ export class AssetRegistry {
 }
 
 /** The game's registry: base art eagerly, each style's own art lazily. */
-const futuristicFiles = import.meta.glob<string>([
+const futuristicFiles = import.meta.glob<string>(
   '../../../assets/images/styles/futuristic/*.{svg,png,webp}',
-  '../../../assets/images/styles/futuristic/ships/enemies/*/*.webp',
-  '../../../assets/images/styles/futuristic/ships/bosses/*/*.webp',
-], { query: '?url', import: 'default' });
+  { query: '?url', import: 'default' },
+);
+const futuristicShipFiles = import.meta.glob<string>(
+  '../../../assets/images/styles/futuristic/ships/{bosses,enemies}/*/*.webp',
+  { query: '?url', import: 'default' },
+);
 const futuristicCollectableFiles = import.meta.glob<string>(
   '../../../assets/images/styles/futuristic/collectables/*.webp',
   { query: '?url', import: 'default' },
 );
 
-/**
- * Config sprite IDs are deliberately stable gameplay identifiers. These
- * aliases connect them to the nested Futuristic ship artwork without
- * flattening directories or allowing same-named VFX files to collide.
- */
-function futuristicAsset(path: string): AssetLoader {
-  const loader = futuristicFiles[path];
-  if (loader === undefined) throw new Error(`Missing Futuristic asset: ${path}`);
-  return loader;
+/** Derive stable gameplay IDs from nested ship filenames; fail on unknown patterns. */
+function futuristicLogicalSprites(files: Record<string, AssetLoader>): Record<string, AssetLoader> {
+  const entries: [string, AssetLoader][] = [];
+  for (const [path, load] of Object.entries(files)) {
+    const boss = /\/ships\/bosses\/([^/]+)\/([^/]+)\.webp$/u.exec(path);
+    if (boss !== null && boss[1] === boss[2]) {
+      entries.push([`boss-${boss[1]}.webp`, load]);
+      continue;
+    }
+    const enemy = /\/ships\/enemies\/([^/]+)\/(blue|pink|silver|teal)-(.+)\.webp$/u.exec(path);
+    if (enemy !== null && enemy[1] === enemy[3]) {
+      entries.push([`enemy-${enemy[1]}-${enemy[2]}.webp`, load]);
+      continue;
+    }
+    throw new Error(`Unmapped Futuristic gameplay sprite path: ${path}`);
+  }
+  return Object.fromEntries(entries);
 }
+
+const FUTURISTIC_LOGICAL_SPRITES = futuristicLogicalSprites(futuristicShipFiles);
 
 const FUTURISTIC_COLLECTABLES = [
   'alien_laser', 'ammo_storage', 'armour_plate', 'azure_bomb', 'battery_bank', 'battery_pack',
@@ -86,51 +99,24 @@ const FUTURISTIC_COLLECTABLES = [
   'star_blaster', 'star_energy', 'structural_element', 'welding_set',
 ] as const;
 
-/** The two seasonal-only collectables are intentionally absent until their event rules are approved. */
-function futuristicCollectableAsset(path: string): AssetLoader {
-  const loader = futuristicCollectableFiles[path];
-  if (loader === undefined) throw new Error(`Missing Futuristic collectable asset: ${path}`);
-  return loader;
-}
-
+/** The two seasonal-only collectables remain excluded until their event rules are approved. */
 const futuristicCollectableSprites: Record<string, AssetLoader> = Object.fromEntries(
   FUTURISTIC_COLLECTABLES.map((name) => {
     const source = `../../../assets/images/styles/futuristic/collectables/${name}.webp`;
+    const loader = futuristicCollectableFiles[source];
+    if (loader === undefined) throw new Error(`Missing Futuristic collectable asset: ${source}`);
     const logical = `../../../assets/images/styles/futuristic/collectable-${name.replaceAll('_', '-')}.webp`;
-    return [logical, futuristicCollectableAsset(source)];
+    return [logical, loader];
   }),
 );
-
-const futuristicEnemyAndBossSprites: Record<string, AssetLoader> = {
-  '../../../assets/images/styles/futuristic/enemy-rammer-teal.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/rammer/teal-rammer.webp'),
-  '../../../assets/images/styles/futuristic/enemy-rammer-silver.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/rammer/silver-rammer.webp'),
-  '../../../assets/images/styles/futuristic/enemy-rammer-blue.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/rammer/blue-rammer.webp'),
-  '../../../assets/images/styles/futuristic/enemy-rammer-pink.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/rammer/pink-rammer.webp'),
-  '../../../assets/images/styles/futuristic/enemy-shooter-teal.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/shooter/teal-shooter.webp'),
-  '../../../assets/images/styles/futuristic/enemy-shooter-silver.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/shooter/silver-shooter.webp'),
-  '../../../assets/images/styles/futuristic/enemy-shooter-blue.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/shooter/blue-shooter.webp'),
-  '../../../assets/images/styles/futuristic/enemy-shooter-pink.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/shooter/pink-shooter.webp'),
-  '../../../assets/images/styles/futuristic/enemy-beam-shooter-teal.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/beam-shooter/teal-beam-shooter.webp'),
-  '../../../assets/images/styles/futuristic/enemy-beam-shooter-silver.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/beam-shooter/silver-beam-shooter.webp'),
-  '../../../assets/images/styles/futuristic/enemy-beam-shooter-blue.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/beam-shooter/blue-beam-shooter.webp'),
-  '../../../assets/images/styles/futuristic/enemy-beam-shooter-pink.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/beam-shooter/pink-beam-shooter.webp'),
-  '../../../assets/images/styles/futuristic/enemy-destroyer-teal.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/destroyer/teal-destroyer.webp'),
-  '../../../assets/images/styles/futuristic/enemy-destroyer-silver.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/destroyer/silver-destroyer.webp'),
-  '../../../assets/images/styles/futuristic/enemy-destroyer-blue.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/destroyer/blue-destroyer.webp'),
-  '../../../assets/images/styles/futuristic/enemy-destroyer-pink.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/destroyer/pink-destroyer.webp'),
-  '../../../assets/images/styles/futuristic/boss-meteor-commander.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp'),
-  '../../../assets/images/styles/futuristic/boss-skull-reaper.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/bosses/skull-reaper/skull-reaper.webp'),
-  '../../../assets/images/styles/futuristic/boss-the-machine.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/bosses/the-machine/the-machine.webp'),
-  '../../../assets/images/styles/futuristic/boss-biohazard-titan.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/bosses/biohazard-titan/biohazard-titan.webp'),
-  '../../../assets/images/styles/futuristic/boss-cosmic-horror.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/bosses/cosmic-horror/cosmic-horror.webp'),
-};
 
 export const assetRegistry = new AssetRegistry(
   import.meta.glob<string>('../../../assets/images/design/*.svg', { query: '?url', import: 'default', eager: true }),
   {
     // Modern intentionally uses vector base art; do not re-enable the legacy WebP pack.
+    // Modern intentionally uses vector base art; do not re-enable the legacy WebP pack.
     modern: {},
     retro: import.meta.glob<string>('../../../assets/images/styles/retro/*.{svg,png}', { query: '?url', import: 'default' }),
-    futuristic: { ...futuristicFiles, ...futuristicEnemyAndBossSprites, ...futuristicCollectableSprites },
+    futuristic: { ...futuristicFiles, ...FUTURISTIC_LOGICAL_SPRITES, ...futuristicCollectableSprites },
   },
 );
