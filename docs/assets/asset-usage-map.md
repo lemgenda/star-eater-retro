@@ -97,8 +97,9 @@ present in the repository.
 - Most of the 52 nested VFX sheets are not yet connected to production
   presenters. Their frame layout, orientation, edge quality and runtime
   mapping still need verification.
-- Boss/enemy prepared images are inventoried, but the root-only style glob
-  does not load their nested paths.
+- Five boss and 16 enemy WebP sprites are explicitly mapped from their
+  nested folders to the gameplay IDs consumed by the presenters. The
+  remaining nested VFX sheets are not covered by this mapping.
 
 ## CSS and SCSS
 
