@@ -37,7 +37,7 @@ describe('the Futuristic style pack', () => {
     const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0);
     expect(totalBytes).toBe(entries.reduce((sum, asset) => sum + asset.fileSize, 0));
     const active = entries.filter((asset) => asset.usageStatus === 'active');
-    expect(active).toHaveLength(50);
+    expect(active).toHaveLength(68);
     const activeBytes = active.reduce((sum, asset) => sum + asset.fileSize, 0);
     expect(activeBytes).toBeGreaterThan(FUTURISTIC_BUDGET_BYTES);
   });
