@@ -3560,8 +3560,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -3576,7 +3579,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.alien-egg",
@@ -3602,8 +3605,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -3618,7 +3624,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.apollo-capsule",
@@ -3644,8 +3650,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -3660,7 +3669,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.asteroid",
@@ -3686,8 +3695,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -3702,7 +3714,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.astronaut-helmet",
@@ -3728,8 +3740,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -3744,7 +3759,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.beam-satellite",
@@ -3770,8 +3785,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -3786,7 +3804,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.death-star",
@@ -3812,8 +3830,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -3828,7 +3849,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.defense-satellite",
@@ -3854,8 +3875,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -3870,7 +3894,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.distress-signal",
@@ -3896,8 +3920,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -3912,7 +3939,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.earth-africa-europe",
@@ -3938,8 +3965,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -3954,7 +3984,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.earth-america",
@@ -3980,8 +4010,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -3996,7 +4029,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.earth-asia-oceania",
@@ -4022,8 +4055,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4038,7 +4074,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.exploding-planet",
@@ -4064,8 +4100,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4080,7 +4119,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.galaxy",
@@ -4106,8 +4145,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4122,7 +4164,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.interceptor-ship",
@@ -4148,8 +4190,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4164,7 +4209,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.jupiter",
@@ -4190,8 +4235,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4206,7 +4254,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.lunar-module",
@@ -4232,8 +4280,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4248,7 +4299,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.mars-curiosity",
@@ -4274,8 +4325,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4290,7 +4344,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.mars-pathfinder",
@@ -4316,8 +4370,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4332,7 +4389,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.moon-orbit",
@@ -4358,8 +4415,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4374,7 +4434,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.observatory",
@@ -4400,8 +4460,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4416,7 +4479,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.planet-conquest",
@@ -4442,8 +4505,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4458,7 +4524,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.planet-core",
@@ -4484,8 +4550,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4500,7 +4569,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.rocket-thruster",
@@ -4526,8 +4595,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4542,7 +4614,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.satellite-communication",
@@ -4568,8 +4640,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4584,7 +4659,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.scout-ship",
@@ -4610,8 +4685,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4626,7 +4704,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.solar-system",
@@ -4652,8 +4730,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4668,7 +4749,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.space-shuttle",
@@ -4694,8 +4775,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4710,7 +4794,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.spaceship",
@@ -4736,8 +4820,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4752,7 +4839,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.starfighter",
@@ -4778,8 +4865,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4794,7 +4884,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.ufo",
@@ -4820,8 +4910,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4836,7 +4929,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.badge-icons.ursa-major",
@@ -4862,8 +4955,11 @@
       "source": "Repository asset; original source not recorded",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/stats-panel.ts",
+        "index.html"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -4878,7 +4974,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Original source and licence need confirmation; retained as an existing badge asset."
+      "notes": "Shared cross-style achievement badge SVG loaded by the profile/stats dialog. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.apple-touch-icon",
