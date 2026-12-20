@@ -9,17 +9,17 @@
 
 ## 1. Current repository state
 
-**A1 branch status — verified 2026-12-20:** latest head `bc06f02a6971801d8f4da454475c90133097eb76` passed exact-head push CI [#50560318990](https://github.com/lemgenda/star-eater-retro/actions/runs/50560318990) and PR CI [#50560322232](https://github.com/lemgenda/star-eater-retro/actions/runs/50560322232). The branch's asset reconciliation records 375 tracked files under `assets/`, including 99 nested Futuristic images; the 375-entry manifest has zero missing paths, stale paths or size mismatches. Of the 99 Futuristic images, 27 are integrated ship/boss/enemy sprites and 72 remain outside runtime presentation (52 VFX, nine HUD atlases and 11 background/spawnable-object images). PR #171 remains draft. Green CI validates this head's tests and build, not the outstanding rendering-contract, asset-integrity, runtime-parity or visual-evidence requirements.
+**A1 status — verified 2026-12-20:** PR [#171](https://github.com/lemgenda/star-eater-retro/pull/171) was merged into `main` at `a5ea9d2eb518ba4ac599f67d620d6bf701b37d2c`. This merge carried the A1 inventory and audit baseline; it did not satisfy A1 acceptance. The merged handover records 462 tracked asset files, including 156 nested Futuristic files, with exact manifest path/byte-size parity. The Futuristic inventory classifies 27 assets as active and 129 as needs-review. The current A1 continuation branch is `feature/a1-runtime-audit-followup`, created from that merge commit. PR [#172](https://github.com/lemgenda/star-eater-retro/pull/172) remains a separate open, unmergeable branch: it is 39 commits ahead and 238 behind current `main`, with overlapping changes that require reconciliation.
 
-- **Current `main`:** `3d57d00a4670840192b3e9f3679a5b5565743760` (verified from the live branch ref on 2026-12-20).
-- **Latest merged PR:** [PR #170](https://github.com/lemgenda/star-eater-retro/pull/170), `docs: record initial A1 cross-style runtime matrix`; subsequent image cleanup is commit `a4f3a7037626e56f84343e97e5074da450df00ff`.
+- **Current `main` at this checkpoint:** `a5ea9d2eb518ba4ac599f67d620d6bf701b37d2c` (verified from the live branch ref on 2026-12-20).
+- **Latest merged PR:** [PR #171](https://github.com/lemgenda/star-eater-retro/pull/171), `WIP: Reconcile A1 Futuristic asset inventory and runtime audit baseline`; merge commit `a5ea9d2eb518ba4ac599f67d620d6bf701b37d2c`. The merge is a checkpoint, not A1 sign-off.
 - **PR #169 exact-head validation:** initial checks failed at `a1c74c4a49b52407a616f2eb026853f37b506cc3` on Markdown ordered-list lint; corrected at `9807194e9435edcbec4a18b341aeec1d0c77b8df`, then merged.
 - **PR #169 merge:** `769f53b1d29ad8f0fb542f0251912a5f836b3124`.
 - **PR #170 merge-triggered deployment:** GitHub Pages [#50448215023](https://github.com/lemgenda/star-eater-retro/actions/runs/50448215023) and cPanel [#50448215017](https://github.com/lemgenda/star-eater-retro/actions/runs/50448215017) completed successfully on merge SHA `d8aa518235c73bbb998f78b13335d6ebe5f50539`.
 - **Latest `main` push validation:** Pages [#50451559970](https://github.com/lemgenda/star-eater-retro/actions/runs/50451559970) and cPanel [#50451559980](https://github.com/lemgenda/star-eater-retro/actions/runs/50451559980) failed on `60775342ba3e12f34d6666b23191f76fa9374cfa`; `npm run check` exposed the obsolete generic Futuristic registry expectation and the manifest's 49 stale/108 missing asset paths. The current A1 branch addresses those inventory/test failures; exact-head CI is still required.
 - **Current audit phase:** P1-A — production/sandbox runtime and weapon parity. P1-A remains open. P1-B, P2, P3 and P4 are not the active workstream.
 - **Immediate next task:** P1-A / Workstream A / item 1 remains open. Continue closing the source-level rendering-contract gaps in both production and sandbox: Modern Canvas2D ship/projectile/beam/effect paths, Retro canvas-first HUD coverage, and Futuristic prepared-image HUD/effect/object coverage. Do not start item 2 until item 1 is closed with implementation and visual evidence.
-- **Active implementation branch:** `feature/a1-runtime-audit`, with draft PR [#171](https://github.com/lemgenda/star-eater-retro/pull/171) still open and not ready to merge. Earlier branch snapshots recorded 95 nested Futuristic images and 371 total assets; those counts are historical and superseded by the current verified 375-asset / 99-Futuristic-image inventory above. The current head includes the manifest reconciliation, shared nested chassis-sheet loading in production and sandbox, boss/enemy logical-ID mapping, and the shared Futuristic shield fallback. Exact-head browser-gate evidence and the remaining source-level mismatches are detailed in the A1 audit below. Do not merge this draft.
+- **Active implementation branch:** `feature/a1-runtime-audit-followup`, created from the current `main` merge commit. PR #171 is merged and closed. Continue A1 on this branch; do not start A2 until every A1 acceptance criterion is resolved and evidenced. PR #172 is not a substitute for A1 completion and remains separately blocked by divergence/conflicts.
 
 ### What PR #167 actually closed
 
@@ -171,7 +171,7 @@ This catalogue is the authoritative inventory of pickup kinds currently register
 
 ##### A1 current branch checkpoint — 2026-12-20
 
-The active branch is `feature/a1-runtime-audit`, head `bc8353ac721a56b55f32f3ebab4e6b22b32bb7ca`, tracked by draft PR [#171](https://github.com/lemgenda/star-eater-retro/pull/171). Exact-head push CI run [#50599365200](https://github.com/lemgenda/star-eater-retro/actions/runs/50599365200) completed successfully. This confirms the current automated checks only; it does not close A1.
+The previous A1 branch `feature/a1-runtime-audit` was merged through PR [#171](https://github.com/lemgenda/star-eater-retro/pull/171) at `a5ea9d2eb518ba4ac599f67d620d6bf701b37d2c`. The continuation branch is `feature/a1-runtime-audit-followup`, currently based on that exact `main` commit. No implementation changes have yet been committed to the continuation branch. This checkpoint does not close A1.
 
 The latest branch asset reconciliation supersedes the older 375-file / 99-Futuristic-file snapshots below: **462 tracked asset files**, including **156 nested Futuristic files**. The manifest contains 462 entries with exact path and byte-size parity (zero missing and zero stale paths). The Futuristic inventory currently classifies **27 assets active** and **129 needs-review**. The 129 review entries are not approved for runtime use merely because they are present in the manifest.
 
@@ -182,7 +182,7 @@ The remaining acceptance blockers are unchanged:
 - Image metadata, frame geometry, transparency and provenance remain unverified for substantial parts of the Futuristic inventory. The active integrated image payload is still above the 1.5 MiB cap.
 - Full production/sandbox state parity and browser-rendered visual evidence across representative viewports remain outstanding.
 
-Do not start A2 or merge PR #171 until these acceptance blockers are resolved and evidenced.
+Do not start A2 until these acceptance blockers are resolved and evidenced.
 
 - [ ] Complete a cross-style audit of actual production and sandbox output for Retro, Modern and Futuristic. Shared helpers reduce divergence but do not prove every runtime path is equivalent.
   - [x] PR #100: guard that Retro, Modern and Futuristic mount tables currently share identical module/engine anchors. This is a geometry invariant guard only; not a full runtime parity audit.
