@@ -32,7 +32,7 @@ describe('the Futuristic style pack', () => {
     };
     const entries = manifest.assets.filter((asset) => asset.path.startsWith('assets/images/styles/futuristic/'));
     expect(entries).toHaveLength(135);
-    const relativePaths = files.map((file) => file.slice(ROOT.length + 1).replaceAll('\\\\', '/')).sort();
+    const relativePaths = files.map((file) => file.slice(ROOT.length + 1).replaceAll('\\', '/')).sort();
     expect(relativePaths).toEqual(entries.map((asset) => asset.path).sort());
     const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0);
     expect(totalBytes).toBe(entries.reduce((sum, asset) => sum + asset.fileSize, 0));
@@ -46,7 +46,7 @@ describe('the Futuristic style pack', () => {
 
   it('loads nested Futuristic sprites on demand, and only Ace and above may show the style', () => {
     const registry = read('js', 'modules', 'render', 'asset-registry.ts');
-    const shipGlob = /const futuristicShipFiles = import\\.meta\\.glob<string>\\([^)]*\\)/su.exec(registry)?.[0] ?? '';
+    const shipGlob = /const futuristicShipFiles = import\.meta\.glob<string>\([^)]*\)/su.exec(registry)?.[0] ?? '';
     const collectableGlob = /const futuristicCollectableFiles = import\\.meta\\.glob<string>\\([^)]*\\)/su.exec(registry)?.[0] ?? '';
     expect(shipGlob).toContain('styles/futuristic/ships/{bosses,enemies}/*/*.webp');
     expect(collectableGlob).toContain('styles/futuristic/collectables/*.webp');
