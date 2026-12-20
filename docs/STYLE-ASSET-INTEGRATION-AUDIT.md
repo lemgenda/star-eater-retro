@@ -42,7 +42,11 @@ Per level, the composition contract is:
 
 The composition is generated from a separate seeded RNG derived from the run RNG state and level number. It does not advance or otherwise perturb the simulation RNG. The same level/seed pair produces the same composition; a level transition or new run generates a new composition.
 
-The two `image_*.jpg` files are not included in the six-tile rotation until their intended role is confirmed. The Galaxy spawnable-object atlases remain separate from the parallax Galaxy layer.
+The 23 gameplay Futuristic collectables are mapped to their prepared WebP sprites. The 21 boss/enemy sprites are mapped to gameplay logical IDs, and the six player/Santa chassis sheets load from the same shared asset folder in production and sandbox. The two extra collectable files (`present` and `nick_changer_token`) are not current gameplay kinds.
+
+The 18 background tile/layer images are active; the two `image_*.jpg` files are not included in the six-tile rotation until their intended role is confirmed. The Galaxy spawnable-object atlases remain separate from the parallax Galaxy layer.
+
+The Futuristic folder contains 135 images. There are 68 active assets totalling 12.62 MiB (27 ship/boss/enemy sprites, 23 collectables and 18 background images). This exceeds the recorded 1.5 MiB budget; compression or an owner-approved budget change is required before merge. The 18 background images alone total 9.83 MiB across all variants. Nine prepared HUD atlases and 52 VFX sheets remain unintegrated.
 
 ## Shared sandbox/game assets
 
@@ -53,7 +57,7 @@ The sandbox now loads player sheets from `../assets/images/styles/futuristic/shi
 ## Remaining integration work
 
 - Futuristic prepared HUD atlases still need slice metadata and DOM/CSS integration for every HUD element and control.
-- Futuristic collectables and VFX still need runtime mapping; the asset inventory alone does not mean they are rendered.
+- Futuristic collectables and 21 boss/enemy sprites are mapped to runtime logical IDs; 52 VFX sheets and nine HUD atlases still need slice metadata, integration and visual review.
 - Modern collectables and player/enemy art still need the approved SVG/CSS rendering path; the current production renderer remains Canvas2D.
 - The Modern player/enemy SVGs must be injected inline for their sibling CSS path geometry to apply.
 - The SCSS authoring sources need a Sass compiler/build step if the project is to generate the checked-in CSS automatically.
