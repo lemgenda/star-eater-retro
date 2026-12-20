@@ -56,7 +56,7 @@ describe('asset manifest', () => {
     const totalKiB = (totalBytes / 1024).toFixed(1);
     const totalMiB = (totalBytes / (1024 * 1024)).toFixed(2);
     expect(catalogue).toContain(`**${manifest.assets.length} files · ${totalKiB} KiB total.**`);
-    expect((catalogue.match(/^\\| `assets\\//gmu) ?? []).length).toBe(manifest.assets.length);
+    expect((catalogue.match(/^\| `assets\//gmu) ?? []).length).toBe(manifest.assets.length);
     expect(readme).toContain(`${manifest.assets.length} files, ${totalMiB} MiB`);
   });
 
