@@ -2,9 +2,9 @@
 
 # Asset Catalogue
 
-Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
+Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**375 files · 43557.4 KiB total.**
+**503 files · 47526.3 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -485,3 +485,139 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 | `assets/audio/design/ui-game-over.m4a` | not measured | 31.8 KiB | Not recorded | active | needs-licence |
 | `assets/audio/design/ui-game-over.mp3` | not measured | 38.0 KiB | Not recorded | active | needs-licence |
 | `assets/audio/design/ui-game-over.opus` | not measured | 28.9 KiB | Not recorded | active | needs-licence |
+
+
+## Newly inventoried owner-supplied assets (2026-12-20)
+
+The following files are present in the merged repository tree. Their measured byte sizes are recorded; dimensions, frame structure, transparency, runtime use, and provenance remain unverified.
+
+| Asset | Dimensions | Size | Licence | Usage | Review |
+| --- | --- | ---: | --- | --- | --- |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-01.webp` | not measured | 24.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-02.webp` | not measured | 19.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-03.webp` | not measured | 21.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-04.webp` | not measured | 21.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-05.webp` | not measured | 20.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-06.webp` | not measured | 17.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-07.webp` | not measured | 53.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-08.webp` | not measured | 74.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-09.webp` | not measured | 34.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-10.webp` | not measured | 52.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-11.webp` | not measured | 19.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-12.webp` | not measured | 65.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-13.webp` | not measured | 36.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile01.webp` | not measured | 20.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile02.webp` | not measured | 9.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile03.webp` | not measured | 22.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile04.webp` | not measured | 14.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-0.webp` | not measured | 12.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-01.webp` | not measured | 33.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-02.webp` | not measured | 18.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-03.webp` | not measured | 32.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile01.webp` | not measured | 74.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile02.webp` | not measured | 21.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile03.webp` | not measured | 46.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile04.webp` | not measured | 6.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/alien_laser.webp` | not measured | 50.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/ammo_storage.webp` | not measured | 46.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/armour_plate.webp` | not measured | 49.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/azure_bomb.webp` | not measured | 50.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/battery_bank.webp` | not measured | 55.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/battery_pack.webp` | not measured | 49.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/blue_star.webp` | not measured | 59.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/bullet.webp` | not measured | 34.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/bullet_pack.webp` | not measured | 45.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/engine_parts.webp` | not measured | 60.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/gold_star.webp` | not measured | 62.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/green_star.webp` | not measured | 53.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/hull_plate.webp` | not measured | 52.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/load_token.webp` | not measured | 61.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/nick_changer_token.webp` | not measured | 65.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/present.webp` | not measured | 71.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/purple_star.webp` | not measured | 50.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/red_rocket.webp` | not measured | 42.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/save_token.webp` | not measured | 54.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/shield_generator.webp` | not measured | 58.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/shield_upgrade.webp` | not measured | 59.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/star_blaster.webp` | not measured | 43.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/star_energy.webp` | not measured | 57.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/structural_element.webp` | not measured | 55.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/welding_set.webp` | not measured | 47.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_big_meteor_split.webp` | not measured | 218.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_machine_missile_barrage.webp` | not measured | 88.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_meteor_spread.webp` | not measured | 175.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_alien.webp` | not measured | 73.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_blue.webp` | not measured | 96.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_bullet.webp` | not measured | 72.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_electric.webp` | not measured | 96.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_flaming.webp` | not measured | 61.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_ice.webp` | not measured | 63.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_photonic.webp` | not measured | 53.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_pink.webp` | not measured | 56.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_plasma.webp` | not measured | 56.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_silver.webp` | not measured | 53.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_teal.webp` | not measured | 63.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_skull_barrage.webp` | not measured | 92.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_xmas_present_projectile.webp` | not measured | 90.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/background-layer-extension-tile-01.webp` | not measured | 29.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/background-layer-extension-tile-02.webp` | not measured | 37.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/background-layer-extension-tile-03.webp` | not measured | 39.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/background-layer-extension-tile-04.webp` | not measured | 18.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/background-layer-extension-tile-05.webp` | not measured | 18.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/background-layer-extension-tile-06.webp` | not measured | 36.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/background-layer-extension-tile-07.webp` | not measured | 31.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/background-layer-extension-tile-08.webp` | not measured | 30.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/background-layer-extension-tile-09.webp` | not measured | 19.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/background-layer-extension-tile-10.webp` | not measured | 23.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/background-layer-extension-tile-11.webp` | not measured | 25.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/background-layer-extension-tile-12.webp` | not measured | 16.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/paralax-layer-stars-tile0+4.webp` | not measured | 7.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/paralax-layer-stars-tile01.webp` | not measured | 8.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/paralax-layer-stars-tile02.webp` | not measured | 8.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/paralax-layer-stars-tile03.webp` | not measured | 12.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/alien_laser.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/ammo_storage.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/armour_plate.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/azure_bomb.svg` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/battery_bank.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/battery_pack.svg` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/blue_star.svg` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/bullet.svg` | not measured | 0.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/bullet_pack.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/collectables-icons.css` | not measured | 33.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/engine_parts.svg` | not measured | 0.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/gold_star.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/green_star.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/hull_plate.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/load_token.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/nick_changer_token.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/present.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/purple_star.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/red_rocket.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/save_token.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/shield_generator.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/shield_upgrade.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/star_blaster.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/star_energy.svg` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/structural_element.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/welding_set.svg` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/beam-shooter.css` | not measured | 0.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/beam-shooter.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/biohazard-titan.css` | not measured | 2.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/biohazard-titan.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/cosmic-horror.css` | not measured | 1.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/cosmic-horror.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/destroyer.css` | not measured | 0.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/destroyer.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/meteor-commander.css` | not measured | 1.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/meteor-commander.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/player-ship.svg` | not measured | 3.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/rammer.css` | not measured | 3.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/rammer.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/santa..svg` | not measured | 22.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/shooter.css` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/shooter.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/skull-reaper.css` | not measured | 0.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/skull-reaper.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/the-machine.css` | not measured | 3.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/the-machine.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
