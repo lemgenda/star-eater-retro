@@ -42,6 +42,13 @@ describe('Futuristic HUD atlas presentation', () => {
     expect(renderer).not.toContain("'hud-stars-item': FUTURISTIC_HUD_ATLAS.goldScore");
   });
 
+  it('draws dialogs and topbar independently of the game HUD layout', () => {
+    const draw = renderer.slice(renderer.indexOf('  #draw(): void {'), renderer.indexOf('  #syncDialogs(): void {'));
+    expect(draw.indexOf('this.#syncDialogs()')).toBeLessThan(draw.indexOf('const width = this.#root.clientWidth'));
+    expect(draw.indexOf('this.#drawDialogs()')).toBeLessThan(draw.indexOf('const width = this.#root.clientWidth'));
+    expect(draw.indexOf('this.#drawTopbar()')).toBeLessThan(draw.indexOf('const width = this.#root.clientWidth'));
+  });
+
   it('keeps atlas canvases non-interactive and behind semantic controls', () => {
     expect(renderer).toContain("setAttribute('aria-hidden', 'true')");
     expect(css).toContain('pointer-events: none');
