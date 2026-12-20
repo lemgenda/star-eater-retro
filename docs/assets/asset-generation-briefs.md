@@ -75,10 +75,10 @@ modular rows. Production and sandbox load them from
 `assets/images/styles/futuristic/ships/player/` and `ships/xmas/`.
 Byte-identical copies remain under `sandbox/assets/`.
 The former 49 top-level generic Futuristic sprites were removed in commit
-`60775342`. The current nested inventory contains 99 files under
-`assets/images/styles/futuristic/` (38.37 MiB). Six player/Xmas chassis sheets
-and 21 boss/enemy sprites are integrated; the other 72 images remain outside
-runtime presentation. The 1.5 MiB art-pack budget remains the recorded owner
+`60775342`. The current nested inventory contains 161 files under
+`assets/images/styles/futuristic/` (approximately 32.63 MiB in the Git tree).
+Six player/Xmas chassis sheets and 21 boss/enemy sprites are marked active;
+the other 134 images remain outside runtime presentation. The 1.5 MiB art-pack budget remains the recorded owner
 decision and the full inventory exceeds it substantially. Do not mark an
 asset integrated or a brief complete based on file presence alone.
 
@@ -88,8 +88,8 @@ asset integrated or a brief complete based on file presence alone.
 |Modular ship layers|Six rows, ten tiers per design|F-2 integrated; verify mounts and all ranks|
 |`enemy-*`, `boss-*`|21 nested WebP sprites mapped to game-data logical IDs|F-3 integrated in source; browser visual review and colour-family validation remain open|
 |Explosions|Explosion/VFX WebP files exist in the nested inventory; frame metadata needs verification|F-4 not integrated; inspect frame layout, timing and reduced-motion behavior|
-|Skill effects|Nested boss/enemy/player VFX files exist; the 52 VFX files are not integrated|F-5 not integrated; classify major vs small transient effects and wire with tests|
-|Background and spawnable objects|11 nested background/spawnable-object images exist; not integrated|F-6 not integrated; inspect layouts, compression, contrast and loading budget|
+|Skill effects|Nested boss/enemy/player VFX files exist; the 73 VFX/weapon/effect files are not integrated|F-5 not integrated; classify major vs small transient effects and wire with tests|
+|Background and spawnable objects|27 nested background/environment images exist; not integrated|F-6 not integrated; inspect layouts, compression, contrast and loading budget|
 <!-- markdownlint-enable MD013 -->
 
 - **F-1, hull.** Implemented as five standard designs plus seasonal Santa
@@ -109,7 +109,7 @@ asset integrated or a brief complete based on file presence alone.
   inventory but are not integrated. Inspect actual dimensions, frame count,
   frame order and transparency before implementing extraction or timing;
   preserve reduced-motion behavior and do not assume a flipbook layout.
-- **F-5, skill effects.** The 52 nested boss/enemy/player VFX files remain
+- **F-5, skill effects.** The 73 nested boss/enemy/player VFX, projectile and weapon-effect files remain
   outside runtime presentation. Verify their actual frame layouts and effect
   mappings. Major or complex effects must use prepared WebP sheets; small
   transient effects may remain CSS/code-generated. Preserve projectile
