@@ -107,6 +107,7 @@ atlas and keeps semantic DOM responsible for live values, accessible
 names, keyboard operation and controls.
 
 Currently drawn behind semantic HUD elements:
+
 - Score, level, lives, stars, shield pool, hull pool, energy pool,
   ammunition, missiles and mini-boss/stage frames. Each frame is contained
   within its item bounds without distorting its source aspect ratio; the
