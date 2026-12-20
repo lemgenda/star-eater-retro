@@ -24,7 +24,7 @@ This inventory maps the supplied Futuristic UI artwork to the existing semantic 
 
 ## General UI
 
-Source reference: `hud-elements-general-labeled.png`; unlabeled production counterpart: `image_1eecbf96.png`.
+Source reference: `hud-elements-general-labeled.png`; unlabeled production atlas: `hud-elements-game.png`. `image_1eecbf96.png` is an additional visually matching unlabeled copy and is not the primary runtime source.
 
 - Player tags: Rookie, Pilot, Ace, Elite and Veteran.
 - Standalone rank icons: the same five rank tiers.
