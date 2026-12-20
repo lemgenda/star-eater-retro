@@ -8,6 +8,9 @@
   font-size: 125%;
 }
 
+@import url("../../assets/images/styles/modern/collectables/collectables-icons.css");
+@import url("../../assets/images/styles/modern/player-enemies/player-enemies.css");
+
 body[data-style="modern"] {
   --font-ui: "Exo 2", system-ui, "Segoe UI", roboto, sans-serif;
   --radius: 10px;
