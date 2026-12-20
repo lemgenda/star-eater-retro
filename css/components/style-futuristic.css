@@ -76,6 +76,14 @@ body[data-style="futuristic"] .hud-item {
   white-space: nowrap;
 }
 
+body[data-style="futuristic"] #hud-shield-item,
+body[data-style="futuristic"] #hud-hull-item,
+body[data-style="futuristic"] #hud-energy-item,
+body[data-style="futuristic"] #hud-ammo-item,
+body[data-style="futuristic"] #hud-miniboss-item {
+  padding-left: 3rem;
+}
+
 body[data-style="futuristic"] .hud-label {
   color: #9ab9c5;
   font-weight: 600;
