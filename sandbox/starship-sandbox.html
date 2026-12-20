@@ -1651,7 +1651,7 @@ function loop(now) {
     blasterRank: state.projDmg,
     ionCoreRank: state.ionPower,
     shieldRank: state.shield,
-    beamVisible: state.beamUnlocked && state.hull >= 5,
+    beamVisible: state.beamUnlocked,
     beamAnimation: ship.beamClosing ? 'cooling' : ship.beamOn ? 'firing' : 'idle',
     blasterVisible: true,
     blasterAnimation: ship.fireTimer > 0 ? 'firing' : 'idle',
