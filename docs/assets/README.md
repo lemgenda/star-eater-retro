@@ -56,8 +56,8 @@ maintained separately).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 268 | Loaded and shown or played |
-| needs_review | 72 | Runtime use not yet verified |
+| active | 236 | Loaded and shown or played |
+| needs_review | 104 | Runtime use not yet verified, including the legacy Modern WebP pack |
 | referenced | 32 | See the manifest |
 | unused | 2 | See the manifest |
 | duplicate | 1 | Exact duplicate content; retained pending owner review |
