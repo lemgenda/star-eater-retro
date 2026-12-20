@@ -2,7 +2,7 @@
 
 ## Source-of-truth rule
 
-The authoritative image source is the user's local directory `C:\\Development\\StarEaterRetro\\assets\\images`. The user confirms that `main` is fully synchronized with this directory. Therefore, for this reconciliation, the exact `main` image tree is the Git-tracked mirror of the local image SSOT. A1 must not introduce branch-only images into the canonical image set unless a verified current consumer or explicit asset requirement justifies retaining them.
+The authoritative image source is the repository's `assets/images/` directory. The user confirms that `main` is fully up to date, so `main:assets/images/` is the canonical image SSOT for this reconciliation. A1 must not introduce branch-only images into the canonical image set unless a verified current consumer or explicit asset requirement justifies retaining them.
 
 ## Compared refs
 
