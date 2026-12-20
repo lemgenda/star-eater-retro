@@ -33,7 +33,7 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-479 files, 36.40 MiB (files under `assets/`; the sandbox ship sheets are
+479 files, 36.56 MiB (files under `assets/`; the sandbox ship sheets are
 maintained separately).
 
 | Category | Files | Notes |
