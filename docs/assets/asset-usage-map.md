@@ -15,10 +15,11 @@ present in the repository.
   to the base design art.
 - The generic Vite style globs in `js/modules/render/asset-registry.ts`
   remain root-only (`styles/<style>/*`). Futuristic collectables are loaded
-  through a separate explicit nested-folder alias map. Modern collectables,
-  Modern player/enemy art, Futuristic HUD atlases, nested boss/enemy sprites
-  and most VFX still require their own runtime integration; their presence
-  does not mean they are loaded by SpriteCache.
+  through a separate explicit nested-folder alias map. The 21 nested
+  Futuristic boss/enemy sprites are also mapped to gameplay logical IDs.
+  Modern collectables, Modern player/enemy art, Futuristic HUD atlases and
+  most VFX still require their own runtime integration; their presence does
+  not mean they are loaded by SpriteCache.
 - SpriteCache rasterizes loaded SVGs into Canvas2D. That path is not an
   acceptable final renderer for the Modern contract, which requires inline
   SVG or CSS for Modern game objects and ship components.
