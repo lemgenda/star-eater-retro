@@ -837,7 +837,9 @@ function reprocessBucketSheets(bucketKey) {
 }
 
 function processSheetWithCellCenters(img, threshold) {
-  // Process in short tasks so large sprite sheets do not monopolize the main thread.
+  // Remove only near-black pixels connected to the sheet's outer edge. A
+  // brightness-only key destroys dark hull, engine and weapon details inside
+  // the sprite cells; edge-connected keying preserves those enclosed pixels.
   return new Promise((resolve, reject) => {
     try {
       const c = document.createElement('canvas');
@@ -847,80 +849,119 @@ function processSheetWithCellCenters(img, threshold) {
       x.drawImage(img, 0, 0);
       const id = x.getImageData(0, 0, c.width, c.height);
       const d = id.data;
-
-      let minX = c.width, minY = c.height, maxX = -1, maxY = -1;
-      let scanY = 0;
-      const rowsPerChunk = Math.max(1, Math.floor(32768 / c.width));
+      const pixelCount = c.width * c.height;
+      const keyed = new Uint8Array(pixelCount);
+      const queue = new Int32Array(pixelCount);
+      let head = 0, tail = 0;
       const schedule = step => window.setTimeout(step, 0);
-
-      function scanPixels() {
-        const endY = Math.min(c.height, scanY + rowsPerChunk);
-        for (let py = scanY; py < endY; py++) {
-          let i = py * c.width * 4;
-          for (let px = 0; px < c.width; px++, i += 4) {
-            const lum = Math.max(d[i], d[i + 1], d[i + 2]);
-            if (d[i + 3] > 20 && lum > threshold) {
-              if (px < minX) minX = px;
-              if (px > maxX) maxX = px;
-              if (py < minY) minY = py;
-              if (py > maxY) maxY = py;
-            } else {
-              d[i + 3] = 0;
-            }
-          }
+      const isBackgroundPixel = pixel => {
+        const i = pixel * 4;
+        return d[i + 3] > 20 && Math.max(d[i], d[i + 1], d[i + 2]) <= threshold;
+      };
+      const enqueue = pixel => {
+        if (!keyed[pixel] && isBackgroundPixel(pixel)) {
+          keyed[pixel] = 1;
+          queue[tail++] = pixel;
         }
-        scanY = endY;
-        if (scanY < c.height) {
-          schedule(scanPixels);
+      };
+
+      for (let px = 0; px < c.width; px++) {
+        enqueue(px);
+        enqueue((c.height - 1) * c.width + px);
+      }
+      for (let py = 1; py < c.height - 1; py++) {
+        enqueue(py * c.width);
+        enqueue(py * c.width + c.width - 1);
+      }
+
+      function floodBackground() {
+        const stop = Math.min(tail, head + 32768);
+        while (head < stop) {
+          const pixel = queue[head++];
+          const px = pixel % c.width;
+          const py = Math.floor(pixel / c.width);
+          if (px > 0) enqueue(pixel - 1);
+          if (px + 1 < c.width) enqueue(pixel + 1);
+          if (py > 0) enqueue(pixel - c.width);
+          if (py + 1 < c.height) enqueue(pixel + c.width);
+        }
+        if (head < tail) {
+          schedule(floodBackground);
           return;
         }
 
-        if (maxX <= minX || maxY <= minY) {
-          minX = 0; minY = 0; maxX = c.width - 1; maxY = c.height - 1;
-        }
-        x.putImageData(id, 0, 0);
-
-        const gridW = maxX - minX + 1;
-        const gridH = maxY - minY + 1;
-        const cellW = gridW / 10;
-        const cellH = gridH / 6;
-        const centers = Array.from({ length: 6 }, () => Array(10));
-        let cellIndex = 0;
-
-        function scanNextCell() {
-          const r = Math.floor(cellIndex / 10);
-          const col = cellIndex % 10;
-          const sx = Math.floor(minX + col * cellW);
-          const sy = Math.floor(minY + r * cellH);
-          const sw = Math.max(1, Math.floor(cellW));
-          const sh = Math.max(1, Math.floor(cellH));
-          let cMinX = sw, cMinY = sh, cMaxX = 0, cMaxY = 0, found = false;
-          for (let yy = 0; yy < sh; yy++) {
-            let alphaIndex = ((sy + yy) * c.width + sx) * 4 + 3;
-            for (let xx = 0; xx < sw; xx++, alphaIndex += 4) {
-              if (d[alphaIndex] > 25) {
-                found = true;
-                if (xx < cMinX) cMinX = xx;
-                if (xx > cMaxX) cMaxX = xx;
-                if (yy < cMinY) cMinY = yy;
-                if (yy > cMaxY) cMaxY = yy;
+        let minX = c.width, minY = c.height, maxX = -1, maxY = -1;
+        let scanY = 0;
+        const rowsPerChunk = Math.max(1, Math.floor(32768 / c.width));
+        function scanPixels() {
+          const endY = Math.min(c.height, scanY + rowsPerChunk);
+          for (let py = scanY; py < endY; py++) {
+            let i = py * c.width * 4;
+            let pixel = py * c.width;
+            for (let px = 0; px < c.width; px++, pixel++, i += 4) {
+              if (keyed[pixel]) d[i + 3] = 0;
+              if (d[i + 3] > 20) {
+                if (px < minX) minX = px;
+                if (px > maxX) maxX = px;
+                if (py < minY) minY = py;
+                if (py > maxY) maxY = py;
               }
             }
           }
-          centers[r][col] = found ? {
-            ox: ((cMinX + cMaxX) * 0.5 - sw * 0.5) / sw,
-            oy: ((cMinY + cMaxY) * 0.5 - sh * 0.5) / sh
-          } : { ox: 0, oy: 0 };
+          scanY = endY;
+          if (scanY < c.height) {
+            schedule(scanPixels);
+            return;
+          }
 
-          cellIndex++;
-          if (cellIndex < 60) schedule(scanNextCell);
-          else resolve({ canvas: c, minX, minY, gridW, gridH, centers });
+          if (maxX <= minX || maxY <= minY) {
+            minX = 0; minY = 0; maxX = c.width - 1; maxY = c.height - 1;
+          }
+          x.putImageData(id, 0, 0);
+
+          const gridW = maxX - minX + 1;
+          const gridH = maxY - minY + 1;
+          const cellW = gridW / 10;
+          const cellH = gridH / 6;
+          const centers = Array.from({ length: 6 }, () => Array(10));
+          let cellIndex = 0;
+
+          function scanNextCell() {
+            const row = Math.floor(cellIndex / 10);
+            const col = cellIndex % 10;
+            const sx = Math.floor(minX + col * cellW);
+            const sy = Math.floor(minY + row * cellH);
+            const sw = Math.max(1, Math.floor(cellW));
+            const sh = Math.max(1, Math.floor(cellH));
+            let cMinX = sw, cMinY = sh, cMaxX = 0, cMaxY = 0, found = false;
+            for (let yy = 0; yy < sh; yy++) {
+              let alphaIndex = ((sy + yy) * c.width + sx) * 4 + 3;
+              for (let xx = 0; xx < sw; xx++, alphaIndex += 4) {
+                if (d[alphaIndex] > 25) {
+                  found = true;
+                  if (xx < cMinX) cMinX = xx;
+                  if (xx > cMaxX) cMaxX = xx;
+                  if (yy < cMinY) cMinY = yy;
+                  if (yy > cMaxY) cMaxY = yy;
+                }
+              }
+            }
+            centers[row][col] = found ? {
+              ox: ((cMinX + cMaxX) * 0.5 - sw * 0.5) / sw,
+              oy: ((cMinY + cMaxY) * 0.5 - sh * 0.5) / sh
+            } : { ox: 0, oy: 0 };
+
+            cellIndex++;
+            if (cellIndex < 60) schedule(scanNextCell);
+            else resolve({ canvas: c, minX, minY, gridW, gridH, centers });
+          }
+
+          schedule(scanNextCell);
         }
-
-        schedule(scanNextCell);
+        schedule(scanPixels);
       }
 
-      schedule(scanPixels);
+      schedule(floodBackground);
     } catch (error) {
       reject(error);
     }
