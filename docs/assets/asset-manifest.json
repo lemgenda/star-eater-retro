@@ -13219,7 +13219,7 @@
       "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
     },
     {
-      "id": "images.styles.modern.collectables.-collectables.scss",
+      "id": "images.styles.modern.collectables.collectables.scss",
       "name": "Collectables",
       "path": "assets/images/styles/modern/collectables/_collectables.scss",
       "fileType": "scss",
@@ -14245,7 +14245,7 @@
       "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
     },
     {
-      "id": "images.styles.modern.hud.-hud.scss",
+      "id": "images.styles.modern.hud.hud.scss",
       "name": "Hud",
       "path": "assets/images/styles/modern/hud/_hud.scss",
       "fileType": "scss",
@@ -15011,7 +15011,7 @@
       "notes": "Copied from assets/images/branding/hud-top-star.svg; provenance and licence review are inherited from the source asset."
     },
     {
-      "id": "images.styles.modern.player-enemies.-player-enemies.scss",
+      "id": "images.styles.modern.player-enemies.player-enemies.scss",
       "name": "Player Enemies",
       "path": "assets/images/styles/modern/player-enemies/_player-enemies.scss",
       "fileType": "scss",
