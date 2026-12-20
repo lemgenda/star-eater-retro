@@ -15,7 +15,6 @@ the Git tree pending PR #174. The catalogue total is therefore provisional.
 | `asset-usage-map.md`          | How each group is loaded and used         |
 | `style-asset-matrix.md`       | Owner-approved style contracts and runtime coverage |
 | `asset-licensing.md`          | Sources, licences, credits, icon check    |
-| `style-asset-matrix.md`       | What each style reuses and needs          |
 | `asset-generation-briefs.md`  | Briefs for art a style still needs        |
 | `futuristic-art-direction.md` | The look and budget of Futuristic 3D      |
 
