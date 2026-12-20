@@ -41,8 +41,9 @@ Modern's 32 WebP files are still loaded today, but they are legacy raster
 assets and conflict with the approved Modern SVG/CSS-only contract. They
 must be replaced by Iconify SVG or pure CSS and removed from the active
 registry. Futuristic maps 21 enemy/boss sprites and 23 standard collectables
-from explicit nested paths to their stable logical IDs. Other Futuristic
-logical IDs, including projectiles, still fall back to base art.
+from explicit nested paths to their stable logical IDs. SpriteCache keeps
+those pre-coloured style-owned sprites on their authored palettes; other
+Futuristic logical IDs, including projectiles, still fall back to base art.
 
 ## Nested Futuristic Asset Collection
 
