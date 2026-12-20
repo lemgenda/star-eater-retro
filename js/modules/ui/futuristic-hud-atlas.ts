@@ -25,8 +25,6 @@ const DIALOG_FRAME = { x: 48, y: 38, width: 928, height: 442, insetX: 112, inset
 const FUTURISTIC_HUD_ATLAS = {
   score: { x: 144, y: 804, width: 240, height: 78 },
   goldScore: { x: 636, y: 804, width: 244, height: 78 },
-  lives: { x: 96, y: 700, width: 344, height: 100 },
-  stars: { x: 592, y: 700, width: 336, height: 100 },
   level: { x: 108, y: 906, width: 312, height: 88 },
   stage: { x: 596, y: 906, width: 328, height: 88 },
   shieldPool: { x: 34, y: 266, width: 462, height: 76 },
