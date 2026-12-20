@@ -574,7 +574,7 @@ The following files are present in the merged repository tree. Their measured by
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_electric.webp` | not measured | 192.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_electric.webp` | not measured | 354.1 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_fire.webp` | not measured | 193.2 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_ice.webp` | not measured | 188.1 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_ion.webp` | not measured | 167.3 KiB | Not recorded | needs_review | needs-licence |
