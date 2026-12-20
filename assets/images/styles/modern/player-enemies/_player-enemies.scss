@@ -1,0 +1,29 @@
+// Modern ship and enemy SVG catalogue. Keep paths relative to this folder.
+$modern-entity-art: (
+  player-ship: "player-ship.svg",
+  santa: "santa..svg",
+  rammer: "rammer.svg",
+  shooter: "shooter.svg",
+  beam-shooter: "beam-shooter.svg",
+  destroyer: "destroyer.svg",
+  meteor-commander: "meteor-commander.svg",
+  skull-reaper: "skull-reaper.svg",
+  the-machine: "the-machine.svg",
+  biohazard-titan: "biohazard-titan.svg",
+  cosmic-horror: "cosmic-horror.svg"
+);
+
+.modern-entity-art {
+  display: inline-block;
+  inline-size: 2rem;
+  block-size: 2rem;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+@each $name, $file in $modern-entity-art {
+  .modern-entity-art--#{$name} {
+    background-image: url("./#{$file}");
+  }
+}
