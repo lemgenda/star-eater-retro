@@ -33,7 +33,9 @@
   translate: calc(var(--px) * -4px) calc(var(--py) * -4px);
 }
 
-.star-layer { background-repeat: repeat; }
+.star-layer {
+  background-repeat: repeat;
+}
 
 .star-layer::before,
 .star-layer::after {
@@ -101,19 +103,41 @@
   background-size: 520px 380px;
 }
 
-body:not(.reduced-motion) .nebula { animation: nebula-breathe 38s ease-in-out infinite alternate; }
+body:not(.reduced-motion) .nebula {
+  animation: nebula-breathe 38s ease-in-out infinite alternate;
+}
+
 body:not(.reduced-motion) .star-layer-far {
-  animation: star-drift-far 140s linear infinite, star-turn 420s linear infinite, star-focus 23s ease-in-out infinite alternate;
+  animation:
+    star-drift-far 140s linear infinite,
+    star-turn 420s linear infinite,
+    star-focus 23s ease-in-out infinite alternate;
 }
+
 body:not(.reduced-motion) .star-layer-mid {
-  animation: star-drift-mid 80s linear infinite, star-breathe 17s ease-in-out infinite alternate;
+  animation:
+    star-drift-mid 80s linear infinite,
+    star-breathe 17s ease-in-out infinite alternate;
 }
+
 body:not(.reduced-motion) .star-layer-near {
-  animation: star-drift-near 45s linear infinite, star-focus 11s ease-in-out infinite alternate-reverse;
+  animation:
+    star-drift-near 45s linear infinite,
+    star-focus 11s ease-in-out infinite alternate-reverse;
 }
-body:not(.reduced-motion) .star-layer::before { animation: star-twinkle 3.7s ease-in-out infinite alternate; }
-body:not(.reduced-motion) .star-layer::after { animation: star-twinkle 5.3s ease-in-out 1.2s infinite alternate-reverse; }
-body:not(.reduced-motion) .star-layer-mid::before { animation-duration: 4.9s; animation-delay: 0.7s; }
+
+body:not(.reduced-motion) .star-layer::before {
+  animation: star-twinkle 3.7s ease-in-out infinite alternate;
+}
+
+body:not(.reduced-motion) .star-layer::after {
+  animation: star-twinkle 5.3s ease-in-out 1.2s infinite alternate-reverse;
+}
+
+body:not(.reduced-motion) .star-layer-mid::before {
+  animation-duration: 4.9s;
+  animation-delay: 0.7s;
+}
 
 .futuristic-background {
   position: absolute;
@@ -131,10 +155,13 @@ body:not(.reduced-motion) .star-layer-mid::before { animation-duration: 4.9s; an
   grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 
-.futuristic-tile { position: relative; overflow: hidden; }
+.futuristic-tile {
+  position: relative;
+  overflow: hidden;
+}
 
-.futuristic-tile__base,
-.futuristic-tile__layer {
+.futuristic-tile-base,
+.futuristic-tile-layer {
   position: absolute;
   inset: -2%;
   background-position: center;
@@ -143,52 +170,109 @@ body:not(.reduced-motion) .star-layer-mid::before { animation-duration: 4.9s; an
   will-change: transform;
 }
 
-.futuristic-tile__base { z-index: 0; }
+.futuristic-tile-base {
+  z-index: 0;
+}
 
-.futuristic-tile__layer {
+.futuristic-tile-layer {
   z-index: 1;
   mix-blend-mode: screen;
 }
 
-.futuristic-tile__stars {
+.futuristic-tile-stars {
   opacity: 0.85;
   transform: translate3d(calc(var(--px) * -5px), calc(var(--py) * -5px), 0);
 }
 
-.futuristic-tile__gas {
+.futuristic-tile-gas {
   opacity: 0.82;
   transform: translate3d(calc(var(--px) * -13px), calc(var(--py) * -13px), 0);
 }
 
-.futuristic-tile__galaxy {
+.futuristic-tile-galaxy {
   opacity: 0.96;
   transform: translate3d(calc(var(--px) * -25px), calc(var(--py) * -25px), 0);
 }
 
 body[data-style="futuristic"] .nebula,
-body[data-style="futuristic"] .star-layer { display: none; }
+body[data-style="futuristic"] .star-layer {
+  display: none;
+}
 
-body[data-style="futuristic"] .futuristic-background { display: block; }
+body[data-style="futuristic"] .futuristic-background {
+  display: block;
+}
 
-body.reduced-motion .futuristic-tile__layer { transform: none; }
+body.reduced-motion .futuristic-tile-layer {
+  transform: none;
+}
 
-@keyframes star-drift-far { to { background-position: -260px 240px; } }
-@keyframes star-drift-mid { to { background-position: -340px 300px; } }
-@keyframes star-drift-near { to { background-position: -520px 380px; } }
-@keyframes star-turn { to { rotate: 360deg; } }
+@keyframes star-drift-far {
+  to {
+    background-position: -260px 240px;
+  }
+}
+
+@keyframes star-drift-mid {
+  to {
+    background-position: -340px 300px;
+  }
+}
+
+@keyframes star-drift-near {
+  to {
+    background-position: -520px 380px;
+  }
+}
+
+@keyframes star-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
 @keyframes star-breathe {
-  from { scale: 1; opacity: 0.75; }
-  to { scale: 1.04; opacity: 0.95; }
+  from {
+    scale: 1;
+    opacity: 0.75;
+  }
+
+  to {
+    scale: 1.04;
+    opacity: 0.95;
+  }
 }
+
 @keyframes star-focus {
-  from { filter: blur(0) brightness(1); }
-  to { filter: blur(0.6px) brightness(1.35); }
+  from {
+    filter: blur(0) brightness(1);
+  }
+
+  to {
+    filter: blur(0.6px) brightness(1.35);
+  }
 }
+
 @keyframes star-twinkle {
-  from { opacity: 0.15; scale: 0.98; }
-  to { opacity: 1; scale: 1.02; }
+  from {
+    opacity: 0.15;
+    scale: 0.98;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1.02;
+  }
 }
+
 @keyframes nebula-breathe {
-  from { opacity: 0.6; filter: hue-rotate(0deg); }
-  to { opacity: 1; filter: hue-rotate(35deg); }
+  from {
+    opacity: 0.6;
+    filter: hue-rotate(0deg);
+  }
+
+  to {
+    opacity: 1;
+    filter: hue-rotate(35deg);
+  }
 }

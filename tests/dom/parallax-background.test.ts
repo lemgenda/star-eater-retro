@@ -14,8 +14,8 @@ describe('Futuristic parallax compositor', () => {
     const parallax = new Parallax(root);
     expect(parallax).toBeInstanceOf(Parallax);
     expect(root.querySelectorAll('.futuristic-tile')).toHaveLength(6);
-    expect(root.querySelectorAll('.futuristic-tile__base')).toHaveLength(6);
-    expect(root.querySelectorAll('.futuristic-tile__stars')).toHaveLength(6);
+    expect(root.querySelectorAll('.futuristic-tile-base')).toHaveLength(6);
+    expect(root.querySelectorAll('.futuristic-tile-stars')).toHaveLength(6);
     expect(root.dataset['backgroundLevel']).toBe('0');
   });
 

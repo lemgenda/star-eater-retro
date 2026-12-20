@@ -95,10 +95,10 @@ export class Parallax {
     const grid = layer('futuristic-tile-grid');
     const tiles = Array.from({ length: 6 }, () => {
       const tile = layer('futuristic-tile');
-      const base = layer('futuristic-tile__base');
-      const stars = layer('futuristic-tile__layer futuristic-tile__stars');
-      const gas = layer('futuristic-tile__layer futuristic-tile__gas');
-      const galaxy = layer('futuristic-tile__layer futuristic-tile__galaxy');
+      const base = layer('futuristic-tile-base');
+      const stars = layer('futuristic-tile-layer futuristic-tile-stars');
+      const gas = layer('futuristic-tile-layer futuristic-tile-gas');
+      const galaxy = layer('futuristic-tile-layer futuristic-tile-galaxy');
       tile.append(base, stars, gas, galaxy);
       grid.append(tile);
       return { base, stars, gas, galaxy };
