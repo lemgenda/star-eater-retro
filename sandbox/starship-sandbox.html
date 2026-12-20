@@ -132,7 +132,34 @@
     overflow: hidden;
     background: radial-gradient(circle at center, #0d1528 0%, #050811 100%);
   }
-  canvas { display: block; width: 100%; height: 100%; }
+  #futuristic-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: none;
+    grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+    overflow: hidden;
+    background: #000;
+  }
+  body[data-style="futuristic"] #futuristic-background { display: grid; }
+  .sandbox-bg-tile {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--tile-base) center / cover no-repeat;
+  }
+  .sandbox-bg-layer {
+    position: absolute;
+    inset: -5%;
+    background: var(--tile-layer) center / cover no-repeat;
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+  .sandbox-bg-stars { opacity: .9; }
+  .sandbox-bg-gas { opacity: .72; }
+  .sandbox-bg-galaxy { opacity: .88; }
+  canvas { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
   #hud {
     position: absolute;
     top: 12px;
@@ -382,6 +409,7 @@
 </div>
 
 <div id="arena" tabindex="0" aria-label="Starship game arena">
+  <div id="futuristic-background" aria-hidden="true"></div>
   <canvas id="gameCanvas"></canvas>
   <div id="css-shield"></div>
   <div id="svg-rig"></div>
@@ -400,6 +428,7 @@ import { buildShipPresentation, FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/s
 import { centeredShipModuleMount, shipMountToArena } from '../shared/ship-mount-geometry.ts';
 import { distancePointToSegment, nearestBandEntry, nearestCircleEntry, nearestRectEntry, pointAlongSegment } from '../shared/beam-geometry.ts';
 import { buildModernShipSvg } from '../shared/modern-ship-svg.ts';
+import { createFuturisticBackground } from '../shared/futuristic-background.ts';
 import santaAvatarUrl from './assets/xmas/santa..svg?url';
 import { isSantaShipAvailable } from '../shared/seasonal-ships.ts';
 
@@ -1280,6 +1309,27 @@ document.getElementById('chassisPreset').addEventListener('change', e => {
   e.target.blur();
   document.getElementById('arena').focus({ preventScroll: true });
 });
+function renderFuturisticBackground() {
+  const root = document.getElementById('futuristic-background');
+  const tiles = createFuturisticBackground();
+  root.replaceChildren(...tiles.map(tile => {
+    const base = document.createElement('div');
+    base.className = 'sandbox-bg-tile';
+    base.style.setProperty('--tile-base', `url("${tile.base}")`);
+    const addLayer = (kind, source) => {
+      if (!source) return;
+      const layer = document.createElement('div');
+      layer.className = `sandbox-bg-layer sandbox-bg-${kind}`;
+      layer.style.setProperty('--tile-layer', `url("${source}")`);
+      base.append(layer);
+    };
+    addLayer('stars', tile.stars);
+    addLayer('gas', tile.gas);
+    addLayer('galaxy', tile.galaxy);
+    return base;
+  }));
+}
+
 function updateChassisPresetVisibility() {
   const isFuturistic = document.getElementById('visualStyle').value === '3d';
   // Chassis presets belong exclusively to the futuristic 3D visual style.
@@ -1291,12 +1341,16 @@ function updateChassisPresetVisibility() {
 
 document.getElementById('visualStyle').addEventListener('change', () => {
   saveVisibleAssetMapperSettings();
+  document.body.dataset['style'] = ({ '8bit': 'retro', '2d': 'modern', '3d': 'futuristic' })[document.getElementById('visualStyle').value];
+  if (document.getElementById('visualStyle').value === '3d') renderFuturisticBackground();
   updateChassisPresetVisibility();
   applyAssetMapperSettings(getActiveBucketKey());
   renderFileMapper();
   persistPresetConfig();
 });
 updateChassisPresetVisibility();
+document.body.dataset['style'] = ({ '8bit': 'retro', '2d': 'modern', '3d': 'futuristic' })[document.getElementById('visualStyle').value];
+if (document.getElementById('visualStyle').value === '3d') renderFuturisticBackground();
 applyAssetMapperSettings(getActiveBucketKey());
 persistPresetConfig();
 
@@ -1588,6 +1642,7 @@ function loop(now) {
   const activeMountTable = buildMountTable(readMountSettings());
 
   document.body.className = vStyle === '8bit' ? 'retro-mode' : '';
+  document.body.dataset['style'] = ({ '8bit': 'retro', '2d': 'modern', '3d': 'futuristic' })[vStyle];
   document.getElementById('decalColor').disabled = decalNone;
 
   // Shared ship flight physics: controls and tuning remain owned by this sandbox.
