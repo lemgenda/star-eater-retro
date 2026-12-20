@@ -1,0 +1,49 @@
+// Modern collectable icon masks. SVG files in this directory are the source of truth.
+$collectable-icons: (
+  gold_star: "gold_star.svg",
+  green_star: "green_star.svg",
+  blue_star: "blue_star.svg",
+  purple_star: "purple_star.svg",
+  red_rocket: "red_rocket.svg",
+  azure_bomb: "azure_bomb.svg",
+  star_blaster: "star_blaster.svg",
+  bullet: "bullet.svg",
+  ammo_storage: "ammo_storage.svg",
+  welding_set: "welding_set.svg",
+  hull_plate: "hull_plate.svg",
+  shield_upgrade: "shield_upgrade.svg",
+  bullet_pack: "bullet_pack.svg",
+  battery_pack: "battery_pack.svg",
+  battery_bank: "battery_bank.svg",
+  save_token: "save_token.svg",
+  load_token: "load_token.svg",
+  structural_element: "structural_element.svg",
+  armour_plate: "armour_plate.svg",
+  shield_generator: "shield_generator.svg",
+  engine_parts: "engine_parts.svg",
+  star_energy: "star_energy.svg",
+  alien_laser: "alien_laser.svg",
+  nick_changer_token: "nick_changer_token.svg",
+  present: "present.svg"
+);
+
+.icon-collectable {
+  display: inline-block;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  vertical-align: -0.2em;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+@each $name, $file in $collectable-icons {
+  .icon-collectable--#{$name} {
+    -webkit-mask-image: url("./#{$file}");
+    mask-image: url("./#{$file}");
+  }
+}
