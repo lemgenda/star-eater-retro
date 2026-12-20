@@ -60,8 +60,8 @@ export class AssetRegistry {
 /** The game's registry: base art eagerly, each style's own art lazily. */
 const futuristicFiles = import.meta.glob<string>([
   '../../../assets/images/styles/futuristic/*.{svg,png,webp}',
-  '../../../assets/images/styles/futuristic/ships/enemies/**/*.webp',
-  '../../../assets/images/styles/futuristic/ships/bosses/**/*.webp',
+  '../../../assets/images/styles/futuristic/ships/enemies/*/*.webp',
+  '../../../assets/images/styles/futuristic/ships/bosses/*/*.webp',
 ], { query: '?url', import: 'default' });
 
 /**
