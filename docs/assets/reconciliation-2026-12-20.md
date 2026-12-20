@@ -1,13 +1,15 @@
+<!-- markdownlint-disable MD013 -->
+
 # A1 asset reconciliation — 2026-12-20
 
 ## Source-of-truth rule
 
-The authoritative image source is the repository's `assets/images/` directory. The user confirms that `main` is fully up to date, so `main:assets/images/` is the canonical image SSOT for this reconciliation. A1 must not introduce branch-only images into the canonical image set unless a verified current consumer or explicit asset requirement justifies retaining them.
+The authoritative image source is the repository's `assets/images/` directory. `main:assets/images/` is the canonical image source for this reconciliation; the compared `main` ref below is the current integration baseline at the time of this snapshot. A1 must not introduce branch-only images into the canonical image set unless a verified current consumer or explicit asset requirement justifies retaining them.
 
 ## Compared refs
 
-- Canonical source baseline: `main` at `3e49c240e95f746a92d6a93b812a04b049e37ca1`.
-- A1 working branch: `audit/a1-runtime-completion` at `fdb0cb320b5c1b291467c4cf6d6c686ee6376e45`.
+- Canonical source baseline: `main` at `46698a7df11821514da704531b3d92e10e24d8a3`.
+- A1 working branch comparison snapshot: `audit/a1-runtime-completion` at `fdb0cb320b5c1b291467c4cf6d6c686ee6376e45`.
 - Comparison is against the full tracked `assets/images/` tree and the committed asset manifests at those exact refs.
 
 ## Inventory delta
@@ -72,7 +74,7 @@ These are A1-only paths under `assets/images/styles/modern/`. They conflict with
 
 ## Main-only image groups
 
-- **Futuristic:** 34 paths, including current collectable artwork, canonical projectile/beam VFX paths, the five current ion-burst variants, and corrected/renamed VFX files. Keep these from main.
+- **Futuristic:** 34 paths: two seasonal-only collectables plus 32 ship/VFX paths, including canonical projectile/beam VFX, five ion-burst variants and corrected/renamed effects. Keep main's versions as the integration default. The two collectables are intentionally deferred until the event rules are approved.
 - **Modern:** 73 paths, including the SVG/CSS collectables, HUD, enemy/boss/player artwork, and tiled background layers. Keep these from main; the Modern contract remains SVG/CSS rather than legacy raster sprites.
 
 ## Shared changed image paths
@@ -85,15 +87,25 @@ There are 62 shared Futuristic image paths with different Git blob SHAs. The exa
 - Main's schema tightens asset path character validation and requires at least one game mode per entry. A1's schema permits a broader path set and empty `gameModes`. Reconcile these schema differences deliberately; do not silently import A1's relaxed schema into main.
 - Regenerate the final manifest from the exact reconciled tree, then run manifest validation and asset-consumer checks. Update catalogue, usage map, gaps, licensing, and handover totals from the same generated baseline.
 
+## A1 work completed since this comparison snapshot
+
+- [x] Mapped 23 standard Futuristic collectables to their existing A1 files and gameplay IDs; the two main-only seasonal collectables remain excluded.
+- [x] Mapped 16 Futuristic enemy variants and five boss hulls to stable logical IDs. Futuristic style-owned sprites preserve their authored palette.
+- [x] Wired 25 tiled background layers and two spawnable-object atlases into the per-level compositor.
+- [x] Searched all 15 A1-only legacy non-WebP backgrounds for exact filename references. No production or sandbox consumers were found; they are marked `unused` and retained, not deleted.
+- [x] Refreshed the A1 manifest, catalogue, usage map, gap report, licensing notes and handover counts from the 432-file A1 inventory.
+- [ ] The 62 shared changed image paths have not yet been individually approved; main remains the integration default.
+
 ## Remaining work (not yet closed)
 
-- [ ] Audit every main-only and A1-only path against runtime, sandbox, CSS, data manifests, tests, and docs references.
+- [ ] Audit every remaining main-only and A1-only path against runtime, sandbox, CSS, data manifests, tests, and docs references.
 - [ ] Compare all 62 changed image blobs for dimensions, frame count/layout, alpha, and visual content; confirm the consumer's expected path and orientation.
-- [ ] Decide the 15 legacy background and 8 extras atlas files individually; preserve any still required by runtime or tooling.
-- [ ] Resolve the five branch-only VFX paths against their main replacements/renames and consumer references.
+- [x] Classify the 15 legacy background files as unused after reference checks; retain them pending owner review.
+- [ ] Decide the eight extras atlas files individually; preserve any still required by runtime or tooling.
+- [ ] Resolve the five branch-only VFX paths against their main replacements/renames and consumer references; inspect frame layout before choosing a replacement.
 - [ ] Verify all 32 legacy Modern WebP files are unreferenced before classifying them obsolete.
 - [ ] Regenerate the canonical manifest from the reconciled tree and verify exact path/size parity.
-- [ ] Update the asset catalogue, usage map, gaps, licensing, and handover using the resulting manifest.
+- [x] Refresh the A1 asset catalogue, usage map, gaps, licensing, and handover using the current A1 manifest. Final canonical regeneration remains open after reconciliation.
 - [ ] Run exact-head CI and runtime/browser checks after reconciliation.
 
 **Safety boundary:** this commit records the comparison and merge policy only. It does not delete assets, overwrite changed image blobs, or claim runtime parity. A1 remains unmerged and is not merge-ready on this evidence alone.
