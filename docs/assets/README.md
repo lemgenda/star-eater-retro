@@ -2,9 +2,9 @@
 
 # Asset Inventory
 
-Stage 0 of `docs/modular-ship-prompt-pack.md`, taken on 2026-12-13 at
-v0.38.2, and kept current since. The manifest below is the current
-inventory snapshot (updated 2026-12-20).
+Inventory documentation snapshot: 2026-12-20. The manifest is the file-level
+inventory, but four Futuristic ion-burst byte sizes remain mismatched against
+the Git tree pending PR #174. The catalogue total is therefore provisional.
 
 ## Files
 
