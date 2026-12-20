@@ -62,7 +62,12 @@ describe('asset registry', () => {
     const files = readdirSync(join(ROOT, 'assets', 'images', 'design')).filter((f) => f.endsWith('.svg'));
     expect([...assetRegistry.ids()].sort()).toEqual(files.map((f) => assetId(f)).sort());
     const resolved = await Promise.all(VISUAL_STYLE_IDS.map(async (style) => [style, await assetRegistry.resolve(style)] as const));
-    for (const [style, urls] of resolved) expect([...urls.keys()].sort(), style).toEqual([...assetRegistry.ids()].sort());
+    for (const [style, urls] of resolved) {
+      const extras = style === 'modern' || style === 'futuristic'
+        ? ['collectable-nick-changer-token', 'collectable-present']
+        : [];
+      expect([...urls.keys()].sort(), style).toEqual([...assetRegistry.ids(), ...extras].sort());
+    }
     // Loads every sprite module of every style: 1.2 s alone, up to 6.2 s under coverage on a loaded machine.
   }, 30_000);
 
