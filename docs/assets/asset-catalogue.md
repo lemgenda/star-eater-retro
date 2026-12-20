@@ -275,31 +275,31 @@ Generated 2026-12-20 from `asset-manifest.json`. This is the file-level inventor
 | `assets/images/design/collectable-star-energy.svg` | 263 | project-owned | active | modern |
 | `assets/images/design/collectable-structural-element.svg` | 405 | project-owned | active | modern |
 | `assets/images/design/collectable-welding-set.svg` | 260 | project-owned | active | modern |
-| `assets/images/styles/futuristic/collectables/alien_laser.webp` | 51314 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/ammo_storage.webp` | 47264 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/armour_plate.webp` | 50324 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/azure_bomb.webp` | 51790 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/battery_bank.webp` | 56746 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/battery_pack.webp` | 50448 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/blue_star.webp` | 61300 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/bullet_pack.webp` | 47040 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/bullet.webp` | 35508 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/engine_parts.webp` | 61630 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/gold_star.webp` | 63684 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/green_star.webp` | 54530 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/hull_plate.webp` | 54092 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/load_token.webp` | 63366 | not recorded | needs_review | futuristic |
+| `assets/images/styles/futuristic/collectables/alien_laser.webp` | 51314 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/ammo_storage.webp` | 47264 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/armour_plate.webp` | 50324 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/azure_bomb.webp` | 51790 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/battery_bank.webp` | 56746 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/battery_pack.webp` | 50448 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/blue_star.webp` | 61300 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/bullet_pack.webp` | 47040 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/bullet.webp` | 35508 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/engine_parts.webp` | 61630 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/gold_star.webp` | 63684 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/green_star.webp` | 54530 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/hull_plate.webp` | 54092 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/load_token.webp` | 63366 | not recorded | active | futuristic |
 | `assets/images/styles/futuristic/collectables/nick_changer_token.webp` | 66788 | not recorded | needs_review | futuristic |
 | `assets/images/styles/futuristic/collectables/present.webp` | 73524 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/purple_star.webp` | 51580 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/red_rocket.webp` | 43892 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/save_token.webp` | 56040 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/shield_generator.webp` | 60182 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/shield_upgrade.webp` | 61204 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/star_blaster.webp` | 44092 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/star_energy.webp` | 58650 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/structural_element.webp` | 56608 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/collectables/welding_set.webp` | 48984 | not recorded | needs_review | futuristic |
+| `assets/images/styles/futuristic/collectables/purple_star.webp` | 51580 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/red_rocket.webp` | 43892 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/save_token.webp` | 56040 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/shield_generator.webp` | 60182 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/shield_upgrade.webp` | 61204 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/star_blaster.webp` | 44092 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/star_energy.webp` | 58650 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/structural_element.webp` | 56608 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/collectables/welding_set.webp` | 48984 | not recorded | active | futuristic |
 | `assets/images/styles/modern/collectables/_collectables.scss` | 1462 | project-owned | referenced | modern |
 | `assets/images/styles/modern/collectables/alien_laser.svg` | 463 | not recorded | referenced | modern |
 | `assets/images/styles/modern/collectables/ammo_storage.svg` | 423 | not recorded | referenced | modern |
