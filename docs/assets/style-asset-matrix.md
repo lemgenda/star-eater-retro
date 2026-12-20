@@ -12,10 +12,11 @@ signed off.
   grid. The 49 generic registry sprites are drawn at their intended pixel
   scale. The production HUD remains DOM-driven, with HTML/CSS presentation;
   this does not yet meet the canvas-first HUD requirement.
-- **Modern:** The generic registry still loads 32 legacy WebP sprites from
-  `assets/images/styles/modern/`. The production ship path also uses a custom
-  hull SVG and canvas module painters. This conflicts with the current
-  Iconify-SVG-or-pure-CSS-only contract and is an open A1 mismatch.
+- **Modern:** The generic registry no longer loads the 32 legacy WebP sprites
+  from `assets/images/styles/modern/`; those files are marked for review and
+  runtime objects resolve to vector base SVGs. The production ship path still
+  uses a custom hull SVG and canvas module painters, so the complete
+  Iconify-SVG-or-pure-CSS-only contract remains open.
 - **Futuristic:** Production and sandbox load the six 10×6 player/Xmas chassis
   sheets from `assets/images/styles/futuristic/ships/`. The generic registry
   maps five boss and 16 enemy WebP sprites to their logical IDs. The other
@@ -75,7 +76,7 @@ the remaining 81 as integrated.
 
 - **Enemies and bosses**
   - Retro: canvas pixel art.
-  - Modern: Iconify SVG or pure CSS; current 32-WebP pack remains a violation.
+  - Modern: vector base SVG fallback is active; remaining ship/effect canvas painters still violate the contract.
   - Futuristic: five boss and 16 enemy WebP sprites are mapped to logical IDs;
     browser-rendered colour-family review remains pending.
 
