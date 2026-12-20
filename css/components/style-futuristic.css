@@ -67,13 +67,13 @@ body[data-style="futuristic"] .hud-item {
   position: relative;
   width: 100%;
   min-width: 0;
-  min-height: 2rem;
-  padding: 0.2rem 0.55rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.55rem;
   border: 1px solid transparent;
   background: transparent;
   box-shadow: none;
   font-size: 0.75rem;
-  justify-content: space-between;
+  justify-content: center;
   white-space: nowrap;
 }
 
@@ -82,17 +82,6 @@ body[data-style="futuristic"] .hud-label {
   font-weight: 600;
   letter-spacing: 0.035em;
   text-transform: uppercase;
-}
-
-body[data-style="futuristic"] #hud-shield-item,
-body[data-style="futuristic"] #hud-hull-item,
-body[data-style="futuristic"] #hud-energy-item,
-body[data-style="futuristic"] #hud-ammo-item {
-  padding-left: 2rem;
-}
-
-body[data-style="futuristic"] #hud-miniboss-item {
-  padding-left: 3rem;
 }
 
 body[data-style="futuristic"] #hud-shield-item .hud-label,
@@ -118,7 +107,7 @@ body[data-style="futuristic"] .hud-value {
 
 body[data-style="futuristic"] .hud-meter {
   accent-color: var(--accent);
-  flex: 1 1 4rem;
+  flex: 0 1 5rem;
   min-width: 2.75rem;
   max-width: 5rem;
 }
