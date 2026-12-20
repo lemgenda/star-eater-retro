@@ -1,5 +1,9 @@
 # Item Spawns Manifest
 
+> Derived snapshot originally measured at v0.30.1. Runtime data and spawn
+> rules are authoritative; revalidate every value and status before using
+> this manifest for implementation or balance decisions.
+
 Every item that can appear in the arena, split by mode: how it spawns,
 how rare it is, how long it takes to come back and what it gives. Values
 are read from `data/game.json`, `data/endless.json` and `data/arsenal.json`
