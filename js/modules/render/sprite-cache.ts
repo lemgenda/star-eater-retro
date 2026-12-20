@@ -77,7 +77,7 @@ export class SpriteCache {
     ctx.imageSmoothingEnabled = !PIXEL_ART_STYLES.includes(this.#style);
     ctx.drawImage(img, x, y, w, h);
     // Futuristic sprites are authored as finished, coloured image assets;
-    // preserve their material and palette instead of applying the gameplay tint.
+    // preserve their material and palette instead of applying gameplay tint.
     if (this.#style !== 'futuristic') {
       ctx.fillStyle = color;
       if (this.#shaded.has(name)) {
