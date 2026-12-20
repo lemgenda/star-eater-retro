@@ -11832,7 +11832,7 @@
       "mediaType": "image/webp",
       "category": "enemy-weapons",
       "subcategory": "ships/bosses/meteor-commander/vfx",
-      "description": "Futuristic style asset in ships/bosses/meteor-commander/vfx: vfx big meteor split topdown.",
+      "description": "Legacy Futuristic VFX variant not consumed by the current runtime; main contains a canonical replacement.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -11844,7 +11844,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -11855,7 +11855,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy branch-only VFX path with no production or sandbox references. The current main tree has a canonical counterpart at assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_big_meteor_split.webp; preserve main's canonical file during reconciliation. Retain this legacy path until owner-approved cleanup."
     },
     {
       "id": "futuristic.ships-bosses-meteor-commander-vfx-vfx-meteor-spread-topdown",
@@ -11865,7 +11865,7 @@
       "mediaType": "image/webp",
       "category": "enemy-weapons",
       "subcategory": "ships/bosses/meteor-commander/vfx",
-      "description": "Futuristic style asset in ships/bosses/meteor-commander/vfx: vfx meteor spread topdown.",
+      "description": "Legacy Futuristic VFX variant not consumed by the current runtime; main contains a canonical replacement.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -11877,7 +11877,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -11888,7 +11888,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy branch-only VFX path with no production or sandbox references. The current main tree has a canonical counterpart at assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_meteor_spread.webp; preserve main's canonical file during reconciliation. Retain this legacy path until owner-approved cleanup."
     },
     {
       "id": "futuristic.ships-bosses-meteor-commander-vfx-vfx-orbital-strike-topdown",
@@ -11898,7 +11898,7 @@
       "mediaType": "image/webp",
       "category": "enemy-weapons",
       "subcategory": "ships/bosses/meteor-commander/vfx",
-      "description": "Futuristic style asset in ships/bosses/meteor-commander/vfx: vfx orbital strike topdown.",
+      "description": "Legacy Futuristic VFX variant not consumed by the current runtime; main contains a canonical replacement.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -11910,7 +11910,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -11921,7 +11921,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy branch-only VFX path with no production or sandbox references. The current main tree has a canonical counterpart at assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_orbital_strike.webp; preserve main's canonical file during reconciliation. Retain this legacy path until owner-approved cleanup."
     },
     {
       "id": "futuristic.ships-bosses-skull-reaper-skull-reaper",
@@ -13344,7 +13344,7 @@
       "mediaType": "image/webp",
       "category": "projectiles",
       "subcategory": "ships/enemies/shooter/vfx",
-      "description": "Futuristic style asset in ships/enemies/shooter/vfx: vfx proj tieal.",
+      "description": "Legacy Futuristic VFX variant not consumed by the current runtime; main contains a canonical replacement.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -13356,7 +13356,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -13367,7 +13367,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy branch-only VFX path with no production or sandbox references. The current main tree has a canonical counterpart at assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_teal.webp; preserve main's canonical file during reconciliation. Retain this legacy path until owner-approved cleanup."
     },
     {
       "id": "futuristic.ships-player-comet-topdown",
@@ -13577,7 +13577,7 @@
       "mediaType": "image/webp",
       "category": "player-weapons",
       "subcategory": "ships/player/vfx",
-      "description": "Futuristic style asset in ships/player/vfx: vfx beam.",
+      "description": "Legacy Futuristic VFX variant not consumed by the current runtime; main contains a canonical replacement.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -13589,7 +13589,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -13600,7 +13600,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy branch-only VFX path with no production or sandbox references. The current main tree has a canonical counterpart at assets/images/styles/futuristic/ships/player/vfx/vfx_beam.webp.webp; preserve main's canonical file during reconciliation. Retain this legacy path until owner-approved cleanup."
     },
     {
       "id": "futuristic.ships-player-vfx-vfx-blaster",
