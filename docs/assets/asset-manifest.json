@@ -12918,7 +12918,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Binary inspected: WebP VP8X, alpha channel present, 256×1280 px. Visual inspection shows a vertical stack of ten horizontal beam strips; exact per-strip bounds and whether rows are animation frames or level variants remain unverified. Runtime mapping and source/licence still pending."
+      "notes": "Binary header and visual layout inspected: WebP, 256×1280 px, alpha channel present. Ten horizontal beam strips are stacked vertically, with consistent 256×128 px row geometry. Whether rows represent levels or animation frames, and the runtime selection rule/playback rate, remain unverified; source/licence still pending."
     },
     {
       "id": "images-images-styles-futuristic-ships-vfx-beams-vfx-beam-electric7",
@@ -12929,13 +12929,17 @@
       "category": "player-weapons",
       "subcategory": "ships/vfx/beams",
       "description": "Futuristic beam progression sprite sheet; exact frame geometry, alpha bounds, tiling and runtime role require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 66118,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to main in commit 3d57d00a4670840192b3e9f3679a5b5565743760; original creator/source not recorded.",
       "license": null,
@@ -12954,7 +12958,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "New/updated binary requires fresh pixel-level inspection: native dimensions, alpha bounds, frame count and row geometry, ten-level width progression, left-to-right tile continuity, orientation and runtime usage. Original creator/source and licence remain unverified."
+      "notes": "Binary header and visual layout inspected: WebP, 256×1280 px, alpha channel present. Ten horizontal beam strips are stacked vertically, with consistent 256×128 px row geometry. Whether rows represent levels or animation frames, and the runtime selection rule/playback rate, remain unverified; source/licence still pending."
     },
     {
       "id": "images-images-styles-futuristic-ships-vfx-beams-vfx-beam-ice",
@@ -12994,7 +12998,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Binary inspected: WebP VP8X, alpha channel present, 256×1280 px. Visual inspection shows a vertical stack of ten horizontal beam strips; exact per-strip bounds and whether rows are animation frames or level variants remain unverified. Runtime mapping and source/licence still pending."
+      "notes": "Binary header and visual layout inspected: WebP, 256×1280 px, alpha channel present. Ten horizontal beam strips are stacked vertically, with consistent 256×128 px row geometry. Whether rows represent levels or animation frames, and the runtime selection rule/playback rate, remain unverified; source/licence still pending."
     },
     {
       "id": "futuristic.ships-vfx-beams-vfx-beam-plasma",
@@ -13005,13 +13009,17 @@
       "category": "player-weapons",
       "subcategory": "vfx",
       "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 49010,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Repository asset update on main; source provenance requires confirmation.",
       "license": null,
@@ -13030,7 +13038,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "New image path. Inspect visual content, alpha, orientation, frame bounds, frame order and intended runtime role before integrating or repairing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×1280 px, alpha channel present. Ten horizontal beam strips are stacked vertically, with consistent 256×128 px row geometry. Whether rows represent levels or animation frames, and the runtime selection rule/playback rate, remain unverified; source/licence still pending."
     },
     {
       "id": "futuristic.ships-vfx-beams-vfx-beam-tachyon",
@@ -13041,13 +13049,17 @@
       "category": "player-weapons",
       "subcategory": "vfx",
       "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 37488,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Repository asset update on main; source provenance requires confirmation.",
       "license": null,
@@ -13066,7 +13078,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "New image path. Inspect visual content, alpha, orientation, frame bounds, frame order and intended runtime role before integrating or repairing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×1280 px, alpha channel present. Ten horizontal beam strips are stacked vertically, with consistent 256×128 px row geometry. Whether rows represent levels or animation frames, and the runtime selection rule/playback rate, remain unverified; source/licence still pending."
     },
     {
       "id": "images-images-styles-futuristic-ships-vfx-beams-vfx-beam-void",
@@ -13077,13 +13089,17 @@
       "category": "player-weapons",
       "subcategory": "ships/vfx/beams",
       "description": "Futuristic beam progression sprite sheet; exact frame geometry, alpha bounds, tiling and runtime role require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 68062,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to main in commit 3d57d00a4670840192b3e9f3679a5b5565743760; original creator/source not recorded.",
       "license": null,
@@ -13102,7 +13118,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "New/updated binary requires fresh pixel-level inspection: native dimensions, alpha bounds, frame count and row geometry, ten-level width progression, left-to-right tile continuity, orientation and runtime usage. Original creator/source and licence remain unverified."
+      "notes": "Binary header and visual layout inspected: WebP, 256×1280 px, alpha channel present. Ten horizontal beam strips are stacked vertically, with consistent 256×128 px row geometry. Whether rows represent levels or animation frames, and the runtime selection rule/playback rate, remain unverified; source/licence still pending."
     },
     {
       "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-electric",
