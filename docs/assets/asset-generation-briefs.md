@@ -34,6 +34,7 @@ executed as raster-art requests.
 Historical briefs:
 
 <!-- markdownlint-disable MD013 -->
+<!-- markdownlint-disable MD013 MD060 -->
 |Id|Placeholder today|Brief|
 |---|---|---|
 |`ship-layer-<layer>-<1..10>`|Code-drawn modules|M-1|
@@ -41,6 +42,7 @@ Historical briefs:
 |`explosion-<small,large>`|Code particles and rings|M-3|
 |`collectable-*` (17 drawn)|Today's drawn SVGs|M-4|
 |`achievement-*` (10)|Today's pixel badges|M-5|
+<!-- markdownlint-enable MD013 MD060 -->
 
 - **M-1, ship layers.** Five layers (engine, beam weapon, projectile
   weapon, shield emitter, decal) in ten variations each, drawn on the
@@ -78,10 +80,12 @@ The former 49 top-level generic Futuristic sprites were removed in commit
 `60775342`. The current nested inventory contains 161 files under
 `assets/images/styles/futuristic/` (approximately 32.63 MiB in the Git tree).
 Six player/Xmas chassis sheets and 21 boss/enemy sprites are marked active;
-the other 134 images remain outside runtime presentation. The 1.5 MiB art-pack budget remains the recorded owner
+the other 134 images remain outside runtime presentation. The 1.5 MiB art-pack
+budget remains the recorded owner
 decision and the full inventory exceeds it substantially. Do not mark an
 asset integrated or a brief complete based on file presence alone.
 
+<!-- markdownlint-disable MD013 MD060 -->
 |Id|Placeholder today|Brief|
 |---|---|---|
 |Player hull and fixed design|Five standard plus Santa 10×6 WebP sheets in `assets/images/styles/futuristic/ships/`|F-1 integrated; verify owner-approved visual output|
@@ -90,6 +94,7 @@ asset integrated or a brief complete based on file presence alone.
 |Explosions|Explosion/VFX WebP files exist in the nested inventory; frame metadata needs verification|F-4 not integrated; inspect frame layout, timing and reduced-motion behavior|
 |Skill effects|Nested boss/enemy/player VFX files exist; the 73 VFX/weapon/effect files are not integrated|F-5 not integrated; classify major vs small transient effects and wire with tests|
 |Background and spawnable objects|27 nested background/environment images exist; not integrated|F-6 not integrated; inspect layouts, compression, contrast and loading budget|
+<!-- markdownlint-enable MD013 MD060 -->
 <!-- markdownlint-enable MD013 -->
 
 - **F-1, hull.** Implemented as five standard designs plus seasonal Santa
@@ -109,7 +114,8 @@ asset integrated or a brief complete based on file presence alone.
   inventory but are not integrated. Inspect actual dimensions, frame count,
   frame order and transparency before implementing extraction or timing;
   preserve reduced-motion behavior and do not assume a flipbook layout.
-- **F-5, skill effects.** The 73 nested boss/enemy/player VFX, projectile and weapon-effect files remain
+- **F-5, skill effects.** The 73 nested boss/enemy/player VFX, projectile and
+  weapon-effect files remain
   outside runtime presentation. Verify their actual frame layouts and effect
   mappings. Major or complex effects must use prepared WebP sheets; small
   transient effects may remain CSS/code-generated. Preserve projectile
