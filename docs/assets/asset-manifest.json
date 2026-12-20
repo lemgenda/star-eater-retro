@@ -12965,13 +12965,17 @@
       "category": "player-weapons",
       "subcategory": "ships/vfx/beams",
       "description": "Futuristic beam progression sprite sheet; exact frame geometry, alpha bounds, tiling and runtime role require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 60134,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to main in commit 3d57d00a4670840192b3e9f3679a5b5565743760; original creator/source not recorded.",
       "license": null,
@@ -12990,7 +12994,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "New/updated binary requires fresh pixel-level inspection: native dimensions, alpha bounds, frame count and row geometry, ten-level width progression, left-to-right tile continuity, orientation and runtime usage. Original creator/source and licence remain unverified."
+      "notes": "Binary inspected: WebP VP8X, alpha channel present, 256×1280 px. Visual inspection shows a vertical stack of ten horizontal beam strips; exact per-strip bounds and whether rows are animation frames or level variants remain unverified. Runtime mapping and source/licence still pending."
     },
     {
       "id": "futuristic.ships-vfx-beams-vfx-beam-plasma",
@@ -13217,13 +13221,17 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 150526,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -13242,7 +13250,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary inspected: WebP VP8X, alpha channel present, 1536×256 px. Visual inspection shows six sequential ice-explosion stages arranged horizontally in equal 256×256 cells. Playback rate and runtime mapping remain unverified; source/licence still pending."
     },
     {
       "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-organic",
@@ -13693,13 +13701,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 73944,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the project repository by the owner; original source and provenance not independently recorded.",
       "license": null,
@@ -13718,7 +13730,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Newly inventoried repository asset. Verify dimensions, animation/frame layout, transparency, intended runtime mapping, and source/licence before integration."
+      "notes": "Binary inspected: WebP VP8X, alpha channel present, 1536×256 px. Visual inspection shows six sequential projectile/impact stages arranged horizontally in equal 256×256 cells. Playback rate and runtime mapping remain unverified; source/licence still pending."
     },
     {
       "id": "asset.images-styles-futuristic-ships-vfx-projectiles-vfx-proj-electric-webp",
@@ -13765,13 +13777,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 62616,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the project repository by the owner; original source and provenance not independently recorded.",
       "license": null,
@@ -13790,7 +13806,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Newly inventoried repository asset. Verify dimensions, animation/frame layout, transparency, intended runtime mapping, and source/licence before integration."
+      "notes": "Binary inspected: WebP VP8X, alpha channel present, 1536×256 px. Visual inspection shows six sequential flaming projectile/impact stages arranged horizontally in equal 256×256 cells. Playback rate and runtime mapping remain unverified; source/licence still pending."
     },
     {
       "id": "asset.images-styles-futuristic-ships-vfx-projectiles-vfx-proj-ice-webp",
