@@ -2,7 +2,7 @@
 
 # Asset Catalogue
 
-Generated 2026-12-20 from `asset-manifest.json`. This is the file-level inventory; `asset-usage-map.md` records runtime loading and `asset-gaps.md` records unresolved integration and owner actions.
+Generated 2026-12-20 from `asset-manifest.json`.
 
 **446 files · 44.71 MiB.**
 
@@ -300,7 +300,7 @@ Generated 2026-12-20 from `asset-manifest.json`. This is the file-level inventor
 | `assets/images/styles/futuristic/collectables/star_energy.webp` | 58650 | not recorded | active | futuristic |
 | `assets/images/styles/futuristic/collectables/structural_element.webp` | 56608 | not recorded | active | futuristic |
 | `assets/images/styles/futuristic/collectables/welding_set.webp` | 48984 | not recorded | active | futuristic |
-| `assets/images/styles/modern/collectables/_collectables.scss` | 1462 | project-owned | referenced | modern |
+| `assets/images/styles/modern/collectables/_collectables.scss` | 1512 | project-owned | referenced | modern |
 | `assets/images/styles/modern/collectables/alien_laser.svg` | 463 | not recorded | referenced | modern |
 | `assets/images/styles/modern/collectables/ammo_storage.svg` | 423 | not recorded | referenced | modern |
 | `assets/images/styles/modern/collectables/armour_plate.svg` | 386 | not recorded | referenced | modern |
