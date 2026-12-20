@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD013 MD060 -->
+
 # Style Asset Matrix
 
 This matrix reflects the 2026-12-20 repository state and the rendering
