@@ -37,6 +37,22 @@ describe('the Futuristic style pack', () => {
     expect(TIERS.filter((tier) => stylesFor(tier).includes('futuristic'))).toEqual(['ace', 'moderator', 'admin']);
   });
 
+  it('resolves every configured Futuristic collectable and excludes the two seasonal-only assets', async () => {
+    const game = JSON.parse(read('data', 'game.json')) as {
+      collectables: { kinds: Record<string, { sprite: string }> };
+    };
+    const own = new Set(assetRegistry.ownIds('futuristic'));
+    const resolved = await assetRegistry.resolve('futuristic');
+    const expected = Object.values(game.collectables.kinds).map((definition) => definition.sprite);
+    expect(expected).toHaveLength(23);
+    for (const id of expected) {
+      expect(own.has(id), id).toBe(true);
+      expect(resolved.get(id), id).toMatch(/^https?:|^data:|^\\/|^assets\\//u);
+    }
+    expect(own.has('collectable-present')).toBe(false);
+    expect(own.has('collectable-nick-changer-token')).toBe(false);
+  });
+
   it('resolves every configured Futuristic enemy and boss sprite to its own nested artwork', async () => {
     const resolved = await assetRegistry.resolve('futuristic');
     const expected = [
