@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**479 files · 37288.7 KiB total.**
+**479 files · 37273.0 KiB total.**
 
 ## Animation and Particle Definitions
 
