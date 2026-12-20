@@ -66,12 +66,12 @@ const futuristicShipFiles = import.meta.glob<string>(
 function futuristicLogicalSprites(files: Record<string, AssetLoader>): Record<string, AssetLoader> {
   const entries: [string, AssetLoader][] = [];
   for (const [path, load] of Object.entries(files)) {
-    const boss = /\\/ships\\/bosses\\/([^/]+)\\/([^/]+)\\.webp$/u.exec(path);
+    const boss = /\/ships\/bosses\/([^/]+)\/([^/]+)\.webp$/u.exec(path);
     if (boss !== null && boss[1] === boss[2]) {
       entries.push([`boss-${boss[1]}.webp`, load]);
       continue;
     }
-    const enemy = /\\/ships\\/enemies\\/([^/]+)\\/(blue|pink|silver|teal)-(.+)\\.webp$/u.exec(path);
+    const enemy = /\/ships\/enemies\/([^/]+)\/(blue|pink|silver|teal)-(.+)\.webp$/u.exec(path);
     if (enemy !== null && enemy[1] === enemy[3]) {
       entries.push([`enemy-${enemy[1]}-${enemy[2]}.webp`, load]);
       continue;
