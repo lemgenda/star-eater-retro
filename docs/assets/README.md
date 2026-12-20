@@ -59,8 +59,8 @@ Usage status:
 
 | Status | Files | Meaning |
 | --- | ---: | --- |
-| Active | 276 | Loaded or shown in the current runtime |
-| Referenced | 93 | Referenced by code or style CSS; visual/runtime coverage still needs confirmation |
+| Active | 294 | Loaded or shown in the current runtime |
+| Referenced | 75 | Referenced by code or style CSS; visual/runtime coverage still needs confirmation |
 | Needs review | 74 | Not yet mapped, inspected or approved for runtime use |
 | Unused | 2 | Retained files; see the manifest |
 | Duplicate | 1 | Existing duplicate entry retained for review |
