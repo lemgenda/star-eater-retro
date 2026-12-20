@@ -484,12 +484,9 @@ document.getElementById('sidebar').addEventListener('input', e => {
     if (key === 'hull') {
       const beamUnlock = document.getElementById('beamUnlocked');
       const canUnlockBeam = state.hull >= 5;
-      beamUnlock.disabled = !canUnlockBeam;
-      if (!canUnlockBeam) {
-        beamUnlock.checked = false;
-        state.beamUnlocked = false;
-        ship.beamOn = false;
-      }
+      // Hull level 5 gates the Alien Laser collectable, not an already-earned unlock.
+      beamUnlock.disabled = !canUnlockBeam && !state.beamUnlocked;
+      beamUnlock.checked = state.beamUnlocked;
     }
   } else if (e.target.id && document.getElementById('val-' + e.target.id)) {
     document.getElementById('val-' + e.target.id).textContent = e.target.value;
@@ -1533,11 +1530,11 @@ document.getElementById('resetShipBtn').onclick = () => {
   ship.x = W / 2; ship.y = H / 2; ship.vx = 0; ship.vy = 0; ship.angVel = 0; ship.bank = 0;
   ship.hp = ship.maxHp; ship.shieldHp = ship.maxShieldHp;
   ship.shieldOn = false; ship.beamOn = false; ship.beamTimer = 0; ship.beamSweep = 0; ship.beamClosing = false;
-  ship.fireTimer = 0; ship.hitTimer = 0; state.beamUnlocked = false;
+  ship.fireTimer = 0; ship.hitTimer = 0;
   document.getElementById('shieldEnabled').checked = false;
   const beamUnlock = document.getElementById('beamUnlocked');
-  beamUnlock.checked = false;
-  beamUnlock.disabled = state.hull < 5;
+  beamUnlock.checked = state.beamUnlocked;
+  beamUnlock.disabled = state.hull < 5 && !state.beamUnlocked;
 };
 document.getElementById('showcaseBtn').onclick = () => {
   if (state.hull < 5) {
