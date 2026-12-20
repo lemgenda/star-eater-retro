@@ -556,4 +556,3 @@ Generated 2026-12-20 from `asset-manifest.json`.
 | Asset | Bytes | Licence | Usage | Styles |
 | --- | ---: | --- | --- | --- |
 | `assets/images/styles/futuristic/ships/player/vfx/vfx_ion_burst.webp` | 323214 | not recorded | referenced | futuristic |
-
