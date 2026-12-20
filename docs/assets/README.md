@@ -27,8 +27,6 @@ licence-review flags.
 
 ## Current inventory
 
-<text omitted>
-
 | Metric | Current value |
 | --- | ---: |
 | Files under `assets/` | 446 |
