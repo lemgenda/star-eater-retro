@@ -1,60 +1,93 @@
 # Futuristic HUD atlas map
 
-This inventory maps the supplied Futuristic UI artwork to the existing semantic HUD and UI. The labeled PNGs are reference sheets only: **never render their labels as part of the game UI**. Runtime artwork comes from the matching unlabeled sheets.
+This inventory maps Futuristic UI artwork to the semantic HUD and UI.
+Labeled PNGs are reference sheets only; never render their labels.
+Runtime artwork comes from the matching unlabeled sheets.
 
 ## In-game HUD
 
-| Runtime element | Base artwork | State/fill artwork | Behavioural mapping |
-|---|---|---|---|
-| Radar toggle | `hud-elements-game.png`, radar ON/OFF pair | Static ON/OFF variants | Reflect radar unlock/state; keep keyboard and accessible control semantics. |
-| Sound toggle | `hud-elements-game.png`, sound ON/OFF pair | Static ON/OFF variants | Reflect mute state. |
-| Pause / play | `hud-elements-game.png`, pause and play tiles | Static | Existing pause/resume action. |
-| Shield pool | `hud-elements-game.png`, shield bar frame | `hud-elements-game-fillings.png`, cyan horizontal fill | Bind fill to shield / shieldMax. |
-| Hull pool | `hud-elements-game.png`, hull bar frame | `hud-elements-game-fillings.png`, green horizontal fill | Bind fill to hull / hullMax. |
-| Ammunition | `hud-elements-game.png`, ammo slot strip | Segmented cells from fillings atlas only if a per-round cell display is desired | Existing bullets / capacity value; do not imply capacity beyond actual state. |
-| Missile storage | `hud-elements-game.png`, missile slot strip | Segmented cells if a missile inventory is exposed | Do not show while missile inventory is not part of current HUD state. |
-| Laser energy | `hud-elements-game.png`, laser bar frame | `hud-elements-game-fillings.png`, magenta horizontal fill | Bind to energy / energyCapacity. |
-| Laser cooldown | `hud-elements-game.png`, circular laser dial | `hud-elements-game-fillings.png`, magenta ring | Bind to beam cooldown/heat state only when the semantics match. |
-| Ion Pulse cooldown | `hud-elements-game.png`, circular pulse dial | `hud-elements-game-fillings.png`, violet ring | Bind to Ion Pulse cooldown state. |
-| Shield cooldown | `hud-elements-game.png`, circular shield dial | `hud-elements-game-fillings.png`, cyan ring | Bind to shield cooldown state. |
-| Lives | `hud-elements-game.png`, lives strip | Cyan segmented cells | Bind to current lives; atlas label says max 9, so do not exceed nine cells. |
-| Gold stars | `hud-elements-game.png`, gold-star strip | Amber segmented cells | Bind to earned stars / configured maximum. |
-| Current score / high score | `hud-elements-game.png`, separate score frames | Static frames | Render live numbers as semantic text, never bake text into the image. |
-| Level / stage | `hud-elements-game.png`, level and stage plaques | Static frames | Render live numbers as semantic text. |
+- **Radar toggle:** radar ON/OFF variants in
+  `hud-elements-game-empty.png`. Reflect the real unlock and state.
+- **Sound toggle:** sound ON/OFF variants in the same atlas. Reflect mute.
+- **Pause / play:** pause and play tiles in the same atlas.
+- **Shield pool:** shield frame in the empty atlas; cyan horizontal fill
+  in `hud-elements-game-fillings.png`. Bind to shield / shieldMax.
+- **Hull pool:** hull frame in the empty atlas; green horizontal fill
+  in the fillings atlas. Bind to hull / hullMax.
+- **Ammunition:** ammo slot strip in the empty atlas. Keep the existing
+  bullets / capacity value authoritative.
+- **Missile storage:** missile slot strip. Do not show unless the game
+  exposes a corresponding inventory state.
+- **Laser energy:** laser frame in the empty atlas; magenta fill in the
+  fillings atlas. Bind to energy / energyCapacity.
+- **Laser cooldown:** circular laser dial and magenta ring. Bind only to
+  the matching beam cooldown/heat state.
+- **Ion Pulse cooldown:** pulse dial and violet ring. Bind to the actual
+  Ion Pulse cooldown state.
+- **Shield cooldown:** shield dial and cyan ring. Bind to the actual
+  shield cooldown state.
+- **Lives:** lives strip and cyan segmented cells. The atlas shows nine
+  cells; do not imply more than the real lives count.
+- **Gold stars:** gold-star strip and amber segmented cells. Bind to the
+  configured star goal.
+- **Current score / high score:** separate score frames. Render live
+  numbers as semantic text, not baked into artwork.
+- **Level / stage:** level and stage plaques. Render live numbers as text.
+
+The labeled reference is `hud-elements-game-labeled.png`.
+The unlabeled production atlas is `hud-elements-game-empty.png`.
+The separate `hud-elements-game-fillings.png` contains three horizontal
+fills (cyan, green, magenta), three circular rings (red, violet, cyan),
+and cyan/amber segmented indicator cells.
 
 ## General UI
 
-Source reference: `hud-elements-general-labeled.png`; unlabeled production atlas: `hud-elements-game.png`. `image_1eecbf96.png` is an additional visually matching unlabeled copy and is not the primary runtime source.
+The reference sheet is `hud-elements-general-labeled.png`.
+The unlabeled production atlas is `hud-elements-game.png`.
+It contains:
 
-- Player tags: Rookie, Pilot, Ace, Elite and Veteran.
-- Standalone rank icons: the same five rank tiers.
-- Form controls: text input, dropdown, slider, checkbox on/off and selectbox on/off.
-- 9-slice button backgrounds: standard, important and critical, each with normal and hover artwork.
-- Tactical square buttons: Profile, Hangar, Login, Logout, Register, Game Settings, Admin Settings, Game Tips, Game Manual, Game Specs, Reset, Reply, Close and Finish Game; each has a hover state.
+- Player rank tags and badges: Rookie, Pilot, Ace, Elite and Veteran.
+- Text input, dropdown, slider, checkbox and selectbox states.
+- Standard, important and critical button backgrounds, each with hover.
+- Tactical square buttons for Profile, Hangar, Login, Logout, Register,
+  Game Settings, Admin Settings, Game Tips, Game Manual, Game Specs,
+  Reset, Reply, Close and Finish Game, with hover states.
+
+`image_1eecbf96.png` is an additional unlabeled copy with a matching
+general-UI layout. It is not the primary runtime source.
 
 ## Dialogs and panel frames
 
-Source reference: `hud-dialogs-labeled.png`; unlabeled production counterpart: `hud-dialogs.png`.
+The reference sheet is `hud-dialogs-labeled.png`; the production sheet
+is `hud-dialogs.png`. The atlas contains:
 
 - Main modal window with title rail and close control.
-- Info/confirmation popup.
-- Critical alert popup.
-- Top-pointer tooltip.
-- Side-pointer callout.
+- Info/confirmation popup and critical alert popup.
+- Top-pointer tooltip and side-pointer callout.
 - Toast notification banner.
 
-The separate `hud-frames.png` atlas contains four transparent square panel frames: standard, cyan-highlighted, amber and red-critical.
+`hud-frames.png` contains four transparent square panel frames:
+standard, cyan-highlighted, amber and red-critical.
 
 ## Integration constraints
 
-1. Preserve the existing semantic DOM as the source of live values, accessible names, keyboard operation and controls. Artwork is decorative and must not replace text or controls.
-2. Keep the existing HUD state model authoritative: campaign lives/stars; Endless shield/hull/quota; ammunition and energy only when unlocked; boss and power status only when present.
-3. Use the unlabeled artwork in production. Labeled sheets are visual references, not runtime sprites.
-4. Use 9-slice rendering for scalable buttons and dialog/popup frames; do not stretch corner hardware.
-5. Horizontal fills and circular rings need independent clipping/masking driven by live values. Do not animate the complete atlas as a single sprite.
-6. Exact source rectangles, nine-slice insets and fill masks must be recorded in a machine-readable atlas map before wiring the runtime. They are intentionally not guessed from the labeled previews.
-7. The unnamed `image_1eecbf96.png` visually duplicates the general-HUD sheet; keep it out of runtime references until byte/pixel identity and provenance are checked.
+1. Keep semantic DOM as the source of live values, accessible names,
+   keyboard operation and controls. Artwork is decorative.
+2. Keep the existing state model authoritative: campaign lives/stars;
+   Endless shield/hull/quota; ammo and energy only when unlocked; boss
+   and power status only when present.
+3. Use unlabeled artwork in production. Labeled sheets are references.
+4. Use nine-slice rendering for scalable buttons and dialog frames.
+   Do not stretch corner hardware.
+5. Clip horizontal fills and circular rings independently using live
+   values. Do not animate an entire atlas as one sprite.
+6. Record exact source rectangles, nine-slice insets and fill masks in
+   a machine-readable map before runtime wiring. Do not guess bounds.
+7. Keep the extra general-UI copy out of runtime references until
+   byte/pixel identity and provenance are checked.
 
 ## Validation status
 
-This is a visual/semantic inventory, not a claim that the sprites are integrated. Crop coordinates, runtime component bindings, responsive layouts and production/sandbox screenshot parity remain outstanding A1 work.
+This is a visual and semantic inventory, not runtime integration.
+Crop coordinates, component bindings, responsive layouts and
+production/sandbox screenshot parity remain outstanding A1 work.
