@@ -2,9 +2,9 @@
 
 # Asset Catalogue
 
-Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are on disk. Dimensions are source dimensions where recorded.
+Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are shown as unmeasured.
 
-**384 files · 69.93 MiB total.**
+**432 files · 71.76 MiB total.**
 
 ## Player Ship
 
@@ -12,7 +12,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/design/player-avatar.svg` | 640 × 640 viewBox | 960 B | CC BY 4.0 | active | adapt |
+| `assets/images/design/player-avatar.svg` | 640 × 640 viewBox | 960 B | CC-BY-4.0 | active | adapt |
 | `assets/images/design/player-decal.svg` | 640 × 640 viewBox | 196 B | project-owned | active | keep |
 | `assets/images/styles/futuristic/ships/player/comet_topdown.webp` | — | 107.1 KiB | Not recorded | active | needs licence |
 | `assets/images/styles/futuristic/ships/player/hunter_topdown.webp` | — | 111.0 KiB | Not recorded | active | needs licence |
@@ -40,42 +40,42 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 
 ## Enemies
 
-64 files · 263.2 KiB.
+65 files · 0.28 MiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/design/enemy-beam-shooter-blue.svg` | 640 × 640 viewBox | 1016 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/enemy-beam-shooter-pink.svg` | 640 × 640 viewBox | 1016 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/enemy-beam-shooter-silver.svg` | 640 × 640 viewBox | 1016 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/enemy-beam-shooter-teal.svg` | 640 × 640 viewBox | 1016 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/enemy-destroyer-blue.svg` | 640 × 640 viewBox | 726 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/enemy-destroyer-pink.svg` | 640 × 640 viewBox | 726 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/enemy-destroyer-silver.svg` | 640 × 640 viewBox | 726 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/enemy-destroyer-teal.svg` | 640 × 640 viewBox | 726 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/enemy-rammer-blue.svg` | 640 × 640 viewBox | 703 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/enemy-rammer-pink.svg` | 640 × 640 viewBox | 703 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/enemy-rammer-silver.svg` | 640 × 640 viewBox | 703 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/enemy-rammer-teal.svg` | 640 × 640 viewBox | 703 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/enemy-shooter-blue.svg` | 640 × 640 viewBox | 964 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/enemy-shooter-pink.svg` | 640 × 640 viewBox | 964 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/enemy-shooter-silver.svg` | 640 × 640 viewBox | 964 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/enemy-shooter-teal.svg` | 640 × 640 viewBox | 964 B | CC BY 4.0 | active | adapt |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/blue-beam-shooter.webp` | — | 11.7 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/pink-beam-shooter.webp` | — | 11.2 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/silver-beam-shooter.webp` | — | 12.5 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/teal-beam-shooter.webp` | — | 11.6 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/blue-destroyer.webp` | — | 10.4 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/pink-destroyer.webp` | — | 10.3 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/silver-destroyer.webp` | — | 10.8 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/teal-destroyer.webp` | — | 10.1 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/enemies/rammer/blue-rammer.webp` | — | 12.4 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/enemies/rammer/pink-rammer.webp` | — | 12.2 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/enemies/rammer/silver-rammer.webp` | — | 13.4 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/enemies/rammer/teal-rammer.webp` | — | 12.4 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/blue-shooter.webp` | — | 10.6 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/pink-shooter.webp` | — | 10.7 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/silver-shooter.webp` | — | 12.3 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/teal-shooter.webp` | — | 10.6 KiB | Not recorded | needs review | needs licence |
+| `assets/images/design/enemy-beam-shooter-blue.svg` | 640 × 640 viewBox | 1016 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-beam-shooter-pink.svg` | 640 × 640 viewBox | 1016 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-beam-shooter-silver.svg` | 640 × 640 viewBox | 1016 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-beam-shooter-teal.svg` | 640 × 640 viewBox | 1016 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-destroyer-blue.svg` | 640 × 640 viewBox | 726 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-destroyer-pink.svg` | 640 × 640 viewBox | 726 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-destroyer-silver.svg` | 640 × 640 viewBox | 726 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-destroyer-teal.svg` | 640 × 640 viewBox | 726 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-rammer-blue.svg` | 640 × 640 viewBox | 703 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-rammer-pink.svg` | 640 × 640 viewBox | 703 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-rammer-silver.svg` | 640 × 640 viewBox | 703 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-rammer-teal.svg` | 640 × 640 viewBox | 703 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-shooter-blue.svg` | 640 × 640 viewBox | 964 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-shooter-pink.svg` | 640 × 640 viewBox | 964 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-shooter-silver.svg` | 640 × 640 viewBox | 964 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-shooter-teal.svg` | 640 × 640 viewBox | 964 B | CC-BY-4.0 | active | adapt |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/blue-beam-shooter.webp` | — | 11.7 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/pink-beam-shooter.webp` | — | 11.2 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/silver-beam-shooter.webp` | — | 12.5 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/teal-beam-shooter.webp` | — | 11.6 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/blue-destroyer.webp` | — | 10.4 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/pink-destroyer.webp` | — | 10.3 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/silver-destroyer.webp` | — | 10.8 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/teal-destroyer.webp` | — | 10.1 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/enemies/rammer/blue-rammer.webp` | — | 12.4 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/enemies/rammer/pink-rammer.webp` | — | 12.2 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/enemies/rammer/silver-rammer.webp` | — | 13.4 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/enemies/rammer/teal-rammer.webp` | — | 12.4 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/blue-shooter.webp` | — | 10.6 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/pink-shooter.webp` | — | 10.7 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/silver-shooter.webp` | — | 12.3 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/teal-shooter.webp` | — | 10.6 KiB | Not recorded | active | needs licence |
 | `assets/images/styles/modern/enemy-beam-shooter-blue.webp` | 128 × 128 | 3.1 KiB | project-owned | active | adapt |
 | `assets/images/styles/modern/enemy-beam-shooter-pink.webp` | 128 × 128 | 3.1 KiB | project-owned | active | adapt |
 | `assets/images/styles/modern/enemy-beam-shooter-silver.webp` | 128 × 128 | 3.1 KiB | project-owned | active | adapt |
@@ -92,6 +92,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 | `assets/images/styles/modern/enemy-shooter-pink.webp` | 128 × 128 | 4.0 KiB | project-owned | active | adapt |
 | `assets/images/styles/modern/enemy-shooter-silver.webp` | 128 × 128 | 4.0 KiB | project-owned | active | adapt |
 | `assets/images/styles/modern/enemy-shooter-teal.webp` | 128 × 128 | 4.0 KiB | project-owned | active | adapt |
+| `assets/images/styles/modern/player-enemies/santa.svg` | 300 × 300 viewBox | 22.0 KiB | Not recorded | referenced | needs licence |
 | `assets/images/styles/retro/enemy-beam-shooter-blue.png` | 15 × 15 | 225 B | project-owned | active | keep |
 | `assets/images/styles/retro/enemy-beam-shooter-pink.png` | 15 × 15 | 225 B | project-owned | active | keep |
 | `assets/images/styles/retro/enemy-beam-shooter-silver.png` | 16 × 16 | 250 B | project-owned | active | keep |
@@ -111,20 +112,20 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 
 ## Bosses
 
-20 files · 247.3 KiB.
+20 files · 0.24 MiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/design/boss-biohazard-titan.svg` | 640 × 640 viewBox | 2.0 KiB | CC BY 4.0 | active | adapt |
-| `assets/images/design/boss-cosmic-horror.svg` | 640 × 640 viewBox | 957 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/boss-meteor-commander.svg` | 640 × 640 viewBox | 1.8 KiB | CC BY 4.0 | active | adapt |
-| `assets/images/design/boss-skull-reaper.svg` | 640 × 640 viewBox | 876 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/boss-the-machine.svg` | 640 × 640 viewBox | 1.3 KiB | CC BY 4.0 | active | adapt |
-| `assets/images/styles/futuristic/ships/bosses/biohazard-titan/biohazard-titan.webp` | — | 36.8 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/cosmic-horror.webp` | — | 45.5 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp` | — | 34.1 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/bosses/skull-reaper/skull-reaper.webp` | — | 35.5 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/bosses/the-machine/the-machine.webp` | — | 38.1 KiB | Not recorded | needs review | needs licence |
+| `assets/images/design/boss-biohazard-titan.svg` | 640 × 640 viewBox | 2.0 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/boss-cosmic-horror.svg` | 640 × 640 viewBox | 957 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/boss-meteor-commander.svg` | 640 × 640 viewBox | 1.8 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/boss-skull-reaper.svg` | 640 × 640 viewBox | 876 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/boss-the-machine.svg` | 640 × 640 viewBox | 1.3 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/styles/futuristic/ships/bosses/biohazard-titan/biohazard-titan.webp` | — | 36.8 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/cosmic-horror.webp` | — | 45.5 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp` | — | 34.1 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/bosses/skull-reaper/skull-reaper.webp` | — | 35.5 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/ships/bosses/the-machine/the-machine.webp` | — | 38.1 KiB | Not recorded | active | needs licence |
 | `assets/images/styles/modern/boss-biohazard-titan.webp` | 192 × 192 | 11.4 KiB | project-owned | active | adapt |
 | `assets/images/styles/modern/boss-cosmic-horror.webp` | 192 × 192 | 12.4 KiB | project-owned | active | adapt |
 | `assets/images/styles/modern/boss-meteor-commander.webp` | 192 × 192 | 7.7 KiB | project-owned | active | adapt |
@@ -138,7 +139,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 
 ## Enemy Weapons
 
-32 files · 3.77 MiB.
+31 files · 3.66 MiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -148,7 +149,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 | `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_black_hole.webp` | — | 132.0 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_eye.webp` | — | 62.2 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_ray.webp` | — | 198.3 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_reality_warp (1).webp` | — | 116.2 KiB | Not recorded | duplicate | needs licence |
 | `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_reality_warp.webp` | — | 116.2 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_void_blast.webp` | — | 204.8 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_big_meteor_split_topdown.webp` | — | 256.8 KiB | Not recorded | needs review | needs licence |
@@ -177,13 +177,13 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 
 ## Projectiles
 
-11 files · 951.7 KiB.
+11 files · 0.93 MiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/design/projectile-big-meteor.svg` | 640 × 640 viewBox | 1.2 KiB | CC BY 4.0 | active | adapt |
-| `assets/images/design/projectile-burst.svg` | 640 × 640 viewBox | 982 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/projectile-meteor.svg` | 640 × 640 viewBox | 962 B | CC BY 4.0 | active | adapt |
+| `assets/images/design/projectile-big-meteor.svg` | 640 × 640 viewBox | 1.2 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/projectile-burst.svg` | 640 × 640 viewBox | 982 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/projectile-meteor.svg` | 640 × 640 viewBox | 962 B | CC-BY-4.0 | active | adapt |
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_blue.webp` | — | 159.9 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_pink.webp` | — | 98.1 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_silver.webp` | — | 103.9 KiB | Not recorded | needs review | needs licence |
@@ -195,26 +195,26 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 
 ## Collectibles
 
-52 files · 42.7 KiB.
+75 files · 1.21 MiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
 | `assets/images/design/collectable-alien-laser.svg` | 640 × 640 viewBox | 283 B | project-owned | active | keep |
 | `assets/images/design/collectable-ammo-storage.svg` | 640 × 640 viewBox | 384 B | project-owned | active | keep |
 | `assets/images/design/collectable-armour-plate.svg` | 640 × 640 viewBox | 262 B | project-owned | active | keep |
-| `assets/images/design/collectable-azure-bomb.svg` | 640 × 640 viewBox | 1.0 KiB | CC BY 4.0 | active | adapt |
+| `assets/images/design/collectable-azure-bomb.svg` | 640 × 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/design/collectable-battery-bank.svg` | 640 × 640 viewBox | 280 B | project-owned | active | keep |
 | `assets/images/design/collectable-battery-pack.svg` | 640 × 640 viewBox | 256 B | project-owned | active | keep |
-| `assets/images/design/collectable-blue-star.svg` | 640 × 640 viewBox | 696 B | CC BY 4.0 | active | adapt |
+| `assets/images/design/collectable-blue-star.svg` | 640 × 640 viewBox | 696 B | CC-BY-4.0 | active | adapt |
 | `assets/images/design/collectable-bullet-pack.svg` | 640 × 640 viewBox | 346 B | project-owned | active | keep |
 | `assets/images/design/collectable-bullet.svg` | 640 × 640 viewBox | 216 B | project-owned | active | keep |
 | `assets/images/design/collectable-engine-parts.svg` | 640 × 640 viewBox | 333 B | project-owned | active | keep |
-| `assets/images/design/collectable-gold-star.svg` | 640 × 640 viewBox | 696 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/collectable-green-star.svg` | 640 × 640 viewBox | 696 B | CC BY 4.0 | active | adapt |
+| `assets/images/design/collectable-gold-star.svg` | 640 × 640 viewBox | 696 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/collectable-green-star.svg` | 640 × 640 viewBox | 696 B | CC-BY-4.0 | active | adapt |
 | `assets/images/design/collectable-hull-plate.svg` | 640 × 640 viewBox | 413 B | project-owned | active | keep |
 | `assets/images/design/collectable-load-token.svg` | 576 × 512 viewBox | 451 B | project-owned | active | keep |
-| `assets/images/design/collectable-purple-star.svg` | 640 × 640 viewBox | 696 B | CC BY 4.0 | active | adapt |
-| `assets/images/design/collectable-red-rocket.svg` | 640 × 640 viewBox | 960 B | CC BY 4.0 | active | adapt |
+| `assets/images/design/collectable-purple-star.svg` | 640 × 640 viewBox | 696 B | CC-BY-4.0 | active | adapt |
+| `assets/images/design/collectable-red-rocket.svg` | 640 × 640 viewBox | 960 B | CC-BY-4.0 | active | adapt |
 | `assets/images/design/collectable-save-token.svg` | 448 × 512 viewBox | 402 B | project-owned | active | keep |
 | `assets/images/design/collectable-shield-generator.svg` | 640 × 640 viewBox | 332 B | project-owned | active | keep |
 | `assets/images/design/collectable-shield-upgrade.svg` | 640 × 640 viewBox | 210 B | project-owned | active | keep |
@@ -222,6 +222,29 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 | `assets/images/design/collectable-star-energy.svg` | 640 × 640 viewBox | 263 B | project-owned | active | keep |
 | `assets/images/design/collectable-structural-element.svg` | 640 × 640 viewBox | 405 B | project-owned | active | keep |
 | `assets/images/design/collectable-welding-set.svg` | 640 × 640 viewBox | 260 B | project-owned | active | keep |
+| `assets/images/styles/futuristic/collectables/alien_laser.webp` | — | 50.1 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/ammo_storage.webp` | — | 46.2 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/armour_plate.webp` | — | 49.1 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/azure_bomb.webp` | — | 50.6 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/battery_bank.webp` | — | 55.4 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/battery_pack.webp` | — | 49.3 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/blue_star.webp` | — | 59.9 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/bullet_pack.webp` | — | 45.9 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/bullet.webp` | — | 34.7 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/engine_parts.webp` | — | 60.2 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/gold_star.webp` | — | 62.2 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/green_star.webp` | — | 53.3 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/hull_plate.webp` | — | 52.8 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/load_token.webp` | — | 61.9 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/purple_star.webp` | — | 50.4 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/red_rocket.webp` | — | 42.9 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/save_token.webp` | — | 54.7 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/shield_generator.webp` | — | 58.8 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/shield_upgrade.webp` | — | 59.8 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/star_blaster.webp` | — | 43.1 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/star_energy.webp` | — | 57.3 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/structural_element.webp` | — | 55.3 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/collectables/welding_set.webp` | — | 47.8 KiB | Not recorded | active | needs licence |
 | `assets/images/styles/modern/collectable-azure-bomb.webp` | 128 × 128 | 4.9 KiB | project-owned | active | adapt |
 | `assets/images/styles/modern/collectable-blue-star.webp` | 128 × 128 | 4.6 KiB | project-owned | active | adapt |
 | `assets/images/styles/modern/collectable-gold-star.webp` | 128 × 128 | 4.6 KiB | project-owned | active | adapt |
@@ -267,7 +290,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 
 ## Shield and Energy Effects
 
-1 files · 180.0 KiB.
+1 files · 0.18 MiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -275,21 +298,46 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 
 ## Backgrounds and Environments
 
-17 files · 19.57 MiB.
+42 files · 20.33 MiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects1.png` | — | 2.20 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects2.png` | — | 2.24 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects1.png` | — | 2.2 MiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects2.png` | — | 2.2 MiB | Not recorded | active | needs licence |
 | `assets/images/styles/futuristic/background/tiled/background-layer-central-tile.jpg` | — | 705.2 KiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-01.webp` | — | 24.5 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-02.webp` | — | 19.7 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-03.webp` | — | 21.4 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-04.webp` | — | 21.7 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-05.webp` | — | 20.0 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-06.webp` | — | 17.5 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-07.webp` | — | 53.7 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-08.webp` | — | 74.0 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-09.webp` | — | 34.1 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-10.webp` | — | 52.2 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-11.webp` | — | 19.6 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-12.webp` | — | 65.2 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-13.webp` | — | 36.6 KiB | Not recorded | active | needs licence |
 | `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile1.jpg` | — | 704.0 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile2.jpg` | — | 674.8 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile3.jpg` | — | 676.5 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile4.jpg` | — | 713.1 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/background/tiled/paralax-layer-planets-tile1.png` | — | 1.46 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/background/tiled/paralax-layer-planets-tile2.png` | — | 1.87 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile1.png` | — | 2.44 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile2.png` | — | 1.58 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile01.webp` | — | 20.1 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile02.webp` | — | 9.6 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile03.webp` | — | 22.1 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile04.webp` | — | 14.0 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-0.webp` | — | 12.0 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-01.webp` | — | 33.6 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-02.webp` | — | 18.8 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-03.webp` | — | 32.4 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-planets-tile1.png` | — | 1.5 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-planets-tile2.png` | — | 1.9 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile01.webp` | — | 74.3 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile02.webp` | — | 21.9 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile03.webp` | — | 46.2 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile04.webp` | — | 6.0 KiB | Not recorded | active | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile1.png` | — | 2.4 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile2.png` | — | 1.6 MiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/background/untiled/background-map-desaturated.jpg` | — | 640.1 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/background/untiled/background-map-galaxy.jpg` | — | 661.1 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/background/untiled/background-map-space.jpg` | — | 657.1 KiB | Not recorded | needs review | needs licence |
@@ -303,36 +351,36 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/branding/hud-controls-pause.svg` | 640 × 640 viewBox | 542 B | CC BY 4.0 | active | keep |
-| `assets/images/branding/hud-controls-sound-off.svg` | 640 × 640 viewBox | 487 B | CC BY 4.0 | active | keep |
-| `assets/images/branding/hud-controls-sound-on.svg` | 640 × 640 viewBox | 1.3 KiB | CC BY 4.0 | active | keep |
+| `assets/images/branding/hud-controls-pause.svg` | 640 × 640 viewBox | 542 B | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-controls-sound-off.svg` | 640 × 640 viewBox | 487 B | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-controls-sound-on.svg` | 640 × 640 viewBox | 1.3 KiB | CC-BY-4.0 | active | keep |
 | `assets/images/branding/hud-player-ammo.svg` | 640 × 640 viewBox | 231 B | project-owned | active | keep |
-| `assets/images/branding/hud-player-endless-mode.svg` | 640 × 640 viewBox | 792 B | CC BY 4.0 | active | keep |
-| `assets/images/branding/hud-player-ion-pulse.svg` | 640 × 640 viewBox | 828 B | CC BY 4.0 | active | keep |
-| `assets/images/branding/hud-player-level.svg` | 640 × 640 viewBox | 1.4 KiB | CC BY 4.0 | active | keep |
-| `assets/images/branding/hud-player-life.svg` | 640 × 640 viewBox | 960 B | CC BY 4.0 | active | keep |
+| `assets/images/branding/hud-player-endless-mode.svg` | 640 × 640 viewBox | 792 B | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-player-ion-pulse.svg` | 640 × 640 viewBox | 828 B | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-player-level.svg` | 640 × 640 viewBox | 1.4 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-player-life.svg` | 640 × 640 viewBox | 960 B | CC-BY-4.0 | active | keep |
 | `assets/images/branding/hud-player-nose-beam.svg` | 640 × 640 viewBox | 261 B | project-owned | active | keep |
-| `assets/images/branding/hud-player-radar.svg` | 640 × 640 viewBox | 894 B | CC BY 4.0 | active | keep |
-| `assets/images/branding/hud-player-score.svg` | 640 × 640 viewBox | 696 B | CC BY 4.0 | active | keep |
-| `assets/images/branding/hud-player-shield.svg` | 640 × 640 viewBox | 501 B | CC BY 4.0 | active | keep |
+| `assets/images/branding/hud-player-radar.svg` | 640 × 640 viewBox | 894 B | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-player-score.svg` | 640 × 640 viewBox | 696 B | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-player-shield.svg` | 640 × 640 viewBox | 501 B | CC-BY-4.0 | active | keep |
 | `assets/images/branding/hud-player-star-blaster.svg` | 640 × 640 viewBox | 381 B | project-owned | active | keep |
-| `assets/images/branding/hud-player-star-power.svg` | 640 × 640 viewBox | 584 B | CC BY 4.0 | active | keep |
-| `assets/images/branding/hud-top-highscore.svg` | 640 × 640 viewBox | 1.0 KiB | CC BY 4.0 | active | keep |
-| `assets/images/branding/hud-top-star.svg` | 640 × 640 viewBox | 696 B | CC BY 4.0 | duplicate | keep |
-| `assets/images/styles/futuristic/extras/hud-radar-map.png` | — | 3.11 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/hud/hud-dialogs-labeled.png` | — | 2.02 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/hud/hud-dialogs.png` | — | 2.02 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/hud/hud-elements-game-empty.png` | — | 1.89 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/hud/hud-elements-game-fillings.png` | — | 2.20 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/hud/hud-elements-game-labeled.png` | — | 2.12 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/hud/hud-elements-game.png` | — | 2.06 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/hud/hud-elements-general-labeled.png` | — | 2.27 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/hud/hud-frames.png` | — | 305.4 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/hud/image_1eecbf96.png` | — | 1.85 MiB | Not recorded | needs review | needs licence |
+| `assets/images/branding/hud-player-star-power.svg` | 640 × 640 viewBox | 584 B | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-top-highscore.svg` | 640 × 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-top-star.svg` | 640 × 640 viewBox | 696 B | CC-BY-4.0 | duplicate | keep |
+| `assets/images/styles/futuristic/extras/hud-radar-map.png` | — | 3.1 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/hud/hud-dialogs-labeled.png` | 1024 × 1024 | 2.0 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/hud/hud-dialogs.png` | 1024 × 1024 | 2.0 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/hud/hud-elements-game-empty.png` | 1024 × 1024 | 1.9 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/hud/hud-elements-game-fillings.png` | 1024 × 1024 | 2.2 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/hud/hud-elements-game-labeled.png` | 1024 × 1024 | 2.1 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/hud/hud-elements-game.png` | 864 × 1152 | 2.1 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/hud/hud-elements-general-labeled.png` | 864 × 1152 | 2.3 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/hud/hud-frames.png` | 1024 × 250 | 305.4 KiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/hud/image_1eecbf96.png` | 1024 × 1024 | 1.8 MiB | Not recorded | needs review | needs licence |
 
 ## Menus and Modals
 
-42 files · 101.1 KiB.
+42 files · 0.10 MiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -381,7 +429,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 
 ## Branding
 
-4 files · 297.4 KiB.
+4 files · 0.29 MiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -392,19 +440,19 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 
 ## Fonts
 
-9 files · 205.7 KiB.
+9 files · 0.20 MiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/fonts/exo-2-400-latin-ext.woff2` | — | 13.0 KiB | OFL 1.1 | active | keep |
-| `assets/fonts/exo-2-400-latin.woff2` | — | 16.3 KiB | OFL 1.1 | active | keep |
-| `assets/fonts/exo-2-700-latin-ext.woff2` | — | 13.6 KiB | OFL 1.1 | active | keep |
-| `assets/fonts/exo-2-700-latin.woff2` | — | 16.8 KiB | OFL 1.1 | active | keep |
-| `assets/fonts/exo-2-ofl.txt` | — | 4.4 KiB | OFL 1.1 | unused | keep |
-| `assets/fonts/press-start-2p-400-latin-ext.woff2` | — | 9.6 KiB | OFL 1.1 | active | keep |
-| `assets/fonts/press-start-2p-400-latin.woff2` | — | 12.2 KiB | OFL 1.1 | active | keep |
-| `assets/fonts/press-start-2p-400.ttf` | — | 115.4 KiB | OFL 1.1 | active | keep |
-| `assets/fonts/press-start-2p-ofl.txt` | — | 4.3 KiB | OFL 1.1 | unused | keep |
+| `assets/fonts/exo-2-400-latin-ext.woff2` | — | 13.0 KiB | OFL-1.1 | active | keep |
+| `assets/fonts/exo-2-400-latin.woff2` | — | 16.3 KiB | OFL-1.1 | active | keep |
+| `assets/fonts/exo-2-700-latin-ext.woff2` | — | 13.6 KiB | OFL-1.1 | active | keep |
+| `assets/fonts/exo-2-700-latin.woff2` | — | 16.8 KiB | OFL-1.1 | active | keep |
+| `assets/fonts/exo-2-ofl.txt` | — | 4.4 KiB | OFL-1.1 | unused | keep |
+| `assets/fonts/press-start-2p-400-latin-ext.woff2` | — | 9.6 KiB | OFL-1.1 | active | keep |
+| `assets/fonts/press-start-2p-400-latin.woff2` | — | 12.2 KiB | OFL-1.1 | active | keep |
+| `assets/fonts/press-start-2p-400.ttf` | — | 115.4 KiB | OFL-1.1 | active | keep |
+| `assets/fonts/press-start-2p-ofl.txt` | — | 4.3 KiB | OFL-1.1 | unused | keep |
 
 ## Sound Effects
 
@@ -494,10 +542,10 @@ Generated from `asset-manifest.json` (snapshot 2026-12-19). This catalogue is a 
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/styles/futuristic/extras/markers.png` | — | 3.04 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/extras/orbital-objects.png` | — | 2.49 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/extras/resources.png` | — | 2.01 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/extras/selectors.png` | — | 2.63 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/extras/ships-fraction-a.png` | — | 2.79 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/extras/ships-fraction-b.png` | — | 2.19 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/extras/ships-fraction-c.png` | — | 2.29 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/extras/markers.png` | — | 3.0 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/extras/orbital-objects.png` | — | 2.5 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/extras/resources.png` | — | 2.0 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/extras/selectors.png` | — | 2.6 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/extras/ships-fraction-a.png` | — | 2.8 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/extras/ships-fraction-b.png` | — | 2.2 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/extras/ships-fraction-c.png` | — | 2.3 MiB | Not recorded | needs review | needs licence |
