@@ -59,7 +59,7 @@ export class Parallax {
     const tiles = generateFuturisticBackground(level, seed);
     this.#scene.replaceChildren(...tiles.map((tile) => {
       const element = this.#root.ownerDocument.createElement('div');
-      element.className = 'futuristic-background__tile';
+      element.className = 'futuristic-background-tile';
       element.style.backgroundImage = this.#asset(tile.base);
       element.append(
         this.#layer('stars', tile.stars),
@@ -72,7 +72,7 @@ export class Parallax {
 
   #layer(name: 'stars' | 'gasses' | 'galaxy-objects', file: string): HTMLSpanElement {
     const layer = this.#root.ownerDocument.createElement('span');
-    layer.className = `futuristic-background__layer futuristic-background__layer--${name}`;
+    layer.className = `futuristic-background__layer futuristic-background-layer-${name}`;
     layer.style.backgroundImage = this.#asset(file);
     return layer;
   }
