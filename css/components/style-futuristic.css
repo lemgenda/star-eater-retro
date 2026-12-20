@@ -20,7 +20,7 @@ body[data-style="futuristic"] .modal h2 {
 }
 
 body[data-style="futuristic"] .starfield {
-  background: #02040a;
   filter: brightness(0.4);
+  background: #02040a;
 }
 
