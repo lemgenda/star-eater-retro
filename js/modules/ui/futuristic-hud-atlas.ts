@@ -136,6 +136,12 @@ export class FuturisticHudAtlasRenderer {
   }
 
   #draw(): void {
+    // Dialogs and topbar are independent layers: they must remain drawable
+    // when the game HUD root is temporarily hidden or has no layout size.
+    this.#syncDialogs();
+    this.#drawDialogs();
+    this.#drawTopbar();
+
     const width = this.#root.clientWidth;
     const height = this.#root.clientHeight;
     if (!this.#active || !this.#image.complete || this.#image.naturalWidth === 0 || width === 0 || height === 0) return;
@@ -163,9 +169,6 @@ export class FuturisticHudAtlasRenderer {
         x, y, bounds.width, bounds.height,
       );
     }
-    this.#drawTopbar();
-    this.#syncDialogs();
-    this.#drawDialogs();
   }
 
   #syncDialogs(): void {
