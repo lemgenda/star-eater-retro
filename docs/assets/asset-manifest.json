@@ -9407,7 +9407,7 @@
       "mediaType": "image/png",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud",
-      "description": "Transparent frame atlas with four square tactical panel variants: standard, cyan highlighted, amber and red critical.",
+      "description": "Transparent panel-frame strip with four portrait-oriented variants arranged horizontally: neutral steel, cyan-highlighted, amber and red-critical. Keep each source rectangle independent.",
       "dimensions": {
         "width": 1024,
         "height": 250,
