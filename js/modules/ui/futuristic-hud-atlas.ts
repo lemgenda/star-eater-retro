@@ -110,8 +110,9 @@ export class FuturisticHudAtlasRenderer {
 
     const rootBounds = this.#root.getBoundingClientRect();
     for (const [id, source] of Object.entries(HUD_FRAMES)) {
-      const item = document.getElementById(id);
-      if (!(item instanceof HTMLElement) || item.hidden) continue;
+      const target = document.getElementById(id);
+      const item = target instanceof HTMLElement ? target.closest<HTMLElement>('.hud-item') : null;
+      if (item === null || item.hidden) continue;
       const bounds = item.getBoundingClientRect();
       if (bounds.width === 0 || bounds.height === 0) continue;
       const x = bounds.left - rootBounds.left;
