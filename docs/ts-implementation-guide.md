@@ -1,5 +1,10 @@
 # Star Eater Retro: TypeScript Implementation and Migration Guide
 
+> Architecture and migration reference, not a live setup checklist. Verify
+> package versions, scripts, configuration paths and implementation examples
+> against the current repository before applying them. The current source and
+> tests take precedence over this guide where they differ.
+
 Audience: senior JavaScript / TypeScript developer.
 Companion: `docs/game-design-spec.md` (the rules; this guide is the "how").
 
