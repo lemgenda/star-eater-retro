@@ -380,7 +380,7 @@ async function sandbox(browser: Browser): Promise<void> {
       try {
         await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Configuration imported', { timeout: 15000 });
       } catch (error) {
-        throw new Error(`legacy ${alias} workbench config import did not complete: ${error instanceof Error ? error.message : String(error)}`);
+        throw new Error(`legacy ${alias} workbench config import did not complete: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
       }
       const selected = await page.locator('#chassisPreset').inputValue();
       if (selected !== canonical) problems.push(`${label}: importing legacy design ${alias} should select canonical preset ${canonical}, received ${selected}.`);
@@ -435,7 +435,7 @@ async function sandbox(browser: Browser): Promise<void> {
           && (state.__sandboxSheetDrawCount ?? 0) > previous.draws;
       }, recoveredSheetAnimation, { timeout: 15000 });
     } catch (error) {
-      throw new Error(`retried Comet sheet did not reach the canvas renderer: ${error instanceof Error ? error.message : String(error)}`);
+      throw new Error(`retried Comet sheet did not reach the canvas renderer: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
     }
     await choose('chassisPreset', 'hunter');
     await waitForActiveSheets('hunter');
