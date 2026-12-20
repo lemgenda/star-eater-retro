@@ -6,68 +6,72 @@ Runtime artwork comes from the matching unlabeled sheets.
 
 ## In-game HUD
 
-- **Radar toggle:** radar ON/OFF variants in
-  `hud-elements-game-empty.png`. Reflect the real unlock and state.
-- **Sound toggle:** sound ON/OFF variants in the same atlas. Reflect mute.
-- **Pause / play:** pause and play tiles in the same atlas.
-- **Shield pool:** shield frame in the empty atlas; cyan horizontal fill
-  in `hud-elements-game-fillings.png`. Bind to shield / shieldMax.
-- **Hull pool:** hull frame in the empty atlas; green horizontal fill
-  in the fillings atlas. Bind to hull / hullMax.
-- **Ammunition:** ammo slot strip in the empty atlas. Keep the existing
-  bullets / capacity value authoritative.
-- **Missile storage:** missile slot strip. Do not show unless the game
-  exposes a corresponding inventory state.
-- **Laser energy:** laser frame in the empty atlas; magenta fill in the
-  fillings atlas. Bind to energy / energyCapacity.
-- **Laser cooldown:** circular laser dial and magenta ring. Bind only to
-  the matching beam cooldown/heat state.
-- **Ion Pulse cooldown:** pulse dial and violet ring. Bind to the actual
-  Ion Pulse cooldown state.
-- **Shield cooldown:** shield dial and cyan ring. Bind to the actual
-  shield cooldown state.
-- **Lives:** lives strip and cyan segmented cells. The atlas shows nine
-  cells; do not imply more than the real lives count.
-- **Gold stars:** gold-star strip and amber segmented cells. Bind to the
-  configured star goal.
-- **Current score / high score:** separate score frames. Render live
-  numbers as semantic text, not baked into artwork.
-- **Level / stage:** level and stage plaques. Render live numbers as text.
+Production atlas: `hud-elements-game-empty.png` (1024 × 1024).
+Labeled reference: `hud-elements-game-labeled.png`.
 
-The labeled reference is `hud-elements-game-labeled.png`.
-The unlabeled production atlas is `hud-elements-game-empty.png`.
-The separate `hud-elements-game-fillings.png` contains three horizontal
-fills (cyan, green, magenta), three circular rings (red, violet, cyan),
-and cyan/amber segmented indicator cells.
+- **Radar toggle:** cyan active and dark inactive switch variants.
+  Reflect the real radar unlock and state.
+- **Shield toggle:** cyan active and dark inactive shield switch variants.
+  Bind to the actual shield control state.
+- **Sound toggle:** cyan active and red-muted switch variants.
+  Reflect the game's mute state.
+- **Pause / play:** separate square pause and play controls.
+- **Shield pool:** shield-emblem horizontal frame; cyan fill lives in
+  `hud-elements-game-fillings.png`.
+- **Hull pool:** ship-emblem horizontal frame; green fill lives in the
+  fillings atlas.
+- **Ammunition / missile storage:** separate bullet and missile slot strips.
+  Show only the inventory state that exists and is unlocked.
+- **Laser energy:** magenta-emblem horizontal frame; magenta fill lives
+  in the fillings atlas. Bind to energy / energyCapacity.
+- **Cooldown dials:** red beam, violet pulse and cyan shield rings.
+  Bind each only to its matching runtime cooldown / heat state.
+- **Lives / gold stars:** cyan ship and amber star segmented strips.
+  The artwork has nine cells; never imply more than the real count/goal.
+- **Score / high score:** separate dark and gold score plaques.
+  Render live numbers as semantic text, not baked into artwork.
+- **Level / stage:** amber and cyan winged plaques. Render live values
+  as semantic text.
+
+The fillings atlas is `hud-elements-game-fillings.png` (1024 × 1024).
+It contains three horizontal fill bars (cyan, green, magenta), three
+segmented circular rings (red, violet, cyan), and two groups of three
+vertical cells (cyan and amber). Do not use the glow halo as part of a
+value mask; define the inner fill / segment mask separately.
 
 ## General UI
 
-The reference sheet is `hud-elements-general-labeled.png`.
-The unlabeled production atlas is `hud-elements-game.png`.
-It contains:
+Production atlas: `hud-elements-game.png` (864 × 1152).
+Labeled reference: `hud-elements-general-labeled.png`.
 
-- Player rank tags and badges: Rookie, Pilot, Ace, Elite and Veteran.
-- Text input, dropdown, slider, checkbox and selectbox states.
-- Standard, important and critical button backgrounds, each with hover.
-- Tactical square buttons for Profile, Hangar, Login, Logout, Register,
-  Game Settings, Admin Settings, Game Tips, Game Manual, Game Specs,
-  Reset, Reply, Close and Finish Game, with hover states.
+- Five rank plates and five standalone rank emblems, in ascending visual
+  order from the simple chevron to the laurel badge.
+- Text input, dropdown, slider, checked / unchecked round controls,
+  checked / unchecked square controls.
+- Standard, amber-important and red-critical button plates, each with a
+  corresponding illuminated hover treatment.
+- Tactical square controls in two rows: profile, hangar, login, logout,
+  identity/profile details, game settings, admin settings, tips, manual,
+  specs, reset, reply/back, close and finish-game flag.
 
-`image_1eecbf96.png` is an additional unlabeled copy with a matching
-general-UI layout. It is not the primary runtime source.
+`image_1eecbf96.png` remains an additional unlabeled image. Keep it out
+of runtime references until byte/pixel identity and provenance are checked.
 
 ## Dialogs and panel frames
 
-The reference sheet is `hud-dialogs-labeled.png`; the production sheet
-is `hud-dialogs.png`. The atlas contains:
+Production dialog atlas: `hud-dialogs.png` (1024 × 1024).
+Labeled reference: `hud-dialogs-labeled.png`.
 
-- Main modal window with title rail and close control.
-- Info/confirmation popup and critical alert popup.
-- Top-pointer tooltip and side-pointer callout.
-- Toast notification banner.
+- Large modal frame with title rail and close control.
+- Blue information / confirmation panel and red critical panel, each
+  with two button plates.
+- Cyan top-pointer tooltip, amber side-pointer callout, and compact
+  amber horizontal notification / toast plate.
 
-`hud-frames.png` contains four transparent square panel frames:
-standard, cyan-highlighted, amber and red-critical.
+Panel frame strip: `hud-frames.png` (1024 × 250). It contains four
+portrait-oriented panel frames arranged horizontally: neutral steel,
+cyan-highlighted, amber and red-critical. The red variant has protruding
+corner hardware; keep all four source rectangles independent.
 
 ## Integration constraints
 
@@ -81,9 +85,10 @@ standard, cyan-highlighted, amber and red-critical.
    Do not stretch corner hardware.
 5. Clip horizontal fills and circular rings independently using live
    values. Do not animate an entire atlas as one sprite.
-6. Record exact source rectangles, nine-slice insets and fill masks in
-   a machine-readable map before runtime wiring. Do not guess bounds.
-7. Keep the extra general-UI copy out of runtime references until
+6. Exact source rectangles, nine-slice insets and fill masks are not yet
+   recorded. Do not guess bounds or wire atlas crops into runtime until
+   those measurements are verified against the source PNG pixels.
+7. Keep the extra general-UI image out of runtime references until
    byte/pixel identity and provenance are checked.
 
 ## Validation status
