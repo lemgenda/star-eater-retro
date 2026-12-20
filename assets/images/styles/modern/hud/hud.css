@@ -1,0 +1,78 @@
+/* Generated from _hud.scss; SVGs in this folder are the source of truth. */
+.icon-hud {
+  display: inline-block;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  flex: 0 0 auto;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+.icon-hud--highscore {
+  -webkit-mask-image: url("./highscore.svg");
+  mask-image: url("./highscore.svg");
+}
+.icon-hud--pause {
+  -webkit-mask-image: url("./pause.svg");
+  mask-image: url("./pause.svg");
+}
+.icon-hud--sound-on {
+  -webkit-mask-image: url("./sound-on.svg");
+  mask-image: url("./sound-on.svg");
+}
+.icon-hud--sound-off {
+  -webkit-mask-image: url("./sound-off.svg");
+  mask-image: url("./sound-off.svg");
+}
+.icon-hud--score {
+  -webkit-mask-image: url("./score.svg");
+  mask-image: url("./score.svg");
+}
+.icon-hud--level {
+  -webkit-mask-image: url("./level.svg");
+  mask-image: url("./level.svg");
+}
+.icon-hud--life {
+  -webkit-mask-image: url("./life.svg");
+  mask-image: url("./life.svg");
+}
+.icon-hud--shield {
+  -webkit-mask-image: url("./shield.svg");
+  mask-image: url("./shield.svg");
+}
+.icon-hud--star {
+  -webkit-mask-image: url("./star.svg");
+  mask-image: url("./star.svg");
+}
+.icon-hud--ammo {
+  -webkit-mask-image: url("./ammo.svg");
+  mask-image: url("./ammo.svg");
+}
+.icon-hud--nose-beam {
+  -webkit-mask-image: url("./nose-beam.svg");
+  mask-image: url("./nose-beam.svg");
+}
+.icon-hud--star-power {
+  -webkit-mask-image: url("./star-power.svg");
+  mask-image: url("./star-power.svg");
+}
+.icon-hud--radar {
+  -webkit-mask-image: url("./radar.svg");
+  mask-image: url("./radar.svg");
+}
+.icon-hud--ion-pulse {
+  -webkit-mask-image: url("./ion-pulse.svg");
+  mask-image: url("./ion-pulse.svg");
+}
+.icon-hud--endless-mode {
+  -webkit-mask-image: url("./endless-mode.svg");
+  mask-image: url("./endless-mode.svg");
+}
+.icon-hud--star-blaster {
+  -webkit-mask-image: url("./star-blaster.svg");
+  mask-image: url("./star-blaster.svg");
+}
