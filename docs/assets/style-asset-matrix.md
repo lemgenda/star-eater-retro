@@ -65,4 +65,3 @@ from the same `data/ship-appearance.json` paths in production and sandbox.
 - Capture production and sandbox screenshots across all styles and required
   ranks/encounters before visual sign-off.
 - Resolve the 278 unrecorded licence/provenance entries.
-
