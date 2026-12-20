@@ -29,9 +29,23 @@ const PROJECTILE_SPRITES = {
 } as const;
 
 /** StarBlaster shots use the shared game/sandbox style painter. */
-function playerShots(ctx: CanvasRenderingContext2D, world: World, tint: string | null, style: SpriteCache['style']): void {
+function playerShots(ctx: CanvasRenderingContext2D, world: World, tint: string | null, sprites: SpriteCache): void {
+  const style = sprites.style;
   for (const shot of world.playerShots) {
     if (shot.dead) continue;
+    if (style === 'futuristic') {
+      const size = Math.max(8, world.config.rules.player.size * 0.28);
+      const sprite = sprites.get('projectile-player-blaster', '#ffffff', size);
+      if (sprite !== null) {
+        // Futuristic projectile art is authored pointing down (+y); rotate it to the live flight vector.
+        ctx.save();
+        ctx.translate(shot.pos.x, shot.pos.y);
+        ctx.rotate(Math.atan2(shot.vel.y, shot.vel.x) - Math.PI / 2);
+        ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
+        ctx.restore();
+        continue;
+      }
+    }
     drawPlayerShot(ctx, shot, tint, style, world.config.rules.player.size);
   }
 }
@@ -80,7 +94,7 @@ export class FirePresenter implements Presenter {
   draw(f: DrawFrame, world: World): void {
     const decal = this.#look().decal;
     this.#projectiles(f, world);
-    playerShots(f.ctx, world, decal, this.#sprites.style);
+    playerShots(f.ctx, world, decal, this.#sprites);
     noseBeam(f.ctx, world, decal, this.#sprites.style, f.reducedMotion);
     purpleWaves(f.ctx, world);
   }
