@@ -2,7 +2,7 @@
 
 # Asset Gaps
 
-Current inventory snapshot: 2026-12-19 (384 files under `assets/`).
+Current inventory snapshot: 2026-12-19 (375 files under `assets/`).
 Runtime loading and style coverage were rechecked against the branch source
 on 2026-12-19. The manifest is the file-level source of truth; this document
 tracks genuine gaps, duplication and owner decisions rather than repeating
@@ -24,14 +24,12 @@ the full catalogue.
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox. Byte-identical copies remain under `sandbox/assets/` but are no
   longer the built-in source for this chassis loader.
-- The 108 nested Futuristic images are present in the manifest: six chassis
-  sheets and 21 boss/enemy sprites are active, 79 remain under usage review
-  and two exact duplicates are separately flagged. The other 81 files are
-  not loaded by gameplay; their intended runtime roles and visual state
-  mappings remain open.
-- The new Futuristic directory totals 65.76 MiB. The 27 currently integrated
-  player/boss/enemy images total 1.68 MiB (about 0.18 MiB above the recorded
-  1.5 MiB budget); the remaining 64.08 MiB is not currently loaded by
+- The 99 nested Futuristic images are present in the manifest: six chassis
+  sheets and 21 boss/enemy sprites are active, 72 remain under usage review
+  and one exact duplicate is separately flagged. The other 72 files are not loaded by gameplay: 52 VFX images, nine HUD images and 11 background/spawnable-object images. Their intended runtime roles and visual state mappings remain open.
+- The new Futuristic directory totals 38.37 MiB. The 27 currently integrated
+  player/boss/enemy images total 1.61 MiB (about 0.11 MiB above the recorded
+  1.5 MiB budget); the remaining 36.75 MiB is not currently loaded by
   gameplay. Most of the unintegrated size is in PNG/JPEG background, HUD and extras
   sheets. The nine HUD PNGs total 16.71 MiB; their alpha channels, dimensions
   and broad atlas roles are now confirmed, but coordinate-level slicing,
@@ -58,7 +56,7 @@ the full catalogue.
   49 and Modern has 32. Futuristic currently has 21 generic style-owned
   files (five bosses and 16 enemies) mapped from nested paths. Other generic
   Futuristic IDs, including projectiles and collectables, fall back to base SVGs.
-- The 108 nested Futuristic images include 5 boss ships, 16 enemy ships,
+- The 99 nested Futuristic images include 5 boss ships, 16 enemy ships,
   5 player/Xmas chassis sheets, VFX, backgrounds, extras and HUD images.
   The 21 boss/enemy sprites are now mapped into the generic registry and the
   six player/Xmas chassis sheets are loaded by the shared sheet loader. The
@@ -78,7 +76,7 @@ the full catalogue.
 | Retro sprite set | 49 generic style assets present | Visual review and verify fallbacks |
 | Modern sprite set | 32 generic style assets present | Visual review and verify fallbacks; enforce SVG/CSS-only contract |
 | Futuristic generic sprite set | 21 nested boss/enemy sprites mapped; other IDs fall back to base SVGs | Review rendered output and map approved projectile/collectable assets where available |
-| Futuristic nested image inventory | 108 files; 65.76 MiB; 27 gameplay sprites/sheets active, 81 other images not integrated | Inspect dimensions/atlas layouts, identify intended roles, compress/optimize and wire only approved assets |
+| Futuristic nested image inventory | 99 files; 38.37 MiB; 27 gameplay sprites/sheets active, 81 other images not integrated | Inspect dimensions/atlas layouts, identify intended roles, compress/optimize and wire only approved assets |
 | Futuristic player ship | Five standard plus seasonal Santa; 10×6 WebP sheets under `assets/images/styles/futuristic/ships/` | Verify all layers, mounts and animation in production and sandbox |
 | Retro and Modern modular ship layers | Code-drawn placeholders | Supply five layers with ten variations and approved mount alignment |
 | Modern background | CSS starfield and code grid | Optional commissioned 1280×720 and 2560×1440 art |
@@ -97,9 +95,9 @@ base SVG fallback.
 
 ## Blockers and Owner Decisions
 
-- **Asset provenance and licences:** 215 files are marked
+- **Asset provenance and licences:** 206 files are marked
   `needs-licence`: 75 recorded sound files (25 stems in three formats),
-  32 achievement badge icons and 108 nested Futuristic images. Their original source/licence evidence
+  32 achievement badge icons and 99 nested Futuristic images. Their original source/licence evidence
   is not recorded. This is an unresolved clearance status, not a finding
   of infringement. See `asset-licensing.md` for separate owner actions.
 - **Reference material:** `Futuristic3D.jpg` has not been supplied.
