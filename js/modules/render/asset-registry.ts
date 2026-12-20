@@ -1,12 +1,12 @@
 /**
  * Art per presentation style, keyed by logical asset id (spec 20.1).
  *
- * Today's sprites (`assets/images/design/*.svg`) are the base art every
- * style falls back to. A style's own art, Modern's included, lives in
- * `assets/images/styles/<style>/` under the same logical id (file name
- * without extension) and is loaded only when that style is active. Any id
- * a style does not draw yet falls back to the base art, one asset at a
- * time, so a style never shows a hole.
+ * Today's sprites (`assets/images/design/*.svg`) are the vector base art
+ * every style can fall back to. Retro and Futuristic register their own
+ * approved sprite files lazily. Modern deliberately registers no prepared
+ * raster sprite pack: game objects use the SVG base art while the remaining
+ * ship/effect presentation follows the approved SVG/CSS contract. Missing
+ * style assets fall back per logical ID, so a style never shows a hole.
  */
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 
@@ -128,7 +128,8 @@ const futuristicEnemyAndBossSprites: Record<string, AssetLoader> = {
 export const assetRegistry = new AssetRegistry(
   import.meta.glob<string>('../../../assets/images/design/*.svg', { query: '?url', import: 'default', eager: true }),
   {
-    modern: import.meta.glob<string>('../../../assets/images/styles/modern/*.{svg,png,webp}', { query: '?url', import: 'default' }),
+    // Modern intentionally uses vector base art; do not re-enable the legacy WebP pack.
+    modern: {},
     retro: import.meta.glob<string>('../../../assets/images/styles/retro/*.{svg,png}', { query: '?url', import: 'default' }),
     futuristic: { ...futuristicFiles, ...futuristicEnemyAndBossSprites, ...futuristicCollectableSprites },
   },

@@ -74,6 +74,20 @@ export default defineConfig(
     },
   },
   {
+    // The headless RL bridge is plain Node ESM, not a type-checked TS module.
+    // Keep core ESLint checks, but don't apply TS type-aware rules to untyped JS.
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { globals: { process: 'readonly' } },
+    rules: {
+      '@typescript-eslint/no-unsafe-return': 'off',
+      '@typescript-eslint/restrict-plus-operands': 'off',
+      '@typescript-eslint/no-unsafe-assignment': 'off',
+      '@typescript-eslint/no-unsafe-argument': 'off',
+      '@typescript-eslint/no-unsafe-call': 'off',
+      '@typescript-eslint/no-unsafe-member-access': 'off',
+    },
+  },
+  {
     files: ['shared/ship-flight-physics.js'],
     rules: {
       // The public JSDoc signature and paired .d.ts provide this JavaScript module's boundary types.
