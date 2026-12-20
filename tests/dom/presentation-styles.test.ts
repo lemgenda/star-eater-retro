@@ -62,19 +62,33 @@ describe('asset registry', () => {
     const files = readdirSync(join(ROOT, 'assets', 'images', 'design')).filter((f) => f.endsWith('.svg'));
     expect([...assetRegistry.ids()].sort()).toEqual(files.map((f) => assetId(f)).sort());
     const resolved = await Promise.all(VISUAL_STYLE_IDS.map(async (style) => [style, await assetRegistry.resolve(style)] as const));
-    for (const [style, urls] of resolved) expect([...urls.keys()].sort(), style).toEqual([...assetRegistry.ids()].sort());
+    for (const [style, urls] of resolved) {
+      const expectedIds = new Set([...assetRegistry.ids(), ...assetRegistry.ownIds(style)]);
+      expect([...urls.keys()].sort(), style).toEqual([...expectedIds].sort());
+    }
     // Loads every sprite module of every style: 1.2 s alone, up to 6.2 s under coverage on a loaded machine.
   }, 30_000);
 
-  it('registers only top-level generic style sprites, not nested presentation sheets', () => {
+  it('registers top-level style sprites and the explicitly mapped nested Futuristic ship art', () => {
     for (const style of VISUAL_STYLE_IDS) {
       const styleRoot = join(ROOT, 'assets', 'images', 'styles', style);
       const directFiles = readdirSync(styleRoot)
         .filter((file) => /\.(?:svg|png|webp)$/u.test(file))
         .map((file) => assetId(file));
-      expect([...assetRegistry.ownIds(style)].sort(), style).toEqual(directFiles.sort());
-      expect(assetRegistry.ownIds(style).filter((id) => id.startsWith('achievement-')), style).toEqual([]);
+      const ownIds = assetRegistry.ownIds(style);
+      expect(ownIds, style).toEqual(expect.arrayContaining(directFiles));
+      expect(ownIds.filter((id) => id.startsWith('achievement-')), style).toEqual([]);
     }
+
+    const futuristicIds = new Set(assetRegistry.ownIds('futuristic'));
+    for (const id of [
+      'enemy-rammer-teal', 'enemy-rammer-silver', 'enemy-rammer-blue', 'enemy-rammer-pink',
+      'enemy-shooter-teal', 'enemy-shooter-silver', 'enemy-shooter-blue', 'enemy-shooter-pink',
+      'enemy-beam-shooter-teal', 'enemy-beam-shooter-silver', 'enemy-beam-shooter-blue', 'enemy-beam-shooter-pink',
+      'enemy-destroyer-teal', 'enemy-destroyer-silver', 'enemy-destroyer-blue', 'enemy-destroyer-pink',
+      'boss-meteor-commander', 'boss-skull-reaper', 'boss-the-machine', 'boss-biohazard-titan', 'boss-cosmic-horror',
+      'meteor-commander', 'skull-reaper', 'the-machine', 'biohazard-titan', 'cosmic-horror',
+    ]) expect(futuristicIds.has(id), id).toBe(true);
   });
 
   it('tracks the 32 legacy Modern raster sprites pending SVG/CSS migration', () => {
