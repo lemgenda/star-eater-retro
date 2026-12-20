@@ -1,5 +1,12 @@
 # Accounts: Owner Setup Steps
 
+> Owner-side setup checklist retained for operational reference. It was
+> written before the account rollout; do not assume any step is still pending
+> or repeat a migration/DNS/provider change without checking the current
+> deployment and database state first. Current account design is in
+> `accounts-design.md`; deployment-specific procedures are in
+> `hosting-lemgenda.md`.
+
 These steps need the owner's accounts and cannot be done from the code.
 They follow the accepted decisions 1, 2 and 5 of `accounts-design.md`.
 Phase A works without them (nothing is exposed yet); phase B needs all
