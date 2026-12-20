@@ -24,6 +24,8 @@ body[data-style="futuristic"] .modal h2 {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  letter-spacing: 0.09em;
+  text-shadow: 0 0 0.8rem rgb(0 229 255 / 25%);
 }
 
 body[data-style="futuristic"] .starfield {
@@ -60,6 +62,9 @@ body[data-style="futuristic"] .hud-item {
   background: transparent;
   box-shadow: none;
   font-size: 0.75rem;
+  flex: 0 0 auto;
+  max-width: 100%;
+  white-space: nowrap;
 }
 
 body[data-style="futuristic"] .hud-label {
@@ -77,6 +82,8 @@ body[data-style="futuristic"] .hud-value {
 
 body[data-style="futuristic"] .hud-meter {
   accent-color: var(--accent);
+  flex: 0 1 5rem;
+  min-width: 2.75rem;
 }
 
 body[data-style="futuristic"] .powers {
@@ -226,18 +233,6 @@ body[data-style="futuristic"] #btn-pause {
 }
 
 
-/* Futuristic HUD: never compress instrument frames until their labels collide. */
-body[data-style="futuristic"] .hud-item {
-  flex: 0 0 auto;
-  max-width: 100%;
-  white-space: nowrap;
-}
-
-body[data-style="futuristic"] .hud-meter {
-  flex: 0 1 5rem;
-  min-width: 2.75rem;
-}
-
 body[data-style="futuristic"] .hud-item[hidden] {
   display: none !important;
 }
@@ -274,9 +269,6 @@ body[data-style="futuristic"] .modal h2 {
   padding: 0.9rem clamp(1rem, 3vw, 2rem);
   border-bottom: 1px solid rgb(0 229 255 / 45%);
   background: linear-gradient(90deg, rgb(0 229 255 / 14%), rgb(0 229 255 / 3%) 70%, transparent);
-  color: #a7f6ff;
-  letter-spacing: 0.09em;
-  text-shadow: 0 0 0.8rem rgb(0 229 255 / 25%);
 }
 
 body[data-style="futuristic"] .modal .button {
