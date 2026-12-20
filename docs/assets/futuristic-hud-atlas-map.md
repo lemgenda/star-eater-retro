@@ -54,8 +54,10 @@ Labeled reference: `hud-elements-general-labeled.png`.
   identity/profile details, game settings, admin settings, tips, manual,
   specs, reset, reply/back, close and finish-game flag.
 
-`image_1eecbf96.png` remains an additional unlabeled image. Keep it out
-of runtime references until byte/pixel identity and provenance are checked.
+`image_1eecbf96.png` is a separate 1024 × 1024 alternate general-UI
+layout with comparable components, but it is not byte-identical to the
+864 × 1152 production atlas. Keep it out of runtime references until its
+provenance and intended role are established.
 
 ## Dialogs and panel frames
 
@@ -88,8 +90,8 @@ corner hardware; keep all four source rectangles independent.
 6. Exact source rectangles, nine-slice insets and fill masks are not yet
    recorded. Do not guess bounds or wire atlas crops into runtime until
    those measurements are verified against the source PNG pixels.
-7. Keep the extra general-UI image out of runtime references until
-   byte/pixel identity and provenance are checked.
+7. Keep the alternate general-UI image out of runtime references until
+   its provenance and intended role are established.
 
 ## Validation status
 
