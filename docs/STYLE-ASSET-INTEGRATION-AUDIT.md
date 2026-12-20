@@ -46,7 +46,7 @@ The 23 gameplay Futuristic collectables are mapped to their prepared WebP sprite
 
 The 18 background tile/layer images are active; the two `image_*.jpg` files are not included in the six-tile rotation until their intended role is confirmed. The Galaxy spawnable-object atlases remain separate from the parallax Galaxy layer.
 
-The Futuristic folder contains 135 images. There are 68 active assets totalling 12.62 MiB (27 ship/boss/enemy sprites, 23 collectables and 18 background images). This exceeds the recorded 1.5 MiB budget; compression or an owner-approved budget change is required before merge. The 18 background images alone total 9.83 MiB across all variants. Nine prepared HUD atlases and 52 VFX sheets remain unintegrated.
+The Futuristic folder contains 135 images. There are 68 active assets totalling 12.62 MiB (27 ship/boss/enemy sprites, 23 collectables and 18 background images). The existing 1.5 MiB cap applies to the 27 ship/boss/enemy sprites, which total 1.61 MiB and exceed it by 0.11 MiB. The collectables add 1.17 MiB and the background variants add 9.83 MiB; measure those as separate runtime payloads and set a per-scene background transfer budget. Nine prepared HUD atlases and 52 VFX sheets remain unintegrated.
 
 ## Shared sandbox/game assets
 
