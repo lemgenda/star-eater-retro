@@ -296,7 +296,7 @@ These are completed focused regression scopes, not substitutes for A1–A8 or a 
 - [ ] Confirm measured coverage remains at or above the established 91.05% baseline; if the baseline is no longer applicable, record the current baseline and rationale rather than silently changing the threshold.
 - [ ] Browser-test desktop, tablet and mobile layouts; inspect console errors, failed network requests and relevant asset responses.
 - [ ] After deployment, verify real account access for each tier, saved style/design preferences, all styles, and server-side profile persistence. Workflow success and integration tests alone do not prove this production smoke test.
-- [ ] Verify the complete Futuristic art pack remains under 1.5 MiB and record the actual production sheet payload/transfer size.
+- [ ] Resolve the Futuristic payload budget before merge: 50 active ship/boss/enemy/collectable assets total 2.79 MiB (the 27 ship/boss/enemy sprites alone are 1.61 MiB), above the 1.5 MiB cap. Compress without unacceptable visual loss or obtain explicit owner approval to revise the cap. The 18 background tile/layer images add up to 9.83 MiB across all variants; record actual per-scene transfer after lazy loading is verified.
 - [ ] Update changelog/release notes if an established destination is identified; do not create an arbitrary release-note destination just to close this item.
 - [ ] Record deferred issues explicitly. Performance warnings remain deferred unless reproducible blockers.
 - [ ] Verify merge-triggered cPanel and GitHub Pages workflows complete on the actual merge commit.
