@@ -1,0 +1,429 @@
+/**
+ * Headless Node.js JSON-lines RL bridge for StarEaterRetro.
+ *
+ * Uses the exact shared ship-flight-physics.js module from StarEaterRetro so
+ * reinforcement learning rollouts match in-browser flight dynamics.
+ *
+ * Protocol (one JSON object per line on stdin -> one JSON object on stdout):
+ *   {"cmd": "reset", "seed": 42}
+ *   {"cmd": "step", "action": {"move_dir": 0..8, "aim_x": -1..1, "aim_y": -1..1,
+ *                              "fire": 0|1, "dash": 0|1}}
+ */
+
+import readline from 'node:readline';
+import { stepShipFlight } from '../shared/ship-flight-physics.js';
+
+const DT = 1 / 60;
+const MAX_STEPS = 3600;
+const MAX_ENTITIES = 32;
+const ARENA_HALF = 1.0;
+
+const ROLE_REWARDS = {
+  campaign: { survive: 0.002, hit: 0.25, kill: 1.0, star: 0.6, dmg: -0.4, safeDist: 0.0, shieldUse: 0.0 },
+  autopilot: { survive: 0.01, hit: 0.0, kill: 0.0, star: 0.1, dmg: -1.5, safeDist: 0.015, shieldUse: 0.08 },
+  shepherd: { survive: 0.008, hit: 0.1, kill: 0.3, star: 0.5, dmg: -1.0, safeDist: 0.01, shieldUse: 0.04 },
+  ant: { survive: 0.004, hit: 0.05, kill: 0.2, star: 1.5, dmg: -0.6, safeDist: 0.005, shieldUse: 0.02 },
+  hunter: { survive: 0.001, hit: 0.35, kill: 1.6, star: 0.2, dmg: -0.35, safeDist: 0.0, shieldUse: 0.0 },
+  assassin: { survive: 0.002, hit: 0.45, kill: 2.0, star: 0.3, dmg: -0.4, safeDist: 0.0, shieldUse: 0.0 },
+  admiral: { survive: -0.002, hit: -0.2, kill: -0.8, star: -0.4, dmg: 1.2, safeDist: -0.01, shieldUse: 0.0 },
+};
+
+const FLIGHT_SETTINGS = {
+  turnSpeed: 4.2,
+  spinInertia: 0.45,
+  zeroG: true,
+  driftPct: 0.72,
+  acceleration: 1.65,
+  brakeRatio: 0.8,
+  maxSpeed: 0.78,
+};
+
+const MOVE_DIRS = [
+  [0, 0],
+  [0, -1],
+  [0.7071, -0.7071],
+  [1, 0],
+  [0.7071, 0.7071],
+  [0, 1],
+  [-0.7071, 0.7071],
+  [-1, 0],
+  [-0.7071, -0.7071],
+];
+
+class SeededRng {
+  constructor(seed) {
+    this.state = (seed >>> 0) || 1;
+  }
+
+  next() {
+    let x = this.state;
+    x ^= x << 13;
+    x ^= x >>> 17;
+    x ^= x << 5;
+    this.state = x >>> 0;
+    return this.state / 0x100000000;
+  }
+
+  uniform(lo, hi) {
+    return lo + (hi - lo) * this.next();
+  }
+}
+
+class HeadlessStarEaterSim {
+  constructor() {
+    this.rng = new SeededRng(42);
+    this.reset(42);
+  }
+
+  reset(seed, role = 'campaign') {
+    this.rng = new SeededRng(seed);
+    this.role = ROLE_REWARDS[role] ? role : 'campaign';
+    this.rw = ROLE_REWARDS[this.role];
+    this.stepCount = 0;
+    this.score = 0;
+    this.wave = this.role === 'assassin' ? 4 : this.role === 'hunter' ? 3 : 1;
+    this.kills = 0;
+    this.starsCollected = 0;
+
+    this.player = {
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      angle: 0,
+      angularVelocity: 0,
+      bank: 0,
+      hp: 1.0,
+      shield: 1.0,
+      fireCd: 0,
+      dashCd: 0,
+      invuln: 0,
+      ammo: 1.0,
+      alive: true,
+    };
+
+    this.enemies = [];
+    this.projectiles = [];
+    this.stars = [];
+    this.spawnWave(this.wave);
+    this.spawnStars(4);
+    return this.buildObs();
+  }
+
+  spawnWave(wave) {
+    const count = Math.min(12, 3 + wave);
+    for (let i = 0; i < count; i += 1) {
+      const a = this.rng.uniform(0, Math.PI * 2);
+      const r = this.rng.uniform(0.55, 0.92);
+      this.enemies.push({
+        x: Math.cos(a) * r,
+        y: Math.sin(a) * r,
+        vx: 0,
+        vy: 0,
+        hp: 1.0 + 0.15 * (wave - 1),
+        fireCd: this.rng.uniform(0.5, 1.8),
+        radius: 0.045,
+      });
+    }
+  }
+
+  spawnStars(count) {
+    for (let i = 0; i < count; i += 1) {
+      this.stars.push({
+        x: this.rng.uniform(-0.85, 0.85),
+        y: this.rng.uniform(-0.85, 0.85),
+        radius: 0.032,
+      });
+    }
+  }
+
+  step(action) {
+    this.stepCount += 1;
+    let reward = this.rw.survive;
+    const p = this.player;
+
+    const moveIdx = Math.max(0, Math.min(8, Number(action?.move_dir ?? action?.move ?? 0) | 0));
+    const [dx, dy] = MOVE_DIRS[moveIdx];
+    const aimX = Math.max(-1, Math.min(1, Number(action?.aim_x ?? 1)));
+    const aimY = Math.max(-1, Math.min(1, Number(action?.aim_y ?? 0)));
+    const fire = Number(action?.fire ?? 0) > 0;
+    const dash = Number(action?.dash ?? 0) > 0;
+
+    // Convert desired movement vector into steer/thrust for stepShipFlight
+    const desiredAngle = dx !== 0 || dy !== 0 ? Math.atan2(dy, dx) : p.angle;
+    let angleDiff = desiredAngle - p.angle;
+    while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
+    while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
+
+    const steer = Math.max(-1, Math.min(1, angleDiff * 2.5));
+    const thrust = dx !== 0 || dy !== 0 ? 1.0 : 0.0;
+
+    const flight = stepShipFlight(
+      {
+        angle: p.angle,
+        angularVelocity: p.angularVelocity,
+        vx: p.vx,
+        vy: p.vy,
+        bank: p.bank,
+      },
+      { steer, thrust, brake: 0 },
+      FLIGHT_SETTINGS,
+      DT
+    );
+    p.angle = flight.angle;
+    p.angularVelocity = flight.angularVelocity;
+    p.bank = flight.bank;
+    p.vx = flight.vx;
+    p.vy = flight.vy;
+
+    p.fireCd = Math.max(0, p.fireCd - DT);
+    p.dashCd = Math.max(0, p.dashCd - DT);
+    p.invuln = Math.max(0, p.invuln - DT);
+    p.ammo = Math.min(1.0, p.ammo + 0.15 * DT);
+
+    if (dash && p.dashCd <= 0) {
+      const mag = Math.hypot(dx, dy) || 1;
+      p.vx += (dx / mag) * 0.45;
+      p.vy += (dy / mag) * 0.45;
+      p.dashCd = 1.2;
+      p.invuln = 0.2;
+      reward += this.rw.shieldUse;
+    }
+
+    const prevStarDist =
+      this.stars.length > 0
+        ? Math.min(...this.stars.map((s) => Math.hypot(p.x - s.x, p.y - s.y)))
+        : 0;
+
+    p.x = Math.max(-ARENA_HALF, Math.min(ARENA_HALF, p.x + p.vx * DT));
+    p.y = Math.max(-ARENA_HALF, Math.min(ARENA_HALF, p.y + p.vy * DT));
+
+    // Penalize corner/wall hugging and reward closing distance to stars
+    if (Math.abs(p.x) > 0.88 || Math.abs(p.y) > 0.88) {
+      reward -= 0.05;
+    }
+    if (this.stars.length > 0) {
+      const nextStarDist = Math.min(...this.stars.map((s) => Math.hypot(p.x - s.x, p.y - s.y)));
+      reward += (prevStarDist - nextStarDist) * 0.8;
+    }
+
+    if (fire && p.fireCd <= 0 && p.ammo >= 0.05) {
+      const aimMag = Math.hypot(aimX, aimY) || 1;
+      const ux = aimX / aimMag;
+      const uy = aimY / aimMag;
+      this.projectiles.push({
+        x: p.x + ux * 0.04,
+        y: p.y + uy * 0.04,
+        vx: ux * 1.35,
+        vy: uy * 1.35,
+        friendly: true,
+        ttl: 1.4,
+      });
+      p.fireCd = 0.14;
+      p.ammo = Math.max(0, p.ammo - 0.04);
+    }
+
+    // Update enemies
+    for (const e of this.enemies) {
+      const ex = p.x - e.x;
+      const ey = p.y - e.y;
+      const dist = Math.hypot(ex, ey) || 1e-6;
+      e.vx = (ex / dist) * (0.22 + 0.015 * this.wave);
+      e.vy = (ey / dist) * (0.22 + 0.015 * this.wave);
+      e.x += e.vx * DT;
+      e.y += e.vy * DT;
+      e.fireCd -= DT;
+      if (e.fireCd <= 0) {
+        this.projectiles.push({
+          x: e.x,
+          y: e.y,
+          vx: (ex / dist) * 0.65,
+          vy: (ey / dist) * 0.65,
+          friendly: false,
+          ttl: 2.2,
+        });
+        e.fireCd = Math.max(0.65, 1.6 - 0.08 * this.wave);
+      }
+      if (dist < e.radius + 0.035 && p.invuln <= 0) {
+        p.hp -= 0.25;
+        p.invuln = 0.4;
+        reward += this.rw.dmg;
+      }
+      if (this.rw.safeDist !== 0) {
+        reward += this.rw.safeDist * Math.min(1.0, dist);
+      }
+    }
+
+    // Update projectiles & collisions
+    const nextProj = [];
+    for (const pr of this.projectiles) {
+      pr.x += pr.vx * DT;
+      pr.y += pr.vy * DT;
+      pr.ttl -= DT;
+      if (pr.ttl <= 0 || Math.abs(pr.x) > 1.1 || Math.abs(pr.y) > 1.1) {
+        continue;
+      }
+      let hit = false;
+      if (pr.friendly) {
+        for (const e of this.enemies) {
+          if (Math.hypot(pr.x - e.x, pr.y - e.y) < e.radius + 0.02) {
+            e.hp -= 0.5;
+            hit = true;
+            reward += this.rw.hit;
+            break;
+          }
+        }
+      } else if (p.invuln <= 0 && Math.hypot(pr.x - p.x, pr.y - p.y) < 0.04) {
+        p.hp -= 0.2;
+        p.invuln = 0.3;
+        hit = true;
+        reward += this.rw.dmg;
+      }
+      if (!hit) nextProj.push(pr);
+    }
+    this.projectiles = nextProj;
+
+    // Remove defeated enemies
+    const aliveEnemies = [];
+    for (const e of this.enemies) {
+      if (e.hp <= 0) {
+        this.kills += 1;
+        this.score += 100;
+        reward += this.rw.kill;
+      } else {
+        aliveEnemies.push(e);
+      }
+    }
+    this.enemies = aliveEnemies;
+
+    // Star collection
+    const remainingStars = [];
+    for (const s of this.stars) {
+      if (Math.hypot(p.x - s.x, p.y - s.y) < s.radius + 0.04) {
+        this.starsCollected += 1;
+        this.score += 50;
+        reward += this.rw.star;
+      } else {
+        remainingStars.push(s);
+      }
+    }
+    this.stars = remainingStars;
+    if (this.stars.length < 2) {
+      this.spawnStars(3);
+    }
+
+    if (this.enemies.length === 0) {
+      this.wave += 1;
+      reward += 2.0;
+      this.spawnWave(this.wave);
+    }
+
+    const terminated = p.hp <= 0;
+    if (terminated) {
+      reward -= 2.0;
+    }
+    const truncated = this.stepCount >= MAX_STEPS;
+
+    const obs = this.buildObs();
+    return {
+      ...obs,
+      reward,
+      terminated,
+      truncated,
+      info: {
+        score: this.score,
+        wave: this.wave,
+        kills: this.kills,
+        stars: this.starsCollected,
+        step: this.stepCount,
+      },
+    };
+  }
+
+  buildObs() {
+    const p = this.player;
+    const ego = [
+      p.x,
+      p.y,
+      p.vx,
+      p.vy,
+      Math.cos(p.angle),
+      Math.sin(p.angle),
+      p.hp,
+      p.shield,
+      p.fireCd,
+      p.dashCd,
+      p.invuln,
+      p.ammo,
+      this.wave / 10,
+      this.stepCount / MAX_STEPS,
+      this.enemies.length / 16,
+      this.stars.length / 8,
+    ];
+
+    const raw = [];
+    for (const e of this.enemies) {
+      const dx = e.x - p.x;
+      const dy = e.y - p.y;
+      raw.push({
+        dist: Math.hypot(dx, dy),
+        vec: [dx, dy, e.vx, e.vy, 1, 0, e.hp, e.fireCd],
+      });
+    }
+    for (const pr of this.projectiles) {
+      if (pr.friendly) continue;
+      const dx = pr.x - p.x;
+      const dy = pr.y - p.y;
+      raw.push({
+        dist: Math.hypot(dx, dy),
+        vec: [dx, dy, pr.vx, pr.vy, 0, 1, pr.ttl, 0],
+      });
+    }
+    for (const s of this.stars) {
+      const dx = s.x - p.x;
+      const dy = s.y - p.y;
+      raw.push({
+        dist: Math.hypot(dx, dy),
+        vec: [dx, dy, 0, 0, -1, 0, 1.0, s.radius],
+      });
+    }
+    raw.sort((a, b) => a.dist - b.dist);
+
+    const entities = [];
+    const entity_mask = [];
+    for (let i = 0; i < MAX_ENTITIES; i += 1) {
+      if (i < raw.length) {
+        entities.push(raw[i].vec);
+        entity_mask.push(1.0);
+      } else {
+        entities.push([0, 0, 0, 0, 0, 0, 0, 0]);
+        entity_mask.push(0.0);
+      }
+    }
+    return { ego, entities, entity_mask };
+  }
+}
+
+const sim = new HeadlessStarEaterSim();
+const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
+
+rl.on('line', (line) => {
+  const trimmed = line.trim();
+  if (!trimmed) return;
+  try {
+    const msg = JSON.parse(trimmed);
+    if (msg.cmd === 'reset') {
+      const obs = sim.reset(Number(msg.seed ?? 42), String(msg.role ?? 'campaign'));
+      process.stdout.write(`${JSON.stringify(obs)}\n`);
+    } else if (msg.cmd === 'step') {
+      const res = sim.step(msg.action ?? {});
+      process.stdout.write(`${JSON.stringify(res)}\n`);
+    } else {
+      process.stdout.write(`${JSON.stringify({ error: `Unknown cmd: ${msg.cmd}` })}\n`);
+    }
+  } catch (err) {
+    process.stdout.write(
+      `${JSON.stringify({ error: err instanceof Error ? err.message : String(err) })}\n`
+    );
+  }
+});

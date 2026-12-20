@@ -3,6 +3,7 @@
 
 # Build output and test coverage
 /dist
+/dist-browser-test
 /coverage
 /test-results
 
@@ -17,3 +18,9 @@ npm-debug.log*
 *.log
 # Cloudflare Wrangler local state
 .wrangler/
+
+# Local AI models and BC trajectory exports
+#/public/models/
+#*.onnx
+#*.onnx.data
+#stareater_bc_trajectory*.jsonl
