@@ -84,7 +84,7 @@ The style folders now contain different media suited to each renderer:
 
 - `assets/images/styles/retro/`: pixel-art assets.
 - `assets/images/styles/modern/`: SVG collectable icons, inline-SVG player
-  and enemy art with sibling CSS path geometry, and style-local HUD icons.
+  and enemy art with embedded SVG path data and sibling CSS fill styles, plus style-local HUD icons.
 - `assets/images/styles/futuristic/`: prepared WebP/PNG/JPEG ship, collectable,
   HUD, VFX and background art.
 
@@ -112,8 +112,8 @@ user-supplied Modern SVGs or Futuristic prepared-image atlases.
 
 The manifest deliberately distinguishes file presence from runtime approval.
 Futuristic HUD atlases, collectables and most VFX still need runtime mapping
-and visual verification. Modern player/enemy SVGs with class-only paths must
-be inserted inline for their sibling CSS path geometry to apply. Modern
+and visual verification. Modern player/enemy SVGs must be inserted inline for
+sibling CSS fill styling to apply. Modern
 collectables have SVG files and mask CSS, but the canvas collectable renderer
 still needs its separate Modern SVG/CSS implementation.
 
