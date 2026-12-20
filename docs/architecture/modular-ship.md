@@ -1,8 +1,12 @@
 # Modular Ship Layer Sheet
 
-Status: placeholder mounts, built in v0.46.0 (prompt pack Stage 7), for
-the owner to approve. Rules: `docs/game-design-spec.md`, Section 20.6,
-and proposals P-16 and P-17.
+Status: implementation reference for the modular ship layer model. The
+mounts and draw order below describe the earlier Stage 7 implementation
+snapshot; verify current values against `js/modules/render/ship-mounts.ts`,
+`ship-layers.ts` and the shared presentation contract before changing code.
+Current owner-approved style contracts and audit status live in
+`docs/SHIP-ARCHITECTURE-HANDOVER.md`. Rules: `docs/game-design-spec.md`,
+Section 20.6, and proposals P-16 and P-17.
 
 ## 1. Layer Model
 
