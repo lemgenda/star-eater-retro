@@ -1,98 +1,67 @@
 # Style Asset Matrix
 
-What each presentation style can take from today's assets and what it
-must get new (owner decision D-01: Retro is the default, and today's
-art is the base of Modern). Until a style has its own file for an
-asset, it falls back to today's file (Stage 2), so every style is
-always complete.
+This matrix reflects the 2026-12-20 repository state and the rendering
+contracts recorded in `docs/SHIP-ARCHITECTURE-HANDOVER.md`. File presence
+is not the same as runtime integration or visual approval.
 
-Since v0.41.0 Retro and Futuristic have their own sprites for the
-player hull and decal, enemies, bosses, projectiles and collectables
-(made by `tooling/sprite-art/`, see `README.md`); the rows below show
-what each style needed before that.
+## Current asset coverage
 
-Since v0.48.0 (Stage 9) Retro is complete in code: the arena is drawn
-on one 2-unit pixel grid, so drawn shots, beams, exhaust, shield, aura,
-particles and the background grid are pixel art too, and its sprites are
-made at their drawn size on that grid (`python render.py OUT_DIR retro`).
-Dialogs and HUD use the Retro CSS theme, and sound effects are the
-synth's chip patches. Still on today's art, with briefs kept: the
-achievement badges (keep), the HUD icons (adapt), and the ship layer
-art, which the code draws until art exists.
+| Asset group | Retro | Modern | Futuristic |
+| --- | --- | --- | --- |
+| Player hull | Pixel-art/base presentation | SVG/CSS contract; player SVG exists | Prepared ship sheets under `futuristic/ships/player/` |
+| Ship modules | Retro canvas/pixel presentation | SVG or pure CSS only; current Canvas2D path is still open | Prepared sheet layers and module presentation; visual verification open |
+| Enemies | Retro sprite set | 4 archetype SVGs plus CSS path geometry; inline integration open | 16 prepared enemy variants under `futuristic/ships/enemies/`; runtime mapping open |
+| Bosses | Retro sprite set | 5 SVG/CSS boss shapes; inline integration open | 5 prepared boss sprites under `futuristic/ships/bosses/`; runtime mapping open |
+| Projectiles and beams | Retro presentation | SVG/CSS only; Canvas2D paths remain open | Prepared projectile/beam VFX exist; runtime mapping and visual review open |
+| Collectables | Retro art | 25 SVGs (23 gameplay kinds plus two extras); renderer integration open | 25 prepared sprites; renderer mapping open |
+| HUD icons | Branding icons / Retro treatment | 16 Modern HUD SVGs with style switching | 9 prepared HUD atlases; slicing and full HUD integration open |
+| Modal icons | No current modal image icons | No current modal image icons | Prepared dialog atlas exists; slicing and control mapping open |
+| Background | CSS starfield | CSS starfield; Modern art coverage remains open | Six base tiles plus Stars/Gasses/Galaxy parallax layers, generated per level |
+| VFX | Code/pixel presentation | SVG/CSS only; Canvas2D effects remain open | 52 prepared VFX sheets; frame/alpha/orientation review and integration open |
+| Typography | Retro pixel theme | Exo 2 theme | Exo 2 theme |
+| Sound | Synthesised chip patches | Synthesised audio | Synthesised audio |
 
-Since v0.49.0 (Stage 10) Modern has its own sprites for every object
-that was a generic icon (player hull and decal, enemies, bosses,
-projectiles, the six star and weapon collectables: 32 files,
-`python render.py OUT_DIR modern`), uses Exo 2 as its UI font, and gets
-rounded panels with a soft shadow. Its drawn collectables, badges,
-ship layers, background and explosions keep today's art or code, with
-briefs in `asset-generation-briefs.md`.
+## Futuristic background composition
 
-Since v0.53.0 Futuristic also uses the sandbox's four fixed player-ship PNG
-designs, each with top-down and banked views and six modular rows. The
-design is selected in the account profile and is not recoloured. The sheets
-are shared between the standalone sandbox and production renderer. The other
-49 Futuristic sprites (556 KiB) and the existing UI theme remain unchanged.
+Each level uses all six base scene tiles in a shuffled 3x2 grid. Every tile
+receives one of four Stars variants. Gasses and Galaxy objects independently
+appear on a random subset of one to six tiles, each with a randomly selected
+variant. The layer order is Stars (deepest/slowest), Gasses (middle) and
+Galaxy objects (top/fastest). Black-backed plates use screen blending.
 
-How a style gets its own art (since v0.40.0): put the file in
-`assets/images/styles/<style>/` under the logical id of the asset it
-replaces (`player-avatar.png` replaces `design/player-avatar.svg`).
-`js/modules/render/asset-registry.ts` loads it only while that style is
-active; every id without a style file keeps today's art. The style id
-lives in `shared/visual-styles.ts`, and `body[data-style]` names it for
-CSS tokens (`css/above-the-fold.css`). Each new file needs its manifest
-entry in the same change.
+The generator uses a separate seeded RNG derived from the run RNG state and
+level number, so it does not change simulation randomness. A level change or
+new run creates a new composition. Desktop/mobile browser screenshots are
+still required before visual sign-off.
 
-Key:
+## Shared assets
 
-- **keep:** use the file as it is.
-- **adapt:** restyle the existing file.
-- **new:** needs new art.
-- **code:** drawn or synthesised in code; the style supplies
-  parameters (colours, shapes, timing).
+The game and sandbox now use the same files under
+`assets/images/styles/`. The sandbox's duplicate `sandbox/assets/` tree
+has been removed on the integration branch. Player ship sheets are resolved
+from the same `data/ship-appearance.json` paths in production and sandbox.
 
-## Asset matrix
+## Modern asset structure
 
-- **Player hull and decal**
-  - Retro: new (pixel).
-  - Modern: adapt.
-  - Futuristic: fixed PNG sheet presets.
-- **Ship layers (5 x 10)**
-  - Retro: new; Modern: new; Futuristic: PNG sheet rows 1–6.
-- **Enemies (4 shapes)**
-  - Retro: new; Modern: adapt; Futuristic: new.
-- **Bosses (5)**
-  - Retro: new; Modern: adapt; Futuristic: new.
-- **Projectiles (3)**
-  - Retro: new; Modern: adapt; Futuristic: new.
-- **Collectables (17 + 6)**
-  - Retro: new; Modern: adapt, new 6; Futuristic: new.
-- **Achievement badges**
-  - Retro: keep; Modern: adapt; Futuristic: new.
-- **HUD icons (16)**
-  - Retro: adapt (pixel); Modern: keep; Futuristic: adapt.
-- **Branding and dialogs**
-  - Branding: keep in all styles; dialogs and HUD skin use CSS themes.
-- **Background**
-  - New in all three styles.
-- **Shots, beams, effects**
-  - Retro: code; Modern: code; Futuristic: code + frames.
-- **Exhaust, shield, aura**
-  - Retro: code (pixel); Modern: code; Futuristic: code + frames.
-- **UI font**
-  - Retro: keep; Modern: new; Futuristic: new.
-- **Sound effects (25)**
-  - Retro: adapt or keep; Modern: keep; Futuristic: new or keep.
-- **Music**
-  - Implemented in code for all three styles.
+- `modern/collectables/`: SVGs plus the mask stylesheet.
+- `modern/player-enemies/`: player/Santa and enemy/boss SVGs with sibling
+  CSS path geometry; class-only SVGs must be inserted inline.
+- `modern/hud/`: 16 style-local HUD icons.
+- Each folder has an SCSS authoring source and a checked-in CSS output where
+  required. Sass compilation is not part of the current build.
 
-Rules that hold in every style:
+## Remaining work
 
-- Enemy colour families (teal, silver, blue, pink) and the colour
-  rules in `data/enemies.json` stay, because colour tells the player
-  what an enemy is.
-- Hitboxes come from data, never from art size.
-- HUD text keeps 4.5:1 contrast and HUD graphics 3:1, and reduced
-  motion and the 3 flashes per second limit apply.
-- Ship parts in one style share one scale, one camera angle and one
-  mount table (Stage 7).
+- Finish the Modern SVG/CSS renderer path; the current production renderer
+  still draws ship modules, projectiles, beams and effects through Canvas2D.
+- Integrate Modern collectable SVGs and player/enemy inline SVGs into the
+  actual Modern game renderer.
+- Slice and integrate all Futuristic HUD atlas elements and controls.
+- Map Futuristic collectable sprites and prepared VFX/projectile sheets into
+  production presenters.
+- Complete binary-level checks for dimensions, alpha bounds, frame geometry,
+  orientation and edge continuity.
+- Capture production and sandbox screenshots across all styles and required
+  ranks/encounters before visual sign-off.
+- Resolve the 278 unrecorded licence/provenance entries.
+
