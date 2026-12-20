@@ -24,6 +24,14 @@ describe('Futuristic background layout', () => {
     for (const tile of layout) {
       expect(tile.gas === null || /^paralax-layer-gas-tile0[1-4]\.jpg$/u.test(tile.gas)).toBe(true);
       expect(tile.galaxy === null || /^paralax-layer-glaxy-object-tile-0[0-3]?\d?\.jpg$/u.test(tile.galaxy)).toBe(true);
+      expect(tile.object === null).toBe(tile.galaxy === null);
+      if (tile.object !== null) {
+        expect(['galaxy-objects1.png', 'galaxy-objects2.png']).toContain(tile.object.atlas);
+        expect(tile.object.column).toBeGreaterThanOrEqual(0);
+        expect(tile.object.column).toBeLessThan(3);
+        expect(tile.object.row).toBeGreaterThanOrEqual(0);
+        expect(tile.object.row).toBeLessThan(3);
+      }
     }
   });
 });

@@ -194,6 +194,17 @@ body:not(.reduced-motion) .star-layer-mid::before {
   transform: translate3d(calc(var(--px) * -25px), calc(var(--py) * -25px), 0);
 }
 
+.futuristic-tile-object {
+  position: absolute;
+  z-index: 2;
+  inset: -2%;
+  background-repeat: no-repeat;
+  background-size: 300% 300%;
+  opacity: 0.95;
+  transform: translate3d(calc(var(--px) * -25px), calc(var(--py) * -25px), 0);
+  will-change: transform;
+}
+
 body[data-style="futuristic"] .nebula,
 body[data-style="futuristic"] .star-layer {
   display: none;
