@@ -2,7 +2,7 @@
 
 # Asset Usage Map
 
-Runtime map snapshot: 2026-12-19. The file-level source of truth is
+Runtime map snapshot: 2026-12-20. The file-level source of truth is
 `asset-manifest.json`; this document describes what is actually loaded,
 what is only inventoried and what remains unverified.
 
@@ -31,41 +31,52 @@ what is only inventoried and what remains unverified.
 
 ### Generic style-specific sprite sets
 
-| Style | Direct files | Runtime folder |
+| Style | Runtime-specific IDs | Runtime source |
 | --- | ---: | --- |
 | Retro | 49 | `assets/images/styles/retro/` |
 | Modern | 32 | `assets/images/styles/modern/` |
-| Futuristic | 0 | `assets/images/styles/futuristic/` |
+| Futuristic | 44 | Nested enemy/boss and standard collectable artwork |
 
-The registry's Vite glob is direct-child only, not recursive. Modern's 32
-WebP files are still loaded today, but they are legacy raster assets and
-conflict with the approved Modern SVG/CSS-only contract. They must be
-replaced by Iconify SVG or pure CSS and removed from the active registry.
-Futuristic's zero direct files means generic Futuristic IDs currently fall
-back to the base sprite set; the nested Futuristic collection is not loaded
-by this registry.
+Modern's 32 WebP files are still loaded today, but they are legacy raster
+assets and conflict with the approved Modern SVG/CSS-only contract. They
+must be replaced by Iconify SVG or pure CSS and removed from the active
+registry. Futuristic maps 21 enemy/boss sprites and 23 standard collectables
+from explicit nested paths to their stable logical IDs. Other Futuristic
+logical IDs, including projectiles, still fall back to base art.
 
 ## Nested Futuristic Asset Collection
 
-- **Inventory:** 108 files, 65.76 MiB, under
-  `assets/images/styles/futuristic/`: 17 backgrounds, 17 HUD/radar and
-  supporting-extra files, and 74 ship/enemy/boss/projectile/effect files.
+- **Inventory:** 155 files, 67.57 MiB, under
+  `assets/images/styles/futuristic/`: 42 backgrounds/environment assets,
+  23 standard collectables, eight extras, nine HUD atlases and 73 ship,
+  enemy, boss and effect assets.
 - **Player sheets:** six top-down WebP sheets (Comet, Hunter, Shadow,
-  Striker, Thunder and seasonal Santa) are loaded by production and sandbox
-  from the same canonical directory. `data/ship-appearance.json` stores
-  paths under `ships/player/` and `ships/xmas/`.
-- **Production:** `js/modules/render/futuristic-ship-sheets.ts` resolves
-  `assets/images/styles/futuristic/ships/player/*.webp` and
-  `ships/xmas/*.webp`; the sheet layout is ten columns by six rows.
-- **Sandbox:** `sandbox/starship-sandbox.html` resolves the same configured
-  paths through `../assets/images/styles/futuristic/`. It retains a separate
-  processed-image cache and fallback path.
-- **Not yet mapped:** the remaining 102 files comprise 101 entries marked
-  `needs_review` and one exact duplicate. Background, HUD, extras,
-  enemy/boss, projectile and effect assets must each be traced to a real
-  consumer or explicitly classified as unused. The manifest does not imply
-  that they are loaded.
-- **Budget:** the current folder is 65.76 MiB, exceeding the legacy 1.5 MiB
+  Striker, Thunder and Santa) are loaded by production and sandbox from the
+  same canonical directory. `data/ship-appearance.json` stores paths under
+  `ships/player/` and `ships/xmas/`.
+- **Enemy and boss hulls:** 16 enemy variants and five boss sprites are
+  mapped to stable logical IDs in `js/modules/render/asset-registry.ts`.
+  `EntityPresenter` applies the top-down Futuristic orientation offset;
+  style-owned Futuristic artwork keeps its authored colour palette.
+- **Collectables:** the 23 standard gameplay collectables in
+  `data/game.json` map to `collectables/*.webp` through an explicit
+  allowlist. The two seasonal-only files are intentionally excluded pending
+  the event rules.
+- **Backgrounds:** `js/modules/ui/parallax.ts` composes six unique base
+  tiles on each level. The Stars layer covers every tile; Gas and Galaxy
+  Objects are independently assigned to one through six tiles. Two
+  spawnable-object atlases supply the Galaxy Objects layer.
+- **Production and sandbox ships:** `js/modules/render/futuristic-ship-sheets.ts`
+  and `sandbox/starship-sandbox.html` resolve the same configured chassis
+  paths. The sheet layout is ten columns by six rows.
+- **HUD:** `FuturisticHudAtlasRenderer` currently paints the primary
+  in-game frames, topbar controls and dialog frame artwork behind semantic
+  DOM. Fill masks, cooldown rings, power buttons and general modal controls
+  remain unintegrated; visual crop/layout validation is still in progress.
+- **Not yet mapped:** 78 Futuristic files remain marked `needs_review`.
+  They include additional backgrounds, extras, HUD sheets and nested VFX.
+  Their presence in the manifest does not imply production loading.
+- **Budget:** the current folder is 67.57 MiB, exceeding the legacy 1.5 MiB
   budget. Owner approval or a measured compression plan is required.
 
 ## Achievement Badge Icons
@@ -89,9 +100,9 @@ by this registry.
 - Modern's approved HUD is HTML/CSS with Iconify SVG icons; no raster art
   should be introduced.
 - Futuristic requires prepared image elements for every HUD component,
-  including buttons, meters, counters, panels and modal controls. The nested
-  Futuristic HUD assets are catalogued but not yet wired into the production
-  HUD.
+  including buttons, meters, counters, panels and modal controls. The primary
+  frame atlas, topbar controls and dialog frame are wired; fills, cooldowns,
+  power buttons and general modal controls remain open.
 - Branding files are referenced by document metadata, app UI and supporting
   account/legal surfaces. Their individual references are listed in the
   manifest. Decorative HUD images must retain accessible text labels.
