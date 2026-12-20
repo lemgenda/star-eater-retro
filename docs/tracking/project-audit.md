@@ -1,5 +1,9 @@
 # Star Eater Retro: Project Audit
 
+> Historical audit snapshot from 2026-12-13 (v0.30.1). Its measured values,
+> backlog and implementation status are not a current defect list. Use the
+> current design spec, data/registries and ship handover for present state.
+
 - **Audited branch:** `claude/all-merged` (v0.30.1, commit `1e06df0`),
   which is `main` (`21c91cb`) plus the v0.30.0 and v0.30.1 work.
 - **Audit date:** 2026-12-13.
