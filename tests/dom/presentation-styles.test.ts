@@ -90,7 +90,7 @@ describe('asset registry', () => {
     const futuristic = assetRegistry.ownIds('futuristic');
     const bossAndEnemyIds = drawn.filter((id) => id.startsWith('boss-') || id.startsWith('enemy-'));
     const collectableIds = futuristicFiles
-      .map((path) => path.replaceAll('\\\\', '/'))
+      .map((path) => path.replaceAll(String.fromCharCode(92), '/'))
       .filter((path) => path.includes('/collectables/') && path.endsWith('.webp'))
       .map((path) => `collectable-${path.split('/').at(-1)!.replace(/\.webp$/u, '').replaceAll('_', '-')}`);
     expect(collectableIds).toHaveLength(23);
