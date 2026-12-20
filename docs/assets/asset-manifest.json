@@ -11569,13 +11569,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/beam-shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 128,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 4398,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -11594,7 +11598,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×128 px, alpha channel present. Single horizontal beam strip. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-beam-shooter-vfx-vfx-beam-pink",
@@ -11873,13 +11877,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 128,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 4398,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -11898,7 +11906,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×128 px, alpha channel present. Single horizontal beam strip; binary-identical to beam-shooter blue beam. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-destroyer-vfx-vfx-beam-pink",
@@ -12017,13 +12025,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 19082,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -12042,7 +12054,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×256 px, alpha channel present. Single static blue electric projectile sprite. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-destroyer-vfx-vfx-proj-pink",
@@ -12481,13 +12493,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 19082,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -12506,7 +12522,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×256 px, alpha channel present. Single static blue electric projectile sprite; binary-identical to destroyer blue projectile. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-enemies-shooter-vfx-vfx-proj-pink",
@@ -12845,13 +12861,17 @@
       "category": "player-weapons",
       "subcategory": "vfx",
       "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 49010,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Repository asset update on main; source provenance requires confirmation.",
       "license": null,
@@ -12870,7 +12890,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "New image path. Inspect visual content, alpha, orientation, frame bounds, frame order and intended runtime role before integrating or repairing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×1280 px, alpha channel present. Ten horizontal player-beam strips stacked vertically; each row is 256×128 px. Level/variant selection semantics remain unverified. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-player-vfx-vfx-blaster",
@@ -12881,13 +12901,17 @@
       "category": "player-weapons",
       "subcategory": "ships/player/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 3538,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -12906,7 +12930,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×256 px, alpha channel present. Single static player blaster projectile sprite. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-player-vfx-vfx-ion-burst",
@@ -12917,13 +12941,17 @@
       "category": "player-weapons",
       "subcategory": "ships/player/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 323214,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -12942,7 +12970,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 3072×512 px, alpha channel present. Six expanding ion-burst stages arranged horizontally; individual crop widths vary. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified."
     },
     {
       "id": "images-images-styles-futuristic-ships-vfx-beams-vfx-beam-alien",
@@ -14317,13 +14345,17 @@
       "category": "player-weapons",
       "subcategory": "ships/xmas/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 65644,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -14342,7 +14374,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×1280 px, alpha channel present. Ten horizontal seasonal green beam strips stacked vertically; each row is 256×128 px. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-xmas-vfx-vfx-xmas-beam-red",
@@ -14353,13 +14385,17 @@
       "category": "player-weapons",
       "subcategory": "ships/xmas/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 71742,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -14378,7 +14414,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×1280 px, alpha channel present. Ten horizontal seasonal red beam strips stacked vertically; each row is 256×128 px. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-xmas-vfx-vfx-xmas-present-projectile",
@@ -14389,13 +14425,17 @@
       "category": "player-weapons",
       "subcategory": "ships/xmas/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 14046,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -14414,7 +14454,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 256×256 px, alpha channel present. Single static seasonal present projectile sprite. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified."
     },
     {
       "id": "images.futuristic.ships-xmas-vfx-vfx-xmas-wreath-burst",
@@ -14425,13 +14465,17 @@
       "category": "player-weapons",
       "subcategory": "ships/xmas/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 378372,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the repository in commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator/source not recorded.",
       "license": null,
@@ -14450,7 +14494,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original creator, source, licence, dimensions, transparency, animation metadata and runtime usage have not yet been verified. Main image binary changed; pixel dimensions, alpha bounds, orientation and animation/frame layout require fresh inspection before runtime slicing."
+      "notes": "Binary header and visual layout inspected: WebP, 3072×512 px, alpha channel present. Six seasonal wreath-burst stages arranged horizontally; individual crop widths vary. Exact stage crop bounds, playback rate, runtime trigger and source/licence remain unverified."
     },
     {
       "id": "asset.images-styles-modern-background-tiled-background-layer-extension-tile-01-webp",
