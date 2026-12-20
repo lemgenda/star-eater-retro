@@ -41,6 +41,7 @@ describe('Futuristic HUD atlas presentation', () => {
     expect(renderer).toContain("'hud-stars-item': FUTURISTIC_HUD_ATLAS.stars");
     expect(renderer).not.toContain("'hud-lives-item': FUTURISTIC_HUD_ATLAS.level");
     expect(renderer).not.toContain("'hud-stars-item': FUTURISTIC_HUD_ATLAS.goldScore");
+    expect(renderer).toContain("'hud-combo-item': FUTURISTIC_HUD_ATLAS.score");
   });
 
   it('draws dialogs and topbar independently of the game HUD layout', () => {
@@ -55,6 +56,7 @@ describe('Futuristic HUD atlas presentation', () => {
     expect(css).toContain('width: 100%;');
     expect(css).toContain('justify-content: space-between;');
     expect(css).toContain('max-width: 5rem;');
+    expect(css).toContain('padding-left: 3rem;');
   });
 
   it('keeps atlas canvases non-interactive and behind semantic controls', () => {
