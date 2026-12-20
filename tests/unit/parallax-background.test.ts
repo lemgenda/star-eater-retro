@@ -6,7 +6,7 @@ describe('Futuristic background layout', () => {
     const layout = generateBackgroundLayout(() => 0.5);
     expect(layout).toHaveLength(6);
     expect(new Set(layout.map((tile) => tile.base)).size).toBe(6);
-    for (const tile of layout) expect(tile.stars).toMatch(/^paralax-layer-stars-tile0[1-4]\.jpg$/u);
+    for (const tile of layout) expect(tile.stars).toMatch(/^paralax-layer-stars-tile0[1-4]\.webp$/u);
   });
 
   it('assigns Gasses and Galaxy Objects to at least one and at most six cells', () => {
@@ -22,8 +22,8 @@ describe('Futuristic background layout', () => {
   it('uses only the four prepared variants for each optional layer', () => {
     const layout = generateBackgroundLayout(() => 0.73);
     for (const tile of layout) {
-      expect(tile.gas === null || /^paralax-layer-gas-tile0[1-4]\.jpg$/u.test(tile.gas)).toBe(true);
-      expect(tile.galaxy === null || /^paralax-layer-glaxy-object-tile-0[0-3]?\d?\.jpg$/u.test(tile.galaxy)).toBe(true);
+      expect(tile.gas === null || /^paralax-layer-gas-tile0[1-4]\.webp$/u.test(tile.gas)).toBe(true);
+      expect(tile.galaxy === null || /^paralax-layer-glaxy-object-tile-0[0-3]?\d?\.webp$/u.test(tile.galaxy)).toBe(true);
       expect(tile.object === null).toBe(tile.galaxy === null);
       if (tile.object !== null) {
         expect(['galaxy-objects1.png', 'galaxy-objects2.png']).toContain(tile.object.atlas);
