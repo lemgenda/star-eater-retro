@@ -89,13 +89,11 @@ describe('asset registry', () => {
     expect([...futuristic].sort()).toEqual(bossAndEnemyIds.sort());
   });
 
-  it('gives modern its own art for every sprite that was a generic icon, and the decal on its hull (Stage 10)', () => {
-    const own = new Set(assetRegistry.ownIds('modern'));
-    const icons = assetRegistry
-      .ids()
-      .filter((id) => /^(player|enemy|boss|projectile)-/u.test(id) || /^collectable-(gold|green|blue|purple)-star$|^collectable-(red-rocket|azure-bomb)$/u.test(id));
-    expect(icons).toHaveLength(32);
-    expect([...own].sort()).toEqual(icons.sort());
+  it('keeps Modern free of prepared raster sprites and resolves its objects to vector base art', async () => {
+    expect(assetRegistry.ownIds('modern')).toEqual([]);
+    const modern = await assetRegistry.resolve('modern');
+    expect([...modern.keys()].sort()).toEqual([...assetRegistry.ids()].sort());
+    expect([...modern.values()].every((url) => url.endsWith('.svg'))).toBe(true);
   });
 
   it('starts on the default style', () => {
