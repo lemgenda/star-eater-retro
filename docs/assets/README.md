@@ -33,7 +33,7 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-384 files, 69.93 MiB (files under `assets/`; the sandbox ship sheets are
+375 files, 42.54 MiB (files under `assets/`; the sandbox ship sheets are
 maintained separately).
 
 | Category | Files | Notes |
@@ -43,39 +43,36 @@ maintained separately).
 | Collectibles | 52 | |
 | Menus and modals | 42 | |
 | HUD and gameplay UI | 25 | |
-| Enemy weapons | 22 | |
-| Bosses | 20 | |
-| Animation and particle definitions | 18 | |
-| Backgrounds and environments | 17 | |
+| Bosses | 23 | |
+| Enemy weapons | 21 | |
+| Player weapons | 13 | |
+| Animation and particle definitions | 14 | |
 | Player ship | 12 | |
+| Backgrounds and environments | 11 | |
 | Fonts | 9 | |
-| Other media | 8 | |
-| Player weapons | 7 | |
 | Explosions and impacts | 6 | |
 | Branding | 4 | |
-| Projectiles | 3 | |
+| Projectiles | 4 | |
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
 | active | 268 | Loaded and shown or played |
-| needs_review | 79 | Runtime use not yet verified |
+| needs_review | 72 | Runtime use not yet verified |
 | referenced | 32 | See the manifest |
 | unused | 2 | See the manifest |
-| duplicate | 3 | Exact duplicate content; retained pending owner review |
+| duplicate | 1 | Exact duplicate content; retained pending owner review |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 215 | Owner verification required |
+| Not recorded | 206 | Owner verification required |
 | project-owned | 116 | See the manifest |
 | CC-BY-4.0 | 44 | See the manifest |
 | OFL-1.1 | 9 | See the manifest |
 
-The manifest marks all 215 files with unrecorded provenance/licensing
+The manifest marks all 206 files with unrecorded provenance/licensing
 as `needs-licence`. This is a clearance status, not a finding that the
 files infringe anyone's rights. See `asset-licensing.md` for the
 separate owner actions.
-
-The `assets/` manifest now includes the complete 108-file nested Futuristic inventory. Paths and byte sizes are recorded. The nine HUD PNGs have confirmed dimensions and alpha channels plus broad atlas-role descriptions; their coordinate maps and runtime integration remain open. The other 99 new files still need dimensions, transparency/animation metadata, runtime-use and provenance review. The six configured Futuristic player/Xmas chassis sheets are loaded from `assets/images/styles/futuristic/ships/` by production and sandbox; byte-identical copies remain under `sandbox/assets/` pending cleanup. Music is synthesised; no music file exists.
 
 ## Style Art
 
