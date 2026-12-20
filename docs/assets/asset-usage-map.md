@@ -13,11 +13,12 @@ present in the repository.
 - `AssetRegistry` maps style assets by logical filename and
   `SpriteCache.load(style)` resolves the selected style with per-ID fallback
   to the base design art.
-- The current Vite style globs in `js/modules/render/asset-registry.ts` are
-  root-only (`styles/<style>/*`). They do not recurse into the new
-  `collectables/`, `player-enemies/`, `hud/`, `ships/` or
-  `background/` folders. Nested assets therefore require explicit runtime
-  integration; their presence does not mean they are loaded by SpriteCache.
+- The generic Vite style globs in `js/modules/render/asset-registry.ts`
+  remain root-only (`styles/<style>/*`). Futuristic collectables are loaded
+  through a separate explicit nested-folder alias map. Modern collectables,
+  Modern player/enemy art, Futuristic HUD atlases, nested boss/enemy sprites
+  and most VFX still require their own runtime integration; their presence
+  does not mean they are loaded by SpriteCache.
 - SpriteCache rasterizes loaded SVGs into Canvas2D. That path is not an
   acceptable final renderer for the Modern contract, which requires inline
   SVG or CSS for Modern game objects and ship components.
