@@ -37,11 +37,11 @@ The registry resolves these folders only for the active visual style:
 | Style | Generic registry files | Runtime folder / status |
 | --- | ---: | --- |
 | Retro | 49 | `assets/images/styles/retro/` |
-| Modern | 32 | `assets/images/styles/modern/` |
+| Modern | 0 | Vector base SVGs; legacy 32-WebP pack retained for review only |
 | Futuristic | 21 | 5 boss and 16 enemy WebP sprites are mapped from nested paths to logical IDs; other IDs fall back |
 
 The generic registry uses logical IDs to replace base sprites one asset at a
-time. Retro and Modern use top-level files. The 49 former top-level Futuristic
+time. Retro uses top-level files. Modern deliberately loads no style-owned raster files; its 32 legacy WebPs are inventory-only and fall back to vector base SVGs. The 49 former top-level Futuristic
 logical-ID sprites were removed in commit `60775342`; 5 nested boss images and
 16 nested enemy images are now mapped explicitly to their `data/*.json` sprite
 IDs. Other Futuristic logical IDs (including projectiles and collectables)
