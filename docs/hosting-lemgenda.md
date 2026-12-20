@@ -1,5 +1,9 @@
 # Hosting on lemgenda.hr
 
+> Operational runbook. Before executing a step, verify the live Cloudflare,
+> cPanel, Worker, D1 and mailbox configuration; the commands and values below
+> are not a substitute for checking current provider state.
+
 The game is served by the cPanel site at
 `https://lemgenda.hr/merry-fucking-xmas/`. The API stays a Cloudflare
 Worker with its D1 database and answers on the same site at
