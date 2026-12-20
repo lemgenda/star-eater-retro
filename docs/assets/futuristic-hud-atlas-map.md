@@ -156,5 +156,6 @@ but still need pixel-boundary verification against the source PNG.
 Primary HUD frames, topbar controls and the large dialog frame are
 partially integrated. Aspect-safe frame scaling and responsive telemetry
 wrapping are implemented. The latest browser validation is still in
-progress; fills, cooldowns, power buttons and general UI controls remain open. Production/sandbox parity for the ship assets is tracked
-separately from these gameplay HUD atlases.
+progress; fills, cooldowns, power buttons and general UI controls remain
+open. Production/sandbox parity for ship assets is tracked separately from
+these gameplay HUD atlases.
