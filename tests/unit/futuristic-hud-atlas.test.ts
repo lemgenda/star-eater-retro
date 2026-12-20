@@ -49,6 +49,13 @@ describe('Futuristic HUD atlas presentation', () => {
     expect(draw.indexOf('this.#drawTopbar()')).toBeLessThan(draw.indexOf('const width = this.#root.clientWidth'));
   });
 
+  it('reflows live telemetry into non-overlapping responsive grid cells', () => {
+    expect(css).toContain('grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr))');
+    expect(css).toContain('width: 100%;');
+    expect(css).toContain('justify-content: space-between;');
+    expect(css).toContain('max-width: 5rem;');
+  });
+
   it('keeps atlas canvases non-interactive and behind semantic controls', () => {
     expect(renderer).toContain("setAttribute('aria-hidden', 'true')");
     expect(css).toContain('pointer-events: none');
