@@ -101,7 +101,7 @@ cascade layers. A gamepad is optional (Gamepad API).
   Futuristic selection requires Ace access.
   - **Invariants & Config**: The Futuristic production renderer and
     standalone sandbox share the checked-in sprite sheets in
-    `sandbox/assets/`. The sandbox now loads those sheets automatically and
+    `assets/images/styles/futuristic/ships/`. The sandbox loads those same shared sheets and
     retains manual upload overrides. Ship movement, hitboxes and simulation
     remain unchanged.
   - **Status**: `ACTIVE`
