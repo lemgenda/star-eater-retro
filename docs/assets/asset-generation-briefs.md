@@ -19,12 +19,11 @@ Rules for active raster-art briefs (Retro/Futuristic where applicable):
 ## Modern 2D — current contract and legacy assets
 
 The 32 WebP files under `assets/images/styles/modern/` are a legacy Stage 10
-raster pack and are still mapped by the generic registry. They are not
-compliant with the current owner-approved Modern contract: all ship
-components and game objects must use Iconify SVG or pure CSS, with no
-additional raster images. The custom hull SVG, canvas module painters and
-canvas-drawn effects also need review against that contract. Replacing these
-paths is an open A1 task; do not add or commission more Modern raster art.
+raster pack retained for review. The current generic registry deliberately
+registers no Modern raster sprite pack; Modern game objects resolve to the
+base SVG art. The custom hull SVG, canvas module painters and canvas-drawn
+effects still need review against the owner-approved Modern contract. Do not
+add or commission more Modern raster art.
 
 ### Superseded Stage 10 raster briefs — historical only
 
@@ -75,26 +74,22 @@ Each is a single top-down WebP sheet with ten upgrade columns and six
 modular rows. Production and sandbox load them from
 `assets/images/styles/futuristic/ships/player/` and `ships/xmas/`.
 Byte-identical copies remain under `sandbox/assets/`.
-The 49 former top-level generic Futuristic sprites were removed in commit
-`60775342`, so generic entities now fall back to base SVGs. A separate
-99-file nested inventory was added under `assets/images/styles/futuristic/`
-(38.37 MiB: PNG/JPEG/WebP backgrounds, HUD, extras, ship art and VFX).
-The six player/Xmas chassis sheets are now used by production and sandbox.
-The other 72 nested images have no discovered gameplay references. Their
-source, licence, dimensions, transparency, animation metadata and intended
-mappings remain under review. The previous 1.5 MiB art-pack budget is still
-recorded, and the new inventory exceeds it by approximately 43.8×. Do not
-mark the new art integrated or F-3/F-4/F-5/F-6 complete based on file presence
-alone.
+The former 49 top-level generic Futuristic sprites were removed in commit
+`60775342`. The current nested inventory contains 99 files under
+`assets/images/styles/futuristic/` (38.37 MiB). Six player/Xmas chassis sheets
+and 21 boss/enemy sprites are integrated; the other 72 images remain outside
+runtime presentation. The 1.5 MiB art-pack budget remains the recorded owner
+decision and the full inventory exceeds it substantially. Do not mark an
+asset integrated or a brief complete based on file presence alone.
 
 |Id|Placeholder today|Brief|
 |---|---|---|
 |Player hull and fixed design|Five standard plus Santa 10×6 WebP sheets in `assets/images/styles/futuristic/ships/`|F-1 integrated; verify owner-approved visual output|
 |Modular ship layers|Six rows, ten tiers per design|F-2 integrated; verify mounts and all ranks|
 |`enemy-*`, `boss-*`|21 nested WebP sprites mapped to game-data logical IDs|F-3 integrated in source; browser visual review and colour-family validation remain open|
-|Explosions|Six nested WebP files exist; frame metadata unknown|F-4 not integrated; inspect frame layout, timing and reduce-motion behavior|
-|Skill effects|Nested boss/enemy/player VFX files exist; not referenced|F-5 not integrated; classify major vs small transient effects and wire with tests|
-|Background|17 nested background images exist; not referenced|F-6 not integrated; inspect atlas layouts, compression, contrast and loading budget|
+|Explosions|Explosion/VFX WebP files exist in the nested inventory; frame metadata needs verification|F-4 not integrated; inspect frame layout, timing and reduced-motion behavior|
+|Skill effects|Nested boss/enemy/player VFX files exist; the 52 VFX files are not integrated|F-5 not integrated; classify major vs small transient effects and wire with tests|
+|Background and spawnable objects|11 nested background/spawnable-object images exist; not integrated|F-6 not integrated; inspect layouts, compression, contrast and loading budget|
 <!-- markdownlint-enable MD013 -->
 
 - **F-1, hull.** Implemented as five standard designs plus seasonal Santa
@@ -106,21 +101,19 @@ alone.
   visual tiers. The renderer maps the run's component/mastery state to
   the row and column. The ship mount table remains a shared anchor model;
   final visual alignment still requires owner review against approved art.
-- **F-3, enemies and bosses.** The new nested inventory contains enemy and
-  boss WebP art, but the current generic registry does not load it and no
-  runtime references were found. Map file names to actual `data/` entity
-  IDs, preserve colour-family semantics and wire each asset to the production
-  and sandbox presenters before marking this brief integrated.
-- **F-4, explosions.** Six explosion WebP files now exist under
-  `ships/vfx/explosions/`, but their frame count, dimensions and animation
-  timing are unverified. Inspect the files before assuming they are flipbooks;
-  then implement the correct frame extraction, 83 ms timing and Reduce Motion
-  behavior only if their actual layout supports it.
-- **F-5, skill effects.** New nested boss/enemy/player VFX assets are present,
-  but their actual frame layouts and effect mappings are unverified. Major or
-  complex effects must use prepared WebP sheets; small transient effects may
-  remain CSS/code-generated. Preserve projectile readability and test the
-  complete effect lifecycle.
+- **F-3, enemies and bosses.** Five boss and 16 enemy WebP sprites from the
+  nested inventory are mapped to logical IDs by the generic Futuristic
+  registry. Source integration is present; browser review of facing, scale,
+  colour-family semantics and production/sandbox parity remains required.
+- **F-4, explosions.** Explosion WebP files are present in the nested VFX
+  inventory but are not integrated. Inspect actual dimensions, frame count,
+  frame order and transparency before implementing extraction or timing;
+  preserve reduced-motion behavior and do not assume a flipbook layout.
+- **F-5, skill effects.** The 52 nested boss/enemy/player VFX files remain
+  outside runtime presentation. Verify their actual frame layouts and effect
+  mappings. Major or complex effects must use prepared WebP sheets; small
+  transient effects may remain CSS/code-generated. Preserve projectile
+  readability and test the complete effect lifecycle.
 - **F-6, background.** A dark deep-space plate, 1280 x 720 and 2560 x
   1440, whose brightest point stays darker than the brightest star of
   the dimmed starfield, so nothing reaches projectile brightness.
