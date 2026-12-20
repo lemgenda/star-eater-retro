@@ -39,7 +39,7 @@ function applyHudIcons(root: HTMLElement, style: VisualStyleId): void {
     if (file === undefined) continue;
     image.src =
       style === 'modern'
-        ? `assets/images/styles/modern/hud/${icon}.svg`
+        ? `assets/images/styles/modern/hud/${file}`
         : `assets/images/branding/${file}`;
   }
 }
