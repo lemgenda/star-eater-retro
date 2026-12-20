@@ -16,8 +16,8 @@ export class SpriteCache {
   readonly #registry: AssetRegistry;
   readonly #images = new Map<string, HTMLImageElement>();
   readonly #tinted = new Map<string, HTMLCanvasElement>();
-  /** Sprites drawn from the style's own shaded art rather than the base art. */
-  #shaded = new Set<string>();
+  /** Logical IDs with a style-owned sprite rather than the base fallback. */
+  #styleOwned = new Set<string>();
   #style: VisualStyleId = DEFAULT_VISUAL_STYLE;
 
   constructor(registry: AssetRegistry = assetRegistry) {
@@ -35,7 +35,7 @@ export class SpriteCache {
     this.#images.clear();
     this.#tinted.clear();
     this.#style = style;
-    this.#shaded = new Set(this.#registry.ownIds(style));
+    this.#styleOwned = new Set(this.#registry.ownIds(style));
     await Promise.all(
       [...urls].map(async ([name, url]) => {
         const img = new Image();
@@ -58,7 +58,7 @@ export class SpriteCache {
    */
   get(name: string, color: string, size: number): HTMLCanvasElement | null {
     const px = Math.max(4, Math.round(size / (pixelGridOf(this.#style) ?? 1)));
-    const precolouredFuturistic = this.#style === 'futuristic' && this.#shaded.has(name);
+    const precolouredFuturistic = this.#style === 'futuristic' && this.#style === 'futuristic' && this.#styleOwned.has(name);
     const key = `${name}|${precolouredFuturistic ? 'source' : color}|${px}`;
     const hit = this.#tinted.get(key);
     if (hit !== undefined) return hit;
@@ -78,7 +78,7 @@ export class SpriteCache {
     ctx.drawImage(img, x, y, w, h);
     if (!precolouredFuturistic) {
       ctx.fillStyle = color;
-      if (this.#shaded.has(name)) {
+      if (this.#styleOwned.has(name)) {
         ctx.globalCompositeOperation = 'multiply';
         ctx.fillRect(0, 0, px, px);
         ctx.globalCompositeOperation = 'destination-in';
