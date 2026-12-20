@@ -21,6 +21,12 @@ body[data-style="futuristic"] {
 }
 
 body[data-style="futuristic"] .modal h2 {
+  margin: calc(clamp(1rem, 3vw, 2rem) * -1);
+  margin-bottom: 0;
+  padding: 0.9rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid rgb(0 229 255 / 45%);
+  background: linear-gradient(90deg, rgb(0 229 255 / 14%), rgb(0 229 255 / 3%) 70%, transparent);
+  color: #a7f6ff;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.09em;
