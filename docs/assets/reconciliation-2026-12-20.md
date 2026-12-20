@@ -6,7 +6,7 @@
 
 - Image SSOT: repository `assets/images/`; current `main` is the authoritative image baseline, as confirmed by the owner.
 - Main baseline: `3e49c240e95f746a92d6a93b812a04b049e37ca1`.
-- A1 integration head at this update: `dc267969ec0cbd8e4c1b074e4569ec882d1258ba`.
+- A1 integration head at this update: `6df771c402556e91f80bfccf4d79eb7b82f7acda`.
 - Main is an ancestor of A1; A1 is 190 commits ahead and zero behind.
 - The current image trees contain 395 files each, with zero missing paths and zero differing image blobs.
 - The full `assets/` tree contains 479 files (37.07 MiB). The reconciled manifest has 479 unique entries, zero missing paths, zero stale paths, zero duplicate IDs, zero missing usage-reference targets and zero file-size mismatches.

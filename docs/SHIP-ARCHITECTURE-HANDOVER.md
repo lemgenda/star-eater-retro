@@ -9,7 +9,7 @@
 
 ## 1. Current repository state
 
-**A1 branch:** `audit/a1-runtime-completion`, current reconciled head `dc267969ec0cbd8e4c1b074e4569ec882d1258ba`. Current `main` baseline is `3e49c240e95f746a92d6a93b812a04b049e37ca1`; main is an ancestor, and A1 is 190 commits ahead / zero behind. The owner-confirmed image SSOT is `main:assets/images/`: both trees contain 395 image files with zero missing paths and zero differing blobs.
+**A1 branch:** `audit/a1-runtime-completion`, current reconciled head `6df771c402556e91f80bfccf4d79eb7b82f7acda`. Current `main` baseline is `3e49c240e95f746a92d6a93b812a04b049e37ca1`; main is an ancestor, and A1 is 190 commits ahead / zero behind. The owner-confirmed image SSOT is `main:assets/images/`: both trees contain 395 image files with zero missing paths and zero differing blobs.
 
 The canonical `assets/` tree now contains 479 files (37.07 MiB). The reconciled manifest has 479 entries and matches all current asset paths and byte sizes exactly. The Futuristic directory contains 161 files (32.63 MiB): 77 have verified runtime mappings and 84 remain under review. The generic registry maps 21 enemy/boss hulls and 23 standard collectables; the separate player-sheet loader covers six player/Xmas chassis; the background compositor uses 25 tiles and two spawnable-object atlases. Modern intentionally registers no style-owned raster sprites (`modern: {}`).
 
