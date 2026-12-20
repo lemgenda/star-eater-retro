@@ -1,8 +1,7 @@
 /**
- * Futuristic 3D (prompt pack Stage 11): the style pack stays within its
- * size budget and loads only when an Ace shows it, combat stays readable
- * against the dimmed starfield, and the ship's mount points sit on the
- * hull every style draws.
+ * Futuristic 3D: the nested asset inventory and active payload are measured
+ * against the recorded budget; combat readability and ship mount placement
+ * remain regression-tested across the style's rendering paths.
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,56 +10,54 @@ import { describe, expect, it } from 'vitest';
 import { stylesFor, TIERS } from '../../shared/accounts-contract.ts';
 import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
 import { PROJECTILE_COLORS } from '../../js/modules/render/fire-presenter.ts';
+import { enemySpriteRotation } from '../../js/modules/render/entity-presenter.ts';
 import { MOUNT_TABLES } from '../../js/modules/render/ship-mounts.ts';
 import { assetRegistry } from '../../js/modules/render/asset-registry.ts';
 
 const ROOT = process.cwd();
 const read = (...path: string[]): string => readFileSync(join(ROOT, ...path), 'utf8');
-const spriteCache = read('js', 'modules', 'render', 'sprite-cache.ts');
 
 /** The Futuristic pack budget agreed in the Stage 11 report (docs/assets/futuristic-art-direction.md). */
-const LEGACY_FUTURISTIC_BUDGET_BYTES = 1.5 * 1024 * 1024;
-
-function filesBelow(directory: string): string[] {
-  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(directory, entry.name);
-    return entry.isDirectory() ? filesBelow(path) : [path];
-  });
-}
+const FUTURISTIC_BUDGET_BYTES = 1.5 * 1024 * 1024;
 
 describe('the Futuristic style pack', () => {
-  it('counts the complete nested pack against the legacy 1.5 MiB budget', () => {
+  it('recursively inventories every nested Futuristic file and measures the active payload', () => {
     const dir = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
-    const files = filesBelow(dir);
-    const total = files.reduce((sum, file) => sum + statSync(file).size, 0);
+    const walk = (folder: string): string[] => readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
+      const path = join(folder, entry.name);
+      return entry.isDirectory() ? walk(path) : [path];
+    });
+    const files = walk(dir);
     const manifest = JSON.parse(read('docs', 'assets', 'asset-manifest.json')) as {
-      assets: { path: string; fileSize: number }[];
+      assets: { path: string; fileSize: number; usageStatus: string }[];
     };
     const entries = manifest.assets.filter((asset) => asset.path.startsWith('assets/images/styles/futuristic/'));
-    expect(files).toHaveLength(entries.length);
-    expect(total).toBe(entries.reduce((sum, asset) => sum + asset.fileSize, 0));
-    // The full 67+ MiB pack still exceeds the legacy limit; do not silently
-    // treat the top-level directory metadata as the whole pack size.
-    expect(total).toBeGreaterThan(LEGACY_FUTURISTIC_BUDGET_BYTES);
+    const relativePaths = files.map((file) => file.slice(ROOT.length + 1).replaceAll('\\', '/')).sort();
+    expect(entries).toHaveLength(161);
+    expect(relativePaths).toEqual(entries.map((asset) => asset.path).sort());
+    const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0);
+    expect(totalBytes).toBe(entries.reduce((sum, asset) => sum + asset.fileSize, 0));
+    const active = entries.filter((asset) => asset.usageStatus === 'active');
+    expect(active).toHaveLength(77);
+    const activeBytes = active.reduce((sum, asset) => sum + asset.fileSize, 0);
+    expect(activeBytes).toBeGreaterThan(FUTURISTIC_BUDGET_BYTES);
   });
 
-  it('is loaded on demand, and only Ace and above may show it', () => {
+  it.todo('Bring the integrated Futuristic payload back under 1.5 MiB or record an owner-approved budget change.');
+
+  it('loads Futuristic gameplay sprites from nested paths on demand, and only Ace and above may show the style', () => {
     const registry = read('js', 'modules', 'render', 'asset-registry.ts');
-    expect(registry).toContain("'../../../assets/images/styles/futuristic/ships/enemies/*/*.webp'");
-    expect(registry).toContain("'../../../assets/images/styles/futuristic/ships/bosses/*/*.webp'");
-    expect(registry).toContain("'../../../assets/images/styles/futuristic/collectables/*.webp'");
-    expect(registry.match(/futuristicAsset\('\.\.\/\.\.\/\.\.\/assets\/images\/styles\/futuristic\/ships\/(?:enemies|bosses)\//gu)).toHaveLength(21);
-    expect(registry).toContain('futuristic: { ...futuristicFiles, ...futuristicEnemyAndBossSprites, ...futuristicCollectableSprites }');
+    const glob = /const futuristicShipFiles = import\.meta\.glob<string>\([^)]*\)/su.exec(registry)?.[0] ?? '';
+    expect(glob).toContain('styles/futuristic/ships/{bosses,enemies}/*/*.webp');
+    expect(glob).not.toContain('eager');
+    const sheets = read('js', 'modules', 'render', 'futuristic-ship-sheets.ts');
+    expect(sheets).toContain('styles/futuristic/ships/player/*.webp');
+    expect(sheets).toContain('styles/futuristic/ships/xmas/*.webp');
+    expect(sheets).toContain('eager: true');
     expect(TIERS.filter((tier) => stylesFor(tier).includes('futuristic'))).toEqual(['ace', 'moderator', 'admin']);
   });
 
-  it('preserves the authored palette of Futuristic style-owned sprites', () => {
-    expect(spriteCache).toContain("this.#style === 'futuristic' && this.#styleOwned.has(name)");
-    expect(spriteCache).toContain("precolouredFuturistic ? 'source' : color");
-    expect(spriteCache).toContain('if (!precolouredFuturistic)');
-  });
-
-  it('resolves every configured Futuristic collectable and excludes the two seasonal-only assets', async () => {
+  it('resolves all 23 standard Futuristic collectables and excludes the two seasonal-only assets', async () => {
     const game = JSON.parse(read('data', 'game.json')) as {
       collectables: { kinds: Record<string, { sprite: string }> };
     };
@@ -76,7 +73,7 @@ describe('the Futuristic style pack', () => {
     expect(own.has('collectable-nick-changer-token')).toBe(false);
   });
 
-  it('resolves every configured Futuristic enemy and boss sprite to its own nested artwork', async () => {
+  it('resolves all 16 enemy variants and five boss hulls to nested Futuristic artwork', async () => {
     const resolved = await assetRegistry.resolve('futuristic');
     const expected = [
       'enemy-rammer-teal', 'enemy-rammer-silver', 'enemy-rammer-blue', 'enemy-rammer-pink',
@@ -85,10 +82,18 @@ describe('the Futuristic style pack', () => {
       'enemy-destroyer-teal', 'enemy-destroyer-silver', 'enemy-destroyer-blue', 'enemy-destroyer-pink',
       'boss-meteor-commander', 'boss-skull-reaper', 'boss-the-machine', 'boss-biohazard-titan', 'boss-cosmic-horror',
     ];
+    const own = new Set(assetRegistry.ownIds('futuristic'));
     for (const id of expected) {
-      expect(resolved.has(id), id).toBe(true);
+      expect(own.has(id), id).toBe(true);
       expect(resolved.get(id), id).toMatch(/^https?:|^data:|^\/|^assets\//u);
     }
+  });
+
+  it('preserves the authored palette of Futuristic style-owned sprites while tinting base fallbacks', () => {
+    const spriteCache = read('js', 'modules', 'render', 'sprite-cache.ts');
+    expect(spriteCache).toContain("this.#style === 'futuristic' && this.#styleOwned.has(name)");
+    expect(spriteCache).toContain("precolouredFuturistic ? 'source' : color");
+    expect(spriteCache).toContain('if (!precolouredFuturistic)');
   });
 });
 
@@ -103,6 +108,15 @@ function luminance(hex: string): number {
 
 const contrast = (a: number, b: number): number => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 const grey = (level: number): string => `#${Math.round(Math.min(1, level) * 255).toString(16).padStart(2, '0').repeat(3)}`;
+
+describe('Futuristic enemy avatar orientation', () => {
+  it('uses the downward-facing source-art basis without changing simulation headings', () => {
+    expect(enemySpriteRotation(0, 'futuristic')).toBeCloseTo(-Math.PI / 2);
+    expect(enemySpriteRotation(Math.PI / 2, 'futuristic')).toBeCloseTo(0);
+    expect(enemySpriteRotation(0, 'modern')).toBe(0);
+    expect(enemySpriteRotation(0, 'retro')).toBe(0);
+  });
+});
 
 describe('combat readability in Futuristic', () => {
   const starfield = read('css', 'components', 'starfield.css');
