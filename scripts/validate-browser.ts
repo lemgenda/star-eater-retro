@@ -445,12 +445,16 @@ async function sandbox(browser: Browser): Promise<void> {
     // Use the starter single-nose beam for deterministic centre-line obstacle probes;
     // the sandbox's default rank-10 dual beams originate at the separated wing tips.
     await setUpgrade('6. Beam Weapon', 'beamDmg', '1');
+    await setUpgrade('4. Core Ship Modules', 'hull', '5');
     await openAccordion('4. Showcase & Enemy Drones');
     // The sandbox starts three hostile drones automatically. Remove them before
     // checking full-health shield opacity so their attacks cannot deplete the
     // shield while the browser gate samples the live canvas.
     await page.locator('#clearDroneBtn').click();
     await page.locator('#resetShipBtn').click();
+    // Reset clears the one-time beam unlock; restore it after the reset while
+    // retaining Hull level 5 so Alt can activate the player beam in the trace.
+    await page.locator('#beamUnlocked').check();
 
     // Exercise live circle/rectangle/band occlusion and telegraph/expired pass-through
     // against the real canvas frame loop. The sandbox exposes only this focused
