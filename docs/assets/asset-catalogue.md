@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**503 files · 47526.3 KiB total.**
+**462 files · 36368.4 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -35,15 +35,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 | --- | --- | ---: | --- | --- | --- |
 | `assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects1.png` | 1024 × 1024 | 2255.2 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects2.png` | 1024 × 1024 | 2298.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/background/tiled/background-layer-central-tile.jpg` | 1024 × 1024 | 705.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile1.jpg` | 1024 × 1024 | 704.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile2.jpg` | 1024 × 1024 | 674.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile3.jpg` | 1024 × 1024 | 676.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile4.jpg` | 1024 × 1024 | 713.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/background/tiled/paralax-layer-planets-tile1.png` | 1024 × 1024 | 1499.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/background/tiled/paralax-layer-planets-tile2.png` | 1024 × 1024 | 1913.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile1.png` | 1024 × 1024 | 2498.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile2.png` | 1024 × 1024 | 1617.6 KiB | Not recorded | needs_review | needs-licence |
 
 ## Bosses
 
@@ -64,11 +55,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 | `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_orbital_strike.webp` | not measured | 342.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/skull-reaper/skull-reaper.webp` | not measured | 31.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/the-machine/the-machine.webp` | not measured | 32.9 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/boss-biohazard-titan.webp` | 192 × 192 | 11.4 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/boss-cosmic-horror.webp` | 192 × 192 | 12.4 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/boss-meteor-commander.webp` | 192 × 192 | 7.7 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/boss-skull-reaper.webp` | 192 × 192 | 9.3 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/boss-the-machine.webp` | 192 × 192 | 4.7 KiB | project-owned | needs_review | keep |
 | `assets/images/styles/retro/boss-biohazard-titan.png` | 65 × 65 | 1.1 KiB | project-owned | active | keep |
 | `assets/images/styles/retro/boss-cosmic-horror.png` | 80 × 80 | 1.6 KiB | project-owned | active | keep |
 | `assets/images/styles/retro/boss-meteor-commander.png` | 48 × 48 | 0.7 KiB | project-owned | active | keep |
@@ -115,12 +101,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 | `assets/images/design/collectable-star-energy.svg` | 640 × 640 | 0.3 KiB | project-owned | active | keep |
 | `assets/images/design/collectable-structural-element.svg` | 640 × 640 | 0.4 KiB | project-owned | active | keep |
 | `assets/images/design/collectable-welding-set.svg` | 640 × 640 | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/modern/collectable-azure-bomb.webp` | 128 × 128 | 4.9 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/collectable-blue-star.webp` | 128 × 128 | 4.6 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/collectable-gold-star.webp` | 128 × 128 | 4.6 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/collectable-green-star.webp` | 128 × 128 | 4.6 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/collectable-purple-star.webp` | 128 × 128 | 4.6 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/collectable-red-rocket.webp` | 128 × 128 | 3.7 KiB | project-owned | needs_review | keep |
 | `assets/images/styles/retro/collectable-alien-laser.png` | 17 × 17 | 0.2 KiB | project-owned | active | keep |
 | `assets/images/styles/retro/collectable-ammo-storage.png` | 17 × 17 | 0.2 KiB | project-owned | active | keep |
 | `assets/images/styles/retro/collectable-armour-plate.png` | 17 × 17 | 0.2 KiB | project-owned | active | keep |
@@ -183,22 +163,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 | `assets/images/styles/futuristic/ships/enemies/shooter/pink-shooter.webp` | not measured | 8.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/shooter/silver-shooter.webp` | not measured | 9.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/shooter/teal-shooter.webp` | not measured | 7.8 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/enemy-beam-shooter-blue.webp` | 128 × 128 | 3.1 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/enemy-beam-shooter-pink.webp` | 128 × 128 | 3.1 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/enemy-beam-shooter-silver.webp` | 128 × 128 | 3.1 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/enemy-beam-shooter-teal.webp` | 128 × 128 | 3.1 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/enemy-destroyer-blue.webp` | 128 × 128 | 3.5 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/enemy-destroyer-pink.webp` | 128 × 128 | 3.5 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/enemy-destroyer-silver.webp` | 128 × 128 | 3.5 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/enemy-destroyer-teal.webp` | 128 × 128 | 3.5 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/enemy-rammer-blue.webp` | 128 × 128 | 5.0 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/enemy-rammer-pink.webp` | 128 × 128 | 5.0 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/enemy-rammer-silver.webp` | 128 × 128 | 5.0 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/enemy-rammer-teal.webp` | 128 × 128 | 5.0 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/enemy-shooter-blue.webp` | 128 × 128 | 4.0 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/enemy-shooter-pink.webp` | 128 × 128 | 4.0 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/enemy-shooter-silver.webp` | 128 × 128 | 4.0 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/enemy-shooter-teal.webp` | 128 × 128 | 4.0 KiB | project-owned | needs_review | keep |
 | `assets/images/styles/retro/enemy-beam-shooter-blue.png` | 15 × 15 | 0.2 KiB | project-owned | active | keep |
 | `assets/images/styles/retro/enemy-beam-shooter-pink.png` | 15 × 15 | 0.2 KiB | project-owned | active | keep |
 | `assets/images/styles/retro/enemy-beam-shooter-silver.png` | 16 × 16 | 0.2 KiB | project-owned | active | keep |
@@ -237,9 +201,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 | `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_blue.webp` | not measured | 18.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_pink.webp` | not measured | 4.7 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_silver.webp` | not measured | 6.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/projectile-big-meteor.webp` | 128 × 128 | 5.1 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/projectile-burst.webp` | 128 × 128 | 5.6 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/projectile-meteor.webp` | 128 × 128 | 4.1 KiB | project-owned | needs_review | keep |
 | `assets/images/styles/retro/projectile-big-meteor.png` | 26 × 26 | 0.4 KiB | project-owned | active | keep |
 | `assets/images/styles/retro/projectile-burst.png` | 10 × 10 | 0.2 KiB | project-owned | active | keep |
 | `assets/images/styles/retro/projectile-meteor.png` | 14 × 14 | 0.2 KiB | project-owned | active | keep |
@@ -368,8 +329,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 | `assets/images/styles/futuristic/ships/player/striker_topdown.webp` | 1279 × 768 | 140.9 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/player/thunder_topdown.webp` | 1279 × 768 | 117.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/xmas/santa_topdown.webp` | 1750 × 1098 | 738.4 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/player-avatar.webp` | 128 × 128 | 4.0 KiB | project-owned | needs_review | keep |
-| `assets/images/styles/modern/player-decal.webp` | 128 × 128 | 1.2 KiB | project-owned | needs_review | keep |
 | `assets/images/styles/retro/player-avatar.png` | 24 × 24 | 0.3 KiB | project-owned | active | keep |
 | `assets/images/styles/retro/player-decal.png` | 24 × 24 | 0.2 KiB | project-owned | active | keep |
 
