@@ -1,9 +1,8 @@
 /*
- * Futuristic 3D style (prompt pack Stage 11): pre-rendered sprites, the
- * Exo 2 UI font (css/components/font-exo-2.css), near-square panels with
- * a cyan edge glow, and a dimmed starfield. Combat stays readable: the
- * brightest star, at its brightest twinkle, stays darker than every
- * projectile (docs/assets/futuristic-art-direction.md).
+ * Futuristic 3D style: Exo 2 UI, high-contrast cyan instrumentation,
+ * squared technical panels and a dimmed starfield. The semantic DOM HUD
+ * remains the accessible source of live values and controls; this layer
+ * gives those same values the Futuristic visual treatment.
  */
 :root:has(> body[data-style="futuristic"]) {
   font-size: 125%;
@@ -12,6 +11,12 @@
 body[data-style="futuristic"] {
   --font-ui: "Exo 2", system-ui, "Segoe UI", roboto, sans-serif;
   --radius: 2px;
+  --accent: #00e5ff;
+  --accent-ink: #031016;
+  --focus: #a7f6ff;
+  --surface: #07131d;
+  --surface-2: #102633;
+  --muted: #9ab9c5;
   --style-frame-shadow: 0 0 0 1px rgb(0 229 255 / 35%), 0 0 1.25rem rgb(0 229 255 / 22%);
 }
 
@@ -23,4 +28,121 @@ body[data-style="futuristic"] .modal h2 {
 
 body[data-style="futuristic"] .starfield {
   filter: brightness(0.4);
+}
+
+/* Live instrumentation: keep every value in the existing semantic DOM. */
+body[data-style="futuristic"] .topbar {
+  border-bottom: 1px solid rgb(0 229 255 / 45%);
+  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 45%);
+}
+
+body[data-style="futuristic"] .brand,
+body[data-style="futuristic"] .topbar-best {
+  color: var(--accent);
+}
+
+body[data-style="futuristic"] .icon-button {
+  border-color: rgb(0 229 255 / 55%);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px rgb(0 229 255 / 12%);
+}
+
+body[data-style="futuristic"] .hud {
+  gap: 0.4rem;
+}
+
+body[data-style="futuristic"] .hud-item {
+  min-height: 2rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid rgb(0 229 255 / 28%);
+  background: rgb(4 17 27 / 88%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 3%);
+  font-size: 0.75rem;
+}
+
+body[data-style="futuristic"] .hud-label {
+  color: #9ab9c5;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+body[data-style="futuristic"] .hud-value {
+  color: #f0fbff;
+  font-weight: 700;
+  text-shadow: 0 0 0.45rem rgb(0 229 255 / 35%);
+}
+
+body[data-style="futuristic"] .hud-meter {
+  accent-color: var(--accent);
+}
+
+body[data-style="futuristic"] .powers {
+  gap: 0.4rem;
+}
+
+body[data-style="futuristic"] .power {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.55rem;
+  border-width: 1px;
+  border-color: rgb(0 229 255 / 28%);
+  background: rgb(4 17 27 / 88%);
+  font-size: 0.7rem;
+}
+
+body[data-style="futuristic"] .power[data-status="ready"],
+body[data-style="futuristic"] .power[data-status="passive"] {
+  border-color: rgb(0 229 255 / 75%);
+}
+
+body[data-style="futuristic"] .power[data-status="active"] {
+  border-color: var(--accent);
+  background: #103341;
+  box-shadow: inset 0 0 0 1px rgb(0 229 255 / 25%), 0 0 0.75rem rgb(0 229 255 / 18%);
+}
+
+body[data-style="futuristic"] .boss-bar {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgb(0 229 255 / 35%);
+  background: rgb(4 17 27 / 92%);
+}
+
+body[data-style="futuristic"] .boss-name {
+  color: #ff8296;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body[data-style="futuristic"] .boss-progress {
+  border-width: 1px;
+  border-radius: 0;
+}
+
+body[data-style="futuristic"] .arena {
+  border-color: rgb(0 229 255 / 42%);
+  box-shadow: inset 0 0 1.25rem rgb(0 229 255 / 7%), 0 0 1rem rgb(0 229 255 / 12%);
+}
+
+body[data-style="futuristic"] .notice {
+  border-color: var(--accent);
+  background: rgb(4 17 27 / 96%);
+  box-shadow: var(--style-frame-shadow);
+}
+
+@media (width <= 30rem) {
+  body[data-style="futuristic"] .hud {
+    gap: 0.25rem;
+  }
+
+  body[data-style="futuristic"] .hud-item {
+    min-height: 1.75rem;
+    padding-inline: 0.35rem;
+    font-size: 0.65rem;
+  }
+
+  body[data-style="futuristic"] .power {
+    min-height: 2rem;
+    padding-inline: 0.35rem;
+  }
 }
