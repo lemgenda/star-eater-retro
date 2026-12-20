@@ -225,11 +225,11 @@ Generated 2026-12-20 from `asset-manifest.json`.
 | `assets/images/design/boss-meteor-commander.svg` | 1839 | CC-BY-4.0 | active | modern |
 | `assets/images/design/boss-skull-reaper.svg` | 876 | CC-BY-4.0 | active | modern |
 | `assets/images/design/boss-the-machine.svg` | 1382 | CC-BY-4.0 | active | modern |
-| `assets/images/styles/futuristic/ships/bosses/biohazard-titan/biohazard-titan.webp` | 32886 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/cosmic-horror.webp` | 41798 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp` | 29410 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/bosses/skull-reaper/skull-reaper.webp` | 32378 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/bosses/the-machine/the-machine.webp` | 33738 | not recorded | needs_review | futuristic |
+| `assets/images/styles/futuristic/ships/bosses/biohazard-titan/biohazard-titan.webp` | 32886 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/cosmic-horror.webp` | 41798 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp` | 29410 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/bosses/skull-reaper/skull-reaper.webp` | 32378 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/bosses/the-machine/the-machine.webp` | 33738 | not recorded | active | futuristic |
 | `assets/images/styles/modern/player-enemies/biohazard-titan.css` | 2833 | project-owned | referenced | modern |
 | `assets/images/styles/modern/player-enemies/biohazard-titan.svg` | 120 | not recorded | needs_review | modern |
 | `assets/images/styles/modern/player-enemies/cosmic-horror.css` | 1352 | project-owned | referenced | modern |
@@ -373,22 +373,22 @@ Generated 2026-12-20 from `asset-manifest.json`.
 | `assets/images/design/enemy-shooter-pink.svg` | 964 | CC-BY-4.0 | active | modern |
 | `assets/images/design/enemy-shooter-silver.svg` | 964 | CC-BY-4.0 | active | modern |
 | `assets/images/design/enemy-shooter-teal.svg` | 964 | CC-BY-4.0 | active | modern |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/blue-beam-shooter.webp` | 9790 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/pink-beam-shooter.webp` | 9296 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/silver-beam-shooter.webp` | 10540 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/teal-beam-shooter.webp` | 9534 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/blue-destroyer.webp` | 7790 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/pink-destroyer.webp` | 7594 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/silver-destroyer.webp` | 8038 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/teal-destroyer.webp` | 7470 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/enemies/rammer/blue-rammer.webp` | 8872 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/enemies/rammer/pink-rammer.webp` | 8660 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/enemies/rammer/silver-rammer.webp` | 9670 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/enemies/rammer/teal-rammer.webp` | 8800 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/enemies/shooter/blue-shooter.webp` | 7996 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/enemies/shooter/pink-shooter.webp` | 8300 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/enemies/shooter/silver-shooter.webp` | 9410 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/enemies/shooter/teal-shooter.webp` | 8030 | not recorded | needs_review | futuristic |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/blue-beam-shooter.webp` | 9790 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/pink-beam-shooter.webp` | 9296 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/silver-beam-shooter.webp` | 10540 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/teal-beam-shooter.webp` | 9534 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/blue-destroyer.webp` | 7790 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/pink-destroyer.webp` | 7594 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/silver-destroyer.webp` | 8038 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/teal-destroyer.webp` | 7470 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/enemies/rammer/blue-rammer.webp` | 8872 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/enemies/rammer/pink-rammer.webp` | 8660 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/enemies/rammer/silver-rammer.webp` | 9670 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/enemies/rammer/teal-rammer.webp` | 8800 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/enemies/shooter/blue-shooter.webp` | 7996 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/enemies/shooter/pink-shooter.webp` | 8300 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/enemies/shooter/silver-shooter.webp` | 9410 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/enemies/shooter/teal-shooter.webp` | 8030 | not recorded | active | futuristic |
 | `assets/images/styles/modern/player-enemies/_player-enemies.scss` | 360 | project-owned | referenced | modern |
 | `assets/images/styles/modern/player-enemies/beam-shooter.css` | 604 | project-owned | referenced | modern |
 | `assets/images/styles/modern/player-enemies/beam-shooter.svg` | 120 | not recorded | needs_review | modern |
@@ -424,12 +424,12 @@ Generated 2026-12-20 from `asset-manifest.json`.
 | --- | ---: | --- | --- | --- |
 | `assets/images/design/player-avatar.svg` | 960 | CC-BY-4.0 | active | modern |
 | `assets/images/design/player-decal.svg` | 196 | project-owned | active | modern |
-| `assets/images/styles/futuristic/ships/player/comet_topdown.webp` | 109652 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/ships/player/hunter_topdown.webp` | 113698 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/ships/player/shadow_topdown.webp` | 137498 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/ships/player/striker_topdown.webp` | 144326 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/ships/player/thunder_topdown.webp` | 120348 | not recorded | referenced | futuristic |
-| `assets/images/styles/futuristic/ships/xmas/santa_topdown.webp` | 756088 | not recorded | needs_review | futuristic |
+| `assets/images/styles/futuristic/ships/player/comet_topdown.webp` | 109652 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/player/hunter_topdown.webp` | 113698 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/player/shadow_topdown.webp` | 137498 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/player/striker_topdown.webp` | 144326 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/player/thunder_topdown.webp` | 120348 | not recorded | active | futuristic |
+| `assets/images/styles/futuristic/ships/xmas/santa_topdown.webp` | 756088 | not recorded | active | futuristic |
 | `assets/images/styles/modern/player-enemies/player-ship.svg` | 3600 | not recorded | needs_review | modern |
 | `assets/images/styles/modern/player-enemies/santa.svg` | 22529 | not recorded | active | modern |
 | `assets/images/styles/retro/player-avatar.png` | 333 | project-owned | active | retro |
