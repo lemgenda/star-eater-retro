@@ -12,6 +12,38 @@ import { AccountsError } from '../accounts/api-transport.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { SpriteCache } from '../render/sprite-cache.ts';
 
+const HUD_ICON_FILES: Readonly<Record<string, string>> = {
+  highscore: 'hud-top-highscore.svg',
+  pause: 'hud-controls-pause.svg',
+  'sound-on': 'hud-controls-sound-on.svg',
+  'sound-off': 'hud-controls-sound-off.svg',
+  score: 'hud-player-score.svg',
+  level: 'hud-player-level.svg',
+  life: 'hud-player-life.svg',
+  shield: 'hud-player-shield.svg',
+  star: 'hud-top-star.svg',
+  ammo: 'hud-player-ammo.svg',
+  'nose-beam': 'hud-player-nose-beam.svg',
+  'star-power': 'hud-player-star-power.svg',
+  radar: 'hud-player-radar.svg',
+  'ion-pulse': 'hud-player-ion-pulse.svg',
+  'endless-mode': 'hud-player-endless-mode.svg',
+  'star-blaster': 'hud-player-star-blaster.svg',
+};
+
+function applyHudIcons(root: HTMLElement, style: VisualStyleId): void {
+  for (const image of root.querySelectorAll<HTMLImageElement>('img[data-style-icon]')) {
+    const icon = image.dataset['styleIcon'];
+    if (icon === undefined) continue;
+    const file = HUD_ICON_FILES[icon];
+    if (file === undefined) continue;
+    image.src =
+      style === 'modern'
+        ? `assets/images/styles/modern/hud/${icon}.svg`
+        : `assets/images/branding/${file}`;
+  }
+}
+
 export interface StylePresenterOptions {
   readonly sprites: Pick<SpriteCache, 'style' | 'load'>;
   /** Carries `data-style` for the CSS theme (spec 20.1). */
@@ -109,6 +141,7 @@ export class StylePresenter {
         this.#loaded = style;
       }
       this.#o.root.dataset['style'] = style;
+      applyHudIcons(this.#o.root, style);
       this.#o.shown?.(style);
     });
     this.#queue = next.catch((error: unknown) => {
