@@ -493,11 +493,24 @@ async function sandbox(browser: Browser): Promise<void> {
         });
       }
       await page.keyboard.press('Alt');
-      await page.waitForFunction((expected) => {
-        const debug = (window as unknown as { __sandboxBeamPreviewDebug?: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
-        return debug?.segments.some((segment) => segment.blocker === expected
-          && (expected !== null || Math.hypot(segment.to.x - segment.from.x, segment.to.y - segment.from.y) > 140)) === true;
-      }, expectedBlocker, { timeout: 5000 });
+      try {
+        await page.waitForFunction((expected) => {
+          const debug = (window as unknown as { __sandboxBeamPreviewDebug?: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
+          return debug?.segments.some((segment) => segment.blocker === expected
+            && (expected !== null || Math.hypot(segment.to.x - segment.from.x, segment.to.y - segment.from.y) > 140)) === true;
+        }, expectedBlocker, { timeout: 5000 });
+      } catch (error) {
+        const diagnostic = await page.evaluate(() => {
+          const debug = (window as unknown as { __sandboxBeamPreviewDebug?: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
+          return debug === undefined ? null : {
+            beamOn: debug.ship.beamOn,
+            angle: debug.ship.angle,
+            ship: { x: debug.ship.x, y: debug.ship.y },
+            segments: debug.segments.slice(-3),
+          };
+        });
+        throw new Error(`beam preview ${type}/${state}/${gap} expected blocker ${String(expectedBlocker)}; live trace: ${JSON.stringify(diagnostic)}`, { cause: error });
+      }
       const trace = await page.evaluate(() => {
         const debug = (window as unknown as { __sandboxBeamPreviewDebug: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
         const segment = debug.segments.at(-1);
