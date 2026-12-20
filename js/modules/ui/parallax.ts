@@ -29,6 +29,7 @@ export class Parallax {
     const style = this.#root.ownerDocument.body.dataset['style'];
     if (style === 'futuristic') {
       if (newRun) this.#sceneLevel = -1;
+      if (this.#scene !== null) this.#scene.hidden = false;
       if (this.#sceneLevel !== world.run.level) this.#showFuturisticScene(world.run.level, world.rng.state);
     } else if (this.#scene !== null) {
       this.#scene.hidden = true;
