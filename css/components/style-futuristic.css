@@ -22,7 +22,6 @@ body[data-style="futuristic"] {
 
 body[data-style="futuristic"] .modal h2 {
   font-weight: 700;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
   letter-spacing: 0.09em;
   text-shadow: 0 0 0.8rem rgb(0 229 255 / 25%);
