@@ -32,9 +32,10 @@ and style-contract gaps rather than repeating every asset row.
   families retain separate logical paths pending runtime/owner review; do
   not consolidate by hash alone.
 - The 16 base enemy SVGs represent four silhouettes in four colour families.
-  `SpriteCache` tints sprites, but the colour families carry gameplay
-  meaning in the data. A future consolidation must preserve those logical
-  IDs and verify tinting and fallback behaviour across styles.
+  `SpriteCache` tints base sprites and shaded Retro/Modern art. Futuristic
+  style-owned variants are pre-coloured and bypass tinting. A future
+  consolidation must preserve those logical IDs and verify fallback
+  behaviour across styles.
 
 ## Generic Registry and Nested Futuristic Assets
 
