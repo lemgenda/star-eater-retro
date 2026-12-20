@@ -90,7 +90,8 @@ describe('asset registry', () => {
     expect(modernCss).toContain('assets/images/styles/modern/hud/hud.css');
     expect(modernCss).toContain('assets/images/styles/modern/player-enemies/player-enemies.css');
     const collectableCss = readFileSync(join(modern, 'collectables', 'collectables-icons.css'), 'utf8');
-    expect([...collectableCss.matchAll(/url\(/gu)]).toHaveLength(25);
+    const collectableUrls = [...collectableCss.matchAll(/url\(["']?\.\/([^"')]+)["']?\)/gu)].map((match) => match[1]);
+    expect(new Set(collectableUrls)).toHaveLength(25);
     const presenter = readFileSync(join(ROOT, 'js', 'modules', 'app', 'style-presenter.ts'), 'utf8');
     expect(presenter).toContain('assets/images/styles/modern/hud/');
     const index = readFileSync(join(ROOT, 'index.html'), 'utf8');
