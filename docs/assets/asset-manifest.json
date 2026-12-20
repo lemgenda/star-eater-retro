@@ -9146,8 +9146,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9160,7 +9164,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.ammo-storage.webp",
@@ -9182,8 +9186,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9196,7 +9204,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.armour-plate.webp",
@@ -9218,8 +9226,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9232,7 +9244,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.azure-bomb.webp",
@@ -9254,8 +9266,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9268,7 +9284,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.battery-bank.webp",
@@ -9290,8 +9306,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9304,7 +9324,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.battery-pack.webp",
@@ -9326,8 +9346,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9340,7 +9364,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.blue-star.webp",
@@ -9362,8 +9386,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9376,7 +9404,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.bullet-pack.webp",
@@ -9398,8 +9426,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9412,7 +9444,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.bullet.webp",
@@ -9434,8 +9466,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9448,7 +9484,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.engine-parts.webp",
@@ -9470,8 +9506,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9484,7 +9524,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.gold-star.webp",
@@ -9506,8 +9546,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9520,7 +9564,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.green-star.webp",
@@ -9542,8 +9586,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9556,7 +9604,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.hull-plate.webp",
@@ -9578,8 +9626,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9592,7 +9644,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.load-token.webp",
@@ -9614,8 +9666,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9628,7 +9684,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.nick-changer-token.webp",
@@ -9722,8 +9778,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9736,7 +9796,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.red-rocket.webp",
@@ -9758,8 +9818,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9772,7 +9836,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.save-token.webp",
@@ -9794,8 +9858,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9808,7 +9876,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.shield-generator.webp",
@@ -9830,8 +9898,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9844,7 +9916,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.shield-upgrade.webp",
@@ -9866,8 +9938,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9880,7 +9956,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.star-blaster.webp",
@@ -9902,8 +9978,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9916,7 +9996,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.star-energy.webp",
@@ -9938,8 +10018,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9952,7 +10036,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.structural-element.webp",
@@ -9974,8 +10058,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9988,7 +10076,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.collectables.welding-set.webp",
@@ -10010,8 +10098,12 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/collectable-painter.ts",
+        "js/modules/render/sprite-cache.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10024,7 +10116,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Mapped to the gameplay collectable sprite ID and rendered from prepared Futuristic art. Source/licence provenance still requires owner review."
     },
     {
       "id": "images.styles.futuristic.hud.hud-dialogs-labeled.png",
