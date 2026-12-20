@@ -31,7 +31,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/styles/futuristic/ships/player/vfx/vfx_beam.webp` | — | 259.3 KiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/ships/player/vfx/vfx_beam.webp` | — | 259.3 KiB | Not recorded | unused | needs licence |
 | `assets/images/styles/futuristic/ships/player/vfx/vfx_blaster.webp` | — | 98.1 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_beam_green.webp` | — | 231.5 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_beam_red.webp` | — | 226.8 KiB | Not recorded | needs review | needs licence |
@@ -151,9 +151,9 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 | `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_ray.webp` | — | 198.3 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_reality_warp.webp` | — | 116.2 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_void_blast.webp` | — | 204.8 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_big_meteor_split_topdown.webp` | — | 256.8 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_meteor_spread_topdown.webp` | — | 189.8 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_orbital_strike_topdown.webp` | — | 156.3 KiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_big_meteor_split_topdown.webp` | — | 256.8 KiB | Not recorded | unused | needs licence |
+| `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_meteor_spread_topdown.webp` | — | 189.8 KiB | Not recorded | unused | needs licence |
+| `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_orbital_strike_topdown.webp` | — | 156.3 KiB | Not recorded | unused | needs licence |
 | `assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_death_spiral.webp` | — | 375.8 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_reaper_sweep_beam.webp` | — | 281.7 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_skull_barrage.webp` | — | 295.5 KiB | Not recorded | needs review | needs licence |
@@ -191,7 +191,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 | `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_blue.webp` | — | 159.9 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_pink.webp` | — | 112.4 KiB | Not recorded | needs review | needs licence |
 | `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_silver.webp` | — | 103.9 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_tieal.webp` | — | 98.1 KiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_tieal.webp` | — | 98.1 KiB | Not recorded | unused | needs licence |
 
 ## Collectibles
 
