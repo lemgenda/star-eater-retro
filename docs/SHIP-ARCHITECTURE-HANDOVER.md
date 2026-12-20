@@ -9,9 +9,9 @@
 
 ## 1. Current repository state
 
-**A1 branch status — verified 2026-12-20:** latest head `bc06f02a6971801d8f4da454475c90133097eb76` passed exact-head push CI [#50560318990](https://github.com/lemgenda/star-eater-retro/actions/runs/50560318990) and PR CI [#50560322232](https://github.com/lemgenda/star-eater-retro/actions/runs/50560322232). The branch's asset reconciliation records 375 tracked files under `assets/`, including 99 nested Futuristic images; the 375-entry manifest has zero missing paths, stale paths or size mismatches. Of the 99 Futuristic images, 27 are integrated ship/boss/enemy sprites and 72 remain outside runtime presentation (52 VFX, nine HUD atlases and 11 background/spawnable-object images). PR #171 remains draft. Green CI validates this head's tests and build, not the outstanding rendering-contract, asset-integrity, runtime-parity or visual-evidence requirements.
+**A1 status — verified 2026-12-20:** PR #171 (A1 baseline) and PR #172 (shared style assets and randomized Futuristic backgrounds) are merged. Current `main` is `46698a7df11821514da704531b3d92e10e24d8a3`; the 479-entry asset manifest matches the tracked tree. The merged Futuristic parallax runtime composes six cells from 13 base tiles, with Stars on every cell and randomized Gasses/Galaxy Objects subsets. This closes background-tile wiring only; A1's HUD, VFX, asset-integrity, parity and visual-evidence requirements remain open.
 
-- **Current `main`:** `3d57d00a4670840192b3e9f3679a5b5565743760` (verified from the live branch ref on 2026-12-20).
+- **Current `main`:** `46698a7df11821514da704531b3d92e10e24d8a3` (verified after PR #172 merge).
 - **Latest merged PR:** [PR #170](https://github.com/lemgenda/star-eater-retro/pull/170), `docs: record initial A1 cross-style runtime matrix`; subsequent image cleanup is commit `a4f3a7037626e56f84343e97e5074da450df00ff`.
 - **PR #169 exact-head validation:** initial checks failed at `a1c74c4a49b52407a616f2eb026853f37b506cc3` on Markdown ordered-list lint; corrected at `9807194e9435edcbec4a18b341aeec1d0c77b8df`, then merged.
 - **PR #169 merge:** `769f53b1d29ad8f0fb542f0251912a5f836b3124`.
@@ -19,7 +19,7 @@
 - **Latest `main` push validation:** Pages [#50451559970](https://github.com/lemgenda/star-eater-retro/actions/runs/50451559970) and cPanel [#50451559980](https://github.com/lemgenda/star-eater-retro/actions/runs/50451559980) failed on `60775342ba3e12f34d6666b23191f76fa9374cfa`; `npm run check` exposed the obsolete generic Futuristic registry expectation and the manifest's 49 stale/108 missing asset paths. The current A1 branch addresses those inventory/test failures; exact-head CI is still required.
 - **Current audit phase:** P1-A — production/sandbox runtime and weapon parity. P1-A remains open. P1-B, P2, P3 and P4 are not the active workstream.
 - **Immediate next task:** P1-A / Workstream A / item 1 remains open. Continue closing the source-level rendering-contract gaps in both production and sandbox: Modern Canvas2D ship/projectile/beam/effect paths, Retro canvas-first HUD coverage, and Futuristic prepared-image HUD/effect/object coverage. Do not start item 2 until item 1 is closed with implementation and visual evidence.
-- **Active implementation branch:** `feature/a1-runtime-audit`, with draft PR [#171](https://github.com/lemgenda/star-eater-retro/pull/171) still open and not ready to merge. Earlier branch snapshots recorded 95 nested Futuristic images and 371 total assets; those counts are historical and superseded by the current verified 375-asset / 99-Futuristic-image inventory above. The current head includes the manifest reconciliation, shared nested chassis-sheet loading in production and sandbox, boss/enemy logical-ID mapping, and the shared Futuristic shield fallback. Exact-head browser-gate evidence and the remaining source-level mismatches are detailed in the A1 audit below. Do not merge this draft.
+- **Merged A1 baseline:** PR [#171](https://github.com/lemgenda/star-eater-retro/pull/171), merge commit `a5ea9d2eb518ba4ac599f67d620d6bf701b37d2c`. **Shared style/background integration:** PR [#172](https://github.com/lemgenda/star-eater-retro/pull/172), merge commit `46698a7df11821514da704531b3d92e10e24d8a3`. Continue remaining A1 work from latest `main` on a fresh focused branch.
 
 ### What PR #167 actually closed
 
@@ -47,13 +47,14 @@ These definitions are the authority for implementation, asset decisions and visu
 - **Fonts and dialogs:** retro pixelated arcade styling, including pixel-style icons and typography.
 - **Visual reference:** Galaga.
 
-#### Modern 2D — Nova Drift-like clean vector presentation
+#### Modern 2D — clean vector presentation on the approved Canvas2D renderer
 
-- **Ship components, game sprites and objects:** Iconify SVG or pure CSS only. No additional raster or other prepared image assets (including PNG, WebP, JPEG or image-sheet animation frames).
-- **Effects:** HTML/CSS only (including CSS animation); no canvas-drawn, raster-image or image-sheet effects.
+- **Rendering surface:** retain the existing Canvas2D scene renderer in production and sandbox. The owner explicitly approved keeping Modern on canvas on 2026-12-20; do not start a broad SVG/DOM renderer rewrite.
+- **Ship components, game sprites and objects:** use approved vector/SVG/CSS artwork sources where available and draw them through Canvas2D. Do not introduce a new prepared raster sprite pack for Modern.
+- **Effects:** remain in the Canvas2D scene pipeline; keep effects crisp and style-consistent, with no prepared raster effect sheets.
 - **Animation and cut-scenes:** gameplay-like.
 - **HUD and dialogs:** HTML/CSS, clean and sharp, with straight lines and solid colours. Gradients are not allowed.
-- **Icons:** Iconify SVG or CSS equivalents; preserve each icon's meaning and accessible label.
+- **Icons:** Iconify SVG or CSS equivalents where used; preserve each icon's meaning and accessible label.
 - **Visual reference:** Nova Drift.
 
 #### Futuristic 3D — AstroMenace-like futuristic presentation
@@ -272,7 +273,7 @@ This source trace narrows the Modern/Retro/Futuristic mismatch owners and paths.
 
 ##### A1 confirmed source-level mismatches requiring resolution
 
-1. **Modern is not SVG/CSS-only in either runtime.** Production Renderer is a Canvas 2D scene renderer; PlayerPainter and ship-module-painter draw attached engine, beam, projectile, Ion Core and shield components on canvas. FirePresenter draws player projectiles and beams on canvas. Sandbox calls the same canvas module/weapon painters for Modern. Generated inline SVG hull does not make the complete Modern ship or game SVG/CSS-only. SpriteCache also loads/tints raster assets for scene entities. Inventory these conflicts by game-object/effect class before remediation.
+1. **Modern Canvas2D is accepted by the owner (2026-12-20).** The production and sandbox Canvas2D scene paths are intentional. Do not treat canvas-rendered modules, projectiles, beams, enemies, collectables or effects as a contract violation, and do not begin a broad renderer rewrite. Continue checking visual quality, vector artwork source usage, style isolation and state parity. The separate HUD remains HTML/CSS for Modern and must be reviewed for clean solid-colour styling and accessible labels.
 2. **Retro HUD is not canvas-first.** Production HUD is DOM-driven (js/modules/ui/hud.ts) and index.html supplies HTML HUD elements and SVG file icons. Sandbox controls/telemetry are also HTML (#hud). Functionality/accessibility exceptions must be deliberately scoped.
 3. **Futuristic HUD prepared-image coverage is not implemented in the inspected shared HUD structure.** Production uses the common DOM HUD and SVG icon files; sandbox has a generic HTML telemetry overlay. The prepared-image requirement applies to every HUD element, not only panel backgrounds. Complete the asset/state inventory before implementation planning.
 
@@ -623,6 +624,6 @@ PR #76 was closed unmerged as a superseded predecessor; it is not completed work
 
 ## 8. Next-session instruction
 
-Latest `main` is `3d57d00a4670840192b3e9f3679a5b5565743760`, already merged into `feature/a1-runtime-audit`. The active A1 branch is `feature/a1-runtime-audit`, latest head `f16763161a423613e0a2d7e2d90ae1d8df478991`; its exact-head push and PR CI passed (runs #50558847490 and #50558849595). Continue on this branch. The next and only active task is **P1 / Workstream A / A1: complete the cross-style production/sandbox runtime audit for Retro, Modern and Futuristic**. Do not start A2 until A1 is closed. Do not start Workstream B, P2, P3 or P4 before the P1-A exit criteria are satisfied.
+Latest `main` is `46698a7df11821514da704531b3d92e10e24d8a3`. PR #171 and PR #172 are merged. Continue A1 from `feature/a1-runtime-audit-continuation` (created from this exact main head). The next and only active task is **P1 / Workstream A / A1: complete the cross-style production/sandbox runtime audit for Retro, Modern and Futuristic**. Do not start A2 until A1 is closed. Do not start Workstream B, P2, P3 or P4 before the P1-A exit criteria are satisfied.
 
 Continue tracing the matrix case by case through production and sandbox adapters and actual renderers. The 72 remaining Futuristic images (52 VFX, nine HUD atlases, 11 background/spawnable-object assets) are not integrated into their intended runtime presentation paths. The 112-file browser artifact from run #50496883439 received a bounded review, but it does not cover every matrix cell, all boss phases/attack families, every weapon/effect, all fallback outcomes or full HUD states. Resolve the Futuristic runtime gaps and the confirmed Modern/Retro contract mismatches against the owner-approved style contract in Section 2. Do not infer visual equivalence from shared helpers or unit tests. No full A1 visual sign-off is claimed.
