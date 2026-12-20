@@ -224,3 +224,107 @@ body[data-style="futuristic"] #btn-pause {
   min-height: 2.75rem;
   padding: 0;
 }
+
+
+/* Futuristic HUD: never compress instrument frames until their labels collide. */
+body[data-style="futuristic"] .hud-item {
+  flex: 0 0 auto;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+body[data-style="futuristic"] .hud-meter {
+  flex: 0 1 5rem;
+  min-width: 2.75rem;
+}
+
+body[data-style="futuristic"] .hud-item[hidden] {
+  display: none !important;
+}
+
+/* Futuristic dialog system: technical title rail, layered frame and scroll-safe body. */
+body[data-style="futuristic"] .modal {
+  position: fixed;
+  max-width: min(48rem, calc(100vw - 1.5rem));
+  max-height: min(90dvh, 60rem);
+  overflow: auto;
+  border: 1px solid rgb(0 229 255 / 90%);
+  background: #061521;
+  color: #eafaff;
+  box-shadow:
+    inset 0 0 0 1px rgb(0 229 255 / 18%),
+    inset 0 0 2.5rem rgb(0 229 255 / 5%),
+    0 0 0 2px rgb(0 229 255 / 12%),
+    0 0 2rem rgb(0 229 255 / 22%);
+}
+
+body[data-style="futuristic"] .modal::backdrop {
+  background: rgb(0 5 12 / 82%);
+  backdrop-filter: blur(3px);
+}
+
+body[data-style="futuristic"] .modal-body {
+  gap: 1.15rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+body[data-style="futuristic"] .modal h2 {
+  margin: calc(clamp(1rem, 3vw, 2rem) * -1);
+  margin-bottom: 0;
+  padding: 0.9rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid rgb(0 229 255 / 45%);
+  background: linear-gradient(90deg, rgb(0 229 255 / 14%), rgb(0 229 255 / 3%) 70%, transparent);
+  color: #a7f6ff;
+  letter-spacing: 0.09em;
+  text-shadow: 0 0 0.8rem rgb(0 229 255 / 25%);
+}
+
+body[data-style="futuristic"] .modal .button {
+  border: 1px solid rgb(0 229 255 / 75%);
+  background: rgb(5 29 43 / 92%);
+  color: #eafaff;
+  box-shadow: inset 0 0 0 1px rgb(0 229 255 / 10%), 0 0 0.65rem rgb(0 229 255 / 10%);
+  transition: background-color 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+body[data-style="futuristic"] .modal .button:hover {
+  border-color: #a7f6ff;
+  background: #103341;
+  box-shadow: inset 0 0 0 1px rgb(0 229 255 / 22%), 0 0 0.9rem rgb(0 229 255 / 22%);
+}
+
+body[data-style="futuristic"] .modal .button-primary {
+  background: #00cfe8;
+  color: #031016;
+  font-weight: 700;
+}
+
+body[data-style="futuristic"] .modal .field input,
+body[data-style="futuristic"] .modal .field select,
+body[data-style="futuristic"] .modal .field textarea {
+  border-color: rgb(0 229 255 / 55%);
+  background: #020c14;
+  color: #f0fbff;
+}
+
+@media (width <= 40rem) {
+  body[data-style="futuristic"] .hud-item {
+    gap: 0.25rem;
+    padding-inline: 0.3rem;
+    font-size: 0.62rem;
+  }
+
+  body[data-style="futuristic"] .hud-meter {
+    width: 3.5rem;
+    min-width: 2.25rem;
+  }
+
+  body[data-style="futuristic"] .modal {
+    max-width: calc(100vw - 1rem);
+    max-height: 92dvh;
+  }
+
+  body[data-style="futuristic"] .modal-body {
+    gap: 0.8rem;
+  }
+}
