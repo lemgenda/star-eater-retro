@@ -16,6 +16,7 @@ import { assetRegistry } from '../../js/modules/render/asset-registry.ts';
 
 const ROOT = process.cwd();
 const read = (...path: string[]): string => readFileSync(join(ROOT, ...path), 'utf8');
+const spriteCache = read('js', 'modules', 'render', 'sprite-cache.ts');
 
 /** The Futuristic pack budget agreed in the Stage 11 report (docs/assets/futuristic-art-direction.md). */
 const FUTURISTIC_BUDGET_BYTES = 1.5 * 1024 * 1024;
@@ -36,6 +37,12 @@ describe('the Futuristic style pack', () => {
     expect(registry.match(/futuristicAsset\('\.\.\/\.\.\/\.\.\/assets\/images\/styles\/futuristic\/ships\/(?:enemies|bosses)\//gu)).toHaveLength(21);
     expect(registry).toContain('futuristic: { ...futuristicFiles, ...futuristicEnemyAndBossSprites, ...futuristicCollectableSprites }');
     expect(TIERS.filter((tier) => stylesFor(tier).includes('futuristic'))).toEqual(['ace', 'moderator', 'admin']);
+  });
+
+  it('preserves the authored palette of Futuristic style-owned sprites', () => {
+    expect(spriteCache).toContain("this.#style === 'futuristic' && this.#shaded.has(name)");
+    expect(spriteCache).toContain("precolouredFuturistic ? 'source' : color");
+    expect(spriteCache).toContain('if (!precolouredFuturistic)');
   });
 
   it('resolves every configured Futuristic collectable and excludes the two seasonal-only assets', async () => {
