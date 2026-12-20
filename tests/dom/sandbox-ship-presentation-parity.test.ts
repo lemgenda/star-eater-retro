@@ -32,7 +32,7 @@ describe('sandbox ship presentation contract integration', () => {
   });
 
   it('loads bundled Futuristic sheets from the canonical shared asset directory', () => {
-    expect(sandbox).toContain("img.src = `../assets/images/styles/futuristic/${name}`");
+    expect(sandbox).toContain("img.src = `../assets/images/styles/futuristic/ships/${name}`");
     expect(sandbox).not.toContain("img.src = `./assets/${name}`");
   });
 
