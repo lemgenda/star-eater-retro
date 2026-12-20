@@ -51,8 +51,8 @@ Category counts:
 | Projectiles | 13 |
 | Backgrounds and environments | 22 |
 | Explosions and impacts | 14 |
-| Enemy weapons | 23 |
-| Player weapons | 7 |
+| Enemy weapons | 21 |
+| Player weapons | 9 |
 | Shield and energy effects | 1 |
 
 Usage status:
