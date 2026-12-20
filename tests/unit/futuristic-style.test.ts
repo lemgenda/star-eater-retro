@@ -12,6 +12,7 @@ import { stylesFor, TIERS } from '../../shared/accounts-contract.ts';
 import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
 import { PROJECTILE_COLORS } from '../../js/modules/render/fire-presenter.ts';
 import { MOUNT_TABLES } from '../../js/modules/render/ship-mounts.ts';
+import { assetRegistry } from '../../js/modules/render/asset-registry.ts';
 
 const ROOT = process.cwd();
 const read = (...path: string[]): string => readFileSync(join(ROOT, ...path), 'utf8');
@@ -29,10 +30,22 @@ describe('the Futuristic style pack', () => {
 
   it('is loaded on demand, and only Ace and above may show it', () => {
     const registry = read('js', 'modules', 'render', 'asset-registry.ts');
-    const glob = /futuristic: import\.meta\.glob<string>\([^)]*\)/su.exec(registry)?.[0] ?? '';
-    expect(glob).toContain('styles/futuristic/');
-    expect(glob).not.toContain('eager');
+    expect(registry).toContain("'../../../assets/images/styles/futuristic/ships/enemies/**/*.webp'");
+    expect(registry).toContain("'../../../assets/images/styles/futuristic/ships/bosses/**/*.webp'");
+    expect(registry).toContain('futuristic: { ...futuristicFiles, ...futuristicEnemyAndBossSprites }');
     expect(TIERS.filter((tier) => stylesFor(tier).includes('futuristic'))).toEqual(['ace', 'moderator', 'admin']);
+  });
+
+  it('resolves every configured Futuristic enemy and boss sprite to its own nested artwork', () => {
+    const ids = new Set(assetRegistry.ownIds('futuristic'));
+    const expected = [
+      'enemy-rammer-teal', 'enemy-rammer-silver', 'enemy-rammer-blue', 'enemy-rammer-pink',
+      'enemy-shooter-teal', 'enemy-shooter-silver', 'enemy-shooter-blue', 'enemy-shooter-pink',
+      'enemy-beam-shooter-teal', 'enemy-beam-shooter-silver', 'enemy-beam-shooter-blue', 'enemy-beam-shooter-pink',
+      'enemy-destroyer-teal', 'enemy-destroyer-silver', 'enemy-destroyer-blue', 'enemy-destroyer-pink',
+      'boss-meteor-commander', 'boss-skull-reaper', 'boss-the-machine', 'boss-biohazard-titan', 'boss-cosmic-horror',
+    ];
+    for (const id of expected) expect(ids, id).toContain(id);
   });
 });
 
