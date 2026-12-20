@@ -57,6 +57,9 @@ describe('Futuristic HUD atlas presentation', () => {
     expect(css).toContain('justify-content: space-between;');
     expect(css).toContain('max-width: 5rem;');
     expect(css).toContain('padding-left: 3rem;');
+    expect(css).toContain('#hud-shield-item .hud-label');
+    expect(css).toContain('clip: rect(0, 0, 0, 0);');
+    expect(css).toContain('padding-left: 2rem;');
   });
 
   it('keeps atlas canvases non-interactive and behind semantic controls', () => {
