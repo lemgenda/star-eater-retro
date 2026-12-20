@@ -9,32 +9,17 @@
 
 ## 1. Current repository state
 
-- **Current `main`:** `3e49c240e95f746a92d6a93b812a04b049e37ca1`. PR #172's merge commit is `46698a7df11821514da704531b3d92e10e24d8a3`; a later merge advanced `main` to the current ref.
-- **Latest merged PR:** [PR #172](https://github.com/lemgenda/star-eater-retro/pull/172), integrating shared style assets and randomized Futuristic backgrounds.
-- **Main validation:** currently red on [#50669761915](https://github.com/lemgenda/star-eater-retro/actions/runs/50669761915) and [#50669761914](https://github.com/lemgenda/star-eater-retro/actions/runs/50669761914). Both fail `npm run check` with 151 ESLint errors in `scripts/headless_bridge.mjs`; this is a main-branch baseline issue, separate from the Futuristic A1 changes.
-- **A1 implementation comparison snapshot:** `audit/a1-runtime-completion` at `94b2473b03e043ed1e82f44c03418216f005238d`. The current branch has since received documentation-only reconciliation updates.
-- **Branch divergence at that snapshot:** 185 commits ahead and 303 behind `main`, with merge base `60775342ba3e12f34d6666b23191f76fa9374cfa`. A1 has not been reconciled with current `main`; it is not merge-ready until that integration is completed and conflicts are resolved.
-- **A1 validation:** [#50671235223](https://github.com/lemgenda/star-eater-retro/actions/runs/50671235223) was running on the `94b2473` snapshot. The documentation-only updates after that snapshot require a fresh exact-head run.
-- **Current audit phase:** P1-A — production/sandbox runtime and weapon parity. The active implementation scope is the Futuristic style. P1-A remains open; P1-B, P2, P3 and P4 are not the active workstream.
-- **Futuristic progress:** 25 tiled background layers and two spawnable-object atlases are wired into the per-level randomized parallax compositor; 16 enemy variants and five boss hulls are mapped; all 23 standard gameplay collectables are mapped; pre-coloured Futuristic sprites preserve their authored palette; top-down enemy orientation is corrected. The two seasonal-only collectables remain excluded pending their event rules.
-- **Futuristic asset audit:** 155 nested files (67.57 MiB): 77 active, 58 needs review and 20 unused-but-retained. The 20 unused files are 15 legacy non-WebP backgrounds and five superseded branch-only VFX paths with canonical counterparts on `main`. Creator/source/licence evidence is unrecorded for all 155; the legacy 1.5 MiB budget remains unresolved.
-- **Futuristic HUD progress:** primary frame artwork, topbar controls and the large dialog frame are wired behind semantic DOM. Frame proportions and dedicated Lives/Stars atlas mappings have been corrected; responsive browser validation is pending. Fill masks, cooldown rings, power buttons and general modal controls remain open.
-- **Remaining Futuristic reconciliation:** 32 main-only ship/VFX paths need frame/consumer review; eight extras atlases remain unclassified; 58 assets remain under runtime review. The 62 shared changed image paths have not been individually approved; use `main` as the default source unless a targeted comparison proves the A1 version contains required content.
-- **Merge constraints:** preserve main's dynamic enemy/boss registry and `modern: {}` contract; merge A1's 23 standard collectable aliases without restoring the legacy Modern WebP pack. Main's SpriteCache skips tinting for all Futuristic sprites, while A1 only skips it for style-owned assets; resolve that fallback difference with a focused visual test. Keep `data/ship-appearance.json` path format paired with its matching sandbox loader.
-- **Immediate next task:** finish the exact-head A1 CI and inspect fresh desktop, tablet and mobile Futuristic screenshots—especially progression HUD and dialog frames. Then continue the remaining Futuristic VFX/HUD/extras audit and reconcile A1 with current `main`. Do not start A2 until A1 is closed with evidence.
-- **Do not merge on the user's behalf.**
+**A1 branch:** `audit/a1-runtime-completion`, current reconciled head `dc267969ec0cbd8e4c1b074e4569ec882d1258ba`. Current `main` baseline is `3e49c240e95f746a92d6a93b812a04b049e37ca1`; main is an ancestor, and A1 is 190 commits ahead / zero behind. The owner-confirmed image SSOT is `main:assets/images/`: both trees contain 395 image files with zero missing paths and zero differing blobs.
 
-### What PR #167 actually closed
+The canonical `assets/` tree now contains 479 files (37.07 MiB). The reconciled manifest has 479 entries and matches all current asset paths and byte sizes exactly. The Futuristic directory contains 161 files (32.63 MiB): 77 have verified runtime mappings and 84 remain under review. The generic registry maps 21 enemy/boss hulls and 23 standard collectables; the separate player-sheet loader covers six player/Xmas chassis; the background compositor uses 25 tiles and two spawnable-object atlases. Modern intentionally registers no style-owned raster sprites (`modern: {}`).
 
-PR #167 closes the focused boss-side Freeze runtime questions it tested and corrected:
+**Workflow status:** the prior full-validation run [#50671620405](https://github.com/lemgenda/star-eater-retro/actions/runs/50671620405) failed in ESLint with 151 typed-rule errors against the plain Node `scripts/headless_bridge.mjs` bridge. Typecheck passed. A scoped ESLint correction and the Modern registry reconciliation are now committed; a fresh exact-head CI run has not yet been observed. Do not report A1 as green until that run passes.
 
-- Freeze and boss-slow timers now expire after all systems have observed the tick's starting active state, preserving the complete configured duration.
-- Timer residue at floating-point boundaries is clamped to zero.
-- Boss movement and attack scheduler cadence are verified at 50% speed; an in-progress attack is preserved rather than canceled.
-- Boss-owned Black Hole pull displacement and attack-linked eye lifetimes are scaled by the configured boss slow.
-- A boss-owned in-flight missile remains frozen for the complete configured duration and resumes after thaw.
+**Runtime parity status:** shared ship presentation and painter modules are used by production and sandbox. The agreed Futuristic draw order places beam and projectile weapons above the hull; shields and engines remain behind it. Source-level parity tests exist, but browser evidence and screenshot review for desktop/tablet/mobile remain outstanding. This is not yet a visual sign-off.
 
-This does **not** close the ordered cross-style production/sandbox audit, actual visual sign-off, the full remaining enemy-effect audit, or P1-A as a whole. Boss enrage, vulnerability windows and phase-transition clocks remain real-time pending an explicit design rule; do not alter them speculatively.
+**Current audit phase:** P1-A — production/sandbox runtime and weapon parity. P1-A remains open. Do not start A2 until A1 closes with implementation, passing exact-head CI and runtime/visual evidence.
+
+**Merge policy:** do not merge on the user's behalf. Preserve main's image blobs. Keep the two seasonal-only Futuristic collectables excluded until event rules are approved. Do not remove unverified assets or silently change the historical 1.5 MiB Futuristic budget; the current folder is 32.63 MiB and needs owner approval or measured remediation.
 
 ## 2. Scope, architecture and invariants
 

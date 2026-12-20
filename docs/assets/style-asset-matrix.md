@@ -1,61 +1,54 @@
-<!-- markdownlint-disable MD013 MD060 -->
-
 # Style Asset Matrix
 
-This matrix records the owner-approved presentation contracts and the
-current implementation state. A file's presence in the repository does
-not prove that it is loaded or visually compliant.
+Current source and runtime baseline: 2026-12-20. Asset presence is not proof of integration or visual parity; production and sandbox must both be checked.
 
-## Owner-Approved Style Contracts
+## Current implementation state
 
-| Style | Required rendering technology | HUD and effects |
+- **Retro:** 49 style-owned generic sprite files are registered. Shared canvas painters cover modular ship components, shots, beams and effects. The production HUD remains DOM-driven and does not yet meet the canvas-first HUD goal.
+- **Modern:** the generic registry is deliberately `modern: {}`. The 32 legacy Modern WebP files remain in the repository but are not loaded by the style registry. The approved contract is Iconify SVG or pure CSS only, with no additional raster assets and no gradients.
+- **Futuristic:** 44 generic logical sprites are registered (21 nested enemy/boss hulls and 23 standard collectables). Six player/Xmas chassis sheets load through the dedicated shared loader. The background compositor uses 25 tiled layers and two spawnable-object atlases. The Futuristic folder contains 161 files; 77 have verified runtime mappings and 84 remain under review.
+
+## Owner-approved visual contracts
+
+### Retro 8-bit
+
+- Ship sprites, game objects and effects use canvas-drawn pixel art on a shared low-resolution grid.
+- HUD visuals should be drawn directly on canvas as much as practical.
+- HTML/CSS remains appropriate for accessibility, input handling and layout.
+- Dialogs and typography retain a pixelated arcade aesthetic.
+
+### Modern 2D
+
+- Ship components and game objects use Iconify SVG or pure CSS.
+- No additional raster assets or image-sheet effects are permitted.
+- Effects use HTML/CSS or code-generated presentation.
+- HUD uses HTML/CSS with clean Iconify SVG icons.
+- Use sharp geometry and solid colours; avoid gradients.
+
+### Futuristic 3D
+
+- Ship components and game objects use prepared WebP image-sheet sprites.
+- Major and complex effects use prepared WebP image-sheet sprites; small transient effects may use CSS or code-generated rendering.
+- Prepared image elements are required throughout the HUD, including buttons, meters, counters, panels and modal controls.
+- Dialogs use prepared image backgrounds and futuristic typography.
+
+## Runtime coverage
+
+| Area | Verified current state | Open work |
 | --- | --- | --- |
-| Retro 8-bit | Pixel art drawn/rendered on canvas; canvas-first presentation | HUD drawn directly on canvas as much as practical; HTML/CSS only for accessibility, input and layout |
-| Modern 2D | Iconify SVG or pure CSS for every game object and ship component; no additional raster images | HTML/CSS HUD with sharp Iconify icons; effects CSS/code-generated; solid colours, no gradients |
-| Futuristic 3D | Prepared WebP image-sheet sprites for ship components, game objects and major effects | Prepared image elements for every HUD element; small transient effects may use CSS/code |
+| Generic sprite registry | Retro 49; Modern 0; Futuristic 44 logical IDs | Verify legacy Modern WebP references before obsolescence classification |
+| Futuristic player | Six 10×6 chassis sheets shared by production and sandbox | Browser screenshot parity across all presets and upgrade ranks |
+| Futuristic enemies/bosses | 16 enemy variants and five boss hulls mapped | Verify facing and scale in live gameplay |
+| Futuristic collectables | 23 standard collectables mapped | Keep two seasonal-only items excluded pending event rules |
+| Futuristic backgrounds | 25 tiles and two spawnable-object atlases wired | Verify randomized level coverage and responsive rendering |
+| Futuristic VFX/HUD/extras | 84 files remain under review | Consumer mapping, frame metadata, HUD slicing, visual review and licensing |
+| HUD | Futuristic frame, topbar and dialog artwork wired behind semantic DOM | Fill masks, cooldowns, powers and general modal controls; Retro canvas-first coverage |
 
-These are three distinct rendering technologies, not colour themes.
+## Cross-runtime invariants
 
-## Current Runtime and Asset State
-
-| Area | Retro | Modern | Futuristic |
-| --- | --- | --- | --- |
-| Generic style assets | 49 direct style files | 32 direct WebP files, currently active but legacy/non-compliant | 44 mapped nested IDs: 21 enemy/boss sprites and 23 standard collectables |
-| Ship hull/components | Canvas pixel-art layers | Generated SVG hull plus canvas-painted attached modules; violates SVG/CSS-only contract | Six top-down WebP sheets loaded by production and sandbox |
-| Enemies and bosses | Pixel-art canvas sprites | Legacy WebP sprites still loaded; replace with Iconify SVG/CSS | 16 enemy variants and five boss sprites mapped; top-down orientation and authored faction colours preserved |
-| Projectiles and major effects | Canvas/code pixel art | Canvas/code paths remain; migrate to CSS/code or SVG as approved | Gameplay projectiles still use base sprite fallbacks; nested projectile and major VFX sheets remain pending |
-| Small transient effects | Canvas/code pixel art | CSS/code-generated | CSS/code-generated allowed |
-| HUD | Production HUD is DOM-driven; canvas-first requirement remains open | HTML/CSS with SVG icon files; replace raster object art with Iconify/CSS | Primary frame atlas, topbar controls and dialog frame are wired behind semantic DOM; fills, cooldowns, power buttons and general modal controls remain open |
-| Background | Canvas/code pixel-grid and starfield | CSS starfield and code grid | Randomized six-tile per-level compositor wired; Stars are mandatory, Gas and Galaxy Objects each occupy 1–6 tiles |
-
-## Futuristic Nested Pack
-
-The nested directory contains 155 files and 67.57 MiB: 42 background/
-environment assets, 23 standard collectables, eight extras, nine HUD atlases
-and 73 ship/enemy/boss/effect assets. Six player top-down sheets are active in
-both runtimes; 16 enemy variants, five boss hulls, 23 standard collectables,
-25 tiled background layers and two spawnable-object atlases are mapped.
-Fifty-eight files remain under runtime review; 20 legacy backgrounds/superseded VFX paths are marked unused. All 155 still need
-creator/source/licence confirmation. The legacy 1.5 MiB budget is exceeded
-and requires an owner decision or measured compression plan.
-
-The six active sheets are Comet, Hunter, Shadow, Striker, Thunder and
-seasonal Santa. Each sheet has ten visual tiers and six rows: hull, shield,
-engine, projectile weapon, beam weapon and ion core. Production and sandbox
-resolve the same canonical paths through `data/ship-appearance.json`.
-The two seasonal-only Futuristic collectables are excluded from the standard
-collectable registry until their event rules are approved.
-
-## Replacement and Review Rules
-
-- Do not generate new Modern raster assets. Replace the 32 legacy Modern
-  WebP consumers with Iconify SVG or pure CSS.
-- Keep Retro canvas-first and move HUD presentation to canvas where practical;
-  preserve accessible HTML controls and labels.
-- Map Futuristic HUD images to every button, meter, counter, panel and modal
-  control before claiming HUD coverage.
-- Complete the remaining Futuristic HUD fills, cooldown rings, power buttons
-  and general modal controls; map remaining VFX/extras to consumers or
-  explicitly classify them as unused.
-- Review browser screenshots and actual loading/fallback behavior before
-  declaring any style complete.
+- The shared ship-presentation contract owns layer order, visibility, tint, variation, animation and mount selection.
+- Futuristic beam and projectile weapon layers render above the hull; shield and engine layers remain behind it. Keep this order synchronized in the game and sandbox.
+- Futuristic style-owned sprites preserve authored palettes. Base fallback sprites retain the shared tint path.
+- Ship sheet row order is hull, shield, engine, projectile weapon, beam weapon and ion core; the shared layer-order map determines draw order, not row order.
+- Gameplay, hitboxes, damage, firing, movement and progression remain independent of visual style.
+- Runtime parity requires browser checks and screenshot evidence; source-contract tests alone are insufficient.
