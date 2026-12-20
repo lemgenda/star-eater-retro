@@ -13,7 +13,7 @@ inventory snapshot (updated 2026-12-20).
 | `asset-manifest.json`         | One record per file under `assets/`       |
 | `asset-catalogue.md`          | Every file by category, what code draws   |
 | `asset-usage-map.md`          | How each group is loaded and used         |
-| `DOCUMENTATION-AUDIT.md`       | Disposition of every docs item and cleanup log |
+| `style-asset-matrix.md`       | Owner-approved style contracts and runtime coverage |
 | `asset-licensing.md`          | Sources, licences, credits, icon check    |
 | `style-asset-matrix.md`       | What each style reuses and needs          |
 | `asset-generation-briefs.md`  | Briefs for art a style still needs        |
