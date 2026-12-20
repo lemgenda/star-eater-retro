@@ -67,7 +67,7 @@ The generic asset registry maps the 21 nested boss/enemy sprites onto the
 logical IDs used by game data. Other generic IDs still fall back to base SVGs,
 including projectiles and collectables. The dedicated player chassis loader
 reads the six chassis sheets from the nested style directory, and the sandbox
-points at those same files. The remaining 72 images require individual
+points at those same files. The remaining 134 images require individual
 metadata, source-integrity, runtime-use and provenance/licence review before
 they can be considered production-ready. The manifest currently records
 unknown dimensions for 144 files, unknown frame counts for all 161 files,
