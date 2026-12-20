@@ -211,3 +211,56 @@ body:not(.reduced-motion) .star-layer-mid::before {
     filter: hue-rotate(35deg);
   }
 }
+
+/*
+ * Futuristic backgrounds are generated as six base tiles. Every tile gets
+ * one star image; gas and galaxy overlays are independently optional.
+ * The source images use black backgrounds, so screen blending removes the
+ * black while preserving the prepared artwork.
+ */
+body[data-style="futuristic"] .starfield {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  background: #000;
+  filter: none;
+}
+
+.futuristic-bg-tile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background-image: var(--tile-base);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transform: translate(calc(var(--px) * -4px), calc(var(--py) * -4px)) scale(1.04);
+  will-change: transform;
+}
+
+.futuristic-bg-layer {
+  position: absolute;
+  inset: -5%;
+  background-image: var(--tile-layer);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.futuristic-bg-stars {
+  opacity: 0.9;
+  transform: translate(calc(var(--px) * -7px), calc(var(--py) * -7px));
+}
+
+.futuristic-bg-gas {
+  opacity: 0.72;
+  transform: translate(calc(var(--px) * -16px), calc(var(--py) * -16px));
+}
+
+.futuristic-bg-galaxy {
+  opacity: 0.88;
+  transform: translate(calc(var(--px) * -28px), calc(var(--py) * -28px));
+}
