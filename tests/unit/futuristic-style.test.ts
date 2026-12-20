@@ -48,7 +48,7 @@ describe('the Futuristic style pack', () => {
     expect(expected).toHaveLength(23);
     for (const id of expected) {
       expect(own.has(id), id).toBe(true);
-      expect(resolved.get(id), id).toMatch(/^https?:|^data:|^\\/|^assets\\//u);
+      expect(resolved.get(id), id).toMatch(/^https?:|^data:|^\/|^assets\//u);
     }
     expect(own.has('collectable-present')).toBe(false);
     expect(own.has('collectable-nick-changer-token')).toBe(false);
