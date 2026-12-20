@@ -62,52 +62,78 @@ describe('asset registry', () => {
     const files = readdirSync(join(ROOT, 'assets', 'images', 'design')).filter((f) => f.endsWith('.svg'));
     expect([...assetRegistry.ids()].sort()).toEqual(files.map((f) => assetId(f)).sort());
     const resolved = await Promise.all(VISUAL_STYLE_IDS.map(async (style) => [style, await assetRegistry.resolve(style)] as const));
-    for (const [style, urls] of resolved) {
-      const expectedIds = new Set([...assetRegistry.ids(), ...assetRegistry.ownIds(style)]);
-      expect([...urls.keys()].sort(), style).toEqual([...expectedIds].sort());
-    }
+    for (const [style, urls] of resolved) expect([...urls.keys()].sort(), style).toEqual([...assetRegistry.ids()].sort());
     // Loads every sprite module of every style: 1.2 s alone, up to 6.2 s under coverage on a loaded machine.
   }, 30_000);
 
-  it('registers top-level style sprites and the explicitly mapped nested Futuristic ship art', () => {
-    for (const style of VISUAL_STYLE_IDS) {
-      const styleRoot = join(ROOT, 'assets', 'images', 'styles', style);
-      const directFiles = readdirSync(styleRoot)
-        .filter((file) => /\.(?:svg|png|webp)$/u.test(file))
-        .map((file) => assetId(file));
-      const ownIds = assetRegistry.ownIds(style);
-      expect(ownIds, style).toEqual(expect.arrayContaining(directFiles));
-      expect(ownIds.filter((id) => id.startsWith('achievement-')), style).toEqual([]);
-    }
+  it('keeps Retro generic art complete and treats nested Futuristic art as a separate asset family', () => {
+    const base = new Set(assetRegistry.ids());
+    const drawn = [...base].filter((id) => !id.startsWith('achievement-'));
+    const retro = assetRegistry.ownIds('retro');
+    expect(retro.filter((id) => !base.has(id)), 'retro stray ids').toEqual([]);
+    expect([...retro].sort()).toEqual(drawn.sort());
 
-    const futuristicIds = new Set(assetRegistry.ownIds('futuristic'));
-    for (const id of [
-      'enemy-rammer-teal', 'enemy-rammer-silver', 'enemy-rammer-blue', 'enemy-rammer-pink',
-      'enemy-shooter-teal', 'enemy-shooter-silver', 'enemy-shooter-blue', 'enemy-shooter-pink',
-      'enemy-beam-shooter-teal', 'enemy-beam-shooter-silver', 'enemy-beam-shooter-blue', 'enemy-beam-shooter-pink',
-      'enemy-destroyer-teal', 'enemy-destroyer-silver', 'enemy-destroyer-blue', 'enemy-destroyer-pink',
-      'boss-meteor-commander', 'boss-skull-reaper', 'boss-the-machine', 'boss-biohazard-titan', 'boss-cosmic-horror',
-      'meteor-commander', 'skull-reaper', 'the-machine', 'biohazard-titan', 'cosmic-horror',
-    ]) expect(futuristicIds.has(id), id).toBe(true);
-    // Enemy projectile/beam VFX use repeated basenames in different folders;
-    // they must not be flattened into this basename-keyed sprite registry.
-    for (const id of ['vfx_beam_blue', 'vfx_beam_pink', 'vfx_beam_silver', 'vfx_beam_teal', 'vfx_proj_blue', 'vfx_proj_pink', 'vfx_proj_silver']) {
-      expect(futuristicIds.has(id), id).toBe(false);
-    }
+    // Nested boss/enemy WebP files are mapped onto the logical IDs consumed
+    // by data/*.json. Other nested VFX, chassis, background, HUD and extras
+    // assets remain separate from this generic registry.
+    const futuristicRoot = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
+    const nestedFiles = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+      const path = join(dir, entry.name);
+      return entry.isDirectory() ? nestedFiles(path) : [path];
+    });
+    const futuristicFiles = nestedFiles(futuristicRoot);
+    expect(futuristicFiles.length).toBeGreaterThan(0);
+    expect(futuristicFiles.every((path) => /\.(?:png|jpe?g|webp)$/iu.test(path))).toBe(true);
+    const futuristic = assetRegistry.ownIds('futuristic');
+    const bossAndEnemyIds = drawn.filter((id) => id.startsWith('boss-') || id.startsWith('enemy-'));
+    const collectableIds = futuristic.filter((id) => id.startsWith('collectable-'));
+    expect(bossAndEnemyIds).toHaveLength(21);
+    expect(collectableIds).toHaveLength(23);
+    expect([...futuristic].sort()).toEqual([...bossAndEnemyIds, ...collectableIds].sort());
+    expect(collectableIds).toContain('collectable-structural-element');
+    expect(collectableIds).toContain('collectable-alien-laser');
   });
 
-  it('tracks the 32 legacy Modern raster sprites pending SVG/CSS migration', () => {
-    const own = new Set(assetRegistry.ownIds('modern'));
-    const icons = assetRegistry
-      .ids()
-      .filter((id) => /^(player|enemy|boss|projectile)-/u.test(id) || /^collectable-(gold|green|blue|purple)-star$|^collectable-(red-rocket|azure-bomb)$/u.test(id));
-    expect(icons).toHaveLength(32);
-    expect([...own].sort()).toEqual([...icons].sort());
+  it('keeps Modern free of prepared raster sprites and resolves its objects to vector base art', async () => {
+    expect(assetRegistry.ownIds('modern')).toEqual([]);
+    const modern = await assetRegistry.resolve('modern');
+    expect([...modern.keys()].sort()).toEqual([...assetRegistry.ids()].sort());
+    expect([...modern.values()].every((url) => url.endsWith('.svg'))).toBe(true);
   });
 
   it('starts on the default style', () => {
     expect(DEFAULT_VISUAL_STYLE).toBe('retro');
     expect(new SpriteCache().style).toBe(DEFAULT_VISUAL_STYLE);
+  });
+});
+
+describe('Futuristic sprite colour handling', () => {
+  it('preserves full-colour boss and enemy WebP art instead of applying a second gameplay tint', async () => {
+    class FullColourImage {
+      readonly naturalWidth = 10;
+      readonly naturalHeight = 10;
+      decoding: 'async' | 'sync' | 'auto' = 'auto';
+      src = '';
+      decode(): Promise<void> { return Promise.resolve(); }
+    }
+    const fillRect = vi.fn();
+    const context = {
+      drawImage: vi.fn(),
+      fillRect,
+      globalCompositeOperation: 'source-over',
+      imageSmoothingEnabled: true,
+    } as unknown as CanvasRenderingContext2D;
+    vi.stubGlobal('Image', FullColourImage);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context);
+    const registry = new AssetRegistry(
+      { 'design/base.svg': 'base-url' },
+      { futuristic: { 'boss-biohazard-titan.webp': () => Promise.resolve('futuristic-boss-url') } },
+    );
+    const sprites = new SpriteCache(registry);
+    await sprites.load('futuristic');
+    expect(sprites.get('boss-biohazard-titan', '#20b2aa', 32)).not.toBeNull();
+    expect(fillRect).not.toHaveBeenCalled();
+    expect(context.globalCompositeOperation).toBe('source-over');
   });
 });
 

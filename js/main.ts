@@ -27,6 +27,7 @@ import { NO_ADMIN_PLAY, loadSettings, saveSettings, type Settings } from './modu
 import { browserStorage } from './modules/persistence/storage-port.ts';
 import { Effects } from './modules/render/effects.ts';
 import { Renderer } from './modules/render/renderer.ts';
+import { shipLayers } from './modules/render/ship-layers.ts';
 import { FrozenThrottle } from './modules/render/frozen-throttle.ts';
 import { SpriteCache } from './modules/render/sprite-cache.ts';
 import { Announcer } from './modules/ui/announcer.ts';
@@ -63,8 +64,15 @@ import { SettingsModal } from './modules/ui/settings-modal.ts';
 import { StylePicker } from './modules/ui/style-picker.ts';
 import { StylePresenter } from './modules/app/style-presenter.ts';
 import type { World } from './modules/world/types.ts';
-import { shipLayers } from './modules/render/ship-layers.ts';
 import { detach } from './modules/core/detach.ts';
+import {
+  StarEaterBcRecorder,
+  StarEaterOnnxBot,
+  agentActionToSnapshot,
+  extractWorldObservation,
+  snapshotToAgentAction,
+  type AgentAction,
+} from './ai-agent-bridge.ts';
 
 function readConfig(): GameConfig | null {
   try {
@@ -87,7 +95,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   }
   const storage = browserStorage();
   let settings: Settings = loadSettings(storage);
-  const dev = readDevOptions(location.search, import.meta.env.DEV);
+  const dev = readDevOptions(location.search, import.meta.env.DEV || import.meta.env.MODE === 'browser-test');
   if (dev.invincible) logger.info('dev.invincible', { ranked: false });
   if (dev.startLevel !== null) logger.info('dev.startLevel', { level: dev.startLevel, ranked: false });
   const audio = new SynthAudio();
@@ -274,132 +282,99 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     },
   });
 
-  // This world-state hook is compiled only into the dedicated browser-validation build.
-  // It is never enabled in production/deployment builds.
-  if (import.meta.env['VITE_BROWSER_TESTS'] === 'true') {
-    const browserTestSnapshot = () => {
+  // Deterministic state fixtures are exposed only in the dedicated browser-test build.
+  // Production builds have no window hook and cannot mutate a live run from the console.
+  if (import.meta.env.MODE === 'browser-test') {
+    const applyFixture = (requestedRank: number): void => {
       const world = session.world;
-      if (world === null) throw new Error('A browser test scenario requires an active run.');
-      const layers = shipLayers(world, shipLook, styles.current);
-      return {
-        mode: world.run.mode,
-        phase: world.flow.phase,
-        thrust: world.player.thrust,
-        braking: world.player.braking,
-        turnVelocity: world.player.turnVelocity,
-        facing: world.player.facing,
-        shieldStatus: world.powers.shield.status,
-        shotCount: world.playerShots.filter((shot) => !shot.dead).length,
-        beamStatus: world.run.arsenal.beam.status,
-        hullHit: world.player.sinceHit < world.config.rules.player.invulnerability,
-        structuralIntegrity: world.run.components.structuralIntegrity,
-        layers: layers.map((layer) => ({
-          id: layer.id,
-          visible: layer.visible,
-          variation: layer.variation,
-          animation: layer.animation,
-          modules: layer.modules.map((module) => module.id),
-        })),
-      };
+      if (world === null) throw new Error('A browser fixture requires an active run');
+      const rank = Math.max(1, Math.min(world.config.arsenal.masteryRanks, Math.floor(requestedRank)));
+      const usesFor = (tracks: Readonly<Record<string, { readonly milestone: number }>>): number =>
+        Math.ceil(Math.max(...Object.values(tracks).map((track) => track.milestone)) * rank / world.config.arsenal.masteryRanks);
+      world.run.mode = 'endless';
+      world.run.mastery.counters.blasterShots = usesFor(world.config.arsenal.starBlaster.stats);
+      world.run.mastery.counters.beamEnergy = usesFor(world.config.arsenal.noseBeam.stats);
+      world.run.mastery.counters.ionPulses = usesFor(world.config.arsenal.ionPulse.stats);
+      world.run.mastery.counters.shieldSeconds = usesFor(world.config.arsenal.shieldCapacitor.stats);
+      world.run.mastery.counters.thrustSeconds = usesFor(world.config.arsenal.rearJets.stats);
+      world.run.components.structuralIntegrity = Math.ceil(world.config.endless.components.structuralIntegrity.steps * rank / world.config.arsenal.masteryRanks);
+      world.flow.phase = 'active';
+      world.flow.timer = 0;
+      world.player.lives = 1;
+      world.player.health = { shield: 76, shieldMax: 100, shieldRegen: 2, hull: 82, hullMax: 100, contactGrace: 0 };
+      world.player.sinceHit = Infinity;
+      world.player.starPower = 0;
+      world.player.thrust = 1;
+      world.player.braking = 1;
+      world.player.vel = { x: 65, y: -35 };
+      world.run.arsenal.blaster = true;
+      world.run.arsenal.capacity = 100;
+      world.run.arsenal.bullets = 76;
+      world.run.arsenal.cooldown = 0.12;
+      world.run.arsenal.alienLaser = true;
+      world.run.arsenal.energyCapacity = 100;
+      world.run.arsenal.energy = 76;
+      world.run.arsenal.beam.status = 'firing';
+      world.run.arsenal.beam.timer = 1;
+      world.run.arsenal.beam.dual = rank >= 8;
+      world.run.arsenal.beam.powerDown = 0;
+      world.powers.shield.status = 'active';
+      world.powers.shield.remaining = 5;
+      world.powers.ionPulse.status = 'active';
+      world.powers.ionPulse.remaining = 2;
+      const center = { x: world.config.rules.arena.width / 2, y: world.config.rules.arena.height / 2 };
+      const nextId = (): number => world.nextId++;
+      if (world.config.enemiesByIndex.length !== 16) throw new Error('Expected all 16 Futuristic enemy variants in the browser fixture');
+      world.enemies = world.config.enemiesByIndex.map((def, index) => {
+        const pos = { x: 140 + (index % 4) * 330, y: 80 + Math.floor(index / 4) * 130 };
+        return {
+          id: nextId(), def, pos, prev: { ...pos }, vel: { x: 0, y: 0 }, hp: 100, heading: 0,
+          frozen: 0, spawning: 0, speedScale: 1, cooldownScale: 1, pointsScale: 1, summoned: false,
+          lastPulse: 0,
+          brain: { timer: 0, heading: 0, toggle: false, slot: null, phase: 0, side: 1 as const },
+          attack: { phase: 'idle' as const, timer: 0, cooldown: 1, hasToken: false, tokenWait: 0, aim: 0, chosen: 'burst' as const, travelled: 0, beamId: null },
+          dead: false,
+        };
+      });
+      world.player.pos = { x: center.x, y: center.y + 250 };
+      world.player.prev = { ...world.player.pos };
+      world.playerShots = [{ id: nextId(), pos: { x: center.x + 70, y: center.y - 100 }, vel: { x: 0, y: -520 }, life: 1, damage: 10, dead: false }];
+      world.projectiles = [{ id: nextId(), kind: 'meteor', radius: 12, fromBoss: true, pos: { x: center.x - 100, y: center.y - 80 }, prev: { x: center.x - 100, y: center.y - 80 }, vel: { x: 20, y: 80 }, life: 4, age: 1, turnRate: 0, splitAfter: 0, splitCount: 0, splitSpeed: 0, dead: false }];
+      world.beams = [{ id: nextId(), kind: 'enemy', owner: 0, ownerIsBoss: false, origin: { x: center.x - 180, y: center.y - 160 }, prevOrigin: { x: center.x - 180, y: center.y - 160 }, angle: Math.PI / 2, prevAngle: Math.PI / 2, baseAngle: Math.PI / 2, length: 300, width: 18, hitWidth: 18, telegraph: 0, active: 2, age: 1, prevAge: 1, trackRate: 0, sweep: 0, spin: 0, dead: false }];
+      world.hazards = [{ id: nextId(), kind: 'blackHole', owner: 0, shape: { type: 'circle', x: center.x + 170, y: center.y + 70, r: 42 }, prevShape: { type: 'circle', x: center.x + 170, y: center.y + 70, r: 42 }, telegraph: 0, active: 2, age: 1, prevAge: 1, speed: 0, pull: 0, track: 0, dead: false }];
+      world.collectables = (['goldStar', 'redRocket', 'shieldUpgrade', 'structuralElement', 'saveToken'] as const).map((kind, index) => ({
+        id: nextId(), kind, pos: { x: center.x - 180 + index * 80, y: center.y + 130 }, life: 10, age: 1 + index * 0.1, fadeIn: 0, dead: false,
+      }));
+      world.purpleWaves = [{ origin: { x: center.x, y: center.y }, radius: 90, maxRadius: 180 }];
+      world.spawners.radar = [{ pos: { x: center.x + 230, y: center.y - 170 }, timer: 2 }];
+      effects.particles.length = 0;
+      effects.rings.length = 0;
+      effects.popups.length = 0;
+      effects.flyers.length = 0;
+      effects.wrecks.length = 0;
+      effects.shake = 0;
+      effects.flash = 0;
+      effects.ring({ x: center.x + 80, y: center.y - 20 }, '#7fd4ff', 12, 110, 0.8, 5);
+      effects.popup({ x: center.x + 100, y: center.y + 100 }, '+250');
+      effects.hitTint = 0.35;
+      renderer.render(world, 1, 0);
+      hud.update(world);
     };
-    Object.defineProperty(window, '__STAR_EATER_BROWSER_TEST__', {
+    Object.defineProperty(window, '__STAR_EATER_TEST__', {
       configurable: false,
+      enumerable: false,
       value: {
-        prepareScenario(scenario: string) {
-          const world = session.world;
-          if (world === null) throw new Error('A browser test scenario requires an active run.');
-
-          world.run.mode = 'campaign';
-          world.player.health = null;
-          world.player.thrust = 0;
-          world.player.braking = 0;
-          world.player.turnVelocity = 0;
-          world.player.sinceHit = world.config.rules.player.invulnerability;
-          world.player.invulnerable = 0;
-          world.player.glow = 0;
-          world.powers.shield.status = 'ready';
-          world.powers.shield.remaining = 0;
-          world.playerShots.length = 0;
-          world.run.components.structuralIntegrity = 0;
-          world.run.mastery.counters.blasterShots = 0;
-          world.run.mastery.counters.beamEnergy = 0;
-          world.run.mastery.counters.ionPulses = 0;
-          world.run.mastery.counters.shieldSeconds = 0;
-          world.run.mastery.counters.thrustSeconds = 0;
-          world.run.arsenal.blaster = false;
-          world.run.arsenal.bullets = 0;
-          world.run.arsenal.capacity = 0;
-          world.run.arsenal.cooldown = 0;
-          world.run.arsenal.shotsFired = 0;
-          world.run.arsenal.alienLaser = false;
-          world.run.arsenal.energy = 0;
-          world.run.arsenal.energyCapacity = 0;
-          world.run.arsenal.beam.status = 'ready';
-          world.run.arsenal.beam.timer = 0;
-          world.run.arsenal.beam.dual = false;
-          world.run.arsenal.beam.powerDown = 0;
-          world.run.arsenal.beam.previousSegments.length = 0;
-
-          switch (scenario) {
-            case 'movement-thrust':
-            case 'movement-brake':
-            case 'movement-left':
-            case 'movement-right':
-              // Playwright holds the real configured key for this state.
-              break;
-            case 'shield':
-              world.powers.shield.status = 'active';
-              world.powers.shield.remaining = 5;
-              world.events.enqueue('player:absorbed', { source: 'projectile' });
-              break;
-            case 'fire':
-              world.run.arsenal.blaster = true;
-              world.run.arsenal.bullets = 10;
-              world.run.arsenal.capacity = 10;
-              break;
-            case 'beam':
-              world.run.mode = 'endless';
-              world.player.health = { shield: 100, shieldMax: 100, shieldRegen: 0, hull: 100, hullMax: 100, contactGrace: 0 };
-              world.run.arsenal.alienLaser = true;
-              world.run.arsenal.energyCapacity = 100;
-              world.run.arsenal.energy = 100;
-              break;
-            case 'damage':
-              world.player.sinceHit = 0;
-              world.player.invulnerable = world.config.rules.player.invulnerability;
-              world.player.glow = 1;
-              world.events.enqueue('player:hit', {
-                livesLeft: world.player.lives,
-                source: 'contact',
-                hullDestroyed: false,
-              });
-              break;
-            case 'progression':
-              world.run.mode = 'endless';
-              world.player.health = { shield: 100, shieldMax: 100, shieldRegen: 0, hull: 100, hullMax: 100, contactGrace: 0 };
-              world.run.components.structuralIntegrity = world.config.endless.components.structuralIntegrity.steps;
-              world.run.mastery.counters.blasterShots = 1_000_000_000;
-              world.run.mastery.counters.beamEnergy = 1_000_000_000;
-              world.run.mastery.counters.ionPulses = 1_000_000_000;
-              world.run.mastery.counters.shieldSeconds = 1_000_000_000;
-              world.run.mastery.counters.thrustSeconds = 1_000_000_000;
-              world.run.arsenal.blaster = true;
-              world.run.arsenal.bullets = 100;
-              world.run.arsenal.capacity = 100;
-              world.run.arsenal.alienLaser = true;
-              world.run.arsenal.energyCapacity = 100;
-              world.run.arsenal.energy = 100;
-              world.powers.shield.status = 'active';
-              world.powers.shield.remaining = 5;
-              world.player.sinceHit = 0;
-              world.player.invulnerable = world.config.rules.player.invulnerability;
-              world.player.glow = 1;
-              break;
-            default:
-              throw new Error(`Unknown browser test scenario: ${scenario}`);
-          }
+        world: () => session.world,
+        shipLayers: () => session.world === null ? [] : shipLayers(session.world, shipLook, sprites.style),
+        spriteAvailable: (name: string, color: string, size: number) => sprites.get(name, color, size) !== null,
+        enemySpriteStatus: () => session.world?.config.enemiesByIndex.map((def) => ({ id: def.id, loaded: sprites.get(def.sprite, def.color, def.size) !== null })) ?? [],
+        applyFixture,
+        pause: () => { session.pause(); },
+        resume: () => { session.resume(); },
+        render: () => {
+          renderer.render(session.world, 1, 0);
+          if (session.world !== null) hud.update(session.world);
         },
-        inspect: browserTestSnapshot,
       },
     });
   }
@@ -627,6 +602,42 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
 
   const fireToggle = new HoldToggle();
   const beamToggle = new HoldToggle();
+  const bcRecorder = new StarEaterBcRecorder();
+  const onnxBot = new StarEaterOnnxBot(256);
+  let autopilotEnabled = false;
+  let botPending = false;
+  let lastBotAction: AgentAction | null = null;
+  let lastRecordedScore = 0;
+
+  window.addEventListener('keydown', (ev) => {
+    if (ev.key === 'F8') {
+      if (bcRecorder.isRecording()) {
+        bcRecorder.stop();
+        bcRecorder.downloadJsonLines();
+        logger.info('ai.bc.stopped', { frames: bcRecorder.getFrameCount() });
+      } else {
+        bcRecorder.start();
+        lastRecordedScore = session.world?.run.score ?? 0;
+        logger.info('ai.bc.started', {});
+      }
+    } else if (ev.key === 'F9') {
+      autopilotEnabled = !autopilotEnabled;
+      onnxBot.resetEpisode();
+      lastBotAction = null;
+      logger.info('ai.autopilot.toggled', { enabled: autopilotEnabled });
+    }
+  });
+
+  (window as unknown as Record<string, unknown>)['__starEaterAi'] = {
+    bcRecorder,
+    onnxBot,
+    setAutopilot: (enabled: boolean) => {
+      autopilotEnabled = enabled;
+      onnxBot.resetEpisode();
+      lastBotAction = null;
+    },
+  };
+
   let last = performance.now();
   const redraw = new FrozenThrottle();
   startLoop({
@@ -635,14 +646,38 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       if (pad.takePause()) togglePause();
       const snap = readSnapshot(keyboard, touch, pad);
       if (session.state !== 'playing') return;
-      session.step(
-        {
-          ...snap,
-          fireHeld: fireToggle.update(snap.fireHeld, settings.holdToggle),
-          beamHeld: beamToggle.update(snap.beamHeld, settings.holdToggle),
-        },
-        dt,
-      );
+      const world = session.world;
+      let effectiveSnap = {
+        ...snap,
+        fireHeld: fireToggle.update(snap.fireHeld, settings.holdToggle),
+        beamHeld: beamToggle.update(snap.beamHeld, settings.holdToggle),
+      };
+      if (world !== null && autopilotEnabled) {
+        if (!botPending) {
+          botPending = true;
+          const obs = extractWorldObservation(world);
+          onnxBot.act(obs).then(
+            (act) => {
+              lastBotAction = act;
+              botPending = false;
+            },
+            (err: unknown) => {
+              botPending = false;
+              logger.warning('ai.autopilot.actFailed', errorContext(err));
+            },
+          );
+        }
+        if (lastBotAction !== null) {
+          effectiveSnap = agentActionToSnapshot(lastBotAction);
+        }
+      }
+      if (world !== null && bcRecorder.isRecording()) {
+        const obs = extractWorldObservation(world);
+        const deltaScore = world.run.score - lastRecordedScore;
+        lastRecordedScore = world.run.score;
+        bcRecorder.record(obs, snapshotToAgentAction(effectiveSnap, world.player.facing), deltaScore * 0.01, false);
+      }
+      session.step(effectiveSnap, dt);
     },
     render(alpha) {
       const now = performance.now();
