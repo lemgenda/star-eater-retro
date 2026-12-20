@@ -91,7 +91,7 @@ describe('asset registry', () => {
     const bossAndEnemyIds = drawn.filter((id) => id.startsWith('boss-') || id.startsWith('enemy-'));
     const collectableIds = futuristicFiles
       .filter((path) => path.includes('/collectables/') && path.endsWith('.webp'))
-      .map((path) => `collectable-${path.split('/').at(-1)!.replace(/\\.webp$/u, '').replaceAll('_', '-')}`);
+      .map((path) => `collectable-${path.split('/').at(-1)!.replace(/\.webp$/u, '').replaceAll('_', '-')}`);
     expect(collectableIds).toHaveLength(23);
     expect([...futuristic].sort()).toEqual([...bossAndEnemyIds, ...collectableIds].sort());
   });
