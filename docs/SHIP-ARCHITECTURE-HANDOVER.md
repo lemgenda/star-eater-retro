@@ -9,9 +9,9 @@
 
 ## 1. Current repository state
 
-**A1 branch:** `audit/a1-runtime-completion`, current reconciled head `6df771c402556e91f80bfccf4d79eb7b82f7acda`. Current `main` baseline is `3e49c240e95f746a92d6a93b812a04b049e37ca1`; main is an ancestor, and A1 is 190 commits ahead / zero behind. The owner-confirmed image SSOT is `main:assets/images/`: both trees contain 395 image files with zero missing paths and zero differing blobs.
+**A1 branch:** `audit/a1-runtime-completion`, current reconciled head `d790eab7c89b656b721bb7c1ed6411aee316217e`. Current `main` baseline is `3e49c240e95f746a92d6a93b812a04b049e37ca1`; main is an ancestor, and A1 is 190 commits ahead / zero behind. The owner-confirmed image SSOT is `main:assets/images/`: both trees contain 395 image files with zero missing paths and zero differing blobs.
 
-The canonical `assets/` tree now contains 479 files (37.07 MiB). The reconciled manifest has 479 entries and matches all current asset paths and byte sizes exactly. The Futuristic directory contains 161 files (32.63 MiB): 77 have verified runtime mappings and 84 remain under review. The generic registry maps 21 enemy/boss hulls and 23 standard collectables; the separate player-sheet loader covers six player/Xmas chassis; the background compositor uses 25 tiles and two spawnable-object atlases. Modern intentionally registers no style-owned raster sprites (`modern: {}`).
+The canonical `assets/` tree now contains 479 files (37.07 MiB). The reconciled manifest has 479 entries and matches all current asset paths and byte sizes exactly. Modern contains 74 files (16 WebP, 52 SVG, three CSS and three SCSS); 16 dedicated HUD SVGs are active, one Santa SVG is referenced, and 57 files remain under review. Its generic sprite registry is intentionally `modern: {}` while ship/game objects remain canvas-first. Futuristic contains 161 files (32.63 MiB): 77 have verified runtime mappings and 84 remain under review. The generic registry maps 21 enemy/boss hulls and 23 standard collectables; the separate player-sheet loader covers six player/Xmas chassis; the background compositor uses 25 tiles and two spawnable-object atlases.
 
 **Workflow status:** the prior full-validation run [#50671620405](https://github.com/lemgenda/star-eater-retro/actions/runs/50671620405) failed in ESLint with 151 typed-rule errors against the plain Node `scripts/headless_bridge.mjs` bridge. Typecheck passed. A scoped ESLint correction and the Modern registry reconciliation are now committed; a fresh exact-head CI run has not yet been observed. Do not report A1 as green until that run passes.
 
@@ -37,7 +37,7 @@ These definitions are the authority for implementation, asset decisions and visu
 
 #### Modern 2D — Nova Drift-like clean vector presentation
 
-- **Ship components, game sprites and objects:** Iconify SVG or pure CSS only. No additional raster or other prepared image assets (including PNG, WebP, JPEG or image-sheet animation frames).
+- **Ship components and game objects:** keep the Modern runtime canvas-first; do not introduce a prepared raster sprite pack. Dedicated Modern HUD icons use SVG, and the Santa SVG remains a referenced special case. Existing Modern background/object files remain subject to the 57-file consumer review.
 - **Effects:** HTML/CSS only (including CSS animation); no canvas-drawn, raster-image or image-sheet effects.
 - **Animation and cut-scenes:** gameplay-like.
 - **HUD and dialogs:** HTML/CSS, clean and sharp, with straight lines and solid colours. Gradients are not allowed.

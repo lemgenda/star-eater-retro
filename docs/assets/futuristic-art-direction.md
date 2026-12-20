@@ -2,104 +2,41 @@
 
 # Futuristic 3D Art Direction
 
-The look of the Futuristic style is based on the owner's reference sheet
-`references/futuristic-style-sheet.jpg`. The named `Futuristic3D.jpg`
-reference has not been supplied. Every Futuristic asset, whether made by
-a tool or an artist, must follow the approved art direction; this page
-records the target, not proof that every current asset has passed review.
+The look of the Futuristic style is based on the owner's reference sheet `references/futuristic-style-sheet.jpg`. The named `Futuristic3D.jpg` reference has not been supplied. Every Futuristic asset, whether made by a tool or an artist, must follow the approved art direction; this page records the target, not proof that every current asset has passed review.
 
 ## Current Asset Pack Status (2026-12-20)
 
-The current nested pack contains 155 files and 67.57 MiB under
-`assets/images/styles/futuristic/`: 42 backgrounds/environment assets,
-23 standard collectables, eight extras, nine HUD atlases and 73
-ship/enemy/boss/effect assets. Six player top-down sheets are loaded by
-production and sandbox. Runtime mapping also covers 16 enemy hull variants,
-five boss hulls, 23 standard collectables, 25 tiled background layers and
-two spawnable-object atlases. Seventy-seven files are active, 58 remain pending runtime review and
-20 legacy backgrounds/superseded VFX paths are retained as unused. The two seasonal-only collectables are excluded
-until their event rules are approved. Creator/source/licence evidence is not recorded
-for any of the 155 files.
+The current nested pack contains **161 files and 32.63 MiB** under `assets/images/styles/futuristic/`. It includes background tiles, spawnable-object atlases, collectables, HUD/extras, player sheets, enemies, bosses, projectiles and effects. Six player top-down sheets are loaded by production and sandbox. Runtime mapping covers 16 enemy hull variants, five boss hulls, 23 standard collectables, 25 tiled background layers, two spawnable-object atlases and the six player/Xmas sheets. **77 files are active; 84 remain under runtime review.** The two seasonal-only collectables are excluded until their event rules are approved. Creator/source/licence evidence is not recorded for any of the 161 files.
 
-The previous 49-file generated sprite pack and its 1.5 MiB budget predate
-this delivery. The current pack exceeds that legacy budget; do not claim
-the old budget still passes, delete assets or silently recompress them.
-Owner approval of a new budget or a measured compression plan is required.
+The previous 49-file generated sprite pack and its 1.5 MiB budget predate this delivery. The current pack exceeds that legacy budget; do not claim the old budget still passes, delete assets or silently recompress them. Owner approval of a new budget or a measured compression plan is required.
 
 ## Look
 
-- **Materials.** Painted gunmetal plates with panel seams, a satin
-  sheen from top to bottom, darker recessed vents, and polished edges
-  that catch a specular highlight. No rust or dirt.
-- **Light.** One key light from the upper left (direction -0.55, -0.65,
-  0.52 in sprite space, as `LIGHT` in `tooling/sprite-art/render.py`),
-  soft and warm-neutral, plus a dark rim where the silhouette meets
-  space. No light comes from the lower right.
-- **Emissive accents.** Cockpits, vents, engine cores and weapon tips
-  glow, with a short bloom past the hull. The newly supplied Futuristic
-  assets retain their authored colour palette; SpriteCache does not apply a
-  second tint to style-owned Futuristic art.
-- **Camera.** Top-down orthographic, no perspective. Player sheet
-  orientation is controlled by `data/ship-appearance.json`; verify the
-  actual nose direction and mount alignment for each design.
-- **Scale.** The previous generated pack used 256 px hull canvases and
-  384 px bosses. The 155-file collection has mixed dimensions and
-  frame layouts; use the manifest and source image inspection rather
-  than assuming one global pixel density.
-- **Silhouettes.** Player ships are sleek fighters with swept wings and
-  twin engine pods; enemies are angular alien craft; bosses are heavy
-  warships. Retain the logical IDs and names from `data/`.
+- **Materials.** Painted gunmetal plates with panel seams, a satin sheen from top to bottom, darker recessed vents, and polished edges that catch a specular highlight. No rust or dirt.
+- **Light.** One key light from the upper left (direction -0.55, -0.65, 0.52 in sprite space, as `LIGHT` in `tooling/sprite-art/render.py`), soft and warm-neutral, plus a dark rim where the silhouette meets space. No light comes from the lower right.
+- **Emissive accents.** Cockpits, vents, engine cores and weapon tips glow, with a short bloom past the hull. Futuristic style-owned assets retain their authored colour palette; SpriteCache does not apply a second tint to style-owned art.
+- **Camera.** Top-down orthographic, no perspective. Player sheet orientation is controlled by `data/ship-appearance.json`; verify the actual nose direction and mount alignment for each design.
+- **Scale.** The previous generated pack used 256 px hull canvases and 384 px bosses. The current 161-file collection has mixed dimensions and frame layouts; use the manifest and source image inspection rather than assuming one global pixel density.
+- **Silhouettes.** Player ships are sleek fighters with swept wings and twin engine pods; enemies are angular alien craft; bosses are heavy warships. Retain the logical IDs and names from `data/`.
 
 ## Ship Parts
 
-The six player top-down sheets are configured as ten columns (visual
-upgrade tiers) by six rows: hull, shield, engine, projectile weapon,
-beam weapon and ion core. Production uses
-`js/modules/render/futuristic-ship-sheets.ts`; the sandbox uses the
-same shared files through `sandbox/starship-sandbox.html`. Mount alignment,
-orientation, rank mapping and animation still require browser visual review. Sixteen enemy variants and five boss hulls are
-mapped to the production presenter; their top-down sprite axis is corrected
-for Futuristic. Projectile and major-effect sheets still require runtime
-mapping and frame-layout review.
+The six player top-down sheets are configured as ten columns (visual upgrade tiers) by six rows: hull, shield, engine, projectile weapon, beam weapon and ion core. Production uses `js/modules/render/futuristic-ship-sheets.ts`; the sandbox uses the same shared files through `sandbox/starship-sandbox.html`. Mount alignment, orientation, rank mapping and animation still require browser visual review. Sixteen enemy variants and five boss hulls are mapped to the production presenter; their top-down sprite axis is corrected for Futuristic. Projectile and major-effect sheets still require runtime mapping and frame-layout review.
 
 ## How It Is Made
 
-- **Pre-rendered, no 3D engine.** The former generic sprite pack was
-  generated by `tooling/sprite-art/render.py`. The current 155-file nested
-  collection was added across multiple commits; its creator and source package
-  are not recorded, so do not attribute it to the old render tool or mark it
-  project-owned without evidence.
-- **Format.** The current pack contains mixed PNG, JPEG and WebP files.
-  The six active player sheets, 23 standard collectables and tiled background
-  layers are WebP; other image dimensions, frame counts and colour profiles
-  remain to be verified.
-- **No 3D tool here.** No 3D package is installed in this project.
-  Prepared WebP image sheets are the approved implementation format for
-  player/game-object art and major effects; small transient effects may
-  remain CSS/code-generated.
+- **Pre-rendered, no 3D engine.** The former generic sprite pack was generated by `tooling/sprite-art/render.py`. The current 161-file nested collection was added across multiple commits; its creator and source package are not recorded, so do not attribute it to the old render tool or mark it project-owned without evidence.
+- **Format.** The current pack contains mixed PNG, JPEG and WebP files. The six active player sheets, 23 standard collectables and tiled background layers are WebP; other image dimensions, frame counts and colour profiles remain to be verified.
+- **No 3D tool here.** No 3D package is installed in this project. Prepared WebP image sheets are the approved implementation format for player/game-object art and major effects; small transient effects may remain CSS/code-generated.
 
 ## Budget and Loading
 
-- **Legacy budget:** 1.5 MiB applied to the previous 49-file generated
-  pack (556 KiB). It is exceeded by the current 67.57 MiB nested pack;
-  owner decision and measured performance review are outstanding.
-- **Loading:** the generic top-level glob is supplemented by explicit
-  nested mappings for 21 enemy/boss sprites and 23 standard collectables.
-  The specialized player-sheet loader resolves six WebP sheets. The
-  parallax compositor resolves 25 tiled layers and two spawnable-object
-  atlases. The remaining 58 files are under runtime review; 20 legacy backgrounds
-and superseded VFX paths are retained as unused.
-- Futuristic access remains tier-gated by `stylesFor`; the browser gate
-  uses a Playwright-only admin account and does not alter production
-  account permissions.
+- **Legacy budget:** 1.5 MiB applied to the previous 49-file generated pack (556 KiB). It is exceeded by the current 32.63 MiB nested pack; owner decision and measured performance review are outstanding.
+- **Loading:** the generic registry maps 21 nested enemy/boss sprites and 23 standard collectables. The specialized player-sheet loader resolves six WebP sheets. The parallax compositor resolves 25 tiled layers and two spawnable-object atlases. The remaining 84 files are under runtime review.
+- Futuristic access remains tier-gated by `stylesFor`; the browser gate uses a Playwright-only admin account and does not alter production account permissions.
 
 ## Combat Readability
 
-- Enemy colour families (teal, silver, blue and pink) remain gameplay
-  signals and are preserved by pre-coloured sprite variants; do not retint
-  Futuristic style-owned assets.
-- Every projectile must remain distinguishable from the arena background.
-  The current projectile renderer still uses base fallbacks; nested Futuristic
-  projectile and major-effect sheets remain pending frame and contrast review.
-- Glows must not hide hits. Bloom should stay bounded and below the
-  approved opacity limit; validate actual screenshots before sign-off.
+- Enemy colour families (teal, silver, blue and pink) remain gameplay signals and are preserved by pre-coloured sprite variants; do not retint Futuristic style-owned assets.
+- Every projectile must remain distinguishable from the arena background. The current projectile renderer still uses base fallbacks; nested Futuristic projectile and major-effect sheets remain pending frame and contrast review.
+- Glows must not hide hits. Bloom should stay bounded and below the approved opacity limit; validate actual screenshots before sign-off.
