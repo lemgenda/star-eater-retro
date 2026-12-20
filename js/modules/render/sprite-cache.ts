@@ -1,9 +1,10 @@
 /**
  * Loads the active style's sprites through the asset registry and caches
  * tinted rasters per (sprite, colour, size) (guide 8.13). The gameplay
- * colour is applied to base single-colour art and to the greyscale Retro/
- * Modern sprite packs. Futuristic boss/enemy assets are already colour-coded
- * by their logical IDs, so their source colours are preserved.
+ * colour is applied two ways: today's single-colour base art is filled
+ * with it, and a style's own shaded greyscale art is multiplied by it, so
+ * its light and shadow survive while the colour still tells the enemy
+ * kind (spec 9).
  */
 import { errorContext, logger } from '../core/logger.ts';
 import { DEFAULT_VISUAL_STYLE, PIXEL_ART_STYLES, pixelGridOf, type VisualStyleId } from '../../../shared/visual-styles.ts';
@@ -16,7 +17,7 @@ export class SpriteCache {
   readonly #registry: AssetRegistry;
   readonly #images = new Map<string, HTMLImageElement>();
   readonly #tinted = new Map<string, HTMLCanvasElement>();
-  /** Logical IDs with style-owned art rather than base fallback art. */
+  /** Sprites drawn from the style's own shaded art rather than the base art. */
   #shaded = new Set<string>();
   #style: VisualStyleId = DEFAULT_VISUAL_STYLE;
 
@@ -75,19 +76,19 @@ export class SpriteCache {
     const y = (px - h) / 2;
     ctx.imageSmoothingEnabled = !PIXEL_ART_STYLES.includes(this.#style);
     ctx.drawImage(img, x, y, w, h);
-    ctx.fillStyle = color;
-    if (this.#shaded.has(name) && this.#style === 'futuristic') {
-      // Futuristic enemy colour families and boss materials are already baked
-      // into their WebP sprites. Preserve those colours rather than tinting
-      // them a second time with the gameplay colour.
-    } else if (this.#shaded.has(name)) {
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.fillRect(0, 0, px, px);
-      ctx.globalCompositeOperation = 'destination-in';
-      ctx.drawImage(img, x, y, w, h);
-    } else {
-      ctx.globalCompositeOperation = 'source-in';
-      ctx.fillRect(0, 0, px, px);
+    // Futuristic sprites are authored as finished, coloured image assets;
+    // preserve their material and palette instead of applying gameplay tint.
+    if (this.#style !== 'futuristic') {
+      ctx.fillStyle = color;
+      if (this.#shaded.has(name)) {
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.fillRect(0, 0, px, px);
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.drawImage(img, x, y, w, h);
+      } else {
+        ctx.globalCompositeOperation = 'source-in';
+        ctx.fillRect(0, 0, px, px);
+      }
     }
     this.#tinted.set(key, canvas);
     return canvas;
