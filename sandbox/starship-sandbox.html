@@ -413,8 +413,12 @@ const SLIDERS = [
     { id: 'beamDmg', label: 'Laser Amplifier (Tier/DPS)', val: 1 },
     { id: 'beamWidth', label: 'Laser Regulator (Width)', val: 1 },
     { id: 'beamReach', label: 'Focus Adjuster (Reach)', val: 1 },
-    { id: 'beamSpeed', label: 'Collider (Sweep Speed)', val: 1 }
-  ]},
+    { id: 'beamSpeed', label: 'Collider (Sweep Speed)', val: 1 },
+    { id: 'beamEnergyUse', label: 'Energy Draw', val: 1 },
+    { id: 'beamCooldown', label: 'Cooldown', val: 1 },
+    { id: 'beamOverheat', label: 'Overheat Chance', val: 1 },
+    { id: 'beamDuration', label: 'Sweep Duration', val: 1 }
+  ]}, 
   { group: '7. Ion Pulse', items: [
     { id: 'ionRadius', label: 'Pulse Generator (Radius)', val: 1 },
     { id: 'ionSpeed', label: 'Frequency Modulator (Speed)', val: 1 },
@@ -426,7 +430,11 @@ const SLIDERS = [
 const state = { beamUnlocked: false };
 const testParams = new URLSearchParams(location.search);
 const browserTestMode = testParams.get('a1test') === '1' || testParams.get('browserTest') === '1';
-if (browserTestMode) window.__sandboxFuturisticShieldFallbackCalls = 0;
+if (browserTestMode) {
+  window.__sandboxFuturisticShieldFallbackCalls = 0;
+  // The production parity fixture starts after the Alien Laser collectable.
+  state.beamUnlocked = true;
+}
 const upgContainer = document.getElementById('upgrade-accordions');
 SLIDERS.forEach(sec => {
   const item = document.createElement('div');
@@ -1660,7 +1668,11 @@ function loop(now) {
       damagePerSecond: state.beamDmg,
       width: state.beamWidth,
       range: state.beamReach,
-      reachSpeed: state.beamSpeed
+      reachSpeed: state.beamSpeed,
+      energyUse: state.beamEnergyUse,
+      cooldown: state.beamCooldown,
+      overheatChance: state.beamOverheat,
+      duration: state.beamDuration
     },
     innerWingBlasters: state.projDmg >= 3,
     thirdNoseBlaster: state.projDmg === 10,
