@@ -32,11 +32,9 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-479 files under `assets/`. The current Git tree totals approximately 37.07 MiB.
-The manifest still understates the total by 532,466 bytes because four
-Futuristic ion-burst WebP entries have stale byte sizes; see PR #174. The
-catalogue total is generated from the manifest and remains provisional until
-that correction is merged and regenerated.
+479 files, 37.07 MiB (files under `assets/`; the sandbox ship sheets are
+maintained separately). The manifest and catalogue byte totals now reflect
+all four corrected Futuristic ion-burst WebP sizes.
 
 | Category | Files | Notes |
 | --- | ---: | --- |
@@ -88,12 +86,11 @@ the generic registry. The current Modern contract permits Iconify SVG or pure
 CSS only, with no additional raster images. Replacing these runtime references
 is an open A1 style-contract task.
 
-`assets/images/styles/futuristic/` now contains 108 nested images: 17
-backgrounds, 8 extras, 9 HUD images, boss and enemy art, player/Xmas ship
-art, and VFX. Twenty-one boss/enemy sprites (five bosses and 16 enemy
-variants) are mapped to game-data logical IDs; six player/Xmas chassis
-sheets are loaded by production and sandbox. The remaining 81 nested images
-are not yet integrated. The old 49 top-level Futuristic logical-ID sprites
+`assets/images/styles/futuristic/` now contains 161 nested images. Twenty-one
+boss/enemy sprites (five bosses and 16 enemy variants) are mapped to game-data
+logical IDs; six player/Xmas chassis sheets are loaded by production and
+sandbox. The remaining 134 nested images are not yet integrated into current
+runtime presentation. The old 49 top-level Futuristic logical-ID sprites
 were removed by the asset update, so other generic IDs (including projectiles
 and collectables) still fall back to base design SVGs. This is a known
 presentation gap, not evidence that the full nested inventory is in use.
