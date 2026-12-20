@@ -115,6 +115,17 @@ describe('asset registry', () => {
     expect(settings).toContain('styles/modern/hud/sound-off.svg');
     const playerPainter = readFileSync(join(ROOT, 'js', 'modules', 'render', 'player-painter.ts'), 'utf8');
     expect(playerPainter).toContain('assets/images/styles/modern/player-enemies/santa.svg');
+    const entityDirectory = join(modern, 'player-enemies');
+    const entityCssFiles = readdirSync(entityDirectory).filter((file) => file.endsWith('.css') && file !== 'player-enemies.css');
+    expect(entityCssFiles).toHaveLength(9);
+    for (const file of entityCssFiles) {
+      const css = readFileSync(join(entityDirectory, file), 'utf8');
+      expect(css).not.toMatch(/\\bd:\\s*path\\(/u);
+    }
+    for (const file of svgFiles('player-enemies')) {
+      const svg = readFileSync(join(entityDirectory, file), 'utf8');
+      expect(svg).toMatch(/<path\\b[^>]*\\bd="/u);
+    }
   });
 
   it('starts on the default style', () => {
