@@ -11,16 +11,25 @@ export class Parallax {
   #y = 0;
   #scene: HTMLDivElement | null = null;
   #sceneLevel = -1;
+  #lastTick = -1;
 
   constructor(root: HTMLElement) {
     this.#root = root;
   }
 
   update(world: World | null): void {
-    if (world === null) return;
+    if (world === null) {
+      this.#sceneLevel = -1;
+      this.#lastTick = -1;
+      if (this.#scene !== null) this.#scene.hidden = true;
+      return;
+    }
+    const newRun = this.#lastTick >= 0 && world.tick < this.#lastTick;
+    this.#lastTick = world.tick;
     const style = this.#root.ownerDocument.body.dataset['style'];
     if (style === 'futuristic') {
-      this.#showFuturisticScene(world.run.level, world.rng.state);
+      if (newRun) this.#sceneLevel = -1;
+      if (this.#sceneLevel !== world.run.level) this.#showFuturisticScene(world.run.level, world.rng.state);
     } else if (this.#scene !== null) {
       this.#scene.hidden = true;
     }
