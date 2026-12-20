@@ -304,7 +304,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 | --- | --- | ---: | --- | --- | --- |
 | `assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects1.png` | — | 2.2 MiB | Not recorded | active | needs licence |
 | `assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects2.png` | — | 2.2 MiB | Not recorded | active | needs licence |
-| `assets/images/styles/futuristic/background/tiled/background-layer-central-tile.jpg` | — | 705.2 KiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-central-tile.jpg` | — | 705.2 KiB | Not recorded | unused | needs licence |
 | `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-01.webp` | — | 24.5 KiB | Not recorded | active | needs licence |
 | `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-02.webp` | — | 19.7 KiB | Not recorded | active | needs licence |
 | `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-03.webp` | — | 21.4 KiB | Not recorded | active | needs licence |
@@ -318,10 +318,10 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 | `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-11.webp` | — | 19.6 KiB | Not recorded | active | needs licence |
 | `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-12.webp` | — | 65.2 KiB | Not recorded | active | needs licence |
 | `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-13.webp` | — | 36.6 KiB | Not recorded | active | needs licence |
-| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile1.jpg` | — | 704.0 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile2.jpg` | — | 674.8 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile3.jpg` | — | 676.5 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile4.jpg` | — | 713.1 KiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile1.jpg` | — | 704.0 KiB | Not recorded | unused | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile2.jpg` | — | 674.8 KiB | Not recorded | unused | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile3.jpg` | — | 676.5 KiB | Not recorded | unused | needs licence |
+| `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile4.jpg` | — | 713.1 KiB | Not recorded | unused | needs licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile01.webp` | — | 20.1 KiB | Not recorded | active | needs licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile02.webp` | — | 9.6 KiB | Not recorded | active | needs licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile03.webp` | — | 22.1 KiB | Not recorded | active | needs licence |
@@ -330,20 +330,20 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-01.webp` | — | 33.6 KiB | Not recorded | active | needs licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-02.webp` | — | 18.8 KiB | Not recorded | active | needs licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-03.webp` | — | 32.4 KiB | Not recorded | active | needs licence |
-| `assets/images/styles/futuristic/background/tiled/paralax-layer-planets-tile1.png` | — | 1.5 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/background/tiled/paralax-layer-planets-tile2.png` | — | 1.9 MiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-planets-tile1.png` | — | 1.5 MiB | Not recorded | unused | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-planets-tile2.png` | — | 1.9 MiB | Not recorded | unused | needs licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile01.webp` | — | 74.3 KiB | Not recorded | active | needs licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile02.webp` | — | 21.9 KiB | Not recorded | active | needs licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile03.webp` | — | 46.2 KiB | Not recorded | active | needs licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile04.webp` | — | 6.0 KiB | Not recorded | active | needs licence |
-| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile1.png` | — | 2.4 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile2.png` | — | 1.6 MiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/background/untiled/background-map-desaturated.jpg` | — | 640.1 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/background/untiled/background-map-galaxy.jpg` | — | 661.1 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/background/untiled/background-map-space.jpg` | — | 657.1 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/background/untiled/background-planet-orbit-top.jpg` | — | 956.2 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/background/untiled/background-planet-orbit.jpg` | — | 836.7 KiB | Not recorded | needs review | needs licence |
-| `assets/images/styles/futuristic/background/untiled/background-planets-close.jpg` | — | 735.0 KiB | Not recorded | needs review | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile1.png` | — | 2.4 MiB | Not recorded | unused | needs licence |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile2.png` | — | 1.6 MiB | Not recorded | unused | needs licence |
+| `assets/images/styles/futuristic/background/untiled/background-map-desaturated.jpg` | — | 640.1 KiB | Not recorded | unused | needs licence |
+| `assets/images/styles/futuristic/background/untiled/background-map-galaxy.jpg` | — | 661.1 KiB | Not recorded | unused | needs licence |
+| `assets/images/styles/futuristic/background/untiled/background-map-space.jpg` | — | 657.1 KiB | Not recorded | unused | needs licence |
+| `assets/images/styles/futuristic/background/untiled/background-planet-orbit-top.jpg` | — | 956.2 KiB | Not recorded | unused | needs licence |
+| `assets/images/styles/futuristic/background/untiled/background-planet-orbit.jpg` | — | 836.7 KiB | Not recorded | unused | needs licence |
+| `assets/images/styles/futuristic/background/untiled/background-planets-close.jpg` | — | 735.0 KiB | Not recorded | unused | needs licence |
 
 ## HUD and Gameplay UI
 
