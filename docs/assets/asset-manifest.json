@@ -1,7 +1,7 @@
 {
   "$schema": "tooling/asset-manifest.ts",
   "version": 1,
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "assets": [
     {
       "id": "audio.boss-die.m4a",
