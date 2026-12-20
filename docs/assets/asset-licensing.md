@@ -60,9 +60,9 @@ formats and style variants.
 The 161 images under `assets/images/styles/futuristic/` were added in
 repository commit `60775342ba3e12f34d6666b23191f76fa9374cfa`. The commit
 establishes when the files entered this repository, not who created them,
-where they originated, or what licence applies. The manifest records exact
-paths and Git-tracked byte sizes; dimensions, transparency, animation
-metadata and runtime use remain under review. All 161 have
+where they originated, or what licence applies. The manifest records all 161 paths, but four Futuristic ion-burst WebP
+byte sizes remain stale against the Git tree pending PR #174. Dimensions,
+transparency, animation metadata and runtime use remain under review. All 161 have
 `license: null` and `replacementStatus: "needs-licence"` until evidence is
 provided. Two byte-identical copies are separately flagged as duplicates;
 they are retained pending owner confirmation.
