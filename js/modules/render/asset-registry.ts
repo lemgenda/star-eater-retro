@@ -28,7 +28,12 @@ export class AssetRegistry {
    */
   constructor(base: Record<string, string>, styles: Partial<Record<VisualStyleId, Record<string, AssetLoader>>>) {
     this.#base = byId(base);
-    this.#styles = new Map(Object.entries(styles).map(([style, files]) => [style as VisualStyleId, byId(files)]));
+    this.#styles = new Map(
+      Object.entries(styles).map(([style, files]) => [
+        style as VisualStyleId,
+        new Map([...byId(files)].filter(([id]) => this.#base.has(id))),
+      ]),
+    );
   }
 
   /** Every logical id of the base art. */
