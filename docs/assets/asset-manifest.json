@@ -14113,6 +14113,718 @@
       "notes": "Added on main 2026-12-20; verify dimensions, transparency, intended runtime use and licence provenance."
     },
     {
+      "id": "images-styles-modern-hud-hud-controls-pause",
+      "name": "Hud Controls Pause",
+      "path": "assets/images/styles/modern/hud/hud-controls-pause.svg",
+      "fileType": "svg",
+      "fileSize": 542,
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "HUD icon: controls pause",
+      "dimensions": {
+        "width": 640,
+        "height": 640,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Font Awesome Free 7.1.0",
+      "license": "CC-BY-4.0",
+      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "usageStatus": "active",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "UI icon (Font Awesome Free, an Iconify-catalogued set)."
+    },
+    {
+      "id": "images-styles-modern-hud-hud-controls-sound-off",
+      "name": "Hud Controls Sound Off",
+      "path": "assets/images/styles/modern/hud/hud-controls-sound-off.svg",
+      "fileType": "svg",
+      "fileSize": 487,
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "HUD icon: controls sound off",
+      "dimensions": {
+        "width": 640,
+        "height": 640,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Font Awesome Free 7.1.0",
+      "license": "CC-BY-4.0",
+      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "usageStatus": "active",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "UI icon (Font Awesome Free, an Iconify-catalogued set)."
+    },
+    {
+      "id": "images-styles-modern-hud-hud-controls-sound-on",
+      "name": "Hud Controls Sound On",
+      "path": "assets/images/styles/modern/hud/hud-controls-sound-on.svg",
+      "fileType": "svg",
+      "fileSize": 1309,
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "HUD icon: controls sound on",
+      "dimensions": {
+        "width": 640,
+        "height": 640,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Font Awesome Free 7.1.0",
+      "license": "CC-BY-4.0",
+      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "usageStatus": "active",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "UI icon (Font Awesome Free, an Iconify-catalogued set)."
+    },
+    {
+      "id": "images-styles-modern-hud-hud-icons",
+      "name": "Hud Icons",
+      "path": "assets/images/styles/modern/hud/hud-icons.css",
+      "fileType": "css",
+      "fileSize": 247,
+      "mediaType": "text/css",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "Modern Hud Icons; detailed visual and runtime metadata pending audit.",
+      "dimensions": null,
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "css",
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Owner-provided repository asset; provenance not yet recorded.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "needs_review",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Added or reorganized on 2026-12-20; verify dimensions, transparency, intended runtime use and licence provenance."
+    },
+    {
+      "id": "images-styles-modern-hud-hud-player-ammo",
+      "name": "Hud Player Ammo",
+      "path": "assets/images/styles/modern/hud/hud-player-ammo.svg",
+      "fileType": "svg",
+      "fileSize": 231,
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "HUD icon: player ammo",
+      "dimensions": {
+        "width": 640,
+        "height": 640,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Created in this repository (vector)",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "Single-colour vector drawn for this project, tinted at run time."
+    },
+    {
+      "id": "images-styles-modern-hud-hud-player-endless-mode",
+      "name": "Hud Player Endless Mode",
+      "path": "assets/images/styles/modern/hud/hud-player-endless-mode.svg",
+      "fileType": "svg",
+      "fileSize": 792,
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "HUD icon: player endless mode",
+      "dimensions": {
+        "width": 640,
+        "height": 640,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Font Awesome Free 7.1.0",
+      "license": "CC-BY-4.0",
+      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "usageStatus": "active",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "UI icon (Font Awesome Free, an Iconify-catalogued set)."
+    },
+    {
+      "id": "images-styles-modern-hud-hud-player-ion-pulse",
+      "name": "Hud Player Ion Pulse",
+      "path": "assets/images/styles/modern/hud/hud-player-ion-pulse.svg",
+      "fileType": "svg",
+      "fileSize": 828,
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "HUD icon: player ion pulse",
+      "dimensions": {
+        "width": 640,
+        "height": 640,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Font Awesome Free 7.1.0",
+      "license": "CC-BY-4.0",
+      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "usageStatus": "active",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "UI icon (Font Awesome Free, an Iconify-catalogued set)."
+    },
+    {
+      "id": "images-styles-modern-hud-hud-player-level",
+      "name": "Hud Player Level",
+      "path": "assets/images/styles/modern/hud/hud-player-level.svg",
+      "fileType": "svg",
+      "fileSize": 1484,
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "HUD icon: player level",
+      "dimensions": {
+        "width": 640,
+        "height": 640,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Font Awesome Free 7.1.0",
+      "license": "CC-BY-4.0",
+      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "usageStatus": "active",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "UI icon (Font Awesome Free, an Iconify-catalogued set)."
+    },
+    {
+      "id": "images-styles-modern-hud-hud-player-life",
+      "name": "Hud Player Life",
+      "path": "assets/images/styles/modern/hud/hud-player-life.svg",
+      "fileType": "svg",
+      "fileSize": 960,
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "HUD icon: player life",
+      "dimensions": {
+        "width": 640,
+        "height": 640,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Font Awesome Free 7.1.0",
+      "license": "CC-BY-4.0",
+      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "usageStatus": "active",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "UI icon (Font Awesome Free, an Iconify-catalogued set)."
+    },
+    {
+      "id": "images-styles-modern-hud-hud-player-nose-beam",
+      "name": "Hud Player Nose Beam",
+      "path": "assets/images/styles/modern/hud/hud-player-nose-beam.svg",
+      "fileType": "svg",
+      "fileSize": 261,
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "HUD icon: player nose beam",
+      "dimensions": {
+        "width": 640,
+        "height": 640,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Created in this repository (vector)",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "Single-colour vector drawn for this project, tinted at run time."
+    },
+    {
+      "id": "images-styles-modern-hud-hud-player-radar",
+      "name": "Hud Player Radar",
+      "path": "assets/images/styles/modern/hud/hud-player-radar.svg",
+      "fileType": "svg",
+      "fileSize": 894,
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "HUD icon: player radar",
+      "dimensions": {
+        "width": 640,
+        "height": 640,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Font Awesome Free 7.1.0",
+      "license": "CC-BY-4.0",
+      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "usageStatus": "active",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "UI icon (Font Awesome Free, an Iconify-catalogued set)."
+    },
+    {
+      "id": "images-styles-modern-hud-hud-player-score",
+      "name": "Hud Player Score",
+      "path": "assets/images/styles/modern/hud/hud-player-score.svg",
+      "fileType": "svg",
+      "fileSize": 696,
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "HUD icon: player score",
+      "dimensions": {
+        "width": 640,
+        "height": 640,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Font Awesome Free 7.1.0",
+      "license": "CC-BY-4.0",
+      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "usageStatus": "active",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "UI icon (Font Awesome Free, an Iconify-catalogued set)."
+    },
+    {
+      "id": "images-styles-modern-hud-hud-player-shield",
+      "name": "Hud Player Shield",
+      "path": "assets/images/styles/modern/hud/hud-player-shield.svg",
+      "fileType": "svg",
+      "fileSize": 501,
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "HUD icon: player shield",
+      "dimensions": {
+        "width": 640,
+        "height": 640,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Font Awesome Free 7.1.0",
+      "license": "CC-BY-4.0",
+      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "usageStatus": "active",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "UI icon (Font Awesome Free, an Iconify-catalogued set)."
+    },
+    {
+      "id": "images-styles-modern-hud-hud-player-star-blaster",
+      "name": "Hud Player Star Blaster",
+      "path": "assets/images/styles/modern/hud/hud-player-star-blaster.svg",
+      "fileType": "svg",
+      "fileSize": 381,
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "HUD icon: player star blaster",
+      "dimensions": {
+        "width": 640,
+        "height": 640,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Created in this repository (vector)",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "Single-colour vector drawn for this project, tinted at run time."
+    },
+    {
+      "id": "images-styles-modern-hud-hud-player-star-power",
+      "name": "Hud Player Star Power",
+      "path": "assets/images/styles/modern/hud/hud-player-star-power.svg",
+      "fileType": "svg",
+      "fileSize": 584,
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "HUD icon: player star power",
+      "dimensions": {
+        "width": 640,
+        "height": 640,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Font Awesome Free 7.1.0",
+      "license": "CC-BY-4.0",
+      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "usageStatus": "active",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "UI icon (Font Awesome Free, an Iconify-catalogued set)."
+    },
+    {
+      "id": "images-styles-modern-hud-hud-top-highscore",
+      "name": "Hud Top Highscore",
+      "path": "assets/images/styles/modern/hud/hud-top-highscore.svg",
+      "fileType": "svg",
+      "fileSize": 1044,
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "HUD icon: top highscore",
+      "dimensions": {
+        "width": 640,
+        "height": 640,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Font Awesome Free 7.1.0",
+      "license": "CC-BY-4.0",
+      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "usageStatus": "active",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "UI icon (Font Awesome Free, an Iconify-catalogued set)."
+    },
+    {
+      "id": "images-styles-modern-hud-hud-top-star",
+      "name": "Hud Top Star",
+      "path": "assets/images/styles/modern/hud/hud-top-star.svg",
+      "fileType": "svg",
+      "fileSize": 696,
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "HUD icon: top star",
+      "dimensions": {
+        "width": 640,
+        "height": 640,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Font Awesome Free 7.1.0",
+      "license": "CC-BY-4.0",
+      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "usageStatus": "duplicate",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "Byte-identical to assets/images/design/collectable-gold-star.svg. Both are loaded: this one by index.html, the other as a sprite."
+    },
+    {
+      "id": "images-styles-modern-hud-hud",
+      "name": "Hud",
+      "path": "assets/images/styles/modern/hud/hud.scss",
+      "fileType": "scss",
+      "fileSize": 329,
+      "mediaType": "text/x-scss",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "styles/modern/hud",
+      "description": "Modern Hud; detailed visual and runtime metadata pending audit.",
+      "dimensions": null,
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "scss",
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Owner-provided repository asset; provenance not yet recorded.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "needs_review",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Added or reorganized on 2026-12-20; verify dimensions, transparency, intended runtime use and licence provenance."
+    },
+    {
       "id": "images-styles-modern-player-enemies-beam-shooter.2",
       "name": "Beam Shooter",
       "path": "assets/images/styles/modern/player-enemies/beam-shooter.svg",
