@@ -62,9 +62,10 @@ function randomSubset(length: number, random: () => number): Set<number> {
 
 /** Build a fresh six-cell level background without touching the simulation RNG. */
 export function generateBackgroundLayout(random: () => number = Math.random): readonly BackgroundTile[] {
-  const gasCells = randomSubset(BASE_TILES.length, random);
-  const galaxyCells = randomSubset(BASE_TILES.length, random);
-  return shuffled(BASE_TILES, random).map((base, index) => ({
+  const selectedBases = shuffled(BASE_TILES, random).slice(0, 6);
+  const gasCells = randomSubset(selectedBases.length, random);
+  const galaxyCells = randomSubset(selectedBases.length, random);
+  return selectedBases.map((base, index) => ({
     base,
     stars: choose(STAR_TILES, random),
     gas: gasCells.has(index) ? choose(GAS_TILES, random) : null,
