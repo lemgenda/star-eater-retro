@@ -34,9 +34,10 @@ present in the repository.
   the branding icons for other styles.
 - `js/modules/app/settings-presenter.ts` keeps the mute on/off icon in sync
   with the selected style and mute state.
-- The 16 style-local SVGs cover high score, pause, sound on/off, score, level,
-  lives, shield, star count, ammo, nose beam, Star Power, radar, Ion Pulse,
-  Endless and StarBlaster.
+- The 16 style-local SVGs cover the 21 HUD image elements: 15 static icon
+  keys plus the dynamically toggled `sound-off` state. They cover high score,
+  pause, sound on/off, score, level, lives, shield, star count, ammo, nose beam,
+  Star Power, radar, Ion Pulse, Endless and StarBlaster.
 - The brand logo remains a branding asset. Dialog controls are text-labelled.
   The stats/profile dialog inserts achievement badge SVGs from the shared
   `assets/images/badge-icons/` folder (32 files); these are cross-style art,
