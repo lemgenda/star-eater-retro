@@ -146,3 +146,40 @@ body[data-style="futuristic"] .notice {
     padding-inline: 0.35rem;
   }
 }
+
+
+/* Decorative atlas canvas: DOM content and controls stay on top and interactive. */
+body[data-style="futuristic"] .game {
+  position: relative;
+  isolation: isolate;
+}
+
+body[data-style="futuristic"] .futuristic-hud-atlas {
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto auto 0;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+
+body[data-style="futuristic"] .futuristic-hud-atlas[hidden] {
+  display: none;
+}
+
+body[data-style="futuristic"] .hud,
+body[data-style="futuristic"] .powers,
+body[data-style="futuristic"] .boss-bar {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-style="futuristic"] .hud-item {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-style="futuristic"] .hud-item > img {
+  opacity: 0;
+}
