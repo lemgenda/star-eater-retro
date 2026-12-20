@@ -189,7 +189,9 @@ Do not start A2 or merge PR #173 until these acceptance blockers are resolved an
   - [x] Trace the principal production and sandbox entry points and record confirmed contract mismatches below; detailed per-state tracing and visual review remain open.
   - [ ] Trace each remaining matrix case through both adapters to actual rendered output; identify additional bypass paths or different defaults.
 
-##### A1 latest asset-tree delta — 2026-12-19
+##### Historical A1 asset-tree delta — 2026-12-19 (superseded)
+
+The following image inspection, source trace and comparison matrix preserve evidence from the earlier A1 branch snapshot. Their 375-file / 99-Futuristic-file counts and branch-specific claims are historical; the current main inventory and PR state are recorded in the checkpoint above.
 
 A fresh recursive Git-tree comparison at head `f8714b4626e2987b24ca3c07aa3f4bf73ff761ac` supersedes the earlier 384/108 and 371/95 inventory snapshots: 375 tracked asset files, 99 nested Futuristic files, and 375 manifest entries with exact path and byte-size parity. The current manifest therefore passes inventory reconciliation, but this is not a substitute for re-measuring invalidated image metadata or approving the art.
 
@@ -213,7 +215,7 @@ Inspection was performed against the actual WebP binaries at A1 head `85a42bb95b
 - **Enemy beam/projectile variants:** Pink, Silver and Teal beam strips have visible dark/green banding or irregular top/bottom edges; all four enemy beam colours need alpha/edge continuity repair or explicit acceptance after pixel-level inspection. The Pink/Silver/Teal projectile samples appear distinct and vertically oriented, with the point toward the bottom; Blue is a centered electrical burst and needs an explicit orientation rule rather than blind rotation. Do not infer the remaining enemy family from one colour variant.
 - **Not yet inspected:** remaining colour variants, all player/Santa ship-sheet frames, HUD/background atlases and every individual projectile. No source binary has been modified. Do not slice, normalize or integrate the affected sheets until the complete image-family audit records native dimensions, frame count/layout, alpha/transparency, orientation and edge continuity.
 
-#### A1 initial source-level comparison matrix — 2026-12-19
+#### Historical A1 initial source-level comparison matrix — 2026-12-19
 
 This matrix records what current main source establishes. “Source confirmed” is not a claim that browser output has been visually inspected. Production and sandbox are separate runtime paths; shared helpers alone do not establish parity.
 
