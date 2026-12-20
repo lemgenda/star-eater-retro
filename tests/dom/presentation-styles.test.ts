@@ -100,6 +100,11 @@ describe('asset registry', () => {
     const iconKeys = new Set(iconMappings.map((match) => match[1]));
     const modernHudKeys = new Set(svgFiles('hud').map((file) => file.replace(/\.svg$/u, '')));
     expect(iconKeys).toEqual(modernHudKeys);
+    const hudCss = readFileSync(join(modern, 'hud', 'hud.css'), 'utf8');
+    const hudCssFiles = new Set([...hudCss.matchAll(/url\\(["']?\\.\\/([^"')]+\\.svg)/gu)].map((match) => match[1]));
+    expect(hudCssFiles).toEqual(new Set(svgFiles('hud')));
+    const hudScss = readFileSync(join(modern, 'hud', '_hud.scss'), 'utf8');
+    expect([...hudScss.matchAll(/^\\s*[a-z-]+:\\s*"[^"]+\\.svg"/gmu)]).toHaveLength(16);
     const index = readFileSync(join(ROOT, 'index.html'), 'utf8');
     const dataStyleIcons = [...index.matchAll(/data-style-icon="([^"]+)"/gu)].map((match) => match[1]);
     expect(dataStyleIcons).toHaveLength(21);
