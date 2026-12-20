@@ -114,6 +114,6 @@ asset integrated or a brief complete based on file presence alone.
   mappings. Major or complex effects must use prepared WebP sheets; small
   transient effects may remain CSS/code-generated. Preserve projectile
   readability and test the complete effect lifecycle.
-- **F-6, background.** A dark deep-space plate, 1280 x 720 and 2560 x
-  1440, whose brightest point stays darker than the brightest star of
-  the dimmed starfield, so nothing reaches projectile brightness.
+- **F-6, background.** The 27 background/environment images remain outside
+  runtime presentation. Inspect their layouts, transparency, composition,
+  contrast and loading cost before selecting any for integration.
