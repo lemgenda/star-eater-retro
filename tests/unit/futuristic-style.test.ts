@@ -40,7 +40,7 @@ describe('the Futuristic style pack', () => {
   });
 
   it('preserves the authored palette of Futuristic style-owned sprites', () => {
-    expect(spriteCache).toContain("this.#style === 'futuristic' && this.#shaded.has(name)");
+    expect(spriteCache).toContain("this.#style === 'futuristic' && this.#styleOwned.has(name)");
     expect(spriteCache).toContain("precolouredFuturistic ? 'source' : color");
     expect(spriteCache).toContain('if (!precolouredFuturistic)');
   });
