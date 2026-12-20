@@ -1,26 +1,169 @@
-/** Feeds the ship's position to the CSS starfield as --px and --py (-1 to 1). */
+/**
+ * CSS parallax for the three visual styles. Futuristic mode composes six
+ * authored background tiles on each level: every cell gets a Stars texture,
+ * while Gasses and Galaxy Objects each appear on a random 1–6 cells.
+ * Their black JPEG backgrounds are removed visually with screen blending.
+ */
 import type { World } from '../world/types.ts';
 
-const STEP = 0.004;
+const ASSETS = import.meta.glob<string>(
+  '../../../assets/images/styles/futuristic/background/tiled/*.jpg',
+  { query: '?url', import: 'default', eager: true },
+);
+const URL_BY_NAME = new Map(Object.entries(ASSETS).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1), url]));
+const SPAWNABLE_OBJECTS = import.meta.glob<string>(
+  '../../../assets/images/styles/futuristic/background/spawnable-objects/*.png',
+  { query: '?url', import: 'default', eager: true },
+);
+const OBJECT_URL_BY_NAME = new Map(Object.entries(SPAWNABLE_OBJECTS).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1), url]));
+const OBJECT_ATLASES = ['galaxy-objects1.png', 'galaxy-objects2.png'] as const;
+
+const BASE_TILES = Array.from({ length: 6 }, (_, i) => `background-layer-extension-tile-${String(i + 1).padStart(2, '0')}.jpg`);
+const STAR_TILES = Array.from({ length: 4 }, (_, i) => `paralax-layer-stars-tile0${i + 1}.jpg`);
+const GAS_TILES = Array.from({ length: 4 }, (_, i) => `paralax-layer-gas-tile0${i + 1}.jpg`);
+const GALAXY_TILES = [
+  'paralax-layer-glaxy-object-tile-0.jpg',
+  'paralax-layer-glaxy-object-tile-01.jpg',
+  'paralax-layer-glaxy-object-tile-02.jpg',
+  'paralax-layer-glaxy-object-tile-03.jpg',
+];
+
+export interface BackgroundTile {
+  readonly base: string;
+  readonly stars: string;
+  readonly gas: string | null;
+  readonly galaxy: string | null;
+  readonly object: { readonly atlas: string; readonly column: number; readonly row: number } | null;
+}
+
+function randomIndex(length: number, random: () => number): number {
+  return Math.min(length - 1, Math.max(0, Math.floor(random() * length)));
+}
+
+function choose<T>(items: readonly T[], random: () => number): T {
+  const item = items[randomIndex(items.length, random)];
+  if (item === undefined) throw new Error('Cannot choose from an empty background layer');
+  return item;
+}
+
+function shuffled<T>(items: readonly T[], random: () => number): T[] {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = randomIndex(i + 1, random);
+    [result[i], result[j]] = [result[j] as T, result[i] as T];
+  }
+  return result;
+}
+
+function randomSubset(length: number, random: () => number): Set<number> {
+  const count = 1 + randomIndex(length, random);
+  return new Set(shuffled(Array.from({ length }, (_, i) => i), random).slice(0, count));
+}
+
+/** Build a fresh six-cell level background without touching the simulation RNG. */
+export function generateBackgroundLayout(random: () => number = Math.random): readonly BackgroundTile[] {
+  const gasCells = randomSubset(BASE_TILES.length, random);
+  const galaxyCells = randomSubset(BASE_TILES.length, random);
+  return shuffled(BASE_TILES, random).map((base, index) => ({
+    base,
+    stars: choose(STAR_TILES, random),
+    gas: gasCells.has(index) ? choose(GAS_TILES, random) : null,
+    galaxy: galaxyCells.has(index) ? choose(GALAXY_TILES, random) : null,
+    object: galaxyCells.has(index)
+      ? { atlas: choose(OBJECT_ATLASES, random), column: randomIndex(3, random), row: randomIndex(3, random) }
+      : null,
+  }));
+}
+
+function assetUrl(name: string): string {
+  const url = URL_BY_NAME.get(name);
+  if (url === undefined) throw new Error(`Missing Futuristic background asset: ${name}`);
+  return url;
+}
+
+function objectAssetUrl(name: string): string {
+  const url = OBJECT_URL_BY_NAME.get(name);
+  if (url === undefined) throw new Error(`Missing Futuristic spawnable object atlas: ${name}`);
+  return url;
+}
+
+function layer(className: string): HTMLDivElement {
+  const element = document.createElement('div');
+  element.className = className;
+  return element;
+}
 
 export class Parallax {
   readonly #root: HTMLElement;
+  readonly #tiles: readonly {
+    readonly base: HTMLDivElement;
+    readonly stars: HTMLDivElement;
+    readonly gas: HTMLDivElement;
+    readonly galaxy: HTMLDivElement;
+    readonly object: HTMLDivElement;
+  }[];
   #x = 0;
   #y = 0;
+  #level: number | null = null;
 
   constructor(root: HTMLElement) {
     this.#root = root;
+    const background = layer('futuristic-background');
+    const grid = layer('futuristic-tile-grid');
+    const tiles = Array.from({ length: 6 }, () => {
+      const tile = layer('futuristic-tile');
+      const base = layer('futuristic-tile-base');
+      const stars = layer('futuristic-tile-layer futuristic-tile-stars');
+      const gas = layer('futuristic-tile-layer futuristic-tile-gas');
+      const galaxy = layer('futuristic-tile-layer futuristic-tile-galaxy');
+      const object = layer('futuristic-tile-object');
+      tile.append(base, stars, gas, galaxy, object);
+      grid.append(tile);
+      return { base, stars, gas, galaxy, object };
+    });
+    background.append(grid);
+    this.#root.append(background);
+    this.#tiles = tiles;
+    this.#renderLevel(0);
   }
 
   update(world: World | null): void {
     if (world === null) return;
+    if (world.run.level !== this.#level) this.#renderLevel(world.run.level);
     const { width, height } = world.config.rules.arena;
     const x = (world.player.pos.x / width) * 2 - 1;
     const y = (world.player.pos.y / height) * 2 - 1;
-    if (Math.abs(x - this.#x) < STEP && Math.abs(y - this.#y) < STEP) return;
+    if (Math.abs(x - this.#x) < 0.004 && Math.abs(y - this.#y) < 0.004) return;
     this.#x = x;
     this.#y = y;
     this.#root.style.setProperty('--px', x.toFixed(3));
     this.#root.style.setProperty('--py', y.toFixed(3));
+  }
+
+  #renderLevel(level: number): void {
+    this.#level = level;
+    this.#root.dataset['backgroundLevel'] = String(level);
+    const layout = generateBackgroundLayout();
+    for (let i = 0; i < this.#tiles.length; i++) {
+      const tile = layout[i];
+      const elements = this.#tiles[i];
+      if (tile === undefined || elements === undefined) continue;
+      elements.base.style.backgroundImage = `url("${assetUrl(tile.base)}")`;
+      elements.stars.style.backgroundImage = `url("${assetUrl(tile.stars)}")`;
+      elements.gas.style.backgroundImage = tile.gas === null ? 'none' : `url("${assetUrl(tile.gas)}")`;
+      elements.galaxy.style.backgroundImage = tile.galaxy === null ? 'none' : `url("${assetUrl(tile.galaxy)}")`;
+      elements.object.style.backgroundImage = tile.object === null ? 'none' : `url("${objectAssetUrl(tile.object.atlas)}")`;
+      elements.object.style.backgroundPosition = tile.object === null ? '0 0' : `${tile.object.column * 50}% ${tile.object.row * 50}%`;
+      elements.gas.hidden = tile.gas === null;
+      elements.galaxy.hidden = tile.galaxy === null;
+      elements.object.hidden = tile.object === null;
+      elements.base.dataset['asset'] = tile.base;
+      elements.stars.dataset['asset'] = tile.stars;
+      elements.gas.dataset['asset'] = tile.gas ?? '';
+      elements.galaxy.dataset['asset'] = tile.galaxy ?? '';
+      elements.object.dataset['asset'] = tile.object?.atlas ?? '';
+      elements.object.dataset['column'] = String(tile.object?.column ?? '');
+      elements.object.dataset['row'] = String(tile.object?.row ?? '');
+    }
   }
 }

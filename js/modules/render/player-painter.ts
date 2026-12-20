@@ -9,7 +9,7 @@
  */
 import { needsOutline } from '../../../shared/ship-colours.ts';
 import { buildModernShipSvg } from '../../../shared/modern-ship-svg.ts';
-import santaAvatarUrl from '../../../sandbox/assets/xmas/santa..svg?url';
+import santaAvatarUrl from '../../../assets/images/styles/modern/player-enemies/santa.svg?url';
 import { isSantaShipAvailable } from '../../../shared/seasonal-ships.ts';
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
