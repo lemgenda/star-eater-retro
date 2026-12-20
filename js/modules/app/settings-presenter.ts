@@ -41,7 +41,9 @@ export function presentSettings(settings: Settings, targets: SettingsTargets): v
   const soundIcon = settings.muted ? 'sound-off' : 'sound-on';
   targets.muteIcon.dataset['styleIcon'] = soundIcon;
   const modern = document.body.dataset['style'] === 'modern';
-  targets.muteIcon.src = modern
-    ? settings.muted ? MODERN_SOUND_OFF_ICON : MODERN_SOUND_ON_ICON
-    : settings.muted ? SOUND_OFF_ICON : SOUND_ON_ICON;
+  if (modern) {
+    targets.muteIcon.src = settings.muted ? MODERN_SOUND_OFF_ICON : MODERN_SOUND_ON_ICON;
+  } else {
+    targets.muteIcon.src = settings.muted ? SOUND_OFF_ICON : SOUND_ON_ICON;
+  }
 }
