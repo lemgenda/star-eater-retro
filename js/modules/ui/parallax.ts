@@ -11,6 +11,12 @@ const ASSETS = import.meta.glob<string>(
   { query: '?url', import: 'default', eager: true },
 );
 const URL_BY_NAME = new Map(Object.entries(ASSETS).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1), url]));
+const SPAWNABLE_OBJECTS = import.meta.glob<string>(
+  '../../../assets/images/styles/futuristic/background/spawnable-objects/*.png',
+  { query: '?url', import: 'default', eager: true },
+);
+const OBJECT_URL_BY_NAME = new Map(Object.entries(SPAWNABLE_OBJECTS).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1), url]));
+const OBJECT_ATLASES = ['galaxy-objects1.png', 'galaxy-objects2.png'] as const;
 
 const BASE_TILES = Array.from({ length: 6 }, (_, i) => `background-layer-extension-tile-${String(i + 1).padStart(2, '0')}.jpg`);
 const STAR_TILES = Array.from({ length: 4 }, (_, i) => `paralax-layer-stars-tile0${i + 1}.jpg`);
@@ -27,6 +33,7 @@ export interface BackgroundTile {
   readonly stars: string;
   readonly gas: string | null;
   readonly galaxy: string | null;
+  readonly object: { readonly atlas: string; readonly column: number; readonly row: number } | null;
 }
 
 function randomIndex(length: number, random: () => number): number {
@@ -62,12 +69,21 @@ export function generateBackgroundLayout(random: () => number = Math.random): re
     stars: choose(STAR_TILES, random),
     gas: gasCells.has(index) ? choose(GAS_TILES, random) : null,
     galaxy: galaxyCells.has(index) ? choose(GALAXY_TILES, random) : null,
+    object: galaxyCells.has(index)
+      ? { atlas: choose(OBJECT_ATLASES, random), column: randomIndex(3, random), row: randomIndex(3, random) }
+      : null,
   }));
 }
 
 function assetUrl(name: string): string {
   const url = URL_BY_NAME.get(name);
   if (url === undefined) throw new Error(`Missing Futuristic background asset: ${name}`);
+  return url;
+}
+
+function objectAssetUrl(name: string): string {
+  const url = OBJECT_URL_BY_NAME.get(name);
+  if (url === undefined) throw new Error(`Missing Futuristic spawnable object atlas: ${name}`);
   return url;
 }
 
@@ -84,6 +100,7 @@ export class Parallax {
     readonly stars: HTMLDivElement;
     readonly gas: HTMLDivElement;
     readonly galaxy: HTMLDivElement;
+    readonly object: HTMLDivElement;
   }[];
   #x = 0;
   #y = 0;
@@ -99,9 +116,10 @@ export class Parallax {
       const stars = layer('futuristic-tile-layer futuristic-tile-stars');
       const gas = layer('futuristic-tile-layer futuristic-tile-gas');
       const galaxy = layer('futuristic-tile-layer futuristic-tile-galaxy');
-      tile.append(base, stars, gas, galaxy);
+      const object = layer('futuristic-tile-object');
+      tile.append(base, stars, gas, galaxy, object);
       grid.append(tile);
-      return { base, stars, gas, galaxy };
+      return { base, stars, gas, galaxy, object };
     });
     background.append(grid);
     this.#root.append(background);
@@ -134,12 +152,18 @@ export class Parallax {
       elements.stars.style.backgroundImage = `url("${assetUrl(tile.stars)}")`;
       elements.gas.style.backgroundImage = tile.gas === null ? 'none' : `url("${assetUrl(tile.gas)}")`;
       elements.galaxy.style.backgroundImage = tile.galaxy === null ? 'none' : `url("${assetUrl(tile.galaxy)}")`;
+      elements.object.style.backgroundImage = tile.object === null ? 'none' : `url("${objectAssetUrl(tile.object.atlas)}")`;
+      elements.object.style.backgroundPosition = tile.object === null ? '0 0' : `${tile.object.column * 50}% ${tile.object.row * 50}%`;
       elements.gas.hidden = tile.gas === null;
       elements.galaxy.hidden = tile.galaxy === null;
+      elements.object.hidden = tile.object === null;
       elements.base.dataset['asset'] = tile.base;
       elements.stars.dataset['asset'] = tile.stars;
       elements.gas.dataset['asset'] = tile.gas ?? '';
       elements.galaxy.dataset['asset'] = tile.galaxy ?? '';
+      elements.object.dataset['asset'] = tile.object?.atlas ?? '';
+      elements.object.dataset['column'] = String(tile.object?.column ?? '');
+      elements.object.dataset['row'] = String(tile.object?.row ?? '');
     }
   }
 }
