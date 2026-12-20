@@ -9113,8 +9113,12 @@
       "mediaType": "image/png",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud",
-      "description": "Futuristic style asset in hud: hud dialogs labeled.",
-      "dimensions": null,
+      "description": "Labeled reference atlas for modal window, info and critical popups, tooltip, side callout and toast banner.",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9126,17 +9130,22 @@
       "license": null,
       "attribution": null,
       "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageReferences": [
+        "docs/assets/futuristic-hud-atlas-map.md"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
       "layer": "hud",
       "progressionDependency": null,
       "customizationDependency": null,
-      "animationState": null,
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Visual role identified from the supplied atlas; exact extraction rectangles and runtime references remain to be implemented and browser-validated."
     },
     {
       "id": "futuristic.hud-hud-dialogs",
@@ -9146,8 +9155,12 @@
       "mediaType": "image/png",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud",
-      "description": "Futuristic style asset in hud: hud dialogs.",
-      "dimensions": null,
+      "description": "Unlabeled production counterpart to the Futuristic dialog reference atlas; use for modal, popup, tooltip, callout and toast frame extraction.",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9159,17 +9172,22 @@
       "license": null,
       "attribution": null,
       "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageReferences": [
+        "docs/assets/futuristic-hud-atlas-map.md"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
       "layer": "hud",
       "progressionDependency": null,
       "customizationDependency": null,
-      "animationState": null,
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Visual role identified from the supplied atlas; exact extraction rectangles and runtime references remain to be implemented and browser-validated."
     },
     {
       "id": "futuristic.hud-hud-elements-game-empty",
@@ -9179,8 +9197,12 @@
       "mediaType": "image/png",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud",
-      "description": "Futuristic style asset in hud: hud elements game empty.",
-      "dimensions": null,
+      "description": "Unlabeled base-frame atlas for in-game toggles, pause/play, shield and hull bars, ammo and missile slots, laser and cooldown indicators, lives, stars, score, level and stage.",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9192,17 +9214,22 @@
       "license": null,
       "attribution": null,
       "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageReferences": [
+        "docs/assets/futuristic-hud-atlas-map.md"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
       "layer": "hud",
       "progressionDependency": null,
       "customizationDependency": null,
-      "animationState": null,
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Visual role identified from the supplied atlas; exact extraction rectangles and runtime references remain to be implemented and browser-validated."
     },
     {
       "id": "futuristic.hud-hud-elements-game-fillings",
@@ -9212,8 +9239,12 @@
       "mediaType": "image/png",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud",
-      "description": "Futuristic style asset in hud: hud elements game fillings.",
-      "dimensions": null,
+      "description": "State/fill atlas containing cyan, green and magenta horizontal fills, three circular cooldown rings, and cyan/amber segmented indicator cells.",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9225,17 +9256,22 @@
       "license": null,
       "attribution": null,
       "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageReferences": [
+        "docs/assets/futuristic-hud-atlas-map.md"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
       "layer": "hud",
       "progressionDependency": null,
       "customizationDependency": null,
-      "animationState": null,
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Visual role identified from the supplied atlas; exact extraction rectangles and runtime references remain to be implemented and browser-validated."
     },
     {
       "id": "futuristic.hud-hud-elements-game-labeled",
@@ -9245,8 +9281,12 @@
       "mediaType": "image/png",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud",
-      "description": "Futuristic style asset in hud: hud elements game labeled.",
-      "dimensions": null,
+      "description": "Labeled reference atlas for in-game Futuristic HUD components; labels are documentation only and must not be used as runtime artwork.",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9258,17 +9298,22 @@
       "license": null,
       "attribution": null,
       "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageReferences": [
+        "docs/assets/futuristic-hud-atlas-map.md"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
       "layer": "hud",
       "progressionDependency": null,
       "customizationDependency": null,
-      "animationState": null,
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Visual role identified from the supplied atlas; exact extraction rectangles and runtime references remain to be implemented and browser-validated."
     },
     {
       "id": "futuristic.hud-hud-elements-game",
@@ -9278,8 +9323,12 @@
       "mediaType": "image/png",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud",
-      "description": "Futuristic style asset in hud: hud elements game.",
-      "dimensions": null,
+      "description": "Unlabeled production counterpart to the labeled in-game HUD atlas.",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9291,17 +9340,22 @@
       "license": null,
       "attribution": null,
       "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageReferences": [
+        "docs/assets/futuristic-hud-atlas-map.md"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
       "layer": "hud",
       "progressionDependency": null,
       "customizationDependency": null,
-      "animationState": null,
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Visual role identified from the supplied atlas; exact extraction rectangles and runtime references remain to be implemented and browser-validated."
     },
     {
       "id": "futuristic.hud-hud-elements-general-labeled",
@@ -9311,8 +9365,12 @@
       "mediaType": "image/png",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud",
-      "description": "Futuristic style asset in hud: hud elements general labeled.",
-      "dimensions": null,
+      "description": "Labeled reference atlas for player rank tags and badges, form controls, three button importance states with hover variants, and tactical icon buttons.",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9324,17 +9382,22 @@
       "license": null,
       "attribution": null,
       "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageReferences": [
+        "docs/assets/futuristic-hud-atlas-map.md"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
       "layer": "hud",
       "progressionDependency": null,
       "customizationDependency": null,
-      "animationState": null,
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Visual role identified from the supplied atlas; exact extraction rectangles and runtime references remain to be implemented and browser-validated."
     },
     {
       "id": "futuristic.hud-hud-frames",
@@ -9344,8 +9407,12 @@
       "mediaType": "image/png",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud",
-      "description": "Futuristic style asset in hud: hud frames.",
-      "dimensions": null,
+      "description": "Transparent frame atlas with four square tactical panel variants: standard, cyan highlighted, amber and red critical.",
+      "dimensions": {
+        "width": 1024,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9357,17 +9424,22 @@
       "license": null,
       "attribution": null,
       "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageReferences": [
+        "docs/assets/futuristic-hud-atlas-map.md"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
       "layer": "hud",
       "progressionDependency": null,
       "customizationDependency": null,
-      "animationState": null,
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Visual role identified from the supplied atlas; exact extraction rectangles and runtime references remain to be implemented and browser-validated."
     },
     {
       "id": "futuristic.hud-image-1eecbf96",
@@ -9377,8 +9449,12 @@
       "mediaType": "image/png",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud",
-      "description": "Futuristic style asset in hud: image 1eecbf96.",
-      "dimensions": null,
+      "description": "Unlabeled duplicate counterpart of the general HUD reference atlas; retained as source artwork pending provenance/duplicate disposition.",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
@@ -9390,17 +9466,22 @@
       "license": null,
       "attribution": null,
       "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageReferences": [
+        "docs/assets/futuristic-hud-atlas-map.md"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
       "layer": "hud",
       "progressionDependency": null,
       "customizationDependency": null,
-      "animationState": null,
+      "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Visually duplicates the unlabeled general-HUD atlas layout; do not wire as a second runtime source. Confirm exact pixel identity before deleting or consolidating."
     },
     {
       "id": "futuristic.ships-bosses-biohazard-titan-biohazard-titan",
