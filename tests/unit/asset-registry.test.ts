@@ -28,6 +28,10 @@ describe('style asset registry', () => {
       'collectable-star-energy',
       'collectable-alien-laser',
     ];
-    expect(assetRegistry.ownIds('futuristic')).toEqual(expect.arrayContaining(expected));
+    const own = assetRegistry.ownIds('futuristic');
+    expect(own).toEqual(expect.arrayContaining(expected));
+    const gameplayShips = assetRegistry.ids().filter((id) => id.startsWith('boss-') || id.startsWith('enemy-'));
+    expect(gameplayShips).toHaveLength(21);
+    expect(own).toEqual(expect.arrayContaining(gameplayShips));
   });
 });
