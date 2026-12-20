@@ -24,9 +24,9 @@ paths, stale paths or file-size mismatches.
   `present` and `nick_changer_token`. The CSS mask catalogue references
   the SVG files directly, but the production collectable renderer still
   uses Canvas2D and does not yet consume the Modern SVG/CSS rendering path.
-- 11 player/enemy SVGs are present. Nine enemy/boss SVGs use class-only paths
-  whose geometry comes from sibling CSS; they must be inserted inline.
-  The current production renderer does not yet use this inline-SVG art.
+- 11 player/enemy SVGs are present. The nine enemy/boss SVGs now carry
+  standard `d` path attributes, with sibling CSS providing `currentColor`
+  styling. Inline SVG integration remains open so those styles can apply.
 - 16 Modern HUD SVGs cover the 21 HUD image elements (15 static icon keys
   plus the dynamically toggled `sound-off` state). Style switching is wired
   through `StylePresenter`; mute state is wired through `settings-presenter`.
