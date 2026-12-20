@@ -1,0 +1,140 @@
+import { describe, expect, it } from 'vitest';
+import { Parallax } from '../../js/modules/ui/parallax.ts';
+import type { World } from '../../js/modules/world/types.ts';
+
+class FakeElement {
+  className = '';
+  hidden = false;
+  readonly dataset: Record<string, string> = {};
+  readonly children: FakeElement[] = [];
+  readonly attributes = new Map<string, string>();
+  readonly style = {
+    backgroundImage: '',
+    values: new Map<string, string>(),
+    setProperty: (name: string, value: string): void => {
+      this.style.values.set(name, value);
+    },
+  };
+  ownerDocument!: FakeDocument;
+
+  constructor(readonly tagName: string) {}
+
+  setAttribute(name: string, value: string): void {
+    this.attributes.set(name, value);
+  }
+
+  append(...nodes: FakeElement[]): void {
+    this.children.push(...nodes);
+  }
+
+  prepend(node: FakeElement): void {
+    this.children.unshift(node);
+  }
+
+  replaceChildren(...nodes: FakeElement[]): void {
+    this.children.splice(0, this.children.length, ...nodes);
+  }
+}
+
+class FakeDocument {
+  readonly body = { dataset: { style: 'futuristic' } };
+
+  createElement(tagName: string): FakeElement {
+    const element = new FakeElement(tagName);
+    element.ownerDocument = this;
+    return element;
+  }
+}
+
+function fixture(): { parallax: Parallax; root: FakeElement; document: FakeDocument; world: World } {
+  const document = new FakeDocument();
+  const root = document.createElement('div');
+  const world = {
+    tick: 1,
+    run: { level: 1 },
+    rng: { state: 12345 },
+    config: { rules: { arena: { width: 1000, height: 1000 } } },
+    player: { pos: { x: 750, y: 250 } },
+  } as unknown as World;
+  return { parallax: new Parallax(root as unknown as HTMLElement), root, document, world };
+}
+
+describe('Futuristic Parallax', () => {
+  it('creates six base tiles with a Stars layer on every tile and optional upper layers', () => {
+    const { parallax, root, world } = fixture();
+    parallax.update(world);
+
+    const scene = root.children[0]!;
+    expect(scene.className).toBe('futuristic-background');
+    expect(scene.children).toHaveLength(6);
+    for (const tile of scene.children) {
+      expect(tile.className).toBe('futuristic-background-tile');
+      expect(tile.children.some((layer) => layer.className.endsWith('futuristic-background-layer-stars'))).toBe(true);
+    }
+    const gasCount = scene.children.filter((tile) =>
+      tile.children.some((layer) => layer.className.endsWith('futuristic-background-layer-gasses')),
+    ).length;
+    const galaxyCount = scene.children.filter((tile) =>
+      tile.children.some((layer) => layer.className.endsWith('futuristic-background-layer-galaxy-objects')),
+    ).length;
+    expect(gasCount).toBeGreaterThanOrEqual(1);
+    expect(gasCount).toBeLessThanOrEqual(6);
+    expect(galaxyCount).toBeGreaterThanOrEqual(1);
+    expect(galaxyCount).toBeLessThanOrEqual(6);
+    expect(root.style.values.get('--px')).toBe('0.500');
+    expect(root.style.values.get('--py')).toBe('-0.500');
+  });
+
+  it('keeps the same level composition when the live simulation RNG advances', () => {
+    const { parallax, root, world } = fixture();
+    parallax.update(world);
+    const scene = root.children[0]!;
+    const tiles = scene.children;
+    world.rng.state = 987654;
+    world.tick++;
+    parallax.update(world);
+    expect(scene.children).toBe(tiles);
+    expect(scene.dataset['seed']).toBe('12345');
+  });
+
+  it('hides the Futuristic scene for other styles and restores it without rebuilding', () => {
+    const { parallax, root, document, world } = fixture();
+    parallax.update(world);
+    const scene = root.children[0]!;
+    const tiles = scene.children;
+    document.body.dataset.style = 'modern';
+    world.tick++;
+    parallax.update(world);
+    expect(scene.hidden).toBe(true);
+    document.body.dataset.style = 'futuristic';
+    world.tick++;
+    parallax.update(world);
+    expect(scene.hidden).toBe(false);
+    expect(scene.children).toBe(tiles);
+  });
+
+  it('regenerates on level changes, a new run, and a world reset', () => {
+    const { parallax, root, document, world } = fixture();
+    parallax.update(world);
+    const scene = root.children[0]!;
+    world.run.level = 2;
+    world.tick++;
+    parallax.update(world);
+    expect(scene.dataset['level']).toBe('2');
+
+    document.body.dataset.style = 'modern';
+    world.tick = 0;
+    world.rng.state = 777;
+    parallax.update(world);
+    document.body.dataset.style = 'futuristic';
+    world.tick++;
+    parallax.update(world);
+    expect(scene.dataset['seed']).toBe('777');
+
+    parallax.update(null);
+    expect(scene.hidden).toBe(true);
+    world.tick = 1;
+    parallax.update(world);
+    expect(scene.hidden).toBe(false);
+  });
+});
