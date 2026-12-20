@@ -7,6 +7,7 @@
 
 @import url("../../assets/images/styles/modern/collectables/collectables-icons.css") layer(components);
 @import url("../../assets/images/styles/modern/hud/hud.css") layer(components);
+@import url("../../assets/images/styles/modern/player-enemies/player-enemies.css") layer(components);
 @import url("../../assets/images/styles/modern/player-enemies/beam-shooter.css") layer(components);
 @import url("../../assets/images/styles/modern/player-enemies/biohazard-titan.css") layer(components);
 @import url("../../assets/images/styles/modern/player-enemies/cosmic-horror.css") layer(components);
