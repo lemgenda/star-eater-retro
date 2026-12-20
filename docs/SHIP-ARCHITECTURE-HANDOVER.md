@@ -172,25 +172,11 @@ This catalogue is the authoritative inventory of pickup kinds currently register
 
 ##### A1 current branch checkpoint — 2026-12-20
 
-The active branch is `feature/a1-runtime-audit`, head `bc8353ac721a56b55f32f3ebab4e6b22b32bb7ca`, tracked by draft PR [#171](https://github.com/lemgenda/star-eater-retro/pull/171). Exact-head push CI run [#50599365200](https://github.com/lemgenda/star-eater-retro/actions/runs/50599365200) completed successfully. This confirms the current automated checks only; it does not close A1.
+Current `main` is `46698a7df11821514da704531b3d92e10e24d8a3`; PR #171 and PR #172 are merged. The tracked asset manifest has 479 entries, and the current Git tree contains 161 nested Futuristic files: 27 background assets (25 tiled textures and two spawnable-object atlases), 25 collectable images, nine HUD images and 100 ship/VFX images. The Futuristic parallax code now loads the tiled background and spawnable-object groups and generates a six-cell randomized layout.
 
-The latest branch asset reconciliation supersedes the older 375-file / 99-Futuristic-file snapshots below: **462 tracked asset files**, including **156 nested Futuristic files**. The manifest contains 462 entries with exact path and byte-size parity (zero missing and zero stale paths). The Futuristic inventory currently classifies **27 assets active** and **129 needs-review**. The 129 review entries are not approved for runtime use merely because they are present in the manifest.
+The active Futuristic ship/boss/enemy payload remains separately budgeted and the existing 27 active sprites still exceed the 1.5 MiB cap. The collectable images, HUD atlases and VFX assets are not automatically approved by their presence in the tree; they remain subject to visual, alpha/frame, provenance and runtime mapping review. A1 remains open for HUD coverage, VFX/collectable integration, binary integrity, production/sandbox parity and browser-rendered evidence.
 
-The remaining acceptance blockers are unchanged:
-- Modern still routes ship modules, projectiles, beams, enemies, collectables and gameplay effects through Canvas2D; the approved Modern contract requires SVG/Iconify or CSS for objects/components and HTML/CSS for effects.
-- Retro production HUD and sandbox telemetry are still DOM overlays rather than canvas-first presentation; accessible semantic controls may remain DOM.
-- Futuristic prepared HUD atlases and the nested VFX/object assets are not comprehensively mapped to production and sandbox runtime states; projectile and collectable fallbacks remain.
-- Image metadata, frame geometry, transparency and provenance remain unverified for substantial parts of the Futuristic inventory. The active integrated image payload is still above the 1.5 MiB cap.
-- Full production/sandbox state parity and browser-rendered visual evidence across representative viewports remain outstanding.
-
-Do not start A2 or merge PR #171 until these acceptance blockers are resolved and evidenced.
-
-- [ ] Complete a cross-style audit of actual production and sandbox output for Retro, Modern and Futuristic. Shared helpers reduce divergence but do not prove every runtime path is equivalent.
-  - [x] PR #100: guard that Retro, Modern and Futuristic mount tables currently share identical module/engine anchors. This is a geometry invariant guard only; not a full runtime parity audit.
-  - [x] Create the initial source-level production-versus-sandbox matrix for default/progression, movement/thrust, shield, weapon, damage/effect, style-switch and loading/fallback paths. This is a structural audit baseline, not completed runtime/visual parity evidence.
-  - [ ] Complete every matrix cell with reproducible live state, production and sandbox observations, and browser-rendered evidence at representative viewport sizes.
-  - [x] Trace the principal production and sandbox entry points and record confirmed contract mismatches below; detailed per-state tracing and visual review remain open.
-  - [ ] Trace each remaining matrix case through both adapters to actual rendered output; identify additional bypass paths or different defaults.
+Modern Canvas2D is owner-approved (2026-12-20). Do not pursue a broad Modern renderer rewrite. Continue the cross-style audit with the remaining Retro canvas-first HUD and Futuristic prepared-image HUD requirements, plus the outstanding runtime and visual parity checks.
 
 ##### A1 latest asset-tree delta — 2026-12-19
 
