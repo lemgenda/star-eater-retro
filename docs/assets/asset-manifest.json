@@ -8281,7 +8281,7 @@
       "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
     },
     {
-      "id": "asset.images-styles-futuristic-background-spawnable-objects-galaxy-objects1",
+      "id": "asset.images.styles.futuristic.background.spawnable-objects.galaxy-objects1.png",
       "name": "galaxy objects1",
       "path": "assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects1.png",
       "fileType": "png",
@@ -8317,7 +8317,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-spawnable-objects-galaxy-objects2",
+      "id": "asset.images.styles.futuristic.background.spawnable-objects.galaxy-objects2.png",
       "name": "galaxy objects2",
       "path": "assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects2.png",
       "fileType": "png",
@@ -8353,7 +8353,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-background-layer-extension-tile-01",
+      "id": "asset.images.styles.futuristic.background.tiled.background-layer-extension-tile-01.jpg",
       "name": "background layer extension tile 01",
       "path": "assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-01.jpg",
       "fileType": "jpg",
@@ -8389,7 +8389,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-background-layer-extension-tile-02",
+      "id": "asset.images.styles.futuristic.background.tiled.background-layer-extension-tile-02.jpg",
       "name": "background layer extension tile 02",
       "path": "assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-02.jpg",
       "fileType": "jpg",
@@ -8425,7 +8425,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-background-layer-extension-tile-03",
+      "id": "asset.images.styles.futuristic.background.tiled.background-layer-extension-tile-03.jpg",
       "name": "background layer extension tile 03",
       "path": "assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-03.jpg",
       "fileType": "jpg",
@@ -8461,7 +8461,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-background-layer-extension-tile-04",
+      "id": "asset.images.styles.futuristic.background.tiled.background-layer-extension-tile-04.jpg",
       "name": "background layer extension tile 04",
       "path": "assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-04.jpg",
       "fileType": "jpg",
@@ -8497,7 +8497,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-background-layer-extension-tile-05",
+      "id": "asset.images.styles.futuristic.background.tiled.background-layer-extension-tile-05.jpg",
       "name": "background layer extension tile 05",
       "path": "assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-05.jpg",
       "fileType": "jpg",
@@ -8533,7 +8533,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-background-layer-extension-tile-06",
+      "id": "asset.images.styles.futuristic.background.tiled.background-layer-extension-tile-06.jpg",
       "name": "background layer extension tile 06",
       "path": "assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-06.jpg",
       "fileType": "jpg",
@@ -8569,7 +8569,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-image-68282227",
+      "id": "asset.images.styles.futuristic.background.tiled.image-68282227.jpg",
       "name": "image 68282227",
       "path": "assets/images/styles/futuristic/background/tiled/image_68282227.jpg",
       "fileType": "jpg",
@@ -8605,7 +8605,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-image-8706802b",
+      "id": "asset.images.styles.futuristic.background.tiled.image-8706802b.jpg",
       "name": "image 8706802b",
       "path": "assets/images/styles/futuristic/background/tiled/image_8706802b.jpg",
       "fileType": "jpg",
@@ -8641,7 +8641,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-paralax-layer-gas-tile01",
+      "id": "asset.images.styles.futuristic.background.tiled.paralax-layer-gas-tile01.jpg",
       "name": "paralax layer gas tile01",
       "path": "assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile01.jpg",
       "fileType": "jpg",
@@ -8677,7 +8677,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-paralax-layer-gas-tile02",
+      "id": "asset.images.styles.futuristic.background.tiled.paralax-layer-gas-tile02.jpg",
       "name": "paralax layer gas tile02",
       "path": "assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile02.jpg",
       "fileType": "jpg",
@@ -8713,7 +8713,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-paralax-layer-gas-tile03",
+      "id": "asset.images.styles.futuristic.background.tiled.paralax-layer-gas-tile03.jpg",
       "name": "paralax layer gas tile03",
       "path": "assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile03.jpg",
       "fileType": "jpg",
@@ -8749,7 +8749,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-paralax-layer-gas-tile04",
+      "id": "asset.images.styles.futuristic.background.tiled.paralax-layer-gas-tile04.jpg",
       "name": "paralax layer gas tile04",
       "path": "assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile04.jpg",
       "fileType": "jpg",
@@ -8785,7 +8785,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-paralax-layer-glaxy-object-tile-0",
+      "id": "asset.images.styles.futuristic.background.tiled.paralax-layer-glaxy-object-tile-0.jpg",
       "name": "paralax layer glaxy object tile 0",
       "path": "assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-0.jpg",
       "fileType": "jpg",
@@ -8821,7 +8821,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-paralax-layer-glaxy-object-tile-01",
+      "id": "asset.images.styles.futuristic.background.tiled.paralax-layer-glaxy-object-tile-01.jpg",
       "name": "paralax layer glaxy object tile 01",
       "path": "assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-01.jpg",
       "fileType": "jpg",
@@ -8857,7 +8857,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-paralax-layer-glaxy-object-tile-02",
+      "id": "asset.images.styles.futuristic.background.tiled.paralax-layer-glaxy-object-tile-02.jpg",
       "name": "paralax layer glaxy object tile 02",
       "path": "assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-02.jpg",
       "fileType": "jpg",
@@ -8893,7 +8893,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-paralax-layer-glaxy-object-tile-03",
+      "id": "asset.images.styles.futuristic.background.tiled.paralax-layer-glaxy-object-tile-03.jpg",
       "name": "paralax layer glaxy object tile 03",
       "path": "assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-03.jpg",
       "fileType": "jpg",
@@ -8929,7 +8929,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-paralax-layer-stars-tile01",
+      "id": "asset.images.styles.futuristic.background.tiled.paralax-layer-stars-tile01.jpg",
       "name": "paralax layer stars tile01",
       "path": "assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile01.jpg",
       "fileType": "jpg",
@@ -8965,7 +8965,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-paralax-layer-stars-tile02",
+      "id": "asset.images.styles.futuristic.background.tiled.paralax-layer-stars-tile02.jpg",
       "name": "paralax layer stars tile02",
       "path": "assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile02.jpg",
       "fileType": "jpg",
@@ -9001,7 +9001,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-paralax-layer-stars-tile03",
+      "id": "asset.images.styles.futuristic.background.tiled.paralax-layer-stars-tile03.jpg",
       "name": "paralax layer stars tile03",
       "path": "assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile03.jpg",
       "fileType": "jpg",
@@ -9037,7 +9037,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-background-tiled-paralax-layer-stars-tile04",
+      "id": "asset.images.styles.futuristic.background.tiled.paralax-layer-stars-tile04.jpg",
       "name": "paralax layer stars tile04",
       "path": "assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile04.jpg",
       "fileType": "jpg",
@@ -9073,7 +9073,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-alien-laser",
+      "id": "asset.images.styles.futuristic.collectables.alien-laser.webp",
       "name": "alien laser",
       "path": "assets/images/styles/futuristic/collectables/alien_laser.webp",
       "fileType": "webp",
@@ -9109,7 +9109,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-ammo-storage",
+      "id": "asset.images.styles.futuristic.collectables.ammo-storage.webp",
       "name": "ammo storage",
       "path": "assets/images/styles/futuristic/collectables/ammo_storage.webp",
       "fileType": "webp",
@@ -9145,7 +9145,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-armour-plate",
+      "id": "asset.images.styles.futuristic.collectables.armour-plate.webp",
       "name": "armour plate",
       "path": "assets/images/styles/futuristic/collectables/armour_plate.webp",
       "fileType": "webp",
@@ -9181,7 +9181,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-azure-bomb",
+      "id": "asset.images.styles.futuristic.collectables.azure-bomb.webp",
       "name": "azure bomb",
       "path": "assets/images/styles/futuristic/collectables/azure_bomb.webp",
       "fileType": "webp",
@@ -9217,7 +9217,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-battery-bank",
+      "id": "asset.images.styles.futuristic.collectables.battery-bank.webp",
       "name": "battery bank",
       "path": "assets/images/styles/futuristic/collectables/battery_bank.webp",
       "fileType": "webp",
@@ -9253,7 +9253,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-battery-pack",
+      "id": "asset.images.styles.futuristic.collectables.battery-pack.webp",
       "name": "battery pack",
       "path": "assets/images/styles/futuristic/collectables/battery_pack.webp",
       "fileType": "webp",
@@ -9289,7 +9289,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-blue-star",
+      "id": "asset.images.styles.futuristic.collectables.blue-star.webp",
       "name": "blue star",
       "path": "assets/images/styles/futuristic/collectables/blue_star.webp",
       "fileType": "webp",
@@ -9325,7 +9325,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-bullet-pack",
+      "id": "asset.images.styles.futuristic.collectables.bullet-pack.webp",
       "name": "bullet pack",
       "path": "assets/images/styles/futuristic/collectables/bullet_pack.webp",
       "fileType": "webp",
@@ -9361,7 +9361,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-bullet",
+      "id": "asset.images.styles.futuristic.collectables.bullet.webp",
       "name": "bullet",
       "path": "assets/images/styles/futuristic/collectables/bullet.webp",
       "fileType": "webp",
@@ -9397,7 +9397,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-engine-parts",
+      "id": "asset.images.styles.futuristic.collectables.engine-parts.webp",
       "name": "engine parts",
       "path": "assets/images/styles/futuristic/collectables/engine_parts.webp",
       "fileType": "webp",
@@ -9433,7 +9433,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-gold-star",
+      "id": "asset.images.styles.futuristic.collectables.gold-star.webp",
       "name": "gold star",
       "path": "assets/images/styles/futuristic/collectables/gold_star.webp",
       "fileType": "webp",
@@ -9469,7 +9469,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-green-star",
+      "id": "asset.images.styles.futuristic.collectables.green-star.webp",
       "name": "green star",
       "path": "assets/images/styles/futuristic/collectables/green_star.webp",
       "fileType": "webp",
@@ -9505,7 +9505,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-hull-plate",
+      "id": "asset.images.styles.futuristic.collectables.hull-plate.webp",
       "name": "hull plate",
       "path": "assets/images/styles/futuristic/collectables/hull_plate.webp",
       "fileType": "webp",
@@ -9541,7 +9541,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-load-token",
+      "id": "asset.images.styles.futuristic.collectables.load-token.webp",
       "name": "load token",
       "path": "assets/images/styles/futuristic/collectables/load_token.webp",
       "fileType": "webp",
@@ -9577,7 +9577,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-nick-changer-token",
+      "id": "asset.images.styles.futuristic.collectables.nick-changer-token.webp",
       "name": "nick changer token",
       "path": "assets/images/styles/futuristic/collectables/nick_changer_token.webp",
       "fileType": "webp",
@@ -9613,7 +9613,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-present",
+      "id": "asset.images.styles.futuristic.collectables.present.webp",
       "name": "present",
       "path": "assets/images/styles/futuristic/collectables/present.webp",
       "fileType": "webp",
@@ -9649,7 +9649,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-purple-star",
+      "id": "asset.images.styles.futuristic.collectables.purple-star.webp",
       "name": "purple star",
       "path": "assets/images/styles/futuristic/collectables/purple_star.webp",
       "fileType": "webp",
@@ -9685,7 +9685,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-red-rocket",
+      "id": "asset.images.styles.futuristic.collectables.red-rocket.webp",
       "name": "red rocket",
       "path": "assets/images/styles/futuristic/collectables/red_rocket.webp",
       "fileType": "webp",
@@ -9721,7 +9721,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-save-token",
+      "id": "asset.images.styles.futuristic.collectables.save-token.webp",
       "name": "save token",
       "path": "assets/images/styles/futuristic/collectables/save_token.webp",
       "fileType": "webp",
@@ -9757,7 +9757,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-shield-generator",
+      "id": "asset.images.styles.futuristic.collectables.shield-generator.webp",
       "name": "shield generator",
       "path": "assets/images/styles/futuristic/collectables/shield_generator.webp",
       "fileType": "webp",
@@ -9793,7 +9793,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-shield-upgrade",
+      "id": "asset.images.styles.futuristic.collectables.shield-upgrade.webp",
       "name": "shield upgrade",
       "path": "assets/images/styles/futuristic/collectables/shield_upgrade.webp",
       "fileType": "webp",
@@ -9829,7 +9829,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-star-blaster",
+      "id": "asset.images.styles.futuristic.collectables.star-blaster.webp",
       "name": "star blaster",
       "path": "assets/images/styles/futuristic/collectables/star_blaster.webp",
       "fileType": "webp",
@@ -9865,7 +9865,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-star-energy",
+      "id": "asset.images.styles.futuristic.collectables.star-energy.webp",
       "name": "star energy",
       "path": "assets/images/styles/futuristic/collectables/star_energy.webp",
       "fileType": "webp",
@@ -9901,7 +9901,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-structural-element",
+      "id": "asset.images.styles.futuristic.collectables.structural-element.webp",
       "name": "structural element",
       "path": "assets/images/styles/futuristic/collectables/structural_element.webp",
       "fileType": "webp",
@@ -9937,7 +9937,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-welding-set",
+      "id": "asset.images.styles.futuristic.collectables.welding-set.webp",
       "name": "welding set",
       "path": "assets/images/styles/futuristic/collectables/welding_set.webp",
       "fileType": "webp",
@@ -9973,7 +9973,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-hud-hud-dialogs-labeled",
+      "id": "asset.images.styles.futuristic.hud.hud-dialogs-labeled.png",
       "name": "hud dialogs labeled",
       "path": "assets/images/styles/futuristic/hud/hud-dialogs-labeled.png",
       "fileType": "png",
@@ -10009,7 +10009,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-hud-hud-dialogs",
+      "id": "asset.images.styles.futuristic.hud.hud-dialogs.png",
       "name": "hud dialogs",
       "path": "assets/images/styles/futuristic/hud/hud-dialogs.png",
       "fileType": "png",
@@ -10045,7 +10045,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-hud-hud-elements-game-empty",
+      "id": "asset.images.styles.futuristic.hud.hud-elements-game-empty.png",
       "name": "hud elements game empty",
       "path": "assets/images/styles/futuristic/hud/hud-elements-game-empty.png",
       "fileType": "png",
@@ -10081,7 +10081,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-hud-hud-elements-game-fillings",
+      "id": "asset.images.styles.futuristic.hud.hud-elements-game-fillings.png",
       "name": "hud elements game fillings",
       "path": "assets/images/styles/futuristic/hud/hud-elements-game-fillings.png",
       "fileType": "png",
@@ -10117,7 +10117,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-hud-hud-elements-game-labeled",
+      "id": "asset.images.styles.futuristic.hud.hud-elements-game-labeled.png",
       "name": "hud elements game labeled",
       "path": "assets/images/styles/futuristic/hud/hud-elements-game-labeled.png",
       "fileType": "png",
@@ -10153,7 +10153,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-hud-hud-elements-game",
+      "id": "asset.images.styles.futuristic.hud.hud-elements-game.png",
       "name": "hud elements game",
       "path": "assets/images/styles/futuristic/hud/hud-elements-game.png",
       "fileType": "png",
@@ -10189,7 +10189,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-hud-hud-elements-general-labeled",
+      "id": "asset.images.styles.futuristic.hud.hud-elements-general-labeled.png",
       "name": "hud elements general labeled",
       "path": "assets/images/styles/futuristic/hud/hud-elements-general-labeled.png",
       "fileType": "png",
@@ -10225,7 +10225,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-hud-hud-frames",
+      "id": "asset.images.styles.futuristic.hud.hud-frames.png",
       "name": "hud frames",
       "path": "assets/images/styles/futuristic/hud/hud-frames.png",
       "fileType": "png",
@@ -10261,7 +10261,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-hud-image-1eecbf96",
+      "id": "asset.images.styles.futuristic.hud.image-1eecbf96.png",
       "name": "image 1eecbf96",
       "path": "assets/images/styles/futuristic/hud/image_1eecbf96.png",
       "fileType": "png",
@@ -10297,7 +10297,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-biohazard-titan-biohazard-titan",
+      "id": "asset.images.styles.futuristic.ships.bosses.biohazard-titan.biohazard-titan.webp",
       "name": "biohazard titan",
       "path": "assets/images/styles/futuristic/ships/bosses/biohazard-titan/biohazard-titan.webp",
       "fileType": "webp",
@@ -10333,7 +10333,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-biohazard-titan-vfx-vfx-biohazard-acid-puddle",
+      "id": "asset.images.styles.futuristic.ships.bosses.biohazard-titan.vfx.vfx-biohazard-acid-puddle.webp",
       "name": "vfx biohazard acid puddle",
       "path": "assets/images/styles/futuristic/ships/bosses/biohazard-titan/vfx/vfx_biohazard_acid_puddle.webp",
       "fileType": "webp",
@@ -10369,7 +10369,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-biohazard-titan-vfx-vfx-biohazard-summon-pod",
+      "id": "asset.images.styles.futuristic.ships.bosses.biohazard-titan.vfx.vfx-biohazard-summon-pod.webp",
       "name": "vfx biohazard summon pod",
       "path": "assets/images/styles/futuristic/ships/bosses/biohazard-titan/vfx/vfx_biohazard_summon_pod.webp",
       "fileType": "webp",
@@ -10405,7 +10405,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-biohazard-titan-vfx-vfx-biohazard-toxic-cloud",
+      "id": "asset.images.styles.futuristic.ships.bosses.biohazard-titan.vfx.vfx-biohazard-toxic-cloud.webp",
       "name": "vfx biohazard toxic cloud",
       "path": "assets/images/styles/futuristic/ships/bosses/biohazard-titan/vfx/vfx_biohazard_toxic_cloud.webp",
       "fileType": "webp",
@@ -10441,7 +10441,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-cosmic-horror-cosmic-horror",
+      "id": "asset.images.styles.futuristic.ships.bosses.cosmic-horror.cosmic-horror.webp",
       "name": "cosmic horror",
       "path": "assets/images/styles/futuristic/ships/bosses/cosmic-horror/cosmic-horror.webp",
       "fileType": "webp",
@@ -10477,7 +10477,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-cosmic-horror-vfx-vfx-cosmic-black-hole",
+      "id": "asset.images.styles.futuristic.ships.bosses.cosmic-horror.vfx.vfx-cosmic-black-hole.webp",
       "name": "vfx cosmic black hole",
       "path": "assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_black_hole.webp",
       "fileType": "webp",
@@ -10513,7 +10513,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-cosmic-horror-vfx-vfx-cosmic-eye",
+      "id": "asset.images.styles.futuristic.ships.bosses.cosmic-horror.vfx.vfx-cosmic-eye.webp",
       "name": "vfx cosmic eye",
       "path": "assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_eye.webp",
       "fileType": "webp",
@@ -10549,7 +10549,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-cosmic-horror-vfx-vfx-cosmic-ray",
+      "id": "asset.images.styles.futuristic.ships.bosses.cosmic-horror.vfx.vfx-cosmic-ray.webp",
       "name": "vfx cosmic ray",
       "path": "assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_ray.webp",
       "fileType": "webp",
@@ -10585,7 +10585,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-cosmic-horror-vfx-vfx-cosmic-reality-warp",
+      "id": "asset.images.styles.futuristic.ships.bosses.cosmic-horror.vfx.vfx-cosmic-reality-warp.webp",
       "name": "vfx cosmic reality warp",
       "path": "assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_reality_warp.webp",
       "fileType": "webp",
@@ -10621,7 +10621,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-cosmic-horror-vfx-vfx-cosmic-void-blast",
+      "id": "asset.images.styles.futuristic.ships.bosses.cosmic-horror.vfx.vfx-cosmic-void-blast.webp",
       "name": "vfx cosmic void blast",
       "path": "assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_void_blast.webp",
       "fileType": "webp",
@@ -10657,7 +10657,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-meteor-commander-meteor-commander",
+      "id": "asset.images.styles.futuristic.ships.bosses.meteor-commander.meteor-commander.webp",
       "name": "meteor commander",
       "path": "assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp",
       "fileType": "webp",
@@ -10693,7 +10693,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-meteor-commander-vfx-vfx-big-meteor-split",
+      "id": "asset.images.styles.futuristic.ships.bosses.meteor-commander.vfx.vfx-big-meteor-split.webp",
       "name": "vfx big meteor split",
       "path": "assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_big_meteor_split.webp",
       "fileType": "webp",
@@ -10729,7 +10729,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-meteor-commander-vfx-vfx-meteor-spread",
+      "id": "asset.images.styles.futuristic.ships.bosses.meteor-commander.vfx.vfx-meteor-spread.webp",
       "name": "vfx meteor spread",
       "path": "assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_meteor_spread.webp",
       "fileType": "webp",
@@ -10765,7 +10765,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-meteor-commander-vfx-vfx-orbital-strike",
+      "id": "asset.images.styles.futuristic.ships.bosses.meteor-commander.vfx.vfx-orbital-strike.webp",
       "name": "vfx orbital strike",
       "path": "assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_orbital_strike.webp",
       "fileType": "webp",
@@ -10801,7 +10801,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-skull-reaper-skull-reaper",
+      "id": "asset.images.styles.futuristic.ships.bosses.skull-reaper.skull-reaper.webp",
       "name": "skull reaper",
       "path": "assets/images/styles/futuristic/ships/bosses/skull-reaper/skull-reaper.webp",
       "fileType": "webp",
@@ -10837,7 +10837,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-skull-reaper-vfx-vfx-death-spiral",
+      "id": "asset.images.styles.futuristic.ships.bosses.skull-reaper.vfx.vfx-death-spiral.webp",
       "name": "vfx death spiral",
       "path": "assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_death_spiral.webp",
       "fileType": "webp",
@@ -10873,7 +10873,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-skull-reaper-vfx-vfx-reaper-sweep-beam",
+      "id": "asset.images.styles.futuristic.ships.bosses.skull-reaper.vfx.vfx-reaper-sweep-beam.webp",
       "name": "vfx reaper sweep beam",
       "path": "assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_reaper_sweep_beam.webp",
       "fileType": "webp",
@@ -10909,7 +10909,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-skull-reaper-vfx-vfx-skull-barrage",
+      "id": "asset.images.styles.futuristic.ships.bosses.skull-reaper.vfx.vfx-skull-barrage.webp",
       "name": "vfx skull barrage",
       "path": "assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_skull_barrage.webp",
       "fileType": "webp",
@@ -10945,7 +10945,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-the-machine-the-machine",
+      "id": "asset.images.styles.futuristic.ships.bosses.the-machine.the-machine.webp",
       "name": "the machine",
       "path": "assets/images/styles/futuristic/ships/bosses/the-machine/the-machine.webp",
       "fileType": "webp",
@@ -10981,7 +10981,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-the-machine-vfx-vfx-machine-laser-grid",
+      "id": "asset.images.styles.futuristic.ships.bosses.the-machine.vfx.vfx-machine-laser-grid.webp",
       "name": "vfx machine laser grid",
       "path": "assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_laser_grid.webp",
       "fileType": "webp",
@@ -11017,7 +11017,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-the-machine-vfx-vfx-machine-missile-barrage",
+      "id": "asset.images.styles.futuristic.ships.bosses.the-machine.vfx.vfx-machine-missile-barrage.webp",
       "name": "vfx machine missile barrage",
       "path": "assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_missile_barrage.webp",
       "fileType": "webp",
@@ -11053,7 +11053,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-bosses-the-machine-vfx-vfx-machine-rotating-lasers",
+      "id": "asset.images.styles.futuristic.ships.bosses.the-machine.vfx.vfx-machine-rotating-lasers.webp",
       "name": "vfx machine rotating lasers",
       "path": "assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_rotating_lasers.webp",
       "fileType": "webp",
@@ -11089,7 +11089,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-beam-shooter-blue-beam-shooter",
+      "id": "asset.images.styles.futuristic.ships.enemies.beam-shooter.blue-beam-shooter.webp",
       "name": "blue beam shooter",
       "path": "assets/images/styles/futuristic/ships/enemies/beam-shooter/blue-beam-shooter.webp",
       "fileType": "webp",
@@ -11125,7 +11125,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-beam-shooter-pink-beam-shooter",
+      "id": "asset.images.styles.futuristic.ships.enemies.beam-shooter.pink-beam-shooter.webp",
       "name": "pink beam shooter",
       "path": "assets/images/styles/futuristic/ships/enemies/beam-shooter/pink-beam-shooter.webp",
       "fileType": "webp",
@@ -11161,7 +11161,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-beam-shooter-silver-beam-shooter",
+      "id": "asset.images.styles.futuristic.ships.enemies.beam-shooter.silver-beam-shooter.webp",
       "name": "silver beam shooter",
       "path": "assets/images/styles/futuristic/ships/enemies/beam-shooter/silver-beam-shooter.webp",
       "fileType": "webp",
@@ -11197,7 +11197,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-beam-shooter-teal-beam-shooter",
+      "id": "asset.images.styles.futuristic.ships.enemies.beam-shooter.teal-beam-shooter.webp",
       "name": "teal beam shooter",
       "path": "assets/images/styles/futuristic/ships/enemies/beam-shooter/teal-beam-shooter.webp",
       "fileType": "webp",
@@ -11233,7 +11233,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-beam-shooter-vfx-vfx-beam-blue",
+      "id": "asset.images.styles.futuristic.ships.enemies.beam-shooter.vfx.vfx-beam-blue.webp",
       "name": "vfx beam blue",
       "path": "assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_blue.webp",
       "fileType": "webp",
@@ -11269,7 +11269,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-beam-shooter-vfx-vfx-beam-pink",
+      "id": "asset.images.styles.futuristic.ships.enemies.beam-shooter.vfx.vfx-beam-pink.webp",
       "name": "vfx beam pink",
       "path": "assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_pink.webp",
       "fileType": "webp",
@@ -11305,7 +11305,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-beam-shooter-vfx-vfx-beam-silver",
+      "id": "asset.images.styles.futuristic.ships.enemies.beam-shooter.vfx.vfx-beam-silver.webp",
       "name": "vfx beam silver",
       "path": "assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_silver.webp",
       "fileType": "webp",
@@ -11341,7 +11341,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-beam-shooter-vfx-vfx-beam-teal",
+      "id": "asset.images.styles.futuristic.ships.enemies.beam-shooter.vfx.vfx-beam-teal.webp",
       "name": "vfx beam teal",
       "path": "assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_teal.webp",
       "fileType": "webp",
@@ -11377,7 +11377,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-destroyer-blue-destroyer",
+      "id": "asset.images.styles.futuristic.ships.enemies.destroyer.blue-destroyer.webp",
       "name": "blue destroyer",
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/blue-destroyer.webp",
       "fileType": "webp",
@@ -11413,7 +11413,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-destroyer-pink-destroyer",
+      "id": "asset.images.styles.futuristic.ships.enemies.destroyer.pink-destroyer.webp",
       "name": "pink destroyer",
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/pink-destroyer.webp",
       "fileType": "webp",
@@ -11449,7 +11449,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-destroyer-silver-destroyer",
+      "id": "asset.images.styles.futuristic.ships.enemies.destroyer.silver-destroyer.webp",
       "name": "silver destroyer",
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/silver-destroyer.webp",
       "fileType": "webp",
@@ -11485,7 +11485,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-destroyer-teal-destroyer",
+      "id": "asset.images.styles.futuristic.ships.enemies.destroyer.teal-destroyer.webp",
       "name": "teal destroyer",
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/teal-destroyer.webp",
       "fileType": "webp",
@@ -11521,7 +11521,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-destroyer-vfx-vfx-beam-blue",
+      "id": "asset.images.styles.futuristic.ships.enemies.destroyer.vfx.vfx-beam-blue.webp",
       "name": "vfx beam blue",
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_blue.webp",
       "fileType": "webp",
@@ -11557,7 +11557,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-destroyer-vfx-vfx-beam-pink",
+      "id": "asset.images.styles.futuristic.ships.enemies.destroyer.vfx.vfx-beam-pink.webp",
       "name": "vfx beam pink",
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_pink.webp",
       "fileType": "webp",
@@ -11593,7 +11593,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-destroyer-vfx-vfx-beam-silver",
+      "id": "asset.images.styles.futuristic.ships.enemies.destroyer.vfx.vfx-beam-silver.webp",
       "name": "vfx beam silver",
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_silver.webp",
       "fileType": "webp",
@@ -11629,7 +11629,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-destroyer-vfx-vfx-beam-teal",
+      "id": "asset.images.styles.futuristic.ships.enemies.destroyer.vfx.vfx-beam-teal.webp",
       "name": "vfx beam teal",
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_teal.webp",
       "fileType": "webp",
@@ -11665,7 +11665,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-destroyer-vfx-vfx-proj-blue",
+      "id": "asset.images.styles.futuristic.ships.enemies.destroyer.vfx.vfx-proj-blue.webp",
       "name": "vfx proj blue",
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_blue.webp",
       "fileType": "webp",
@@ -11701,7 +11701,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-destroyer-vfx-vfx-proj-pink",
+      "id": "asset.images.styles.futuristic.ships.enemies.destroyer.vfx.vfx-proj-pink.webp",
       "name": "vfx proj pink",
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_pink.webp",
       "fileType": "webp",
@@ -11737,7 +11737,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-destroyer-vfx-vfx-proj-silver",
+      "id": "asset.images.styles.futuristic.ships.enemies.destroyer.vfx.vfx-proj-silver.webp",
       "name": "vfx proj silver",
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_silver.webp",
       "fileType": "webp",
@@ -11773,7 +11773,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-destroyer-vfx-vfx-proj-teal",
+      "id": "asset.images.styles.futuristic.ships.enemies.destroyer.vfx.vfx-proj-teal.webp",
       "name": "vfx proj teal",
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_teal.webp",
       "fileType": "webp",
@@ -11809,7 +11809,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-rammer-blue-rammer",
+      "id": "asset.images.styles.futuristic.ships.enemies.rammer.blue-rammer.webp",
       "name": "blue rammer",
       "path": "assets/images/styles/futuristic/ships/enemies/rammer/blue-rammer.webp",
       "fileType": "webp",
@@ -11845,7 +11845,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-rammer-pink-rammer",
+      "id": "asset.images.styles.futuristic.ships.enemies.rammer.pink-rammer.webp",
       "name": "pink rammer",
       "path": "assets/images/styles/futuristic/ships/enemies/rammer/pink-rammer.webp",
       "fileType": "webp",
@@ -11881,7 +11881,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-rammer-silver-rammer",
+      "id": "asset.images.styles.futuristic.ships.enemies.rammer.silver-rammer.webp",
       "name": "silver rammer",
       "path": "assets/images/styles/futuristic/ships/enemies/rammer/silver-rammer.webp",
       "fileType": "webp",
@@ -11917,7 +11917,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-rammer-teal-rammer",
+      "id": "asset.images.styles.futuristic.ships.enemies.rammer.teal-rammer.webp",
       "name": "teal rammer",
       "path": "assets/images/styles/futuristic/ships/enemies/rammer/teal-rammer.webp",
       "fileType": "webp",
@@ -11953,7 +11953,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-shooter-blue-shooter",
+      "id": "asset.images.styles.futuristic.ships.enemies.shooter.blue-shooter.webp",
       "name": "blue shooter",
       "path": "assets/images/styles/futuristic/ships/enemies/shooter/blue-shooter.webp",
       "fileType": "webp",
@@ -11989,7 +11989,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-shooter-pink-shooter",
+      "id": "asset.images.styles.futuristic.ships.enemies.shooter.pink-shooter.webp",
       "name": "pink shooter",
       "path": "assets/images/styles/futuristic/ships/enemies/shooter/pink-shooter.webp",
       "fileType": "webp",
@@ -12025,7 +12025,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-shooter-silver-shooter",
+      "id": "asset.images.styles.futuristic.ships.enemies.shooter.silver-shooter.webp",
       "name": "silver shooter",
       "path": "assets/images/styles/futuristic/ships/enemies/shooter/silver-shooter.webp",
       "fileType": "webp",
@@ -12061,7 +12061,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-shooter-teal-shooter",
+      "id": "asset.images.styles.futuristic.ships.enemies.shooter.teal-shooter.webp",
       "name": "teal shooter",
       "path": "assets/images/styles/futuristic/ships/enemies/shooter/teal-shooter.webp",
       "fileType": "webp",
@@ -12097,7 +12097,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-shooter-vfx-vfx-proj-blue",
+      "id": "asset.images.styles.futuristic.ships.enemies.shooter.vfx.vfx-proj-blue.webp",
       "name": "vfx proj blue",
       "path": "assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_blue.webp",
       "fileType": "webp",
@@ -12133,7 +12133,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-shooter-vfx-vfx-proj-pink",
+      "id": "asset.images.styles.futuristic.ships.enemies.shooter.vfx.vfx-proj-pink.webp",
       "name": "vfx proj pink",
       "path": "assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_pink.webp",
       "fileType": "webp",
@@ -12169,7 +12169,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-shooter-vfx-vfx-proj-silver",
+      "id": "asset.images.styles.futuristic.ships.enemies.shooter.vfx.vfx-proj-silver.webp",
       "name": "vfx proj silver",
       "path": "assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_silver.webp",
       "fileType": "webp",
@@ -12205,7 +12205,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-enemies-shooter-vfx-vfx-proj-teal",
+      "id": "asset.images.styles.futuristic.ships.enemies.shooter.vfx.vfx-proj-teal.webp",
       "name": "vfx proj teal",
       "path": "assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_teal.webp",
       "fileType": "webp",
@@ -12241,7 +12241,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-player-comet-topdown",
+      "id": "asset.images.styles.futuristic.ships.player.comet-topdown.webp",
       "name": "comet topdown",
       "path": "assets/images/styles/futuristic/ships/player/comet_topdown.webp",
       "fileType": "webp",
@@ -12277,7 +12277,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-player-hunter-topdown",
+      "id": "asset.images.styles.futuristic.ships.player.hunter-topdown.webp",
       "name": "hunter topdown",
       "path": "assets/images/styles/futuristic/ships/player/hunter_topdown.webp",
       "fileType": "webp",
@@ -12313,7 +12313,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-player-shadow-topdown",
+      "id": "asset.images.styles.futuristic.ships.player.shadow-topdown.webp",
       "name": "shadow topdown",
       "path": "assets/images/styles/futuristic/ships/player/shadow_topdown.webp",
       "fileType": "webp",
@@ -12349,7 +12349,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-player-striker-topdown",
+      "id": "asset.images.styles.futuristic.ships.player.striker-topdown.webp",
       "name": "striker topdown",
       "path": "assets/images/styles/futuristic/ships/player/striker_topdown.webp",
       "fileType": "webp",
@@ -12385,7 +12385,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-player-thunder-topdown",
+      "id": "asset.images.styles.futuristic.ships.player.thunder-topdown.webp",
       "name": "thunder topdown",
       "path": "assets/images/styles/futuristic/ships/player/thunder_topdown.webp",
       "fileType": "webp",
@@ -12421,7 +12421,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-player-vfx-vfx-beam.webp",
+      "id": "asset.images.styles.futuristic.ships.player.vfx.vfx-beam-webp.webp",
       "name": "vfx beam.webp",
       "path": "assets/images/styles/futuristic/ships/player/vfx/vfx_beam.webp.webp",
       "fileType": "webp",
@@ -12457,7 +12457,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-player-vfx-vfx-blaster",
+      "id": "asset.images.styles.futuristic.ships.player.vfx.vfx-blaster.webp",
       "name": "vfx blaster",
       "path": "assets/images/styles/futuristic/ships/player/vfx/vfx_blaster.webp",
       "fileType": "webp",
@@ -12493,7 +12493,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-player-vfx-vfx-ion-burst",
+      "id": "asset.images.styles.futuristic.ships.player.vfx.vfx-ion-burst.webp",
       "name": "vfx ion burst",
       "path": "assets/images/styles/futuristic/ships/player/vfx/vfx_ion_burst.webp",
       "fileType": "webp",
@@ -12529,7 +12529,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-vfx-beams-vfx-beam-alien",
+      "id": "asset.images.styles.futuristic.ships.vfx.beams.vfx-beam-alien.webp",
       "name": "vfx beam alien",
       "path": "assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_alien.webp",
       "fileType": "webp",
@@ -12565,7 +12565,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-vfx-beams-vfx-beam-electric7",
+      "id": "asset.images.styles.futuristic.ships.vfx.beams.vfx-beam-electric7.webp",
       "name": "vfx beam electric7",
       "path": "assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_electric7.webp",
       "fileType": "webp",
@@ -12601,7 +12601,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-vfx-beams-vfx-beam-ice",
+      "id": "asset.images.styles.futuristic.ships.vfx.beams.vfx-beam-ice.webp",
       "name": "vfx beam ice",
       "path": "assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_ice.webp",
       "fileType": "webp",
@@ -12637,7 +12637,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-vfx-beams-vfx-beam-plasma",
+      "id": "asset.images.styles.futuristic.ships.vfx.beams.vfx-beam-plasma.webp",
       "name": "vfx beam plasma",
       "path": "assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_plasma.webp",
       "fileType": "webp",
@@ -12673,7 +12673,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-vfx-beams-vfx-beam-tachyon",
+      "id": "asset.images.styles.futuristic.ships.vfx.beams.vfx-beam-tachyon.webp",
       "name": "vfx beam tachyon",
       "path": "assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_tachyon.webp",
       "fileType": "webp",
@@ -12709,7 +12709,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-vfx-beams-vfx-beam-void",
+      "id": "asset.images.styles.futuristic.ships.vfx.beams.vfx-beam-void.webp",
       "name": "vfx beam void",
       "path": "assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_void.webp",
       "fileType": "webp",
@@ -12745,7 +12745,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-vfx-explosions-vfx-explosion-electric",
+      "id": "asset.images.styles.futuristic.ships.vfx.explosions.vfx-explosion-electric.webp",
       "name": "vfx explosion electric",
       "path": "assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_electric.webp",
       "fileType": "webp",
@@ -12781,7 +12781,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-vfx-explosions-vfx-explosion-fire",
+      "id": "asset.images.styles.futuristic.ships.vfx.explosions.vfx-explosion-fire.webp",
       "name": "vfx explosion fire",
       "path": "assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_fire.webp",
       "fileType": "webp",
@@ -12817,7 +12817,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-vfx-explosions-vfx-explosion-gas",
+      "id": "asset.images.styles.futuristic.ships.vfx.explosions.vfx-explosion-gas.webp",
       "name": "vfx explosion gas",
       "path": "assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_gas.webp",
       "fileType": "webp",
@@ -12853,7 +12853,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-vfx-explosions-vfx-explosion-ice",
+      "id": "asset.images.styles.futuristic.ships.vfx.explosions.vfx-explosion-ice.webp",
       "name": "vfx explosion ice",
       "path": "assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_ice.webp",
       "fileType": "webp",
@@ -12889,7 +12889,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-vfx-explosions-vfx-explosion-organic",
+      "id": "asset.images.styles.futuristic.ships.vfx.explosions.vfx-explosion-organic.webp",
       "name": "vfx explosion organic",
       "path": "assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_organic.webp",
       "fileType": "webp",
@@ -12925,7 +12925,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-vfx-explosions-vfx-explosion-plasma",
+      "id": "asset.images.styles.futuristic.ships.vfx.explosions.vfx-explosion-plasma.webp",
       "name": "vfx explosion plasma",
       "path": "assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_plasma.webp",
       "fileType": "webp",
@@ -12961,7 +12961,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-xmas-santa-topdown",
+      "id": "asset.images.styles.futuristic.ships.xmas.santa-topdown.webp",
       "name": "santa topdown",
       "path": "assets/images/styles/futuristic/ships/xmas/santa_topdown.webp",
       "fileType": "webp",
@@ -12997,7 +12997,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-xmas-vfx-vfx-xmas-beam-green",
+      "id": "asset.images.styles.futuristic.ships.xmas.vfx.vfx-xmas-beam-green.webp",
       "name": "vfx xmas beam green",
       "path": "assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_beam_green.webp",
       "fileType": "webp",
@@ -13033,7 +13033,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-xmas-vfx-vfx-xmas-beam-red",
+      "id": "asset.images.styles.futuristic.ships.xmas.vfx.vfx-xmas-beam-red.webp",
       "name": "vfx xmas beam red",
       "path": "assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_beam_red.webp",
       "fileType": "webp",
@@ -13069,7 +13069,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-xmas-vfx-vfx-xmas-present-projectile",
+      "id": "asset.images.styles.futuristic.ships.xmas.vfx.vfx-xmas-present-projectile.webp",
       "name": "vfx xmas present projectile",
       "path": "assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_present_projectile.webp",
       "fileType": "webp",
@@ -13105,7 +13105,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-xmas-vfx-vfx-xmas-wreath-burst",
+      "id": "asset.images.styles.futuristic.ships.xmas.vfx.vfx-xmas-wreath-burst.webp",
       "name": "vfx xmas wreath burst",
       "path": "assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_wreath_burst.webp",
       "fileType": "webp",
@@ -13141,7 +13141,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-alien-laser",
+      "id": "asset.images.styles.modern.collectables.alien-laser.svg",
       "name": "alien laser",
       "path": "assets/images/styles/modern/collectables/alien_laser.svg",
       "fileType": "svg",
@@ -13177,7 +13177,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-ammo-storage",
+      "id": "asset.images.styles.modern.collectables.ammo-storage.svg",
       "name": "ammo storage",
       "path": "assets/images/styles/modern/collectables/ammo_storage.svg",
       "fileType": "svg",
@@ -13213,7 +13213,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-armour-plate",
+      "id": "asset.images.styles.modern.collectables.armour-plate.svg",
       "name": "armour plate",
       "path": "assets/images/styles/modern/collectables/armour_plate.svg",
       "fileType": "svg",
@@ -13249,7 +13249,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-azure-bomb",
+      "id": "asset.images.styles.modern.collectables.azure-bomb.svg",
       "name": "azure bomb",
       "path": "assets/images/styles/modern/collectables/azure_bomb.svg",
       "fileType": "svg",
@@ -13285,7 +13285,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-battery-bank",
+      "id": "asset.images.styles.modern.collectables.battery-bank.svg",
       "name": "battery bank",
       "path": "assets/images/styles/modern/collectables/battery_bank.svg",
       "fileType": "svg",
@@ -13321,7 +13321,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-battery-pack",
+      "id": "asset.images.styles.modern.collectables.battery-pack.svg",
       "name": "battery pack",
       "path": "assets/images/styles/modern/collectables/battery_pack.svg",
       "fileType": "svg",
@@ -13357,7 +13357,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-blue-star",
+      "id": "asset.images.styles.modern.collectables.blue-star.svg",
       "name": "blue star",
       "path": "assets/images/styles/modern/collectables/blue_star.svg",
       "fileType": "svg",
@@ -13393,7 +13393,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-bullet-pack",
+      "id": "asset.images.styles.modern.collectables.bullet-pack.svg",
       "name": "bullet pack",
       "path": "assets/images/styles/modern/collectables/bullet_pack.svg",
       "fileType": "svg",
@@ -13429,7 +13429,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-bullet",
+      "id": "asset.images.styles.modern.collectables.bullet.svg",
       "name": "bullet",
       "path": "assets/images/styles/modern/collectables/bullet.svg",
       "fileType": "svg",
@@ -13465,7 +13465,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-collectables-icons",
+      "id": "asset.images.styles.modern.collectables.collectables-icons.css",
       "name": "collectables icons",
       "path": "assets/images/styles/modern/collectables/collectables-icons.css",
       "fileType": "css",
@@ -13501,7 +13501,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-engine-parts",
+      "id": "asset.images.styles.modern.collectables.engine-parts.svg",
       "name": "engine parts",
       "path": "assets/images/styles/modern/collectables/engine_parts.svg",
       "fileType": "svg",
@@ -13537,7 +13537,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-gold-star",
+      "id": "asset.images.styles.modern.collectables.gold-star.svg",
       "name": "gold star",
       "path": "assets/images/styles/modern/collectables/gold_star.svg",
       "fileType": "svg",
@@ -13573,7 +13573,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-green-star",
+      "id": "asset.images.styles.modern.collectables.green-star.svg",
       "name": "green star",
       "path": "assets/images/styles/modern/collectables/green_star.svg",
       "fileType": "svg",
@@ -13609,7 +13609,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-hull-plate",
+      "id": "asset.images.styles.modern.collectables.hull-plate.svg",
       "name": "hull plate",
       "path": "assets/images/styles/modern/collectables/hull_plate.svg",
       "fileType": "svg",
@@ -13645,7 +13645,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-load-token",
+      "id": "asset.images.styles.modern.collectables.load-token.svg",
       "name": "load token",
       "path": "assets/images/styles/modern/collectables/load_token.svg",
       "fileType": "svg",
@@ -13681,7 +13681,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-nick-changer-token",
+      "id": "asset.images.styles.modern.collectables.nick-changer-token.svg",
       "name": "nick changer token",
       "path": "assets/images/styles/modern/collectables/nick_changer_token.svg",
       "fileType": "svg",
@@ -13717,7 +13717,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-present",
+      "id": "asset.images.styles.modern.collectables.present.svg",
       "name": "present",
       "path": "assets/images/styles/modern/collectables/present.svg",
       "fileType": "svg",
@@ -13753,7 +13753,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-purple-star",
+      "id": "asset.images.styles.modern.collectables.purple-star.svg",
       "name": "purple star",
       "path": "assets/images/styles/modern/collectables/purple_star.svg",
       "fileType": "svg",
@@ -13789,7 +13789,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-red-rocket",
+      "id": "asset.images.styles.modern.collectables.red-rocket.svg",
       "name": "red rocket",
       "path": "assets/images/styles/modern/collectables/red_rocket.svg",
       "fileType": "svg",
@@ -13825,7 +13825,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-save-token",
+      "id": "asset.images.styles.modern.collectables.save-token.svg",
       "name": "save token",
       "path": "assets/images/styles/modern/collectables/save_token.svg",
       "fileType": "svg",
@@ -13861,7 +13861,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-shield-generator",
+      "id": "asset.images.styles.modern.collectables.shield-generator.svg",
       "name": "shield generator",
       "path": "assets/images/styles/modern/collectables/shield_generator.svg",
       "fileType": "svg",
@@ -13897,7 +13897,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-shield-upgrade",
+      "id": "asset.images.styles.modern.collectables.shield-upgrade.svg",
       "name": "shield upgrade",
       "path": "assets/images/styles/modern/collectables/shield_upgrade.svg",
       "fileType": "svg",
@@ -13933,7 +13933,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-star-blaster",
+      "id": "asset.images.styles.modern.collectables.star-blaster.svg",
       "name": "star blaster",
       "path": "assets/images/styles/modern/collectables/star_blaster.svg",
       "fileType": "svg",
@@ -13969,7 +13969,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-star-energy",
+      "id": "asset.images.styles.modern.collectables.star-energy.svg",
       "name": "star energy",
       "path": "assets/images/styles/modern/collectables/star_energy.svg",
       "fileType": "svg",
@@ -14005,7 +14005,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-structural-element",
+      "id": "asset.images.styles.modern.collectables.structural-element.svg",
       "name": "structural element",
       "path": "assets/images/styles/modern/collectables/structural_element.svg",
       "fileType": "svg",
@@ -14041,7 +14041,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-collectables-welding-set",
+      "id": "asset.images.styles.modern.collectables.welding-set.svg",
       "name": "welding set",
       "path": "assets/images/styles/modern/collectables/welding_set.svg",
       "fileType": "svg",
@@ -14077,7 +14077,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-beam-shooter",
+      "id": "asset.images.styles.modern.player-enemies.beam-shooter.css",
       "name": "beam shooter",
       "path": "assets/images/styles/modern/player-enemies/beam-shooter.css",
       "fileType": "css",
@@ -14113,7 +14113,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-beam-shooter",
+      "id": "asset.images.styles.modern.player-enemies.beam-shooter.svg",
       "name": "beam shooter",
       "path": "assets/images/styles/modern/player-enemies/beam-shooter.svg",
       "fileType": "svg",
@@ -14149,7 +14149,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-biohazard-titan",
+      "id": "asset.images.styles.modern.player-enemies.biohazard-titan.css",
       "name": "biohazard titan",
       "path": "assets/images/styles/modern/player-enemies/biohazard-titan.css",
       "fileType": "css",
@@ -14185,7 +14185,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-biohazard-titan",
+      "id": "asset.images.styles.modern.player-enemies.biohazard-titan.svg",
       "name": "biohazard titan",
       "path": "assets/images/styles/modern/player-enemies/biohazard-titan.svg",
       "fileType": "svg",
@@ -14221,7 +14221,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-cosmic-horror",
+      "id": "asset.images.styles.modern.player-enemies.cosmic-horror.css",
       "name": "cosmic horror",
       "path": "assets/images/styles/modern/player-enemies/cosmic-horror.css",
       "fileType": "css",
@@ -14257,7 +14257,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-cosmic-horror",
+      "id": "asset.images.styles.modern.player-enemies.cosmic-horror.svg",
       "name": "cosmic horror",
       "path": "assets/images/styles/modern/player-enemies/cosmic-horror.svg",
       "fileType": "svg",
@@ -14293,7 +14293,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-destroyer",
+      "id": "asset.images.styles.modern.player-enemies.destroyer.css",
       "name": "destroyer",
       "path": "assets/images/styles/modern/player-enemies/destroyer.css",
       "fileType": "css",
@@ -14329,7 +14329,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-destroyer",
+      "id": "asset.images.styles.modern.player-enemies.destroyer.svg",
       "name": "destroyer",
       "path": "assets/images/styles/modern/player-enemies/destroyer.svg",
       "fileType": "svg",
@@ -14365,7 +14365,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-meteor-commander",
+      "id": "asset.images.styles.modern.player-enemies.meteor-commander.css",
       "name": "meteor commander",
       "path": "assets/images/styles/modern/player-enemies/meteor-commander.css",
       "fileType": "css",
@@ -14401,7 +14401,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-meteor-commander",
+      "id": "asset.images.styles.modern.player-enemies.meteor-commander.svg",
       "name": "meteor commander",
       "path": "assets/images/styles/modern/player-enemies/meteor-commander.svg",
       "fileType": "svg",
@@ -14437,7 +14437,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-player-ship",
+      "id": "asset.images.styles.modern.player-enemies.player-ship.svg",
       "name": "player ship",
       "path": "assets/images/styles/modern/player-enemies/player-ship.svg",
       "fileType": "svg",
@@ -14473,7 +14473,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-rammer",
+      "id": "asset.images.styles.modern.player-enemies.rammer.css",
       "name": "rammer",
       "path": "assets/images/styles/modern/player-enemies/rammer.css",
       "fileType": "css",
@@ -14509,7 +14509,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-rammer",
+      "id": "asset.images.styles.modern.player-enemies.rammer.svg",
       "name": "rammer",
       "path": "assets/images/styles/modern/player-enemies/rammer.svg",
       "fileType": "svg",
@@ -14545,7 +14545,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-santa.",
+      "id": "asset.images.styles.modern.player-enemies.santa.svg",
       "name": "santa.",
       "path": "assets/images/styles/modern/player-enemies/santa..svg",
       "fileType": "svg",
@@ -14581,7 +14581,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-shooter",
+      "id": "asset.images.styles.modern.player-enemies.shooter.css",
       "name": "shooter",
       "path": "assets/images/styles/modern/player-enemies/shooter.css",
       "fileType": "css",
@@ -14617,7 +14617,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-shooter",
+      "id": "asset.images.styles.modern.player-enemies.shooter.svg",
       "name": "shooter",
       "path": "assets/images/styles/modern/player-enemies/shooter.svg",
       "fileType": "svg",
@@ -14653,7 +14653,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-skull-reaper",
+      "id": "asset.images.styles.modern.player-enemies.skull-reaper.css",
       "name": "skull reaper",
       "path": "assets/images/styles/modern/player-enemies/skull-reaper.css",
       "fileType": "css",
@@ -14689,7 +14689,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-skull-reaper",
+      "id": "asset.images.styles.modern.player-enemies.skull-reaper.svg",
       "name": "skull reaper",
       "path": "assets/images/styles/modern/player-enemies/skull-reaper.svg",
       "fileType": "svg",
@@ -14725,7 +14725,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-the-machine",
+      "id": "asset.images.styles.modern.player-enemies.the-machine.css",
       "name": "the machine",
       "path": "assets/images/styles/modern/player-enemies/the-machine.css",
       "fileType": "css",
@@ -14761,7 +14761,7 @@
       "notes": "Dimensions, frame layout, alpha, provenance and runtime integration require verification."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-the-machine",
+      "id": "asset.images.styles.modern.player-enemies.the-machine.svg",
       "name": "the machine",
       "path": "assets/images/styles/modern/player-enemies/the-machine.svg",
       "fileType": "svg",
