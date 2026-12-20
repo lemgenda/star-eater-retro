@@ -2,11 +2,10 @@
  * Art per presentation style, keyed by logical asset id (spec 20.1).
  *
  * Today's sprites (`assets/images/design/*.svg`) are the base art every
- * style falls back to. A style's own art, Modern's included, lives in
- * `assets/images/styles/<style>/` under the same logical id (file name
- * without extension) and is loaded only when that style is active. Any id
- * a style does not draw yet falls back to the base art, one asset at a
- * time, so a style never shows a hole.
+ * Canvas2D style can fall back to. Futuristic's prepared boss/enemy and
+ * collectable assets are explicitly aliased to gameplay logical IDs.
+ * Modern's nested SVG/CSS assets are owned by the Modern style folders and
+ * are not loaded through this Canvas2D registry.
  */
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 
