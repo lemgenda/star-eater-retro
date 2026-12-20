@@ -178,3 +178,52 @@ body[data-style="futuristic"] .boss-bar {
 body[data-style="futuristic"] .hud-item > img {
   opacity: 0;
 }
+
+
+/* Atlas-backed topbar controls; real buttons retain focus and click behavior. */
+body[data-style="futuristic"] .topbar {
+  position: relative;
+  isolation: isolate;
+}
+
+body[data-style="futuristic"] .topbar > :not(.futuristic-topbar-atlas) {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-style="futuristic"] .futuristic-topbar-atlas {
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto auto 0;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+
+body[data-style="futuristic"] .futuristic-topbar-atlas[hidden] {
+  display: none;
+}
+
+body[data-style="futuristic"] .topbar-actions .icon-button {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-style="futuristic"] .topbar-actions .icon-button img {
+  opacity: 0;
+}
+
+body[data-style="futuristic"] #btn-mute {
+  width: 5.5rem;
+  min-width: 5.5rem;
+  min-height: 2.75rem;
+  padding: 0;
+}
+
+body[data-style="futuristic"] #btn-pause {
+  width: 2.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+}
