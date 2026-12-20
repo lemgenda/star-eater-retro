@@ -34,7 +34,7 @@ describe('the Futuristic style pack', () => {
     const files = filesBelow(dir);
     const total = files.reduce((sum, file) => sum + statSync(file).size, 0);
     const manifest = JSON.parse(read('docs', 'assets', 'asset-manifest.json')) as {
-      assets: Array<{ path: string; fileSize: number }>;
+      assets: { path: string; fileSize: number }[];
     };
     const entries = manifest.assets.filter((asset) => asset.path.startsWith('assets/images/styles/futuristic/'));
     expect(files).toHaveLength(entries.length);
