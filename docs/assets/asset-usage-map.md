@@ -74,9 +74,10 @@ Futuristic logical IDs, including projectiles, still fall back to base art.
   in-game frames, topbar controls and dialog frame artwork behind semantic
   DOM. Fill masks, cooldown rings, power buttons and general modal controls
   remain unintegrated; visual crop/layout validation is still in progress.
-- **Not yet mapped:** 78 Futuristic files remain marked `needs_review`.
-  They include additional backgrounds, extras, HUD sheets and nested VFX.
-  Their presence in the manifest does not imply production loading.
+- **Not yet mapped:** 63 Futuristic files remain marked `needs_review`.
+  They include extras, HUD sheets and nested VFX. Fifteen legacy non-WebP
+  backgrounds have no current runtime references and are retained as
+  `unused`. Their presence in the manifest does not imply production loading.
 - **Budget:** the current folder is 67.57 MiB, exceeding the legacy 1.5 MiB
   budget. Owner approval or a measured compression plan is required.
 
