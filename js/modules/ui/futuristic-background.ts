@@ -48,7 +48,10 @@ const shuffle = <T>(rng: Rng, source: readonly T[]): T[] => {
   const values = [...source];
   for (let i = values.length - 1; i > 0; i--) {
     const j = rng.int(0, i);
-    [values[i], values[j]] = [values[j]!, values[i]!];
+    const left = values[i] as T;
+    const right = values[j] as T;
+    values[i] = right;
+    values[j] = left;
   }
   return values;
 };
