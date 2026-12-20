@@ -554,6 +554,9 @@ async function sandbox(browser: Browser): Promise<void> {
 
     // Use six deliberately different ranks so the browser gate proves that
     // each sheet row selects its own component's progression column.
+    // The six-layer assertion includes the shield sprite row; activate the
+    // shield explicitly because the sandbox starts with shields switched off.
+    await page.check('#shieldEnabled');
     await setUpgrade('4. Core Ship Modules', 'engine', '2');
     await setUpgrade('4. Core Ship Modules', 'hull', '4');
     await setUpgrade('4. Core Ship Modules', 'shield', '7');
