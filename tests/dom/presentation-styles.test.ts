@@ -96,7 +96,7 @@ describe('asset registry', () => {
         const filename = path.split('/').at(-1) ?? '';
         return `collectable-${filename.replace(/\.webp$/u, '').replaceAll('_', '-')}`;
       });
-    expect(collectableIds).toHaveLength(23);
+    expect(collectableIds).toHaveLength(25);
     expect([...futuristic].sort()).toEqual([...bossAndEnemyIds, ...collectableIds].sort());
   });
 
