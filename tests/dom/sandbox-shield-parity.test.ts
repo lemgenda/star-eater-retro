@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 const ROOT = process.cwd();
 const sandbox = readFileSync(join(ROOT, 'sandbox', 'starship-sandbox.html'), 'utf8');
+const shieldPainter = readFileSync(join(ROOT, 'js', 'modules', 'render', 'ship-module-painter.ts'), 'utf8');
 const game = JSON.parse(readFileSync(join(ROOT, 'data', 'game.json'), 'utf8')) as {
   player: { size: number };
   powerups: { shield: { radius: number } };
@@ -20,8 +21,10 @@ describe('sandbox shield geometry parity', () => {
   });
 
   it('keeps shield progression on stroke weight rather than changing the radius', () => {
-    expect(sandbox).toContain('const levelBonus = Math.max(0, presentationById.shield.variation - 1) * 0.35;');
+    expect(shieldPainter).toContain('const levelBonus = Math.max(0, layer.variation - 1) * 0.35;');
     expect(sandbox).toContain('const shieldRadius = gameConfig.powerups.shield.radius * (hullSize / gameConfig.player.size);');
-    expect(sandbox).toContain('const sSize = shieldRadius * 2 + shieldLine;');
+    expect(sandbox).toContain('drawShipShield(');
+    expect(sandbox).toContain('presentationById.shield');
+    expect(sandbox).not.toContain('cssShield.style.border');
   });
 });
