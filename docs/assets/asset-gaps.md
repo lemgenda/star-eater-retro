@@ -64,8 +64,7 @@ and style-contract gaps rather than repeating every asset row.
 - **Futuristic game art:** six player sheets, 16 enemy hulls, five boss hulls,
   23 standard collectables and the randomized tiled background compositor
   are mapped. Projectile VFX, major effects, remaining extras and HUD
-  components still need consumer mapping and visual review; 15 legacy
-  non-WebP backgrounds are retained as unused.
+  components still need consumer mapping and visual review; 20 legacy background/superseded VFX paths are retained as unused.
 - The two seasonal-only Futuristic collectables are intentionally excluded
   until their event rules are supplied.
 
