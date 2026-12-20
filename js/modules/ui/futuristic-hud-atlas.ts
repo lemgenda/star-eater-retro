@@ -62,14 +62,14 @@ export class FuturisticHudAtlasRenderer {
     this.#context = context;
     root.prepend(this.#canvas);
 
-    this.#resize = new ResizeObserver(() => this.#schedule());
+    this.#resize = new ResizeObserver(() => { this.#schedule(); });
     this.#resize.observe(root);
     this.#resize.observe(document.querySelector('.hud') ?? root);
-    this.#mutations = new MutationObserver(() => this.#schedule());
+    this.#mutations = new MutationObserver(() => { this.#schedule(); });
     this.#mutations.observe(root, { attributes: true, attributeFilter: ['hidden', 'class', 'data-style'], childList: true, subtree: true });
 
     this.#image.decoding = 'async';
-    this.#image.addEventListener('load', () => this.#schedule(), { once: true });
+    this.#image.addEventListener('load', () => { this.#schedule(); }, { once: true });
     this.#image.src = ATLAS_URL;
     this.setStyle(document.body.dataset['style'] ?? 'retro');
   }
