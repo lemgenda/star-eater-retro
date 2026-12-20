@@ -49,6 +49,17 @@ describe('asset manifest', () => {
     }
   });
 
+  it('keeps the generated asset catalogue and inventory summary in sync with the manifest', () => {
+    const catalogue = readFileSync(join(ROOT, 'docs', 'assets', 'asset-catalogue.md'), 'utf8');
+    const readme = readFileSync(join(ROOT, 'docs', 'assets', 'README.md'), 'utf8');
+    const totalBytes = manifest.assets.reduce((sum, asset) => sum + asset.fileSize, 0);
+    const totalKiB = (totalBytes / 1024).toFixed(1);
+    const totalMiB = (totalBytes / (1024 * 1024)).toFixed(2);
+    expect(catalogue).toContain(`**${manifest.assets.length} files · ${totalKiB} KiB total.**`);
+    expect((catalogue.match(/^\\| `assets\\//gmu) ?? []).length).toBe(manifest.assets.length);
+    expect(readme).toContain(`${manifest.assets.length} files, ${totalMiB} MiB`);
+  });
+
   it('lists every sprite the data names as an active design SVG', () => {
     const named = new Set(data.flatMap((d) => [...sprites(d)]));
     expect(named.size).toBeGreaterThan(0);
