@@ -40,7 +40,7 @@ Per level, the composition contract is:
 4. Independently select 1–6 tiles for Galaxy objects, choosing a random Galaxy objects plate for each selected tile.
 5. Keep layer depth and parallax speed ordered Stars (deepest/slowest), Gasses (middle), Galaxy objects (top/fastest).
 
-The composition is generated from a separate seeded RNG derived from the run RNG state and level number. It does not advance or otherwise perturb the simulation RNG. The same level/seed pair produces the same composition; a level transition or new run generates a new composition.
+The composition is generated from a separate seeded RNG derived from the run RNG state and level number. It does not advance or otherwise perturb the simulation RNG. The same level/seed pair produces the same composition; a level transition or new run generates a new composition. `js/main.ts` updates the `Parallax` scene from the live world each render frame.
 
 The 23 gameplay Futuristic collectables are mapped to their prepared WebP sprites. The 21 boss/enemy sprites are mapped to gameplay logical IDs, and the six player/Santa chassis sheets load from the same shared asset folder in production and sandbox. The two extra collectable files (`present` and `nick_changer_token`) are not current gameplay kinds.
 
