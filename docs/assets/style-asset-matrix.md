@@ -15,7 +15,7 @@ is not the same as runtime integration or visual approval.
 | Enemies | Retro sprite set | 4 archetype SVGs plus CSS path geometry; inline integration open | 16 prepared enemy variants under `futuristic/ships/enemies/`; runtime mapping open |
 | Bosses | Retro sprite set | 5 SVG/CSS boss shapes; inline integration open | 5 prepared boss sprites under `futuristic/ships/bosses/`; runtime mapping open |
 | Projectiles and beams | Retro presentation | SVG/CSS only; Canvas2D paths remain open | Prepared projectile/beam VFX exist; runtime mapping and visual review open |
-| Collectables | Retro art | 25 SVGs (23 gameplay kinds plus two extras); renderer integration open | 25 prepared sprites; renderer mapping open |
+| Collectables | Retro art | 25 SVGs (23 gameplay kinds plus two extras); renderer integration open | 23 gameplay sprites mapped; two extra files unused |
 | HUD icons | Branding icons / Retro treatment | 16 Modern HUD SVGs with style switching | 9 prepared HUD atlases; slicing and full HUD integration open |
 | Modal icons | No current modal image icons | No current modal image icons | Prepared dialog atlas exists; slicing and control mapping open |
 | Background | CSS starfield | CSS starfield; Modern art coverage remains open | Six base tiles plus Stars/Gasses/Galaxy parallax layers, generated per level |
