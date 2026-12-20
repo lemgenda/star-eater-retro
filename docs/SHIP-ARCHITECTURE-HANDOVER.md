@@ -460,7 +460,7 @@ The older Modern M-1 through M-5 briefs prescribe image assets or image-sheet ef
 - [ ] **Futuristic F-6 (optional):** decide whether the CSS starfield/code grid needs a dedicated arena background after reviewing actual gameplay output; this is separate from the mandatory prepared-image HUD.
 - [ ] **Futuristic HUD asset coverage:** inventory and provide prepared-image coverage for every HUD element, including buttons, meters, counters, panels and modal controls. Include all required visual states and responsive/layout variants identified during implementation; a background-only treatment is insufficient.
 
-The Futuristic F-1 hull designs, F-2 six-row modular sheets and F-3 49-file sprite set are already integrated. Their outstanding owner visual/mount review is tracked in A1, A2, A4 and A7; do not reopen their implementation as if the assets were absent.
+The Futuristic F-1 hull designs and F-2 six-row modular sheets are integrated. F-3 currently has 21 nested boss/enemy sprites mapped to logical IDs; browser visual review and colour-family validation remain open. The former 49-file top-level Futuristic sprite set was removed and must not be described as the current integrated set. Their outstanding owner visual/mount review is tracked in A1, A2, A4 and A7; do not reopen completed chassis-sheet implementation as if those assets were absent.
 
 #### Asset provenance and sound decisions
 
