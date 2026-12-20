@@ -16,7 +16,7 @@ const DIALOG_ATLAS_URL = new URL(
   '../../../assets/images/styles/futuristic/hud/hud-dialogs.png',
   import.meta.url,
 ).href;
-const DIALOG_FRAME = { x: 24, y: 18, width: 464, height: 225, insetX: 30, insetY: 48 } as const;
+const DIALOG_FRAME = { x: 48, y: 38, width: 928, height: 442, insetX: 112, insetY: 96 } as const;
 
 /**
  * Source rectangles measured against the 1024 × 1024 production atlas.
@@ -214,8 +214,8 @@ export class FuturisticHudAtlasRenderer {
       const source = DIALOG_FRAME;
       const sourceX = source.insetX;
       const sourceY = source.insetY;
-      const destX = Math.min(34, width / 3);
-      const destY = Math.min(50, height / 3);
+      const destX = Math.min(70, width / 3);
+      const destY = Math.min(64, height / 3);
       const sx = [source.x, source.x + sourceX, source.x + source.width - sourceX];
       const sy = [source.y, source.y + sourceY, source.y + source.height - sourceY];
       const sw = [sourceX, source.width - sourceX * 2, sourceX];
