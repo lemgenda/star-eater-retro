@@ -12080,7 +12080,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/bosses.json",
         "js/modules/render/asset-registry.ts",
@@ -12098,7 +12098,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.boss-cosmic-horror",
@@ -12124,7 +12124,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/bosses.json",
         "js/modules/render/asset-registry.ts",
@@ -12142,7 +12142,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.boss-meteor-commander",
@@ -12168,7 +12168,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/bosses.json",
         "js/modules/render/asset-registry.ts",
@@ -12186,7 +12186,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.boss-skull-reaper",
@@ -12212,7 +12212,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/bosses.json",
         "js/modules/render/asset-registry.ts",
@@ -12230,7 +12230,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.boss-the-machine",
@@ -12256,7 +12256,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/bosses.json",
         "js/modules/render/asset-registry.ts",
@@ -12274,7 +12274,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.collectable-azure-bomb",
@@ -12300,7 +12300,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/game.json",
         "js/modules/render/asset-registry.ts",
@@ -12318,7 +12318,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.collectable-blue-star",
@@ -12344,7 +12344,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/game.json",
         "js/modules/render/asset-registry.ts",
@@ -12362,7 +12362,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.collectable-gold-star",
@@ -12388,7 +12388,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/game.json",
         "js/modules/render/asset-registry.ts",
@@ -12406,7 +12406,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.collectable-green-star",
@@ -12432,7 +12432,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/game.json",
         "js/modules/render/asset-registry.ts",
@@ -12450,7 +12450,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.collectable-purple-star",
@@ -12476,7 +12476,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/game.json",
         "js/modules/render/asset-registry.ts",
@@ -12494,7 +12494,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.collectable-red-rocket",
@@ -12520,7 +12520,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/game.json",
         "js/modules/render/asset-registry.ts",
@@ -12538,7 +12538,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.enemy-beam-shooter-blue",
@@ -12564,7 +12564,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/enemies.json",
         "js/modules/render/asset-registry.ts",
@@ -12582,7 +12582,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.enemy-beam-shooter-pink",
@@ -12608,7 +12608,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/enemies.json",
         "js/modules/render/asset-registry.ts",
@@ -12626,7 +12626,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.enemy-beam-shooter-silver",
@@ -12652,7 +12652,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/enemies.json",
         "js/modules/render/asset-registry.ts",
@@ -12670,7 +12670,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.enemy-beam-shooter-teal",
@@ -12696,7 +12696,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/enemies.json",
         "js/modules/render/asset-registry.ts",
@@ -12714,7 +12714,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.enemy-destroyer-blue",
@@ -12740,7 +12740,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/enemies.json",
         "js/modules/render/asset-registry.ts",
@@ -12758,7 +12758,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.enemy-destroyer-pink",
@@ -12784,7 +12784,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/enemies.json",
         "js/modules/render/asset-registry.ts",
@@ -12802,7 +12802,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.enemy-destroyer-silver",
@@ -12828,7 +12828,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/enemies.json",
         "js/modules/render/asset-registry.ts",
@@ -12846,7 +12846,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.enemy-destroyer-teal",
@@ -12872,7 +12872,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/enemies.json",
         "js/modules/render/asset-registry.ts",
@@ -12890,7 +12890,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.enemy-rammer-blue",
@@ -12916,7 +12916,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/enemies.json",
         "js/modules/render/asset-registry.ts",
@@ -12934,7 +12934,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.enemy-rammer-pink",
@@ -12960,7 +12960,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/enemies.json",
         "js/modules/render/asset-registry.ts",
@@ -12978,7 +12978,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.enemy-rammer-silver",
@@ -13004,7 +13004,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/enemies.json",
         "js/modules/render/asset-registry.ts",
@@ -13022,7 +13022,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.enemy-rammer-teal",
@@ -13048,7 +13048,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/enemies.json",
         "js/modules/render/asset-registry.ts",
@@ -13066,7 +13066,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.enemy-shooter-blue",
@@ -13092,7 +13092,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/enemies.json",
         "js/modules/render/asset-registry.ts",
@@ -13110,7 +13110,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.enemy-shooter-pink",
@@ -13136,7 +13136,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/enemies.json",
         "js/modules/render/asset-registry.ts",
@@ -13154,7 +13154,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.enemy-shooter-silver",
@@ -13180,7 +13180,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/enemies.json",
         "js/modules/render/asset-registry.ts",
@@ -13198,7 +13198,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.enemy-shooter-teal",
@@ -13224,7 +13224,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "data/enemies.json",
         "js/modules/render/asset-registry.ts",
@@ -13242,7 +13242,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.player-avatar",
@@ -13268,7 +13268,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "js/modules/render/asset-registry.ts",
         "tooling/sprite-art/designs.py"
@@ -13285,7 +13285,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.player-decal",
@@ -13311,7 +13311,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "js/modules/render/asset-registry.ts",
         "tooling/sprite-art/designs.py"
@@ -13328,7 +13328,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.projectile-big-meteor",
@@ -13354,7 +13354,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "js/modules/render/asset-registry.ts",
         "tooling/sprite-art/designs.py"
@@ -13371,7 +13371,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.projectile-burst",
@@ -13397,7 +13397,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "js/modules/render/asset-registry.ts",
         "tooling/sprite-art/designs.py"
@@ -13414,7 +13414,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.modern.projectile-meteor",
@@ -13440,7 +13440,7 @@
       "source": "Generated for this project by tooling/sprite-art/render.py from tooling/sprite-art/designs.py",
       "license": "project-owned",
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "needs_review",
       "usageReferences": [
         "js/modules/render/asset-registry.ts",
         "tooling/sprite-art/designs.py"
@@ -13457,7 +13457,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10)."
+      "notes": "Greyscale art; the game multiplies the gameplay colour on top (sprite-cache.ts), so colour families are kept. Replaces a generic icon in Modern (Stage 10). Legacy Modern WebP pack is not loaded by the approved vector-only Modern registry; retain pending owner review or replacement."
     },
     {
       "id": "images.retro.boss-biohazard-titan",
