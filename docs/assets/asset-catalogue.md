@@ -507,7 +507,7 @@ Generated 2026-12-20 from `asset-manifest.json`.
 
 ## Enemy weapons
 
-23 files.
+21 files.
 
 | Asset | Bytes | Licence | Usage | Styles |
 | --- | ---: | --- | --- | --- |
@@ -529,15 +529,13 @@ Generated 2026-12-20 from `asset-manifest.json`.
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_pink.webp` | 4490 | not recorded | needs_review | futuristic |
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_silver.webp` | 3604 | not recorded | needs_review | futuristic |
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_teal.webp` | 7212 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_beam_green.webp` | 65644 | not recorded | needs_review | futuristic |
-| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_beam_red.webp` | 71742 | not recorded | needs_review | futuristic |
 | `assets/images/styles/retro/projectile-big-meteor.png` | 385 | project-owned | active | retro |
 | `assets/images/styles/retro/projectile-burst.png` | 168 | project-owned | active | retro |
 | `assets/images/styles/retro/projectile-meteor.png` | 231 | project-owned | active | retro |
 
 ## Player weapons
 
-7 files.
+9 files.
 
 | Asset | Bytes | Licence | Usage | Styles |
 | --- | ---: | --- | --- | --- |
@@ -548,6 +546,8 @@ Generated 2026-12-20 from `asset-manifest.json`.
 | `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_plasma.webp` | 49010 | not recorded | needs_review | futuristic |
 | `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_tachyon.webp` | 37488 | not recorded | needs_review | futuristic |
 | `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_void.webp` | 68062 | not recorded | needs_review | futuristic |
+| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_beam_green.webp` | 65644 | not recorded | needs_review | futuristic |
+| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_beam_red.webp` | 71742 | not recorded | needs_review | futuristic |
 
 ## Shield and energy effects
 
