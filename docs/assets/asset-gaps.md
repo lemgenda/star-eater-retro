@@ -30,8 +30,10 @@ paths, stale paths or file-size mismatches.
 - 16 Modern HUD SVGs now cover every distinct image icon currently used in
   the HUD. Style switching is wired through `StylePresenter`; mute state is
   wired through `settings-presenter`.
-- The current modal markup has no image or inline-SVG icons, so there are no
-  missing modal icon assets for existing controls.
+- The stats/profile dialog uses 32 shared achievement badge SVGs from
+  `assets/images/badge-icons/`; other modal controls are text-labelled.
+  No additional modal icon set is missing. Keep these shared assets out of
+  the Modern folder to avoid style-specific duplicates.
 - SCSS authoring files exist for collectables, player/enemies and HUD, with
   checked-in CSS outputs. Automated Sass compilation is not configured.
 
