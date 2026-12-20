@@ -27,9 +27,9 @@ paths, stale paths or file-size mismatches.
 - 11 player/enemy SVGs are present. Nine enemy/boss SVGs use class-only paths
   whose geometry comes from sibling CSS; they must be inserted inline.
   The current production renderer does not yet use this inline-SVG art.
-- 16 Modern HUD SVGs now cover every distinct image icon currently used in
-  the HUD. Style switching is wired through `StylePresenter`; mute state is
-  wired through `settings-presenter`.
+- 16 Modern HUD SVGs cover the 21 HUD image elements (15 static icon keys
+  plus the dynamically toggled `sound-off` state). Style switching is wired
+  through `StylePresenter`; mute state is wired through `settings-presenter`.
 - No Modern-specific projectile SVGs or player-decal art are present. The
   three projectile logical sprites and decal layer must be implemented as
   inline SVG or pure CSS under the Modern rendering contract, not as raster
