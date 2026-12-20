@@ -75,6 +75,35 @@ portrait-oriented panel frames arranged horizontally: neutral steel,
 cyan-highlighted, amber and red-critical. The red variant has protruding
 corner hardware; keep all four source rectangles independent.
 
+## Current runtime integration
+
+`js/modules/ui/futuristic-hud-atlas.ts` loads the unlabeled empty-game
+atlas and keeps semantic DOM responsible for live values, accessible
+names, keyboard operation and controls.
+
+Currently drawn behind semantic HUD elements:
+- Score, level, lives, stars, shield pool, hull pool, energy pool,
+  ammunition, missiles and mini-boss/stage frames.
+- Pause/play and sound controls in the topbar.
+- The large modal frame from `hud-dialogs.png`.
+
+The modal frame uses nine-slice drawing so its corners and title rail are
+not stretched. The source rectangles and insets in the renderer are
+provisional visual bounds; they have been exercised in browser captures,
+but still need pixel-boundary verification against the source PNG.
+
+## Not yet integrated
+
+- Radar and shield toggles.
+- Horizontal fill masks for shield, hull and energy.
+- Red beam, violet pulse and cyan shield cooldown rings.
+- Ammo/missile cell fills and lives/star cell fills.
+- Power-up buttons and their state-specific artwork.
+- Rank plates, inputs, dropdowns, sliders, general button plates and
+  tactical square controls from `hud-elements-game.png`.
+- Blue/critical panels, tooltip/callout and toast plates from
+  `hud-dialogs.png`; the compact panel strip from `hud-frames.png`.
+
 ## Integration constraints
 
 1. Keep semantic DOM as the source of live values, accessible names,
@@ -87,14 +116,16 @@ corner hardware; keep all four source rectangles independent.
    Do not stretch corner hardware.
 5. Clip horizontal fills and circular rings independently using live
    values. Do not animate an entire atlas as one sprite.
-6. Exact source rectangles, nine-slice insets and fill masks are not yet
-   recorded. Do not guess bounds or wire atlas crops into runtime until
-   those measurements are verified against the source PNG pixels.
+6. Measure source rectangles and alpha bounds before finalizing atlas
+   crops. Keep the current provisional crop values explicitly marked
+   until pixel-boundary verification is complete.
 7. Keep the alternate general-UI image out of runtime references until
    its provenance and intended role are established.
 
 ## Validation status
 
-This is a visual and semantic inventory, not runtime integration.
-Crop coordinates, component bindings, responsive layouts and
-production/sandbox screenshot parity remain outstanding A1 work.
+Primary HUD frames, topbar controls and the large dialog frame are
+partially integrated. Responsive HUD and dialog crop validation remains
+in progress; the fills, cooldowns, power buttons and general UI controls
+are still open. Production/sandbox parity for the ship assets is tracked
+separately from these gameplay HUD atlases.
