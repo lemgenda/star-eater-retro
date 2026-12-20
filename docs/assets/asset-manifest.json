@@ -9449,7 +9449,7 @@
       "mediaType": "image/png",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud",
-      "description": "Additional unlabeled general-UI atlas visually matching the rank tags, form controls, button backgrounds and tactical icon buttons.",
+      "description": "Alternate unlabeled general-UI atlas with comparable rank plates, form controls, button backgrounds and tactical icon buttons, arranged in a distinct 1024 × 1024 layout. Not byte-identical to the 864 × 1152 production atlas; provenance and intended role are unconfirmed.",
       "dimensions": {
         "width": 1024,
         "height": 1024,
