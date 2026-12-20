@@ -10505,7 +10505,7 @@
       "mediaType": "image/webp",
       "category": "bosses",
       "subcategory": "ships/bosses/biohazard-titan",
-      "description": "Futuristic style asset in ships/bosses/biohazard-titan: biohazard titan.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -10517,9 +10517,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/boss-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -10528,7 +10535,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-bosses-biohazard-titan-vfx-vfx-biohazard-acid-puddle",
@@ -10637,7 +10644,7 @@
       "mediaType": "image/webp",
       "category": "bosses",
       "subcategory": "ships/bosses/cosmic-horror",
-      "description": "Futuristic style asset in ships/bosses/cosmic-horror: cosmic horror.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -10649,9 +10656,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/boss-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -10660,7 +10674,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-bosses-cosmic-horror-vfx-vfx-cosmic-black-hole",
@@ -10835,7 +10849,7 @@
       "mediaType": "image/webp",
       "category": "bosses",
       "subcategory": "ships/bosses/meteor-commander",
-      "description": "Futuristic style asset in ships/bosses/meteor-commander: meteor commander.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -10847,9 +10861,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/boss-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -10858,7 +10879,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-bosses-meteor-commander-vfx-vfx-big-meteor-split-topdown",
@@ -10967,7 +10988,7 @@
       "mediaType": "image/webp",
       "category": "bosses",
       "subcategory": "ships/bosses/skull-reaper",
-      "description": "Futuristic style asset in ships/bosses/skull-reaper: skull reaper.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -10979,9 +11000,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/boss-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -10990,7 +11018,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-bosses-skull-reaper-vfx-vfx-death-spiral",
@@ -11099,7 +11127,7 @@
       "mediaType": "image/webp",
       "category": "bosses",
       "subcategory": "ships/bosses/the-machine",
-      "description": "Futuristic style asset in ships/bosses/the-machine: the machine.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -11111,9 +11139,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/boss-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -11122,7 +11157,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-bosses-the-machine-vfx-vfx-machine-laser-grid",
@@ -11231,7 +11266,7 @@
       "mediaType": "image/webp",
       "category": "enemies",
       "subcategory": "ships/enemies/beam-shooter",
-      "description": "Futuristic style asset in ships/enemies/beam-shooter: blue beam shooter.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -11243,9 +11278,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/entity-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -11254,7 +11296,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-enemies-beam-shooter-pink-beam-shooter",
@@ -11264,7 +11306,7 @@
       "mediaType": "image/webp",
       "category": "enemies",
       "subcategory": "ships/enemies/beam-shooter",
-      "description": "Futuristic style asset in ships/enemies/beam-shooter: pink beam shooter.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -11276,9 +11318,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/entity-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -11287,7 +11336,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-enemies-beam-shooter-silver-beam-shooter",
@@ -11297,7 +11346,7 @@
       "mediaType": "image/webp",
       "category": "enemies",
       "subcategory": "ships/enemies/beam-shooter",
-      "description": "Futuristic style asset in ships/enemies/beam-shooter: silver beam shooter.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -11309,9 +11358,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/entity-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -11320,7 +11376,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-enemies-beam-shooter-teal-beam-shooter",
@@ -11330,7 +11386,7 @@
       "mediaType": "image/webp",
       "category": "enemies",
       "subcategory": "ships/enemies/beam-shooter",
-      "description": "Futuristic style asset in ships/enemies/beam-shooter: teal beam shooter.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -11342,9 +11398,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/entity-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -11353,7 +11416,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-enemies-beam-shooter-vfx-vfx-beam-blue",
@@ -11495,7 +11558,7 @@
       "mediaType": "image/webp",
       "category": "enemies",
       "subcategory": "ships/enemies/destroyer",
-      "description": "Futuristic style asset in ships/enemies/destroyer: blue destroyer.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -11507,9 +11570,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/entity-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -11518,7 +11588,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-enemies-destroyer-pink-destroyer",
@@ -11528,7 +11598,7 @@
       "mediaType": "image/webp",
       "category": "enemies",
       "subcategory": "ships/enemies/destroyer",
-      "description": "Futuristic style asset in ships/enemies/destroyer: pink destroyer.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -11540,9 +11610,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/entity-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -11551,7 +11628,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-enemies-destroyer-silver-destroyer",
@@ -11561,7 +11638,7 @@
       "mediaType": "image/webp",
       "category": "enemies",
       "subcategory": "ships/enemies/destroyer",
-      "description": "Futuristic style asset in ships/enemies/destroyer: silver destroyer.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -11573,9 +11650,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/entity-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -11584,7 +11668,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-enemies-destroyer-teal-destroyer",
@@ -11594,7 +11678,7 @@
       "mediaType": "image/webp",
       "category": "enemies",
       "subcategory": "ships/enemies/destroyer",
-      "description": "Futuristic style asset in ships/enemies/destroyer: teal destroyer.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -11606,9 +11690,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/entity-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -11617,7 +11708,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-enemies-destroyer-vfx-vfx-beam-blue",
@@ -11891,7 +11982,7 @@
       "mediaType": "image/webp",
       "category": "enemies",
       "subcategory": "ships/enemies/rammer",
-      "description": "Futuristic style asset in ships/enemies/rammer: blue rammer.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -11903,9 +11994,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/entity-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -11914,7 +12012,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-enemies-rammer-pink-rammer",
@@ -11924,7 +12022,7 @@
       "mediaType": "image/webp",
       "category": "enemies",
       "subcategory": "ships/enemies/rammer",
-      "description": "Futuristic style asset in ships/enemies/rammer: pink rammer.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -11936,9 +12034,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/entity-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -11947,7 +12052,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-enemies-rammer-silver-rammer",
@@ -11957,7 +12062,7 @@
       "mediaType": "image/webp",
       "category": "enemies",
       "subcategory": "ships/enemies/rammer",
-      "description": "Futuristic style asset in ships/enemies/rammer: silver rammer.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -11969,9 +12074,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/entity-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -11980,7 +12092,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-enemies-rammer-teal-rammer",
@@ -11990,7 +12102,7 @@
       "mediaType": "image/webp",
       "category": "enemies",
       "subcategory": "ships/enemies/rammer",
-      "description": "Futuristic style asset in ships/enemies/rammer: teal rammer.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -12002,9 +12114,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/entity-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -12013,7 +12132,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-enemies-shooter-blue-shooter",
@@ -12023,7 +12142,7 @@
       "mediaType": "image/webp",
       "category": "enemies",
       "subcategory": "ships/enemies/shooter",
-      "description": "Futuristic style asset in ships/enemies/shooter: blue shooter.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -12035,9 +12154,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/entity-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -12046,7 +12172,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-enemies-shooter-pink-shooter",
@@ -12056,7 +12182,7 @@
       "mediaType": "image/webp",
       "category": "enemies",
       "subcategory": "ships/enemies/shooter",
-      "description": "Futuristic style asset in ships/enemies/shooter: pink shooter.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -12068,9 +12194,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/entity-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -12079,7 +12212,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-enemies-shooter-silver-shooter",
@@ -12089,7 +12222,7 @@
       "mediaType": "image/webp",
       "category": "enemies",
       "subcategory": "ships/enemies/shooter",
-      "description": "Futuristic style asset in ships/enemies/shooter: silver shooter.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -12101,9 +12234,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/entity-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -12112,7 +12252,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-enemies-shooter-teal-shooter",
@@ -12122,7 +12262,7 @@
       "mediaType": "image/webp",
       "category": "enemies",
       "subcategory": "ships/enemies/shooter",
-      "description": "Futuristic style asset in ships/enemies/shooter: teal shooter.",
+      "description": "Owner-supplied Futuristic gameplay sprite mapped to a canonical enemy or boss asset ID; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -12134,9 +12274,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "js/modules/render/entity-presenter.ts",
+        "tests/unit/futuristic-style.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -12145,7 +12292,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime gameplay sprite is mapped by the Futuristic asset registry and consumed by the production entity presenter. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.ships-enemies-shooter-vfx-vfx-proj-blue",
