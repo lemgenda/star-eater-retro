@@ -1,0 +1,95 @@
+# A1 asset reconciliation — 2026-12-20
+
+## Compared refs
+
+- Canonical source baseline: `main` at `3e49c240e95f746a92d6a93b812a04b049e37ca1`.
+- A1 working branch: `audit/a1-runtime-completion` at `fdb0cb320b5c1b291467c4cf6d6c686ee6376e45`.
+- Comparison is against the full tracked `assets/images/` tree and the committed asset manifests at those exact refs.
+
+## Inventory delta
+
+| Measure | main | A1 |
+| --- | ---: | ---: |
+| Manifest entries under `assets/` | 479 | 432 |
+| Tracked files under `assets/images/` | 395 | 348 |
+
+The image-tree comparison reports 107 paths present only on main, 60 paths present only on A1, and 62 shared paths whose blob contents differ. The net manifest difference is 47 entries. These are different measures: the manifest includes non-image assets too.
+
+## Reconciliation decisions
+
+1. **Preserve main-only files.** They are part of the current canonical source tree and must not be dropped during A1 integration. This includes the new Modern SVG/CSS artwork, Modern tiled background assets, and the current Futuristic VFX/projectile assets.
+2. **Do not bulk-delete A1-only files.** Their absence from main is not sufficient evidence that they are obsolete. They are split into legacy Futuristic backgrounds, Futuristic extras atlases, five branch-only VFX files, and legacy Modern WebP sprites. Each group needs consumer/reference verification before removal or retention.
+3. **Use main's version for shared changed paths as the default merge result, not an unconditional replacement rule.** All 62 changed image paths are under Futuristic. Confirm dimensions, frame layout, visual content, and runtime consumer expectations before deciding whether any A1 version contains required frames or orientation data.
+4. **Preserve the five newer main ion-burst files.** The current main tree has these paths in `ships/vfx/ion-burst/`; they are not interchangeable with older branch-only/top-level VFX naming.
+5. **Do not treat manifest counts as runtime coverage.** The manifest is a file inventory; active/referenced/unused classifications and actual runtime loading must be validated independently.
+
+## A1-only image paths
+
+### Futuristic legacy backgrounds (15)
+
+- `assets/images/styles/futuristic/background/tiled/background-layer-central-tile.jpg`
+- `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile1.jpg`
+- `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile2.jpg`
+- `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile3.jpg`
+- `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile4.jpg`
+- `assets/images/styles/futuristic/background/tiled/paralax-layer-planets-tile1.png`
+- `assets/images/styles/futuristic/background/tiled/paralax-layer-planets-tile2.png`
+- `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile1.png`
+- `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile2.png`
+- `assets/images/styles/futuristic/background/untiled/background-map-desaturated.jpg`
+- `assets/images/styles/futuristic/background/untiled/background-map-galaxy.jpg`
+- `assets/images/styles/futuristic/background/untiled/background-map-space.jpg`
+- `assets/images/styles/futuristic/background/untiled/background-planet-orbit-top.jpg`
+- `assets/images/styles/futuristic/background/untiled/background-planet-orbit.jpg`
+- `assets/images/styles/futuristic/background/untiled/background-planets-close.jpg`
+
+### Futuristic extras atlases (8)
+
+- `assets/images/styles/futuristic/extras/hud-radar-map.png`
+- `assets/images/styles/futuristic/extras/markers.png`
+- `assets/images/styles/futuristic/extras/orbital-objects.png`
+- `assets/images/styles/futuristic/extras/resources.png`
+- `assets/images/styles/futuristic/extras/selectors.png`
+- `assets/images/styles/futuristic/extras/ships-fraction-a.png`
+- `assets/images/styles/futuristic/extras/ships-fraction-b.png`
+- `assets/images/styles/futuristic/extras/ships-fraction-c.png`
+
+### Futuristic branch-only VFX (5)
+
+- `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_big_meteor_split_topdown.webp`
+- `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_meteor_spread_topdown.webp`
+- `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_orbital_strike_topdown.webp`
+- `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_tieal.webp`
+- `assets/images/styles/futuristic/ships/player/vfx/vfx_beam.webp`
+
+### Legacy Modern WebP sprites (32)
+
+These are A1-only paths under `assets/images/styles/modern/`. They conflict with the current Modern 2D contract (SVG/CSS only), but removal still requires confirmation that no active runtime, fallback, sandbox, or compatibility path references them. Do not copy them into the reconciled Modern runtime pack.
+
+## Main-only image groups
+
+- **Futuristic:** 34 paths, including current collectable artwork, canonical projectile/beam VFX paths, the five current ion-burst variants, and corrected/renamed VFX files. Keep these from main.
+- **Modern:** 73 paths, including the SVG/CSS collectables, HUD, enemy/boss/player artwork, and tiled background layers. Keep these from main; the Modern contract remains SVG/CSS rather than legacy raster sprites.
+
+## Shared changed image paths
+
+There are 62 shared Futuristic image paths with different Git blob SHAs. The exact set includes boss hulls and boss VFX, enemy hulls and enemy VFX, player VFX, explosions, and seasonal VFX. A blob-SHA difference does not establish which version is visually or operationally correct. The main version is the integration default unless a targeted frame/dimension/consumer check demonstrates that the A1 version contains required content.
+
+## Manifest and schema issues
+
+- Main's manifest contains 479 entries; A1's contains 432. A1's manifest therefore cannot be treated as the reconciled inventory.
+- Main's schema tightens asset path character validation and requires at least one game mode per entry. A1's schema permits a broader path set and empty `gameModes`. Reconcile these schema differences deliberately; do not silently import A1's relaxed schema into main.
+- Regenerate the final manifest from the exact reconciled tree, then run manifest validation and asset-consumer checks. Update catalogue, usage map, gaps, licensing, and handover totals from the same generated baseline.
+
+## Remaining work (not yet closed)
+
+- [ ] Audit every main-only and A1-only path against runtime, sandbox, CSS, data manifests, tests, and docs references.
+- [ ] Compare all 62 changed image blobs for dimensions, frame count/layout, alpha, and visual content; confirm the consumer's expected path and orientation.
+- [ ] Decide the 15 legacy background and 8 extras atlas files individually; preserve any still required by runtime or tooling.
+- [ ] Resolve the five branch-only VFX paths against their main replacements/renames and consumer references.
+- [ ] Verify all 32 legacy Modern WebP files are unreferenced before classifying them obsolete.
+- [ ] Regenerate the canonical manifest from the reconciled tree and verify exact path/size parity.
+- [ ] Update the asset catalogue, usage map, gaps, licensing, and handover using the resulting manifest.
+- [ ] Run exact-head CI and runtime/browser checks after reconciliation.
+
+**Safety boundary:** this commit records the comparison and merge policy only. It does not delete assets, overwrite changed image blobs, or claim runtime parity. A1 remains unmerged and is not merge-ready on this evidence alone.
