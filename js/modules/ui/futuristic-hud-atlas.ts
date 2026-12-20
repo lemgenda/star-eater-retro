@@ -19,7 +19,7 @@ const DIALOG_ATLAS_URL = new URL(
 const DIALOG_FRAME = { x: 48, y: 38, width: 928, height: 442, insetX: 112, insetY: 96 } as const;
 
 /**
- * Source rectangles measured against the 1024 × 1024 production atlas.
+ * Provisional source rectangles visually bounded against the 1024 × 1024 production atlas.
  * Keep these as source-pixel coordinates; the labeled sheet is never loaded.
  */
 const FUTURISTIC_HUD_ATLAS = {
