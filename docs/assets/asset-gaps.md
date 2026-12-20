@@ -53,7 +53,7 @@ the full catalogue.
 
 - The base sprite set retains generic SVG art for IDs without a style-owned
   replacement. `AssetRegistry` resolves style files by logical ID: Retro has
-  49 and Modern has 32. Futuristic currently has 21 generic style-owned
+  49 and Modern has zero style-owned raster sprites. Futuristic currently has 21 generic style-owned
   files (five bosses and 16 enemies) mapped from nested paths. Other generic
   Futuristic IDs, including projectiles and collectables, fall back to base SVGs.
 - The 99 nested Futuristic images include 5 boss ships, 16 enemy ships,
@@ -74,7 +74,7 @@ the full catalogue.
 | Need | Current state | Remaining action |
 | --- | --- | --- |
 | Retro sprite set | 49 generic style assets present | Visual review and verify fallbacks |
-| Modern sprite set | 32 generic style assets present | Visual review and verify fallbacks; enforce SVG/CSS-only contract |
+| Modern sprite set | 32 legacy WebP files retained but no longer loaded; runtime uses vector base SVG fallbacks | Replace remaining canvas ship/effect paths with SVG/CSS; review or remove legacy WebPs |
 | Futuristic generic sprite set | 21 nested boss/enemy sprites mapped; other IDs fall back to base SVGs | Review rendered output and map approved projectile/collectable assets where available |
 | Futuristic nested image inventory | 99 files; 38.37 MiB; 27 gameplay sprites/sheets active, 81 other images not integrated | Inspect dimensions/atlas layouts, identify intended roles, compress/optimize and wire only approved assets |
 | Futuristic player ship | Five standard plus seasonal Santa; 10×6 WebP sheets under `assets/images/styles/futuristic/ships/` | Verify all layers, mounts and animation in production and sandbox |
