@@ -1,5 +1,11 @@
 # Star Eater: Modular Ship and Visual Styles, Reviewed Prompt Pack
 
+> Historical staged implementation plan. Stages 0–13 record the original
+> audit, owner decisions and delivery sequence; do not treat this file as the
+> current task list or implementation status. The current ship architecture,
+> active workstream and acceptance criteria are maintained in
+> `docs/SHIP-ARCHITECTURE-HANDOVER.md`.
+
 Reviewed on 2026-12-13 against `claude/epic-dijkstra-xyheu9` at v0.38.0
 (`main` at the same commit). This replaces the original "Modular Ship"
 prompt pack. It keeps the owner's goals, records where they meet or
