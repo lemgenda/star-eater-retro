@@ -16665,7 +16665,7 @@
       "notes": "Newly inventoried repository asset. Verify runtime mapping, technical properties, and source/licence before use."
     },
     {
-      "id": "asset.images-styles-modern-player-enemies-player-enemies",
+      "id": "asset.images-styles-modern-player-enemies-player-enemies-scss",
       "name": "Player Enemies",
       "path": "assets/images/styles/modern/player-enemies/player-enemies.scss",
       "fileType": "scss",
