@@ -15431,7 +15431,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "keep",
-      "notes": "SCSS authoring source or checked-in CSS output; SCSS compilation is not automated yet."
+      "notes": "Per-entity CSS fill styling only (fill: currentColor); standard path geometry is embedded in the corresponding SVG d attribute."
     },
     {
       "id": "images.styles.modern.player-enemies.beam-shooter.svg",
@@ -15467,7 +15467,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Standard SVG path geometry is embedded in the path d attribute. Inline-SVG runtime integration remains open; sibling CSS supplies currentColor fill styling."
     },
     {
       "id": "images.styles.modern.player-enemies.biohazard-titan.css",
@@ -15505,7 +15505,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "keep",
-      "notes": "SCSS authoring source or checked-in CSS output; SCSS compilation is not automated yet."
+      "notes": "Per-entity CSS fill styling only (fill: currentColor); standard path geometry is embedded in the corresponding SVG d attribute."
     },
     {
       "id": "images.styles.modern.player-enemies.biohazard-titan.svg",
@@ -15541,7 +15541,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Standard SVG path geometry is embedded in the path d attribute. Inline-SVG runtime integration remains open; sibling CSS supplies currentColor fill styling."
     },
     {
       "id": "images.styles.modern.player-enemies.cosmic-horror.css",
@@ -15579,7 +15579,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "keep",
-      "notes": "SCSS authoring source or checked-in CSS output; SCSS compilation is not automated yet."
+      "notes": "Per-entity CSS fill styling only (fill: currentColor); standard path geometry is embedded in the corresponding SVG d attribute."
     },
     {
       "id": "images.styles.modern.player-enemies.cosmic-horror.svg",
@@ -15615,7 +15615,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Standard SVG path geometry is embedded in the path d attribute. Inline-SVG runtime integration remains open; sibling CSS supplies currentColor fill styling."
     },
     {
       "id": "images.styles.modern.player-enemies.destroyer.css",
@@ -15653,7 +15653,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "keep",
-      "notes": "SCSS authoring source or checked-in CSS output; SCSS compilation is not automated yet."
+      "notes": "Per-entity CSS fill styling only (fill: currentColor); standard path geometry is embedded in the corresponding SVG d attribute."
     },
     {
       "id": "images.styles.modern.player-enemies.destroyer.svg",
@@ -15689,7 +15689,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Standard SVG path geometry is embedded in the path d attribute. Inline-SVG runtime integration remains open; sibling CSS supplies currentColor fill styling."
     },
     {
       "id": "images.styles.modern.player-enemies.meteor-commander.css",
@@ -15727,7 +15727,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "keep",
-      "notes": "SCSS authoring source or checked-in CSS output; SCSS compilation is not automated yet."
+      "notes": "Per-entity CSS fill styling only (fill: currentColor); standard path geometry is embedded in the corresponding SVG d attribute."
     },
     {
       "id": "images.styles.modern.player-enemies.meteor-commander.svg",
@@ -15763,7 +15763,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Standard SVG path geometry is embedded in the path d attribute. Inline-SVG runtime integration remains open; sibling CSS supplies currentColor fill styling."
     },
     {
       "id": "images.styles.modern.player-enemies.player-enemies.css",
@@ -15875,7 +15875,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "keep",
-      "notes": "SCSS authoring source or checked-in CSS output; SCSS compilation is not automated yet."
+      "notes": "Per-entity CSS fill styling only (fill: currentColor); standard path geometry is embedded in the corresponding SVG d attribute."
     },
     {
       "id": "images.styles.modern.player-enemies.rammer.svg",
@@ -15911,7 +15911,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Standard SVG path geometry is embedded in the path d attribute. Inline-SVG runtime integration remains open; sibling CSS supplies currentColor fill styling."
     },
     {
       "id": "images.styles.modern.player-enemies.santa.svg",
@@ -15988,7 +15988,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "keep",
-      "notes": "SCSS authoring source or checked-in CSS output; SCSS compilation is not automated yet."
+      "notes": "Per-entity CSS fill styling only (fill: currentColor); standard path geometry is embedded in the corresponding SVG d attribute."
     },
     {
       "id": "images.styles.modern.player-enemies.shooter.svg",
@@ -16024,7 +16024,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Standard SVG path geometry is embedded in the path d attribute. Inline-SVG runtime integration remains open; sibling CSS supplies currentColor fill styling."
     },
     {
       "id": "images.styles.modern.player-enemies.skull-reaper.css",
@@ -16062,7 +16062,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "keep",
-      "notes": "SCSS authoring source or checked-in CSS output; SCSS compilation is not automated yet."
+      "notes": "Per-entity CSS fill styling only (fill: currentColor); standard path geometry is embedded in the corresponding SVG d attribute."
     },
     {
       "id": "images.styles.modern.player-enemies.skull-reaper.svg",
@@ -16098,7 +16098,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Standard SVG path geometry is embedded in the path d attribute. Inline-SVG runtime integration remains open; sibling CSS supplies currentColor fill styling."
     },
     {
       "id": "images.styles.modern.player-enemies.the-machine.css",
@@ -16136,7 +16136,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "keep",
-      "notes": "SCSS authoring source or checked-in CSS output; SCSS compilation is not automated yet."
+      "notes": "Per-entity CSS fill styling only (fill: currentColor); standard path geometry is embedded in the corresponding SVG d attribute."
     },
     {
       "id": "images.styles.modern.player-enemies.the-machine.svg",
@@ -16172,7 +16172,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Verify source/licence, decoded dimensions, transparency, frame layout and runtime mapping before marking fully approved."
+      "notes": "Standard SVG path geometry is embedded in the path d attribute. Inline-SVG runtime integration remains open; sibling CSS supplies currentColor fill styling."
     },
     {
       "id": "images.retro.boss-biohazard-titan",
