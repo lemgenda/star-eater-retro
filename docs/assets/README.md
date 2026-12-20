@@ -4,7 +4,7 @@
 
 Stage 0 of `docs/modular-ship-prompt-pack.md`, taken on 2026-12-13 at
 v0.38.2, and kept current since. The manifest below is the current
-inventory snapshot (generated 2026-12-19).
+inventory snapshot (generated 2026-12-20).
 
 ## Files
 
@@ -63,7 +63,7 @@ Update the manifest in the same commit as any asset change.
 
 | Licence       | Files | Note                                                   |
 | ------------- | ----- | ------------------------------------------------------ |
-| Not recorded  | 263   | 75 sound files, 32 badge icons and 155 Futuristic files; owner verification |
+| Not recorded  | 263   | 75 sound files, 32 badge icons, 155 Futuristic files and one Modern Santa icon; owner verification |
 | CC BY 4.0     | 44    | Font Awesome Free 7.1.0                                |
 | Project-owned | 116   | Drawn in this repository                               |
 | OFL 1.1       | 9     | Press Start 2P and Exo 2 font files and licence texts  |
