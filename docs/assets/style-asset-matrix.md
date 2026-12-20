@@ -46,8 +46,8 @@ from the same `data/ship-appearance.json` paths in production and sandbox.
 ## Modern asset structure
 
 - `modern/collectables/`: SVGs plus the mask stylesheet.
-- `modern/player-enemies/`: player/Santa and enemy/boss SVGs with sibling
-  CSS path geometry; class-only SVGs must be inserted inline.
+- `modern/player-enemies/`: player/Santa and enemy/boss SVGs with embedded
+  standard path data; insert inline so sibling CSS fill styles can apply.
 - `modern/hud/`: 16 style-local HUD icons.
 - Each folder has an SCSS authoring source and a checked-in CSS output where
   required. Sass compilation is not part of the current build.
