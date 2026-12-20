@@ -541,6 +541,9 @@ async function sandbox(browser: Browser): Promise<void> {
     // shield while the browser gate samples the live canvas.
     await page.locator('#clearDroneBtn').click();
     await page.locator('#resetShipBtn').click();
+    // Reset intentionally switches the shield off; the six-layer sheet and
+    // shield-orientation probes below require the sprite shield to be visible.
+    await page.locator('#shieldEnabled').check();
 
     // Exercise live circle/rectangle/band occlusion and telegraph/expired pass-through
     // against the real canvas frame loop. The sandbox exposes only this focused
