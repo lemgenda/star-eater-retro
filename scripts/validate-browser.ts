@@ -333,7 +333,21 @@ async function sandbox(browser: Browser): Promise<void> {
   });
   try {
     await page.goto(`${origin}/sandbox/starship-sandbox.html?a1test=1`, { waitUntil: 'networkidle' });
-    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
+    const waitForSixFileRows = async (stage: string): Promise<void> => {
+      try {
+        await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
+      } catch (error) {
+        const state = await page.evaluate(() => ({
+          rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => row.textContent?.trim() ?? ''),
+          listText: document.querySelector('#file-list')?.textContent?.trim() ?? null,
+          preset: (document.querySelector('#chassisPreset') as HTMLSelectElement | null)?.value ?? null,
+          style: (document.querySelector('#visualStyle') as HTMLSelectElement | null)?.value ?? null,
+          bodyText: document.body.innerText.slice(0, 1200),
+        }));
+        throw new Error(`sandbox ${stage}: expected six file rows; observed ${JSON.stringify(state)}; cause=${String(error)}`);
+      }
+    };
+    await waitForSixFileRows('initial load');
     await page.waitForFunction(() => {
       const state = window as unknown as { __sandboxCometFirstLoadFailed?: boolean; __sandboxFrameCount?: number };
       return state.__sandboxCometFirstLoadFailed === true && (state.__sandboxFrameCount ?? 0) >= 3;
@@ -361,14 +375,32 @@ async function sandbox(browser: Browser): Promise<void> {
       if (designAssets.sheets[alias] !== canonicalFiles[canonical]) problems.push(`${label}: Futuristic alias ${alias} must resolve to ${canonical} (${canonicalFiles[canonical]}).`);
     }
     const waitForActiveSheets = async (preset: string): Promise<void> => {
-      await page.waitForFunction<boolean, string>(
-        (expectedPreset) => {
-          const selected = (document.querySelector<HTMLSelectElement>('#chassisPreset'))?.value;
-          return selected === expectedPreset && document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1;
-        },
-        preset,
-        { timeout: 30000 },
-      );
+      try {
+        await page.waitForFunction<boolean, string>(
+          (expectedPreset) => {
+            const selected = (document.querySelector<HTMLSelectElement>('#chassisPreset'))?.value;
+            return selected === expectedPreset && document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1;
+          },
+          preset,
+          { timeout: 30000 },
+        );
+      } catch (error) {
+        const state = await page.evaluate(() => ({
+          selectedPreset: (document.querySelector('#chassisPreset') as HTMLSelectElement | null)?.value ?? null,
+          visualStyle: (document.querySelector('#visualStyle') as HTMLSelectElement | null)?.value ?? null,
+          rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => ({
+            text: row.textContent?.trim() ?? '',
+            buttons: [...row.querySelectorAll('.mini-btn')].map((button) => ({
+              slot: (button as HTMLElement).dataset['slot'] ?? null,
+              active: button.classList.contains('active'),
+              text: button.textContent?.trim() ?? '',
+            })),
+          })),
+          status: document.querySelector('#status')?.textContent?.trim() ?? null,
+          errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent?.trim() ?? ''),
+        }));
+        throw new Error(`sandbox preset ${preset}: active sheet did not become ready; observed ${JSON.stringify(state)}; cause=${String(error)}`);
+      }
     };
     // The browser gate validates every canonical preset in the dedicated
     // preset loop below. Do not pre-process all five sheets here: the sandbox
@@ -415,7 +447,7 @@ async function sandbox(browser: Browser): Promise<void> {
       else localStorage.setItem('star-eater-sandbox-preset-config-v1', config);
     }, originalWorkbenchConfig);
     await page.reload({ waitUntil: 'networkidle' });
-    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
+    await waitForSixFileRows('after configuration restore/reload');
     const hidden = async (id: string): Promise<boolean> => Boolean(await page.locator(`#${id}`).evaluate((el) => (el as HTMLElement).hidden));
     const choose = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).selectOption(value); };
     const setRange = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = next; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value); };
