@@ -161,12 +161,15 @@ export class FuturisticHudAtlasRenderer {
       if (item === null || item.hidden) continue;
       const bounds = item.getBoundingClientRect();
       if (bounds.width === 0 || bounds.height === 0) continue;
-      const x = bounds.left - rootBounds.left;
-      const y = bounds.top - rootBounds.top;
+      const scale = Math.min(bounds.width / source.width, bounds.height / source.height);
+      const width = source.width * scale;
+      const height = source.height * scale;
+      const x = bounds.left - rootBounds.left + (bounds.width - width) / 2;
+      const y = bounds.top - rootBounds.top + (bounds.height - height) / 2;
       this.#context.drawImage(
         this.#image,
         source.x, source.y, source.width, source.height,
-        x, y, bounds.width, bounds.height,
+        x, y, width, height,
       );
     }
   }
