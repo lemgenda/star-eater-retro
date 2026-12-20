@@ -40,8 +40,8 @@ describe('Futuristic HUD atlas presentation', () => {
   it('maps lives and stars to their dedicated segmented meters', () => {
     expect(renderer).toContain("'hud-lives-item': FUTURISTIC_HUD_ATLAS.lives");
     expect(renderer).toContain("'hud-stars-item': FUTURISTIC_HUD_ATLAS.stars");
-    expect(renderer).toContain('lives: { x: 96, y: 700, width: 344, height: 100 }');
-    expect(renderer).toContain('stars: { x: 592, y: 700, width: 336, height: 100 }');
+    expect(renderer).toContain('lives: { x: 96, y: 700, width: 336, height: 76 }');
+    expect(renderer).toContain('stars: { x: 592, y: 700, width: 336, height: 76 }');
     expect(renderer).not.toContain("'hud-lives-item': FUTURISTIC_HUD_ATLAS.level");
     expect(renderer).not.toContain("'hud-stars-item': FUTURISTIC_HUD_ATLAS.goldScore");
     expect(renderer).toContain("'hud-combo-item': FUTURISTIC_HUD_ATLAS.score");
