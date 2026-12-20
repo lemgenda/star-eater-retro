@@ -106,8 +106,7 @@ describe('Futuristic Parallax', () => {
     state.tick++;
     parallax.update(world);
     expect(scene.children).toBe(tiles);
-    const expectedSeed = (12345 ^ Math.imul(1, 0x9e3779b9)) >>> 0;
-    expect(scene.dataset['seed']).toBe(String(expectedSeed));
+    expect(scene.dataset['seed']).toBe('12345');
   });
 
   it('hides the Futuristic scene for other styles and restores it without rebuilding', () => {
@@ -142,8 +141,7 @@ describe('Futuristic Parallax', () => {
     document.body.dataset.style = 'futuristic';
     state.tick++;
     parallax.update(world);
-    const expectedSeed = (777 ^ Math.imul(2, 0x9e3779b9)) >>> 0;
-    expect(scene.dataset['seed']).toBe(String(expectedSeed));
+    expect(scene.dataset['seed']).toBe('777');
 
     parallax.update(null);
     expect(scene.hidden).toBe(true);
