@@ -50,33 +50,28 @@ Futuristic WebP object-art contract.
 
 ## Nested Futuristic image inventory — partially integrated
 
-The 108 files added under `assets/images/styles/futuristic/` are tracked in
-the manifest. Six player/Xmas chassis sheets and 21 boss/enemy sprites are now loaded by
-production and sandbox through the shared Futuristic asset paths. The other
-81 files
-have no discovered gameplay references and remain inventory-only. Their groups are:
+The current recursive inventory contains 99 files under
+`assets/images/styles/futuristic/`. Six player/Xmas chassis sheets and 21
+boss/enemy sprites are loaded by production and sandbox through shared
+Futuristic asset paths. The remaining 72 files are not yet integrated into
+runtime presentation. Their groups are:
 
-- 17 background images (spawnable objects, tiled layers and untiled maps);
-- 8 extras sheets (radar, markers, orbital objects, resources, selectors and
-  faction ship sheets);
+- 11 background and spawnable-object images;
 - 9 HUD sheets/images;
-- 23 boss images and boss VFX (five boss sprites are loaded; 18 boss VFX
-  images remain unintegrated);
-- 32 enemy images and enemy beam/projectile VFX (16 enemy sprites are loaded;
-  16 weapon VFX images remain unintegrated);
-- 8 player ship/weapon VFX images (five chassis sheets are used; three weapon
-  VFX images remain unintegrated);
-- 6 explosion VFX images, not yet integrated;
-- 5 seasonal Santa ship/VFX images (the chassis sheet is used; four seasonal
-  VFX images remain unintegrated).
+- 52 VFX images across boss, enemy, player, explosion, beam and seasonal
+  families.
 
 The generic asset registry maps the 21 nested boss/enemy sprites onto the
-logical IDs used by game data. Other generic IDs still fall back to base SVGs.
-The dedicated player chassis loader reads the six chassis sheets from the
-nested style directory, and the sandbox points at those same files. The other
-81 nested images remain unintegrated. Their dimensions/transparency/animation
-metadata and original provenance/licence are still under review. The two
-exact duplicate files are flagged in the manifest and retained pending owner
+logical IDs used by game data. Other generic IDs still fall back to base SVGs,
+including projectiles and collectables. The dedicated player chassis loader
+reads the six chassis sheets from the nested style directory, and the sandbox
+points at those same files. The remaining 72 images require individual
+metadata, source-integrity, runtime-use and provenance/licence review before
+they can be considered production-ready. The manifest currently records
+unknown dimensions for 74 files, unknown frame counts for all 99 files,
+unknown transparency for 90 files, and unverified licensing for all 99 files.
+Known corrupted or striped source sheets must be repaired and re-inspected
+before slicing or integration. Exact duplicates remain flagged pending owner
 confirmation.
 
 ## Achievement badge icons
