@@ -75,6 +75,31 @@ portrait-oriented panel frames arranged horizontally: neutral steel,
 cyan-highlighted, amber and red-critical. The red variant has protruding
 corner hardware; keep all four source rectangles independent.
 
+## Provisional source rectangles
+
+The renderer currently uses the following visually bounded source rectangles
+from the 1024 × 1024 unlabeled gameplay atlas. These values are not yet
+alpha-edge measured; verify against the source PNG before declaring the atlas
+mapping final.
+
+| Frame | Source rectangle (x, y, width, height) |
+| --- | --- |
+| Shield pool | 34, 266, 462, 76 |
+| Hull pool | 528, 266, 462, 76 |
+| Ammunition | 118, 370, 292, 78 |
+| Missiles | 610, 370, 292, 78 |
+| Energy pool | 34, 478, 462, 82 |
+| Lives | 96, 700, 344, 100 |
+| Stars | 592, 700, 336, 100 |
+| Score | 144, 804, 240, 78 |
+| Gold score | 636, 804, 244, 78 |
+| Level | 108, 906, 312, 88 |
+| Stage | 596, 906, 328, 88 |
+
+The large dialog frame uses `x=48, y=38, width=928, height=442`, with
+provisional nine-slice source insets of 112 px horizontally and 96 px
+vertically.
+
 ## Current runtime integration
 
 `js/modules/ui/futuristic-hud-atlas.ts` loads the unlabeled empty-game
