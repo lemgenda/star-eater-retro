@@ -453,6 +453,10 @@ async function sandbox(browser: Browser): Promise<void> {
       await setUpgrade('6. Beam Weapon', 'beamWidth', String(c.beamWidth));
       await setUpgrade('6. Beam Weapon', 'beamReach', String(c.beamReach));
       await setUpgrade('6. Beam Weapon', 'beamSpeed', String(c.beamSpeed));
+      await setUpgrade('6. Beam Weapon', 'beamEnergyUse', String(c.beamEnergyUse));
+      await setUpgrade('6. Beam Weapon', 'beamCooldown', String(c.beamCooldown));
+      await setUpgrade('6. Beam Weapon', 'beamOverheat', String(c.beamOverheat));
+      await setUpgrade('6. Beam Weapon', 'beamDuration', String(c.beamDuration));
       await setUpgrade('7. Ion Pulse', 'ionPower', String(c.ionPower));
       // Match the live production fixture's active presentation flags as well
       // as its progression ranks: thrusting, shield raised, blaster firing and
@@ -1310,6 +1314,10 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
             beamWidth: module('beamWeapon', 'width'),
             beamReach: module('beamWeapon', 'range'),
             beamSpeed: module('beamWeapon', 'reachSpeed'),
+            beamEnergyUse: module('beamWeapon', 'energyUse'),
+            beamCooldown: module('beamWeapon', 'cooldown'),
+            beamOverheat: module('beamWeapon', 'overheatChance'),
+            beamDuration: module('beamWeapon', 'duration'),
             ionPower: layer('ionCore')?.variation ?? 1,
           },
         };
