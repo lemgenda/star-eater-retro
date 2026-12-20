@@ -33,54 +33,57 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-384 files, 69.93 MiB (files under `assets/`; sandbox support files outside this directory are excluded).
+432 files, 71.76 MiB (files under `assets/`; sandbox support files outside this directory are excluded).
 
-| Category                     | Files | Of which                                      |
-| ---------------------------- | ----- | --------------------------------------------- |
-| Sound effects               |    75 | 25 sounds x Opus, AAC, MP3 |
-| Collectibles                |    52 | Base and style-specific collectable artwork |
-| Enemies                     |    64 | Four kinds x four colours across four sets |
-| Menus and modals            |    42 | 32 badge icons and 10 achievement badges |
-| Bosses                      |    20 | Five bosses across four sets |
-| HUD and gameplay UI         |    26 | 13 Font Awesome, 3 drawn here; 10 Futuristic HUD/radar assets |
-| Fonts                       |     9 | Press Start 2P, Exo 2 and licence files |
-| Enemy weapons               |    32 | Existing weapon art and Futuristic attack/effect assets |
-| Player ship                 |    12 | Existing hull/decal and six Futuristic hulls |
-| Projectiles                 |    11 | Existing projectiles and Futuristic projectile assets |
-| Branding                    |     4 | Logo, favicon, touch and app icons |
-| Backgrounds and environments |    17 | Futuristic background layers and spawnable objects |
-| Other media                 |     7 | Futuristic extras and supporting assets |
-| Explosions and impacts      |     6 | Futuristic explosion assets; frame metadata pending |
-| Shield and energy effects   |     1 | Futuristic Ion Core effect |
-| Player weapons              |     6 | Player and seasonal weapon/effect assets |
+| Category                      | Files | Of which                                      |
+| ----------------------------- | ----- | --------------------------------------------- |
+| Sound effects                 |    75 | 25 sounds x Opus, AAC, MP3 |
+| Collectibles                  |    75 | Base and style-specific collectable artwork; 23 standard Futuristic pickups mapped |
+| Enemies                       |    65 | Four kinds x four colours across four sets |
+| Menus and modals              |    42 | 32 badge icons and 10 achievement badges |
+| Bosses                        |    20 | Five bosses across four sets |
+| HUD and gameplay UI           |    26 | 13 Font Awesome, 3 drawn here; 10 Futuristic HUD/radar assets |
+| Fonts                         |     9 | Press Start 2P, Exo 2 and licence files |
+| Enemy weapons                 |    31 | Existing weapon art and Futuristic attack/effect assets |
+| Player ship                   |    12 | Existing hull/decal and six Futuristic hulls |
+| Projectiles                   |    11 | Existing projectiles and Futuristic projectile assets |
+| Backgrounds and environments  |    42 | Futuristic background layers and spawnable objects |
+| Other media                   |     7 | Futuristic extras and supporting assets |
+| Explosions and impacts        |     6 | Futuristic explosion assets; frame metadata pending |
+| Shield and energy effects     |     1 | Futuristic Ion Core effect |
+| Player weapons                |     6 | Player and seasonal weapon/effect assets |
 
 | Usage status | Files | Note                                      |
 | ------------ | ----- | ----------------------------------------- |
-| active       | 247   | Loaded and shown or played                |
-| referenced   | 32    | Achievement badge icons                   |
-| duplicate    | 2     | `hud-top-star.svg` and one exact duplicate Futuristic VFX sheet |
+| active       | 318   | Loaded and shown or played                |
+| referenced   | 33    | Referenced assets not yet runtime-rendered |
+| duplicate    | 1     | `hud-top-star.svg` |
 | unused       | 2     | Retained files; see the manifest          |
-| needs_review | 101   | Remaining Futuristic assets pending runtime mapping |
+| needs_review | 78    | Remaining Futuristic assets pending runtime mapping |
 
 | Licence       | Files | Note                                                   |
 | ------------- | ----- | ------------------------------------------------------ |
-| Not recorded  | 215   | 75 sound files, 32 badge icons and 108 Futuristic files; owner verification |
+| Not recorded  | 263   | 75 sound files, 32 badge icons and 155 Futuristic files; owner verification |
 | CC BY 4.0     | 44    | Font Awesome Free 7.1.0                                |
 | Project-owned | 116   | Drawn in this repository                               |
 | OFL 1.1       | 9     | Press Start 2P and Exo 2 font files and licence texts  |
 
-The manifest marks all 215 files with unrecorded provenance/licensing
+The manifest marks all 263 files with unrecorded provenance/licensing
 as `needs-licence`. This is a clearance status, not a finding that the
 files infringe anyone's rights. See `asset-licensing.md` for the
 separate owner actions.
 
 The `assets/` manifest has no video, 3D model, shader or material files.
-The nested Futuristic style directory inventories 108 files (65.76 MiB):
-backgrounds, HUD, extras, ship, enemy, boss and effect sheets. The six player
-top-down sheets are loaded by production and sandbox; the other 102 files
-remain under runtime-mapping review, and their presence does not imply
-production loading. This exceeds the legacy 1.5 MiB art-pack budget; owner
-review is required before treating that budget as current or removing assets.
+The nested Futuristic style directory inventories 155 files (67.57 MiB):
+42 backgrounds/environment assets, 23 standard collectables, 8 extras,
+9 HUD atlases and 73 ship/enemy/boss/effect assets. Runtime mappings now
+cover the six player top-down sheets, 16 enemy hull variants, five boss hulls,
+23 standard collectables, 25 tiled background layers and two spawnable-object
+atlases. The two seasonal-only collectables are intentionally excluded until
+their event rules are approved. The remaining 78 assets stay under runtime
+review; their presence does not imply production loading. This exceeds the
+legacy 1.5 MiB art-pack budget; owner review is required before treating that
+budget as current or removing assets.
 Music is synthesised; no music file exists.
 
 ## Style Art
@@ -89,14 +92,15 @@ Music is synthesised; no music file exists.
 `assets/images/styles/modern/` (legacy lossless WebP renders) contain generic
 per-sprite art loaded by the style asset registry under the base logical
 sprite IDs. The Futuristic directory is a separate, nested asset collection:
-17 background assets, 10 HUD/radar assets, 7 supporting extras, six player
-top-down sheets, 16 enemy hull variants, five boss hulls, eight enemy
-projectile assets, 26 boss/enemy attack-effect assets, six player
-weapon/effect assets, six explosion assets and one Ion Core effect. The six
-player top-down sheets are loaded by production and sandbox from this
-directory. The remaining 102 files are inventoried separately, with one exact
-duplicate and the rest pending runtime mapping. Their frame counts and timing
-are not assumed. All 108 still require owner confirmation of source/licensing.
+42 background/environment assets, 23 standard collectables, 8 supporting
+extras, 9 HUD atlases and 73 ship/enemy/boss/effect assets. Production and
+sandbox load the six player top-down sheets; production also maps the 16
+enemy hull variants, five boss hulls, 23 standard collectables, 25 tiled
+background layers and two spawnable-object atlases. The remaining 78 files
+are inventoried separately and pending runtime review. Their frame counts
+and timing are not assumed. All 155 still require owner confirmation of
+source/licensing. The two seasonal-only collectables remain outside this
+runtime mapping pending the event specification.
 
 `tooling/sprite-art/` generates the generic Retro and Modern sprite sets:
 
