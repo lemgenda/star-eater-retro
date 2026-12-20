@@ -78,6 +78,23 @@ describe('asset manifest', () => {
     for (const a of manifest.assets) for (const ref of a.usageReferences) expect(existsSync(join(ROOT, ref)), `${a.path} -> ${ref}`).toBe(true);
   });
 
+  it('records pixel-verified Futuristic VFX dimensions and alpha channels', () => {
+    const verified = [
+      ['assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_alien.webp', 256, 1280],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_blue.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_ion.webp', 1076, 190],
+      ['assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_meteor_spread.webp', 256, 256],
+    ] as const;
+
+    for (const [path, width, height] of verified) {
+      const asset = byPath.get(path);
+      expect(asset, path).toBeDefined();
+      expect(asset?.dimensions, path).toEqual({ width, height, unit: 'px' });
+      expect(asset?.transparency, path).toBe(true);
+      expect(asset?.usageStatus, path).toBe('needs_review');
+    }
+  });
+
   it('flags every asset with an unrecorded licence for owner review', () => {
     for (const asset of manifest.assets) {
       if (asset.license === null) {
