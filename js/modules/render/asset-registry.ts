@@ -57,15 +57,55 @@ export class AssetRegistry {
   }
 }
 
+const futuristicCollectableFiles = import.meta.glob<string>(
+  '../../../assets/images/styles/futuristic/collectables/*.webp',
+  { query: '?url', import: 'default' },
+);
+
+const futuristicCollectableAliases: Record<string, AssetLoader> = Object.fromEntries(
+  [
+    ['collectable-gold-star', 'gold_star.webp'],
+    ['collectable-green-star', 'green_star.webp'],
+    ['collectable-blue-star', 'blue_star.webp'],
+    ['collectable-purple-star', 'purple_star.webp'],
+    ['collectable-red-rocket', 'red_rocket.webp'],
+    ['collectable-azure-bomb', 'azure_bomb.webp'],
+    ['collectable-star-blaster', 'star_blaster.webp'],
+    ['collectable-bullet', 'bullet.webp'],
+    ['collectable-ammo-storage', 'ammo_storage.webp'],
+    ['collectable-welding-set', 'welding_set.webp'],
+    ['collectable-hull-plate', 'hull_plate.webp'],
+    ['collectable-shield-upgrade', 'shield_upgrade.webp'],
+    ['collectable-bullet-pack', 'bullet_pack.webp'],
+    ['collectable-battery-pack', 'battery_pack.webp'],
+    ['collectable-battery-bank', 'battery_bank.webp'],
+    ['collectable-save-token', 'save_token.webp'],
+    ['collectable-load-token', 'load_token.webp'],
+    ['collectable-structural-element', 'structural_element.webp'],
+    ['collectable-armour-plate', 'armour_plate.webp'],
+    ['collectable-shield-generator', 'shield_generator.webp'],
+    ['collectable-engine-parts', 'engine_parts.webp'],
+    ['collectable-star-energy', 'star_energy.webp'],
+    ['collectable-alien-laser', 'alien_laser.webp'],
+  ].flatMap(([id, file]) => {
+    const path = `../../../assets/images/styles/futuristic/collectables/${file}`;
+    const load = futuristicCollectableFiles[path];
+    return load === undefined ? [] : [[`${id}.webp`, load]];
+  }),
+);
+
 /** The game's registry: base art eagerly, each style's own art lazily. */
 export const assetRegistry = new AssetRegistry(
   import.meta.glob<string>('../../../assets/images/design/*.svg', { query: '?url', import: 'default', eager: true }),
   {
     modern: import.meta.glob<string>('../../../assets/images/styles/modern/*.{svg,png,webp}', { query: '?url', import: 'default' }),
     retro: import.meta.glob<string>('../../../assets/images/styles/retro/*.{svg,png}', { query: '?url', import: 'default' }),
-    futuristic: import.meta.glob<string>('../../../assets/images/styles/futuristic/*.{svg,png,webp}', {
-      query: '?url',
-      import: 'default',
-    }),
+    futuristic: {
+      ...import.meta.glob<string>('../../../assets/images/styles/futuristic/*.{svg,png,webp}', {
+        query: '?url',
+        import: 'default',
+      }),
+      ...futuristicCollectableAliases,
+    },
   },
 );
