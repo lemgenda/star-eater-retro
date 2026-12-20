@@ -30,6 +30,10 @@ paths, stale paths or file-size mismatches.
 - 16 Modern HUD SVGs now cover every distinct image icon currently used in
   the HUD. Style switching is wired through `StylePresenter`; mute state is
   wired through `settings-presenter`.
+- No Modern-specific projectile SVGs or player-decal art are present. The
+  three projectile logical sprites and decal layer must be implemented as
+  inline SVG or pure CSS under the Modern rendering contract, not as raster
+  images.
 - The stats/profile dialog uses 32 shared achievement badge SVGs from
   `assets/images/badge-icons/`; other modal controls are text-labelled.
   No additional modal icon set is missing. Keep these shared assets out of
