@@ -211,3 +211,75 @@ body:not(.reduced-motion) .star-layer-mid::before {
     filter: hue-rotate(35deg);
   }
 }
+
+/* Futuristic: each level is a 3x2 field of prepared background tiles.
+   Black in the JPEG parallax plates is composited with screen blending. */
+body[data-style="futuristic"] .starfield {
+  background: #000;
+}
+
+body[data-style="futuristic"] .starfield > .nebula,
+body[data-style="futuristic"] .starfield > .star-layer {
+  display: none;
+}
+
+.futuristic-background {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: grid;
+  overflow: hidden;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  background: #000;
+  pointer-events: none;
+}
+
+.futuristic-background[hidden] {
+  display: none;
+}
+
+.futuristic-background__tile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background-color: #000;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.futuristic-background__layer {
+  position: absolute;
+  inset: -4%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.futuristic-background__layer--stars {
+  z-index: 1;
+  opacity: 0.9;
+  transform: translate3d(calc(var(--px) * -6px), calc(var(--py) * -6px), 0);
+}
+
+.futuristic-background__layer--gasses {
+  z-index: 2;
+  opacity: 0.82;
+  transform: translate3d(calc(var(--px) * -18px), calc(var(--py) * -18px), 0);
+}
+
+.futuristic-background__layer--galaxy-objects {
+  z-index: 3;
+  opacity: 0.92;
+  transform: translate3d(calc(var(--px) * -34px), calc(var(--py) * -34px), 0);
+}
+
+body.reduced-motion .futuristic-background__layer {
+  transform: none;
+  will-change: auto;
+}
