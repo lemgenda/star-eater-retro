@@ -20,7 +20,9 @@ signed off.
 - **Futuristic:** Production and sandbox load the six 10×6 player/Xmas chassis
   sheets from `assets/images/styles/futuristic/ships/`. The generic registry
   maps five boss and 16 enemy WebP sprites to their logical IDs. The other
-  72 nested images are not integrated: 52 VFX images, 11 backgrounds/spawnable-object images and nine HUD atlases. The HUD atlases have confirmed dimensions,
+  72 nested images are not integrated: 52 VFX images, 11 background and
+  spawnable-object images, and nine HUD atlases. The HUD atlases have
+  confirmed dimensions,
   alpha channels and broad roles, but no coordinate maps or runtime slices.
   Generic projectiles and collectables still fall back to base SVGs.
 
@@ -76,7 +78,8 @@ the remaining 81 as integrated.
 
 - **Enemies and bosses**
   - Retro: canvas pixel art.
-  - Modern: vector base SVG fallback is active; remaining ship/effect canvas painters still violate the contract.
+  - Modern: vector base SVG fallback is active. Remaining ship/effect
+    canvas painters still violate the contract.
   - Futuristic: five boss and 16 enemy WebP sprites are mapped to logical IDs;
     browser-rendered colour-family review remains pending.
 
@@ -104,12 +107,14 @@ the remaining 81 as integrated.
 - **Background**
   - Retro: canvas pixel grid and code-drawn starfield.
   - Modern: CSS or code-generated presentation; no raster images.
-  - Futuristic: 11 nested background/spawnable-object images are present but not integrated.
+  - Futuristic: 11 nested background and spawnable-object images are present
+    but not integrated.
 
 - **Shots, beams and effects**
   - Retro: canvas pixel art.
   - Modern: CSS or code-generated effects; no image sheets or canvas painters.
-  - Futuristic: 52 nested boss/enemy/player/explosion/beam/seasonal VFX images are present
+  - Futuristic: 52 nested boss/enemy/player/explosion/beam/seasonal VFX
+    images are present
     but not integrated. Small transient CSS/code effects remain allowed.
 
 - **Exhaust, shield and aura**
