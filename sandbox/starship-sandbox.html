@@ -424,7 +424,8 @@ const SLIDERS = [
 ];
 
 const state = { beamUnlocked: false };
-const browserTestMode = new URLSearchParams(location.search).get('browserTest') === '1';
+const testParams = new URLSearchParams(location.search);
+const browserTestMode = testParams.get('a1test') === '1' || testParams.get('browserTest') === '1';
 if (browserTestMode) window.__sandboxFuturisticShieldFallbackCalls = 0;
 const upgContainer = document.getElementById('upgrade-accordions');
 SLIDERS.forEach(sec => {
