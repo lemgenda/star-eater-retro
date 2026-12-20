@@ -570,7 +570,6 @@ The following files are present in the merged repository tree. Their measured by
 | `assets/images/styles/modern/player-enemies/skull-reaper.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/player-enemies/the-machine.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
 
-
 ## Newly integrated assets
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
