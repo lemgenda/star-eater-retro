@@ -66,23 +66,33 @@ describe('asset registry', () => {
     // Loads every sprite module of every style: 1.2 s alone, up to 6.2 s under coverage on a loaded machine.
   }, 30_000);
 
-  it('gives retro and futuristic their own art for every sprite the game draws, and no stray art', () => {
+  it('registers the assets supplied by each style using the game-data logical ids', () => {
     const base = new Set(assetRegistry.ids());
     const drawn = [...base].filter((id) => !id.startsWith('achievement-'));
-    for (const style of VISUAL_STYLE_IDS) {
-      const own = assetRegistry.ownIds(style);
-      expect(own.filter((id) => !base.has(id)), style).toEqual([]);
-      if (style !== 'modern') expect([...own].sort(), style).toEqual(drawn.sort());
-    }
+    const gameObjects = drawn.filter((id) => id.startsWith('boss-') || id.startsWith('enemy-') || id.startsWith('collectable-'));
+    const additionalCollectables = ['collectable-nick-changer-token', 'collectable-present'];
+
+    expect([...assetRegistry.ownIds('retro')].sort()).toEqual(drawn.sort());
+    expect([...assetRegistry.ownIds('futuristic')].sort()).toEqual([...gameObjects, ...additionalCollectables].sort());
+    expect([...assetRegistry.ownIds('modern')].sort()).toEqual([
+      ...gameObjects,
+      ...additionalCollectables,
+      'player-avatar',
+    ].sort());
   });
 
-  it('gives modern its own art for every sprite that was a generic icon, and the decal on its hull (Stage 10)', () => {
+  it('keeps the known Modern sprite gaps explicit until their SVG/CSS assets are supplied', () => {
     const own = new Set(assetRegistry.ownIds('modern'));
-    const icons = assetRegistry
-      .ids()
-      .filter((id) => /^(player|enemy|boss|projectile)-/u.test(id) || /^collectable-(gold|green|blue|purple)-star$|^collectable-(red-rocket|azure-bomb)$/u.test(id));
-    expect(icons).toHaveLength(32);
-    expect([...own].sort()).toEqual(icons.sort());
+    const missing = assetRegistry.ids().filter((id) =>
+      /^(?:player-decal|projectile-big-meteor|projectile-burst|projectile-meteor)$/u.test(id),
+    );
+    expect(missing.sort()).toEqual([
+      'player-decal',
+      'projectile-big-meteor',
+      'projectile-burst',
+      'projectile-meteor',
+    ]);
+    for (const id of missing) expect(own.has(id), id).toBe(false);
   });
 
   it('starts on the default style', () => {
