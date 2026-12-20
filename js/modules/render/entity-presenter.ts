@@ -8,6 +8,14 @@ import { CollectablePainter } from './collectable-painter.ts';
 import { dot, type DrawFrame, type Presenter, TELEGRAPH } from './presenter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
+/**
+ * Base enemy art points along +x. Futuristic top-down avatar art points
+ * toward the bottom of the frame, so its zero-heading basis is +y.
+ */
+export function enemySpriteRotation(heading: number, style: SpriteCache['style']): number {
+  return style === 'futuristic' ? heading - Math.PI / 2 : heading;
+}
+
 export class EntityPresenter implements Presenter {
   readonly #sprites: SpriteCache;
   readonly #pickups: CollectablePainter;
@@ -68,8 +76,8 @@ export class EntityPresenter implements Presenter {
           ctx.stroke();
         }
       }
-      // The Font Awesome vehicle sprites point along +x, matching angle 0.
-      ctx.rotate(e.heading);
+      // Base/Modern sprites point +x; Futuristic top-down avatars point +y.
+      ctx.rotate(enemySpriteRotation(e.heading, this.#sprites.style));
       if (sprite !== null) ctx.drawImage(sprite, -e.def.size / 2, -e.def.size / 2, e.def.size, e.def.size);
       else dot(ctx, { x: 0, y: 0 }, e.def.size / 2, color);
       ctx.restore();
