@@ -25,9 +25,14 @@ describe('Futuristic HUD atlas presentation', () => {
     expect(renderer).not.toContain('hud-elements-game-labeled.png');
     expect(renderer).toContain('futuristic-hud-atlas');
     expect(renderer).toContain('futuristic-topbar-atlas');
+    expect(renderer).toContain('hud-dialogs.png');
+    expect(renderer).toContain('futuristic-dialog-atlas');
+    expect(renderer).toContain('#drawDialogs');
+    expect(renderer).toContain('source.width - sb * 2');
     expect(renderer).not.toContain('new SpriteCache');
     expect(css).toContain('.futuristic-hud-atlas');
     expect(css).toContain('.futuristic-topbar-atlas');
+    expect(css).toContain('.futuristic-dialog-atlas');
   });
 
   it('maps lives and stars to their dedicated segmented meters', () => {
