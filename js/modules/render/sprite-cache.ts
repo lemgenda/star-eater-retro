@@ -59,7 +59,8 @@ export class SpriteCache {
    */
   get(name: string, color: string, size: number): HTMLCanvasElement | null {
     const px = Math.max(4, Math.round(size / (pixelGridOf(this.#style) ?? 1)));
-    const key = `${name}|${color}|${px}`;
+    const precolouredFuturistic = this.#style === 'futuristic' && this.#shaded.has(name);
+    const key = `${name}|${precolouredFuturistic ? "source" : color}|${px}`;
     const hit = this.#tinted.get(key);
     if (hit !== undefined) return hit;
     const img = this.#images.get(name);
@@ -76,15 +77,17 @@ export class SpriteCache {
     const y = (px - h) / 2;
     ctx.imageSmoothingEnabled = !PIXEL_ART_STYLES.includes(this.#style);
     ctx.drawImage(img, x, y, w, h);
-    ctx.fillStyle = color;
-    if (this.#shaded.has(name)) {
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.fillRect(0, 0, px, px);
-      ctx.globalCompositeOperation = 'destination-in';
-      ctx.drawImage(img, x, y, w, h);
-    } else {
-      ctx.globalCompositeOperation = 'source-in';
-      ctx.fillRect(0, 0, px, px);
+    if (!precolouredFuturistic) {
+      ctx.fillStyle = color;
+      if (this.#shaded.has(name)) {
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.fillRect(0, 0, px, px);
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.drawImage(img, x, y, w, h);
+      } else {
+        ctx.globalCompositeOperation = 'source-in';
+        ctx.fillRect(0, 0, px, px);
+      }
     }
     this.#tinted.set(key, canvas);
     return canvas;
