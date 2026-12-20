@@ -26,6 +26,7 @@ describe('Futuristic HUD atlas presentation', () => {
     expect(renderer).toContain('futuristic-hud-atlas');
     expect(renderer).toContain('futuristic-topbar-atlas');
     expect(renderer).toContain('hud-dialogs.png');
+    expect(renderer).toContain('Math.min(bounds.width / source.width, bounds.height / source.height)');
     expect(renderer).toContain('x: 48, y: 38, width: 928, height: 442, insetX: 112, insetY: 96');
     expect(renderer).toContain('futuristic-dialog-atlas');
     expect(renderer).toContain('#drawDialogs');
@@ -54,12 +55,11 @@ describe('Futuristic HUD atlas presentation', () => {
   it('reflows live telemetry into non-overlapping responsive grid cells', () => {
     expect(css).toContain('grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr))');
     expect(css).toContain('width: 100%;');
-    expect(css).toContain('justify-content: space-between;');
+    expect(css).toContain('justify-content: center;');
     expect(css).toContain('max-width: 5rem;');
-    expect(css).toContain('padding-left: 3rem;');
+    expect(css).toContain('min-height: 2.75rem;');
     expect(css).toContain('#hud-shield-item .hud-label');
     expect(css).toContain('clip-path: inset(50%);');
-    expect(css).toContain('padding-left: 2rem;');
   });
 
   it('keeps atlas canvases non-interactive and behind semantic controls', () => {
