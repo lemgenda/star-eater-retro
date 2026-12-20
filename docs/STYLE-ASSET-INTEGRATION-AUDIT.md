@@ -60,6 +60,6 @@ The sandbox now loads player sheets from `../assets/images/styles/futuristic/shi
 - Futuristic collectables and 21 boss/enemy sprites are mapped to runtime logical IDs; 52 VFX sheets and nine HUD atlases still need slice metadata, integration and visual review.
 - Modern collectables and player/enemy art still need the approved SVG/CSS rendering path; the current production renderer remains Canvas2D.
 - Modern has no style-local projectile SVGs or player-decal art. Those elements must be CSS/inline SVG rather than new raster images.
-- The Modern player/enemy SVGs must be injected inline for their sibling CSS path geometry to apply.
+- The Modern player/enemy SVGs must be injected inline for sibling CSS fill styling to apply.
 - The SCSS authoring sources need a Sass compiler/build step if the project is to generate the checked-in CSS automatically.
 - The background scene needs browser visual verification at desktop and mobile viewports, especially the 3x2 crop and layer brightness.
