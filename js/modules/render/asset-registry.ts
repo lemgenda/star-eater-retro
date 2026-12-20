@@ -39,21 +39,21 @@ function futuristicLogicalSprites(files: Record<string, AssetLoader>): Record<st
     const collectable = /\/collectables\/([^/]+)\.webp$/u.exec(path);
     if (collectable !== null) {
       const name = collectable[1];
-      if (name === undefined) throw new Error(\`Unmapped Futuristic collectable path: \${path}\`);
-      entries.push([\`collectable-\${name.replaceAll('_', '-')}.webp\`, load]);
+      if (name === undefined) throw new Error(`Unmapped Futuristic collectable path: ${path}`);
+      entries.push([`collectable-${name.replaceAll('_', '-')}.webp`, load]);
       continue;
     }
     const boss = /\/ships\/bosses\/([^/]+)\/([^/]+)\.webp$/u.exec(path);
     if (boss !== null && boss[1] === boss[2]) {
-      entries.push([\`boss-\${boss[1]}.webp\`, load]);
+      entries.push([`boss-${boss[1]}.webp`, load]);
       continue;
     }
     const enemy = /\/ships\/enemies\/([^/]+)\/(blue|pink|silver|teal)-(.+)\.webp$/u.exec(path);
     if (enemy !== null && enemy[1] === enemy[3]) {
-      entries.push([\`enemy-\${enemy[1]}-\${enemy[2]}.webp\`, load]);
+      entries.push([`enemy-${enemy[1]}-${enemy[2]}.webp`, load]);
       continue;
     }
-    throw new Error(\`Unmapped Futuristic gameplay sprite path: \${path}\`);
+    throw new Error(`Unmapped Futuristic gameplay sprite path: ${path}`);
   }
   return Object.fromEntries(entries);
 }
