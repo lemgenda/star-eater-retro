@@ -563,11 +563,14 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.keyboard.press('q');
     check(await page.locator('#shieldEnabled').isChecked(), 'Q must enable the sandbox shield through the real keyboard control.');
     await setUpgrade('4. Core Ship Modules', 'engine', '2');
-    await setUpgrade('4. Core Ship Modules', 'hull', '4');
+    // Hull level 5 is the gameplay prerequisite for unlocking the Alien Laser.
+    // Keep every component rank distinct while exercising the sixth beam row.
+    await setUpgrade('4. Core Ship Modules', 'hull', '5');
     await setUpgrade('4. Core Ship Modules', 'shield', '7');
     await setUpgrade('5. Projectile Weapon', 'projDmg', '6');
     await setUpgrade('6. Beam Weapon', 'beamDmg', '8');
     await setUpgrade('7. Ion Pulse', 'ionPower', '3');
+    await page.locator('#beamUnlocked').check();
 
     check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
     check(await hidden('hullColorRow') && await hidden('decalColorRow'), 'Futuristic 3D must hide editable hull and decal colours.');
