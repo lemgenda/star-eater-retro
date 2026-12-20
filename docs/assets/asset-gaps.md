@@ -54,8 +54,8 @@ paths, stale paths or file-size mismatches.
 - Most of the 52 nested VFX sheets are not connected to production
   presenters. Frame counts, row geometry, alpha bounds, orientation,
   tileability and edge quality still require binary-level and visual review.
-- Nested boss/enemy art is inventoried, but the current root-only style
-  asset glob does not load those nested paths.
+- Five boss and 16 enemy WebP sprites are now mapped to their gameplay
+  logical IDs. Their prepared VFX sheets remain separate and unintegrated.
 
 ## Shared sandbox/game assets
 
