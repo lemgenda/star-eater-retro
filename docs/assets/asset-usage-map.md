@@ -61,6 +61,14 @@ present in the repository.
   source is `player-enemies/_player-enemies.scss`; the checked-in CSS output
   is `player-enemies/player-enemies.css`.
 
+## Shared achievement badge icons
+
+- `assets/images/badge-icons/` contains 32 SVG achievement badges.
+- `js/modules/ui/stats-panel.ts` eagerly loads them for the stats/profile
+  dialog's achievement list and badge showcase.
+- These badges are shared across visual styles, so they remain in the shared
+  folder rather than being duplicated under `styles/modern/`.
+
 ## Futuristic style
 
 ### Player ship
