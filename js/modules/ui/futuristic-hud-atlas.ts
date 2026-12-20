@@ -25,6 +25,8 @@ const FUTURISTIC_HUD_ATLAS = {
   shieldPool: { x: 34, y: 266, width: 462, height: 76 },
   hullPool: { x: 528, y: 266, width: 462, height: 76 },
   energyPool: { x: 34, y: 478, width: 462, height: 82 },
+  lives: { x: 96, y: 700, width: 336, height: 76 },
+  stars: { x: 592, y: 700, width: 336, height: 76 },
   ammunition: { x: 118, y: 370, width: 292, height: 78 },
   missiles: { x: 610, y: 370, width: 292, height: 78 },
 } satisfies Record<string, Rect>;
@@ -32,8 +34,8 @@ const FUTURISTIC_HUD_ATLAS = {
 const HUD_FRAMES: Readonly<Record<string, Rect>> = {
   'hud-score': FUTURISTIC_HUD_ATLAS.score,
   'hud-level': FUTURISTIC_HUD_ATLAS.level,
-  'hud-lives-item': FUTURISTIC_HUD_ATLAS.level,
-  'hud-stars-item': FUTURISTIC_HUD_ATLAS.goldScore,
+  'hud-lives-item': FUTURISTIC_HUD_ATLAS.lives,
+  'hud-stars-item': FUTURISTIC_HUD_ATLAS.stars,
   'hud-shield-item': FUTURISTIC_HUD_ATLAS.shieldPool,
   'hud-hull-item': FUTURISTIC_HUD_ATLAS.hullPool,
   'hud-energy-item': FUTURISTIC_HUD_ATLAS.energyPool,
