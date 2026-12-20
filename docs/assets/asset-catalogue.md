@@ -2,9 +2,9 @@
 
 # Asset Catalogue
 
-Generated from `asset-manifest.json` on 2026-12-20. This is a file-level inventory; `asset-usage-map.md` records runtime loading and presentation. Sizes are current Git-tree byte sizes. Dimensions and animation metadata are shown only where measured.
+Generated from `asset-manifest.json` on 2026-12-20. This file-level inventory is not a runtime coverage claim. Sizes are current Git-tree byte sizes; dimensions and animation metadata are shown only where measured.
 
-**479 files · 37.07 MiB total.**
+**479 files | 37.07 MiB total.**
 
 ## Animation And Particle Definitions
 
@@ -24,8 +24,8 @@ Generated from `asset-manifest.json` on 2026-12-20. This is a file-level invento
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects1.png` | 1024 × 1024 px | 2.20 MiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects2.png` | 1024 × 1024 px | 2.24 MiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects1.png` | 1024 x 1024 px | 2.20 MiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects2.png` | 1024 x 1024 px | 2.24 MiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-01.webp` | not measured | 24.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-02.webp` | not measured | 19.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-03.webp` | not measured | 21.4 KiB | Not recorded | active | needs-licence |
@@ -74,11 +74,11 @@ Generated from `asset-manifest.json` on 2026-12-20. This is a file-level invento
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/design/boss-biohazard-titan.svg` | 640 × 640 viewBox | 2.0 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/boss-cosmic-horror.svg` | 640 × 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/boss-meteor-commander.svg` | 640 × 640 viewBox | 1.8 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/boss-skull-reaper.svg` | 640 × 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/boss-the-machine.svg` | 640 × 640 viewBox | 1.3 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/boss-biohazard-titan.svg` | 640 x 640 viewBox | 2.0 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/boss-cosmic-horror.svg` | 640 x 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/boss-meteor-commander.svg` | 640 x 640 viewBox | 1.8 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/boss-skull-reaper.svg` | 640 x 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/boss-the-machine.svg` | 640 x 640 viewBox | 1.3 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/styles/futuristic/ships/bosses/biohazard-titan/biohazard-titan.webp` | not measured | 32.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/cosmic-horror/cosmic-horror.webp` | not measured | 40.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp` | not measured | 28.7 KiB | Not recorded | active | needs-licence |
@@ -87,11 +87,11 @@ Generated from `asset-manifest.json` on 2026-12-20. This is a file-level invento
 | `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_orbital_strike.webp` | not measured | 342.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/skull-reaper/skull-reaper.webp` | not measured | 31.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/the-machine/the-machine.webp` | not measured | 32.9 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/retro/boss-biohazard-titan.png` | 65 × 65 px | 1.1 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/boss-cosmic-horror.png` | 80 × 80 px | 1.6 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/boss-meteor-commander.png` | 48 × 48 px | 0.7 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/boss-skull-reaper.png` | 50 × 50 px | 0.8 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/boss-the-machine.png` | 60 × 60 px | 0.7 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/boss-biohazard-titan.png` | 65 x 65 px | 1.1 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/boss-cosmic-horror.png` | 80 x 80 px | 1.6 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/boss-meteor-commander.png` | 48 x 48 px | 0.7 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/boss-skull-reaper.png` | 50 x 50 px | 0.8 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/boss-the-machine.png` | 60 x 60 px | 0.7 KiB | project-owned | active | keep |
 
 ## Branding
 
@@ -99,10 +99,10 @@ Generated from `asset-manifest.json` on 2026-12-20. This is a file-level invento
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/branding/apple-touch-icon.png` | 180 × 180 px | 32.3 KiB | project-owned | active | keep |
-| `assets/images/branding/favicon.ico` | 16 × 16 px | 15.0 KiB | project-owned | active | keep |
-| `assets/images/branding/icon-512.png` | 512 × 512 px | 249.6 KiB | project-owned | active | keep |
-| `assets/images/branding/logo.svg` | 64 × 64 viewBox | 0.5 KiB | project-owned | active | keep |
+| `assets/images/branding/apple-touch-icon.png` | 180 x 180 px | 32.3 KiB | project-owned | active | keep |
+| `assets/images/branding/favicon.ico` | 16 x 16 px | 15.0 KiB | project-owned | active | keep |
+| `assets/images/branding/icon-512.png` | 512 x 512 px | 249.6 KiB | project-owned | active | keep |
+| `assets/images/branding/logo.svg` | 64 x 64 viewBox | 0.5 KiB | project-owned | active | keep |
 
 ## Collectibles
 
@@ -110,29 +110,29 @@ Generated from `asset-manifest.json` on 2026-12-20. This is a file-level invento
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/design/collectable-alien-laser.svg` | 640 × 640 viewBox | 0.3 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-ammo-storage.svg` | 640 × 640 viewBox | 0.4 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-armour-plate.svg` | 640 × 640 viewBox | 0.3 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-azure-bomb.svg` | 640 × 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/collectable-battery-bank.svg` | 640 × 640 viewBox | 0.3 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-battery-pack.svg` | 640 × 640 viewBox | 0.3 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-blue-star.svg` | 640 × 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/collectable-bullet-pack.svg` | 640 × 640 viewBox | 0.3 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-bullet.svg` | 640 × 640 viewBox | 0.2 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-engine-parts.svg` | 640 × 640 viewBox | 0.3 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-gold-star.svg` | 640 × 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/collectable-green-star.svg` | 640 × 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/collectable-hull-plate.svg` | 640 × 640 viewBox | 0.4 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-load-token.svg` | 576 × 512 viewBox | 0.4 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-purple-star.svg` | 640 × 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/collectable-red-rocket.svg` | 640 × 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/collectable-save-token.svg` | 448 × 512 viewBox | 0.4 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-shield-generator.svg` | 640 × 640 viewBox | 0.3 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-shield-upgrade.svg` | 640 × 640 viewBox | 0.2 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-star-blaster.svg` | 640 × 640 viewBox | 0.4 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-star-energy.svg` | 640 × 640 viewBox | 0.3 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-structural-element.svg` | 640 × 640 viewBox | 0.4 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-welding-set.svg` | 640 × 640 viewBox | 0.3 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-alien-laser.svg` | 640 x 640 viewBox | 0.3 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-ammo-storage.svg` | 640 x 640 viewBox | 0.4 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-armour-plate.svg` | 640 x 640 viewBox | 0.3 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-azure-bomb.svg` | 640 x 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/collectable-battery-bank.svg` | 640 x 640 viewBox | 0.3 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-battery-pack.svg` | 640 x 640 viewBox | 0.3 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-blue-star.svg` | 640 x 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/collectable-bullet-pack.svg` | 640 x 640 viewBox | 0.3 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-bullet.svg` | 640 x 640 viewBox | 0.2 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-engine-parts.svg` | 640 x 640 viewBox | 0.3 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-gold-star.svg` | 640 x 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/collectable-green-star.svg` | 640 x 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/collectable-hull-plate.svg` | 640 x 640 viewBox | 0.4 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-load-token.svg` | 576 x 512 viewBox | 0.4 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-purple-star.svg` | 640 x 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/collectable-red-rocket.svg` | 640 x 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/collectable-save-token.svg` | 448 x 512 viewBox | 0.4 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-shield-generator.svg` | 640 x 640 viewBox | 0.3 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-shield-upgrade.svg` | 640 x 640 viewBox | 0.2 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-star-blaster.svg` | 640 x 640 viewBox | 0.4 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-star-energy.svg` | 640 x 640 viewBox | 0.3 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-structural-element.svg` | 640 x 640 viewBox | 0.4 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-welding-set.svg` | 640 x 640 viewBox | 0.3 KiB | project-owned | active | keep |
 | `assets/images/styles/futuristic/collectables/alien_laser.webp` | not measured | 50.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/ammo_storage.webp` | not measured | 46.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/armour_plate.webp` | not measured | 49.1 KiB | Not recorded | active | needs-licence |
@@ -185,29 +185,29 @@ Generated from `asset-manifest.json` on 2026-12-20. This is a file-level invento
 | `assets/images/styles/modern/collectables/star_energy.svg` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/collectables/structural_element.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/collectables/welding_set.svg` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/retro/collectable-alien-laser.png` | 17 × 17 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-ammo-storage.png` | 17 × 17 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-armour-plate.png` | 17 × 17 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-azure-bomb.png` | 19 × 19 px | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-battery-bank.png` | 17 × 17 px | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-battery-pack.png` | 17 × 17 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-blue-star.png` | 17 × 17 px | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-bullet-pack.png` | 17 × 17 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-bullet.png` | 14 × 14 px | 0.1 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-engine-parts.png` | 17 × 17 px | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-gold-star.png` | 17 × 17 px | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-green-star.png` | 17 × 17 px | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-hull-plate.png` | 17 × 17 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-load-token.png` | 17 × 17 px | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-purple-star.png` | 17 × 17 px | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-red-rocket.png` | 17 × 17 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-save-token.png` | 17 × 17 px | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-shield-generator.png` | 17 × 17 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-shield-upgrade.png` | 17 × 17 px | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-star-blaster.png` | 19 × 19 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-star-energy.png` | 17 × 17 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-structural-element.png` | 17 × 17 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/collectable-welding-set.png` | 17 × 17 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-alien-laser.png` | 17 x 17 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-ammo-storage.png` | 17 x 17 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-armour-plate.png` | 17 x 17 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-azure-bomb.png` | 19 x 19 px | 0.3 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-battery-bank.png` | 17 x 17 px | 0.3 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-battery-pack.png` | 17 x 17 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-blue-star.png` | 17 x 17 px | 0.3 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-bullet-pack.png` | 17 x 17 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-bullet.png` | 14 x 14 px | 0.1 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-engine-parts.png` | 17 x 17 px | 0.3 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-gold-star.png` | 17 x 17 px | 0.3 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-green-star.png` | 17 x 17 px | 0.3 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-hull-plate.png` | 17 x 17 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-load-token.png` | 17 x 17 px | 0.3 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-purple-star.png` | 17 x 17 px | 0.3 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-red-rocket.png` | 17 x 17 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-save-token.png` | 17 x 17 px | 0.3 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-shield-generator.png` | 17 x 17 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-shield-upgrade.png` | 17 x 17 px | 0.3 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-star-blaster.png` | 19 x 19 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-star-energy.png` | 17 x 17 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-structural-element.png` | 17 x 17 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/collectable-welding-set.png` | 17 x 17 px | 0.2 KiB | project-owned | active | keep |
 
 ## Enemies
 
@@ -215,22 +215,22 @@ Generated from `asset-manifest.json` on 2026-12-20. This is a file-level invento
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/design/enemy-beam-shooter-blue.svg` | 640 × 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-beam-shooter-pink.svg` | 640 × 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-beam-shooter-silver.svg` | 640 × 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-beam-shooter-teal.svg` | 640 × 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-destroyer-blue.svg` | 640 × 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-destroyer-pink.svg` | 640 × 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-destroyer-silver.svg` | 640 × 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-destroyer-teal.svg` | 640 × 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-rammer-blue.svg` | 640 × 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-rammer-pink.svg` | 640 × 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-rammer-silver.svg` | 640 × 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-rammer-teal.svg` | 640 × 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-shooter-blue.svg` | 640 × 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-shooter-pink.svg` | 640 × 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-shooter-silver.svg` | 640 × 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-shooter-teal.svg` | 640 × 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-beam-shooter-blue.svg` | 640 x 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-beam-shooter-pink.svg` | 640 x 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-beam-shooter-silver.svg` | 640 x 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-beam-shooter-teal.svg` | 640 x 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-destroyer-blue.svg` | 640 x 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-destroyer-pink.svg` | 640 x 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-destroyer-silver.svg` | 640 x 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-destroyer-teal.svg` | 640 x 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-rammer-blue.svg` | 640 x 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-rammer-pink.svg` | 640 x 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-rammer-silver.svg` | 640 x 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-rammer-teal.svg` | 640 x 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-shooter-blue.svg` | 640 x 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-shooter-pink.svg` | 640 x 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-shooter-silver.svg` | 640 x 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-shooter-teal.svg` | 640 x 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/styles/futuristic/ships/enemies/beam-shooter/blue-beam-shooter.webp` | not measured | 9.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/beam-shooter/pink-beam-shooter.webp` | not measured | 9.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/beam-shooter/silver-beam-shooter.webp` | not measured | 10.3 KiB | Not recorded | active | needs-licence |
@@ -260,22 +260,22 @@ Generated from `asset-manifest.json` on 2026-12-20. This is a file-level invento
 | `assets/images/styles/modern/player-enemies/shooter.svg` | not measured | 0.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/player-enemies/skull-reaper.svg` | not measured | 0.7 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/player-enemies/the-machine.svg` | not measured | 3.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/retro/enemy-beam-shooter-blue.png` | 15 × 15 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/enemy-beam-shooter-pink.png` | 15 × 15 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/enemy-beam-shooter-silver.png` | 16 × 16 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/enemy-beam-shooter-teal.png` | 15 × 15 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/enemy-destroyer-blue.png` | 18 × 18 px | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/enemy-destroyer-pink.png` | 18 × 18 px | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/enemy-destroyer-silver.png` | 19 × 19 px | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/enemy-destroyer-teal.png` | 18 × 18 px | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/enemy-rammer-blue.png` | 15 × 15 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/enemy-rammer-pink.png` | 15 × 15 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/enemy-rammer-silver.png` | 16 × 16 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/enemy-rammer-teal.png` | 15 × 15 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/enemy-shooter-blue.png` | 15 × 15 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/enemy-shooter-pink.png` | 15 × 15 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/enemy-shooter-silver.png` | 16 × 16 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/enemy-shooter-teal.png` | 15 × 15 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/enemy-beam-shooter-blue.png` | 15 x 15 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/enemy-beam-shooter-pink.png` | 15 x 15 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/enemy-beam-shooter-silver.png` | 16 x 16 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/enemy-beam-shooter-teal.png` | 15 x 15 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/enemy-destroyer-blue.png` | 18 x 18 px | 0.3 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/enemy-destroyer-pink.png` | 18 x 18 px | 0.3 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/enemy-destroyer-silver.png` | 19 x 19 px | 0.3 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/enemy-destroyer-teal.png` | 18 x 18 px | 0.3 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/enemy-rammer-blue.png` | 15 x 15 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/enemy-rammer-pink.png` | 15 x 15 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/enemy-rammer-silver.png` | 16 x 16 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/enemy-rammer-teal.png` | 15 x 15 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/enemy-shooter-blue.png` | 15 x 15 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/enemy-shooter-pink.png` | 15 x 15 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/enemy-shooter-silver.png` | 16 x 16 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/enemy-shooter-teal.png` | 15 x 15 px | 0.2 KiB | project-owned | active | keep |
 
 ## Enemy Weapons
 
@@ -305,9 +305,9 @@ Generated from `asset-manifest.json` on 2026-12-20. This is a file-level invento
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_pink.webp` | not measured | 4.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_silver.webp` | not measured | 3.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_teal.webp` | not measured | 7.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/retro/projectile-big-meteor.png` | 26 × 26 px | 0.4 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/projectile-burst.png` | 10 × 10 px | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/projectile-meteor.png` | 14 × 14 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/projectile-big-meteor.png` | 26 x 26 px | 0.4 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/projectile-burst.png` | 10 x 10 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/projectile-meteor.png` | 14 x 14 px | 0.2 KiB | project-owned | active | keep |
 
 ## Explosions And Impacts
 
@@ -344,48 +344,48 @@ Generated from `asset-manifest.json` on 2026-12-20. This is a file-level invento
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/branding/hud-controls-pause.svg` | 640 × 640 viewBox | 0.5 KiB | CC-BY-4.0 | active | keep |
-| `assets/images/branding/hud-controls-sound-off.svg` | 640 × 640 viewBox | 0.5 KiB | CC-BY-4.0 | active | keep |
-| `assets/images/branding/hud-controls-sound-on.svg` | 640 × 640 viewBox | 1.3 KiB | CC-BY-4.0 | active | keep |
-| `assets/images/branding/hud-player-ammo.svg` | 640 × 640 viewBox | 0.2 KiB | project-owned | active | keep |
-| `assets/images/branding/hud-player-endless-mode.svg` | 640 × 640 viewBox | 0.8 KiB | CC-BY-4.0 | active | keep |
-| `assets/images/branding/hud-player-ion-pulse.svg` | 640 × 640 viewBox | 0.8 KiB | CC-BY-4.0 | active | keep |
-| `assets/images/branding/hud-player-level.svg` | 640 × 640 viewBox | 1.4 KiB | CC-BY-4.0 | active | keep |
-| `assets/images/branding/hud-player-life.svg` | 640 × 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | keep |
-| `assets/images/branding/hud-player-nose-beam.svg` | 640 × 640 viewBox | 0.3 KiB | project-owned | active | keep |
-| `assets/images/branding/hud-player-radar.svg` | 640 × 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | keep |
-| `assets/images/branding/hud-player-score.svg` | 640 × 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | keep |
-| `assets/images/branding/hud-player-shield.svg` | 640 × 640 viewBox | 0.5 KiB | CC-BY-4.0 | active | keep |
-| `assets/images/branding/hud-player-star-blaster.svg` | 640 × 640 viewBox | 0.4 KiB | project-owned | active | keep |
-| `assets/images/branding/hud-player-star-power.svg` | 640 × 640 viewBox | 0.6 KiB | CC-BY-4.0 | active | keep |
-| `assets/images/branding/hud-top-highscore.svg` | 640 × 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | keep |
-| `assets/images/branding/hud-top-star.svg` | 640 × 640 viewBox | 0.7 KiB | CC-BY-4.0 | duplicate | keep |
-| `assets/images/styles/futuristic/hud/hud-dialogs-labeled.png` | 1024 × 1024 px | 2.02 MiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-dialogs.png` | 1024 × 1024 px | 2.02 MiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements-game-empty.png` | 1024 × 1024 px | 1.89 MiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements-game-fillings.png` | 1024 × 1024 px | 2.20 MiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements-game-labeled.png` | 1024 × 1024 px | 2.12 MiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements-game.png` | 864 × 1152 px | 2.06 MiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements-general-labeled.png` | 864 × 1152 px | 2.27 MiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-frames.png` | 1024 × 250 px | 305.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/image_1eecbf96.png` | 1024 × 1024 px | 1.85 MiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-controls-pause.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-controls-sound-off.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-controls-sound-on.svg` | not measured | 1.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/branding/hud-controls-pause.svg` | 640 x 640 viewBox | 0.5 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-controls-sound-off.svg` | 640 x 640 viewBox | 0.5 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-controls-sound-on.svg` | 640 x 640 viewBox | 1.3 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-player-ammo.svg` | 640 x 640 viewBox | 0.2 KiB | project-owned | active | keep |
+| `assets/images/branding/hud-player-endless-mode.svg` | 640 x 640 viewBox | 0.8 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-player-ion-pulse.svg` | 640 x 640 viewBox | 0.8 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-player-level.svg` | 640 x 640 viewBox | 1.4 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-player-life.svg` | 640 x 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-player-nose-beam.svg` | 640 x 640 viewBox | 0.3 KiB | project-owned | active | keep |
+| `assets/images/branding/hud-player-radar.svg` | 640 x 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-player-score.svg` | 640 x 640 viewBox | 0.7 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-player-shield.svg` | 640 x 640 viewBox | 0.5 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-player-star-blaster.svg` | 640 x 640 viewBox | 0.4 KiB | project-owned | active | keep |
+| `assets/images/branding/hud-player-star-power.svg` | 640 x 640 viewBox | 0.6 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-top-highscore.svg` | 640 x 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/branding/hud-top-star.svg` | 640 x 640 viewBox | 0.7 KiB | CC-BY-4.0 | duplicate | keep |
+| `assets/images/styles/futuristic/hud/hud-dialogs-labeled.png` | 1024 x 1024 px | 2.02 MiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-dialogs.png` | 1024 x 1024 px | 2.02 MiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements-game-empty.png` | 1024 x 1024 px | 1.89 MiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements-game-fillings.png` | 1024 x 1024 px | 2.20 MiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements-game-labeled.png` | 1024 x 1024 px | 2.12 MiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements-game.png` | 864 x 1152 px | 2.06 MiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements-general-labeled.png` | 864 x 1152 px | 2.27 MiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-frames.png` | 1024 x 250 px | 305.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/image_1eecbf96.png` | 1024 x 1024 px | 1.85 MiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-controls-pause.svg` | not measured | 0.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/hud-controls-sound-off.svg` | not measured | 0.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/hud-controls-sound-on.svg` | not measured | 1.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/hud-icons.css` | not measured | 0.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-ammo.svg` | not measured | 0.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-endless-mode.svg` | not measured | 0.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-ion-pulse.svg` | not measured | 0.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-level.svg` | not measured | 1.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-life.svg` | not measured | 0.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-nose-beam.svg` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-radar.svg` | not measured | 0.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-score.svg` | not measured | 0.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-shield.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-star-blaster.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-star-power.svg` | not measured | 0.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-top-highscore.svg` | not measured | 1.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-top-star.svg` | not measured | 0.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-ammo.svg` | not measured | 0.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-endless-mode.svg` | not measured | 0.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-ion-pulse.svg` | not measured | 0.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-level.svg` | not measured | 1.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-life.svg` | not measured | 0.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-nose-beam.svg` | not measured | 0.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-radar.svg` | not measured | 0.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-score.svg` | not measured | 0.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-shield.svg` | not measured | 0.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-star-blaster.svg` | not measured | 0.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-star-power.svg` | not measured | 0.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/hud-top-highscore.svg` | not measured | 1.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/hud-top-star.svg` | not measured | 0.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/hud.scss` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
 
 ## Menus And Modals
@@ -394,48 +394,48 @@ Generated from `asset-manifest.json` on 2026-12-20. This is a file-level invento
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/badge-icons/alien-bug.svg` | 512 × 512 viewBox | 4.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/alien-egg.svg` | 512 × 512 viewBox | 2.9 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/apollo-capsule.svg` | 512 × 512 viewBox | 1.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/asteroid.svg` | 512 × 512 viewBox | 3.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/astronaut-helmet.svg` | 512 × 512 viewBox | 2.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/beam-satellite.svg` | 512 × 512 viewBox | 2.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/death-star.svg` | 512 × 512 viewBox | 0.7 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/defense-satellite.svg` | 512 × 512 viewBox | 2.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/distress-signal.svg` | 512 × 512 viewBox | 1.1 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/earth-africa-europe.svg` | 512 × 512 viewBox | 1.5 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/earth-america.svg` | 512 × 512 viewBox | 1.0 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/earth-asia-oceania.svg` | 512 × 512 viewBox | 1.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/exploding-planet.svg` | 512 × 512 viewBox | 0.9 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/galaxy.svg` | 512 × 512 viewBox | 2.7 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/interceptor-ship.svg` | 512 × 512 viewBox | 1.0 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/jupiter.svg` | 512 × 512 viewBox | 1.5 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/lunar-module.svg` | 512 × 512 viewBox | 1.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/mars-curiosity.svg` | 512 × 512 viewBox | 2.5 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/mars-pathfinder.svg` | 512 × 512 viewBox | 1.0 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/moon-orbit.svg` | 512 × 512 viewBox | 1.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/observatory.svg` | 512 × 512 viewBox | 2.3 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/planet-conquest.svg` | 512 × 512 viewBox | 0.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/planet-core.svg` | 512 × 512 viewBox | 0.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/rocket-thruster.svg` | 512 × 512 viewBox | 3.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/satellite-communication.svg` | 512 × 512 viewBox | 1.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/scout-ship.svg` | 512 × 512 viewBox | 1.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/solar-system.svg` | 512 × 512 viewBox | 2.1 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/space-shuttle.svg` | 512 × 512 viewBox | 3.3 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/spaceship.svg` | 512 × 512 viewBox | 1.0 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/starfighter.svg` | 512 × 512 viewBox | 1.5 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/ufo.svg` | 512 × 512 viewBox | 3.5 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/ursa-major.svg` | 512 × 512 viewBox | 1.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/design/achievement-beam-master.svg` | 16 × 16 viewBox | 4.0 KiB | project-owned | active | keep |
-| `assets/images/design/achievement-boss-breaker.svg` | 16 × 16 viewBox | 3.6 KiB | project-owned | active | keep |
-| `assets/images/design/achievement-first-blood.svg` | 16 × 16 viewBox | 3.2 KiB | project-owned | active | keep |
-| `assets/images/design/achievement-hoarder.svg` | 16 × 16 viewBox | 3.6 KiB | project-owned | active | keep |
-| `assets/images/design/achievement-marathon.svg` | 16 × 16 viewBox | 4.3 KiB | project-owned | active | keep |
-| `assets/images/design/achievement-regular.svg` | 16 × 16 viewBox | 4.3 KiB | project-owned | active | keep |
-| `assets/images/design/achievement-sharpshooter.svg` | 16 × 16 viewBox | 4.5 KiB | project-owned | active | keep |
-| `assets/images/design/achievement-star-hero.svg` | 16 × 16 viewBox | 3.5 KiB | project-owned | active | keep |
-| `assets/images/design/achievement-untouchable.svg` | 16 × 16 viewBox | 4.6 KiB | project-owned | active | keep |
-| `assets/images/design/achievement-veteran.svg` | 16 × 16 viewBox | 4.5 KiB | project-owned | active | keep |
+| `assets/images/badge-icons/alien-bug.svg` | 512 x 512 viewBox | 4.6 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/alien-egg.svg` | 512 x 512 viewBox | 2.9 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/apollo-capsule.svg` | 512 x 512 viewBox | 1.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/asteroid.svg` | 512 x 512 viewBox | 3.6 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/astronaut-helmet.svg` | 512 x 512 viewBox | 2.6 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/beam-satellite.svg` | 512 x 512 viewBox | 2.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/death-star.svg` | 512 x 512 viewBox | 0.7 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/defense-satellite.svg` | 512 x 512 viewBox | 2.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/distress-signal.svg` | 512 x 512 viewBox | 1.1 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/earth-africa-europe.svg` | 512 x 512 viewBox | 1.5 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/earth-america.svg` | 512 x 512 viewBox | 1.0 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/earth-asia-oceania.svg` | 512 x 512 viewBox | 1.6 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/exploding-planet.svg` | 512 x 512 viewBox | 0.9 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/galaxy.svg` | 512 x 512 viewBox | 2.7 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/interceptor-ship.svg` | 512 x 512 viewBox | 1.0 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/jupiter.svg` | 512 x 512 viewBox | 1.5 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/lunar-module.svg` | 512 x 512 viewBox | 1.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/mars-curiosity.svg` | 512 x 512 viewBox | 2.5 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/mars-pathfinder.svg` | 512 x 512 viewBox | 1.0 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/moon-orbit.svg` | 512 x 512 viewBox | 1.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/observatory.svg` | 512 x 512 viewBox | 2.3 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/planet-conquest.svg` | 512 x 512 viewBox | 0.6 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/planet-core.svg` | 512 x 512 viewBox | 0.6 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/rocket-thruster.svg` | 512 x 512 viewBox | 3.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/satellite-communication.svg` | 512 x 512 viewBox | 1.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/scout-ship.svg` | 512 x 512 viewBox | 1.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/solar-system.svg` | 512 x 512 viewBox | 2.1 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/space-shuttle.svg` | 512 x 512 viewBox | 3.3 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/spaceship.svg` | 512 x 512 viewBox | 1.0 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/starfighter.svg` | 512 x 512 viewBox | 1.5 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/ufo.svg` | 512 x 512 viewBox | 3.5 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/ursa-major.svg` | 512 x 512 viewBox | 1.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/design/achievement-beam-master.svg` | 16 x 16 viewBox | 4.0 KiB | project-owned | active | keep |
+| `assets/images/design/achievement-boss-breaker.svg` | 16 x 16 viewBox | 3.6 KiB | project-owned | active | keep |
+| `assets/images/design/achievement-first-blood.svg` | 16 x 16 viewBox | 3.2 KiB | project-owned | active | keep |
+| `assets/images/design/achievement-hoarder.svg` | 16 x 16 viewBox | 3.6 KiB | project-owned | active | keep |
+| `assets/images/design/achievement-marathon.svg` | 16 x 16 viewBox | 4.3 KiB | project-owned | active | keep |
+| `assets/images/design/achievement-regular.svg` | 16 x 16 viewBox | 4.3 KiB | project-owned | active | keep |
+| `assets/images/design/achievement-sharpshooter.svg` | 16 x 16 viewBox | 4.5 KiB | project-owned | active | keep |
+| `assets/images/design/achievement-star-hero.svg` | 16 x 16 viewBox | 3.5 KiB | project-owned | active | keep |
+| `assets/images/design/achievement-untouchable.svg` | 16 x 16 viewBox | 4.6 KiB | project-owned | active | keep |
+| `assets/images/design/achievement-veteran.svg` | 16 x 16 viewBox | 4.5 KiB | project-owned | active | keep |
 
 ## Player Ship
 
@@ -443,16 +443,16 @@ Generated from `asset-manifest.json` on 2026-12-20. This is a file-level invento
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/design/player-avatar.svg` | 640 × 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/player-decal.svg` | 640 × 640 viewBox | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/futuristic/ships/player/comet_topdown.webp` | 1279 × 768 px | 107.1 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/player/hunter_topdown.webp` | 1279 × 768 px | 111.0 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/player/shadow_topdown.webp` | 1344 × 756 px | 134.3 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/player/striker_topdown.webp` | 1279 × 768 px | 140.9 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/player/thunder_topdown.webp` | 1279 × 768 px | 117.5 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/xmas/santa_topdown.webp` | 1750 × 1098 px | 738.4 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/retro/player-avatar.png` | 24 × 24 px | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/player-decal.png` | 24 × 24 px | 0.2 KiB | project-owned | active | keep |
+| `assets/images/design/player-avatar.svg` | 640 x 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/player-decal.svg` | 640 x 640 viewBox | 0.2 KiB | project-owned | active | keep |
+| `assets/images/styles/futuristic/ships/player/comet_topdown.webp` | 1279 x 768 px | 107.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/hunter_topdown.webp` | 1279 x 768 px | 111.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/shadow_topdown.webp` | 1344 x 756 px | 134.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/striker_topdown.webp` | 1279 x 768 px | 140.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/thunder_topdown.webp` | 1279 x 768 px | 117.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/xmas/santa_topdown.webp` | 1750 x 1098 px | 738.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/player-avatar.png` | 24 x 24 px | 0.3 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/player-decal.png` | 24 x 24 px | 0.2 KiB | project-owned | active | keep |
 
 ## Player Weapons
 
@@ -479,9 +479,9 @@ Generated from `asset-manifest.json` on 2026-12-20. This is a file-level invento
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/design/projectile-big-meteor.svg` | 640 × 640 viewBox | 1.2 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/projectile-burst.svg` | 640 × 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/projectile-meteor.svg` | 640 × 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/projectile-big-meteor.svg` | 640 x 640 viewBox | 1.2 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/projectile-burst.svg` | 640 x 640 viewBox | 1.0 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/projectile-meteor.svg` | 640 x 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_blue.webp` | not measured | 18.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_pink.webp` | not measured | 4.7 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_silver.webp` | not measured | 6.6 KiB | Not recorded | needs_review | needs-licence |

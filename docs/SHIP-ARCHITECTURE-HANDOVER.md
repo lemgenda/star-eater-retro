@@ -58,7 +58,7 @@ These definitions are the authority for implementation, asset decisions and visu
 - Do not use the visual reference games as asset sources; create or license original project assets.
 - Keep gameplay, hitboxes, damage, firing, movement, score bounds and progression independent of visual style.
 - Dynamic gameplay state must continue to drive the correct visual state; a prepared image must not become a substitute for live gameplay data.
-- The owner-approved exceptions above are deliberate: Retro HUD is canvas-first but may retain functional DOM controls; Modern has no additional image assets; Futuristic small transient effects may be CSS/code-generated.
+- The owner-approved exceptions above are deliberate: Retro HUD is canvas-first but may retain functional DOM controls; Modern ship/game objects are canvas-first with dedicated SVG HUD icons and no prepared raster sprite pack; Futuristic small transient effects may be CSS/code-generated.
 
 ### Canonical Futuristic designs
 
@@ -97,7 +97,7 @@ Progression columns are independent. Do not conflate component visibility, rank 
 5. Preserve complete asymmetric mount tables and point ordering through every persistence/import/export route.
 6. Keep shared layer order and sheet-row mapping authoritative.
 7. Presentation-only changes must not alter simulation, damage, firing, movement or progression.
-8. Enforce the complete owner-approved style contract in Section 2: Retro canvas/pixel-art with canvas-first HUD; Modern Iconify SVG or CSS only with no additional images and no gradients; Futuristic WebP-sheet ship/object art and complete prepared-image HUD, with CSS/code permitted for small transient effects.
+8. Enforce the complete owner-approved style contract in Section 2: Retro canvas/pixel-art with canvas-first HUD; Modern canvas-first ship/game objects with dedicated Iconify SVG/CSS HUD icons, no prepared raster sprite pack and no gradients; Futuristic WebP-sheet ship/object art and complete prepared-image HUD, with CSS/code permitted for small transient effects.
 9. Modern ship components and game objects must not acquire raster-image fallbacks. Modern decal output remains part of the shared SVG/component rendering; do not add a duplicate decal overlay.
 10. Retro HUD implementation should use canvas wherever practical while retaining accessible/semantic DOM controls where functionally required.
 11. Futuristic prepared-image HUD coverage includes buttons, meters, counters, panels and modal controls; it is not satisfied by image-backed backgrounds alone.
@@ -264,7 +264,7 @@ These are completed focused regression scopes, not substitutes for A1–A8 or a 
 - [ ] **Retro:** confirm complete in-game hull colour application; CSS shield thickness against base HP/upgrade/depletion; shield-off/depleted/zero-capacity visuals and damage routing; full beam/Ion Pulse progression; remaining enemy effects.
 - [ ] **Retro HUD conformance:** audit every HUD surface and draw it on canvas wherever practical (icons, meters, counters, panels and decorative UI). Retain HTML/CSS only where required for semantic/accessibility behavior, text input, keyboard operation or robust controls; verify the result still has the pixelated arcade aesthetic.
 - [ ] **Modern:** review independent hull/decal colour and decal visibility in-game; shield/projectile colour and brightness; complete laser/Ion Pulse progression; component progression and mounts.
-- [ ] **Modern no-image conformance:** inventory all Modern ship, object, collectable, badge, background, HUD and effect rendering. Replace or remove any raster/prepared-image dependency; ship components and game objects must use Iconify SVG or pure CSS, and effects must use HTML/CSS only. Verify no gradients and no image fallback path remains. Existing raster assets are not grandfathered in by the older asset brief.
+- [ ] **Modern runtime/inventory conformance:** preserve canvas-first ship/game-object rendering and the dedicated SVG HUD icon path. The current Modern directory has 74 files (16 WebP, 52 SVG, three CSS, three SCSS); 16 HUD SVGs are active, one Santa SVG is referenced, and 57 files remain under review. Verify the 16 background WebP tiles and remaining object/enemy SVG/CSS files against actual consumers before classifying them as active or obsolete. Do not introduce a prepared raster sprite pack.
 - [ ] **Futuristic:** verify mounted projectile/beam artwork; decal and engine-glow tint/variation; seasonal Santa in-game; confirm obsolete three-view assets are not loaded.
 - [ ] **Futuristic HUD coverage:** inventory every HUD and modal element, including buttons, meters, counters, panels and modal controls; verify each has the required prepared-image treatment in all relevant states and layouts. Background-only image coverage does not satisfy this requirement.
 - [ ] **Futuristic effects:** use prepared WebP sheets for major/complex effects; small transient effects may remain CSS/code-generated. Review actual output and do not commission sheets for exempt transient effects without a demonstrated visual need.
@@ -312,7 +312,7 @@ The older Modern M-1 through M-5 briefs prescribe image assets or image-sheet ef
 - [ ] **Modern M-3 (superseded):** do not generate explosion flipbooks. Implement Modern effects with HTML/CSS only.
 - [ ] **Modern M-4 (redefined):** audit the 17 collectables and ensure each Modern rendering is Iconify SVG or pure CSS; no raster artwork.
 - [ ] **Modern M-5 (redefined):** audit achievement badges and ensure Modern presentation uses Iconify SVG or pure CSS; no raster artwork.
-- [ ] **Modern existing-asset migration:** inspect the current 32-file Modern style pack and every runtime reference. Identify and remove/replace any raster-image dependency that violates the approved contract; update the manifest, style-asset matrix and relevant documentation to reflect the SVG/CSS implementation. Do not mark this complete until runtime references and browser output are verified.
+- [ ] **Modern existing-asset review:** audit the 57 Modern files still marked for review, including 16 background WebP tiles, 25 collectable SVGs, 11 other enemy/player SVGs and six CSS/SCSS files. Keep the 16 active HUD SVGs and referenced Santa SVG mapped. Update the manifest only after consumer evidence is verified.
 - [ ] **Futuristic F-4 (conditional):** review major/complex explosion presentation. Commission WebP sheets only if the actual output has a demonstrated gap; small transient effects may remain CSS/code-generated.
 - [ ] **Futuristic F-5 (conditional):** review shield, Ion Pulse, beam-start and hit effects. Major/complex effects may use WebP sheets; small transient effects may remain CSS/code-generated. Add art only for demonstrated gaps.
 - [ ] **Futuristic F-6 (optional):** decide whether the CSS starfield/code grid needs a dedicated arena background after reviewing actual gameplay output; this is separate from the mandatory prepared-image HUD.

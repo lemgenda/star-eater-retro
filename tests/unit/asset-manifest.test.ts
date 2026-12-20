@@ -49,6 +49,19 @@ describe('asset manifest', () => {
     }
   });
 
+  it('marks the dedicated Modern HUD SVGs active with their real runtime consumers', () => {
+    const icons = manifest.assets.filter((asset) =>
+      asset.path.startsWith('assets/images/styles/modern/hud/') && asset.fileType === 'svg',
+    );
+    expect(icons).toHaveLength(16);
+    for (const asset of icons) {
+      expect(asset.usageStatus, asset.path).toBe('active');
+      expect(asset.usageReferences, asset.path).toContain('js/modules/ui/modern-hud-icons.ts');
+      expect(asset.usageReferences, asset.path).toContain('js/modules/app/style-presenter.ts');
+      expect(asset.usageReferences, asset.path).toContain('index.html');
+    }
+  });
+
   it('records the actual PNG dimensions for every Futuristic HUD atlas', () => {
     const atlases = manifest.assets.filter((asset) =>
       asset.path.startsWith('assets/images/styles/futuristic/hud/') && asset.fileType === 'png',

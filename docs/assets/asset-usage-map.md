@@ -9,9 +9,13 @@ Current runtime mapping baseline: 2026-12-20. The file-level source of truth is 
 - Base SVG art under `assets/images/design/*.svg` is eagerly registered by `js/modules/render/asset-registry.ts`.
 - `AssetRegistry.resolve(style)` loads style-owned URLs lazily and falls back by logical ID to base art.
 - Retro registers its style-owned PNG/SVG sprite set.
-- Modern intentionally registers no style-owned raster sprite pack (`modern: {}`). The 32 legacy Modern WebP files are not registered.
-- Futuristic registers 21 nested enemy/boss hulls and 23 standard collectables through explicit logical-ID mappings. The two seasonal-only collectables remain excluded pending event rules.
+- Modern intentionally registers no generic style-owned sprite pack (`modern: {}`). Modern HUD icons are a separate family loaded by `js/modules/ui/modern-hud-icons.ts` and synchronized on style changes by `js/modules/app/style-presenter.ts`. Sixteen HUD SVGs are active; `player-enemies/santa.svg` is referenced by production and sandbox. The other 57 files in the 74-file Modern directory remain under review.
+- Futuristic registers 21 nested enemy/boss hulls and 23 standard collectables through logical-ID mappings. The two seasonal-only collectables remain excluded pending event rules.
 - `SpriteCache` preserves the authored palette of Futuristic style-owned sprites. Base fallbacks continue through the shared tint path; do not apply a blanket tint skip to unrelated fallback art.
+
+## Modern inventory notes
+
+The current Modern directory contains 16 WebP background tiles, 52 SVG files, three CSS files and three SCSS files. The 16 HUD SVGs are consumed by the dedicated HUD loader; the Santa SVG is used by the production player presenter and sandbox. The 16 Modern background WebP tiles are not loaded by the current `js/modules/ui/parallax.ts` module, which is Futuristic-specific. The remaining Modern collectable/enemy/player SVGs and CSS/SCSS files need a complete consumer audit before they are classified as active or obsolete.
 
 ## Futuristic player sheets and background
 
@@ -26,7 +30,7 @@ The Futuristic folder contains 161 files. The remaining 84 are marked `needs_rev
 
 ## Other style and UI paths
 
-- Modern presentation follows the Iconify SVG/CSS-only contract; no additional raster image is registered.
+- Modern ship/game objects remain canvas-first; its semantic HUD uses the dedicated SVG icon loader.
 - HUD values and controls remain semantic DOM. Futuristic frame/topbar/dialog artwork is layered behind those controls; fill masks, cooldown rings, power buttons and general modal controls remain open.
 - The 32 achievement badge icons are loaded by `js/modules/ui/stats-panel.ts`; their provenance/licence remains unverified.
 - Sound files are selected through `data/sounds.json` and the audio sample bank's configured format ladder; 75 recordings remain owner-clearance items.

@@ -5,7 +5,7 @@ Current source and runtime baseline: 2026-12-20. Asset presence is not proof of 
 ## Current implementation state
 
 - **Retro:** 49 style-owned generic sprite files are registered. Shared canvas painters cover modular ship components, shots, beams and effects. The production HUD remains DOM-driven and does not yet meet the canvas-first HUD goal.
-- **Modern:** the generic registry is deliberately `modern: {}`. The 32 legacy Modern WebP files remain in the repository but are not loaded by the style registry. The approved contract is Iconify SVG or pure CSS only, with no additional raster assets and no gradients.
+- **Modern:** the generic sprite registry is deliberately `modern: {}`. Ship/game objects remain canvas-first. A separate loader applies 16 Modern HUD SVGs, and the Santa SVG is used by production and sandbox. The Modern directory has 74 files (16 WebP, 52 SVG, three CSS and three SCSS); 57 are under review, including unreferenced background tiles and object artwork.
 - **Futuristic:** 44 generic logical sprites are registered (21 nested enemy/boss hulls and 23 standard collectables). Six player/Xmas chassis sheets load through the dedicated shared loader. The background compositor uses 25 tiled layers and two spawnable-object atlases. The Futuristic folder contains 161 files; 77 have verified runtime mappings and 84 remain under review.
 
 ## Owner-approved visual contracts
@@ -19,8 +19,8 @@ Current source and runtime baseline: 2026-12-20. Asset presence is not proof of 
 
 ### Modern 2D
 
-- Ship components and game objects use Iconify SVG or pure CSS.
-- No additional raster assets or image-sheet effects are permitted.
+- Ship components and gameplay objects remain canvas-first; do not introduce a prepared raster sprite pack.
+- Use Iconify SVG or pure CSS for dedicated icons and UI artwork; Modern HUD icons use the dedicated SVG loader.
 - Effects use HTML/CSS or code-generated presentation.
 - HUD uses HTML/CSS with clean Iconify SVG icons.
 - Use sharp geometry and solid colours; avoid gradients.
@@ -36,8 +36,9 @@ Current source and runtime baseline: 2026-12-20. Asset presence is not proof of 
 
 | Area | Verified current state | Open work |
 | --- | --- | --- |
-| Generic sprite registry | Retro 49; Modern 0; Futuristic 44 logical IDs | Verify legacy Modern WebP references before obsolescence classification |
-| Futuristic player | Six 10×6 chassis sheets shared by production and sandbox | Browser screenshot parity across all presets and upgrade ranks |
+| Generic sprite registry | Retro 49; Modern 0; Futuristic 44 logical IDs | Complete Modern directory consumer audit |
+| Modern HUD | 16 dedicated HUD SVGs active; Santa SVG referenced | Review remaining 57 Modern assets and verify all style states |
+| Futuristic player | Six 10x6 chassis sheets shared by production and sandbox | Browser screenshot parity across all presets and upgrade ranks |
 | Futuristic enemies/bosses | 16 enemy variants and five boss hulls mapped | Verify facing and scale in live gameplay |
 | Futuristic collectables | 23 standard collectables mapped | Keep two seasonal-only items excluded pending event rules |
 | Futuristic backgrounds | 25 tiles and two spawnable-object atlases wired | Verify randomized level coverage and responsive rendering |

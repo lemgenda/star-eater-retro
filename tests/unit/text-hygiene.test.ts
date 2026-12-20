@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 // against them and against broken encodings (mojibake, stray control
 // characters, a byte order mark, CRLF, decomposed or invalid UTF-8,
 // which decodes to the replacement character).
-const BINARY = new Set(['.png', '.ico', '.jpg', '.webp', '.avif', '.woff2', '.ttf', '.opus', '.m4a', '.mp3']);
+const BINARY = new Set(['.png', '.ico', '.jpg', '.webp', '.avif', '.woff2', '.ttf', '.opus', '.m4a', '.mp3', '.onnx']);
 const root = process.cwd();
 const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' })
   .split('\0')

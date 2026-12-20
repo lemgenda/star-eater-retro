@@ -2,7 +2,7 @@
 
 # Asset Inventory
 
-Current canonical inventory for the repository's `assets/` tree, reconciled against the current `main` image source on 2026-12-20. The repository's `assets/images/` directory is the image SSOT; A1 preserves the current main image blobs.
+Canonical inventory for the repository's `assets/` tree, reconciled against the owner-confirmed current `main` image source on 2026-12-20. The repository's `assets/images/` directory is the image SSOT; A1 preserves current main image blobs.
 
 ## Files
 
@@ -23,16 +23,17 @@ The manifest schema is `tooling/asset-manifest.ts`; `tests/unit/asset-manifest.t
 
 - **479 files** under `assets/`, **37.07 MiB** total.
 - **395 image files** under `assets/images/`; the current main and A1 image trees are identical.
-- **161 Futuristic files**, **32.63 MiB**; 77 have verified runtime mappings and 84 remain under review.
+- **Modern:** 74 files (16 WebP, 52 SVG, 3 CSS and 3 SCSS); 16 HUD SVGs are active, one Santa SVG is referenced, and 57 files remain under review.
+- **Futuristic:** 161 files, **32.63 MiB**; 77 have verified runtime mappings and 84 remain under review.
 - **32 achievement badge icons** remain present and require provenance/licence confirmation.
 
 | Usage status | Files |
 | --- | ---: |
-| active | 286 |
+| active | 302 |
 | referenced | 33 |
 | unused | 2 |
 | duplicate | 1 |
-| needs_review | 157 |
+| needs_review | 141 |
 
 | Licence | Files |
 | --- | ---: |
@@ -41,13 +42,13 @@ The manifest schema is `tooling/asset-manifest.ts`; `tests/unit/asset-manifest.t
 | CC-BY-4.0 | 44 |
 | OFL-1.1 | 9 |
 
-The 342 assets with unrecorded licence evidence are flagged `needs-licence`. This is a clearance status, not a finding of infringement. See `asset-licensing.md` for the owner actions.
+The 342 assets with unrecorded licence evidence are flagged `needs-licence`. This is a clearance status, not a finding of infringement. See `asset-licensing.md` for owner actions.
 
 ## Runtime mapping baseline
 
-- **Retro:** 49 style-owned generic sprite files are registered; canvas-native ship components and effects are shared with the sandbox. The canvas-first HUD remains incomplete.
-- **Modern:** `modern: {}` is deliberate. The 32 legacy Modern WebP files are not registered; the style contract remains Iconify SVG or pure CSS, with no additional raster art and no gradients.
-- **Futuristic:** 44 generic logical sprites are registered: 21 nested enemy/boss hulls and 23 standard collectables. The separate ship-sheet loader covers six player/Xmas chassis. The background compositor uses 25 tiled layers and two spawnable-object atlases. These 77 mapped assets are active; 84 other Futuristic files remain under review and are not assumed to be runtime-integrated.
+- **Retro:** 49 style-owned generic sprite files are registered; ship components and effects are canvas-drawn. The canvas-first HUD remains incomplete.
+- **Modern:** the generic sprite registry is intentionally `modern: {}`; ship/game objects remain canvas-first, while 16 dedicated HUD SVGs are loaded by `modern-hud-icons.ts` and the Santa SVG is used by production and sandbox. The remaining 57 Modern files (including 16 background WebP tiles, 25 collectable SVGs, 11 other enemy/player SVGs and six CSS/SCSS files) remain under review; do not treat them as active without consumer evidence.
+- **Futuristic:** 44 generic logical sprites are registered: 21 nested enemy/boss hulls and 23 standard collectables. The separate ship-sheet loader covers six player/Xmas chassis. The background compositor uses 25 tiled layers and two spawnable-object atlases. These 77 mapped assets are active; 84 other Futuristic files remain under review.
 
 Two seasonal-only Futuristic collectables remain excluded until the event rules are approved. Do not infer runtime coverage from file presence or manifest status alone.
 
