@@ -1,10 +1,8 @@
 /**
  * Loads the active style's sprites through the asset registry and caches
- * tinted rasters per (sprite, colour, size) (guide 8.13). The gameplay
- * colour is applied two ways: today's single-colour base art is filled
- * with it, and a style's own shaded greyscale art is multiplied by it, so
- * its light and shadow survive while the colour still tells the enemy
- * kind (spec 9).
+ * tinted rasters per (sprite, colour, size) (guide 8.13). Retro/Modern
+ * greyscale art receives the gameplay tint. Futuristic prepared boss,
+ * enemy and collectable images retain their source palettes.
  */
 import { errorContext, logger } from '../core/logger.ts';
 import { DEFAULT_VISUAL_STYLE, PIXEL_ART_STYLES, pixelGridOf, type VisualStyleId } from '../../../shared/visual-styles.ts';
