@@ -1666,6 +1666,8 @@ function loop(now) {
     wingTipLasers: state.beamDmg >= 8
   });
   const presentationById = Object.fromEntries(shipPresentation.map(layer => [layer.id, layer]));
+  // Expose the exact shared presentation to the browser parity gate only.
+  if (browserTestMode) window.__sandboxShipPresentation = shipPresentation;
   const activeMountTable = buildMountTable(readMountSettings());
 
   document.body.className = vStyle === '8bit' ? 'retro-mode' : '';
