@@ -32,8 +32,9 @@ describe('the Futuristic style pack', () => {
     const registry = read('js', 'modules', 'render', 'asset-registry.ts');
     expect(registry).toContain("'../../../assets/images/styles/futuristic/ships/enemies/*/*.webp'");
     expect(registry).toContain("'../../../assets/images/styles/futuristic/ships/bosses/*/*.webp'");
+    expect(registry).toContain("'../../../assets/images/styles/futuristic/collectables/*.webp'");
     expect(registry.match(/futuristicAsset\('\.\.\/\.\.\/\.\.\/assets\/images\/styles\/futuristic\/ships\/(?:enemies|bosses)\//gu)).toHaveLength(21);
-    expect(registry).toContain('futuristic: { ...futuristicFiles, ...futuristicEnemyAndBossSprites }');
+    expect(registry).toContain('futuristic: { ...futuristicFiles, ...futuristicEnemyAndBossSprites, ...futuristicCollectableSprites }');
     expect(TIERS.filter((tier) => stylesFor(tier).includes('futuristic'))).toEqual(['ace', 'moderator', 'admin']);
   });
 
