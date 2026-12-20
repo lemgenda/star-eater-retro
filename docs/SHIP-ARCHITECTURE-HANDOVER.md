@@ -2,21 +2,24 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last audited:** 2026-12-19  
+**Last audited:** 2026-12-20  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Production path:** `/merry-fucking-xmas/` on `www.lemgenda.hr`  
 **Status authority:** This file is the single source of truth for the remaining ship-architecture audit. The ordered checklist in Section 4 controls task sequencing. Historical PR entries are evidence, not permission to skip ahead.
 
 ## 1. Current repository state
 
-- **Current `main`:** `60775342ba3e12f34d6666b23191f76fa9374cfa` — user commit `Futuristic assets`, following PR #170.
-- **Latest merged PR:** [PR #170](https://github.com/lemgenda/star-eater-retro/pull/170), `docs: record initial A1 cross-style runtime matrix`; merged at `d8aa518235c73bbb998f78b13335d6ebe5f50539`.
-- **PR #170 validation/deployment:** exact-head push and PR checks passed; merge-triggered GitHub Pages [#50448215023](https://github.com/lemgenda/star-eater-retro/actions/runs/50448215023) and cPanel [#50448215017](https://github.com/lemgenda/star-eater-retro/actions/runs/50448215017) both passed on the merge SHA.
-- **Current-main regression:** commit `60775342ba3e12f34d6666b23191f76fa9374cfa` added the nested Futuristic asset collection. Its validation/deployment failed because the generic sprite-registry test treated nested sheets as generic sprites and the authoritative asset manifest did not match the changed Git tree. GitHub Pages [#50451559970](https://github.com/lemgenda/star-eater-retro/actions/runs/50451559970) and cPanel [#50451559980](https://github.com/lemgenda/star-eater-retro/actions/runs/50451559980) failed on that main commit. The A1 branch below is correcting the root causes; main is not yet green.
-- **Current A1 branch:** `audit/a1-runtime-completion` (unmerged; no PR has been opened). Always verify its latest branch head before continuing.
-- **Branch CI:** runs [#50462518842](https://github.com/lemgenda/star-eater-retro/actions/runs/50462518842), [#50462644560](https://github.com/lemgenda/star-eater-retro/actions/runs/50462644560) and [#50462704137](https://github.com/lemgenda/star-eater-retro/actions/runs/50462704137) were started on successive earlier branch heads. They are not interchangeable; only a completed run on the current exact head validates it. The latest branch head's exact CI remains pending.
-- **Current audit phase:** P1-A — production/sandbox runtime and weapon parity. P1-A remains open. P1-B, P2, P3 and P4 are not the active workstream.
-- **Immediate next task:** continue A1 on `audit/a1-runtime-completion`: finish the runtime matrix, inspect the new production/sandbox browser captures, resolve remaining mismatches, and update this handover before asking for merge. Do not start A2 until A1 is closed with evidence.
+- **Current `main`:** `46698a7df11821514da704531b3d92e10e24d8a3` — PR #172 merge commit.
+- **Latest merged PR:** [PR #172](https://github.com/lemgenda/star-eater-retro/pull/172), integrating shared style assets and randomized Futuristic backgrounds; merged on 2026-12-20.
+- **Main validation:** all three workflows on the exact merge commit passed: [#50608886166](https://github.com/lemgenda/star-eater-retro/actions/runs/50608886166), [#50608813700](https://github.com/lemgenda/star-eater-retro/actions/runs/50608813700) and [#50608813691](https://github.com/lemgenda/star-eater-retro/actions/runs/50608813691).
+- **Current A1 branch:** `audit/a1-runtime-completion`, current audited head `5b2163f2971a4e19148f3cfc4f5270192fbe2670`. It remains unmerged; no PR has been opened.
+- **Branch divergence:** compared with `main`, A1 is 149 commits ahead and 300 behind, with merge base `60775342ba3e12f34d6666b23191f76fa9374cfa`. The branch has not been reconciled with current `main`; it is not merge-ready until that integration is completed and conflicts are resolved.
+- **A1 exact-head validation:** [#50668502722](https://github.com/lemgenda/star-eater-retro/actions/runs/50668502722) is running on the current audited head. Earlier green runs on older branch heads are evidence only and do not validate this head.
+- **Current audit phase:** P1-A — production/sandbox runtime and weapon parity. The active implementation scope is the Futuristic style. P1-A remains open; P1-B, P2, P3 and P4 are not the active workstream.
+- **Futuristic progress:** 25 tiled background layers and two spawnable-object atlases are wired into the per-level randomized parallax compositor; 16 enemy variants and five boss hulls are mapped; all 23 standard gameplay collectables are mapped; pre-coloured Futuristic sprites retain their authored palette; top-down enemy orientation is corrected. The two seasonal-only collectables remain excluded pending their event rules.
+- **Futuristic HUD progress:** primary frame artwork, topbar controls and the large dialog frame are wired behind semantic DOM. Responsive layout and aspect-safe frame scaling are under current browser validation. Fill masks, cooldown rings, power buttons, general modal controls and the remaining nested VFX are still open.
+- **Futuristic inventory:** 155 nested files (67.57 MiB); 77 are marked active and 78 remain under runtime review. Creator/source/licence evidence is unrecorded for all 155; the legacy 1.5 MiB budget remains unresolved and must not be silently raised.
+- **Immediate next task:** finish the exact-head CI and inspect fresh desktop, tablet and mobile Futuristic screenshots—especially progression HUD and dialog frames. Then continue the remaining Futuristic VFX/HUD asset audit, update this handover, and only then reconcile A1 with current `main`. Do not start A2 until A1 is closed with evidence.
 - **Do not merge on the user's behalf.**
 
 ### What PR #167 actually closed
