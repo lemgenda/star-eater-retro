@@ -69,28 +69,34 @@ const futuristicFiles = import.meta.glob<string>([
  * aliases connect them to the nested Futuristic ship artwork without
  * flattening directories or allowing same-named VFX files to collide.
  */
+function futuristicAsset(path: string): AssetLoader {
+  const loader = futuristicFiles[path];
+  if (loader === undefined) throw new Error(`Missing Futuristic asset: ${path}`);
+  return loader;
+}
+
 const futuristicEnemyAndBossSprites: Record<string, AssetLoader> = {
-  '../../../assets/images/styles/futuristic/enemy-rammer-teal.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/enemies/rammer/teal-rammer.webp']!,
-  '../../../assets/images/styles/futuristic/enemy-rammer-silver.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/enemies/rammer/silver-rammer.webp']!,
-  '../../../assets/images/styles/futuristic/enemy-rammer-blue.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/enemies/rammer/blue-rammer.webp']!,
-  '../../../assets/images/styles/futuristic/enemy-rammer-pink.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/enemies/rammer/pink-rammer.webp']!,
-  '../../../assets/images/styles/futuristic/enemy-shooter-teal.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/enemies/shooter/teal-shooter.webp']!,
-  '../../../assets/images/styles/futuristic/enemy-shooter-silver.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/enemies/shooter/silver-shooter.webp']!,
-  '../../../assets/images/styles/futuristic/enemy-shooter-blue.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/enemies/shooter/blue-shooter.webp']!,
-  '../../../assets/images/styles/futuristic/enemy-shooter-pink.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/enemies/shooter/pink-shooter.webp']!,
-  '../../../assets/images/styles/futuristic/enemy-beam-shooter-teal.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/enemies/beam-shooter/teal-beam-shooter.webp']!,
-  '../../../assets/images/styles/futuristic/enemy-beam-shooter-silver.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/enemies/beam-shooter/silver-beam-shooter.webp']!,
-  '../../../assets/images/styles/futuristic/enemy-beam-shooter-blue.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/enemies/beam-shooter/blue-beam-shooter.webp']!,
-  '../../../assets/images/styles/futuristic/enemy-beam-shooter-pink.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/enemies/beam-shooter/pink-beam-shooter.webp']!,
-  '../../../assets/images/styles/futuristic/enemy-destroyer-teal.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/enemies/destroyer/teal-destroyer.webp']!,
-  '../../../assets/images/styles/futuristic/enemy-destroyer-silver.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/enemies/destroyer/silver-destroyer.webp']!,
-  '../../../assets/images/styles/futuristic/enemy-destroyer-blue.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/enemies/destroyer/blue-destroyer.webp']!,
-  '../../../assets/images/styles/futuristic/enemy-destroyer-pink.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/enemies/destroyer/pink-destroyer.webp']!,
-  '../../../assets/images/styles/futuristic/boss-meteor-commander.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp']!,
-  '../../../assets/images/styles/futuristic/boss-skull-reaper.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/bosses/skull-reaper/skull-reaper.webp']!,
-  '../../../assets/images/styles/futuristic/boss-the-machine.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/bosses/the-machine/the-machine.webp']!,
-  '../../../assets/images/styles/futuristic/boss-biohazard-titan.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/bosses/biohazard-titan/biohazard-titan.webp']!,
-  '../../../assets/images/styles/futuristic/boss-cosmic-horror.webp': futuristicFiles['../../../assets/images/styles/futuristic/ships/bosses/cosmic-horror/cosmic-horror.webp']!,
+  '../../../assets/images/styles/futuristic/enemy-rammer-teal.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/rammer/teal-rammer.webp'),
+  '../../../assets/images/styles/futuristic/enemy-rammer-silver.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/rammer/silver-rammer.webp'),
+  '../../../assets/images/styles/futuristic/enemy-rammer-blue.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/rammer/blue-rammer.webp'),
+  '../../../assets/images/styles/futuristic/enemy-rammer-pink.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/rammer/pink-rammer.webp'),
+  '../../../assets/images/styles/futuristic/enemy-shooter-teal.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/shooter/teal-shooter.webp'),
+  '../../../assets/images/styles/futuristic/enemy-shooter-silver.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/shooter/silver-shooter.webp'),
+  '../../../assets/images/styles/futuristic/enemy-shooter-blue.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/shooter/blue-shooter.webp'),
+  '../../../assets/images/styles/futuristic/enemy-shooter-pink.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/shooter/pink-shooter.webp'),
+  '../../../assets/images/styles/futuristic/enemy-beam-shooter-teal.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/beam-shooter/teal-beam-shooter.webp'),
+  '../../../assets/images/styles/futuristic/enemy-beam-shooter-silver.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/beam-shooter/silver-beam-shooter.webp'),
+  '../../../assets/images/styles/futuristic/enemy-beam-shooter-blue.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/beam-shooter/blue-beam-shooter.webp'),
+  '../../../assets/images/styles/futuristic/enemy-beam-shooter-pink.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/beam-shooter/pink-beam-shooter.webp'),
+  '../../../assets/images/styles/futuristic/enemy-destroyer-teal.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/destroyer/teal-destroyer.webp'),
+  '../../../assets/images/styles/futuristic/enemy-destroyer-silver.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/destroyer/silver-destroyer.webp'),
+  '../../../assets/images/styles/futuristic/enemy-destroyer-blue.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/destroyer/blue-destroyer.webp'),
+  '../../../assets/images/styles/futuristic/enemy-destroyer-pink.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/destroyer/pink-destroyer.webp'),
+  '../../../assets/images/styles/futuristic/boss-meteor-commander.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp'),
+  '../../../assets/images/styles/futuristic/boss-skull-reaper.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/bosses/skull-reaper/skull-reaper.webp'),
+  '../../../assets/images/styles/futuristic/boss-the-machine.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/bosses/the-machine/the-machine.webp'),
+  '../../../assets/images/styles/futuristic/boss-biohazard-titan.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/bosses/biohazard-titan/biohazard-titan.webp'),
+  '../../../assets/images/styles/futuristic/boss-cosmic-horror.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/bosses/cosmic-horror/cosmic-horror.webp'),
 };
 
 export const assetRegistry = new AssetRegistry(
