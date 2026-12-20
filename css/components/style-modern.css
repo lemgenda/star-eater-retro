@@ -1,3 +1,6 @@
+@import url("../../assets/images/styles/modern/collectables/collectables-icons.css");
+@import url("../../assets/images/styles/modern/player-enemies/player-enemies.css");
+
 /*
  * Modern 2D style (prompt pack Stage 10): today's flat art, the Exo 2 UI
  * font (css/components/font-exo-2.css) and soft panels. The font is
@@ -7,9 +10,6 @@
 :root:has(> body[data-style="modern"]) {
   font-size: 125%;
 }
-
-@import url("../../assets/images/styles/modern/collectables/collectables-icons.css");
-@import url("../../assets/images/styles/modern/player-enemies/player-enemies.css");
 
 body[data-style="modern"] {
   --font-ui: "Exo 2", system-ui, "Segoe UI", roboto, sans-serif;
