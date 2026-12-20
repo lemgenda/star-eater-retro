@@ -89,6 +89,11 @@ describe('asset registry', () => {
       'boss-meteor-commander', 'boss-skull-reaper', 'boss-the-machine', 'boss-biohazard-titan', 'boss-cosmic-horror',
       'meteor-commander', 'skull-reaper', 'the-machine', 'biohazard-titan', 'cosmic-horror',
     ]) expect(futuristicIds.has(id), id).toBe(true);
+    // Enemy projectile/beam VFX use repeated basenames in different folders;
+    // they must not be flattened into this basename-keyed sprite registry.
+    for (const id of ['vfx_beam_blue', 'vfx_beam_pink', 'vfx_beam_silver', 'vfx_beam_teal', 'vfx_proj_blue', 'vfx_proj_pink', 'vfx_proj_silver']) {
+      expect(futuristicIds.has(id), id).toBe(false);
+    }
   });
 
   it('tracks the 32 legacy Modern raster sprites pending SVG/CSS migration', () => {
