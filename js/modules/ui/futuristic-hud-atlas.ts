@@ -31,6 +31,12 @@ const FUTURISTIC_HUD_ATLAS = {
   missiles: { x: 610, y: 370, width: 292, height: 78 },
 } satisfies Record<string, Rect>;
 
+const TOPBAR_CONTROLS = {
+  pause: { x: 592, y: 150, width: 80, height: 80 },
+  soundOn: { x: 36, y: 150, width: 216, height: 100 },
+  soundOff: { x: 280, y: 150, width: 216, height: 100 },
+} satisfies Record<string, Rect>;
+
 const HUD_FRAMES: Readonly<Record<string, Rect>> = {
   'hud-score': FUTURISTIC_HUD_ATLAS.score,
   'hud-level': FUTURISTIC_HUD_ATLAS.level,
@@ -48,6 +54,9 @@ export class FuturisticHudAtlasRenderer {
   readonly #root: HTMLElement;
   readonly #canvas: HTMLCanvasElement;
   readonly #context: CanvasRenderingContext2D;
+  readonly #topbar: HTMLElement | null;
+  readonly #topbarCanvas: HTMLCanvasElement | null;
+  readonly #topbarContext: CanvasRenderingContext2D | null;
   readonly #image = new Image();
   readonly #resize: ResizeObserver;
   readonly #mutations: MutationObserver;
@@ -64,11 +73,22 @@ export class FuturisticHudAtlasRenderer {
     this.#context = context;
     root.prepend(this.#canvas);
 
+    this.#topbar = document.querySelector<HTMLElement>('.topbar');
+    this.#topbarCanvas = this.#topbar === null ? null : document.createElement('canvas');
+    this.#topbarContext = this.#topbarCanvas?.getContext('2d') ?? null;
+    if (this.#topbar !== null && this.#topbarCanvas !== null) {
+      this.#topbarCanvas.className = 'futuristic-topbar-atlas';
+      this.#topbarCanvas.setAttribute('aria-hidden', 'true');
+      this.#topbar.prepend(this.#topbarCanvas);
+    }
+
     this.#resize = new ResizeObserver(() => { this.#schedule(); });
     this.#resize.observe(root);
     this.#resize.observe(document.querySelector('.hud') ?? root);
+    if (this.#topbar !== null) this.#resize.observe(this.#topbar);
     this.#mutations = new MutationObserver(() => { this.#schedule(); });
     this.#mutations.observe(root, { attributes: true, attributeFilter: ['hidden', 'class', 'data-style'], childList: true, subtree: true });
+    if (this.#topbar !== null) this.#mutations.observe(this.#topbar, { attributes: true, attributeFilter: ['aria-pressed', 'aria-label', 'hidden'], childList: true, subtree: true });
 
     this.#image.decoding = 'async';
     this.#image.addEventListener('load', () => { this.#schedule(); }, { once: true });
@@ -79,6 +99,7 @@ export class FuturisticHudAtlasRenderer {
   setStyle(style: string): void {
     this.#active = style === 'futuristic';
     this.#canvas.hidden = !this.#active;
+    if (this.#topbarCanvas !== null) this.#topbarCanvas.hidden = !this.#active;
     this.#schedule();
   }
 
@@ -87,6 +108,7 @@ export class FuturisticHudAtlasRenderer {
     this.#resize.disconnect();
     this.#mutations.disconnect();
     this.#canvas.remove();
+    this.#topbarCanvas?.remove();
   }
 
   #schedule(): void {
@@ -124,6 +146,38 @@ export class FuturisticHudAtlasRenderer {
         source.x, source.y, source.width, source.height,
         x, y, bounds.width, bounds.height,
       );
+    }
+    this.#drawTopbar();
+  }
+
+  #drawTopbar(): void {
+    if (this.#topbar === null || this.#topbarCanvas === null || this.#topbarContext === null) return;
+    const width = this.#topbar.clientWidth;
+    const height = this.#topbar.clientHeight;
+    if (width === 0 || height === 0) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    this.#topbarCanvas.width = Math.round(width * ratio);
+    this.#topbarCanvas.height = Math.round(height * ratio);
+    this.#topbarCanvas.style.width = `${width}px`;
+    this.#topbarCanvas.style.height = `${height}px`;
+    this.#topbarContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+    this.#topbarContext.clearRect(0, 0, width, height);
+
+    const rootBounds = this.#topbar.getBoundingClientRect();
+    const pause = document.getElementById('btn-pause');
+    const mute = document.getElementById('btn-mute');
+    if (pause instanceof HTMLElement) {
+      const bounds = pause.getBoundingClientRect();
+      if (bounds.width > 0 && bounds.height > 0) {
+        this.#topbarContext.drawImage(this.#image, TOPBAR_CONTROLS.pause.x, TOPBAR_CONTROLS.pause.y, TOPBAR_CONTROLS.pause.width, TOPBAR_CONTROLS.pause.height, bounds.left - rootBounds.left, bounds.top - rootBounds.top, bounds.width, bounds.height);
+      }
+    }
+    if (mute instanceof HTMLElement) {
+      const bounds = mute.getBoundingClientRect();
+      const source = mute.getAttribute('aria-pressed') === 'true' ? TOPBAR_CONTROLS.soundOff : TOPBAR_CONTROLS.soundOn;
+      if (bounds.width > 0 && bounds.height > 0) {
+        this.#topbarContext.drawImage(this.#image, source.x, source.y, source.width, source.height, bounds.left - rootBounds.left, bounds.top - rootBounds.top, bounds.width, bounds.height);
+      }
     }
   }
 }
