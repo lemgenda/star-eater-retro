@@ -1,0 +1,29 @@
+import { describe, expect, it } from 'vitest';
+import { generateBackgroundLayout } from '../../js/modules/ui/parallax.ts';
+
+describe('Futuristic background layout', () => {
+  it('uses all six base tiles and always assigns a Stars image to every cell', () => {
+    const layout = generateBackgroundLayout(() => 0.5);
+    expect(layout).toHaveLength(6);
+    expect(new Set(layout.map((tile) => tile.base)).size).toBe(6);
+    for (const tile of layout) expect(tile.stars).toMatch(/^paralax-layer-stars-tile0[1-4]\.jpg$/u);
+  });
+
+  it('assigns Gasses and Galaxy Objects to at least one and at most six cells', () => {
+    for (const random of [() => 0, () => 0.999999]) {
+      const layout = generateBackgroundLayout(random);
+      expect(layout.filter((tile) => tile.gas !== null).length).toBeGreaterThanOrEqual(1);
+      expect(layout.filter((tile) => tile.gas !== null).length).toBeLessThanOrEqual(6);
+      expect(layout.filter((tile) => tile.galaxy !== null).length).toBeGreaterThanOrEqual(1);
+      expect(layout.filter((tile) => tile.galaxy !== null).length).toBeLessThanOrEqual(6);
+    }
+  });
+
+  it('uses only the four prepared variants for each optional layer', () => {
+    const layout = generateBackgroundLayout(() => 0.73);
+    for (const tile of layout) {
+      expect(tile.gas === null || /^paralax-layer-gas-tile0[1-4]\.jpg$/u.test(tile.gas)).toBe(true);
+      expect(tile.galaxy === null || /^paralax-layer-glaxy-object-tile-0[0-3]?\d?\.jpg$/u.test(tile.galaxy)).toBe(true);
+    }
+  });
+});

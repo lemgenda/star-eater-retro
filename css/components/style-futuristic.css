@@ -1,9 +1,7 @@
 /*
- * Futuristic 3D style (prompt pack Stage 11): pre-rendered sprites, the
- * Exo 2 UI font (css/components/font-exo-2.css), near-square panels with
- * a cyan edge glow, and a dimmed starfield. Combat stays readable: the
- * brightest star, at its brightest twinkle, stays darker than every
- * projectile (docs/assets/futuristic-art-direction.md).
+ * Futuristic 3D style (prompt pack Stage 11): prepared sprites and layered
+ * background tiles. The Stars, Gasses and Galaxy Objects layers are
+ * composited over each base tile with screen blending to key out black.
  */
 :root:has(> body[data-style="futuristic"]) {
   font-size: 125%;
@@ -22,5 +20,6 @@ body[data-style="futuristic"] .modal h2 {
 }
 
 body[data-style="futuristic"] .starfield {
-  filter: brightness(0.4);
+  background: #02040a;
 }
+
