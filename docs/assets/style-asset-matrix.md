@@ -20,16 +20,19 @@ signed off.
 - **Futuristic:** Production and sandbox load the six 10×6 player/Xmas chassis
   sheets from `assets/images/styles/futuristic/ships/`. The generic registry
   maps five boss and 16 enemy WebP sprites to their logical IDs. The other
-  72 nested images are not integrated: 52 VFX images, 11 background and
-  spawnable-object images, and nine HUD atlases. The HUD atlases have
+  134 nested images are not integrated. They include 73 VFX/weapon/effect
+  images, 27 background/environment assets, 25 collectable assets and nine
+  HUD/UI atlases. The HUD atlases have
   confirmed dimensions,
   alpha channels and broad roles, but no coordinate maps or runtime slices.
   Generic projectiles and collectables still fall back to base SVGs.
 
 The 49 former top-level Futuristic logical-ID sprites were removed in commit
 `60775342`. The current Futuristic registry has 21 style-owned sprites.
-The asset manifest records all 99 nested Futuristic files; it does not mark
-the remaining 81 as integrated.
+The asset manifest records 161 nested Futuristic files: 27 are marked
+active (six player/Xmas chassis sheets and 21 boss/enemy sprites), while
+134 are marked needs_review. The active label records a source mapping; it
+does not by itself prove visual parity or final sign-off.
 
 ## Owner-approved visual contracts
 
