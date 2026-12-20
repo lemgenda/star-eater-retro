@@ -8,8 +8,8 @@ The authoritative image source is the repository's `assets/images/` directory. `
 
 ## Compared refs
 
-- Canonical source baseline: `main` at `46698a7df11821514da704531b3d92e10e24d8a3`.
-- A1 working branch comparison snapshot: `audit/a1-runtime-completion` at `fdb0cb320b5c1b291467c4cf6d6c686ee6376e45`.
+- Canonical source baseline: `main` at `3e49c240e95f746a92d6a93b812a04b049e37ca1`.
+- A1 working branch comparison snapshot: `audit/a1-runtime-completion` at `94b2473b03e043ed1e82f44c03418216f005238d`.
 - Comparison is against the full tracked `assets/images/` tree and the committed asset manifests at those exact refs.
 
 ## Inventory delta
