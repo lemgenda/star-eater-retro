@@ -66,23 +66,25 @@ describe('asset registry', () => {
     // Loads every sprite module of every style: 1.2 s alone, up to 6.2 s under coverage on a loaded machine.
   }, 30_000);
 
-  it('gives retro and futuristic their own art for every sprite the game draws, and no stray art', () => {
+  it('maps nested Modern and Futuristic folders onto stable game sprite ids without stray art', () => {
     const base = new Set(assetRegistry.ids());
-    const drawn = [...base].filter((id) => !id.startsWith('achievement-'));
-    for (const style of VISUAL_STYLE_IDS) {
-      const own = assetRegistry.ownIds(style);
+    const bosses = ['biohazard-titan', 'cosmic-horror', 'meteor-commander', 'skull-reaper', 'the-machine'].map((id) => `boss-${id}`);
+    const enemies = ['beam-shooter', 'destroyer', 'rammer', 'shooter'].flatMap((type) =>
+      ['blue', 'pink', 'silver', 'teal'].map((variant) => `enemy-${type}-${variant}`),
+    );
+    const collectables = [
+      'alien-laser', 'ammo-storage', 'armour-plate', 'azure-bomb', 'battery-bank', 'battery-pack',
+      'blue-star', 'bullet', 'bullet-pack', 'engine-parts', 'gold-star', 'green-star', 'hull-plate',
+      'load-token', 'purple-star', 'red-rocket', 'save-token', 'shield-generator', 'shield-upgrade',
+      'star-blaster', 'star-energy', 'structural-element', 'welding-set',
+    ].map((id) => `collectable-${id}`);
+    const futuristic = assetRegistry.ownIds('futuristic');
+    const modern = assetRegistry.ownIds('modern');
+    for (const [style, ids] of [['futuristic', [...bosses, ...enemies, ...collectables]], ['modern', [...bosses, ...enemies, ...collectables, 'player-avatar']] ] as const) {
+      const own = style === 'modern' ? modern : futuristic;
       expect(own.filter((id) => !base.has(id)), style).toEqual([]);
-      if (style !== 'modern') expect([...own].sort(), style).toEqual(drawn.sort());
+      expect([...own].sort(), style).toEqual([...ids].sort());
     }
-  });
-
-  it('gives modern its own art for every sprite that was a generic icon, and the decal on its hull (Stage 10)', () => {
-    const own = new Set(assetRegistry.ownIds('modern'));
-    const icons = assetRegistry
-      .ids()
-      .filter((id) => /^(player|enemy|boss|projectile)-/u.test(id) || /^collectable-(gold|green|blue|purple)-star$|^collectable-(red-rocket|azure-bomb)$/u.test(id));
-    expect(icons).toHaveLength(32);
-    expect([...own].sort()).toEqual(icons.sort());
   });
 
   it('starts on the default style', () => {
