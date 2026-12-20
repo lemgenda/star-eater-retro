@@ -49,6 +49,20 @@ describe('asset manifest', () => {
     }
   });
 
+  it('records the actual PNG dimensions for every Futuristic HUD atlas', () => {
+    const atlases = manifest.assets.filter((asset) =>
+      asset.path.startsWith('assets/images/styles/futuristic/hud/') && asset.fileType === 'png',
+    );
+    expect(atlases.length).toBeGreaterThan(0);
+    for (const asset of atlases) {
+      const png = readFileSync(join(ROOT, asset.path));
+      expect(png.subarray(0, 8), asset.path).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+      expect(asset.dimensions, asset.path).not.toBeNull();
+      expect(asset.dimensions?.width, asset.path).toBe(png.readUInt32BE(16));
+      expect(asset.dimensions?.height, asset.path).toBe(png.readUInt32BE(20));
+    }
+  });
+
   it('includes every nested Futuristic style asset in the authoritative inventory', () => {
     const futuristicRoot = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
     const nestedFiles = filesUnder(futuristicRoot).sort();
