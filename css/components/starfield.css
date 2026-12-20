@@ -239,7 +239,7 @@ body[data-style="futuristic"] .starfield > .star-layer {
   display: none;
 }
 
-.futuristic-background__tile {
+.futuristic-background-tile {
   position: relative;
   min-width: 0;
   min-height: 0;
@@ -250,7 +250,7 @@ body[data-style="futuristic"] .starfield > .star-layer {
   background-size: cover;
 }
 
-.futuristic-background__layer {
+.futuristic-background-layer {
   position: absolute;
   inset: -4%;
   background-position: center;
@@ -261,25 +261,25 @@ body[data-style="futuristic"] .starfield > .star-layer {
   will-change: transform;
 }
 
-.futuristic-background__layer--stars {
+.futuristic-background-layer-stars {
   z-index: 1;
   opacity: 0.9;
   transform: translate3d(calc(var(--px) * -6px), calc(var(--py) * -6px), 0);
 }
 
-.futuristic-background__layer--gasses {
+.futuristic-background-layer-gasses {
   z-index: 2;
   opacity: 0.82;
   transform: translate3d(calc(var(--px) * -18px), calc(var(--py) * -18px), 0);
 }
 
-.futuristic-background__layer--galaxy-objects {
+.futuristic-background-layer-galaxy-objects {
   z-index: 3;
   opacity: 0.92;
   transform: translate3d(calc(var(--px) * -34px), calc(var(--py) * -34px), 0);
 }
 
-body.reduced-motion .futuristic-background__layer {
+body.reduced-motion .futuristic-background-layer {
   transform: none;
   will-change: auto;
 }
