@@ -74,6 +74,23 @@ export default defineConfig(
     },
   },
   {
+    // The headless bridge is plain Node.js JavaScript, not part of the TypeScript
+    // project. Keep core ESLint checks, but don't apply type-aware rules that
+    // cannot infer its runtime-created simulation objects from this .mjs file.
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      globals: { process: 'readonly' },
+    },
+    rules: {
+      '@typescript-eslint/no-unsafe-argument': 'off',
+      '@typescript-eslint/no-unsafe-assignment': 'off',
+      '@typescript-eslint/no-unsafe-call': 'off',
+      '@typescript-eslint/no-unsafe-member-access': 'off',
+      '@typescript-eslint/no-unsafe-return': 'off',
+      '@typescript-eslint/restrict-plus-operands': 'off',
+    },
+  },
+  {
     files: ['shared/ship-flight-physics.js'],
     rules: {
       // The public JSDoc signature and paired .d.ts provide this JavaScript module's boundary types.
