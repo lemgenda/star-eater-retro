@@ -20,27 +20,31 @@ These are three distinct rendering technologies, not colour themes.
 
 | Area | Retro | Modern | Futuristic |
 | --- | --- | --- | --- |
-| Generic style assets | 49 direct style files | 32 direct WebP files, currently active but legacy/non-compliant | 0 direct files in generic registry |
+| Generic style assets | 49 direct style files | 32 direct WebP files, currently active but legacy/non-compliant | 44 mapped nested IDs: 21 enemy/boss sprites and 23 standard collectables |
 | Ship hull/components | Canvas pixel-art layers | Generated SVG hull plus canvas-painted attached modules; violates SVG/CSS-only contract | Six top-down WebP sheets loaded by production and sandbox |
-| Enemies and bosses | Pixel-art canvas sprites | Legacy WebP sprites still loaded; replace with Iconify SVG/CSS | Nested assets exist but are not yet mapped by generic registry or a verified specialized loader |
-| Projectiles and major effects | Canvas/code pixel art | Canvas/code paths remain; migrate to CSS/code or SVG as approved | Nested projectile/effect assets exist; map major effects to prepared WebP images |
+| Enemies and bosses | Pixel-art canvas sprites | Legacy WebP sprites still loaded; replace with Iconify SVG/CSS | 16 enemy variants and five boss sprites mapped; top-down orientation and authored faction colours preserved |
+| Projectiles and major effects | Canvas/code pixel art | Canvas/code paths remain; migrate to CSS/code or SVG as approved | Gameplay projectiles still use base sprite fallbacks; nested projectile and major VFX sheets remain pending |
 | Small transient effects | Canvas/code pixel art | CSS/code-generated | CSS/code-generated allowed |
-| HUD | Production HUD is DOM-driven; canvas-first requirement remains open | HTML/CSS with SVG icon files; replace raster object art with Iconify/CSS | Production HUD remains DOM-driven; nested prepared HUD images are not yet wired |
-| Background | Canvas/code pixel-grid and starfield | CSS starfield and code grid | Seventeen nested background files exist but are not yet wired |
+| HUD | Production HUD is DOM-driven; canvas-first requirement remains open | HTML/CSS with SVG icon files; replace raster object art with Iconify/CSS | Primary frame atlas, topbar controls and dialog frame are wired behind semantic DOM; fills, cooldowns, power buttons and general modal controls remain open |
+| Background | Canvas/code pixel-grid and starfield | CSS starfield and code grid | Randomized six-tile per-level compositor wired; Stars are mandatory, Gas and Galaxy Objects each occupy 1–6 tiles |
 
 ## Futuristic Nested Pack
 
-The nested directory contains 108 files and 65.76 MiB: 17 backgrounds,
-17 HUD/radar and supporting-extra files, and 74 ship/enemy/boss/projectile/
-effect files. Six player top-down sheets are active in both runtimes; the
-other 102 entries are 101 pending runtime mapping and one exact duplicate.
-All 108 need creator/source/licence confirmation. The legacy 1.5 MiB budget
-is exceeded and requires an owner decision or measured compression plan.
+The nested directory contains 155 files and 67.57 MiB: 42 background/
+environment assets, 23 standard collectables, eight extras, nine HUD atlases
+and 73 ship/enemy/boss/effect assets. Six player top-down sheets are active in
+both runtimes; 16 enemy variants, five boss hulls, 23 standard collectables,
+25 tiled background layers and two spawnable-object atlases are mapped.
+Seventy-eight files remain under runtime review. All 155 still need
+creator/source/licence confirmation. The legacy 1.5 MiB budget is exceeded
+and requires an owner decision or measured compression plan.
 
 The six active sheets are Comet, Hunter, Shadow, Striker, Thunder and
 seasonal Santa. Each sheet has ten visual tiers and six rows: hull, shield,
 engine, projectile weapon, beam weapon and ion core. Production and sandbox
 resolve the same canonical paths through `data/ship-appearance.json`.
+The two seasonal-only Futuristic collectables are excluded from the standard
+collectable registry until their event rules are approved.
 
 ## Replacement and Review Rules
 
@@ -50,7 +54,8 @@ resolve the same canonical paths through `data/ship-appearance.json`.
   preserve accessible HTML controls and labels.
 - Map Futuristic HUD images to every button, meter, counter, panel and modal
   control before claiming HUD coverage.
-- Map each nested Futuristic enemy, boss, projectile, effect and background
-  file to a runtime consumer or explicitly classify it as unused.
+- Complete the remaining Futuristic HUD fills, cooldown rings, power buttons
+  and general modal controls; map remaining VFX/extras to consumers or
+  explicitly classify them as unused.
 - Review browser screenshots and actual loading/fallback behavior before
   declaring any style complete.
