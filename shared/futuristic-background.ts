@@ -62,7 +62,7 @@ function overlayAssignments(
 ): ReadonlyMap<number, string> {
   const count = integer(random, 1, FUTURISTIC_BACKGROUND_TILES.length);
   const positions = shuffled(FUTURISTIC_BACKGROUND_TILES.map((_, i) => i), random).slice(0, count);
-  return new Map(positions.map((position) => [position, files[integer(random, 0, files.length - 1)] as string]));
+  return new Map(positions.map((position) => [position, files[integer(random, 0, files.length - 1)]!]));
 }
 
 /** Builds one six-tile level composition. Pass a seeded RNG for reproducible previews/tests. */
