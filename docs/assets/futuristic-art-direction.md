@@ -16,8 +16,8 @@ The current nested pack contains 155 files and 67.57 MiB under
 ship/enemy/boss/effect assets. Six player top-down sheets are loaded by
 production and sandbox. Runtime mapping also covers 16 enemy hull variants,
 five boss hulls, 23 standard collectables, 25 tiled background layers and
-two spawnable-object atlases. Seventy-seven files are active and 78 remain
-pending runtime review. The two seasonal-only collectables are excluded
+two spawnable-object atlases. Seventy-seven files are active, 63 remain pending runtime review and
+15 legacy non-WebP backgrounds are retained as unused. The two seasonal-only collectables are excluded
 until their event rules are approved. Creator/source/licence evidence is not recorded
 for any of the 155 files.
 
@@ -87,7 +87,8 @@ mapping and frame-layout review.
   nested mappings for 21 enemy/boss sprites and 23 standard collectables.
   The specialized player-sheet loader resolves six WebP sheets. The
   parallax compositor resolves 25 tiled layers and two spawnable-object
-  atlases. The remaining 78 files are not automatically loaded.
+  atlases. The remaining 63 files are under runtime review; 15 legacy non-WebP
+backgrounds are retained as unused.
 - Futuristic access remains tier-gated by `stylesFor`; the browser gate
   uses a Playwright-only admin account and does not alter production
   account permissions.
