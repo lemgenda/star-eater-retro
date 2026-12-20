@@ -58,7 +58,7 @@ export class SpriteCache {
    */
   get(name: string, color: string, size: number): HTMLCanvasElement | null {
     const px = Math.max(4, Math.round(size / (pixelGridOf(this.#style) ?? 1)));
-    const precolouredFuturistic = this.#style === 'futuristic' && this.#style === 'futuristic' && this.#styleOwned.has(name);
+    const precolouredFuturistic = this.#style === 'futuristic' && this.#styleOwned.has(name);
     const key = `${name}|${precolouredFuturistic ? 'source' : color}|${px}`;
     const hit = this.#tinted.get(key);
     if (hit !== undefined) return hit;
