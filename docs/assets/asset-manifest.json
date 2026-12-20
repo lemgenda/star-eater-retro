@@ -9187,7 +9187,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Visual role identified from the supplied atlas; exact extraction rectangles and runtime references remain to be implemented and browser-validated."
+      "notes": "Runtime atlas is connected to the Futuristic dialog renderer; extraction bounds and browser appearance still require visual validation. Creator and licence review remain open."
     },
     {
       "id": "futuristic.hud-hud-elements-game-empty",
@@ -9229,7 +9229,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Visual role identified from the supplied atlas; exact extraction rectangles and runtime references remain to be implemented and browser-validated."
+      "notes": "Runtime atlas is connected to the Futuristic HUD and topbar renderer; extraction bounds and browser appearance still require visual validation. Creator and licence review remain open."
     },
     {
       "id": "futuristic.hud-hud-elements-game-fillings",
