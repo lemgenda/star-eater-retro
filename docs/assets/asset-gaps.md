@@ -24,11 +24,6 @@ and style-contract gaps rather than repeating every asset row.
 
 ## Duplicates and Reuse
 
-- `assets/images/branding/hud-top-star.svg` is byte-identical to
-  `assets/images/design/collectable-gold-star.svg`. The branding copy is
-  referenced from `index.html`; the design copy is part of the sprite
-  registry. They currently have separate runtime roles, so consolidation
-  requires changing the HTML and sprite references together.
 - The duplicate `assets/images/branding/hud-top-star.svg` is byte-identical
   to `assets/images/design/collectable-gold-star.svg`; the two files retain
   separate runtime roles pending an owner-approved consolidation.
@@ -94,8 +89,9 @@ in the current inventory; they are not missing-file work.
 
 - **Asset provenance and licences:** 263 files are marked `needs-licence`:
   75 recorded sound files, 32 achievement badge icons, 155 Futuristic files
-  and the referenced Modern Santa icon. Their original source/licence evidence is not recorded. This is an
-  unresolved clearance status, not a finding of infringement.
+  and the referenced Modern Santa icon. Their source/licence evidence is
+  not recorded. This is an unresolved clearance status, not a finding of
+  infringement.
 - **Futuristic asset budget:** the former 1.5 MiB budget was based on the
   previous 49-file pack. The current nested collection is 67.57 MiB. Confirm
   a new budget or approve a compression/remediation plan; do not delete or
