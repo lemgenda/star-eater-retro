@@ -88,6 +88,22 @@ describe('asset manifest', () => {
       ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_flaming.webp', 1536, 256],
       ['assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_ice.webp', 256, 1280],
       ['assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_ice.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_big_meteor_split.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_machine_missile_barrage.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_meteor_spread.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_alien.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_blue.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_bullet.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_electric.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_flaming.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_ice.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_photonic.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_pink.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_plasma.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_silver.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_teal.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_skull_barrage.webp', 1536, 256],
+      ['assets/images/styles/futuristic/ships/vfx/projectiles/vfx_xmas_present_projectile.webp', 1536, 256],
     ] as const;
 
     for (const [path, width, height] of verified) {
