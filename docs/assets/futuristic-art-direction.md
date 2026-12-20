@@ -52,7 +52,7 @@ mount point lies on the hull.
 - **Target format.** Greyscale lossless WebP with alpha for game sprites;
   animation as a horizontal sprite sheet of equal frames. Small transient
   effects may be CSS/code-generated under the approved style contract.
-- **Current nested inventory differs from this target.** The 108 files added
+- **Current nested inventory differs from this target.** The 99 files added
   on 2026-12-19 include PNG, JPEG and WebP assets. Their dimensions, atlas
   layouts, transparency, animation metadata, provenance and licence have
   not yet been verified. They are inventoried but not integrated into the
@@ -61,10 +61,10 @@ mount point lies on the hull.
 ## Budget and Loading
 
 - **Budget: 1.5 MiB** for `assets/images/styles/futuristic/`, agreed in
-  the Stage 11 report. The 108 nested images now occupy 65.76 MiB (23 PNG,
-  11 JPEG and 74 WebP), approximately 43.8 times the budget. The 27 assets
+  the Stage 11 report. The 99 nested images now occupy 38.37 MiB (15 PNG,
+  5 JPEG and 79 WebP), approximately 43.8 times the budget. The 27 assets
   currently loaded for player chassis, bosses and enemies total 1.68 MiB,
-  about 0.18 MiB above the recorded cap; the other 64.08 MiB is not loaded
+  about 0.18 MiB above the recorded cap; the other 36.75 MiB is not loaded
   by gameplay. The former 49 top-level logical-ID sprites (556 KiB) were
   removed in commit `60775342`. The 1.5 MiB budget remains the recorded
   owner decision until explicitly changed.
@@ -74,7 +74,7 @@ mount point lies on the hull.
   `assets/images/styles/futuristic/ships/player/` and
   `assets/images/styles/futuristic/ships/xmas/` through
   `futuristic-ship-sheets.ts`; the sandbox uses the same files. The other
-  81 nested images are not loaded by gameplay. Verify access gating and
+  72 nested images are not loaded by gameplay. Verify access gating and
   lazy-loading behavior before wiring any of the large files into production.
 
 ## Combat Readability
