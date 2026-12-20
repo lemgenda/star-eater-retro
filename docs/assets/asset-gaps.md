@@ -45,8 +45,10 @@ paths, stale paths or file-size mismatches.
 - Two older `image_*.jpg` background files remain unclassified.
 - Two spawnable Galaxy object atlases are inventoried separately from the
   parallax Galaxy layer and are not yet integrated.
-- The 25 Futuristic collectable sprites are not yet mapped into the
-  production collectable renderer.
+- The 23 gameplay Futuristic collectable sprites are mapped to the
+  production collectable renderer. The additional `present` and
+  `nick_changer_token` files are not current `CollectableKind`s and remain
+  unused.
 - Nine Futuristic HUD atlas images are present, but atlas slice metadata and
   prepared-image integration for all HUD elements and controls remain open.
 - Most of the 52 nested VFX sheets are not connected to production
