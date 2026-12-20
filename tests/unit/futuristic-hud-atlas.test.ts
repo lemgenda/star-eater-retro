@@ -58,7 +58,7 @@ describe('Futuristic HUD atlas presentation', () => {
     expect(css).toContain('max-width: 5rem;');
     expect(css).toContain('padding-left: 3rem;');
     expect(css).toContain('#hud-shield-item .hud-label');
-    expect(css).toContain('clip: rect(0, 0, 0, 0);');
+    expect(css).toContain('clip-path: inset(50%);');
     expect(css).toContain('padding-left: 2rem;');
   });
 
