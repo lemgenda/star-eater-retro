@@ -214,7 +214,8 @@ body[data-style="futuristic"] .futuristic-background {
   display: block;
 }
 
-body.reduced-motion .futuristic-tile-layer {
+body.reduced-motion .futuristic-tile-layer,
+body.reduced-motion .futuristic-tile-object {
   transform: none;
 }
 
