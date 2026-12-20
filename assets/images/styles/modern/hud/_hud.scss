@@ -1,0 +1,40 @@
+// Modern HUD icon masks. SVG files in this directory are the source of truth.
+$hud-icons: (
+  highscore: "highscore.svg",
+  pause: "pause.svg",
+  sound-on: "sound-on.svg",
+  sound-off: "sound-off.svg",
+  score: "score.svg",
+  level: "level.svg",
+  life: "life.svg",
+  shield: "shield.svg",
+  star: "star.svg",
+  ammo: "ammo.svg",
+  nose-beam: "nose-beam.svg",
+  star-power: "star-power.svg",
+  radar: "radar.svg",
+  ion-pulse: "ion-pulse.svg",
+  endless-mode: "endless-mode.svg",
+  star-blaster: "star-blaster.svg"
+);
+
+.icon-hud {
+  display: inline-block;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  flex: 0 0 auto;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+@each $name, $file in $hud-icons {
+  .icon-hud--#{$name} {
+    -webkit-mask-image: url("./#{$file}");
+    mask-image: url("./#{$file}");
+  }
+}
