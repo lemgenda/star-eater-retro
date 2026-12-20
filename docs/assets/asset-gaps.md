@@ -16,7 +16,7 @@ and style-contract gaps rather than repeating every asset row.
 - Six player top-down sheets are loaded by production and sandbox. Runtime
   mapping also covers 16 enemy hull variants, five boss hulls, 23 standard
   collectables, 25 tiled background layers and two spawnable-object atlases.
-  Of the 155 Futuristic files, 77 are active and 78 remain `needs_review`.
+  Of the 155 Futuristic files, 77 are active, 63 remain `needs_review` and 15 legacy non-WebP backgrounds are marked `unused`.
   Their presence in the manifest is not evidence that all are loaded.
 - The 32 achievement badge icons are present and referenced by the statistics
   panel, but their provenance/licence evidence is not recorded. This is a
@@ -75,7 +75,7 @@ and style-contract gaps rather than repeating every asset row.
 | Retro sprite set | 49 direct style assets | Visual review and verify fallbacks |
 | Retro HUD | DOM-driven production HUD | Move canvas-capable presentation to canvas; preserve accessible HTML controls |
 | Modern sprite set | 32 legacy WebP files still active | Replace with Iconify SVG/CSS; do not commission raster assets |
-| Futuristic asset pack | 155 files, 67.57 MiB; 77 active; 78 needs review | Trace remaining VFX/HUD/extras, review budget and provenance |
+| Futuristic asset pack | 155 files, 67.57 MiB; 77 active; 63 needs review; 15 unused | Trace remaining VFX/HUD/extras, review budget and provenance |
 | Futuristic HUD | Primary frame/topbar/dialog atlases wired; fills, cooldowns and general controls pending | Complete meter, cooldown, power-button and modal-control mapping |
 | Futuristic enemies/bosses/effects | 21 enemy/boss hulls mapped; projectile and major VFX sheets pending | Integrate only after source, frame layout and ownership review |
 | Modern background/effects | Existing CSS/code paths | Keep CSS/code; no additional raster art |
