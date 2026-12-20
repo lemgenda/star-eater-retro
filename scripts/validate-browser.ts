@@ -952,6 +952,8 @@ async function sandbox(browser: Browser): Promise<void> {
     await openAccordion('4. Showcase & Enemy Drones');
     await page.locator('#clearDroneBtn').click();
     await page.locator('#resetShipBtn').click();
+    // Reset turns the shield off; this fallback probe explicitly requires it on.
+    await page.locator('#shieldEnabled').check();
 
     // Exercise the missing-sheet fallback and verify the same canvas painter
     // used by production, rather than a separate CSS approximation.
