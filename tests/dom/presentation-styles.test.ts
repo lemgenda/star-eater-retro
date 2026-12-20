@@ -76,9 +76,9 @@ describe('asset registry', () => {
     expect(retro.filter((id) => !base.has(id)), 'retro stray ids').toEqual([]);
     expect([...retro].sort()).toEqual(drawn.sort());
 
-    // Nested boss/enemy WebP files are mapped onto the logical IDs consumed
-    // by data/*.json. Other nested VFX, chassis, background, HUD and extras
-    // assets remain separate from this generic registry.
+    // Nested boss/enemy and collectable WebP files are mapped onto logical
+    // gameplay IDs. Other VFX, chassis, background, HUD and extras remain
+    // separate from this generic registry.
     const futuristicRoot = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
     const nestedFiles = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
       const path = join(dir, entry.name);
@@ -90,6 +90,7 @@ describe('asset registry', () => {
     const futuristic = assetRegistry.ownIds('futuristic');
     const bossAndEnemyIds = drawn.filter((id) => id.startsWith('boss-') || id.startsWith('enemy-'));
     const collectableIds = futuristicFiles
+      .map((path) => path.replaceAll('\\\\', '/'))
       .filter((path) => path.includes('/collectables/') && path.endsWith('.webp'))
       .map((path) => `collectable-${path.split('/').at(-1)!.replace(/\.webp$/u, '').replaceAll('_', '-')}`);
     expect(collectableIds).toHaveLength(23);
