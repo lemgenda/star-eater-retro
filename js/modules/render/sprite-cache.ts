@@ -76,15 +76,19 @@ export class SpriteCache {
     const y = (px - h) / 2;
     ctx.imageSmoothingEnabled = !PIXEL_ART_STYLES.includes(this.#style);
     ctx.drawImage(img, x, y, w, h);
-    ctx.fillStyle = color;
-    if (this.#shaded.has(name)) {
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.fillRect(0, 0, px, px);
-      ctx.globalCompositeOperation = 'destination-in';
-      ctx.drawImage(img, x, y, w, h);
-    } else {
-      ctx.globalCompositeOperation = 'source-in';
-      ctx.fillRect(0, 0, px, px);
+    // Futuristic sprites are authored as finished, coloured image assets;
+    // preserve their material and palette instead of applying the gameplay tint.
+    if (this.#style !== 'futuristic') {
+      ctx.fillStyle = color;
+      if (this.#shaded.has(name)) {
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.fillRect(0, 0, px, px);
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.drawImage(img, x, y, w, h);
+      } else {
+        ctx.globalCompositeOperation = 'source-in';
+        ctx.fillRect(0, 0, px, px);
+      }
     }
     this.#tinted.set(key, canvas);
     return canvas;
