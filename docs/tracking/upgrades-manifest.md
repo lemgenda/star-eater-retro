@@ -1,5 +1,9 @@
 # Player Upgrades Manifest
 
+> Derived snapshot originally measured at v0.30.1. Runtime data and upgrade
+> registries are authoritative; historical planned/not-implemented labels
+> may be stale and must be checked before being treated as open work.
+
 Every way the player's ship gets stronger, split by mode. Values are read
 from `data/*.json` at v0.30.1; the data files stay the source of truth.
 `tests/unit/tracking-manifests.test.ts` fails when an id in the code is
