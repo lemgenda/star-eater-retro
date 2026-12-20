@@ -605,18 +605,18 @@ async function sandbox(browser: Browser): Promise<void> {
       await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6);
       const draws = await page.evaluate(() => {
         const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawSourceX: number[]; __shipDrawDestinationX: number[]; __shipDrawDestinationY: number[]; __shipDrawDestinationW: number[]; __shipDrawDestinationH: number[]; __shipDrawCompositeOperations: GlobalCompositeOperation[] };
-        const groups = new Map<number, { x: number; y: number; dx: number; dy: number; dw: number; dh: number; alpha: number; composite: GlobalCompositeOperation; rotation: number }[]>();
-        target.__shipDrawSources.forEach((source, index) => {
-          const values = groups.get(source) ?? [];
-          values.push({ x: target.__shipDrawSourceX[index] ?? 0, y: target.__shipDrawSourceY[index] ?? 0, dx: target.__shipDrawDestinationX[index] ?? 0, dy: target.__shipDrawDestinationY[index] ?? 0, dw: target.__shipDrawDestinationW[index] ?? 0, dh: target.__shipDrawDestinationH[index] ?? 0, alpha: target.__shipDrawAlphas[index] ?? 0, composite: target.__shipDrawCompositeOperations[index] ?? 'source-over', rotation: target.__shipDrawRotations[index] ?? 0 });
-          groups.set(source, values);
+        // Sample exactly one completed frame. Aggregating several animation
+        // frames can mix rows/columns when canvas draws are interleaved by
+        // other presenters, making the progression assertion nondeterministic.
+        const start = Math.max(0, target.__shipDrawSources.length - 6);
+        const sheetDraws = target.__shipDrawSources.slice(start).map((source, offset) => {
+          const index = start + offset;
+          return { source, x: target.__shipDrawSourceX[index] ?? 0, y: target.__shipDrawSourceY[index] ?? 0, dx: target.__shipDrawDestinationX[index] ?? 0, dy: target.__shipDrawDestinationY[index] ?? 0, dw: target.__shipDrawDestinationW[index] ?? 0, dh: target.__shipDrawDestinationH[index] ?? 0, alpha: target.__shipDrawAlphas[index] ?? 0, composite: target.__shipDrawCompositeOperations[index] ?? 'source-over', rotation: target.__shipDrawRotations[index] ?? 0 };
         });
-        const sheetDraws = [...groups.values()].sort((a, b) => b.length - a.length)[0] ?? [];
         const rows = [...new Set(sheetDraws.map((draw) => draw.y))].sort((a, b) => a - b);
-        const shieldY = rows[1];
-        const shieldDraws = sheetDraws.filter((draw) => draw.y === shieldY);
+        const shieldDraws = sheetDraws.filter((draw) => draw.y === rows[1]);
         const rowColumns = rows.map((y) => [...new Set(sheetDraws.filter((draw) => draw.y === y).map((draw) => draw.x))]);
-        const rowDestinations = rows.map((y) => sheetDraws.filter((draw) => draw.y === y).at(-1) ?? null);
+        const rowDestinations = rows.map((y) => sheetDraws.find((draw) => draw.y === y) ?? null);
         return { rotations: target.__shipDrawRotations.slice(-6), shieldAlphas: shieldDraws.map((draw) => draw.alpha), shieldComposites: shieldDraws.map((draw) => draw.composite), shieldRotations: shieldDraws.map((draw) => draw.rotation), sheetRowCount: rows.length, rowColumns, rowDestinations };
       });
       const expectedHullRotation = orientation === 'up' ? 2 : 1;
@@ -669,15 +669,13 @@ async function sandbox(browser: Browser): Promise<void> {
         await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6, null, { timeout: 5000 });
         const moved = await page.evaluate(() => {
           const target = window as unknown as { __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawDestinationX: number[]; __shipDrawDestinationY: number[]; __shipDrawDestinationW: number[]; __shipDrawDestinationH: number[] };
-          const groups = new Map<number, { y: number; dx: number; dy: number; dw: number; dh: number }[]>();
-          target.__shipDrawSources.forEach((source, index) => {
-            const values = groups.get(source) ?? [];
-            values.push({ y: target.__shipDrawSourceY[index] ?? 0, dx: target.__shipDrawDestinationX[index] ?? 0, dy: target.__shipDrawDestinationY[index] ?? 0, dw: target.__shipDrawDestinationW[index] ?? 0, dh: target.__shipDrawDestinationH[index] ?? 0 });
-            groups.set(source, values);
+          const start = Math.max(0, target.__shipDrawSources.length - 6);
+          const sheetDraws = target.__shipDrawSources.slice(start).map((source, offset) => {
+            const index = start + offset;
+            return { source, y: target.__shipDrawSourceY[index] ?? 0, dx: target.__shipDrawDestinationX[index] ?? 0, dy: target.__shipDrawDestinationY[index] ?? 0, dw: target.__shipDrawDestinationW[index] ?? 0, dh: target.__shipDrawDestinationH[index] ?? 0 };
           });
-          const sheetDraws = [...groups.values()].sort((a, b) => b.length - a.length)[0] ?? [];
           const rows = [...new Set(sheetDraws.map((draw) => draw.y))].sort((a, b) => a - b);
-          return rows.map((y) => sheetDraws.filter((draw) => draw.y === y).at(-1) ?? null);
+          return rows.map((y) => sheetDraws.find((draw) => draw.y === y) ?? null);
         });
         const baseline = draws.rowDestinations;
         const hullSize = (baseline[2]?.dw ?? 0) / 0.62;
