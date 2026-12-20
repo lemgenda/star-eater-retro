@@ -169,6 +169,21 @@ This catalogue is the authoritative inventory of pickup kinds currently register
 
 #### A1. Cross-style production/sandbox runtime audit — CURRENT TASK
 
+##### A1 current branch checkpoint — 2026-12-20
+
+The active branch is `feature/a1-runtime-audit`, head `bc8353ac721a56b55f32f3ebab4e6b22b32bb7ca`, tracked by draft PR [#171](https://github.com/lemgenda/star-eater-retro/pull/171). Exact-head push CI run [#50599365200](https://github.com/lemgenda/star-eater-retro/actions/runs/50599365200) completed successfully. This confirms the current automated checks only; it does not close A1.
+
+The latest branch asset reconciliation supersedes the older 375-file / 99-Futuristic-file snapshots below: **462 tracked asset files**, including **156 nested Futuristic files**. The manifest contains 462 entries with exact path and byte-size parity (zero missing and zero stale paths). The Futuristic inventory currently classifies **27 assets active** and **129 needs-review**. The 129 review entries are not approved for runtime use merely because they are present in the manifest.
+
+The remaining acceptance blockers are unchanged:
+- Modern still routes ship modules, projectiles, beams, enemies, collectables and gameplay effects through Canvas2D; the approved Modern contract requires SVG/Iconify or CSS for objects/components and HTML/CSS for effects.
+- Retro production HUD and sandbox telemetry are still DOM overlays rather than canvas-first presentation; accessible semantic controls may remain DOM.
+- Futuristic prepared HUD atlases and the nested VFX/object assets are not comprehensively mapped to production and sandbox runtime states; projectile and collectable fallbacks remain.
+- Image metadata, frame geometry, transparency and provenance remain unverified for substantial parts of the Futuristic inventory. The active integrated image payload is still above the 1.5 MiB cap.
+- Full production/sandbox state parity and browser-rendered visual evidence across representative viewports remain outstanding.
+
+Do not start A2 or merge PR #171 until these acceptance blockers are resolved and evidenced.
+
 - [ ] Complete a cross-style audit of actual production and sandbox output for Retro, Modern and Futuristic. Shared helpers reduce divergence but do not prove every runtime path is equivalent.
   - [x] PR #100: guard that Retro, Modern and Futuristic mount tables currently share identical module/engine anchors. This is a geometry invariant guard only; not a full runtime parity audit.
   - [x] Create the initial source-level production-versus-sandbox matrix for default/progression, movement/thrust, shield, weapon, damage/effect, style-switch and loading/fallback paths. This is a structural audit baseline, not completed runtime/visual parity evidence.
