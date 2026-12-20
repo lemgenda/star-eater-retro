@@ -1,12 +1,7 @@
 /**
- * Art per presentation style, keyed by logical asset id (spec 20.1).
- *
- * Today's sprites (`assets/images/design/*.svg`) are the base art every
- * style falls back to. A style's own art, Modern's included, lives in
- * `assets/images/styles/<style>/` under the same logical id (file name
- * without extension) and is loaded only when that style is active. Any id
- * a style does not draw yet falls back to the base art, one asset at a
- * time, so a style never shows a hole.
+ * Art per presentation style, keyed by the logical sprite ids used by game
+ * data. Style art is nested by purpose; these adapters deliberately map
+ * folder/file names to the stable ids used by the simulation.
  */
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 
@@ -29,7 +24,7 @@ export class AssetRegistry {
 
   /**
    * `base` maps file paths to URLs of the base art; `styles` maps each
-   * style to its own files' loaders, keyed by path.
+   * style's logical sprite ids to its own files' loaders.
    */
   constructor(base: Record<string, string>, styles: Partial<Record<VisualStyleId, Record<string, AssetLoader>>>) {
     this.#base = byId(base);
@@ -57,15 +52,82 @@ export class AssetRegistry {
   }
 }
 
+function collectableId(filename: string): string {
+  return `collectable-${assetId(filename).replaceAll('_', '-')}`;
+}
+
+function modernAssets(files: Record<string, AssetLoader>): Record<string, AssetLoader> {
+  const mapped: Record<string, AssetLoader> = {};
+  const enemyTypes = ['beam-shooter', 'destroyer', 'rammer', 'shooter'] as const;
+  const variants = ['blue', 'pink', 'silver', 'teal'] as const;
+  for (const [path, load] of Object.entries(files)) {
+    const relative = path.split('/styles/modern/')[1] ?? '';
+    const segments = relative.split('/');
+    const file = segments.at(-1) ?? '';
+    const stem = assetId(file);
+    if (segments[0] === 'collectables' && file.endsWith('.svg')) {
+      mapped[collectableId(file)] = load;
+      continue;
+    }
+    if (segments[0] !== 'player-enemies' || !file.endsWith('.svg')) continue;
+    if (stem === 'player-ship') {
+      mapped['player-avatar'] = load;
+      continue;
+    }
+    if (['biohazard-titan', 'cosmic-horror', 'meteor-commander', 'skull-reaper', 'the-machine'].includes(stem)) {
+      mapped[`boss-${stem}`] = load;
+      continue;
+    }
+    if (enemyTypes.includes(stem as (typeof enemyTypes)[number])) {
+      for (const variant of variants) mapped[`enemy-${stem}-${variant}`] = load;
+    }
+  }
+  return mapped;
+}
+
+function futuristicAssets(files: Record<string, AssetLoader>): Record<string, AssetLoader> {
+  const mapped: Record<string, AssetLoader> = {};
+  for (const [path, load] of Object.entries(files)) {
+    const relative = path.split('/styles/futuristic/')[1] ?? '';
+    const segments = relative.split('/');
+    const file = segments.at(-1) ?? '';
+    if (segments[0] === 'collectables' && file.endsWith('.webp')) {
+      mapped[collectableId(file)] = load;
+      continue;
+    }
+    if (segments[0] !== 'ships' || !file.endsWith('.webp')) continue;
+    if (segments[1] === 'bosses' && segments.length === 4) {
+      mapped[`boss-${segments[2]}`] = load;
+      continue;
+    }
+    if (segments[1] === 'enemies' && segments.length === 4) {
+      const archetype = segments[2];
+      const stem = assetId(file);
+      const prefix = `${archetype}-`;
+      if (stem.startsWith(prefix)) {
+        const variant = stem.slice(prefix.length);
+        if (['blue', 'pink', 'silver', 'teal'].includes(variant)) mapped[`enemy-${archetype}-${variant}`] = load;
+      }
+    }
+  }
+  return mapped;
+}
+
+const modernFiles = import.meta.glob<string>('../../../assets/images/styles/modern/**/*.{svg,png,webp}', {
+  query: '?url',
+  import: 'default',
+});
+const futuristicFiles = import.meta.glob<string>('../../../assets/images/styles/futuristic/**/*.{svg,png,webp}', {
+  query: '?url',
+  import: 'default',
+});
+
 /** The game's registry: base art eagerly, each style's own art lazily. */
 export const assetRegistry = new AssetRegistry(
   import.meta.glob<string>('../../../assets/images/design/*.svg', { query: '?url', import: 'default', eager: true }),
   {
-    modern: import.meta.glob<string>('../../../assets/images/styles/modern/*.{svg,png,webp}', { query: '?url', import: 'default' }),
+    modern: modernAssets(modernFiles),
     retro: import.meta.glob<string>('../../../assets/images/styles/retro/*.{svg,png}', { query: '?url', import: 'default' }),
-    futuristic: import.meta.glob<string>('../../../assets/images/styles/futuristic/*.{svg,png,webp}', {
-      query: '?url',
-      import: 'default',
-    }),
+    futuristic: futuristicAssets(futuristicFiles),
   },
 );
