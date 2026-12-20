@@ -120,11 +120,11 @@ describe('asset registry', () => {
     expect(entityCssFiles).toHaveLength(9);
     for (const file of entityCssFiles) {
       const css = readFileSync(join(entityDirectory, file), 'utf8');
-      expect(css).not.toMatch(/\\bd:\\s*path\\(/u);
+      expect(css).not.toMatch(/\bd:\s*path\(/u);
     }
     for (const file of svgFiles('player-enemies')) {
       const svg = readFileSync(join(entityDirectory, file), 'utf8');
-      expect(svg).toMatch(/<path\\b[^>]*\\bd="/u);
+      expect(svg).toMatch(/<path\b[^>]*\bd="/u);
     }
   });
 
