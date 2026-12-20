@@ -279,9 +279,9 @@ async function sandbox(browser: Browser): Promise<void> {
     proto.rotate = function (angle: number) {
       turns.set(this, (turns.get(this) ?? 0) + 1);      Reflect.apply(rotate, this, [angle]);    };
     proto.drawImage = function (image: CanvasImageSource, ...args: number[]) {
-      if (image instanceof HTMLCanvasElement) {
+      const sandboxTarget = window as unknown as { __sandboxSheetDrawCount?: number; __sandboxActiveSheetCanvas?: HTMLCanvasElement | null };
+      if (image instanceof HTMLCanvasElement && image === sandboxTarget.__sandboxActiveSheetCanvas) {
         const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[]; __shipDrawSourceY?: number[]; __shipDrawSourceX?: number[]; __shipDrawDestinationX?: number[]; __shipDrawDestinationY?: number[]; __shipDrawDestinationW?: number[]; __shipDrawDestinationH?: number[]; __shipDrawCompositeOperations?: GlobalCompositeOperation[] };
-        const sandboxTarget = window as unknown as { __sandboxSheetDrawCount?: number };
         if (args.length >= 8) sandboxTarget.__sandboxSheetDrawCount = (sandboxTarget.__sandboxSheetDrawCount ?? 0) + 1;
         const rotations = target.__shipDrawRotations ?? [];
         rotations.push(turns.get(this) ?? 0);
