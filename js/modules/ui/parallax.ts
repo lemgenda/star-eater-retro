@@ -26,9 +26,9 @@ export class Parallax {
     }
     const newRun = this.#lastTick >= 0 && world.tick < this.#lastTick;
     this.#lastTick = world.tick;
+    if (newRun) this.#sceneLevel = -1;
     const style = this.#root.ownerDocument.body.dataset['style'];
     if (style === 'futuristic') {
-      if (newRun) this.#sceneLevel = -1;
       if (this.#scene !== null) this.#scene.hidden = false;
       if (this.#sceneLevel !== world.run.level) this.#showFuturisticScene(world.run.level, world.rng.state);
     } else if (this.#scene !== null) {
@@ -55,6 +55,8 @@ export class Parallax {
     this.#scene.hidden = false;
     if (this.#sceneLevel === level) return;
     this.#sceneLevel = level;
+    this.#scene.dataset['level'] = String(level);
+    this.#scene.dataset['seed'] = String(seed);
 
     const tiles = generateFuturisticBackground(level, seed);
     this.#scene.replaceChildren(...tiles.map((tile) => {
