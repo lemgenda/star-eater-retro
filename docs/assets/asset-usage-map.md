@@ -53,11 +53,11 @@ present in the repository.
   Modern SVG mask classes are not yet the complete Modern runtime rendering
   path.
 - `player-enemies/` contains the player/Santa art, four enemy archetypes,
-  five boss shapes and their CSS path geometry. `santa.svg` is used by the
-  production player painter and sandbox preview. Nine enemy/boss SVGs use
-  class-only paths whose `d: path(...)` geometry comes from sibling CSS.
-  Those SVGs must be inserted inline for the CSS to apply; loading them as
-  ordinary `img` elements would not render the missing path geometry.
+  five boss shapes and nine per-entity CSS fill styles. `santa.svg` is used by
+  the production player painter and sandbox preview. The nine enemy/boss SVGs
+  now embed standard path data in their `d` attributes; sibling CSS supplies
+  `fill: currentColor`. Insert them inline for sibling styling to apply; no
+  nonstandard CSS `d: path(...)` declarations remain.
 - No Modern-specific projectile SVGs or player-decal art are present;
   implement those as inline SVG or pure CSS under the Modern rendering contract.
 - The player/enemy CSS is imported by `style-modern.css`. The shared wrapper
