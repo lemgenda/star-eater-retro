@@ -51,7 +51,7 @@ const HUD_FRAMES: Readonly<Record<string, Rect>> = {
   'hud-hull-item': FUTURISTIC_HUD_ATLAS.hullPool,
   'hud-energy-item': FUTURISTIC_HUD_ATLAS.energyPool,
   'hud-ammo-item': FUTURISTIC_HUD_ATLAS.ammunition,
-  'hud-combo-item': FUTURISTIC_HUD_ATLAS.goldScore,
+  'hud-combo-item': FUTURISTIC_HUD_ATLAS.score,
   'hud-miniboss-item': FUTURISTIC_HUD_ATLAS.stage,
 };
 
