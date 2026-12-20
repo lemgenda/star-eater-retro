@@ -49,10 +49,11 @@ paths, stale paths or file-size mismatches.
   production collectable renderer. The additional `present` and
   `nick_changer_token` files are not current `CollectableKind`s and remain
   unused.
-- The active Futuristic image payload is 2.79 MiB (27 ship/boss/enemy
-  sprites plus 23 collectables), above the recorded 1.5 MiB budget. The 27
-  ship/boss/enemy sprites alone are 1.61 MiB. Compression or an owner-approved
-  budget change is required before this work can be considered merge-ready.
+- The active Futuristic image payload is 12.62 MiB: 27 ship/boss/enemy
+  sprites, 23 collectables and 18 background tile/layer images. This exceeds
+  the recorded 1.5 MiB budget. The ship/boss/enemy sprites alone are 1.61 MiB
+  and the background set is 9.83 MiB. Compression or an owner-approved budget
+  change is required before this work can be considered merge-ready.
 - Nine Futuristic HUD atlas images are present, but atlas slice metadata and
   prepared-image integration for all HUD elements and controls remain open.
 - Most of the 52 nested VFX sheets are not connected to production
