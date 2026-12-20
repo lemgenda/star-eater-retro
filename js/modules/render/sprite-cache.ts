@@ -76,15 +76,20 @@ export class SpriteCache {
     const y = (px - h) / 2;
     ctx.imageSmoothingEnabled = !PIXEL_ART_STYLES.includes(this.#style);
     ctx.drawImage(img, x, y, w, h);
-    ctx.fillStyle = color;
-    if (this.#shaded.has(name)) {
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.fillRect(0, 0, px, px);
-      ctx.globalCompositeOperation = 'destination-in';
-      ctx.drawImage(img, x, y, w, h);
+    if (this.#style === 'futuristic' && name.startsWith('collectable-')) {
+      // Futuristic collectables are fully coloured prepared art; preserve the
+      // source palette and use COLLECTABLE_COLORS only for the pickup glow.
     } else {
-      ctx.globalCompositeOperation = 'source-in';
-      ctx.fillRect(0, 0, px, px);
+      ctx.fillStyle = color;
+      if (this.#shaded.has(name)) {
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.fillRect(0, 0, px, px);
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.drawImage(img, x, y, w, h);
+      } else {
+        ctx.globalCompositeOperation = 'source-in';
+        ctx.fillRect(0, 0, px, px);
+      }
     }
     this.#tinted.set(key, canvas);
     return canvas;
