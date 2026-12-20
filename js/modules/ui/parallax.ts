@@ -2,7 +2,7 @@
  * CSS parallax for the three visual styles. Futuristic mode composes six
  * authored background tiles on each level: every cell gets a Stars texture,
  * while Gasses and Galaxy Objects each appear on a random 1–6 cells.
- * Their black JPEG backgrounds are removed visually with screen blending.
+ * Their black WebP backgrounds are removed visually with screen blending.
  */
 import type { World } from '../world/types.ts';
 
@@ -23,9 +23,9 @@ const STAR_TILES = Array.from({ length: 4 }, (_, i) => `paralax-layer-stars-tile
 const GAS_TILES = Array.from({ length: 4 }, (_, i) => `paralax-layer-gas-tile0${i + 1}.webp`);
 const GALAXY_TILES = [
   'paralax-layer-glaxy-object-tile-0.webp',
-  'paralax-layer-glaxy-object-tile-01.jpg',
-  'paralax-layer-glaxy-object-tile-02.jpg',
-  'paralax-layer-glaxy-object-tile-03.jpg',
+  'paralax-layer-glaxy-object-tile-01.webp',
+  'paralax-layer-glaxy-object-tile-02.webp',
+  'paralax-layer-glaxy-object-tile-03.webp',
 ];
 
 export interface BackgroundTile {
