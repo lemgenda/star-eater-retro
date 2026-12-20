@@ -57,6 +57,8 @@ present in the repository.
   class-only paths whose `d: path(...)` geometry comes from sibling CSS.
   Those SVGs must be inserted inline for the CSS to apply; loading them as
   ordinary `img` elements would not render the missing path geometry.
+- No Modern-specific projectile SVGs or player-decal art are present;
+  implement those as inline SVG or pure CSS under the Modern rendering contract.
 - The player/enemy CSS is imported by `style-modern.css`. The shared wrapper
   source is `player-enemies/_player-enemies.scss`; the checked-in CSS output
   is `player-enemies/player-enemies.css`.
