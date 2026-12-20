@@ -10,6 +10,8 @@ import { pickLocale, setLocale, t } from '../ui/i18n.ts';
 // Literal paths, so Vite rewrites them to the hashed build assets.
 const SOUND_ON_ICON = new URL('../../../assets/images/branding/hud-controls-sound-on.svg', import.meta.url).href;
 const SOUND_OFF_ICON = new URL('../../../assets/images/branding/hud-controls-sound-off.svg', import.meta.url).href;
+const MODERN_SOUND_ON_ICON = new URL('../../../assets/images/styles/modern/hud/sound-on.svg', import.meta.url).href;
+const MODERN_SOUND_OFF_ICON = new URL('../../../assets/images/styles/modern/hud/sound-off.svg', import.meta.url).href;
 
 export interface SettingsTargets {
   readonly audio: Pick<AudioPort, 'setVolume' | 'setMuted'>;
@@ -36,5 +38,10 @@ export function presentSettings(settings: Settings, targets: SettingsTargets): v
   document.body.classList.toggle('reduced-motion', settings.reducedMotion);
   targets.muteButton.setAttribute('aria-pressed', String(settings.muted));
   targets.muteButton.setAttribute('aria-label', t(settings.muted ? 'hud.unmute' : 'hud.mute'));
-  targets.muteIcon.src = settings.muted ? SOUND_OFF_ICON : SOUND_ON_ICON;
+  const soundIcon = settings.muted ? 'sound-off' : 'sound-on';
+  targets.muteIcon.dataset['styleIcon'] = soundIcon;
+  const modern = document.body.dataset['style'] === 'modern';
+  targets.muteIcon.src = modern
+    ? settings.muted ? MODERN_SOUND_OFF_ICON : MODERN_SOUND_ON_ICON
+    : settings.muted ? SOUND_OFF_ICON : SOUND_ON_ICON;
 }
