@@ -92,7 +92,10 @@ describe('asset registry', () => {
     const collectableIds = futuristicFiles
       .map((path) => path.replaceAll(String.fromCharCode(92), '/'))
       .filter((path) => path.includes('/collectables/') && path.endsWith('.webp'))
-      .map((path) => `collectable-${path.split('/').at(-1)!.replace(/\.webp$/u, '').replaceAll('_', '-')}`);
+      .map((path) => {
+        const filename = path.split('/').at(-1) ?? '';
+        return `collectable-${filename.replace(/\.webp$/u, '').replaceAll('_', '-')}`;
+      });
     expect(collectableIds).toHaveLength(23);
     expect([...futuristic].sort()).toEqual([...bossAndEnemyIds, ...collectableIds].sort());
   });
