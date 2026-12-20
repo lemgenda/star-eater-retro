@@ -13,7 +13,7 @@ is not the same as runtime integration or visual approval.
 | Player hull | Pixel-art/base presentation | SVG/CSS contract; player SVG exists | Prepared ship sheets under `futuristic/ships/player/` |
 | Ship modules | Retro canvas/pixel presentation | SVG or pure CSS only; current Canvas2D path is still open | Prepared sheet layers and module presentation; visual verification open |
 | Enemies | Retro sprite set | 4 archetype SVGs plus CSS path geometry; inline integration open | 16 prepared enemy variants mapped to gameplay logical IDs |
-| Bosses | Retro sprite set | 5 SVG/CSS boss shapes; inline integration open | 5 prepared boss sprites under `futuristic/ships/bosses/`; runtime mapping open |
+| Bosses | Retro sprite set | 5 SVG/CSS boss shapes; inline integration open | 5 prepared boss sprites mapped to gameplay logical IDs |
 | Projectiles and beams | Retro presentation | SVG/CSS only; Canvas2D paths remain open | Prepared projectile/beam VFX exist; runtime mapping and visual review open |
 | Collectables | Retro art | 25 SVGs (23 gameplay kinds plus two extras); renderer integration open | 23 gameplay sprites mapped; two extra files unused |
 | HUD icons | Branding icons / Retro treatment | 16 Modern HUD SVGs with style switching | 9 prepared HUD atlases; slicing and full HUD integration open |
