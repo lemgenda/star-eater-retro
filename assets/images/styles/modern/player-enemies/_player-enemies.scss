@@ -1,29 +1,15 @@
-// Modern ship and enemy SVG catalogue. Keep paths relative to this folder.
-$modern-entity-art: (
-  player-ship: "player-ship.svg",
-  santa: "santa..svg",
-  rammer: "rammer.svg",
-  shooter: "shooter.svg",
-  beam-shooter: "beam-shooter.svg",
-  destroyer: "destroyer.svg",
-  meteor-commander: "meteor-commander.svg",
-  skull-reaper: "skull-reaper.svg",
-  the-machine: "the-machine.svg",
-  biohazard-titan: "biohazard-titan.svg",
-  cosmic-horror: "cosmic-horror.svg"
-);
-
+// Shared sizing for inline Modern entity SVGs. Per-entity path geometry and
+// currentColor fills remain in the sibling CSS files in this folder.
 .modern-entity-art {
   display: inline-block;
   inline-size: 2rem;
   block-size: 2rem;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-}
+  color: currentColor;
 
-@each $name, $file in $modern-entity-art {
-  .modern-entity-art--#{$name} {
-    background-image: url("./#{$file}");
+  svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
   }
 }
