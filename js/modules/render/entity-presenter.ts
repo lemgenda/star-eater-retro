@@ -12,7 +12,7 @@ import type { SpriteCache } from './sprite-cache.ts';
  * Base enemy art points along +x. Futuristic top-down avatar art points
  * toward the bottom of the frame, so its zero-heading basis is +y.
  */
-export function enemySpriteRotation(heading: number, style: SpriteCache['style']): number {
+function enemySpriteRotation(heading: number, style: SpriteCache['style']): number {
   return style === 'futuristic' ? heading - Math.PI / 2 : heading;
 }
 
