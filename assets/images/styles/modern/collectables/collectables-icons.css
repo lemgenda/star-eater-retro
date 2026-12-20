@@ -12,31 +12,31 @@
   -webkit-mask-size: contain;
   mask-size: contain;
 }
-.icon-collectable--gold_star {
+.icon-collectable--gold-star {
   -webkit-mask-image: url("./gold_star.svg");
   mask-image: url("./gold_star.svg");
 }
-.icon-collectable--green_star {
+.icon-collectable--green-star {
   -webkit-mask-image: url("./green_star.svg");
   mask-image: url("./green_star.svg");
 }
-.icon-collectable--blue_star {
+.icon-collectable--blue-star {
   -webkit-mask-image: url("./blue_star.svg");
   mask-image: url("./blue_star.svg");
 }
-.icon-collectable--purple_star {
+.icon-collectable--purple-star {
   -webkit-mask-image: url("./purple_star.svg");
   mask-image: url("./purple_star.svg");
 }
-.icon-collectable--red_rocket {
+.icon-collectable--red-rocket {
   -webkit-mask-image: url("./red_rocket.svg");
   mask-image: url("./red_rocket.svg");
 }
-.icon-collectable--azure_bomb {
+.icon-collectable--azure-bomb {
   -webkit-mask-image: url("./azure_bomb.svg");
   mask-image: url("./azure_bomb.svg");
 }
-.icon-collectable--star_blaster {
+.icon-collectable--star-blaster {
   -webkit-mask-image: url("./star_blaster.svg");
   mask-image: url("./star_blaster.svg");
 }
@@ -44,67 +44,67 @@
   -webkit-mask-image: url("./bullet.svg");
   mask-image: url("./bullet.svg");
 }
-.icon-collectable--ammo_storage {
+.icon-collectable--ammo-storage {
   -webkit-mask-image: url("./ammo_storage.svg");
   mask-image: url("./ammo_storage.svg");
 }
-.icon-collectable--welding_set {
+.icon-collectable--welding-set {
   -webkit-mask-image: url("./welding_set.svg");
   mask-image: url("./welding_set.svg");
 }
-.icon-collectable--hull_plate {
+.icon-collectable--hull-plate {
   -webkit-mask-image: url("./hull_plate.svg");
   mask-image: url("./hull_plate.svg");
 }
-.icon-collectable--shield_upgrade {
+.icon-collectable--shield-upgrade {
   -webkit-mask-image: url("./shield_upgrade.svg");
   mask-image: url("./shield_upgrade.svg");
 }
-.icon-collectable--bullet_pack {
+.icon-collectable--bullet-pack {
   -webkit-mask-image: url("./bullet_pack.svg");
   mask-image: url("./bullet_pack.svg");
 }
-.icon-collectable--battery_pack {
+.icon-collectable--battery-pack {
   -webkit-mask-image: url("./battery_pack.svg");
   mask-image: url("./battery_pack.svg");
 }
-.icon-collectable--battery_bank {
+.icon-collectable--battery-bank {
   -webkit-mask-image: url("./battery_bank.svg");
   mask-image: url("./battery_bank.svg");
 }
-.icon-collectable--save_token {
+.icon-collectable--save-token {
   -webkit-mask-image: url("./save_token.svg");
   mask-image: url("./save_token.svg");
 }
-.icon-collectable--load_token {
+.icon-collectable--load-token {
   -webkit-mask-image: url("./load_token.svg");
   mask-image: url("./load_token.svg");
 }
-.icon-collectable--structural_element {
+.icon-collectable--structural-element {
   -webkit-mask-image: url("./structural_element.svg");
   mask-image: url("./structural_element.svg");
 }
-.icon-collectable--armour_plate {
+.icon-collectable--armour-plate {
   -webkit-mask-image: url("./armour_plate.svg");
   mask-image: url("./armour_plate.svg");
 }
-.icon-collectable--shield_generator {
+.icon-collectable--shield-generator {
   -webkit-mask-image: url("./shield_generator.svg");
   mask-image: url("./shield_generator.svg");
 }
-.icon-collectable--engine_parts {
+.icon-collectable--engine-parts {
   -webkit-mask-image: url("./engine_parts.svg");
   mask-image: url("./engine_parts.svg");
 }
-.icon-collectable--star_energy {
+.icon-collectable--star-energy {
   -webkit-mask-image: url("./star_energy.svg");
   mask-image: url("./star_energy.svg");
 }
-.icon-collectable--alien_laser {
+.icon-collectable--alien-laser {
   -webkit-mask-image: url("./alien_laser.svg");
   mask-image: url("./alien_laser.svg");
 }
-.icon-collectable--nick_changer_token {
+.icon-collectable--nick-changer-token {
   -webkit-mask-image: url("./nick_changer_token.svg");
   mask-image: url("./nick_changer_token.svg");
 }
