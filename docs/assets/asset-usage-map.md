@@ -37,8 +37,10 @@ present in the repository.
 - The 16 style-local SVGs cover high score, pause, sound on/off, score, level,
   lives, shield, star count, ammo, nose beam, Star Power, radar, Ion Pulse,
   Endless and StarBlaster.
-- The brand logo remains a branding asset. The current dialog markup has no
-  image or inline-SVG icons; its controls are text-labelled.
+- The brand logo remains a branding asset. Dialog controls are text-labelled.
+  The stats/profile dialog inserts achievement badge SVGs from the shared
+  `assets/images/badge-icons/` folder (32 files); these are cross-style art,
+  not Modern-specific assets.
 
 ### Collectables and player/enemy art
 
