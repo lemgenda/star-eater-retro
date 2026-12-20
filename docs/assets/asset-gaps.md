@@ -46,8 +46,8 @@ and style-contract gaps rather than repeating every asset row.
   production and sandbox both use the canonical files under
   `assets/images/styles/futuristic/ships/{player,xmas}`.
 - Futuristic projectiles and most VFX, extras and HUD components remain
-  unintegrated. The manifest distinguishes those 78 pending assets from the
-  77 files with verified runtime mappings.
+  unintegrated. The manifest distinguishes those 63 pending assets from the
+  77 files with verified runtime mappings and 15 legacy backgrounds marked unused.
 
 ## Style-Contract Gaps
 
@@ -63,8 +63,9 @@ and style-contract gaps rather than repeating every asset row.
   a full asset/state mapping plus responsive visual review.
 - **Futuristic game art:** six player sheets, 16 enemy hulls, five boss hulls,
   23 standard collectables and the randomized tiled background compositor
-  are mapped. Projectile VFX, major effects, remaining extras and untiled
-  background art still need consumer mapping and visual review.
+  are mapped. Projectile VFX, major effects, remaining extras and HUD
+  components still need consumer mapping and visual review; 15 legacy
+  non-WebP backgrounds are retained as unused.
 - The two seasonal-only Futuristic collectables are intentionally excluded
   until their event rules are supplied.
 
