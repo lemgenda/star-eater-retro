@@ -42,8 +42,8 @@ describe('the Futuristic style pack', () => {
     expect(activeBytes).toBeGreaterThan(0);
 
     const shipSprites = active.filter((asset) =>
-      /\\/ships\\/(?:bosses|enemies)\\/[^/]+\\/[^/]+\\.webp$/u.test(asset.path)
-      || /\\/ships\\/(?:player|xmas)\\/[^/]+\\.webp$/u.test(asset.path),
+      /\/ships\/(?:bosses|enemies)\/[^/]+\/[^/]+\.webp$/u.test(asset.path)
+      || /\/ships\/(?:player|xmas)\/[^/]+\.webp$/u.test(asset.path),
     );
     expect(shipSprites).toHaveLength(27);
     const shipSpriteBytes = shipSprites.reduce((sum, asset) => sum + asset.fileSize, 0);
