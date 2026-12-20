@@ -110,38 +110,38 @@ Generated 2026-12-20 from `asset-manifest.json`.
 
 | Asset | Bytes | Licence | Usage | Styles |
 | --- | ---: | --- | --- | --- |
-| `assets/images/badge-icons/alien-bug.svg` | 4746 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/alien-egg.svg` | 3020 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/apollo-capsule.svg` | 1423 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/asteroid.svg` | 3722 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/astronaut-helmet.svg` | 2687 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/beam-satellite.svg` | 2465 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/death-star.svg` | 673 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/defense-satellite.svg` | 2465 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/distress-signal.svg` | 1119 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/earth-africa-europe.svg` | 1534 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/earth-america.svg` | 976 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/earth-asia-oceania.svg` | 1603 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/exploding-planet.svg` | 873 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/galaxy.svg` | 2770 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/interceptor-ship.svg` | 995 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/jupiter.svg` | 1519 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/lunar-module.svg` | 1832 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/mars-curiosity.svg` | 2597 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/mars-pathfinder.svg` | 1047 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/moon-orbit.svg` | 1436 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/observatory.svg` | 2318 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/planet-conquest.svg` | 580 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/planet-core.svg` | 567 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/rocket-thruster.svg` | 3897 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/satellite-communication.svg` | 1422 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/scout-ship.svg` | 1393 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/solar-system.svg` | 2156 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/space-shuttle.svg` | 3328 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/spaceship.svg` | 1014 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/starfighter.svg` | 1496 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/ufo.svg` | 3591 | not recorded | referenced | retro, modern, futuristic |
-| `assets/images/badge-icons/ursa-major.svg` | 1228 | not recorded | referenced | retro, modern, futuristic |
+| `assets/images/badge-icons/alien-bug.svg` | 4746 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/alien-egg.svg` | 3020 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/apollo-capsule.svg` | 1423 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/asteroid.svg` | 3722 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/astronaut-helmet.svg` | 2687 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/beam-satellite.svg` | 2465 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/death-star.svg` | 673 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/defense-satellite.svg` | 2465 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/distress-signal.svg` | 1119 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/earth-africa-europe.svg` | 1534 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/earth-america.svg` | 976 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/earth-asia-oceania.svg` | 1603 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/exploding-planet.svg` | 873 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/galaxy.svg` | 2770 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/interceptor-ship.svg` | 995 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/jupiter.svg` | 1519 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/lunar-module.svg` | 1832 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/mars-curiosity.svg` | 2597 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/mars-pathfinder.svg` | 1047 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/moon-orbit.svg` | 1436 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/observatory.svg` | 2318 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/planet-conquest.svg` | 580 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/planet-core.svg` | 567 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/rocket-thruster.svg` | 3897 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/satellite-communication.svg` | 1422 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/scout-ship.svg` | 1393 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/solar-system.svg` | 2156 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/space-shuttle.svg` | 3328 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/spaceship.svg` | 1014 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/starfighter.svg` | 1496 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/ufo.svg` | 3591 | not recorded | active | retro, modern, futuristic |
+| `assets/images/badge-icons/ursa-major.svg` | 1228 | not recorded | active | retro, modern, futuristic |
 | `assets/images/design/achievement-beam-master.svg` | 4124 | project-owned | active | retro |
 | `assets/images/design/achievement-boss-breaker.svg` | 3681 | project-owned | active | retro |
 | `assets/images/design/achievement-first-blood.svg` | 3238 | project-owned | active | retro |
