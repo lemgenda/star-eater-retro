@@ -22,7 +22,18 @@ const FUTURISTIC_BUDGET_BYTES = 1.5 * 1024 * 1024;
 describe('the Futuristic style pack', () => {
   it('stays within its 1.5 MiB budget', () => {
     const dir = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
-    const total = readdirSync(dir).reduce((sum, f) => sum + statSync(join(dir, f)).size, 0);
+    const spriteFiles = [
+      ...readdirSync(join(dir, 'collectables')).filter((file) => file.endsWith('.webp') && !['nick_changer_token.webp', 'present.webp'].includes(file)).map((file) => join(dir, 'collectables', file)),
+      ...['bosses', 'enemies'].flatMap((group) => {
+        const root = join(dir, 'ships', group);
+        return readdirSync(root).flatMap((folder) => {
+          const folderPath = join(root, folder);
+          return readdirSync(folderPath).filter((file) => file.endsWith('.webp')).map((file) => join(folderPath, file));
+        });
+      }),
+    ];
+    const total = spriteFiles.reduce((sum, file) => sum + statSync(file).size, 0);
+    expect(spriteFiles).toHaveLength(44);
     expect(total).toBeGreaterThan(0);
     expect(total).toBeLessThanOrEqual(FUTURISTIC_BUDGET_BYTES);
   });
