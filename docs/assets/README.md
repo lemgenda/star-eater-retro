@@ -13,7 +13,7 @@ inventory snapshot (updated 2026-12-20).
 | `asset-manifest.json`         | One record per file under `assets/`       |
 | `asset-catalogue.md`          | Every file by category, what code draws   |
 | `asset-usage-map.md`          | How each group is loaded and used         |
-| `asset-gaps.md`               | Missing, duplicate and placeholder assets |
+| `DOCUMENTATION-AUDIT.md`       | Disposition of every docs item and cleanup log |
 | `asset-licensing.md`          | Sources, licences, credits, icon check    |
 | `style-asset-matrix.md`       | What each style reuses and needs          |
 | `asset-generation-briefs.md`  | Briefs for art a style still needs        |
@@ -33,8 +33,11 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-479 files, 36.56 MiB (files under `assets/`; the sandbox ship sheets are
-maintained separately).
+479 files under `assets/`. The current Git tree totals approximately 37.07 MiB.
+The manifest still understates the total by 532,466 bytes because four
+Futuristic ion-burst WebP entries have stale byte sizes; see PR #174. The
+catalogue total is generated from the manifest and remains provisional until
+that correction is merged and regenerated.
 
 | Category | Files | Notes |
 | --- | ---: | --- |
