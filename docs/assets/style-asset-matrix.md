@@ -35,7 +35,7 @@ environment assets, 23 standard collectables, eight extras, nine HUD atlases
 and 73 ship/enemy/boss/effect assets. Six player top-down sheets are active in
 both runtimes; 16 enemy variants, five boss hulls, 23 standard collectables,
 25 tiled background layers and two spawnable-object atlases are mapped.
-Seventy-eight files remain under runtime review. All 155 still need
+Sixty-three files remain under runtime review; 15 legacy non-WebP backgrounds are marked unused. All 155 still need
 creator/source/licence confirmation. The legacy 1.5 MiB budget is exceeded
 and requires an owner decision or measured compression plan.
 
