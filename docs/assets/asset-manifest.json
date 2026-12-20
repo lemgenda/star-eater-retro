@@ -10973,13 +10973,17 @@
       "category": "bosses",
       "subcategory": "vfx",
       "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 13984,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Repository asset update on main; source provenance requires confirmation.",
       "license": null,
@@ -10998,7 +11002,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "New image path. Inspect visual content, alpha, orientation, frame bounds, frame order and intended runtime role before integrating or repairing."
+      "notes": "Binary inspected: WebP VP8X, alpha channel present, 256×256 px. Visual inspection shows a single meteor-spread composition rather than a multi-frame strip. Runtime trigger/timing and source/licence remain pending."
     },
     {
       "id": "futuristic.ships-bosses-meteor-commander-vfx-vfx-orbital-strike",
@@ -12885,13 +12889,17 @@
       "category": "player-weapons",
       "subcategory": "ships/vfx/beams",
       "description": "Futuristic beam progression sprite sheet; exact frame geometry, alpha bounds, tiling and runtime role require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 98160,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to main in commit 3d57d00a4670840192b3e9f3679a5b5565743760; original creator/source not recorded.",
       "license": null,
@@ -12910,7 +12918,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "New/updated binary requires fresh pixel-level inspection: native dimensions, alpha bounds, frame count and row geometry, ten-level width progression, left-to-right tile continuity, orientation and runtime usage. Original creator/source and licence remain unverified."
+      "notes": "Binary inspected: WebP VP8X, alpha channel present, 256×1280 px. Visual inspection shows a vertical stack of ten horizontal beam strips; exact per-strip bounds and whether rows are animation frames or level variants remain unverified. Runtime mapping and source/licence still pending."
     },
     {
       "id": "images-images-styles-futuristic-ships-vfx-beams-vfx-beam-electric7",
@@ -13425,13 +13433,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ion-burst",
       "description": "Owner-supplied asset added during shared style integration; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1076,
+        "height": 190,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 171284,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the project repository by the owner; original source and provenance not independently recorded.",
       "license": null,
@@ -13450,7 +13462,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Newly inventoried repository asset. Verify runtime mapping, technical properties, and source/licence before use."
+      "notes": "Binary inspected: WebP VP8L, alpha channel present, 1076×190 px. Visual inspection shows a horizontal progression of cyan ion-ring effects; cell boundaries are not uniform/verified, so no frame count or playback rate is assigned. Runtime mapping and source/licence remain pending."
     },
     {
       "id": "asset.images-styles-futuristic-ships-vfx-ion-burst-vfx-burst-void",
@@ -13641,13 +13653,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 98474,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Added to the project repository by the owner; original source and provenance not independently recorded.",
       "license": null,
@@ -13666,7 +13682,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Newly inventoried repository asset. Verify dimensions, animation/frame layout, transparency, intended runtime mapping, and source/licence before integration."
+      "notes": "Binary inspected: WebP VP8X, alpha channel present, 1536×256 px. Visual inspection shows six sequential projectile/effect stages arranged horizontally in equal 256×256 cells. Playback rate and runtime mapping remain unverified; source/licence still pending."
     },
     {
       "id": "asset.images-styles-futuristic-ships-vfx-projectiles-vfx-proj-bullet-webp",
