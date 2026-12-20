@@ -30,6 +30,8 @@ const FUTURISTIC_HUD_ATLAS = {
   shieldPool: { x: 34, y: 266, width: 462, height: 76 },
   hullPool: { x: 528, y: 266, width: 462, height: 76 },
   energyPool: { x: 34, y: 478, width: 462, height: 82 },
+  lives: { x: 96, y: 700, width: 336, height: 76 },
+  stars: { x: 592, y: 700, width: 336, height: 76 },
   ammunition: { x: 118, y: 370, width: 292, height: 78 },
   missiles: { x: 610, y: 370, width: 292, height: 78 },
 } satisfies Record<string, Rect>;
