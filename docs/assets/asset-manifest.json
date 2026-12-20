@@ -8288,7 +8288,7 @@
       "mediaType": "image/png",
       "category": "backgrounds-and-environments",
       "subcategory": "background/spawnable-objects",
-      "description": "Futuristic style asset in background/spawnable-objects: galaxy objects1.",
+      "description": "Owner-supplied spawnable Galaxy Objects atlas used by the randomized per-level Futuristic parallax compositor; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -8300,9 +8300,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts",
+        "tests/unit/parallax-background.test.ts",
+        "tests/dom/parallax-background.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -8311,7 +8318,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime use is wired into the six-cell per-level Futuristic background compositor and covered by unit and DOM tests. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.background-spawnable-objects-galaxy-objects2",
@@ -8321,7 +8328,7 @@
       "mediaType": "image/png",
       "category": "backgrounds-and-environments",
       "subcategory": "background/spawnable-objects",
-      "description": "Futuristic style asset in background/spawnable-objects: galaxy objects2.",
+      "description": "Owner-supplied spawnable Galaxy Objects atlas used by the randomized per-level Futuristic parallax compositor; source provenance and licence remain unrecorded.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -8333,9 +8340,16 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts",
+        "tests/unit/parallax-background.test.ts",
+        "tests/dom/parallax-background.test.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
       "visualStyles": [
         "futuristic"
       ],
@@ -8344,7 +8358,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Runtime use is wired into the six-cell per-level Futuristic background compositor and covered by unit and DOM tests. Original creator and licence remain unrecorded; owner review is still required."
     },
     {
       "id": "futuristic.background-tiled-background-layer-central-tile",
