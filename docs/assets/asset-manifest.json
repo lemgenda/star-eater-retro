@@ -8612,12 +8612,8 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "js/modules/ui/futuristic-background.ts",
-        "js/modules/ui/parallax.ts",
-        "css/components/starfield.css"
-      ],
+      "usageStatus": "needs_review",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -8630,7 +8626,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
+      "notes": "Unclassified legacy background image; not referenced by the current per-level background generator."
     },
     {
       "id": "images.styles.futuristic.background.tiled.image-8706802b.jpg",
@@ -8652,12 +8648,8 @@
       "source": "User-provided project asset; original source not yet recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "js/modules/ui/futuristic-background.ts",
-        "js/modules/ui/parallax.ts",
-        "css/components/starfield.css"
-      ],
+      "usageStatus": "needs_review",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -8670,7 +8662,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Loaded by the per-level Futuristic background generator; the selected variants are applied as CSS background images. Source/licence provenance still requires owner review."
+      "notes": "Unclassified legacy background image; not referenced by the current per-level background generator."
     },
     {
       "id": "images.styles.futuristic.background.tiled.parallax-layer-galaxy-object-tile-01.jpg",
