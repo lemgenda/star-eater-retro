@@ -93,6 +93,8 @@ present in the repository.
   objects are independently assigned to a random subset of one to six tiles.
 - `Parallax` rebuilds the scene on level changes and new runs without
   advancing the simulation RNG.
+- `js/main.ts` creates `Parallax` on `#starfield` and updates it from the
+  live world on each render frame.
 - `css/components/starfield.css` lays the tiles out in a 3x2 grid and
   composites the black-backed Stars, Gasses and Galaxy plates with
   `mix-blend-mode: screen`. Their movement speeds reflect their depth:
