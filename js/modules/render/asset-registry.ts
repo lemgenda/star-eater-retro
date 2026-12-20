@@ -4,9 +4,8 @@
  * Today's sprites (`assets/images/design/*.svg`) are the vector base art
  * every style can fall back to. Retro and Futuristic register their own
  * approved sprite files lazily. Modern deliberately registers no prepared
- * raster sprite pack: its game objects resolve to SVG base art while its
- * remaining ship/effect presentation is migrated to the approved SVG/CSS
- * contract. Any missing style asset falls back per logical ID, so a style
+ * raster sprite pack: its game objects resolve to vector base art, which is
+ * rasterized only as needed by the approved Canvas2D scene renderer. Any missing style asset falls back per logical ID, so a style
  * never shows a hole.
  */
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
@@ -88,7 +87,7 @@ export class AssetRegistry {
 export const assetRegistry = new AssetRegistry(
   import.meta.glob<string>('../../../assets/images/design/*.svg', { query: '?url', import: 'default', eager: true }),
   {
-    // Modern must not load the legacy 32-file WebP pack; use vector base art.
+    // Modern uses vector base art through Canvas2D, never the legacy WebP pack.
     modern: {},
     retro: import.meta.glob<string>('../../../assets/images/styles/retro/*.{svg,png}', { query: '?url', import: 'default' }),
     futuristic: FUTURISTIC_LOGICAL_SPRITES,
