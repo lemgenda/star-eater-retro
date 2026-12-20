@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**462 files · 36368.4 KiB total.**
+**479 files · 37288.7 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -559,23 +559,46 @@ The following files are present in the merged repository tree. Their measured by
 | `assets/images/styles/modern/collectables/star_energy.svg` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/collectables/structural_element.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/collectables/welding_set.svg` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/beam-shooter.css` | not measured | 0.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/player-enemies/beam-shooter.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/biohazard-titan.css` | not measured | 2.8 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/player-enemies/biohazard-titan.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/cosmic-horror.css` | not measured | 1.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/player-enemies/cosmic-horror.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/destroyer.css` | not measured | 0.9 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/player-enemies/destroyer.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/meteor-commander.css` | not measured | 1.0 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/player-enemies/meteor-commander.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/player-enemies/player-ship.svg` | not measured | 3.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/rammer.css` | not measured | 3.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/player-enemies/rammer.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/santa..svg` | not measured | 22.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/shooter.css` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/player-enemies/shooter.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/skull-reaper.css` | not measured | 0.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/player-enemies/skull-reaper.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/the-machine.css` | not measured | 3.2 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/player-enemies/the-machine.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
+
+
+## Newly integrated assets
+
+| Asset | Dimensions | Size | Licence | Usage | Review |
+| --- | --- | ---: | --- | --- | --- |
+| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_electric.webp` | not measured | 192.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_fire.webp` | not measured | 193.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_ice.webp` | not measured | 188.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_ion.webp` | not measured | 167.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_void.webp` | not measured | 180.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/collectables.scss` | not measured | 0.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-controls-pause.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-controls-sound-off.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-controls-sound-on.svg` | not measured | 1.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-icons.css` | not measured | 0.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-ammo.svg` | not measured | 0.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-endless-mode.svg` | not measured | 0.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-ion-pulse.svg` | not measured | 0.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-level.svg` | not measured | 1.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-life.svg` | not measured | 0.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-nose-beam.svg` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-radar.svg` | not measured | 0.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-score.svg` | not measured | 0.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-shield.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-star-blaster.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-star-power.svg` | not measured | 0.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-top-highscore.svg` | not measured | 1.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-top-star.svg` | not measured | 0.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud.scss` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/player-enemies.css` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/player-enemies.scss` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/player-enemies/santa.svg` | not measured | 22.0 KiB | Not recorded | needs_review | needs-licence |
