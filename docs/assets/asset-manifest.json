@@ -14608,7 +14608,10 @@
       "usageStatus": "active",
       "usageReferences": [
         "index.html",
-        "js/modules/app/style-presenter.ts"
+        "js/modules/app/style-presenter.ts",
+        "css/components/style-modern.css",
+        "assets/images/styles/modern/hud/_hud.scss",
+        "assets/images/styles/modern/hud/hud.css"
       ],
       "gameModes": [
         "campaign",
@@ -14651,7 +14654,10 @@
       "usageStatus": "active",
       "usageReferences": [
         "index.html",
-        "js/modules/app/style-presenter.ts"
+        "js/modules/app/style-presenter.ts",
+        "css/components/style-modern.css",
+        "assets/images/styles/modern/hud/_hud.scss",
+        "assets/images/styles/modern/hud/hud.css"
       ],
       "gameModes": [
         "campaign",
@@ -14694,7 +14700,10 @@
       "usageStatus": "active",
       "usageReferences": [
         "index.html",
-        "js/modules/app/style-presenter.ts"
+        "js/modules/app/style-presenter.ts",
+        "css/components/style-modern.css",
+        "assets/images/styles/modern/hud/_hud.scss",
+        "assets/images/styles/modern/hud/hud.css"
       ],
       "gameModes": [
         "campaign",
@@ -14775,7 +14784,10 @@
       "usageStatus": "active",
       "usageReferences": [
         "index.html",
-        "js/modules/app/style-presenter.ts"
+        "js/modules/app/style-presenter.ts",
+        "css/components/style-modern.css",
+        "assets/images/styles/modern/hud/_hud.scss",
+        "assets/images/styles/modern/hud/hud.css"
       ],
       "gameModes": [
         "campaign",
@@ -14818,7 +14830,10 @@
       "usageStatus": "active",
       "usageReferences": [
         "index.html",
-        "js/modules/app/style-presenter.ts"
+        "js/modules/app/style-presenter.ts",
+        "css/components/style-modern.css",
+        "assets/images/styles/modern/hud/_hud.scss",
+        "assets/images/styles/modern/hud/hud.css"
       ],
       "gameModes": [
         "campaign",
@@ -14861,7 +14876,10 @@
       "usageStatus": "active",
       "usageReferences": [
         "index.html",
-        "js/modules/app/style-presenter.ts"
+        "js/modules/app/style-presenter.ts",
+        "css/components/style-modern.css",
+        "assets/images/styles/modern/hud/_hud.scss",
+        "assets/images/styles/modern/hud/hud.css"
       ],
       "gameModes": [
         "campaign",
@@ -14904,7 +14922,10 @@
       "usageStatus": "active",
       "usageReferences": [
         "index.html",
-        "js/modules/app/style-presenter.ts"
+        "js/modules/app/style-presenter.ts",
+        "css/components/style-modern.css",
+        "assets/images/styles/modern/hud/_hud.scss",
+        "assets/images/styles/modern/hud/hud.css"
       ],
       "gameModes": [
         "campaign",
@@ -14947,7 +14968,10 @@
       "usageStatus": "active",
       "usageReferences": [
         "index.html",
-        "js/modules/app/style-presenter.ts"
+        "js/modules/app/style-presenter.ts",
+        "css/components/style-modern.css",
+        "assets/images/styles/modern/hud/_hud.scss",
+        "assets/images/styles/modern/hud/hud.css"
       ],
       "gameModes": [
         "campaign",
@@ -14990,7 +15014,10 @@
       "usageStatus": "active",
       "usageReferences": [
         "index.html",
-        "js/modules/app/style-presenter.ts"
+        "js/modules/app/style-presenter.ts",
+        "css/components/style-modern.css",
+        "assets/images/styles/modern/hud/_hud.scss",
+        "assets/images/styles/modern/hud/hud.css"
       ],
       "gameModes": [
         "campaign",
@@ -15033,7 +15060,10 @@
       "usageStatus": "active",
       "usageReferences": [
         "index.html",
-        "js/modules/app/style-presenter.ts"
+        "js/modules/app/style-presenter.ts",
+        "css/components/style-modern.css",
+        "assets/images/styles/modern/hud/_hud.scss",
+        "assets/images/styles/modern/hud/hud.css"
       ],
       "gameModes": [
         "campaign",
@@ -15076,7 +15106,10 @@
       "usageStatus": "active",
       "usageReferences": [
         "index.html",
-        "js/modules/app/style-presenter.ts"
+        "js/modules/app/style-presenter.ts",
+        "css/components/style-modern.css",
+        "assets/images/styles/modern/hud/_hud.scss",
+        "assets/images/styles/modern/hud/hud.css"
       ],
       "gameModes": [
         "campaign",
@@ -15120,6 +15153,9 @@
       "usageReferences": [
         "index.html",
         "js/modules/app/style-presenter.ts",
+        "css/components/style-modern.css",
+        "assets/images/styles/modern/hud/_hud.scss",
+        "assets/images/styles/modern/hud/hud.css",
         "js/modules/app/settings-presenter.ts"
       ],
       "gameModes": [
@@ -15164,6 +15200,9 @@
       "usageReferences": [
         "index.html",
         "js/modules/app/style-presenter.ts",
+        "css/components/style-modern.css",
+        "assets/images/styles/modern/hud/_hud.scss",
+        "assets/images/styles/modern/hud/hud.css",
         "js/modules/app/settings-presenter.ts"
       ],
       "gameModes": [
@@ -15207,7 +15246,10 @@
       "usageStatus": "active",
       "usageReferences": [
         "index.html",
-        "js/modules/app/style-presenter.ts"
+        "js/modules/app/style-presenter.ts",
+        "css/components/style-modern.css",
+        "assets/images/styles/modern/hud/_hud.scss",
+        "assets/images/styles/modern/hud/hud.css"
       ],
       "gameModes": [
         "campaign",
@@ -15250,7 +15292,10 @@
       "usageStatus": "active",
       "usageReferences": [
         "index.html",
-        "js/modules/app/style-presenter.ts"
+        "js/modules/app/style-presenter.ts",
+        "css/components/style-modern.css",
+        "assets/images/styles/modern/hud/_hud.scss",
+        "assets/images/styles/modern/hud/hud.css"
       ],
       "gameModes": [
         "campaign",
@@ -15293,7 +15338,10 @@
       "usageStatus": "active",
       "usageReferences": [
         "index.html",
-        "js/modules/app/style-presenter.ts"
+        "js/modules/app/style-presenter.ts",
+        "css/components/style-modern.css",
+        "assets/images/styles/modern/hud/_hud.scss",
+        "assets/images/styles/modern/hud/hud.css"
       ],
       "gameModes": [
         "campaign",
