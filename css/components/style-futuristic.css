@@ -242,7 +242,8 @@ body[data-style="futuristic"] .modal {
   max-width: min(48rem, calc(100vw - 1.5rem));
   max-height: min(90dvh, 60rem);
   overflow: auto;
-  border: 1px solid rgb(0 229 255 / 90%);
+  border: 0;
+  isolation: isolate;
   background: #061521;
   color: #eafaff;
   box-shadow:
@@ -258,8 +259,23 @@ body[data-style="futuristic"] .modal::backdrop {
 }
 
 body[data-style="futuristic"] .modal-body {
+  position: relative;
+  z-index: 1;
   gap: 1.15rem;
   padding: clamp(1rem, 3vw, 2rem);
+}
+
+body[data-style="futuristic"] .futuristic-dialog-atlas {
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto auto 0;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+
+body[data-style="futuristic"] .futuristic-dialog-atlas[hidden] {
+  display: none;
 }
 
 body[data-style="futuristic"] .modal h2 {
