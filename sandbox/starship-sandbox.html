@@ -2044,6 +2044,9 @@ function loop(now) {
   const bucketKey = getActiveBucketKey();
   const bucket = sheetCache[bucketKey];
   const activeSheet = bucket.top;
+  // Expose the exact processed sheet used by the live renderer so browser probes
+  // can ignore unrelated offscreen canvas assets.
+  window.__sandboxActiveSheetCanvas = activeSheet?.canvas ?? null;
   const mirrorX = false;
 
   // Imported assignments can be pending until their source image is uploaded.
