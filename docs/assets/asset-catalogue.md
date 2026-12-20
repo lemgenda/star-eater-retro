@@ -12,20 +12,20 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/styles/futuristic/ships/bosses/biohazard-titan/vfx/vfx_biohazard_acid_puddle.webp` | not measured | 343.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/biohazard-titan/vfx/vfx_biohazard_summon_pod.webp` | not measured | 316.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/biohazard-titan/vfx/vfx_biohazard_toxic_cloud.webp` | not measured | 241.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_black_hole.webp` | not measured | 162.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_eye.webp` | not measured | 13.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_ray.webp` | not measured | 5.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_reality_warp.webp` | not measured | 203.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_void_blast.webp` | not measured | 215.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_death_spiral.webp` | not measured | 379.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_reaper_sweep_beam.webp` | not measured | 12.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_skull_barrage.webp` | not measured | 18.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_laser_grid.webp` | not measured | 272.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_missile_barrage.webp` | not measured | 7.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_rotating_lasers.webp` | not measured | 251.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/biohazard-titan/vfx/vfx_biohazard_acid_puddle.webp` | 3072 × 512 | 343.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/biohazard-titan/vfx/vfx_biohazard_summon_pod.webp` | 3072 × 512 | 316.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/biohazard-titan/vfx/vfx_biohazard_toxic_cloud.webp` | 3072 × 512 | 241.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_black_hole.webp` | 3072 × 512 | 162.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_eye.webp` | 256 × 256 | 13.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_ray.webp` | 256 × 128 | 5.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_reality_warp.webp` | 3072 × 512 | 203.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_void_blast.webp` | 3072 × 512 | 215.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_death_spiral.webp` | 3072 × 512 | 379.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_reaper_sweep_beam.webp` | 256 × 128 | 12.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_skull_barrage.webp` | 256 × 256 | 18.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_laser_grid.webp` | 3072 × 512 | 272.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_missile_barrage.webp` | 256 × 256 | 7.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_rotating_lasers.webp` | 3072 × 512 | 251.9 KiB | Not recorded | needs_review | needs-licence |
 
 ## Backgrounds and Environments
 
@@ -50,9 +50,9 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 | `assets/images/styles/futuristic/ships/bosses/biohazard-titan/biohazard-titan.webp` | not measured | 32.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/cosmic-horror/cosmic-horror.webp` | not measured | 40.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp` | not measured | 28.7 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_big_meteor_split.webp` | not measured | 15.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_meteor_spread.webp` | not measured | 13.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_orbital_strike.webp` | not measured | 342.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_big_meteor_split.webp` | 256 × 256 | 15.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_meteor_spread.webp` | 256 × 256 | 13.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_orbital_strike.webp` | 3072 × 512 | 342.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/skull-reaper/skull-reaper.webp` | not measured | 31.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/the-machine/the-machine.webp` | not measured | 32.9 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/retro/boss-biohazard-titan.png` | 65 × 65 | 1.1 KiB | project-owned | active | keep |
@@ -186,19 +186,19 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_blue.webp` | not measured | 4.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_blue.webp` | 256 × 128 | 4.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_pink.webp` | not measured | 4.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_silver.webp` | not measured | 3.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_teal.webp` | not measured | 7.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_blue.webp` | not measured | 4.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_blue.webp` | 256 × 128 | 4.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_pink.webp` | not measured | 4.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_silver.webp` | not measured | 3.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_teal.webp` | not measured | 7.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_blue.webp` | not measured | 18.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_blue.webp` | 256 × 256 | 18.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_pink.webp` | not measured | 4.7 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_silver.webp` | not measured | 6.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_teal.webp` | not measured | 11.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_blue.webp` | not measured | 18.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_blue.webp` | 256 × 256 | 18.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_pink.webp` | not measured | 4.7 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_silver.webp` | not measured | 6.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/retro/projectile-big-meteor.png` | 26 × 26 | 0.4 KiB | project-owned | active | keep |
@@ -211,12 +211,12 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_electric.webp` | not measured | 152.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_fire.webp` | not measured | 120.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_gas.webp` | not measured | 128.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_ice.webp` | not measured | 147.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_organic.webp` | not measured | 86.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_plasma.webp` | not measured | 140.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_electric.webp` | 1536 × 256 | 152.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_fire.webp` | 1536 × 256 | 120.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_gas.webp` | 1536 × 256 | 128.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_ice.webp` | 1536 × 256 | 147.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_organic.webp` | 1536 × 256 | 86.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_plasma.webp` | 1536 × 256 | 140.4 KiB | Not recorded | needs_review | needs-licence |
 
 ## Fonts
 
@@ -338,19 +338,19 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/styles/futuristic/ships/player/vfx/vfx_beam.webp.webp` | not measured | 47.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/player/vfx/vfx_blaster.webp` | not measured | 3.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/player/vfx/vfx_ion_burst.webp` | not measured | 315.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_alien.webp` | not measured | 95.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_electric7.webp` | not measured | 64.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_ice.webp` | not measured | 58.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_plasma.webp` | not measured | 47.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_tachyon.webp` | not measured | 36.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_void.webp` | not measured | 66.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_beam_green.webp` | not measured | 64.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_beam_red.webp` | not measured | 70.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_present_projectile.webp` | not measured | 13.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_wreath_burst.webp` | not measured | 369.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/player/vfx/vfx_beam.webp.webp` | 256 × 1280 | 47.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/player/vfx/vfx_blaster.webp` | 256 × 256 | 3.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/player/vfx/vfx_ion_burst.webp` | 3072 × 512 | 315.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_alien.webp` | 256 × 1280 | 95.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_electric7.webp` | 256 × 1280 | 64.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_ice.webp` | 256 × 1280 | 58.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_plasma.webp` | 256 × 1280 | 47.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_tachyon.webp` | 256 × 1280 | 36.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_void.webp` | 256 × 1280 | 66.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_beam_green.webp` | 256 × 1280 | 64.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_beam_red.webp` | 256 × 1280 | 70.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_present_projectile.webp` | 256 × 256 | 13.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_wreath_burst.webp` | 3072 × 512 | 369.5 KiB | Not recorded | needs_review | needs-licence |
 
 ## Projectiles
 
@@ -501,22 +501,22 @@ The following files are present in the merged repository tree. Their measured by
 | `assets/images/styles/futuristic/collectables/star_energy.webp` | not measured | 57.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/collectables/structural_element.webp` | not measured | 55.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/collectables/welding_set.webp` | not measured | 47.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_big_meteor_split.webp` | not measured | 218.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_machine_missile_barrage.webp` | not measured | 88.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_meteor_spread.webp` | not measured | 175.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_alien.webp` | not measured | 73.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_blue.webp` | not measured | 96.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_bullet.webp` | not measured | 72.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_electric.webp` | not measured | 96.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_flaming.webp` | not measured | 61.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_ice.webp` | not measured | 63.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_photonic.webp` | not measured | 53.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_pink.webp` | not measured | 56.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_plasma.webp` | not measured | 56.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_silver.webp` | not measured | 53.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_teal.webp` | not measured | 63.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_skull_barrage.webp` | not measured | 92.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_xmas_present_projectile.webp` | not measured | 90.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_big_meteor_split.webp` | 1536 × 256 | 218.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_machine_missile_barrage.webp` | 1536 × 256 | 88.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_meteor_spread.webp` | 1536 × 256 | 175.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_alien.webp` | 1536 × 256 | 73.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_blue.webp` | 1536 × 256 | 96.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_bullet.webp` | 1536 × 256 | 72.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_electric.webp` | 1536 × 256 | 96.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_flaming.webp` | 1536 × 256 | 61.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_ice.webp` | 1536 × 256 | 63.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_photonic.webp` | 1536 × 256 | 53.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_pink.webp` | 1536 × 256 | 56.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_plasma.webp` | 1536 × 256 | 56.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_silver.webp` | 1536 × 256 | 53.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_teal.webp` | 1536 × 256 | 63.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_skull_barrage.webp` | 1536 × 256 | 92.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_xmas_present_projectile.webp` | 1536 × 256 | 90.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/background/tiled/background-layer-extension-tile-01.webp` | not measured | 29.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/background/tiled/background-layer-extension-tile-02.webp` | not measured | 37.8 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/background/tiled/background-layer-extension-tile-03.webp` | not measured | 39.5 KiB | Not recorded | needs_review | needs-licence |
@@ -574,11 +574,11 @@ The following files are present in the merged repository tree. Their measured by
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_electric.webp` | not measured | 192.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_fire.webp` | not measured | 193.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_ice.webp` | not measured | 188.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_ion.webp` | not measured | 167.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_void.webp` | not measured | 180.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_electric.webp` | 1089 × 194 | 192.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_fire.webp` | 1089 × 202 | 193.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_ice.webp` | 1089 × 201 | 188.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_ion.webp` | 1076 × 190 | 167.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_void.webp` | 1089 × 196 | 180.0 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/collectables/collectables.scss` | not measured | 0.9 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/hud/hud-controls-pause.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/hud/hud-controls-sound-off.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
