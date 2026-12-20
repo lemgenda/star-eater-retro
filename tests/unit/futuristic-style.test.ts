@@ -47,7 +47,7 @@ describe('the Futuristic style pack', () => {
   it('loads nested Futuristic sprites on demand, and only Ace and above may show the style', () => {
     const registry = read('js', 'modules', 'render', 'asset-registry.ts');
     const shipGlob = /const futuristicShipFiles = import\.meta\.glob<string>\([^)]*\)/su.exec(registry)?.[0] ?? '';
-    const collectableGlob = /const futuristicCollectableFiles = import\\.meta\\.glob<string>\\([^)]*\\)/su.exec(registry)?.[0] ?? '';
+    const collectableGlob = /const futuristicCollectableFiles = import\.meta\.glob<string>\([^)]*\)/su.exec(registry)?.[0] ?? '';
     expect(shipGlob).toContain('styles/futuristic/ships/{bosses,enemies}/*/*.webp');
     expect(collectableGlob).toContain('styles/futuristic/collectables/*.webp');
     expect(shipGlob).not.toContain('eager');
