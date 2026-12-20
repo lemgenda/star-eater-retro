@@ -15,7 +15,7 @@ class FakeElement {
       this.style.values.set(name, value);
     },
   };
-  ownerDocument!: FakeDocument;
+  ownerDocument: FakeDocument | null = null;
 
   constructor(readonly tagName: string) {}
 
@@ -49,22 +49,23 @@ class FakeDocument {
 function fixture(): { parallax: Parallax; root: FakeElement; document: FakeDocument; world: World } {
   const document = new FakeDocument();
   const root = document.createElement('div');
-  const world = {
+  const state = {
     tick: 1,
     run: { level: 1 },
     rng: { state: 12345 },
     config: { rules: { arena: { width: 1000, height: 1000 } } },
     player: { pos: { x: 750, y: 250 } },
-  } as unknown as World;
-  return { parallax: new Parallax(root as unknown as HTMLElement), root, document, world };
+  };
+  return { parallax: new Parallax(root as unknown as HTMLElement), root, document, world: state as unknown as World, state };
 }
 
 describe('Futuristic Parallax', () => {
   it('creates six base tiles with a Stars layer on every tile and optional upper layers', () => {
-    const { parallax, root, world } = fixture();
+    const { parallax, root, world, state } = fixture();
     parallax.update(world);
 
-    const scene = root.children[0]!;
+    const scene = root.children[0];
+    if (scene === undefined) throw new Error('Futuristic scene was not created');
     expect(scene.className).toBe('futuristic-background');
     expect(scene.children).toHaveLength(6);
     for (const tile of scene.children) {
@@ -90,8 +91,8 @@ describe('Futuristic Parallax', () => {
     parallax.update(world);
     const scene = root.children[0]!;
     const tiles = scene.children;
-    world.rng.state = 987654;
-    world.tick++;
+    state.rng.state = 987654;
+    state.tick++;
     parallax.update(world);
     expect(scene.children).toBe(tiles);
     expect(scene.dataset['seed']).toBe('12345');
@@ -103,11 +104,11 @@ describe('Futuristic Parallax', () => {
     const scene = root.children[0]!;
     const tiles = scene.children;
     document.body.dataset.style = 'modern';
-    world.tick++;
+    state.tick++;
     parallax.update(world);
     expect(scene.hidden).toBe(true);
     document.body.dataset.style = 'futuristic';
-    world.tick++;
+    state.tick++;
     parallax.update(world);
     expect(scene.hidden).toBe(false);
     expect(scene.children).toBe(tiles);
@@ -117,14 +118,14 @@ describe('Futuristic Parallax', () => {
     const { parallax, root, document, world } = fixture();
     parallax.update(world);
     const scene = root.children[0]!;
-    world.run.level = 2;
-    world.tick++;
+    state.run.level = 2;
+    state.tick++;
     parallax.update(world);
     expect(scene.dataset['level']).toBe('2');
 
     document.body.dataset.style = 'modern';
-    world.tick = 0;
-    world.rng.state = 777;
+    state.tick = 0;
+    state.rng.state = 777;
     parallax.update(world);
     document.body.dataset.style = 'futuristic';
     world.tick++;
@@ -133,7 +134,7 @@ describe('Futuristic Parallax', () => {
 
     parallax.update(null);
     expect(scene.hidden).toBe(true);
-    world.tick = 1;
+    state.tick = 1;
     parallax.update(world);
     expect(scene.hidden).toBe(false);
   });
