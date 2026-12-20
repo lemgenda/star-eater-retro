@@ -2,126 +2,105 @@
 
 # Asset Licensing
 
-Sources and licences of every asset, taken from the files and the git
-history on 2026-12-13, with inventory counts reconciled to the manifest
-generated 2026-12-15. Where a fact could not be established, it says so.
+Licence and provenance status reconciled to the 2026-12-20 manifest.
+Where the repository history does not establish a source or licence, the
+entry is explicitly left unrecorded rather than inferred from appearance.
 
 ## Summary
 
-| Group                   | Files | Licence / status             | Credited where            |
-| ----------------------- | ----- | ---------------------------- | ------------------------- |
-| Font Awesome Free 7.1.0 | 44    | CC BY 4.0                    | Legal pages, file headers |
-| Drawn in this repo      | 165   | Project-owned                | Not needed                |
-| Press Start 2P          | 4     | OFL 1.1                      | Legal pages, licence file |
-| Exo 2                   | 5     | OFL 1.1                      | Legal pages, licence file |
-| Recorded sounds         | 75    | Not recorded; needs review   | Nowhere                   |
-| Achievement badge icons | 32    | Not recorded; needs review   | Nowhere                   |
+| Group | Files | Licence / status |
+| --- | ---: | --- |
+| Font Awesome Free 7.1.0 | 57 | CC BY 4.0 |
+| Project-owned assets | 102 | Project-owned |
+| Press Start 2P and Exo 2 | 9 | OFL 1.1 |
+| Recorded sounds | 75 | Not recorded; needs owner review |
+| Achievement badge icons | 32 | Not recorded; needs owner review |
+| New Modern/Futuristic art | 171 | Not recorded; needs owner review |
 
-The 107 files marked `needs-licence` in the manifest are 75 sound files
-and 32 badge icons. This status means provenance or licence evidence is
-missing; it is not a conclusion that the files infringe third-party
-rights. The owner must resolve the two groups separately.
+The manifest contains 278 assets with no recorded licence. All are flagged
+`needs-licence`. This is a clearance status, not a finding of infringement.
+The owner must establish the source, licence and any attribution before
+production approval.
 
 ## Font Awesome Free
 
-- Each of the 44 files keeps its header comment: "Font Awesome Free
-  7.1.0 by @fontawesome, License: fontawesome.com/license/free,
+- The original Font Awesome Free 7.1.0 files retain their header comments:
+  "Font Awesome Free 7.1.0 by @fontawesome, License: fontawesome.com/license/free,
   Copyright 2025 Fonticons, Inc."
-- Icons in Font Awesome Free are CC BY 4.0. Attribution is met by the
-  file comments and the credit on the legal pages ("Icons: Font Awesome
-  Free (CC BY 4.0)").
-- Keep the header comment in any file derived from these icons.
+- Font Awesome Free is CC BY 4.0. Keep the header comment in any file derived
+  from these icons and retain the credit on the legal pages.
+- The Modern HUD copies sourced from the branding set inherit the source
+  asset's licence and attribution status. The manifest records each copy
+  separately because it is a separate file under the Modern style SSOT.
 
-## Drawn in This Repository
+## Project-owned assets
 
-- The 10 achievement badges: 16 x 16 pixel art (`crispEdges`).
-- 17 collectables: Alien Laser, Ammo Storage, Armour Plate, Battery
-  Bank and Pack, Bullet and Bullet Pack, Engine Parts, Hull Plate, Save
-  and Load Tokens, Shield Generator, Shield Upgrade, Star Energy,
-  Structural Element, StarBlaster, Welding Set.
-- 3 HUD icons: ammo, Nose Beam, StarBlaster.
-- The player decal and the logo, plus the favicon, touch icon and app
-  icon made from the logo.
-- The Retro and Futuristic sprite sets and the Modern set, drawn by
-  `tooling/sprite-art/` from shapes written for this project. No
-  third-party art or image model went into those generated style sets.
+The 102 project-owned files are identified individually in the manifest.
+This includes the original generated sprite art and the project-authored CSS
+outputs/SCSS sources in the Modern style folders. The new user-supplied
+Modern/Futuristic image sets are not assumed to be project-owned merely
+because they were pushed to this repository.
 
-These assets carry no third-party notice and were added in this
-repository's history. Ownership follows the project. The manifest's
-165 project-owned files are the authoritative count across all asset
-formats and style variants.
+## Fonts
 
-## Press Start 2P
+- Press Start 2P is by CodeMan38 under the SIL Open Font License 1.1.
+  Its licence text is stored with the font and the legal pages credit it.
+- Exo 2 is by Natanael Gama under the SIL Open Font License 1.1, sourced
+  from `@fontsource/exo-2` 5.3.1. The latin and latin-ext WOFF2 subsets
+  and licence text are stored in the repository.
 
-The font is by CodeMan38, under the SIL Open Font License 1.1. The
-licence text travels with the font in `assets/fonts/`, and the legal
-pages credit it. Any new font must also be self-hosted, licensed for
-web embedding and redistribution, and must cover latin-ext (Croatian
-diacritics).
+Any new font must be self-hosted, licensed for web embedding and
+redistribution, and cover latin-ext (Croatian diacritics).
 
-## Exo 2
+## Recorded sounds: owner action required
 
-The UI font of the Modern style (since v0.49.0) and the Futuristic
-style (since v0.50.0) is by Natanael Gama, under
-the SIL Open Font License 1.1, taken from `@fontsource/exo-2` 5.3.1
-(Google Fonts files): the latin and latin-ext WOFF2 subsets in weights
-400 and 700. The licence text travels with it in
-`assets/fonts/exo-2-ofl.txt`, and the legal pages credit it.
+The 25 recordings were imported in v0.3.0 from the JavaScript version of
+the game (`lemgenda/main`, `assets/sounds/`), byte-identical to the MP3
+originals. The Opus and AAC files were transcoded from those. No author,
+source or licence is recorded in either repository.
 
-## Recorded Sounds: Needs the Owner
+Confirm who made the recordings and under what licence, then add any
+required credit to the legal pages. Until then all three formats for each
+recording remain `needs-licence` in the manifest: 25 recordings x 3
+formats = 75 files.
 
-The 25 recordings were imported in v0.3.0 from the JavaScript version
-of the game (`lemgenda/main`, `assets/sounds/`), byte-identical to the
-MP3 originals. The Opus and AAC files were transcoded from those. No
-author, source or licence is recorded in either repository.
-
-Owner action: confirm who made them and under what licence, and add
-the credit to the legal pages if one is required. Until then all three
-formats for each recording remain marked
-`replacementStatus: "needs-licence"` in the manifest. There are 75
-files (25 recordings x 3 formats), not 25 independent recordings.
-
-## Achievement Badge Icons: Needs the Owner
+## Achievement badge icons: owner action required
 
 The 32 SVG files under `assets/images/badge-icons/` are referenced
-achievement badge icon artwork. Their original source and licence
-were not established from the available repository files or history.
-They are distinct from the 10 project-drawn pixel achievement badges
-under `assets/images/design/`.
+achievement badge icon artwork. Their original source and licence were not
+established from the available repository files or history. They are
+distinct from the project-drawn pixel achievement badges under
+`assets/images/design/`.
 
-Owner action: identify the original source and applicable licence for
-these 32 icons and record the evidence and required attribution. If
-that cannot be established, replace them with newly drawn project-owned
-icons before treating the set as cleared. Until then they remain
-`replacementStatus: "needs-licence"` in the manifest. No assumption is
-made here that they are Font Awesome assets.
+Identify the original source and applicable licence, record the evidence and
+required attribution, or replace them with newly drawn project-owned icons.
+No assumption is made that these files are Font Awesome assets.
 
-## Icon Assessment
+## New Modern and Futuristic art: owner action required
 
-The `web-frontend` skill names Iconify as the icon catalogue; Font
-Awesome Free is one of its sets, so the HUD icons already follow it. No
-icon is replaced in this stage.
+The new style asset folders contain 171 image files without recorded
+provenance/licence:
 
-| Icon group                  | Files | Kind         | Advice                |
-| --------------------------- | ----- | ------------ | --------------------- |
-| HUD player icons (FA)       | 8     | UI icon      | Keep, theme per style |
-| HUD controls (pause, sound) | 3     | UI icon      | Keep                  |
-| HUD top (score, star)       | 2     | UI icon      | Keep; dedupe the star |
-| HUD ammo, beam, blaster     | 3     | UI icon      | Keep                  |
-| Player hull (FA)            | 1     | Stand-in art | Bespoke, per style    |
-| Enemies (FA)                | 16    | Stand-in art | Bespoke, per style    |
-| Bosses (FA)                 | 5     | Stand-in art | Bespoke, per style    |
-| Projectiles (FA)            | 3     | Stand-in art | Bespoke, per style    |
-| Stars, Rocket, Bomb (FA)    | 6     | Stand-in art | Bespoke, per style    |
+- Futuristic: 135 files across backgrounds, collectables, HUD atlases,
+  ship sprites and VFX.
+- Modern: 25 collectable SVGs and 11 player/enemy SVGs.
 
-The 13 Font Awesome UI icons are the 8 player icons, the 3 controls
-(pause, sound on, sound off) and the 2 top icons. The other 31 Font
-Awesome files are stand-in game art.
+The 16 Modern HUD icons are copies of the existing branding HUD icons; their
+licence/attribution status is inherited from the source entries. The
+manifest keeps the source and copied file records separate.
 
-- **UI icons** stay Iconify sets (Font Awesome Free today). A style may
-  change their colour or frame through CSS, never their meaning or
-  their text label.
-- **Retro HUD icons** may be pixel redraws of the same symbols.
-- **Game art** (ship, enemies, bosses, projectiles, pickups) needs
-  bespoke art in each style. Generic icons do not give the silhouettes
-  and detail the styles call for.
+For the 171 new images, confirm whether they are original work, commissioned
+work, or derived from third-party material. Record author/source, licence,
+attribution and any modification terms. Do not treat file presence or
+repository ownership as evidence of copyright ownership.
+
+## Icon assessment
+
+- Existing HUD icon meanings remain consistent across styles. Modern now has
+  style-local SVG copies and style switching; Futuristic still needs its
+  prepared HUD atlases sliced and integrated.
+- The current modal markup has no image or inline-SVG icons, so no additional
+  modal icon set is required for the existing controls.
+- Game-object art is separate from UI iconography. Modern enemy/boss SVGs
+  with CSS path geometry must be inserted inline; Futuristic prepared art
+  still needs runtime mapping and visual verification.
