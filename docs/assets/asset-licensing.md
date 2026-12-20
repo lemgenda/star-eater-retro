@@ -2,8 +2,8 @@
 
 # Asset Licensing
 
-Sources and licences of every asset, taken from the files and git history available on 2026-12-19, with counts
-reconciled to the manifest generated 2026-12-19. Where a fact could not be
+Sources and licences of every asset, taken from the files and git history available on 2026-12-20, with counts
+reconciled to the 2026-12-20 manifest. Where a fact could not be
 established, it says so.
 
 ## Summary
