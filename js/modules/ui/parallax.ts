@@ -53,9 +53,9 @@ export function generateBackgroundLayout(random: () => number = Math.random): re
   const galaxyCells = randomSubset(BASE_TILES.length, random);
   return shuffled(BASE_TILES, random).map((base, index) => ({
     base,
-    stars: STAR_TILES[randomIndex(STAR_TILES.length, random)] as string,
-    gas: gasCells.has(index) ? GAS_TILES[randomIndex(GAS_TILES.length, random)] as string : null,
-    galaxy: galaxyCells.has(index) ? GALAXY_TILES[randomIndex(GALAXY_TILES.length, random)] as string : null,
+    stars: STAR_TILES[randomIndex(STAR_TILES.length, random)]!,
+    gas: gasCells.has(index) ? GAS_TILES[randomIndex(GAS_TILES.length, random)]! : null,
+    galaxy: galaxyCells.has(index) ? GALAXY_TILES[randomIndex(GALAXY_TILES.length, random)]! : null,
   }));
 }
 
