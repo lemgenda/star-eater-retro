@@ -16,7 +16,7 @@ established, it says so.
 | Exo 2                    | 5     | OFL 1.1                      | Legal pages, licence file  |
 | Recorded sounds          | 75    | Not recorded; needs review   | Nowhere                    |
 | Achievement badge icons  | 32    | Not recorded; needs review   | Nowhere                    |
-| Futuristic nested images | 99   | Not recorded; needs review   | Nowhere                    |
+| Futuristic nested images | 99    | Not recorded; needs review   | Nowhere                    |
 
 The 206 files marked `needs-licence` in the manifest are 75 sound files,
 32 badge icons and 99 nested Futuristic images. The original source and
