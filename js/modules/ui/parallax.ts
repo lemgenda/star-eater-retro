@@ -33,6 +33,12 @@ function randomIndex(length: number, random: () => number): number {
   return Math.min(length - 1, Math.max(0, Math.floor(random() * length)));
 }
 
+function choose<T>(items: readonly T[], random: () => number): T {
+  const item = items[randomIndex(items.length, random)];
+  if (item === undefined) throw new Error('Cannot choose from an empty background layer');
+  return item;
+}
+
 function shuffled<T>(items: readonly T[], random: () => number): T[] {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
@@ -53,9 +59,9 @@ export function generateBackgroundLayout(random: () => number = Math.random): re
   const galaxyCells = randomSubset(BASE_TILES.length, random);
   return shuffled(BASE_TILES, random).map((base, index) => ({
     base,
-    stars: STAR_TILES[randomIndex(STAR_TILES.length, random)]!,
-    gas: gasCells.has(index) ? GAS_TILES[randomIndex(GAS_TILES.length, random)]! : null,
-    galaxy: galaxyCells.has(index) ? GALAXY_TILES[randomIndex(GALAXY_TILES.length, random)]! : null,
+    stars: choose(STAR_TILES, random),
+    gas: gasCells.has(index) ? choose(GAS_TILES, random) : null,
+    galaxy: galaxyCells.has(index) ? choose(GALAXY_TILES, random) : null,
   }));
 }
 
