@@ -94,11 +94,11 @@ describe('asset registry', () => {
     expect(new Set(collectableUrls)).toHaveLength(25);
     const presenter = readFileSync(join(ROOT, 'js', 'modules', 'app', 'style-presenter.ts'), 'utf8');
     expect(presenter).toContain('assets/images/styles/modern/hud/${icon}.svg');
-    const iconMap = /const HUD_ICON_FILES[^=]*=\\s*\\{([\\s\\S]*?)\\};/u.exec(presenter)?.[1] ?? '';
-    const iconMappings = [...iconMap.matchAll(/['"]?([a-z-]+)['"]?\\s*:\\s*'([^']+\\.svg)'/gu)];
+    const iconMap = /const HUD_ICON_FILES[^=]*=\s*\{([\s\S]*?)\};/u.exec(presenter)?.[1] ?? '';
+    const iconMappings = [...iconMap.matchAll(/['"]?([a-z-]+)['"]?\s*:\s*'([^']+\.svg)'/gu)];
     expect(iconMappings).toHaveLength(16);
     const iconKeys = new Set(iconMappings.map((match) => match[1]));
-    const modernHudKeys = new Set(svgFiles('hud').map((file) => file.replace(/\\.svg$/u, '')));
+    const modernHudKeys = new Set(svgFiles('hud').map((file) => file.replace(/\.svg$/u, '')));
     expect(iconKeys).toEqual(modernHudKeys);
     const index = readFileSync(join(ROOT, 'index.html'), 'utf8');
     const dataStyleIcons = [...index.matchAll(/data-style-icon="([^"]+)"/gu)].map((match) => match[1]);
