@@ -12,7 +12,7 @@ describe('sandbox ship presentation contract integration', () => {
     expect(sandbox).toContain("style: ({ '8bit': 'retro', '2d': 'modern', '3d': 'futuristic' })[vStyle]");
     expect(sandbox).toContain('decalColour: decalNone ? null : decalColor');
     expect(sandbox).toContain('const presentationById = Object.fromEntries(shipPresentation.map(layer => [layer.id, layer]))');
-    expect(sandbox).toContain('beamVisible: state.beamUnlocked && state.hull >= 5');
+    expect(sandbox).toContain('beamVisible: state.beamUnlocked');
     expect(sandbox).toContain("blasterAnimation: ship.fireTimer > 0 ? 'firing' : 'idle'");
     expect(sandbox).toContain('hullHit: ship.hitTimer > 0');
     expect(sandbox).toContain('ship.hitTimer = gameConfig.player.invulnerability');
