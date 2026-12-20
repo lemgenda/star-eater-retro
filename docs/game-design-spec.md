@@ -1332,8 +1332,8 @@ Section 20.8).
   (square, triangle and noise). Colours, hitboxes and timings are
   unchanged; positions still move every frame, only snapped to the grid.
 - Audited in v0.52.0 (Stage 13): gameplay, styles, access and assets
-  checked together; the closing report is
-  `docs/tracking/modular-ship-handover.md`.
+  checked together; the current ship architecture and handover record is
+  `docs/SHIP-ARCHITECTURE-HANDOVER.md`.
 - Built in v0.51.0 (Stage 12), animation, atmosphere and audio: the
   player's own shots, beam, overheat, shield off, scrap and mastery
   badges get sounds of their own instead of borrowing enemy or combo
