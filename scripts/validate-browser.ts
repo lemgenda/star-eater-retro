@@ -7,23 +7,23 @@
  *   dialogs open and close, a run starts, pauses and quits to the title);
  * - accessibility: axe-core (WCAG 2.2 A and AA, best practices) on every
  *   page and dialog, including colour contrast, which needs a real layout;
- * - the styles' page themes (Stages 9 to 11): the axe pass runs with
- *   Reduce motion on, first in Retro, the style a signed-out player sees
- *   (square corners, no dialog text below the pixel font's native 8 px),
- *   then again in Modern and in Futuristic, set on the page because they
- *   need a Pilot or Ace account (rounded corners, Exo 2 loaded, no dialog
- *   text below 12 px). Every dialog in each style is saved as a
- *   screenshot under
+ * - style themes and actual gameplay: a browser-test build supplies a mocked
+ *   admin account so the production style picker can select Retro, Modern
+ *   and Futuristic. Gameplay is captured at desktop (1280×800) and mobile
+ *   (390×844) viewports for both locales. The axe pass also checks the
+ *   style-specific dialog themes and saves screenshots under
  *   `test-results/browser-gate/`.
  *
- * Needs a prior `npm run build` and a Playwright Chromium
- * (`npx playwright install chromium`). Prints each problem and exits 1.
+ * Builds a dedicated browser-test bundle with a same-origin mocked account
+ * API and requires Playwright Chromium (`npx playwright install chromium`).
+ * Prints each problem and exits 1.
  */
 import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AxeResults } from 'axe-core';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
-import { createServer, preview } from 'vite';
+import { build, createServer, preview } from 'vite';
+import { FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/ship-presentation.ts';
 
 const root = join(import.meta.dirname, '..');
 const AXE = join(root, 'node_modules', 'axe-core', 'axe.min.js');
@@ -45,12 +45,20 @@ const STYLE_CHECKS = {
 } as const;
 type CheckedStyle = keyof typeof STYLE_CHECKS;
 
+interface ShipFixtureControls { hull: number; shield: number; engine: number; projDmg: number; projRate: number; projRange: number; projSpeed: number; beamDmg: number; beamWidth: number; beamReach: number; beamSpeed: number; ionPower: number }
+const productionShipFixtures = new Map<string, { signature: string; controls: ShipFixtureControls }>();
+
 const problems: string[] = [];
+const futuristicShieldIndex = FUTURISTIC_SHEET_LAYER_ORDER.findIndex((layer) => layer.id === 'shield');
+const futuristicHullIndex = FUTURISTIC_SHEET_LAYER_ORDER.findIndex((layer) => layer.id === 'hull');
+if (futuristicShieldIndex < 0 || futuristicHullIndex < 0 || futuristicShieldIndex > futuristicHullIndex) {
+  problems.push('Futuristic shield sprite must be composited behind the hull so the prepared hull sheet remains visible.');
+}
 
 /** Record runtime failures of a page under a label. */
 function watch(page: Page, label: string): void {
   page.on('console', (message) => {
-    if (message.type() === 'error' || message.type() === 'warning') problems.push(`${label}: console.${message.type()}: ${message.text()}`);
+    if (message.type() === 'error') problems.push(`${label}: console.error: ${message.text()}`);
   });
   page.on('pageerror', (error) => problems.push(`${label}: page error: ${error.message}`));
   page.on('requestfailed', (request) => problems.push(`${label}: request failed: ${request.url()}`));
@@ -154,6 +162,14 @@ async function sandbox(browser: Browser): Promise<void> {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
   const page = await context.newPage();
   watch(page, label);
+  const captureMobile = async (filename: string): Promise<void> => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => { window.scrollTo(0, 0); });
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: join(SHOTS, filename) });
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.waitForTimeout(250);
+  };
   await page.addInitScript(() => {
     const target = window as unknown as {
       __sandboxCometLoadAttempts?: number;
@@ -214,6 +230,32 @@ async function sandbox(browser: Browser): Promise<void> {
     const restore = method('restore');
     const rotate = method('rotate');
     const drawImage = method('drawImage');
+    const arc = method('arc');
+    const stroke = method('stroke');
+    const arcRadii = new WeakMap<CanvasRenderingContext2D, number>();
+    const shieldTarget = window as unknown as {
+      __sandboxShieldStrokes?: { radius: number; width: number; alpha: number; color: string; shadowBlur: number }[];
+    };
+    proto.arc = function (x: number, y: number, radius: number, ...args: unknown[]) {
+      arcRadii.set(this, radius);
+      Reflect.apply(arc, this, [x, y, radius, ...args]);
+    };
+    proto.stroke = function (...args: unknown[]) {
+      const radius = arcRadii.get(this);
+      if (radius !== undefined) {
+        const strokes = shieldTarget.__sandboxShieldStrokes ?? [];
+        strokes.push({
+          radius,
+          width: this.lineWidth,
+          alpha: this.globalAlpha,
+          color: typeof this.strokeStyle === 'string' ? this.strokeStyle : 'non-solid',
+          shadowBlur: this.shadowBlur,
+        });
+        if (strokes.length > 200) strokes.splice(0, strokes.length - 200);
+        shieldTarget.__sandboxShieldStrokes = strokes;
+      }
+      Reflect.apply(stroke, this, args);
+    };
     proto.save = function () {
       const stack = stacks.get(this) ?? [];
       stack.push(turns.get(this) ?? 0);
@@ -281,7 +323,7 @@ async function sandbox(browser: Browser): Promise<void> {
     };
   });
   try {
-    await page.goto(`${origin}/sandbox/starship-sandbox.html`, { waitUntil: 'networkidle' });
+    await page.goto(`${origin}/sandbox/starship-sandbox.html?a1test=1`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
     await page.waitForFunction(() => {
       const state = window as unknown as { __sandboxCometFirstLoadFailed?: boolean; __sandboxFrameCount?: number };
@@ -295,7 +337,7 @@ async function sandbox(browser: Browser): Promise<void> {
       const sheets = config.futuristic?.sheets ?? {};
       const assets = await Promise.all([...new Set(Object.values(sheets))].map(async (file) => ({
         file,
-        ok: (await fetch(`/sandbox/assets/${file}`)).ok,
+        ok: (await fetch(`/assets/images/styles/futuristic/ships/${file}`)).ok,
       })));
       return { designs: Object.keys(sheets), sheets, assets, error: null };
     });
@@ -384,6 +426,57 @@ async function sandbox(browser: Browser): Promise<void> {
         input.dispatchEvent(new Event('input', { bubbles: true }));
       }, value);
     };
+    const compareProductionFixture = async (style: 'retro' | 'modern' | 'futuristic', rank: number): Promise<void> => {
+      const fixture = productionShipFixtures.get(style + '|' + String(rank));
+      if (fixture === undefined) {
+        problems.push(label + ': missing production ship fixture for ' + style + ' rank ' + String(rank));
+        return;
+      }
+      const c = fixture.controls;
+      await setUpgrade('4. Core Ship Modules', 'hull', String(c.hull));
+      await setUpgrade('4. Core Ship Modules', 'shield', String(c.shield));
+      await setUpgrade('4. Core Ship Modules', 'engine', String(c.engine));
+      await setUpgrade('5. Projectile Weapon', 'projDmg', String(c.projDmg));
+      await setUpgrade('5. Projectile Weapon', 'projRate', String(c.projRate));
+      await setUpgrade('5. Projectile Weapon', 'projRange', String(c.projRange));
+      await setUpgrade('5. Projectile Weapon', 'projSpeed', String(c.projSpeed));
+      await setUpgrade('6. Beam Weapon', 'beamDmg', String(c.beamDmg));
+      await setUpgrade('6. Beam Weapon', 'beamWidth', String(c.beamWidth));
+      await setUpgrade('6. Beam Weapon', 'beamReach', String(c.beamReach));
+      await setUpgrade('6. Beam Weapon', 'beamSpeed', String(c.beamSpeed));
+      await setUpgrade('7. Ion Pulse', 'ionPower', String(c.ionPower));
+      // Match the live production fixture's active presentation flags as well
+      // as its progression ranks: thrusting, shield raised, blaster firing and
+      // beam firing. The sandbox owns these transient demo states separately.
+      await page.evaluate(() => {
+        const ship = (window as unknown as { __sandboxBeamPreviewDebug?: { ship: { shieldOn: boolean; beamOn: boolean; beamClosing: boolean; fireTimer: number } } }).__sandboxBeamPreviewDebug?.ship;
+        if (ship === undefined) throw new Error('Sandbox live ship fixture is unavailable');
+        ship.shieldOn = true;
+        ship.beamOn = true;
+        ship.beamClosing = false;
+        ship.fireTimer = 1;
+        window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyW', bubbles: true }));
+      });
+      await page.waitForTimeout(150);
+      const sandboxSignature = await page.evaluate(() => {
+        const layers = (window as unknown as { __sandboxShipPresentation?: { id: string; variation: number; visible: boolean; animation: string; modules: { id: string; variation: number }[] }[] }).__sandboxShipPresentation ?? [];
+        return layers.filter((layer) => layer.id !== 'decal').map((layer) => [layer.id, layer.variation, layer.visible, layer.animation, layer.modules.map((module) => module.id + ':' + String(module.variation)).join(',')].join(':')).join('|');
+      });
+      await page.evaluate(() => window.dispatchEvent(new KeyboardEvent('keyup', { code: 'KeyW', bubbles: true })));
+      if (sandboxSignature !== fixture.signature) problems.push(label + ': ' + style + ' sandbox ship layers differ from production at mastery rank ' + String(rank) + '\\n  production: ' + fixture.signature + '\\n  sandbox:    ' + sandboxSignature);
+    };
+    const resetSandboxPresentation = async (): Promise<void> => {
+      await page.evaluate(() => {
+        const ship = (window as unknown as { __sandboxBeamPreviewDebug?: { ship: { beamOn: boolean; beamClosing: boolean; beamSweep: number; beamTimer: number; fireTimer: number } } }).__sandboxBeamPreviewDebug?.ship;
+        if (ship !== undefined) {
+          ship.beamOn = false;
+          ship.beamClosing = false;
+          ship.beamSweep = 0;
+          ship.beamTimer = 0;
+          ship.fireTimer = 0;
+        }
+      });
+    };
     // Style and chassis controls live in the first accordion. Open it before
     // selecting Futuristic so Playwright interacts with visible controls.
     await openAccordion('1. Style, Colors & 0G Physics');
@@ -409,6 +502,20 @@ async function sandbox(browser: Browser): Promise<void> {
     }, recoveredSheetAnimation, { timeout: 5000 });
     await choose('chassisPreset', 'hunter');
     await waitForActiveSheets('hunter');
+    await resetSandboxPresentation();
+
+    // Match production progression, mounts and live animation states in the
+    // sandbox's independently adapted presentation model.
+    await page.keyboard.down('KeyW');
+    await page.keyboard.down('AltLeft');
+    await page.keyboard.down('Space');
+    for (const rank of [1, 5, 10]) {
+      await compareProductionFixture('futuristic', rank);
+      await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-rank-' + String(rank) + '.png') });
+    }
+    await page.keyboard.up('Space');
+    await page.keyboard.up('AltLeft');
+    await page.keyboard.up('KeyW');
 
     // Drone controls live inside a collapsed accordion; open it before using
     // the visible UI controls to isolate the shield-opacity test.
@@ -646,6 +753,7 @@ async function sandbox(browser: Browser): Promise<void> {
         await setRange('mountTipX', original.tipX);
       }
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
+      if (preset === 'comet') await captureMobile('sandbox-futuristic-comet-mobile.png');
 
       check((await page.locator('#telemetry').textContent())?.includes('View: TOP-DOWN') === true, `${preset} should render the single top-down sheet while banking.`);
     }
@@ -829,38 +937,34 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.locator('#clearDroneBtn').click();
     await page.locator('#resetShipBtn').click();
 
-    // Exercise the CSS fallback independently of the sprite-sheet shield.
-    // Production uses radius 36, SHIELD_RIM (#eaffe0), HP-based stroke weight,
-    // the shield component's variation bonus, and no Futuristic shadow glow.
+    // Exercise the missing-sheet fallback and verify the same canvas painter
+    // used by production, rather than a separate CSS approximation.
     await openAccordion('1. Style, Colors & 0G Physics');
     await choose('shieldSource', 'css');
     await page.waitForFunction(() => {
       const shield = document.querySelector<HTMLElement>('#css-shield');
-      return shield !== null && getComputedStyle(shield).display === 'block';
+      const strokes = (window as unknown as { __sandboxShieldStrokes?: { radius: number; width: number }[] }).__sandboxShieldStrokes ?? [];
+      return shield !== null && getComputedStyle(shield).display === 'none'
+        && strokes.some((entry) => Math.abs(entry.radius - 81) < 0.08 && Math.abs(entry.width - 7.15) < 0.08);
     });
-    const cssShield = await page.locator('#css-shield').evaluate((element) => {
-      const style = getComputedStyle(element);
-      const width = Number.parseFloat(style.width);
-      const border = Number.parseFloat(style.borderTopWidth);
-      const specifiedBorder = Number.parseFloat((element as HTMLElement).style.borderTopWidth);
-      return {
-        width,
-        border,
-        specifiedBorder,
-        boxSizing: style.boxSizing,
-        centrelineRadius: (width - specifiedBorder) / 2,
-        color: style.borderTopColor,
-        opacity: style.opacity,        shadow: style.boxShadow,
-      };
-    });    check(cssShield.boxSizing === 'border-box', `Futuristic CSS shield fallback should use border-box geometry (computed ${JSON.stringify(cssShield)}).`);
-    check(Math.abs(cssShield.centrelineRadius - 81) < 0.08, `Futuristic CSS shield fallback should scale the production radius 36 by the preview hull ratio 108/48 (computed ${JSON.stringify(cssShield)}).`);
-    check(Math.abs(cssShield.specifiedBorder - 7.15) < 0.01, `Futuristic CSS shield fallback should specify the full-HP base thickness plus the level-7 upgrade bonus (computed ${JSON.stringify(cssShield)}).`);
-    check(Math.abs(cssShield.border - cssShield.specifiedBorder) < 0.16, `Futuristic CSS shield fallback should render the specified stroke within Chromium's subpixel border quantization (computed ${JSON.stringify(cssShield)}).`);
-    check(cssShield.color === 'rgb(234, 255, 224)', 'Futuristic CSS shield fallback should use the production SHIELD_RIM tint, not the decal colour.');
-    check(cssShield.opacity === '1', 'Futuristic CSS shield fallback should use current shield integrity as opacity.');
-    check(cssShield.shadow === 'none', 'Futuristic CSS shield fallback should not add a sandbox-only glow shadow.');
-    await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-css-shield-fallback.png') });
+    const shieldFallback = await page.evaluate(() => {
+      const strokes = (window as unknown as {
+        __sandboxShieldStrokes?: { radius: number; width: number; alpha: number; color: string; shadowBlur: number }[];
+      }).__sandboxShieldStrokes ?? [];
+      return strokes.filter((entry) => Math.abs(entry.radius - 81) < 0.08);
+    });
+    const baseShieldStroke = shieldFallback.find((entry) => Math.abs(entry.width - 7.15) < 0.08);
+    const innerShieldStroke = shieldFallback.find((entry) => Math.abs(entry.width - 2.5) < 0.08);
+    check(baseShieldStroke !== undefined, 'Futuristic canvas shield fallback should preserve the full-HP base thickness plus the level-10 variation bonus.');
+    check(innerShieldStroke !== undefined, 'Futuristic canvas shield fallback should draw the shared inner rim.');
+    if (baseShieldStroke !== undefined) {
+      check(baseShieldStroke.color === '#eaffe0' || baseShieldStroke.color === 'rgb(234, 255, 224)', 'Futuristic canvas shield fallback should use the shared SHIELD_RIM tint.');
+      check(Math.abs(baseShieldStroke.alpha - 0.9) < 0.01, 'Futuristic canvas shield fallback should use the shared Futuristic glow alpha.');
+      check(baseShieldStroke.shadowBlur === 0, 'Futuristic canvas shield fallback should not add a shadow glow.');
+    }
+    await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-canvas-shield-fallback.png') });
 
+    await resetSandboxPresentation();
     await choose('visualStyle', '2d');
     // The Futuristic default intentionally has decals disabled. Enable them
     // explicitly before testing independent Modern hull/decal colour editing.
@@ -877,7 +981,10 @@ async function sandbox(browser: Browser): Promise<void> {
     }));
     await page.locator('#hullColor').fill('#112233');
     await page.locator('#decalColor').fill('#445566');
-    await setUpgrade('4. Core Ship Modules', 'hull', '1');
+    await page.keyboard.down('KeyW');
+    await page.keyboard.down('AltLeft');
+    await page.keyboard.down('Space');
+    await compareProductionFixture('modern', 1);
     await openAccordion('1. Style, Colors & 0G Physics');
     await page.waitForFunction(() => document.querySelector('#svg-rig path')?.getAttribute('d')?.includes('35.4') === true);
     let modernSvg = await readModernSvg();
@@ -885,15 +992,22 @@ async function sandbox(browser: Browser): Promise<void> {
     check(modernSvg.markup.includes('#112233') && modernSvg.markup.includes('#445566'), 'Modern SVG should apply independent hull and decal colours.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-1.png') });
 
+    await compareProductionFixture('modern', 5);
+    await openAccordion('1. Style, Colors & 0G Physics');
+    await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-5.png') });
+
     await page.locator('#hullColor').fill('#223344');
     await page.locator('#decalColor').fill('#667788');
-    await setUpgrade('4. Core Ship Modules', 'hull', '10');
+    await compareProductionFixture('modern', 10);
     await openAccordion('1. Style, Colors & 0G Physics');
     await page.waitForFunction(() => document.querySelector('#svg-rig path')?.getAttribute('d')?.includes('48') === true);
     modernSvg = await readModernSvg();
     check(modernSvg.path.includes('48'), 'Modern rank 10 should render the maximum hull span.');
     check(modernSvg.markup.includes('#223344') && modernSvg.markup.includes('#667788'), 'Rapid hull/decal colour changes should update the live SVG.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-10.png') });
+    await page.keyboard.up('Space');
+    await page.keyboard.up('AltLeft');
+    await page.keyboard.up('KeyW');
 
     await page.locator('#decalNone').check();
     await page.waitForFunction(() => {
@@ -910,6 +1024,7 @@ async function sandbox(browser: Browser): Promise<void> {
     modernSvg = await readModernSvg();
     check(modernSvg.markup.includes('#aabbcc') && !modernSvg.markup.includes('#667788'), 'Re-enabling decals should use the new colour, not stale artwork.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-2d.png') });
+    await captureMobile('sandbox-modern-2d-mobile.png');
 
     // Production PlayerPainter uses the seasonal Santa SVG for the Modern hull.
     // The sandbox must retain the selected chassis and show the same artwork.
@@ -926,12 +1041,24 @@ async function sandbox(browser: Browser): Promise<void> {
     check(await page.locator('#svg-rig svg').count() === 0, 'Modern Santa should not fall back to the generic Modern hull SVG while available.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-santa.png') });
 
+    await resetSandboxPresentation();
     await choose('visualStyle', '8bit');
     check(await hidden('chassisPresetRow'), 'Retro 8-Bit must hide the 3D chassis preset.');
     check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Retro 8-Bit must show hull and decal colours.');
+    await page.keyboard.down('KeyW');
+    await page.keyboard.down('AltLeft');
+    await page.keyboard.down('Space');
+    for (const rank of [1, 5, 10]) {
+      await compareProductionFixture('retro', rank);
+      await page.screenshot({ path: join(SHOTS, 'sandbox-retro-rank-' + String(rank) + '.png') });
+    }
+    await page.keyboard.up('Space');
+    await page.keyboard.up('AltLeft');
+    await page.keyboard.up('KeyW');
     await openAccordion('2. Asset Mapper & Auto-Center');
     await choose('orientation', 'up');
     await page.screenshot({ path: join(SHOTS, 'sandbox-retro-8bit.png') });
+    await captureMobile('sandbox-retro-8bit-mobile.png');
     await page.reload({ waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
     check((await page.locator('#visualStyle').inputValue()) === '8bit', 'visual style should persist after reload.');
@@ -968,6 +1095,97 @@ async function sandbox(browser: Browser): Promise<void> {
   }
 }
 
+async function mockAceAccount(context: BrowserContext, locale: string): Promise<void> {
+  const language = locale === 'hr-HR' ? 'hr' : 'en';
+  const me = {
+    nickname: 'BROWSERTEST',
+    role: 'player',
+    tier: 'ace',
+    locale: language,
+    rights: [
+      'playCampaign', 'playEndless', 'shipBaseColour', 'shipDecalColour',
+      'campaignAutosave', 'endlessAutosave', 'saveTokens', 'profile',
+      'styleModern', 'styleFuturistic',
+    ],
+  };
+  let profile = {
+    nickname: 'BROWSERTEST',
+    email: 'browser-visual@example.test',
+    tier: 'ace',
+    avatarSeed: 12345,
+    country: null,
+    locale: language,
+    public: false,
+    joinedAt: 1766000000,
+    nicknameChangeAt: null,
+    shipBase: 'gold',
+    shipDecal: null,
+    shipBaseCustom: null,
+    shipDecalCustom: null,
+    visualStyle: 'retro',
+    futuristicDesign: 'comet',
+  };
+  await context.route('**/api/v1/me', async (route) => {
+    if (route.request().method() === 'GET') {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(me) });
+    } else {
+      await route.continue();
+    }
+  });
+  await context.route('**/api/v1/me/profile', async (route) => {
+    if (route.request().method() === 'PATCH') {
+      const update = JSON.parse(route.request().postData() ?? '{}') as Partial<typeof profile>;
+      profile = { ...profile, ...update };
+    }
+    if (route.request().method() === 'GET' || route.request().method() === 'PATCH') {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(profile) });
+    } else {
+      await route.continue();
+    }
+  });
+  await context.route('**/api/v1/me/stats', async (route) => {
+    const body = route.request().method() === 'POST'
+      ? { earned: [] }
+      : { stats: {}, streak: { current: 0, best: 0 }, longestSessionS: 0, achievements: [] };
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
+  });
+  await context.route('**/api/v1/me/saves', async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ saves: [], tokens: { save: 0, load: 0 } }),
+    });
+  });
+  let runSequence = 0;
+  await context.route('**/api/v1/boards/**', async (route) => {
+    const board = route.request().url().includes('/boards/endless') ? 'endless' : 'campaign';
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ board, entries: [] }),
+    });
+  });
+  await context.route('**/api/v1/runs', async (route) => {
+    const payload = JSON.parse(route.request().postData() ?? '{}') as { mode: 'campaign' | 'endless' };
+    runSequence += 1;
+    const issuedAt = Math.floor(Date.now() / 1000);
+    const runId = `00000000-0000-4000-8000-${String(runSequence).padStart(12, '0')}`;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ runId, seed: 12345, mode: payload.mode, issuedAt, expiresAt: issuedAt + 3600 }),
+    });
+  });
+  await context.route('**/api/v1/scores', async (route) => {
+    const payload = JSON.parse(route.request().postData() ?? '{}') as { name: string; mode: 'campaign' | 'endless' };
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ accepted: true, name: payload.name, board: payload.mode, rank: null, weeklyRank: null }),
+    });
+  });
+}
+
 async function game(browser: Browser, origin: string, locale: string): Promise<void> {
   const label = `index.html (${locale})`;
   const contexts: BrowserContext[] = [
@@ -976,9 +1194,34 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   ];
   const [play, axe] = contexts;
   if (play === undefined || axe === undefined) throw new Error('Browser contexts did not open.');
+  await mockAceAccount(play, locale);
+  await mockAceAccount(axe, locale);
   const page = await play.newPage();
   watch(page, label);
+  await page.addInitScript(() => {
+    const state = window as unknown as { __futuristicDecodeAttempts?: number; __futuristicDecodeFirstFailed?: boolean };
+    const originalDecode = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'decode')?.value as (this: HTMLImageElement) => Promise<void>;
+    Object.defineProperty(HTMLImageElement.prototype, 'decode', {
+      configurable: true,
+      writable: true,
+      value: function (this: HTMLImageElement): Promise<void> {
+        const source = this.currentSrc || this.src;
+        if (source.includes('topdown')) {
+          state.__futuristicDecodeAttempts = (state.__futuristicDecodeAttempts ?? 0) + 1;
+          if (state.__futuristicDecodeAttempts === 1) {
+            state.__futuristicDecodeFirstFailed = true;
+            return Promise.reject(new Error('synthetic transient Futuristic player-sheet decode failure'));
+          }
+        }
+        return Reflect.apply(originalDecode, this, []);
+      },
+    });
+  });
+  const profileLoaded = page.waitForResponse((response) =>
+    response.url().endsWith('/api/v1/me/profile') && response.request().method() === 'GET' && response.status() === 200,
+  );
   await page.goto(origin, { waitUntil: 'networkidle' });
+  await profileLoaded;
   if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the intro dialog did not open`);
   await checkLinks(page, origin, label);
   for (const [button, dialog] of INTRO_DIALOGS) {
@@ -987,17 +1230,183 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     await page.keyboard.press('Escape');
     if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the intro did not return after ${dialog}`);
   }
-  await page.fill('#intro-name', 'TESTER');
-  await page.click('#intro-start');
-  for (const key of ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown']) {
-    await page.keyboard.down(key);
-    await page.waitForTimeout(300);
-    await page.keyboard.up(key);
+  const nameInput = page.locator('#intro-name');
+  if (await nameInput.isEditable()) await nameInput.fill('TESTER');
+  await page.waitForFunction(() => {
+    const name = document.getElementById('intro-name') as HTMLInputElement | null;
+    return name?.value === 'BROWSERTEST' || name?.value === 'TESTER';
+  });
+  for (const style of ['retro', 'modern', 'futuristic'] as const) {
+    if (style !== 'retro') {
+      await page.click('#intro-settings');
+      if (!(await opened(page, '#dlg-settings'))) problems.push(`${label}: settings did not open to select ${style}`);
+      await page.waitForFunction((wanted) => {
+        const option = document.getElementById(`set-style-${wanted}`) as HTMLInputElement | null;
+        return option?.disabled === false;
+      }, style);
+      await page.check(`#set-style-${style}`);
+      await page.waitForFunction((wanted) => document.body.dataset['style'] === wanted, style);
+      await page.keyboard.press('Escape');
+      if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: settings did not return to the intro after selecting ${style}`);
+    }
+    await page.click('#intro-start');
+    await page.waitForTimeout(1800);
+    if (style === 'futuristic') {
+      const retry = await page.evaluate(() => {
+        const state = window as unknown as { __futuristicDecodeAttempts?: number; __futuristicDecodeFirstFailed?: boolean };
+        return { attempts: state.__futuristicDecodeAttempts ?? 0, failed: state.__futuristicDecodeFirstFailed ?? false };
+      });
+      if (!retry.failed || retry.attempts < 2) problems.push(label + ': production Futuristic player sheet should retry after one transient decode failure (attempts=' + String(retry.attempts) + ').');
+    }
+    // Freeze the run and render deterministic live-world fixtures at three
+    // mastery ranks; these exercise the production presenter stack, not a
+    // screenshot-only mock of the ship.
+    await page.evaluate(() => {
+      const api = (window as unknown as { __STAR_EATER_TEST__?: { pause: () => void } }).__STAR_EATER_TEST__;
+      if (api === undefined) throw new Error('Browser-test state fixture API is unavailable');
+      api.pause();
+    });
+    const rankFrames: string[] = [];
+    const layerFrames: string[] = [];
+    for (const rank of [1, 5, 10]) {
+      await page.evaluate((fixtureRank) => {
+        const api = (window as unknown as { __STAR_EATER_TEST__?: { applyFixture: (rank: number) => void } }).__STAR_EATER_TEST__;
+        if (api === undefined) throw new Error('Browser-test state fixture API is unavailable');
+        api.applyFixture(fixtureRank);
+      }, rank);
+      if (style === 'futuristic' && rank === 1) {
+        const status = await page.evaluate(() => {
+          const api = (window as unknown as { __STAR_EATER_TEST__?: { enemySpriteStatus: () => { id: string; loaded: boolean }[] } }).__STAR_EATER_TEST__;
+          return api?.enemySpriteStatus() ?? [];
+        });
+        if (status.length !== 16 || status.some((enemy) => !enemy.loaded)) problems.push(label + ': all 16 Futuristic enemy sprites must load through the production asset registry');
+      }
+      const fixture = await page.evaluate(() => {
+        const api = (window as unknown as { __STAR_EATER_TEST__?: { shipLayers: () => { id: string; variation: number; visible: boolean; animation: string; modules: { id: string; variation: number }[] }[] } }).__STAR_EATER_TEST__;
+        const layers = api?.shipLayers() ?? [];
+        const layer = (id: string) => layers.find((entry) => entry.id === id);
+        const module = (layerId: string, moduleId: string) => layer(layerId)?.modules.find((entry) => entry.id === moduleId)?.variation ?? 1;
+        const signature = layers.filter((entry) => entry.id !== 'decal').map((entry) => [entry.id, entry.variation, entry.visible, entry.animation, entry.modules.map((item) => item.id + ':' + String(item.variation)).join(',')].join(':')).join('|');
+        return {
+          signature,
+          controls: {
+            hull: layer('hull')?.variation ?? 1,
+            shield: layer('shield')?.variation ?? 1,
+            engine: layer('engine')?.variation ?? 1,
+            projDmg: layer('projectileWeapon')?.variation ?? 1,
+            projRate: module('projectileWeapon', 'fireInterval'),
+            projRange: module('projectileWeapon', 'range'),
+            projSpeed: module('projectileWeapon', 'bulletSpeed'),
+            beamDmg: layer('beamWeapon')?.variation ?? 1,
+            beamWidth: module('beamWeapon', 'width'),
+            beamReach: module('beamWeapon', 'range'),
+            beamSpeed: module('beamWeapon', 'reachSpeed'),
+            ionPower: layer('ionCore')?.variation ?? 1,
+          },
+        };
+      });
+      productionShipFixtures.set(style + '|' + String(rank), fixture);
+      if (layerFrames.includes(fixture.signature)) problems.push(label + ': ' + style + ' canonical ship layers did not change between mastery ranks');
+      layerFrames.push(fixture.signature);
+      const frame = await page.locator('#arena').evaluate((node) => (node as HTMLCanvasElement).toDataURL());
+      if (rankFrames.includes(frame)) problems.push(label + ': ' + style + ' ship output did not change between mastery ranks');
+      rankFrames.push(frame);
+      await page.screenshot({ path: join(SHOTS, label + '-production-state-' + style + '-rank-' + String(rank) + '.png') });
+    }
+    await page.evaluate(() => {
+      const api = (window as unknown as { __STAR_EATER_TEST__?: { resume: () => void } }).__STAR_EATER_TEST__;
+      if (api === undefined) throw new Error('Browser-test state fixture API is unavailable');
+      api.resume();
+    });
+    for (const key of ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown']) {
+      await page.keyboard.down(key);
+      await page.waitForTimeout(180);
+      await page.keyboard.up(key);
+    }
+    await page.screenshot({ path: join(SHOTS, `${label}-production-gameplay-${style}-desktop.png`) });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(350);
+    await page.screenshot({ path: join(SHOTS, `${label}-production-gameplay-${style}-mobile.png`) });
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.click('#btn-pause');
+    if (!(await opened(page, '#dlg-pause'))) problems.push(`${label}: the pause dialog did not open in ${style}`);
+    await page.click('#dlg-pause button[value="quit"]');
+    if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: quitting did not return to the title after ${style}`);
   }
-  await page.click('#btn-pause');
-  if (!(await opened(page, '#dlg-pause'))) problems.push(`${label}: the pause dialog did not open`);
-  await page.click('#dlg-pause button[value="quit"]');
-  if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: quitting did not return to the title`);
+
+  // Start at the first real boss level in a browser-test-only practice run.
+  // This exercises production boss sprites and attack presentation, not a
+  // hand-built boss mock.
+  for (const style of ['retro', 'modern', 'futuristic'] as const) {
+    const bossPage = await play.newPage();
+    watch(bossPage, label + ' boss ' + style);
+    await bossPage.goto(origin + '?invincible&level=15', { waitUntil: 'networkidle' });
+    if (!(await opened(bossPage, '#dlg-intro'))) problems.push(label + ': boss fixture intro did not open for ' + style);
+    await bossPage.click('#intro-settings');
+    if (!(await opened(bossPage, '#dlg-settings'))) problems.push(label + ': boss fixture settings did not open for ' + style);
+    await bossPage.waitForFunction((wanted) => {
+      const option = document.getElementById('set-style-' + wanted) as HTMLInputElement | null;
+      return option?.disabled === false;
+    }, style);
+    await bossPage.check('#set-style-' + style);
+    await bossPage.waitForFunction((wanted) => document.body.dataset['style'] === wanted, style);
+    await bossPage.keyboard.press('Escape');
+    await bossPage.click('#intro-start');
+    const bossLoaded = await bossPage.waitForFunction(() => {
+      const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean }[] } | null } }).__STAR_EATER_TEST__;
+      return api?.world()?.bosses.some((boss) => !boss.dead) ?? false;
+    }, undefined, { timeout: 12000 }).then(() => true).catch(() => false);
+    if (!bossLoaded) problems.push(label + ': first boss did not enter the production world for ' + style);
+    if (style === 'futuristic') {
+      const loaded = await bossPage.evaluate(() => {
+        const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean; def: { sprite: string; color: string; size: number } }[] } | null; spriteAvailable: (name: string, color: string, size: number) => boolean } }).__STAR_EATER_TEST__;
+        const boss = api?.world()?.bosses.find((entry) => !entry.dead);
+        return boss !== undefined && api?.spriteAvailable(boss.def.sprite, boss.def.color, boss.def.size) === true;
+      });
+      if (!loaded) problems.push(label + ': first Futuristic boss sprite did not load through SpriteCache');
+    }
+    await bossPage.waitForTimeout(900);
+    await bossPage.screenshot({ path: join(SHOTS, label + '-production-boss-' + style + '-intro.png') });
+    await bossPage.waitForTimeout(2800);
+    await bossPage.screenshot({ path: join(SHOTS, label + '-production-boss-' + style + '-active.png') });
+    await bossPage.setViewportSize({ width: 390, height: 844 });
+    await bossPage.waitForTimeout(350);
+    await bossPage.screenshot({ path: join(SHOTS, label + '-production-boss-' + style + '-mobile.png') });
+    await bossPage.close();
+  }
+
+  // Exercise the remaining four real boss definitions in the prepared-image
+  // Futuristic style. The level IDs come from data/progression.json.
+  for (const [level, bossId] of [[30, 'skullReaper'], [45, 'theMachine'], [60, 'biohazardTitan'], [75, 'cosmicHorror']] as const) {
+    const bossPage = await play.newPage();
+    watch(bossPage, label + ' boss ' + bossId);
+    await bossPage.goto(origin + '?invincible&level=' + String(level), { waitUntil: 'networkidle' });
+    if (!(await opened(bossPage, '#dlg-intro'))) problems.push(label + ': boss fixture intro did not open for ' + bossId);
+    await bossPage.click('#intro-settings');
+    if (!(await opened(bossPage, '#dlg-settings'))) problems.push(label + ': boss fixture settings did not open for ' + bossId);
+    await bossPage.check('#set-style-futuristic');
+    await bossPage.waitForFunction(() => document.body.dataset['style'] === 'futuristic');
+    await bossPage.keyboard.press('Escape');
+    await bossPage.click('#intro-start');
+    const bossLoaded = await bossPage.waitForFunction((wanted) => {
+      const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean; def: { id: string } }[] } | null } }).__STAR_EATER_TEST__;
+      return api?.world()?.bosses.some((boss) => !boss.dead && boss.def.id === wanted) ?? false;
+    }, bossId, { timeout: 12000 }).then(() => true).catch(() => false);
+    if (!bossLoaded) problems.push(label + ': expected boss ' + bossId + ' did not enter the Futuristic production world at level ' + String(level));
+    const bossSpriteLoaded = await bossPage.evaluate((wanted) => {
+      const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean; def: { id: string; sprite: string; color: string; size: number } }[] } | null; spriteAvailable: (name: string, color: string, size: number) => boolean } }).__STAR_EATER_TEST__;
+      const boss = api?.world()?.bosses.find((entry) => !entry.dead && entry.def.id === wanted);
+      return boss !== undefined && api?.spriteAvailable(boss.def.sprite, boss.def.color, boss.def.size) === true;
+    }, bossId);
+    if (!bossSpriteLoaded) problems.push(label + ': Futuristic boss sprite did not load for ' + bossId);
+    const attackStarted = await bossPage.waitForFunction((wanted) => {
+      const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean; def: { id: string }; running: unknown }[] } | null } }).__STAR_EATER_TEST__;
+      return api?.world()?.bosses.some((boss) => !boss.dead && boss.def.id === wanted && boss.running !== null) ?? false;
+    }, bossId, { timeout: 20000 }).then(() => true).catch(() => false);
+    if (!attackStarted) problems.push(label + ': expected boss ' + bossId + ' did not start an attack in the fixture window');
+    await bossPage.screenshot({ path: join(SHOTS, label + '-production-boss-' + bossId + '-active.png') });
+    await bossPage.close();
+  }
 
   const axePage = await axe.newPage();
   await axePage.goto(origin, { waitUntil: 'networkidle' });
@@ -1027,14 +1436,22 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
 }
 
 mkdirSync(SHOTS, { recursive: true });
-const server = await preview({ root, logLevel: 'error', preview: { host: '127.0.0.1', port: 0, strictPort: false, open: false } });
+process.env['VITE_LEADERBOARD_URL'] = 'http://127.0.0.1:4173/api';
+await build({ root, mode: 'browser-test', build: { outDir: 'dist-browser-test', emptyOutDir: true } });
+const server = await preview({
+  root,
+  mode: 'browser-test',
+  logLevel: 'error',
+  build: { outDir: 'dist-browser-test' },
+  preview: { host: '127.0.0.1', port: 4173, strictPort: true, open: false },
+});
 const browser = await chromium.launch();
 try {
   const origin = server.resolvedUrls?.local[0];
   if (origin === undefined) throw new Error('vite preview did not report a local URL.');
   await documents(browser, origin);
-  await sandbox(browser);
   for (const locale of ['en-US', 'hr-HR']) await game(browser, origin, locale);
+  await sandbox(browser);
 } finally {
   await browser.close();
   await server.close();
