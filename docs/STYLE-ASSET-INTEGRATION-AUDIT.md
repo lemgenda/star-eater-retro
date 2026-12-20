@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD013 MD060 -->
+
 # Style Asset Integration Audit
 
 Audit baseline: `main` at `143505ac95e463d34bdad6d2da465c3310fc9c5e`.
