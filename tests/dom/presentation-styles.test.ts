@@ -98,6 +98,15 @@ describe('asset registry', () => {
       });
     expect(collectableIds).toHaveLength(25);
     expect([...futuristic].sort()).toEqual([...bossAndEnemyIds, ...collectableIds].sort());
+
+    // Every collectable currently referenced by game rules must have a matching
+    // prepared Futuristic sprite. Two additional files are retained as unused art.
+    const game = JSON.parse(readFileSync(join(ROOT, 'data', 'game.json'), 'utf8')) as {
+      collectables: { kinds: Record<string, { sprite: string }> };
+    };
+    const configuredCollectables = Object.values(game.collectables.kinds).map((kind) => kind.sprite);
+    expect(configuredCollectables).toHaveLength(23);
+    expect(configuredCollectables.every((id) => futuristic.includes(id)), 'configured collectable sprites').toBe(true);
   });
 
   it('keeps Modern free of prepared raster sprites and resolves its objects to vector base art', async () => {
