@@ -58,8 +58,8 @@ Update the manifest in the same commit as any asset change.
 | active       | 318   | Loaded and shown or played                |
 | referenced   | 33    | Referenced assets not yet runtime-rendered |
 | duplicate    | 1     | `hud-top-star.svg` |
-| unused       | 17    | Two existing unused assets plus 15 Futuristic backgrounds not referenced by current runtime |
-| needs_review | 63    | Remaining Futuristic assets pending runtime mapping |
+| unused       | 22    | Two existing unused assets, 15 legacy Futuristic backgrounds and five superseded Futuristic VFX paths |
+| needs_review | 58    | Remaining Futuristic assets pending runtime mapping |
 
 | Licence       | Files | Note                                                   |
 | ------------- | ----- | ------------------------------------------------------ |
