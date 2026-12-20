@@ -8368,7 +8368,7 @@
       "mediaType": "image/jpeg",
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
-      "description": "Futuristic style asset in background/tiled: background layer central tile.",
+      "description": "Legacy Futuristic background asset retained for reference; not consumed by the current production or sandbox background compositor.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -8380,7 +8380,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -8391,7 +8391,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy non-WebP background retained in the repository. No production or sandbox references were found; the current Futuristic compositor uses the 25 active WebP tile layers and two spawnable-object atlases. Do not delete without owner review."
     },
     {
       "id": "asset.images-styles-futuristic-background-tiled-background-layer-extension-tile-01-webp",
@@ -8921,7 +8921,7 @@
       "mediaType": "image/jpeg",
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
-      "description": "Futuristic style asset in background/tiled: background layer extension tile1.",
+      "description": "Legacy Futuristic background asset retained for reference; not consumed by the current production or sandbox background compositor.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -8933,7 +8933,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -8944,7 +8944,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy non-WebP background retained in the repository. No production or sandbox references were found; the current Futuristic compositor uses the 25 active WebP tile layers and two spawnable-object atlases. Do not delete without owner review."
     },
     {
       "id": "futuristic.background-tiled-background-layer-extension-tile2",
@@ -8954,7 +8954,7 @@
       "mediaType": "image/jpeg",
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
-      "description": "Futuristic style asset in background/tiled: background layer extension tile2.",
+      "description": "Legacy Futuristic background asset retained for reference; not consumed by the current production or sandbox background compositor.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -8966,7 +8966,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -8977,7 +8977,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy non-WebP background retained in the repository. No production or sandbox references were found; the current Futuristic compositor uses the 25 active WebP tile layers and two spawnable-object atlases. Do not delete without owner review."
     },
     {
       "id": "futuristic.background-tiled-background-layer-extension-tile3",
@@ -8987,7 +8987,7 @@
       "mediaType": "image/jpeg",
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
-      "description": "Futuristic style asset in background/tiled: background layer extension tile3.",
+      "description": "Legacy Futuristic background asset retained for reference; not consumed by the current production or sandbox background compositor.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -8999,7 +8999,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -9010,7 +9010,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy non-WebP background retained in the repository. No production or sandbox references were found; the current Futuristic compositor uses the 25 active WebP tile layers and two spawnable-object atlases. Do not delete without owner review."
     },
     {
       "id": "futuristic.background-tiled-background-layer-extension-tile4",
@@ -9020,7 +9020,7 @@
       "mediaType": "image/jpeg",
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
-      "description": "Futuristic style asset in background/tiled: background layer extension tile4.",
+      "description": "Legacy Futuristic background asset retained for reference; not consumed by the current production or sandbox background compositor.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -9032,7 +9032,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -9043,7 +9043,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy non-WebP background retained in the repository. No production or sandbox references were found; the current Futuristic compositor uses the 25 active WebP tile layers and two spawnable-object atlases. Do not delete without owner review."
     },
     {
       "id": "asset.images-styles-futuristic-background-tiled-paralax-layer-gas-tile01-webp",
@@ -9373,7 +9373,7 @@
       "mediaType": "image/png",
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
-      "description": "Futuristic style asset in background/tiled: paralax layer planets tile1.",
+      "description": "Legacy Futuristic background asset retained for reference; not consumed by the current production or sandbox background compositor.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -9385,7 +9385,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -9396,7 +9396,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy non-WebP background retained in the repository. No production or sandbox references were found; the current Futuristic compositor uses the 25 active WebP tile layers and two spawnable-object atlases. Do not delete without owner review."
     },
     {
       "id": "futuristic.background-tiled-paralax-layer-planets-tile2",
@@ -9406,7 +9406,7 @@
       "mediaType": "image/png",
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
-      "description": "Futuristic style asset in background/tiled: paralax layer planets tile2.",
+      "description": "Legacy Futuristic background asset retained for reference; not consumed by the current production or sandbox background compositor.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -9418,7 +9418,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -9429,7 +9429,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy non-WebP background retained in the repository. No production or sandbox references were found; the current Futuristic compositor uses the 25 active WebP tile layers and two spawnable-object atlases. Do not delete without owner review."
     },
     {
       "id": "asset.images-styles-futuristic-background-tiled-paralax-layer-stars-tile01-webp",
@@ -9599,7 +9599,7 @@
       "mediaType": "image/png",
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
-      "description": "Futuristic style asset in background/tiled: paralax layer stars tile1.",
+      "description": "Legacy Futuristic background asset retained for reference; not consumed by the current production or sandbox background compositor.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -9611,7 +9611,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -9622,7 +9622,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy non-WebP background retained in the repository. No production or sandbox references were found; the current Futuristic compositor uses the 25 active WebP tile layers and two spawnable-object atlases. Do not delete without owner review."
     },
     {
       "id": "futuristic.background-tiled-paralax-layer-stars-tile2",
@@ -9632,7 +9632,7 @@
       "mediaType": "image/png",
       "category": "backgrounds-and-environments",
       "subcategory": "background/tiled",
-      "description": "Futuristic style asset in background/tiled: paralax layer stars tile2.",
+      "description": "Legacy Futuristic background asset retained for reference; not consumed by the current production or sandbox background compositor.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -9644,7 +9644,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -9655,7 +9655,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy non-WebP background retained in the repository. No production or sandbox references were found; the current Futuristic compositor uses the 25 active WebP tile layers and two spawnable-object atlases. Do not delete without owner review."
     },
     {
       "id": "futuristic.background-untiled-background-map-desaturated",
@@ -9665,7 +9665,7 @@
       "mediaType": "image/jpeg",
       "category": "backgrounds-and-environments",
       "subcategory": "background/untiled",
-      "description": "Futuristic style asset in background/untiled: background map desaturated.",
+      "description": "Legacy Futuristic background asset retained for reference; not consumed by the current production or sandbox background compositor.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -9677,7 +9677,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -9688,7 +9688,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy non-WebP background retained in the repository. No production or sandbox references were found; the current Futuristic compositor uses the 25 active WebP tile layers and two spawnable-object atlases. Do not delete without owner review."
     },
     {
       "id": "futuristic.background-untiled-background-map-galaxy",
@@ -9698,7 +9698,7 @@
       "mediaType": "image/jpeg",
       "category": "backgrounds-and-environments",
       "subcategory": "background/untiled",
-      "description": "Futuristic style asset in background/untiled: background map galaxy.",
+      "description": "Legacy Futuristic background asset retained for reference; not consumed by the current production or sandbox background compositor.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -9710,7 +9710,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -9721,7 +9721,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy non-WebP background retained in the repository. No production or sandbox references were found; the current Futuristic compositor uses the 25 active WebP tile layers and two spawnable-object atlases. Do not delete without owner review."
     },
     {
       "id": "futuristic.background-untiled-background-map-space",
@@ -9731,7 +9731,7 @@
       "mediaType": "image/jpeg",
       "category": "backgrounds-and-environments",
       "subcategory": "background/untiled",
-      "description": "Futuristic style asset in background/untiled: background map space.",
+      "description": "Legacy Futuristic background asset retained for reference; not consumed by the current production or sandbox background compositor.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -9743,7 +9743,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -9754,7 +9754,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy non-WebP background retained in the repository. No production or sandbox references were found; the current Futuristic compositor uses the 25 active WebP tile layers and two spawnable-object atlases. Do not delete without owner review."
     },
     {
       "id": "futuristic.background-untiled-background-planet-orbit-top",
@@ -9764,7 +9764,7 @@
       "mediaType": "image/jpeg",
       "category": "backgrounds-and-environments",
       "subcategory": "background/untiled",
-      "description": "Futuristic style asset in background/untiled: background planet orbit top.",
+      "description": "Legacy Futuristic background asset retained for reference; not consumed by the current production or sandbox background compositor.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -9776,7 +9776,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -9787,7 +9787,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy non-WebP background retained in the repository. No production or sandbox references were found; the current Futuristic compositor uses the 25 active WebP tile layers and two spawnable-object atlases. Do not delete without owner review."
     },
     {
       "id": "futuristic.background-untiled-background-planet-orbit",
@@ -9797,7 +9797,7 @@
       "mediaType": "image/jpeg",
       "category": "backgrounds-and-environments",
       "subcategory": "background/untiled",
-      "description": "Futuristic style asset in background/untiled: background planet orbit.",
+      "description": "Legacy Futuristic background asset retained for reference; not consumed by the current production or sandbox background compositor.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -9809,7 +9809,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -9820,7 +9820,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy non-WebP background retained in the repository. No production or sandbox references were found; the current Futuristic compositor uses the 25 active WebP tile layers and two spawnable-object atlases. Do not delete without owner review."
     },
     {
       "id": "futuristic.background-untiled-background-planets-close",
@@ -9830,7 +9830,7 @@
       "mediaType": "image/jpeg",
       "category": "backgrounds-and-environments",
       "subcategory": "background/untiled",
-      "description": "Futuristic style asset in background/untiled: background planets close.",
+      "description": "Legacy Futuristic background asset retained for reference; not consumed by the current production or sandbox background compositor.",
       "dimensions": null,
       "frameCount": null,
       "frameRate": null,
@@ -9842,7 +9842,7 @@
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [],
       "visualStyles": [
@@ -9853,7 +9853,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime usage, dimensions, frame layout, creator and licence have not yet been verified; owner review required."
+      "notes": "Legacy non-WebP background retained in the repository. No production or sandbox references were found; the current Futuristic compositor uses the 25 active WebP tile layers and two spawnable-object atlases. Do not delete without owner review."
     },
     {
       "id": "asset.images-styles-futuristic-collectables-alien-laser-webp",
