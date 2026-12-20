@@ -167,20 +167,20 @@ This catalogue is the authoritative inventory of pickup kinds currently register
 
 #### A1. Cross-style production/sandbox runtime audit — CURRENT TASK
 
-##### A1 current branch checkpoint — 2026-12-20
+##### A1 current repository and PR checkpoint — 2026-12-20
 
-The active branch is `feature/a1-runtime-audit`, head `bc8353ac721a56b55f32f3ebab4e6b22b32bb7ca`, tracked by draft PR [#171](https://github.com/lemgenda/star-eater-retro/pull/171). Exact-head push CI run [#50599365200](https://github.com/lemgenda/star-eater-retro/actions/runs/50599365200) completed successfully. This confirms the current automated checks only; it does not close A1.
+The live repository ref is `main` at `cad06fdd47573e71087057bfc48bbdbbcb38e337`. The current A1 work is tracked by open draft PR [#173](https://github.com/lemgenda/star-eater-retro/pull/173), branch `audit/a1-runtime-completion`, head `bf87d6ae39fa427f0fb978a51c406ce6c5a621f5`. GitHub reports the PR as non-mergeable/dirty against its recorded base SHA `15d6db5eb75117246982c6f7d2ea2389cff5853e`, which predates the current main head. Do not merge or treat prior green CI as validation of a reconciled exact head.
 
-The latest branch asset reconciliation supersedes the older 375-file / 99-Futuristic-file snapshots below: **462 tracked asset files**, including **156 nested Futuristic files**. The manifest contains 462 entries with exact path and byte-size parity (zero missing and zero stale paths). The Futuristic inventory currently classifies **27 assets active** and **129 needs-review**. The 129 review entries are not approved for runtime use merely because they are present in the manifest.
+The current main asset tree contains **479 tracked files under assets/** and the manifest contains **479 entries**. A recursive Git-tree comparison found zero missing paths and zero extra paths, but four Futuristic ion-burst WebP entries have stale byte sizes (total drift: 532,466 bytes); the separate repair is tracked in draft PR [#174](https://github.com/lemgenda/star-eater-retro/pull/174). The current Futuristic subtree contains **161 images**: **27 marked active** (six player/Xmas chassis sheets and 21 boss/enemy sprites) and **134 marked needs_review**. The active files total approximately **1.61 MiB**; the complete Futuristic subtree is approximately **32.63 MiB** in the Git tree. These status labels do not establish visual sign-off or licensing clearance.
 
-The remaining acceptance blockers are unchanged:
-- Modern still routes ship modules, projectiles, beams, enemies, collectables and gameplay effects through Canvas2D; the approved Modern contract requires SVG/Iconify or CSS for objects/components and HTML/CSS for effects.
-- Retro production HUD and sandbox telemetry are still DOM overlays rather than canvas-first presentation; accessible semantic controls may remain DOM.
-- Futuristic prepared HUD atlases and the nested VFX/object assets are not comprehensively mapped to production and sandbox runtime states; projectile and collectable fallbacks remain.
-- Image metadata, frame geometry, transparency and provenance remain unverified for substantial parts of the Futuristic inventory. The active integrated image payload is still above the 1.5 MiB cap.
+The remaining acceptance blockers are:
+- Modern ship modules, projectiles, beams, enemies, collectables and gameplay effects still require a complete review against the owner-approved SVG/Iconify/CSS contract.
+- Retro production HUD and sandbox telemetry remain DOM overlays rather than canvas-first presentation; accessible semantic controls may remain DOM.
+- Futuristic prepared HUD atlases and nested VFX/object/collectable assets are not comprehensively mapped to production and sandbox runtime states; many objects still fall back to base SVGs.
+- Image metadata, frame geometry, transparency and provenance remain unverified for substantial parts of the Futuristic inventory.
 - Full production/sandbox state parity and browser-rendered visual evidence across representative viewports remain outstanding.
 
-Do not start A2 or merge PR #171 until these acceptance blockers are resolved and evidenced.
+Do not start A2 or merge PR #173 until these acceptance blockers are resolved and evidenced. Reconcile PR #173 against current main first.
 
 - [ ] Complete a cross-style audit of actual production and sandbox output for Retro, Modern and Futuristic. Shared helpers reduce divergence but do not prove every runtime path is equivalent.
   - [x] PR #100: guard that Retro, Modern and Futuristic mount tables currently share identical module/engine anchors. This is a geometry invariant guard only; not a full runtime parity audit.
