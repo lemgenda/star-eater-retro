@@ -4,6 +4,19 @@
  * narrower than the pixel font, so the root size grows by a quarter and
  * every rem-based size with it.
  */
+
+@import url("../../assets/images/styles/modern/collectables/collectables-icons.css") layer(components);
+@import url("../../assets/images/styles/modern/hud/hud.css") layer(components);
+@import url("../../assets/images/styles/modern/player-enemies/beam-shooter.css") layer(components);
+@import url("../../assets/images/styles/modern/player-enemies/biohazard-titan.css") layer(components);
+@import url("../../assets/images/styles/modern/player-enemies/cosmic-horror.css") layer(components);
+@import url("../../assets/images/styles/modern/player-enemies/destroyer.css") layer(components);
+@import url("../../assets/images/styles/modern/player-enemies/meteor-commander.css") layer(components);
+@import url("../../assets/images/styles/modern/player-enemies/rammer.css") layer(components);
+@import url("../../assets/images/styles/modern/player-enemies/shooter.css") layer(components);
+@import url("../../assets/images/styles/modern/player-enemies/skull-reaper.css") layer(components);
+@import url("../../assets/images/styles/modern/player-enemies/the-machine.css") layer(components);
+
 :root:has(> body[data-style="modern"]) {
   font-size: 125%;
 }
