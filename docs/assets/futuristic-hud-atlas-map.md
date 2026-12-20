@@ -83,7 +83,10 @@ names, keyboard operation and controls.
 
 Currently drawn behind semantic HUD elements:
 - Score, level, lives, stars, shield pool, hull pool, energy pool,
-  ammunition, missiles and mini-boss/stage frames.
+  ammunition, missiles and mini-boss/stage frames. Each frame is contained
+  within its item bounds without distorting its source aspect ratio; the
+  responsive HUD grid wraps telemetry into separate cells. Pool labels remain
+  in the DOM for assistive technology while the atlas supplies the visual icon.
 - Pause/play and sound controls in the topbar.
 - The large modal frame from `hud-dialogs.png`.
 
@@ -125,7 +128,7 @@ but still need pixel-boundary verification against the source PNG.
 ## Validation status
 
 Primary HUD frames, topbar controls and the large dialog frame are
-partially integrated. Responsive HUD and dialog crop validation remains
-in progress; the fills, cooldowns, power buttons and general UI controls
+partially integrated. Aspect-safe frame scaling and responsive telemetry
+wrapping are implemented; the latest browser validation is still in progress; the fills, cooldowns, power buttons and general UI controls
 are still open. Production/sandbox parity for the ship assets is tracked
 separately from these gameplay HUD atlases.
