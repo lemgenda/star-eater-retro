@@ -11,6 +11,7 @@ import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 import { AccountsError } from '../accounts/api-transport.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { SpriteCache } from '../render/sprite-cache.ts';
+import { syncHudIcons } from '../ui/modern-hud-icons.ts';
 
 export interface StylePresenterOptions {
   readonly sprites: Pick<SpriteCache, 'style' | 'load'>;
@@ -109,6 +110,7 @@ export class StylePresenter {
         this.#loaded = style;
       }
       this.#o.root.dataset['style'] = style;
+      syncHudIcons(this.#o.root, style);
       this.#o.shown?.(style);
     });
     this.#queue = next.catch((error: unknown) => {

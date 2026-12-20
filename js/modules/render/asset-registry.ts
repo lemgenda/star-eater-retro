@@ -23,6 +23,7 @@ const ENEMY_IDS = new Set(['beam-shooter', 'destroyer', 'rammer', 'shooter']);
 
 /** Translate a style asset's folder and filename into game-data sprite ids. */
 function logicalIds(path: string): readonly string[] {
+  if (path.includes('/hud/')) return [];
   const name = assetId(path);
   if (path.includes('/collectables/')) {
     return [`collectable-${name.replace(/_/gu, '-')}`];

@@ -6,10 +6,10 @@ import type { AudioPort } from '../audio/audio-port.ts';
 import type { Settings } from '../persistence/settings.ts';
 import { applyStaticText } from '../ui/dom.ts';
 import { pickLocale, setLocale, t } from '../ui/i18n.ts';
+import { setHudIcon } from '../ui/modern-hud-icons.ts';
+import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 
 // Literal paths, so Vite rewrites them to the hashed build assets.
-const SOUND_ON_ICON = new URL('../../../assets/images/branding/hud-controls-sound-on.svg', import.meta.url).href;
-const SOUND_OFF_ICON = new URL('../../../assets/images/branding/hud-controls-sound-off.svg', import.meta.url).href;
 
 export interface SettingsTargets {
   readonly audio: Pick<AudioPort, 'setVolume' | 'setMuted'>;
@@ -36,5 +36,6 @@ export function presentSettings(settings: Settings, targets: SettingsTargets): v
   document.body.classList.toggle('reduced-motion', settings.reducedMotion);
   targets.muteButton.setAttribute('aria-pressed', String(settings.muted));
   targets.muteButton.setAttribute('aria-label', t(settings.muted ? 'hud.unmute' : 'hud.mute'));
-  targets.muteIcon.src = settings.muted ? SOUND_OFF_ICON : SOUND_ON_ICON;
+  const style = (document.body.dataset['style'] as VisualStyleId | undefined) ?? settings.visualStyle;
+  setHudIcon(targets.muteIcon, settings.muted ? 'hud-controls-sound-off.svg' : 'hud-controls-sound-on.svg', style);
 }
