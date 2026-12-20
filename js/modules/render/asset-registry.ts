@@ -47,7 +47,7 @@ function futuristicLogicalSprites(files: Record<string, AssetLoader>): Record<st
   return Object.fromEntries(entries);
 }
 
-const FUTURISTIC_LOGICAL_SPRITES = futuristicLogicalSprites(futuristicShipFiles);
+const FUTURISTIC_LOGICAL_SPRITES = futuristicLogicalSprites({ ...futuristicShipFiles, ...futuristicCollectableFiles });
 
 export class AssetRegistry {
   readonly #base: ReadonlyMap<string, string>;
