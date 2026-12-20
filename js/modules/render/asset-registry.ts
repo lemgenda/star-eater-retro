@@ -103,9 +103,9 @@ function futuristicAssets(files: Record<string, AssetLoader>): Record<string, As
     if (segments[1] === 'enemies' && segments.length === 4) {
       const archetype = segments[2];
       const stem = assetId(file);
-      const prefix = `${archetype}-`;
-      if (stem.startsWith(prefix)) {
-        const variant = stem.slice(prefix.length);
+      const suffix = `-${archetype}`;
+      if (stem.endsWith(suffix)) {
+        const variant = stem.slice(0, -suffix.length);
         if (['blue', 'pink', 'silver', 'teal'].includes(variant)) mapped[`enemy-${archetype}-${variant}`] = load;
       }
     }
