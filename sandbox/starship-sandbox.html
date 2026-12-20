@@ -400,7 +400,7 @@ import { buildShipPresentation, FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/s
 import { centeredShipModuleMount, shipMountToArena } from '../shared/ship-mount-geometry.ts';
 import { distancePointToSegment, nearestBandEntry, nearestCircleEntry, nearestRectEntry, pointAlongSegment } from '../shared/beam-geometry.ts';
 import { buildModernShipSvg } from '../shared/modern-ship-svg.ts';
-import santaAvatarUrl from './assets/xmas/santa..svg?url';
+import santaAvatarUrl from '../assets/images/styles/modern/player-enemies/santa.svg?url';
 import { isSantaShipAvailable } from '../shared/seasonal-ships.ts';
 
 import { beamWeapon as drawBeamWeapon, drawBeamSegment as drawSharedBeamSegment, drawPlayerShot as drawSharedPlayerShot, engine as drawEngine, engineGlow as drawEngineGlow, ionCore as drawIonCore, ionPulseRing as drawIonPulseRing, projectileWeapon as drawProjectileWeapon, retroHull as drawRetroHull, shield as drawShipShield } from '../js/modules/render/ship-module-painter.ts';
@@ -1038,7 +1038,7 @@ function loadBundledAssets() {
         }
         console.error('Sandbox sprite sheet failed to load after retries', { name, attempts: loadAttempts });
       };
-      img.src = `./assets/${name}`;
+      img.src = `../assets/images/styles/futuristic/ships/${name}`;
     };
     load();
   });
