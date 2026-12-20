@@ -97,6 +97,14 @@ There are 62 shared Futuristic image paths with different Git blob SHAs. The exa
 - [x] Refreshed the A1 manifest, catalogue, usage map, gap report, licensing notes and handover counts from the 432-file A1 inventory.
 - [ ] The 62 shared changed image paths have not yet been individually approved; main remains the integration default.
 
+## Runtime reconciliation notes
+
+- `main:js/modules/render/asset-registry.ts` already derives the 21 enemy/boss logical IDs from the nested hull filenames. A1's additional 23 standard collectable aliases are still needed, but must be merged into the main implementation rather than replacing it.
+- Main's registry deliberately sets `modern: {}` to preserve the approved Modern SVG/CSS-only contract. A1 still registers the legacy 32-file Modern WebP pack; do not merge that registration.
+- Main's `SpriteCache` currently skips gameplay tinting for all Futuristic sprites. A1 skips tinting only for Futuristic style-owned sprites and still tints base fallbacks. Preserve main's current behavior unless a focused visual test proves base fallbacks need tinting.
+- Main's `data/ship-appearance.json` stores sheet paths relative to `ships/` (for example `player/comet_topdown.webp`); A1 stores paths with the `ships/` prefix. Main's sandbox adds that prefix when loading; A1's sandbox uses the configured path directly. Keep each data format paired with its corresponding sandbox loader when reconciling.
+- Main's specialized ship-sheet loader already resolves the same canonical `ships/player` and `ships/xmas` assets. Do not duplicate or relocate those files during the registry merge.
+
 ## Remaining work (not yet closed)
 
 - [ ] Audit every remaining main-only and A1-only path against runtime, sandbox, CSS, data manifests, tests, and docs references.
