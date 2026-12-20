@@ -445,7 +445,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a 
 | `assets/audio/design/ui-game-over.mp3` | not measured | 38.0 KiB | Not recorded | active | needs-licence |
 | `assets/audio/design/ui-game-over.opus` | not measured | 28.9 KiB | Not recorded | active | needs-licence |
 
-
 ## Newly inventoried owner-supplied assets (2026-12-20)
 
 The following files are present in the merged repository tree. Their measured byte sizes are recorded; dimensions, frame structure, transparency, runtime use, and provenance remain unverified.
