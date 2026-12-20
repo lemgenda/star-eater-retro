@@ -17,7 +17,7 @@ const ATLAS_URL = new URL(
  * Source rectangles measured against the 1024 × 1024 production atlas.
  * Keep these as source-pixel coordinates; the labeled sheet is never loaded.
  */
-export const FUTURISTIC_HUD_ATLAS = {
+const FUTURISTIC_HUD_ATLAS = {
   score: { x: 144, y: 804, width: 240, height: 78 },
   goldScore: { x: 636, y: 804, width: 244, height: 78 },
   level: { x: 108, y: 906, width: 312, height: 88 },
