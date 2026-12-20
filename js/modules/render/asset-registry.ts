@@ -23,21 +23,32 @@ export function assetId(path: string): string {
 const byId = <T>(entries: Record<string, T>): Map<string, T> =>
   new Map(Object.entries(entries).map(([path, value]) => [assetId(path), value]));
 
-/** The nested Futuristic ship files are mapped onto the logical IDs in data/*.json. */
+/** Futuristic ship and collectable files mapped onto logical IDs used by game data. */
 const futuristicShipFiles = import.meta.glob<string>(
   '../../../assets/images/styles/futuristic/ships/{bosses,enemies}/*/*.webp',
+  { query: '?url', import: 'default' },
+);
+const futuristicCollectableFiles = import.meta.glob<string>(
+  '../../../assets/images/styles/futuristic/collectables/*.webp',
   { query: '?url', import: 'default' },
 );
 
 function futuristicLogicalSprites(files: Record<string, AssetLoader>): Record<string, AssetLoader> {
   const entries: [string, AssetLoader][] = [];
   for (const [path, load] of Object.entries(files)) {
-    const boss = /\/ships\/bosses\/([^/]+)\/([^/]+)\.webp$/u.exec(path);
+    const collectable = /\\/collectables\\/([^/]+)\\.webp$/u.exec(path);
+    if (collectable !== null) {
+      const name = collectable[1];
+      if (name === undefined) throw new Error(`Unmapped Futuristic collectable path: ${path}`);
+      entries.push([`collectable-${name.replaceAll('_', '-')}.webp`, load]);
+      continue;
+    }
+    const boss = /\\/ships\\/bosses\\/([^/]+)\\/([^/]+)\\.webp$/u.exec(path);
     if (boss !== null && boss[1] === boss[2]) {
       entries.push([`boss-${boss[1]}.webp`, load]);
       continue;
     }
-    const enemy = /\/ships\/enemies\/([^/]+)\/(blue|pink|silver|teal)-(.+)\.webp$/u.exec(path);
+    const enemy = /\\/ships\\/enemies\\/([^/]+)\\/(blue|pink|silver|teal)-(.+)\\.webp$/u.exec(path);
     if (enemy !== null && enemy[1] === enemy[3]) {
       entries.push([`enemy-${enemy[1]}-${enemy[2]}.webp`, load]);
       continue;
