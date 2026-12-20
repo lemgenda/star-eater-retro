@@ -76,9 +76,10 @@ export class SpriteCache {
     const y = (px - h) / 2;
     ctx.imageSmoothingEnabled = !PIXEL_ART_STYLES.includes(this.#style);
     ctx.drawImage(img, x, y, w, h);
-    if (this.#style === 'futuristic' && name.startsWith('collectable-')) {
-      // Futuristic collectables are fully coloured prepared art; preserve the
-      // source palette and use COLLECTABLE_COLORS only for the pickup glow.
+    if (this.#shaded.has(name) && this.#style === 'futuristic') {
+      // Futuristic boss, enemy and collectable sprites are fully coloured
+      // prepared art; preserve their source palette instead of applying a
+      // second gameplay tint.
     } else {
       ctx.fillStyle = color;
       if (this.#shaded.has(name)) {
