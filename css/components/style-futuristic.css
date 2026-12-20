@@ -57,18 +57,22 @@ body[data-style="futuristic"] .icon-button {
 }
 
 body[data-style="futuristic"] .hud {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: stretch;
   gap: 0.4rem;
 }
 
 body[data-style="futuristic"] .hud-item {
+  width: 100%;
+  min-width: 0;
   min-height: 2rem;
   padding: 0.2rem 0.55rem;
   border: 1px solid transparent;
   background: transparent;
   box-shadow: none;
   font-size: 0.75rem;
-  flex: 0 0 auto;
-  max-width: 100%;
+  justify-content: space-between;
   white-space: nowrap;
 }
 
@@ -87,8 +91,9 @@ body[data-style="futuristic"] .hud-value {
 
 body[data-style="futuristic"] .hud-meter {
   accent-color: var(--accent);
-  flex: 0 1 5rem;
+  flex: 1 1 4rem;
   min-width: 2.75rem;
+  max-width: 5rem;
 }
 
 body[data-style="futuristic"] .powers {
