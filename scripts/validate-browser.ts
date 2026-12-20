@@ -1258,6 +1258,44 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       });
       if (!retry.failed || retry.attempts < 2) problems.push(label + ': production Futuristic player sheet should retry after one transient decode failure (attempts=' + String(retry.attempts) + ').');
     }
+    if (style === 'futuristic') {
+      const background = await page.evaluate(() => {
+        const scene = document.querySelector<HTMLElement>('.futuristic-background');
+        if (scene === null) return null;
+        const tiles = [...scene.querySelectorAll<HTMLElement>('.futuristic-background-tile')];
+        return {
+          hidden: scene.hidden,
+          ariaHidden: scene.getAttribute('aria-hidden'),
+          level: scene.dataset['level'],
+          seed: scene.dataset['seed'],
+          tiles: tiles.map((tile) => ({
+            base: tile.style.backgroundImage,
+            stars: tile.querySelectorAll('.futuristic-background-layer-stars').length,
+            gasses: tile.querySelectorAll('.futuristic-background-layer-gasses').length,
+            galaxy: tile.querySelectorAll('.futuristic-background-layer-galaxy-objects').length,
+            layers: [...tile.querySelectorAll<HTMLElement>('.futuristic-background-layer')].map((layer) => layer.style.backgroundImage),
+          })),
+        };
+      });
+      if (background === null) {
+        problems.push(label + ': Futuristic production background scene was not created.');
+      } else {
+        const root = 'assets/images/styles/futuristic/background/tiled/';
+        const gasCount = background.tiles.reduce((sum, tile) => sum + tile.gasses, 0);
+        const galaxyCount = background.tiles.reduce((sum, tile) => sum + tile.galaxy, 0);
+        if (background.hidden) problems.push(label + ': Futuristic production background scene should be visible.');
+        if (background.ariaHidden !== 'true') problems.push(label + ': Futuristic background should be decorative and aria-hidden.');
+        if (background.level !== '1' || background.seed === undefined) problems.push(label + ': Futuristic background should carry the current level and deterministic seed.');
+        if (background.tiles.length !== 6) problems.push(label + ': Futuristic background should compose all six base tiles.');
+        if (new Set(background.tiles.map((tile) => tile.base)).size !== 6) problems.push(label + ': Futuristic background should use each of the six distinct base tiles once.');
+        if (background.tiles.some((tile) => !tile.base.includes(root))) problems.push(label + ': every base tile must load from the shared Futuristic assets folder.');
+        if (background.tiles.some((tile) => tile.stars !== 1)) problems.push(label + ': every background tile must have exactly one Stars layer.');
+        if (gasCount < 1 || gasCount > 6) problems.push(label + ': Gasses layer must appear on between one and all six tiles.');
+        if (galaxyCount < 1 || galaxyCount > 6) problems.push(label + ': Galaxy objects layer must appear on between one and all six tiles.');
+        if (background.tiles.some((tile) => tile.layers.some((src) => !src.includes(root)))) problems.push(label + ': all parallax overlays must load from the shared Futuristic assets folder.');
+      }
+    }
+
     // Freeze the run and render deterministic live-world fixtures at three
     // mastery ranks; these exercise the production presenter stack, not a
     // screenshot-only mock of the ship.
