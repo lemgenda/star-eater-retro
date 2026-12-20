@@ -12,6 +12,11 @@ const ATLAS_URL = new URL(
   '../../../assets/images/styles/futuristic/hud/hud-elements-game-empty.png',
   import.meta.url,
 ).href;
+const DIALOG_ATLAS_URL = new URL(
+  '../../../assets/images/styles/futuristic/hud/hud-dialogs.png',
+  import.meta.url,
+).href;
+const DIALOG_FRAME = { x: 24, y: 18, width: 464, height: 225, inset: 28 } as const;
 
 /**
  * Source rectangles measured against the 1024 × 1024 production atlas.
@@ -58,6 +63,9 @@ export class FuturisticHudAtlasRenderer {
   readonly #topbarCanvas: HTMLCanvasElement | null;
   readonly #topbarContext: CanvasRenderingContext2D | null;
   readonly #image = new Image();
+  readonly #dialogImage = new Image();
+  readonly #dialogCanvases = new Map<HTMLDialogElement, HTMLCanvasElement>();
+  readonly #dialogContexts = new Map<HTMLDialogElement, CanvasRenderingContext2D>();
   readonly #resize: ResizeObserver;
   readonly #mutations: MutationObserver;
   #frame = 0;
@@ -93,6 +101,11 @@ export class FuturisticHudAtlasRenderer {
     this.#image.decoding = 'async';
     this.#image.addEventListener('load', () => { this.#schedule(); }, { once: true });
     this.#image.src = ATLAS_URL;
+    this.#dialogImage.decoding = 'async';
+    this.#dialogImage.addEventListener('load', () => { this.#schedule(); }, { once: true });
+    this.#dialogImage.src = DIALOG_ATLAS_URL;
+    this.#mutations.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open', 'hidden', 'class'] });
+    this.#syncDialogs();
     this.setStyle(document.body.dataset['style'] ?? 'retro');
   }
 
@@ -107,6 +120,9 @@ export class FuturisticHudAtlasRenderer {
     cancelAnimationFrame(this.#frame);
     this.#resize.disconnect();
     this.#mutations.disconnect();
+    for (const canvas of this.#dialogCanvases.values()) canvas.remove();
+    this.#dialogCanvases.clear();
+    this.#dialogContexts.clear();
     this.#canvas.remove();
     this.#topbarCanvas?.remove();
   }
@@ -148,6 +164,71 @@ export class FuturisticHudAtlasRenderer {
       );
     }
     this.#drawTopbar();
+    this.#syncDialogs();
+    this.#drawDialogs();
+  }
+
+  #syncDialogs(): void {
+    const current = new Set(document.querySelectorAll<HTMLDialogElement>('dialog.modal'));
+    for (const [dialog, canvas] of this.#dialogCanvases) {
+      if (!current.has(dialog)) {
+        canvas.remove();
+        this.#dialogCanvases.delete(dialog);
+        this.#dialogContexts.delete(dialog);
+        this.#resize.unobserve(dialog);
+      }
+    }
+    for (const dialog of current) {
+      if (this.#dialogCanvases.has(dialog)) continue;
+      const canvas = document.createElement('canvas');
+      canvas.className = 'futuristic-dialog-atlas';
+      canvas.setAttribute('aria-hidden', 'true');
+      const context = canvas.getContext('2d');
+      if (context === null) continue;
+      dialog.prepend(canvas);
+      this.#dialogCanvases.set(dialog, canvas);
+      this.#dialogContexts.set(dialog, context);
+      this.#resize.observe(dialog);
+    }
+  }
+
+  #drawDialogs(): void {
+    if (!this.#active || !this.#dialogImage.complete || this.#dialogImage.naturalWidth === 0) return;
+    for (const [dialog, canvas] of this.#dialogCanvases) {
+      const context = this.#dialogContexts.get(dialog);
+      if (context === undefined) continue;
+      const width = dialog.clientWidth;
+      const height = dialog.clientHeight;
+      if (width === 0 || height === 0) continue;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      context.clearRect(0, 0, width, height);
+
+      const source = DIALOG_FRAME;
+      const sb = source.inset;
+      const db = Math.min(34, width / 3, height / 3);
+      const sx = [source.x, source.x + sb, source.x + source.width - sb];
+      const sy = [source.y, source.y + sb, source.y + source.height - sb];
+      const sw = [sb, source.width - sb * 2, sb];
+      const sh = [sb, source.height - sb * 2, sb];
+      const dx = [0, db, width - db];
+      const dy = [0, db, height - db];
+      const dw = [db, width - db * 2, db];
+      const dh = [db, height - db * 2, db];
+      for (let row = 0; row < 3; row++) {
+        for (let column = 0; column < 3; column++) {
+          context.drawImage(
+            this.#dialogImage,
+            sx[column] ?? 0, sy[row] ?? 0, sw[column] ?? 0, sh[row] ?? 0,
+            dx[column] ?? 0, dy[row] ?? 0, dw[column] ?? 0, dh[row] ?? 0,
+          );
+        }
+      }
+    }
   }
 
   #drawTopbar(): void {
