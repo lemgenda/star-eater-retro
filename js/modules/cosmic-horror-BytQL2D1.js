@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/cosmic-horror-BcIexye5.webp`,import.meta.url).href;export{e as default};

@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/teal-shooter-SbNE4GgO.webp`,import.meta.url).href;export{e as default};

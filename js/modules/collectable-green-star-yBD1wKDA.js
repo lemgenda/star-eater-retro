@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/collectable-blue-star-B44I5Tys.webp`,import.meta.url).href;export{e as default};

@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/skull-reaper-Ku-o-yDH.webp`,import.meta.url).href;export{e as default};

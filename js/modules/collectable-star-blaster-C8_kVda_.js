@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/collectable-star-blaster-DqawCDV_.webp`,import.meta.url).href;export{e as default};

@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/blue-beam-shooter-BiGj_G7u.webp`,import.meta.url).href;export{e as default};

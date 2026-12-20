@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/enemy-shooter-blue-Dm_Si50w.webp`,import.meta.url).href;export{e as default};

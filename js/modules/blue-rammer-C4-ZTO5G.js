@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/blue-rammer-ssuiTtKC.webp`,import.meta.url).href;export{e as default};

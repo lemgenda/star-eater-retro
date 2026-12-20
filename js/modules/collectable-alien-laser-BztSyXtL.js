@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/collectable-alien-laser-BgPbf0RT.webp`,import.meta.url).href;export{e as default};

@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/projectile-meteor-CsMJXTGV.webp`,import.meta.url).href;export{e as default};

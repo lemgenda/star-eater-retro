@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/boss-meteor-commander-DMnAmfnV.webp`,import.meta.url).href;export{e as default};

@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/meteor-commander-DwuN_MQO.webp`,import.meta.url).href;export{e as default};

@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/blue-destroyer-fFO_9aGd.webp`,import.meta.url).href;export{e as default};

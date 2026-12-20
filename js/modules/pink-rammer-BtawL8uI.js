@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/pink-rammer-DWsrQLqa.webp`,import.meta.url).href;export{e as default};

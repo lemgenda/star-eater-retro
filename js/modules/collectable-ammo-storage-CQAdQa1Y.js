@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/collectable-ammo-storage-CgEZ1utM.webp`,import.meta.url).href;export{e as default};

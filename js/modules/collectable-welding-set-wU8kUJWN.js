@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/collectable-welding-set-DNSp8jL2.webp`,import.meta.url).href;export{e as default};
