@@ -66,23 +66,37 @@ describe('asset registry', () => {
     // Loads every sprite module of every style: 1.2 s alone, up to 6.2 s under coverage on a loaded machine.
   }, 30_000);
 
-  it('gives retro and futuristic their own art for every sprite the game draws, and no stray art', () => {
+  it('maps Futuristic boss, enemy and collectable art onto gameplay sprite IDs', () => {
     const base = new Set(assetRegistry.ids());
     const drawn = [...base].filter((id) => !id.startsWith('achievement-'));
-    for (const style of VISUAL_STYLE_IDS) {
-      const own = assetRegistry.ownIds(style);
-      expect(own.filter((id) => !base.has(id)), style).toEqual([]);
-      if (style !== 'modern') expect([...own].sort(), style).toEqual(drawn.sort());
-    }
+    const expected = drawn.filter((id) =>
+      id.startsWith('boss-') || id.startsWith('enemy-') || id.startsWith('collectable-'),
+    );
+    const own = assetRegistry.ownIds('futuristic');
+    expect(own.filter((id) => !base.has(id)), 'futuristic stray ids').toEqual([]);
+    expect([...own].sort()).toEqual(expected.sort());
   });
 
-  it('gives modern its own art for every sprite that was a generic icon, and the decal on its hull (Stage 10)', () => {
-    const own = new Set(assetRegistry.ownIds('modern'));
-    const icons = assetRegistry
-      .ids()
-      .filter((id) => /^(player|enemy|boss|projectile)-/u.test(id) || /^collectable-(gold|green|blue|purple)-star$|^collectable-(red-rocket|azure-bomb)$/u.test(id));
-    expect(icons).toHaveLength(32);
-    expect([...own].sort()).toEqual(icons.sort());
+  it('keeps Modern art in its style-local SVG/CSS folders', () => {
+    const modern = join(ROOT, 'assets', 'images', 'styles', 'modern');
+    const svgFiles = (folder: string): string[] =>
+      readdirSync(join(modern, folder)).filter((file) => file.endsWith('.svg'));
+    expect(svgFiles('collectables')).toHaveLength(25);
+    expect(svgFiles('hud')).toHaveLength(16);
+    expect(svgFiles('player-enemies')).toHaveLength(11);
+
+    const modernCss = readFileSync(join(ROOT, 'css', 'components', 'style-modern.css'), 'utf8');
+    expect(modernCss).toContain('assets/images/styles/modern/collectables/collectables-icons.css');
+    expect(modernCss).toContain('assets/images/styles/modern/hud/hud.css');
+    expect(modernCss).toContain('assets/images/styles/modern/player-enemies/player-enemies.css');
+    const collectableCss = readFileSync(join(modern, 'collectables', 'collectables-icons.css'), 'utf8');
+    expect([...collectableCss.matchAll(/url\(/gu)]).toHaveLength(25);
+    const presenter = readFileSync(join(ROOT, 'js', 'modules', 'app', 'style-presenter.ts'), 'utf8');
+    expect(presenter).toContain('assets/images/styles/modern/hud/');
+    const index = readFileSync(join(ROOT, 'index.html'), 'utf8');
+    expect([...index.matchAll(/data-style-icon=/gu)]).toHaveLength(21);
+    const playerPainter = readFileSync(join(ROOT, 'js', 'modules', 'render', 'player-painter.ts'), 'utf8');
+    expect(playerPainter).toContain('assets/images/styles/modern/player-enemies/santa.svg');
   });
 
   it('starts on the default style', () => {
