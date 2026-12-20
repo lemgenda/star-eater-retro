@@ -88,7 +88,7 @@ paths, stale paths or file-size mismatches.
 | Spawnable Galaxy object atlases | Two PNGs present | Define frame/slice metadata and runtime use |
 | Futuristic HUD | Nine atlases present | Define slices and integrate every HUD element/control |
 | Futuristic VFX | 52 sheets present | Verify dimensions, frame geometry, alpha, orientation and edge quality; integrate |
-| Futuristic collectables | 25 sprites present | Map each gameplay kind to its prepared sprite |
+| Futuristic collectables | 23 gameplay sprites mapped; two extra files unused | Keep the two non-gameplay assets out of the active registry unless a new kind is introduced |
 | Modern collectables | 25 SVGs present | Replace Canvas2D collectable drawing with SVG/CSS presentation |
 | Modern player/enemy art | 11 SVGs plus CSS | Inline the path-based SVGs and integrate them in the Modern renderer |
 | SCSS build | Three authoring sources and CSS outputs | Add Sass compilation if automatic output generation is required |
