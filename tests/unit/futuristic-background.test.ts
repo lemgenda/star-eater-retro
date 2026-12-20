@@ -8,12 +8,12 @@ describe('Futuristic background composition', () => {
   it('uses each of the six base tiles exactly once per level', () => {
     const scene = generateFuturisticBackground(1, 12345);
     expect(scene).toHaveLength(6);
-    expect(scene.map((tile) => tile.base).toSorted()).toEqual([...FUTURISTIC_BACKGROUND_ASSETS.base].toSorted());
+    expect(scene.map((tile) => tile.base).sort()).toEqual([...FUTURISTIC_BACKGROUND_ASSETS.base].sort());
   });
 
   it('always assigns a Stars layer to every tile', () => {
     const scene = generateFuturisticBackground(4, 98765);
-    expect(scene.every((tile) => FUTURISTIC_BACKGROUND_ASSETS.stars.includes(tile.stars as never))).toBe(true);
+    for (const tile of scene) expect(FUTURISTIC_BACKGROUND_ASSETS.stars).toContain(tile.stars);
   });
 
   it('assigns Gasses and Galaxy objects to between one and six tiles', () => {
