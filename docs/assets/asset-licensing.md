@@ -96,12 +96,13 @@ made here that they are Font Awesome assets.
 
 ## Futuristic Nested Assets: Needs the Owner
 
-The 108 files under `assets/images/styles/futuristic/` were added in
-repository commit `6077534`. The original creator, source package and
+The 155 files under `assets/images/styles/futuristic/` are present across
+multiple repository commits. The original creator, source package and
 licence are not recorded in the repository evidence available for this
 audit. A commit by a project contributor does not establish authorship
-or redistribution rights. All 108 remain `needs-licence`, including the
-six player sheets that are already loaded by production and sandbox.
+or redistribution rights. All 155 remain `needs-licence`, including the
+77 assets now mapped to production runtime and the six player sheets loaded
+by production and sandbox.
 
 Owner action: identify the source/creator and applicable licence, retain
 the licence evidence, and add any required attribution. If provenance
