@@ -7,7 +7,7 @@
 import type { World } from '../world/types.ts';
 
 const ASSETS = import.meta.glob<string>(
-  '../../../assets/images/styles/futuristic/background/tiled/*.jpg',
+  '../../../assets/images/styles/futuristic/background/tiled/*.webp',
   { query: '?url', import: 'default', eager: true },
 );
 const URL_BY_NAME = new Map(Object.entries(ASSETS).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1), url]));
@@ -18,11 +18,11 @@ const SPAWNABLE_OBJECTS = import.meta.glob<string>(
 const OBJECT_URL_BY_NAME = new Map(Object.entries(SPAWNABLE_OBJECTS).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1), url]));
 const OBJECT_ATLASES = ['galaxy-objects1.png', 'galaxy-objects2.png'] as const;
 
-const BASE_TILES = Array.from({ length: 6 }, (_, i) => `background-layer-extension-tile-${String(i + 1).padStart(2, '0')}.jpg`);
-const STAR_TILES = Array.from({ length: 4 }, (_, i) => `paralax-layer-stars-tile0${i + 1}.jpg`);
-const GAS_TILES = Array.from({ length: 4 }, (_, i) => `paralax-layer-gas-tile0${i + 1}.jpg`);
+const BASE_TILES = Array.from({ length: 13 }, (_, i) => `background-layer-extension-tile-${String(i + 1).padStart(2, '0')}.webp`);
+const STAR_TILES = Array.from({ length: 4 }, (_, i) => `paralax-layer-stars-tile0${i + 1}.webp`);
+const GAS_TILES = Array.from({ length: 4 }, (_, i) => `paralax-layer-gas-tile0${i + 1}.webp`);
 const GALAXY_TILES = [
-  'paralax-layer-glaxy-object-tile-0.jpg',
+  'paralax-layer-glaxy-object-tile-0.webp',
   'paralax-layer-glaxy-object-tile-01.jpg',
   'paralax-layer-glaxy-object-tile-02.jpg',
   'paralax-layer-glaxy-object-tile-03.jpg',
