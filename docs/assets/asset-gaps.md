@@ -104,4 +104,3 @@ paths, stale paths or file-size mismatches.
 | Modern player/enemy art | 11 SVGs plus CSS | Inline the path-based SVGs and integrate them in the Modern renderer |
 | SCSS build | Three authoring sources and CSS outputs | Add Sass compilation if automatic output generation is required |
 | Visual verification | Source-level changes in progress | Capture and review production and sandbox screenshots |
-
