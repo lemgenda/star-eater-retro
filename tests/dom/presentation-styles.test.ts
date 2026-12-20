@@ -99,14 +99,24 @@ describe('asset registry', () => {
     expect(collectableIds).toHaveLength(25);
     expect([...futuristic].sort()).toEqual([...bossAndEnemyIds, ...collectableIds].sort());
 
-    // Every collectable currently referenced by game rules must have a matching
-    // prepared Futuristic sprite. Two additional files are retained as unused art.
+    // Standard game rules use 23 collectables. The two additional assets are
+    // reserved for the seasonal Santa event and must not enter standard gameplay
+    // until the event rules are finalized. Keep both visual styles inventoried.
+    const seasonalCollectableNames = ['nick_changer_token', 'present'];
+    const modernCollectables = readdirSync(join(ROOT, 'assets', 'images', 'styles', 'modern', 'collectables'));
+    for (const name of seasonalCollectableNames) {
+      expect(collectableIds).toContain(`collectable-${name.replaceAll('_', '-')}`);
+      expect(modernCollectables).toContain(`${name}.svg`);
+    }
+
     const game = JSON.parse(readFileSync(join(ROOT, 'data', 'game.json'), 'utf8')) as {
       collectables: { kinds: Record<string, { sprite: string }> };
     };
     const configuredCollectables = Object.values(game.collectables.kinds).map((kind) => kind.sprite);
     expect(configuredCollectables).toHaveLength(23);
     expect(configuredCollectables.every((id) => futuristic.includes(id)), 'configured collectable sprites').toBe(true);
+    expect(configuredCollectables.some((id) => seasonalCollectableNames.some((name) =>
+      id === `collectable-${name.replaceAll('_', '-')}`)), 'seasonal Santa assets excluded from standard rules').toBe(false);
   });
 
   it('keeps Modern free of prepared raster sprites and resolves its objects to vector base art', async () => {
