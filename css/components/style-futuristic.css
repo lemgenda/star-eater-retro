@@ -54,9 +54,9 @@ body[data-style="futuristic"] .hud {
 body[data-style="futuristic"] .hud-item {
   min-height: 2rem;
   padding: 0.2rem 0.55rem;
-  border: 1px solid rgb(0 229 255 / 28%);
-  background: rgb(4 17 27 / 88%);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 3%);
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
   font-size: 0.75rem;
 }
 
@@ -174,11 +174,6 @@ body[data-style="futuristic"] .boss-bar {
   z-index: 1;
 }
 
-body[data-style="futuristic"] .hud-item {
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-}
 
 body[data-style="futuristic"] .hud-item > img {
   opacity: 0;
