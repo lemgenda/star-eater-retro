@@ -63,6 +63,10 @@ const futuristicFiles = import.meta.glob<string>([
   '../../../assets/images/styles/futuristic/ships/enemies/*/*.webp',
   '../../../assets/images/styles/futuristic/ships/bosses/*/*.webp',
 ], { query: '?url', import: 'default' });
+const futuristicCollectableFiles = import.meta.glob<string>(
+  '../../../assets/images/styles/futuristic/collectables/*.webp',
+  { query: '?url', import: 'default' },
+);
 
 /**
  * Config sprite IDs are deliberately stable gameplay identifiers. These
@@ -74,6 +78,28 @@ function futuristicAsset(path: string): AssetLoader {
   if (loader === undefined) throw new Error(`Missing Futuristic asset: ${path}`);
   return loader;
 }
+
+const FUTURISTIC_COLLECTABLES = [
+  'alien_laser', 'ammo_storage', 'armour_plate', 'azure_bomb', 'battery_bank', 'battery_pack',
+  'blue_star', 'bullet', 'bullet_pack', 'engine_parts', 'gold_star', 'green_star', 'hull_plate',
+  'load_token', 'purple_star', 'red_rocket', 'save_token', 'shield_generator', 'shield_upgrade',
+  'star_blaster', 'star_energy', 'structural_element', 'welding_set',
+] as const;
+
+/** The two seasonal-only collectables are intentionally absent until their event rules are approved. */
+function futuristicCollectableAsset(path: string): AssetLoader {
+  const loader = futuristicCollectableFiles[path];
+  if (loader === undefined) throw new Error(`Missing Futuristic collectable asset: ${path}`);
+  return loader;
+}
+
+const futuristicCollectableSprites: Record<string, AssetLoader> = Object.fromEntries(
+  FUTURISTIC_COLLECTABLES.map((name) => {
+    const source = `../../../assets/images/styles/futuristic/collectables/${name}.webp`;
+    const logical = `../../../assets/images/styles/futuristic/collectable-${name.replaceAll('_', '-')}.webp`;
+    return [logical, futuristicCollectableAsset(source)];
+  }),
+);
 
 const futuristicEnemyAndBossSprites: Record<string, AssetLoader> = {
   '../../../assets/images/styles/futuristic/enemy-rammer-teal.webp': futuristicAsset('../../../assets/images/styles/futuristic/ships/enemies/rammer/teal-rammer.webp'),
@@ -104,6 +130,6 @@ export const assetRegistry = new AssetRegistry(
   {
     modern: import.meta.glob<string>('../../../assets/images/styles/modern/*.{svg,png,webp}', { query: '?url', import: 'default' }),
     retro: import.meta.glob<string>('../../../assets/images/styles/retro/*.{svg,png}', { query: '?url', import: 'default' }),
-    futuristic: { ...futuristicFiles, ...futuristicEnemyAndBossSprites },
+    futuristic: { ...futuristicFiles, ...futuristicEnemyAndBossSprites, ...futuristicCollectableSprites },
   },
 );
