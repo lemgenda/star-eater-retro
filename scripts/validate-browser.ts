@@ -762,7 +762,7 @@ async function sandbox(browser: Browser): Promise<void> {
         await setRange('mountTipX', original.tipX);
       }
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
-      if (preset === 'comet') await captureMobile('sandbox-futuristic-comet-mobile.png');
+      await captureMobile(`sandbox-futuristic-${preset}-mobile.png`);
 
       check((await page.locator('#telemetry').textContent())?.includes('View: TOP-DOWN') === true, `${preset} should render the single top-down sheet while banking.`);
     }
