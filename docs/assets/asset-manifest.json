@@ -9191,13 +9191,13 @@
     },
     {
       "id": "futuristic.hud-hud-elements-game-empty",
-      "name": "hud elements game empty",
+      "name": "in-game HUD elements atlas (empty)",
       "path": "assets/images/styles/futuristic/hud/hud-elements-game-empty.png",
       "fileType": "png",
       "mediaType": "image/png",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud",
-      "description": "Unlabeled base-frame atlas for in-game toggles, pause/play, shield and hull bars, ammo and missile slots, laser and cooldown indicators, lives, stars, score, level and stage.",
+      "description": "Unlabeled production base-frame atlas for in-game toggles, pause/play, shield and hull bars, ammo and missile slots, laser and cooldown indicators, lives, stars, score, level and stage.",
       "dimensions": {
         "width": 1024,
         "height": 1024,
@@ -9275,7 +9275,7 @@
     },
     {
       "id": "futuristic.hud-hud-elements-game-labeled",
-      "name": "hud elements game labeled",
+      "name": "in-game HUD elements atlas (labeled reference)",
       "path": "assets/images/styles/futuristic/hud/hud-elements-game-labeled.png",
       "fileType": "png",
       "mediaType": "image/png",
@@ -9317,13 +9317,13 @@
     },
     {
       "id": "futuristic.hud-hud-elements-game",
-      "name": "hud elements game",
+      "name": "general UI elements atlas (unlabeled)",
       "path": "assets/images/styles/futuristic/hud/hud-elements-game.png",
       "fileType": "png",
       "mediaType": "image/png",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud",
-      "description": "Unlabeled production counterpart to the labeled in-game HUD atlas.",
+      "description": "Unlabeled production artwork for the general UI atlas: player rank tags and badges, form controls, button backgrounds and tactical icon buttons.",
       "dimensions": {
         "width": 1024,
         "height": 1024,
@@ -9359,7 +9359,7 @@
     },
     {
       "id": "futuristic.hud-hud-elements-general-labeled",
-      "name": "hud elements general labeled",
+      "name": "general UI elements atlas (labeled reference)",
       "path": "assets/images/styles/futuristic/hud/hud-elements-general-labeled.png",
       "fileType": "png",
       "mediaType": "image/png",
@@ -9443,13 +9443,13 @@
     },
     {
       "id": "futuristic.hud-image-1eecbf96",
-      "name": "image 1eecbf96",
+      "name": "general UI elements atlas (unlabeled duplicate)",
       "path": "assets/images/styles/futuristic/hud/image_1eecbf96.png",
       "fileType": "png",
       "mediaType": "image/png",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud",
-      "description": "Unlabeled duplicate counterpart of the general HUD reference atlas; retained as source artwork pending provenance/duplicate disposition.",
+      "description": "Additional unlabeled general-UI atlas visually matching the rank tags, form controls, button backgrounds and tactical icon buttons.",
       "dimensions": {
         "width": 1024,
         "height": 1024,
