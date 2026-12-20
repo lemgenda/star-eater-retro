@@ -17,3 +17,9 @@ npm-debug.log*
 *.log
 # Cloudflare Wrangler local state
 .wrangler/
+
+# Local AI models and BC trajectory exports
+#/public/models/
+#*.onnx
+#*.onnx.data
+#stareater_bc_trajectory*.jsonl

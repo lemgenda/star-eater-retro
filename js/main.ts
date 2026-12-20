@@ -63,6 +63,14 @@ import { StylePicker } from './modules/ui/style-picker.ts';
 import { StylePresenter } from './modules/app/style-presenter.ts';
 import type { World } from './modules/world/types.ts';
 import { detach } from './modules/core/detach.ts';
+import {
+  StarEaterBcRecorder,
+  StarEaterOnnxBot,
+  agentActionToSnapshot,
+  extractWorldObservation,
+  snapshotToAgentAction,
+  type AgentAction,
+} from './ai-agent-bridge.ts';
 
 function readConfig(): GameConfig | null {
   try {
@@ -493,6 +501,42 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
 
   const fireToggle = new HoldToggle();
   const beamToggle = new HoldToggle();
+  const bcRecorder = new StarEaterBcRecorder();
+  const onnxBot = new StarEaterOnnxBot(256);
+  let autopilotEnabled = false;
+  let botPending = false;
+  let lastBotAction: AgentAction | null = null;
+  let lastRecordedScore = 0;
+
+  window.addEventListener('keydown', (ev) => {
+    if (ev.key === 'F8') {
+      if (bcRecorder.isRecording()) {
+        bcRecorder.stop();
+        bcRecorder.downloadJsonLines();
+        logger.info('ai.bc.stopped', { frames: bcRecorder.getFrameCount() });
+      } else {
+        bcRecorder.start();
+        lastRecordedScore = session.world?.run.score ?? 0;
+        logger.info('ai.bc.started', {});
+      }
+    } else if (ev.key === 'F9') {
+      autopilotEnabled = !autopilotEnabled;
+      onnxBot.resetEpisode();
+      lastBotAction = null;
+      logger.info('ai.autopilot.toggled', { enabled: autopilotEnabled });
+    }
+  });
+
+  (window as unknown as Record<string, unknown>)['__starEaterAi'] = {
+    bcRecorder,
+    onnxBot,
+    setAutopilot: (enabled: boolean) => {
+      autopilotEnabled = enabled;
+      onnxBot.resetEpisode();
+      lastBotAction = null;
+    },
+  };
+
   let last = performance.now();
   const redraw = new FrozenThrottle();
   startLoop({
@@ -501,14 +545,38 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       if (pad.takePause()) togglePause();
       const snap = readSnapshot(keyboard, touch, pad);
       if (session.state !== 'playing') return;
-      session.step(
-        {
-          ...snap,
-          fireHeld: fireToggle.update(snap.fireHeld, settings.holdToggle),
-          beamHeld: beamToggle.update(snap.beamHeld, settings.holdToggle),
-        },
-        dt,
-      );
+      const world = session.world;
+      let effectiveSnap = {
+        ...snap,
+        fireHeld: fireToggle.update(snap.fireHeld, settings.holdToggle),
+        beamHeld: beamToggle.update(snap.beamHeld, settings.holdToggle),
+      };
+      if (world !== null && autopilotEnabled) {
+        if (!botPending) {
+          botPending = true;
+          const obs = extractWorldObservation(world);
+          onnxBot.act(obs).then(
+            (act) => {
+              lastBotAction = act;
+              botPending = false;
+            },
+            (err: unknown) => {
+              botPending = false;
+              logger.warning('ai.autopilot.actFailed', errorContext(err));
+            },
+          );
+        }
+        if (lastBotAction !== null) {
+          effectiveSnap = agentActionToSnapshot(lastBotAction);
+        }
+      }
+      if (world !== null && bcRecorder.isRecording()) {
+        const obs = extractWorldObservation(world);
+        const deltaScore = world.run.score - lastRecordedScore;
+        lastRecordedScore = world.run.score;
+        bcRecorder.record(obs, snapshotToAgentAction(effectiveSnap, world.player.facing), deltaScore * 0.01, false);
+      }
+      session.step(effectiveSnap, dt);
     },
     render(alpha) {
       const now = performance.now();
