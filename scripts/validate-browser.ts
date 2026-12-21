@@ -393,11 +393,11 @@ async function sandbox(browser: Browser): Promise<void> {
             buttons: [...row.querySelectorAll('.mini-btn')].map((button) => ({
               slot: (button as HTMLElement).dataset['slot'] ?? null,
               active: button.classList.contains('active'),
-              text: button.textContent?.trim() ?? '',
+              text: button.textContent.trim(),
             })),
           })),
-          status: document.querySelector('#status')?.textContent?.trim() ?? null,
-          errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent?.trim() ?? ''),
+          status: document.querySelector('#status')?.textContent.trim() ?? null,
+          errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent.trim()),
         }));
         throw new Error(`sandbox preset ${preset}: active sheet did not become ready; observed ${JSON.stringify(state)}`, { cause: error });
       }
