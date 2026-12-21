@@ -1057,7 +1057,7 @@ async function sandbox(browser: Browser): Promise<void> {
       await page.waitForFunction(() => {
         const shield = document.querySelector<HTMLElement>('#css-shield');
         const strokes = (window as unknown as { __sandboxShieldStrokes?: { radius: number; width: number }[] }).__sandboxShieldStrokes ?? [];
-        return shield !== null && getComputedStyle(shield).display === 'none'
+        return shield === null
           && strokes.some((entry) => Math.abs(entry.radius - 81) < 0.08 && Math.abs(entry.width - 7.15) < 0.08);
       }, null, { timeout: 10000 });
     } catch (error) {
