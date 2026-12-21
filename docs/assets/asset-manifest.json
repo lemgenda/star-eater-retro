@@ -12856,15 +12856,15 @@
       "subcategory": "ships/player",
       "description": "Futuristic style asset in ships/player: comet topdown.",
       "dimensions": {
-        "width": 1279,
-        "height": 768,
+        "width": 2560,
+        "height": 1536,
         "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 109652,
+      "fileSize": 616674,
       "transparency": null,
       "colourSpace": null,
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
@@ -12888,7 +12888,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime mapping verified: production and sandbox load this sheet through the shared ship appearance configuration. Creator and licence remain unrecorded; owner review required."
+      "notes": "Uniform 10 × 6 sheet; each sprite occupies a centered 256 × 256 px cell."
     },
     {
       "id": "futuristic.ships-player-hunter-topdown",
@@ -12900,15 +12900,15 @@
       "subcategory": "ships/player",
       "description": "Futuristic style asset in ships/player: hunter topdown.",
       "dimensions": {
-        "width": 1279,
-        "height": 768,
+        "width": 2560,
+        "height": 1536,
         "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 113698,
+      "fileSize": 608304,
       "transparency": null,
       "colourSpace": null,
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
@@ -12932,7 +12932,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime mapping verified: production and sandbox load this sheet through the shared ship appearance configuration. Creator and licence remain unrecorded; owner review required."
+      "notes": "Uniform 10 × 6 sheet; each sprite occupies a centered 256 × 256 px cell."
     },
     {
       "id": "futuristic.ships-player-shadow-topdown",
@@ -12944,15 +12944,15 @@
       "subcategory": "ships/player",
       "description": "Futuristic style asset in ships/player: shadow topdown.",
       "dimensions": {
-        "width": 1344,
-        "height": 756,
+        "width": 2560,
+        "height": 1536,
         "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 137498,
+      "fileSize": 826114,
       "transparency": null,
       "colourSpace": null,
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
@@ -12976,7 +12976,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime mapping verified: production and sandbox load this sheet through the shared ship appearance configuration. Creator and licence remain unrecorded; owner review required."
+      "notes": "Uniform 10 × 6 sheet; each sprite occupies a centered 256 × 256 px cell."
     },
     {
       "id": "futuristic.ships-player-striker-topdown",
@@ -12988,15 +12988,15 @@
       "subcategory": "ships/player",
       "description": "Futuristic style asset in ships/player: striker topdown.",
       "dimensions": {
-        "width": 1279,
-        "height": 768,
+        "width": 2560,
+        "height": 1536,
         "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 144326,
+      "fileSize": 772676,
       "transparency": null,
       "colourSpace": null,
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
@@ -13020,7 +13020,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime mapping verified: production and sandbox load this sheet through the shared ship appearance configuration. Creator and licence remain unrecorded; owner review required."
+      "notes": "Uniform 10 × 6 sheet; each sprite occupies a centered 256 × 256 px cell."
     },
     {
       "id": "futuristic.ships-player-thunder-topdown",
@@ -13032,15 +13032,15 @@
       "subcategory": "ships/player",
       "description": "Futuristic style asset in ships/player: thunder topdown.",
       "dimensions": {
-        "width": 1279,
-        "height": 768,
+        "width": 2560,
+        "height": 1536,
         "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 120348,
+      "fileSize": 673820,
       "transparency": null,
       "colourSpace": null,
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
@@ -13064,7 +13064,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime mapping verified: production and sandbox load this sheet through the shared ship appearance configuration. Creator and licence remain unrecorded; owner review required."
+      "notes": "Uniform 10 × 6 sheet; each sprite occupies a centered 256 × 256 px cell."
     },
     {
       "id": "futuristic.ships-player-vfx-vfx-beam-webp",
@@ -14492,15 +14492,15 @@
       "subcategory": "ships/xmas",
       "description": "Futuristic style asset in ships/xmas: santa topdown.",
       "dimensions": {
-        "width": 1750,
-        "height": 1098,
+        "width": 2560,
+        "height": 1536,
         "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 756088,
+      "fileSize": 901066,
       "transparency": null,
       "colourSpace": null,
       "source": "Added in repository commit 60775342ba3e12f34d6666b23191f76fa9374cfa; original creator and source are not recorded.",
@@ -14524,7 +14524,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Runtime mapping verified: production and sandbox load this sheet through the shared ship appearance configuration. Creator and licence remain unrecorded; owner review required."
+      "notes": "Uniform 10 × 6 sheet; each sprite occupies a centered 256 × 256 px cell."
     },
     {
       "id": "futuristic.ships-xmas-vfx-vfx-xmas-beam-green",
