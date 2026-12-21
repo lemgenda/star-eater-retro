@@ -381,5 +381,6 @@ body[data-style="futuristic"] .modal .field textarea {
 body[data-style="futuristic"] #hud-shield-meter,
 body[data-style="futuristic"] #hud-hull-meter,
 body[data-style="futuristic"] #hud-energy-meter {
+  height: 0.5rem;
   opacity: 0;
 }
