@@ -87,7 +87,19 @@ describe('asset manifest', () => {
       expect(asset.dimensions, asset.path).not.toBeNull();
       expect(asset.dimensions?.unit, asset.path).toBe('px');
       expect(asset.transparency, asset.path).toBe(true);
+      if (
+        (asset.dimensions?.width === 3072 && asset.dimensions.height === 512) ||
+        (asset.dimensions?.width === 1536 && asset.dimensions.height === 256)
+      ) {
+        expect(asset.frameCount, asset.path).toBe(6);
+      } else if (asset.dimensions?.width === 256 && asset.dimensions.height === 1280) {
+        expect(asset.frameCount, asset.path).toBe(10);
+      } else {
+        expect(asset.frameCount, asset.path).toBeNull();
+      }
     }
+    expect(images.filter((asset) => asset.frameCount === 6)).toHaveLength(38);
+    expect(images.filter((asset) => asset.frameCount === 10)).toHaveLength(9);
   });
 
   it('includes every nested Futuristic style asset in the authoritative inventory', () => {
