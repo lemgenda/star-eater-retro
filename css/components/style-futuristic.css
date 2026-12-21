@@ -78,6 +78,17 @@ body[data-style="futuristic"] .hud-item {
   white-space: nowrap;
 }
 
+/* The Endless mini-boss readout is longer than a standard HUD cell. Keep it on its own row instead of letting it overlap adjacent meters. */
+body[data-style="futuristic"] #hud-miniboss-item {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  white-space: normal;
+}
+
+body[data-style="futuristic"] #hud-miniboss-item .hud-value {
+  white-space: normal;
+}
+
 body[data-style="futuristic"] .hud-label {
   color: #9ab9c5;
   font-weight: 600;
