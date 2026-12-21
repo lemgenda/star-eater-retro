@@ -27,7 +27,7 @@ export class BossPresenter implements Presenter {
 
   draw(f: DrawFrame, world: World): void {
     this.#bosses(f, world);
-    this.#wrecks(f, world);
+    if (this.#sprites.style !== 'modern') this.#wrecks(f, world);
   }
 
   /** Where a boss is drawn: during its intro it swoops in from above the arena. */
@@ -68,7 +68,7 @@ export class BossPresenter implements Presenter {
       const angle = f.reducedMotion ? 0 : this.#heading(b, p, f.dt);
       ctx.save();
       if (b.move.fade > 0) ctx.globalAlpha = 0.35;
-      if (b.vulnerable > 0) {
+      if (b.vulnerable > 0 && this.#sprites.style !== 'modern') {
         const g = ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, b.def.size * 0.7);
         g.addColorStop(0, 'rgba(255,255,180,0.9)');
         g.addColorStop(1, 'rgba(255,255,180,0)');
@@ -85,7 +85,7 @@ export class BossPresenter implements Presenter {
       if (sprite !== null) ctx.drawImage(sprite, -b.def.size / 2, -b.def.size / 2, b.def.size, b.def.size);
       else dot(ctx, { x: 0, y: 0 }, b.def.size / 2, color);
       ctx.rotate(-angle);
-      if (b.transition > 0) {
+      if (b.transition > 0 && this.#sprites.style !== 'modern') {
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 4;
         ctx.beginPath();

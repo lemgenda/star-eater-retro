@@ -82,7 +82,7 @@ export class FirePresenter implements Presenter {
     this.#projectiles(f, world);
     playerShots(f.ctx, world, decal, this.#sprites.style);
     noseBeam(f.ctx, world, decal, this.#sprites.style, f.reducedMotion);
-    purpleWaves(f.ctx, world);
+    if (this.#sprites.style !== 'modern') purpleWaves(f.ctx, world);
   }
 
   #projectiles(f: DrawFrame, world: World): void {

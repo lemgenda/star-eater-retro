@@ -48,7 +48,7 @@ export class PlayerPresenter implements Presenter {
     const rules = world.config.rules;
     if (pl.lives <= 0) return;
     const p = f.at(pl);
-    if (world.powers.ring !== null) {
+    if (world.powers.ring !== null && this.#sprites.style !== 'modern') {
       const ring = world.powers.ring;
       const decal = this.#look().decal ?? '#7fd4ff';
       ionPulseRing(ctx, ring.origin, ring.radius, ring.maxRadius, decal, this.#sprites.style);

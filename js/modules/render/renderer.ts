@@ -22,6 +22,7 @@ import type { Effects } from './effects.ts';
 import { EntityPresenter } from './entity-presenter.ts';
 import { FirePresenter } from './fire-presenter.ts';
 import { OverlayPresenter } from './overlay-presenter.ts';
+import { ModernEffectsLayer } from './modern-effects-layer.ts';
 import { PlayerPresenter } from './player-presenter.ts';
 import type { DrawFrame, Presenter } from './presenter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
@@ -31,6 +32,7 @@ export class Renderer {
   readonly #ctx: CanvasRenderingContext2D;
   readonly #effects: Effects;
   readonly #sprites: SpriteCache;
+  readonly #modernEffects: ModernEffectsLayer;
   readonly #presenters: readonly Presenter[];
   /** The pixel-grid buffer, made on first use by a pixel-art style. */
   #buffer: { readonly canvas: HTMLCanvasElement; readonly ctx: CanvasRenderingContext2D } | null = null;
@@ -48,6 +50,7 @@ export class Renderer {
     this.#ctx = ctx;
     this.#effects = effects;
     this.#sprites = sprites;
+    this.#modernEffects = new ModernEffectsLayer(canvas, sprites, look);
     const renderLook = (): ShipLook => {
       const current = look();
       return sprites.style === 'futuristic' ? { ...current, hull: '#e8edf2', decal: null } : current;
@@ -58,7 +61,7 @@ export class Renderer {
       new BossPresenter(sprites, effects),
       new FirePresenter(sprites, renderLook),
       new PlayerPresenter(sprites, renderLook),
-      new OverlayPresenter(effects),
+      new OverlayPresenter(effects, () => sprites.style === 'modern'),
     ];
     this.#observer = new ResizeObserver((entries) => {
       const entry = entries.find((item) => item.target === canvas);
@@ -84,6 +87,7 @@ export class Renderer {
 
   dispose(): void {
     this.#observer.disconnect();
+    this.#modernEffects.dispose();
   }
 
   render(world: World | null, alpha: number, frameDt: number): void {
@@ -121,6 +125,7 @@ export class Renderer {
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(buffer.canvas, ox, oy, w * s, h * s);
     }
+    this.#modernEffects.render(this.#sprites.style === 'modern' ? world : null, this.#effects, w, h, this.#time, this.reducedMotion);
   }
 
   #scene(ctx: CanvasRenderingContext2D, world: World | null, alpha: number, dt: number, w: number, h: number, grid: number | null): void {

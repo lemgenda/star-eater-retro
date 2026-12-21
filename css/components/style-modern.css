@@ -26,3 +26,29 @@ body[data-style="modern"] .modal h2 {
 body[data-style="modern"] .button-primary {
   font-weight: 700;
 }
+
+/* Arena effects use a logical-coordinate SVG surface in Modern 2D. */
+.arena { position: relative; }
+
+.modern-effects-layer { display: none; }
+
+body[data-style="modern"] .modern-effects-layer {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+body[data-style="modern"] .modern-effects-layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body[data-style="modern"] .cutscene,
+body[data-style="modern"] .notice,
+body[data-style="modern"] .touch-controls { z-index: 2; }
