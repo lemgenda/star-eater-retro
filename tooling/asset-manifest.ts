@@ -61,7 +61,7 @@ const dimensions = z.object({
 const entry = z.object({
   id: z.string().regex(/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/u),
   name: z.string().min(1),
-  path: z.string().regex(/^assets\/[a-z0-9/(). _+-]+$/u),
+  path: z.string().regex(/^assets\/[A-Za-z0-9_/.()+ -]+$/u),
   fileType: z.string().min(1),
   mediaType: z.string().min(1),
   category: z.enum(ASSET_CATEGORIES),
@@ -83,7 +83,8 @@ const entry = z.object({
   usageStatus: z.enum(USAGE_STATUSES),
   /** Repository files that name the asset. */
   usageReferences: z.array(z.string()),
-  gameModes: z.array(z.enum(GAME_MODES)).min(1),
+  // Empty until the asset's campaign/endless runtime use has been verified.
+  gameModes: z.array(z.enum(GAME_MODES)),
   visualStyles: z.array(z.enum(VISUAL_STYLE_IDS)).min(1),
   layer: z.string().nullable(),
   progressionDependency: z.string().nullable(),

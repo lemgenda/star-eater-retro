@@ -50,9 +50,9 @@ describe('shared ship presentation contract', () => {
     expect(FUTURISTIC_SHEET_LAYER_ORDER).toEqual([
       { id: 'shield', row: 1 },
       { id: 'engine', row: 2 },
-      { id: 'beamWeapon', row: 4 },
       { id: 'hull', row: 0 },
       { id: 'projectileWeapon', row: 3 },
+      { id: 'beamWeapon', row: 4 },
       { id: 'ionCore', row: 5 },
     ]);
     expect(SHIP_LAYER_IDS).toEqual([

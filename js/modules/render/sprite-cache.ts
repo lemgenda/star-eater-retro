@@ -1,10 +1,9 @@
 /**
  * Loads the active style's sprites through the asset registry and caches
- * tinted rasters per (sprite, colour, size) (guide 8.13). The gameplay
- * colour is applied two ways: today's single-colour base art is filled
- * with it, and a style's own shaded greyscale art is multiplied by it, so
- * its light and shadow survive while the colour still tells the enemy
- * kind (spec 9).
+ * tinted rasters per (sprite, colour, size) (guide 8.13). Gameplay colour
+ * tints base single-colour art and shaded Retro/Modern assets. Futuristic
+ * style-owned sprites are already colour-authored and retain their source
+ * palette; their logical IDs select the faction variant.
  */
 import { errorContext, logger } from '../core/logger.ts';
 import { DEFAULT_VISUAL_STYLE, PIXEL_ART_STYLES, pixelGridOf, type VisualStyleId } from '../../../shared/visual-styles.ts';
@@ -17,8 +16,8 @@ export class SpriteCache {
   readonly #registry: AssetRegistry;
   readonly #images = new Map<string, HTMLImageElement>();
   readonly #tinted = new Map<string, HTMLCanvasElement>();
-  /** Sprites drawn from the style's own shaded art rather than the base art. */
-  #shaded = new Set<string>();
+  /** Logical IDs with a style-owned sprite rather than the base fallback. */
+  #styleOwned = new Set<string>();
   #style: VisualStyleId = DEFAULT_VISUAL_STYLE;
 
   constructor(registry: AssetRegistry = assetRegistry) {
@@ -36,7 +35,7 @@ export class SpriteCache {
     this.#images.clear();
     this.#tinted.clear();
     this.#style = style;
-    this.#shaded = new Set(this.#registry.ownIds(style));
+    this.#styleOwned = new Set(this.#registry.ownIds(style));
     await Promise.all(
       [...urls].map(async ([name, url]) => {
         const img = new Image();
@@ -59,7 +58,8 @@ export class SpriteCache {
    */
   get(name: string, color: string, size: number): HTMLCanvasElement | null {
     const px = Math.max(4, Math.round(size / (pixelGridOf(this.#style) ?? 1)));
-    const key = `${name}|${color}|${px}`;
+    const precolouredFuturistic = this.#style === 'futuristic' && this.#styleOwned.has(name);
+    const key = `${name}|${precolouredFuturistic ? 'source' : color}|${px}`;
     const hit = this.#tinted.get(key);
     if (hit !== undefined) return hit;
     const img = this.#images.get(name);
@@ -76,11 +76,9 @@ export class SpriteCache {
     const y = (px - h) / 2;
     ctx.imageSmoothingEnabled = !PIXEL_ART_STYLES.includes(this.#style);
     ctx.drawImage(img, x, y, w, h);
-    // Futuristic sprites are authored as finished, coloured image assets;
-    // preserve their material and palette instead of applying gameplay tint.
-    if (this.#style !== 'futuristic') {
+    if (!precolouredFuturistic) {
       ctx.fillStyle = color;
-      if (this.#shaded.has(name)) {
+      if (this.#styleOwned.has(name)) {
         ctx.globalCompositeOperation = 'multiply';
         ctx.fillRect(0, 0, px, px);
         ctx.globalCompositeOperation = 'destination-in';

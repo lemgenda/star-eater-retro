@@ -15,10 +15,10 @@ describe('shared ship appearance configuration', () => {
   });
 
   it('references each checked-in top-down WebP Futuristic sheet asset', () => {
-    const assets = join(process.cwd(), 'assets/images/styles/futuristic/ships');
+    const assets = join(process.cwd(), 'assets/images/styles/futuristic');
     for (const design of FUTURISTIC_SHIP_DESIGN_IDS) {
       expect(typeof shipAppearanceConfig.futuristic.sheets[design]).toBe('string');
-      expect(existsSync(join(assets, shipAppearanceConfig.futuristic.sheets[design]))).toBe(true);
+      expect(existsSync(join(assets, 'ships', shipAppearanceConfig.futuristic.sheets[design]))).toBe(true);
     }
     expect(Object.keys(shipAppearanceConfig.futuristic.sheets)).toEqual([...FUTURISTIC_SHIP_DESIGN_IDS]);
     expect(Object.keys(shipAppearanceConfig.futuristic.orientations)).toEqual([...FUTURISTIC_SHIP_DESIGN_IDS]);

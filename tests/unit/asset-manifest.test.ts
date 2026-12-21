@@ -49,15 +49,42 @@ describe('asset manifest', () => {
     }
   });
 
-  it('keeps the generated asset catalogue and inventory summary in sync with the manifest', () => {
-    const catalogue = readFileSync(join(ROOT, 'docs', 'assets', 'asset-catalogue.md'), 'utf8');
-    const readme = readFileSync(join(ROOT, 'docs', 'assets', 'README.md'), 'utf8');
-    const totalBytes = manifest.assets.reduce((sum, asset) => sum + asset.fileSize, 0);
-    const totalKiB = (totalBytes / 1024).toFixed(1);
-    const totalMiB = (totalBytes / (1024 * 1024)).toFixed(2);
-    expect(catalogue).toContain(`**${manifest.assets.length} files · ${totalKiB} KiB total.**`);
-    expect((catalogue.match(/^\| `assets\//gmu) ?? []).length).toBe(manifest.assets.length);
-    expect(readme).toContain(`${manifest.assets.length} files, ${totalMiB} MiB`);
+  it('marks the dedicated Modern HUD SVGs active with their real runtime consumers', () => {
+    const icons = manifest.assets.filter((asset) =>
+      asset.path.startsWith('assets/images/styles/modern/hud/') && asset.fileType === 'svg',
+    );
+    expect(icons).toHaveLength(16);
+    for (const asset of icons) {
+      expect(asset.usageStatus, asset.path).toBe('active');
+      expect(asset.usageReferences, asset.path).toContain('js/modules/ui/modern-hud-icons.ts');
+      expect(asset.usageReferences, asset.path).toContain('js/modules/app/style-presenter.ts');
+      expect(asset.usageReferences, asset.path).toContain('index.html');
+    }
+  });
+
+  it('records the actual PNG dimensions for every Futuristic HUD atlas', () => {
+    const atlases = manifest.assets.filter((asset) =>
+      asset.path.startsWith('assets/images/styles/futuristic/hud/') && asset.fileType === 'png',
+    );
+    expect(atlases.length).toBeGreaterThan(0);
+    for (const asset of atlases) {
+      const png = readFileSync(join(ROOT, asset.path));
+      expect(png.subarray(0, 8), asset.path).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+      expect(asset.dimensions, asset.path).not.toBeNull();
+      expect(asset.dimensions?.width, asset.path).toBe(png.readUInt32BE(16));
+      expect(asset.dimensions?.height, asset.path).toBe(png.readUInt32BE(20));
+    }
+  });
+
+  it('includes every nested Futuristic style asset in the authoritative inventory', () => {
+    const futuristicRoot = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
+    const nestedFiles = filesUnder(futuristicRoot).sort();
+    const inventoried = manifest.assets
+      .filter((asset) => asset.path.startsWith('assets/images/styles/futuristic/'))
+      .map((asset) => asset.path)
+      .sort();
+    expect(inventoried).toEqual(nestedFiles);
+    expect(nestedFiles.length).toBeGreaterThan(0);
   });
 
   it('lists every sprite the data names as an active design SVG', () => {

@@ -1,7 +1,8 @@
 /*
- * Futuristic 3D style (prompt pack Stage 11): prepared sprites and layered
- * background tiles. The Stars, Gasses and Galaxy Objects layers are
- * composited over each base tile with screen blending to key out black.
+ * Futuristic 3D style: Exo 2 UI, high-contrast cyan instrumentation,
+ * squared technical panels and a dimmed starfield. The semantic DOM HUD
+ * remains the accessible source of live values and controls; this layer
+ * gives those same values the Futuristic visual treatment.
  */
 :root:has(> body[data-style="futuristic"]) {
   font-size: 125%;
@@ -10,13 +11,26 @@
 body[data-style="futuristic"] {
   --font-ui: "Exo 2", system-ui, "Segoe UI", roboto, sans-serif;
   --radius: 2px;
+  --accent: #00e5ff;
+  --accent-ink: #031016;
+  --focus: #a7f6ff;
+  --surface: #07131d;
+  --surface-2: #102633;
+  --muted: #9ab9c5;
   --style-frame-shadow: 0 0 0 1px rgb(0 229 255 / 35%), 0 0 1.25rem rgb(0 229 255 / 22%);
 }
 
 body[data-style="futuristic"] .modal h2 {
+  margin: calc(clamp(1rem, 3vw, 2rem) * -1);
+  margin-bottom: 0;
+  padding: 0.9rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid rgb(0 229 255 / 45%);
+  background: linear-gradient(90deg, rgb(0 229 255 / 14%), rgb(0 229 255 / 3%) 70%, transparent);
+  color: #a7f6ff;
   font-weight: 700;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
+  letter-spacing: 0.09em;
+  text-shadow: 0 0 0.8rem rgb(0 229 255 / 25%);
 }
 
 body[data-style="futuristic"] .starfield {
@@ -24,3 +38,339 @@ body[data-style="futuristic"] .starfield {
   background: #02040a;
 }
 
+/* Live instrumentation: keep every value in the existing semantic DOM. */
+body[data-style="futuristic"] .topbar {
+  position: relative;
+  isolation: isolate;
+  border-bottom: 1px solid rgb(0 229 255 / 45%);
+  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 45%);
+}
+
+body[data-style="futuristic"] .brand,
+body[data-style="futuristic"] .topbar-best {
+  color: var(--accent);
+}
+
+body[data-style="futuristic"] .icon-button {
+  border-color: rgb(0 229 255 / 55%);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px rgb(0 229 255 / 12%);
+}
+
+body[data-style="futuristic"] .hud {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: stretch;
+  gap: 0.4rem;
+}
+
+body[data-style="futuristic"] .hud-item {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.75rem;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+/* The Endless mini-boss readout is longer than a standard HUD cell. Keep it on its own row instead of letting it overlap adjacent meters. */
+body[data-style="futuristic"] #hud-miniboss-item {
+  grid-column: 1 / -1;
+  justify-content: flex-start;
+  white-space: normal;
+}
+
+body[data-style="futuristic"] .hud-label {
+  color: #9ab9c5;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+body[data-style="futuristic"] #hud-lives-item,
+body[data-style="futuristic"] #hud-stars-item,
+body[data-style="futuristic"] #hud-shield-item,
+body[data-style="futuristic"] #hud-hull-item,
+body[data-style="futuristic"] #hud-energy-item,
+body[data-style="futuristic"] #hud-ammo-item {
+  padding-left: 2rem;
+}
+
+body[data-style="futuristic"] #hud-lives-item .hud-label,
+body[data-style="futuristic"] #hud-stars-item .hud-label,
+body[data-style="futuristic"] #hud-shield-item .hud-label,
+body[data-style="futuristic"] #hud-hull-item .hud-label,
+body[data-style="futuristic"] #hud-energy-item .hud-label,
+body[data-style="futuristic"] #hud-ammo-item .hud-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+body[data-style="futuristic"] .hud-value {
+  color: #f0fbff;
+  font-weight: 700;
+  text-shadow: 0 0 0.45rem rgb(0 229 255 / 35%);
+}
+
+body[data-style="futuristic"] .hud-meter {
+  accent-color: var(--accent);
+  flex: 0 1 5rem;
+  min-width: 2.75rem;
+  max-width: 5rem;
+}
+
+body[data-style="futuristic"] .powers {
+  gap: 0.4rem;
+}
+
+body[data-style="futuristic"] .power {
+  min-height: 2.25rem;
+  padding: 0.25rem 0.55rem;
+  border-width: 1px;
+  border-color: rgb(0 229 255 / 28%);
+  background: rgb(4 17 27 / 88%);
+  font-size: 0.7rem;
+}
+
+body[data-style="futuristic"] .power[data-status="ready"],
+body[data-style="futuristic"] .power[data-status="passive"] {
+  border-color: rgb(0 229 255 / 75%);
+}
+
+body[data-style="futuristic"] .power[data-status="active"] {
+  border-color: var(--accent);
+  background: #103341;
+  box-shadow: inset 0 0 0 1px rgb(0 229 255 / 25%), 0 0 0.75rem rgb(0 229 255 / 18%);
+}
+
+body[data-style="futuristic"] .boss-bar {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid rgb(0 229 255 / 35%);
+  background: rgb(4 17 27 / 92%);
+}
+
+body[data-style="futuristic"] .boss-name {
+  color: #ff8296;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body[data-style="futuristic"] .boss-progress {
+  border-width: 1px;
+  border-radius: 0;
+}
+
+body[data-style="futuristic"] .arena {
+  border-color: rgb(0 229 255 / 42%);
+  box-shadow: inset 0 0 1.25rem rgb(0 229 255 / 7%), 0 0 1rem rgb(0 229 255 / 12%);
+}
+
+body[data-style="futuristic"] .notice {
+  border-color: var(--accent);
+  background: rgb(4 17 27 / 96%);
+  box-shadow: var(--style-frame-shadow);
+}
+
+@media (width <= 30rem) {
+  body[data-style="futuristic"] .hud {
+    gap: 0.25rem;
+  }
+
+  body[data-style="futuristic"] .hud-item {
+    min-height: 1.75rem;
+    padding-inline: 0.35rem;
+    font-size: 0.65rem;
+  }
+
+  body[data-style="futuristic"] .power {
+    min-height: 2rem;
+    padding-inline: 0.35rem;
+  }
+}
+
+
+/* Decorative atlas canvas: DOM content and controls stay on top and interactive. */
+body[data-style="futuristic"] .game {
+  position: relative;
+  isolation: isolate;
+}
+
+body[data-style="futuristic"] .futuristic-hud-atlas {
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto auto 0;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+
+body[data-style="futuristic"] .futuristic-hud-atlas[hidden] {
+  display: none;
+}
+
+body[data-style="futuristic"] .hud,
+body[data-style="futuristic"] .powers,
+body[data-style="futuristic"] .boss-bar {
+  position: relative;
+  z-index: 1;
+}
+
+
+body[data-style="futuristic"] .hud-item > img {
+  opacity: 0;
+}
+
+
+/* Atlas-backed topbar controls; real buttons retain focus and click behavior. */
+body[data-style="futuristic"] .topbar > :not(.futuristic-topbar-atlas) {
+  position: relative;
+  z-index: 1;
+}
+
+body[data-style="futuristic"] .futuristic-topbar-atlas {
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto auto 0;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+
+body[data-style="futuristic"] .futuristic-topbar-atlas[hidden] {
+  display: none;
+}
+
+body[data-style="futuristic"] .topbar-actions .icon-button {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+body[data-style="futuristic"] .topbar-actions .icon-button img {
+  opacity: 0;
+}
+
+body[data-style="futuristic"] #btn-mute {
+  width: 5.5rem;
+  min-width: 5.5rem;
+  min-height: 2.75rem;
+  padding: 0;
+}
+
+body[data-style="futuristic"] #btn-pause {
+  width: 2.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+}
+
+
+body[data-style="futuristic"] .hud-item[hidden] {
+  display: none !important;
+}
+
+/* Futuristic dialog system: technical title rail, layered frame and scroll-safe body. */
+body[data-style="futuristic"] .modal {
+  position: fixed;
+  max-width: min(48rem, calc(100vw - 1.5rem));
+  max-height: min(90dvh, 60rem);
+  overflow: auto;
+  border: 0;
+  isolation: isolate;
+  background: #061521;
+  color: #eafaff;
+  box-shadow:
+    inset 0 0 0 1px rgb(0 229 255 / 18%),
+    inset 0 0 2.5rem rgb(0 229 255 / 5%),
+    0 0 0 2px rgb(0 229 255 / 12%),
+    0 0 2rem rgb(0 229 255 / 22%);
+}
+
+body[data-style="futuristic"] .modal::backdrop {
+  background: rgb(0 5 12 / 82%);
+  backdrop-filter: blur(3px);
+}
+
+body[data-style="futuristic"] .modal-body {
+  position: relative;
+  z-index: 1;
+  gap: 1.15rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+body[data-style="futuristic"] .futuristic-dialog-atlas {
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto auto 0;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+
+body[data-style="futuristic"] .futuristic-dialog-atlas[hidden] {
+  display: none;
+}
+
+
+body[data-style="futuristic"] .modal .button {
+  border: 1px solid rgb(0 229 255 / 75%);
+  background: rgb(5 29 43 / 92%);
+  color: #eafaff;
+  box-shadow: inset 0 0 0 1px rgb(0 229 255 / 10%), 0 0 0.65rem rgb(0 229 255 / 10%);
+  transition: background-color 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+
+body[data-style="futuristic"] .modal .button:hover {
+  border-color: #a7f6ff;
+  background: #103341;
+  box-shadow: inset 0 0 0 1px rgb(0 229 255 / 22%), 0 0 0.9rem rgb(0 229 255 / 22%);
+}
+
+body[data-style="futuristic"] .modal .button-primary {
+  background: #00cfe8;
+  color: #031016;
+  font-weight: 700;
+}
+
+body[data-style="futuristic"] .modal .field input,
+body[data-style="futuristic"] .modal .field select,
+body[data-style="futuristic"] .modal .field textarea {
+  border-color: rgb(0 229 255 / 55%);
+  background: #020c14;
+  color: #f0fbff;
+}
+
+@media (width <= 40rem) {
+  body[data-style="futuristic"] .hud-item {
+    gap: 0.25rem;
+    padding-inline: 0.3rem;
+    font-size: 0.62rem;
+  }
+
+  body[data-style="futuristic"] .hud-meter {
+    width: 3.5rem;
+    min-width: 2.25rem;
+  }
+
+  body[data-style="futuristic"] .modal {
+    max-width: calc(100vw - 1rem);
+    max-height: 92dvh;
+  }
+
+  body[data-style="futuristic"] .modal-body {
+    gap: 0.8rem;
+  }
+}

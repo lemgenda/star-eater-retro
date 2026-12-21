@@ -153,13 +153,6 @@
     font-size: 10px;
     color: #38bdf8;
   }
-  #css-shield {
-    position: absolute;
-    pointer-events: none;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    display: none;
-  }
   #svg-rig {
     position: absolute;
     pointer-events: none;
@@ -171,6 +164,30 @@
     --decal-color: #f59e0b;
   }
   .retro-mode canvas { image-rendering: pixelated; }
+
+  /* Keep the preview usable on narrow screens instead of squeezing it beside
+     the fixed desktop-width control rail. The controls remain scrollable. */
+  @media (max-width: 700px) {
+    body {
+      flex-direction: column;
+    }
+
+    #sidebar {
+      width: 100%;
+      height: 44dvh;
+      min-height: 250px;
+      max-height: 390px;
+      flex: 0 0 auto;
+      border-right: 0;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    #arena {
+      width: 100%;
+      min-height: 0;
+      flex: 1 1 auto;
+    }
+  }
 </style>
 </head>
 <body>
@@ -371,7 +388,7 @@
       </div>
       <div class="row"><label for="droneHp">Bot HP</label><input type="range" id="droneHp" min="100" max="2000" step="50" value="600"><span class="val" id="val-droneHp">600</span></div>
       <div class="row"><label for="shieldMaxHp">Shield HP</label><input type="range" id="shieldMaxHp" min="0" max="2000" step="25" value="600"><span class="val" id="val-shieldMaxHp">600</span></div>
-      <div class="row"><label for="shieldEnabled">Shield Enabled</label><input type="checkbox" id="shieldEnabled" checked></div>
+      <div class="row"><label for="shieldEnabled">Shield Enabled</label><input type="checkbox" id="shieldEnabled"></div>
       <div class="row"><label for="projectileDamage">Projectile Damage</label><input type="range" id="projectileDamage" min="0" max="300" step="5" value="75"><span class="val" id="val-projectileDamage">75</span></div>
       <div class="row"><label for="beamDamage">Beam Damage / sec</label><input type="range" id="beamDamage" min="0" max="500" step="5" value="120"><span class="val" id="val-beamDamage">120</span></div>
       <div class="row"><label for="pulseDamage">Ion Pulse Damage</label><input type="range" id="pulseDamage" min="0" max="300" step="5" value="20"><span class="val" id="val-pulseDamage">20</span></div>
@@ -383,7 +400,6 @@
 
 <div id="arena" tabindex="0" aria-label="Starship game arena">
   <canvas id="gameCanvas"></canvas>
-  <div id="css-shield"></div>
   <div id="svg-rig"></div>
   <div id="hud">
     <div><kbd>W</kbd> Thrusters &nbsp;|&nbsp; <kbd>S</kbd> Retro Brakes &nbsp;|&nbsp; <kbd>A</kbd>/<kbd>D</kbd> Steer &nbsp;|&nbsp; <kbd>Q</kbd> Shield &nbsp;|&nbsp; <kbd>Space</kbd> Fire &nbsp;|&nbsp; <kbd>Alt</kbd> Beam &nbsp;|&nbsp; <kbd>E</kbd> Ion Pulse</div>
@@ -407,31 +423,42 @@ import { beamWeapon as drawBeamWeapon, drawBeamSegment as drawSharedBeamSegment,
 
 const SLIDERS = [
   { group: '4. Core Ship Modules', items: [
-    { id: 'hull', label: 'Structural Integrity (Hull)', val: 10 },
-    { id: 'shield', label: 'Shield Capacitor', val: 10 },
-    { id: 'engine', label: 'Rear Jets (Engines)', val: 10 }
+    { id: 'hull', label: 'Structural Integrity (Hull)', val: 1 },
+    { id: 'shield', label: 'Shield Capacitor', val: 1 },
+    { id: 'engine', label: 'Rear Jets (Engines)', val: 1 }
   ]},
   { group: '5. Projectile Weapon', items: [
-    { id: 'projDmg', label: 'Customized Projectiles (Tier)', val: 10 },
-    { id: 'projRate', label: 'Loading Belt (Fire Rate)', val: 10 },
+    { id: 'projDmg', label: 'Customized Projectiles (Tier)', val: 1 },
+    { id: 'projRate', label: 'Loading Belt (Fire Rate)', val: 1 },
     { id: 'projRange', label: 'Targeting Sensor (Range)', val: 1 },
-    { id: 'projSpeed', label: 'Blaster Barrel (Speed)', val: 10 }
+    { id: 'projSpeed', label: 'Blaster Barrel (Speed)', val: 1 }
   ]},
   { group: '6. Beam Weapon', items: [
-    { id: 'beamDmg', label: 'Laser Amplifier (Tier/DPS)', val: 10 },
+    { id: 'beamDmg', label: 'Laser Amplifier (Tier/DPS)', val: 1 },
     { id: 'beamWidth', label: 'Laser Regulator (Width)', val: 1 },
     { id: 'beamReach', label: 'Focus Adjuster (Reach)', val: 1 },
-    { id: 'beamSpeed', label: 'Collider (Sweep Speed)', val: 10 }
+    { id: 'beamSpeed', label: 'Collider (Sweep Speed)', val: 1 },
+    { id: 'beamEnergyUse', label: 'Energy Draw', val: 1 },
+    { id: 'beamCooldown', label: 'Cooldown', val: 1 },
+    { id: 'beamOverheat', label: 'Overheat Chance', val: 1 },
+    { id: 'beamDuration', label: 'Sweep Duration', val: 1 }
   ]},
   { group: '7. Ion Pulse', items: [
     { id: 'ionRadius', label: 'Pulse Generator (Radius)', val: 1 },
-    { id: 'ionSpeed', label: 'Frequency Modulator (Speed)', val: 10 },
-    { id: 'ionPower', label: 'Ionizer (Damage/Echo)', val: 10 },
-    { id: 'ionCool', label: 'Coolant Plasma (Cooldown)', val: 10 }
+    { id: 'ionSpeed', label: 'Frequency Modulator (Speed)', val: 1 },
+    { id: 'ionPower', label: 'Ionizer (Damage/Echo)', val: 1 },
+    { id: 'ionCool', label: 'Coolant Plasma (Cooldown)', val: 1 }
   ]}
 ];
 
-const state = {};
+const state = { beamUnlocked: false };
+const testParams = new URLSearchParams(location.search);
+const browserTestMode = testParams.get('a1test') === '1' || testParams.get('browserTest') === '1';
+if (browserTestMode) {
+  window.__sandboxFuturisticShieldFallbackCalls = 0;
+  // The production parity fixture starts after the Alien Laser collectable.
+  state.beamUnlocked = true;
+}
 const upgContainer = document.getElementById('upgrade-accordions');
 SLIDERS.forEach(sec => {
   const item = document.createElement('div');
@@ -453,6 +480,10 @@ SLIDERS.forEach(sec => {
   item.appendChild(body);
   upgContainer.appendChild(item);
 });
+const beamUnlockRow = document.createElement('div');
+beamUnlockRow.className = 'row';
+beamUnlockRow.innerHTML = `<label for="beamUnlocked">Alien Laser collected (Hull level 5+)</label><input type="checkbox" id="beamUnlocked" data-k="beamUnlocked" disabled>`;
+upgContainer.appendChild(beamUnlockRow);
 
 document.getElementById('sidebar').addEventListener('click', e => {
   const h = e.target.closest('.acc-head');
@@ -465,8 +496,22 @@ document.getElementById('sidebar').addEventListener('click', e => {
 
 document.getElementById('sidebar').addEventListener('input', e => {
   if (e.target.dataset.k) {
-    state[e.target.dataset.k] = Number(e.target.value);
-    document.getElementById('val-' + e.target.dataset.k).textContent = e.target.value;
+    const key = e.target.dataset.k;
+    if (e.target.type === 'checkbox') {
+      state[key] = e.target.checked;
+      if (key === 'beamUnlocked' && !state.beamUnlocked) ship.beamOn = false;
+    } else {
+      state[key] = Number(e.target.value);
+      const output = document.getElementById('val-' + key);
+      if (output) output.textContent = e.target.value;
+    }
+    if (key === 'hull') {
+      const beamUnlock = document.getElementById('beamUnlocked');
+      const canUnlockBeam = state.hull >= 5;
+      // Hull level 5 gates the Alien Laser collectable, not an already-earned unlock.
+      beamUnlock.disabled = !canUnlockBeam && !state.beamUnlocked;
+      beamUnlock.checked = state.beamUnlocked;
+    }
   } else if (e.target.id && document.getElementById('val-' + e.target.id)) {
     document.getElementById('val-' + e.target.id).textContent = e.target.value;
   }
@@ -822,7 +867,9 @@ function reprocessBucketSheets(bucketKey) {
 }
 
 function processSheetWithCellCenters(img, threshold) {
-  // Process in short tasks so large sprite sheets do not monopolize the main thread.
+  // Remove only near-black pixels connected to the sheet's outer edge. A
+  // brightness-only key destroys dark hull, engine and weapon details inside
+  // the sprite cells; edge-connected keying preserves those enclosed pixels.
   return new Promise((resolve, reject) => {
     try {
       const c = document.createElement('canvas');
@@ -832,80 +879,119 @@ function processSheetWithCellCenters(img, threshold) {
       x.drawImage(img, 0, 0);
       const id = x.getImageData(0, 0, c.width, c.height);
       const d = id.data;
-
-      let minX = c.width, minY = c.height, maxX = -1, maxY = -1;
-      let scanY = 0;
-      const rowsPerChunk = Math.max(1, Math.floor(32768 / c.width));
+      const pixelCount = c.width * c.height;
+      const keyed = new Uint8Array(pixelCount);
+      const queue = new Int32Array(pixelCount);
+      let head = 0, tail = 0;
       const schedule = step => window.setTimeout(step, 0);
-
-      function scanPixels() {
-        const endY = Math.min(c.height, scanY + rowsPerChunk);
-        for (let py = scanY; py < endY; py++) {
-          let i = py * c.width * 4;
-          for (let px = 0; px < c.width; px++, i += 4) {
-            const lum = Math.max(d[i], d[i + 1], d[i + 2]);
-            if (d[i + 3] > 20 && lum > threshold) {
-              if (px < minX) minX = px;
-              if (px > maxX) maxX = px;
-              if (py < minY) minY = py;
-              if (py > maxY) maxY = py;
-            } else {
-              d[i + 3] = 0;
-            }
-          }
+      const isBackgroundPixel = pixel => {
+        const i = pixel * 4;
+        return d[i + 3] > 20 && Math.max(d[i], d[i + 1], d[i + 2]) <= threshold;
+      };
+      const enqueue = pixel => {
+        if (!keyed[pixel] && isBackgroundPixel(pixel)) {
+          keyed[pixel] = 1;
+          queue[tail++] = pixel;
         }
-        scanY = endY;
-        if (scanY < c.height) {
-          schedule(scanPixels);
+      };
+
+      for (let px = 0; px < c.width; px++) {
+        enqueue(px);
+        enqueue((c.height - 1) * c.width + px);
+      }
+      for (let py = 1; py < c.height - 1; py++) {
+        enqueue(py * c.width);
+        enqueue(py * c.width + c.width - 1);
+      }
+
+      function floodBackground() {
+        const stop = Math.min(tail, head + 32768);
+        while (head < stop) {
+          const pixel = queue[head++];
+          const px = pixel % c.width;
+          const py = Math.floor(pixel / c.width);
+          if (px > 0) enqueue(pixel - 1);
+          if (px + 1 < c.width) enqueue(pixel + 1);
+          if (py > 0) enqueue(pixel - c.width);
+          if (py + 1 < c.height) enqueue(pixel + c.width);
+        }
+        if (head < tail) {
+          schedule(floodBackground);
           return;
         }
 
-        if (maxX <= minX || maxY <= minY) {
-          minX = 0; minY = 0; maxX = c.width - 1; maxY = c.height - 1;
-        }
-        x.putImageData(id, 0, 0);
-
-        const gridW = maxX - minX + 1;
-        const gridH = maxY - minY + 1;
-        const cellW = gridW / 10;
-        const cellH = gridH / 6;
-        const centers = Array.from({ length: 6 }, () => Array(10));
-        let cellIndex = 0;
-
-        function scanNextCell() {
-          const r = Math.floor(cellIndex / 10);
-          const col = cellIndex % 10;
-          const sx = Math.floor(minX + col * cellW);
-          const sy = Math.floor(minY + r * cellH);
-          const sw = Math.max(1, Math.floor(cellW));
-          const sh = Math.max(1, Math.floor(cellH));
-          let cMinX = sw, cMinY = sh, cMaxX = 0, cMaxY = 0, found = false;
-          for (let yy = 0; yy < sh; yy++) {
-            let alphaIndex = ((sy + yy) * c.width + sx) * 4 + 3;
-            for (let xx = 0; xx < sw; xx++, alphaIndex += 4) {
-              if (d[alphaIndex] > 25) {
-                found = true;
-                if (xx < cMinX) cMinX = xx;
-                if (xx > cMaxX) cMaxX = xx;
-                if (yy < cMinY) cMinY = yy;
-                if (yy > cMaxY) cMaxY = yy;
+        let minX = c.width, minY = c.height, maxX = -1, maxY = -1;
+        let scanY = 0;
+        const rowsPerChunk = Math.max(1, Math.floor(32768 / c.width));
+        function scanPixels() {
+          const endY = Math.min(c.height, scanY + rowsPerChunk);
+          for (let py = scanY; py < endY; py++) {
+            let i = py * c.width * 4;
+            let pixel = py * c.width;
+            for (let px = 0; px < c.width; px++, pixel++, i += 4) {
+              if (keyed[pixel]) d[i + 3] = 0;
+              if (d[i + 3] > 20) {
+                if (px < minX) minX = px;
+                if (px > maxX) maxX = px;
+                if (py < minY) minY = py;
+                if (py > maxY) maxY = py;
               }
             }
           }
-          centers[r][col] = found ? {
-            ox: ((cMinX + cMaxX) * 0.5 - sw * 0.5) / sw,
-            oy: ((cMinY + cMaxY) * 0.5 - sh * 0.5) / sh
-          } : { ox: 0, oy: 0 };
+          scanY = endY;
+          if (scanY < c.height) {
+            schedule(scanPixels);
+            return;
+          }
 
-          cellIndex++;
-          if (cellIndex < 60) schedule(scanNextCell);
-          else resolve({ canvas: c, minX, minY, gridW, gridH, centers });
+          if (maxX <= minX || maxY <= minY) {
+            minX = 0; minY = 0; maxX = c.width - 1; maxY = c.height - 1;
+          }
+          x.putImageData(id, 0, 0);
+
+          const gridW = maxX - minX + 1;
+          const gridH = maxY - minY + 1;
+          const cellW = gridW / 10;
+          const cellH = gridH / 6;
+          const centers = Array.from({ length: 6 }, () => Array(10));
+          let cellIndex = 0;
+
+          function scanNextCell() {
+            const row = Math.floor(cellIndex / 10);
+            const col = cellIndex % 10;
+            const sx = Math.floor(minX + col * cellW);
+            const sy = Math.floor(minY + row * cellH);
+            const sw = Math.max(1, Math.floor(cellW));
+            const sh = Math.max(1, Math.floor(cellH));
+            let cMinX = sw, cMinY = sh, cMaxX = 0, cMaxY = 0, found = false;
+            for (let yy = 0; yy < sh; yy++) {
+              let alphaIndex = ((sy + yy) * c.width + sx) * 4 + 3;
+              for (let xx = 0; xx < sw; xx++, alphaIndex += 4) {
+                if (d[alphaIndex] > 25) {
+                  found = true;
+                  if (xx < cMinX) cMinX = xx;
+                  if (xx > cMaxX) cMaxX = xx;
+                  if (yy < cMinY) cMinY = yy;
+                  if (yy > cMaxY) cMaxY = yy;
+                }
+              }
+            }
+            centers[row][col] = found ? {
+              ox: ((cMinX + cMaxX) * 0.5 - sw * 0.5) / sw,
+              oy: ((cMinY + cMaxY) * 0.5 - sh * 0.5) / sh
+            } : { ox: 0, oy: 0 };
+
+            cellIndex++;
+            if (cellIndex < 60) schedule(scanNextCell);
+            else resolve({ canvas: c, minX, minY, gridW, gridH, centers });
+          }
+
+          schedule(scanNextCell);
         }
-
-        schedule(scanNextCell);
+        schedule(scanPixels);
       }
 
-      schedule(scanPixels);
+      schedule(floodBackground);
     } catch (error) {
       reject(error);
     }
@@ -1329,7 +1415,6 @@ MOUNT_CONTROL_IDS.forEach(id => {
 const arena = document.getElementById('arena');
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
-const cssShield = document.getElementById('css-shield');
 const svgRig = document.getElementById('svg-rig');
 const telem = document.getElementById('telemetry');
 
@@ -1347,16 +1432,19 @@ const ship = {
   x: W / 2, y: H / 2, vx: 0, vy: 0,
   angle: -Math.PI / 2, angVel: 0, bank: 0,
   hp: 1000, maxHp: 1000, shieldHp: 600, maxShieldHp: 600,
-  shieldOn: true, beamOn: false, beamTimer: 0, beamSweep: 0, beamClosing: false,
-  fireTimer: 0, ionCd: 0
+  shieldOn: false, beamOn: false, beamTimer: 0, beamSweep: 0, beamClosing: false,
+  fireTimer: 0, hitTimer: 0, ionCd: 0
 };
 
 const keys = {};
 window.addEventListener('keydown', e => {
   if (['AltLeft', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
   if (!keys[e.code]) {
-    if (e.code === 'KeyQ') ship.shieldOn = !ship.shieldOn;
-    if (e.code === 'AltLeft') {
+    if (e.code === 'KeyQ') {
+      ship.shieldOn = !ship.shieldOn;
+      document.getElementById('shieldEnabled').checked = ship.shieldOn;
+    }
+    if (e.code === 'AltLeft' && state.beamUnlocked && state.hull >= 5) {
       if (ship.beamOn && state.beamDmg === 10) ship.beamClosing = true;
       else {
         ship.beamOn = !ship.beamOn;
@@ -1385,7 +1473,10 @@ function applyShipDamage(amount) {
     ship.shieldHp -= absorbed;
     remaining -= absorbed;
   }
-  if (remaining > 0) ship.hp = Math.max(0, ship.hp - remaining);
+  if (remaining > 0) {
+    ship.hp = Math.max(0, ship.hp - remaining);
+    ship.hitTimer = gameConfig.player.invulnerability;
+  }
 }
 
 function spawnDrone() {
@@ -1462,9 +1553,28 @@ document.getElementById('clearDroneBtn').onclick = () => { drones.length = 0; en
 document.getElementById('resetShipBtn').onclick = () => {
   ship.x = W / 2; ship.y = H / 2; ship.vx = 0; ship.vy = 0; ship.angVel = 0; ship.bank = 0;
   ship.hp = ship.maxHp; ship.shieldHp = ship.maxShieldHp;
+  ship.shieldOn = false; ship.beamOn = false; ship.beamTimer = 0; ship.beamSweep = 0; ship.beamClosing = false;
+  ship.fireTimer = 0; ship.hitTimer = 0;
+  document.getElementById('shieldEnabled').checked = false;
+  const beamUnlock = document.getElementById('beamUnlocked');
+  beamUnlock.checked = state.beamUnlocked;
+  beamUnlock.disabled = state.hull < 5 && !state.beamUnlocked;
 };
 document.getElementById('showcaseBtn').onclick = () => {
-  ship.shieldOn = true; ship.beamOn = true; ship.beamTimer = 0; ship.beamSweep = 0; ship.beamClosing = false;
+  if (state.hull < 5) {
+    state.hull = 5;
+    const hullSlider = document.querySelector('#sidebar input[data-k="hull"]');
+    hullSlider.value = '5';
+    document.getElementById('val-hull').textContent = '5';
+  }
+  state.beamUnlocked = true;
+  const beamUnlock = document.getElementById('beamUnlocked');
+  beamUnlock.disabled = false;
+  beamUnlock.checked = true;
+  ship.shieldOn = true;
+  document.getElementById('shieldEnabled').checked = true;
+  ship.beamOn = true; ship.beamTimer = 0; ship.beamSweep = 0; ship.beamClosing = false;
+  ship.fireTimer = Math.max(ship.fireTimer, 0.1);
   fireIon(false); fireProjectiles();
 };
 
@@ -1532,6 +1642,7 @@ let lastT = performance.now();
 function loop(now) {
   const dt = Math.min(0.05, (now - lastT) / 1000);
   lastT = now;
+  if (ship.hitTimer > 0) ship.hitTimer = Math.max(0, ship.hitTimer - dt);
 
   const vStyle = document.getElementById('visualStyle').value;
   const hullColor = document.getElementById('hullColor').value;
@@ -1561,13 +1672,13 @@ function loop(now) {
     blasterRank: state.projDmg,
     ionCoreRank: state.ionPower,
     shieldRank: state.shield,
-    beamVisible: true,
+    beamVisible: state.beamUnlocked,
     beamAnimation: ship.beamClosing ? 'cooling' : ship.beamOn ? 'firing' : 'idle',
     blasterVisible: true,
     blasterAnimation: ship.fireTimer > 0 ? 'firing' : 'idle',
     shieldVisible: ship.shieldOn,
     thrusting: Boolean(keys['KeyW'] || keys['ArrowUp']),
-    hullHit: false,
+    hullHit: ship.hitTimer > 0,
     blasterTracks: {
       damage: state.projDmg,
       fireInterval: state.projRate,
@@ -1579,19 +1690,18 @@ function loop(now) {
       width: state.beamWidth,
       range: state.beamReach,
       reachSpeed: state.beamSpeed,
-      // Match the production Endless mastery adapter: each beam stat advances
-      // against its own milestone using the shared beam-use counter.
-      energyUse: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 10500)),
-      cooldown: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 15750)),
-      overheatChance: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 13000)),
-      duration: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 19000))
+      energyUse: state.beamEnergyUse,
+      cooldown: state.beamCooldown,
+      overheatChance: state.beamOverheat,
+      duration: state.beamDuration
     },
     innerWingBlasters: state.projDmg >= 3,
     thirdNoseBlaster: state.projDmg === 10,
     wingTipLasers: state.beamDmg >= 8
   });
-  if (new URLSearchParams(location.search).has('a1test')) window.__sandboxShipPresentation = shipPresentation;
   const presentationById = Object.fromEntries(shipPresentation.map(layer => [layer.id, layer]));
+  // Expose the exact shared presentation to the browser parity gate only.
+  if (browserTestMode) window.__sandboxShipPresentation = shipPresentation;
   const activeMountTable = buildMountTable(readMountSettings());
 
   document.body.className = vStyle === '8bit' ? 'retro-mode' : '';
@@ -1958,6 +2068,9 @@ function loop(now) {
   const bucketKey = getActiveBucketKey();
   const bucket = sheetCache[bucketKey];
   const activeSheet = bucket.top;
+  // Expose the exact processed sheet used by the live renderer so browser probes
+  // can ignore unrelated offscreen canvas assets.
+  window.__sandboxActiveSheetCanvas = activeSheet?.canvas ?? null;
   const mirrorX = false;
 
   // Imported assignments can be pending until their source image is uploaded.
@@ -2067,9 +2180,9 @@ function loop(now) {
   }
 
   // Shared front layers: projectile modules and the shield render after the hull.
-  const styleId = vStyle === '8bit' ? 'retro' : vStyle === '2d' ? 'modern' : 'futuristic';
   if (vStyle === '8bit' || vStyle === '2d') {
     const shipSize = 86 + presentationById.hull.variation * 2.2;
+    const styleId = vStyle === '8bit' ? 'retro' : 'modern';
     ctx.save();
     ctx.translate(ship.x, ship.y);
     ctx.rotate(ship.angle - Math.PI / 2);
@@ -2078,7 +2191,6 @@ function loop(now) {
     }
     drawIonCore(ctx, presentationById.ionCore, shipSize, styleId);
     ctx.restore();
-    cssShield.style.display = 'none';
     if (ship.shieldOn) {
       const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
       drawShipShield(
@@ -2093,24 +2205,21 @@ function loop(now) {
     }
   }
 
-  // Match production's canvas shield painter when the Futuristic sheet
-  // has no shield layer; do not use a separate CSS approximation.
+  // Match production: use the shared canvas shield painter when the Futuristic sheet is unavailable or the fallback is selected.
   if (vStyle === '3d' && ship.shieldOn && (!useSpriteSheet || shieldSrc === 'css')) {
     const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
     const hullSize = 86 + presentationById.hull.variation * 2.2;
     const shieldRadius = gameConfig.powerups.shield.radius * (hullSize / gameConfig.player.size);
-    cssShield.style.display = 'none';
     drawShipShield(
       { ctx, time: now / 1000, reducedMotion: false },
       presentationById.shield,
       { x: ship.x, y: ship.y },
       shieldRadius,
       Infinity,
-      styleId,
+      'futuristic',
       shieldHealth
     );
-  } else {
-    cssShield.style.display = 'none';
+    if (browserTestMode) window.__sandboxFuturisticShieldFallbackCalls += 1;
   }
 
   floaters.forEach(f => {

@@ -86,7 +86,12 @@ describe('asset registry', () => {
     expect(futuristicFiles.every((path) => /\.(?:png|jpe?g|webp)$/iu.test(path))).toBe(true);
     const futuristic = assetRegistry.ownIds('futuristic');
     const bossAndEnemyIds = drawn.filter((id) => id.startsWith('boss-') || id.startsWith('enemy-'));
-    expect([...futuristic].sort()).toEqual(bossAndEnemyIds.sort());
+    const collectableIds = futuristic.filter((id) => id.startsWith('collectable-'));
+    expect(bossAndEnemyIds).toHaveLength(21);
+    expect(collectableIds).toHaveLength(23);
+    expect([...futuristic].sort()).toEqual([...bossAndEnemyIds, ...collectableIds].sort());
+    expect(collectableIds).toContain('collectable-structural-element');
+    expect(collectableIds).toContain('collectable-alien-laser');
   });
 
   it('keeps Modern free of prepared raster sprites and resolves its objects to vector base art', async () => {

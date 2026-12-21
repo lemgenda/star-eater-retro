@@ -45,7 +45,7 @@ const STYLE_CHECKS = {
 } as const;
 type CheckedStyle = keyof typeof STYLE_CHECKS;
 
-interface ShipFixtureControls { hull: number; shield: number; engine: number; projDmg: number; projRate: number; projRange: number; projSpeed: number; beamDmg: number; beamWidth: number; beamReach: number; beamSpeed: number; ionPower: number }
+interface ShipFixtureControls { hull: number; shield: number; engine: number; projDmg: number; projRate: number; projRange: number; projSpeed: number; beamDmg: number; beamWidth: number; beamReach: number; beamSpeed: number; beamEnergyUse: number; beamCooldown: number; beamOverheat: number; beamDuration: number; ionPower: number }
 const productionShipFixtures = new Map<string, { signature: string; controls: ShipFixtureControls }>();
 
 const problems: string[] = [];
@@ -163,11 +163,36 @@ async function sandbox(browser: Browser): Promise<void> {
   const page = await context.newPage();
   watch(page, label);
   const captureMobile = async (filename: string): Promise<void> => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.evaluate(() => { window.scrollTo(0, 0); });
-    await page.waitForTimeout(300);
-    await page.screenshot({ path: join(SHOTS, filename) });
-    await page.setViewportSize({ width: 1440, height: 1000 });
+    const original = page.viewportSize() ?? { width: 1440, height: 1000 };
+    const stem = filename.replace(/\.png$/u, '');
+    const viewports = [
+      { suffix: '', width: 390, height: 844 },
+      { suffix: '-tablet', width: 1024, height: 768 },
+      { suffix: '-mobile-landscape', width: 844, height: 390 },
+    ] as const;
+    for (const viewport of viewports) {
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.evaluate(() => { window.scrollTo(0, 0); });
+      await page.waitForTimeout(300);
+      if (viewport.width <= 700) {
+        const layout = await page.evaluate(() => {
+          const sidebar = document.getElementById('sidebar')?.getBoundingClientRect();
+          const arena = document.getElementById('arena')?.getBoundingClientRect();
+          return {
+            sidebarBottom: sidebar?.bottom ?? 0,
+            arenaLeft: arena?.left ?? -1,
+            arenaTop: arena?.top ?? -1,
+            arenaWidth: arena?.width ?? 0,
+            viewportWidth: window.innerWidth,
+          };
+        });
+        if (layout.arenaWidth < layout.viewportWidth * 0.9 || layout.arenaLeft > 1 || layout.arenaTop < layout.sidebarBottom - 1) {
+          problems.push(label + ': mobile preview must occupy the full-width row below the scrollable controls (layout=' + JSON.stringify(layout) + ').');
+        }
+      }
+      await page.screenshot({ path: join(SHOTS, `${stem}${viewport.suffix}.png`) });
+    }
+    await page.setViewportSize(original);
     await page.waitForTimeout(250);
   };
   await page.addInitScript(() => {
@@ -270,9 +295,9 @@ async function sandbox(browser: Browser): Promise<void> {
     proto.rotate = function (angle: number) {
       turns.set(this, (turns.get(this) ?? 0) + 1);      Reflect.apply(rotate, this, [angle]);    };
     proto.drawImage = function (image: CanvasImageSource, ...args: number[]) {
-      if (image instanceof HTMLCanvasElement) {
+      const sandboxTarget = window as unknown as { __sandboxSheetDrawCount?: number; __sandboxActiveSheetCanvas?: HTMLCanvasElement | null };
+      if (image instanceof HTMLCanvasElement && image === sandboxTarget.__sandboxActiveSheetCanvas) {
         const target = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[]; __shipDrawSourceY?: number[]; __shipDrawSourceX?: number[]; __shipDrawDestinationX?: number[]; __shipDrawDestinationY?: number[]; __shipDrawDestinationW?: number[]; __shipDrawDestinationH?: number[]; __shipDrawCompositeOperations?: GlobalCompositeOperation[] };
-        const sandboxTarget = window as unknown as { __sandboxSheetDrawCount?: number };
         if (args.length >= 8) sandboxTarget.__sandboxSheetDrawCount = (sandboxTarget.__sandboxSheetDrawCount ?? 0) + 1;
         const rotations = target.__shipDrawRotations ?? [];
         rotations.push(turns.get(this) ?? 0);
@@ -324,12 +349,42 @@ async function sandbox(browser: Browser): Promise<void> {
   });
   try {
     await page.goto(`${origin}/sandbox/starship-sandbox.html?a1test=1`, { waitUntil: 'networkidle' });
-    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
-    await page.waitForFunction(() => {
-      const state = window as unknown as { __sandboxCometFirstLoadFailed?: boolean; __sandboxFrameCount?: number };
-      return state.__sandboxCometFirstLoadFailed === true && (state.__sandboxFrameCount ?? 0) >= 3;
-    }, null, { timeout: 10000 });
-    await page.waitForFunction(() => (window as unknown as { __sandboxCometLoadAttempts?: number }).__sandboxCometLoadAttempts === 2, null, { timeout: 10000 });
+    const waitForSixFileRows = async (stage: string): Promise<void> => {
+      try {
+        await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
+      } catch (error) {
+        const state = await page.evaluate(() => ({
+          rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => row.textContent.trim()),
+          listText: document.querySelector('#file-list')?.textContent.trim() ?? null,
+          preset: document.querySelector<HTMLSelectElement>('#chassisPreset')?.value ?? null,
+          style: document.querySelector<HTMLSelectElement>('#visualStyle')?.value ?? null,
+          bodyText: document.body.innerText.slice(0, 1200),
+        }));
+        throw new Error(`sandbox ${stage}: expected six file rows; observed ${JSON.stringify(state)}`, { cause: error });
+      }
+    };
+    await waitForSixFileRows('initial load');
+    try {
+      await page.waitForFunction(() => {
+        const state = window as unknown as { __sandboxCometFirstLoadFailed?: boolean; __sandboxFrameCount?: number };
+        return state.__sandboxCometFirstLoadFailed === true && (state.__sandboxFrameCount ?? 0) >= 3;
+      }, null, { timeout: 10000 });
+    } catch (error) {
+      const state = await page.evaluate(() => {
+        const value = window as unknown as { __sandboxCometFirstLoadFailed?: boolean; __sandboxFrameCount?: number; __sandboxCometLoadAttempts?: number };
+        return { firstLoadFailed: value.__sandboxCometFirstLoadFailed ?? null, frameCount: value.__sandboxFrameCount ?? null, loadAttempts: value.__sandboxCometLoadAttempts ?? null, rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => row.textContent.trim()), status: document.querySelector('#status')?.textContent.trim() ?? null, errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent.trim()) };
+      });
+      throw new Error(`sandbox Comet failed-load recovery: expected failed-load frame state; observed ${JSON.stringify(state)}`, { cause: error });
+    }
+    try {
+      await page.waitForFunction(() => (window as unknown as { __sandboxCometLoadAttempts?: number }).__sandboxCometLoadAttempts === 2, null, { timeout: 10000 });
+    } catch (error) {
+      const state = await page.evaluate(() => {
+        const value = window as unknown as { __sandboxCometFirstLoadFailed?: boolean; __sandboxFrameCount?: number; __sandboxCometLoadAttempts?: number };
+        return { firstLoadFailed: value.__sandboxCometFirstLoadFailed ?? null, frameCount: value.__sandboxFrameCount ?? null, loadAttempts: value.__sandboxCometLoadAttempts ?? null, rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => row.textContent.trim()), status: document.querySelector('#status')?.textContent.trim() ?? null, errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent.trim()) };
+      });
+      throw new Error(`sandbox Comet retry: expected two load attempts; observed ${JSON.stringify(state)}`, { cause: error });
+    }
     const designAssets: { designs: string[]; sheets: Record<string, string>; assets: { file: string; ok: boolean }[]; error: string | null } = await page.evaluate(async () => {
       const response = await fetch('/data/ship-appearance.json');
       if (!response.ok) return { designs: [], sheets: {}, assets: [], error: `appearance config returned ${String(response.status)}` };
@@ -352,14 +407,32 @@ async function sandbox(browser: Browser): Promise<void> {
       if (designAssets.sheets[alias] !== canonicalFiles[canonical]) problems.push(`${label}: Futuristic alias ${alias} must resolve to ${canonical} (${canonicalFiles[canonical]}).`);
     }
     const waitForActiveSheets = async (preset: string): Promise<void> => {
-      await page.waitForFunction<boolean, string>(
-        (expectedPreset) => {
-          const selected = (document.querySelector<HTMLSelectElement>('#chassisPreset'))?.value;
-          return selected === expectedPreset && document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1;
-        },
-        preset,
-        { timeout: 30000 },
-      );
+      try {
+        await page.waitForFunction(
+          (expectedPreset) => {
+            const selected = (document.querySelector<HTMLSelectElement>('#chassisPreset'))?.value;
+            return selected === expectedPreset && document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1;
+          },
+          preset,
+          { timeout: 30000 },
+        );
+      } catch (error) {
+        const state = await page.evaluate(() => ({
+          selectedPreset: document.querySelector<HTMLSelectElement>('#chassisPreset')?.value ?? null,
+          visualStyle: document.querySelector<HTMLSelectElement>('#visualStyle')?.value ?? null,
+          rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => ({
+            text: row.textContent.trim(),
+            buttons: [...row.querySelectorAll('.mini-btn')].map((button) => ({
+              slot: (button as HTMLElement).dataset['slot'] ?? null,
+              active: button.classList.contains('active'),
+              text: button.textContent.trim(),
+            })),
+          })),
+          status: document.querySelector('#status')?.textContent.trim() ?? null,
+          errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent.trim()),
+        }));
+        throw new Error(`sandbox preset ${preset}: active sheet did not become ready; observed ${JSON.stringify(state)}`, { cause: error });
+      }
     };
     // The browser gate validates every canonical preset in the dedicated
     // preset loop below. Do not pre-process all five sheets here: the sandbox
@@ -406,10 +479,10 @@ async function sandbox(browser: Browser): Promise<void> {
       else localStorage.setItem('star-eater-sandbox-preset-config-v1', config);
     }, originalWorkbenchConfig);
     await page.reload({ waitUntil: 'networkidle' });
-    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
+    await waitForSixFileRows('after configuration restore/reload');
     const hidden = async (id: string): Promise<boolean> => Boolean(await page.locator(`#${id}`).evaluate((el) => (el as HTMLElement).hidden));
     const choose = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).selectOption(value); };
-    const setRange = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = next; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value); };
+    const setRange = async (id: string, value: string): Promise<void> => { const byId = page.locator(`#${id}`); const input = await byId.count() ? byId : page.locator(`input[data-k="${id}"]`); await input.evaluate((el, next) => { const control = el as HTMLInputElement; control.value = next; control.dispatchEvent(new Event('input', { bubbles: true })); control.dispatchEvent(new Event('change', { bubbles: true })); }, value); };
     const check = (condition: boolean, message: string): void => { if (!condition) problems.push(`${label}: ${message}`); };
 
     const openAccordion = async (heading: string): Promise<void> => {
@@ -444,17 +517,22 @@ async function sandbox(browser: Browser): Promise<void> {
       await setUpgrade('6. Beam Weapon', 'beamWidth', String(c.beamWidth));
       await setUpgrade('6. Beam Weapon', 'beamReach', String(c.beamReach));
       await setUpgrade('6. Beam Weapon', 'beamSpeed', String(c.beamSpeed));
+      await setUpgrade('6. Beam Weapon', 'beamEnergyUse', String(c.beamEnergyUse));
+      await setUpgrade('6. Beam Weapon', 'beamCooldown', String(c.beamCooldown));
+      await setUpgrade('6. Beam Weapon', 'beamOverheat', String(c.beamOverheat));
+      await setUpgrade('6. Beam Weapon', 'beamDuration', String(c.beamDuration));
       await setUpgrade('7. Ion Pulse', 'ionPower', String(c.ionPower));
       // Match the live production fixture's active presentation flags as well
       // as its progression ranks: thrusting, shield raised, blaster firing and
       // beam firing. The sandbox owns these transient demo states separately.
       await page.evaluate(() => {
-        const ship = (window as unknown as { __sandboxBeamPreviewDebug?: { ship: { shieldOn: boolean; beamOn: boolean; beamClosing: boolean; fireTimer: number } } }).__sandboxBeamPreviewDebug?.ship;
+        const ship = (window as unknown as { __sandboxBeamPreviewDebug?: { ship: { shieldOn: boolean; beamOn: boolean; beamClosing: boolean; fireTimer: number; hitTimer: number } } }).__sandboxBeamPreviewDebug?.ship;
         if (ship === undefined) throw new Error('Sandbox live ship fixture is unavailable');
         ship.shieldOn = true;
         ship.beamOn = true;
         ship.beamClosing = false;
         ship.fireTimer = 1;
+        ship.hitTimer = 0;
         window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyW', bubbles: true }));
       });
       await page.waitForTimeout(150);
@@ -528,6 +606,9 @@ async function sandbox(browser: Browser): Promise<void> {
     // shield while the browser gate samples the live canvas.
     await page.locator('#clearDroneBtn').click();
     await page.locator('#resetShipBtn').click();
+    // Reset intentionally switches the shield off; the six-layer sheet and
+    // shield-orientation probes below require the sprite shield to be visible.
+    await page.locator('#shieldEnabled').check();
 
     // Exercise live circle/rectangle/band occlusion and telegraph/expired pass-through
     // against the real canvas frame loop. The sandbox exposes only this focused
@@ -657,7 +738,25 @@ async function sandbox(browser: Browser): Promise<void> {
         target.__shipDrawDestinationH.length = 0;
         target.__shipDrawCompositeOperations.length = 0;
       });
-      await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6);
+      try {
+        await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6, null, { timeout: 10000 });
+      } catch (error) {
+        const state = await page.evaluate(() => {
+          const value = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[]; __shipDrawSourceY?: number[]; __shipDrawSourceX?: number[]; __shipDrawDestinationX?: number[]; __shipDrawDestinationY?: number[]; __shipDrawDestinationW?: number[]; __shipDrawDestinationH?: number[] };
+          return {
+            preset: document.querySelector<HTMLSelectElement>('#chassisPreset')?.value ?? null,
+            style: document.querySelector<HTMLSelectElement>('#visualStyle')?.value ?? null,
+            rotations: value.__shipDrawRotations?.length ?? null,
+            alphas: value.__shipDrawAlphas?.length ?? null,
+            sources: value.__shipDrawSources?.length ?? null,
+            sourceRows: [...new Set(value.__shipDrawSourceY ?? [])],
+            sourceColumns: [...new Set(value.__shipDrawSourceX ?? [])],
+            status: document.querySelector('#status')?.textContent.trim() ?? null,
+            errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent.trim()),
+          };
+        });
+        throw new Error(`sandbox ${preset} Futuristic sheet draw: expected six recorded draw calls; observed ${JSON.stringify(state)}`, { cause: error });
+      }
       const draws = await page.evaluate(() => {
         const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawSourceX: number[]; __shipDrawDestinationX: number[]; __shipDrawDestinationY: number[]; __shipDrawDestinationW: number[]; __shipDrawDestinationH: number[]; __shipDrawCompositeOperations: GlobalCompositeOperation[] };
         const groups = new Map<number, { x: number; y: number; dx: number; dy: number; dw: number; dh: number; alpha: number; composite: GlobalCompositeOperation; rotation: number }[]>();
@@ -753,7 +852,7 @@ async function sandbox(browser: Browser): Promise<void> {
         await setRange('mountTipX', original.tipX);
       }
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
-      if (preset === 'comet') await captureMobile('sandbox-futuristic-comet-mobile.png');
+      await captureMobile(`sandbox-futuristic-${preset}-mobile.png`);
 
       check((await page.locator('#telemetry').textContent())?.includes('View: TOP-DOWN') === true, `${preset} should render the single top-down sheet while banking.`);
     }
@@ -891,8 +990,31 @@ async function sandbox(browser: Browser): Promise<void> {
       'workbench localStorage should persist the complete asymmetric mount tables.');
 
     await page.reload({ waitUntil: 'networkidle' });
-    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
-    await page.waitForFunction(() => document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1, null, { timeout: 30000 });
+    try {
+      await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
+    } catch (error) {
+      const state = await page.evaluate(() => ({
+        rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => row.textContent.trim()),
+        preset: document.querySelector<HTMLSelectElement>('#chassisPreset')?.value ?? null,
+        style: document.querySelector<HTMLSelectElement>('#visualStyle')?.value ?? null,
+        status: document.querySelector('#status')?.textContent.trim() ?? null,
+        errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent.trim()),
+      }));
+      throw new Error(`sandbox reload: expected six sheet rows; observed ${JSON.stringify(state)}`, { cause: error });
+    }
+    try {
+      await page.waitForFunction(() => document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1, null, { timeout: 30000 });
+    } catch (error) {
+      const state = await page.evaluate(() => ({
+        activeTopButtons: [...document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]')].map((node) => node.textContent.trim()),
+        rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => row.textContent.trim()),
+        preset: document.querySelector<HTMLSelectElement>('#chassisPreset')?.value ?? null,
+        style: document.querySelector<HTMLSelectElement>('#visualStyle')?.value ?? null,
+        status: document.querySelector('#status')?.textContent.trim() ?? null,
+        errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent.trim()),
+      }));
+      throw new Error(`sandbox reload: expected one active top sheet; observed ${JSON.stringify(state)}`, { cause: error });
+    }
     const asymmetricAfterReload = await exportGameAppearance() as unknown as BrowserAppearanceWithMounts;
     check(JSON.stringify(asymmetricAfterReload.mounts) === JSON.stringify(expectedAsymmetricMounts),
       'workbench reload should restore every asymmetric mount coordinate and original point order.');
@@ -936,17 +1058,42 @@ async function sandbox(browser: Browser): Promise<void> {
     await openAccordion('4. Showcase & Enemy Drones');
     await page.locator('#clearDroneBtn').click();
     await page.locator('#resetShipBtn').click();
+    // Reset turns the shield off; this fallback probe explicitly requires it on.
+    // Set the hull and shield ranks explicitly: the expected radius (81) and
+    // 7.15px outer stroke are the rank-10 production geometry, not rank-1 defaults.
+    await setRange('hull', '10');
+    await setRange('shield', '10');
+    await page.locator('#shieldEnabled').check();
 
     // Exercise the missing-sheet fallback and verify the same canvas painter
     // used by production, rather than a separate CSS approximation.
     await openAccordion('1. Style, Colors & 0G Physics');
     await choose('shieldSource', 'css');
-    await page.waitForFunction(() => {
-      const shield = document.querySelector<HTMLElement>('#css-shield');
-      const strokes = (window as unknown as { __sandboxShieldStrokes?: { radius: number; width: number }[] }).__sandboxShieldStrokes ?? [];
-      return shield !== null && getComputedStyle(shield).display === 'none'
-        && strokes.some((entry) => Math.abs(entry.radius - 81) < 0.08 && Math.abs(entry.width - 7.15) < 0.08);
-    });
+    try {
+      await page.waitForFunction(() => {
+        const shield = document.querySelector<HTMLElement>('#css-shield');
+        const strokes = (window as unknown as { __sandboxShieldStrokes?: { radius: number; width: number }[] }).__sandboxShieldStrokes ?? [];
+        return shield === null
+          && strokes.some((entry) => Math.abs(entry.radius - 81) < 0.08 && Math.abs(entry.width - 7.15) < 0.08);
+      }, null, { timeout: 10000 });
+    } catch (error) {
+      const state = await page.evaluate(() => {
+        const shield = document.querySelector<HTMLElement>('#css-shield');
+        const source = document.querySelector<HTMLSelectElement>('#shieldSource');
+        const enabled = document.querySelector<HTMLInputElement>('#shieldEnabled');
+        const strokes = (window as unknown as { __sandboxShieldStrokes?: { radius: number; width: number; alpha: number; color: string; shadowBlur: number }[] }).__sandboxShieldStrokes ?? [];
+        return {
+          shieldDisplay: shield === null ? null : getComputedStyle(shield).display,
+          source: source?.value ?? null,
+          enabled: enabled?.checked ?? null,
+          canvas: [...document.querySelectorAll('canvas')].map((canvas) => ({ id: canvas.id, width: canvas.width, height: canvas.height })),
+          recentStrokes: strokes.slice(-30),
+          matchingRadii: strokes.filter((entry) => Math.abs(entry.radius - 81) < 0.08).slice(-10),
+          bodyText: document.body.innerText.slice(0, 1000),
+        };
+      });
+      throw new Error(`sandbox CSS shield fallback probe: observed ${JSON.stringify(state)}`, { cause: error });
+    }
     const shieldFallback = await page.evaluate(() => {
       const strokes = (window as unknown as {
         __sandboxShieldStrokes?: { radius: number; width: number; alpha: number; color: string; shadowBlur: number }[];
@@ -1060,7 +1207,18 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.screenshot({ path: join(SHOTS, 'sandbox-retro-8bit.png') });
     await captureMobile('sandbox-retro-8bit-mobile.png');
     await page.reload({ waitUntil: 'networkidle' });
-    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
+    try {
+      await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
+    } catch (error) {
+      const state = await page.evaluate(() => ({
+        rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => row.textContent.trim()),
+        preset: document.querySelector<HTMLSelectElement>('#chassisPreset')?.value ?? null,
+        style: document.querySelector<HTMLSelectElement>('#visualStyle')?.value ?? null,
+        status: document.querySelector('#status')?.textContent.trim() ?? null,
+        errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent.trim()),
+      }));
+      throw new Error(`sandbox Retro reload: expected six sheet rows; observed ${JSON.stringify(state)}`, { cause: error });
+    }
     check((await page.locator('#visualStyle').inputValue()) === '8bit', 'visual style should persist after reload.');
     check((await page.locator('#orientation').inputValue()) === 'up', '8-Bit orientation should persist after reload.');
     await openAccordion('1. Style, Colors & 0G Physics');
@@ -1088,7 +1246,7 @@ async function sandbox(browser: Browser): Promise<void> {
     check((await page.locator('#chassisPreset').inputValue()) === 'hunter', 'reset should restore the Hunter chassis preset.');
     check((await page.evaluate(() => localStorage.getItem('star-eater-sandbox-preset-config-v1'))) === null, 'reset should clear saved configuration.');
   } catch (error) {
-    problems.push(`${label}: browser test failed: ${error instanceof Error ? error.message : String(error)}`);
+    problems.push(`${label}: browser test failed: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`);
   } finally {
     await context.close();
     await dev.close();
@@ -1301,6 +1459,10 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
             beamWidth: module('beamWeapon', 'width'),
             beamReach: module('beamWeapon', 'range'),
             beamSpeed: module('beamWeapon', 'reachSpeed'),
+            beamEnergyUse: module('beamWeapon', 'energyUse'),
+            beamCooldown: module('beamWeapon', 'cooldown'),
+            beamOverheat: module('beamWeapon', 'overheatChance'),
+            beamDuration: module('beamWeapon', 'duration'),
             ionPower: layer('ionCore')?.variation ?? 1,
           },
         };
@@ -1311,6 +1473,26 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       const frame = await page.locator('#arena').evaluate((node) => (node as HTMLCanvasElement).toDataURL());
       if (rankFrames.includes(frame)) problems.push(label + ': ' + style + ' ship output did not change between mastery ranks');
       rankFrames.push(frame);
+      if (style === 'futuristic' && rank === 10) {
+        const hudLayout = await page.evaluate(() => {
+          const hud = document.querySelector<HTMLElement>('.hud');
+          const item = document.getElementById('hud-miniboss-item');
+          if (hud === null || !(item instanceof HTMLElement) || item.hidden) return { checked: false, overlaps: [] as string[] };
+          const bounds = item.getBoundingClientRect();
+          const overlaps = [...hud.querySelectorAll<HTMLElement>('.hud-item')]
+            .filter((peer) => peer !== item && !peer.hidden)
+            .filter((peer) => {
+              const other = peer.getBoundingClientRect();
+              return bounds.left < other.right - 1 && bounds.right > other.left + 1
+                && bounds.top < other.bottom - 1 && bounds.bottom > other.top + 1;
+            })
+            .map((peer) => peer.id || peer.textContent.trim() || 'unnamed HUD item');
+          return { checked: true, overlaps };
+        });
+        if (hudLayout.checked && hudLayout.overlaps.length > 0) {
+          problems.push(label + ': Futuristic mini-boss HUD readout overlaps another HUD item: ' + hudLayout.overlaps.join(', '));
+        }
+      }
       await page.screenshot({ path: join(SHOTS, label + '-production-state-' + style + '-rank-' + String(rank) + '.png') });
     }
     await page.evaluate(() => {

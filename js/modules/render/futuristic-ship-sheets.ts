@@ -6,7 +6,10 @@
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 
-const FILES = import.meta.glob<string>(['../../../assets/images/styles/futuristic/ships/player/*.webp', '../../../assets/images/styles/futuristic/ships/xmas/*.webp'], { query: '?url', import: 'default', eager: true });
+const FILES = import.meta.glob<string>([
+  '../../../assets/images/styles/futuristic/ships/player/*.webp',
+  '../../../assets/images/styles/futuristic/ships/xmas/*.webp',
+], { query: '?url', import: 'default', eager: true });
 
 export interface ProcessedSheet {
   readonly canvas: HTMLCanvasElement;

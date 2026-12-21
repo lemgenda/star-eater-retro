@@ -12,6 +12,7 @@ import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
 import { PROJECTILE_COLORS } from '../../js/modules/render/fire-presenter.ts';
 import { enemySpriteRotation } from '../../js/modules/render/entity-presenter.ts';
 import { MOUNT_TABLES } from '../../js/modules/render/ship-mounts.ts';
+import { assetRegistry } from '../../js/modules/render/asset-registry.ts';
 
 const ROOT = process.cwd();
 const read = (...path: string[]): string => readFileSync(join(ROOT, ...path), 'utf8');
@@ -37,7 +38,7 @@ describe('the Futuristic style pack', () => {
     const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0);
     expect(totalBytes).toBe(entries.reduce((sum, asset) => sum + asset.fileSize, 0));
     const active = entries.filter((asset) => asset.usageStatus === 'active');
-    expect(active).toHaveLength(27);
+    expect(active).toHaveLength(77);
     const activeBytes = active.reduce((sum, asset) => sum + asset.fileSize, 0);
     expect(activeBytes).toBeGreaterThan(FUTURISTIC_BUDGET_BYTES);
   });
@@ -54,6 +55,45 @@ describe('the Futuristic style pack', () => {
     expect(sheets).toContain('styles/futuristic/ships/xmas/*.webp');
     expect(sheets).toContain('eager: true');
     expect(TIERS.filter((tier) => stylesFor(tier).includes('futuristic'))).toEqual(['ace', 'moderator', 'admin']);
+  });
+
+  it('resolves all 23 standard Futuristic collectables and excludes the two seasonal-only assets', async () => {
+    const game = JSON.parse(read('data', 'game.json')) as {
+      collectables: { kinds: Record<string, { sprite: string }> };
+    };
+    const own = new Set(assetRegistry.ownIds('futuristic'));
+    const resolved = await assetRegistry.resolve('futuristic');
+    const expected = Object.values(game.collectables.kinds).map((definition) => definition.sprite);
+    expect(expected).toHaveLength(23);
+    for (const id of expected) {
+      expect(own.has(id), id).toBe(true);
+      expect(resolved.get(id), id).toMatch(/^https?:|^data:|^\/|^assets\//u);
+    }
+    expect(own.has('collectable-present')).toBe(false);
+    expect(own.has('collectable-nick-changer-token')).toBe(false);
+  });
+
+  it('resolves all 16 enemy variants and five boss hulls to nested Futuristic artwork', async () => {
+    const resolved = await assetRegistry.resolve('futuristic');
+    const expected = [
+      'enemy-rammer-teal', 'enemy-rammer-silver', 'enemy-rammer-blue', 'enemy-rammer-pink',
+      'enemy-shooter-teal', 'enemy-shooter-silver', 'enemy-shooter-blue', 'enemy-shooter-pink',
+      'enemy-beam-shooter-teal', 'enemy-beam-shooter-silver', 'enemy-beam-shooter-blue', 'enemy-beam-shooter-pink',
+      'enemy-destroyer-teal', 'enemy-destroyer-silver', 'enemy-destroyer-blue', 'enemy-destroyer-pink',
+      'boss-meteor-commander', 'boss-skull-reaper', 'boss-the-machine', 'boss-biohazard-titan', 'boss-cosmic-horror',
+    ];
+    const own = new Set(assetRegistry.ownIds('futuristic'));
+    for (const id of expected) {
+      expect(own.has(id), id).toBe(true);
+      expect(resolved.get(id), id).toMatch(/^https?:|^data:|^\/|^assets\//u);
+    }
+  });
+
+  it('preserves the authored palette of Futuristic style-owned sprites while tinting base fallbacks', () => {
+    const spriteCache = read('js', 'modules', 'render', 'sprite-cache.ts');
+    expect(spriteCache).toContain("this.#style === 'futuristic' && this.#styleOwned.has(name)");
+    expect(spriteCache).toContain("precolouredFuturistic ? 'source' : color");
+    expect(spriteCache).toContain('if (!precolouredFuturistic)');
   });
 });
 

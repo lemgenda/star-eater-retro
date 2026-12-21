@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 
 const ROOT = process.cwd();
 const sandbox = readFileSync(join(ROOT, 'sandbox', 'starship-sandbox.html'), 'utf8');
-const shieldPainter = readFileSync(join(ROOT, 'js', 'modules', 'render', 'ship-module-painter.ts'), 'utf8');
+const sharedPainter = readFileSync(join(ROOT, 'js', 'modules', 'render', 'ship-module-painter.ts'), 'utf8');
+const playerPainter = readFileSync(join(ROOT, 'js', 'modules', 'render', 'player-painter.ts'), 'utf8');
 const game = JSON.parse(readFileSync(join(ROOT, 'data', 'game.json'), 'utf8')) as {
   player: { size: number };
   powerups: { shield: { radius: number } };
@@ -20,11 +21,13 @@ describe('sandbox shield geometry parity', () => {
     expect(sandbox).not.toContain('const sSize = 72 + shieldLine;');
   });
 
-  it('keeps shield progression on stroke weight rather than changing the radius', () => {
-    expect(shieldPainter).toContain('const levelBonus = Math.max(0, layer.variation - 1) * 0.35;');
+  it('uses the same shared shield painter in production and the Futuristic sandbox fallback', () => {
     expect(sandbox).toContain('const shieldRadius = gameConfig.powerups.shield.radius * (hullSize / gameConfig.player.size);');
     expect(sandbox).toContain('drawShipShield(');
-    expect(sandbox).toContain('presentationById.shield');
-    expect(sandbox).not.toContain('cssShield.style.border');
+    expect(sandbox).toContain('presentationById.shield,');
+    expect(sandbox).toContain("'futuristic',");
+    expect(sandbox).not.toContain('css-shield');
+    expect(sharedPainter).toContain('const levelBonus = Math.max(0, layer.variation - 1) * 0.35;');
+    expect(playerPainter).toContain('shield(');
   });
 });

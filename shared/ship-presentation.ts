@@ -11,11 +11,13 @@ export const SHIP_LAYER_IDS = ['engineGlow', 'engine', 'beamWeapon', 'hull', 'pr
 
 /** Futuristic sheet rows drawn back-to-front; exhaust glow and decals are not sheet rows. */
 export const FUTURISTIC_SHEET_LAYER_ORDER = [
+  // Defensive and propulsion layers sit behind the hull; weapons and the
+  // exposed ion core render above it so the hull cannot occlude emitters.
   { id: 'shield', row: 1 },
   { id: 'engine', row: 2 },
-  { id: 'beamWeapon', row: 4 },
   { id: 'hull', row: 0 },
   { id: 'projectileWeapon', row: 3 },
+  { id: 'beamWeapon', row: 4 },
   { id: 'ionCore', row: 5 },
 ] as const;
 export type ShipLayerId = (typeof SHIP_LAYER_IDS)[number];

@@ -2,108 +2,39 @@
 
 # Asset Gaps
 
-Current inventory snapshot: 2026-12-19 (375 files under `assets/`).
-Runtime loading and style coverage were rechecked against the branch source
-on 2026-12-19. The manifest is the file-level source of truth; this document
-tracks genuine gaps, duplication and owner decisions rather than repeating
-the full catalogue.
+Canonical inventory snapshot: 2026-12-20. The manifest contains 479 files (37.07 MiB) and matches the current `assets/` tree exactly. This document tracks runtime and style-contract gaps, not missing inventory rows.
 
-## Broken or Missing Today
+## Inventory integrity
 
-- The manifest now matches all 384 tracked files under `assets/` exactly once,
-  with exact Git-tracked byte sizes. The manifest test checks file presence,
-  size, duplicate paths/IDs and references from game data.
-- Two newly added Futuristic files are byte-identical duplicates: the
-  `vfx_cosmic_reality_warp (1).webp` copy and `vfx_proj_tieal.webp` (identical
-  to the pink projectile VFX). They remain in the repository and are flagged
-  as duplicates pending owner confirmation.
-- The 32 achievement badge icons are present and loaded by the statistics
-  panel, but their provenance/licence evidence is not recorded. This is a
-  clearance blocker, not a missing-file issue.
-- The six player/Xmas chassis sheets are loaded from
-  `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
-  sandbox. Byte-identical copies remain under `sandbox/assets/` but are no
-  longer the built-in source for this chassis loader.
-- The 99 nested Futuristic images are present in the manifest: six chassis
-  sheets and 21 boss/enemy sprites are active, 72 remain under usage review
-  and one exact duplicate is separately flagged. The other 72 files are not loaded by gameplay: 52 VFX images, nine HUD images and 11 background/spawnable-object images. Their intended runtime roles and visual state mappings remain open.
-- The new Futuristic directory totals 38.37 MiB. The 27 currently integrated
-  player/boss/enemy images total 1.61 MiB (about 0.11 MiB above the recorded
-  1.5 MiB budget); the remaining 36.75 MiB is not currently loaded by
-  gameplay. Most of the unintegrated size is in PNG/JPEG background, HUD and extras
-  sheets. The nine HUD PNGs total 16.71 MiB; their alpha channels, dimensions
-  and broad atlas roles are now confirmed, but coordinate-level slicing,
-  compression, provenance/licensing and runtime integration remain open.
-  Background and extras atlas dimensions and actual use still need inspection.
+- All 479 files under `assets/` have exactly one manifest entry; there are no missing paths, stale paths, duplicate IDs or file-size mismatches.
+- The current `assets/images/` tree has 395 files and matches `main` byte-for-byte at the integration baseline.
+- Modern contains 74 files: 16 HUD SVGs are active, one Santa SVG is referenced, and 57 files remain under review.
+- Futuristic contains 161 files (32.63 MiB): 77 mapped to current runtime consumers and 84 still under review.
+- 32 achievement badge icons are referenced by the statistics panel but have no recorded provenance/licence evidence.
 
-## Duplicates and Near-Duplicates
+## Runtime and style gaps
 
-- `assets/images/branding/hud-top-star.svg` is byte-identical to
-  `assets/images/design/collectable-gold-star.svg`. The branding copy is
-  referenced from `index.html`; the design copy is part of the sprite
-  registry. They currently have separate runtime roles, so consolidation
-  requires changing the HTML and sprite references together.
-- The 16 base enemy SVGs represent four silhouettes in four colour
-  families. `SpriteCache` tints sprites, but the colour families carry
-  gameplay meaning in the data. A future consolidation must preserve those
-  logical IDs and verify tinting and fallback behaviour across styles; do
-  not remove the files based on byte similarity alone.
+- **Retro HUD:** the approved contract is canvas-first, but the production HUD remains DOM-driven. Move canvas-capable presentation to canvas while preserving semantic controls, keyboard operation and accessibility.
+- **Modern 2D:** ship/game objects remain canvas-first; the generic sprite registry is intentionally `modern: {}`. A dedicated loader applies 16 Modern HUD SVGs, and the Santa SVG is used by production and sandbox. The other 57 Modern files need consumer review: this includes 16 WebP background tiles not loaded by the current Futuristic-only `Parallax` module, 25 collectable SVGs, 11 other enemy/player SVGs and six CSS/SCSS files. Do not delete these files without owner approval or mark them active without runtime evidence.
+- **Futuristic 3D:** 21 enemy/boss hulls, 23 standard collectables, six player/Xmas chassis sheets, 25 tiled background layers and two spawnable-object atlases are mapped. 84 additional Futuristic files remain under review, including VFX, HUD atlases and extras.
+- **Futuristic HUD:** primary frame, topbar controls and dialog frame artwork are wired behind semantic DOM. Fill masks, cooldown rings, power buttons and general modal controls remain incomplete and need state mapping plus responsive visual review.
+- **Runtime parity:** production and sandbox share the ship-presentation contract and painter helpers, but exact desktop/tablet/mobile visual parity still requires browser evidence and screenshot review.
 
-## Existing Fallbacks and Style Coverage
+## Asset and licensing decisions
 
-- The base sprite set retains generic SVG art for IDs without a style-owned
-  replacement. `AssetRegistry` resolves style files by logical ID: Retro has
-  49 and Modern has zero style-owned raster sprites. Futuristic currently has 21 generic style-owned
-  files (five bosses and 16 enemies) mapped from nested paths. Other generic
-  Futuristic IDs, including projectiles and collectables, fall back to base SVGs.
-- The 99 nested Futuristic images include 5 boss ships, 16 enemy ships,
-  5 player/Xmas chassis sheets, VFX, backgrounds, extras and HUD images.
-  The 21 boss/enemy sprites are now mapped into the generic registry and the
-  six player/Xmas chassis sheets are loaded by the shared sheet loader. The
-  remaining 81 images have no discovered gameplay references and do not yet
-  satisfy the prepared WebP VFX/background/HUD contract.
-- The arena still has no dedicated static background image. Its appearance
-  is generated by the CSS starfield and renderer's background/hatching code.
-- Ship layers are assembled and varied from game state in code. The
-  Futuristic player sheets provide fixed ship artwork with ten tiers and
-  six modular rows; Retro and Modern still rely on code-drawn layer
-  placeholders pending commissioned/owner-supplied layer artwork.
+- Main's current image tree is canonical. No A1-only legacy backgrounds, extras or VFX files remain in the integrated image tree; main's newer image versions are preserved.
+- The two seasonal-only Futuristic collectables remain excluded from the runtime allowlist pending event rules.
+- The historical Futuristic 1.5 MiB budget is exceeded by the current 32.63 MiB folder. Owner approval or measured compression/remediation is required; do not silently delete or downsample assets.
+- 342 files have unrecorded provenance/licence evidence and are flagged `needs-licence`. This is a clearance blocker, not a finding of infringement.
 
-## Remaining Art Work
+## Remaining work
 
 | Need | Current state | Remaining action |
 | --- | --- | --- |
-| Retro sprite set | 49 generic style assets present | Visual review and verify fallbacks |
-| Modern sprite set | 32 legacy WebP files retained but no longer loaded; runtime uses vector base SVG fallbacks | Replace remaining canvas ship/effect paths with SVG/CSS; review or remove legacy WebPs |
-| Futuristic generic sprite set | 21 nested boss/enemy sprites mapped; other IDs fall back to base SVGs | Review rendered output and map approved projectile/collectable assets where available |
-| Futuristic nested image inventory | 99 files; 38.37 MiB; 27 gameplay sprites/sheets active, 81 other images not integrated | Inspect dimensions/atlas layouts, identify intended roles, compress/optimize and wire only approved assets |
-| Futuristic player ship | Five standard plus seasonal Santa; 10×6 WebP sheets under `assets/images/styles/futuristic/ships/` | Verify all layers, mounts and animation in production and sandbox |
-| Retro and Modern modular ship layers | Code-drawn placeholders | Supply five layers with ten variations and approved mount alignment |
-| Modern background | CSS starfield and code grid | Optional commissioned 1280×720 and 2560×1440 art |
-| Modern explosions | Code particles and rings | Optional eight-frame small/large flipbooks |
-| Modern drawn collectables | 17 project-owned SVGs | Restyle to the Modern art direction if approved |
-| Modern achievement badges | Ten project-owned pixel badges | Optional Modern variants |
-| Futuristic enemies/bosses and effects | 5 boss and 16 enemy sprites loaded; boss/enemy VFX sheets remain unintegrated | Review browser output; integrate major VFX and add production/sandbox regressions |
-| Sound recordings | 25 stems in three formats | Establish provenance/licence or replace the 75 files |
-| Achievement badge icons | 32 referenced SVGs | Establish provenance/licence or replace the icons |
-
-The six additional collectables (Structural Element, Armour Plate,
-Shield Generator, Engine Parts, Star Energy and Alien Laser) remain represented
-by the base/design assets. The new nested Futuristic inventory does not include
-collectable replacements, so Futuristic generic collectables currently use the
-base SVG fallback.
-
-## Blockers and Owner Decisions
-
-- **Asset provenance and licences:** 206 files are marked
-  `needs-licence`: 75 recorded sound files (25 stems in three formats),
-  32 achievement badge icons and 99 nested Futuristic images. Their original source/licence evidence
-  is not recorded. This is an unresolved clearance status, not a finding
-  of infringement. See `asset-licensing.md` for separate owner actions.
-- **Reference material:** `Futuristic3D.jpg` has not been supplied.
-  Existing owner reference sheets in `references/` guide visual direction
-  but have no recorded licence. Confirm whether these references remain
-  approved for internal art direction.
-- **Art production:** final replacement art requires owner-supplied,
-  commissioned or appropriately licensed assets. Do not treat generated
-  placeholders or reference images as production-cleared art.
+| Retro HUD | DOM-driven | Complete canvas-first visual coverage without losing accessible controls |
+| Modern assets | 16 HUD SVGs active, one Santa SVG referenced, 57 under review | Trace all 57 assets to runtime/sandbox consumers and confirm which are obsolete or planned |
+| Futuristic VFX/extras | 84 assets under review | Trace consumers, frame layouts, dimensions, source and licence before integration |
+| Futuristic HUD | Primary frame/topbar/dialog artwork wired | Map fills, cooldowns, powers and modal controls; run responsive visual review |
+| Runtime parity | Shared contract and painter modules | Run browser parity checks and compare screenshots at desktop/tablet/mobile sizes |
+| Provenance | 342 files unrecorded | Obtain owner source/licence evidence or replace affected assets |
+| Asset budget | 32.63 MiB vs historical 1.5 MiB | Obtain owner-approved budget or measured remediation plan |

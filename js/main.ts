@@ -46,6 +46,7 @@ import { EndlessRunView } from './modules/ui/endless-run-view.ts';
 import { hangarView, loadEndlessRun } from './modules/endless/endless-run.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
+import { FuturisticHudAtlasRenderer } from './modules/ui/futuristic-hud-atlas.ts';
 import { browserScreen, LandscapePlay } from './modules/app/landscape-play.ts';
 import { AccountBar } from './modules/ui/account-bar.ts';
 import { IntroName } from './modules/ui/intro-name.ts';
@@ -107,6 +108,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   let shipLook = loadShipLook(storage);
   const renderer = new Renderer(canvas, sprites, effects, () => shipLook);
   const hud = new Hud();
+  const futuristicHudAtlas = new FuturisticHudAtlasRenderer(byId('game', HTMLElement));
   const announcer = new Announcer(byId('announcer', HTMLElement));
   const cutscene = new Cutscene({
     root: byId('cutscene', HTMLElement),
@@ -144,6 +146,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     saveProfile: (style) => accountBar?.saveStyle(style) ?? Promise.resolve(),
     shown: (style) => {
       audio.setChipSounds(CHIP_SOUND_STYLES.includes(style));
+      futuristicHudAtlas.setStyle(style);
     },
   });
   // Accounts share the leaderboard Worker; without one the game stays local only.

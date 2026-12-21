@@ -12,6 +12,13 @@ describe('sandbox ship presentation contract integration', () => {
     expect(sandbox).toContain("style: ({ '8bit': 'retro', '2d': 'modern', '3d': 'futuristic' })[vStyle]");
     expect(sandbox).toContain('decalColour: decalNone ? null : decalColor');
     expect(sandbox).toContain('const presentationById = Object.fromEntries(shipPresentation.map(layer => [layer.id, layer]))');
+    expect(sandbox).toContain('beamVisible: state.beamUnlocked');
+    expect(sandbox).toContain("blasterAnimation: ship.fireTimer > 0 ? 'firing' : 'idle'");
+    expect(sandbox).toContain('hullHit: ship.hitTimer > 0');
+    expect(sandbox).toContain('ship.hitTimer = gameConfig.player.invulnerability');
+    expect(sandbox).not.toContain('beamVisible: true');
+    expect(sandbox).not.toContain("blasterAnimation: 'idle'");
+    expect(sandbox).not.toContain('hullHit: false');
   });
 
   it('gates shared component painters and Futuristic sheet rows by canonical layer visibility', () => {
@@ -22,7 +29,11 @@ describe('sandbox ship presentation contract integration', () => {
     expect(sandbox).toContain('if (presentationById.projectileWeapon.visible) {');
     expect(sandbox).toContain('drawIonCore(ctx, presentationById.ionCore');
     expect(sandbox).toContain('drawShipShield(');
-    expect(sandbox).toContain('img.src = `../assets/images/styles/futuristic/ships/${name}`');
+  });
+
+  it('loads bundled Futuristic sheets from the canonical shared asset directory', () => {
+    expect(sandbox).toContain("img.src = `../assets/images/styles/futuristic/ships/${name}`");
+    expect(sandbox).not.toContain("img.src = `./assets/${name}`");
   });
 
   it('uses the production canvas shield painter for the Futuristic missing-sheet fallback', () => {
@@ -34,6 +45,7 @@ describe('sandbox ship presentation contract integration', () => {
   it('keeps hull/decal colour ownership style-specific', () => {
     expect(sandbox).toContain('drawRetroHull(ctx, 86 + presentationById.hull.variation * 2.2, hullColor');
     expect(sandbox).toContain('buildModernShipSvg(hullColor, decalNone ? null : decalColor, presentationById.hull.variation)');
-
+    expect(sandbox).not.toContain('css-shield');
+    expect(sandbox).toContain("'futuristic',\n      shieldHealth");
   });
 });

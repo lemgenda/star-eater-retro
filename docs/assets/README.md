@@ -2,125 +2,56 @@
 
 # Asset Inventory
 
-Stage 0 of `docs/modular-ship-prompt-pack.md`, taken on 2026-12-13 at
-v0.38.2, and kept current since. The manifest below is the current
-inventory snapshot (updated 2026-12-20).
+Canonical inventory for the repository's `assets/` tree, reconciled against the owner-confirmed current `main` image source on 2026-12-20. The repository's `assets/images/` directory is the image SSOT; A1 preserves current main image blobs.
 
 ## Files
 
-| File                          | Holds                                     |
-| ----------------------------- | ----------------------------------------- |
-| `asset-manifest.json`         | One record per file under `assets/`       |
-| `asset-catalogue.md`          | Every file by category, what code draws   |
-| `asset-usage-map.md`          | How each group is loaded and used         |
-| `asset-gaps.md`               | Missing, duplicate and placeholder assets |
-| `asset-licensing.md`          | Sources, licences, credits, icon check    |
-| `style-asset-matrix.md`       | What each style reuses and needs          |
-| `asset-generation-briefs.md`  | Briefs for art a style still needs        |
-| `futuristic-art-direction.md` | The look and budget of Futuristic 3D      |
+| File | Holds |
+| --- | --- |
+| `asset-manifest.json` | One record per file under `assets/` |
+| `asset-catalogue.md` | Every file by category, size, measured dimensions and status |
+| `asset-usage-map.md` | How asset groups are loaded and drawn |
+| `asset-gaps.md` | Runtime and style-contract gaps |
+| `asset-licensing.md` | Sources, licences and clearance actions |
+| `style-asset-matrix.md` | Owner-approved style contracts and implementation state |
+| `asset-generation-briefs.md` | Historical and active art briefs |
+| `futuristic-art-direction.md` | Futuristic art direction and budget |
 
-The manifest's schema is `tooling/asset-manifest.ts` (zod).
-`tests/unit/asset-manifest.test.ts` fails when the manifest and the
-files drift apart:
+The manifest schema is `tooling/asset-manifest.ts`; `tests/unit/asset-manifest.test.ts` checks exact path coverage, unique IDs, current byte sizes, Futuristic HUD PNG dimensions, data sprite activation, sound activation, valid usage references and licence flags.
 
-- a file is missing from the manifest or listed twice;
-- a listed file is gone, or its size has changed;
-- a sprite or recorded sound named in `data/*.json` is not active;
-- an asset with an unrecorded licence is not flagged for owner review;
-- the 32 badge icons with unknown provenance are not flagged for review.
+## Canonical totals
 
-Update the manifest in the same commit as any asset change.
+- **479 files** under `assets/`, **37.07 MiB** total.
+- **395 image files** under `assets/images/`; the current main and A1 image trees are identical.
+- **Modern:** 74 files (16 WebP, 52 SVG, 3 CSS and 3 SCSS); 16 HUD SVGs are active, one Santa SVG is referenced, and 57 files remain under review.
+- **Futuristic:** 161 files, **32.63 MiB**; 77 have verified runtime mappings and 84 remain under review.
+- **32 achievement badge icons** remain present and require provenance/licence confirmation.
 
-## Totals
+| Usage status | Files |
+| --- | ---: |
+| active | 302 |
+| referenced | 33 |
+| unused | 2 |
+| duplicate | 1 |
+| needs_review | 141 |
 
-479 files, 36.56 MiB (files under `assets/`; the sandbox ship sheets are
-maintained separately).
+| Licence | Files |
+| --- | ---: |
+| Not recorded | 342 |
+| Project-owned | 84 |
+| CC-BY-4.0 | 44 |
+| OFL-1.1 | 9 |
 
-| Category | Files | Notes |
-| --- | ---: | --- |
-| Sound effects | 75 | |
-| Enemies | 64 | |
-| Collectibles | 52 | |
-| Menus and modals | 42 | |
-| HUD and gameplay UI | 25 | |
-| Bosses | 23 | |
-| Enemy weapons | 21 | |
-| Player weapons | 13 | |
-| Animation and particle definitions | 14 | |
-| Player ship | 12 | |
-| Backgrounds and environments | 11 | |
-| Fonts | 9 | |
-| Explosions and impacts | 6 | |
-| Branding | 4 | |
-| Projectiles | 4 | |
+The 342 assets with unrecorded licence evidence are flagged `needs-licence`. This is a clearance status, not a finding of infringement. See `asset-licensing.md` for owner actions.
 
-| Usage status | Files | Note |
-| --- | ---: | --- |
-| active | 236 | Loaded and shown or played |
-| needs_review | 104 | Runtime use not yet verified, including the legacy Modern WebP pack |
-| referenced | 32 | See the manifest |
-| unused | 2 | See the manifest |
-| duplicate | 1 | Exact duplicate content; retained pending owner review |
+## Runtime mapping baseline
 
-| Licence | Files | Note |
-| --- | ---: | --- |
-| Not recorded | 206 | Owner verification required |
-| project-owned | 116 | See the manifest |
-| CC-BY-4.0 | 44 | See the manifest |
-| OFL-1.1 | 9 | See the manifest |
+- **Retro:** 49 style-owned generic sprite files are registered; ship components and effects are canvas-drawn. The canvas-first HUD remains incomplete.
+- **Modern:** the generic sprite registry is intentionally `modern: {}`; ship/game objects remain canvas-first, while 16 dedicated HUD SVGs are loaded by `modern-hud-icons.ts` and the Santa SVG is used by production and sandbox. The remaining 57 Modern files (including 16 background WebP tiles, 25 collectable SVGs, 11 other enemy/player SVGs and six CSS/SCSS files) remain under review; do not treat them as active without consumer evidence.
+- **Futuristic:** 44 generic logical sprites are registered: 21 nested enemy/boss hulls and 23 standard collectables. The separate ship-sheet loader covers six player/Xmas chassis. The background compositor uses 25 tiled layers and two spawnable-object atlases. These 77 mapped assets are active; 84 other Futuristic files remain under review.
 
-The manifest marks all 325 files with unrecorded provenance/licensing
-as `needs-licence`. This is a clearance status, not a finding that the
-files infringe anyone's rights. See `asset-licensing.md` for the
-separate owner actions.
+Two seasonal-only Futuristic collectables remain excluded until the event rules are approved. Do not infer runtime coverage from file presence or manifest status alone.
 
-## Style Art
+## Licensing and budget
 
-`assets/images/styles/retro/` still contains a legacy project-generated PNG
-pixel-art sprite set. The current Retro contract is canvas-drawn pixel art for
-ships, objects and effects, with the HUD drawn on canvas as much as possible;
-remaining runtime references to this raster pack must be audited.
-
-`assets/images/styles/modern/` contains 32 legacy WebP sprites still mapped by
-the generic registry. The current Modern contract permits Iconify SVG or pure
-CSS only, with no additional raster images. Replacing these runtime references
-is an open A1 style-contract task.
-
-`assets/images/styles/futuristic/` now contains 108 nested images: 17
-backgrounds, 8 extras, 9 HUD images, boss and enemy art, player/Xmas ship
-art, and VFX. Twenty-one boss/enemy sprites (five bosses and 16 enemy
-variants) are mapped to game-data logical IDs; six player/Xmas chassis
-sheets are loaded by production and sandbox. The remaining 81 nested images
-are not yet integrated. The old 49 top-level Futuristic logical-ID sprites
-were removed by the asset update, so other generic IDs (including projectiles
-and collectables) still fall back to base design SVGs. This is a known
-presentation gap, not evidence that the full nested inventory is in use.
-
-The six chassis sheets are loaded from
-`assets/images/styles/futuristic/ships/player/` and
-`assets/images/styles/futuristic/ships/xmas/`. Byte-identical copies remain
-under `sandbox/assets/` pending cleanup.
-
-The original Retro and Modern sprite sets were made for this project by
-`tooling/sprite-art/`:
-
-- `designs.py` describes each sprite once, as shapes in a 100-unit box.
-- `render.py` renders Retro as pixel art and Modern with flat cel shading.
-- `sheet.py` draws a tinted preview sheet of the generated sets.
-
-Run them with Python 3 and `numpy`, `scipy` and `Pillow`:
-`python tooling/sprite-art/render.py <out-dir>`, then copy the
-appropriate Retro or Modern style folder into `assets/images/styles/`
-and update the manifest.
-
-Achievement badges are UI, not sprites, and have no style sets.
-
-## Reference Material
-
-- `Futuristic3D.jpg` (the Futuristic style reference) is not in the
-  repository. On 2026-12-13 the owner supplied two other reference
-  sheets instead, kept in `references/` (see its README). They are
-  references, not game assets, and are not in the `assets/` manifest.
-- No image generation tool (Nano Banana 3 or other) was reachable from
-  the environment where this inventory was taken. The style art above
-  was drawn by the project's own scripts.
+All 161 Futuristic assets have unrecorded source/licence evidence and remain owner-clearance items. The Futuristic folder is 32.63 MiB, above the historical 1.5 MiB budget. Do not silently change the budget, delete owner-supplied assets or downsample artwork; obtain owner approval or a measured remediation plan.
