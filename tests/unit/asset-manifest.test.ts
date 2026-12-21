@@ -64,8 +64,8 @@ describe('asset manifest', () => {
 
   it('records the canonical dimensions and exact byte sizes of the six production ship sheets', () => {
     const sheets = manifest.assets.filter((asset) =>
-      asset.path.startsWith('assets/images/styles/futuristic/ships/player/') &&
-      asset.path.endsWith('_topdown.webp') ||
+      (asset.path.startsWith('assets/images/styles/futuristic/ships/player/') &&
+        asset.path.endsWith('_topdown.webp')) ||
       asset.path === 'assets/images/styles/futuristic/ships/xmas/santa_topdown.webp',
     );
     expect(sheets).toHaveLength(6);
