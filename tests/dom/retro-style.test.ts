@@ -106,7 +106,9 @@ describe('the Retro pixel grid', () => {
   });
 
   it('draws the whole arena into a 640 x 360 buffer and scales it up without smoothing', async () => {
-    const [screen, buffer] = await renderOnce('retro');
+    const canvases = await renderOnce('retro');
+    const screen = canvases.find((entry) => entry.canvas === byId('arena', HTMLCanvasElement));
+    const buffer = canvases.find((entry) => entry.canvas.width === 640 && entry.canvas.height === 360);
     expect(buffer?.canvas.width).toBe(640);
     expect(buffer?.canvas.height).toBe(360);
     expect(buffer?.calls).toContain('setTransform(0.5,0,0,0.5,0,0)');
@@ -119,8 +121,10 @@ describe('the Retro pixel grid', () => {
 
   it('draws a smooth style straight to the screen', async () => {
     const canvases = await renderOnce('modern');
-    expect(canvases).toHaveLength(1);
-    expect(canvases[0]?.props.has('imageSmoothingEnabled')).toBe(false);
+    const screen = canvases.find((entry) => entry.canvas === byId('arena', HTMLCanvasElement));
+    expect(screen).toBeDefined();
+    expect(screen?.props.has('imageSmoothingEnabled')).toBe(false);
+    expect(canvases.some((entry) => entry.canvas.width === 640 && entry.canvas.height === 360)).toBe(false);
   });
 
   it('draws arena text at least at the pixel font native size on the grid', () => {
