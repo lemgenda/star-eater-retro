@@ -1049,12 +1049,31 @@ async function sandbox(browser: Browser): Promise<void> {
     // used by production, rather than a separate CSS approximation.
     await openAccordion('1. Style, Colors & 0G Physics');
     await choose('shieldSource', 'css');
-    await page.waitForFunction(() => {
-      const shield = document.querySelector<HTMLElement>('#css-shield');
-      const strokes = (window as unknown as { __sandboxShieldStrokes?: { radius: number; width: number }[] }).__sandboxShieldStrokes ?? [];
-      return shield !== null && getComputedStyle(shield).display === 'none'
-        && strokes.some((entry) => Math.abs(entry.radius - 81) < 0.08 && Math.abs(entry.width - 7.15) < 0.08);
-    });
+    try {
+      await page.waitForFunction(() => {
+        const shield = document.querySelector<HTMLElement>('#css-shield');
+        const strokes = (window as unknown as { __sandboxShieldStrokes?: { radius: number; width: number }[] }).__sandboxShieldStrokes ?? [];
+        return shield !== null && getComputedStyle(shield).display === 'none'
+          && strokes.some((entry) => Math.abs(entry.radius - 81) < 0.08 && Math.abs(entry.width - 7.15) < 0.08);
+      }, null, { timeout: 10000 });
+    } catch (error) {
+      const state = await page.evaluate(() => {
+        const shield = document.querySelector<HTMLElement>('#css-shield');
+        const source = document.querySelector<HTMLSelectElement>('#shieldSource');
+        const enabled = document.querySelector<HTMLInputElement>('#shieldEnabled');
+        const strokes = (window as unknown as { __sandboxShieldStrokes?: { radius: number; width: number; alpha: number; color: string; shadowBlur: number }[] }).__sandboxShieldStrokes ?? [];
+        return {
+          shieldDisplay: shield === null ? null : getComputedStyle(shield).display,
+          source: source?.value ?? null,
+          enabled: enabled?.checked ?? null,
+          canvas: [...document.querySelectorAll('canvas')].map((canvas) => ({ id: canvas.id, width: canvas.width, height: canvas.height })),
+          recentStrokes: strokes.slice(-30),
+          matchingRadii: strokes.filter((entry) => Math.abs(entry.radius - 81) < 0.08).slice(-10),
+          bodyText: document.body.innerText.slice(0, 1000),
+        };
+      });
+      throw new Error(`sandbox CSS shield fallback probe: observed ${JSON.stringify(state)}`, { cause: error });
+    }
     const shieldFallback = await page.evaluate(() => {
       const strokes = (window as unknown as {
         __sandboxShieldStrokes?: { radius: number; width: number; alpha: number; color: string; shadowBlur: number }[];
