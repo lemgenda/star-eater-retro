@@ -454,7 +454,6 @@ The register is ordered numerically by PR number. It records merged work only; c
 
 PR #76 was closed unmerged as a superseded predecessor; it is not completed work.
 
-
 ### A1 source audit — Modern transient-effect ownership (2026-12-21)
 
 The approved Modern contract is SVG/CSS-only for presentation effects while ship components and live gameplay objects remain canvas-first. The following source trace is now explicit; do not migrate the gameplay-object rows as a side effect of this work.
@@ -478,7 +477,6 @@ The approved Modern contract is SVG/CSS-only for presentation effects while ship
 **Implementation dependency:** `Renderer` currently constructs presenters with only `SpriteCache`/ `Effects`, and `DrawFrame` has no style or DOM-effect target. The Modern path therefore needs an explicit style-aware effects presenter/host with a coordinate transform tied to the measured arena canvas box. Avoid sprinkling `document.createElement` calls through individual canvas presenters. The Retro and Futuristic paths must retain their current rendering and pixel-grid behavior. Add unit tests for the effect projection/math and browser tests for lifecycle, resize, reduced-motion and style switching before removing the Modern canvas calls.
 
 **Confirmed source scope:** `css/components/style-modern.css` currently contains only font, panel and button styling plus imports for Modern SVG collections/HUD/enemy assets; it does not provide an arena effects layer. `js/main.ts` owns the `Renderer` lifecycle and is the single app-level wiring point. This is a confirmed contract gap, not an assumption that all animated canvas content is an effect.
-
 
 ### A1 source audit — Retro HUD surface classification (2026-12-21)
 
