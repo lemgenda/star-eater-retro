@@ -13,4 +13,5 @@
 @import url("components/run-screens.css") layer(components);
 @import url("components/font-exo-2.css") layer(components);
 @import url("components/style-modern.css") layer(components);
+@import url("components/style-retro.css") layer(components);
 @import url("components/style-futuristic.css") layer(components);
