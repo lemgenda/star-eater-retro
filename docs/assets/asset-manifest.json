@@ -10451,7 +10451,9 @@
       "attribution": null,
       "usageStatus": "needs_review",
       "usageReferences": [
-        "docs/assets/futuristic-hud-atlas-map.md"
+        "docs/assets/futuristic-hud-atlas-map.md",
+        "js/modules/ui/futuristic-hud-atlas.ts",
+        "tests/unit/futuristic-hud-atlas.test.ts"
       ],
       "gameModes": [
         "campaign",
@@ -10493,7 +10495,9 @@
       "attribution": null,
       "usageStatus": "needs_review",
       "usageReferences": [
-        "docs/assets/futuristic-hud-atlas-map.md"
+        "docs/assets/futuristic-hud-atlas-map.md",
+        "js/modules/ui/futuristic-hud-atlas.ts",
+        "tests/unit/futuristic-hud-atlas.test.ts"
       ],
       "gameModes": [
         "campaign",
