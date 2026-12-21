@@ -62,6 +62,21 @@ describe('asset manifest', () => {
     }
   });
 
+  it('records the canonical dimensions and exact byte sizes of the six production ship sheets', () => {
+    const sheets = manifest.assets.filter((asset) =>
+      asset.path.startsWith('assets/images/styles/futuristic/ships/player/') &&
+      asset.path.endsWith('_topdown.webp') ||
+      asset.path === 'assets/images/styles/futuristic/ships/xmas/santa_topdown.webp',
+    );
+    expect(sheets).toHaveLength(6);
+    for (const asset of sheets) {
+      expect(asset.dimensions, asset.path).toEqual({ width: 2560, height: 1536, unit: 'px' });
+      expect(asset.fileSize, asset.path).toBe(statSync(join(ROOT, asset.path)).size);
+      expect(asset.usageStatus, asset.path).toBe('active');
+      expect(asset.usageReferences, asset.path).toContain('js/modules/render/futuristic-ship-sheets.ts');
+    }
+  });
+
   it('records the actual PNG dimensions for every Futuristic HUD atlas', () => {
     const atlases = manifest.assets.filter((asset) =>
       asset.path.startsWith('assets/images/styles/futuristic/hud/') && asset.fileType === 'png',
