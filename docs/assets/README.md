@@ -21,10 +21,10 @@ The manifest schema is `tooling/asset-manifest.ts`; `tests/unit/asset-manifest.t
 
 ## Canonical totals
 
-- **479 files** under `assets/`, **37.07 MiB** total.
+- **479 files** under `assets/`, **39.95 MiB** total.
 - **395 image files** under `assets/images/`; the current main and A1 image trees are identical.
 - **Modern:** 74 files (16 WebP, 52 SVG, 3 CSS and 3 SCSS); 16 HUD SVGs are active, one Santa SVG is referenced, and 57 files remain under review.
-- **Futuristic:** 161 files, **32.63 MiB**; 77 have verified runtime mappings and 84 remain under review. Native dimensions/transparency are recorded for the 75 review WebPs, with 38 six-frame sheets and nine ten-row beam sheets identified; frame order/timing, alpha bounds, consumer mapping and source/licence clearance remain open.
+- **Futuristic:** 161 files, **35.51 MiB**; 77 have verified runtime mappings and 84 remain under review. Native dimensions/transparency are recorded for the 75 review WebPs, with 38 six-frame sheets and nine ten-row beam sheets identified; frame order/timing, alpha bounds, consumer mapping and source/licence clearance remain open.
 - **32 achievement badge icons** remain present and require provenance/licence confirmation.
 
 | Usage status | Files |
@@ -48,7 +48,7 @@ The 342 assets with unrecorded licence evidence are flagged `needs-licence`. Thi
 
 - **Retro:** 49 style-owned generic sprite files are registered; ship components and effects are canvas-drawn. The canvas-first HUD remains incomplete.
 - **Modern:** the generic sprite registry is intentionally `modern: {}`; ship/game objects remain canvas-first, while 16 dedicated HUD SVGs are loaded by `modern-hud-icons.ts` and the Santa SVG is used by production and sandbox. The remaining 57 Modern files (including 16 background WebP tiles, 25 collectable SVGs, 11 other enemy/player SVGs and six CSS/SCSS files) remain under review; do not treat them as active without consumer evidence.
-- **Futuristic:** 44 generic logical sprites are registered: 21 nested enemy/boss hulls and 23 standard collectables. The separate ship-sheet loader covers six player/Xmas chassis. The background compositor uses 25 tiled layers and two spawnable-object atlases. These 77 mapped assets are active; 84 other Futuristic files remain under review.
+- **Futuristic:** 44 generic logical sprites are registered: 21 nested enemy/boss hulls and 23 standard collectables. The separate ship-sheet loader covers six player/Xmas chassis using uniform 2560 × 1536 px atlases (10 × 6 centered 256 px cells). The background compositor uses 25 tiled layers and two spawnable-object atlases. These 77 mapped assets are active; 84 other Futuristic files remain under review.
 
 Two seasonal-only Futuristic collectables remain excluded until the event rules are approved. Do not infer runtime coverage from file presence or manifest status alone.
 
