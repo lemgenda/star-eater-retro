@@ -572,12 +572,16 @@ async function sandbox(browser: Browser): Promise<void> {
     // making rank screenshots incomparable across styles.
     const centerSandboxShip = async (): Promise<void> => {
       await page.evaluate(() => {
-        const debug = (window as unknown as { __sandboxBeamPreviewDebug?: { ship: { x: number; y: number } } }).__sandboxBeamPreviewDebug;
+        const debug = (window as unknown as { __sandboxBeamPreviewDebug?: { ship: { x: number; y: number; vx: number; vy: number } } }).__sandboxBeamPreviewDebug;
         const canvas = document.getElementById('gameCanvas') as HTMLCanvasElement | null;
         if (debug?.ship === undefined || canvas === null) throw new Error('Sandbox ship/canvas is unavailable for visual capture normalization');
         debug.ship.x = canvas.width / 2;
         debug.ship.y = canvas.height / 2;
+        debug.ship.vx = 0;
+        debug.ship.vy = 0;
       });
+      // Allow the canvas frame loop to paint the normalized position.
+      await page.waitForTimeout(50);
     };
     // Style and chassis controls live in the first accordion. Open it before
     // selecting Futuristic so Playwright interacts with visible controls.
