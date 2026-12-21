@@ -163,7 +163,7 @@ in English and Croatian and production gameplay across all three styles at
 desktop/mobile. Initial visual review confirms the mini-boss HUD item has
 its own non-overlapping row. The 1024px atlas source rectangles and dialog
 nine-slice insets are still provisional and have not been alpha-edge measured;
-fill masks, cooldowns, power buttons and general UI controls remain open.
+cooldown rings, power-button/toggle artwork and general UI controls remain open.
 The two runtime-loaded PNGs now list `js/modules/ui/futuristic-hud-atlas.ts`
 and its unit test as usage references in the asset manifest. Creator/licence
 clearance remains open. Production/sandbox parity for ship assets is tracked
