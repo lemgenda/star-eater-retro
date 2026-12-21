@@ -348,11 +348,27 @@ async function sandbox(browser: Browser): Promise<void> {
       }
     };
     await waitForSixFileRows('initial load');
-    await page.waitForFunction(() => {
-      const state = window as unknown as { __sandboxCometFirstLoadFailed?: boolean; __sandboxFrameCount?: number };
-      return state.__sandboxCometFirstLoadFailed === true && (state.__sandboxFrameCount ?? 0) >= 3;
-    }, null, { timeout: 10000 });
-    await page.waitForFunction(() => (window as unknown as { __sandboxCometLoadAttempts?: number }).__sandboxCometLoadAttempts === 2, null, { timeout: 10000 });
+    try {
+      await page.waitForFunction(() => {
+        const state = window as unknown as { __sandboxCometFirstLoadFailed?: boolean; __sandboxFrameCount?: number };
+        return state.__sandboxCometFirstLoadFailed === true && (state.__sandboxFrameCount ?? 0) >= 3;
+      }, null, { timeout: 10000 });
+    } catch (error) {
+      const state = await page.evaluate(() => {
+        const value = window as unknown as { __sandboxCometFirstLoadFailed?: boolean; __sandboxFrameCount?: number; __sandboxCometLoadAttempts?: number };
+        return { firstLoadFailed: value.__sandboxCometFirstLoadFailed ?? null, frameCount: value.__sandboxFrameCount ?? null, loadAttempts: value.__sandboxCometLoadAttempts ?? null, rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => row.textContent.trim()), status: document.querySelector('#status')?.textContent.trim() ?? null, errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent.trim()) };
+      });
+      throw new Error(`sandbox Comet failed-load recovery: expected failed-load frame state; observed ${JSON.stringify(state)}`, { cause: error });
+    }
+    try {
+      await page.waitForFunction(() => (window as unknown as { __sandboxCometLoadAttempts?: number }).__sandboxCometLoadAttempts === 2, null, { timeout: 10000 });
+    } catch (error) {
+      const state = await page.evaluate(() => {
+        const value = window as unknown as { __sandboxCometFirstLoadFailed?: boolean; __sandboxFrameCount?: number; __sandboxCometLoadAttempts?: number };
+        return { firstLoadFailed: value.__sandboxCometFirstLoadFailed ?? null, frameCount: value.__sandboxFrameCount ?? null, loadAttempts: value.__sandboxCometLoadAttempts ?? null, rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => row.textContent.trim()), status: document.querySelector('#status')?.textContent.trim() ?? null, errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent.trim()) };
+      });
+      throw new Error(`sandbox Comet retry: expected two load attempts; observed ${JSON.stringify(state)}`, { cause: error });
+    }
     const designAssets: { designs: string[]; sheets: Record<string, string>; assets: { file: string; ok: boolean }[]; error: string | null } = await page.evaluate(async () => {
       const response = await fetch('/data/ship-appearance.json');
       if (!response.ok) return { designs: [], sheets: {}, assets: [], error: `appearance config returned ${String(response.status)}` };
