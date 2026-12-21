@@ -9,8 +9,10 @@ import { drawFuturisticSheetLayer, FuturisticShipSheets, type ProcessedSheet } f
 
 class FakeImage {
   static instances: FakeImage[] = [];
-  readonly naturalWidth = 2560;
-  readonly naturalHeight = 1536;
+  static width = 2560;
+  static height = 1536;
+  get naturalWidth(): number { return FakeImage.width; }
+  get naturalHeight(): number { return FakeImage.height; }
   decoding: 'async' | 'sync' | 'auto' = 'auto';
   src = '';
   constructor() { FakeImage.instances.push(this); }
@@ -22,6 +24,8 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   FakeImage.instances = [];
+  FakeImage.width = 2560;
+  FakeImage.height = 1536;
   FakeImage.decodeResult = () => Promise.resolve();
 });
 
@@ -52,6 +56,23 @@ describe('Futuristic ship sheets', () => {
     expect(loadedByDesign['black']).toBe(loadedByDesign['shadow']);
     expect(loadedByDesign['blue']).toBe(loadedByDesign['comet']);
     expect(loadedByDesign['cherry']).toBe(loadedByDesign['striker']);
+  });
+
+  it('rejects sheets that do not use the canonical 10 × 6 256px cell grid', async () => {
+    FakeImage.width = 2559;
+    const context = {
+      drawImage: vi.fn(),
+      getImageData: vi.fn((_x: number, _y: number, width: number, height: number) => ({
+        data: new Uint8ClampedArray(width * height * 4).fill(255),
+      })),
+      putImageData: vi.fn(),
+    } as unknown as CanvasRenderingContext2D;
+    vi.stubGlobal('Image', FakeImage);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context);
+    const sheets = new FuturisticShipSheets();
+
+    await expect(sheets.load('comet')).rejects.toThrow('must be 10 × 6 cells of 256px (2560 × 1536px)');
+    expect(sheets.get('comet')).toBeNull();
   });
 
   it('deduplicates concurrent requests, caches the processed sheet, and reuses it', async () => {
