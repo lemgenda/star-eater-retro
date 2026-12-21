@@ -1486,7 +1486,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
               return bounds.left < other.right - 1 && bounds.right > other.left + 1
                 && bounds.top < other.bottom - 1 && bounds.bottom > other.top + 1;
             })
-            .map((peer) => peer.id || peer.textContent?.trim() || 'unnamed HUD item');
+            .map((peer) => peer.id || peer.textContent.trim() || 'unnamed HUD item');
           return { checked: true, overlaps };
         });
         if (hudLayout.checked && hudLayout.overlaps.length > 0) {
