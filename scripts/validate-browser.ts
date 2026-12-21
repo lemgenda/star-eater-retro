@@ -466,7 +466,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await waitForSixFileRows('after configuration restore/reload');
     const hidden = async (id: string): Promise<boolean> => Boolean(await page.locator(`#${id}`).evaluate((el) => (el as HTMLElement).hidden));
     const choose = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).selectOption(value); };
-    const setRange = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = next; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value); };
+    const setRange = async (id: string, value: string): Promise<void> => { const byId = page.locator(`#${id}`); const input = await byId.count() ? byId : page.locator(`input[data-k="${id}"]`); await input.evaluate((el, next) => { const control = el as HTMLInputElement; control.value = next; control.dispatchEvent(new Event('input', { bubbles: true })); control.dispatchEvent(new Event('change', { bubbles: true })); }, value); };
     const check = (condition: boolean, message: string): void => { if (!condition) problems.push(`${label}: ${message}`); };
 
     const openAccordion = async (heading: string): Promise<void> => {
