@@ -11,6 +11,12 @@ const FILES = import.meta.glob<string>([
   '../../../assets/images/styles/futuristic/ships/xmas/*.webp',
 ], { query: '?url', import: 'default', eager: true });
 
+const SHEET_COLUMNS = 10;
+const SHEET_ROWS = 6;
+const CELL_SIZE = 256;
+const SHEET_WIDTH = SHEET_COLUMNS * CELL_SIZE;
+const SHEET_HEIGHT = SHEET_ROWS * CELL_SIZE;
+
 export interface ProcessedSheet {
   readonly canvas: HTMLCanvasElement;
   readonly minX: number;
@@ -65,6 +71,8 @@ async function processSheet(name: string, keyThreshold: number): Promise<Process
   const minY = 0;
   const gridW = canvas.width;
   const gridH = canvas.height;
+  const cellW = gridW / SHEET_COLUMNS;
+  const cellH = gridH / SHEET_ROWS;
   const centers = Array.from({ length: SHEET_ROWS }, (_, row) => Array.from({ length: SHEET_COLUMNS }, (_, column) => {
     const sx = Math.floor(minX + column * cellW);
     const sy = Math.floor(minY + row * cellH);
