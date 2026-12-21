@@ -1207,7 +1207,7 @@ async function sandbox(browser: Browser): Promise<void> {
     check((await page.locator('#chassisPreset').inputValue()) === 'hunter', 'reset should restore the Hunter chassis preset.');
     check((await page.evaluate(() => localStorage.getItem('star-eater-sandbox-preset-config-v1'))) === null, 'reset should clear saved configuration.');
   } catch (error) {
-    problems.push(`${label}: browser test failed: ${error instanceof Error ? error.message : String(error)}`);
+    problems.push(`${label}: browser test failed: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`);
   } finally {
     await context.close();
     await dev.close();
