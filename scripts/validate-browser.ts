@@ -178,16 +178,29 @@ async function sandbox(browser: Browser): Promise<void> {
         const layout = await page.evaluate(() => {
           const sidebar = document.getElementById('sidebar')?.getBoundingClientRect();
           const arena = document.getElementById('arena')?.getBoundingClientRect();
+          const target = window as unknown as { __sandboxBeamPreviewDebug?: { ship?: { x: number; y: number } } };
+          const ship = target.__sandboxBeamPreviewDebug?.ship;
           return {
             sidebarBottom: sidebar?.bottom ?? 0,
             arenaLeft: arena?.left ?? -1,
             arenaTop: arena?.top ?? -1,
             arenaWidth: arena?.width ?? 0,
+            arenaHeight: arena?.height ?? 0,
+            shipX: ship?.x ?? -1,
+            shipY: ship?.y ?? -1,
             viewportWidth: window.innerWidth,
           };
         });
         if (layout.arenaWidth < layout.viewportWidth * 0.9 || layout.arenaLeft > 1 || layout.arenaTop < layout.sidebarBottom - 1) {
           problems.push(label + ': mobile preview must occupy the full-width row below the scrollable controls (layout=' + JSON.stringify(layout) + ').');
+        }
+        if (
+          layout.shipX < 34 || layout.shipX > layout.arenaWidth - 34
+          || layout.shipY < 34 || layout.shipY > layout.arenaHeight - 34
+          || Math.abs(layout.shipX - layout.arenaWidth / 2) > layout.arenaWidth * 0.1
+          || Math.abs(layout.shipY - layout.arenaHeight / 2) > layout.arenaHeight * 0.1
+        ) {
+          problems.push(label + ': sandbox ship must remain centered and fully inside the preview after a mobile viewport resize (layout=' + JSON.stringify(layout) + ').');
         }
       }
       await page.screenshot({ path: join(SHOTS, `${stem}${viewport.suffix}.png`) });
