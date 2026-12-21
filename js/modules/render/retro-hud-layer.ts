@@ -82,7 +82,7 @@ export class RetroHudLayer {
         const ratio = max > min ? Math.max(0, Math.min(1, (value - min) / (max - min))) : 0;
         const barY = y + h - 5;
         const barWidth = Math.max(0, w - 12);
-        ctx.fillStyle = item.classList.contains('boss-bar') ? '#26314d' : '#26314d';
+        ctx.fillStyle = '#26314d';
         ctx.fillRect(x + 6, barY, barWidth, 3);
         ctx.fillStyle = item.classList.contains('boss-bar') ? '#f05b72' : '#50c8ff';
         ctx.fillRect(x + 6, barY, barWidth * ratio, 3);
