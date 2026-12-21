@@ -374,3 +374,10 @@ body[data-style="futuristic"] .modal .field textarea {
     gap: 0.8rem;
   }
 }
+
+
+/* The native meters remain in the accessibility tree; the decorative atlas
+   canvas paints their live values in the matching Futuristic artwork. */
+body[data-style="futuristic"] .hud-meter {
+  opacity:  0;
+}
