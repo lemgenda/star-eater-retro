@@ -1420,13 +1420,21 @@ const telem = document.getElementById('telemetry');
 
 let W = 800, H = 600;
 function resize() {
+  const previousWidth = W;
+  const previousHeight = H;
   W = arena.clientWidth;
   H = arena.clientHeight;
   canvas.width = W;
   canvas.height = H;
+  // Preserve the ship's relative arena position when the preview changes size.
+  // This matters when the sandbox is switched from desktop to its stacked
+  // mobile layout after the initial page load.
+  if (previousWidth > 0 && previousHeight > 0) {
+    ship.x = Math.min(W - 34, Math.max(34, ship.x * W / previousWidth));
+    ship.y = Math.min(H - 34, Math.max(34, ship.y * H / previousHeight));
+  }
 }
 window.addEventListener('resize', resize);
-resize();
 
 const ship = {
   x: W / 2, y: H / 2, vx: 0, vy: 0,
@@ -1435,6 +1443,7 @@ const ship = {
   shieldOn: false, beamOn: false, beamTimer: 0, beamSweep: 0, beamClosing: false,
   fireTimer: 0, hitTimer: 0, ionCd: 0
 };
+resize();
 
 const keys = {};
 window.addEventListener('keydown', e => {
