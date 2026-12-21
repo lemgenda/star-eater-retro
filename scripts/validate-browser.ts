@@ -1043,6 +1043,10 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.locator('#clearDroneBtn').click();
     await page.locator('#resetShipBtn').click();
     // Reset turns the shield off; this fallback probe explicitly requires it on.
+    // Set the hull and shield ranks explicitly: the expected radius (81) and
+    // 7.15px outer stroke are the rank-10 production geometry, not rank-1 defaults.
+    await setRange('hull', '10');
+    await setRange('shield', '10');
     await page.locator('#shieldEnabled').check();
 
     // Exercise the missing-sheet fallback and verify the same canvas painter
