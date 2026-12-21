@@ -8,11 +8,13 @@ describe('Retro canvas HUD', () => {
     const host = doc.querySelector<HTMLElement>('.game');
     if (host === null) throw new Error('Missing game root');
     const item = host.querySelector<HTMLElement>('.hud-item');
-    if (item === null) throw new Error('Missing HUD item');
+    const power = host.querySelector<HTMLElement>('.power');
+    if (item === null || power === null) throw new Error('Missing HUD fixture');
     const bounds = (width: number, height: number): DOMRect =>
       ({ left: 10, top: 20, right: 10 + width, bottom: 20 + height, width, height, x: 10, y: 20, toJSON: () => ({}) });
     vi.spyOn(host, 'getBoundingClientRect').mockReturnValue(bounds(800, 600));
     vi.spyOn(item, 'getBoundingClientRect').mockReturnValue(bounds(180, 32));
+    vi.spyOn(power, 'getBoundingClientRect').mockReturnValue(bounds(160, 32));
     const fillRect = vi.fn();
     const fillText = vi.fn();
     const ctx = {
