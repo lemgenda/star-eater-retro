@@ -76,6 +76,20 @@ describe('asset manifest', () => {
     }
   });
 
+  it('records native dimensions and alpha metadata for Futuristic review WebP assets', () => {
+    const images = manifest.assets.filter((asset) =>
+      asset.path.startsWith('assets/images/styles/futuristic/') &&
+      asset.fileType === 'webp' &&
+      asset.usageStatus === 'needs_review',
+    );
+    expect(images).toHaveLength(75);
+    for (const asset of images) {
+      expect(asset.dimensions, asset.path).not.toBeNull();
+      expect(asset.dimensions?.unit, asset.path).toBe('px');
+      expect(asset.transparency, asset.path).toBe(true);
+    }
+  });
+
   it('includes every nested Futuristic style asset in the authoritative inventory', () => {
     const futuristicRoot = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
     const nestedFiles = filesUnder(futuristicRoot).sort();
