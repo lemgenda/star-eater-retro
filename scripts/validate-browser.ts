@@ -974,8 +974,31 @@ async function sandbox(browser: Browser): Promise<void> {
       'workbench localStorage should persist the complete asymmetric mount tables.');
 
     await page.reload({ waitUntil: 'networkidle' });
-    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
-    await page.waitForFunction(() => document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1, null, { timeout: 30000 });
+    try {
+      await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
+    } catch (error) {
+      const state = await page.evaluate(() => ({
+        rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => row.textContent.trim()),
+        preset: document.querySelector<HTMLSelectElement>('#chassisPreset')?.value ?? null,
+        style: document.querySelector<HTMLSelectElement>('#visualStyle')?.value ?? null,
+        status: document.querySelector('#status')?.textContent.trim() ?? null,
+        errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent.trim()),
+      }));
+      throw new Error(`sandbox reload: expected six sheet rows; observed ${JSON.stringify(state)}`, { cause: error });
+    }
+    try {
+      await page.waitForFunction(() => document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]').length === 1, null, { timeout: 30000 });
+    } catch (error) {
+      const state = await page.evaluate(() => ({
+        activeTopButtons: [...document.querySelectorAll('#file-list .mini-btn.active[data-slot="top"]')].map((node) => node.textContent.trim()),
+        rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => row.textContent.trim()),
+        preset: document.querySelector<HTMLSelectElement>('#chassisPreset')?.value ?? null,
+        style: document.querySelector<HTMLSelectElement>('#visualStyle')?.value ?? null,
+        status: document.querySelector('#status')?.textContent.trim() ?? null,
+        errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent.trim()),
+      }));
+      throw new Error(`sandbox reload: expected one active top sheet; observed ${JSON.stringify(state)}`, { cause: error });
+    }
     const asymmetricAfterReload = await exportGameAppearance() as unknown as BrowserAppearanceWithMounts;
     check(JSON.stringify(asymmetricAfterReload.mounts) === JSON.stringify(expectedAsymmetricMounts),
       'workbench reload should restore every asymmetric mount coordinate and original point order.');
