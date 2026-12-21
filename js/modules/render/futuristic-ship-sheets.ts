@@ -50,15 +50,32 @@ async function processSheet(name: string, keyThreshold: number): Promise<Process
   ctx.drawImage(image, 0, 0);
   const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
   const data = pixels.data;
+  const left = new Int16Array(SHEET_COLUMNS * SHEET_ROWS).fill(CELL_SIZE);
+  const top = new Int16Array(SHEET_COLUMNS * SHEET_ROWS).fill(CELL_SIZE);
+  const right = new Int16Array(SHEET_COLUMNS * SHEET_ROWS).fill(-1);
+  const bottom = new Int16Array(SHEET_COLUMNS * SHEET_ROWS).fill(-1);
   for (let y = 0; y < canvas.height; y++) {
+    const rowOffset = y * canvas.width;
+    const cellRow = Math.floor(y / CELL_SIZE) * SHEET_COLUMNS;
     for (let x = 0; x < canvas.width; x++) {
-      const i = (y * canvas.width + x) * 4;
+      const i = (rowOffset + x) * 4;
       const alpha = data[i + 3] ?? 0;
       const red = data[i] ?? 0;
       const green = data[i + 1] ?? 0;
       const blue = data[i + 2] ?? 0;
       const visible = alpha > 20 && Math.max(red, green, blue) > keyThreshold;
-      if (!visible) data[i + 3] = 0;
+      if (!visible) {
+        data[i + 3] = 0;
+        continue;
+      }
+      if (alpha <= 25) continue;
+      const cell = cellRow + Math.floor(x / CELL_SIZE);
+      const localX = x % CELL_SIZE;
+      const localY = y % CELL_SIZE;
+      left[cell] = Math.min(left[cell] ?? CELL_SIZE, localX);
+      top[cell] = Math.min(top[cell] ?? CELL_SIZE, localY);
+      right[cell] = Math.max(right[cell] ?? -1, localX);
+      bottom[cell] = Math.max(bottom[cell] ?? -1, localY);
     }
   }
   ctx.putImageData(pixels, 0, 0);
@@ -71,26 +88,15 @@ async function processSheet(name: string, keyThreshold: number): Promise<Process
   const minY = 0;
   const gridW = canvas.width;
   const gridH = canvas.height;
-  const cellW = gridW / SHEET_COLUMNS;
-  const cellH = gridH / SHEET_ROWS;
   const centers = Array.from({ length: SHEET_ROWS }, (_, row) => Array.from({ length: SHEET_COLUMNS }, (_, column) => {
-    const sx = Math.floor(minX + column * cellW);
-    const sy = Math.floor(minY + row * cellH);
-    const sw = Math.max(1, Math.floor(cellW));
-    const sh = Math.max(1, Math.floor(cellH));
-    const cell = ctx.getImageData(sx, sy, sw, sh).data;
-    let left = sw, top = sh, right = -1, bottom = -1;
-    for (let y = 0; y < sh; y++) {
-      for (let x = 0; x < sw; x++) {
-        if ((cell[(y * sw + x) * 4 + 3] ?? 0) > 25) {
-          left = Math.min(left, x); right = Math.max(right, x);
-          top = Math.min(top, y); bottom = Math.max(bottom, y);
-        }
-      }
-    }
-    return right < left || bottom < top ? { ox: 0, oy: 0 } : {
-      ox: ((left + right) * 0.5 - sw * 0.5) / sw,
-      oy: ((top + bottom) * 0.5 - sh * 0.5) / sh,
+    const cell = row * SHEET_COLUMNS + column;
+    const cellLeft = left[cell] ?? CELL_SIZE;
+    const cellTop = top[cell] ?? CELL_SIZE;
+    const cellRight = right[cell] ?? -1;
+    const cellBottom = bottom[cell] ?? -1;
+    return cellRight < cellLeft || cellBottom < cellTop ? { ox: 0, oy: 0 } : {
+      ox: ((cellLeft + cellRight) * 0.5 - CELL_SIZE * 0.5) / CELL_SIZE,
+      oy: ((cellTop + cellBottom) * 0.5 - CELL_SIZE * 0.5) / CELL_SIZE,
     };
   }));
   return { canvas, minX, minY, gridW, gridH, centers };
