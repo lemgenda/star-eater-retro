@@ -27,8 +27,8 @@ describe('Retro canvas HUD', () => {
     expect(canvas?.getAttribute('aria-hidden')).toBe('true');
     layer.render(true);
     expect(fillRect.mock.calls.length).toBeGreaterThan(0);
-    expect(fillText.mock.calls).toContainEqual('Score', expect.any(Number), expect.any(Number), expect.any(Number)]);
-    expect(ctx.fillText).toHaveBeenCalledWith('1250', expect.any(Number), expect.any(Number), expect.any(Number));
+    expect(fillText.mock.calls).toContainEqual(['Score', expect.any(Number), expect.any(Number), expect.any(Number)]);
+    expect(fillText.mock.calls).toContainEqual(['1250', expect.any(Number), expect.any(Number), expect.any(Number)]);
     expect(host.querySelector('.hud-item')?.textContent).toContain('Score');
     expect(host.querySelector('output')?.textContent).toBe('1250');
     expect(host.querySelector('button')?.getAttribute('aria-label')).toBe('Pause');
