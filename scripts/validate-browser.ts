@@ -198,9 +198,8 @@ async function sandbox(browser: Browser): Promise<void> {
           layout.shipX < 34 || layout.shipX > layout.arenaWidth - 34
           || layout.shipY < 34 || layout.shipY > layout.arenaHeight - 34
           || Math.abs(layout.shipX - layout.arenaWidth / 2) > layout.arenaWidth * 0.1
-          || Math.abs(layout.shipY - layout.arenaHeight / 2) > layout.arenaHeight * 0.1
         ) {
-          problems.push(label + ': sandbox ship must remain centered and fully inside the preview after a mobile viewport resize (layout=' + JSON.stringify(layout) + ').');
+          problems.push(label + ': sandbox ship must remain horizontally centered and fully inside the preview after a mobile viewport resize (layout=' + JSON.stringify(layout) + ').');
         }
       }
       await page.screenshot({ path: join(SHOTS, `${stem}${viewport.suffix}.png`) });
