@@ -305,13 +305,13 @@ This section reconciles the older `MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`
 
 #### Style assets and legacy briefs — reconciled against the owner-approved contract
 
-The older Modern M-1 through M-5 briefs prescribe image assets or image-sheet effects and are superseded wherever they conflict with the definitive style contract in Section 2. They are **not** approval to generate Modern raster art.
+The older Modern M-1 through M-5 briefs are superseded wherever they conflict with the definitive style contract in Section 2. In particular, ship components and game objects remain canvas-first; Modern effects remain HTML/CSS-only. This does not authorize additional raster ship art or image-sheet effects.
 
-- [ ] **Modern M-1 (redefined):** replace the proposed five raster ship-layer families with Iconify SVG or pure-CSS ship-component rendering and ten progression variations where the design requires them. No additional images.
-- [ ] **Modern M-2 (superseded):** do not generate the proposed arena background images. Keep the Modern background CSS-based unless the owner explicitly changes the no-additional-images rule.
-- [ ] **Modern M-3 (superseded):** do not generate explosion flipbooks. Implement Modern effects with HTML/CSS only.
-- [ ] **Modern M-4 (redefined):** audit the 17 collectables and ensure each Modern rendering is Iconify SVG or pure CSS; no raster artwork.
-- [ ] **Modern M-5 (redefined):** audit achievement badges and ensure Modern presentation uses Iconify SVG or pure CSS; no raster artwork.
+- [ ] **Modern M-1 (redefined):** retain canvas-first rendering for ship components and game objects. Audit all ten progression variations and attached-component mounts in the actual renderer; use Iconify SVG for interface icons, not as a replacement for the approved ship-component rendering contract.
+- [ ] **Modern M-2 (superseded):** do not generate the proposed arena background images. Keep the Modern background CSS-based unless the owner explicitly changes that decision.
+- [ ] **Modern M-3 (superseded):** do not generate explosion flipbooks. Implement Modern effects with HTML/CSS only; distinguish effects from canvas-first gameplay objects such as projectiles and beams.
+- [ ] **Modern M-4 (redefined):** audit the 17 collectables and ensure each Modern rendering uses the approved vector/CSS treatment; no raster artwork.
+- [ ] **Modern M-5 (redefined):** audit achievement badges and ensure Modern presentation uses the approved vector/CSS treatment; no raster artwork.
 - [ ] **Modern existing-asset review:** audit the 57 Modern files still marked for review, including 16 background WebP tiles, 25 collectable SVGs, 11 other enemy/player SVGs and six CSS/SCSS files. Keep the 16 active HUD SVGs and referenced Santa SVG mapped. Update the manifest only after consumer evidence is verified.
 - [ ] **Futuristic F-4 (conditional):** review major/complex explosion presentation. Commission WebP sheets only if the actual output has a demonstrated gap; small transient effects may remain CSS/code-generated.
 - [ ] **Futuristic F-5 (conditional):** review shield, Ion Pulse, beam-start and hit effects. Major/complex effects may use WebP sheets; small transient effects may remain CSS/code-generated. Add art only for demonstrated gaps.
