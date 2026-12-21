@@ -9,6 +9,7 @@ describe('Futuristic HUD atlas presentation', () => {
   const renderer = read('js', 'modules', 'ui', 'futuristic-hud-atlas.ts');
   const html = read('index.html');
   const css = read('css', 'components', 'style-futuristic.css');
+  const main = read('js', 'main.ts');
 
   it('keeps live HUD values and controls in semantic DOM elements', () => {
     for (const id of ['hud-score', 'hud-level', 'hud-lives-item', 'hud-stars-item', 'hud-shield-item', 'hud-hull-item', 'hud-energy-item', 'hud-ammo-item', 'hud-combo-item', 'hud-miniboss-item']) {
@@ -26,6 +27,19 @@ describe('Futuristic HUD atlas presentation', () => {
     expect(renderer).toContain('futuristic-hud-atlas');
     expect(renderer).toContain('futuristic-topbar-atlas');
     expect(renderer).toContain('hud-dialogs.png');
+    expect(renderer).toContain('hud-elements-game-fillings.png');
+    expect(renderer).toContain('const POOL_FILLS = {');
+    expect(renderer).toContain("'hud-shield-meter': { x: 62, y: 68, width: 900, height: 52 }");
+    expect(renderer).toContain("'hud-hull-meter': { x: 62, y: 232, width: 900, height: 52 }");
+    expect(renderer).toContain("'hud-energy-meter': { x: 62, y: 398, width: 900, height: 52 }");
+    expect(renderer).toContain('#drawPoolFills(rootBounds)');
+    expect(renderer).toContain('(meter.value - minimum) / (maximum - minimum)');
+    expect(css).toContain('#hud-shield-meter');
+    expect(css).toContain('#hud-hull-meter');
+    expect(css).toContain('#hud-energy-meter');
+    expect(css).toContain('opacity: 0;');
+    expect(main).toContain('new FuturisticHudAtlasRenderer(byId(\'game\', HTMLElement))');
+    expect(main).toContain('futuristicHudAtlas.setStyle(style)');
     expect(renderer).toContain('Math.min(bounds.width / source.width, bounds.height / source.height)');
     expect(renderer).toContain('x: 48, y: 38, width: 928, height: 442, insetX: 112, insetY: 96');
     expect(renderer).toContain('futuristic-dialog-atlas');
