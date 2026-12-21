@@ -150,8 +150,8 @@ describe('PlayerPainter Futuristic sheet recovery', () => {
   it('retries the selected sheet after a transient decode failure', async () => {
     class RetryImage {
       static readonly instances: RetryImage[] = [];
-      readonly naturalWidth = 1000;
-      readonly naturalHeight = 600;
+      readonly naturalWidth = 2560;
+      readonly naturalHeight = 1536;
       decoding = 'async';
       src = '';
       constructor() { RetryImage.instances.push(this); }
@@ -207,8 +207,8 @@ describe('PlayerPainter Futuristic sheet fallback transition', () => {
   it('uses the regular Futuristic painter while the sheet is pending, then switches to sheet rows', async () => {
     let finishDecode: (() => void) | undefined;
     class PendingSheetImage {
-      readonly naturalWidth = 1000;
-      readonly naturalHeight = 600;
+      readonly naturalWidth = 2560;
+      readonly naturalHeight = 1536;
       decoding = 'async';
       src = '';
       decode(): Promise<void> {
@@ -344,8 +344,8 @@ describe('PlayerPainter Futuristic runtime parity', () => {
 
     class SheetImage {
       static readonly instances: SheetImage[] = [];
-      readonly naturalWidth = 1000;
-      readonly naturalHeight = 600;
+      readonly naturalWidth = 2560;
+      readonly naturalHeight = 1536;
       decoding = 'async';
       src = '';
       constructor() { SheetImage.instances.push(this); }
@@ -497,8 +497,8 @@ describe('PlayerPainter Futuristic runtime parity', () => {
       set() { return true; },
     }) as unknown as CanvasRenderingContext2D;
     class SheetImage {
-      readonly naturalWidth = 1000;
-      readonly naturalHeight = 600;
+      readonly naturalWidth = 2560;
+      readonly naturalHeight = 1536;
       decoding = 'async';
       src = '';
       decode(): Promise<void> { return Promise.resolve(); }
