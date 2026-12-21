@@ -30,10 +30,10 @@ describe('Retro canvas HUD', () => {
     const canvas = host.querySelector<HTMLCanvasElement>('.retro-hud-layer');
     expect(canvas?.getAttribute('aria-hidden')).toBe('true');
     layer.render(true);
-    expect(fillRect.mock.calls).toContainEqual([16, 47, 168, 3]);
-    expect(fillRect.mock.calls).toContainEqual([16, 47, 84, 3]);
-    expect(fillRect.mock.calls).toContainEqual([16, 55, 188, 3]);
-    expect(fillRect.mock.calls).toContainEqual([16, 55, 47, 3]);
+    expect(fillRect.mock.calls).toContainEqual([6, 27, 168, 3]);
+    expect(fillRect.mock.calls).toContainEqual([6, 27, 84, 3]);
+    expect(fillRect.mock.calls).toContainEqual([6, 35, 188, 3]);
+    expect(fillRect.mock.calls).toContainEqual([6, 35, 47, 3]);
     expect(fillRect.mock.calls.length).toBeGreaterThan(2);
     expect(fillText.mock.calls).toContainEqual(['Score', expect.any(Number), expect.any(Number), expect.any(Number)]);
     expect(fillText.mock.calls).toContainEqual(['1250', expect.any(Number), expect.any(Number), expect.any(Number)]);
