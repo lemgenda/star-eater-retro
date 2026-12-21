@@ -479,6 +479,25 @@ The approved Modern contract is SVG/CSS-only for presentation effects while ship
 
 **Confirmed source scope:** `css/components/style-modern.css` currently contains only font, panel and button styling plus imports for Modern SVG collections/HUD/enemy assets; it does not provide an arena effects layer. `js/main.ts` owns the `Renderer` lifecycle and is the single app-level wiring point. This is a confirmed contract gap, not an assumption that all animated canvas content is an effect.
 
+
+### A1 source audit — Retro HUD surface classification (2026-12-21)
+
+The Retro contract is canvas-first for visible HUD presentation. The current production implementation is a semantic DOM view updated by `js/modules/ui/hud.ts`; the values are not currently painted into the Retro arena canvas. The DOM is valuable for accessibility and must not simply be deleted. The required correction is a canvas-first visual layer with a semantic DOM mirror, while keeping actual controls interactive.
+
+| Current DOM surface (`index.html`) | Live owner | Contract classification | Required Retro treatment |
+|---|---|---|---|
+| Score, level, lives, stars | `Hud.update` | Visible status readouts | Paint visible values/icons on the Retro canvas; keep semantic `output` labels as a visually-hidden accessible mirror. |
+| Shield, hull, energy meters and values | `Hud.update` / `showPool` | Visible resource meters | Paint meter frames/fills/values on canvas; retain native `meter`/ `output` semantics in an accessible mirror. |
+| Ammo, combo, combo goal, mini-boss progress | `Hud.update` and related private update methods | Conditional status readouts | Paint the same visibility and text state on canvas; retain DOM mirror and exact hidden/visible conditions. |
+| Power-up list (Star Power, Radar, Shield, Ion Pulse, Nose Beam, Endless) | `Hud.update` / `#power` / `#setStatus` | Status/availability indicators, not primary controls | Paint icons, labels, status and cooldown/heat on canvas; keep accessible text/status mirror. |
+| Boss name, progress and HP text | `Hud.update` | Boss status indicator | Paint the visible bar/name on canvas; keep progress semantics and HP text available to assistive technology. |
+| Pause and mute buttons | `index.html` topbar buttons; app event handlers in `js/main.ts` | Actual controls | Keep as real DOM buttons; do not paint a fake canvas button over them. |
+| Touch stick and shield/ion/fire/beam buttons | `index.html`; `TouchInput` in `js/main.ts` | Actual touch controls | Keep DOM controls, hit targets, focus/labels and pointer interaction. Canvas-first does not apply to the controls themselves. |
+| Announcer live region | `Announcer` in `js/modules/ui/announcer.ts` | Accessibility output | Keep semantic DOM; it is not a visible HUD graphic. |
+| Notice/cutscene overlays | `Notice` / `Cutscene` in `js/main.ts` | Narrative/temporary UI, separate from HUD telemetry | Keep their HTML/CSS ownership unless the Retro contract explicitly includes them in the HUD surface. |
+
+**Finding:** the Retro visible HUD is a confirmed contract mismatch, not just a documentation ambiguity. The DOM can remain as the semantic source and accessible mirror, but it must no longer be the visible Retro HUD renderer. Implement a dedicated Retro HUD canvas presenter that consumes the same HUD view model as the DOM mirror; avoid duplicating gameplay calculations in a second renderer. Preserve the Modern and Futuristic DOM presentations, and do not move topbar/touch controls or the announcer into canvas. Required regression coverage: every HUD field and visibility transition, boss bar, Endless-only readouts, Nose Beam heat, touch/control operability, keyboard focus, reduced motion and screenshot parity at desktop/mobile sizes.
+
 ## 6. Required GitHub workflow
 
 1. Start from latest `main`; verify its SHA before branching.
