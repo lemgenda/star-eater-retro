@@ -18,6 +18,13 @@ const DIALOG_ATLAS_URL = new URL(
 ).href;
 const DIALOG_FRAME = { x: 48, y: 38, width: 928, height: 442, insetX: 112, insetY: 96 } as const;
 
+/** Inner luminous regions of the three matching fill strips in the fill atlas. */
+const POOL_FILLS = {
+  'hud-shield-meter': { x: 62, y: 68, width: 900, height: 52 },
+  'hud-hull-meter': { x: 62, y: 232, width: 900, height: 52 },
+  'hud-energy-meter': { x: 62, y: 398, width: 900, height: 52 },
+} satisfies Record<string, Rect>;
+
 /**
  * Provisional source rectangles visually bounded against the 1024 × 1024 production atlas.
  * Keep these as source-pixel coordinates; the labeled sheet is never loaded.
@@ -64,6 +71,7 @@ export class FuturisticHudAtlasRenderer {
   readonly #topbarContext: CanvasRenderingContext2D | null;
   readonly #image = new Image();
   readonly #dialogImage = new Image();
+  readonly #fillImage = new Image();
   readonly #dialogCanvases = new Map<HTMLDialogElement, HTMLCanvasElement>();
   readonly #dialogContexts = new Map<HTMLDialogElement, CanvasRenderingContext2D>();
   readonly #resize: ResizeObserver;
@@ -104,6 +112,12 @@ export class FuturisticHudAtlasRenderer {
     this.#dialogImage.decoding = 'async';
     this.#dialogImage.addEventListener('load', () => { this.#schedule(); }, { once: true });
     this.#dialogImage.src = DIALOG_ATLAS_URL;
+    this.#fillImage.decoding = 'async';
+    this.#fillImage.addEventListener('load', () => { this.#schedule(); }, { once: true });
+    this.#fillImage.src = new URL(
+      '../../../assets/images/styles/futuristic/hud/hud-elements-game-fillings.png',
+      import.meta.url,
+    ).href;
     this.#mutations.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['open', 'hidden', 'class'] });
     this.#syncDialogs();
     this.setStyle(document.body.dataset['style'] ?? 'retro');
@@ -171,6 +185,33 @@ export class FuturisticHudAtlasRenderer {
         source.x, source.y, source.width, source.height,
         x, y, frameWidth, frameHeight,
       );
+    }
+    this.#drawPoolFills(rootBounds);
+  }
+
+  /** Paint live meter values with the matching cyan, green and magenta atlas fills. */
+  #drawPoolFills(rootBounds: DOMRect): void {
+    if (!this.#fillImage.complete || this.#fillImage.naturalWidth === 0) return;
+    for (const [id, source] of Object.entries(POOL_FILLS)) {
+      const meter = document.getElementById(id);
+      if (!(meter instanceof HTMLMeterElement) || meter.closest('[hidden]') !== null) continue;
+      const bounds = meter.getBoundingClientRect();
+      if (bounds.width <= 0 || bounds.height <= 0) continue;
+      const maximum = meter.max;
+      const minimum = meter.min;
+      const ratio = maximum <= minimum ? 0 : Math.max(0, Math.min(1, (meter.value - minimum) / (maximum - minimum)));
+      const x = bounds.left - rootBounds.left;
+      const y = bounds.top - rootBounds.top;
+      this.#context.save();
+      this.#context.beginPath();
+      this.#context.rect(x, y, bounds.width * ratio, bounds.height);
+      this.#context.clip();
+      this.#context.drawImage(
+        this.#fillImage,
+        source.x, source.y, source.width, source.height,
+        x, y, bounds.width, bounds.height,
+      );
+      this.#context.restore();
     }
   }
 
