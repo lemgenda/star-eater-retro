@@ -1,0 +1,24 @@
+/*
+ * Retro HUD visuals are painted by RetroHudLayer. The source DOM remains in
+ * the accessibility tree and retains layout geometry for the canvas painter.
+ */
+body[data-style="retro"] .game {
+  position: relative;
+}
+
+body[data-style="retro"] .retro-hud-layer {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+body[data-style="retro"] .hud-item,
+body[data-style="retro"] .power,
+body[data-style="retro"] .boss-bar {
+  opacity: 0;
+}
