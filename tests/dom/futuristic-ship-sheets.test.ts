@@ -9,8 +9,8 @@ import { drawFuturisticSheetLayer, FuturisticShipSheets, type ProcessedSheet } f
 
 class FakeImage {
   static instances: FakeImage[] = [];
-  readonly naturalWidth = 100;
-  readonly naturalHeight = 60;
+  readonly naturalWidth = 2560;
+  readonly naturalHeight = 1536;
   decoding: 'async' | 'sync' | 'auto' = 'auto';
   src = '';
   constructor() { FakeImage.instances.push(this); }
@@ -40,6 +40,8 @@ describe('Futuristic ship sheets', () => {
     for (const design of FUTURISTIC_SHIP_DESIGN_IDS) {
       await sheets.load(design);
       expect(sheets.get(design), `${design} should resolve to a processed sheet`).not.toBeNull();
+      expect(sheets.get(design)?.gridW).toBe(2560);
+      expect(sheets.get(design)?.gridH).toBe(1536);
     }
     expect(FakeImage.instances).toHaveLength(FUTURISTIC_SHIP_DESIGN_IDS.length);
     const expectedFiles = FUTURISTIC_SHIP_DESIGN_IDS.map((design) => shipAppearanceConfig.futuristic.sheets[design]);
