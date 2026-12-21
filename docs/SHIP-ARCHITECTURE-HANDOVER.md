@@ -454,6 +454,31 @@ The register is ordered numerically by PR number. It records merged work only; c
 
 PR #76 was closed unmerged as a superseded predecessor; it is not completed work.
 
+
+### A1 source audit — Modern transient-effect ownership (2026-12-21)
+
+The approved Modern contract is SVG/CSS-only for presentation effects while ship components and live gameplay objects remain canvas-first. The following source trace is now explicit; do not migrate the gameplay-object rows as a side effect of this work.
+
+| Surface | Current owner / implementation | Classification | Modern disposition |
+|---|---|---|---|
+| Shock rings, particles, score popups | `js/modules/render/overlay-presenter.ts` (`#fx`); state in `js/modules/render/effects.ts` | Transient presentation effects | Move to DOM/CSS effect layer. Preserve caps, life curves, colour, reduced-motion behavior and ordering. |
+| Pickup sweep flyers | `overlay-presenter.ts` + `arena-cues.ts` (`flyerPos`, `drawFlyers`) | Transient presentation effect | DOM/CSS; retain eased flight from pickup to interpolated player position. |
+| Rare-pickup edge markers | `arena-cues.ts` (`drawRareMarkers`, `edgeMark`) | HUD/navigation cue | DOM/CSS marker layer; preserve blink cadence and reduced-motion behavior. |
+| Endless survival fallback outline | `arena-cues.ts` (`fallbackShare`, `outline`, `drawFallbackRing`) | Transient status cue | DOM/CSS border/outline; preserve the same computed progress and perimeter direction. |
+| Hit tint, boss-defeat flash, warp border | `overlay-presenter.ts` | Screen-level transient effects | CSS overlay states; preserve opacity curves and reduced-motion flash alpha. |
+| Boss wreck tumble | `js/modules/render/boss-presenter.ts` `#wrecks`, driven by `Effects.wrecks` | Transient defeat effect, not a live boss | Must leave Canvas 2D for Modern. Retain the boss-specific visual, rotation, decay, reduced-motion and timing; do not substitute a generic flash without visual approval. |
+| Purple Star expanding wave | `js/modules/render/fire-presenter.ts` `purpleWaves` | Ability activation effect | CSS/SVG effect for Modern; its originating ability remains simulation-owned. |
+| Ion Pulse ring | `js/modules/render/player-presenter.ts` | Ability activation effect | CSS/SVG effect for Modern; keep the player and ability state in the simulation. |
+| Vulnerability glow and boss transition ring | `boss-presenter.ts` `#bosses` | State-linked boss presentation | Separate the glow/ring into CSS/SVG while retaining the boss sprite as a canvas gameplay object. |
+| Enemy spawn/despawn visual treatment | `entity-presenter.ts` and spawn state | State-linked entity presentation | Inspect exact draw calls before classifying each sub-effect; entity sprites remain canvas-first. |
+| Enemy beams, hazards, radar telegraphs | `arena-presenter.ts` | Live gameplay objects / tactical indicators | Keep canvas-first unless the approved contract explicitly says otherwise; do not conflate active hazards with cosmetic effects. |
+| Enemy projectiles, StarBlaster shots, Nose Beam, Purple Star simulation | `fire-presenter.ts` | Live gameplay objects / ability geometry | Keep the projectile/beam geometry canvas-first. Only the Purple Star expanding visual wave is in the effects migration scope. |
+| Ship, shield, engines and weapon mounts | `player-presenter.ts`, shared ship painters | Player/gameplay objects | Keep canvas-first. |
+
+**Implementation dependency:** `Renderer` currently constructs presenters with only `SpriteCache`/ `Effects`, and `DrawFrame` has no style or DOM-effect target. The Modern path therefore needs an explicit style-aware effects presenter/host with a coordinate transform tied to the measured arena canvas box. Avoid sprinkling `document.createElement` calls through individual canvas presenters. The Retro and Futuristic paths must retain their current rendering and pixel-grid behavior. Add unit tests for the effect projection/math and browser tests for lifecycle, resize, reduced-motion and style switching before removing the Modern canvas calls.
+
+**Confirmed source scope:** `css/components/style-modern.css` currently contains only font, panel and button styling plus imports for Modern SVG collections/HUD/enemy assets; it does not provide an arena effects layer. `js/main.ts` owns the `Renderer` lifecycle and is the single app-level wiring point. This is a confirmed contract gap, not an assumption that all animated canvas content is an effect.
+
 ## 6. Required GitHub workflow
 
 1. Start from latest `main`; verify its SHA before branching.
@@ -482,6 +507,6 @@ PR #76 was closed unmerged as a superseded predecessor; it is not completed work
 
 ## 8. Next-session instruction
 
-Continue the active A1 work on branch `audit/a1-runtime-completion`; live comparison currently reports `main` at `cad06fdd47573e71087057bfc48bbdbbcb38e337`, zero commits behind, and PR #173 head `145c0fde96b5dc325545887c002c0fdd45c35e4e`. Verify both refs again before making changes. The only active task is **P1 / Workstream A / A1: complete the cross-style production/sandbox runtime audit for Retro, Modern and Futuristic**. Do not start A2 until A1 is closed. Do not start Workstream B, P2, P3 or P4 before the P1-A exit criteria are satisfied.
+Continue the active A1 work on branch `audit/a1-runtime-completion`; last verified PR #173 head was `2203129d74a49f88686281eef06470af38e92188`, and exact-head push/PR validation runs #50897761026/#50897766848 both passed. Re-read the live PR and branch refs before any further changes. The only active task is **P1 / Workstream A / A1: complete the cross-style production/sandbox runtime audit for Retro, Modern and Futuristic**. Do not start A2 until A1 is closed. Do not start Workstream B, P2, P3 or P4 before the P1-A exit criteria are satisfied.
 
 The source-level matrix is the baseline, not visual sign-off. The branch now reconciles the Futuristic inventory, moves the player sheets to a shared canonical source and adds real production/sandbox screenshot capture at representative viewports. Verify CI on the current exact head, inspect the browser artifacts, trace every remaining matrix case through both adapters, fix mismatches with focused tests, and record observed browser output separately from automated assertions. Do not infer visual equivalence from shared helpers or unit tests.
