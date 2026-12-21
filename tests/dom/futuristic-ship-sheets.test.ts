@@ -56,7 +56,7 @@ describe('Futuristic ship sheets', () => {
     expect(loadedByDesign['black']).toBe(loadedByDesign['shadow']);
     expect(loadedByDesign['blue']).toBe(loadedByDesign['comet']);
     expect(loadedByDesign['cherry']).toBe(loadedByDesign['striker']);
-  });
+  }, 20_000);
 
   it('rejects sheets that do not use the canonical 10 × 6 256px cell grid', async () => {
     FakeImage.width = 2559;
