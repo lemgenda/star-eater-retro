@@ -510,12 +510,13 @@ async function sandbox(browser: Browser): Promise<void> {
       // as its progression ranks: thrusting, shield raised, blaster firing and
       // beam firing. The sandbox owns these transient demo states separately.
       await page.evaluate(() => {
-        const ship = (window as unknown as { __sandboxBeamPreviewDebug?: { ship: { shieldOn: boolean; beamOn: boolean; beamClosing: boolean; fireTimer: number } } }).__sandboxBeamPreviewDebug?.ship;
+        const ship = (window as unknown as { __sandboxBeamPreviewDebug?: { ship: { shieldOn: boolean; beamOn: boolean; beamClosing: boolean; fireTimer: number; hitTimer: number } } }).__sandboxBeamPreviewDebug?.ship;
         if (ship === undefined) throw new Error('Sandbox live ship fixture is unavailable');
         ship.shieldOn = true;
         ship.beamOn = true;
         ship.beamClosing = false;
         ship.fireTimer = 1;
+        ship.hitTimer = 0;
         window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyW', bubbles: true }));
       });
       await page.waitForTimeout(150);
