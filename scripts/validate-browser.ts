@@ -1168,7 +1168,18 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.screenshot({ path: join(SHOTS, 'sandbox-retro-8bit.png') });
     await captureMobile('sandbox-retro-8bit-mobile.png');
     await page.reload({ waitUntil: 'networkidle' });
-    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
+    try {
+      await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
+    } catch (error) {
+      const state = await page.evaluate(() => ({
+        rows: [...document.querySelectorAll('#file-list .file-row')].map((row) => row.textContent.trim()),
+        preset: document.querySelector<HTMLSelectElement>('#chassisPreset')?.value ?? null,
+        style: document.querySelector<HTMLSelectElement>('#visualStyle')?.value ?? null,
+        status: document.querySelector('#status')?.textContent.trim() ?? null,
+        errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent.trim()),
+      }));
+      throw new Error(`sandbox Retro reload: expected six sheet rows; observed ${JSON.stringify(state)}`, { cause: error });
+    }
     check((await page.locator('#visualStyle').inputValue()) === '8bit', 'visual style should persist after reload.');
     check((await page.locator('#orientation').inputValue()) === 'up', '8-Bit orientation should persist after reload.');
     await openAccordion('1. Style, Colors & 0G Physics');
