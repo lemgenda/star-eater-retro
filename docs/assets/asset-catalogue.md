@@ -447,12 +447,12 @@ Generated from `asset-manifest.json` on 2026-12-20. This file-level inventory is
 | --- | --- | ---: | --- | --- | --- |
 | `assets/images/design/player-avatar.svg` | 640 x 640 viewBox | 0.9 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/design/player-decal.svg` | 640 x 640 viewBox | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/futuristic/ships/player/comet_topdown.webp` | 1279 x 768 px | 107.1 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/player/hunter_topdown.webp` | 1279 x 768 px | 111.0 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/player/shadow_topdown.webp` | 1344 x 756 px | 134.3 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/player/striker_topdown.webp` | 1279 x 768 px | 140.9 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/player/thunder_topdown.webp` | 1279 x 768 px | 117.5 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/xmas/santa_topdown.webp` | 1750 x 1098 px | 738.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/comet_topdown.webp` | 2560 x 1536 px | 602.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/hunter_topdown.webp` | 2560 x 1536 px | 594.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/shadow_topdown.webp` | 2560 x 1536 px | 806.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/striker_topdown.webp` | 2560 x 1536 px | 754.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/thunder_topdown.webp` | 2560 x 1536 px | 658.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/xmas/santa_topdown.webp` | 2560 x 1536 px | 879.9 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/retro/player-avatar.png` | 24 x 24 px | 0.3 KiB | project-owned | active | keep |
 | `assets/images/styles/retro/player-decal.png` | 24 x 24 px | 0.2 KiB | project-owned | active | keep |
 
