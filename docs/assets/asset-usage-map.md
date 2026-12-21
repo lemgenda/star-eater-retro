@@ -19,7 +19,7 @@ The current Modern directory contains 16 WebP background tiles, 52 SVG files, th
 
 ## Futuristic player sheets and background
 
-- Six top-down player/Xmas chassis sheets are loaded through `js/modules/render/futuristic-ship-sheets.ts`; the sandbox loads the same canonical files from `assets/images/styles/futuristic/ships/{player,xmas}/`.
+- Six top-down player/Xmas chassis sheets are loaded through `js/modules/render/futuristic-ship-sheets.ts`; each is a uniform 2560 × 1536 px atlas of ten columns by six rows, with one centered 256 × 256 px sprite per cell. The production renderer uses fixed cell bounds and per-cell alpha bounds only for centering; it does not crop the full sheet to its outermost opaque pixels. The sandbox loads the same canonical files and preserves the same fixed grid.
 - The shared ship-presentation contract defines six independent component ranks and the back-to-front sheet-row order. The beam and projectile weapon layers render above the hull; shields and engines remain behind it.
 - The per-level background compositor uses 25 tiled layers. Two spawnable-object atlases supply the Galaxy Objects layer.
 - The 21 enemy/boss hulls, 23 collectables, six chassis sheets, 25 background layers and two spawnable-object atlases account for 77 verified runtime mappings.
