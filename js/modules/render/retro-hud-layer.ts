@@ -64,11 +64,11 @@ export class RetroHudLayer {
       const value = item.querySelector<HTMLElement>('.hud-value, output, .power-status');
       ctx.fillStyle = '#d8e6ff';
       if (label !== null) {
-        const labelText = label.textContent?.trim() ?? '';
+        const labelText = label.textContent.trim();
         ctx.fillText(labelText, textX, y + h / 2, Math.max(0, w - (textX - x) - 8));
       }
       if (value !== null) {
-        const valueText = value.textContent?.trim() ?? '';
+        const valueText = value.textContent.trim();
         ctx.textAlign = 'right';
         ctx.fillStyle = '#ffffff';
         ctx.fillText(valueText, x + w - 7, y + h / 2, Math.max(0, w * 0.55));
