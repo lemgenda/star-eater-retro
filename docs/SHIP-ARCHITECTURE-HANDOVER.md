@@ -2,22 +2,22 @@
 
 <!-- markdownlint-disable MD013 MD032 MD060 MD034 -->
 
-**Last audited:** 2026-12-20  
+**Last audited:** 2026-12-21  
 **Repository:** [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)  
 **Production path:** `/merry-fucking-xmas/` on `www.lemgenda.hr`  
 **Status authority:** This file is the single source of truth for the remaining ship-architecture audit. The ordered checklist in Section 4 controls task sequencing. Historical PR entries are evidence, not permission to skip ahead.
 
 ## 1. Current repository state
 
-**A1 branch:** `audit/a1-runtime-completion`, current reconciled head `d53bb33ad3348925391463ba1badbc407fefae9e`. Current `main` baseline is `3e49c240e95f746a92d6a93b812a04b049e37ca1`; main is an ancestor, and A1 is 190 commits ahead / zero behind. The owner-confirmed image SSOT is `main:assets/images/`: both trees contain 395 image files with zero missing paths and zero differing blobs.
+**A1 branch:** `audit/a1-runtime-completion`, current reconciled head `7104a2fb94d6bec40c07906b4859cee7d531656a`. Current `main` baseline is `cad06fdd47573e71087057bfc48bbdbbcb38e337`; main is an ancestor, and A1 is 238 commits ahead / zero behind. The owner-confirmed image SSOT is `main:assets/images/`: both trees contain 395 image files with zero missing paths and zero differing blobs.
 
 The canonical `assets/` tree now contains 479 files (37.07 MiB). The reconciled manifest has 479 entries and matches all current asset paths and byte sizes exactly. Modern contains 74 files (16 WebP, 52 SVG, three CSS and three SCSS); 16 dedicated HUD SVGs are active, one Santa SVG is referenced, and 57 files remain under review. Its generic sprite registry is intentionally `modern: {}` while ship/game objects remain canvas-first. Futuristic contains 161 files (32.63 MiB): 77 have verified runtime mappings and 84 remain under review. The generic registry maps 21 enemy/boss hulls and 23 standard collectables; the separate player-sheet loader covers six player/Xmas chassis; the background compositor uses 25 tiles and two spawnable-object atlases.
 
-**Workflow status:** the prior full-validation run [#50671620405](https://github.com/lemgenda/star-eater-retro/actions/runs/50671620405) failed in ESLint with 151 typed-rule errors against the plain Node `scripts/headless_bridge.mjs` bridge. Typecheck passed. A scoped ESLint correction and the Modern registry reconciliation are now committed; a fresh exact-head CI run has not yet been observed. Do not report A1 as green until that run passes.
+**Workflow status:** exact-head full CI [#50877335147](https://github.com/lemgenda/star-eater-retro/actions/runs/50877335147) passed on `7104a2fb94d6bec40c07906b4859cee7d531656a`; `npm ci`, Playwright Chromium installation, `npm run validate:all` and browser-gate artifact upload all passed. The run produced 130 browser screenshots. This closes the CI gate only, not the broader visual/runtime audit.
 
-**Runtime parity status:** shared ship presentation and painter modules are used by production and sandbox. The agreed Futuristic draw order places beam and projectile weapons above the hull; shields and engines remain behind it. Source-level parity tests exist, but browser evidence and screenshot review for desktop/tablet/mobile remain outstanding. This is not yet a visual sign-off.
+**Runtime parity status:** shared ship presentation and painter modules are used by production and sandbox. The agreed Futuristic draw order places beam and projectile weapons above the hull; shields and engines remain behind it. Exact-head browser captures now cover production Retro/Modern/Futuristic gameplay at desktop/mobile, rank 1/5/10 states for all three styles, boss states, and sandbox Retro/Modern plus all five Futuristic presets at desktop/tablet/mobile. Initial screenshot review confirms the mini-boss HUD row no longer overlaps adjacent instrumentation and the 390px sandbox control rail now stacks above the preview. The sandbox mobile capture still places the ship partly below the visible preview viewport; production-to-sandbox pixel/state parity and all remaining matrix cells are not signed off. This is not yet a visual sign-off.
 
-**Current audit phase:** P1-A — production/sandbox runtime and weapon parity. P1-A remains open. Do not start A2 until A1 closes with implementation, passing exact-head CI and runtime/visual evidence.
+**Current audit phase:** P1-A — production/sandbox runtime and weapon parity. P1-A remains open. The 84-file Futuristic `needs_review` set and 57-file Modern review set remain unclosed; the two seasonal collectables stay excluded pending event rules. Do not start A2 until A1 closes with implementation, passing exact-head CI and runtime/visual evidence.
 
 **Merge policy:** do not merge on the user's behalf. Preserve main's image blobs. Keep the two seasonal-only Futuristic collectables excluded until event rules are approved. Do not remove unverified assets or silently change the historical 1.5 MiB Futuristic budget; the current folder is 32.63 MiB and needs owner approval or measured remediation.
 
