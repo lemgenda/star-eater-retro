@@ -403,14 +403,14 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         });
 
         const rows = [...new Set(sheetDraws.map((draw) => draw.args[1]))].sort((a, b) => (a ?? 0) - (b ?? 0));
-        expect(rows, design + ' must draw all six independent sheet rows').toEqual([0, 100, 200, 300, 400, 500]);
+        expect(rows, design + ' must draw all six independent sheet rows').toEqual([0, 256, 512, 768, 1024, 1280]);
         const expectedColumns: Record<number, number> = {
-          0: 500, // hull rank 6
-          100: 400, // shield rank 5
-          200: 100, // engine rank 2
-          300: 700, // projectile rank 8
-          400: 300, // beam rank 4
-          500: 200, // ion core rank 3
+          0: 1280, // hull rank 6
+          256: 1024, // shield rank 5
+          512: 256, // engine rank 2
+          768: 1792, // projectile rank 8
+          1024: 768, // beam rank 4
+          1280: 512, // ion core rank 3
         };
         for (const draw of sheetDraws) {
           const row = draw.args[1];
@@ -424,9 +424,9 @@ describe('PlayerPainter Futuristic runtime parity', () => {
           shipAppearanceConfig.futuristic.sheets[design].split('/').at(-1) ?? '',
         );
 
-        const engine = sheetDraws.find((draw) => draw.args[1] === 200);
+        const engine = sheetDraws.find((draw) => draw.args[1] === 512);
         const hull = sheetDraws.find((draw) => draw.args[1] === 0);
-        const shield = sheetDraws.find((draw) => draw.args[1] === 100);
+        const shield = sheetDraws.find((draw) => draw.args[1] === 256);
         expect(engine, design + ' engine row must be drawn').toBeDefined();
         expect(hull, design + ' hull row must be drawn').toBeDefined();
         expect(shield, design + ' sprite shield row must be drawn').toBeDefined();
@@ -453,13 +453,13 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         const drawnRows = () => [...new Set(sheetDraws.map((draw) => draw.args[1]))]
           .sort((a, b) => (a ?? 0) - (b ?? 0));
         expect(drawnRows(), design + ' must retain only always-visible rows when weapons and shield are unavailable')
-          .toEqual([0, 200, 500]);
+          .toEqual([0, 512, 1280]);
 
         sheetDraws.length = 0;
         world.run.arsenal.blaster = true;
         painter.draw(frame, world, world.player.pos, false);
         expect(drawnRows(), design + ' projectile row must appear when the blaster is available')
-          .toEqual([0, 200, 300, 500]);
+          .toEqual([0, 512, 768, 1280]);
 
         sheetDraws.length = 0;
         world.run.arsenal.blaster = false;
@@ -467,7 +467,7 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         world.run.arsenal.energyCapacity = 100;
         painter.draw(frame, world, world.player.pos, false);
         expect(drawnRows(), design + ' beam row must appear when the Endless Alien Laser and energy cell are available')
-          .toEqual([0, 200, 400, 500]);
+          .toEqual([0, 512, 1024, 1280]);
 
         sheetDraws.length = 0;
         world.run.arsenal.alienLaser = false;
@@ -476,8 +476,8 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         painter.draw(frame, world, world.player.pos, false);
         expect(drawnRows(), design + ' shield row must appear when the shield is active')
           .toEqual(shipAppearanceConfig.futuristic.shields[design].source === 'sprite'
-            ? [0, 100, 200, 500]
-            : [0, 200, 500]);
+            ? [0, 256, 512, 1280]
+            : [0, 512, 1280]);
       }
     } finally {
       vi.unstubAllGlobals();
