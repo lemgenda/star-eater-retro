@@ -944,7 +944,12 @@ function processSheetWithCellCenters(img, threshold) {
             return;
           }
 
-          if (maxX <= minX || maxY <= minY) {
+          // Owner-updated production sheets use an exact 10 × 6 grid of
+          // 256px cells. Preserve the cell boundaries instead of cropping to
+          // the outermost opaque pixels (which shifts every sprite differently).
+          if (c.width === 2560 && c.height === 1536) {
+            minX = 0; minY = 0; maxX = c.width - 1; maxY = c.height - 1;
+          } else if (maxX <= minX || maxY <= minY) {
             minX = 0; minY = 0; maxX = c.width - 1; maxY = c.height - 1;
           }
           x.putImageData(id, 0, 0);
