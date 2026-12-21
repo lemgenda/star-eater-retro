@@ -85,10 +85,6 @@ body[data-style="futuristic"] #hud-miniboss-item {
   white-space: normal;
 }
 
-body[data-style="futuristic"] #hud-miniboss-item .hud-value {
-  white-space: normal;
-}
-
 body[data-style="futuristic"] .hud-label {
   color: #9ab9c5;
   font-weight: 600;
