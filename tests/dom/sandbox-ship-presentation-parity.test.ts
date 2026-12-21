@@ -36,6 +36,14 @@ describe('sandbox ship presentation contract integration', () => {
     expect(sandbox).not.toContain("img.src = `./assets/${name}`");
   });
 
+  it('preserves the canonical 256px cell boundaries for updated production sheets', () => {
+    expect(sandbox).toContain('c.width === 2560 && c.height === 1536');
+    expect(sandbox).toContain('minX = 0; minY = 0; maxX = c.width - 1; maxY = c.height - 1');
+    expect(sandbox).toContain('const cellW = gridW / 10');
+    expect(sandbox).toContain('const cellH = gridH / 6');
+    expect(sandbox).toContain('const centers = Array.from({ length: 6 }, () => Array(10))');
+  });
+
   it('uses the production canvas shield painter for the Futuristic missing-sheet fallback', () => {
     expect(sandbox).toContain("if (vStyle === '3d' && ship.shieldOn && (!useSpriteSheet || shieldSrc === 'css'))");
     expect(sandbox).toContain('drawShipShield(');
