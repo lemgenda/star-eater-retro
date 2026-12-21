@@ -1,5 +1,5 @@
 /**
- * Futuristic presets are single top-down 10 x 6 layered sheets.
+ * Futuristic presets are single top-down 10 x 6 layered sheets, with each cell 256 × 256 px.
  * Rows are hull, shield, engine, projectile weapon, beam weapon and ion core;
  * each row independently selects one of ten upgrade variations.
  */
@@ -44,7 +44,6 @@ async function processSheet(name: string, keyThreshold: number): Promise<Process
   ctx.drawImage(image, 0, 0);
   const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
   const data = pixels.data;
-  let minX = canvas.width, minY = canvas.height, maxX = -1, maxY = -1;
   for (let y = 0; y < canvas.height; y++) {
     for (let x = 0; x < canvas.width; x++) {
       const i = (y * canvas.width + x) * 4;
@@ -53,19 +52,20 @@ async function processSheet(name: string, keyThreshold: number): Promise<Process
       const green = data[i + 1] ?? 0;
       const blue = data[i + 2] ?? 0;
       const visible = alpha > 20 && Math.max(red, green, blue) > keyThreshold;
-      if (visible) {
-        minX = Math.min(minX, x); maxX = Math.max(maxX, x);
-        minY = Math.min(minY, y); maxY = Math.max(maxY, y);
-      } else data[i + 3] = 0;
+      if (!visible) data[i + 3] = 0;
     }
   }
   ctx.putImageData(pixels, 0, 0);
-  if (maxX < minX || maxY < minY) throw new Error(`Futuristic ship sheet has no visible pixels: ${name}`);
-  const gridW = maxX - minX + 1;
-  const gridH = maxY - minY + 1;
-  const cellW = gridW / 10;
-  const cellH = gridH / 6;
-  const centers = Array.from({ length: 6 }, (_, row) => Array.from({ length: 10 }, (_, column) => {
+  if (canvas.width !== SHEET_WIDTH || canvas.height !== SHEET_HEIGHT) {
+    throw new Error(
+      `Futuristic ship sheet must be ${SHEET_COLUMNS} × ${SHEET_ROWS} cells of ${CELL_SIZE}px (${SHEET_WIDTH} × ${SHEET_HEIGHT}px): ${name} is ${canvas.width} × ${canvas.height}px`,
+    );
+  }
+  const minX = 0;
+  const minY = 0;
+  const gridW = canvas.width;
+  const gridH = canvas.height;
+  const centers = Array.from({ length: SHEET_ROWS }, (_, row) => Array.from({ length: SHEET_COLUMNS }, (_, column) => {
     const sx = Math.floor(minX + column * cellW);
     const sy = Math.floor(minY + row * cellH);
     const sw = Math.max(1, Math.floor(cellW));
@@ -129,9 +129,9 @@ export function drawFuturisticSheetLayer(
   xOffset = 0,
   yOffset = 0,
 ): void {
-  const cellW = sheet.gridW / 10;
-  const cellH = sheet.gridH / 6;
-  const column = Math.max(0, Math.min(9, Math.floor(variation) - 1));
+  const cellW = sheet.gridW / SHEET_COLUMNS;
+  const cellH = sheet.gridH / SHEET_ROWS;
+  const column = Math.max(0, Math.min(SHEET_COLUMNS - 1, Math.floor(variation) - 1));
   const sx = sheet.minX + column * cellW;
   const sy = sheet.minY + row * cellH;
   const center = sheet.centers[row]?.[column] ?? { ox: 0, oy: 0 };
