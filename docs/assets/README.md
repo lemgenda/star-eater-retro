@@ -24,7 +24,7 @@ The manifest schema is `tooling/asset-manifest.ts`; `tests/unit/asset-manifest.t
 - **479 files** under `assets/`, **37.07 MiB** total.
 - **395 image files** under `assets/images/`; the current main and A1 image trees are identical.
 - **Modern:** 74 files (16 WebP, 52 SVG, 3 CSS and 3 SCSS); 16 HUD SVGs are active, one Santa SVG is referenced, and 57 files remain under review.
-- **Futuristic:** 161 files, **32.63 MiB**; 77 have verified runtime mappings and 84 remain under review.
+- **Futuristic:** 161 files, **32.63 MiB**; 77 have verified runtime mappings and 84 remain under review. Native dimensions/transparency are recorded for the 75 review WebPs; frame geometry, alpha bounds, consumer mapping and source/licence clearance remain open.
 - **32 achievement badge icons** remain present and require provenance/licence confirmation.
 
 | Usage status | Files |
