@@ -721,7 +721,25 @@ async function sandbox(browser: Browser): Promise<void> {
         target.__shipDrawDestinationH.length = 0;
         target.__shipDrawCompositeOperations.length = 0;
       });
-      await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6);
+      try {
+        await page.waitForFunction(() => ((window as unknown as { __shipDrawRotations?: number[] }).__shipDrawRotations?.length ?? 0) >= 6, null, { timeout: 10000 });
+      } catch (error) {
+        const state = await page.evaluate(() => {
+          const value = window as unknown as { __shipDrawRotations?: number[]; __shipDrawAlphas?: number[]; __shipDrawSources?: number[]; __shipDrawSourceY?: number[]; __shipDrawSourceX?: number[]; __shipDrawDestinationX?: number[]; __shipDrawDestinationY?: number[]; __shipDrawDestinationW?: number[]; __shipDrawDestinationH?: number[] };
+          return {
+            preset: document.querySelector<HTMLSelectElement>('#chassisPreset')?.value ?? null,
+            style: document.querySelector<HTMLSelectElement>('#visualStyle')?.value ?? null,
+            rotations: value.__shipDrawRotations?.length ?? null,
+            alphas: value.__shipDrawAlphas?.length ?? null,
+            sources: value.__shipDrawSources?.length ?? null,
+            sourceRows: [...new Set(value.__shipDrawSourceY ?? [])],
+            sourceColumns: [...new Set(value.__shipDrawSourceX ?? [])],
+            status: document.querySelector('#status')?.textContent.trim() ?? null,
+            errors: [...document.querySelectorAll('.error, .error-message, [role="alert"]')].map((node) => node.textContent.trim()),
+          };
+        });
+        throw new Error(`sandbox ${preset} Futuristic sheet draw: expected six recorded draw calls; observed ${JSON.stringify(state)}`, { cause: error });
+      }
       const draws = await page.evaluate(() => {
         const target = window as unknown as { __shipDrawRotations: number[]; __shipDrawAlphas: number[]; __shipDrawSources: number[]; __shipDrawSourceY: number[]; __shipDrawSourceX: number[]; __shipDrawDestinationX: number[]; __shipDrawDestinationY: number[]; __shipDrawDestinationW: number[]; __shipDrawDestinationH: number[]; __shipDrawCompositeOperations: GlobalCompositeOperation[] };
         const groups = new Map<number, { x: number; y: number; dx: number; dy: number; dw: number; dh: number; alpha: number; composite: GlobalCompositeOperation; rotation: number }[]>();
