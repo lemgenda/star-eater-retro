@@ -4,7 +4,7 @@ import { RetroHudLayer } from '../../js/modules/render/retro-hud-layer.ts';
 
 describe('Retro canvas HUD', () => {
   it('paints decorative HUD visuals while retaining semantic DOM content', () => {
-    const doc = new JSDOM('<main class="game"><ul class="hud"><li class="hud-item"><span class="hud-label">Score</span><output class="hud-value">1250</output></li></ul><button type="button" aria-label="Pause">Pause</button></main>').window.document;
+    const doc = new JSDOM('<main class="game"><ul class="hud"><li class="hud-item"><span class="hud-label">Score</span><output class="hud-value">1250</output><meter min="0" max="100" value="50"></meter></li><li class="hud-item" hidden><span class="hud-label">Hidden value</span></li></ul><ul><li class="power"><span data-i18n="hud.radar">Radar</span><span class="power-status">locked</span></li></ul><button type="button" aria-label="Pause">Pause</button><button type="button" aria-label="Mute" aria-pressed="false">Mute</button></main>').window.document;
     const host = doc.querySelector<HTMLElement>('.game');
     if (host === null) throw new Error('Missing game root');
     const item = host.querySelector<HTMLElement>('.hud-item');
@@ -26,12 +26,24 @@ describe('Retro canvas HUD', () => {
     const canvas = host.querySelector<HTMLCanvasElement>('.retro-hud-layer');
     expect(canvas?.getAttribute('aria-hidden')).toBe('true');
     layer.render(true);
-    expect(fillRect.mock.calls.length).toBeGreaterThan(0);
+    expect(fillRect.mock.calls).toContainEqual([16, 47, 168, 3]);
+    expect(fillRect.mock.calls).toContainEqual([16, 47, 84, 3]);
+    expect(fillRect.mock.calls.length).toBeGreaterThan(2);
     expect(fillText.mock.calls).toContainEqual(['Score', expect.any(Number), expect.any(Number), expect.any(Number)]);
     expect(fillText.mock.calls).toContainEqual(['1250', expect.any(Number), expect.any(Number), expect.any(Number)]);
+    expect(fillText.mock.calls).toContainEqual(['Radar', expect.any(Number), expect.any(Number), expect.any(Number)]);
+    expect(fillText.mock.calls).toContainEqual(['locked', expect.any(Number), expect.any(Number), expect.any(Number)]);
+    expect(fillText.mock.calls.some(([value]) => value === 'Hidden value')).toBe(false);
     expect(host.querySelector('.hud-item')?.textContent).toContain('Score');
     expect(host.querySelector('output')?.textContent).toBe('1250');
-    expect(host.querySelector('button')?.getAttribute('aria-label')).toBe('Pause');
+    const pause = host.querySelector<HTMLButtonElement>('button[aria-label="Pause"]');
+    const mute = host.querySelector<HTMLButtonElement>('button[aria-label="Mute"]');
+    expect(pause?.getAttribute('aria-label')).toBe('Pause');
+    expect(mute?.getAttribute('aria-pressed')).toBe('false');
+    pause?.focus();
+    expect(doc.activeElement).toBe(pause);
+    mute?.focus();
+    expect(doc.activeElement).toBe(mute);
     layer.render(false);
     expect(canvas?.hidden).toBe(true);
     layer.dispose();
