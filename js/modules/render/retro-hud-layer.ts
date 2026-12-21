@@ -60,7 +60,7 @@ export class RetroHudLayer {
         ctx.drawImage(icon, textX, y + (h - size) / 2, size, size);
         textX += size + 5;
       }
-      const label = item.querySelector<HTMLElement>('.hud-label, [data-i18n]');
+      const label = item.querySelector<HTMLElement>('.hud-label, label, [data-i18n]');
       const value = item.querySelector<HTMLElement>('.hud-value, output, .power-status');
       ctx.fillStyle = '#d8e6ff';
       if (label !== null) {
