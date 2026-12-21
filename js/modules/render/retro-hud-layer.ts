@@ -74,16 +74,18 @@ export class RetroHudLayer {
         ctx.fillText(valueText, x + w - 7, y + h / 2, Math.max(0, w * 0.55));
         ctx.textAlign = 'left';
       }
-      if (item.classList.contains('boss-bar')) {
-        const progress = item.querySelector<HTMLProgressElement>('progress');
-        if (progress !== null) {
-          const ratio = progress.max > 0 ? Math.max(0, Math.min(1, progress.value / progress.max)) : 0;
-          const barY = y + h - 5;
-          ctx.fillStyle = '#26314d';
-          ctx.fillRect(x + 6, barY, Math.max(0, w - 12), 3);
-          ctx.fillStyle = '#f05b72';
-          ctx.fillRect(x + 6, barY, Math.max(0, w - 12) * ratio, 3);
-        }
+      const meter = item.querySelector<HTMLMeterElement | HTMLProgressElement>('meter, progress');
+      if (meter !== null) {
+        const min = 'min' in meter ? meter.min : 0;
+        const max = meter.max;
+        const value = meter.value;
+        const ratio = max > min ? Math.max(0, Math.min(1, (value - min) / (max - min))) : 0;
+        const barY = y + h - 5;
+        const barWidth = Math.max(0, w - 12);
+        ctx.fillStyle = item.classList.contains('boss-bar') ? '#26314d' : '#26314d';
+        ctx.fillRect(x + 6, barY, barWidth, 3);
+        ctx.fillStyle = item.classList.contains('boss-bar') ? '#f05b72' : '#50c8ff';
+        ctx.fillRect(x + 6, barY, barWidth * ratio, 3);
       }
     }
   }
