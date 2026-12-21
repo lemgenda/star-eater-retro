@@ -174,6 +174,22 @@ async function sandbox(browser: Browser): Promise<void> {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
       await page.evaluate(() => { window.scrollTo(0, 0); });
       await page.waitForTimeout(300);
+      if (viewport.width <= 700) {
+        const layout = await page.evaluate(() => {
+          const sidebar = document.getElementById('sidebar')?.getBoundingClientRect();
+          const arena = document.getElementById('arena')?.getBoundingClientRect();
+          return {
+            sidebarBottom: sidebar?.bottom ?? 0,
+            arenaLeft: arena?.left ?? -1,
+            arenaTop: arena?.top ?? -1,
+            arenaWidth: arena?.width ?? 0,
+            viewportWidth: window.innerWidth,
+          };
+        });
+        if (layout.arenaWidth < layout.viewportWidth * 0.9 || layout.arenaLeft > 1 || layout.arenaTop < layout.sidebarBottom - 1) {
+          problems.push(label + ': mobile preview must occupy the full-width row below the scrollable controls (layout=' + JSON.stringify(layout) + ').');
+        }
+      }
       await page.screenshot({ path: join(SHOTS, `${stem}${viewport.suffix}.png`) });
     }
     await page.setViewportSize(original);
@@ -1457,6 +1473,26 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       const frame = await page.locator('#arena').evaluate((node) => (node as HTMLCanvasElement).toDataURL());
       if (rankFrames.includes(frame)) problems.push(label + ': ' + style + ' ship output did not change between mastery ranks');
       rankFrames.push(frame);
+      if (style === 'futuristic' && rank === 10) {
+        const hudLayout = await page.evaluate(() => {
+          const hud = document.querySelector<HTMLElement>('.hud');
+          const item = document.getElementById('hud-miniboss-item');
+          if (hud === null || !(item instanceof HTMLElement) || item.hidden) return { checked: false, overlaps: [] as string[] };
+          const bounds = item.getBoundingClientRect();
+          const overlaps = [...hud.querySelectorAll<HTMLElement>('.hud-item')]
+            .filter((peer) => peer !== item && !peer.hidden)
+            .filter((peer) => {
+              const other = peer.getBoundingClientRect();
+              return bounds.left < other.right - 1 && bounds.right > other.left + 1
+                && bounds.top < other.bottom - 1 && bounds.bottom > other.top + 1;
+            })
+            .map((peer) => peer.id || peer.textContent?.trim() || 'unnamed HUD item');
+          return { checked: true, overlaps };
+        });
+        if (hudLayout.checked && hudLayout.overlaps.length > 0) {
+          problems.push(label + ': Futuristic mini-boss HUD readout overlaps another HUD item: ' + hudLayout.overlaps.join(', '));
+        }
+      }
       await page.screenshot({ path: join(SHOTS, label + '-production-state-' + style + '-rank-' + String(rank) + '.png') });
     }
     await page.evaluate(() => {
