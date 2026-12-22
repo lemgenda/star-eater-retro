@@ -182,7 +182,7 @@ describe('Retro sound effects', () => {
     const ctx = {
       currentTime: 0, sampleRate: 8000,
       createGain: () => ({ ...node(), gain: param }),
-      createOscillator: () => { const osc = { ...node(), type: 'sine' as OscillatorType, frequency: param }; made.push(osc.type); return osc; },
+      createOscillator: () => { const osc = { ...node(), type: 'sine' as OscillatorType, frequency: param, detune: param }; made.push(osc.type); return osc; },
       createBufferSource: () => ({ ...node(), playbackRate: param }),
       createBuffer: () => ({ getChannelData: () => new Float32Array(8) }),
       createBiquadFilter: () => ({ ...node(), type: 'lowpass' as BiquadFilterType, frequency: param }),
