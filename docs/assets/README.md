@@ -33,47 +33,41 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-537 files, 41.15 MiB (files under `assets/`; the sandbox ship sheets are
+514 files, 41.74 MiB (files under `assets/`; the sandbox ship sheets are
 maintained separately).
 
 | Category | Files | Notes |
-
-| Category | Files | Notes |
 | --- | ---: | --- |
-| Sound effects | 75 | |
-| HUD and gameplay UI | 91 | Includes the new icon-button sets |
-| Collectibles | 98 | |
-| Menus and modals | 42 | |
-| Enemies | 48 | |
-| Backgrounds and environments | 53 | Includes Modern and Futuristic tiles |
-| Bosses | 18 | |
-| Player ship | 23 | |
-| Animation and particle definitions | 19 | |
-| Enemy weapons | 18 | |
-| Projectiles | 20 | |
-| Player weapons | 13 | |
-| Fonts | 9 | |
-| Explosions and impacts | 6 | |
+| Animation and Particle Definitions | 19 | |
+| Backgrounds and Environments | 79 | |
+| Bosses | 13 | |
 | Branding | 4 | |
-
-| Usage status | Files | Note |
+| Collectibles | 75 | |
+| Enemies | 32 | |
+| Enemy Weapons | 15 | |
+| Explosions and Impacts | 6 | |
+| Fonts | 9 | |
+| HUD and Gameplay UI | 91 | |
+| Menus and Modals | 42 | |
+| Player Ship | 21 | |
+| Player Weapons | 13 | |
+| Projectiles | 20 | |
+| Sound Effects | 75 | |
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 236 | Loaded and shown or played |
-| referenced | 79 | Named by a stylesheet or other asset |
-| needs_review | 219 | Runtime use or metadata requires verification |
-| unused | 2 | See the manifest |
-| duplicate | 1 | Exact duplicate content; retained pending owner review |
-
-| Licence | Files | Note |
+| active | 213 | |
+| unused | 2 | |
+| referenced | 79 | |
+| duplicate | 1 | |
+| needs_review | 219 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 400 | Owner verification required |
-| project-owned | 84 | See the manifest |
-| CC-BY-4.0 | 44 | See the manifest |
-| OFL-1.1 | 9 | See the manifest |
+| Not recorded | 400 | |
+| OFL-1.1 | 9 | |
+| project-owned | 61 | |
+| CC-BY-4.0 | 44 | |
 
 The manifest marks all files with unrecorded provenance/licensing
 as `needs-licence`. This is a clearance status, not a finding that the
@@ -82,12 +76,7 @@ separate owner actions.
 
 ## Style Art
 
-`assets/images/styles/retro/` still contains a legacy project-generated PNG
-pixel-art sprite set. The current Retro contract is canvas-drawn pixel art for
-ships, objects and effects, with the HUD drawn on canvas as much as possible;
-remaining runtime references to this raster pack must be audited.
-
-`assets/images/styles/modern/` now contains dedicated HUD action SVGs, ship SVGs, CSS/SCSS icon definitions, black-background parallax tiles and two galaxy-object atlases. The Modern compositor does not yet consume its new background assets; the existing generic registry intentionally does not load the legacy raster pack. The full SVG/CSS-only world-renderer contract remains an open A1 task.
+`assets/images/styles/retro/` now contains its authored 8-bit background tile set, four parallax star layers, four gas layers, four galaxy-object layers and two 3×3 spawnable-object atlases. Retro ships, objects and effects remain governed by the canvas-drawn pixel-art renderer.\n\n`assets/images/styles/modern/` now contains dedicated HUD action SVGs, ship SVGs, CSS/SCSS icon definitions, black-background parallax tiles and two galaxy-object atlases. The Modern compositor consumes its authored background assets through the six-cell parallax renderer. The full SVG/CSS-only world-renderer contract remains an open A1 task.
 
 `assets/images/styles/futuristic/` now contains 192 files, including 30
 prepared icon-button WebPs and their stylesheet, backgrounds, HUD atlases,
