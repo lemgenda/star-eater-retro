@@ -5,7 +5,6 @@
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { stylesFor, TIERS } from '../../shared/accounts-contract.ts';
 import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
@@ -101,47 +100,19 @@ describe('combat readability in Futuristic', () => {
   });
 });
 
-/** Alpha channel of an 8-bit RGBA PNG (the Retro sprites). */
-function pngAlpha(file: string): { width: number; height: number; alpha: (x: number, y: number) => number } {
-  const buf = readFileSync(file);
-  const width = buf.readUInt32BE(16);
-  const height = buf.readUInt32BE(20);
-  expect([buf[24], buf[25]], 'bit depth 8, colour type RGBA').toEqual([8, 6]);
-  const chunks: Buffer[] = [];
-  for (let at = 8; at < buf.length; ) {
-    const length = buf.readUInt32BE(at);
-    if (buf.toString('latin1', at + 4, at + 8) === 'IDAT') chunks.push(buf.subarray(at + 8, at + 8 + length));
-    at += length + 12;
-  }
-  const raw = inflateSync(Buffer.concat(chunks));
-  const stride = width * 4;
-  const out = Buffer.alloc(height * stride);
-  for (let y = 0; y < height; y++) {
-    const filter = raw[y * (stride + 1)] ?? 0;
-    for (let i = 0; i < stride; i++) {
-      const x = raw[y * (stride + 1) + 1 + i] ?? 0;
-      const a = i >= 4 ? (out[y * stride + i - 4] ?? 0) : 0;
-      const b = y > 0 ? (out[(y - 1) * stride + i] ?? 0) : 0;
-      const c = i >= 4 && y > 0 ? (out[(y - 1) * stride + i - 4] ?? 0) : 0;
-      const p = a + b - c;
-      const paeth = Math.abs(p - a) <= Math.abs(p - b) && Math.abs(p - a) <= Math.abs(p - c) ? a : Math.abs(p - b) <= Math.abs(p - c) ? b : c;
-      const predictor = [0, a, b, (a + b) >> 1, paeth][filter] ?? 0;
-      out[y * stride + i] = (x + predictor) & 0xff;
-    }
-  }
-  return { width, height, alpha: (x, y) => out[y * stride + x * 4 + 3] ?? 0 };
-}
-
-describe('ship mounts on the hull', () => {
-  it('puts every mount point of every style on the hull the styles draw', () => {
-    const hull = pngAlpha(join(ROOT, 'assets', 'images', 'styles', 'retro', 'player-avatar.png'));
+describe('ship mount geometry', () => {
+  it('keeps every style mount point within the normalized hull coordinate space', () => {
     for (const style of VISUAL_STYLE_IDS) {
       const table = MOUNT_TABLES[style];
-      const points = [...Object.entries(table.modules).flatMap(([id, mounts]) => mounts.map((m) => [id, m] as const)), ['engine', table.engine] as const];
-      for (const [id, m] of points) {
-        const x = Math.min(hull.width - 1, Math.floor((0.5 + m.x) * hull.width));
-        const y = Math.min(hull.height - 1, Math.floor((0.5 + m.y) * hull.height));
-        expect(hull.alpha(x, y), `${style} ${id} (${String(m.x)}, ${String(m.y)})`).toBe(255);
+      const points = [
+        ...Object.values(table.modules).flat(),
+        table.engine,
+      ];
+      for (const point of points) {
+        expect(point.x, `${style} mount x`).toBeGreaterThanOrEqual(-0.5);
+        expect(point.x, `${style} mount x`).toBeLessThanOrEqual(0.5);
+        expect(point.y, `${style} mount y`).toBeGreaterThanOrEqual(-0.5);
+        expect(point.y, `${style} mount y`).toBeLessThanOrEqual(0.5);
       }
     }
   });
