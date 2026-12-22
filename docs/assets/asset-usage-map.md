@@ -2,7 +2,7 @@
 
 # Asset Usage Map
 
-Current runtime mapping baseline: 2026-12-20. The file-level source of truth is `asset-manifest.json`; this document describes verified loading and drawing paths. Asset presence is not proof of runtime use.
+Current runtime mapping baseline: 2026-12-22. The file-level source of truth is `asset-manifest.json`; this document describes verified loading and drawing paths. Asset presence is not proof of runtime use.
 
 ## Base and style sprite registry
 
@@ -31,9 +31,10 @@ The Futuristic folder contains 161 files. The remaining 84 are marked `needs_rev
 ## Other style and UI paths
 
 - Modern ship/game objects remain canvas-first; its semantic HUD uses the dedicated SVG icon loader.
-- HUD values and controls remain semantic DOM. Futuristic frame/topbar/dialog artwork is layered behind those controls; fill masks, cooldown rings, power buttons and general modal controls remain open.
+- Retro HUD visuals are painted by `js/modules/render/retro-hud-layer.ts`; semantic DOM remains the accessible value/control mirror.
+- Futuristic frame/topbar/dialog artwork and live shield/hull/energy fill masks are layered behind semantic DOM. Cooldown rings, segmented cell fills, power buttons and general modal controls remain open.
 - The 32 achievement badge icons are loaded by `js/modules/ui/stats-panel.ts`; their provenance/licence remains unverified.
-- Sound files are selected through `data/sounds.json` and the audio sample bank's configured format ladder; 75 recordings remain owner-clearance items.
+- Gameplay sound effects are synthesized from project-authored Web Audio recipes in `js/modules/audio/sfx/patches.ts` and `thrust-loop.ts`. The legacy sample bank, `data/sounds.json` and all 75 legacy recordings have been removed.
 
 ## Verification boundary
 
