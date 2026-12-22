@@ -10,7 +10,6 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOUND_IDS } from '../../js/modules/config/schemas.ts';
-import { loadConfig } from '../../js/modules/config/game-config.ts';
 import { EffectPlayer } from '../../js/modules/audio/sfx/effect-player.ts';
 import type { SampleBank } from '../../js/modules/audio/sfx/sample-bank.ts';
 import { StylePresenter } from '../../js/modules/app/style-presenter.ts';
