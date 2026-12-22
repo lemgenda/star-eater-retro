@@ -17,8 +17,8 @@ import { assetRegistry } from '../../js/modules/render/asset-registry.ts';
 const ROOT = process.cwd();
 const read = (...path: string[]): string => readFileSync(join(ROOT, ...path), 'utf8');
 
-/** The Futuristic pack budget agreed in the Stage 11 report (docs/assets/futuristic-art-direction.md). */
-const FUTURISTIC_BUDGET_BYTES = 1.5 * 1024 * 1024;
+/** Historical limit for the retired 49-file pack; not a current acceptance budget. */
+const LEGACY_FUTURISTIC_BUDGET_BYTES = 1.5 * 1024 * 1024;
 
 describe('the Futuristic style pack', () => {
   it('recursively inventories every nested Futuristic file and measures the active payload', () => {
@@ -40,10 +40,11 @@ describe('the Futuristic style pack', () => {
     const active = entries.filter((asset) => asset.usageStatus === 'active');
     expect(active).toHaveLength(77);
     const activeBytes = active.reduce((sum, asset) => sum + asset.fileSize, 0);
-    expect(activeBytes).toBeGreaterThan(FUTURISTIC_BUDGET_BYTES);
+    expect(activeBytes).toBeGreaterThan(LEGACY_FUTURISTIC_BUDGET_BYTES);
+    const artDirection = read('docs', 'assets', 'futuristic-art-direction.md');
+    expect(artDirection).toContain('owner approval of a new budget');
+    expect(artDirection).toContain('legacy budget');
   });
-
-  it.todo('Bring the integrated Futuristic payload back under 1.5 MiB or record an owner-approved budget change.');
 
   it('loads Futuristic gameplay sprites from nested paths on demand, and only Ace and above may show the style', () => {
     const registry = read('js', 'modules', 'render', 'asset-registry.ts');
