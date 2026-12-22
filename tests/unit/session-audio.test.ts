@@ -188,7 +188,7 @@ describe('SynthAudio', () => {
     audio.play('enemy-die');
     audio.setThrust(0.8);
     expect(calls).toContain('osc.start');
-    expect(calls).not.toContain('noise.start');
+    expect(calls).toContain('noise.start');
     audio.setPaused(true);
     audio.play('enemy-die');
     expect(calls.filter((c) => c === 'suspend')).toHaveLength(1);
