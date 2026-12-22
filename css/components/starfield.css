@@ -414,6 +414,7 @@ body.reduced-motion .modern-tile-object {
 
 .retro-tile-base {
   z-index: 0;
+  filter: brightness(0.62) saturate(0.82);
 }
 
 .retro-tile-layer {
@@ -439,7 +440,8 @@ body.reduced-motion .modern-tile-object {
 .retro-tile-object {
   z-index: 2;
   background-size: 300% 300%;
-  opacity: 0.68;
+  opacity: 0.58;
+  filter: brightness(0.78);
   transform: translate3d(calc(var(--px) * -25px), calc(var(--py) * -25px), 0);
 }
 
