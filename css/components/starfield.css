@@ -30,7 +30,7 @@
     radial-gradient(closest-side at 22% 30%, rgb(110 60 200 / 22%), transparent),
     radial-gradient(closest-side at 78% 65%, rgb(30 110 220 / 18%), transparent),
     radial-gradient(closest-side at 55% 85%, rgb(200 60 140 / 12%), transparent);
-  translate: calc(var(--px) * -4px) calc(var(--py) * -4px);
+  translate: calc(var(--px) * -22px) calc(var(--py) * -22px);
 }
 
 .star-layer {
