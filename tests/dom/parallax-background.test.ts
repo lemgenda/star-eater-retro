@@ -4,6 +4,8 @@
  * The Futuristic parallax compositor owns six tile cells and refreshes the
  * generated layout when the simulation enters a new level.
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { World } from '../../js/modules/world/types.ts';
 import { Parallax } from '../../js/modules/ui/parallax.ts';
@@ -67,6 +69,26 @@ describe('Futuristic parallax compositor', () => {
       random.mockRestore();
       delete document.body.dataset['style'];
     }
+  });
+
+  it('draws one whole transparent sprite per object cell in every style', () => {
+    const root = document.createElement('div');
+    new Parallax(root);
+    for (const style of ['retro', 'modern', 'futuristic'] as const) {
+      const shown = [...root.querySelectorAll<HTMLElement>(`.${style}-tile-object`)].filter((element) => !element.hidden);
+      expect(shown.length, style).toBeGreaterThan(0);
+      for (const element of shown) {
+        expect(element.style.backgroundImage, style).toMatch(new RegExp(`styles/${style}/background/spawnable-objects/[a-z-]+\\.webp`, 'u'));
+        const position = /^(\d+)% (\d+)%$/u.exec(element.style.backgroundPosition);
+        for (const percent of [Number(position?.[1]), Number(position?.[2])]) {
+          expect(percent, style).toBeGreaterThanOrEqual(15);
+          expect(percent, style).toBeLessThanOrEqual(85);
+        }
+      }
+    }
+    const starfield = readFileSync(join(process.cwd(), 'css/components/starfield.css'), 'utf8');
+    expect(starfield.match(/background-size: auto 50%;/gu)).toHaveLength(3);
+    expect(starfield).not.toContain('300% 300%');
   });
 
   it('regenerates the composition on level changes and updates parallax offsets', () => {

@@ -3,6 +3,13 @@
 **Audit base:** `main` at
 `851e1483a29b2b8f085f4aba6ca6518a88a953f6`.
 
+**Update 2026-12-23 (v0.54.0):** the galaxy-object atlases are replaced by 18
+single transparent WebP objects per style, and all three styles draw them
+through `js/modules/ui/parallax.ts`. The Modern tree holds 125 files. The icon
+stylesheets moved to `css/components/icons-modern.css`, which is plain CSS
+without an SCSS source. The sections below describe the audit base, except
+"Futuristic background composition", which is current.
+
 ## Modern asset structure
 
 The Modern style tree currently contains 101 tracked files:
@@ -98,8 +105,9 @@ for the same component.
 The Futuristic compositor uses six base cells. Every cell receives a
 Stars texture. Gas and Galaxy Objects each independently appear on one
 to six cells, with one of four authored variants. Galaxy-object cells
-also receive one random transparent object from the two 3×3 atlases.
-Black backgrounds are keyed visually using `mix-blend-mode: screen`.
+also receive one random transparent object from `spawnable-objects/`, at
+half the tile height. Black tile backgrounds are keyed visually using
+`mix-blend-mode: screen`.
 
 ## Validation boundary
 

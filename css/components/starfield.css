@@ -202,8 +202,9 @@ body:not(.reduced-motion) .star-layer-mid::before {
   position: absolute;
   z-index: 2;
   inset: -2%;
+  background-position: center;
   background-repeat: no-repeat;
-  background-size: 300% 300%;
+  background-size: auto 50%;
   opacity: 0.34;
   filter: brightness(0.45);
   transform: translate3d(calc(var(--px) * -25px), calc(var(--py) * -25px), 0);
@@ -359,7 +360,7 @@ body.reduced-motion .futuristic-tile-object {
 
 .modern-tile-object {
   z-index: 2;
-  background-size: 300% 300%;
+  background-size: auto 50%;
   opacity: 0.22;
   filter: brightness(0.4);
   transform: translate3d(calc(var(--px) * -25px), calc(var(--py) * -25px), 0);
@@ -439,8 +440,7 @@ body.reduced-motion .modern-tile-object {
 
 .retro-tile-object {
   z-index: 2;
-  background-size: 300% 300%;
-  mix-blend-mode: screen;
+  background-size: auto 50%;
   opacity: 0.58;
   filter: brightness(0.78);
   transform: translate3d(calc(var(--px) * -25px), calc(var(--py) * -25px), 0);

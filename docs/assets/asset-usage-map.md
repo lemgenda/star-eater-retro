@@ -112,28 +112,14 @@ confirmation.
 - HUD and control SVGs are referenced by HTML image elements in
   `index.html`; the sound toggle swaps its on/off image in
   `js/modules/app/settings-presenter.ts`.
-- The nine nested Futuristic HUD PNGs are currently inventory-only; the
-  shared production HUD and sandbox telemetry do not load them. All nine have
-  alpha channels and total 16.71 MiB.
-- `hud-elements-game-empty.png` is the gameplay HUD frame atlas for radar,
-  sound and shield toggles, pause/play, shield/hull HP, ammo/missile storage,
-  laser energy, cooldown rings, lives/stars, score, high score, level and stage.
-  `hud-elements-game-fillings.png` supplies the separate bar/ring fills.
-- `hud-elements-game-labeled.png` is the matching labeled reference sheet and
-  must not be rendered as runtime art.
-- `hud-dialogs.png` contains wide and compact dialog/panel frames;
-  `hud-dialogs-labeled.png` is its labeled reference sheet.
-- `hud-frames.png` is a four-variant frame strip: standard, cyan highlight,
-  gold important and red critical.
-- `hud-elements-general-labeled.png` maps general UI rank tags, form inputs,
-  sliders, checkboxes, button backgrounds and tactical/menu icons. The
-  unlabeled `image_1eecbf96.png` corresponds to this general UI family.
-  `hud-elements-game.png` is another overlapping unlabeled controls/menu
-  atlas; its exact primary/alternate relationship to the general atlas still
-  needs coordinate-level verification.
-- Dimensions are recorded in the manifest (mostly 1024×1024; two general UI
-  atlases are 864×1152 and the frame strip is 1024×250). Atlas coordinates,
-  slice definitions, CSS placement and production HUD integration remain open.
+- `futuristic/hud/hud-elements/` holds the HUD as single WebP files: bars and
+  fills, pips, slots, rank icons and tags, form controls, popups and toggles.
+  `futuristic/hud/hud-icons/` and `modern/hud/hud-icons/` hold the game-mode
+  icons. No production code loads them yet.
+- `futuristic/hud/uncut/` keeps five uncut source sheets (PNG). They must
+  not be rendered as runtime art.
+- The icon buttons are mapped by `css/components/icon-buttons-futuristic.css`
+  and `css/components/icons-modern.css`; no control uses the classes yet.
 - Branding files are referenced by the document metadata, app UI and
   supporting account/legal surfaces. Their individual references are listed
   in the manifest.

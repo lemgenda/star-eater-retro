@@ -1,26 +1,29 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const ROOT = process.cwd();
 const DIR = join(ROOT, 'assets/images/styles/futuristic/hud/icon-buttons');
-const css = readFileSync(join(DIR, 'icon-buttons.css'), 'utf8');
+const URL_BASE = '../../assets/images/styles/futuristic/hud/icon-buttons';
+const css = readFileSync(join(ROOT, 'css/components/icon-buttons-futuristic.css'), 'utf8');
 const entry = readFileSync(join(ROOT, 'css/components/style-futuristic.css'), 'utf8');
-const names = ['ADMIN SETTINGS', 'CLOSE', 'FINISH GAME', 'GAME MANUAL', 'GAME SETTINGS', 'GAME SPECS', 'GAME TIPS', 'HANGAR', 'LOG IN', 'LOG OUT', 'PROFILE', 'REGISTER', 'REPLY', 'RESET', 'SANDBOX'];
+const names = ['admin-settings', 'campaign', 'close', 'finish-game', 'game-manual', 'game-settings', 'game-specs', 'game-tips', 'hangar', 'hotseat-coop', 'log-in', 'log-out', 'network-coop', 'profile', 'register', 'replay', 'reset', 'sandbox', 'skynet', 'skynet-home-team', 'skynet-team', 'survival'];
 
 describe('Futuristic HUD action buttons', () => {
-  it('loads the prepared icon-button stylesheet', () => {
-    expect(entry).toContain('../../assets/images/styles/futuristic/hud/icon-buttons/icon-buttons.css');
+  it('loads the icon-button stylesheet', () => {
+    expect(entry).toContain('@import url("icon-buttons-futuristic.css");');
   });
-  it('maps every normal and hover WebP asset, including Sandbox', () => {
+  it('ships exactly one normal and one hover WebP per button, in kebab case', () => {
+    expect(readdirSync(DIR).sort()).toEqual(names.flatMap((name) => [`${name}.webp`, `${name}-hover.webp`]).sort());
+  });
+  it('maps every normal and hover WebP asset, and every URL resolves', () => {
     for (const name of names) {
-      const encoded = name.replaceAll(' ', '%20');
-      expect(css).toContain(`url("./${encoded}.webp")`);
-      expect(css).toContain(`url("./${encoded}%20HOVER.webp")`);
-      expect(existsSync(join(DIR, `${name}.webp`))).toBe(true);
-      expect(existsSync(join(DIR, `${name} HOVER.webp`))).toBe(true);
+      expect(css).toContain(`.futuristic-icon-${name} {\n  background-image: url("${URL_BASE}/${name}.webp");`);
+      expect(css).toContain(`.futuristic-icon-${name}:focus-visible {\n  background-image: url("${URL_BASE}/${name}-hover.webp");`);
     }
-    expect(names).toContain('SANDBOX');
+    const urls = [...css.matchAll(/url\("([^"]+)"\)/gu)].map((match) => match[1] ?? '');
+    expect(urls).toHaveLength(names.length * 2);
+    for (const url of urls) expect(existsSync(join(ROOT, 'css/components', url)), url).toBe(true);
   });
   it('provides keyboard focus and disabled-state treatment', () => {
     expect(css).toContain(':focus-visible');

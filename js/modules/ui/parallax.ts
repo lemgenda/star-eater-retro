@@ -2,37 +2,42 @@
  * CSS parallax for all three visual styles. Retro and Modern compose six
  * authored tile cells; Futuristic composes six cells from its authored tile
  * set. Stars, gas and galaxy-object layers move at increasing parallax speeds.
- * Their black WebP backgrounds are removed visually with screen blending.
+ * Their black WebP backgrounds are removed visually with screen blending. The
+ * space objects are transparent sprites, one per file: every WebP in a style's
+ * `spawnable-objects/` folder joins the random pick.
  */
 import type { World } from '../world/types.ts';
+
+const fileName = (path: string): string => path.slice(path.lastIndexOf('/') + 1);
+
+/** The space-object sprites among a style's background files, in name order. */
+function spaceObjects(assets: Readonly<Record<string, string>>): readonly string[] {
+  return Object.keys(assets).filter((path) => path.includes('/spawnable-objects/')).map(fileName).sort();
+}
 
 const RETRO_ASSETS = import.meta.glob<string>(
   '../../../assets/images/styles/retro/background/**/*.webp',
   { query: '?url', import: 'default', eager: true },
 );
-const RETRO_URL_BY_NAME = new Map(Object.entries(RETRO_ASSETS).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1), url]));
+const RETRO_URL_BY_NAME = new Map(Object.entries(RETRO_ASSETS).map(([path, url]) => [fileName(path), url]));
 const RETRO_BASE_TILES = Array.from({ length: 12 }, (_, i) => `background-layer-extension-tile-${String(i + 1).padStart(2, '0')}.webp`);
 const RETRO_STAR_TILES = Array.from({ length: 4 }, (_, i) => `parallax_stars_0${i + 1}.webp`);
 const RETRO_GAS_TILES = Array.from({ length: 4 }, (_, i) => `parallax_gas_0${i + 1}.webp`);
 const RETRO_GALAXY_TILES = Array.from({ length: 4 }, (_, i) => `parallax_galaxy_objects_0${i + 1}.webp`);
-const RETRO_OBJECT_ATLASES = ['galaxy-objects-retro-sheet-01.webp', 'galaxy-objects-retro-sheet-02.webp'] as const;
+const RETRO_OBJECTS = spaceObjects(RETRO_ASSETS);
 
 const MODERN_ASSETS = import.meta.glob<string>(
   '../../../assets/images/styles/modern/background/**/*.webp',
   { query: '?url', import: 'default', eager: true },
 );
-const MODERN_URL_BY_NAME = new Map(Object.entries(MODERN_ASSETS).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1), url]));
+const MODERN_URL_BY_NAME = new Map(Object.entries(MODERN_ASSETS).map(([path, url]) => [fileName(path), url]));
+const MODERN_OBJECTS = spaceObjects(MODERN_ASSETS);
 const ASSETS = import.meta.glob<string>(
-  '../../../assets/images/styles/futuristic/background/tiled/*.webp',
+  '../../../assets/images/styles/futuristic/background/**/*.webp',
   { query: '?url', import: 'default', eager: true },
 );
-const URL_BY_NAME = new Map(Object.entries(ASSETS).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1), url]));
-const SPAWNABLE_OBJECTS = import.meta.glob<string>(
-  '../../../assets/images/styles/futuristic/background/spawnable-objects/*.png',
-  { query: '?url', import: 'default', eager: true },
-);
-const OBJECT_URL_BY_NAME = new Map(Object.entries(SPAWNABLE_OBJECTS).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1), url]));
-const OBJECT_ATLASES = ['galaxy-objects1.png', 'galaxy-objects2.png'] as const;
+const URL_BY_NAME = new Map(Object.entries(ASSETS).map(([path, url]) => [fileName(path), url]));
+const OBJECTS = spaceObjects(ASSETS);
 
 const BASE_TILES = Array.from({ length: 13 }, (_, i) => `background-layer-extension-tile-${String(i + 1).padStart(2, '0')}.webp`);
 const STAR_TILES = Array.from({ length: 4 }, (_, i) => `paralax-layer-stars-tile0${i + 1}.webp`);
@@ -49,7 +54,7 @@ export interface BackgroundTile {
   readonly stars: string;
   readonly gas: string | null;
   readonly galaxy: string | null;
-  readonly object: { readonly atlas: string; readonly column: number; readonly row: number } | null;
+  readonly object: string | null;
 }
 
 function randomIndex(length: number, random: () => number): number {
@@ -96,9 +101,7 @@ export function generateBackgroundLayout(random: () => number = Math.random): re
     stars: choose(STAR_TILES, random),
     gas: gasCells.has(index) ? choose(GAS_TILES, random) : null,
     galaxy: galaxyCells.has(index) ? choose(GALAXY_TILES, random) : null,
-    object: galaxyCells.has(index)
-      ? { atlas: choose(OBJECT_ATLASES, random), column: randomIndex(3, random), row: randomIndex(3, random) }
-      : null,
+    object: galaxyCells.has(index) ? choose(OBJECTS, random) : null,
   }));
 }
 
@@ -108,10 +111,10 @@ function assetUrl(name: string): string {
   return url;
 }
 
-function objectAssetUrl(name: string): string {
-  const url = OBJECT_URL_BY_NAME.get(name);
-  if (url === undefined) throw new Error(`Missing Futuristic spawnable object atlas: ${name}`);
-  return url;
+/** A random place in the tile, kept off its edges to leave room for the parallax shift. */
+function objectPosition(): string {
+  const percent = (): string => `${Math.round(15 + Math.random() * 70)}%`;
+  return `${percent()} ${percent()}`;
 }
 
 function layer(className: string): HTMLDivElement {
@@ -219,8 +222,8 @@ export class Parallax {
       tile.stars.style.backgroundImage = `url("${url(pick(RETRO_STAR_TILES))}")`;
       tile.gas.style.backgroundImage = gasName === null ? 'none' : `url("${url(gasName)}")`;
       tile.galaxy.style.backgroundImage = galaxyName === null ? 'none' : `url("${url(galaxyName)}")`;
-      tile.object.style.backgroundImage = galaxyName === null ? 'none' : `url("${url(pick(RETRO_OBJECT_ATLASES))}")`;
-      tile.object.style.backgroundPosition = `${Math.floor(Math.random() * 3) * 50}% ${Math.floor(Math.random() * 3) * 50}%`;
+      tile.object.style.backgroundImage = galaxyName === null ? 'none' : `url("${url(pick(RETRO_OBJECTS))}")`;
+      tile.object.style.backgroundPosition = objectPosition();
       tile.gas.hidden = gasName === null;
       tile.galaxy.hidden = galaxyName === null;
       tile.object.hidden = galaxyName === null;
@@ -232,7 +235,6 @@ export class Parallax {
     const stars = Array.from({ length: 4 }, (_, i) => `paralax-layer-stars-tile0${i + 1}.webp`);
     const gas = Array.from({ length: 4 }, (_, i) => `paralax-layer-gas-tile0${i + 1}.webp`);
     const galaxy = Array.from({ length: 4 }, (_, i) => `paralax-layer-glaxy-object-tile-0${i + 1}.webp`);
-    const atlases = ['galaxy-objects1.webp', 'galaxy-objects2.webp'];
     const pick = <T,>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)] as T;
     const url = (name: string): string => {
       const found = MODERN_URL_BY_NAME.get(name);
@@ -250,8 +252,8 @@ export class Parallax {
       tile.stars.style.backgroundImage = `url("${url(pick(stars))}")`;
       tile.gas.style.backgroundImage = gasName === null ? 'none' : `url("${url(gasName)}")`;
       tile.galaxy.style.backgroundImage = galaxyName === null ? 'none' : `url("${url(galaxyName)}")`;
-      tile.object.style.backgroundImage = galaxyName === null ? 'none' : `url("${url(pick(atlases))}")`;
-      tile.object.style.backgroundPosition = `${Math.floor(Math.random() * 3) * 50}% ${Math.floor(Math.random() * 3) * 50}%`;
+      tile.object.style.backgroundImage = galaxyName === null ? 'none' : `url("${url(pick(MODERN_OBJECTS))}")`;
+      tile.object.style.backgroundPosition = objectPosition();
       tile.gas.hidden = gasName === null;
       tile.galaxy.hidden = galaxyName === null;
       tile.object.hidden = galaxyName === null;
@@ -272,8 +274,8 @@ export class Parallax {
       elements.stars.style.backgroundImage = `url("${assetUrl(tile.stars)}")`;
       elements.gas.style.backgroundImage = tile.gas === null ? 'none' : `url("${assetUrl(tile.gas)}")`;
       elements.galaxy.style.backgroundImage = tile.galaxy === null ? 'none' : `url("${assetUrl(tile.galaxy)}")`;
-      elements.object.style.backgroundImage = tile.object === null ? 'none' : `url("${objectAssetUrl(tile.object.atlas)}")`;
-      elements.object.style.backgroundPosition = tile.object === null ? '0 0' : `${tile.object.column * 50}% ${tile.object.row * 50}%`;
+      elements.object.style.backgroundImage = tile.object === null ? 'none' : `url("${assetUrl(tile.object)}")`;
+      elements.object.style.backgroundPosition = objectPosition();
       elements.gas.hidden = tile.gas === null;
       elements.galaxy.hidden = tile.galaxy === null;
       elements.object.hidden = tile.object === null;
@@ -281,9 +283,7 @@ export class Parallax {
       elements.stars.dataset['asset'] = tile.stars;
       elements.gas.dataset['asset'] = tile.gas ?? '';
       elements.galaxy.dataset['asset'] = tile.galaxy ?? '';
-      elements.object.dataset['asset'] = tile.object?.atlas ?? '';
-      elements.object.dataset['column'] = String(tile.object?.column ?? '');
-      elements.object.dataset['row'] = String(tile.object?.row ?? '');
+      elements.object.dataset['asset'] = tile.object ?? '';
     }
   }
 }
