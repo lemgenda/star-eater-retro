@@ -26,7 +26,7 @@ The current Modern directory contains 16 WebP background tiles, 52 SVG files, th
 
 ## Remaining Futuristic assets
 
-The Futuristic folder contains 161 files. The remaining 84 are marked `needs_review` and are not claimed as production-integrated: 75 WebPs and nine HUD PNGs. Native dimensions and transparency flags are recorded for the 75 WebPs, and the two runtime-loaded HUD PNGs list their renderer and unit-test consumers. The 75 WebPs still need frame-count/order, alpha-bound, timing, intended-consumer and source/licence review; the HUD PNG crops remain provisional. The two seasonal collectables remain excluded pending event rules.
+The Futuristic folder contains 161 files. The remaining 84 are marked `needs_review` and are not claimed as production-integrated: 75 WebPs and nine HUD PNGs. Native dimensions and transparency flags are recorded for the 75 WebPs, and the three runtime-loaded HUD PNGs list their renderer and unit-test consumers. The 75 WebPs still need frame-count/order, alpha-bound, timing, intended-consumer and source/licence review; the HUD PNG crops remain provisional. The two seasonal collectables remain excluded pending event rules.
 
 ## Other style and UI paths
 
