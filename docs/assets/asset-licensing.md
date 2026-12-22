@@ -17,14 +17,13 @@ established from repository evidence, the asset remains flagged for owner review
 - **Futuristic style assets:** 192 files; source/licence evidence still required.
 - **Modern style assets:** 101 files; source/licence evidence still required.
 
-The current manifest contains **514 entries**. Exactly **368 entries** have
+The current manifest contains **514 entries**. Exactly **400 entries** have
 `license: null` and `replacementStatus: "needs-licence"`: 75 audio files,
-192 Futuristic assets and 101 Modern assets. The 32 achievement badge icons
-are sourced from the Game-icons.net Space collection as confirmed by the
-project owner; Game-icons.net states that icons are CC BY 3.0 (with some
-individual CC0 exceptions) and requires author attribution. The manifest
-must be updated to record this source and licence after the 32 individual
-icon files are mapped to their Game-icons.net names and authors. The audio files
+32 achievement badge icons, 192 Futuristic assets and 101 Modern assets.
+The original source, creator and applicable licence for the 32 badge icons
+are not recorded in the manifest and remain unverified. Do not assign a
+Game-icons.net source or CC BY 3.0 licence until each icon is matched to its
+original entry and author and any CC0 exceptions are verified. The audio files
 represent 25 recordings in three formats each. The 293 style-image entries
 (192 Futuristic and 101 Modern) are separate assets, not 293 proven third-party
 works; their original authorship, source and licence evidence are not recorded
