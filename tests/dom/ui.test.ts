@@ -123,6 +123,16 @@ describe('Hud', () => {
     expect(byId('power-shield', HTMLElement).dataset['status']).toBe('locked');
   });
 
+  it('shows whole shield numbers when mastery gives the pool a fractional maximum', () => {
+    const hud = new Hud();
+    const world = newWorld();
+    world.player.health = { shield: 163.06314578584983, shieldMax: 163.06314578584983, shieldRegen: 2, hull: 82, hullMax: 100, contactGrace: 0 };
+    hud.update(world);
+    expect(byId('hud-shield', HTMLOutputElement).textContent).toBe('164 / 164');
+    expect(byId('hud-shield-meter', HTMLMeterElement).max).toBe(164);
+    expect(byId('hud-hull', HTMLOutputElement).textContent).toBe('82 / 100');
+  });
+
   it('shows the boss bar as a percentage on boss levels', () => {
     const hud = new Hud();
     const world = newWorld({ startLevel: 15 });

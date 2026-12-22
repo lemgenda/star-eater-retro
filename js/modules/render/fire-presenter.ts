@@ -2,7 +2,8 @@
  * The fire layer: enemy projectiles, StarBlaster shots, the Nose Beam and
  * the Purple Star wave. Player shots and beams glow in the decal colour
  * (today's orange and magenta without one) and always keep their shape
- * and light core (D-15).
+ * and light core (D-15). In Modern the wave belongs to the SVG layer
+ * (`modern-effects-layer.ts`).
  */
 import type { ShipLook } from '../accounts/ship-look.ts';
 import { beamSegments } from '../weapons/nose-beam.ts';
@@ -82,7 +83,7 @@ export class FirePresenter implements Presenter {
     this.#projectiles(f, world);
     playerShots(f.ctx, world, decal, this.#sprites.style);
     noseBeam(f.ctx, world, decal, this.#sprites.style, f.reducedMotion);
-    purpleWaves(f.ctx, world);
+    if (this.#sprites.style !== 'modern') purpleWaves(f.ctx, world);
   }
 
   #projectiles(f: DrawFrame, world: World): void {

@@ -70,6 +70,11 @@ html[data-play="touch"] {
     padding: 0.125rem 0.25rem;
   }
 
+  /* A short heat meter, so the chips never push a phone's arena past the screen. */
+  .power .hud-meter {
+    width: 2.5rem;
+  }
+
   .boss-bar,
   .arena {
     grid-column: 1 / -1;

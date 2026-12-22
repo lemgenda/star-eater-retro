@@ -27,3 +27,16 @@ body[data-style="modern"] .modal h2 {
 body[data-style="modern"] .button-primary {
   font-weight: 700;
 }
+
+.modern-effects-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.modern-effects-layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}

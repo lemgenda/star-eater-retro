@@ -1,6 +1,7 @@
 /**
  * The boss layer: bosses, the Cosmic Horror's eyes and the wrecks of
- * defeated bosses.
+ * defeated bosses. In Modern the glow, the transition ring and the wrecks
+ * belong to the SVG layer (`modern-effects-layer.ts`), not to the canvas.
  */
 import { bossDef } from '../config/game-config.ts';
 import { turnToward, wrapAngle } from '../core/math.ts';
@@ -15,6 +16,16 @@ const BOSS_TURN_RATE = 4;
 /** The Cosmic Horror cycles through the four enemy colour families. */
 const HORROR_COLORS = ['#20b2aa', '#c0c0c0', '#1e90ff', '#ff69b4'];
 
+/** Where a boss is drawn: during its intro it swoops in from above the arena. */
+export function bossDrawPos(world: World, b: BossState, p: Vec2, reducedMotion: boolean): Vec2 {
+  if (world.flow.phase !== 'bossIntro' || reducedMotion) return p;
+  const total = world.config.rules.levelFlow.bossIntro;
+  const t = Math.min(1, Math.max(0, 1 - world.flow.timer / total));
+  const e = 1 - (1 - t) ** 3;
+  const startY = -b.def.size;
+  return { x: p.x + Math.sin(t * Math.PI) * 60, y: startY + (p.y - startY) * e };
+}
+
 export class BossPresenter implements Presenter {
   readonly #sprites: SpriteCache;
   readonly #effects: Effects;
@@ -27,17 +38,7 @@ export class BossPresenter implements Presenter {
 
   draw(f: DrawFrame, world: World): void {
     this.#bosses(f, world);
-    this.#wrecks(f, world);
-  }
-
-  /** Where a boss is drawn: during its intro it swoops in from above the arena. */
-  #drawPos(f: DrawFrame, world: World, b: BossState, p: Vec2): Vec2 {
-    if (world.flow.phase !== 'bossIntro' || f.reducedMotion) return p;
-    const total = world.config.rules.levelFlow.bossIntro;
-    const t = Math.min(1, Math.max(0, 1 - world.flow.timer / total));
-    const e = 1 - (1 - t) ** 3;
-    const startY = -b.def.size;
-    return { x: p.x + Math.sin(t * Math.PI) * 60, y: startY + (p.y - startY) * e };
+    if (this.#sprites.style !== 'modern') this.#wrecks(f, world);
   }
 
   /**
@@ -61,14 +62,15 @@ export class BossPresenter implements Presenter {
 
   #bosses(f: DrawFrame, world: World): void {
     const ctx = f.ctx;
+    const canvasEffects = this.#sprites.style !== 'modern';
     if (world.bosses.length === 0) this.#headings.clear();
     for (const b of world.bosses) {
       if (b.dead) continue;
-      const p = this.#drawPos(f, world, b, f.at(b));
+      const p = bossDrawPos(world, b, f.at(b), f.reducedMotion);
       const angle = f.reducedMotion ? 0 : this.#heading(b, p, f.dt);
       ctx.save();
       if (b.move.fade > 0) ctx.globalAlpha = 0.35;
-      if (b.vulnerable > 0) {
+      if (canvasEffects && b.vulnerable > 0) {
         const g = ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, b.def.size * 0.7);
         g.addColorStop(0, 'rgba(255,255,180,0.9)');
         g.addColorStop(1, 'rgba(255,255,180,0)');
@@ -85,7 +87,7 @@ export class BossPresenter implements Presenter {
       if (sprite !== null) ctx.drawImage(sprite, -b.def.size / 2, -b.def.size / 2, b.def.size, b.def.size);
       else dot(ctx, { x: 0, y: 0 }, b.def.size / 2, color);
       ctx.rotate(-angle);
-      if (b.transition > 0) {
+      if (canvasEffects && b.transition > 0) {
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 4;
         ctx.beginPath();

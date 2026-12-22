@@ -87,7 +87,7 @@ describe('asset registry', () => {
     const imageFiles = futuristicFiles.filter((path) => /\.(?:png|jpe?g|webp)$/iu.test(path));
     const sourceFiles = futuristicFiles.filter((path) => !/\.(?:png|jpe?g|webp)$/iu.test(path));
     expect(imageFiles).toHaveLength(191);
-    expect(sourceFiles.map((path) => path.slice(futuristicRoot.length + 1))).toEqual([
+    expect(sourceFiles.map((path) => path.slice(futuristicRoot.length + 1).replaceAll('\\', '/'))).toEqual([
       'hud/icon-buttons/icon-buttons.css',
     ]);
     const futuristic = assetRegistry.ownIds('futuristic');

@@ -344,13 +344,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       }));
       world.purpleWaves = [{ origin: { x: center.x, y: center.y }, radius: 90, maxRadius: 180 }];
       world.spawners.radar = [{ pos: { x: center.x + 230, y: center.y - 170 }, timer: 2 }];
-      effects.particles.length = 0;
-      effects.rings.length = 0;
-      effects.popups.length = 0;
-      effects.flyers.length = 0;
-      effects.wrecks.length = 0;
-      effects.shake = 0;
-      effects.flash = 0;
+      // Also drops queued wreck explosions, which would surface in a later scene.
+      effects.clear();
       effects.ring({ x: center.x + 80, y: center.y - 20 }, '#7fd4ff', 12, 110, 0.8, 5);
       effects.popup({ x: center.x + 100, y: center.y + 100 }, '+250');
       effects.hitTint = 0.35;
@@ -362,10 +357,35 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       enumerable: false,
       value: {
         world: () => session.world,
+        activeStyle: () => sprites.style,
         shipLayers: () => session.world === null ? [] : shipLayers(session.world, shipLook, sprites.style),
         spriteAvailable: (name: string, color: string, size: number) => sprites.get(name, color, size) !== null,
         enemySpriteStatus: () => session.world?.config.enemiesByIndex.map((def) => ({ id: def.id, loaded: sprites.get(def.sprite, def.color, def.size) !== null })) ?? [],
         applyFixture,
+        showNoticeFixture: () => {
+          const world = session.world;
+          if (world === null) throw new Error('A browser notice fixture requires an active run');
+          world.events.emit('powerup:unlocked', { id: 'radar' });
+        },
+        applyBossFlashCutsceneFixture: () => {
+          const world = session.world;
+          if (world?.bosses.some((boss) => !boss.dead) !== true) {
+            throw new Error('A browser boss-flash fixture requires an active boss');
+          }
+          // The flash is the end of a wreck, so production shows it only during the defeat scene.
+          world.flow.phase = 'bossDefeat';
+          world.flow.timer = Number.POSITIVE_INFINITY;
+          effects.flash = 1;
+          cutscene.sync(world, true);
+          renderer.render(world, 1, 0);
+        },
+        applyWreckFixture: () => {
+          const world = session.world;
+          const boss = world?.bosses.find((entry) => !entry.dead);
+          if (world === null || boss === undefined) throw new Error('A browser wreck fixture requires an active boss');
+          effects.bossDeath(boss.def.id, boss.pos, boss.def.size);
+          renderer.render(world, 1, 0);
+        },
         pause: () => { session.pause(); },
         resume: () => { session.resume(); },
         render: () => {

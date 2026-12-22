@@ -17,12 +17,15 @@ export const flashAlpha = (flash: number, reducedMotion: boolean): number => (re
 
 export class OverlayPresenter implements Presenter {
   readonly #effects: Effects;
+  readonly #modern: () => boolean;
 
-  constructor(effects: Effects) {
+  constructor(effects: Effects, modern: () => boolean = () => false) {
     this.#effects = effects;
+    this.#modern = modern;
   }
 
   draw(f: DrawFrame, world: World): void {
+    if (this.#modern()) return;
     const ctx = f.ctx;
     const { width: w, height: h } = f;
     this.#fx(ctx, arenaFont(f, 12));

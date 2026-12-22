@@ -1,6 +1,7 @@
 /**
  * The player layer: the Ion Pulse ring, then the ship with its thruster
- * flame, its layers and the shield (`player-painter.ts`).
+ * flame, its layers and the shield (`player-painter.ts`). In Modern the
+ * ring belongs to the SVG layer (`modern-effects-layer.ts`).
  */
 import type { ShipLook } from '../accounts/ship-look.ts';
 import type { World } from '../world/types.ts';
@@ -48,7 +49,7 @@ export class PlayerPresenter implements Presenter {
     const rules = world.config.rules;
     if (pl.lives <= 0) return;
     const p = f.at(pl);
-    if (world.powers.ring !== null) {
+    if (world.powers.ring !== null && this.#sprites.style !== 'modern') {
       const ring = world.powers.ring;
       const decal = this.#look().decal ?? '#7fd4ff';
       ionPulseRing(ctx, ring.origin, ring.radius, ring.maxRadius, decal, this.#sprites.style);
