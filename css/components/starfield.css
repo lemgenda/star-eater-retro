@@ -30,7 +30,7 @@
     radial-gradient(closest-side at 22% 30%, rgb(110 60 200 / 22%), transparent),
     radial-gradient(closest-side at 78% 65%, rgb(30 110 220 / 18%), transparent),
     radial-gradient(closest-side at 55% 85%, rgb(200 60 140 / 12%), transparent);
-  translate: calc(var(--px) * -22px) calc(var(--py) * -22px);
+  translate: calc(var(--px) * -18px) calc(var(--py) * -18px);
 }
 
 .star-layer {
@@ -54,7 +54,7 @@
     radial-gradient(1px 1px at 120px 210px, #8f9bd8, transparent);
   background-size: 260px 240px;
   opacity: 0.7;
-  translate: calc(var(--px) * -8px) calc(var(--py) * -8px);
+  translate: calc(var(--px) * -5px) calc(var(--py) * -5px);
 }
 
 .star-layer-far::before {
@@ -72,7 +72,7 @@
     radial-gradient(1.5px 1.5px at 300px 260px, #c8d0ff, transparent);
   background-size: 340px 300px;
   opacity: 0.85;
-  translate: calc(var(--px) * -18px) calc(var(--py) * -18px);
+  translate: calc(var(--px) * -9px) calc(var(--py) * -9px);
 }
 
 .star-layer-mid::before {
@@ -88,7 +88,7 @@
     radial-gradient(2.5px 2.5px at 330px 210px, #e8ecff, transparent),
     radial-gradient(2px 2px at 470px 40px, #ffe9b8, transparent);
   background-size: 520px 380px;
-  translate: calc(var(--px) * -34px) calc(var(--py) * -34px);
+  translate: calc(var(--px) * -13px) calc(var(--py) * -13px);
 }
 
 .star-layer-near::before {
@@ -288,3 +288,66 @@ body.reduced-motion .futuristic-tile-object {
     filter: hue-rotate(35deg);
   }
 }
+
+
+/* Modern's authored black-background WebP tiles are an explicit exception
+   to the vector-only artwork rule. Dim every layer before it reaches gameplay. */
+.modern-background {
+  position: absolute;
+  inset: -12%;
+  display: none;
+  overflow: hidden;
+  isolation: isolate;
+}
+.modern-tile-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+.modern-tile { position: relative; overflow: hidden; }
+.modern-tile-base,
+.modern-tile-layer,
+.modern-tile-object {
+  position: absolute;
+  inset: -3%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  will-change: transform, opacity;
+}
+.modern-tile-base { z-index: 0; filter: brightness(.28) saturate(.65); }
+.modern-tile-layer { z-index: 1; mix-blend-mode: screen; }
+.modern-tile-stars {
+  opacity: .24;
+  filter: brightness(.42);
+  transform: translate3d(calc(var(--px) * -5px), calc(var(--py) * -5px), 0);
+}
+.modern-tile-gas {
+  opacity: .22;
+  filter: brightness(.36);
+  transform: translate3d(calc(var(--px) * -15px), calc(var(--py) * -15px), 0);
+}
+.modern-tile-galaxy {
+  opacity: .26;
+  filter: brightness(.4);
+  transform: translate3d(calc(var(--px) * -25px), calc(var(--py) * -25px), 0);
+}
+.modern-tile-object {
+  z-index: 2;
+  background-size: 300% 300%;
+  opacity: .22;
+  filter: brightness(.4);
+  transform: translate3d(calc(var(--px) * -25px), calc(var(--py) * -25px), 0);
+}
+body[data-style="modern"] .nebula,
+body[data-style="modern"] .star-layer { display: none; }
+body[data-style="modern"] .modern-background { display: block; }
+.futuristic-tile-base { filter: brightness(.3) saturate(.7); }
+.futuristic-tile-stars { opacity: .32; filter: brightness(.5); }
+.futuristic-tile-gas { opacity: .3; filter: brightness(.42); }
+.futuristic-tile-galaxy,
+.futuristic-tile-object { opacity: .34; filter: brightness(.45); }
+body.reduced-motion .modern-tile-layer,
+body.reduced-motion .modern-tile-object { transform: none; }
