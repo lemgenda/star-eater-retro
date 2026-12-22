@@ -6,7 +6,7 @@ Current source and runtime baseline: 2026-12-20. Asset presence is not proof of 
 
 ## Current implementation state
 
-- **Retro:** 49 style-owned generic sprite files are registered. Shared canvas painters cover modular ship components, shots, beams and effects. The production HUD remains DOM-driven and does not yet meet the canvas-first HUD goal.
+- **Retro:** 49 style-owned generic sprite files are registered. Shared canvas painters cover modular ship components, shots, beams, effects and the visual HUD. `RetroHudLayer` paints HUD values, meters, power states and boss-bar presentation on a pixel-aligned canvas; the semantic DOM remains present as the accessible value/control mirror. The canvas-first HUD gate is implemented, with responsive and assistive-technology visual review retained in the final browser parity gate.
 - **Modern:** the generic sprite registry is deliberately `modern: {}`. Ship/game objects remain canvas-first. A separate loader applies 16 Modern HUD SVGs, and the Santa SVG is used by production and sandbox. The Modern directory has 74 files (16 WebP, 52 SVG, three CSS and three SCSS); 57 are under review, including unreferenced background tiles and object artwork.
 - **Futuristic:** 44 generic logical sprites are registered (21 nested enemy/boss hulls and 23 standard collectables). Six player/Xmas chassis sheets load through the dedicated shared loader. The background compositor uses 25 tiled layers and two spawnable-object atlases. The Futuristic folder contains 161 files; 77 have verified runtime mappings and 84 remain under review.
 
@@ -44,8 +44,8 @@ Current source and runtime baseline: 2026-12-20. Asset presence is not proof of 
 | Futuristic enemies/bosses | 16 enemy variants and five boss hulls mapped | Verify facing and scale in live gameplay |
 | Futuristic collectables | 23 standard collectables mapped | Keep two seasonal-only items excluded pending event rules |
 | Futuristic backgrounds | 25 tiles and two spawnable-object atlases wired | Verify randomized level coverage and responsive rendering |
-| Futuristic VFX/HUD/extras | 84 files remain under review | Consumer mapping, frame metadata, HUD slicing, visual review and licensing |
-| HUD | Futuristic frame, topbar and dialog artwork wired behind semantic DOM | Fill masks, cooldowns, powers and general modal controls; Retro canvas-first coverage |
+| Futuristic VFX/HUD/extras | 84 files remain under review | Consumer mapping, frame metadata, remaining HUD slicing, visual review and licensing |
+| HUD | Futuristic frame, topbar, dialog frame and live shield/hull/energy fill artwork wired behind semantic DOM | Cooldown rings, segmented cell fills, power/toggle artwork, general modal controls and final source-rectangle verification |
 
 ## Cross-runtime invariants
 
