@@ -4,7 +4,7 @@
  * The Futuristic parallax compositor owns six tile cells and refreshes the
  * generated layout when the simulation enters a new level.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { World } from '../../js/modules/world/types.ts';
 import { Parallax } from '../../js/modules/ui/parallax.ts';
 
@@ -48,6 +48,25 @@ describe('Futuristic parallax compositor', () => {
     expect(root.querySelector('.star-layer-far')).toBeNull();
     expect(parallax).toBeInstanceOf(Parallax);
     delete document.body.dataset['style'];
+  });
+
+  it('guarantees visible gas, galaxy and object layers in Retro and Modern even when random picks omit every cell', () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0.99);
+    try {
+      for (const style of ['retro', 'modern'] as const) {
+        document.body.dataset['style'] = style;
+        const root = document.createElement('div');
+        new Parallax(root);
+        for (const layer of ['gas', 'galaxy', 'object'] as const) {
+          const visible = [...root.querySelectorAll<HTMLElement>(`.${style}-tile-${layer}`)]
+            .filter((element) => !element.hidden);
+          expect(visible.length, `${style} should retain at least one visible ${layer} cell`).toBeGreaterThan(0);
+        }
+      }
+    } finally {
+      random.mockRestore();
+      delete document.body.dataset['style'];
+    }
   });
 
   it('regenerates the composition on level changes and updates parallax offsets', () => {
