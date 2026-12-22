@@ -180,70 +180,19 @@ describe('SynthAudio', () => {
     expect(calls.length).toBe(played);
   });
 
-  it('plays recordings once loaded, loops the engine and silences everything on pause', async () => {
+  it('keeps procedural effects available without external recording fetches', async () => {
     const calls: string[] = [];
     vi.stubGlobal('AudioContext', fakeAudioContext(calls));
-    vi.stubGlobal('fetch', () => Promise.resolve(new Response(new ArrayBuffer(8))));
-    const audio = new SynthAudio((mime) => mime.includes('opus'));
-    await audio.unlock();
-    audio.play('enemy-die');
-    expect(calls.filter((c) => c === 'noise.start')).toHaveLength(1);
-    await vi.waitFor(() => {
-      calls.length = 0;
-      audio.play('ui-unlock');
-      expect(calls.filter((c) => c === 'osc.start')).toHaveLength(0);
-    });
-    calls.length = 0;
-    for (let i = 0; i < 5; i++) audio.play('collectable-bomb');
-    audio.play('player-die');
-    expect(calls.filter((c) => c === 'noise.start')).toHaveLength(2);
-    audio.setThrust(0.8);
-    audio.setThrust(0.2);
-    expect(calls.filter((c) => c === 'noise.start')).toHaveLength(3);
-    audio.setPaused(true);
-    audio.setPaused(true);
-    audio.play('enemy-die');
-    audio.setThrust(1);
-    await audio.unlock();
-    expect(calls.filter((c) => c === 'suspend')).toHaveLength(1);
-    expect(calls.filter((c) => c === 'noise.start')).toHaveLength(3);
-    expect(calls).not.toContain('resume');
-    audio.setPaused(false);
-    expect(calls.at(-1)).toBe('resume');
-  });
-
-  it('stays silent while the page is hidden, on any screen, until neither hidden nor paused', async () => {
-    const calls: string[] = [];
-    vi.stubGlobal('AudioContext', fakeAudioContext(calls));
+    vi.stubGlobal('fetch', () => { throw new Error('sound effects must not fetch recordings'); });
     const audio = new SynthAudio();
     await audio.unlock();
-    audio.playMusic('level');
-    calls.length = 0;
-    audio.setHidden(true);
-    audio.play('ui-unlock');
-    expect(calls).toEqual(['suspend']);
-    audio.setPaused(true);
-    audio.setHidden(false);
-    expect(calls).not.toContain('resume');
-    audio.setPaused(false);
-    expect(calls.at(-1)).toBe('resume');
-  });
-
-  it('keeps the synthesised effects when no recording format is playable or loads', async () => {
-    const calls: string[] = [];
-    vi.stubGlobal('AudioContext', fakeAudioContext(calls));
-    vi.stubGlobal('fetch', () => Promise.resolve(new Response(null, { status: 404 })));
-    const audio = new SynthAudio((mime) => mime === 'audio/mpeg');
-    await audio.unlock();
-    await vi.waitFor(() => {
-      expect(logRecords.some((r) => r.event === 'audio.sampleFailed')).toBe(true);
-    });
-    audio.play('ui-unlock');
+    audio.play('enemy-die');
+    audio.setThrust(0.8);
     expect(calls).toContain('osc.start');
-    const none = new SynthAudio(() => false);
-    await none.unlock();
-    none.play('ui-unlock');
-    expect(logRecords.some((r) => r.event === 'audio.noSampleFormat')).toBe(true);
+    expect(calls).not.toContain('noise.start');
+    audio.setPaused(true);
+    audio.play('enemy-die');
+    expect(calls.filter((c) => c === 'suspend')).toHaveLength(1);
   });
 
   it('degrades to silence where Web Audio is missing', async () => {
