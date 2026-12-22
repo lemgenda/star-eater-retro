@@ -8,7 +8,7 @@
 - Main baseline: `3e49c240e95f746a92d6a93b812a04b049e37ca1`.
 - Main is an ancestor of A1; the branch remains 190 commits ahead and zero behind.
 - The current image trees contain 395 files each, with zero missing paths and zero differing image blobs.
-- The full `assets/` tree contains 479 files (37.07 MiB). The reconciled manifest has 479 unique entries, zero missing paths, zero stale paths, zero duplicate IDs, zero missing usage-reference targets and zero file-size mismatches.
+- After removal of the 75 legacy audio encodings and obsolete sample metadata, the current `assets/` tree contains 404 files (36.57 MiB). The manifest has 404 unique entries, zero missing asset-file paths, zero stale paths, zero duplicate IDs, zero missing usage-reference targets and zero file-size mismatches.
 
 ## Runtime conflict decisions
 
@@ -22,8 +22,8 @@
 
 | Measure | Current value |
 | --- | ---: |
-| Files under `assets/` | 479 |
-| Total asset size | 37.07 MiB |
+| Files under `assets/` | 404 |
+| Total asset size | 36.57 MiB |
 | Image files | 395 |
 | Modern files | 74 (16 WebP, 52 SVG, 3 CSS, 3 SCSS) |
 | Modern active HUD SVGs | 16 |
@@ -50,10 +50,14 @@ The manifest uses current main measurements for shared image files and corrects 
 - [x] Modern generic registry and dedicated HUD asset paths reconciled.
 - [x] Shared ship-layer order retained with tests asserting the weapon-over-hull order.
 - [x] Manifest path/ID/size/reference checks performed against the current Git tree; current schema and test fixes are being re-run.
-- [ ] Fresh full CI on the latest head.
-- [ ] Browser runtime parity for Retro, Modern and all Futuristic presets at desktop, tablet and mobile sizes.
-- [ ] Visual verification of Futuristic HUD, ship layer order, shield orientation and randomized backgrounds.
-- [ ] Complete consumer audit for 57 Modern and 84 Futuristic assets under review.
-- [ ] Final review of remaining source-level and documentation reconciliation decisions.
+- [x] Fresh full CI on `276e58cb9517aa0e6cf355382875bc4bcd75a06e`: push and PR workflows both passed; browser-gate artifact uploaded (130 screenshots, 39.55 MB).
+- [x] Retro canvas-first HUD layer is wired into `Renderer`, paints the visual HUD and retains semantic DOM values and controls; unit coverage verifies paint, hidden-state, keyboard-focus and disposal behavior.
+- [x] Modern effects migration and its regression coverage are present; exact-head CI is green.
+- [ ] Full production/sandbox runtime parity matrix for every Futuristic preset and all gameplay/HUD states at desktop, tablet and mobile sizes; current browser gate covers a representative subset and is not equivalent to this complete matrix.
+- [ ] Pixel-boundary verification of provisional Futuristic HUD atlas crops and nine-slice insets; cooldown rings, segmented fills, toggles, power artwork and general controls are not yet integrated.
+- [ ] Complete consumer disposition for 57 Modern and 84 Futuristic assets. Their original creator/source and licence are not recorded in the repository; do not infer rights or mark them cleared without owner evidence.
+- [ ] Manual visual inspection of the latest 130-image browser artifact and sign-off on the remaining production/sandbox differences.
+
+The 404-entry manifest now matches the 404 tracked files under `assets/`; all 395 image files under `assets/images/` are byte-identical to current `main`. The runtime-loaded Futuristic fill atlas now records its renderer and test as usage references. The 141 pending-review assets remain honestly flagged because static code references and repository import commits do not establish provenance or licensing.
 
 **A1 remains open and is not merge-ready until the pending checks pass. Do not merge on the user's behalf.**
