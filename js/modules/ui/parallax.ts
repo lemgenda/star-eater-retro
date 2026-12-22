@@ -1,7 +1,7 @@
 /**
- * CSS parallax for the three visual styles. Futuristic mode composes six
- * authored background tiles on each level: every cell gets a Stars texture,
- * while Gasses and Galaxy Objects each appear on a random 1–6 cells.
+ * CSS parallax for all three visual styles. Retro and Modern compose six
+ * authored tile cells; Futuristic composes six cells from its authored tile
+ * set. Stars, gas and galaxy-object layers move at increasing parallax speeds.
  * Their black WebP backgrounds are removed visually with screen blending.
  */
 import type { World } from '../world/types.ts';
