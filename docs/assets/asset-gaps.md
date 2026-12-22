@@ -37,4 +37,4 @@ Canonical inventory snapshot: 2026-12-22. The manifest contains 404 files (36.57
 | Futuristic HUD | Primary frame/topbar/dialog artwork wired | Map fills, cooldowns, powers and modal controls; run responsive visual review |
 | Runtime parity | Shared contract and painter modules | Run browser parity checks and compare screenshots at desktop/tablet/mobile sizes |
 | Provenance | 267 files have no recorded licence | Obtain owner source/licence evidence or replace affected assets |
-| Asset budget | 32.63 MiB vs historical 1.5 MiB | Obtain owner-approved budget or measured remediation plan |
+| Asset budget | 35.50 MiB vs retired historical 1.5 MiB | Obtain owner-approved budget or measured remediation plan |
