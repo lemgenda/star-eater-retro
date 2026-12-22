@@ -631,7 +631,6 @@ export const SOUND_IDS = [
   'boss-warp',
   'ui-game-over',
 ] as const;
-const soundIdSchema = z.enum(SOUND_IDS);
 
 // ---------------------------------------------------------------- music
 
@@ -711,4 +710,4 @@ export type MusicId = z.infer<typeof musicIdSchema>;
 export type Wave = (typeof WAVES)[number];
 export type InstrumentDef = z.infer<typeof instrumentSchema>;
 export type MusicFile = z.infer<typeof musicFileSchema>;
-export type SoundId = z.infer<typeof soundIdSchema>;
+export type SoundId = (typeof SOUND_IDS)[number];
