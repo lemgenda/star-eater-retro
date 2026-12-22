@@ -228,7 +228,7 @@ describe('PlayerPainter Futuristic sheet fallback transition', () => {
     let sheetDrawCalls = 0;
     const canvasContext = new Proxy(recording.context, {
       get(target, key, receiver) {
-        if (key === 'getImageData') return (_x: number, _y: number, width: number, height: number) => ({
+        if (key === 'getImageData') return () => ({
           data: new Uint8ClampedArray(0),
         });
         if (key === 'putImageData') return () => undefined;
@@ -302,7 +302,7 @@ describe('PlayerPainter Futuristic runtime parity', () => {
     const stack: ContextState[] = [];
     const context = new Proxy({}, {
       get(_target, key) {
-        if (key === 'getImageData') return (_x: number, _y: number, width: number, height: number) => ({
+        if (key === 'getImageData') return () => ({
           data: new Uint8ClampedArray(0),
         });
         if (key === 'createRadialGradient') return () => ({ addColorStop: () => undefined });
@@ -488,7 +488,7 @@ describe('PlayerPainter Futuristic runtime parity', () => {
     const calls: string[] = [];
     const context = new Proxy({}, {
       get(_target, key) {
-        if (key === 'getImageData') return (_x: number, _y: number, width: number, height: number) => ({
+        if (key === 'getImageData') return () => ({
           data: new Uint8ClampedArray(0),
         });
         if (key === 'createRadialGradient') return () => ({ addColorStop: () => undefined });
