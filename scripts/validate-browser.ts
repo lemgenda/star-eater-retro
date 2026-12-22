@@ -1323,7 +1323,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
           if (layer === 'object') objectCount += 1;
           const image = getComputedStyle(element).backgroundImage;
           if (image === 'none') {
-            if (layer === 'base' || layer === 'stars') failures.push(activeStyle + ' tile ' + String(index + 1) + ' has no ' + layer + ' image');
+            failures.push(activeStyle + ' tile ' + String(index + 1) + ' has no ' + layer + ' image');
             continue;
           }
           for (const match of image.matchAll(/url\(["']?(.*?)["']?\)/gu)) {
