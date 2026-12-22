@@ -73,6 +73,7 @@ export class EffectPlayer {
   }
 
   #playPatch(patch: Patch, rate: number, volume: number, at: number): void {
+    if (this.#voices >= MAX_VOICES) return;
     const ctx = this.#ctx;
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(patch.gain * volume, at);
