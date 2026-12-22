@@ -8,16 +8,15 @@ established from repository evidence, the asset remains flagged for owner review
 
 ## Summary
 
-| Group                   | Manifest entries | Licence / status            | Evidence / attribution            |
-| ----------------------- | ---------------- | --------------------------- | --------------------------------- |
-| Font Awesome Free 7.1.0 | 44               | CC BY 4.0                   | Legal pages, file headers         |
-| Drawn in this repo      | 116              | Project-owned               | Repository source and generation |
-| Press Start 2P          | 4                | OFL 1.1                     | Legal pages, licence file         |
-| Exo 2                   | 5                | OFL 1.1                     | Legal pages, licence file         |
-| Recorded sounds         | 75               | Not recorded; needs review  | 25 recordings x 3 formats         |
-| Achievement badge icons | 32               | CC BY 3.0 (source confirmed) | Game-icons.net; per-icon authors to record |
-| Futuristic assets       | 192              | Not recorded; needs review  | Mixed additions; see below        |
-| Modern assets           | 101              | Not recorded; needs review  | Dec 22 additions; see below       |
+- **Font Awesome Free 7.1.0:** 44 files; CC BY 4.0; credited on legal pages and in file headers.
+- **Project-drawn assets:** 116 files; project-owned, generated from repository source.
+- **Press Start 2P:** 4 files; OFL 1.1; credited on legal pages and in the licence file.
+- **Exo 2:** 5 files; OFL 1.1; credited on legal pages and in the licence file.
+- **Recorded sounds:** 75 files representing 25 recordings in three formats; source/licence evidence still required.
+- **Achievement badge icons:** 32 SVGs from the Game-icons.net Space collection; CC BY 3.0 by default, with per-icon author attribution and CC0 exceptions still to be mapped.
+- **Futuristic style assets:** 192 files; source/licence evidence still required.
+- **Modern style assets:** 101 files; source/licence evidence still required.
+
 
 The current manifest contains **514 entries**. Exactly **368 entries** have
 `license: null` and `replacementStatus: "needs-licence"`: 75 audio files,
