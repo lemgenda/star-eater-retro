@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD013 -->
+
 # Futuristic Theme — Remaining Work and Owner Inputs
 
 **Branch:** `audit/a1-runtime-completion`  
