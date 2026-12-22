@@ -33,6 +33,7 @@ Status meanings:
 These tools must use production data, movement/attack strategies, renderers and validated configuration contracts. They are audit instruments, not substitutes for production browser verification.
 
 - [ ] Futuristic ship editor: for each production player ship except Santa, allow admins to position individual modules and edit the back-to-front layer order; preview every change against the real production renderer.
+- [ ] Keep presentation offsets/order separate from combat mount coordinates: the existing mount contract is used for physical weapon/beam origins, so visual alignment must not silently change hit positions, balance or simulation.
 - [ ] Futuristic ship editor: choose blaster, beam and Ion Burst VFX from their dedicated folders under `assets/images/styles/futuristic/ships/vfx/`; validate file references and persist the selections in the versioned production ship-appearance configuration consumed by the game.
 - [ ] Keep Santa ship settings outside the editable player-ship VFX selector; do not silently inherit or overwrite its seasonal configuration.
 - [ ] Boss showroom: select every boss, select each configured phase, trigger each phase-eligible attack individually, and demonstrate the production movement and attack patterns. Render it in Retro, Modern and Futuristic using each theme's actual presentation path.
@@ -40,6 +41,7 @@ These tools must use production data, movement/attack strategies, renderers and 
 - [ ] Staff Tools: add a Sandbox launch control visible to authenticated staff after MFA; open the Sandbox in a new tab. Permit preview access to staff, but enforce admin authorization server-side for production configuration writes.
 - [ ] Production configuration save: validate the complete schema and asset references, record actor/version/time in an audit trail, and preserve a recoverable prior version. A browser-local save or JSON download alone does not update production configuration.
 - [ ] Game-interface file links: audit all links to manuals, specifications, downloadable files and other external documents; open those in a new tab with safe opener isolation. Keep ordinary in-app navigation in the current tab.
+- [x] Main game interface: Manual and Game specification links now open in a new tab with `rel="noopener"`.
 
 ## 2. Production ship rendering and gameplay
 
