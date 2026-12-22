@@ -32,7 +32,7 @@ describe('the Futuristic style pack', () => {
     };
     const entries = manifest.assets.filter((asset) => asset.path.startsWith('assets/images/styles/futuristic/'));
     const relativePaths = files.map((file) => file.slice(ROOT.length + 1).replaceAll('\\', '/')).sort();
-    expect(entries).toHaveLength(161);
+    expect(entries).toHaveLength(192);
     expect(relativePaths).toEqual(entries.map((asset) => asset.path).sort());
     const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0);
     expect(totalBytes).toBe(entries.reduce((sum, asset) => sum + asset.fileSize, 0));
