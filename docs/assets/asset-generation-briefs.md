@@ -19,7 +19,7 @@ The current Modern directory contains 74 files: 16 WebP background tiles, 52 SVG
 
 ## Futuristic 3D
 
-The current nested collection contains **161 files (32.63 MiB)** under `assets/images/styles/futuristic/`. It includes backgrounds, HUD/radar, supporting extras, player sheets, enemies, bosses, projectiles and effects. The six player top-down sheets (five player designs plus seasonal Santa) are loaded by production and sandbox from the canonical shared directory. Each sheet uses ten visual tiers and six rows: hull, shield, engine, projectile weapon, beam weapon and ion core.
+The current nested collection contains **161 files (35.50 MiB)** under `assets/images/styles/futuristic/`. It includes backgrounds, HUD/radar, supporting extras, player sheets, enemies, bosses, projectiles and effects. The six player top-down sheets (five player designs plus seasonal Santa) are loaded by production and sandbox from the canonical shared directory. Each sheet uses ten visual tiers and six rows: hull, shield, engine, projectile weapon, beam weapon and ion core.
 
 The 77 verified runtime mappings are 21 enemy/boss hulls, 23 standard collectables, six player/Xmas chassis sheets, 25 tiled background layers and two spawnable-object atlases. The other 84 files remain under runtime review. All 161 files still need source/licence review. The historical 1.5 MiB budget is exceeded; owner approval of a new budget or a measured compression plan is required before any asset is removed or downsampled.
 
