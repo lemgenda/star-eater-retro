@@ -17,11 +17,11 @@ Canonical inventory for the repository's `assets/` tree, reconciled against the 
 | `asset-generation-briefs.md` | Historical and active art briefs |
 | `futuristic-art-direction.md` | Futuristic art direction and budget |
 
-The manifest schema is `tooling/asset-manifest.ts`; `tests/unit/asset-manifest.test.ts` checks exact path coverage, unique IDs, current byte sizes, Futuristic HUD PNG dimensions, data sprite activation, sound activation, valid usage references and licence flags.
+The manifest schema is `tooling/asset-manifest.ts`; `tests/unit/asset-manifest.test.ts` checks exact path coverage, unique IDs, current byte sizes, Futuristic HUD PNG dimensions, valid usage references and licence flags.
 
 ## Canonical totals
 
-- **479 files** under `assets/`, **39.95 MiB** total.
+- **404 files** under `assets/`, **36.57 MiB** total.
 - **395 image files** under `assets/images/`; the current main and A1 image trees are identical.
 - **Modern:** 74 files (16 WebP, 52 SVG, 3 CSS and 3 SCSS); 16 HUD SVGs are active, one Santa SVG is referenced, and 57 files remain under review.
 - **Futuristic:** 161 files, **35.51 MiB**; 77 have verified runtime mappings and 84 remain under review. Native dimensions/transparency are recorded for the 75 review WebPs, with 38 six-frame sheets and nine ten-row beam sheets identified; frame order/timing, alpha bounds, consumer mapping and source/licence clearance remain open.
@@ -37,12 +37,12 @@ The manifest schema is `tooling/asset-manifest.ts`; `tests/unit/asset-manifest.t
 
 | Licence | Files |
 | --- | ---: |
-| Not recorded | 342 |
+| Not recorded | 267 |
 | Project-owned | 84 |
 | CC-BY-4.0 | 44 |
 | OFL-1.1 | 9 |
 
-The 342 assets with unrecorded licence evidence are flagged `needs-licence`. This is a clearance status, not a finding of infringement. See `asset-licensing.md` for owner actions.
+The 267 assets with unrecorded licence evidence are flagged `needs-licence`. This is a clearance status, not a finding of infringement. See `asset-licensing.md` for owner actions.
 
 ## Runtime mapping baseline
 
@@ -54,4 +54,4 @@ Two seasonal-only Futuristic collectables remain excluded until the event rules 
 
 ## Licensing and budget
 
-All 161 Futuristic assets have unrecorded source/licence evidence and remain owner-clearance items. The Futuristic folder is 32.63 MiB, above the historical 1.5 MiB budget. Do not silently change the budget, delete owner-supplied assets or downsample artwork; obtain owner approval or a measured remediation plan.
+All 161 Futuristic assets have unrecorded source/licence evidence and remain owner-clearance items. The Futuristic folder is 35.50 MiB, above the historical 1.5 MiB budget. Do not silently change the budget, delete owner-supplied assets or downsample artwork; obtain owner approval or a measured remediation plan.
