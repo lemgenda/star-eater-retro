@@ -1391,7 +1391,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     });
     const rankFrames: string[] = [];
     const layerFrames: string[] = [];
-    for (const rank of [1, 5, 10]) {
+    for (const rank of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
       await page.evaluate((fixtureRank) => {
         const api = (window as unknown as { __STAR_EATER_TEST__?: { applyFixture: (rank: number) => void } }).__STAR_EATER_TEST__;
         if (api === undefined) throw new Error('Browser-test state fixture API is unavailable');
