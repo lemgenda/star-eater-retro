@@ -7366,7 +7366,9 @@
       "attribution": null,
       "usageStatus": "needs_review",
       "usageReferences": [
-        "docs/assets/futuristic-hud-atlas-map.md"
+        "docs/assets/futuristic-hud-atlas-map.md",
+        "js/modules/ui/futuristic-hud-atlas.ts",
+        "tests/unit/futuristic-hud-atlas.test.ts"
       ],
       "gameModes": [
         "campaign",
@@ -7380,7 +7382,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "needs-licence",
-      "notes": "Visual role identified from the supplied atlas; exact extraction rectangles and runtime references remain to be implemented and browser-validated."
+      "notes": "Runtime fill atlas is loaded by the Futuristic HUD renderer for live shield, hull and energy fill masks. Cooldown rings and segmented cell fills remain unintegrated; creator and licence review remain open."
     },
     {
       "id": "futuristic.hud-hud-elements-game-labeled",
