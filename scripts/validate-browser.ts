@@ -539,8 +539,10 @@ async function sandbox(browser: Browser): Promise<void> {
     }
     const previewDebug = (): Promise<void> => page.evaluate(() => {
       const debug = (window as unknown as { __sandboxBeamPreviewDebug: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
-      debug.ship.x = (window.innerWidth - 365) / 2;
-      debug.ship.y = window.innerHeight / 2;
+      const arena = document.getElementById('arena');
+      if (arena === null) throw new Error('Sandbox arena is unavailable');
+      debug.ship.x = arena.clientWidth / 2;
+      debug.ship.y = arena.clientHeight / 2;
       debug.ship.angle = -Math.PI / 2;
       debug.ship.vx = 0;
       debug.ship.vy = 0;
@@ -627,6 +629,7 @@ async function sandbox(browser: Browser): Promise<void> {
 
     check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
     check(await hidden('hullColorRow') && await hidden('decalColorRow'), 'Futuristic 3D must hide editable hull and decal colours.');
+    await previewDebug();
     await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-hunter.png') });
 
     // Each fixed Futuristic chassis owns its own orientation and mapper settings.
@@ -752,6 +755,16 @@ async function sandbox(browser: Browser): Promise<void> {
         await setRange('mountEmitterX', original.emitterX);
         await setRange('mountTipX', original.tipX);
       }
+      // Reset the live preview to the actual arena centre before visual capture;
+      // prior movement/beam probes must not leave the next chassis clipped at an edge.
+      await previewDebug();
+      const previewPosition = await page.evaluate(() => {
+        const ship = (window as unknown as { __sandboxBeamPreviewDebug: BeamPreviewDebug }).__sandboxBeamPreviewDebug.ship;
+        const arena = document.getElementById('arena');
+        if (arena === null) throw new Error('Sandbox arena is unavailable');
+        return { dx: Math.abs(ship.x - arena.clientWidth / 2), dy: Math.abs(ship.y - arena.clientHeight / 2) };
+      });
+      check(previewPosition.dx < 1 && previewPosition.dy < 1, `${preset} preview ship should be centred before visual capture.`);
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
       if (preset === 'comet') await captureMobile('sandbox-futuristic-comet-mobile.png');
 
