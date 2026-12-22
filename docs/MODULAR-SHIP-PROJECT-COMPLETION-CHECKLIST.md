@@ -120,7 +120,7 @@ Use `docs/assets/asset-generation-briefs.md`; add every delivered asset to the m
 - [x] Run `npm run validate:all` on the final feature-branch head after the account-access and persistence tests; the push and pull-request validation runs passed before merge.
 - [ ] Confirm coverage remains at or above the established 91.05% baseline.
 - [x] TypeScript, ESLint, Knip, Stylelint, HTML, unit/integration, W3C and Playwright checks passed in the final feature-branch validation workflows.
-- [x] Push and pull-request GitHub Actions passed on PR #176 head `a2d8d70e7d4407ddc1e64e958449005783c5bd73` (runs `50986722239` and `50986729769`; this validates CI only).
+- [x] Push and pull-request GitHub Actions passed on the prior reviewed PR #176 head `a2d8d70e7d4407ddc1e64e958449005783c5bd73` (runs `50986722239` and `50986729769`; this validates CI only). Subsequent documentation corrections require fresh validation on the updated head.
 - [ ] Browser-test desktop, tablet and mobile layouts; inspect console and network failures.
 - [ ] Re-run the production-vs-Sandbox evidence matrix after the admin ship editor and boss/enemy showrooms are available.
 - [x] Review the PR diff and confirm migration `0010_futuristic_ship_design.sql` is included.
