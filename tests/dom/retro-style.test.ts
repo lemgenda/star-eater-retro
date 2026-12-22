@@ -187,11 +187,14 @@ describe('Retro sound effects', () => {
       createBuffer: () => ({ getChannelData: () => new Float32Array(8) }),
       createBiquadFilter: () => ({ ...node(), type: 'lowpass' as BiquadFilterType, frequency: param }),
     } as unknown as BaseAudioContext;
-    const player = new EffectPlayer(ctx, {} as AudioNode);
-    player.chip = true;
-    for (const id of SOUND_IDS) player.play(id);
-    expect(made.length).toBeGreaterThan(SOUND_IDS.length);
-    expect(player.voices).toBeGreaterThan(0);
+    for (const id of SOUND_IDS) {
+      const player = new EffectPlayer(ctx, {} as AudioNode);
+      player.chip = true;
+      player.play(id);
+      expect(player.voices, id).toBeGreaterThan(0);
+    }
+    // Noise-only cues are valid; the inventory also includes oscillator cues.
+    expect(made.length).toBeGreaterThan(0);
   });
 
   it('switches with the style shown', async () => {
