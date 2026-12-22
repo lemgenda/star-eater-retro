@@ -33,7 +33,7 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-479 files, 36.56 MiB (files under `assets/`; the sandbox ship sheets are
+550 files, 37.81 MiB (files under `assets/`; the sandbox ship sheets are
 maintained separately).
 
 | Category | Files | Notes |
@@ -69,7 +69,7 @@ maintained separately).
 | CC-BY-4.0 | 44 | See the manifest |
 | OFL-1.1 | 9 | See the manifest |
 
-The manifest marks all 325 files with unrecorded provenance/licensing
+The manifest marks all files with unrecorded provenance/licensing
 as `needs-licence`. This is a clearance status, not a finding that the
 files infringe anyone's rights. See `asset-licensing.md` for the
 separate owner actions.
@@ -81,10 +81,7 @@ pixel-art sprite set. The current Retro contract is canvas-drawn pixel art for
 ships, objects and effects, with the HUD drawn on canvas as much as possible;
 remaining runtime references to this raster pack must be audited.
 
-`assets/images/styles/modern/` contains 32 legacy WebP sprites still mapped by
-the generic registry. The current Modern contract permits Iconify SVG or pure
-CSS only, with no additional raster images. Replacing these runtime references
-is an open A1 style-contract task.
+`assets/images/styles/modern/` now contains dedicated HUD action SVGs, ship SVGs, CSS/SCSS icon definitions, black-background parallax tiles and two galaxy-object atlases. The Modern compositor does not yet consume its new background assets; the existing generic registry intentionally does not load the legacy raster pack. The full SVG/CSS-only world-renderer contract remains an open A1 task.
 
 `assets/images/styles/futuristic/` now contains 108 nested images: 17
 backgrounds, 8 extras, 9 HUD images, boss and enemy art, player/Xmas ship
