@@ -1251,6 +1251,113 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     }
     await page.click('#intro-start');
     await page.waitForTimeout(1800);
+
+    // Verify the live production background compositor, not only the DOM
+    // structure: every active tile image must decode, parallax speeds and
+    // direction must be ordered correctly, and reduced motion must stop drift.
+    const backgroundAudit = await page.evaluate(async (activeStyle) => {
+      const failures: string[] = [];
+      const root = document.querySelector<HTMLElement>('.starfield');
+      if (root === null) return ['the live starfield root is missing'];
+      const styles = ['retro', 'modern', 'futuristic'] as const;
+      const active = root.querySelector<HTMLElement>(`.${activeStyle}-background`);
+      if (active === null || getComputedStyle(active).display === 'none') {
+        failures.push(activeStyle + ' background compositor is not visible');
+      }
+      for (const style of styles) {
+        const element = root.querySelector<HTMLElement>(`.${style}-background`);
+        if (element === null) failures.push(style + ' background compositor is missing');
+        else if (style !== activeStyle && getComputedStyle(element).display !== 'none') {
+          failures.push(style + ' background is visible while ' + activeStyle + ' is active');
+        }
+      }
+      const tiles = [...(active?.querySelectorAll<HTMLElement>(`.${activeStyle}-tile`) ?? [])];
+      if (tiles.length !== 6) failures.push(activeStyle + ' must render exactly six background tile cells; found ' + String(tiles.length));
+      const layerClasses = ['base', 'stars', 'gas', 'galaxy', 'object'] as const;
+      const urls = new Set<string>();
+      let gasCount = 0;
+      let galaxyCount = 0;
+      let objectCount = 0;
+      for (const [index, tile] of tiles.entries()) {
+        for (const layer of layerClasses) {
+          const element = tile.querySelector<HTMLElement>(`.${activeStyle}-tile-${layer}`);
+          if (element === null) {
+            failures.push(activeStyle + ' tile ' + String(index + 1) + ' is missing ' + layer);
+            continue;
+          }
+          if (element.hidden || getComputedStyle(element).display === 'none') continue;
+          if (layer === 'gas') gasCount += 1;
+          if (layer === 'galaxy') galaxyCount += 1;
+          if (layer === 'object') objectCount += 1;
+          const image = getComputedStyle(element).backgroundImage;
+          if (image === 'none') {
+            if (layer === 'base' || layer === 'stars') failures.push(activeStyle + ' tile ' + String(index + 1) + ' has no ' + layer + ' image');
+            continue;
+          }
+          for (const match of image.matchAll(/url\(["']?(.*?)["']?\)/gu)) {
+            const raw = match[1];
+            if (raw !== undefined) urls.add(new URL(raw, location.href).href);
+          }
+        }
+      }
+      if (gasCount === 0) failures.push(activeStyle + ' has no visible gas layer');
+      if (galaxyCount === 0) failures.push(activeStyle + ' has no visible galaxy layer');
+      if (objectCount === 0) failures.push(activeStyle + ' has no visible galaxy-object layer');
+
+      const decoded: string[] = [];
+      for (const url of urls) {
+        try {
+          const response = await fetch(url);
+          if (!response.ok) throw new Error('HTTP ' + String(response.status));
+          const bitmap = await createImageBitmap(await response.blob());
+          if (bitmap.width < 1 || bitmap.height < 1) throw new Error('zero-sized decoded image');
+          bitmap.close();
+          decoded.push(url);
+        } catch (error) {
+          failures.push(activeStyle + ' background image failed to decode: ' + url + ' (' + String(error) + ')');
+        }
+      }
+      if (decoded.length === 0) failures.push(activeStyle + ' did not decode any background images');
+
+      root.style.setProperty('--px', '0.4');
+      root.style.setProperty('--py', '0.3');
+      const matrixFor = (layer: string): DOMMatrixReadOnly | null => {
+        const element = active?.querySelector<HTMLElement>(`.${activeStyle}-tile-${layer}`);
+        if (element === null || element === undefined || element.hidden) return null;
+        const transform = getComputedStyle(element).transform;
+        return transform === 'none' ? null : new DOMMatrixReadOnly(transform);
+      };
+      const star = matrixFor('stars');
+      const gas = matrixFor('gas');
+      const galaxy = matrixFor('galaxy');
+      const magnitude = (matrix: DOMMatrixReadOnly | null): number => matrix === null ? -1 : Math.hypot(matrix.m41, matrix.m42);
+      if (star === null || gas === null || galaxy === null) {
+        failures.push(activeStyle + ' parallax layers must all have active transforms');
+      } else {
+        if (!(star.m41 < 0 && star.m42 < 0 && gas.m41 < 0 && gas.m42 < 0 && galaxy.m41 < 0 && galaxy.m42 < 0)) {
+          failures.push(activeStyle + ' parallax layers must move opposite positive player movement');
+        }
+        if (!(magnitude(star) < magnitude(gas) && magnitude(gas) < magnitude(galaxy))) {
+          failures.push(activeStyle + ' parallax speed order must be stars < gas < galaxy');
+        }
+      }
+      root.style.removeProperty('--px');
+      root.style.removeProperty('--py');
+
+      document.body.classList.add('reduced-motion');
+      const reduced = ['stars', 'gas', 'galaxy', 'object'].map((layer) => {
+        const element = active?.querySelector<HTMLElement>(`.${activeStyle}-tile-${layer}`);
+        return element === null || element === undefined || element.hidden
+          ? true
+          : getComputedStyle(element).transform === 'none';
+      });
+      if (reduced.some((stopped) => !stopped)) failures.push(activeStyle + ' parallax must stop when reduced-motion is active');
+      document.body.classList.remove('reduced-motion');
+      return { failures, decodedCount: decoded.length, tileCount: tiles.length };
+    }, style);
+    for (const failure of backgroundAudit.failures) problems.push(label + ': background audit: ' + failure);
+    await page.screenshot({ path: join(SHOTS, label + '-production-background-' + style + '-desktop.png') });
+
     if (style === 'futuristic') {
       const retry = await page.evaluate(() => {
         const state = window as unknown as { __futuristicDecodeAttempts?: number; __futuristicDecodeFirstFailed?: boolean };
