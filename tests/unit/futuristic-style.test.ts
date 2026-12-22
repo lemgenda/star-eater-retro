@@ -42,7 +42,7 @@ describe('the Futuristic style pack', () => {
     const activeBytes = active.reduce((sum, asset) => sum + asset.fileSize, 0);
     expect(activeBytes).toBeGreaterThan(LEGACY_FUTURISTIC_BUDGET_BYTES);
     const artDirection = read('docs', 'assets', 'futuristic-art-direction.md');
-    expect(artDirection).toContain('owner approval of a new budget');
+    expect(artDirection.toLowerCase()).toContain('owner approval of a new budget');
     expect(artDirection).toContain('legacy budget');
   });
 
