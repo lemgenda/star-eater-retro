@@ -34,7 +34,7 @@ describe('Futuristic ship sheets', () => {
     const context = {
       drawImage: vi.fn(),
       getImageData: vi.fn((_x: number, _y: number, width: number, height: number) => ({
-        data: new Uint8ClampedArray(width * height * 4).fill(255),
+        data: new Uint8ClampedArray(0),
       })),
       putImageData: vi.fn(),
     } as unknown as CanvasRenderingContext2D;
@@ -63,7 +63,7 @@ describe('Futuristic ship sheets', () => {
     const context = {
       drawImage: vi.fn(),
       getImageData: vi.fn((_x: number, _y: number, width: number, height: number) => ({
-        data: new Uint8ClampedArray(width * height * 4).fill(255),
+        data: new Uint8ClampedArray(0),
       })),
       putImageData: vi.fn(),
     } as unknown as CanvasRenderingContext2D;
@@ -81,7 +81,7 @@ describe('Futuristic ship sheets', () => {
     const context = {
       drawImage: vi.fn(),
       getImageData: vi.fn((_x: number, _y: number, width: number, height: number) => ({
-        data: new Uint8ClampedArray(width * height * 4).fill(255),
+        data: new Uint8ClampedArray(0),
       })),
       putImageData: vi.fn(),
     } as unknown as CanvasRenderingContext2D;
@@ -111,7 +111,7 @@ describe('Futuristic ship sheets', () => {
     const context = {
       drawImage: vi.fn(),
       getImageData: vi.fn((_x: number, _y: number, width: number, height: number) => ({
-        data: new Uint8ClampedArray(width * height * 4).fill(255),
+        data: new Uint8ClampedArray(0),
       })),
       putImageData: vi.fn(),
     } as unknown as CanvasRenderingContext2D;
