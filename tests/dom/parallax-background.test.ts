@@ -20,7 +20,22 @@ describe('Futuristic parallax compositor', () => {
     expect(root.dataset['backgroundLevel']).toBe('0');
   });
 
-  it('provides six Modern WebP tile cells alongside the unchanged Retro procedural layers', () => {
+  it('provides six Retro WebP tile cells with independent star, gas, galaxy and object layers', () => {
+    document.body.dataset['style'] = 'retro';
+    const root = document.createElement('div');
+    const parallax = new Parallax(root);
+    expect(root.querySelectorAll('.retro-tile')).toHaveLength(6);
+    expect(root.querySelectorAll('.retro-tile-base')).toHaveLength(6);
+    expect(root.querySelectorAll('.retro-tile-stars')).toHaveLength(6);
+    expect(root.querySelectorAll('.retro-tile-gas')).toHaveLength(6);
+    expect(root.querySelectorAll('.retro-tile-galaxy')).toHaveLength(6);
+    expect(root.querySelectorAll('.retro-tile-object')).toHaveLength(6);
+    expect(root.querySelector('.star-layer-far')).toBeNull();
+    expect(parallax).toBeInstanceOf(Parallax);
+    delete document.body.dataset['style'];
+  });
+
+  it('provides six Modern WebP tile cells alongside the Retro tile compositor', () => {
     document.body.dataset['style'] = 'modern';
     const root = document.createElement('div');
     const parallax = new Parallax(root);
