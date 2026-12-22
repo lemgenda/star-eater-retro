@@ -31,7 +31,7 @@ The six player top-down sheets are configured as ten columns (visual upgrade tie
 
 ## Budget and Loading
 
-- **Legacy budget:** 1.5 MiB applied to the previous 49-file generated pack (556 KiB). It is exceeded by the current 32.63 MiB nested pack; owner decision and measured performance review are outstanding.
+- **Legacy budget:** 1.5 MiB applied to the previous 49-file generated pack (556 KiB). It is exceeded by the current 35.50 MiB nested pack; owner decision and measured performance review are outstanding.
 - **Loading:** the generic registry maps 21 nested enemy/boss sprites and 23 standard collectables. The specialized player-sheet loader resolves six WebP sheets. The parallax compositor resolves 25 tiled layers and two spawnable-object atlases. The remaining 84 files are under runtime review.
 - Futuristic access remains tier-gated by `stylesFor`; the browser gate uses a Playwright-only admin account and does not alter production account permissions.
 
