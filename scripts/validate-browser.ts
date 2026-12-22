@@ -1322,8 +1322,11 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       root.style.setProperty('--px', '0.4');
       root.style.setProperty('--py', '0.3');
       const matrixFor = (layer: string): DOMMatrixReadOnly | null => {
-        const element = active?.querySelector<HTMLElement>(`.${activeStyle}-tile-${layer}`);
-        if (element === null || element === undefined || element.hidden) return null;
+        const elements = active?.querySelectorAll<HTMLElement>('.' + activeStyle + '-tile-' + layer) ?? [];
+        const element = [...elements].find((candidate) =>
+          !candidate.hidden && getComputedStyle(candidate).display !== 'none',
+        );
+        if (element === undefined) return null;
         const transform = getComputedStyle(element).transform;
         return transform === 'none' ? null : new DOMMatrixReadOnly(transform);
       };
