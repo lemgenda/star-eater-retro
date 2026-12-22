@@ -34,7 +34,8 @@ These tools must use production data, movement/attack strategies, renderers and 
 
 - [ ] Futuristic ship editor: for each production player ship except Santa, allow admins to position individual modules and edit the back-to-front layer order; preview every change against the real production renderer.
 - [ ] Keep presentation offsets/order separate from combat mount coordinates: the existing mount contract is used for physical weapon/beam origins, so visual alignment must not silently change hit positions, balance or simulation.
-- [ ] Futuristic ship editor: choose blaster, beam and Ion Burst VFX from their dedicated folders under `assets/images/styles/futuristic/ships/vfx/`; validate file references and persist the selections in the versioned production ship-appearance configuration consumed by the game.
+- [ ] Futuristic ship editor: choose blaster, beam and Ion Burst VFX from validated dedicated libraries under `assets/images/styles/futuristic/ships/vfx/`; validate file references and persist the selections in the versioned production ship-appearance configuration consumed by the game.
+- [ ] Reconcile the current VFX asset layout before wiring selectors: player VFX currently sit under `ships/player/vfx/`, while shared beam and ion-burst libraries sit under `ships/vfx/`; inspect and correct the `vfx_beam.webp.webp` double-extension filename without breaking references.
 - [ ] Keep Santa ship settings outside the editable player-ship VFX selector; do not silently inherit or overwrite its seasonal configuration.
 - [ ] Boss showroom: select every boss, select each configured phase, trigger each phase-eligible attack individually, and demonstrate the production movement and attack patterns. Render it in Retro, Modern and Futuristic using each theme's actual presentation path.
 - [ ] Enemy showroom: select every enemy variant and demonstrate its production movement and attack state machine in all three themes.
