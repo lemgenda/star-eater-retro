@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**550 files · 38719.3 KiB total.**
+**537 files · 38669.6 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -468,7 +468,6 @@ The following files are present in the merged repository tree. Their measured by
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile02.webp` | not measured | 9.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile03.webp` | not measured | 22.1 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-gas-tile04.webp` | not measured | 14.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-0.webp` | not measured | 12.0 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-01.webp` | not measured | 33.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-02.webp` | not measured | 18.8 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-03.webp` | not measured | 32.4 KiB | Not recorded | needs_review | needs-licence |
@@ -558,16 +557,6 @@ The following files are present in the merged repository tree. Their measured by
 | `assets/images/styles/modern/collectables/star_energy.svg` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/collectables/structural_element.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/collectables/welding_set.svg` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/beam-shooter.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/biohazard-titan.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/cosmic-horror.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/destroyer.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/meteor-commander.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/player-ship.svg` | not measured | 3.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/rammer.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/shooter.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/skull-reaper.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/the-machine.svg` | not measured | 0.1 KiB | Not recorded | needs_review | needs-licence |
 
 ## Newly integrated assets
 
@@ -597,9 +586,6 @@ The following files are present in the merged repository tree. Their measured by
 | `assets/images/styles/modern/hud/hud-top-highscore.svg` | not measured | 1.0 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/hud/hud-top-star.svg` | not measured | 0.7 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/hud/hud.scss` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/player-enemies.css` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/player-enemies.scss` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/player-enemies/santa.svg` | not measured | 22.0 KiB | Not recorded | needs_review | needs-licence |
 
 
 ## Newly reconciled assets (2026-12-22)
@@ -679,3 +665,11 @@ The following files were added to the inventory from the current `main` tree. Th
 | `assets/images/styles/modern/ships/shooter.svg` | not measured | 0.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/ships/skull-reaper.svg` | not measured | 0.7 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/ships/the-machine.svg` | not measured | 3.3 KiB | Not recorded | needs_review | needs-licence |
+
+
+## Reconciled assets (2026-12-22)
+
+| Asset | Dimensions | Size | Licence | Usage | Review |
+| --- | --- | ---: | --- | --- | --- |
+| `assets/images/styles/futuristic/hud/icon-buttons/icon-buttons.css` | not measured | 4.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/paralax-layer-stars-tile04.webp` | not measured | 7.2 KiB | Not recorded | needs_review | needs-licence |
