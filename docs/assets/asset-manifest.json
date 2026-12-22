@@ -20572,7 +20572,7 @@
       "notes": "Metadata and licensing require owner/source verification; dimensions and runtime integration have not been independently measured."
     },
     {
-      "id": "images.images-styles-modern-hud-icon-buttons-tactical-icons",
+      "id": "images.images-styles-modern-hud-icon-buttons-tactical-icons.css",
       "name": "tactical icons",
       "path": "assets/images/styles/modern/hud/icon-buttons/tactical-icons.css",
       "fileType": "css",
@@ -20608,7 +20608,7 @@
       "notes": "Metadata and licensing require owner/source verification; dimensions and runtime integration have not been independently measured."
     },
     {
-      "id": "images.images-styles-modern-hud-icon-buttons-tactical-icons",
+      "id": "images.images-styles-modern-hud-icon-buttons-tactical-icons.scss",
       "name": "tactical icons",
       "path": "assets/images/styles/modern/hud/icon-buttons/tactical-icons.scss",
       "fileType": "scss",
@@ -20824,7 +20824,7 @@
       "notes": "Metadata and licensing require owner/source verification; dimensions and runtime integration have not been independently measured."
     },
     {
-      "id": "images.images-styles-modern-ships-player-enemies",
+      "id": "images.images-styles-modern-ships-player-enemies.css",
       "name": "player enemies",
       "path": "assets/images/styles/modern/ships/player-enemies.css",
       "fileType": "css",
@@ -20860,7 +20860,7 @@
       "notes": "Metadata and licensing require owner/source verification; dimensions and runtime integration have not been independently measured."
     },
     {
-      "id": "images.images-styles-modern-ships-player-enemies",
+      "id": "images.images-styles-modern-ships-player-enemies.scss",
       "name": "player enemies",
       "path": "assets/images/styles/modern/ships/player-enemies.scss",
       "fileType": "scss",
