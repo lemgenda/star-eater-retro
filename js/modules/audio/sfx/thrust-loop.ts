@@ -1,6 +1,7 @@
 /**
- * Engine hum: the thrust recording looped, its level and pitch following the
- * ship's speed. Silent until the recording has loaded.
+ * Original synthesized engine loop. A filtered sawtooth fundamental and a
+ * triangle overtone create a warm arcade-engine drone whose pitch and level
+ * follow the player's thrust input.
  */
 const SMOOTHING_S = 0.08;
 const QUIET = 0.02;
@@ -9,7 +10,9 @@ export class ThrustLoop {
   readonly #ctx: BaseAudioContext;
   readonly #out: AudioNode;
   readonly #gain: number;
-  #source: AudioBufferSourceNode | null = null;
+  #source: OscillatorNode | null = null;
+  #overtone: OscillatorNode | null = null;
+  #filter: BiquadFilterNode | null = null;
   #level: GainNode | null = null;
 
   constructor(ctx: BaseAudioContext, out: AudioNode, gain: number) {
@@ -22,31 +25,52 @@ export class ThrustLoop {
     return this.#source !== null;
   }
 
-  /** Starts the loop once the buffer exists; later calls only change its level. */
-  set(level: number, buffer: AudioBuffer | null): void {
+  set(level: number): void {
     const clamped = Math.max(0, Math.min(1, level));
     const now = this.#ctx.currentTime;
     if (this.#source === null) {
-      if (buffer === null || clamped < QUIET) return;
-      const node = this.#ctx.createGain();
-      node.gain.value = 0;
-      node.connect(this.#out);
-      const source = this.#ctx.createBufferSource();
-      source.buffer = buffer;
-      source.loop = true;
-      source.connect(node);
-      source.start(now);
-      this.#source = source;
-      this.#level = node;
+      if (clamped < QUIET) return;
+      const output = this.#ctx.createGain();
+      output.gain.value = 0;
+      output.connect(this.#out);
+
+      const filter = this.#ctx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 240;
+      filter.Q.value = 0.7;
+      filter.connect(output);
+
+      const fundamental = this.#ctx.createOscillator();
+      fundamental.type = 'sawtooth';
+      fundamental.frequency.value = 48;
+      fundamental.connect(filter);
+      fundamental.start(now);
+
+      const overtone = this.#ctx.createOscillator();
+      overtone.type = 'triangle';
+      overtone.frequency.value = 96;
+      overtone.detune.value = -4;
+      overtone.connect(filter);
+      overtone.start(now);
+
+      this.#source = fundamental;
+      this.#overtone = overtone;
+      this.#filter = filter;
+      this.#level = output;
     }
     this.#level?.gain.setTargetAtTime(clamped * this.#gain, now, SMOOTHING_S);
-    this.#source.playbackRate.setTargetAtTime(0.85 + clamped * 0.3, now, SMOOTHING_S);
+    this.#source.frequency.setTargetAtTime(42 + clamped * 54, now, SMOOTHING_S);
+    this.#overtone?.frequency.setTargetAtTime(84 + clamped * 108, now, SMOOTHING_S);
+    this.#filter?.frequency.setTargetAtTime(180 + clamped * 620, now, SMOOTHING_S);
   }
 
   stop(): void {
     this.#source?.stop();
+    this.#overtone?.stop();
     this.#level?.disconnect();
     this.#source = null;
+    this.#overtone = null;
+    this.#filter = null;
     this.#level = null;
   }
 }

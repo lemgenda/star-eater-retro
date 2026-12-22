@@ -1,6 +1,6 @@
 /**
- * Web Audio implementation of AudioPort (guide D12). Effects play the recorded
- * samples in data/sounds.json, falling back to synthesised patches; music is
+ * Web Audio implementation of AudioPort (guide D12). Effects and engine
+ * thrust are generated from original Web Audio synthesis recipes; music is
  * the chiptune score in data/music.json, played by MusicPlayer. Pausing,
  * or hiding the page on any screen, suspends the whole AudioContext, so every
  * sound stops at once and resumes exactly where it was.
@@ -13,18 +13,13 @@ import { ChipVoices } from './music/chip-voices.ts';
 import { MusicPlayer } from './music/music-player.ts';
 import { gameScore } from './music/score.ts';
 import { EffectPlayer } from './sfx/effect-player.ts';
-import { gameSounds, pickExtension, SampleBank } from './sfx/sample-bank.ts';
 import { ThrustLoop } from './sfx/thrust-loop.ts';
 import { detach } from '../core/detach.ts';
 
 /** Headroom for the music mix before the music volume bus. */
 const MUSIC_LEVEL = 0.6;
 
-const canPlayType = (mime: string): boolean =>
-  typeof document !== 'undefined' && document.createElement('audio').canPlayType(mime) !== '';
-
 export class SynthAudio implements AudioPort {
-  readonly #canPlay: (mime: string) => boolean;
   #ctx: AudioContext | null = null;
   #master: GainNode | null = null;
   #buses: Partial<Record<Bus, GainNode>> = {};
@@ -35,7 +30,6 @@ export class SynthAudio implements AudioPort {
   #hidden = false;
   #keeper: ContextKeeper | null = null;
   #effects: EffectPlayer | null = null;
-  #bank: SampleBank | null = null;
   #thrust: ThrustLoop | null = null;
   #music: MusicPlayer | null = null;
   #musicOut: GainNode | null = null;
@@ -43,9 +37,6 @@ export class SynthAudio implements AudioPort {
   #musicIntensity = 0;
   #wanted: MusicId | null = null;
 
-  constructor(canPlay: (mime: string) => boolean = canPlayType) {
-    this.#canPlay = canPlay;
-  }
 
   async unlock(): Promise<void> {
     if (this.#ctx === null) {
@@ -74,28 +65,9 @@ export class SynthAudio implements AudioPort {
     }
     this.#applyMute();
     const sfx = this.#buses.sfx ?? this.#master;
-    const sounds = gameSounds();
-    const ext = pickExtension(sounds, this.#canPlay);
-    if (ext === null) {
-      logger.warning('audio.noSampleFormat');
-    } else {
-      const bank = new SampleBank(ctx, sounds);
-      this.#bank = bank;
-      // Do not start a burst of network requests inside the first-gesture handler.
-      const loadSamples = (): void => {
-        detach(bank.load(ext).then((loaded) => {
-          logger.info('audio.samplesLoaded', { loaded, ext });
-        }), 'audio.bankLoadRejected');
-      };
-      const host = globalThis as typeof globalThis & {
-        requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
-      };
-      if (typeof host.requestIdleCallback === 'function') host.requestIdleCallback(loadSamples, { timeout: 1500 });
-      else setTimeout(loadSamples, 0);
-    }
-    this.#effects = new EffectPlayer(ctx, sfx, this.#bank, sounds.fadeOut);
+    this.#effects = new EffectPlayer(ctx, sfx);
     this.#effects.chip = this.#chip;
-    this.#thrust = new ThrustLoop(ctx, sfx, sounds.thrust.gain);
+    this.#thrust = new ThrustLoop(ctx, sfx, 0.18);
     const musicIn = ctx.createGain();
     musicIn.gain.value = MUSIC_LEVEL;
     musicIn.connect(this.#buses.music ?? this.#master);
@@ -164,8 +136,7 @@ export class SynthAudio implements AudioPort {
 
   setThrust(level: number): void {
     if (this.#silenced()) return;
-    const file = gameSounds().thrust.file;
-    this.#thrust?.set(level, this.#bank?.buffer(file) ?? null);
+    this.#thrust?.set(level);
   }
 
   setPaused(paused: boolean): void {

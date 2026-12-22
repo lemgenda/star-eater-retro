@@ -140,7 +140,7 @@ describe('SynthAudio', () => {
     const calls: string[] = [];
     vi.stubGlobal('AudioContext', fakeAudioContext(calls));
     const audio = new SynthAudio();
-    audio.play('ui-click');
+    audio.play('ui-unlock');
     expect(calls).toEqual([]);
     await audio.unlock();
     for (const id of SOUND_IDS) audio.play(id);
@@ -190,7 +190,7 @@ describe('SynthAudio', () => {
     expect(calls.filter((c) => c === 'noise.start')).toHaveLength(1);
     await vi.waitFor(() => {
       calls.length = 0;
-      audio.play('ui-click');
+      audio.play('ui-unlock');
       expect(calls.filter((c) => c === 'osc.start')).toHaveLength(0);
     });
     calls.length = 0;
@@ -220,7 +220,7 @@ describe('SynthAudio', () => {
     audio.playMusic('level');
     calls.length = 0;
     audio.setHidden(true);
-    audio.play('ui-click');
+    audio.play('ui-unlock');
     expect(calls).toEqual(['suspend']);
     audio.setPaused(true);
     audio.setHidden(false);
@@ -238,11 +238,11 @@ describe('SynthAudio', () => {
     await vi.waitFor(() => {
       expect(logRecords.some((r) => r.event === 'audio.sampleFailed')).toBe(true);
     });
-    audio.play('ui-click');
+    audio.play('ui-unlock');
     expect(calls).toContain('osc.start');
     const none = new SynthAudio(() => false);
     await none.unlock();
-    none.play('ui-click');
+    none.play('ui-unlock');
     expect(logRecords.some((r) => r.event === 'audio.noSampleFormat')).toBe(true);
   });
 
@@ -250,7 +250,7 @@ describe('SynthAudio', () => {
     vi.stubGlobal('AudioContext', undefined);
     const audio = new SynthAudio();
     await audio.unlock();
-    audio.play('ui-click');
+    audio.play('ui-unlock');
     audio.playMusic('level');
     audio.setMusicIntensity(1);
     audio.setThrust(1);

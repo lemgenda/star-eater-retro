@@ -1,7 +1,9 @@
 /**
- * Synthesised effect recipes. Every sound id has one: sounds without a
- * recording always use it, and recorded sounds fall back to it while their
- * file loads or if it fails to load.
+ * Original procedural sound design for every gameplay sound event.
+ *
+ * These recipes are synthesized at runtime with Web Audio oscillators,
+ * filtered noise, frequency sweeps, and short layered envelopes. No imported
+ * recordings or third-party audio samples are required.
  */
 import type { SoundId } from '../../config/schemas.ts';
 
@@ -11,77 +13,218 @@ export interface Patch {
   readonly to: number;
   readonly duration: number;
   readonly gain: number;
+  readonly filter?: BiquadFilterType;
+  readonly filterHz?: number;
+  readonly detune?: number;
 }
 
-const tone = (wave: OscillatorType, from: number, to: number, duration: number, gain: number): Patch => ({
-  wave,
-  from,
-  to,
-  duration,
-  gain,
+const tone = (
+  wave: OscillatorType,
+  from: number,
+  to: number,
+  duration: number,
+  gain: number,
+  filter?: BiquadFilterType,
+  filterHz?: number,
+  detune?: number,
+): Patch => ({
+  wave, from, to, duration, gain,
+  ...(filter === undefined ? {} : { filter }),
+  ...(filterHz === undefined ? {} : { filterHz }),
+  ...(detune === undefined ? {} : { detune }),
 });
-const noise = (duration: number, gain: number): Patch => ({ wave: 'noise', from: 0, to: 0, duration, gain });
+const noise = (
+  duration: number,
+  gain: number,
+  filter: BiquadFilterType = 'lowpass',
+  filterHz = 900,
+): Patch => ({ wave: 'noise', from: 0, to: 0, duration, gain, filter, filterHz });
 
-/** Patches of one sound play one after another, each starting at 60% of the previous one. */
+/** Patches in one cue play sequentially, with a slight overlap. */
 export const PATCHES: Readonly<Record<SoundId, readonly Patch[]>> = {
-  'player-collect-star': [tone('square', 880, 1320, 0.09, 0.25)],
-  'collectable-freeze': [tone('triangle', 1600, 400, 0.4, 0.3)],
-  'player-powerup': [tone('square', 440, 880, 0.15, 0.25), tone('square', 660, 1320, 0.25, 0.2)],
-  'collectable-purple': [noise(0.5, 0.35)],
-  'collectable-life': [tone('triangle', 523, 1046, 0.3, 0.3)],
-  'collectable-bomb': [noise(0.25, 0.3), tone('sawtooth', 180, 60, 0.4, 0.3)],
-  'collectable-expire': [tone('sine', 500, 250, 0.2, 0.1)],
-  'collectable-rare': [tone('triangle', 1568, 1568, 0.08, 0.18), tone('triangle', 2093, 2093, 0.16, 0.16)],
-  'combo-up': [tone('square', 1046, 1568, 0.1, 0.16), tone('square', 1318, 1976, 0.12, 0.14)],
-  'boss-hit': [tone('sawtooth', 220, 110, 0.18, 0.3)],
-  'player-hit': [tone('sawtooth', 300, 80, 0.3, 0.35)],
-  'player-die': [noise(0.8, 0.4)],
-  'shield-block': [tone('triangle', 320, 160, 0.15, 0.3), noise(0.1, 0.15)],
-  'enemy-spawn': [tone('sine', 200, 600, 0.25, 0.15)],
-  'enemy-ram': [tone('sawtooth', 140, 420, 0.22, 0.1)],
-  'enemy-shoot': [tone('square', 700, 300, 0.08, 0.12)],
-  'enemy-laser': [tone('sawtooth', 160, 150, 0.5, 0.1)],
-  'enemy-die': [noise(0.2, 0.25)],
-  'enemy-frozen': [tone('triangle', 1800, 600, 0.3, 0.22)],
-  'power-up-shield': [tone('sine', 300, 900, 0.35, 0.25)],
-  'power-up-ion-pulse': [tone('sawtooth', 1200, 100, 0.6, 0.3)],
-  'power-up-radar': [tone('sine', 1400, 1400, 0.12, 0.15)],
-  'power-up-ready': [tone('sine', 1200, 1600, 0.08, 0.15)],
-  'star-power-end': [tone('square', 880, 220, 0.35, 0.18)],
-  'player-blaster': [tone('square', 1250, 700, 0.05, 0.1)],
-  'player-beam': [tone('sawtooth', 320, 960, 0.3, 0.12), tone('sine', 960, 960, 0.2, 0.08)],
-  'beam-locked': [tone('square', 300, 120, 0.4, 0.18), noise(0.2, 0.1)],
-  'shield-down': [tone('sine', 900, 300, 0.3, 0.2)],
-  'scrap-pickup': [tone('triangle', 1400, 1800, 0.05, 0.12)],
-  'mastery-badge': [tone('triangle', 784, 784, 0.1, 0.2), tone('triangle', 1175, 1175, 0.25, 0.2)],
-  'collectable-refused': [tone('square', 220, 196, 0.12, 0.15)],
-  'boss-intro': [tone('sawtooth', 55, 110, 1.2, 0.35)],
-  'boss-laser-charge': [tone('sine', 100, 800, 0.8, 0.2)],
-  'boss-laser-fire': [tone('sawtooth', 400, 380, 0.6, 0.2)],
-  'boss-meteor': [noise(0.35, 0.25)],
-  'boss-spread-fire': [tone('square', 500, 200, 0.2, 0.2)],
-  'boss-toxic-release': [noise(0.6, 0.2), tone('sawtooth', 90, 70, 0.6, 0.12)],
-  'boss-summon': [tone('sawtooth', 80, 240, 0.6, 0.25)],
-  'boss-phase': [tone('sawtooth', 200, 50, 0.7, 0.32), noise(0.5, 0.25)],
-  'boss-warp': [
-    tone('square', 880, 880, 0.25, 0.15),
-    tone('square', 880, 880, 0.25, 0.15),
-    tone('square', 1320, 1320, 0.4, 0.18),
+  'player-collect-star': [
+    tone('triangle', 880, 1320, 0.09, 0.2, 'highpass', 500),
+    tone('sine', 1320, 1760, 0.12, 0.17, 'highpass', 700),
+    tone('triangle', 1760, 2093, 0.16, 0.14, 'highpass', 900),
   ],
-  'boss-vulnerable': [tone('triangle', 600, 1500, 0.2, 0.22), tone('triangle', 900, 2000, 0.25, 0.2)],
-  'boss-explode': [noise(1.5, 0.45), tone('sawtooth', 120, 30, 1.5, 0.3)],
-  'ui-level-up': [tone('square', 523, 523, 0.12, 0.2), tone('square', 784, 784, 0.25, 0.2)],
+  'collectable-freeze': [
+    tone('sine', 1760, 1180, 0.18, 0.16, 'highpass', 700),
+    tone('triangle', 1180, 520, 0.32, 0.13, 'highpass', 500, -9),
+    noise(0.24, 0.08, 'highpass', 2600),
+  ],
+  'player-powerup': [
+    tone('square', 440, 660, 0.12, 0.13, 'lowpass', 2400),
+    tone('triangle', 660, 990, 0.16, 0.16, 'lowpass', 3000),
+    tone('sine', 990, 1480, 0.22, 0.14, 'highpass', 600),
+  ],
+  'collectable-purple': [
+    tone('sawtooth', 180, 720, 0.28, 0.11, 'bandpass', 850, -18),
+    noise(0.3, 0.12, 'bandpass', 1200),
+    tone('sine', 720, 360, 0.22, 0.1, 'lowpass', 900),
+  ],
+  'collectable-life': [
+    tone('triangle', 523, 784, 0.12, 0.16, 'highpass', 500),
+    tone('triangle', 784, 1046, 0.14, 0.17, 'highpass', 600),
+    tone('sine', 1046, 1568, 0.28, 0.14, 'highpass', 800),
+  ],
+  'collectable-bomb': [
+    noise(0.16, 0.1, 'highpass', 3200),
+    tone('sawtooth', 210, 75, 0.34, 0.2, 'lowpass', 500),
+    noise(0.24, 0.16, 'lowpass', 260),
+  ],
+  'collectable-expire': [tone('sine', 660, 260, 0.24, 0.1, 'lowpass', 900)],
+  'collectable-rare': [
+    tone('triangle', 1568, 1568, 0.08, 0.15, 'highpass', 900),
+    tone('triangle', 2093, 2093, 0.16, 0.15, 'highpass', 1100),
+  ],
+  'combo-up': [
+    tone('square', 1046, 1568, 0.1, 0.13, 'lowpass', 2600),
+    tone('square', 1318, 1976, 0.12, 0.12, 'lowpass', 3000),
+  ],
+  'boss-hit': [
+    noise(0.12, 0.2, 'lowpass', 420),
+    tone('sawtooth', 190, 62, 0.24, 0.24, 'lowpass', 650, -12),
+  ],
+  'player-hit': [
+    noise(0.18, 0.2, 'bandpass', 900),
+    tone('sawtooth', 280, 72, 0.28, 0.22, 'lowpass', 420),
+  ],
+  'player-die': [
+    noise(0.7, 0.24, 'lowpass', 700),
+    tone('sawtooth', 440, 55, 0.82, 0.22, 'lowpass', 500),
+    tone('triangle', 220, 38, 0.72, 0.12, 'lowpass', 180),
+  ],
+  'shield-block': [
+    tone('triangle', 420, 180, 0.14, 0.18, 'bandpass', 1300),
+    noise(0.1, 0.12, 'highpass', 2200),
+  ],
+  'enemy-spawn': [tone('sine', 180, 520, 0.24, 0.12, 'bandpass', 700)],
+  'enemy-ram': [
+    noise(0.12, 0.14, 'lowpass', 500),
+    tone('sawtooth', 120, 360, 0.2, 0.1, 'lowpass', 700),
+  ],
+  'enemy-shoot': [
+    tone('square', 780, 300, 0.07, 0.12, 'highpass', 650),
+    noise(0.045, 0.045, 'highpass', 1800),
+  ],
+  'enemy-laser': [
+    tone('sawtooth', 210, 165, 0.34, 0.1, 'bandpass', 520, 7),
+    tone('sine', 420, 330, 0.28, 0.07, 'lowpass', 700),
+  ],
+  'enemy-die': [
+    noise(0.18, 0.14, 'bandpass', 1100),
+    tone('triangle', 560, 110, 0.2, 0.12, 'lowpass', 800),
+  ],
+  'enemy-frozen': [
+    tone('triangle', 1800, 1200, 0.13, 0.13, 'highpass', 900),
+    tone('sine', 1200, 620, 0.22, 0.12, 'highpass', 700),
+    noise(0.16, 0.07, 'highpass', 2800),
+  ],
+  'power-up-shield': [
+    tone('sine', 320, 640, 0.18, 0.14, 'lowpass', 1500),
+    tone('triangle', 640, 960, 0.2, 0.14, 'bandpass', 1800),
+    tone('sine', 960, 1280, 0.24, 0.1, 'highpass', 700),
+  ],
+  'power-up-ion-pulse': [
+    tone('sawtooth', 1320, 140, 0.48, 0.16, 'lowpass', 1200, 12),
+    noise(0.28, 0.08, 'bandpass', 1500),
+  ],
+  'power-up-radar': [
+    tone('sine', 1480, 1480, 0.08, 0.15, 'bandpass', 1900),
+    tone('sine', 1480, 1480, 0.08, 0.09, 'bandpass', 1900),
+  ],
+  'power-up-ready': [tone('sine', 1100, 1650, 0.1, 0.14, 'highpass', 700)],
+  'star-power-end': [tone('square', 880, 220, 0.36, 0.15, 'lowpass', 1500)],
+  'player-blaster': [
+    tone('square', 1420, 620, 0.055, 0.1, 'highpass', 500),
+    tone('triangle', 700, 420, 0.07, 0.045, 'lowpass', 1200),
+  ],
+  'player-beam': [
+    tone('sawtooth', 260, 760, 0.28, 0.1, 'bandpass', 900),
+    tone('sine', 760, 980, 0.24, 0.09, 'lowpass', 1600),
+  ],
+  'beam-locked': [
+    tone('square', 300, 110, 0.28, 0.14, 'lowpass', 900),
+    noise(0.14, 0.08, 'bandpass', 600),
+  ],
+  'shield-down': [
+    tone('sine', 980, 300, 0.3, 0.16, 'lowpass', 1100),
+    tone('triangle', 490, 150, 0.32, 0.07, 'lowpass', 500),
+  ],
+  'scrap-pickup': [
+    tone('triangle', 1360, 1780, 0.055, 0.1, 'highpass', 700),
+    tone('sine', 1780, 2050, 0.06, 0.07, 'highpass', 900),
+  ],
+  'mastery-badge': [
+    tone('triangle', 784, 784, 0.12, 0.15, 'highpass', 700),
+    tone('triangle', 1175, 1175, 0.16, 0.14, 'highpass', 800),
+    tone('sine', 1568, 1568, 0.2, 0.12, 'highpass', 900),
+  ],
+  'collectable-refused': [tone('square', 240, 190, 0.14, 0.13, 'lowpass', 900)],
+  'boss-intro': [
+    tone('sawtooth', 48, 92, 0.72, 0.2, 'lowpass', 260, -8),
+    tone('triangle', 92, 46, 0.78, 0.13, 'lowpass', 420),
+    noise(0.5, 0.08, 'lowpass', 180),
+  ],
+  'boss-laser-charge': [
+    tone('sine', 90, 920, 0.72, 0.14, 'bandpass', 1200),
+    tone('triangle', 180, 1840, 0.62, 0.07, 'highpass', 800),
+  ],
+  'boss-laser-fire': [
+    noise(0.08, 0.12, 'highpass', 2400),
+    tone('sawtooth', 520, 220, 0.34, 0.17, 'lowpass', 900),
+    tone('sine', 220, 110, 0.26, 0.1, 'lowpass', 600),
+  ],
+  'boss-meteor': [
+    noise(0.34, 0.2, 'lowpass', 520),
+    tone('sawtooth', 280, 48, 0.42, 0.14, 'lowpass', 360, -14),
+  ],
+  'boss-spread-fire': [
+    tone('square', 680, 260, 0.12, 0.11, 'lowpass', 1400),
+    tone('square', 520, 200, 0.13, 0.1, 'lowpass', 1200),
+    noise(0.12, 0.07, 'highpass', 1800),
+  ],
+  'boss-toxic-release': [
+    noise(0.42, 0.16, 'bandpass', 520),
+    tone('sawtooth', 110, 68, 0.48, 0.1, 'lowpass', 320),
+  ],
+  'boss-summon': [
+    tone('sawtooth', 72, 260, 0.48, 0.16, 'lowpass', 520),
+    tone('sine', 144, 520, 0.44, 0.1, 'bandpass', 700),
+    noise(0.2, 0.07, 'lowpass', 360),
+  ],
+  'boss-phase': [
+    tone('sawtooth', 220, 52, 0.62, 0.2, 'lowpass', 600),
+    noise(0.42, 0.15, 'lowpass', 300),
+  ],
+  'boss-vulnerable': [
+    tone('triangle', 620, 1480, 0.18, 0.16, 'highpass', 650),
+    tone('triangle', 930, 1860, 0.24, 0.13, 'highpass', 800),
+  ],
+  'boss-explode': [
+    noise(0.95, 0.28, 'lowpass', 720),
+    tone('sawtooth', 150, 28, 1.05, 0.24, 'lowpass', 360),
+    tone('triangle', 76, 24, 0.92, 0.13, 'lowpass', 180),
+  ],
+  'ui-level-up': [
+    tone('square', 523, 523, 0.1, 0.14, 'lowpass', 2200),
+    tone('square', 784, 784, 0.12, 0.14, 'lowpass', 2600),
+    tone('triangle', 1046, 1046, 0.22, 0.12, 'highpass', 800),
+  ],
   'ui-unlock': [
-    tone('square', 523, 523, 0.1, 0.18),
-    tone('square', 659, 659, 0.1, 0.18),
-    tone('square', 784, 784, 0.1, 0.18),
-    tone('square', 1046, 1046, 0.3, 0.2),
+    tone('square', 523, 523, 0.09, 0.12, 'lowpass', 2200),
+    tone('square', 659, 659, 0.09, 0.12, 'lowpass', 2400),
+    tone('square', 784, 784, 0.09, 0.12, 'lowpass', 2600),
+    tone('triangle', 1046, 1046, 0.26, 0.14, 'highpass', 700),
   ],
   'ui-checkpoint': [
-    tone('triangle', 784, 784, 0.15, 0.22),
-    tone('triangle', 1046, 1046, 0.15, 0.22),
-    tone('triangle', 1318, 1318, 0.35, 0.22),
+    tone('triangle', 784, 784, 0.13, 0.14, 'highpass', 700),
+    tone('triangle', 1046, 1046, 0.13, 0.14, 'highpass', 800),
+    tone('sine', 1318, 1318, 0.3, 0.12, 'highpass', 900),
   ],
-  'ui-game-over': [tone('triangle', 440, 110, 1.2, 0.3)],
-  'ui-click': [tone('square', 1000, 1000, 0.03, 0.1)],
+  'ui-game-over': [
+    tone('triangle', 440, 330, 0.34, 0.17, 'lowpass', 1200),
+    tone('triangle', 330, 220, 0.38, 0.15, 'lowpass', 900),
+    tone('sine', 220, 110, 0.58, 0.14, 'lowpass', 600),
+  ],
 };
