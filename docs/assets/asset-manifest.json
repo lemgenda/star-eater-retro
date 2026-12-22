@@ -3499,7 +3499,6 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "data/sounds.json",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -3670,7 +3669,6 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "data/sounds.json",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -3714,7 +3712,6 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "data/sounds.json",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -3842,7 +3839,6 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/game.json",
-        "data/sounds.json",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
