@@ -124,7 +124,6 @@ but still need pixel-boundary verification against the source PNG.
 ## Not yet integrated
 
 - Radar and shield toggles.
-- Horizontal fill masks for shield, hull and energy.
 - Red beam, violet pulse and cyan shield cooldown rings.
 - Ammo/missile cell fills and lives/star cell fills.
 - Power-up buttons and their state-specific artwork.
@@ -153,8 +152,8 @@ but still need pixel-boundary verification against the source PNG.
 
 ## Validation status
 
-Primary HUD frames, topbar controls and the large dialog frame are
-partially integrated. Aspect-safe frame scaling and responsive telemetry
+Primary HUD frames, topbar controls, the large dialog frame and live
+horizontal shield/hull/energy fill masks are integrated. Aspect-safe frame scaling and responsive telemetry
 wrapping are implemented. Exact-head CI run
 [#50877335147](https://github.com/lemgenda/star-eater-retro/actions/runs/50877335147)
 passed on `7104a2fb94d6bec40c07906b4859cee7d531656a` and uploaded 130
@@ -164,7 +163,9 @@ desktop/mobile. Initial visual review confirms the mini-boss HUD item has
 its own non-overlapping row. The 1024px atlas source rectangles and dialog
 nine-slice insets are still provisional and have not been alpha-edge measured;
 cooldown rings, power-button/toggle artwork and general UI controls remain open.
-The two runtime-loaded PNGs now list `js/modules/ui/futuristic-hud-atlas.ts`
-and its unit test as usage references in the asset manifest. Creator/licence
+All three runtime-loaded PNGs (`hud-elements-game-empty.png`,
+`hud-elements-game-fillings.png` and `hud-dialogs.png`) list
+`js/modules/ui/futuristic-hud-atlas.ts` and its unit test as usage references
+in the asset manifest. Creator/licence
 clearance remains open. Production/sandbox parity for ship assets is tracked
 separately from these gameplay HUD atlases.
