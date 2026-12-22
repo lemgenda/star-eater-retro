@@ -6,6 +6,11 @@
  */
 import type { World } from '../world/types.ts';
 
+const MODERN_ASSETS = import.meta.glob<string>(
+  '../../../assets/images/styles/modern/background/**/*.webp',
+  { query: '?url', import: 'default', eager: true },
+);
+const MODERN_URL_BY_NAME = new Map(Object.entries(MODERN_ASSETS).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1), url]));
 const ASSETS = import.meta.glob<string>(
   '../../../assets/images/styles/futuristic/background/tiled/*.webp',
   { query: '?url', import: 'default', eager: true },
@@ -96,7 +101,7 @@ function layer(className: string): HTMLDivElement {
 
 export class Parallax {
   readonly #root: HTMLElement;
-  readonly #tiles: readonly {
+  readonly #modernTiles: readonly { readonly base: HTMLDivElement; readonly stars: HTMLDivElement; readonly gas: HTMLDivElement; readonly galaxy: HTMLDivElement; readonly object: HTMLDivElement }[];\n  readonly #tiles: readonly {
     readonly base: HTMLDivElement;
     readonly stars: HTMLDivElement;
     readonly gas: HTMLDivElement;
@@ -139,6 +144,33 @@ export class Parallax {
     this.#y = y;
     this.#root.style.setProperty('--px', x.toFixed(3));
     this.#root.style.setProperty('--py', y.toFixed(3));
+  }
+
+  #renderModernLevel(): void {
+    const bases = Array.from({ length: 12 }, (_, i) => `background-layer-extension-tile-${String(i + 1).padStart(2, '0')}.webp`);
+    const stars = Array.from({ length: 4 }, (_, i) => `paralax-layer-stars-tile0${i + 1}.webp`);
+    const gas = Array.from({ length: 4 }, (_, i) => `paralax-layer-gas-tile0${i + 1}.webp`);
+    const galaxy = Array.from({ length: 4 }, (_, i) => `paralax-layer-glaxy-object-tile-0${i + 1}.webp`);
+    const atlases = ['galaxy-objects1.webp', 'galaxy-objects2.webp'];
+    const pick = <T,>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)] as T;
+    const url = (name: string): string => {
+      const found = MODERN_URL_BY_NAME.get(name);
+      if (found === undefined) throw new Error(`Missing Modern background asset: ${name}`);
+      return found;
+    };
+    for (const tile of this.#modernTiles) {
+      const gasName = Math.random() < 0.65 ? pick(gas) : null;
+      const galaxyName = Math.random() < 0.5 ? pick(galaxy) : null;
+      tile.base.style.backgroundImage = `url("${url(pick(bases))}")`;
+      tile.stars.style.backgroundImage = `url("${url(pick(stars))}")`;
+      tile.gas.style.backgroundImage = gasName === null ? 'none' : `url("${url(gasName)}")`;
+      tile.galaxy.style.backgroundImage = galaxyName === null ? 'none' : `url("${url(galaxyName)}")`;
+      tile.object.style.backgroundImage = galaxyName === null ? 'none' : `url("${url(pick(atlases))}")`;
+      tile.object.style.backgroundPosition = `${Math.floor(Math.random() * 3) * 50}% ${Math.floor(Math.random() * 3) * 50}%`;
+      tile.gas.hidden = gasName === null;
+      tile.galaxy.hidden = galaxyName === null;
+      tile.object.hidden = galaxyName === null;
+    }
   }
 
   #renderLevel(level: number): void {
