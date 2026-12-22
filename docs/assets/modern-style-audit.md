@@ -5,7 +5,7 @@
 
 ## Modern asset structure
 
-The Modern style tree currently contains 100 tracked files:
+The Modern style tree currently contains 101 tracked files:
 
 - `background/spawnable-objects`: two galaxy-object WebP atlases.
 - `background/tiled`: 12 base extension tiles, four gas tiles, four
