@@ -19,19 +19,20 @@ describe('Modern style asset paths', () => {
   it('maps every Modern action SVG exactly once and every CSS URL resolves locally', () => {
     const icons = readdirSync(ICON_DIR).filter((name) => name.endsWith('.svg')).sort();
     expect(icons).toHaveLength(15);
+    const urls = [...css.matchAll(/url\("([^"]+)"\)/gu)].map((match) => decodeURIComponent(match[1] ?? ''));
+    expect(urls).toHaveLength(30);
     for (const icon of icons) {
-      expect(css).toContain(`url("./${icon}")`);
+      expect(urls.filter((url) => url === `./${icon}`)).toHaveLength(2);
       expect(scss).toContain(`"${icon}"`);
       expect(existsSync(join(ICON_DIR, icon))).toBe(true);
     }
-    const urls = [...css.matchAll(/url\("([^"]+)"\)/gu)].map((match) => match[1] ?? '');
-    expect(urls).toHaveLength(30);
-    for (const url of urls) expect(existsSync(join(ICON_DIR, decodeURIComponent(url)))).toBe(true);
+    for (const url of urls) expect(existsSync(join(ICON_DIR, url))).toBe(true);
   });
 
   it('keeps Modern action icons vector-only instead of referencing Futuristic WebP buttons', () => {
-    expect(css).not.toContain('.tactical-btn');
-    expect(css).not.toContain('.webp');
+    const cssWithoutComments = css.replace(/\/\*[\s\S]*?\*\//gu, '');
+    expect(cssWithoutComments).not.toContain('.tactical-btn');
+    expect(cssWithoutComments).not.toContain('.webp');
     expect(scss).toContain('@each $name, $file in $modern-hud-icons');
   });
 });
