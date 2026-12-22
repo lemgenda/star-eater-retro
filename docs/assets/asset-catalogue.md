@@ -529,7 +529,6 @@ The following files are present in the merged repository tree. Their measured by
 | `assets/images/styles/modern/background/tiled/background-layer-extension-tile-10.webp` | not measured | 23.7 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/background/tiled/background-layer-extension-tile-11.webp` | not measured | 25.1 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/background/tiled/background-layer-extension-tile-12.webp` | not measured | 16.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/background/tiled/paralax-layer-stars-tile0+4.webp` | not measured | 7.2 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/background/tiled/paralax-layer-stars-tile01.webp` | not measured | 8.1 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/background/tiled/paralax-layer-stars-tile02.webp` | not measured | 8.1 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/background/tiled/paralax-layer-stars-tile03.webp` | not measured | 12.5 KiB | Not recorded | needs_review | needs-licence |
