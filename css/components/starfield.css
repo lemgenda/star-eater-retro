@@ -304,6 +304,7 @@ body.reduced-motion .futuristic-tile-object {
   overflow: hidden;
   isolation: isolate;
 }
+
 .modern-tile-grid {
   position: absolute;
   inset: 0;
@@ -311,7 +312,12 @@ body.reduced-motion .futuristic-tile-object {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
 }
-.modern-tile { position: relative; overflow: hidden; }
+
+.modern-tile {
+  position: relative;
+  overflow: hidden;
+}
+
 .modern-tile-base,
 .modern-tile-layer,
 .modern-tile-object {
@@ -322,32 +328,53 @@ body.reduced-motion .futuristic-tile-object {
   background-size: cover;
   will-change: transform, opacity;
 }
-.modern-tile-base { z-index: 0; filter: brightness(.28) saturate(.65); }
-.modern-tile-layer { z-index: 1; mix-blend-mode: screen; }
+
+.modern-tile-base {
+  z-index: 0;
+  filter: brightness(0.28) saturate(0.65);
+}
+
+.modern-tile-layer {
+  z-index: 1;
+  mix-blend-mode: screen;
+}
+
 .modern-tile-stars {
-  opacity: .24;
-  filter: brightness(.42);
+  opacity: 0.24;
+  filter: brightness(0.42);
   transform: translate3d(calc(var(--px) * -5px), calc(var(--py) * -5px), 0);
 }
+
 .modern-tile-gas {
-  opacity: .22;
-  filter: brightness(.36);
+  opacity: 0.22;
+  filter: brightness(0.36);
   transform: translate3d(calc(var(--px) * -15px), calc(var(--py) * -15px), 0);
 }
+
 .modern-tile-galaxy {
-  opacity: .26;
-  filter: brightness(.4);
+  opacity: 0.26;
+  filter: brightness(0.4);
   transform: translate3d(calc(var(--px) * -25px), calc(var(--py) * -25px), 0);
 }
+
 .modern-tile-object {
   z-index: 2;
   background-size: 300% 300%;
-  opacity: .22;
-  filter: brightness(.4);
+  opacity: 0.22;
+  filter: brightness(0.4);
   transform: translate3d(calc(var(--px) * -25px), calc(var(--py) * -25px), 0);
 }
+
 body[data-style="modern"] .nebula,
-body[data-style="modern"] .star-layer { display: none; }
-body[data-style="modern"] .modern-background { display: block; }
+body[data-style="modern"] .star-layer {
+  display: none;
+}
+
+body[data-style="modern"] .modern-background {
+  display: block;
+}
+
 body.reduced-motion .modern-tile-layer,
-body.reduced-motion .modern-tile-object { transform: none; }
+body.reduced-motion .modern-tile-object {
+  transform: none;
+}
