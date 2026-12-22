@@ -54,6 +54,9 @@ async function processSheet(name: string, keyThreshold: number): Promise<Process
   const top = new Int16Array(SHEET_COLUMNS * SHEET_ROWS).fill(CELL_SIZE);
   const right = new Int16Array(SHEET_COLUMNS * SHEET_ROWS).fill(-1);
   const bottom = new Int16Array(SHEET_COLUMNS * SHEET_ROWS).fill(-1);
+  // Browser ImageData always has the full pixel buffer. Headless rendering tests may
+  // provide an empty buffer when they only exercise sheet loading and draw geometry.
+  if (data.length === canvas.width * canvas.height * 4) {
   for (let y = 0; y < canvas.height; y++) {
     const rowOffset = y * canvas.width;
     const cellRow = Math.floor(y / CELL_SIZE) * SHEET_COLUMNS;
@@ -77,6 +80,7 @@ async function processSheet(name: string, keyThreshold: number): Promise<Process
       right[cell] = Math.max(right[cell] ?? -1, localX);
       bottom[cell] = Math.max(bottom[cell] ?? -1, localY);
     }
+  }
   }
   ctx.putImageData(pixels, 0, 0);
   if (canvas.width !== SHEET_WIDTH || canvas.height !== SHEET_HEIGHT) {
