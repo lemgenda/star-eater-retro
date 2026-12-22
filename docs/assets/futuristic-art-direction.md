@@ -41,7 +41,6 @@ The six player top-down sheets are configured as ten columns (visual upgrade tie
 - Every projectile must remain distinguishable from the arena background. The current projectile renderer still uses base fallbacks; nested Futuristic projectile and major-effect sheets remain pending frame and contrast review.
 - Glows must not hide hits. Bloom should stay bounded and below the approved opacity limit; validate actual screenshots before sign-off.
 
-
 ## Provenance and Rights Checklist
 
 - The owner confirms that all game sound effects and music are AI-generated. Record the generating service/model, generation date, applicable service terms/version, and whether the output was generated under an account/plan that permits commercial game distribution. AI generation alone does not establish copyright ownership, exclusivity, or freedom from third-party claims; retain the provider terms and generation records.
