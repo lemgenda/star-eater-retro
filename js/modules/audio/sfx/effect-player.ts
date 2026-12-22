@@ -78,9 +78,10 @@ export class EffectPlayer {
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(patch.gain * volume, at);
     gain.gain.exponentialRampToValueAtTime(0.001, at + patch.duration);
-    const filter = patch.filter === undefined ? null : ctx.createBiquadFilter();
-    if (filter !== null) {
-      filter.type = patch.filter;
+    const filterType = patch.filter;
+    const filter = filterType === undefined ? null : ctx.createBiquadFilter();
+    if (filter !== null && filterType !== undefined) {
+      filter.type = filterType;
       filter.frequency.setValueAtTime(patch.filterHz ?? 1000, at);
       filter.connect(gain);
     }
