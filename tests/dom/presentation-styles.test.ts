@@ -66,12 +66,13 @@ describe('asset registry', () => {
     // Loads every sprite module of every style: 1.2 s alone, up to 6.2 s under coverage on a loaded machine.
   }, 30_000);
 
-  it('keeps Retro generic art complete and treats nested Futuristic art as a separate asset family', () => {
+  it('keeps Retro on its procedural pixel renderer and treats nested Futuristic art as a separate asset family', () => {
     const base = new Set(assetRegistry.ids());
     const drawn = [...base].filter((id) => !id.startsWith('achievement-'));
     const retro = assetRegistry.ownIds('retro');
     expect(retro.filter((id) => !base.has(id)), 'retro stray ids').toEqual([]);
-    expect([...retro].sort()).toEqual(drawn.sort());
+    // Retro no longer ships generic PNG sprites: its gameplay art is drawn procedurally on the pixel grid.
+    expect(retro).toEqual([]);
 
     // Nested boss/enemy WebP files are mapped onto the logical IDs consumed
     // by data/*.json. Other nested VFX, chassis, background, HUD and extras
