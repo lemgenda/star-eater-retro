@@ -580,6 +580,59 @@ export const gameFileSchema = z.object({
   }),
 });
 
+// ---------------------------------------------------------------- sound effects
+
+/** Sound effect IDs emitted by gameplay and the audio director. */
+export const SOUND_IDS = [
+  'player-collect-star',
+  'collectable-freeze',
+  'player-powerup',
+  'collectable-purple',
+  'collectable-life',
+  'collectable-bomb',
+  'collectable-expire',
+  'combo-up',
+  'collectable-rare',
+  'boss-hit',
+  'player-hit',
+  'player-die',
+  'shield-block',
+  'enemy-spawn',
+  'enemy-ram',
+  'enemy-shoot',
+  'enemy-laser',
+  'enemy-die',
+  'enemy-frozen',
+  'power-up-shield',
+  'power-up-ion-pulse',
+  'power-up-radar',
+  'power-up-ready',
+  'star-power-end',
+  'player-blaster',
+  'player-beam',
+  'beam-locked',
+  'shield-down',
+  'scrap-pickup',
+  'mastery-badge',
+  'collectable-refused',
+  'boss-intro',
+  'boss-laser-charge',
+  'boss-laser-fire',
+  'boss-meteor',
+  'boss-spread-fire',
+  'boss-toxic-release',
+  'boss-summon',
+  'boss-phase',
+  'boss-vulnerable',
+  'boss-explode',
+  'ui-level-up',
+  'ui-unlock',
+  'ui-checkpoint',
+  'boss-warp',
+  'ui-game-over',
+] as const;
+const soundIdSchema = z.enum(SOUND_IDS);
+
 // ---------------------------------------------------------------- music
 
 /** Music variants: one per context (data/music.json). */
