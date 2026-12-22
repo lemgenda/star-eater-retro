@@ -2,7 +2,7 @@
 
 # Modular Ship Project Completion Checklist
 
-Snapshot: 2026-12-16 (post-merge)  
+Snapshot: 2026-12-22 (PR #176 audit branch; not release sign-off)  
 Base branch: `main`  
 Merged release PR: [#36](https://github.com/lemgenda/star-eater-retro/pull/36)  
 Merge commit: `68b2a7500d57ca2b71cfa4cfec2f0b4feefd7fcd`
@@ -27,6 +27,22 @@ Status meanings:
 - [x] Playwright browser gate verifies export/import/reset, preset switching, and reload persistence.
 - [ ] Verify custom uploaded images after import; exported JSON stores filenames/assignments, not image binary data, so custom images must be uploaded again.
 - [ ] Recheck the console for long `requestIdleCallback` tasks after the incremental processing changes.
+
+### Admin configuration and behavior showrooms (supporting Sandbox work)
+
+These tools must use production data, movement/attack strategies, renderers and validated configuration contracts. They are audit instruments, not substitutes for production browser verification.
+
+- [ ] Futuristic ship editor: for each production player ship except Santa, allow admins to position individual modules and edit the back-to-front layer order; preview every change against the real production renderer.
+- [ ] Keep presentation offsets/order separate from combat mount coordinates: the existing mount contract is used for physical weapon/beam origins, so visual alignment must not silently change hit positions, balance or simulation.
+- [ ] Futuristic ship editor: choose blaster, beam and Ion Burst VFX from validated dedicated libraries under `assets/images/styles/futuristic/ships/vfx/`; validate file references and persist the selections in the versioned production ship-appearance configuration consumed by the game.
+- [ ] Reconcile the current VFX asset layout before wiring selectors: player VFX currently sit under `ships/player/vfx/`, while shared beam and ion-burst libraries sit under `ships/vfx/`; inspect and correct the `vfx_beam.webp.webp` double-extension filename without breaking references.
+- [ ] Keep Santa ship settings outside the editable player-ship VFX selector; do not silently inherit or overwrite its seasonal configuration.
+- [ ] Boss showroom: select every boss, select each configured phase, trigger each phase-eligible attack individually, and demonstrate the production movement and attack patterns. Render it in Retro, Modern and Futuristic using each theme's actual presentation path.
+- [ ] Enemy showroom: select every enemy variant and demonstrate its production movement and attack state machine in all three themes.
+- [ ] Staff Tools: add a Sandbox launch control visible to authenticated staff after MFA; open the Sandbox in a new tab. Permit preview access to staff, but enforce admin authorization server-side for production configuration writes.
+- [ ] Production configuration save: validate the complete schema and asset references, record actor/version/time in an audit trail, and preserve a recoverable prior version. A browser-local save or JSON download alone does not update production configuration.
+- [ ] Game-interface file links: audit all links to manuals, specifications, downloadable files and other external documents; open those in a new tab with safe opener isolation. Keep ordinary in-app navigation in the current tab.
+- [x] Main game interface: Manual and Game specification links now open in a new tab with `rel="noopener"`.
 
 ## 2. Production ship rendering and gameplay
 
@@ -78,8 +94,10 @@ Use `docs/assets/asset-generation-briefs.md`; add every delivered asset to the m
 
 - [x] D-07 instrumentation: the scripted bot can target and fire an unlocked Nose Beam; telemetry records actual weapon-fire events and includes controlled Nose Beam and Shield Regulator measurement fixtures. Integration assertions pass in CI.
 - [ ] D-07 balance review: use representative natural-play telemetry to set/confirm mastery thresholds and realistic play-time estimates; the controlled fixtures validate measurement, not natural unlock time or long-term mastery balance.
-- [ ] D-16: establish source and licence for the 25 sound recordings, or replace them.
+- [ ] D-16: establish source and licence for the 25 sound recordings (75 encoded files), or replace them.
 - [ ] Establish source and licence for the 32 achievement badge icons, or replace them with project-owned art.
+- [ ] Establish source and licence for all 192 Futuristic style assets, including player-weapon VFX and boss/enemy VFX, or replace uncleared assets.
+- [ ] Establish source and licence for all 101 Modern style assets, including the new background/parallax artwork, or replace uncleared assets.
 - [ ] Approve or revise mount marks A-F.
 - [ ] Decide whether Dual Laser wing beams should originate at the visual wing-tip mounts; this changes gameplay hit positions.
 - [ ] Decide whether the additional blaster mounts should fire; this changes weapon balance and score bounds.
@@ -90,19 +108,21 @@ Use `docs/assets/asset-generation-briefs.md`; add every delivered asset to the m
 ## 6. Asset inventory and licensing
 
 - [x] Reconcile the asset inventory README totals with the current 325-file manifest.
-- [x] Document the 107 manifest entries with unrecorded licence/provenance: 75 sound files and 32 badge icons.
+- [x] Reconcile the current 514-entry manifest: 400 entries remain flagged with missing licence evidence (75 audio files, 32 badge icons, 192 Futuristic assets and 101 Modern assets).
 - [x] Add tests that keep every unrecorded licence flagged for owner review.
 - [x] Review all 31 `adapt` entries and the manifest's `unused`, `duplicate`, and `referenced` groups against current code; the two unused entries are font licence texts, the duplicate is the HUD top-star SVG, and the 32 badge icons are loaded by the stats panel but still lack recorded provenance.
 - [x] Regenerate the detailed asset catalogue from the current manifest and refresh the usage map for the active-style registry, badge icons, Futuristic ship sheets, audio loaders and code-drawn presentation.
-- [ ] Record owner decisions and supporting licence/source evidence; do not mark assets cleared based on assumptions.
+- [ ] Record owner decisions and supporting licence/source evidence for every flagged group; do not mark assets cleared based on assumptions.
+- [x] Update `docs/assets/asset-licensing.md` to the 2026-12-22 manifest counts; all 400 flagged entries remain unresolved pending evidence.
 
 ## 7. Validation and release gates
 
 - [x] Run `npm run validate:all` on the final feature-branch head after the account-access and persistence tests; the push and pull-request validation runs passed before merge.
 - [ ] Confirm coverage remains at or above the established 91.05% baseline.
 - [x] TypeScript, ESLint, Knip, Stylelint, HTML, unit/integration, W3C and Playwright checks passed in the final feature-branch validation workflows.
-- [x] Push and pull-request GitHub Actions passed on the final feature-branch head (runs `49702311885` and `49702317396`).
+- [x] Push and pull-request GitHub Actions passed on PR #176 head `771575bd67b8ad5984678b3d323a278d3bb70340` (runs `50976955109` and `50976966855`; this validates CI only).
 - [ ] Browser-test desktop, tablet and mobile layouts; inspect console and network failures.
+- [ ] Re-run the production-vs-Sandbox evidence matrix after the admin ship editor and boss/enemy showrooms are available.
 - [x] Review the PR diff and confirm migration `0010_futuristic_ship_design.sql` is included.
 - [x] Post-merge deployment workflow applied remote D1 migrations before deploying the Worker (run `49703018106`).
 - [ ] Verify production access, saved preferences, all styles, and server-side profile persistence after deployment.

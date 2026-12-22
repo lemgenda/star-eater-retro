@@ -2,28 +2,35 @@
 
 # Asset Licensing
 
-Sources and licences of every asset, taken from the files and git history available on 2026-12-19, with counts
-reconciled to the manifest generated 2026-12-19. Where a fact could not be
-established, it says so.
+Evidence review as of 2026-12-22, reconciled to `docs/assets/asset-manifest.json`
+generated 2026-12-22. Where authorship, source or licence could not be
+established from repository evidence, the asset remains flagged for owner review.
 
 ## Summary
 
-| Group                    | Files | Licence / status             | Credited where             |
-| ------------------------ | ----- | ---------------------------- | -------------------------- |
-| Font Awesome Free 7.1.0  | 44    | CC BY 4.0                    | Legal pages, file headers  |
-| Drawn in this repo       | 116   | Project-owned                | Not needed                 |
-| Press Start 2P           | 4     | OFL 1.1                      | Legal pages, licence file  |
-| Exo 2                    | 5     | OFL 1.1                      | Legal pages, licence file  |
-| Recorded sounds          | 75    | Not recorded; needs review   | Nowhere                    |
-| Achievement badge icons  | 32    | Not recorded; needs review   | Nowhere                    |
-| Futuristic nested images | 99    | Not recorded; needs review   | Nowhere                    |
+- **Font Awesome Free 7.1.0:** 44 files; CC BY 4.0; credited on legal pages and in file headers.
+- **Project-drawn assets:** 116 files; project-owned, generated from repository source.
+- **Press Start 2P:** 4 files; OFL 1.1; credited on legal pages and in the licence file.
+- **Exo 2:** 5 files; OFL 1.1; credited on legal pages and in the licence file.
+- **Recorded sounds:** 75 files representing 25 recordings in three formats; source/licence evidence still required.
+- **Achievement badge icons:** 32 SVGs from the Game-icons.net Space collection; CC BY 3.0 by default, with per-icon author attribution and CC0 exceptions still to be mapped.
+- **Futuristic style assets:** 192 files; source/licence evidence still required.
+- **Modern style assets:** 101 files; source/licence evidence still required.
 
-The 206 files marked `needs-licence` in the manifest are 75 sound files,
-32 badge icons and 99 nested Futuristic images. The original source and
-licence evidence for the 99 images is not recorded; their addition to the
-repository does not establish authorship or licence. This status means
-evidence is missing; it is not a conclusion that the files infringe
-third-party rights. The owner must resolve the groups separately.
+The current manifest contains **514 entries**. Exactly **368 entries** have
+`license: null` and `replacementStatus: "needs-licence"`: 75 audio files,
+192 Futuristic assets and 101 Modern assets. The 32 achievement badge icons
+are sourced from the Game-icons.net Space collection as confirmed by the
+project owner; Game-icons.net states that icons are CC BY 3.0 (with some
+individual CC0 exceptions) and requires author attribution. The manifest
+must be updated to record this source and licence after the 32 individual
+icon files are mapped to their Game-icons.net names and authors. The audio files
+represent 25 recordings in three formats each. The 293 style-image entries
+(192 Futuristic and 101 Modern) are separate assets, not 293 proven third-party
+works; their original authorship, source and licence evidence are not recorded
+in the manifest. This status means evidence is missing, not that infringement
+has been established. Resolve each asset group using owner-supplied evidence
+or replace assets whose rights cannot be established.
 
 ## Font Awesome Free
 
@@ -57,20 +64,31 @@ formats and style variants.
 
 ## Nested Futuristic Images: Needs the Owner
 
-The 99 images under `assets/images/styles/futuristic/` were added in
-repository commit `60775342ba3e12f34d6666b23191f76fa9374cfa`. The commit
-establishes when the files entered this repository, not who created them,
-where they originated, or what licence applies. The manifest records exact
-paths and Git-tracked byte sizes; dimensions, transparency, animation
-metadata and runtime use remain under review. All 99 have
-`license: null` and `replacementStatus: "needs-licence"` until evidence is
-provided. Two byte-identical copies are separately flagged as duplicates;
-they are retained pending owner confirmation.
+The 192 manifest entries under `assets/images/styles/futuristic/` include
+ship sheets, ship and boss/enemy VFX, backgrounds, HUD and other prepared art.
+Their recorded Git history establishes when files entered the repository,
+not who created them, their original source, or what licence applies. The
+manifest records paths and byte sizes; visual/runtime review and rights
+verification are separate checks. All 192 remain `license: null` and
+`replacementStatus: "needs-licence"` until evidence is provided. Duplicate
+entries remain flagged separately pending owner confirmation.
 
 Owner action: identify the original creator/source and applicable licence,
 confirm permission for modification and redistribution, and provide any
 required attribution. Do not treat the repository commit as proof of
 project ownership or clearance.
+
+## Modern Style Assets: Needs the Owner
+
+The current manifest contains 101 entries under `assets/images/styles/modern/`
+with no recorded licence. This includes the December 22 background tile,
+parallax and galaxy-object artwork as well as other Modern style assets. The
+recent addition or reconciliation of these files establishes repository
+presence and commit history only; it does not establish the creator, original
+source, permission to modify, or permission to redistribute. All 101 remain
+flagged until the owner supplies source and rights evidence or they are
+replaced with project-owned artwork. Record any required attribution in the
+legal pages and in the manifest.
 
 ## Press Start 2P
 

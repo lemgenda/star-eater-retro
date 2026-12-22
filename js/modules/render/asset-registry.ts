@@ -90,7 +90,8 @@ export const assetRegistry = new AssetRegistry(
   {
     // Modern must not load the legacy 32-file WebP pack; use vector base art.
     modern: {},
-    retro: import.meta.glob<string>('../../../assets/images/styles/retro/*.{svg,png}', { query: '?url', import: 'default' }),
+    // Retro gameplay sprites are drawn on the pixel grid; its raster assets are background tiles, not generic sprites.
+    retro: {},
     futuristic: FUTURISTIC_LOGICAL_SPRITES,
   },
 );
