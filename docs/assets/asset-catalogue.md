@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-20). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**479 files · 37434.7 KiB total.**
+**550 files · 38719.3 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -601,3 +601,82 @@ The following files are present in the merged repository tree. Their measured by
 | `assets/images/styles/modern/player-enemies/player-enemies.css` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/player-enemies/player-enemies.scss` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/player-enemies/santa.svg` | not measured | 22.0 KiB | Not recorded | needs_review | needs-licence |
+
+
+## Newly reconciled assets (2026-12-22)
+
+The following files were added to the inventory from the current `main` tree. Their technical metadata and licensing remain flagged for owner verification.
+
+| Asset | Dimensions | Size | Licence | Usage | Review |
+| --- | --- | ---: | --- | --- | --- |
+| `assets/images/styles/futuristic/background/tiled/paralax-layer-glaxy-object-tile-04.webp` | not measured | 12.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/ADMIN SETTINGS HOVER.webp` | not measured | 36.0 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/ADMIN SETTINGS.webp` | not measured | 25.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/CLOSE HOVER.webp` | not measured | 24.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/CLOSE.webp` | not measured | 23.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/FINISH GAME HOVER.webp` | not measured | 35.7 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/FINISH GAME.webp` | not measured | 24.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/GAME MANUAL HOVER.webp` | not measured | 34.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/GAME MANUAL.webp` | not measured | 24.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/GAME SETTINGS HOVER.webp` | not measured | 34.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/GAME SETTINGS.webp` | not measured | 23.9 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/GAME SPECS HOVER.webp` | not measured | 35.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/GAME SPECS.webp` | not measured | 24.5 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/GAME TIPS HOVER.webp` | not measured | 35.3 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/GAME TIPS.webp` | not measured | 24.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/HANGAR HOVER.webp` | not measured | 35.7 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/HANGAR.webp` | not measured | 24.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/LOG IN HOVER.webp` | not measured | 34.6 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/LOG IN.webp` | not measured | 23.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/LOG OUT HOVER.webp` | not measured | 34.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/LOG OUT.webp` | not measured | 24.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/PROFILE HOVER.webp` | not measured | 34.6 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/PROFILE.webp` | not measured | 23.7 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/REGISTER HOVER.webp` | not measured | 33.9 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/REGISTER.webp` | not measured | 23.1 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/REPLY HOVER.webp` | not measured | 34.3 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/REPLY.webp` | not measured | 23.6 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/RESET HOVER.webp` | not measured | 34.9 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/RESET.webp` | not measured | 24.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/SANDBOX HOVER.webp` | not measured | 36.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/SANDBOX.webp` | not measured | 25.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/galaxy-objects1.webp` | not measured | 107.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/galaxy-objects2.webp` | not measured | 138.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/paralax-layer-gas-tile01.webp` | not measured | 10.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/paralax-layer-gas-tile02.webp` | not measured | 8.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/paralax-layer-gas-tile03.webp` | not measured | 13.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/paralax-layer-gas-tile04.webp` | not measured | 10.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/paralax-layer-glaxy-object-tile-01.webp` | not measured | 8.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/paralax-layer-glaxy-object-tile-02.webp` | not measured | 13.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/paralax-layer-glaxy-object-tile-03.webp` | not measured | 12.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/tiled/paralax-layer-glaxy-object-tile-04.webp` | not measured | 18.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/ADMIN SETTINGS.svg` | not measured | 0.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/CLOSE.svg` | not measured | 0.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/FINISH GAME.svg` | not measured | 0.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/GAME MANUAL.svg` | not measured | 0.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/GAME SETTINGS.svg` | not measured | 0.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/GAME SPECS.svg` | not measured | 0.3 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/GAME TIPS.svg` | not measured | 0.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/HANGAR.svg` | not measured | 0.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/LOG IN.svg` | not measured | 0.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/LOG OUT.svg` | not measured | 0.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/PROFILE.svg` | not measured | 0.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/REGISTER.svg` | not measured | 0.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/REPLY.svg` | not measured | 0.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/RESET.svg` | not measured | 0.3 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/SANDBOX.svg` | not measured | 0.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/tactical-icons.css` | not measured | 2.3 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/tactical-icons.scss` | not measured | 1.0 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/ships/beam-shooter.svg` | not measured | 0.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/ships/biohazard-titan.svg` | not measured | 2.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/ships/cosmic-horror.svg` | not measured | 1.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/ships/destroyer.svg` | not measured | 1.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/ships/meteor-commander.svg` | not measured | 1.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/ships/player-enemies.css` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/ships/player-enemies.scss` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/ships/player-ship.svg` | not measured | 3.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/ships/rammer.svg` | not measured | 3.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/ships/santa.svg` | not measured | 22.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/ships/shooter.svg` | not measured | 0.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/ships/skull-reaper.svg` | not measured | 0.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/ships/the-machine.svg` | not measured | 3.3 KiB | Not recorded | needs_review | needs-licence |
