@@ -6,7 +6,7 @@
  * every Retro sprite is made at the size it is drawn on that grid, and the
  * sound effects are the synth's chip patches.
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOUND_IDS } from '../../js/modules/config/schemas.ts';
