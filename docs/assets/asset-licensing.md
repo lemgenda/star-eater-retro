@@ -17,7 +17,6 @@ established from repository evidence, the asset remains flagged for owner review
 - **Futuristic style assets:** 192 files; source/licence evidence still required.
 - **Modern style assets:** 101 files; source/licence evidence still required.
 
-
 The current manifest contains **514 entries**. Exactly **368 entries** have
 `license: null` and `replacementStatus: "needs-licence"`: 75 audio files,
 192 Futuristic assets and 101 Modern assets. The 32 achievement badge icons
