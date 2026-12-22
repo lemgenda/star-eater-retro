@@ -7,7 +7,7 @@
 The Modern style tree currently contains 100 tracked files:
 
 - `background/spawnable-objects`: two galaxy-object WebP atlases.
-- `background/tiled`: 12 base extension tiles, four gas tiles, four galaxy-object tiles and four star tiles (one star tile currently has a malformed filename).
+- `background/tiled`: 12 base extension tiles, four gas tiles, four galaxy-object tiles and four star tiles (four correctly numbered star tiles).
 - `collectables`: 25 SVG icons plus SCSS and compiled CSS.
 - `hud`: 16 HUD state SVGs, HUD SCSS/CSS and 15 modal/action SVG icons in `icon-buttons`.
 - `ships`: 11 self-contained SVG ship/enemy/boss assets plus SCSS/CSS.
@@ -34,7 +34,7 @@ All 15 have a matching SVG and mask rule. The icon stylesheet now contains vecto
 
 The black-background parallax tile files and the two galaxy-object atlases are present, but the current `Parallax` compositor imports only the Futuristic background directory and is not style-aware. Therefore, these Modern assets are inventoried but are not yet runtime-integrated. Do not mark them active or claim Modern background parity until a separate Modern compositor/style branch consumes these exact assets and browser tests cover level transitions and responsive rendering.
 
-The filename `paralax-layer-stars-tile0+4.webp` is malformed relative to the 01–04 naming pattern and is not selected by the current Futuristic compositor. It should be renamed to `paralax-layer-stars-tile04.webp` only after checking whether it is byte-identical to the existing Futuristic tile 04; never overwrite a distinct authored tile.
+The malformed Modern stars filename `paralax-layer-stars-tile0+4.webp` was renamed to `paralax-layer-stars-tile04.webp` without changing its blob content.
 
 ## CSS and SCSS source policy
 
