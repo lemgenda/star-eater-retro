@@ -33,7 +33,7 @@ describe('Futuristic ship sheets', () => {
   it('loads one checked-in top-down sheet for each preset', async () => {
     const context = {
       drawImage: vi.fn(),
-      getImageData: vi.fn((_x: number, _y: number, width: number, height: number) => ({
+      getImageData: vi.fn(() => ({
         data: new Uint8ClampedArray(0),
       })),
       putImageData: vi.fn(),
@@ -62,7 +62,7 @@ describe('Futuristic ship sheets', () => {
     FakeImage.width = 2559;
     const context = {
       drawImage: vi.fn(),
-      getImageData: vi.fn((_x: number, _y: number, width: number, height: number) => ({
+      getImageData: vi.fn(() => ({
         data: new Uint8ClampedArray(0),
       })),
       putImageData: vi.fn(),
@@ -80,7 +80,7 @@ describe('Futuristic ship sheets', () => {
     FakeImage.decodeResult = () => new Promise<void>((resolve) => { finishDecode = resolve; });
     const context = {
       drawImage: vi.fn(),
-      getImageData: vi.fn((_x: number, _y: number, width: number, height: number) => ({
+      getImageData: vi.fn(() => ({
         data: new Uint8ClampedArray(0),
       })),
       putImageData: vi.fn(),
@@ -110,7 +110,7 @@ describe('Futuristic ship sheets', () => {
     };
     const context = {
       drawImage: vi.fn(),
-      getImageData: vi.fn((_x: number, _y: number, width: number, height: number) => ({
+      getImageData: vi.fn(() => ({
         data: new Uint8ClampedArray(0),
       })),
       putImageData: vi.fn(),
