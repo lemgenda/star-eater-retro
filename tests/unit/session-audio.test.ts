@@ -9,7 +9,6 @@ import { loadMeta } from '../../js/modules/persistence/meta-progress.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 import { NO_INPUT, type World } from '../../js/modules/world/types.ts';
 import { config } from '../helpers/world.ts';
-import { logRecords } from '../setup.ts';
 
 afterEach(() => {
   vi.unstubAllGlobals();
