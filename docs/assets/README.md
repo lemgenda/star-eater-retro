@@ -4,7 +4,7 @@
 
 Stage 0 of `docs/modular-ship-prompt-pack.md`, taken on 2026-12-13 at
 v0.38.2, and kept current since. The manifest below is the current
-inventory snapshot (updated 2026-12-20).
+inventory snapshot (updated 2026-12-22).
 
 ## Files
 
@@ -37,35 +37,41 @@ Update the manifest in the same commit as any asset change.
 maintained separately).
 
 | Category | Files | Notes |
+
+| Category | Files | Notes |
 | --- | ---: | --- |
 | Sound effects | 75 | |
-| Enemies | 64 | |
-| Collectibles | 52 | |
+| HUD and gameplay UI | 91 | Includes the new icon-button sets |
+| Collectibles | 98 | |
 | Menus and modals | 42 | |
-| HUD and gameplay UI | 25 | |
-| Bosses | 23 | |
-| Enemy weapons | 21 | |
+| Enemies | 48 | |
+| Backgrounds and environments | 53 | Includes Modern and Futuristic tiles |
+| Bosses | 18 | |
+| Player ship | 23 | |
+| Animation and particle definitions | 19 | |
+| Enemy weapons | 18 | |
+| Projectiles | 20 | |
 | Player weapons | 13 | |
-| Animation and particle definitions | 14 | |
-| Player ship | 12 | |
-| Backgrounds and environments | 11 | |
 | Fonts | 9 | |
 | Explosions and impacts | 6 | |
 | Branding | 4 | |
-| Projectiles | 4 | |
+
+| Usage status | Files | Note |
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
 | active | 236 | Loaded and shown or played |
-| needs_review | 104 | Runtime use not yet verified, including the legacy Modern WebP pack |
-| referenced | 32 | See the manifest |
+| referenced | 79 | Named by a stylesheet or other asset |
+| needs_review | 219 | Runtime use or metadata requires verification |
 | unused | 2 | See the manifest |
 | duplicate | 1 | Exact duplicate content; retained pending owner review |
 
 | Licence | Files | Note |
+
+| Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 206 | Owner verification required |
-| project-owned | 116 | See the manifest |
+| Not recorded | 400 | Owner verification required |
+| project-owned | 84 | See the manifest |
 | CC-BY-4.0 | 44 | See the manifest |
 | OFL-1.1 | 9 | See the manifest |
 
@@ -83,15 +89,18 @@ remaining runtime references to this raster pack must be audited.
 
 `assets/images/styles/modern/` now contains dedicated HUD action SVGs, ship SVGs, CSS/SCSS icon definitions, black-background parallax tiles and two galaxy-object atlases. The Modern compositor does not yet consume its new background assets; the existing generic registry intentionally does not load the legacy raster pack. The full SVG/CSS-only world-renderer contract remains an open A1 task.
 
-`assets/images/styles/futuristic/` now contains 108 nested images: 17
-backgrounds, 8 extras, 9 HUD images, boss and enemy art, player/Xmas ship
-art, and VFX. Twenty-one boss/enemy sprites (five bosses and 16 enemy
-variants) are mapped to game-data logical IDs; six player/Xmas chassis
-sheets are loaded by production and sandbox. The remaining 81 nested images
-are not yet integrated. The old 49 top-level Futuristic logical-ID sprites
-were removed by the asset update, so other generic IDs (including projectiles
-and collectables) still fall back to base design SVGs. This is a known
-presentation gap, not evidence that the full nested inventory is in use.
+`assets/images/styles/futuristic/` now contains 192 files, including 30
+prepared icon-button WebPs and their stylesheet, backgrounds, HUD atlases,
+boss/enemy art, player/Xmas ship art and VFX. Twenty-one boss/enemy sprites
+(five bosses and 16 enemy variants) are mapped to game-data logical IDs; six
+player/Xmas chassis sheets are loaded by production and sandbox. The new
+icon-button CSS maps all 15 normal/hover pairs, including Sandbox, but the
+actual UI control wiring and browser visual review remain separate checks.
+Many VFX and atlas assets are still not integrated. The old 49 top-level
+Futuristic logical-ID sprites were removed by the asset update, so other
+generic IDs (including projectiles and collectables) still fall back to base
+design SVGs. This is a known presentation gap, not evidence that the full
+nested inventory is in use.
 
 The six chassis sheets are loaded from
 `assets/images/styles/futuristic/ships/player/` and
