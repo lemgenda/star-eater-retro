@@ -22,10 +22,10 @@ const BASE_TILES = Array.from({ length: 13 }, (_, i) => `background-layer-extens
 const STAR_TILES = Array.from({ length: 4 }, (_, i) => `paralax-layer-stars-tile0${i + 1}.webp`);
 const GAS_TILES = Array.from({ length: 4 }, (_, i) => `paralax-layer-gas-tile0${i + 1}.webp`);
 const GALAXY_TILES = [
-  'paralax-layer-glaxy-object-tile-0.webp',
   'paralax-layer-glaxy-object-tile-01.webp',
   'paralax-layer-glaxy-object-tile-02.webp',
   'paralax-layer-glaxy-object-tile-03.webp',
+  'paralax-layer-glaxy-object-tile-04.webp',
 ];
 
 export interface BackgroundTile {
