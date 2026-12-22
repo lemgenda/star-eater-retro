@@ -9,7 +9,7 @@ Canonical inventory snapshot: 2026-12-22. The manifest contains 404 files (36.57
 - All 404 files under `assets/` have exactly one manifest entry; there are no missing paths, stale paths, duplicate IDs or file-size mismatches.
 - The current `assets/images/` tree has 395 files and matches `main` byte-for-byte at the integration baseline.
 - Modern contains 74 files: 16 HUD SVGs are active, one Santa SVG is referenced, and 57 files remain under review.
-- Futuristic contains 161 files (32.63 MiB): 77 mapped to current runtime consumers and 84 still under review.
+- Futuristic contains 161 files (35.50 MiB): 77 mapped to current runtime consumers and 84 still under review.
 - 32 achievement badge icons are referenced by the statistics panel but have no recorded provenance/licence evidence.
 
 ## Runtime and style gaps
@@ -24,7 +24,7 @@ Canonical inventory snapshot: 2026-12-22. The manifest contains 404 files (36.57
 
 - Main's current image tree is canonical. No A1-only legacy backgrounds, extras or VFX files remain in the integrated image tree; main's newer image versions are preserved.
 - The two seasonal-only Futuristic collectables remain excluded from the runtime allowlist pending event rules.
-- The historical Futuristic 1.5 MiB budget is exceeded by the current 32.63 MiB folder. Owner approval or measured compression/remediation is required; do not silently delete or downsample assets.
+- The historical Futuristic 1.5 MiB budget is retired; the current folder is 35.50 MiB (77 mapped/runtime-active files account for 10.86 MiB). Owner approval or measured compression/remediation is required; do not silently delete or downsample assets.
 - 267 files have no recorded licence (`license: null`) and are flagged `needs-licence`; 141 assets are additionally marked `needs_review` for runtime disposition (57 Modern, 84 Futuristic). This is a clearance blocker, not a finding of infringement.
 
 ## Remaining work
