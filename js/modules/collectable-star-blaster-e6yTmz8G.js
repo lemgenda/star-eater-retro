@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/collectable-star-blaster-B7xu8lEA.png`,import.meta.url).href;export{e as default};

@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/collectable-shield-upgrade-CX_xRSB2.png`,import.meta.url).href;export{e as default};

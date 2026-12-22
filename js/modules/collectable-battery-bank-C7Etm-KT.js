@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/collectable-battery-bank-CjG_GH_D.png`,import.meta.url).href;export{e as default};

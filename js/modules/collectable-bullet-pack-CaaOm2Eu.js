@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/collectable-bullet-pack-CKjQc7Z5.png`,import.meta.url).href;export{e as default};

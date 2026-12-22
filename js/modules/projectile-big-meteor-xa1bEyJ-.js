@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/projectile-big-meteor-MMdU_DcN.png`,import.meta.url).href;export{e as default};
