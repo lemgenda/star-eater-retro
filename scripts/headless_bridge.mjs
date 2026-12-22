@@ -79,9 +79,13 @@ class HeadlessStarEaterSim {
     this.rng = new SeededRng(seed);
     this.role = ROLE_REWARDS[role] ? role : 'campaign';
     this.rw = ROLE_REWARDS[this.role];
+    this.isCampaign = this.role === 'campaign';
     this.stepCount = 0;
     this.score = 0;
     this.wave = this.role === 'assassin' ? 4 : this.role === 'hunter' ? 3 : 1;
+    this.level = 1;
+    this.levelStars = 0;
+    this.levelStarQuota = 6;
     this.kills = 0;
     this.starsCollected = 0;
 
@@ -93,8 +97,12 @@ class HeadlessStarEaterSim {
       angle: 0,
       angularVelocity: 0,
       bank: 0,
+      lives: 3,
+      maxLives: 3,
       hp: 1.0,
       shield: 1.0,
+      shieldActive: 0,
+      shieldCd: 0,
       fireCd: 0,
       dashCd: 0,
       invuln: 0,
@@ -122,9 +130,49 @@ class HeadlessStarEaterSim {
         vy: 0,
         hp: 1.0 + 0.15 * (wave - 1),
         fireCd: this.rng.uniform(0.5, 1.8),
+        frozen: 0,
         radius: 0.045,
       });
     }
+  }
+
+  applyPlayerHit(enemy = null, damage = 0.25) {
+    const p = this.player;
+    if (this.isCampaign) {
+      // Campaign damage.ts: Shield power-up blocks hits outright and freezes/knocks enemies.
+      if (p.shieldActive > 0) {
+        if (enemy) {
+          const dx = enemy.x - p.x;
+          const dy = enemy.y - p.y;
+          const dist = Math.hypot(dx, dy) || 1e-6;
+          enemy.x = Math.max(-ARENA_HALF, Math.min(ARENA_HALF, enemy.x + (dx / dist) * 0.22));
+          enemy.y = Math.max(-ARENA_HALF, Math.min(ARENA_HALF, enemy.y + (dy / dist) * 0.22));
+          enemy.frozen = Math.max(enemy.frozen || 0, 2.5);
+        }
+        return 0;
+      }
+      if (p.invuln > 0) return 0;
+      p.lives = Math.max(0, p.lives - 1);
+      p.hp = p.lives / p.maxLives;
+      p.invuln = 2.0;
+      // Mercy rule: clear nearby enemy projectiles on life loss.
+      this.projectiles = this.projectiles.filter(
+        (pr) => pr.friendly || Math.hypot(pr.x - p.x, pr.y - p.y) > 0.35
+      );
+      return this.rw.dmg * 1.5;
+    }
+    // Endless health-pool.ts: active shield absorbs damage; overflow hits hull.
+    if (p.invuln > 0) return 0;
+    if (p.shieldActive > 0 && p.shield > 0) {
+      const absorbed = Math.min(p.shield, damage);
+      p.shield -= absorbed;
+      const overflow = damage - absorbed;
+      if (overflow > 0) p.hp -= overflow;
+    } else {
+      p.hp -= damage;
+    }
+    p.invuln = 0.35;
+    return this.rw.dmg;
   }
 
   spawnStars(count) {
@@ -179,15 +227,33 @@ class HeadlessStarEaterSim {
     p.fireCd = Math.max(0, p.fireCd - DT);
     p.dashCd = Math.max(0, p.dashCd - DT);
     p.invuln = Math.max(0, p.invuln - DT);
+    p.shieldActive = Math.max(0, p.shieldActive - DT);
+    p.shieldCd = Math.max(0, p.shieldCd - DT);
     p.ammo = Math.min(1.0, p.ammo + 0.15 * DT);
+    if (this.isCampaign) {
+      p.shield = p.shieldActive > 0 ? p.shieldActive / 3.5 : p.shieldCd <= 0 ? 1.0 : 0.0;
+    } else if (p.shieldActive <= 0) {
+      p.shield = Math.min(1.0, p.shield + 0.12 * DT);
+    }
 
     if (dash && p.dashCd <= 0) {
-      const mag = Math.hypot(dx, dy) || 1;
-      p.vx += (dx / mag) * 0.45;
-      p.vy += (dy / mag) * 0.45;
-      p.dashCd = 1.2;
-      p.invuln = 0.2;
-      reward += this.rw.shieldUse;
+      if (this.isCampaign && p.shieldCd <= 0) {
+        // Campaign: activate timed Shield power-up (blocks hits + freezes touching enemies).
+        p.shieldActive = 3.5;
+        p.shieldCd = 8.0;
+        p.dashCd = 1.2;
+        reward += this.rw.shieldUse;
+      } else {
+        const mag = Math.hypot(dx, dy) || 1;
+        p.vx += (dx / mag) * 0.45;
+        p.vy += (dy / mag) * 0.45;
+        p.dashCd = 1.2;
+        if (!this.isCampaign && p.shield > 0.15) {
+          p.shieldActive = 1.8;
+        }
+        p.invuln = Math.max(p.invuln, 0.2);
+        reward += this.rw.shieldUse;
+      }
     }
 
     const prevStarDist =
@@ -228,26 +294,28 @@ class HeadlessStarEaterSim {
       const ex = p.x - e.x;
       const ey = p.y - e.y;
       const dist = Math.hypot(ex, ey) || 1e-6;
-      e.vx = (ex / dist) * (0.22 + 0.015 * this.wave);
-      e.vy = (ey / dist) * (0.22 + 0.015 * this.wave);
-      e.x += e.vx * DT;
-      e.y += e.vy * DT;
-      e.fireCd -= DT;
-      if (e.fireCd <= 0) {
-        this.projectiles.push({
-          x: e.x,
-          y: e.y,
-          vx: (ex / dist) * 0.65,
-          vy: (ey / dist) * 0.65,
-          friendly: false,
-          ttl: 2.2,
-        });
-        e.fireCd = Math.max(0.65, 1.6 - 0.08 * this.wave);
+      if ((e.frozen || 0) > 0) {
+        e.frozen = Math.max(0, e.frozen - DT);
+      } else {
+        e.vx = (ex / dist) * (0.22 + 0.015 * this.wave);
+        e.vy = (ey / dist) * (0.22 + 0.015 * this.wave);
+        e.x += e.vx * DT;
+        e.y += e.vy * DT;
+        e.fireCd -= DT;
+        if (e.fireCd <= 0) {
+          this.projectiles.push({
+            x: e.x,
+            y: e.y,
+            vx: (ex / dist) * 0.65,
+            vy: (ey / dist) * 0.65,
+            friendly: false,
+            ttl: 2.2,
+          });
+          e.fireCd = Math.max(0.65, 1.6 - 0.08 * this.wave);
+        }
       }
-      if (dist < e.radius + 0.035 && p.invuln <= 0) {
-        p.hp -= 0.25;
-        p.invuln = 0.4;
-        reward += this.rw.dmg;
+      if (dist < e.radius + 0.035) {
+        reward += this.applyPlayerHit(e, 0.25);
       }
       if (this.rw.safeDist !== 0) {
         reward += this.rw.safeDist * Math.min(1.0, dist);
@@ -273,11 +341,9 @@ class HeadlessStarEaterSim {
             break;
           }
         }
-      } else if (p.invuln <= 0 && Math.hypot(pr.x - p.x, pr.y - p.y) < 0.04) {
-        p.hp -= 0.2;
-        p.invuln = 0.3;
+      } else if (Math.hypot(pr.x - p.x, pr.y - p.y) < 0.04) {
+        reward += this.applyPlayerHit(null, 0.2);
         hit = true;
-        reward += this.rw.dmg;
       }
       if (!hit) nextProj.push(pr);
     }
@@ -301,6 +367,7 @@ class HeadlessStarEaterSim {
     for (const s of this.stars) {
       if (Math.hypot(p.x - s.x, p.y - s.y) < s.radius + 0.04) {
         this.starsCollected += 1;
+        this.levelStars += 1;
         this.score += 50;
         reward += this.rw.star;
       } else {
@@ -312,13 +379,23 @@ class HeadlessStarEaterSim {
       this.spawnStars(3);
     }
 
-    if (this.enemies.length === 0) {
+    if (this.isCampaign && this.levelStars >= this.levelStarQuota) {
+      this.level += 1;
+      this.wave = this.level;
+      this.levelStars = 0;
+      this.levelStarQuota = 6 + 2 * (this.level - 1);
+      reward += 3.0;
+      this.enemies = [];
+      this.projectiles = [];
+      this.spawnWave(this.wave);
+      this.spawnStars(4);
+    } else if (this.enemies.length === 0) {
       this.wave += 1;
       reward += 2.0;
       this.spawnWave(this.wave);
     }
 
-    const terminated = p.hp <= 0;
+    const terminated = this.isCampaign ? p.lives <= 0 : p.hp <= 0;
     if (terminated) {
       reward -= 2.0;
     }
