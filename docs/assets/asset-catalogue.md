@@ -587,7 +587,6 @@ The following files are present in the merged repository tree. Their measured by
 | `assets/images/styles/modern/hud/hud-top-star.svg` | not measured | 0.7 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/hud/hud.scss` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
 
-
 ## Newly reconciled assets (2026-12-22)
 
 The following files were added to the inventory from the current `main` tree. Their technical metadata and licensing remain flagged for owner verification.
@@ -665,7 +664,6 @@ The following files were added to the inventory from the current `main` tree. Th
 | `assets/images/styles/modern/ships/shooter.svg` | not measured | 0.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/ships/skull-reaper.svg` | not measured | 0.7 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/ships/the-machine.svg` | not measured | 3.3 KiB | Not recorded | needs_review | needs-licence |
-
 
 ## Reconciled assets (2026-12-22)
 
