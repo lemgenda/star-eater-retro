@@ -193,6 +193,11 @@ export const PATCHES: Readonly<Record<SoundId, readonly Patch[]>> = {
     tone('sine', 144, 520, 0.44, 0.1, 'bandpass', 700),
     noise(0.2, 0.07, 'lowpass', 360),
   ],
+  'boss-warp': [
+    tone('square', 880, 440, 0.18, 0.12, 'bandpass', 1400),
+    tone('sine', 440, 1320, 0.28, 0.13, 'highpass', 700),
+    tone('triangle', 1320, 880, 0.2, 0.09, 'lowpass', 1800),
+  ],
   'boss-phase': [
     tone('sawtooth', 220, 52, 0.62, 0.2, 'lowpass', 600),
     noise(0.42, 0.15, 'lowpass', 300),
