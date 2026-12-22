@@ -172,6 +172,7 @@ body:not(.reduced-motion) .star-layer-mid::before {
 
 .futuristic-tile-base {
   z-index: 0;
+  filter: brightness(0.3) saturate(0.7);
 }
 
 .futuristic-tile-layer {
@@ -180,17 +181,20 @@ body:not(.reduced-motion) .star-layer-mid::before {
 }
 
 .futuristic-tile-stars {
-  opacity: 0.85;
+  opacity: 0.32;
+  filter: brightness(0.5);
   transform: translate3d(calc(var(--px) * -5px), calc(var(--py) * -5px), 0);
 }
 
 .futuristic-tile-gas {
-  opacity: 0.82;
+  opacity: 0.3;
+  filter: brightness(0.42);
   transform: translate3d(calc(var(--px) * -13px), calc(var(--py) * -13px), 0);
 }
 
 .futuristic-tile-galaxy {
-  opacity: 0.96;
+  opacity: 0.34;
+  filter: brightness(0.45);
   transform: translate3d(calc(var(--px) * -25px), calc(var(--py) * -25px), 0);
 }
 
@@ -200,7 +204,8 @@ body:not(.reduced-motion) .star-layer-mid::before {
   inset: -2%;
   background-repeat: no-repeat;
   background-size: 300% 300%;
-  opacity: 0.95;
+  opacity: 0.34;
+  filter: brightness(0.45);
   transform: translate3d(calc(var(--px) * -25px), calc(var(--py) * -25px), 0);
   will-change: transform;
 }
@@ -344,10 +349,5 @@ body.reduced-motion .futuristic-tile-object {
 body[data-style="modern"] .nebula,
 body[data-style="modern"] .star-layer { display: none; }
 body[data-style="modern"] .modern-background { display: block; }
-.futuristic-tile-base { filter: brightness(.3) saturate(.7); }
-.futuristic-tile-stars { opacity: .32; filter: brightness(.5); }
-.futuristic-tile-gas { opacity: .3; filter: brightness(.42); }
-.futuristic-tile-galaxy,
-.futuristic-tile-object { opacity: .34; filter: brightness(.45); }
 body.reduced-motion .modern-tile-layer,
 body.reduced-motion .modern-tile-object { transform: none; }
