@@ -24,7 +24,7 @@ describe('Modern style asset paths', () => {
       expect(scss).toContain(`"${icon}"`);
       expect(existsSync(join(ICON_DIR, icon))).toBe(true);
     }
-    const urls = [...css.matchAll(/url\("([^\"]+)"\)/gu)].map((match) => match[1] ?? '');
+    const urls = [...css.matchAll(/url\("([^"]+)"\)/gu)].map((match) => match[1] ?? '');
     expect(urls).toHaveLength(30);
     for (const url of urls) expect(existsSync(join(ICON_DIR, decodeURIComponent(url)))).toBe(true);
   });
