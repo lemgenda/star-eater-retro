@@ -4,7 +4,7 @@
 
 Stage 0 of `docs/modular-ship-prompt-pack.md`, taken on 2026-12-13 at
 v0.38.2, and kept current since. The manifest below is the current
-inventory snapshot (updated 2026-12-20).
+inventory snapshot (updated 2026-12-22).
 
 ## Files
 
@@ -33,68 +33,63 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-479 files, 37.07 MiB (files under `assets/`; the sandbox ship sheets are
+514 files, 41.74 MiB (files under `assets/`; the sandbox ship sheets are
 maintained separately).
 
 | Category | Files | Notes |
 | --- | ---: | --- |
-| Sound effects | 75 | |
-| Enemies | 64 | |
-| Collectibles | 52 | |
-| Menus and modals | 42 | |
-| HUD and gameplay UI | 25 | |
-| Bosses | 23 | |
-| Enemy weapons | 21 | |
-| Player weapons | 13 | |
-| Animation and particle definitions | 14 | |
-| Player ship | 12 | |
-| Backgrounds and environments | 11 | |
-| Fonts | 9 | |
-| Explosions and impacts | 6 | |
+| Animation and Particle Definitions | 19 | |
+| Backgrounds and Environments | 79 | |
+| Bosses | 13 | |
 | Branding | 4 | |
-| Projectiles | 4 | |
+| Collectibles | 75 | |
+| Enemies | 32 | |
+| Enemy Weapons | 15 | |
+| Explosions and Impacts | 6 | |
+| Fonts | 9 | |
+| HUD and Gameplay UI | 91 | |
+| Menus and Modals | 42 | |
+| Player Ship | 21 | |
+| Player Weapons | 13 | |
+| Projectiles | 20 | |
+| Sound Effects | 75 | |
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 236 | Loaded and shown or played |
-| needs_review | 104 | Runtime use not yet verified, including the legacy Modern WebP pack |
-| referenced | 32 | See the manifest |
-| unused | 2 | See the manifest |
-| duplicate | 1 | Exact duplicate content; retained pending owner review |
+| active | 213 | |
+| unused | 2 | |
+| referenced | 79 | |
+| duplicate | 1 | |
+| needs_review | 219 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 206 | Owner verification required |
-| project-owned | 116 | See the manifest |
-| CC-BY-4.0 | 44 | See the manifest |
-| OFL-1.1 | 9 | See the manifest |
+| Not recorded | 400 | |
+| OFL-1.1 | 9 | |
+| project-owned | 61 | |
+| CC-BY-4.0 | 44 | |
 
-The manifest marks all 325 files with unrecorded provenance/licensing
+The manifest marks all files with unrecorded provenance/licensing
 as `needs-licence`. This is a clearance status, not a finding that the
 files infringe anyone's rights. See `asset-licensing.md` for the
 separate owner actions.
 
 ## Style Art
 
-`assets/images/styles/retro/` still contains a legacy project-generated PNG
-pixel-art sprite set. The current Retro contract is canvas-drawn pixel art for
-ships, objects and effects, with the HUD drawn on canvas as much as possible;
-remaining runtime references to this raster pack must be audited.
+`assets/images/styles/retro/` now contains its authored 8-bit background tile set, four parallax star layers, four gas layers, four galaxy-object layers and two 3×3 spawnable-object atlases. Retro ships, objects and effects remain governed by the canvas-drawn pixel-art renderer.\n\n`assets/images/styles/modern/` now contains dedicated HUD action SVGs, ship SVGs, CSS/SCSS icon definitions, black-background parallax tiles and two galaxy-object atlases. The Modern compositor consumes its authored background assets through the six-cell parallax renderer. The full SVG/CSS-only world-renderer contract remains an open A1 task.
 
-`assets/images/styles/modern/` contains 32 legacy WebP sprites still mapped by
-the generic registry. The current Modern contract permits Iconify SVG or pure
-CSS only, with no additional raster images. Replacing these runtime references
-is an open A1 style-contract task.
-
-`assets/images/styles/futuristic/` now contains 108 nested images: 17
-backgrounds, 8 extras, 9 HUD images, boss and enemy art, player/Xmas ship
-art, and VFX. Twenty-one boss/enemy sprites (five bosses and 16 enemy
-variants) are mapped to game-data logical IDs; six player/Xmas chassis
-sheets are loaded by production and sandbox. The remaining 81 nested images
-are not yet integrated. The old 49 top-level Futuristic logical-ID sprites
-were removed by the asset update, so other generic IDs (including projectiles
-and collectables) still fall back to base design SVGs. This is a known
-presentation gap, not evidence that the full nested inventory is in use.
+`assets/images/styles/futuristic/` now contains 192 files, including 30
+prepared icon-button WebPs and their stylesheet, backgrounds, HUD atlases,
+boss/enemy art, player/Xmas ship art and VFX. Twenty-one boss/enemy sprites
+(five bosses and 16 enemy variants) are mapped to game-data logical IDs; six
+player/Xmas chassis sheets are loaded by production and sandbox. The new
+icon-button CSS maps all 15 normal/hover pairs, including Sandbox, but the
+actual UI control wiring and browser visual review remain separate checks.
+Many VFX and atlas assets are still not integrated. The old 49 top-level
+Futuristic logical-ID sprites were removed by the asset update, so other
+generic IDs (including projectiles and collectables) still fall back to base
+design SVGs. This is a known presentation gap, not evidence that the full
+nested inventory is in use.
 
 The six chassis sheets are loaded from
 `assets/images/styles/futuristic/ships/player/` and

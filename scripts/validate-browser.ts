@@ -426,6 +426,20 @@ async function sandbox(browser: Browser): Promise<void> {
         input.dispatchEvent(new Event('input', { bubbles: true }));
       }, value);
     };
+    const centerSandboxShip = async (): Promise<void> => page.evaluate(() => {
+      const debug = (window as unknown as {
+        __sandboxBeamPreviewDebug?: { ship: { x: number; y: number; vx: number; vy: number; angle: number; angVel: number; bank: number } };
+      }).__sandboxBeamPreviewDebug;
+      const arena = document.getElementById('arena');
+      if (debug === undefined || arena === null) throw new Error('Sandbox ship-centering fixture is unavailable');
+      debug.ship.x = arena.clientWidth / 2;
+      debug.ship.y = arena.clientHeight / 2;
+      debug.ship.vx = 0;
+      debug.ship.vy = 0;
+      debug.ship.angle = -Math.PI / 2;
+      debug.ship.angVel = 0;
+      debug.ship.bank = 0;
+    });
     const compareProductionFixture = async (style: 'retro' | 'modern' | 'futuristic', rank: number): Promise<void> => {
       const fixture = productionShipFixtures.get(style + '|' + String(rank));
       if (fixture === undefined) {
@@ -509,8 +523,9 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.keyboard.down('KeyW');
     await page.keyboard.down('AltLeft');
     await page.keyboard.down('Space');
-    for (const rank of [1, 5, 10]) {
+    for (const rank of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
       await compareProductionFixture('futuristic', rank);
+      await centerSandboxShip();
       await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-rank-' + String(rank) + '.png') });
     }
     await page.keyboard.up('Space');
@@ -539,8 +554,10 @@ async function sandbox(browser: Browser): Promise<void> {
     }
     const previewDebug = (): Promise<void> => page.evaluate(() => {
       const debug = (window as unknown as { __sandboxBeamPreviewDebug: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
-      debug.ship.x = (window.innerWidth - 365) / 2;
-      debug.ship.y = window.innerHeight / 2;
+      const arena = document.getElementById('arena');
+      if (arena === null) throw new Error('Sandbox arena is unavailable');
+      debug.ship.x = arena.clientWidth / 2;
+      debug.ship.y = arena.clientHeight / 2;
       debug.ship.angle = -Math.PI / 2;
       debug.ship.vx = 0;
       debug.ship.vy = 0;
@@ -627,6 +644,7 @@ async function sandbox(browser: Browser): Promise<void> {
 
     check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
     check(await hidden('hullColorRow') && await hidden('decalColorRow'), 'Futuristic 3D must hide editable hull and decal colours.');
+    await previewDebug();
     await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-hunter.png') });
 
     // Each fixed Futuristic chassis owns its own orientation and mapper settings.
@@ -752,6 +770,16 @@ async function sandbox(browser: Browser): Promise<void> {
         await setRange('mountEmitterX', original.emitterX);
         await setRange('mountTipX', original.tipX);
       }
+      // Reset the live preview to the actual arena centre before visual capture;
+      // prior movement/beam probes must not leave the next chassis clipped at an edge.
+      await previewDebug();
+      const previewPosition = await page.evaluate(() => {
+        const ship = (window as unknown as { __sandboxBeamPreviewDebug: BeamPreviewDebug }).__sandboxBeamPreviewDebug.ship;
+        const arena = document.getElementById('arena');
+        if (arena === null) throw new Error('Sandbox arena is unavailable');
+        return { dx: Math.abs(ship.x - arena.clientWidth / 2), dy: Math.abs(ship.y - arena.clientHeight / 2) };
+      });
+      check(previewPosition.dx < 1 && previewPosition.dy < 1, `${preset} preview ship should be centred before visual capture.`);
       await page.screenshot({ path: join(SHOTS, `sandbox-futuristic-${preset}.png`) });
       if (preset === 'comet') await captureMobile('sandbox-futuristic-comet-mobile.png');
 
@@ -990,10 +1018,12 @@ async function sandbox(browser: Browser): Promise<void> {
     let modernSvg = await readModernSvg();
     check(modernSvg.path.includes('35.4'), 'Modern rank 1 should render the rank-1 hull span.');
     check(modernSvg.markup.includes('#112233') && modernSvg.markup.includes('#445566'), 'Modern SVG should apply independent hull and decal colours.');
+    await centerSandboxShip();
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-1.png') });
 
     await compareProductionFixture('modern', 5);
     await openAccordion('1. Style, Colors & 0G Physics');
+    await centerSandboxShip();
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-5.png') });
 
     await page.locator('#hullColor').fill('#223344');
@@ -1004,6 +1034,7 @@ async function sandbox(browser: Browser): Promise<void> {
     modernSvg = await readModernSvg();
     check(modernSvg.path.includes('48'), 'Modern rank 10 should render the maximum hull span.');
     check(modernSvg.markup.includes('#223344') && modernSvg.markup.includes('#667788'), 'Rapid hull/decal colour changes should update the live SVG.');
+    await centerSandboxShip();
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-10.png') });
     await page.keyboard.up('Space');
     await page.keyboard.up('AltLeft');
@@ -1050,6 +1081,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.keyboard.down('Space');
     for (const rank of [1, 5, 10]) {
       await compareProductionFixture('retro', rank);
+      await centerSandboxShip();
       await page.screenshot({ path: join(SHOTS, 'sandbox-retro-rank-' + String(rank) + '.png') });
     }
     await page.keyboard.up('Space');
@@ -1190,7 +1222,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   const label = `index.html (${locale})`;
   const contexts: BrowserContext[] = [
     await browser.newContext({ locale, viewport: { width: 1280, height: 800 } }),
-    await browser.newContext({ locale, viewport: { width: 1280, height: 800 }, bypassCSP: true, reducedMotion: 'reduce' }),
+    await browser.newContext({ locale, viewport: { width: 1280, height: 800 }, bypassCSP: true, reducedMotion: 'no-preference' }),
   ];
   const [play, axe] = contexts;
   if (play === undefined || axe === undefined) throw new Error('Browser contexts did not open.');
@@ -1251,6 +1283,116 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     }
     await page.click('#intro-start');
     await page.waitForTimeout(1800);
+
+    // Verify the live production background compositor, not only the DOM
+    // structure: every active tile image must decode, parallax speeds and
+    // direction must be ordered correctly, and reduced motion must stop drift.
+    const backgroundAudit = await page.evaluate(async (activeStyle) => {
+      const failures: string[] = [];
+      const root = document.querySelector<HTMLElement>('.starfield');
+      if (root === null) return { failures: ['the live starfield root is missing'], decodedCount: 0, tileCount: 0 };
+      const styles = ['retro', 'modern', 'futuristic'] as const;
+      const active = root.querySelector<HTMLElement>(`.${activeStyle}-background`);
+      if (active === null || getComputedStyle(active).display === 'none') {
+        failures.push(activeStyle + ' background compositor is not visible');
+      }
+      for (const style of styles) {
+        const element = root.querySelector<HTMLElement>(`.${style}-background`);
+        if (element === null) failures.push(style + ' background compositor is missing');
+        else if (style !== activeStyle && getComputedStyle(element).display !== 'none') {
+          failures.push(style + ' background is visible while ' + activeStyle + ' is active');
+        }
+      }
+      const tiles = [...(active?.querySelectorAll<HTMLElement>(`.${activeStyle}-tile`) ?? [])];
+      if (tiles.length !== 6) failures.push(activeStyle + ' must render exactly six background tile cells; found ' + String(tiles.length));
+      const layerClasses = ['base', 'stars', 'gas', 'galaxy', 'object'] as const;
+      const urls = new Set<string>();
+      let gasCount = 0;
+      let galaxyCount = 0;
+      let objectCount = 0;
+      for (const [index, tile] of tiles.entries()) {
+        for (const layer of layerClasses) {
+          const element = tile.querySelector<HTMLElement>(`.${activeStyle}-tile-${layer}`);
+          if (element === null) {
+            failures.push(activeStyle + ' tile ' + String(index + 1) + ' is missing ' + layer);
+            continue;
+          }
+          if (element.hidden || getComputedStyle(element).display === 'none') continue;
+          if (layer === 'gas') gasCount += 1;
+          if (layer === 'galaxy') galaxyCount += 1;
+          if (layer === 'object') objectCount += 1;
+          const image = getComputedStyle(element).backgroundImage;
+          if (image === 'none') {
+            failures.push(activeStyle + ' tile ' + String(index + 1) + ' has no ' + layer + ' image');
+            continue;
+          }
+          for (const match of image.matchAll(/url\(["']?(.*?)["']?\)/gu)) {
+            const raw = match[1];
+            if (raw !== undefined) urls.add(new URL(raw, location.href).href);
+          }
+        }
+      }
+      if (gasCount === 0) failures.push(activeStyle + ' has no visible gas layer');
+      if (galaxyCount === 0) failures.push(activeStyle + ' has no visible galaxy layer');
+      if (objectCount === 0) failures.push(activeStyle + ' has no visible galaxy-object layer');
+
+      const decoded: string[] = [];
+      for (const url of urls) {
+        try {
+          const response = await fetch(url);
+          if (!response.ok) throw new Error('HTTP ' + String(response.status));
+          const bitmap = await createImageBitmap(await response.blob());
+          if (bitmap.width < 1 || bitmap.height < 1) throw new Error('zero-sized decoded image');
+          bitmap.close();
+          decoded.push(url);
+        } catch (error) {
+          failures.push(activeStyle + ' background image failed to decode: ' + url + ' (' + String(error) + ')');
+        }
+      }
+      if (decoded.length === 0) failures.push(activeStyle + ' did not decode any background images');
+
+      root.style.setProperty('--px', '0.4');
+      root.style.setProperty('--py', '0.3');
+      const matrixFor = (layer: string): DOMMatrixReadOnly | null => {
+        const elements = active?.querySelectorAll<HTMLElement>('.' + activeStyle + '-tile-' + layer) ?? [];
+        const element = [...elements].find((candidate) =>
+          !candidate.hidden && getComputedStyle(candidate).display !== 'none',
+        );
+        if (element === undefined) return null;
+        const transform = getComputedStyle(element).transform;
+        return transform === 'none' ? null : new DOMMatrixReadOnly(transform);
+      };
+      const star = matrixFor('stars');
+      const gas = matrixFor('gas');
+      const galaxy = matrixFor('galaxy');
+      const magnitude = (matrix: DOMMatrixReadOnly | null): number => matrix === null ? -1 : Math.hypot(matrix.m41, matrix.m42);
+      if (star === null || gas === null || galaxy === null) {
+        failures.push(activeStyle + ' parallax layers must all have active transforms');
+      } else {
+        if (!(star.m41 < 0 && star.m42 < 0 && gas.m41 < 0 && gas.m42 < 0 && galaxy.m41 < 0 && galaxy.m42 < 0)) {
+          failures.push(activeStyle + ' parallax layers must move opposite positive player movement');
+        }
+        if (!(magnitude(star) < magnitude(gas) && magnitude(gas) < magnitude(galaxy))) {
+          failures.push(activeStyle + ' parallax speed order must be stars < gas < galaxy');
+        }
+      }
+      root.style.removeProperty('--px');
+      root.style.removeProperty('--py');
+
+      document.body.classList.add('reduced-motion');
+      const reduced = ['stars', 'gas', 'galaxy', 'object'].map((layer) => {
+        const element = active?.querySelector<HTMLElement>(`.${activeStyle}-tile-${layer}`);
+        return element === null || element === undefined || element.hidden
+          ? true
+          : getComputedStyle(element).transform === 'none';
+      });
+      if (reduced.some((stopped) => !stopped)) failures.push(activeStyle + ' parallax must stop when reduced-motion is active');
+      document.body.classList.remove('reduced-motion');
+      return { failures, decodedCount: decoded.length, tileCount: tiles.length };
+    }, style);
+    for (const failure of backgroundAudit.failures) problems.push(label + ': background audit: ' + failure);
+    await page.screenshot({ path: join(SHOTS, label + '-production-background-' + style + '-desktop.png') });
+
     if (style === 'futuristic') {
       const retry = await page.evaluate(() => {
         const state = window as unknown as { __futuristicDecodeAttempts?: number; __futuristicDecodeFirstFailed?: boolean };
@@ -1258,7 +1400,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       });
       if (!retry.failed || retry.attempts < 2) problems.push(label + ': production Futuristic player sheet should retry after one transient decode failure (attempts=' + String(retry.attempts) + ').');
     }
-    // Freeze the run and render deterministic live-world fixtures at three
+    // Freeze the run and render deterministic live-world fixtures at all ten
     // mastery ranks; these exercise the production presenter stack, not a
     // screenshot-only mock of the ship.
     await page.evaluate(() => {
@@ -1268,7 +1410,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     });
     const rankFrames: string[] = [];
     const layerFrames: string[] = [];
-    for (const rank of [1, 5, 10]) {
+    for (const rank of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
       await page.evaluate((fixtureRank) => {
         const api = (window as unknown as { __STAR_EATER_TEST__?: { applyFixture: (rank: number) => void } }).__STAR_EATER_TEST__;
         if (api === undefined) throw new Error('Browser-test state fixture API is unavailable');

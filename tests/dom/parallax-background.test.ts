@@ -4,7 +4,7 @@
  * The Futuristic parallax compositor owns six tile cells and refreshes the
  * generated layout when the simulation enters a new level.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { World } from '../../js/modules/world/types.ts';
 import { Parallax } from '../../js/modules/ui/parallax.ts';
 
@@ -18,6 +18,55 @@ describe('Futuristic parallax compositor', () => {
     expect(root.querySelectorAll('.futuristic-tile-stars')).toHaveLength(6);
     expect(root.querySelectorAll('.futuristic-tile-object')).toHaveLength(6);
     expect(root.dataset['backgroundLevel']).toBe('0');
+  });
+
+  it('provides six Retro WebP tile cells with independent star, gas, galaxy and object layers', () => {
+    document.body.dataset['style'] = 'retro';
+    const root = document.createElement('div');
+    const parallax = new Parallax(root);
+    expect(root.querySelectorAll('.retro-tile')).toHaveLength(6);
+    expect(root.querySelectorAll('.retro-tile-base')).toHaveLength(6);
+    expect(root.querySelectorAll('.retro-tile-stars')).toHaveLength(6);
+    expect(root.querySelectorAll('.retro-tile-gas')).toHaveLength(6);
+    expect(root.querySelectorAll('.retro-tile-galaxy')).toHaveLength(6);
+    expect(root.querySelectorAll('.retro-tile-object')).toHaveLength(6);
+    expect(root.querySelector('.star-layer-far')).toBeNull();
+    expect(parallax).toBeInstanceOf(Parallax);
+    delete document.body.dataset['style'];
+  });
+
+  it('provides six Modern WebP tile cells alongside the Retro tile compositor', () => {
+    document.body.dataset['style'] = 'modern';
+    const root = document.createElement('div');
+    const parallax = new Parallax(root);
+    expect(root.querySelectorAll('.modern-tile')).toHaveLength(6);
+    expect(root.querySelectorAll('.modern-tile-base')).toHaveLength(6);
+    expect(root.querySelectorAll('.modern-tile-stars')).toHaveLength(6);
+    expect(root.querySelectorAll('.modern-tile-gas')).toHaveLength(6);
+    expect(root.querySelectorAll('.modern-tile-galaxy')).toHaveLength(6);
+    expect(root.querySelectorAll('.modern-tile-object')).toHaveLength(6);
+    expect(root.querySelector('.star-layer-far')).toBeNull();
+    expect(parallax).toBeInstanceOf(Parallax);
+    delete document.body.dataset['style'];
+  });
+
+  it('guarantees visible gas, galaxy and object layers in Retro and Modern even when random picks omit every cell', () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0.99);
+    try {
+      for (const style of ['retro', 'modern'] as const) {
+        document.body.dataset['style'] = style;
+        const root = document.createElement('div');
+        new Parallax(root);
+        for (const layer of ['gas', 'galaxy', 'object'] as const) {
+          const visible = [...root.querySelectorAll<HTMLElement>(`.${style}-tile-${layer}`)]
+            .filter((element) => !element.hidden);
+          expect(visible.length, `${style} should retain at least one visible ${layer} cell`).toBeGreaterThan(0);
+        }
+      }
+    } finally {
+      random.mockRestore();
+      delete document.body.dataset['style'];
+    }
   });
 
   it('regenerates the composition on level changes and updates parallax offsets', () => {

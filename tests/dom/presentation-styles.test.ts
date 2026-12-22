@@ -66,12 +66,13 @@ describe('asset registry', () => {
     // Loads every sprite module of every style: 1.2 s alone, up to 6.2 s under coverage on a loaded machine.
   }, 30_000);
 
-  it('keeps Retro generic art complete and treats nested Futuristic art as a separate asset family', () => {
+  it('keeps Retro on its procedural pixel renderer and treats nested Futuristic art as a separate asset family', () => {
     const base = new Set(assetRegistry.ids());
     const drawn = [...base].filter((id) => !id.startsWith('achievement-'));
     const retro = assetRegistry.ownIds('retro');
     expect(retro.filter((id) => !base.has(id)), 'retro stray ids').toEqual([]);
-    expect([...retro].sort()).toEqual(drawn.sort());
+    // Retro no longer ships generic PNG sprites: its gameplay art is drawn procedurally on the pixel grid.
+    expect(retro).toEqual([]);
 
     // Nested boss/enemy WebP files are mapped onto the logical IDs consumed
     // by data/*.json. Other nested VFX, chassis, background, HUD and extras
@@ -83,7 +84,12 @@ describe('asset registry', () => {
     });
     const futuristicFiles = nestedFiles(futuristicRoot);
     expect(futuristicFiles.length).toBeGreaterThan(0);
-    expect(futuristicFiles.every((path) => /\.(?:png|jpe?g|webp)$/iu.test(path))).toBe(true);
+    const imageFiles = futuristicFiles.filter((path) => /\.(?:png|jpe?g|webp)$/iu.test(path));
+    const sourceFiles = futuristicFiles.filter((path) => !/\.(?:png|jpe?g|webp)$/iu.test(path));
+    expect(imageFiles).toHaveLength(191);
+    expect(sourceFiles.map((path) => path.slice(futuristicRoot.length + 1))).toEqual([
+      'hud/icon-buttons/icon-buttons.css',
+    ]);
     const futuristic = assetRegistry.ownIds('futuristic');
     const bossAndEnemyIds = drawn.filter((id) => id.startsWith('boss-') || id.startsWith('enemy-'));
     expect([...futuristic].sort()).toEqual(bossAndEnemyIds.sort());

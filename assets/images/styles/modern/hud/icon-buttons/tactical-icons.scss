@@ -1,0 +1,40 @@
+// Modern HUD icon masks. SVGs are the single source of icon geometry.
+$modern-hud-icons: (
+  profile: "PROFILE.svg",
+  hangar: "HANGAR.svg",
+  log-in: "LOG IN.svg",
+  log-out: "LOG OUT.svg",
+  register: "REGISTER.svg",
+  game-settings: "GAME SETTINGS.svg",
+  admin-settings: "ADMIN SETTINGS.svg",
+  game-tips: "GAME TIPS.svg",
+  game-manual: "GAME MANUAL.svg",
+  game-specs: "GAME SPECS.svg",
+  reset: "RESET.svg",
+  reply: "REPLY.svg",
+  close: "CLOSE.svg",
+  finish-game: "FINISH GAME.svg",
+  sandbox: "SANDBOX.svg"
+);
+
+.tactical-icon {
+  display: inline-block;
+  inline-size: var(--icon-size, 24px);
+  block-size: var(--icon-size, 24px);
+  flex-shrink: 0;
+  vertical-align: middle;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+@each $name, $file in $modern-hud-icons {
+  .icon-#{$name} {
+    -webkit-mask-image: url("./#{$file}");
+    mask-image: url("./#{$file}");
+  }
+}
