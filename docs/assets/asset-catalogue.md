@@ -6,7 +6,7 @@ The manifest is authoritative for machine-readable dimensions, frame count and t
 
 Generated from `asset-manifest.json` on 2026-12-20. This file-level inventory is not a runtime coverage claim. Sizes are current Git-tree byte sizes; dimensions and animation metadata are shown only where measured.
 
-**479 files | 37.07 MiB total.**
+**404 files | 36.57 MiB total.**
 
 ## Animation And Particle Definitions
 
