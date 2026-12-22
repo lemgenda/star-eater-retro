@@ -6,6 +6,17 @@
  */
 import type { World } from '../world/types.ts';
 
+const RETRO_ASSETS = import.meta.glob<string>(
+  '../../../assets/images/styles/retro/background/**/*.webp',
+  { query: '?url', import: 'default', eager: true },
+);
+const RETRO_URL_BY_NAME = new Map(Object.entries(RETRO_ASSETS).map(([path, url]) => [path.slice(path.lastIndexOf('/') + 1), url]));
+const RETRO_BASE_TILES = Array.from({ length: 12 }, (_, i) => `background-layer-extension-tile-${String(i + 1).padStart(2, '0')}.webp`);
+const RETRO_STAR_TILES = Array.from({ length: 4 }, (_, i) => `parallax_stars_0${i + 1}.webp`);
+const RETRO_GAS_TILES = Array.from({ length: 4 }, (_, i) => `parallax_gas_0${i + 1}.webp`);
+const RETRO_GALAXY_TILES = Array.from({ length: 4 }, (_, i) => `parallax_galaxy_objects_0${i + 1}.webp`);
+const RETRO_OBJECT_ATLASES = ['galaxy-objects-retro-sheet-01.webp', 'galaxy-objects-retro-sheet-02.webp'] as const;
+
 const MODERN_ASSETS = import.meta.glob<string>(
   '../../../assets/images/styles/modern/background/**/*.webp',
   { query: '?url', import: 'default', eager: true },
@@ -101,6 +112,7 @@ function layer(className: string): HTMLDivElement {
 
 export class Parallax {
   readonly #root: HTMLElement;
+  readonly #retroTiles: readonly { readonly base: HTMLDivElement; readonly stars: HTMLDivElement; readonly gas: HTMLDivElement; readonly galaxy: HTMLDivElement; readonly object: HTMLDivElement }[];
   readonly #modernTiles: readonly { readonly base: HTMLDivElement; readonly stars: HTMLDivElement; readonly gas: HTMLDivElement; readonly galaxy: HTMLDivElement; readonly object: HTMLDivElement }[];
   readonly #tiles: readonly {
     readonly base: HTMLDivElement;
@@ -131,6 +143,21 @@ export class Parallax {
     background.append(grid);
     this.#root.append(background);
     this.#tiles = tiles;
+    const retroBackground = layer('retro-background');
+    const retroGrid = layer('retro-tile-grid');
+    this.#retroTiles = Array.from({ length: 6 }, () => {
+      const tile = layer('retro-tile');
+      const base = layer('retro-tile-base');
+      const stars = layer('retro-tile-layer retro-tile-stars');
+      const gas = layer('retro-tile-layer retro-tile-gas');
+      const galaxy = layer('retro-tile-layer retro-tile-galaxy');
+      const object = layer('retro-tile-object');
+      tile.append(base, stars, gas, galaxy, object);
+      retroGrid.append(tile);
+      return { base, stars, gas, galaxy, object };
+    });
+    retroBackground.append(retroGrid);
+    this.#root.append(retroBackground);
     const modernBackground = layer('modern-background');
     const modernGrid = layer('modern-tile-grid');
     this.#modernTiles = Array.from({ length: 6 }, () => {
@@ -160,6 +187,32 @@ export class Parallax {
     this.#y = y;
     this.#root.style.setProperty('--px', x.toFixed(3));
     this.#root.style.setProperty('--py', y.toFixed(3));
+  }
+
+  #renderRetroLevel(): void {
+    const pick = <T,>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)] as T;
+    const url = (name: string): string => {
+      const found = RETRO_URL_BY_NAME.get(name);
+      if (found === undefined) throw new Error(`Missing Retro background asset: ${name}`);
+      return found;
+    };
+    const bases = shuffled(RETRO_BASE_TILES, Math.random).slice(0, 6);
+    for (let i = 0; i < this.#retroTiles.length; i++) {
+      const tile = this.#retroTiles[i];
+      const base = bases[i];
+      if (tile === undefined || base === undefined) continue;
+      const gasName = Math.random() < 0.65 ? pick(RETRO_GAS_TILES) : null;
+      const galaxyName = Math.random() < 0.5 ? pick(RETRO_GALAXY_TILES) : null;
+      tile.base.style.backgroundImage = `url("${url(base)}")`;
+      tile.stars.style.backgroundImage = `url("${url(pick(RETRO_STAR_TILES))}")`;
+      tile.gas.style.backgroundImage = gasName === null ? 'none' : `url("${url(gasName)}")`;
+      tile.galaxy.style.backgroundImage = galaxyName === null ? 'none' : `url("${url(galaxyName)}")`;
+      tile.object.style.backgroundImage = galaxyName === null ? 'none' : `url("${url(pick(RETRO_OBJECT_ATLASES))}")`;
+      tile.object.style.backgroundPosition = `${Math.floor(Math.random() * 3) * 50}% ${Math.floor(Math.random() * 3) * 50}%`;
+      tile.gas.hidden = gasName === null;
+      tile.galaxy.hidden = galaxyName === null;
+      tile.object.hidden = galaxyName === null;
+    }
   }
 
   #renderModernLevel(): void {
@@ -192,6 +245,7 @@ export class Parallax {
   #renderLevel(level: number): void {
     this.#level = level;
     this.#root.dataset['backgroundLevel'] = String(level);
+    this.#renderRetroLevel();
     this.#renderModernLevel();
     const layout = generateBackgroundLayout();
     for (let i = 0; i < this.#tiles.length; i++) {
