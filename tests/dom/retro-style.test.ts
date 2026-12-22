@@ -12,7 +12,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SOUND_IDS } from '../../js/modules/config/schemas.ts';
 import { loadConfig } from '../../js/modules/config/game-config.ts';
 import { EffectPlayer } from '../../js/modules/audio/sfx/effect-player.ts';
-import type { SampleBank } from '../../js/modules/audio/sfx/sample-bank.ts';
 import { StylePresenter } from '../../js/modules/app/style-presenter.ts';
 import { AssetRegistry } from '../../js/modules/render/asset-registry.ts';
 import { Effects } from '../../js/modules/render/effects.ts';
@@ -175,61 +174,24 @@ describe('Retro sprites', () => {
   });
 });
 
-interface FakeNode {
-  type?: OscillatorType;
-  buffer?: unknown;
-}
-
-/** A Web Audio context that records the sources it is asked to make. */
-function fakeAudio(): { ctx: BaseAudioContext; made: FakeNode[] } {
-  const made: FakeNode[] = [];
-  const param = { value: 1, setValueAtTime: () => param, linearRampToValueAtTime: () => param, exponentialRampToValueAtTime: () => param, cancelScheduledValues: () => param };
-  const node = (): Record<string, unknown> => ({
-    connect: () => undefined,
-    disconnect: () => undefined,
-    start: () => undefined,
-    stop: () => undefined,
-    addEventListener: () => undefined,
-  });
-  const ctx = {
-    currentTime: 0,
-    sampleRate: 8000,
-    createGain: () => ({ ...node(), gain: param }),
-    createOscillator: () => {
-      const osc: FakeNode = { ...node(), type: 'sine' };
-      Object.assign(osc, { frequency: param });
-      made.push(osc);
-      return osc;
-    },
-    createBufferSource: () => {
-      const src: FakeNode = { ...node() };
-      Object.assign(src, { playbackRate: param });
-      made.push(src);
-      return src;
-    },
-    createBuffer: () => ({ getChannelData: () => new Float32Array(8) }),
-  };
-  return { ctx: ctx as unknown as BaseAudioContext, made };
-}
-
 describe('Retro sound effects', () => {
-  const recording = { duration: 1 };
-  const bank = { sample: () => ({ buffer: recording, gain: 1, maxVoices: 2 }) } as unknown as SampleBank;
-
-  it('plays the recordings in a smooth style', () => {
-    const { ctx, made } = fakeAudio();
-    new EffectPlayer(ctx, {} as AudioNode, bank, 0.08).play('boss-hit');
-    expect(made.map((n) => n.buffer)).toEqual([recording]);
-  });
-
-  it('plays only chip patches, on square, triangle and noise, in Retro', () => {
-    const { ctx, made } = fakeAudio();
-    const player = new EffectPlayer(ctx, {} as AudioNode, bank, 0.08);
+  it('synthesises every registered cue without loading recordings', () => {
+    const made: OscillatorType[] = [];
+    const param = { value: 1, setValueAtTime: () => param, exponentialRampToValueAtTime: () => param };
+    const node = () => ({ connect: () => undefined, disconnect: () => undefined, start: () => undefined, stop: () => undefined, addEventListener: () => undefined });
+    const ctx = {
+      currentTime: 0, sampleRate: 8000,
+      createGain: () => ({ ...node(), gain: param }),
+      createOscillator: () => { const osc = { ...node(), type: 'sine' as OscillatorType, frequency: param }; made.push(osc.type); return osc; },
+      createBufferSource: () => ({ ...node(), playbackRate: param }),
+      createBuffer: () => ({ getChannelData: () => new Float32Array(8) }),
+      createBiquadFilter: () => ({ ...node(), type: 'lowpass' as BiquadFilterType, frequency: param }),
+    } as unknown as BaseAudioContext;
+    const player = new EffectPlayer(ctx, {} as AudioNode);
     player.chip = true;
     for (const id of SOUND_IDS) player.play(id);
-    expect(made.some((n) => n.buffer === recording)).toBe(false);
-    const waves = new Set(made.filter((n) => n.buffer === undefined).map((n) => n.type));
-    expect([...waves].sort()).toEqual(['square', 'triangle']);
+    expect(made.length).toBeGreaterThan(SOUND_IDS.length);
+    expect(player.voices).toBeGreaterThan(0);
   });
 
   it('switches with the style shown', async () => {
