@@ -137,10 +137,10 @@ describe('Retro background assets', () => {
 
   it('ships the complete tiled background and parallax set without legacy flat sprite PNGs', () => {
     const files = readdirSync(TILES).sort();
-    expect(files.filter((file) => /^background-layer-extension-tile-\\d{2}\\.webp$/u.test(file))).toHaveLength(12);
-    expect(files.filter((file) => /^parallax_stars_0[1-4]\\.webp$/u.test(file))).toHaveLength(4);
-    expect(files.filter((file) => /^parallax_gas_0[1-4]\\.webp$/u.test(file))).toHaveLength(4);
-    expect(files.filter((file) => /^parallax_galaxy_objects_0[1-4]\\.webp$/u.test(file))).toHaveLength(4);
+    expect(files.filter((file) => /^background-layer-extension-tile-\d{2}\.webp$/u.test(file))).toHaveLength(12);
+    expect(files.filter((file) => /^parallax_stars_0[1-4]\.webp$/u.test(file))).toHaveLength(4);
+    expect(files.filter((file) => /^parallax_gas_0[1-4]\.webp$/u.test(file))).toHaveLength(4);
+    expect(files.filter((file) => /^parallax_galaxy_objects_0[1-4]\.webp$/u.test(file))).toHaveLength(4);
     expect(readdirSync(ATLASES).filter((file) => file.endsWith('.webp'))).toHaveLength(2);
     expect(readdirSync(join(process.cwd(), 'assets', 'images', 'styles', 'retro')).filter((file) => file.endsWith('.png'))).toEqual([]);
   });
