@@ -2,7 +2,7 @@
  * Authoritative 2026/27 Santa event calendar and time-varying spawn rules.
  * All boundaries use Europe/Zagreb local time (CET, UTC+01:00).
  */
-export const SANTA_EVENT_TIME_ZONE = 'Europe/Zagreb';
+const SANTA_EVENT_TIME_ZONE = 'Europe/Zagreb';
 
 const at = (value: string): number => Date.parse(value);
 
