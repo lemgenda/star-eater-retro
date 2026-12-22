@@ -131,43 +131,19 @@ describe('the Retro pixel grid', () => {
   });
 });
 
-describe('Retro sprites', () => {
-  const DIR = join(process.cwd(), 'assets', 'images', 'styles', 'retro');
-  const pngSize = (file: string): [number, number] => {
-    const head = readFileSync(join(DIR, file));
-    return [head.readUInt32BE(16), head.readUInt32BE(20)];
-  };
+describe('Retro background assets', () => {
+  const DIR = join(process.cwd(), 'assets', 'images', 'styles', 'retro', 'background');
+  const TILES = join(DIR, 'tiled');
+  const ATLASES = join(DIR, 'spawnable-objects');
 
-  /** The largest size, in arena units, each sprite is drawn at (the presenters' own sizes). */
-  function drawSizes(): Map<string, number> {
-    const config = loadConfig();
-    const sizes = new Map<string, number>();
-    const put = (sprite: string, size: number): void => {
-      sizes.set(sprite, Math.max(sizes.get(sprite) ?? 0, size));
-    };
-    for (const e of config.enemiesByIndex) put(e.sprite, e.size);
-    for (const b of config.bossOrder) put(b.sprite, b.size);
-    put('player-avatar', config.rules.player.size);
-    put('player-decal', config.rules.player.size);
-    for (const kind of Object.values(config.rules.collectables.kinds)) put(kind.sprite, kind.radius * 2.4);
-    const p = config.rules.projectiles;
-    put('projectile-burst', p.burstRadius * 2.4);
-    put('projectile-meteor', p.meteorRadius * 2.4);
-    put('projectile-big-meteor', p.bigMeteorRadius * 2.4);
-    return sizes;
-  }
-
-  it('are each made at the size they are drawn on the grid, one sprite pixel per cell', () => {
-    const grid = pixelGridOf('retro') ?? 0;
-    const sizes = drawSizes();
-    const files = readdirSync(DIR).filter((f) => f.endsWith('.png'));
-    expect(files.length).toBeGreaterThanOrEqual(49);
-    for (const file of files) {
-      const size = sizes.get(file.replace(/\.png$/u, ''));
-      expect(size, file).toBeDefined();
-      const cells = Math.max(8, Math.round((size ?? 0) / grid));
-      expect(pngSize(file), file).toEqual([cells, cells]);
-    }
+  it('ships the complete tiled background and parallax set without legacy flat sprite PNGs', () => {
+    const files = readdirSync(TILES).sort();
+    expect(files.filter((file) => /^background-layer-extension-tile-\\d{2}\\.webp$/u.test(file))).toHaveLength(12);
+    expect(files.filter((file) => /^parallax_stars_0[1-4]\\.webp$/u.test(file))).toHaveLength(4);
+    expect(files.filter((file) => /^parallax_gas_0[1-4]\\.webp$/u.test(file))).toHaveLength(4);
+    expect(files.filter((file) => /^parallax_galaxy_objects_0[1-4]\\.webp$/u.test(file))).toHaveLength(4);
+    expect(readdirSync(ATLASES).filter((file) => file.endsWith('.webp'))).toHaveLength(2);
+    expect(readdirSync(join(process.cwd(), 'assets', 'images', 'styles', 'retro')).filter((file) => file.endsWith('.png'))).toEqual([]);
   });
 });
 
