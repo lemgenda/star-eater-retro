@@ -509,7 +509,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.keyboard.down('KeyW');
     await page.keyboard.down('AltLeft');
     await page.keyboard.down('Space');
-    for (const rank of [1, 5, 10]) {
+    for (const rank of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
       await compareProductionFixture('futuristic', rank);
       await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-rank-' + String(rank) + '.png') });
     }
@@ -1368,7 +1368,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       });
       if (!retry.failed || retry.attempts < 2) problems.push(label + ': production Futuristic player sheet should retry after one transient decode failure (attempts=' + String(retry.attempts) + ').');
     }
-    // Freeze the run and render deterministic live-world fixtures at three
+    // Freeze the run and render deterministic live-world fixtures at all ten
     // mastery ranks; these exercise the production presenter stack, not a
     // screenshot-only mock of the ship.
     await page.evaluate(() => {
