@@ -153,8 +153,8 @@ but still need pixel-boundary verification against the source PNG.
 ## Validation status
 
 Primary HUD frames, topbar controls, the large dialog frame and live
-horizontal shield/hull/energy fill masks are integrated. Aspect-safe frame scaling and responsive telemetry
-wrapping are implemented. Exact-head CI run
+horizontal shield/hull/energy fill masks are integrated. Aspect-safe frame
+scaling and responsive telemetry wrapping are implemented. Exact-head CI run
 [#50877335147](https://github.com/lemgenda/star-eater-retro/actions/runs/50877335147)
 passed on `7104a2fb94d6bec40c07906b4859cee7d531656a` and uploaded 130
 browser screenshots. The capture set includes production HUD/dialog states
