@@ -76,6 +76,16 @@ function randomSubset(length: number, random: () => number): Set<number> {
   return new Set(shuffled(Array.from({ length }, (_, i) => i), random).slice(0, count));
 }
 
+/** Preserve the authored random density while guaranteeing at least one layer cell. */
+function randomCells(length: number, probability: number, random: () => number): Set<number> {
+  const result = new Set<number>();
+  for (let index = 0; index < length; index++) {
+    if (random() < probability) result.add(index);
+  }
+  if (result.size === 0) result.add(randomIndex(length, random));
+  return result;
+}
+
 /** Build a fresh six-cell level background without touching the simulation RNG. */
 export function generateBackgroundLayout(random: () => number = Math.random): readonly BackgroundTile[] {
   const selectedBases = shuffled(BASE_TILES, random).slice(0, 6);
@@ -197,12 +207,14 @@ export class Parallax {
       return found;
     };
     const bases = shuffled(RETRO_BASE_TILES, Math.random).slice(0, 6);
+    const gasCells = randomCells(this.#retroTiles.length, 0.65, Math.random);
+    const galaxyCells = randomCells(this.#retroTiles.length, 0.5, Math.random);
     for (let i = 0; i < this.#retroTiles.length; i++) {
       const tile = this.#retroTiles[i];
       const base = bases[i];
       if (tile === undefined || base === undefined) continue;
-      const gasName = Math.random() < 0.65 ? pick(RETRO_GAS_TILES) : null;
-      const galaxyName = Math.random() < 0.5 ? pick(RETRO_GALAXY_TILES) : null;
+      const gasName = gasCells.has(i) ? pick(RETRO_GAS_TILES) : null;
+      const galaxyName = galaxyCells.has(i) ? pick(RETRO_GALAXY_TILES) : null;
       tile.base.style.backgroundImage = `url("${url(base)}")`;
       tile.stars.style.backgroundImage = `url("${url(pick(RETRO_STAR_TILES))}")`;
       tile.gas.style.backgroundImage = gasName === null ? 'none' : `url("${url(gasName)}")`;
@@ -227,9 +239,13 @@ export class Parallax {
       if (found === undefined) throw new Error(`Missing Modern background asset: ${name}`);
       return found;
     };
-    for (const tile of this.#modernTiles) {
-      const gasName = Math.random() < 0.65 ? pick(gas) : null;
-      const galaxyName = Math.random() < 0.5 ? pick(galaxy) : null;
+    const gasCells = randomCells(this.#modernTiles.length, 0.65, Math.random);
+    const galaxyCells = randomCells(this.#modernTiles.length, 0.5, Math.random);
+    for (let i = 0; i < this.#modernTiles.length; i++) {
+      const tile = this.#modernTiles[i];
+      if (tile === undefined) continue;
+      const gasName = gasCells.has(i) ? pick(gas) : null;
+      const galaxyName = galaxyCells.has(i) ? pick(galaxy) : null;
       tile.base.style.backgroundImage = `url("${url(pick(bases))}")`;
       tile.stars.style.backgroundImage = `url("${url(pick(stars))}")`;
       tile.gas.style.backgroundImage = gasName === null ? 'none' : `url("${url(gasName)}")`;
