@@ -101,7 +101,8 @@ function layer(className: string): HTMLDivElement {
 
 export class Parallax {
   readonly #root: HTMLElement;
-  readonly #modernTiles: readonly { readonly base: HTMLDivElement; readonly stars: HTMLDivElement; readonly gas: HTMLDivElement; readonly galaxy: HTMLDivElement; readonly object: HTMLDivElement }[];\n  readonly #tiles: readonly {
+  readonly #modernTiles: readonly { readonly base: HTMLDivElement; readonly stars: HTMLDivElement; readonly gas: HTMLDivElement; readonly galaxy: HTMLDivElement; readonly object: HTMLDivElement }[];
+  readonly #tiles: readonly {
     readonly base: HTMLDivElement;
     readonly stars: HTMLDivElement;
     readonly gas: HTMLDivElement;
@@ -130,6 +131,21 @@ export class Parallax {
     background.append(grid);
     this.#root.append(background);
     this.#tiles = tiles;
+    const modernBackground = layer('modern-background');
+    const modernGrid = layer('modern-tile-grid');
+    this.#modernTiles = Array.from({ length: 6 }, () => {
+      const tile = layer('modern-tile');
+      const base = layer('modern-tile-base');
+      const stars = layer('modern-tile-layer modern-tile-stars');
+      const gas = layer('modern-tile-layer modern-tile-gas');
+      const galaxy = layer('modern-tile-layer modern-tile-galaxy');
+      const object = layer('modern-tile-object');
+      tile.append(base, stars, gas, galaxy, object);
+      modernGrid.append(tile);
+      return { base, stars, gas, galaxy, object };
+    });
+    modernBackground.append(modernGrid);
+    this.#root.append(modernBackground);
     this.#renderLevel(0);
   }
 
@@ -176,6 +192,7 @@ export class Parallax {
   #renderLevel(level: number): void {
     this.#level = level;
     this.#root.dataset['backgroundLevel'] = String(level);
+    this.#renderModernLevel();
     const layout = generateBackgroundLayout();
     for (let i = 0; i < this.#tiles.length; i++) {
       const tile = layout[i];
