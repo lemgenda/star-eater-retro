@@ -1190,7 +1190,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   const label = `index.html (${locale})`;
   const contexts: BrowserContext[] = [
     await browser.newContext({ locale, viewport: { width: 1280, height: 800 } }),
-    await browser.newContext({ locale, viewport: { width: 1280, height: 800 }, bypassCSP: true, reducedMotion: 'reduce' }),
+    await browser.newContext({ locale, viewport: { width: 1280, height: 800 }, bypassCSP: true, reducedMotion: 'no-preference' }),
   ];
   const [play, axe] = contexts;
   if (play === undefined || axe === undefined) throw new Error('Browser contexts did not open.');
