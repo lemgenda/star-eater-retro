@@ -1258,7 +1258,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     const backgroundAudit = await page.evaluate(async (activeStyle) => {
       const failures: string[] = [];
       const root = document.querySelector<HTMLElement>('.starfield');
-      if (root === null) return ['the live starfield root is missing'];
+      if (root === null) return { failures: ['the live starfield root is missing'], decodedCount: 0, tileCount: 0 };
       const styles = ['retro', 'modern', 'futuristic'] as const;
       const active = root.querySelector<HTMLElement>(`.${activeStyle}-background`);
       if (active === null || getComputedStyle(active).display === 'none') {
