@@ -426,6 +426,20 @@ async function sandbox(browser: Browser): Promise<void> {
         input.dispatchEvent(new Event('input', { bubbles: true }));
       }, value);
     };
+    const centerSandboxShip = async (): Promise<void> => page.evaluate(() => {
+      const debug = (window as unknown as {
+        __sandboxBeamPreviewDebug?: { ship: { x: number; y: number; vx: number; vy: number; angle: number; angVel: number; bank: number } };
+      }).__sandboxBeamPreviewDebug;
+      const arena = document.getElementById('arena');
+      if (debug === undefined || arena === null) throw new Error('Sandbox ship-centering fixture is unavailable');
+      debug.ship.x = arena.clientWidth / 2;
+      debug.ship.y = arena.clientHeight / 2;
+      debug.ship.vx = 0;
+      debug.ship.vy = 0;
+      debug.ship.angle = -Math.PI / 2;
+      debug.ship.angVel = 0;
+      debug.ship.bank = 0;
+    });
     const compareProductionFixture = async (style: 'retro' | 'modern' | 'futuristic', rank: number): Promise<void> => {
       const fixture = productionShipFixtures.get(style + '|' + String(rank));
       if (fixture === undefined) {
@@ -511,6 +525,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.keyboard.down('Space');
     for (const rank of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
       await compareProductionFixture('futuristic', rank);
+      await centerSandboxShip();
       await page.screenshot({ path: join(SHOTS, 'sandbox-futuristic-rank-' + String(rank) + '.png') });
     }
     await page.keyboard.up('Space');
@@ -1003,10 +1018,12 @@ async function sandbox(browser: Browser): Promise<void> {
     let modernSvg = await readModernSvg();
     check(modernSvg.path.includes('35.4'), 'Modern rank 1 should render the rank-1 hull span.');
     check(modernSvg.markup.includes('#112233') && modernSvg.markup.includes('#445566'), 'Modern SVG should apply independent hull and decal colours.');
+    await centerSandboxShip();
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-1.png') });
 
     await compareProductionFixture('modern', 5);
     await openAccordion('1. Style, Colors & 0G Physics');
+    await centerSandboxShip();
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-5.png') });
 
     await page.locator('#hullColor').fill('#223344');
@@ -1017,6 +1034,7 @@ async function sandbox(browser: Browser): Promise<void> {
     modernSvg = await readModernSvg();
     check(modernSvg.path.includes('48'), 'Modern rank 10 should render the maximum hull span.');
     check(modernSvg.markup.includes('#223344') && modernSvg.markup.includes('#667788'), 'Rapid hull/decal colour changes should update the live SVG.');
+    await centerSandboxShip();
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-10.png') });
     await page.keyboard.up('Space');
     await page.keyboard.up('AltLeft');
@@ -1063,6 +1081,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.keyboard.down('Space');
     for (const rank of [1, 5, 10]) {
       await compareProductionFixture('retro', rank);
+      await centerSandboxShip();
       await page.screenshot({ path: join(SHOTS, 'sandbox-retro-rank-' + String(rank) + '.png') });
     }
     await page.keyboard.up('Space');
