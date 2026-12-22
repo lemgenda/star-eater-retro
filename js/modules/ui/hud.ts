@@ -29,11 +29,13 @@ function poolView(id: string): PoolView {
   return { item: byId(`${id}-item`, HTMLElement), meter: byId(`${id}-meter`, HTMLMeterElement), text: byId(id, HTMLOutputElement) };
 }
 
+/** Whole numbers for both ends: mastery grows a pool's maximum by fractions, and a raw one overflows a phone's HUD. */
 function showPool(view: PoolView, value: number, max: number): void {
   const shown = Math.ceil(value);
-  if (view.meter.max !== max) view.meter.max = max;
+  const limit = Math.ceil(max);
+  if (view.meter.max !== limit) view.meter.max = limit;
   if (view.meter.value !== shown) view.meter.value = shown;
-  setText(view.text, `${shown} / ${max}`);
+  setText(view.text, `${shown} / ${limit}`);
 }
 
 interface BeamView {

@@ -15,6 +15,7 @@ inventory snapshot (updated 2026-12-22).
 | `asset-usage-map.md`          | How each group is loaded and used         |
 | `asset-gaps.md`               | Missing, duplicate and placeholder assets |
 | `asset-licensing.md`          | Sources, licences, credits, icon check    |
+| `asset-provenance.json`       | File-level source claims, hashes and evidence status for the 400-file A1 audit |
 | `style-asset-matrix.md`       | What each style reuses and needs          |
 | `asset-generation-briefs.md`  | Briefs for art a style still needs        |
 | `futuristic-art-direction.md` | The look and budget of Futuristic 3D      |
@@ -64,15 +65,29 @@ maintained separately).
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 400 | |
+| Not recorded | 387 | |
 | OFL-1.1 | 9 | |
 | project-owned | 61 | |
-| CC-BY-4.0 | 44 | |
+| CC-BY-4.0 | 57 | |
 
-The manifest marks all files with unrecorded provenance/licensing
-as `needs-licence`. This is a clearance status, not a finding that the
-files infringe anyone's rights. See `asset-licensing.md` for the
-separate owner actions.
+The A1 provenance register contains exactly 400 records: 75 audio files,
+32 badge SVGs, 192 Futuristic files, and 101 Modern files (67 SVG, 26
+WebP, 4 CSS, 4 SCSS). It records a SHA-256 for each file and the exact
+evidence limits. Thirteen Modern HUD SVGs, including the pause icon, have
+an embedded Font Awesome Free 7.1.0 notice and are recorded as CC-BY-4.0 with
+attribution. The other 387 records retain `license: null` and
+`needs-licence`.
+
+| Provenance status | Files | Groups |
+| --- | ---: | --- |
+| owner-confirmed | 379 | 75 audio, 32 badges, 192 Futuristic, 80 Modern |
+| partially-verified | 13 | Modern HUD SVGs with a Font Awesome notice |
+| unverified | 8 | Modern stylesheets with undocumented authorship |
+| verified | 0 | |
+
+A provenance status describes origin only. It does not establish copyright
+ownership, a licence or legal clearance. The definitions are in
+`asset-licensing.md` and `asset-provenance.json`.
 
 ## Style Art
 

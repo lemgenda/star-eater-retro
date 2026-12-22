@@ -13,8 +13,10 @@
     pointer-events: none;
   }
 
+  /* The stick keeps its size; on a narrow phone the four buttons wrap to two rows instead. */
   .touch-stick {
     position: relative;
+    flex: none;
     width: 120px;
     height: 120px;
     border: 2px solid rgb(255 255 255 / 40%);
@@ -32,6 +34,8 @@
 
   .touch-buttons {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 1rem;
     pointer-events: auto;
   }

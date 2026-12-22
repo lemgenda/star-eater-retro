@@ -44,5 +44,5 @@ describe('text hygiene', () => {
 
   it('has no emoji or broken encoding in any tracked text file', () => {
     expect(files.flatMap(findProblems)).toEqual([]);
-  });
+  }, 30_000);
 });

@@ -18,11 +18,14 @@
  * API and requires Playwright Chromium (`npx playwright install chromium`).
  * Prints each problem and exits 1.
  */
-import { mkdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { tmpdir } from 'node:os';
 import type { AxeResults } from 'axe-core';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 import { build, createServer, preview } from 'vite';
+import { stringsEn } from '../js/modules/ui/strings-en.ts';
+import { stringsHr } from '../js/modules/ui/strings-hr.ts';
 import { FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/ship-presentation.ts';
 
 const root = join(import.meta.dirname, '..');
@@ -36,7 +39,8 @@ const INTRO_DIALOGS = [
   ['#intro-hangar', '#dlg-hangar'],
 ] as const;
 
-const SHOTS = join(root, 'test-results', 'browser-gate');
+const RUN_ID = new Date().toISOString().replaceAll(/[:.]/gu, '-');
+const SHOTS = join(root, 'test-results', 'browser-gate', RUN_ID);
 /** Per checked style: the smallest legible dialog text, and whether dialogs are square. */
 const STYLE_CHECKS = {
   retro: { minFontPx: 8, square: true, font: null },
@@ -49,6 +53,15 @@ interface ShipFixtureControls { hull: number; shield: number; engine: number; pr
 const productionShipFixtures = new Map<string, { signature: string; controls: ShipFixtureControls }>();
 
 const problems: string[] = [];
+const warnings: string[] = [];
+const expectedWarnings: string[] = [];
+const bossFights: { locale: string; boss: string; attacked: boolean; fightTime: number; due: number; seconds: number; fps: number }[] = [];
+const stage1Scenarios: { name: string; passed: boolean; screenshot: string }[] = [];
+
+function recordStage1Scenario(name: string, passed: boolean, screenshot: string, detail: string): void {
+  stage1Scenarios.push({ name, passed, screenshot: relative(root, screenshot) });
+  if (!passed) problems.push(`${name}: ${detail}`);
+}
 const futuristicShieldIndex = FUTURISTIC_SHEET_LAYER_ORDER.findIndex((layer) => layer.id === 'shield');
 const futuristicHullIndex = FUTURISTIC_SHEET_LAYER_ORDER.findIndex((layer) => layer.id === 'hull');
 if (futuristicShieldIndex < 0 || futuristicHullIndex < 0 || futuristicShieldIndex > futuristicHullIndex) {
@@ -59,9 +72,21 @@ if (futuristicShieldIndex < 0 || futuristicHullIndex < 0 || futuristicShieldInde
 function watch(page: Page, label: string): void {
   page.on('console', (message) => {
     if (message.type() === 'error') problems.push(`${label}: console.error: ${message.text()}`);
+    if (message.type() === 'warning') {
+      const text = `${label}: console.warn: ${message.text()}`;
+      if (message.text().includes('ship.futuristicSheetLoadFailed') && message.text().includes('synthetic transient Futuristic player-sheet decode failure')) {
+        expectedWarnings.push(text);
+      } else {
+        warnings.push(text);
+        problems.push(text);
+      }
+    }
   });
   page.on('pageerror', (error) => problems.push(`${label}: page error: ${error.message}`));
-  page.on('requestfailed', (request) => problems.push(`${label}: request failed: ${request.url()}`));
+  page.on('requestfailed', (request) => {
+    const failure = request.failure()?.errorText ?? 'browser reported no failure detail';
+    problems.push(`${label}: ${request.method()} ${request.resourceType()} request failed (${failure}): ${request.url()}`);
+  });
   page.on('response', (response) => {
     if (response.status() >= 400) problems.push(`${label}: HTTP ${String(response.status())}: ${response.url()}`);
   });
@@ -155,11 +180,14 @@ async function dialogsIn(page: Page, label: string, style: CheckedStyle): Promis
 async function sandbox(browser: Browser): Promise<void> {
   const label = 'sandbox/starship-sandbox.html';
   const dev = await createServer({ root, configFile: join(root, 'vite.config.ts'), logLevel: 'error', server: { host: '127.0.0.1', port: 0, strictPort: false } });
+  let cleanupContext: BrowserContext | null = null;
+  try {
   await dev.listen();
   const address = dev.httpServer?.address();
   if (address === null || typeof address === 'string' || address === undefined) throw new Error('Vite dev server did not expose a TCP port for the sandbox.');
   const origin = `http://127.0.0.1:${address.port}`;
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
+  cleanupContext = context;
   const page = await context.newPage();
   watch(page, label);
   const captureMobile = async (filename: string): Promise<void> => {
@@ -322,7 +350,6 @@ async function sandbox(browser: Browser): Promise<void> {
       Reflect.apply(drawImage, this, [image, ...args]);
     };
   });
-  try {
     await page.goto(`${origin}/sandbox/starship-sandbox.html?a1test=1`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
     await page.waitForFunction(() => {
@@ -1122,8 +1149,14 @@ async function sandbox(browser: Browser): Promise<void> {
   } catch (error) {
     problems.push(`${label}: browser test failed: ${error instanceof Error ? error.message : String(error)}`);
   } finally {
-    await context.close();
-    await dev.close();
+    if (cleanupContext !== null) {
+      await cleanupContext.close().catch((error: unknown) => {
+        problems.push(`${label}: browser context shutdown failed: ${error instanceof Error ? error.message : String(error)}`);
+      });
+    }
+    await dev.close().catch((error: unknown) => {
+      problems.push(`${label}: Vite dev server shutdown failed: ${error instanceof Error ? error.message : String(error)}`);
+    });
   }
 }
 
@@ -1218,6 +1251,516 @@ async function mockAceAccount(context: BrowserContext, locale: string): Promise<
   });
 }
 
+/** The slice of the browser-test API (`js/main.ts`) the Stage 1 scenarios drive. */
+interface StageWindow {
+  readonly __STAR_EATER_TEST__: {
+    world: () => {
+      run: { playTime: number };
+      player: { facing: number; warped: number; health: { shieldMax: number } | null };
+      powers: { shield: { status: string }; ring: object | null };
+      bosses: { dead: boolean; vulnerable: number; transition: number; pos: { x: number; y: number }; prev: { x: number; y: number } }[];
+      purpleWaves: object[];
+      events: { emit: (type: 'player:hit', event: { livesLeft: number; source: string; hullDestroyed: boolean }) => void };
+    };
+    activeStyle: () => string;
+    applyFixture: (rank: number) => void;
+    showNoticeFixture: () => void;
+    applyBossFlashCutsceneFixture: () => void;
+    applyWreckFixture: () => void;
+    pause: () => void;
+    resume: () => void;
+    render: () => void;
+  };
+}
+
+/** Load a level 15 boss run in Modern, and hold until its boss is in the world. */
+/**
+ * Compare the visible game text with the string table of the browser's
+ * language. The style was changed in settings first, which once turned a
+ * Croatian game into an English one.
+ */
+async function inspectLanguage(page: Page, locale: string): Promise<{ lang: string; formLanguage: string; checked: number; wrong: string[]; notice: string; noticeTranslated: boolean }> {
+  const strings: Readonly<Record<string, string>> = locale === 'hr-HR' ? stringsHr : stringsEn;
+  const found = await page.evaluate(() => ({
+    lang: document.documentElement.lang,
+    formLanguage: document.querySelector<HTMLSelectElement>('#set-locale')?.value ?? '',
+    notice: document.querySelector<HTMLElement>('#notice')?.innerText ?? '',
+    labels: [...document.querySelectorAll<HTMLElement>('.game [data-i18n]')]
+      .filter((node) => node.checkVisibility())
+      .map((node) => ({ key: node.dataset['i18n'] ?? '', text: node.textContent })),
+  }));
+  const { labels, ...rest } = found;
+  return {
+    ...rest,
+    checked: labels.length,
+    // The HUD renames the star counter while the player is in a timed sector.
+    wrong: labels.filter(({ key, text }) => strings[key] !== text && !(key === 'hud.stars' && strings['hud.quota'] === text)).map(({ key, text }) => `${key}: ${text}`),
+    noticeTranslated: (strings['announce.unlocked'] ?? '{power}').split('{power}').every((part) => found.notice.includes(part)),
+  };
+}
+
+async function startStage1Run(page: Page, origin: string): Promise<void> {
+  await page.goto(origin + '?invincible&level=15', { waitUntil: 'networkidle' });
+  await page.waitForSelector('#dlg-intro[open]');
+  await page.click('#intro-settings');
+  await page.check('#set-style-modern');
+  await page.waitForFunction(() =>
+    document.body.dataset['style'] === 'modern' && (window as unknown as StageWindow).__STAR_EATER_TEST__.activeStyle() === 'modern');
+  await page.keyboard.press('Escape');
+  await page.click('#intro-start');
+  await page.waitForFunction(() => {
+    const world = (window as unknown as StageWindow).__STAR_EATER_TEST__.world() as ReturnType<StageWindow['__STAR_EATER_TEST__']['world']> | null;
+    return world?.bosses.some((boss) => !boss.dead) ?? false;
+  });
+}
+
+/** Resume a held run and wait until the simulation really advances. */
+async function resumeStage1Run(page: Page): Promise<void> {
+  const before = await page.evaluate(() => {
+    const api = (window as unknown as StageWindow).__STAR_EATER_TEST__;
+    api.resume();
+    return api.world().run.playTime;
+  });
+  await page.waitForFunction((time) => (window as unknown as StageWindow).__STAR_EATER_TEST__.world().run.playTime > time, before);
+}
+
+/** Change style the way a player does, mid-run, through pause and settings. */
+async function switchStage1Style(page: Page, style: CheckedStyle, reduceMotion = false): Promise<void> {
+  await resumeStage1Run(page);
+  await page.click('#btn-pause');
+  await page.waitForSelector('#dlg-pause[open]');
+  await page.click('#pause-settings');
+  await page.waitForSelector('#dlg-settings[open]');
+  await page.check(`#set-style-${style}`);
+  if (reduceMotion) await page.check('#set-motion');
+  await page.waitForFunction(({ wanted, still }) =>
+    document.body.dataset['style'] === wanted &&
+    (window as unknown as StageWindow).__STAR_EATER_TEST__.activeStyle() === wanted &&
+    document.body.classList.contains('reduced-motion') === still, { wanted: style, still: reduceMotion });
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#dlg-pause[open]');
+  await page.click('#dlg-pause button[value="resume"]');
+  await page.waitForSelector('#dlg-pause', { state: 'hidden' });
+  await resumeStage1Run(page);
+}
+
+/**
+ * Hold the run on one frame with every effect live: the fixture world, a real
+ * `player:hit` and a notice. The hit tint decays within a second of play, so
+ * a screenshot of a running game would miss it.
+ *
+ * `canvasOverlay` tells who paints the overlay effects: the warp border comes
+ * only from the canvas overlay presenter, so its colour reaches the edge of the
+ * arena canvas in Retro and Futuristic and must not in Modern. Returns whether
+ * the canvas painted it.
+ */
+async function holdStage1Effects(page: Page): Promise<boolean> {
+  const canvasOverlay = await page.evaluate(() => {
+    const api = (window as unknown as StageWindow).__STAR_EATER_TEST__;
+    const arena = document.querySelector<HTMLCanvasElement>('#arena');
+    if (arena === null) throw new Error('The arena canvas is missing');
+    api.pause();
+    api.applyFixture(1);
+    const world = api.world();
+    // Read a copy: reading the arena back would change how Chromium draws it.
+    const copy = document.createElement('canvas');
+    copy.width = arena.width;
+    copy.height = arena.height;
+    const ctx = copy.getContext('2d', { willReadFrequently: true });
+    if (ctx === null) throw new Error('Canvas 2D is not available for the overlay probe');
+    const borderPainted = (warped: number): boolean => {
+      world.player.warped = warped;
+      api.render();
+      ctx.clearRect(0, 0, copy.width, copy.height);
+      ctx.drawImage(arena, 0, 0);
+      const scale = Math.min(copy.width / 1280, copy.height / 720);
+      const [red = 0, green = 0, blue = 0, alpha = 0] = ctx.getImageData(Math.round((copy.width - 1280 * scale) / 2 + 4 * scale), Math.round(copy.height * 0.45), 1, 1).data;
+      return alpha > 240 && Math.abs(red - 199) < 12 && Math.abs(green - 125) < 12 && blue > 240;
+    };
+    const painted = borderPainted(1);
+    if (borderPainted(0)) throw new Error('The warp border stayed on the arena canvas after the warp ended');
+    world.events.emit('player:hit', { livesLeft: 1, source: 'projectile', hullDestroyed: false });
+    if (document.querySelector<HTMLElement>('#notice')?.hidden !== false) api.showNoticeFixture();
+    api.render();
+    return painted;
+  });
+  await settleNotice(page);
+  return canvasOverlay;
+}
+
+/** Let the notice finish its entry animation, so it is captured at full strength. */
+async function settleNotice(page: Page): Promise<void> {
+  await page.waitForFunction(() => {
+    const notice = document.querySelector<HTMLElement>('#notice');
+    return notice !== null && !notice.hidden && notice.getAnimations().every((animation) => animation.playState === 'finished');
+  });
+}
+
+/** What a player can see and reach right now, read from layout rather than from markup alone. */
+async function inspectStage1(page: Page): Promise<{
+  tint: number; flash: number; effectNodes: number; notice: boolean; noticeAboveEffects: boolean; pause: boolean; mute: boolean;
+  arenaReachable: boolean; hudReadable: boolean; retroCanvas: boolean; retroPainted: boolean; effectsPointerEvents: string | null;
+}> {
+  return page.evaluate(() => {
+    const layer = document.querySelector<HTMLElement>('.modern-effects-layer');
+    const notice = document.querySelector<HTMLElement>('#notice');
+    const arena = document.querySelector<HTMLCanvasElement>('#arena');
+    const retro = document.querySelector<HTMLCanvasElement>('.retro-hud-layer');
+    const score = document.querySelector<HTMLElement>('#hud-score')?.closest<HTMLElement>('.hud-item') ?? null;
+    if (notice === null || arena === null || score === null) throw new Error('The game markup is incomplete');
+    const topAt = (element: Element): Element | null => {
+      const box = element.getBoundingClientRect();
+      return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+    };
+    const reachable = (selector: string): boolean => {
+      const element = document.querySelector(selector);
+      return element?.contains(topAt(element)) ?? false;
+    };
+    const opacityOf = (selector: string): number => Number(layer?.querySelector(selector)?.getAttribute('opacity') ?? 0);
+    const noticeBox = notice.getBoundingClientRect();
+    let retroPainted = false;
+    if (retro !== null && !retro.hidden) {
+      const box = score.getBoundingClientRect();
+      const base = retro.getBoundingClientRect();
+      const scale = retro.width / base.width;
+      const pixels = retro.getContext('2d')?.getImageData((box.x - base.x) * scale, (box.y - base.y) * scale, box.width * scale, box.height * scale).data;
+      // The row holds its dark plate and bright text, not one flat fill.
+      const reds = new Set<number>();
+      if (pixels !== undefined) for (let i = 0; i < pixels.length; i += 4) if ((pixels[i + 3] ?? 0) > 0) reds.add(pixels[i] ?? 0);
+      retroPainted = reds.size > 2 && Math.max(...reds) > 200;
+    }
+    return {
+      tint: opacityOf('rect[fill="#ff283c"]'),
+      flash: opacityOf('rect[fill="#fff"]'),
+      effectNodes: layer?.querySelector('svg')?.childElementCount ?? 0,
+      notice: !notice.hidden && getComputedStyle(notice).opacity === '1' && notice.textContent.trim() !== '' &&
+        noticeBox.width > 0 && noticeBox.left >= 0 && noticeBox.right <= innerWidth,
+      noticeAboveEffects: layer !== null && (layer.compareDocumentPosition(notice) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+      pause: reachable('#btn-pause'),
+      mute: reachable('#btn-mute'),
+      arenaReachable: topAt(arena) === arena,
+      hudReadable: getComputedStyle(score).opacity === '1' && score.getBoundingClientRect().width > 0,
+      retroCanvas: retro !== null && !retro.hidden && getComputedStyle(retro).display !== 'none',
+      retroPainted,
+      effectsPointerEvents: layer === null ? null : getComputedStyle(layer).pointerEvents,
+    };
+  });
+}
+
+const WORLD_EFFECTS = ['purpleWave', 'ionRing', 'bossGlow', 'bossTransition', 'wreck'] as const;
+type WorldEffect = (typeof WORLD_EFFECTS)[number];
+
+/**
+ * Turn each world effect on alone and compare pixels and SVG nodes with the
+ * frame without it, to find which layers paint it. The run is held, so the
+ * only difference between the two frames is the effect. It ends with all of
+ * them on, spread over the arena, for the screenshot.
+ */
+async function paintedBy(page: Page): Promise<{ painters: Record<string, string>; steady: boolean; gradients: number; home: { x: number; y: number } }> {
+  return page.evaluate((effects) => {
+    const api = (window as unknown as StageWindow).__STAR_EATER_TEST__;
+    const arena = document.querySelector<HTMLCanvasElement>('#arena');
+    const svg = document.querySelector('.modern-effects-layer svg');
+    if (arena === null || svg === null) throw new Error('A render layer is missing');
+    const random = Math.random;
+    // Flames and sparks jitter by chance on every frame, which would hide the effect under test.
+    Math.random = () => 0.5;
+    try {
+      const boss = (): ReturnType<StageWindow['__STAR_EATER_TEST__']['world']>['bosses'][number] => {
+        const found = api.world().bosses.find((entry) => !entry.dead);
+        if (found === undefined) throw new Error('The effect probe needs a live boss');
+        return found;
+      };
+      const place = (x: number, y: number): void => {
+        boss().pos = { x, y };
+        boss().prev = { x, y };
+      };
+      const clear = (): void => {
+        api.applyFixture(1);
+        api.world().purpleWaves = [];
+        api.world().powers.ring = null;
+        boss().vulnerable = 0;
+        boss().transition = 0;
+        place(300, 540);
+      };
+      const turnOn: Record<WorldEffect, () => void> = {
+        purpleWave: () => { api.world().purpleWaves = [{ origin: { x: 640, y: 360 }, radius: 90, maxRadius: 180 }]; },
+        ionRing: () => {
+          api.world().powers.ring = { origin: { x: 980, y: 540 }, radius: 80, maxRadius: 160, age: 0.1, pulseId: 1, expand: 0.4, damage: 0, push: 0, secondary: false };
+        },
+        bossGlow: () => { boss().vulnerable = 1; },
+        bossTransition: () => { boss().transition = 1; },
+        wreck: () => { api.applyWreckFixture(); },
+      };
+      const frame = (): { canvas: string; svg: string } => {
+        api.render();
+        return { canvas: arena.toDataURL(), svg: svg.innerHTML };
+      };
+      const home = { ...boss().pos };
+      clear();
+      const plain = frame();
+      const again = frame();
+      const painters: Record<string, string> = {};
+      for (const effect of effects) {
+        clear();
+        const before = frame();
+        turnOn[effect]();
+        const after = frame();
+        painters[effect] = [after.canvas === before.canvas ? '' : 'canvas', after.svg === before.svg ? '' : 'svg'].filter(Boolean).join('+') || 'nothing';
+      }
+      clear();
+      place(300, 200);
+      turnOn.wreck();
+      place(300, 540);
+      for (const effect of effects) if (effect !== 'wreck') turnOn[effect]();
+      api.render();
+      return { painters, steady: plain.canvas === again.canvas && plain.svg === again.svg, gradients: svg.querySelectorAll('linearGradient, radialGradient').length, home };
+    } finally {
+      Math.random = random;
+    }
+  }, WORLD_EFFECTS);
+}
+
+/**
+ * Stage 1 overlay combinations: the production renderer, HUD, notice and
+ * cutscene are active together, and each screenshot shows the whole
+ * combination its scenario names.
+ */
+async function stage1(browser: Browser, page: Page, origin: string, locale: string, label: string): Promise<void> {
+  const shoot = async (target: Page, name: string): Promise<string> => {
+    const path = join(SHOTS, `${label}-stage1-${name}.png`);
+    await target.screenshot({ path });
+    return path;
+  };
+  const record = (name: string, passed: boolean, screenshot: string, detail: unknown): void => {
+    recordStage1Scenario(`${label}: ${name}`, passed, screenshot, JSON.stringify(detail));
+  };
+  await page.setViewportSize({ width: 1280, height: 1040 });
+  await startStage1Run(page, origin);
+
+  const modernOverlay = await holdStage1Effects(page);
+  const modern = await inspectStage1(page);
+  record(
+    'Modern hit tint with a visible notice',
+    modern.tint > 0.1 && modern.notice && modern.noticeAboveEffects && modern.pause,
+    await shoot(page, 'modern-hit-tint-with-notice'),
+    modern,
+  );
+
+  const language = await inspectLanguage(page, locale);
+  const wanted = locale === 'hr-HR' ? 'hr' : 'en';
+  record(
+    'Game text stays in the browser language after a settings change',
+    language.lang === wanted && language.formLanguage === wanted && language.checked >= 8 && language.wrong.length === 0 && language.noticeTranslated,
+    await shoot(page, 'interface-language'),
+    language,
+  );
+
+  const soleOwner = async (style: CheckedStyle, owner: 'canvas' | 'svg'): Promise<void> => {
+    const found = await paintedBy(page);
+    record(
+      `Each world effect has one painter in ${style}`,
+      found.steady && found.gradients === 0 && WORLD_EFFECTS.every((effect) => found.painters[effect] === owner),
+      await shoot(page, `world-effects-${style}`),
+      found,
+    );
+    // Leave the run as it was, so later scenarios do not show the probe's effects.
+    await page.evaluate((home) => {
+      const api = (window as unknown as StageWindow).__STAR_EATER_TEST__;
+      const boss = api.world().bosses.find((entry) => !entry.dead);
+      if (boss === undefined) throw new Error('The effect probe lost its boss');
+      Object.assign(boss, { vulnerable: 0, transition: 0, pos: { ...home }, prev: { ...home } });
+      api.world().powers.ring = null;
+      api.applyFixture(1);
+    }, found.home);
+  };
+
+  const muted = (): Promise<string | null> => page.getAttribute('#btn-mute', 'aria-pressed');
+  const mutedBefore = await muted();
+  await page.click('#btn-mute');
+  const mutedAfter = await muted();
+  await page.click('#btn-mute');
+  record(
+    'Modern effects render with interactive HUD controls',
+    modern.effectNodes > 5 && modern.hudReadable && modern.pause && modern.mute && modern.effectsPointerEvents === 'none' &&
+      modern.arenaReachable && !modern.retroCanvas && !modernOverlay && mutedBefore !== mutedAfter,
+    await shoot(page, 'modern-effects-and-hud'),
+    { ...modern, canvasOverlay: modernOverlay, mutedBefore, mutedAfter },
+  );
+
+  await soleOwner('modern', 'svg');
+  await holdStage1Effects(page);
+  await resumeStage1Run(page);
+  const heading = await page.evaluate(() => (window as unknown as StageWindow).__STAR_EATER_TEST__.world().player.facing);
+  await page.keyboard.down('ArrowLeft');
+  const steered = await page.waitForFunction((from) => Math.abs((window as unknown as StageWindow).__STAR_EATER_TEST__.world().player.facing - from) > 0.3, heading, { timeout: 5000 })
+    .then(() => true, () => false);
+  await page.keyboard.up('ArrowLeft');
+  await page.locator('#btn-pause').focus();
+  await page.keyboard.press('Enter');
+  const keyboardPause = await opened(page, '#dlg-pause');
+  record('Decorative overlays leave keyboard controls usable', steered && keyboardPause, await shoot(page, 'overlay-keyboard-control'), { steered, keyboardPause });
+  if (!keyboardPause) throw new Error('Stage 1: the pause dialog did not open from the keyboard');
+  await page.click('#dlg-pause button[value="resume"]');
+  await page.waitForSelector('#dlg-pause', { state: 'hidden' });
+
+  await resumeStage1Run(page);
+  await holdStage1Effects(page);
+  const scene = await page.evaluate(() => {
+    const root = document.querySelector<HTMLElement>('#cutscene');
+    const layer = document.querySelector('.modern-effects-layer');
+    if (root === null) throw new Error('The cutscene is missing');
+    (window as unknown as StageWindow).__STAR_EATER_TEST__.applyBossFlashCutsceneFixture();
+    // 2 s into the 3 s defeat scene: just after the wreck flashes, with the name on screen.
+    for (const animation of root.getAnimations({ subtree: true })) {
+      animation.pause();
+      animation.currentTime = 2000;
+    }
+    const shown = (selector: string): boolean => {
+      const element = root.querySelector(selector);
+      return element !== null && element.textContent.trim() !== '' && Number(getComputedStyle(element).opacity) > 0.9;
+    };
+    return {
+      scene: root.dataset['scene'],
+      kicker: shown('#cutscene-kicker'),
+      title: shown('#cutscene-title'),
+      aboveEffects: layer !== null && (layer.compareDocumentPosition(root) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+    };
+  });
+  const flash = await inspectStage1(page);
+  record(
+    'Boss flash, cutscene, notice and HUD remain visible together',
+    scene.scene === 'defeat' && scene.kicker && scene.title && scene.aboveEffects && flash.flash > 0.3 && flash.notice && flash.noticeAboveEffects && flash.hudReadable && flash.pause,
+    await shoot(page, 'boss-flash-during-cutscene'),
+    { ...scene, ...flash },
+  );
+
+  // The fixture resets the held cutscene to active play before the style changes.
+  await holdStage1Effects(page);
+  await switchStage1Style(page, 'retro');
+  const retroOverlay = await holdStage1Effects(page);
+  const retro = await inspectStage1(page);
+  const retroPassed = retro.retroCanvas && retro.retroPainted && !retro.hudReadable && retro.effectNodes === 0 && retroOverlay && retro.notice && retro.pause && retro.mute;
+  record('Retro HUD canvas renders without stale Modern SVG effects', retroPassed, await shoot(page, 'retro-hud'), { ...retro, canvasOverlay: retroOverlay });
+
+  await soleOwner('retro', 'canvas');
+
+  await switchStage1Style(page, 'futuristic');
+  const futuristicOverlay = await holdStage1Effects(page);
+  const futuristic = await inspectStage1(page);
+  const futuristicPassed = !futuristic.retroCanvas && futuristic.hudReadable && futuristic.effectNodes === 0 && futuristicOverlay && futuristic.notice && futuristic.pause;
+  record('Futuristic keeps the shared canvas renderer without Modern-only effects', futuristicPassed, await shoot(page, 'futuristic-shared-renderer'), { ...futuristic, canvasOverlay: futuristicOverlay });
+
+  await soleOwner('futuristic', 'canvas');
+
+  await switchStage1Style(page, 'modern', true);
+  const restoredOverlay = await holdStage1Effects(page);
+  const restored = await inspectStage1(page);
+  record(
+    'Modern to Retro to Futuristic and back restores the right layers',
+    retroPassed && futuristicPassed && restored.effectNodes > 5 && restored.tint > 0.1 && restored.hudReadable && !restored.retroCanvas && !restoredOverlay,
+    await shoot(page, 'modern-restored'),
+    { retroPassed, futuristicPassed, ...restored, canvasOverlay: restoredOverlay },
+  );
+
+  // Let the wreck age in play: it must shrink where it stands, without turning.
+  await resumeStage1Run(page);
+  const wreck = await page.evaluate(async () => {
+    const api = (window as unknown as StageWindow).__STAR_EATER_TEST__;
+    const read = (): { x: number; y: number; width: number; transform: string | null } | null => {
+      const image = document.querySelector('.modern-effects-layer image');
+      if (image === null) return null;
+      const width = Number(image.getAttribute('width'));
+      return { x: Number(image.getAttribute('x')) + width / 2, y: Number(image.getAttribute('y')) + width / 2, width, transform: image.getAttribute('transform') };
+    };
+    api.applyWreckFixture();
+    const first = read();
+    let latest = first;
+    while (first !== null && latest !== null && latest.width > first.width * 0.95) {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      latest = read();
+    }
+    api.pause();
+    return { first, latest };
+  });
+  record(
+    'Reduced motion keeps the Modern wreck stationary',
+    wreck.first !== null && wreck.latest !== null && wreck.latest.transform === '' &&
+      Math.abs(wreck.first.x - wreck.latest.x) < 0.01 && Math.abs(wreck.first.y - wreck.latest.y) < 0.01,
+    await shoot(page, 'reduced-motion-wreck'),
+    wreck,
+  );
+
+  // A thrown frame would stop the loop, open the fatal dialog and log an error that `watch` records.
+  await page.evaluate(() => {
+    document.querySelector('.modern-effects-layer')?.remove();
+    document.querySelector('.retro-hud-layer')?.remove();
+    (window as unknown as StageWindow).__STAR_EATER_TEST__.render();
+  });
+  await switchStage1Style(page, 'retro', true);
+  await switchStage1Style(page, 'modern', true);
+  const detached = await page.evaluate(() => ({
+    layers: document.querySelectorAll('.modern-effects-layer, .retro-hud-layer').length,
+    dialogs: document.querySelectorAll('dialog[open]').length,
+  }));
+  record('Detached overlays remain safe during rendering', detached.layers === 0 && detached.dialogs === 0, await shoot(page, 'detached-overlays-safe'), detached);
+
+  await stage1Touch(browser, origin, locale, label, shoot, record);
+}
+
+/** The phone layout: effects, notice and touch controls together, then a real tap on the shield. */
+async function stage1Touch(
+  browser: Browser,
+  origin: string,
+  locale: string,
+  label: string,
+  shoot: (page: Page, name: string) => Promise<string>,
+  record: (name: string, passed: boolean, screenshot: string, detail: unknown) => void,
+): Promise<void> {
+  const context = await browser.newContext({ locale, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  try {
+    await mockAceAccount(context, locale);
+    const page = await context.newPage();
+    watch(page, `${label} touch controls`);
+    await startStage1Run(page, origin);
+    await holdStage1Effects(page);
+    const layout = await page.evaluate(() => {
+      const api = (window as unknown as StageWindow).__STAR_EATER_TEST__;
+      const world = api.world();
+      // Shield mastery grows the maximum by fractions; a raw one once pushed the arena off the screen.
+      if (world.player.health !== null) world.player.health.shieldMax = 163.06314578584983;
+      world.powers.shield.status = 'ready';
+      api.render();
+      return { pageWidth: document.documentElement.scrollWidth, screenWidth: document.documentElement.clientWidth };
+    });
+    const seen = await inspectStage1(page);
+    const buttons = await page.evaluate(() => ['#touch-stick', '#touch-shield', '#touch-ion', '#touch-fire', '#touch-beam'].map((selector) => {
+      const element = document.querySelector(selector);
+      if (element === null) return false;
+      const box = element.getBoundingClientRect();
+      return box.left >= 0 && box.right <= document.documentElement.clientWidth && element.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+    }));
+    const stick = await page.evaluate(() => {
+      const box = document.querySelector('#touch-stick')?.getBoundingClientRect();
+      const knob = document.querySelector('#touch-knob')?.getBoundingClientRect();
+      return { width: box?.width ?? 0, height: box?.height ?? 0, knob: knob?.width ?? 0 };
+    });
+    const screenshot = await shoot(page, 'touch-controls-over-effects');
+    await resumeStage1Run(page);
+    await page.tap('#touch-shield');
+    const shieldRaised = await page.waitForFunction(() => (window as unknown as StageWindow).__STAR_EATER_TEST__.world().powers.shield.status === 'active', undefined, { timeout: 5000 })
+      .then(() => true, () => false);
+    record(
+      'Touch controls remain above decorative effects and usable',
+      seen.tint > 0.1 && seen.notice && seen.noticeAboveEffects && seen.effectsPointerEvents === 'none' && buttons.every(Boolean) && stick.knob > 20 && Math.abs(stick.width - stick.height) < 1 && layout.pageWidth <= layout.screenWidth && shieldRaised,
+      screenshot,
+      { ...seen, ...layout, buttons, stick, shieldRaised },
+    );
+  } finally {
+    await context.close();
+  }
+}
+
 async function game(browser: Browser, origin: string, locale: string): Promise<void> {
   const label = `index.html (${locale})`;
   const contexts: BrowserContext[] = [
@@ -1277,7 +1820,10 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
         return option?.disabled === false;
       }, style);
       await page.check(`#set-style-${style}`);
-      await page.waitForFunction((wanted) => document.body.dataset['style'] === wanted, style);
+      await page.waitForFunction((wanted) => {
+        const api = (window as unknown as { __STAR_EATER_TEST__?: { activeStyle: () => string } }).__STAR_EATER_TEST__;
+        return document.body.dataset['style'] === wanted && api?.activeStyle() === wanted;
+      }, style);
       await page.keyboard.press('Escape');
       if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: settings did not return to the intro after selecting ${style}`);
     }
@@ -1476,6 +2022,10 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: quitting did not return to the title after ${style}`);
   }
 
+  await stage1(browser, page, origin, locale, label);
+  // A live run left open here would share the main thread with every boss page below and halve its frame rate.
+  await page.close();
+
   // Start at the first real boss level in a browser-test-only practice run.
   // This exercises production boss sprites and attack presentation, not a
   // hand-built boss mock.
@@ -1491,7 +2041,10 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       return option?.disabled === false;
     }, style);
     await bossPage.check('#set-style-' + style);
-    await bossPage.waitForFunction((wanted) => document.body.dataset['style'] === wanted, style);
+    await bossPage.waitForFunction((wanted) => {
+      const api = (window as unknown as { __STAR_EATER_TEST__?: { activeStyle: () => string } }).__STAR_EATER_TEST__;
+      return document.body.dataset['style'] === wanted && api?.activeStyle() === wanted;
+    }, style);
     await bossPage.keyboard.press('Escape');
     await bossPage.click('#intro-start');
     const bossLoaded = await bossPage.waitForFunction(() => {
@@ -1527,7 +2080,10 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     await bossPage.click('#intro-settings');
     if (!(await opened(bossPage, '#dlg-settings'))) problems.push(label + ': boss fixture settings did not open for ' + bossId);
     await bossPage.check('#set-style-futuristic');
-    await bossPage.waitForFunction(() => document.body.dataset['style'] === 'futuristic');
+    await bossPage.waitForFunction(() => {
+      const api = (window as unknown as { __STAR_EATER_TEST__?: { activeStyle: () => string } }).__STAR_EATER_TEST__;
+      return document.body.dataset['style'] === 'futuristic' && api?.activeStyle() === 'futuristic';
+    });
     await bossPage.keyboard.press('Escape');
     await bossPage.click('#intro-start');
     const bossLoaded = await bossPage.waitForFunction((wanted) => {
@@ -1535,17 +2091,51 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       return api?.world()?.bosses.some((boss) => !boss.dead && boss.def.id === wanted) ?? false;
     }, bossId, { timeout: 12000 }).then(() => true).catch(() => false);
     if (!bossLoaded) problems.push(label + ': expected boss ' + bossId + ' did not enter the Futuristic production world at level ' + String(level));
+    if (bossLoaded) {
+      await bossPage.evaluate((wanted) => {
+        const api = (window as unknown as {
+          __STAR_EATER_TEST__?: {
+            world: () => { events: { on: (type: string, listener: (event: { boss: string }) => void) => () => void } } | null;
+          };
+        }).__STAR_EATER_TEST__;
+        const world = api?.world();
+        if (world === null || world === undefined) throw new Error('Boss attack observer could not access the active world');
+        const attacks: string[] = [];
+        world.events.on('boss:attack', (event) => {
+          if (event.boss === wanted) attacks.push(event.boss);
+        });
+        Object.defineProperty(window, '__browserBossAttackEvents', { value: attacks, configurable: true });
+      }, bossId);
+    }
     const bossSpriteLoaded = await bossPage.evaluate((wanted) => {
       const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean; def: { id: string; sprite: string; color: string; size: number } }[] } | null; spriteAvailable: (name: string, color: string, size: number) => boolean } }).__STAR_EATER_TEST__;
       const boss = api?.world()?.bosses.find((entry) => !entry.dead && entry.def.id === wanted);
       return boss !== undefined && api?.spriteAvailable(boss.def.sprite, boss.def.color, boss.def.size) === true;
     }, bossId);
     if (!bossSpriteLoaded) problems.push(label + ': Futuristic boss sprite did not load for ' + bossId);
-    const attackStarted = await bossPage.waitForFunction((wanted) => {
-      const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean; def: { id: string }; running: unknown }[] } | null } }).__STAR_EATER_TEST__;
-      return api?.world()?.bosses.some((boss) => !boss.dead && boss.def.id === wanted && boss.running !== null) ?? false;
-    }, bossId, { timeout: 20000 }).then(() => true).catch(() => false);
-    if (!attackStarted) problems.push(label + ': expected boss ' + bossId + ' did not start an attack in the fixture window');
+    // The first attack is due after the boss's own base cooldown of simulated
+    // fight time. The loop drops simulated time below 12 frames a second, so
+    // judge the boss by its own clock and keep the wall-clock window as a limit.
+    const fight = await bossPage.evaluate(async ({ wanted, limitMs }) => {
+      interface Fighter { dead: boolean; fightTime: number; def: { id: string; baseCooldown: number } }
+      const state = window as unknown as { __browserBossAttackEvents?: string[]; __STAR_EATER_TEST__?: { world: () => { bosses: Fighter[] } | null } };
+      const boss = state.__STAR_EATER_TEST__?.world()?.bosses.find((entry) => !entry.dead && entry.def.id === wanted);
+      if (boss === undefined) return null;
+      const started = performance.now();
+      let frames = 0;
+      let attacked = false;
+      while (!attacked && boss.fightTime <= boss.def.baseCooldown + 0.5 && performance.now() - started < limitMs) {
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        frames += 1;
+        attacked = state.__browserBossAttackEvents?.includes(wanted) ?? false;
+      }
+      const seconds = (performance.now() - started) / 1000;
+      return { attacked, fightTime: boss.fightTime, due: boss.def.baseCooldown, seconds, fps: frames / seconds };
+    }, { wanted: bossId, limitMs: 20000 });
+    if (fight !== null) bossFights.push({ locale, boss: bossId, ...fight });
+    if (fight?.attacked !== true) {
+      problems.push(label + ': expected boss ' + bossId + ' did not start an attack in the fixture window: ' + JSON.stringify(fight));
+    }
     await bossPage.screenshot({ path: join(SHOTS, label + '-production-boss-' + bossId + '-active.png') });
     await bossPage.close();
   }
@@ -1577,27 +2167,68 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   for (const context of contexts) await context.close();
 }
 
-mkdirSync(SHOTS, { recursive: true });
-process.env['VITE_LEADERBOARD_URL'] = 'http://127.0.0.1:4173/api';
-await build({ root, mode: 'browser-test', build: { outDir: 'dist-browser-test', emptyOutDir: true } });
-const server = await preview({
-  root,
-  mode: 'browser-test',
-  logLevel: 'error',
-  build: { outDir: 'dist-browser-test' },
-  preview: { host: '127.0.0.1', port: 4173, strictPort: true, open: false },
-});
-const browser = await chromium.launch();
-try {
-  const origin = server.resolvedUrls?.local[0];
-  if (origin === undefined) throw new Error('vite preview did not report a local URL.');
-  await documents(browser, origin);
-  for (const locale of ['en-US', 'hr-HR']) await game(browser, origin, locale);
-  await sandbox(browser);
-} finally {
-  await browser.close();
-  await server.close();
+async function run(): Promise<void> {
+  mkdirSync(SHOTS, { recursive: true });
+  const buildDir = mkdtempSync(join(tmpdir(), 'star-eater-browser-gate-'));
+  let server: Awaited<ReturnType<typeof preview>> | null = null;
+  let browser: Browser | null = null;
+  const packageInfo = JSON.parse(readFileSync(join(root, 'node_modules', 'playwright', 'package.json'), 'utf8')) as { version: string };
+  process.env['VITE_LEADERBOARD_URL'] = 'http://127.0.0.1:4173/api';
+  process.stdout.write(`Browser evidence directory: ${relative(root, SHOTS)}\n`);
+  process.stdout.write(`Playwright ${packageInfo.version}; browser ${relative(root, chromium.executablePath())}\n`);
+  try {
+    await build({ root, mode: 'browser-test', build: { outDir: buildDir, emptyOutDir: true } });
+    server = await preview({
+      root,
+      mode: 'browser-test',
+      logLevel: 'error',
+      build: { outDir: buildDir },
+      preview: { host: '127.0.0.1', port: 4173, strictPort: true, open: false },
+    });
+    browser = await chromium.launch();
+    const origin = server.resolvedUrls?.local[0];
+    if (origin === undefined) throw new Error('Vite preview did not report a local URL.');
+    process.stdout.write(`Preview server ready at ${origin}\n`);
+    await documents(browser, origin);
+    for (const locale of ['en-US', 'hr-HR']) await game(browser, origin, locale);
+    await sandbox(browser);
+  } catch (error) {
+    problems.push(`Browser gate aborted: ${error instanceof Error ? error.stack ?? error.message : String(error)}`);
+  } finally {
+    if (browser !== null) {
+      await browser.close().catch((error: unknown) => {
+        problems.push(`Chromium shutdown failed: ${error instanceof Error ? error.message : String(error)}`);
+      });
+    }
+    if (server !== null) {
+      await server.close().catch((error: unknown) => {
+        problems.push(`Vite preview shutdown failed: ${error instanceof Error ? error.message : String(error)}`);
+      });
+    }
+    try {
+      rmSync(buildDir, { recursive: true, force: true });
+    } catch (error) {
+      problems.push(`Temporary browser build cleanup failed: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+  const report = {
+    generatedAt: new Date().toISOString(),
+    playwrightVersion: packageInfo.version,
+    browserVersion: browser?.version() ?? null,
+    previewUrl: 'http://127.0.0.1:4173',
+    stage1ScenarioCount: stage1Scenarios.length,
+    stage1Scenarios,
+    bossFights,
+    expectedWarnings,
+    warnings,
+    problems,
+  };
+  writeFileSync(join(SHOTS, 'report.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
+  for (const warning of expectedWarnings) process.stdout.write(`Expected browser-test warning: ${warning}\n`);
+  for (const problem of problems) process.stderr.write(`${problem}\n`);
+  process.stdout.write(`Stage 1 browser scenarios: ${String(stage1Scenarios.filter((scenario) => scenario.passed).length)}/${String(stage1Scenarios.length)} passed.\n`);
+  process.stdout.write(`Browser gate: ${String(problems.length)} problem(s); report ${relative(root, join(SHOTS, 'report.json'))}.\n`);
+  process.exitCode = problems.length === 0 ? 0 : 1;
 }
-for (const problem of problems) process.stderr.write(`${problem}\n`);
-process.stdout.write(`Browser gate: ${String(problems.length)} problem(s).\n`);
-process.exitCode = problems.length === 0 ? 0 : 1;
+
+await run();

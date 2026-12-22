@@ -9,7 +9,7 @@ import { defaultSettings, type Settings } from '../../js/modules/persistence/set
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
 import { HighScoreModal } from '../../js/modules/ui/high-score-modal.ts';
-import { setLocale } from '../../js/modules/ui/i18n.ts';
+import { getLocale, pickLocale, setLocale } from '../../js/modules/ui/i18n.ts';
 import { ModalController } from '../../js/modules/ui/modal-controller.ts';
 import { SettingsModal } from '../../js/modules/ui/settings-modal.ts';
 import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
@@ -113,6 +113,30 @@ describe('SettingsModal', () => {
     modal.render();
     const muteRow = [...byId('keys-body', HTMLElement).querySelectorAll('tr')].at(-1);
     expect(muteRow?.querySelectorAll('button').length).toBe(1);
+  });
+
+  it('keeps the browser language when another setting changes', () => {
+    let settings: Settings = defaultSettings();
+    setLocale('hr');
+    const modal = new SettingsModal({
+      get: () => settings,
+      change: (next) => {
+        settings = next;
+        setLocale(pickLocale(next.locale, ['hr-HR']));
+      },
+      admin: () => false,
+    });
+    modal.render();
+    expect(byId('set-locale', HTMLSelectElement).value).toBe('hr');
+    byId('set-motion', HTMLInputElement).checked = true;
+    byId('settings-form', HTMLFormElement).dispatchEvent(new Event('change'));
+    expect(settings.reducedMotion).toBe(true);
+    expect(settings.locale).toBeNull();
+    expect(getLocale()).toBe('hr');
+    byId('set-locale', HTMLSelectElement).value = 'en';
+    byId('settings-form', HTMLFormElement).dispatchEvent(new Event('change'));
+    expect(settings.locale).toBe('en');
+    expect(getLocale()).toBe('en');
   });
 
   it('relabels the key table when the language changes', () => {

@@ -9,7 +9,8 @@ import {
   type Settings,
 } from '../persistence/settings.ts';
 import { byId, make, setText } from './dom.ts';
-import { t } from './i18n.ts';
+import { getLocale, t } from './i18n.ts';
+import { isLocale } from '../../../shared/locales.ts';
 
 export interface SettingsModalOptions {
   get(): Settings;
@@ -88,11 +89,13 @@ export class SettingsModal {
 
   #commit(): void {
     const s = this.#options.get();
-    const locale = this.#locale.value === 'hr' ? 'hr' : 'en';
-    const relabel = locale !== (s.locale ?? 'en');
+    const shown = getLocale();
+    const chosen = isLocale(this.#locale.value) ? this.#locale.value : shown;
+    const relabel = chosen !== shown;
     this.#options.change({
       ...s,
-      locale,
+      // Saved only once the player picks another language; until then the browser's language applies.
+      locale: relabel ? chosen : s.locale,
       musicVolume: Number(this.#music.value) / 100,
       sfxVolume: Number(this.#sfx.value) / 100,
       muted: this.#muted.checked,
@@ -112,7 +115,7 @@ export class SettingsModal {
   render(): void {
     const s = this.#options.get();
     const admin = this.#options.admin();
-    this.#locale.value = s.locale ?? 'en';
+    this.#locale.value = getLocale();
     this.#music.value = String(Math.round(s.musicVolume * 100));
     this.#sfx.value = String(Math.round(s.sfxVolume * 100));
     this.#muted.checked = s.muted;

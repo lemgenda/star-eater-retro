@@ -383,23 +383,23 @@ Generated from `asset-manifest.json` (snapshot 2026-12-22). This catalogue is a 
 | `assets/images/styles/futuristic/hud/icon-buttons/SANDBOX HOVER.webp` | not measured | 36.4 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/styles/futuristic/hud/icon-buttons/SANDBOX.webp` | not measured | 25.4 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/styles/futuristic/hud/image_1eecbf96.png` | 1024 × 1024 | 1889.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-controls-pause.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-controls-sound-off.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-controls-sound-on.svg` | not measured | 1.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-controls-pause.svg` | not measured | 0.5 KiB | CC-BY-4.0 | needs_review | keep |
+| `assets/images/styles/modern/hud/hud-controls-sound-off.svg` | not measured | 0.5 KiB | CC-BY-4.0 | needs_review | keep |
+| `assets/images/styles/modern/hud/hud-controls-sound-on.svg` | not measured | 1.3 KiB | CC-BY-4.0 | needs_review | keep |
 | `assets/images/styles/modern/hud/hud-icons.css` | not measured | 0.2 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/hud/hud-player-ammo.svg` | not measured | 0.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-endless-mode.svg` | not measured | 0.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-ion-pulse.svg` | not measured | 0.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-level.svg` | not measured | 1.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-life.svg` | not measured | 0.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-endless-mode.svg` | not measured | 0.8 KiB | CC-BY-4.0 | needs_review | keep |
+| `assets/images/styles/modern/hud/hud-player-ion-pulse.svg` | not measured | 0.8 KiB | CC-BY-4.0 | needs_review | keep |
+| `assets/images/styles/modern/hud/hud-player-level.svg` | not measured | 1.4 KiB | CC-BY-4.0 | needs_review | keep |
+| `assets/images/styles/modern/hud/hud-player-life.svg` | not measured | 0.9 KiB | CC-BY-4.0 | needs_review | keep |
 | `assets/images/styles/modern/hud/hud-player-nose-beam.svg` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-radar.svg` | not measured | 0.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-score.svg` | not measured | 0.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-shield.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-radar.svg` | not measured | 0.9 KiB | CC-BY-4.0 | needs_review | keep |
+| `assets/images/styles/modern/hud/hud-player-score.svg` | not measured | 0.7 KiB | CC-BY-4.0 | needs_review | keep |
+| `assets/images/styles/modern/hud/hud-player-shield.svg` | not measured | 0.5 KiB | CC-BY-4.0 | needs_review | keep |
 | `assets/images/styles/modern/hud/hud-player-star-blaster.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-player-star-power.svg` | not measured | 0.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-top-highscore.svg` | not measured | 1.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-top-star.svg` | not measured | 0.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-player-star-power.svg` | not measured | 0.6 KiB | CC-BY-4.0 | needs_review | keep |
+| `assets/images/styles/modern/hud/hud-top-highscore.svg` | not measured | 1.0 KiB | CC-BY-4.0 | needs_review | keep |
+| `assets/images/styles/modern/hud/hud-top-star.svg` | not measured | 0.7 KiB | CC-BY-4.0 | needs_review | keep |
 | `assets/images/styles/modern/hud/hud.scss` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/ADMIN SETTINGS.svg` | not measured | 0.8 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/CLOSE.svg` | not measured | 0.2 KiB | Not recorded | referenced | needs-licence |

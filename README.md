@@ -35,6 +35,92 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.53.3] - 2026-12-22
+
+#### Features & Architecture (v0.53.3)
+
+- **[FEAT] Docs: File-Level Asset Provenance Register**
+  (`docs/assets/asset-provenance.json`, `tests/unit/asset-manifest.test.ts`)
+  - **Mechanism**: record raw SHA-256, source claims, file evidence and
+    unresolved rights questions for the 400 previously unlicensed assets;
+    validate record coverage, manifest consistency and hashes in Vitest.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: 75 audio, 32 badges, 192 Futuristic and 101
+    Modern files; 379 owner-confirmed, 13 partially verified (embedded Font
+    Awesome notices, CC BY 4.0) and 8 unverified; 387 keep
+    `needs-licence`. Statuses are defined in the register and describe
+    origin only, never copyright ownership or legal clearance.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.53.3)
+
+- **[PATHOLOGY-NEW] Modern Painted Five World Effects Twice**
+  (`js/modules/render/modern-effects-layer.ts`, `boss-presenter.ts`,
+  `fire-presenter.ts`, `player-presenter.ts`, `renderer.ts`,
+  `css/components/style-modern.css`)
+  - **Symptom / Recognition**: in Modern the purple wave, ion ring, boss
+    glow, boss transition ring and wrecks appeared on the canvas and again in
+    the SVG layer; the wave also showed a disc 35 px beyond its front.
+  - **Root Cause**: the SVG layer was added while only `OverlayPresenter`
+    stopped painting on the canvas in Modern.
+  - **Remediation**: the SVG layer alone paints them in Modern, without
+    gradients, and follows the drawn boss position and screen shake. Retro
+    and Futuristic keep their canvas painting unchanged.
+  - **Verification**: `tests/dom/render-layers.test.ts`, "world effect
+    ownership", and the pixel check "Each world effect has one painter" in
+    `scripts/validate-browser.ts`, for all three styles.
+
+- **[PATHOLOGY-NEW] Fractional Shield Maximum Pushed the Arena Off a Phone**
+  (`js/modules/ui/hud.ts`, `css/components/touch-play.css`,
+  `css/components/touch-controls.css`)
+  - **Symptom / Recognition**: the HUD showed `76 / 163.06314578584983`; at
+    390 px the page grew to 541 px and cut off the arena, the notice and the
+    touch buttons. With whole numbers Modern still measured 413 px, and four
+    action buttons squeezed the stick until its knob disappeared.
+  - **Root Cause**: shield mastery grows `shieldMax` by fractions and
+    `showPool` printed it raw; the Nose Beam chip's meter was also too wide.
+  - **Remediation**: round the maximum up like the value, and give the heat
+    meter a short fixed width in touch play; the stick keeps its size and the
+    buttons wrap.
+  - **Verification**: `tests/dom/ui.test.ts`, "shows whole shield numbers
+    when mastery gives the pool a fractional maximum", and the Stage 1 touch
+    scenario in `scripts/validate-browser.ts`.
+
+- **[PATHOLOGY-NEW] Browser Gate Timed Out Waiting for Boss Attacks**
+  (`scripts/validate-browser.ts`)
+  - **Symptom / Recognition**: different bosses missed the 20 s attack window
+    from run to run, although no boss code had changed.
+  - **Root Cause**: below 12 frames a second the loop drops simulated time.
+    A live run left open by the gate cut a boss page from 12.8 to 7 frames
+    a second.
+  - **Remediation**: close that page first, and require the attack within
+    the boss's own `baseCooldown` of simulated fight time. The 20 s limit is
+    unchanged.
+  - **Verification**: `npm run validate:browser`; `report.json` lists the
+    fight time and frame rate of each boss.
+
+- **[PATHOLOGY-NEW] Any Settings Change Turned a Croatian Game English**
+  (`js/modules/ui/settings-modal.ts`, `scripts/validate-browser.ts`)
+  - **Symptom / Recognition**: with a Croatian browser and no saved language,
+    changing any setting switched the game to English. Every `hr-HR` in-game
+    screenshot of the browser gate was in English although the gate passed.
+  - **Root Cause**: the settings form showed English while no language was
+    saved, and each change saved whatever the form showed.
+  - **Remediation**: the form shows the language in use and saves one only
+    when the player picks another.
+  - **Verification**: `tests/dom/dialogs.test.ts`, "keeps the browser
+    language when another setting changes", and the browser gate check "Game
+    text stays in the browser language after a settings change".
+
+- **[PATHOLOGY-NEW] Sandbox Loaded an Unused Script From a CDN**
+  (`sandbox/starship-sandbox.html`)
+  - **Symptom / Recognition**: the browser gate reported failed requests and
+    console errors for the Iconify script when its host did not resolve.
+  - **Root Cause**: the page loaded the script but has no `iconify-icon`
+    element.
+  - **Remediation**: remove the script element.
+  - **Verification**: the sandbox scenarios of `npm run validate:browser`.
+
 ### [v0.53.2] - 2026-12-16
 
 #### Features & Architecture (v0.53.2)
