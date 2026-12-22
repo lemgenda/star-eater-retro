@@ -14685,42 +14685,6 @@
       "notes": "Newly inventoried repository asset. Verify dimensions, animation/frame layout, transparency, intended runtime mapping, and source/licence before integration."
     },
     {
-      "id": "asset.images-styles-modern-background-tiled-paralax-layer-stars-tile0-4-webp",
-      "name": "Paralax Layer Stars Tile0+4",
-      "path": "assets/images/styles/modern/background/tiled/paralax-layer-stars-tile0+4.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "backgrounds-and-environments",
-      "subcategory": "tiled",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 7358,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Added to the project repository by the owner; original source and provenance not independently recorded.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "background",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Newly inventoried repository asset. Verify dimensions, animation/frame layout, transparency, intended runtime mapping, and source/licence before integration."
-    },
-    {
       "id": "asset.images-styles-modern-background-tiled-paralax-layer-stars-tile01-webp",
       "name": "Paralax Layer Stars Tile01",
       "path": "assets/images/styles/modern/background/tiled/paralax-layer-stars-tile01.webp",
