@@ -35,6 +35,35 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.54.3] - 2026-12-23
+
+#### Features & Architecture (v0.54.3)
+
+- **[FEAT] Build: Campaign Rules in the Headless Training Simulator**
+  (`scripts/headless_bridge.mjs`, `public/models/shooter_agent_gru.onnx`)
+  - **Mechanism**: in the `campaign` role the player has 3 lives. The dash
+    action raises a 3.5 s shield with an 8 s cooldown; it blocks hits, and an
+    enemy that touches it is pushed back and frozen for 2.5 s. A hit costs one
+    life and gives 2 s of invulnerability. Collecting 6 stars, plus 2 per
+    level, starts the next level. The other roles keep the health pool, where
+    an active shield now absorbs damage before the hull. The agent model is
+    replaced with a newer export that has the same inputs and outputs.
+  - **Control Planes**: JSON lines on standard input: `{"cmd": "reset"}` with
+    `seed` and `role`, and `{"cmd": "step"}` with `action`.
+  - **Invariants & Config**: the observation keeps 16 ego values and 32
+    entities of 8 values. The game does not load the model by itself.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.54.3)
+
+- **[BOUNDARY] Build: A Projectile Hit Does Not Clear Nearby Shots**
+  (`scripts/headless_bridge.mjs`)
+  - **Limitation**: a campaign life loss should remove enemy projectiles
+    within 0.35 units. This works when an enemy touches the ship. After a
+    projectile hit, `step` overwrites the cleared list with its own, so the
+    other shots stay.
+  - **Enforcement**: None; recorded here because a change alters training.
+
 ### [Unreleased] - 2026-12-23
 
 #### Features & Architecture (Unreleased)
