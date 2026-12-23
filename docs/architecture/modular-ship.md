@@ -89,19 +89,20 @@ wing-tip emitters.
   one selected hull tint. The profile exposes only one colour control.
 - **Modern:** the modular renderer draws the hull with the base colour and
   the decal and weapon accents with the independent decal colour.
-- **Futuristic:** the player ship is drawn from the sandbox's checked-in
-  10-column by 6-row PNG sheets. Four fixed designs (`white`, `black`,
-  `blue`, `cherry`) each have top-down, left-bank and right-bank views. The
-  rows are hull, shield, engine, projectile weapon, beam weapon and ion
-  core; columns 1 to 10 are the visual upgrade tiers.
-  `futuristic-ship-sheets.ts` loads and keys the selected sheets, and the
-  player painter uses the bank view selected from lateral velocity. These
-  fixed designs are not tinted by the account colour palette.
+- **Futuristic:** the player ship is drawn from checked-in 10-column by
+  6-row WebP sheets, one top-down sheet per design: Comet, Hunter, Shadow,
+  Striker, Thunder and the seasonal Santa. The older ids `white`, `black`,
+  `blue` and `cherry` map to four of them. The rows are hull, shield,
+  engine, projectile weapon, beam weapon and ion core; columns 1 to 10 are
+  the visual upgrade tiers. `futuristic-ship-sheets.ts` loads and keys the
+  selected sheet. These fixed designs are not tinted by the account colour
+  palette.
 
-The Futuristic sheets live in `sandbox/assets/` and are shared by the
-standalone sandbox and production renderer. The sandbox loads the checked-in
-sheets automatically; manual uploads can still replace a sheet for
-experimentation.
+The Futuristic sheets live in
+`assets/images/styles/futuristic/ships/{player,xmas}/` and are shared by the
+standalone sandbox and the production renderer; the sandbox keeps no assets
+of its own. It loads the checked-in sheets automatically; manual uploads can
+still replace a sheet for experimentation.
 
 ## 5. For the Owner to Decide
 

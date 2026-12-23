@@ -51,9 +51,10 @@ The shared `shared/ship-appearance.ts` schema validates:
 
 1. The default visual style, Futuristic design, hull colour and decal
    colour.
-2. The top, left-bank and right-bank sheet filename for each of the four
-   Futuristic designs. The runtime resolves each filename against the
-   bundled `sandbox/assets/*.png` files and reports a missing asset.
+2. The top-down sheet path for each Futuristic design id, such as
+   `player/comet_topdown.webp`. The runtime resolves each path against the
+   bundled files in `assets/images/styles/futuristic/ships/{player,xmas}/`
+   and reports a missing asset.
 3. Futuristic sheet orientation and black-key threshold per design, plus
    shield source, scale and vertical offset.
 4. Mount coordinates for nose blasters, inner-wing blasters, the third
@@ -63,10 +64,12 @@ The shared `shared/ship-appearance.ts` schema validates:
 
 The game reads these settings in its style defaults, ship-look defaults,
 Futuristic sheet loader, shield renderer and mount table. The sandbox
-exports all twelve sheet assignments and refuses to export while any
+exports every sheet assignment and refuses to export while any
 required sheet is missing or still being restored. The JSON contains
-filenames, not image bytes: copy any newly uploaded custom PNGs into
-`sandbox/assets/` with those exact filenames before applying the config.
+paths, not image bytes: before applying the config, copy any new custom
+sheet to the same path under `assets/images/styles/futuristic/ships/`, as a
+WebP file whose name ends in `_topdown.webp`. The game and the sandbox
+share that folder.
 
 Profile-owned hull/decal choices and Futuristic design choices continue
 to take precedence over defaults. Account tier checks still decide which

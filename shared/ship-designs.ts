@@ -1,5 +1,6 @@
 /**
- * Futuristic ship presets are the top-down layered sheets in sandbox/assets.
+ * Futuristic ship presets are the top-down layered sheets under
+ * assets/images/styles/futuristic/ships/, shared by the game and the sandbox.
  * Each preset is one 10-column x 6-row sheet; profile values select the preset,
  * while each ship part keeps its own independent progression variation.
  */
