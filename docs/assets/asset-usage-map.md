@@ -1,10 +1,8 @@
-<!-- markdownlint-disable MD013 MD060 -->
-
 # Asset Usage Map
 
-Runtime loading and presentation paths rechecked against the branch source on
-2026-12-19. The file-level source of truth is `asset-manifest.json`; this
-document describes how those files are loaded, selected and drawn.
+Runtime loading and presentation paths rechecked against the source on
+2026-12-23 (v0.54.2). The file-level source of truth is `asset-manifest.json`;
+this document describes how those files are loaded, selected and drawn.
 
 ## Sprite assets
 
@@ -20,11 +18,16 @@ document describes how those files are loaded, selected and drawn.
   then decodes the resolved sprite set. A style-specific file overrides the
   base file for the same logical ID; IDs without an override fall back to the
   base art.
-- **Tinting:** `SpriteCache.get(name, colour, size)` creates and caches a
-  canvas raster keyed by sprite, colour and pixel size. Base single-colour
-  SVGs use source-in tinting; Retro/Modern shaded art uses multiply plus
-  destination-in. Futuristic boss/enemy WebP art is already colour-coded and
-  is drawn without a second tint.
+- **Tinting:** `SpriteCache.get(name, colour, size)` creates and caches a canvas
+  raster keyed by sprite, colour and pixel size. Base single-colour SVGs use
+  source-in tinting; shaded greyscale art uses multiply plus destination-in.
+  Futuristic boss/enemy WebP art is already colour-coded and is drawn without a
+  second tint.
+- **Runtime form:** the source file is an SVG or WebP, but the game never draws
+  it directly. `get()` paints the decoded image on a small canvas, tints it
+  where needed and returns that canvas, in all three styles. An SVG sprite is
+  therefore a raster image by the time it is on screen, at the size it is drawn.
+  The arena then copies it with `drawImage`.
 - **References:** collectable, enemy, boss and achievement IDs come from the
   JSON data files; projectile and player sprite IDs are also used by render
   modules. See each manifest entry's `usageReferences` for the recorded
@@ -32,46 +35,76 @@ document describes how those files are loaded, selected and drawn.
 
 ### Style-specific sprite sets
 
-The registry resolves these folders only for the active visual style:
+The registry loads style-owned sprites only for the active visual style:
 
-| Style | Generic registry files | Runtime folder / status |
-| --- | ---: | --- |
-| Retro | 49 | `assets/images/styles/retro/` |
-| Modern | 0 | Vector base SVGs; legacy 32-WebP pack retained for review only |
-| Futuristic | 21 | 5 boss and 16 enemy WebP sprites are mapped from nested paths to logical IDs; other IDs fall back |
+- **Retro: none.** Gameplay sprites are drawn on the pixel grid from the base
+  art. `assets/images/styles/retro/` holds backgrounds only.
+- **Modern: none.** Objects use the base SVG files, drawn through `SpriteCache`
+  as canvas rasters, not as live SVG. The former 32-file WebP pack is no longer
+  in the tree. The 25 Modern collectable SVGs are not mapped.
+- **Futuristic: 21.** Five boss and 16 enemy WebP sprites are mapped from nested
+  paths to the logical IDs in `data/*.json`. The 49 former top-level sprites
+  were removed in commit `60775342`.
 
-The generic registry uses logical IDs to replace base sprites one asset at a
-time. Retro uses top-level files. Modern deliberately loads no style-owned raster files; its 32 legacy WebPs are inventory-only and fall back to vector base SVGs. The 49 former top-level Futuristic
-logical-ID sprites were removed in commit `60775342`; 5 nested boss images and
-16 nested enemy images are now mapped explicitly to their `data/*.json` sprite
-IDs. Other Futuristic logical IDs (including projectiles and collectables)
-still fall back to base SVG art. This remains a gap against the approved
-Futuristic WebP object-art contract.
+Every other logical ID falls back to the base SVG, including Futuristic
+projectiles and collectables. That remains a gap against the approved Futuristic
+WebP object-art contract.
 
-## Nested Futuristic image inventory — partially integrated
+### Other drawing paths
 
-The current recursive inventory contains 99 files under
-`assets/images/styles/futuristic/`. Six player/Xmas chassis sheets and 21
-boss/enemy sprites are loaded by production and sandbox through shared
-Futuristic asset paths. The remaining 72 files are not yet integrated into
-runtime presentation. Their groups are:
+- **Modern hull:** `player-painter.ts` builds an SVG in code, loads it as an
+  image and draws it on the arena canvas. The ship modules are canvas painters.
+- **Retro hull:** drawn in code on the canvas (`retroHull`), with no image file.
+- **Futuristic player ships:** the WebP sheets are decoded to a canvas by
+  `futuristic-ship-sheets.ts` and drawn one cell at a time.
+- **Modern effects layer:** five effects are live SVG over the canvas in
+  production. Four are SVG shapes. The boss wreck is an SVG `image` element that
+  holds a raster copy of the boss sprite.
+- **Backgrounds, menus and most HUD icons:** drawn by the browser as CSS or page
+  images, not through `SpriteCache`.
 
-- 11 background and spawnable-object images;
-- 9 HUD sheets/images;
-- 52 VFX images across boss, enemy, player, explosion, beam and seasonal
-  families.
+## Style backgrounds
 
-The generic asset registry maps the 21 nested boss/enemy sprites onto the
-logical IDs used by game data. Other generic IDs still fall back to base SVGs,
-including projectiles and collectables. The dedicated player chassis loader
-reads the six chassis sheets from the nested style directory, and the sandbox
-points at those same files. The remaining 72 images require individual
-metadata, source-integrity, runtime-use and provenance/licence review before
-they can be considered production-ready. The manifest currently records
-unknown dimensions for 74 files, unknown frame counts for all 99 files,
-unknown transparency for 90 files, and unverified licensing for all 99 files.
-Known corrupted or striped source sheets must be repaired and re-inspected
-before slicing or integration. Exact duplicates remain flagged pending owner
+`js/modules/ui/parallax.ts` loads the tiles in `background/tiled/` and picks one
+random space object from `background/spawnable-objects/` for each object cell.
+All three styles use it, each with its own files, as CSS background images. The
+page fills all three sets for each level and CSS shows only the active style.
+The Modern tiles and objects are WebP files, an approved exception to the
+SVG/CSS-only rule (`docs/SHIP-ARCHITECTURE-HANDOVER.md`, Section 2).
+
+The existing Retro background has 24 tiles (12 base, four star, four gas and
+four galaxy tiles) and 18 space objects. These facts about it are separate:
+
+- **Runtime use:** all 42 files are available to the game, and it picks some at
+  random for each level.
+- **Manifest status:** all 42 are `active`.
+- **Origin:** the manifest records the tiles as project-generated; they have no
+  record in the provenance register. The space objects are `unverified`.
+- **Licence:** the manifest records the tiles as `project-owned`; the space
+  objects have no recorded licence. Neither entry is legal clearance.
+- **Visual review:** none is recorded.
+- **Owner approval:** the approved Retro contract does not mention background
+  images, and no approval of a redesign or of replacement tiles is recorded. The
+  existing background stays until the owner supplies or approves a replacement.
+
+## Futuristic images that the game does not show
+
+`assets/images/styles/futuristic/` holds 296 files. The game loads the six
+chassis sheets, the 21 boss and enemy sprites, the 18 space objects and the 25
+background tiles: 70 files. The other 226 are not integrated:
+
+- 73 VFX files: 33 shared (beams, explosions, ion bursts and projectiles) and 40
+  in the boss, enemy, player and Xmas folders;
+- 72 single HUD elements, seven game-mode icons and five uncut sheets;
+- 25 collectables;
+- 44 icon button images, referenced by an unused stylesheet class.
+
+Each needs a metadata, source-integrity, runtime-use and provenance/licence
+review before it can be considered production-ready. The manifest records
+unknown dimensions for 144 of the 296 files, unknown frame counts for all 296
+and unknown transparency for 180, and no licence for any of them. Known
+corrupted or striped source sheets must be repaired and re-inspected before
+slicing or integration. Exact duplicates stay in place pending owner
 confirmation.
 
 ## Achievement badge icons
@@ -82,9 +115,10 @@ confirmation.
 - The separate 32-file set under `assets/images/badge-icons/` is loaded by
   the eager Vite glob in `js/modules/ui/stats-panel.ts`. The stats panel
   maps an achievement icon ID to its SVG URL and displays it as an image.
-- The provenance/licence for those 32 badge icons is not recorded. They are
-  marked `needs-licence` in the manifest and require owner confirmation or
-  replacement. This is separate from the ten project-owned in-game emblems.
+- The owner confirmed that those 32 badge icons come from the Game-icons.net
+  Space group. No licence is recorded, so they are marked `needs-licence` in the
+  manifest and need licence evidence and credit, or replacement. This is
+  separate from the ten project-owned in-game emblems.
 
 ## Futuristic player ship sheets
 
@@ -100,7 +134,7 @@ confirmation.
 - Production and sandbox now load the same six files from the nested style
   directory. The old copies under `sandbox/` have been removed.
 - The other nested ship, boss, enemy and VFX images are not consumed by this
-  chassis loader; see the inventory-only section above.
+  chassis loader; see the section above.
 - If a preset does not provide a sprite shield, both production and sandbox
   now call the shared canvas `shield()` painter; the former CSS-ring fallback
   has been removed.
@@ -143,9 +177,9 @@ confirmation.
   ladder (Opus, M4A, MP3), fetches and decodes that format.
 - **Fallback:** `js/modules/audio/sfx/patches.ts` defines synthesised patches
   for every sound ID. A missing, loading or failed recording uses its patch.
-- The recorded files have no licence/provenance evidence in the manifest;
-  all 75 remain an owner review item. This is a provenance issue, not a
-  determination of infringement.
+- The owner confirmed that ChatGPT generated the recordings. No generation
+  record or licence is recorded; all 75 remain an owner review item. This is not
+  a determination of infringement.
 
 ## Synthesised music and effects
 
@@ -163,18 +197,31 @@ These elements are produced by render code rather than individual image
 files. Their style treatment is implemented by the renderer and painter
 modules:
 
-| Presentation | Main implementation |
-| --- | --- |
-| Arena background, hatching, beams, hazards and radar | `js/modules/render/renderer.ts` |
-| Player shots and Nose Beam | `js/modules/render/renderer.ts` |
-| Modular ship layers and their variations | `js/modules/render/ship-layers.ts`, `ship-module-painter.ts` |
-| Ship mount locations | `js/modules/render/ship-mounts.ts` |
-| Shield, aura and afterimages | `js/modules/render/player-painter.ts` |
-| Exhaust flame | `js/modules/render/exhaust.ts` |
-| Explosions, bursts, screen shake and pickup flight | `js/modules/render/effects.ts` |
-| Collectable blink and glow | `js/modules/render/collectable-painter.ts` |
-| Rare markers and Endless fallback cues | `js/modules/render/arena-cues.ts` |
-| HUD, menus and dialogs | `index.html`, `css/components/` |
+- Presentation: Arena background, hatching, beams, hazards and radar
+  - Main implementation: `js/modules/render/renderer.ts`
+- Presentation: Player shots and Nose Beam
+  - Main implementation: `js/modules/render/renderer.ts`
+- Presentation: Modular ship layers and their variations
+  - Main implementation: `js/modules/render/ship-layers.ts`,
+    `ship-module-painter.ts`
+- Presentation: Ship mount locations
+  - Main implementation: `js/modules/render/ship-mounts.ts`
+- Presentation: Shield, aura and afterimages
+  - Main implementation: `js/modules/render/player-painter.ts`
+- Presentation: Exhaust flame
+  - Main implementation: `js/modules/render/exhaust.ts`
+- Presentation: Explosions, bursts, screen shake and pickup flight
+  - Main implementation: `js/modules/render/effects.ts`
+- Presentation: Collectable blink and glow
+  - Main implementation: `js/modules/render/collectable-painter.ts`
+- Presentation: Rare markers and Endless fallback cues
+  - Main implementation: `js/modules/render/arena-cues.ts`
+- Presentation: HUD, menus and dialogs
+  - Main implementation: `index.html`, `css/components/`
+- Presentation: Retro HUD values on canvas
+  - Main implementation: `js/modules/render/retro-hud-layer.ts`
+- Presentation: Modern purple wave, ion ring, boss glow, transition ring, wrecks
+  - Main implementation: `js/modules/render/modern-effects-layer.ts`
 
 ## By game mode
 

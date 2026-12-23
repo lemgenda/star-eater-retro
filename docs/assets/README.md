@@ -1,5 +1,3 @@
-<!-- markdownlint-disable MD013 MD060 -->
-
 # Asset Inventory
 
 Stage 0 of `docs/modular-ship-prompt-pack.md`, taken on 2026-12-13 at
@@ -15,7 +13,7 @@ inventory snapshot (updated 2026-12-23).
 | `asset-usage-map.md`          | How each group is loaded and used         |
 | `asset-gaps.md`               | Missing, duplicate and placeholder assets |
 | `asset-licensing.md`          | Sources, licences, credits, icon check    |
-| `asset-provenance.json`       | File-level source claims, hashes and evidence status for the 546 files in the register |
+| `asset-provenance.json`       | Source claims, hashes, evidence status    |
 | `style-asset-matrix.md`       | What each style reuses and needs          |
 | `asset-generation-briefs.md`  | Briefs for art a style still needs        |
 | `futuristic-art-direction.md` | The look and budget of Futuristic 3D      |
@@ -70,13 +68,31 @@ share).
 | project-owned | 59 | |
 | CC-BY-4.0 | 57 | |
 
+The usage status is a manifest label. It answers only one of four separate
+questions about a file:
+
+- **Loaded:** does the game request the file? Read the code or
+  `asset-usage-map.md`. A file with the status `needs_review` can be loaded: 24
+  Modern and 25 Futuristic background tiles are.
+- **Integrated:** is it mapped to its intended place and state? `active` means
+  yes; the 49 loaded tiles above are integrated too, without that status.
+  `referenced` means that a file names it; the 44 Futuristic button images are
+  named only by stylesheet classes that no control uses.
+- **Reviewed:** `needs_review` means that the file's use, metadata or quality is
+  still to be checked.
+- **Visually approved by the owner:** the manifest has no field for this and no
+  status implies it. Recorded approvals are in
+  `docs/SHIP-ARCHITECTURE-HANDOVER.md`, Section 2, and in the completion
+  checklist.
+
 The provenance register contains exactly 546 records: 75 audio files,
 32 badge SVGs, 296 Futuristic files, 125 Modern files (81 SVG, 42 WebP,
 1 CSS, 1 SCSS) and 18 Retro space objects. It records a SHA-256 for each
 file and the exact evidence limits. Thirteen Modern HUD SVGs, including the
 pause icon, have an embedded Font Awesome Free 7.1.0 notice and are recorded
 as CC-BY-4.0 with attribution. The other 533 records retain `license: null`
-and `needs-licence`.
+and `needs-licence`, which says that no licence is recorded, not where a file
+came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
@@ -93,14 +109,15 @@ ownership, a licence or legal clearance. The definitions are in
 
 `assets/images/styles/retro/` contains its authored 8-bit background tile
 set, four star layers, four gas layers, four galaxy-object layers and 18
-transparent space objects. Retro ships, objects and effects remain governed
-by the canvas-drawn pixel-art renderer.
+transparent space objects. This is the existing background; no replacement is
+approved. Retro ships, objects and effects remain governed by the canvas-drawn
+pixel-art renderer.
 
 `assets/images/styles/modern/` contains HUD and action SVGs, ship SVGs,
-black-background parallax tiles and 18 transparent space objects. The
-background tiles and space objects are WebP, an exception to the vector-only
-rule that `css/components/starfield.css` states. The full SVG/CSS-only
-world-renderer contract remains an open A1 task.
+black-background parallax tiles and 18 transparent space objects. The background
+tiles and space objects are WebP, an approved exception to the vector-only rule
+that covers no other Modern artwork. The full SVG/CSS-only world-renderer
+contract remains an open A1 task.
 
 `assets/images/styles/futuristic/` contains 296 files, including 44 icon
 button WebPs (22 normal and hover pairs), 72 single HUD elements, seven
@@ -124,8 +141,8 @@ The six chassis sheets are loaded from
 The sandbox keeps no assets of its own; `tests/unit/shared-assets.test.ts`
 checks this.
 
-The original Retro and Modern sprite sets were made for this project by
-`tooling/sprite-art/`:
+The original Retro and Modern sprite sets, no longer in the tree, were made for
+this project by `tooling/sprite-art/`:
 
 - `designs.py` describes each sprite once, as shapes in a 100-unit box.
 - `render.py` renders Retro as pixel art and Modern with flat cel shading.
@@ -144,6 +161,7 @@ Achievement badges are UI, not sprites, and have no style sets.
   repository. On 2026-12-13 the owner supplied two other reference
   sheets instead, kept in `references/` (see its README). They are
   references, not game assets, and are not in the `assets/` manifest.
-- No image generation tool (Nano Banana 3 or other) was reachable from
-  the environment where this inventory was taken. The style art above
-  was drawn by the project's own scripts.
+- No image generation tool (Nano Banana 3 or other) was reachable from the
+  environment where this inventory was taken. The original sprite sets were
+  drawn by the project's own scripts; the origin of the current style art is
+  recorded in `asset-provenance.json`.

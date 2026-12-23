@@ -113,12 +113,13 @@ still replace a sheet for experimentation.
    beam origin from mark D and the Dual Laser origins from mark E using the
    shared ship-space-to-arena transform. The two wing beams replace the nose
    beam at the rank-8 milestone.
-3. **Extra blasters fire?** Marks B and C are presentation mounts only:
-   StarBlaster still emits one projectile from its existing nose firing
-   origin, as Stage 6 settled. PR #95 does not change projectile firing
-   behavior or score balance.
-4. **Shield colour.** P-17 puts the shield in the hull colour, so the
-   default ship's shield is now gold instead of green.
+3. **Extra blasters fire.** Built in PR #98: in Endless Mode every active mount
+   fires one projectile, from mark B at the inner-wing milestone and also from
+   mark C at the third-blaster milestone. A volley of one, two or three
+   projectiles uses one unit of ammunition. The owner still has to confirm the
+   balance.
+4. **Shield colour.** Resolved by P-17, approved on 2026-12-13: the shield takes
+   the hull colour, so the default ship's shield is gold instead of green.
 
 Stage 12 adds the animations, the rank 10 rear sweep and the Ion Pulse
 effect variations.
