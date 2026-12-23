@@ -74,7 +74,7 @@ designs (Comet, Hunter, Shadow, Striker and Thunder) plus seasonal Santa.
 Each is a single top-down WebP sheet with ten upgrade columns and six
 modular rows. Production and sandbox load them from
 `assets/images/styles/futuristic/ships/player/` and `ships/xmas/`.
-Byte-identical copies remain under `sandbox/assets/`.
+The former copies under `sandbox/` have been removed.
 The 49 former top-level generic Futuristic sprites were removed in commit
 `60775342`, so generic entities now fall back to base SVGs. A separate
 99-file nested inventory was added under `assets/images/styles/futuristic/`

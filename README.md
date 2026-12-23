@@ -35,6 +35,26 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.54.2] - 2026-12-23
+
+#### Pathologies & Remediations (v0.54.2)
+
+- **[PATHOLOGY-NEW] Notes Still Sent Assets to the Sandbox Folder**
+  (`docs/architecture/modular-ship.md`,
+  `docs/architecture/ship-workbench.md`, `docs/assets/README.md`,
+  `docs/assets/asset-gaps.md`, `docs/assets/asset-generation-briefs.md`,
+  `docs/assets/asset-usage-map.md`, `shared/ship-designs.ts`)
+  - **Symptom / Recognition**: six documents and one comment said that ship
+    sheets live in `sandbox/assets/`, and one told the reader to copy new
+    sheets there. No tracked file is in that folder.
+  - **Root Cause**: the sheets moved to `assets/`, where the game and the
+    sandbox both load them, but the notes were not updated.
+  - **Remediation**: the notes name the shared folder and describe the six
+    current top-down sheets.
+  - **Verification**: `tests/unit/shared-assets.test.ts` fails when a media
+    file is added outside `assets/` and `docs/`, or when the sandbox loads
+    an asset from anywhere else.
+
 ### [v0.54.1] - 2026-12-23
 
 #### Pathologies & Remediations (v0.54.1)

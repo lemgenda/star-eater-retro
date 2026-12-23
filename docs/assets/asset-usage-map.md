@@ -98,9 +98,7 @@ confirmation.
   hull, shield, engine, projectile weapon, beam weapon and Ion Core; each
   column is one visual upgrade tier.
 - Production and sandbox now load the same six files from the nested style
-  directory. The old byte-identical copies under `sandbox/assets/player/`
-  and `sandbox/assets/xmas/` remain in the repository but are no longer the
-  built-in source for this chassis loader.
+  directory. The old copies under `sandbox/` have been removed.
 - The other nested ship, boss, enemy and VFX images are not consumed by this
   chassis loader; see the inventory-only section above.
 - If a preset does not provide a sprite shield, both production and sandbox

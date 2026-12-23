@@ -22,8 +22,7 @@ the full catalogue.
   clearance blocker, not a missing-file issue.
 - The six player/Xmas chassis sheets are loaded from
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
-  sandbox. Byte-identical copies remain under `sandbox/assets/` but are no
-  longer the built-in source for this chassis loader.
+  sandbox. The former copies under `sandbox/` have been removed.
 - The 99 nested Futuristic images are present in the manifest: six chassis
   sheets and 21 boss/enemy sprites are active, 72 remain under usage review
   and one exact duplicate is separately flagged. The other 72 files are not loaded by gameplay: 52 VFX images, nine HUD images and 11 background/spawnable-object images. Their intended runtime roles and visual state mappings remain open.

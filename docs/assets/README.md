@@ -34,8 +34,8 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-658 files, 35.82 MiB (files under `assets/`; the sandbox ship sheets are
-maintained separately).
+658 files, 35.82 MiB (files under `assets/`, which the game and the sandbox
+share).
 
 | Category | Files | Notes |
 | --- | ---: | --- |
@@ -120,8 +120,9 @@ are `css/components/icon-buttons-futuristic.css` and
 
 The six chassis sheets are loaded from
 `assets/images/styles/futuristic/ships/player/` and
-`assets/images/styles/futuristic/ships/xmas/`. Byte-identical copies remain
-under `sandbox/assets/` pending cleanup.
+`assets/images/styles/futuristic/ships/xmas/` by the game and the sandbox.
+The sandbox keeps no assets of its own; `tests/unit/shared-assets.test.ts`
+checks this.
 
 The original Retro and Modern sprite sets were made for this project by
 `tooling/sprite-art/`:
