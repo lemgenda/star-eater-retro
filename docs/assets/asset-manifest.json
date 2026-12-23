@@ -21347,14 +21347,14 @@
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
-      "id": "images.styles.futuristic.hud.hud-icons.etwork-coop-hud",
-      "name": "etwork coop hud",
-      "path": "assets/images/styles/futuristic/hud/hud-icons/etwork-coop-hud.webp",
+      "id": "images.styles.futuristic.hud.hud-icons.network-coop-hud",
+      "name": "network coop hud",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/network-coop-hud.webp",
       "fileType": "webp",
       "mediaType": "image/webp",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud-icons",
-      "description": "Futuristic style HUD asset: etwork coop hud",
+      "description": "Futuristic style HUD asset: network coop hud",
       "dimensions": {
         "width": 256,
         "height": 256,

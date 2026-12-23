@@ -92,6 +92,13 @@ describe('asset manifest', () => {
     }
   });
 
+  it('gives the Futuristic and Modern game-mode icons the same names', () => {
+    const names = (style: string, extension: string): string[] => readdirSync(join(ROOT, 'assets/images/styles', style, 'hud/hud-icons'))
+      .map((file) => file.replace(new RegExp(`\\.${extension}$`, 'u'), '')).sort();
+    expect(names('futuristic', 'webp')).toHaveLength(7);
+    expect(names('futuristic', 'webp')).toEqual(names('modern', 'svg'));
+  });
+
   it('names each reference file that exists', () => {
     for (const a of manifest.assets) for (const ref of a.usageReferences) expect(existsSync(join(ROOT, ref)), `${a.path} -> ${ref}`).toBe(true);
   }, 30_000);
