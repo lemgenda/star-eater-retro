@@ -35,6 +35,85 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.54.1] - 2026-12-23
+
+#### Pathologies & Remediations (v0.54.1)
+
+- **[PATHOLOGY-NEW] Network Co-op Icon Name Lost Its First Letter**
+  (`assets/images/styles/futuristic/hud/hud-icons/network-coop-hud.webp`)
+  - **Symptom / Recognition**: the Futuristic icon was named
+    `etwork-coop-hud.webp`, unlike its Modern twin `network-coop-hud.svg`.
+  - **Root Cause**: a typing error in the supplied file name. No code loads
+    the icon yet, so nothing failed.
+  - **Remediation**: rename the file with unchanged bytes and correct the
+    manifest, provenance register and catalogue.
+  - **Verification**: `tests/unit/asset-manifest.test.ts`, "gives the
+    Futuristic and Modern game-mode icons the same names".
+
+- **[PATHOLOGY-NEW] Ship Sheet Test Ran Close to Its Time Limit**
+  (`tests/dom/player-painter.test.ts`)
+  - **Symptom / Recognition**: "renders every canonical sheet" timed out at
+    15 s in one coverage run and took 13.7 s in the next, on an idle machine.
+  - **Root Cause**: for each of six designs the test ran the real pixel loops
+    over a uniform synthetic sheet of 1000 x 600 px: 1.0 s alone, 3.4 s with
+    coverage, and more when the full suite shares the processor.
+  - **Remediation**: the synthetic sheet is 100 x 60 px, the same 10 x 6 grid
+    with 100 times fewer pixels. The assertions and the limit are unchanged.
+  - **Verification**: the same test, which still fails when the drawn column
+    is shifted by one.
+
+### [v0.54.0] - 2026-12-23
+
+#### Features & Architecture (v0.54.0)
+
+- **[FEAT] UI: Single Space Objects Replace the Galaxy Atlases**
+  (`js/modules/ui/parallax.ts`, `css/components/starfield.css`)
+  - **Mechanism**: `spaceObjects` lists every WebP in a style's
+    `background/spawnable-objects/` folder, and each object cell shows one
+    of them whole at half the tile height (`background-size: auto 50%`), at a
+    random place 15 to 85 % across and down the tile, which leaves room for
+    the parallax shift. The 3x3 atlas columns and rows are gone. The sprites
+    are transparent, so Retro no longer needs screen blending for this layer.
+  - **Control Planes**: `#set-style`; the background changes on every level.
+  - **Invariants & Config**: 18 sprites of 512 x 512 px per style. A new
+    file in the folder joins the pick without a code change.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: Icon Stylesheets Move Out of the Asset Folders**
+  (`css/components/icon-buttons-futuristic.css`,
+  `css/components/icons-modern.css`)
+  - **Mechanism**: the two files replace four stylesheets and three SCSS
+    sources that lived beside the images. They use the kebab-case file
+    names, map seven new game-mode buttons and rename `reply` to `replay`.
+    The classes are `futuristic-icon-*`, `tactical-icon-*` and
+    `collectable-icon-*`.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: 22 Futuristic normal and hover pairs, 22 Modern
+    action icons and 25 Modern collectable icons; `npm run lint:css` now
+    covers both files.
+  - **Status**: `INACTIVE (Unwired)`, except the `img[data-hud-icon]` rule,
+    which is `ACTIVE`
+
+- **[FEAT] Docs: Asset Inventory for the Reworked Art**
+  (`docs/assets/asset-manifest.json`, `docs/assets/asset-provenance.json`)
+  - **Mechanism**: 162 images were added, 49 files were renamed with
+    unchanged bytes and 18 files were removed.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: 658 files and 546 provenance records. Renamed
+    files keep their record; added images are `unverified` with
+    `needs-licence`, because no origin statement covers them.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.54.0)
+
+- **[BOUNDARY] Assets: New HUD Art Is Stored, Not Drawn**
+  (`docs/assets/asset-usage-map.md`)
+  - **Limitation**: the 72 Futuristic HUD elements, the 14 game-mode HUD
+    icons and the five uncut source sheets are in the repository, but no
+    screen loads them yet.
+  - **Enforcement**: their manifest records carry `needs_review` and an
+    empty `usageReferences` list.
+
 ### [v0.53.3] - 2026-12-22
 
 #### Features & Architecture (v0.53.3)

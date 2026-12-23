@@ -344,8 +344,9 @@ describe('PlayerPainter Futuristic runtime parity', () => {
 
     class SheetImage {
       static readonly instances: SheetImage[] = [];
-      readonly naturalWidth = 1000;
-      readonly naturalHeight = 600;
+      // The real 10 x 6 grid at 10 px per cell: the pixel loops run per design, so a full-size sheet only costs time.
+      readonly naturalWidth = 100;
+      readonly naturalHeight = 60;
       decoding = 'async';
       src = '';
       constructor() { SheetImage.instances.push(this); }
@@ -403,14 +404,14 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         });
 
         const rows = [...new Set(sheetDraws.map((draw) => draw.args[1]))].sort((a, b) => (a ?? 0) - (b ?? 0));
-        expect(rows, design + ' must draw all six independent sheet rows').toEqual([0, 100, 200, 300, 400, 500]);
+        expect(rows, design + ' must draw all six independent sheet rows').toEqual([0, 10, 20, 30, 40, 50]);
         const expectedColumns: Record<number, number> = {
-          0: 500, // hull rank 6
-          100: 400, // shield rank 5
-          200: 100, // engine rank 2
-          300: 700, // projectile rank 8
-          400: 300, // beam rank 4
-          500: 200, // ion core rank 3
+          0: 50, // hull rank 6
+          10: 40, // shield rank 5
+          20: 10, // engine rank 2
+          30: 70, // projectile rank 8
+          40: 30, // beam rank 4
+          50: 20, // ion core rank 3
         };
         for (const draw of sheetDraws) {
           const row = draw.args[1];
@@ -424,9 +425,9 @@ describe('PlayerPainter Futuristic runtime parity', () => {
           shipAppearanceConfig.futuristic.sheets[design].split('/').at(-1) ?? '',
         );
 
-        const engine = sheetDraws.find((draw) => draw.args[1] === 200);
+        const engine = sheetDraws.find((draw) => draw.args[1] === 20);
         const hull = sheetDraws.find((draw) => draw.args[1] === 0);
-        const shield = sheetDraws.find((draw) => draw.args[1] === 100);
+        const shield = sheetDraws.find((draw) => draw.args[1] === 10);
         expect(engine, design + ' engine row must be drawn').toBeDefined();
         expect(hull, design + ' hull row must be drawn').toBeDefined();
         expect(shield, design + ' sprite shield row must be drawn').toBeDefined();
@@ -453,13 +454,13 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         const drawnRows = () => [...new Set(sheetDraws.map((draw) => draw.args[1]))]
           .sort((a, b) => (a ?? 0) - (b ?? 0));
         expect(drawnRows(), design + ' must retain only always-visible rows when weapons and shield are unavailable')
-          .toEqual([0, 200, 500]);
+          .toEqual([0, 20, 50]);
 
         sheetDraws.length = 0;
         world.run.arsenal.blaster = true;
         painter.draw(frame, world, world.player.pos, false);
         expect(drawnRows(), design + ' projectile row must appear when the blaster is available')
-          .toEqual([0, 200, 300, 500]);
+          .toEqual([0, 20, 30, 50]);
 
         sheetDraws.length = 0;
         world.run.arsenal.blaster = false;
@@ -467,7 +468,7 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         world.run.arsenal.energyCapacity = 100;
         painter.draw(frame, world, world.player.pos, false);
         expect(drawnRows(), design + ' beam row must appear when the Endless Alien Laser and energy cell are available')
-          .toEqual([0, 200, 400, 500]);
+          .toEqual([0, 20, 40, 50]);
 
         sheetDraws.length = 0;
         world.run.arsenal.alienLaser = false;
@@ -476,8 +477,8 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         painter.draw(frame, world, world.player.pos, false);
         expect(drawnRows(), design + ' shield row must appear when the shield is active')
           .toEqual(shipAppearanceConfig.futuristic.shields[design].source === 'sprite'
-            ? [0, 100, 200, 500]
-            : [0, 200, 500]);
+            ? [0, 10, 20, 50]
+            : [0, 20, 50]);
       }
     } finally {
       vi.unstubAllGlobals();

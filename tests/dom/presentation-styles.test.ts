@@ -86,10 +86,8 @@ describe('asset registry', () => {
     expect(futuristicFiles.length).toBeGreaterThan(0);
     const imageFiles = futuristicFiles.filter((path) => /\.(?:png|jpe?g|webp)$/iu.test(path));
     const sourceFiles = futuristicFiles.filter((path) => !/\.(?:png|jpe?g|webp)$/iu.test(path));
-    expect(imageFiles).toHaveLength(191);
-    expect(sourceFiles.map((path) => path.slice(futuristicRoot.length + 1).replaceAll('\\', '/'))).toEqual([
-      'hud/icon-buttons/icon-buttons.css',
-    ]);
+    expect(imageFiles).toHaveLength(296);
+    expect(sourceFiles).toEqual([]);
     const futuristic = assetRegistry.ownIds('futuristic');
     const bossAndEnemyIds = drawn.filter((id) => id.startsWith('boss-') || id.startsWith('enemy-'));
     expect([...futuristic].sort()).toEqual(bossAndEnemyIds.sort());

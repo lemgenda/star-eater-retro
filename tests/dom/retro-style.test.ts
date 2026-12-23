@@ -136,7 +136,7 @@ describe('the Retro pixel grid', () => {
 describe('Retro background assets', () => {
   const DIR = join(process.cwd(), 'assets', 'images', 'styles', 'retro', 'background');
   const TILES = join(DIR, 'tiled');
-  const ATLASES = join(DIR, 'spawnable-objects');
+  const OBJECTS = join(DIR, 'spawnable-objects');
 
   it('ships the complete tiled background and parallax set without legacy flat sprite PNGs', () => {
     const files = readdirSync(TILES).sort();
@@ -144,7 +144,7 @@ describe('Retro background assets', () => {
     expect(files.filter((file) => /^parallax_stars_0[1-4]\.webp$/u.test(file))).toHaveLength(4);
     expect(files.filter((file) => /^parallax_gas_0[1-4]\.webp$/u.test(file))).toHaveLength(4);
     expect(files.filter((file) => /^parallax_galaxy_objects_0[1-4]\.webp$/u.test(file))).toHaveLength(4);
-    expect(readdirSync(ATLASES).filter((file) => file.endsWith('.webp'))).toHaveLength(2);
+    expect(readdirSync(OBJECTS).filter((file) => file.endsWith('.webp'))).toHaveLength(18);
     expect(readdirSync(join(process.cwd(), 'assets', 'images', 'styles', 'retro')).filter((file) => file.endsWith('.png'))).toEqual([]);
   });
 });

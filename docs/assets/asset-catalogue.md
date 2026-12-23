@@ -2,9 +2,9 @@
 
 # Asset Catalogue
 
-Generated from `asset-manifest.json` (snapshot 2026-12-22). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
+Generated from `asset-manifest.json` (snapshot 2026-12-23). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**514 files · 42746.5 KiB total.**
+**658 files · 36680.8 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -34,12 +34,28 @@ Generated from `asset-manifest.json` (snapshot 2026-12-22). This catalogue is a 
 
 ## Backgrounds and Environments
 
-79 files · 6657.3 KiB.
+127 files · 8067.0 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects1.png` | 1024 × 1024 | 2255.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/background/spawnable-objects/galaxy-objects2.png` | 1024 × 1024 | 2298.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/alien-ocean-planet.webp` | 512 × 512 | 193.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/asteroid-cluster.webp` | 512 × 512 | 110.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/black-hole.webp` | 512 × 512 | 128.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/city-lights-planet.webp` | 512 × 512 | 240.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/cracked-ice-planet.webp` | 512 × 512 | 194.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/cratered-moon.webp` | 512 × 512 | 194.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/cyber-tech-planet.webp` | 512 × 512 | 209.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/dark-spiral-vortex.webp` | 512 × 512 | 248.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/desert-planet.webp` | 512 × 512 | 180.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/earth-like-planet.webp` | 512 × 512 | 197.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/oceanic-continents-planet.webp` | 512 × 512 | 232.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/pulsar-star.webp` | 512 × 512 | 154.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/purple-gas-giant.webp` | 512 × 512 | 165.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/ringed-gas-giant.webp` | 512 × 512 | 80.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/ringworld-megastructure.webp` | 512 × 512 | 94.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/shattered-molten-planet.webp` | 512 × 512 | 173.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/toxic-gas-planet.webp` | 512 × 512 | 175.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/background/spawnable-objects/volcanic-lava-planet.webp` | 512 × 512 | 195.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-01.webp` | not measured | 24.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-02.webp` | not measured | 19.7 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/background/tiled/background-layer-extension-tile-03.webp` | not measured | 21.4 KiB | Not recorded | needs_review | needs-licence |
@@ -65,8 +81,24 @@ Generated from `asset-manifest.json` (snapshot 2026-12-22). This catalogue is a 
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile02.webp` | not measured | 21.9 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile03.webp` | not measured | 46.2 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile04.webp` | not measured | 6.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/galaxy-objects1.webp` | not measured | 107.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/galaxy-objects2.webp` | not measured | 138.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/alien-ocean-planet.webp` | 512 × 512 | 109.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/asteroid-cluster.webp` | 512 × 512 | 72.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/black-hole.webp` | 512 × 512 | 68.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/continents-planet.webp` | 512 × 512 | 133.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/cracked-ice-planet.webp` | 512 × 512 | 108.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/cratered-moon.webp` | 512 × 512 | 79.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/cyber-tech-planet.webp` | 512 × 512 | 119.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/desert-planet.webp` | 512 × 512 | 120.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/earth-like-planet.webp` | 512 × 512 | 111.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/oceanic-world.webp` | 512 × 512 | 124.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/pulsar-star.webp` | 512 × 512 | 142.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/purple-gas-giant.webp` | 512 × 512 | 77.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/ringed-gas-giant.webp` | 512 × 512 | 83.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/ringworld-megastructure.webp` | 512 × 512 | 84.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/shattered-molten-planet.webp` | 512 × 512 | 122.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/spiral-galaxy.webp` | 512 × 512 | 115.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/toxic-gas-planet.webp` | 512 × 512 | 97.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/volcanic-lava-planet.webp` | 512 × 512 | 106.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/background/tiled/background-layer-extension-tile-01.webp` | not measured | 29.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/background/tiled/background-layer-extension-tile-02.webp` | not measured | 37.8 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/background/tiled/background-layer-extension-tile-03.webp` | not measured | 39.5 KiB | Not recorded | needs_review | needs-licence |
@@ -91,8 +123,24 @@ Generated from `asset-manifest.json` (snapshot 2026-12-22). This catalogue is a 
 | `assets/images/styles/modern/background/tiled/paralax-layer-stars-tile02.webp` | not measured | 10.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/background/tiled/paralax-layer-stars-tile03.webp` | not measured | 12.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/background/tiled/paralax-layer-stars-tile04.webp` | not measured | 7.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/retro/background/spawnable-objects/galaxy-objects-retro-sheet-01.webp` | 1024 × 1024 | 71.0 KiB | project-owned | active | keep |
-| `assets/images/styles/retro/background/spawnable-objects/galaxy-objects-retro-sheet-02.webp` | 1024 × 1024 | 85.4 KiB | project-owned | active | keep |
+| `assets/images/styles/retro/background/spawnable-objects/alien-ocean-planet.webp` | 512 × 512 | 98.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/arid-mountain-planet.webp` | 512 × 512 | 72.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/asteroid-cluster.webp` | 512 × 512 | 39.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/black-hole.webp` | 512 × 512 | 60.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/continents-planet.webp` | 512 × 512 | 82.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/cracked-ice-planet.webp` | 512 × 512 | 81.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/cratered-moon.webp` | 512 × 512 | 46.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/cyber-tech-planet.webp` | 512 × 512 | 77.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/desert-canyon-planet.webp` | 512 × 512 | 80.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/earth-like-planet.webp` | 512 × 512 | 87.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/pulsar-star.webp` | 512 × 512 | 59.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/purple-gas-giant.webp` | 512 × 512 | 70.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/ringed-gas-giant.webp` | 512 × 512 | 60.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/shattered-molten-planet.webp` | 512 × 512 | 87.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/spiral-galaxy.webp` | 512 × 512 | 82.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/toxic-swirl-planet.webp` | 512 × 512 | 76.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/volcanic-lava-planet.webp` | 512 × 512 | 79.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/yellow-gas-giant.webp` | 512 × 512 | 76.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/retro/background/tiled/background-layer-extension-tile-01.webp` | 1024 × 1024 | 14.3 KiB | project-owned | active | keep |
 | `assets/images/styles/retro/background/tiled/background-layer-extension-tile-02.webp` | 1024 × 1024 | 13.3 KiB | project-owned | active | keep |
 | `assets/images/styles/retro/background/tiled/background-layer-extension-tile-03.webp` | 1024 × 1024 | 14.1 KiB | project-owned | active | keep |
@@ -151,7 +199,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-22). This catalogue is a 
 
 ## Collectibles
 
-75 files · 1362.6 KiB.
+73 files · 1358.3 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -160,7 +208,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-22). This catalogue is a 
 | `assets/images/design/collectable-armour-plate.svg` | 640 × 640 | 0.3 KiB | project-owned | active | keep |
 | `assets/images/design/collectable-azure-bomb.svg` | 640 × 640 | 1.0 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/design/collectable-battery-bank.svg` | 640 × 640 | 0.3 KiB | project-owned | active | keep |
-| `assets/images/design/collectable-battery-pack.svg` | 640 × 640 | 0.3 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-battery-pack.svg` | 640 × 640 | 0.2 KiB | project-owned | active | keep |
 | `assets/images/design/collectable-blue-star.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/design/collectable-bullet-pack.svg` | 640 × 640 | 0.3 KiB | project-owned | active | keep |
 | `assets/images/design/collectable-bullet.svg` | 640 × 640 | 0.2 KiB | project-owned | active | keep |
@@ -185,8 +233,8 @@ Generated from `asset-manifest.json` (snapshot 2026-12-22). This catalogue is a 
 | `assets/images/styles/futuristic/collectables/battery_bank.webp` | not measured | 55.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/collectables/battery_pack.webp` | not measured | 49.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/collectables/blue_star.webp` | not measured | 59.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/collectables/bullet_pack.webp` | not measured | 45.9 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/collectables/bullet.webp` | not measured | 34.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/bullet_pack.webp` | not measured | 45.9 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/collectables/engine_parts.webp` | not measured | 60.2 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/collectables/gold_star.webp` | not measured | 62.2 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/collectables/green_star.webp` | not measured | 53.3 KiB | Not recorded | needs_review | needs-licence |
@@ -210,10 +258,8 @@ Generated from `asset-manifest.json` (snapshot 2026-12-22). This catalogue is a 
 | `assets/images/styles/modern/collectables/battery_bank.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/collectables/battery_pack.svg` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/collectables/blue_star.svg` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/collectables/bullet_pack.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/collectables/bullet.svg` | not measured | 0.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/collectables/collectables-icons.css` | not measured | 3.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/collectables/collectables.scss` | not measured | 0.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/collectables/bullet_pack.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/collectables/engine_parts.svg` | not measured | 0.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/collectables/gold_star.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/collectables/green_star.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
@@ -323,7 +369,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-22). This catalogue is a 
 
 ## HUD and Gameplay UI
 
-91 files · 18028.2 KiB.
+189 files · 10557.1 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -343,50 +389,144 @@ Generated from `asset-manifest.json` (snapshot 2026-12-22). This catalogue is a 
 | `assets/images/branding/hud-player-star-power.svg` | 640 × 640 | 0.6 KiB | CC-BY-4.0 | active | keep |
 | `assets/images/branding/hud-top-highscore.svg` | 640 × 640 | 1.0 KiB | CC-BY-4.0 | active | keep |
 | `assets/images/branding/hud-top-star.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | duplicate | keep |
-| `assets/images/styles/futuristic/hud/hud-dialogs-labeled.png` | 1024 × 1024 | 2068.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-dialogs.png` | 1024 × 1024 | 2066.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements-game-empty.png` | 1024 × 1024 | 1937.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements-game-fillings.png` | 1024 × 1024 | 2250.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements-game-labeled.png` | 1024 × 1024 | 2167.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements-game.png` | 864 × 1152 | 2107.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements-general-labeled.png` | 864 × 1152 | 2319.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-frames.png` | 1024 × 250 | 305.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/ADMIN SETTINGS HOVER.webp` | not measured | 36.0 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/ADMIN SETTINGS.webp` | not measured | 25.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/CLOSE HOVER.webp` | not measured | 24.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/CLOSE.webp` | not measured | 23.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/FINISH GAME HOVER.webp` | not measured | 35.7 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/FINISH GAME.webp` | not measured | 24.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/GAME MANUAL HOVER.webp` | not measured | 34.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/GAME MANUAL.webp` | not measured | 24.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/GAME SETTINGS HOVER.webp` | not measured | 34.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/GAME SETTINGS.webp` | not measured | 23.9 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/GAME SPECS HOVER.webp` | not measured | 35.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/GAME SPECS.webp` | not measured | 24.5 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/GAME TIPS HOVER.webp` | not measured | 35.3 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/GAME TIPS.webp` | not measured | 24.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/HANGAR HOVER.webp` | not measured | 35.7 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/HANGAR.webp` | not measured | 24.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/icon-buttons.css` | not measured | 4.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/LOG IN HOVER.webp` | not measured | 34.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/LOG IN.webp` | not measured | 23.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/LOG OUT HOVER.webp` | not measured | 34.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/LOG OUT.webp` | not measured | 24.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/PROFILE HOVER.webp` | not measured | 34.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/PROFILE.webp` | not measured | 23.7 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/REGISTER HOVER.webp` | not measured | 33.9 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/REGISTER.webp` | not measured | 23.1 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/REPLY HOVER.webp` | not measured | 34.3 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/REPLY.webp` | not measured | 23.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/RESET HOVER.webp` | not measured | 34.9 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/RESET.webp` | not measured | 24.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/SANDBOX HOVER.webp` | not measured | 36.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/SANDBOX.webp` | not measured | 25.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/image_1eecbf96.png` | 1024 × 1024 | 1889.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/ace-icon.webp` | 256 × 253 | 26.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/ace-tag.webp` | 255 × 84 | 17.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/ammo-storage.webp` | 289 × 76 | 20.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/checkbox-off.webp` | 32 × 32 | 1.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/checkbox-on.webp` | 32 × 32 | 1.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/critical-alert-popup.webp` | 448 × 276 | 119.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/critical-hover.webp` | 253 × 68 | 18.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/critical-normal.webp` | 252 × 60 | 13.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/current-score.webp` | 241 × 76 | 16.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/dropdown.webp` | 244 × 52 | 6.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/elite-icon.webp` | 256 × 253 | 31.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/elite-tag.webp` | 252 × 80 | 16.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-1.webp` | 115 × 164 | 26.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-2.webp` | 129 × 163 | 29.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-3.webp` | 114 × 163 | 25.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/gold-stars-bar.webp` | 570 × 128 | 52.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/gold-stars-pip-1.webp` | 54 × 128 | 6.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/gold-stars-pip-2.webp` | 54 × 128 | 5.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/gold-stars-pip-3.webp` | 54 × 128 | 5.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/gold-stars.webp` | 343 × 77 | 27.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/high-score.webp` | 242 × 84 | 19.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/hull-hp-fill.webp` | 983 × 152 | 176.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/hull-hp.webp` | 459 × 79 | 33.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/important-hover.webp` | 260 × 62 | 14.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/important-normal.webp` | 251 × 64 | 9.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/info-confirmation-popup.webp` | 448 × 276 | 119.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/ion-pulse-cooldown-fill.webp` | 128 × 128 | 15.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/ion-pulse-cooldown.webp` | 128 × 128 | 17.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/laser-cooldown-fill.webp` | 128 × 128 | 15.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/laser-cooldown.webp` | 128 × 128 | 17.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/laser-energy-fill.webp` | 982 × 153 | 180.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/laser-energy.webp` | 459 × 78 | 31.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/level.webp` | 313 × 76 | 24.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/lives-bar.webp` | 569 × 128 | 45.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/lives-pip-1.webp` | 54 × 128 | 5.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/lives-pip-2.webp` | 54 × 128 | 5.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/lives-pip-3.webp` | 54 × 128 | 5.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/lives.webp` | 343 × 77 | 25.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/main-modal-window.webp` | 928 × 444 | 378.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/missile-storage.webp` | 290 × 76 | 22.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/pause.webp` | 83 × 82 | 7.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/pilot-icon.webp` | 256 × 253 | 22.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/pilot-tag.webp` | 244 × 76 | 10.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/play.webp` | 83 × 82 | 8.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/radar-off.webp` | 218 × 83 | 20.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/radar-on.webp` | 219 × 82 | 21.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/rookie-icon.webp` | 256 × 253 | 17.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/rookie-tag.webp` | 252 × 76 | 8.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/selectbox-off.webp` | 32 × 32 | 1.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/selectbox-on.webp` | 32 × 32 | 1.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/shield-cooldown-fill.webp` | 128 × 128 | 16.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/shield-cooldown.webp` | 128 × 128 | 19.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/shield-hp-fill.webp` | 983 × 153 | 180.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/shield-hp.webp` | 459 × 78 | 32.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/shield-off.webp` | 218 × 82 | 19.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/shield-on.webp` | 219 × 83 | 21.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/side-pointer-callout.webp` | 297 × 171 | 46.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/slider.webp` | 244 × 36 | 6.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/sound-off.webp` | 218 × 82 | 18.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/sound-on.webp` | 219 × 82 | 19.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/stage.webp` | 324 × 76 | 23.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/standard-hover.webp` | 254 × 63 | 14.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/standard-normal.webp` | 259 × 60 | 8.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-active.webp` | 225 × 225 | 50.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-critical.webp` | 212 × 212 | 36.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-important.webp` | 212 × 219 | 29.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-standard.webp` | 212 × 212 | 23.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/textbox.webp` | 245 × 52 | 4.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/toast-notification-banner.webp` | 284 × 84 | 25.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/top-pointer-tooltip.webp` | 287 × 172 | 40.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/veteran-icon.webp` | 256 × 253 | 30.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/veteran-tag.webp` | 260 × 77 | 18.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-icons/campaign-hud.webp` | 256 × 256 | 13.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-icons/hotseat-coop-hud.webp` | 256 × 256 | 21.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-icons/network-coop-hud.webp` | 256 × 256 | 19.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-icons/skynet-home-team-hud.webp` | 256 × 256 | 21.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-icons/skynet-hud.webp` | 256 × 256 | 18.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-icons/skynet-team-hud.webp` | 256 × 256 | 21.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-icons/survival-hud.webp` | 256 × 256 | 18.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/admin-settings-hover.webp` | 256 × 256 | 36.0 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/admin-settings.webp` | 256 × 256 | 25.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/campaign-hover.webp` | 256 × 256 | 11.0 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/campaign.webp` | 256 × 256 | 6.5 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/close-hover.webp` | 256 × 256 | 24.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/close.webp` | 256 × 256 | 23.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/finish-game-hover.webp` | 256 × 256 | 35.7 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/finish-game.webp` | 256 × 256 | 24.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/game-manual-hover.webp` | 256 × 256 | 34.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/game-manual.webp` | 256 × 256 | 24.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/game-settings-hover.webp` | 256 × 256 | 34.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/game-settings.webp` | 256 × 256 | 23.9 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/game-specs-hover.webp` | 256 × 256 | 35.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/game-specs.webp` | 256 × 256 | 24.5 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/game-tips-hover.webp` | 256 × 256 | 35.3 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/game-tips.webp` | 256 × 256 | 24.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/hangar-hover.webp` | 256 × 256 | 35.7 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/hangar.webp` | 256 × 256 | 24.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/hotseat-coop-hover.webp` | 256 × 256 | 12.6 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/hotseat-coop.webp` | 256 × 256 | 8.3 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/log-in-hover.webp` | 256 × 256 | 34.6 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/log-in.webp` | 256 × 256 | 23.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/log-out-hover.webp` | 256 × 256 | 34.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/log-out.webp` | 256 × 256 | 24.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/network-coop-hover.webp` | 256 × 256 | 13.0 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/network-coop.webp` | 256 × 256 | 9.1 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/profile-hover.webp` | 256 × 256 | 34.6 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/profile.webp` | 256 × 256 | 23.7 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/register-hover.webp` | 256 × 256 | 33.9 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/register.webp` | 256 × 256 | 23.1 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/replay-hover.webp` | 256 × 256 | 34.3 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/replay.webp` | 256 × 256 | 23.6 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/reset-hover.webp` | 256 × 256 | 34.9 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/reset.webp` | 256 × 256 | 24.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/sandbox-hover.webp` | 256 × 256 | 36.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/sandbox.webp` | 256 × 256 | 25.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/skynet-home-team-hover.webp` | 256 × 256 | 13.3 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/skynet-home-team.webp` | 256 × 256 | 9.0 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/skynet-hover.webp` | 256 × 256 | 12.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/skynet-team-hover.webp` | 256 × 256 | 14.1 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/skynet-team.webp` | 256 × 256 | 9.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/skynet.webp` | 256 × 256 | 8.0 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/survival-hover.webp` | 256 × 256 | 13.7 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/survival.webp` | 256 × 256 | 9.0 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/uncut/hud-dialogs.png` | 1024 × 1024 | 2066.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/uncut/hud-elements-game-empty.png` | 1024 × 1024 | 1937.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/uncut/hud-elements-game-fillings.png` | 1024 × 1024 | 2250.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/uncut/hud-elements-game.png` | 864 × 688 | 360.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/uncut/hud-frames.png` | 1024 × 250 | 305.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/hud/hud-controls-pause.svg` | not measured | 0.5 KiB | CC-BY-4.0 | needs_review | keep |
 | `assets/images/styles/modern/hud/hud-controls-sound-off.svg` | not measured | 0.5 KiB | CC-BY-4.0 | needs_review | keep |
 | `assets/images/styles/modern/hud/hud-controls-sound-on.svg` | not measured | 1.3 KiB | CC-BY-4.0 | needs_review | keep |
-| `assets/images/styles/modern/hud/hud-icons.css` | not measured | 0.2 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-icons/campaign-hud.svg` | 24 × 24 | 0.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-icons/hotseat-coop-hud.svg` | 24 × 24 | 0.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-icons/network-coop-hud.svg` | 24 × 24 | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-icons/skynet-home-team-hud.svg` | 24 × 24 | 0.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-icons/skynet-hud.svg` | 24 × 24 | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-icons/skynet-team-hud.svg` | 24 × 24 | 0.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-icons/survival-hud.svg` | 24 × 24 | 0.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/hud/hud-player-ammo.svg` | not measured | 0.2 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/hud/hud-player-endless-mode.svg` | not measured | 0.8 KiB | CC-BY-4.0 | needs_review | keep |
 | `assets/images/styles/modern/hud/hud-player-ion-pulse.svg` | not measured | 0.8 KiB | CC-BY-4.0 | needs_review | keep |
@@ -400,24 +540,28 @@ Generated from `asset-manifest.json` (snapshot 2026-12-22). This catalogue is a 
 | `assets/images/styles/modern/hud/hud-player-star-power.svg` | not measured | 0.6 KiB | CC-BY-4.0 | needs_review | keep |
 | `assets/images/styles/modern/hud/hud-top-highscore.svg` | not measured | 1.0 KiB | CC-BY-4.0 | needs_review | keep |
 | `assets/images/styles/modern/hud/hud-top-star.svg` | not measured | 0.7 KiB | CC-BY-4.0 | needs_review | keep |
-| `assets/images/styles/modern/hud/hud.scss` | not measured | 0.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/ADMIN SETTINGS.svg` | not measured | 0.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/CLOSE.svg` | not measured | 0.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/FINISH GAME.svg` | not measured | 0.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/GAME MANUAL.svg` | not measured | 0.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/GAME SETTINGS.svg` | not measured | 0.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/GAME SPECS.svg` | not measured | 0.3 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/GAME TIPS.svg` | not measured | 0.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/HANGAR.svg` | not measured | 0.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/LOG IN.svg` | not measured | 0.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/LOG OUT.svg` | not measured | 0.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/PROFILE.svg` | not measured | 0.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/REGISTER.svg` | not measured | 0.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/REPLY.svg` | not measured | 0.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/RESET.svg` | not measured | 0.3 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/SANDBOX.svg` | not measured | 0.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/tactical-icons.css` | not measured | 2.3 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/tactical-icons.scss` | not measured | 1.0 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/admin-settings.svg` | 24 × 24 | 0.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/campaign.svg` | 24 × 24 | 0.3 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/close.svg` | 24 × 24 | 0.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/finish-game.svg` | 24 × 24 | 0.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/game-manual.svg` | 24 × 24 | 0.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/game-settings.svg` | 24 × 24 | 0.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/game-specs.svg` | 24 × 24 | 0.3 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/game-tips.svg` | 24 × 24 | 0.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/hangar.svg` | 24 × 24 | 0.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/hotseat-coop.svg` | 24 × 24 | 0.5 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/log-in.svg` | 24 × 24 | 0.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/log-out.svg` | 24 × 24 | 0.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/network-coop.svg` | 24 × 24 | 0.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/profile.svg` | 24 × 24 | 0.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/register.svg` | 24 × 24 | 0.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/replay.svg` | 24 × 24 | 0.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/reset.svg` | 24 × 24 | 0.3 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/sandbox.svg` | 24 × 24 | 0.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/skynet-home-team.svg` | 24 × 24 | 0.6 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/skynet-team.svg` | 24 × 24 | 0.5 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/skynet.svg` | 24 × 24 | 0.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/survival.svg` | 24 × 24 | 0.4 KiB | Not recorded | referenced | needs-licence |
 
 ## Menus and Modals
 
@@ -452,7 +596,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-22). This catalogue is a 
 | `assets/images/badge-icons/satellite-communication.svg` | 512 × 512 | 1.4 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/badge-icons/scout-ship.svg` | 512 × 512 | 1.4 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/badge-icons/solar-system.svg` | 512 × 512 | 2.1 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/space-shuttle.svg` | 512 × 512 | 3.3 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/space-shuttle.svg` | 512 × 512 | 3.2 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/badge-icons/spaceship.svg` | 512 × 512 | 1.0 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/badge-icons/starfighter.svg` | 512 × 512 | 1.5 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/badge-icons/ufo.svg` | 512 × 512 | 3.5 KiB | Not recorded | referenced | needs-licence |
@@ -562,7 +706,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-22). This catalogue is a 
 | `assets/audio/design/boss-laser-fire.mp3` | not measured | 19.7 KiB | Not recorded | active | needs-licence |
 | `assets/audio/design/boss-laser-fire.opus` | not measured | 10.2 KiB | Not recorded | active | needs-licence |
 | `assets/audio/design/boss-meteor.m4a` | not measured | 8.0 KiB | Not recorded | active | needs-licence |
-| `assets/audio/design/boss-meteor.mp3` | not measured | 11.3 KiB | Not recorded | active | needs-licence |
+| `assets/audio/design/boss-meteor.mp3` | not measured | 11.2 KiB | Not recorded | active | needs-licence |
 | `assets/audio/design/boss-meteor.opus` | not measured | 17.8 KiB | Not recorded | active | needs-licence |
 | `assets/audio/design/boss-spawn-release.m4a` | not measured | 11.2 KiB | Not recorded | active | needs-licence |
 | `assets/audio/design/boss-spawn-release.mp3` | not measured | 23.0 KiB | Not recorded | active | needs-licence |

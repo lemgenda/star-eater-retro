@@ -3,36 +3,41 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const ROOT = process.cwd();
-const ICON_DIR = join(ROOT, 'assets/images/styles/modern/hud/icon-buttons');
-const css = readFileSync(join(ICON_DIR, 'tactical-icons.css'), 'utf8');
-const scss = readFileSync(join(ICON_DIR, 'tactical-icons.scss'), 'utf8');
+const MODERN = 'assets/images/styles/modern';
+const css = readFileSync(join(ROOT, 'css/components/icons-modern.css'), 'utf8');
 const modernEntry = readFileSync(join(ROOT, 'css/components/style-modern.css'), 'utf8');
+const urls = [...css.matchAll(/url\("([^"]+)"\)/gu)].map((match) => match[1] ?? '');
 
 describe('Modern style asset paths', () => {
-  it('loads the renamed ships stylesheet and vector action-icon stylesheet', () => {
+  it('loads the ships stylesheet and the vector icon stylesheet', () => {
     expect(modernEntry).toContain('../../assets/images/styles/modern/ships/player-enemies.css');
-    expect(modernEntry).toContain('../../assets/images/styles/modern/hud/icon-buttons/tactical-icons.css');
-    expect(existsSync(join(ROOT, 'assets/images/styles/modern/ships/player-enemies.css'))).toBe(true);
-    expect(existsSync(join(ROOT, 'assets/images/styles/modern/hud/icon-buttons/tactical-icons.css'))).toBe(true);
+    expect(modernEntry).toContain('@import url("icons-modern.css");');
+    expect(existsSync(join(ROOT, MODERN, 'ships/player-enemies.css'))).toBe(true);
   });
 
-  it('maps every Modern action SVG exactly once and every CSS URL resolves locally', () => {
-    const icons = readdirSync(ICON_DIR).filter((name) => name.endsWith('.svg')).sort();
-    expect(icons).toHaveLength(15);
-    const urls = [...css.matchAll(/url\("([^"]+)"\)/gu)].map((match) => decodeURIComponent(match[1] ?? ''));
-    expect(urls).toHaveLength(30);
+  it.each([
+    ['tactical-icon', 'hud/icon-buttons', 22],
+    ['collectable-icon', 'collectables', 25],
+  ])('maps every %s SVG in %s exactly once', (prefix, folder, count) => {
+    const icons = readdirSync(join(ROOT, MODERN, folder)).filter((name) => name.endsWith('.svg'));
+    expect(icons).toHaveLength(count);
     for (const icon of icons) {
-      expect(urls.filter((url) => url === `./${icon}`)).toHaveLength(2);
-      expect(scss).toContain(`"${icon}"`);
-      expect(existsSync(join(ICON_DIR, icon))).toBe(true);
+      const url = `../../${MODERN}/${folder}/${icon}`;
+      expect(urls.filter((entry) => entry === url), icon).toHaveLength(1);
+      expect(css).toContain(`.${prefix}-${icon.slice(0, -4).replaceAll('_', '-')} {\n  mask-image: url("${url}");`);
     }
-    for (const url of urls) expect(existsSync(join(ICON_DIR, url))).toBe(true);
   });
 
-  it('keeps Modern action icons vector-only instead of referencing Futuristic WebP buttons', () => {
-    const cssWithoutComments = css.replace(/\/\*[\s\S]*?\*\//gu, '');
-    expect(cssWithoutComments).not.toContain('.tactical-btn');
-    expect(cssWithoutComments).not.toContain('.webp');
-    expect(scss).toContain('@each $name, $file in $modern-hud-icons');
+  it('resolves every icon URL and stays vector-only', () => {
+    expect(urls).toHaveLength(47);
+    for (const url of urls) {
+      expect(url.endsWith('.svg'), url).toBe(true);
+      expect(existsSync(join(ROOT, 'css/components', url)), url).toBe(true);
+    }
+  });
+
+  it('keeps the sizing rule for HUD icons that the style presenter swaps', () => {
+    expect(css).toContain('img[data-hud-icon] {');
+    expect(css).toContain('body[data-style="modern"] img[data-hud-icon] {');
   });
 });

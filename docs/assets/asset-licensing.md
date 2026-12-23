@@ -2,12 +2,14 @@
 
 # Asset Provenance and Licensing Reconciliation
 
-Audit date: 2026-12-22. Baseline: `a792e4ab02f7191f4263b12404c5c5b6c68c061d`.
+Audit date: 2026-12-22, updated 2026-12-23. Baseline:
+`b92c8076ecf26c24ce4b8b7baa4bbdabc866822c`.
 The file-level register at `docs/assets/asset-provenance.json` contains exactly
-400 records. It records SHA-256 of raw file bytes, source claims, evidence,
+546 records. It records SHA-256 of raw file bytes, source claims, evidence,
 verification status, and per-file uncertainty. The asset manifest remains the
 inventory authority; its source/licence fields are aligned with the register.
-No visual or audio file was changed during this audit.
+The 2026-12-23 update replaced the galaxy-object atlases with single space
+objects, renamed 49 files without changing their bytes and added 162 images.
 
 ## Result
 
@@ -15,15 +17,18 @@ No visual or audio file was changed during this audit.
 | --- | ---: | --- | --- |
 | Audio design | 75 | 25 MP3, 25 M4A, 25 Opus | Owner-confirmed ChatGPT generation (explicit confirmation, 2026-12-22); no generation records, and rights remain unresolved. |
 | Badge icons | 32 | 32 SVG | Owner-confirmed Game-icons Space source group; no individual geometry match is verified. |
-| Futuristic | 192 | 180 WebP, 11 PNG, 1 CSS | Owner-confirmed Gemini generation based on Iconify; source icon/set/licence and transformation remain unresolved. |
-| Modern | 101 | 67 SVG, 26 WebP, 4 CSS, 4 SCSS | 80 images owner-confirmed as an Iconify source group, except Santa (Gemini); 13 HUD SVGs partially verified through embedded Font Awesome Free notices; 8 stylesheets unverified (project code, undocumented authorship). |
-| **Total** | **400** | | |
+| Futuristic | 296 | 291 WebP, 5 PNG | 184 owner-confirmed Gemini generation based on Iconify; source icon/set/licence and transformation remain unresolved. 112 added on 2026-12-23 without an origin statement: unverified. |
+| Modern | 125 | 81 SVG, 42 WebP, 1 CSS, 1 SCSS | 78 images owner-confirmed as an Iconify source group, except Santa (Gemini); 13 HUD SVGs partially verified through embedded Font Awesome Free notices; 32 images added on 2026-12-23 and 2 stylesheets unverified. |
+| Retro space objects | 18 | 18 WebP | Added on 2026-12-23 without an origin statement: unverified. |
+| **Total** | **546** | | |
 
-Register statuses: **379 owner-confirmed** (75 audio, 32 badges, 192 Futuristic,
-80 Modern), **13 partially-verified** (the Modern HUD SVGs with an embedded
-Font Awesome Free 7.1.0 notice, including the pause icon), **8 unverified**
-(the Modern stylesheets) and **0 verified**. In the asset manifest, 387 of
-these files keep `license: null` and `needs-licence`; the 13 Font Awesome files
+Register statuses: **369 owner-confirmed** (75 audio, 32 badges, 184 Futuristic,
+78 Modern), **13 partially-verified** (the Modern HUD SVGs with an embedded
+Font Awesome Free 7.1.0 notice, including the pause icon), **164 unverified**
+(162 images added on 2026-12-23 and two Modern stylesheets) and
+**0 verified**. The owner statements of 2026-12-22 predate the added images, so
+the register does not apply them. In the asset manifest, 533 of these files
+keep `license: null` and `needs-licence`; the 13 Font Awesome files
 record `CC-BY-4.0`. No Iconify set or individual Game-icons icon is marked
 verified because source-asset comparison was unavailable. No file is treated as
 licensed without a recorded licence, and none is recorded as legally cleared.
@@ -58,11 +63,11 @@ decided to replace. The same definitions are stored in the register under
 ## Method and evidence limits
 
 The local audit calculated SHA-256 for every record, checked every referenced
-path, measured file sizes, parsed all 67 Modern SVGs as XML, extracted their
+path, measured file sizes, parsed all 81 Modern SVGs as XML, extracted their
 viewBox, dimensions, element counts, path data lengths, fills/strokes,
 transforms, groups, clipping paths, comments, generator metadata, and embedded
-notices. Pillow inspected format, dimensions, mode, and frame count for the 26
-Modern WebP files. The 8 Modern CSS/SCSS files were inspected for embedded data,
+notices. Pillow inspected format, dimensions, mode, and frame count for the 42
+Modern WebP files. The two Modern CSS/SCSS files were inspected for embedded data,
 imports, external URLs, and local references.
 
 The official Iconify `collections.md` and `collections.json` were consulted as
@@ -185,7 +190,7 @@ keep the notices.
 
 ## Modern SVG individual audit
 
-The table is the complete 67-file inventory. SHA-256 is over raw local bytes.
+The table is the complete 81-file inventory. SHA-256 is over raw local bytes.
 All files parsed as XML; no exact Iconify source match is asserted unless the
 file's own attribution provides source evidence. `no-match` means no source
 match was established in this audit, not proof that no source exists.
@@ -199,8 +204,8 @@ match was established in this audit, not proof that no source exists.
 | `assets/images/styles/modern/collectables/battery_bank.svg` | `f508ca4d857e30f0d362a48ff9e05164e3a86c96b19dc969af4466b23a5ed546` | 0 0 24 24 | 0 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor, none | no-match | unresolved |
 | `assets/images/styles/modern/collectables/battery_pack.svg` | `8b283adbe62b6721a736544555bc4e22d2e6a5ac2cbe5052a7bd079ff22e0a57` | 0 0 24 24 | 3 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor, none | no-match | unresolved |
 | `assets/images/styles/modern/collectables/blue_star.svg` | `32c2e939fb5e2db97cf1043ddea053e21ffb1148135bca85ccfe0e89b62bd951` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor, none | no-match | unresolved |
-| `assets/images/styles/modern/collectables/bullet_pack.svg` | `328782d8c21818f63705d3de663fc687476baef7ceff7435c1b9955bca0f1d3b` | 0 0 24 24 | 4 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor, none | no-match | unresolved |
 | `assets/images/styles/modern/collectables/bullet.svg` | `9e44019907a6819463d98b7f1ac7b24a6822d631c98a84c63109e2109eb19116` | 0 0 24 24 | 0 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor, none | no-match | unresolved |
+| `assets/images/styles/modern/collectables/bullet_pack.svg` | `328782d8c21818f63705d3de663fc687476baef7ceff7435c1b9955bca0f1d3b` | 0 0 24 24 | 4 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor, none | no-match | unresolved |
 | `assets/images/styles/modern/collectables/engine_parts.svg` | `4a09b3bd4c2ae4abd8bcdb93be8fd1c3acc069ae138cc03e8130b97f77d6275e` | 0 0 24 24 | 14 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor, none | no-match | unresolved |
 | `assets/images/styles/modern/collectables/gold_star.svg` | `7cc3c1d1b328bf30d739be8ad13c67a5791b4fdb7822d7027b0566ad3ee68590` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor, none | no-match | unresolved |
 | `assets/images/styles/modern/collectables/green_star.svg` | `02b9e7391f61ac09f42f07c10bd3a5c073cd77cfc766a6ab8bad37f95df768b4` | 0 0 24 24 | 4 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor, none | no-match | unresolved |
@@ -220,6 +225,13 @@ match was established in this audit, not proof that no source exists.
 | `assets/images/styles/modern/hud/hud-controls-pause.svg` | `97123caa2b9c5bf4e91f5b45b74e34872fee099ec8492a71b86aab980daf1432` | 0 0 640 640 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: #00ffff | no-match | CC-BY-4.0 |
 | `assets/images/styles/modern/hud/hud-controls-sound-off.svg` | `36b102d206b93a7ca08f6336f138b5a078b995e25f38e71087753e6bb0cd5fe4` | 0 0 640 640 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: #00ffff | no-match | CC-BY-4.0 |
 | `assets/images/styles/modern/hud/hud-controls-sound-on.svg` | `45eda793b8dab56c9a456bbb33b800d9ccf337565e73549963da58fc800d354b` | 0 0 640 640 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: #00ffff | no-match | CC-BY-4.0 |
+| `assets/images/styles/modern/hud/hud-icons/campaign-hud.svg` | `596f0f298fb255d0a116661ca5331fd86594c24dca30c02b4c6dc2b547d4444f` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/hud-icons/hotseat-coop-hud.svg` | `652776ad6719427aea93013c9166e1eecca24fdab575d59c5da71fa1c9996f17` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/hud-icons/network-coop-hud.svg` | `0162bcc7730029b733702a116ff555c69edd4cca8782b9eaa6e3048403326c0f` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/hud-icons/skynet-home-team-hud.svg` | `023aa9a2f2fb1ca97d6399fd6d1380ee8fa09698bd4a227c1fecbf004c569719` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/hud-icons/skynet-hud.svg` | `fcef948f8f44f0af966cc0bf47a1ef4a5161f448ac27a1a6746c177ae312d9c3` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/hud-icons/skynet-team-hud.svg` | `650044571a958a4f4354b84f0870ecb5cab2875d1fabb451ce9152116c80046a` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/hud-icons/survival-hud.svg` | `d2c5ea56602b256f5af04ff82734b3fcf73786f437876425c9e7ea95402b9523` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
 | `assets/images/styles/modern/hud/hud-player-ammo.svg` | `51f8ec9a6b84ad9a22547a0037e88d7eeb881b2408515d41a98cb1935079b031` | 0 0 640 640 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: #00ffff | no-match | unresolved |
 | `assets/images/styles/modern/hud/hud-player-endless-mode.svg` | `c4f56d627a6b60be18bcac07afb56d6d41e55387e16fcc35677c666b700f92ef` | 0 0 640 640 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: #00ffff | no-match | CC-BY-4.0 |
 | `assets/images/styles/modern/hud/hud-player-ion-pulse.svg` | `a885f9d4d4dc0fc0639de0632a8de144a3e6c23699fb3678a96a09c343506aaf` | 0 0 640 640 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: #00ffff | no-match | CC-BY-4.0 |
@@ -233,21 +245,28 @@ match was established in this audit, not proof that no source exists.
 | `assets/images/styles/modern/hud/hud-player-star-power.svg` | `38fdbf747fb1aea4f88793a61fefb305636d1f1d988d4874509a269ffc05783e` | 0 0 640 640 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: #00ffff | no-match | CC-BY-4.0 |
 | `assets/images/styles/modern/hud/hud-top-highscore.svg` | `89e16415c109c8e94b1e59f7ab0b1e008c662f84b5deb7abe91039020f4e3a76` | 0 0 640 640 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: #ffd700 | no-match | CC-BY-4.0 |
 | `assets/images/styles/modern/hud/hud-top-star.svg` | `076773530d862d8ac0c00b006e32b9912e17557fc689238594616871fd5d54b3` | 0 0 640 640 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: #ffd700 | no-match | CC-BY-4.0 |
-| `assets/images/styles/modern/hud/icon-buttons/ADMIN SETTINGS.svg` | `aa50848af808bc6cb978b6e8b0d9dbd3b8f8c9d8faab09c41def2844ce924975` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
-| `assets/images/styles/modern/hud/icon-buttons/CLOSE.svg` | `9c8677592fef9cbad0c022854dfe1808d01662dc10e5566553a8562b42254565` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
-| `assets/images/styles/modern/hud/icon-buttons/FINISH GAME.svg` | `20d18733f62f1836aeaf4d6f7b62e1721964389a4d05805c3c1ececa11cef66a` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
-| `assets/images/styles/modern/hud/icon-buttons/GAME MANUAL.svg` | `7dc776b9d9127c13f8b06387bdf4d335804cdb079d4ac86003b10b06aee241b8` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
-| `assets/images/styles/modern/hud/icon-buttons/GAME SETTINGS.svg` | `b3ee78ef7011f7159ebd3974cf3ec5c8ba3ae1c8aae98dabc1a969026309aba0` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
-| `assets/images/styles/modern/hud/icon-buttons/GAME SPECS.svg` | `7d0b3e31f6c9e91ccdabd12e532c25e4f3b8a8e8ca8746e0d52a4cd4bcd446db` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
-| `assets/images/styles/modern/hud/icon-buttons/GAME TIPS.svg` | `102b288db1db4601730b8cdfa4a4982393feea21c7f15587e9d1cc54fce8743f` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
-| `assets/images/styles/modern/hud/icon-buttons/HANGAR.svg` | `56ee2b0ef8c4fc207204b806e81cf7accb97a83d91eaa1d6a2ace7f9c7f21de4` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
-| `assets/images/styles/modern/hud/icon-buttons/LOG IN.svg` | `1855b94bbc880d68030d99854971ec7a5bae584f82709f0c9bb1bbfb19cbd98a` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
-| `assets/images/styles/modern/hud/icon-buttons/LOG OUT.svg` | `736ec51e7e141b43bd75a6be75069bd2238f933a6618bc371a7af8d2a61b17f6` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
-| `assets/images/styles/modern/hud/icon-buttons/PROFILE.svg` | `d81f6c61a4c3ca648aa17fad1f2d4b92cc9f4a746ddbd58d4bdd11d9d95d9bf4` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
-| `assets/images/styles/modern/hud/icon-buttons/REGISTER.svg` | `91f31d249ebaa779ba77ae7c7acac95829a76f8bc53ed46c22e2ce8c88660feb` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
-| `assets/images/styles/modern/hud/icon-buttons/REPLY.svg` | `534107be1f80ca29449ddfd5e82eb40510f546e18512cfeb970e0b9fa839cc36` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
-| `assets/images/styles/modern/hud/icon-buttons/RESET.svg` | `1ac5eb3ee970a716da596fc4128ba39482431b306f6f687bbdf9162e87e00e75` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
-| `assets/images/styles/modern/hud/icon-buttons/SANDBOX.svg` | `012147f0e3b8e580a6e0148e0e346b58121db544f8e9a883f9d5a541a19c9fbc` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/admin-settings.svg` | `aa50848af808bc6cb978b6e8b0d9dbd3b8f8c9d8faab09c41def2844ce924975` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/campaign.svg` | `596f0f298fb255d0a116661ca5331fd86594c24dca30c02b4c6dc2b547d4444f` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/close.svg` | `9c8677592fef9cbad0c022854dfe1808d01662dc10e5566553a8562b42254565` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/finish-game.svg` | `20d18733f62f1836aeaf4d6f7b62e1721964389a4d05805c3c1ececa11cef66a` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/game-manual.svg` | `7dc776b9d9127c13f8b06387bdf4d335804cdb079d4ac86003b10b06aee241b8` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/game-settings.svg` | `b3ee78ef7011f7159ebd3974cf3ec5c8ba3ae1c8aae98dabc1a969026309aba0` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/game-specs.svg` | `7d0b3e31f6c9e91ccdabd12e532c25e4f3b8a8e8ca8746e0d52a4cd4bcd446db` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/game-tips.svg` | `102b288db1db4601730b8cdfa4a4982393feea21c7f15587e9d1cc54fce8743f` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/hangar.svg` | `56ee2b0ef8c4fc207204b806e81cf7accb97a83d91eaa1d6a2ace7f9c7f21de4` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/hotseat-coop.svg` | `652776ad6719427aea93013c9166e1eecca24fdab575d59c5da71fa1c9996f17` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/log-in.svg` | `1855b94bbc880d68030d99854971ec7a5bae584f82709f0c9bb1bbfb19cbd98a` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/log-out.svg` | `736ec51e7e141b43bd75a6be75069bd2238f933a6618bc371a7af8d2a61b17f6` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/network-coop.svg` | `0162bcc7730029b733702a116ff555c69edd4cca8782b9eaa6e3048403326c0f` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/profile.svg` | `d81f6c61a4c3ca648aa17fad1f2d4b92cc9f4a746ddbd58d4bdd11d9d95d9bf4` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/register.svg` | `91f31d249ebaa779ba77ae7c7acac95829a76f8bc53ed46c22e2ce8c88660feb` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/replay.svg` | `534107be1f80ca29449ddfd5e82eb40510f546e18512cfeb970e0b9fa839cc36` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/reset.svg` | `1ac5eb3ee970a716da596fc4128ba39482431b306f6f687bbdf9162e87e00e75` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/sandbox.svg` | `012147f0e3b8e580a6e0148e0e346b58121db544f8e9a883f9d5a541a19c9fbc` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/skynet-home-team.svg` | `023aa9a2f2fb1ca97d6399fd6d1380ee8fa09698bd4a227c1fecbf004c569719` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/skynet-team.svg` | `650044571a958a4f4354b84f0870ecb5cab2875d1fabb451ce9152116c80046a` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/skynet.svg` | `fcef948f8f44f0af966cc0bf47a1ef4a5161f448ac27a1a6746c177ae312d9c3` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
+| `assets/images/styles/modern/hud/icon-buttons/survival.svg` | `d2c5ea56602b256f5af04ff82734b3fcf73786f437876425c9e7ea95402b9523` | 0 0 24 24 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
 | `assets/images/styles/modern/ships/beam-shooter.svg` | `b7338f2e73aa6c494225bd4f09ec2cc6304545df986d819164f676a189f7c58b` | 0 0 512 512 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
 | `assets/images/styles/modern/ships/biohazard-titan.svg` | `2ca3b0a58aa3c6d656aea1f0245c7d3256aeefbbf5befbb953e2b7bec4e43d34` | 0 0 512 512 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
 | `assets/images/styles/modern/ships/cosmic-horror.svg` | `e404ad3f9ba62b75e1a4b1dd8ecf037a89da3c8a97140078682483bef72d256b` | 0 0 512 512 | 1 path(s); 0 group(s); 0 clipPath(s); 0 transform(s); fill/stroke: currentColor | no-match | unresolved |
@@ -262,27 +281,29 @@ match was established in this audit, not proof that no source exists.
 
 ## Modern WebP, CSS and SCSS
 
-All 26 WebP files were individually hashed and inspected for format, pixel
-dimensions, mode and frame count in the register. They remain owner-confirmed
-Iconify-derived assets with no source icon/set identity, source geometry
-comparison, or licence established. Rasterisation does not show whether an
-asset is a direct icon, an adaptation, or a generated composition.
+All 42 WebP files were individually hashed and inspected for format, pixel
+dimensions, mode and frame count in the register. The 24 background tiles
+remain owner-confirmed Iconify-derived assets with no source icon/set identity,
+source geometry comparison, or licence established. The 18 space objects have
+no origin statement and are `unverified`. Rasterisation does not show whether
+an asset is a direct icon, an adaptation, or a generated composition.
 
-All 8 CSS/SCSS records are separately inventoried and hashed. The files inspected
-contain presentation rules and references to local sibling SVG files; no
-third-party inline SVG/data URI, icon font, external import, or remote URL was
-found. They are project code with undocumented authorship and are `unverified`:
-the owner statement about Modern artwork does not say who wrote them. Any
-rights in the referenced SVGs are tracked on those SVG records.
+The 14 SVGs added on 2026-12-23 carry a `data-iconify` attribute that names an
+icon, such as `mdi:earth`. The attribute is a label inside the file. The path
+data was not compared with the named icon, so no source or licence is recorded.
+
+The two stylesheets in `modern/ships/` are inventoried and hashed. They contain
+presentation rules and references to local sibling SVG files. They are project
+code with undocumented authorship and are `unverified`. Any rights in the
+referenced SVGs are tracked on those SVG records.
 
 ## Futuristic group
 
-The 192 individual files are inventoried and hashed. The 191 PNG/WebP files
-have no source icon, collection, licence or comparison record. The CSS file is
-inventory/support code; owner statement does not establish that it embeds or
-is independent of source artwork. For each file the register records the
-owner-confirmed Gemini/Iconify statement and the exact missing source, licence,
-transformation and attribution evidence. The group is not classified as 192
+The 296 individual files are inventoried and hashed. None has a source icon,
+collection, licence or comparison record. For 184 files the register records
+the owner-confirmed Gemini/Iconify statement and the exact missing source,
+licence, transformation and attribution evidence. The 112 files added on
+2026-12-23 have no origin statement. The group is not classified as 296
 independent original works.
 
 ## Audio group
