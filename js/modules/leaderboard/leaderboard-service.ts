@@ -122,19 +122,24 @@ export class LeaderboardService {
   async retryPending(): Promise<number> {
     if (!this.#port.online) return 0;
     let sent = 0;
-    const keep: Pending = [];
+    const settled = new Set<string>();
     for (const item of this.#pending()) {
-      if (this.#now() - item.issuedAt > TICKET_TTL_MS) continue;
+      if (this.#now() - item.issuedAt > TICKET_TTL_MS) {
+        settled.add(item.run.runId);
+        continue;
+      }
       try {
         await this.#port.submit(item.run);
         sent += 1;
       } catch (error) {
         if (!(error instanceof LeaderboardError)) throw error;
-        if (error.kind === 'offline' || error.kind === 'rateLimited') keep.push(item);
-        else logger.warning('leaderboard.pendingDropped', { runId: item.run.runId, kind: error.kind });
+        if (error.kind === 'offline' || error.kind === 'rateLimited') continue;
+        logger.warning('leaderboard.pendingDropped', { runId: item.run.runId, kind: error.kind });
       }
+      settled.add(item.run.runId);
     }
-    this.#savePending(keep);
+    // Read the list again: a run may have been saved while these were sent.
+    this.#savePending(this.#pending().filter((p) => !settled.has(p.run.runId)));
     return sent;
   }
 

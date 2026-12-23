@@ -120,6 +120,7 @@ export async function ban(ctx: AuthContext): Promise<Response> {
 export async function unban(ctx: AuthContext): Promise<Response> {
   const actor = await requireStaff(ctx, 'moderate');
   const row = await target(ctx);
+  assertOutranks(actor, row);
   if (row.status !== 'banned') throw new HttpError(409, 'conflict', 'This account is not banned');
   const now = ctx.deps.now();
   await liftBan(ctx.deps.db, row.id, now);

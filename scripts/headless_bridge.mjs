@@ -17,6 +17,7 @@ const DT = 1 / 60;
 const MAX_STEPS = 3600;
 const MAX_ENTITIES = 32;
 const ARENA_HALF = 1.0;
+const MERCY_RADIUS = 0.35;
 
 const ROLE_REWARDS = {
   campaign: { survive: 0.002, hit: 0.25, kill: 1.0, star: 0.6, dmg: -0.4, safeDist: 0.0, shieldUse: 0.0 },
@@ -137,6 +138,20 @@ class HeadlessStarEaterSim {
   }
 
   /**
+   * Mercy rule: a lost life clears the enemy projectiles near the player.
+   *
+   * @template {{ x: number, y: number, friendly: boolean }} T
+   * @param {T[]} projectiles
+   * @returns {T[]}
+   */
+  withoutNearbyShots(projectiles) {
+    const p = this.player;
+    return projectiles.filter(
+      (pr) => pr.friendly || Math.hypot(pr.x - p.x, pr.y - p.y) > MERCY_RADIUS
+    );
+  }
+
+  /**
    * Applies one hit to the player and returns the reward for it.
    *
    * @param {{ x: number, y: number, frozen: number } | null} enemy
@@ -163,10 +178,7 @@ class HeadlessStarEaterSim {
       p.lives = Math.max(0, p.lives - 1);
       p.hp = p.lives / p.maxLives;
       p.invuln = 2.0;
-      // Mercy rule: clear nearby enemy projectiles on life loss.
-      this.projectiles = this.projectiles.filter(
-        (pr) => pr.friendly === true || Math.hypot(pr.x - p.x, pr.y - p.y) > 0.35
-      );
+      this.projectiles = this.withoutNearbyShots(this.projectiles);
       return this.rw.dmg * 1.5;
     }
     // Endless health-pool.ts: active shield absorbs damage; overflow hits hull.
@@ -332,6 +344,7 @@ class HeadlessStarEaterSim {
 
     // Update projectiles & collisions
     const nextProj = [];
+    const livesBefore = p.lives;
     for (const pr of this.projectiles) {
       pr.x += pr.vx * DT;
       pr.y += pr.vy * DT;
@@ -355,7 +368,8 @@ class HeadlessStarEaterSim {
       }
       if (!hit) nextProj.push(pr);
     }
-    this.projectiles = nextProj;
+    // A projectile hit happens inside this loop, so its mercy rule applies here.
+    this.projectiles = p.lives < livesBefore ? this.withoutNearbyShots(nextProj) : nextProj;
 
     // Remove defeated enemies
     const aliveEnemies = [];

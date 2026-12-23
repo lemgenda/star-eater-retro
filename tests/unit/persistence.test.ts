@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import * as z from 'zod';
 import { LOCAL_LIMIT, deviceBest, insertScore, loadHighScores, recordHighScore, type LocalScore } from '../../js/modules/persistence/high-scores.ts';
 import { loadMeta, updateMeta } from '../../js/modules/persistence/meta-progress.ts';
 import { ACTIONS, DEFAULT_BINDINGS, SINGLE_KEY_ACTIONS, defaultSettings, loadSettings, saveSettings } from '../../js/modules/persistence/settings.ts';
 import { loadShipLook, saveShipLook } from '../../js/modules/accounts/ship-look.ts';
 import { STORAGE_KEYS } from '../../js/modules/persistence/storage-keys.ts';
-import { MemoryStore, VersionedStorage, type RawStore } from '../../js/modules/persistence/storage-port.ts';
+import { MemoryStore, VersionedStorage, browserStorage, type RawStore } from '../../js/modules/persistence/storage-port.ts';
 import { logRecords } from '../setup.ts';
 
 const score = (n: number, date = n): LocalScore => ({
@@ -51,6 +51,61 @@ describe('VersionedStorage', () => {
     store.write(STORAGE_KEYS.meta, { a: 2 });
     expect(store.read(STORAGE_KEYS.meta, z.object({ a: z.number() }))).toEqual({ a: 2 });
     expect(logRecords.some((r) => r.event === 'storage.writeFailed')).toBe(true);
+  });
+});
+
+describe('storage failures', () => {
+  const failing = (error: Error): RawStore => ({
+    getItem: () => {
+      throw error;
+    },
+    setItem: () => {
+      throw error;
+    },
+  });
+
+  it('reads nothing from a blocked store, then keeps new values in memory', () => {
+    const store = new VersionedStorage(new ThrowingStore());
+    expect(store.read(STORAGE_KEYS.meta, z.object({}))).toBeNull();
+    expect(logRecords.map((r) => r.event)).toEqual(['storage.readFailed']);
+    store.write(STORAGE_KEYS.meta, { a: 3 });
+    expect(store.read(STORAGE_KEYS.meta, z.object({ a: z.number() }))).toEqual({ a: 3 });
+  });
+
+  it('never hides an error that is not a storage error', () => {
+    const store = new VersionedStorage(failing(new RangeError('bug')));
+    expect(() => store.read(STORAGE_KEYS.meta, z.object({}))).toThrow(RangeError);
+    expect(() => {
+      store.write(STORAGE_KEYS.meta, {});
+    }).toThrow(RangeError);
+  });
+
+  it('uses the browser store, or memory when the browser refuses it', () => {
+    const local = new MemoryStore();
+    vi.stubGlobal('localStorage', local);
+    browserStorage().write(STORAGE_KEYS.meta, { a: 1 });
+    expect(local.getItem(STORAGE_KEYS.meta)).not.toBeNull();
+    vi.unstubAllGlobals();
+
+    const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+    let thrown: Error = new DOMException('denied', 'SecurityError');
+    Object.defineProperty(globalThis, 'localStorage', {
+      configurable: true,
+      get: () => {
+        throw thrown;
+      },
+    });
+    try {
+      const memory = browserStorage();
+      memory.write(STORAGE_KEYS.meta, { a: 2 });
+      expect(memory.read(STORAGE_KEYS.meta, z.object({ a: z.number() }))).toEqual({ a: 2 });
+      expect(logRecords.map((r) => r.event)).toEqual(['storage.unavailable']);
+      thrown = new RangeError('bug');
+      expect(() => browserStorage()).toThrow(RangeError);
+    } finally {
+      if (original === undefined) Reflect.deleteProperty(globalThis, 'localStorage');
+      else Object.defineProperty(globalThis, 'localStorage', original);
+    }
   });
 });
 

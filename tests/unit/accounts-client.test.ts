@@ -1,9 +1,13 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { AccountsApi } from '../../js/modules/accounts/accounts-api.ts';
-import { AccountsError } from '../../js/modules/accounts/api-transport.ts';
+import { AccountsError, ApiTransport } from '../../js/modules/accounts/api-transport.ts';
 import { parseAuthLink } from '../../js/modules/accounts/auth-link.ts';
 import { PwnedPasswords } from '../../js/modules/accounts/password-proof-client.ts';
+import { ProgressApi } from '../../js/modules/accounts/progress-api.ts';
+import { StatsApi } from '../../js/modules/accounts/stats-api.ts';
+import { emptyProgress } from '../../shared/progress-contract.ts';
 import { passwordProof } from '../../shared/password-proof.ts';
+import { logRecords } from '../setup.ts';
 
 const SECRET = 'a'.repeat(43);
 
@@ -126,5 +130,91 @@ describe('Pwned Passwords check', () => {
   it('skips the check when the service is unreachable', async () => {
     const checker = new PwnedPasswords(() => Promise.reject(new TypeError('network down')));
     expect(await checker.isBreached('password')).toBe(false);
+  });
+
+  it('skips the check when the service answers an error, and hides no other failure', async () => {
+    const down = new PwnedPasswords(() => Promise.resolve(new Response('', { status: 503 })));
+    expect(await down.isBreached('password')).toBe(false);
+    expect(logRecords.map((r) => r.event)).toEqual(['accounts.breachUnavailable']);
+    const broken = new PwnedPasswords(() => Promise.reject(new RangeError('bug')));
+    await expect(broken.isBreached('password')).rejects.toThrow(RangeError);
+  });
+});
+
+describe('ApiTransport', () => {
+  const answering = (body: string, status = 200): ApiTransport =>
+    new ApiTransport('https://api.example', () => Promise.resolve(new Response(body, { status })));
+
+  it('refuses answers it cannot read, without logging their content', async () => {
+    await expect(answering('<html>').step('/auth/logout')).rejects.toMatchObject({ code: 'invalid' });
+    await expect(answering('{"odd":true}', 500).step('/auth/logout')).rejects.toMatchObject({ code: 'invalid' });
+    await expect(answering('{"next":"private-text"}').step('/auth/logout')).rejects.toMatchObject({ code: 'invalid' });
+    expect(logRecords.map((r) => r.event)).toEqual(['accounts.badJson', 'accounts.schema']);
+    expect(JSON.stringify(logRecords)).not.toContain('private-text');
+  });
+
+  it('gives up on a server that never answers', async () => {
+    vi.useFakeTimers();
+    try {
+      const transport = new ApiTransport('https://api.example', (_url, init) =>
+        new Promise((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => {
+            reject(new DOMException('aborted', 'AbortError'));
+          });
+        }));
+      const failure = transport.step('/auth/logout').catch((error: unknown) => error);
+      await vi.runAllTimersAsync();
+      expect(await failure).toMatchObject({ code: 'offline' });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('statistics and progress clients', () => {
+  /** Answers one body per path and records method, path and options. */
+  function recording(bodies: Record<string, unknown>): { transport: ApiTransport; calls: { call: string; init: RequestInit }[] } {
+    const calls: { call: string; init: RequestInit }[] = [];
+    const transport = new ApiTransport('https://api.example', (url, init = {}) => {
+      const path = url.replace('https://api.example/v1', '');
+      calls.push({ call: `${init.method ?? 'GET'} ${path}`, init });
+      return Promise.resolve(new Response(JSON.stringify(bodies[`${init.method ?? 'GET'} ${path}`] ?? { error: 'notFound' })));
+    });
+    return { transport, calls };
+  }
+
+  it('reports statistics, and lets the last report outlive the page', async () => {
+    const mine = { stats: {}, streak: { current: 1, best: 2 }, longestSessionS: 0, achievements: [] };
+    const { transport, calls } = recording({ 'POST /me/stats': { earned: ['first-blood'] }, 'GET /me/stats': mine, 'PUT /me/achievements/showcase': { ok: true } });
+    const api = new StatsApi(transport);
+    const report = { sessionId: '11111111-1111-4111-8111-111111111111', activeS: 1, deltas: {} };
+    expect(await api.report(report)).toEqual(['first-blood']);
+    await api.report(report, true);
+    expect(calls.map((c) => c.init.keepalive)).toEqual([undefined, true]);
+    expect(await api.mine()).toMatchObject({ longestSessionS: 0 });
+    await api.showcase(['first-blood']);
+    expect(calls.at(-1)?.init.body).toBe('{"ids":["first-blood"]}');
+  });
+
+  it('calls the route of each progress and save action', async () => {
+    const progress = emptyProgress();
+    const resume = { ticket: { runId: '00000000-0000-4000-8000-000000000001', seed: 1, mode: 'campaign', issuedAt: 0, expiresAt: 1 }, data: '{}', format: 2 };
+    const { transport, calls } = recording({
+      'GET /me/progress': progress,
+      'POST /me/progress': progress,
+      'GET /me/saves': { saves: [], tokens: { save: 0, load: 0 } },
+      'PUT /me/saves/manual-1': { revision: 3 },
+      'POST /me/saves/manual-1/resume': resume,
+      'POST /me/tokens/gain': { save: 1, load: 0 },
+    });
+    const api = new ProgressApi(transport);
+    expect(await api.progress()).toEqual(progress);
+    expect(await api.merge(progress)).toEqual(progress);
+    expect((await api.saves()).saves).toEqual([]);
+    const facts = { mode: 'campaign', level: 1, score: 0, bosses: 0, durationS: 0, continues: 0 } as const;
+    expect(await api.writeSave('manual-1', { runId: resume.ticket.runId, revision: 2, format: 2, gameVer: '1.0.0', facts, data: '{}' })).toBe(3);
+    expect((await api.resume('manual-1')).ticket.runId).toBe(resume.ticket.runId);
+    expect(await api.gainToken({ runId: resume.ticket.runId, mode: 'campaign', kind: 'save', playS: 1 })).toEqual({ save: 1, load: 0 });
+    expect(calls).toHaveLength(6);
   });
 });

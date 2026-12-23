@@ -35,6 +35,75 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.54.4] - 2026-12-23
+
+#### Features & Architecture (v0.54.4)
+
+- **[FEAT] Build: Tests for Saves, Scores, Accounts, Damage and the Simulator**
+  (`tests/unit/save-writer.test.ts`, `tests/unit/collision-edges.test.ts`,
+  `tests/unit/game-session.test.ts`, `tests/unit/headless-bridge.test.ts`,
+  `tests/unit/ai-agent-bridge.test.ts`,
+  `tests/unit/config-cross-checks.test.ts`,
+  `tests/dom/announcements.test.ts`,
+  `server/leaderboard/test/account-edges.test.ts`,
+  `server/leaderboard/test/worker-entry.test.ts`)
+  - **Mechanism**: 133 new tests, 1,328 in total. Branch coverage rises from
+    81.3 % to 86.3 % and line coverage from 90.1 % to 92.7 %. Branches in
+    `js/modules/combat/` reach 99.7 %, in `js/modules/saves/` 92.9 % and in
+    `js/modules/accounts/` 97.9 %. The simulator is tested as training uses
+    it: as a process that reads JSON lines.
+  - **Control Planes**: `npm run test`, `npm run test:coverage`.
+  - **Invariants & Config**: the coverage threshold is unchanged (80 % of
+    lines). No production code was changed only to raise a figure.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.54.4)
+
+- **[PATHOLOGY-NEW] A Score Saved During a Resend Was Lost**
+  (`js/modules/leaderboard/leaderboard-service.ts`)
+  - **Symptom / Recognition**: a run stored as pending while older pending
+    runs were being sent was gone afterwards and never reached the board.
+  - **Root Cause**: `retryPending` read the list once, waited for the server,
+    then wrote back its own copy over the newer list.
+  - **Remediation**: it notes which runs are settled, reads the list again
+    and removes only those.
+  - **Verification**: `tests/unit/leaderboard-client.test.ts`, "keeps a run
+    that is saved while older runs are being retried".
+- **[PATHOLOGY-NEW] A Moderator Could Lift Another Moderator's Ban**
+  (`server/leaderboard/src/routes/staff.ts`)
+  - **Symptom / Recognition**: `POST /admin/users/:id/unban` answered 200 to
+    a moderator for a moderator whom an admin had banned.
+  - **Root Cause**: `unban` was the only account action without the
+    `assertOutranks` check, against the rule in `docs/accounts-design.md`
+    that moderators act on players only.
+  - **Remediation**: `unban` runs the same check as `ban` and answers 403.
+  - **Verification**: `server/leaderboard/test/account-edges.test.ts`, "lets
+    only an admin lift the ban of a moderator".
+- **[PATHOLOGY-NEW] A Projectile Hit Left Nearby Shots in the Simulator**
+  (`scripts/headless_bridge.mjs`)
+  - **Symptom / Recognition**: after a projectile took a life in the
+    `campaign` role, other shots stayed 0.043 to 0.162 units from the ship.
+    The game removes them. Recorded as a boundary in v0.54.3.
+  - **Root Cause**: `step` replaced the cleared projectile list with the one
+    it was still building.
+  - **Remediation**: `withoutNearbyShots` also filters that new list when a
+    life was lost.
+  - **Verification**: `tests/unit/headless-bridge.test.ts`, "clears the enemy
+    shots near the ship when a shot costs a life".
+
+#### Boundaries & Negative Constraints (v0.54.4)
+
+- **[BOUNDARY] Build: The Agent Model Predates the Simulator Fix**
+  (`public/models/shooter_agent_gru.onnx`)
+  - **Limitation**: the model was exported before nearby shots were cleared
+    after a projectile hit, and it has not been trained again.
+  - **Enforcement**: None; the game does not load the model by itself.
+- **[BOUNDARY] Build: The Orchestrator Has No Unit Tests**
+  (`js/main.ts`)
+  - **Limitation**: 172 of the 717 untested branches are in `js/main.ts`,
+    which only wires services together.
+  - **Enforcement**: `npm run validate:browser` runs it in a real browser.
+
 ### [v0.54.3] - 2026-12-23
 
 #### Features & Architecture (v0.54.3)
