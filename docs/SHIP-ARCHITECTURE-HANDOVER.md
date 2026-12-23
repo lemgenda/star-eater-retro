@@ -59,9 +59,10 @@ Both stay open until the owner decides.
 ### Files to protect
 
 `scripts/headless_bridge.mjs` and `public/models/shooter_agent_gru.onnx` belong
-to the owner's training of an AI player and enemy admiral. They are kept outside
-`main`, on the branch `claude/ai-training-snapshot` (`3d6827d`). Do not delete
-or overwrite them.
+to the owner's training of an AI player and enemy admiral. Version 0.54.3 brings
+the versions saved on the branch `claude/ai-training-snapshot` (`3d6827d`) into
+the project. Do not delete either file, and replace them only with files the
+owner supplies.
 
 ## 2. Scope, architecture and invariants
 
