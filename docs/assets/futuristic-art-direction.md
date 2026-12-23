@@ -52,30 +52,29 @@ mount point lies on the hull.
 - **Target format.** Greyscale lossless WebP with alpha for game sprites;
   animation as a horizontal sprite sheet of equal frames. Small transient
   effects may be CSS/code-generated under the approved style contract.
-- **Current nested inventory differs from this target.** The 99 files added
-  on 2026-12-19 include PNG, JPEG and WebP assets. Their dimensions, atlas
-  layouts, transparency, animation metadata, provenance and licence have
-  not yet been verified. They are inventoried but not integrated into the
-  game or sandbox rendering paths.
+- **The current files differ from this target.** The folder holds 291 WebP and 5
+  PNG files. The boss and enemy sprites are full-colour, not greyscale. Many
+  dimensions, atlas layouts, transparency values and all frame counts are not
+  verified yet, and no licence is recorded. `asset-usage-map.md` lists which
+  files the game loads.
 
 ## Budget and Loading
 
-- **Budget: 1.5 MiB** for `assets/images/styles/futuristic/`, agreed in
-  the Stage 11 report. The 99 nested images now occupy 38.37 MiB (15 PNG,
-  5 JPEG and 79 WebP), approximately 43.8 times the budget. The 27 assets
-  currently loaded for player chassis, bosses and enemies total 1.68 MiB,
-  about 0.18 MiB above the recorded cap; the other 36.75 MiB is not loaded
-  by gameplay. The former 49 top-level logical-ID sprites (556 KiB) were
-  removed in commit `60775342`. The 1.5 MiB budget remains the recorded
-  owner decision until explicitly changed.
-- **Loading.** The generic style registry maps five nested boss and 16
-  enemy WebP files to their logical IDs. Other generic IDs still fall back
-  to base SVGs. The six player/Xmas chassis sheets load from
+- **Budget: 1.5 MiB** for `assets/images/styles/futuristic/`, agreed in the
+  Stage 11 report. On 2026-12-23 the folder holds 27.72 MiB. The 27 player, boss
+  and enemy images are 4.49 MiB, about 3 MiB above the recorded cap; with the 18
+  space objects the active files are 7.59 MiB. The former 49 top-level
+  logical-ID sprites (556 KiB) were removed in commit `60775342`. The 1.5 MiB
+  budget remains the recorded owner decision until explicitly changed.
+- **Loading.** The generic style registry maps five nested boss and 16 enemy
+  WebP files to their logical IDs. Other generic IDs still fall back to base
+  SVGs. The six player/Xmas chassis sheets load from
   `assets/images/styles/futuristic/ships/player/` and
   `assets/images/styles/futuristic/ships/xmas/` through
-  `futuristic-ship-sheets.ts`; the sandbox uses the same files. The other
-  72 nested images are not loaded by gameplay. Verify access gating and
-  lazy-loading behavior before wiring any of the large files into production.
+  `futuristic-ship-sheets.ts`; the sandbox uses the same files. The parallax
+  background loads its tiles and space objects. The VFX, collectable and HUD
+  images are not loaded by gameplay. Verify access gating and lazy-loading
+  behavior before wiring any of the large files into production.
 
 ## Combat Readability
 

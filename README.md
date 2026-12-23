@@ -35,6 +35,60 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [Unreleased] - 2026-12-23
+
+#### Features & Architecture (Unreleased)
+
+- **[FEAT] Docs: One Current Handover and One Completion Checklist**
+  (`docs/SHIP-ARCHITECTURE-HANDOVER.md`,
+  `docs/MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`, `docs/archive/`)
+  - **Mechanism**: the handover holds the current state, the approved style
+    contract, the invariants and the evidence rules. The checklist holds all
+    open work, A1 to A8 first, merged from the two older lists. The replaced
+    handover, checklist and asset gap report are kept in `docs/archive/`.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: documents only; no code, data, asset, provenance
+    status or version changed.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (Unreleased)
+
+- **[PATHOLOGY-NEW] Documents Contradicted the Code and Each Other**
+  (`docs/assets/`, `docs/architecture/modular-ship.md`,
+  `docs/game-design-spec.md`, `docs/tracking/`)
+  - **Symptom / Recognition**: documents disagreed on the Futuristic files (99,
+    192 or 296) and counted 49 Retro sprites that no longer exist. They also
+    said that the extra blasters fire nothing, listed the wing-beam origin and
+    the shield colour as undecided, and described Modern sprites as live vectors
+    although the game draws them as canvas rasters.
+  - **Root Cause**: dated audit notes were appended to documents that also
+    claimed to be current, so old and new figures stood side by side.
+  - **Remediation**: current documents state the measured v0.54.2 figures, dated
+    records are marked historical, and the style contract has one copy. It
+    records the approved exception for the Modern background WebP tiles and
+    galaxy objects, and lists the unapproved Modern effects one by one.
+  - **Verification**: documents only, so no regression test was added.
+    `tests/unit/asset-manifest.test.ts` checks the inventory totals.
+
+- **[PATHOLOGY-NEW] Eight Documents Switched Off Markdown Rules** (`docs/`,
+  `docs/assets/`)
+  - **Symptom / Recognition**: `markdownlint-disable` comments hid long lines
+    and unaligned tables from `npm run lint:md`.
+  - **Root Cause**: wide tables and unwrapped paragraphs did not fit the
+    80-column rule.
+  - **Remediation**: seven documents no longer switch any rule off; wide tables
+    became lists. No lint rule was changed.
+  - **Verification**: `npm run lint:md`.
+
+#### Boundaries & Negative Constraints (Unreleased)
+
+- **[BOUNDARY] Docs: The Asset Catalogue Keeps Its Lint Exception**
+  (`docs/assets/asset-catalogue.md`)
+  - **Limitation**: the catalogue still disables Markdown rules, because its
+    test expects one table row per asset. A table row cannot wrap, and all 658
+    rows exceed 80 columns; in 177 of them the file path alone does not fit.
+  - **Enforcement**: `tests/unit/asset-manifest.test.ts` counts the rows.
+
 ### [v0.54.2] - 2026-12-23
 
 #### Pathologies & Remediations (v0.54.2)

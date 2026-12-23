@@ -1258,6 +1258,11 @@ loops are seamless and need no audio files.
 
 ## 20. Planned: modular ship, components and presentation styles
 
+**Note, 2026-12-23:** the status below is from 2026-12-13. Stages 1 to 13 were
+built in v0.39.1 to v0.52.0; the "Built in" and "Implementation notes" entries
+in this section say what exists. Open work is in
+`docs/MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`.
+
 Added 2026-12-13 (prompt pack Stage 1). Status: **planned**. Nothing in
 this section is implemented yet, and no number below is in `data/` yet.
 The owner approved every proposal of Section 20.8 and settled the open
@@ -1629,11 +1634,14 @@ Implementation notes (v0.45.0, Stage 6):
   20 h at the old 36,000 s, so 10 h now. The bot never fires the beam
   and is invincible, so the beam goals and the Regulator (shield HP
   regenerated) cannot be measured yet: gaps for the owner.
-- `DualLaser` comes at beam damage rank 8 (22,000 energy) instead of
-  its own 75,000 counter; the badge keeps its id. The other milestones
-  (inner-wing blasters, third nose blaster, rank 10 beam sweep) are
-  reported by `hasMilestone` and drawn by the ship layers (Stages 7 and
-  12); they do not change the simulation.
+- `DualLaser` comes at beam damage rank 8 (22,000 energy) instead of its own
+  75,000 counter; the badge keeps its id. The other milestones (inner-wing
+  blasters, third nose blaster, rank 10 beam sweep) are reported by
+  `hasMilestone` and drawn by the ship layers (Stages 7 and 12); they do not
+  change the simulation. Superseded on 2026-12-18 by PR #98 and by PRs #95
+  and #97: in Endless Mode each active blaster mount fires its own projectile,
+  the wing beams start at the wing-tip mounts, and the rank 10 sweep is visual
+  only.
 - Ion Pulse: in Endless the tracks replace the campaign values; the ring
   carries its own expansion time, damage and push. The secondary pulse
   is scheduled 0.25 s after a player ring fades, fires with half the

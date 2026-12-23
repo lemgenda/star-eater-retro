@@ -12,8 +12,11 @@ record what was measured.
 | `spawns-manifest.md`   | Item spawns: logic, rarity, intervals, benefits   |
 | `systems-manifest.md`  | Levels, enemies, bosses, scoring, saves, measures |
 
-`modular-ship-handover.md` is the closing report of the modular ship
-prompt pack (Stages 0 to 13): what was built, measured and left open.
+`modular-ship-handover.md` is the closing report of the modular ship prompt pack
+(Stages 0 to 13): what was built, measured and left open on 2026-12-14. It is a
+historical record. The current handover is `docs/SHIP-ARCHITECTURE-HANDOVER.md`,
+the open work is in `docs/MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`, and
+older versions of both are in `docs/archive/`.
 
 ## Keeping Them Current
 

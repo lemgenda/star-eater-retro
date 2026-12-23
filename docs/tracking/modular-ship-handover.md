@@ -1,5 +1,12 @@
 # Modular Ship and Visual Styles: Handover
 
+> **Historical record of 2026-12-14 (v0.52.0).** The current handover is
+> `docs/SHIP-ARCHITECTURE-HANDOVER.md` and the open work is in
+> `docs/MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`. Three points below no
+> longer hold: the sprite counts and asset statistics (Sections 5 and 7), the
+> origin of the wing beams (PR #95), and the extra blasters, which fire since
+> PR #98 (Section 12).
+
 The closing report of the modular ship prompt pack
 (`docs/modular-ship-prompt-pack.md`, Stages 0 to 13), written in Stage 13
 on 2026-12-14 for the owner's final review. Every number here was

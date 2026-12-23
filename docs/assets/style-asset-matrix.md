@@ -7,65 +7,44 @@ signed off.
 
 ## Current implementation state
 
-- **Retro:** The game world uses a 2-unit pixel grid and canvas drawing for
-  ships, shots, beams, exhaust, shields, aura, particles and the background
-  grid. The 49 generic registry sprites are drawn at their intended pixel
-  scale. The production HUD remains DOM-driven, with HTML/CSS presentation;
-  this does not yet meet the canvas-first HUD requirement.
-- **Modern:** The generic registry no longer loads the 32 legacy WebP sprites
-  from `assets/images/styles/modern/`; those files are marked for review and
-  runtime objects resolve to vector base SVGs. The production ship path still
-  uses a custom hull SVG and canvas module painters, so the complete
-  Iconify-SVG-or-pure-CSS-only contract remains open.
-- **Futuristic:** Production and sandbox load the six 10×6 player/Xmas chassis
-  sheets from `assets/images/styles/futuristic/ships/`. The generic registry
-  maps five boss and 16 enemy WebP sprites to their logical IDs. The other
-  72 nested images are not integrated: 52 VFX images, 11 background and
-  spawnable-object images, and nine HUD atlases. The HUD atlases have
-  confirmed dimensions,
-  alpha channels and broad roles, but no coordinate maps or runtime slices.
-  Generic projectiles and collectables still fall back to base SVGs.
+Checked on 2026-12-23 (v0.54.2).
 
-The 49 former top-level Futuristic logical-ID sprites were removed in commit
-`60775342`. The current Futuristic registry has 21 style-owned sprites.
-The asset manifest records all 99 nested Futuristic files; it does not mark
-the remaining 81 as integrated.
+- **Retro:** The game world uses a 2-unit pixel grid and canvas drawing for
+  ships, shots, beams, exhaust, shields, aura and particles. Sprites come from
+  the base SVG files, which `SpriteCache` turns into canvas rasters on that
+  grid. A canvas layer (`retro-hud-layer.ts`) paints the HUD values over the
+  semantic DOM HUD; the sandbox still uses a DOM overlay.
+- **Modern:** The registry maps no raster file; objects use the base SVG files,
+  but `SpriteCache` draws them as canvas rasters, not as live SVG. The hull is
+  an SVG drawn on the canvas, with canvas module painters. In production an SVG
+  layer paints five effects. The owner approved two of them, the purple wave and
+  the boss glow. The ion ring, the transition ring and the wrecks are
+  unresolved, and so is the raster boss image inside each wreck. The complete
+  contract remains open.
+- **Futuristic:** Production and sandbox load the six 10×6 player/Xmas chassis
+  sheets. The registry maps five boss and 16 enemy WebP sprites to their logical
+  IDs. Generic projectiles and collectables still fall back to base SVGs. The
+  VFX, collectable and HUD images are present but not integrated
+  (`asset-usage-map.md`).
+- **Backgrounds:** all three styles draw WebP tiles and space objects through
+  `js/modules/ui/parallax.ts`. Being loaded is not a visual review or an owner
+  approval.
 
 ## Owner-approved visual contracts
 
-### Retro 8-bit — Galaga reference
-
-- Ship sprites, game objects and effects use canvas-drawn pixel art.
-- The arena and sprites share the low-resolution pixel grid.
-- HUD visuals should be drawn directly on canvas as much as practical.
-- HTML/CSS remains appropriate for accessibility, input handling and layout.
-- Dialogs and typography retain a pixelated arcade aesthetic.
-- Animations and cut-scenes remain gameplay-like.
-
-### Modern 2D — Nova Drift reference
-
-- Every ship component and game object uses Iconify SVG or pure CSS.
-- No additional raster image assets or image-sheet effects are permitted.
-- Effects use HTML/CSS or code-generated presentation.
-- HUD uses HTML/CSS with clean Iconify SVG icons.
-- Use sharp geometry and solid colours; avoid gradients.
-- Animations and cut-scenes remain gameplay-like.
-
-### Futuristic 3D — AstroMenace reference
-
-- Ship components and game objects use prepared WebP image-sheet sprites.
-- Major and complex effects use prepared WebP image-sheet sprites.
-- Small transient effects may use CSS or code-generated effects.
-- Every HUD element uses prepared image elements, including buttons, meters,
-  counters, panels and modal controls.
-- Dialogs use prepared image backgrounds and futuristic typography.
-- Animations and cut-scenes remain gameplay-like.
+The contract the owner approved on 2026-12-19 is in
+`docs/SHIP-ARCHITECTURE-HANDOVER.md`, Section 2. It is the only copy. In short:
+Retro is canvas pixel art with a canvas-first HUD; Modern is SVG or CSS objects
+(WebP only for the approved background tiles and galaxy objects), HTML/CSS
+effects and HUD, solid colours and no gradients; Futuristic is prepared WebP art
+with a prepared-image HUD, and code or CSS only for small transient effects.
 
 ## Asset matrix
 
 - **Player hull and decal**
   - Retro: canvas pixel art on the shared pixel grid.
-  - Modern: Iconify SVG or pure CSS; current legacy WebP path is non-compliant.
+  - Modern: Iconify SVG or pure CSS; the hull is an SVG; its canvas modules are
+    non-compliant.
   - Futuristic: six prepared WebP chassis sheets are loaded in both runtimes.
 
 - **Ship layers**
@@ -78,14 +57,15 @@ the remaining 81 as integrated.
 
 - **Enemies and bosses**
   - Retro: canvas pixel art.
-  - Modern: vector base SVG fallback is active. Remaining ship/effect
-    canvas painters still violate the contract.
+  - Modern: base SVG files are the source, drawn as canvas rasters. This and the
+    remaining ship/effect canvas painters do not meet the contract yet.
   - Futuristic: five boss and 16 enemy WebP sprites are mapped to logical IDs;
     browser-rendered colour-family review remains pending.
 
 - **Projectiles and collectables**
   - Retro: canvas pixel art.
-  - Modern: Iconify SVG or pure CSS.
+  - Modern: Iconify SVG or pure CSS is required; today base SVG files are drawn
+    as canvas rasters.
   - Futuristic: no nested generic replacements are mapped yet; base SVG
     fallbacks remain. Separate player/enemy projectile VFX sheets are present
     but not integrated.
@@ -97,25 +77,27 @@ the remaining 81 as integrated.
     requires them; verify the existing badge icon set separately.
 
 - **HUD, controls and dialogs**
-  - Retro: canvas-first HUD; current DOM-driven HUD needs review and migration.
+  - Retro: canvas-first HUD; production paints the values on canvas, the sandbox
+    does not yet, and visual review is open.
   - Modern: HTML/CSS with Iconify SVG icons; no raster HUD images.
-  - Futuristic: nine PNG atlases are inventoried (16.71 MiB) but not
-    integrated. The gameplay atlas separates empty frames and fill overlays;
-    labeled sheets are references only. Coordinate maps and CSS/DOM slices
-    are still required.
+  - Futuristic: 72 single WebP elements and seven mode icons are present but not
+    integrated. Five uncut sheets stay as source art.
 
 - **Background**
-  - Retro: canvas pixel grid and code-drawn starfield.
-  - Modern: CSS or code-generated presentation; no raster images.
-  - Futuristic: 11 nested background and spawnable-object images are present
-    but not integrated.
+  - Retro: the existing background is 24 WebP tiles and 18 space objects, shown
+    behind the canvas. No replacement or redesign is approved
+    (`asset-usage-map.md`).
+  - Modern: WebP tiles and galaxy objects, an approved exception that covers no
+    other Modern artwork.
+  - Futuristic: 25 tiles and 18 space objects are integrated.
 
 - **Shots, beams and effects**
   - Retro: canvas pixel art.
-  - Modern: CSS or code-generated effects; no image sheets or canvas painters.
-  - Futuristic: 52 nested boss/enemy/player/explosion/beam/seasonal VFX
-    images are present
-    but not integrated. Small transient CSS/code effects remain allowed.
+  - Modern: HTML/CSS effects; no image sheets or canvas painters. Five effects
+    are painted in SVG in production, the rest on canvas. Only the purple wave
+    and the boss glow are approved in SVG.
+  - Futuristic: 73 boss/enemy/player/explosion/beam/seasonal VFX images are
+    present but not integrated. Small transient CSS/code effects remain allowed.
 
 - **Exhaust, shield and aura**
   - Retro: canvas pixel art.
