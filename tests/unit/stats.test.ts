@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ACHIEVEMENTS, KILL_CAUSES, statRate, statsReportSchema, type StatsReport } from '../../shared/stats-contract.ts';
-import { COLLECTABLE_KINDS } from '../../js/modules/config/schemas.ts';
+import { BOSS_IDS, COLLECTABLE_KINDS } from '../../js/modules/config/schemas.ts';
 import { STEP } from '../../js/modules/core/game-loop.ts';
 import { stepWorld } from '../../js/modules/simulation/simulation.ts';
 import { NO_INPUT } from '../../js/modules/world/types.ts';
@@ -8,6 +8,7 @@ import { StatTracker } from '../../js/modules/stats/stat-tracker.ts';
 import { stringsEn } from '../../js/modules/ui/strings-en.ts';
 import { stringsHr } from '../../js/modules/ui/strings-hr.ts';
 import { newWorld, runUntil } from '../helpers/world.ts';
+import { logRecords } from '../setup.ts';
 
 const SESSION = '11111111-1111-4111-8111-111111111111';
 
@@ -131,5 +132,86 @@ describe('stat tracker', () => {
     t.add('deaths');
     await t.flush(false);
     expect(sent).toEqual([]);
+  });
+
+  it('counts losses, power-ups, bosses and wins, but no secondary pulse', () => {
+    const { t } = tracker();
+    const w = newWorld();
+    t.attach(w);
+    w.events.enqueue('ion:fired', { radius: 100, secondary: false });
+    w.events.enqueue('ion:fired', { radius: 50, secondary: true });
+    w.events.enqueue('weapon:fired', { weapon: 'noseBeam', pos: { x: 0, y: 0 }, angle: 0 });
+    w.events.enqueue('player:damaged', { amount: 12.5, shield: 0, hull: 80, source: 'beam' });
+    w.events.enqueue('player:hit', { livesLeft: 2, source: 'beam', hullDestroyed: false });
+    w.events.enqueue('level:cleared', { level: 1, bonus: 0, noHit: true });
+    w.events.enqueue('boss:defeated', { boss: BOSS_IDS[0], reward: null, score: 0, pos: { x: 0, y: 0 }, size: 1 });
+    w.events.enqueue('game:victory', { score: 1 });
+    w.events.flush();
+    w.run.mastery.counters.starPowerSeconds += 3.9;
+    expect(t.takeReport()?.deltas).toEqual({
+      'skills.ionPulse': 1,
+      'damage.taken': 12,
+      deaths: 1,
+      'levels.cleared': 1,
+      [`bosses.${BOSS_IDS[0]}`]: 1,
+      'wins.campaign': 1,
+      'skills.starPowerSeconds': 3,
+    });
+  });
+
+  it('gives an Endless victory and a hit sector no campaign win or flawless sector', () => {
+    const { t } = tracker();
+    const w = newWorld({ mode: 'endless' });
+    t.attach(w);
+    w.events.enqueue('level:cleared', { level: 80, bonus: 0, noHit: false });
+    w.events.enqueue('game:victory', { score: 1 });
+    w.events.flush();
+    expect(t.takeReport()?.deltas).toEqual({ 'levels.cleared': 1, 'sectors.cleared': 1 });
+  });
+
+  it('reports by itself at a badge and a game over, and stops listening once detached', async () => {
+    const { t, sent } = tracker();
+    const w = newWorld();
+    const detach = t.attach(w);
+    const deaths = (): number => sent.filter((r) => r.deltas['deaths'] === 1).length;
+    for (const [i, end] of [
+      () => {
+        w.events.enqueue('mastery:badge', { track: 'blaster', badge: 'blaster-1' });
+      },
+      () => {
+        w.events.enqueue('game:over', { score: 0, level: 1, canContinue: false });
+      },
+    ].entries()) {
+      t.add('deaths');
+      end();
+      w.events.flush();
+      await vi.waitFor(() => {
+        expect(deaths()).toBe(i + 1);
+      });
+    }
+    detach();
+    w.events.enqueue('player:hit', { livesLeft: 0, source: 'beam', hullDestroyed: false });
+    w.events.flush();
+    expect(t.takeReport()).toBeNull();
+  });
+
+  it('announces earned achievements, and logs a failed report instead of throwing', async () => {
+    const earned: string[] = [];
+    let answer: () => Promise<string[]> = () => Promise.resolve(['first-blood']);
+    const t = new StatTracker({
+      enabled: () => true,
+      send: () => answer(),
+      earned: (ids) => {
+        earned.push(...ids);
+      },
+    });
+    expect(t.sessionId).toMatch(/^[0-9a-f-]{36}$/);
+    t.add('deaths');
+    await t.flush(true);
+    expect(earned).toEqual(['first-blood']);
+    answer = () => Promise.reject(new TypeError('network down'));
+    t.add('deaths');
+    await expect(t.flush(false)).resolves.toBeUndefined();
+    expect(logRecords.map((r) => r.event)).toEqual(['stats.reportFailed']);
   });
 });
