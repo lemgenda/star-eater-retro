@@ -35,6 +35,20 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.54.5] - 2026-12-23
+
+#### Features & Architecture (v0.54.5)
+
+- **[FEAT] Build: British English for the Editor Spell Checker**
+  (`.vscode/settings.json`)
+  - **Mechanism**: the cSpell extension of VS Code checks words against
+    American and British English, so `colour` is no longer reported. The words
+    `hitboxes`, `powerups` and `unstub` are added to its list.
+  - **Control Planes**: the Problems panel of VS Code.
+  - **Invariants & Config**: `cSpell.language`, `cSpell.words`. Editor only:
+    no gate runs cSpell and no game code changed.
+  - **Status**: `ACTIVE`
+
 ### [v0.54.4] - 2026-12-23
 
 #### Features & Architecture (v0.54.4)
