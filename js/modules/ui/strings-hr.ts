@@ -210,7 +210,6 @@ export const stringsHr = {
   'settings.pressKey': 'Pritisni tipku',
   'settings.reset': 'Vrati tipke',
   'settings.close': 'Zatvori',
-  'menu.open': 'Otvori početni zaslon',
   'action.up': 'Glavni potisnik',
   'action.down': 'Kočni potisnici',
   'action.left': 'Skreni lijevo',

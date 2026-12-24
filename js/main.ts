@@ -47,6 +47,7 @@ import { byId, labelOf, setText } from './modules/ui/dom.ts';
 import { showFatal } from './modules/ui/fatal-error.ts';
 import { HangarModal } from './modules/ui/hangar-modal.ts';
 import { EndlessRunView } from './modules/ui/endless-run-view.ts';
+import { endlessOpen } from './modules/endless/endless-access.ts';
 import { hangarView, loadEndlessRun } from './modules/endless/endless-run.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
@@ -66,7 +67,7 @@ import { Parallax } from './modules/ui/parallax.ts';
 import { PerkModal } from './modules/ui/perk-modal.ts';
 import { SettingsModal } from './modules/ui/settings-modal.ts';
 import { StylePicker } from './modules/ui/style-picker.ts';
-import { StartMenu } from './modules/ui/start-menu.ts';
+import { chooseRun } from './modules/ui/start-menu.ts';
 import { StylePresenter } from './modules/app/style-presenter.ts';
 import type { World } from './modules/world/types.ts';
 import { detach } from './modules/core/detach.ts';
@@ -133,7 +134,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const endlessRun = new EndlessRunView({ storage, modals, intro });
   const syncIntroProgress = (): void => {
     const meta = loadMeta(storage);
-    endlessRun.sync(meta.endlessUnlocked);
+    endlessRun.sync(endlessOpen(meta, accountBar?.account?.rights ?? []));
     const campaignKey = meta.endlessUnlocked ? 'intro.restart' : 'intro.start';
     const campaignButton = labelOf(byId('intro-start', HTMLButtonElement));
     campaignButton.dataset['i18n'] = campaignKey;
@@ -167,6 +168,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
           modals,
           (me) => {
             adminAvailable = me?.rights.includes('devTools') === true;
+            syncIntroProgress();
             detach(styles.account(me?.tier ?? 'tourist', me !== null).then(renderStyles), 'style.accountRejected');
             detach(cloud?.accountChanged(me), 'cloud.accountChanged');
             introName?.sync();
@@ -607,13 +609,12 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     }
     return modals.open(intro, { dismissable: false });
   };
-  const startMenu = new StartMenu(waitForIntro);
 
   const showIntro = async (): Promise<void> => {
     audio.playMusic(MENU_THEME);
     // A finished or abandoned run may have grown the hangar: merge it into the account.
     detach(cloud?.sync.push(), 'cloud.pushRejected');
-    const choice = await startMenu.choose();
+    const choice = await chooseRun(waitForIntro);
     const admin = adminAvailable ? settings.adminPlay : NO_ADMIN_PLAY;
     const invincible = dev.invincible || admin.indestructible;
     // The dev ?invincible run has always allowed level jumps.

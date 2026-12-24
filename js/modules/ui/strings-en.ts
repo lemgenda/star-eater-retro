@@ -208,7 +208,6 @@ export const stringsEn = {
   'settings.pressKey': 'Press a key',
   'settings.reset': 'Reset keys',
   'settings.close': 'Close',
-  'menu.open': 'Open the start screen',
   'action.up': 'Main thruster',
   'action.down': 'Brake thrusters',
   'action.left': 'Steer left',
