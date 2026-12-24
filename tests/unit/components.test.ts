@@ -1,6 +1,6 @@
 /**
  * Collectable ship components (spec 20.3, Stage 4 of the modular ship
- * prompt pack): values, decimal rarity, eligibility, refusal, pickups and
+ * ship work): values, decimal rarity, eligibility, refusal, pickups and
  * the save format that carries the levels.
  */
 import { describe, expect, it } from 'vitest';

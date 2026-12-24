@@ -25,8 +25,9 @@ task workflows live in `.claude/skills/`.
 | `shared/` | Contracts shared by the game and the Worker |
 | `server/leaderboard/` | Cloudflare Worker, D1 migrations, Worker tests |
 | `tests/{unit,dom,integration,helpers}/` | Vitest suites for the game |
-| `docs/` | Design spec, accounts design, hosting and setup guides |
-| `docs/tracking/` | Audit, upgrade, spawn and systems manifests |
+| `docs/` | Implementation plan, design spec, accounts and hosting guides |
+| `docs/architecture/` | Style contract and invariants, ship layers, workbench |
+| `docs/tracking/` | Completion report; upgrade, spawn and systems manifests |
 | `docs/assets/` | Asset inventory: manifest, catalogue, licensing |
 | `deploy/`, `.github/workflows/` | cPanel deploy files; CI and deploy jobs |
 | `tooling/` | Build helpers: page list, SEO metadata and sitemap |

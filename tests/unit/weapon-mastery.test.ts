@@ -1,6 +1,6 @@
 /**
  * Weapon mastery tracks, ranks and milestones, the ship components that
- * grow with use, and the Alien Laser (spec 20.3 and 20.5, prompt pack
+ * grow with use, and the Alien Laser (spec 20.3 and 20.5,
  * Stage 6).
  */
 import { describe, expect, it } from 'vitest';

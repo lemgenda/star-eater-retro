@@ -1,5 +1,5 @@
 /**
- * The style choice in Settings (prompt pack Stage 8): one radio button per
+ * The style choice in Settings (Stage 8): one radio button per
  * presentation style, in display order. A style above the player's tier
  * is disabled and keeps its unlock condition beside it as text, tied to
  * the button with `aria-describedby`; the condition hides once the style

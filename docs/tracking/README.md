@@ -7,17 +7,12 @@ record what was measured.
 
 | Document               | Holds                                             |
 | ---------------------- | ------------------------------------------------- |
-| `project-audit.md`     | Review, findings, fix plan and UX plans           |
 | `upgrades-manifest.md` | Player upgrades and their logic, by mode          |
 | `spawns-manifest.md`   | Item spawns: logic, rarity, intervals, benefits   |
 | `systems-manifest.md`  | Levels, enemies, bosses, scoring, saves, measures |
 | `completion-report.md` | Milestones, evidence, blockers, readiness         |
 
-`modular-ship-handover.md` is the closing report of the modular ship prompt pack
-(Stages 0 to 13): what was built, measured and left open on 2026-12-14. It is a
-historical record. The current handover is `docs/SHIP-ARCHITECTURE-HANDOVER.md`,
-the open work is in `docs/MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`, and
-older versions of both are in `docs/archive/`.
+The open work is in `docs/implementation-plan.md`.
 
 ## Keeping Them Current
 
@@ -38,6 +33,20 @@ profile. Values the test cannot check (benefits, measured means,
 formulas) are reviewed by hand in the same commit.
 
 The measured columns come from the scripted bot (`tests/helpers/bot.ts`)
-with the `invincible` option over three seeds; `project-audit.md`,
-Section 1, describes the method. Re-measure them when a change moves
+with the `invincible` option over three seeds; the
+next section describes the method. Re-measure them when a change moves
 spawn timing or level pacing.
+
+## How the Numbers Were Measured
+
+Numbers marked **measured** come from the scripted bot with the `invincible`
+option and the seeds 11, 22 and 33, first run on 2026-12-13:
+
+- a full campaign from level 1 to the level 75 victory (2,019 s to 2,218 s of
+  active play per run);
+- 30 minutes of Endless Mode from level 76. Those runs predate the missions of
+  v0.62.0, so the Endless pacing needs a new measurement.
+
+The bot is a test tool, not a player: it does not chase every pickup. Counts of
+pickups it left behind are an upper bound for a skilled player. Pickups that the
+game itself removed do not depend on the bot.

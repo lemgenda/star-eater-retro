@@ -48,7 +48,8 @@ finding F-05):
   the item without limit.
 - **Rolls:** misses until the chance reaches 100 %.
 - **Mean:** measured between appearances in three seeded bot runs
-  (`project-audit.md`, Section 1). All times are seconds of active play.
+  (`README.md`, "How the Numbers Were Measured"). All times are seconds of
+  active play.
 
 ## 1. Campaign
 
@@ -344,8 +345,7 @@ cell full, so energy scrap was rarely allowed).
 
 ## 4. Ship Component Collectables
 
-Added 2026-12-13 by Stage 1 of `docs/modular-ship-prompt-pack.md` and
-built in Stage 4 (v0.43.0). Rules: `docs/game-design-spec.md`, Section
+Added on 2026-12-13 and built in v0.43.0. Rules: `docs/game-design-spec.md`, Section
 20.3. Every kind is in `COLLECTABLE_KINDS`, with art in all three
 styles and English and Croatian names.
 

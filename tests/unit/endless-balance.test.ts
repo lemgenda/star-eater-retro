@@ -1,5 +1,5 @@
 /**
- * Endless balance decisions of 2026-12-13 (docs/tracking/project-audit.md,
+ * Endless balance decisions (audit of 2026-12-13,
  * Phase 3: E-01, E-02, E-04, E-05 and E-07).
  */
 import { describe, expect, it } from 'vitest';

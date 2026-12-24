@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * The style choice in Settings (prompt pack Stage 8): locked styles are
+ * The style choice in Settings (Stage 8): locked styles are
  * disabled and say how to unlock them, the current style is checked, and
  * picking one reports it.
  */

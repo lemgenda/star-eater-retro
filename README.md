@@ -36,6 +36,35 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.62.1] - 2026-12-24
+
+#### Features & Architecture (v0.62.1)
+
+- **[FEAT] Docs: One Implementation Plan**
+  (`docs/implementation-plan.md`, `docs/architecture/style-contract.md`,
+  `docs/README.md`, `CLAUDE.md`, `.claude/rules/documentation-sync.md`)
+  - **Mechanism**: the open work of the completion checklist and the project
+    handover is now one plan with 12 phases, a task list and an end condition for
+    each. The style contract, the invariants and the protected files have a
+    document of their own, with the wording the owner approved.
+  - **Control Planes**: `docs/implementation-plan.md` is the only list of open
+    work.
+  - **Invariants & Config**: the order A1 to A8 is kept. The owner decisions D-01
+    to D-16 moved to `docs/game-design-spec.md`, Section 20.10.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.62.1)
+
+- **[BOUNDARY] Docs: Replaced Documents Are Deleted, Not Archived**
+  (`docs/README.md`)
+  - **Limitation**: 12 documents are gone, because they were finished or replaced
+    and several contradicted the game: the checklist, the handover, the prompt
+    pack and its closing report, the project audit of 2026-12-13, the style audit,
+    the style matrix, the asset briefs, the TypeScript migration guide and the
+    three archived files. The last commit with all of them is `43ae047`.
+  - **Enforcement**: the rule in `.claude/rules/documentation-sync.md`; no
+    automatic check.
+
 ### [v0.62.0] - 2026-12-24
 
 #### Features & Architecture (v0.62.0)

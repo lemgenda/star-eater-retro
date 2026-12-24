@@ -9,6 +9,11 @@ Documentation changes ship in the same commit as the code they describe.
 
 ## When the Change Touches Them
 
+- **Work listed in `docs/implementation-plan.md`:** tick or change its
+  item there. It is the only list of open work; finished or replaced
+  documents are deleted, not archived.
+- **The look of a style or a ship invariant:**
+  `docs/architecture/style-contract.md` (the owner approves changes).
 - **Game rules, numbers in `data/*.json`, fairness invariants:**
   `docs/game-design-spec.md`, `src/docs/game-spec.html` and
   `src/docs/game-spec-hr.html`.
@@ -29,9 +34,9 @@ Documentation changes ship in the same commit as the code they describe.
 - **Agent rules, skills, hooks or the tool chain:** `CLAUDE.md` and the
   affected `.claude/` file.
 
-`docs/ts-implementation-guide.md` and `docs/endless-evolution-design.md`
-are approved design records: do not rewrite them to follow the code, but
-add a dated note when the code departs from them on purpose.
+`docs/endless-evolution-design.md` is an approved design record: do not
+rewrite it to follow the code, but add a dated note when the code departs
+from it on purpose.
 
 ## Pairs Stay in Step
 

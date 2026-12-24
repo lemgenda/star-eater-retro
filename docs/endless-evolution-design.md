@@ -164,7 +164,7 @@ adds two wing beams at maximum stats alongside the Nose Beam; each beam
 draws energy.
 
 Note (2026-12-13, v0.45.0): the code departs from this table on purpose.
-The modular ship prompt pack (Stage 6, spec 20.5) reorders the tracks,
+The modular ship work (Stage 6, spec 20.5) reorders the tracks,
 adds a reach speed track, and sets the beam goals to the pack's values
 divided by 100 (3,000 to 27,500), keeping overheat chance and duration
 here. Dual Laser comes at beam damage rank 8 instead of 75,000 energy,
@@ -290,7 +290,7 @@ the pickup amounts to `collectables.kinds` there, so the campaign and
 Endless read one table. A queued item that no longer helps when its delay
 ends does not appear and counts as a miss. A mini-boss's HP grows by the
 enemy rate of Section 5.3 for every level after the first mini-boss
-(audit finding E-07 in `docs/tracking/project-audit.md`).
+(audit finding E-07 of 2026-12-13).
 
 Note, 2026-12-13 (v0.33.0): the owner accepted Phase 3 of the audit. A
 perk choice also opens Endless Mode (Section 8), each perk has a

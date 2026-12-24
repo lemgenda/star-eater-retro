@@ -1,11 +1,10 @@
 # Futuristic 3D Art Direction
 
-The look of the Futuristic style (prompt pack Stage 11), taken from the
-owner's reference sheet `references/futuristic-style-sheet.jpg`. The
-pack names `Futuristic3D.jpg`; that file is still not in the
-repository, and the sheet stands in for it. Every Futuristic asset, made
-by a tool or by an artist, follows this page; the briefs that use it are
-in `asset-generation-briefs.md` (F-1 to F-6).
+The look of the Futuristic style, taken from the owner's reference sheet
+`references/futuristic-style-sheet.jpg`. The owner also named
+`Futuristic3D.jpg`; that file is still not in the repository, and the sheet
+stands in for it. Every Futuristic asset, made by a tool or by an artist,
+follows this page.
 
 ## Look
 
@@ -44,39 +43,27 @@ mount point lies on the hull.
 
 ## How It Is Made
 
-- **Pre-rendered, no 3D engine.** Sprites are 2D images rendered
-  ahead of time. Today they come from `tooling/sprite-art/render.py`
-  (`futuristic()`): height fields from the shapes in `designs.py`,
-  lit as above, with grooves, rim and bloom. Art from a 3D package or
-  an artist replaces a file one at a time under the same id.
-- **Target format.** Greyscale lossless WebP with alpha for game sprites;
-  animation as a horizontal sprite sheet of equal frames. Small transient
-  effects may be CSS/code-generated under the approved style contract.
-- **The current files differ from this target.** The folder holds 291 WebP and 5
-  PNG files. The boss and enemy sprites are full-colour, not greyscale. Many
-  dimensions, atlas layouts, transparency values and all frame counts are not
-  verified yet, and no licence is recorded. `asset-usage-map.md` lists which
-  files the game loads.
+- **Pre-rendered, no 3D engine.** Every sprite is a prepared WebP image. The owner
+  supplies the art; the first set, made by `tooling/sprite-art/render.py`, is no
+  longer in use.
+- **Full colour.** Enemies, bosses and collectables carry their own colours and
+  are not tinted. Only the base SVG files that stand in for a missing image are.
+- **Animation** is a sheet of equal frames. Small transient effects may be drawn
+  by CSS or code under the style contract
+  (`docs/architecture/style-contract.md`).
+- **New files** go to the matching folder under
+  `assets/images/styles/futuristic/`, with a manifest entry in the same change.
 
 ## Budget and Loading
 
 - **Budget: 15 MiB** for the Futuristic files the game uses, set by the owner on
-  2026-12-24 in place of the 1.5 MiB of the Stage 11 report. They are 13.82 MiB;
-  `tests/unit/futuristic-style.test.ts` fails above the budget. The whole folder,
-  with files that are not in use, is 26.58 MiB.
-- **Loading.** The generic style registry maps five nested boss and 16 enemy
-  WebP files to their logical IDs. Other generic IDs still fall back to base
-  SVGs. The six player/Xmas chassis sheets load from
-  `assets/images/styles/futuristic/ships/player/` and
-  `assets/images/styles/futuristic/ships/xmas/` through
-  `futuristic-ship-sheets.ts`; the sandbox uses the same files. The parallax
-  background loads its tiles and space objects. The VFX, collectable and HUD
-  images are not loaded by gameplay. Verify access gating and lazy-loading
-  behavior before wiring any of the large files into production.
+  2026-12-24. `tests/unit/futuristic-style.test.ts` fails above it. Current
+  totals are in `README.md` here.
+- **Loading.** Which file is loaded where is in `asset-usage-map.md`.
 
 ## Combat Readability
 
-- **Enemy colour families stay.** The newly integrated Futuristic enemy
+- **Enemy colour families stay.** The Futuristic enemy
   variants are baked-colour WebP sprites; `sprite-cache.ts` preserves their
   source colours rather than applying a second gameplay tint. Base fallback
   art remains tinted. Teal, silver, blue and pink must remain distinct and
@@ -86,9 +73,8 @@ mount point lies on the hull.
 - **No background detail at projectile brightness.** The Futuristic
   theme dims the starfield to 40 % (`css/components/style-futuristic.css`),
   so the whitest star at its brightest twinkle stays at least 1.5:1
-  darker than the dimmest projectile. Existing rules are tested for the
-  previous generated sprite set; the new nested background and projectile
-  images have not been assessed against them.
+  darker than the dimmest projectile. The present
+  background and projectile images have not been measured against this rule.
 - **Glows do not hide hits.** Bloom stays inside the sprite canvas and
-  under 85 % opacity, so a projectile over a ship is still seen. The new
-  VFX sheets need frame-by-frame contrast and overlap review before use.
+  under 85 % opacity, so a projectile over a ship is still seen. New
+  effect sheets need this check before use.

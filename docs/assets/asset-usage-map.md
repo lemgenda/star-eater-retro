@@ -77,7 +77,7 @@ random space object from `background/spawnable-objects/` for each object cell.
 All three styles use it, each with its own files, as CSS background images. The
 page fills all three sets for each level and CSS shows only the active style.
 The Modern tiles and objects are WebP files, an approved exception to the
-SVG/CSS-only rule (`docs/SHIP-ARCHITECTURE-HANDOVER.md`, Section 2).
+SVG/CSS-only rule (`docs/architecture/style-contract.md`, Section 1).
 
 The existing Retro background has 24 tiles (12 base, four star, four gas and
 four galaxy tiles) and 18 space objects. These facts about it are separate:
@@ -165,7 +165,7 @@ in place pending owner confirmation.
 - `futuristic/hud/uncut/` keeps five uncut source sheets (PNG). They must
   not be rendered as runtime art.
 - The icon buttons are mapped by `css/components/icon-buttons-futuristic.css`
-  and `css/components/icons-modern.css`; no control uses the classes yet.
+  and `css/components/icons-modern.css`.
 - Branding files are referenced by the document metadata, app UI and
   supporting account/legal surfaces. Their individual references are listed
   in the manifest.

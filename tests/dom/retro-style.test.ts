@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * Retro 8-bit (prompt pack Stage 9): the arena is drawn on one pixel grid
+ * Retro 8-bit (Stage 9): the arena is drawn on one pixel grid
  * and scaled up without smoothing, its animation moves in whole steps,
  * every Retro sprite is made at the size it is drawn on that grid, and the
  * sound effects are the synth's chip patches.

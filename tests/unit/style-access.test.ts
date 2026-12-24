@@ -1,5 +1,5 @@
 /**
- * Style selection and access (D-01, D-14, prompt pack Stage 8): the rights
+ * Style selection and access (D-01, D-14, Stage 8): the rights
  * per tier, the device setting, and the presenter that checks the wanted
  * style against the tier on every load and change.
  */

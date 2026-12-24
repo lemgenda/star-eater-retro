@@ -1,5 +1,5 @@
 /**
- * Endless damage resolution (spec 20.4, prompt pack Stage 5): a boundary
+ * Endless damage resolution (spec 20.4, Stage 5): a boundary
  * test for every numbered rule, the routing of every damage source, the
  * shield's recharge (O-01) and the campaign's unchanged life rule.
  */

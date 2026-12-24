@@ -1,8 +1,8 @@
 # Modular Ship Layer Sheet
 
-Status: placeholder mounts, built in v0.46.0 (prompt pack Stage 7), for
-the owner to approve. Rules: `docs/game-design-spec.md`, Section 20.6,
-and proposals P-16 and P-17.
+Status: placeholder mounts, built in v0.46.0 (Stage 7), for the owner to
+approve. Rules: `docs/game-design-spec.md`, Section 20.6, and proposals P-16
+and P-17.
 
 ## 1. Layer Model
 
