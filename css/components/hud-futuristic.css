@@ -432,9 +432,8 @@ body[data-style="futuristic"] {
     background: url("../../assets/images/styles/futuristic/hud/hud-elements/laser-energy-fill.webp") 0 0 / 100% 100% no-repeat;
   }
 
-  /* Pause, sound and touch buttons: the image is the whole control. The stick is the same in every style. */
-  .icon-button,
-  .touch-button {
+  /* Pause and sound: the image is the whole control. The stick is the same in every style. */
+  .icon-button {
     padding: 0;
     border: 0;
     border-radius: 0;

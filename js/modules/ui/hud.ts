@@ -2,12 +2,13 @@
 import type { BossId } from '../config/schemas.ts';
 import { nextMiniBossLevel } from '../progression/level-planner.ts';
 import { hasNoseBeam } from '../weapons/nose-beam.ts';
-import { beamStats } from '../weapons/weapon-stats.ts';
 import type { PowerState, World } from '../world/types.ts';
 import { byId, setText } from './dom.ts';
 import { t } from './i18n.ts';
 import { powerCharge } from './power-gauge.ts';
+import { beamView, powerText } from './power-view.ts';
 import type { StringKey } from './strings-en.ts';
+import { TouchStatus } from './touch-status.ts';
 
 interface PowerView {
   readonly item: HTMLElement;
@@ -55,35 +56,6 @@ function showCharge(item: HTMLElement, charge: number): void {
   if (item.style.getPropertyValue('--charge') !== shown) item.style.setProperty('--charge', shown);
 }
 
-interface BeamView {
-  readonly status: string;
-  readonly text: string;
-  /** 0 to 1: the share of the sweep used, or of the wait still left. */
-  readonly heat: number;
-}
-
-function beamView(world: World): BeamView {
-  const beam = world.run.arsenal.beam;
-  const stats = beamStats(world);
-  const seconds = (s: number): number => Math.ceil(Math.max(0, s));
-  switch (beam.status) {
-    case 'ready':
-      return { status: 'ready', text: t('power.ready'), heat: 0 };
-    case 'firing':
-      return {
-        status: 'active',
-        text: t('power.firing', { seconds: seconds(stats.duration - beam.timer) }),
-        heat: Math.min(1, beam.timer / stats.duration),
-      };
-    case 'cooldown':
-      return { status: 'cooldown', text: t('power.cooldown', { seconds: seconds(beam.timer) }), heat: Math.min(1, beam.timer / stats.cooldown) };
-    case 'locked': {
-      const total = stats.cooldown * world.config.arsenal.noseBeam.overheatLock;
-      return { status: 'overheated', text: t('power.overheated', { seconds: seconds(beam.timer) }), heat: Math.min(1, beam.timer / total) };
-    }
-  }
-}
-
 export class Hud {
   readonly #row = byId('hud-row', HTMLElement);
   readonly #score = byId('hud-score', HTMLOutputElement);
@@ -103,8 +75,7 @@ export class Hud {
   readonly #ammoItem = byId('hud-ammo-item', HTMLElement);
   readonly #energy = poolView('hud-energy');
   readonly #heat = byId('hud-heat', HTMLMeterElement);
-  readonly #beamButton = byId('touch-beam', HTMLButtonElement);
-  readonly #fireButton = byId('touch-fire', HTMLButtonElement);
+  readonly #touch = new TouchStatus();
   readonly #bossWrap = byId('boss-bar-wrap', HTMLElement);
   readonly #bossBar = byId('boss-bar', HTMLProgressElement);
   readonly #bossName = byId('boss-name', HTMLLabelElement);
@@ -141,6 +112,7 @@ export class Hud {
     this.#countdown(this.#powers.freeze, Math.max(world.freeze, world.bossSlow), rules.freeze.duration);
     this.#countdown(this.#powers.starPower, world.player.starPower, rules.starPower.duration);
     this.#powers.endless.item.hidden = !run.unlocks.has('endless');
+    this.#touch.update(world);
     this.#boss(world);
   }
 
@@ -187,12 +159,11 @@ export class Hud {
     setText(this.#miniBoss, next === level ? t('hud.miniBossNow') : t('hud.miniBossValue', { level: next, count: next - level }));
   }
 
-  /** Ammo counter once there is a magazine; the touch fire button once the gun is held. */
+  /** Ammo counter once there is a magazine. */
   #arsenal(world: World): void {
     const a = world.run.arsenal;
     this.#ammoItem.hidden = a.capacity === 0;
     if (a.capacity > 0) setText(this.#ammo, `${a.bullets} / ${a.capacity}`);
-    if (this.#fireButton.hidden === a.blaster) this.#fireButton.hidden = !a.blaster;
     this.#noseBeam(world);
   }
 
@@ -203,7 +174,6 @@ export class Hud {
     if (a.energyCapacity > 0) showPool(this.#energy, a.energy, a.energyCapacity);
     const armed = hasNoseBeam(world);
     this.#powers.noseBeam.item.hidden = !armed;
-    if (this.#beamButton.hidden === armed) this.#beamButton.hidden = !armed;
     if (!armed) return;
     const view = beamView(world);
     this.#setStatus(this.#powers.noseBeam, view.status, view.text);
@@ -228,9 +198,7 @@ export class Hud {
   }
 
   #power(view: PowerView, state: PowerState): void {
-    const text =
-      state.status === 'cooldown' ? t('power.cooldown', { seconds: Math.ceil(state.remaining) }) : t(`power.${state.status}` as StringKey);
-    this.#setStatus(view, state.status, text);
+    this.#setStatus(view, state.status, powerText(state));
   }
 
   #boss(world: World): void {

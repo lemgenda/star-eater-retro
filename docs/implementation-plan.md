@@ -71,7 +71,13 @@ The owner wants the same HUD work as in Futuristic, for Campaign and Endless.
 - [x] The start screen has no close button (v0.63.2).
 - [x] New layout of the main screen, Profile, Settings and Staff tools, as the
       owner marked it on the preview of 2026-12-24 (v0.64.0).
-- [ ] Try landscape play on a real iPhone, iPad and Android phone.
+- [x] Phones (v0.65.0): touch buttons act with a second finger, the joystick
+      stands under the thumb, the buttons show their charge, HUD text is at
+      least 11 px, notices are slim and mute is in the pause dialog.
+- [x] Phones (v0.65.0): game modes first on the start screen, folded campaign
+      map and Profile, touch settings, vibration and install as an app.
+- [ ] Try landscape play, the touch controls, vibration and the installed app on
+      a real iPhone, iPad and Android phone.
 - [ ] The owner accepts both HUDs. Endless is accepted (2026-12-24); Campaign
       in Modern and Retro is open.
 

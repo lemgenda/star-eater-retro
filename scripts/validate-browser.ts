@@ -1813,9 +1813,17 @@ async function stage1Touch(
     });
     const screenshot = await shoot(page, 'touch-controls-over-effects');
     await resumeStage1Run(page);
-    await page.tap('#touch-shield');
+    // The way it is played: one thumb holds the stick while the other taps.
+    const thumbs = await page.evaluate(() => ['#touch-stick', '#touch-shield'].map((selector, id) => {
+      const box = document.querySelector(selector)?.getBoundingClientRect() ?? new DOMRect();
+      return { id, x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    }));
+    const touch = await context.newCDPSession(page);
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: thumbs.slice(0, 1) });
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: thumbs });
     const shieldRaised = await page.waitForFunction(() => (window as unknown as StageWindow).__STAR_EATER_TEST__.world().powers.shield.status === 'active', undefined, { timeout: 5000 })
       .then(() => true, () => false);
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     record(
       'Touch controls remain above decorative effects and usable',
       seen.tint > 0.1 && seen.notice && seen.noticeAboveEffects && seen.effectsPointerEvents === 'none' && buttons.every(Boolean) && stick.knob > 20 && Math.abs(stick.width - stick.height) < 1 && layout.pageWidth <= layout.screenWidth && shieldRaised,
