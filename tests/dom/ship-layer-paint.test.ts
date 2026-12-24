@@ -191,17 +191,16 @@ describe('player shots and beams (D-15)', () => {
     return log;
   }
 
-  it('glows in the decal colour and keeps the light cores', () => {
+  it('take the decal colour, and the beam keeps its light core', () => {
     const log = fire(LOOK);
-    expect(log).toContain(`strokeStyle ${withAlpha(LOOK.decal ?? '', 0.85)}`);
+    expect(log).toContain(`sprite shot-player ${LOOK.decal ?? ''}`);
     expect(log).toContain(`strokeStyle ${withAlpha(LOOK.decal ?? '', 0.9)}`);
-    expect(log).toContain(`strokeStyle ${SHOT_CORE}`);
     expect(log).toContain(`strokeStyle ${BEAM_CORE}`);
   });
 
   it('keeps todays orange and magenta without a decal', () => {
     const log = fire({ hull: LOOK.hull, decal: null, futuristicDesign: 'white', ...STANDARD_WEAPONS });
-    expect(log).toContain(`strokeStyle ${withAlpha(WEAPON_COLOUR.blaster, 0.85)}`);
+    expect(log).toContain(`sprite shot-player ${WEAPON_COLOUR.blaster}`);
     expect(log).toContain(`strokeStyle ${withAlpha(WEAPON_COLOUR.beam, 0.9)}`);
   });
 });

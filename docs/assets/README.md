@@ -32,7 +32,7 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-675 files, 33.27 MiB (files under `assets/`, which the game and the sandbox
+705 files, 33.29 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -41,7 +41,7 @@ share).
 | Backgrounds and Environments | 127 | |
 | Bosses | 13 | |
 | Branding | 4 | |
-| Collectibles | 73 | |
+| Collectibles | 94 | |
 | Enemies | 32 | |
 | Enemy Weapons | 15 | |
 | Explosions and Impacts | 6 | |
@@ -50,20 +50,20 @@ share).
 | Menus and Modals | 42 | |
 | Player Ship | 21 | |
 | Player Weapons | 13 | |
-| Projectiles | 20 | |
+| Projectiles | 29 | |
 | Sound Effects | 75 | |
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 423 | |
-| unused | 14 | |
+| active | 452 | |
+| unused | 15 | |
 | referenced | 53 | |
 | duplicate | 1 | |
 | needs_review | 184 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 550 | |
+| Not recorded | 580 | |
 | OFL-1.1 | 9 | |
 | project-owned | 59 | |
 | CC-BY-4.0 | 57 | |
@@ -85,19 +85,19 @@ questions about a file:
   `docs/SHIP-ARCHITECTURE-HANDOVER.md`, Section 2, and in the completion
   checklist.
 
-The provenance register contains exactly 563 records: 75 audio files,
-32 badge SVGs, 307 Futuristic files, 131 Modern files (87 SVG, 42 WebP,
+The provenance register contains exactly 593 records: 75 audio files,
+32 badge SVGs, 307 Futuristic files, 161 Modern files (117 SVG, 42 WebP,
 1 CSS, 1 SCSS) and 18 Retro space objects. It records a SHA-256 for each
 file and the exact evidence limits. Thirteen Modern HUD SVGs, including the
 pause icon, have an embedded Font Awesome Free 7.1.0 notice and are recorded
-as CC-BY-4.0 with attribution. The other 550 records retain `license: null`
+as CC-BY-4.0 with attribution. The other 580 records retain `license: null`
 and `needs-licence`, which says that no licence is recorded, not where a file
 came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
 | owner-confirmed | 353 | 75 audio, 32 badges, 168 Futuristic, 78 Modern |
-| partially-verified | 28 | 13 HUD SVGs, 15 button icons (Iconify) |
+| partially-verified | 59 | 13 HUD SVGs, 46 Iconify icons |
 | unverified | 181 | 179 images of 2026-12-23 and 24, 2 Modern stylesheets |
 | verified | 0 | |
 

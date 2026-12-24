@@ -1,7 +1,7 @@
 # Completion Report
 
 The state of the project on the way to a production release: milestones,
-evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.59.0.
+evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.60.0.
 
 This report sums up. The open work itself is listed in
 `docs/MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`, and the style contract is
@@ -25,10 +25,12 @@ support one.
 
 ## 2. A1 by style
 
-- **Retro:** the game meets the contract in code. Open: the sandbox telemetry is
+- **Retro:** the game meets the contract in code; since v0.60.0 collectables and
+  projectiles are pixel bitmaps. Open: the sandbox telemetry is
   a DOM overlay, and no visual review of the canvas HUD is recorded.
-- **Modern:** ship modules, shots, beams, enemies and collectables are still
-  painted on canvas. The contract asks for SVG or CSS.
+- **Modern:** v0.60.0 gives projectiles and collectables SVG icons, drawn into
+  the canvas. Ship modules, beams and enemies are still painted on canvas. The
+  contract asks for SVG or CSS.
 - **Futuristic:** v0.55.0 adds the prepared-image HUD and dialogs, 23
   collectables and four boss projectiles; v0.56.0 adds explosions; v0.57.0 adds
   animated projectiles with hits and enemy beams, and repairs 127 images;
@@ -37,7 +39,7 @@ support one.
   VFX files are not used), and a matching sandbox HUD.
 - **All styles:** the state matrix of game against sandbox is not complete.
 
-## 3. Validation evidence for v0.59.0
+## 3. Validation evidence for v0.60.0
 
 Run on 2026-12-24 on Windows, gate by gate and not as one `validate:all`
 command.
@@ -46,7 +48,7 @@ command.
 | -------------------------------------- | ----------------------------------- |
 | `npm audit`                            | 0 vulnerabilities                   |
 | Types, ESLint, knip, stylelint, HTML   | No errors, no warnings              |
-| `test:coverage`                        | 1,383 passed; 92.69 % lines         |
+| `test:coverage`                        | 1,391 passed; 92.70 % lines         |
 | `lint:md`                              | No issues                           |
 | `build`                                | No warnings                         |
 | `validate:w3c`                         | No errors                           |
@@ -65,9 +67,9 @@ command.
 
 ## 4. Assets
 
-- 675 files; 423 are `active`, 184 need review. Totals are in
+- 705 files; 452 are `active`, 184 need review. Totals are in
   `docs/assets/README.md`.
-- 550 files have no recorded licence. The origin of 181 is unverified. An
+- 580 files have no recorded licence. The origin of 181 is unverified. An
   origin that the owner confirmed is not a licence.
 - The Futuristic files in use are 13.82 MiB; the owner set the budget to
   15 MiB on 2026-12-24.
@@ -83,7 +85,7 @@ hold up the next steps:
    window.
 3. **Modern effects:** accept or replace the ion ring, the transition ring and
    the boss wrecks in the SVG layer.
-4. **Licences:** the 550 files above.
+4. **Licences:** the 580 files above.
 
 ## 6. Release checklist
 

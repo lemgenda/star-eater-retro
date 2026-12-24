@@ -4,8 +4,10 @@
  * now and then catch a twinkle; the Red Rocket rocks; Azure Bombs stay put
  * (they are boss targets) and send out a slow target ring instead. Motion
  * runs on the item's own age, so it freezes with the game; the Reduce
- * motion setting keeps only the glow, without the breathing.
+ * motion setting keeps only the glow, without the breathing. A pixel-art
+ * style keeps every item upright on its grid, so its pixels stay square.
  */
+import { pixelGridOf } from '../../../shared/visual-styles.ts';
 import type { CollectableKind } from '../config/schemas.ts';
 import type { CollectableState } from '../world/types.ts';
 import type { SpriteCache } from './sprite-cache.ts';
@@ -83,6 +85,9 @@ export function collectableMotion(kind: CollectableKind, age: number, phase: num
   return { dx: 0, dy, scale: pop, rotate: Math.sin(age * 1.5 + phase) * 0.22, glow, twinkle, ring: null };
 }
 
+/** The middle nearest to `at` that puts a picture of `pixels` on whole grid cells. */
+const onGrid = (at: number, pixels: number, grid: number): number => (Math.round(at / grid - pixels / 2) + pixels / 2) * grid;
+
 export class CollectablePainter {
   readonly #sprites: SpriteCache;
 
@@ -119,11 +124,15 @@ export class CollectablePainter {
     ctx.restore();
     ctx.save();
     ctx.globalAlpha = fade;
-    ctx.translate(x, y);
-    ctx.rotate(m.rotate);
-    ctx.scale(m.scale, m.scale);
     const image = this.#sprites.get(sprite, color, size);
-    if (image !== null) ctx.drawImage(image, -size / 2, -size / 2, size, size);
+    const grid = pixelGridOf(this.#sprites.style);
+    if (grid === null || image === null) {
+      ctx.translate(x, y);
+      ctx.rotate(m.rotate);
+    } else ctx.translate(onGrid(x, image.width, grid), onGrid(y, image.height, grid));
+    ctx.scale(m.scale, m.scale);
+    const drawn = grid === null || image === null ? size : image.width * grid;
+    if (image !== null) ctx.drawImage(image, -drawn / 2, -drawn / 2, drawn, drawn);
     else {
       ctx.fillStyle = color;
       ctx.beginPath();

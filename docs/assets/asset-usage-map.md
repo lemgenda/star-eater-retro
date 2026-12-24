@@ -41,7 +41,9 @@ The registry loads style-owned sprites only for the active visual style:
   art. `assets/images/styles/retro/` holds backgrounds only.
 - **Modern: none.** Objects use the base SVG files, drawn through `SpriteCache`
   as canvas rasters, not as live SVG. The former 32-file WebP pack is no longer
-  in the tree. The 25 Modern collectable SVGs are not mapped.
+  in the tree. The 25 outline SVGs in `modern/collectables/` are
+  not mapped; the game loads the solid ones in `modern/collectables/solid/` and
+  the shots in `modern/projectiles/` (`js/modules/render/modern-sprites.ts`).
 - **Futuristic: 50.** Five boss, 16 enemy and 23 collectable WebP sprites are
   mapped from nested paths to the logical IDs in `data/*.json`, and four boss
   projectiles to projectile IDs. `futuristic-projectile-art.ts` lays the solid

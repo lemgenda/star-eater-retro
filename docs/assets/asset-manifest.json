@@ -27985,6 +27985,1264 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "Colour set to gold; geometry unchanged. The collection states MIT; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-gold-star",
+      "name": "collectable-gold-star",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-gold-star.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (ph:star-fill)",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 375,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon ph:star-fill (Phosphor). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states MIT; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-green-star",
+      "name": "collectable-green-star",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-green-star.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (fa6-solid:snowflake)",
+      "dimensions": {
+        "width": 448,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1323,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon fa6-solid:snowflake (Font Awesome 6 Solid). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 4.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-blue-star",
+      "name": "collectable-blue-star",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-blue-star.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (ph:lightning-fill)",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 268,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon ph:lightning-fill (Phosphor). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states MIT; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-purple-star",
+      "name": "collectable-purple-star",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-purple-star.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (game-icons:sonic-boom)",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1770,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:sonic-boom (Game Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 3.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-red-rocket",
+      "name": "collectable-red-rocket",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-red-rocket.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (fa6-solid:rocket)",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 607,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon fa6-solid:rocket (Font Awesome 6 Solid). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 4.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-azure-bomb",
+      "name": "collectable-azure-bomb",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-azure-bomb.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (fa6-solid:bomb)",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 708,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon fa6-solid:bomb (Font Awesome 6 Solid). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 4.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-star-blaster",
+      "name": "collectable-star-blaster",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-star-blaster.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (fa6-solid:crosshairs)",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 798,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon fa6-solid:crosshairs (Font Awesome 6 Solid). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 4.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-alien-laser",
+      "name": "collectable-alien-laser",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-alien-laser.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (game-icons:laser-blast)",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1663,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:laser-blast (Game Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 3.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-ammo-storage",
+      "name": "collectable-ammo-storage",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-ammo-storage.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (fluent:box-24-filled)",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 455,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon fluent:box-24-filled (Fluent UI System Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states MIT; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-armour-plate",
+      "name": "collectable-armour-plate",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-armour-plate.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (ph:shield-check-fill)",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 421,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon ph:shield-check-fill (Phosphor). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states MIT; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-shield-generator",
+      "name": "collectable-shield-generator",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-shield-generator.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (mdi:shield-sun)",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 609,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon mdi:shield-sun (Material Design Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states Apache 2.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-shield-upgrade",
+      "name": "collectable-shield-upgrade",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-shield-upgrade.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (mdi:shield-plus)",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 275,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon mdi:shield-plus (Material Design Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states Apache 2.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-structural-element",
+      "name": "collectable-structural-element",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-structural-element.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (ph:wall-fill)",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 477,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon ph:wall-fill (Phosphor). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states MIT; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-battery-pack",
+      "name": "collectable-battery-pack",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-battery-pack.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (ph:battery-charging-fill)",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 414,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon ph:battery-charging-fill (Phosphor). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states MIT; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-battery-bank",
+      "name": "collectable-battery-bank",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-battery-bank.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (mdi:battery-high)",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 287,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon mdi:battery-high (Material Design Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states Apache 2.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-engine-parts",
+      "name": "collectable-engine-parts",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-engine-parts.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (fa6-solid:gear)",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1150,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon fa6-solid:gear (Font Awesome 6 Solid). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 4.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-welding-set",
+      "name": "collectable-welding-set",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-welding-set.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (fa6-solid:wrench)",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 563,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon fa6-solid:wrench (Font Awesome 6 Solid). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 4.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-star-energy",
+      "name": "collectable-star-energy",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-star-energy.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (ph:sparkle-fill)",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 507,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon ph:sparkle-fill (Phosphor). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states MIT; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-save-token",
+      "name": "collectable-save-token",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-save-token.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (mdi:content-save)",
+      "dimensions": {
+        "width": 100,
+        "height": 100,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 425,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon mdi:content-save (Material Design Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The icon on a coin drawn for this project; geometry of the icon unchanged. The collection states Apache 2.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-load-token",
+      "name": "collectable-load-token",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-load-token.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (mdi:folder-download)",
+      "dimensions": {
+        "width": 100,
+        "height": 100,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 402,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon mdi:folder-download (Material Design Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The icon on a coin drawn for this project; geometry of the icon unchanged. The collection states Apache 2.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-nick-changer-token",
+      "name": "collectable-nick-changer-token",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-nick-changer-token.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (fa6-solid:user-pen)",
+      "dimensions": {
+        "width": 100,
+        "height": 100,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 752,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon fa6-solid:user-pen (Font Awesome 6 Solid). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "unused",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The icon on a coin drawn for this project; geometry of the icon unchanged. The collection states CC BY 4.0; see asset-provenance.json. Prepared for an item the game does not have yet."
+    },
+    {
+      "id": "images.styles.modern.projectiles.shot-teal",
+      "name": "shot-teal",
+      "path": "assets/images/styles/modern/projectiles/shot-teal.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "projectiles",
+      "subcategory": null,
+      "description": "Modern projectile icon (game-icons:blast)",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 705,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:blast (Game Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "projectile",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 3.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.projectiles.shot-silver",
+      "name": "shot-silver",
+      "path": "assets/images/styles/modern/projectiles/shot-silver.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "projectiles",
+      "subcategory": null,
+      "description": "Modern projectile icon (game-icons:striking-splinter)",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 519,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:striking-splinter (Game Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "projectile",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 3.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.projectiles.shot-blue",
+      "name": "shot-blue",
+      "path": "assets/images/styles/modern/projectiles/shot-blue.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "projectiles",
+      "subcategory": null,
+      "description": "Modern projectile icon (game-icons:focused-lightning)",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 380,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:focused-lightning (Game Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "projectile",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 3.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.projectiles.shot-pink",
+      "name": "shot-pink",
+      "path": "assets/images/styles/modern/projectiles/shot-pink.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "projectiles",
+      "subcategory": null,
+      "description": "Modern projectile icon (game-icons:comet-spark)",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 928,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:comet-spark (Game Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "projectile",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 3.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.projectiles.shot-meteor",
+      "name": "shot-meteor",
+      "path": "assets/images/styles/modern/projectiles/shot-meteor.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "projectiles",
+      "subcategory": null,
+      "description": "Modern projectile icon (game-icons:burning-meteor)",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1062,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:burning-meteor (Game Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "projectile",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 3.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.projectiles.shot-big-meteor",
+      "name": "shot-big-meteor",
+      "path": "assets/images/styles/modern/projectiles/shot-big-meteor.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "projectiles",
+      "subcategory": null,
+      "description": "Modern projectile icon (game-icons:fragmented-meteor)",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 784,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:fragmented-meteor (Game Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "projectile",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 3.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.projectiles.shot-skull",
+      "name": "shot-skull",
+      "path": "assets/images/styles/modern/projectiles/shot-skull.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "projectiles",
+      "subcategory": null,
+      "description": "Modern projectile icon (emojione:skull)",
+      "dimensions": {
+        "width": 64,
+        "height": 64,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 970,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon emojione:skull (Emoji One (Colored)). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "projectile",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Colours unchanged; geometry of the icon unchanged. The collection states CC BY 4.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.projectiles.shot-missile",
+      "name": "shot-missile",
+      "path": "assets/images/styles/modern/projectiles/shot-missile.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "projectiles",
+      "subcategory": null,
+      "description": "Modern projectile icon (game-icons:rocket)",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1856,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:rocket (Game Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "projectile",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 3.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.projectiles.shot-player",
+      "name": "shot-player",
+      "path": "assets/images/styles/modern/projectiles/shot-player.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "projectiles",
+      "subcategory": null,
+      "description": "Modern projectile icon (game-icons:steam-blast)",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1842,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:steam-blast (Game Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "projectile",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 3.0; see asset-provenance.json."
     }
   ]
 }

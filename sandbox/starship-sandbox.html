@@ -392,6 +392,20 @@
           <option value="pulse">Disruptor Ion Pulse</option>
         </select>
       </div>
+      <div class="row">
+        <label for="enemyShot">Enemy Projectile</label>
+        <select id="enemyShot">
+          <option value="burst:enemy-shooter-teal">Teal Shooter</option>
+          <option value="burst:enemy-shooter-silver">Silver Shooter</option>
+          <option value="burst:enemy-shooter-blue">Blue Shooter</option>
+          <option value="burst:enemy-shooter-pink">Pink Shooter</option>
+          <option value="meteor">Meteor Commander: meteor</option>
+          <option value="bigMeteor">Meteor Commander: big meteor</option>
+          <option value="skull">Skull Reaper: skull</option>
+          <option value="missile">The Machine: missile</option>
+        </select>
+      </div>
+      <div class="row"><label for="showCollectables">Show Collectables</label><input type="checkbox" id="showCollectables"></div>
       <div class="row"><label for="droneHp">Bot HP</label><input type="range" id="droneHp" min="100" max="2000" step="50" value="600"><span class="val" id="val-droneHp">600</span></div>
       <div class="row"><label for="shieldMaxHp">Shield HP</label><input type="range" id="shieldMaxHp" min="0" max="2000" step="25" value="600"><span class="val" id="val-shieldMaxHp">600</span></div>
       <div class="row"><label for="shieldEnabled">Shield Enabled</label><input type="checkbox" id="shieldEnabled" checked></div>
@@ -428,12 +442,15 @@ import { isSantaShipAvailable } from '../shared/seasonal-ships.ts';
 import giftUrl from '../assets/images/styles/modern/ships/vfx/gift.svg?url';
 import { PLAYER_WEAPONS, WEAPON_EFFECTS } from '../shared/weapon-loadout.ts';
 import { drawnWeapons, fliesSanta } from '../js/modules/accounts/ship-look.ts';
-import { drawGift, drawPlayerBeamArt, drawPlayerBurstArt, drawPlayerShotArt } from '../js/modules/render/player-fire-art.ts';
+import { drawGift, drawPlayerBeamArt, drawPlayerBurstArt, drawPlayerShotArt, SHOT_BODY } from '../js/modules/render/player-fire-art.ts';
 import { PLAYER_FIRE_SPRITES } from '../js/modules/render/player-fire-sprites.ts';
-import { enemyFireColour } from '../js/modules/render/enemy-fire-colours.ts';
-import { DANGER } from '../js/modules/render/presenter.ts';
+import { enemyFireColour, PROJECTILE_COLORS } from '../js/modules/render/enemy-fire-colours.ts';
+import { CollectablePainter } from '../js/modules/render/collectable-painter.ts';
+import { drawProjectileArt, projectileArt } from '../js/modules/render/futuristic-projectile-art.ts';
+import { drawProjectileIcon, projectileIcon } from '../js/modules/render/projectile-icons.ts';
+import { SpriteCache } from '../js/modules/render/sprite-cache.ts';
 
-import { ION_COLOUR, beamWeapon as drawBeamWeapon, drawBeamSegment as drawSharedBeamSegment, drawPlayerShot as drawSharedPlayerShot, engine as drawEngine, engineGlow as drawEngineGlow, ionCore as drawIonCore, ionPulseRing as drawIonPulseRing, projectileWeapon as drawProjectileWeapon, retroHull as drawRetroHull, shield as drawShipShield } from '../js/modules/render/ship-module-painter.ts';
+import { ION_COLOUR, beamWeapon as drawBeamWeapon, drawBeamSegment as drawSharedBeamSegment, drawPlayerShot as drawSharedPlayerShot, engine as drawEngine, engineGlow as drawEngineGlow, ionCore as drawIonCore, ionPulseRing as drawIonPulseRing, projectileWeapon as drawProjectileWeapon, retroHull as drawRetroHull, shield as drawShipShield, WEAPON_COLOUR } from '../js/modules/render/ship-module-painter.ts';
 
 const SLIDERS = [
   { group: '4. Core Ship Modules', items: [
@@ -597,6 +614,23 @@ const fireSprites = {
     return image.complete && image.naturalWidth > 0 ? image : null;
   }
 };
+/** The game's own sprite cache: icons of shots and collectables in the style on show. */
+const gameSprites = new SpriteCache();
+const collectables = new CollectablePainter(gameSprites);
+let gameSpriteStyle = null;
+function useGameSprites(style) {
+  if (gameSpriteStyle === style) return;
+  gameSpriteStyle = style;
+  gameSprites.load(style).catch(error => { console.error('sandbox.spritesFailed', error); });
+}
+const ENEMY_SHOT_RADIUS = Object.fromEntries(Object.keys(PROJECTILE_COLORS).map(kind => [kind, gameConfig.projectiles[`${kind}Radius`]]));
+/** Every collectable of the game in two rows, drawn by the game's painter. */
+function drawCollectables(time) {
+  Object.entries(gameConfig.collectables.kinds).forEach(([kind, { radius, sprite }], id) => {
+    const pos = { x: 60 + (id % 12) * 56, y: 110 + Math.floor(id / 12) * 60 };
+    collectables.draw(ctx, { id, kind, pos, age: time, fadeIn: 0 }, radius, sprite, false);
+  });
+}
 const fireControl = (kind, weapon) => document.getElementById(`fire${kind}${weapon[0].toUpperCase()}${weapon.slice(1)}`);
 for (const weapon of PLAYER_WEAPONS) {
   fireControl('Effect', weapon).replaceChildren(...WEAPON_EFFECTS[weapon].map(effect => new Option(effect, effect)));
@@ -1896,6 +1930,9 @@ function loop(now) {
   const fireLook = { decal: vStyle === '3d' || decalNone ? null : decalColor, futuristicDesign: document.getElementById('chassisPreset').value, ...readWeaponLoadout() };
   const weapons = drawnWeapons(fireLook, fireStyle);
   const santaFlies = fliesSanta(fireLook, fireStyle);
+  useGameSprites(fireStyle);
+  ctx.imageSmoothingEnabled = fireStyle !== 'retro';
+  if (document.getElementById('showCollectables').checked) drawCollectables(now / 1000);
 
   pulses.forEach(p => {
     if (!p.enemy) {
@@ -2024,12 +2061,21 @@ function loop(now) {
     const shot = { pos: { x: p.x, y: p.y }, vel: { x: p.vx, y: p.vy } };
     if (fireStyle === 'futuristic' && drawPlayerShotArt(ctx, fireSprites, weapons.blaster.effect, shot, now / 1000, false)) return;
     if (fireStyle === 'modern' && weapons.blaster.effect === 'present' && drawGift(ctx, fireSprites, shot.pos)) return;
+    const icon = { ...shot.pos, radius: SHOT_BODY, heading: Math.atan2(p.vy, p.vx) };
+    if (drawProjectileIcon(ctx, gameSprites, 'shot-player', icon, weapons.blaster.colour ?? WEAPON_COLOUR.blaster)) return;
     drawSharedPlayerShot(ctx, shot, weapons.blaster.colour, fireStyle, 48);
   });
 
+  const [shotKind, shotSkin = null] = document.getElementById('enemyShot').value.split(':');
+  const enemyShot = { kind: shotKind, skin: shotSkin };
   enemyProjs.forEach(ep => {
-    ctx.fillStyle = santaFlies ? enemyFireColour(DANGER, true) : '#f43f5e';
-    ctx.beginPath(); ctx.arc(ep.x, ep.y, 4, 0, Math.PI * 2); ctx.fill();
+    const color = enemyFireColour(PROJECTILE_COLORS[shotKind], santaFlies);
+    const flight = { x: ep.x, y: ep.y, radius: ENEMY_SHOT_RADIUS[shotKind], heading: Math.atan2(ep.vy, ep.vx), age: 3 - ep.life };
+    const sheet = fireStyle === 'futuristic' ? projectileArt(enemyShot) : undefined;
+    if (sheet !== undefined && drawProjectileArt(ctx, gameSprites, sheet, flight, false)) return;
+    if (drawProjectileIcon(ctx, gameSprites, projectileIcon(enemyShot), flight, color)) return;
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(ep.x, ep.y, flight.radius, 0, Math.PI * 2); ctx.fill();
   });
 
   drones.forEach(d => {

@@ -102,10 +102,14 @@ describe('asset registry', () => {
     expect([...futuristic].sort()).toEqual([...objectIds, ...projectileIds, ...fireIds, ...blastIds].sort());
   });
 
-  it('keeps Modern free of prepared raster sprites and resolves its objects to vector base art', async () => {
-    expect((await assetRegistry.own('modern')).size).toBe(0);
+  it('keeps Modern free of prepared raster sprites: its icons and the base art are vectors', async () => {
+    const own = [...(await assetRegistry.own('modern')).keys()];
+    expect(own.filter((id) => id.startsWith('shot-'))).toHaveLength(9);
+    // The hull plate, the bullet and the bullet pack keep the base icon (owner).
+    const base = assetRegistry.ids().filter((id) => id.startsWith('collectable-') && !own.includes(id));
+    expect(base.sort()).toEqual(['collectable-bullet', 'collectable-bullet-pack', 'collectable-hull-plate']);
     const modern = await assetRegistry.resolve('modern');
-    expect([...modern.keys()].sort()).toEqual([...assetRegistry.ids()].sort());
+    expect(assetRegistry.ids().filter((id) => !modern.has(id))).toEqual([]);
     expect([...modern.values()].every((url) => url.endsWith('.svg'))).toBe(true);
   });
 

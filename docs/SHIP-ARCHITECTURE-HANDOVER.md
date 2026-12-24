@@ -43,24 +43,23 @@ open. Report the contradiction and correct the losing document.
 - **Style contract:** no style fully meets Section 2 yet. Version 0.55.0 adds
   the prepared-image HUD, collectables and boss projectiles of Futuristic. The
   checklist names the gaps under A1.
-- **Assets:** 675 files, 33.27 MiB. 550 of them have no recorded licence, so the
+- **Assets:** 705 files, 33.29 MiB. 580 of them have no recorded licence, so the
   collection is not legally cleared.
 
 ### Open pull requests
 
-- #184, #185, #186 and #187 build on each other (v0.55.0 to v0.58.0). #187
-  contains the other three and points at `main`.
-- The pull request of v0.58.1 follows #187. It saves the useful parts of the
-  drafts #173 and #175: the Santa season design and calendar, a documentation
-  index and two checks of the ship and enemy art. The owner decided on
-  2026-12-24 to close both drafts once these parts are saved; their branches
-  stay. Not taken over: the audio replacement and its register, the HUD atlas and
-  the reports, which newer work has overtaken.
-
-- The pull request of v0.59.0 follows v0.58.1. The Hangar opens from the profile
-  and holds every choice of the ship's look: hull, decal, a colour or effect for
-  each weapon, and the fixed loadout of the Santa ship. It adds the database
-  migration `0012_weapon_loadout.sql`, which runs when the change is deployed.
+- #184 to #189 (v0.55.0 to v0.59.0) are in `main`: the owner merged #189 on
+  2026-12-24, which contains the others. GitHub Pages and the Worker, with the
+  migration `0012_weapon_loadout.sql`, were deployed. The web host had not
+  fetched the build yet: it still served the one of 2026-12-23, 01:13 UTC, so its
+  cron job (`docs/hosting-lemgenda.md`, Section 5) needs a check.
+- The owner decided on 2026-12-24 to close the drafts #173 and #175. Their useful
+  parts were saved in v0.58.1; their branches stay. Not taken over: the audio
+  replacement and its register, the HUD atlas and the reports, which newer work
+  has overtaken.
+- The pull request of v0.60.0 is open. Modern projectiles and
+  collectables are the icons the owner chose on 2026-12-24, and Retro draws
+  pixel bitmaps of the same subjects.
 
 ### Files to protect
 

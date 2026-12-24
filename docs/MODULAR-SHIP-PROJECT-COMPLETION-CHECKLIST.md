@@ -81,7 +81,7 @@ historical.
     review remain open.
   - [ ] Trace each remaining matrix case through both adapters to actual
     rendered output; identify additional bypass paths or different defaults.
-- [x] Reconcile the asset manifest against the tracked Git tree: 675 files, 307
+- [x] Reconcile the asset manifest against the tracked Git tree: 705 files, 307
   of them Futuristic (manifest status: 167 active, 12 unused, 14 referenced by a
   stylesheet, 114 under review; 25 of the 114 are background tiles that the game
   loads). `tests/unit/asset-manifest.test.ts` fails on a missing, stale or
@@ -557,15 +557,17 @@ approval to generate Modern raster art.
   background; the exception does not extend to other images.
 - [ ] **Modern M-3 (superseded):** do not generate explosion flipbooks.
   Implement Modern effects with HTML/CSS only.
-- [ ] **Modern M-4 (redefined):** audit all 23 collectable kinds in the current
+- [x] **Modern M-4 (redefined):** audit all 23 collectable kinds in the current
   registry (`collectables.kinds` in `data/game.json`) and ensure each Modern
   rendering is Iconify SVG or pure CSS; no raster artwork. The historical M-4
-  brief of 2026-12-14 covered only the 17 icons drawn in this repository.
+  brief of 2026-12-14 covered only the 17 icons drawn in this repository. Done
+  in v0.60.0: all 23 kinds are solid Iconify SVGs chosen by the owner
+  (`tests/dom/presentation-styles.test.ts`).
 - [ ] **Modern M-5 (redefined):** audit achievement badges and ensure Modern
   presentation uses Iconify SVG or pure CSS; no raster artwork.
 - [ ] **Modern existing-asset migration:** the former 32-file WebP sprite pack
   is no longer in the tree and `asset-registry.ts` loads no Modern raster
-  sprite. The Modern folder now holds 87 SVG and 42 WebP files; the WebP files
+  sprite. The Modern folder now holds 117 SVG and 42 WebP files; the WebP files
   are the approved background tiles and galaxy objects, which stay (see "Modern
   WebP backgrounds" below). Remove or replace every other raster-image
   dependency that violates the approved contract, including the rasterised wreck
@@ -611,7 +613,7 @@ reopen their implementation as if the assets were absent.
   2026-12-23** (112 Futuristic, 32 Modern and 18 Retro, listed in
   `docs/assets/asset-provenance.json`); 54 of them, the space objects, are
   already shown in the game. Do not infer an origin.
-- [ ] Establish source and licence for the 307 Futuristic and 131 Modern style
+- [ ] Establish source and licence for the 307 Futuristic and 161 Modern style
   files, or replace uncleared assets. The figures per status are in
   `docs/assets/asset-licensing.md`.
 - [ ] Reconcile the legacy checklist's separate reference to **seven synth-only
@@ -801,8 +803,8 @@ in the same change.
 
 ### Asset inventory
 
-- [x] Reconcile the asset inventory README totals with the current manifest (675
-  entries; 550 without a recorded licence).
+- [x] Reconcile the asset inventory README totals with the current manifest (705
+  entries; 580 without a recorded licence).
 - [x] Add tests that keep every unrecorded licence flagged for owner review.
 - [x] Review all 31 `adapt` entries and the manifest's `unused`, `duplicate` and
   `referenced` groups against current code; the two unused entries are font
