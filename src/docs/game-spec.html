@@ -125,7 +125,7 @@
 <div class="table-wrap"><table><caption>Leaderboard API (version v1)</caption><thead><tr><th scope="col">Route</th><th scope="col">Purpose</th><th scope="col">Errors</th></tr></thead><tbody>
 <tr><th scope="row"><code>POST /v1/runs</code></th><td>Issue a run ticket: id, seed, mode, valid 24 h</td><td>400, 429</td></tr>
 <tr><th scope="row"><code>POST /v1/scores</code></th><td>Submit a finished run once per ticket; returns all-time and weekly rank</td><td>400, 404, 409, 410, 422, 429</td></tr>
-<tr><th scope="row"><code>GET /v1/boards/:board?limit=N</code></th><td>Read campaign, endless, weekly-campaign, weekly-endless, assist-campaign or assist-endless (limit 1 to 100, cached 30 s)</td><td>400, 404</td></tr>
+<tr><th scope="row"><code>GET /v1/boards/:board?limit=N</code></th><td>Read campaign, endless, weekly-campaign, weekly-endless, assist-campaign or assist-endless (limit 1 to 100, cached 30 s). The first entry also has its player's rank</td><td>400, 404</td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>Plausibility:</strong> bosses beaten must match the level, play time must reach 12 s per level and 30 s per boss and cannot exceed the ticket's age, and the score must stay under a ceiling derived from the data files. Continues are only valid after reaching Endless.</li>

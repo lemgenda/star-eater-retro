@@ -17846,6 +17846,271 @@
       "creationClassification": "origin not stated"
     },
     {
+      "path": "assets/images/styles/modern/hud/hud-icons/mission-bosses.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 1916,
+      "sha256": "19f2b7090acd40c052cc1e7f2eff764dd24407fbf52407cd540faa4683dfb6de",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the mission on 2026-12-24.",
+      "evidence": [
+        "Downloaded on 2026-12-24 from the Iconify API as game-icons:crowned-skull",
+        "The page of the icon at Game-icons.net exists under the name of its author"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/lorc/crowned-skull.html",
+      "originalAssetName": "crowned-skull",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon crowned-skull by Lorc, game-icons.net, CC BY 3.0",
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "1em",
+        "height": "1em",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 1791,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon from the Iconify collection game-icons"
+    },
+    {
+      "path": "assets/images/styles/modern/hud/hud-icons/mission-hunt.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 617,
+      "sha256": "52faeb9eec2866b882602844818f1546c0b89a0d97980f8f317d93e80e39e379",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the mission on 2026-12-24.",
+      "evidence": [
+        "Downloaded on 2026-12-24 from the Iconify API as game-icons:crosshair",
+        "The page of the icon at Game-icons.net exists under the name of its author"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/delapouite/crosshair.html",
+      "originalAssetName": "crosshair",
+      "originalCreator": "Delapouite",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon crosshair by Delapouite, game-icons.net, CC BY 3.0; lines made thicker",
+      "sourceComparison": "The path data is the downloaded file, unchanged. A stroke of 16 units was added to thicken the lines.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "1em",
+        "height": "1em",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 452,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon from the Iconify collection game-icons"
+    },
+    {
+      "path": "assets/images/styles/modern/hud/hud-icons/mission-kill-all.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 1247,
+      "sha256": "b200f7e28238a7ab852b06ca6230efee47465a15c52ef6391cff8d28591a6dcf",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the mission on 2026-12-24.",
+      "evidence": [
+        "Downloaded on 2026-12-24 from the Iconify API as game-icons:crossed-swords",
+        "The page of the icon at Game-icons.net exists under the name of its author"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/lorc/crossed-swords.html",
+      "originalAssetName": "crossed-swords",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon crossed-swords by Lorc, game-icons.net, CC BY 3.0",
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "1em",
+        "height": "1em",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 1122,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon from the Iconify collection game-icons"
+    },
+    {
+      "path": "assets/images/styles/modern/hud/hud-icons/mission-survive.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 806,
+      "sha256": "a5cc0de17fa1100d7dc9c8cf2f8217738026629a857ab567825916a6ae06f856",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the mission on 2026-12-24.",
+      "evidence": [
+        "Downloaded on 2026-12-24 from the Iconify API as game-icons:heart-shield",
+        "The page of the icon at Game-icons.net exists under the name of its author"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/delapouite/heart-shield.html",
+      "originalAssetName": "heart-shield",
+      "originalCreator": "Delapouite",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon heart-shield by Delapouite, game-icons.net, CC BY 3.0",
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "1em",
+        "height": "1em",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 681,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon from the Iconify collection game-icons"
+    },
+    {
+      "path": "assets/images/styles/modern/hud/hud-icons/mission-waves.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 1676,
+      "sha256": "5065ee806b27febc16220fd451534d71f6fa3afde6665d1283d5832eb2ee51d7",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the mission on 2026-12-24.",
+      "evidence": [
+        "Downloaded on 2026-12-24 from the Iconify API as game-icons:missile-swarm",
+        "The page of the icon at Game-icons.net exists under the name of its author"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/lorc/missile-swarm.html",
+      "originalAssetName": "missile-swarm",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon missile-swarm by Lorc, game-icons.net, CC BY 3.0",
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "1em",
+        "height": "1em",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 1551,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon from the Iconify collection game-icons"
+    },
+    {
       "path": "assets/images/styles/modern/hud/hud-icons/network-coop-hud.svg",
       "category": "modern",
       "fileType": "svg",

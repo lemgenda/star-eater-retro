@@ -193,6 +193,13 @@ describe('boards', () => {
     ]);
   });
 
+  it('sends a rank with the first entry only', async () => {
+    await play({ name: 'Low', score: 100 });
+    await play({ name: 'High', score: 400 });
+    const body = boardResponseSchema.parse(await (await call('/boards/campaign')).json());
+    expect(body.entries.map((e) => e.pilotRank)).toEqual(['rookie', undefined]);
+  });
+
   it('lists only current-ruleset scores on Endless boards, every ruleset on campaign boards', async () => {
     await play({ name: 'NewEndless', mode: 'endless', score: 300, level: 77, bosses: 5 });
     await play({ name: 'NewCampaign', score: 200 });

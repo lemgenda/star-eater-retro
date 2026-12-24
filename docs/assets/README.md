@@ -29,7 +29,7 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-710 files, 33.42 MiB (files under `assets/`, which the game and the sandbox
+715 files, 33.43 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -43,7 +43,7 @@ share).
 | Enemy Weapons | 15 | |
 | Explosions and Impacts | 6 | |
 | Fonts | 9 | |
-| HUD and Gameplay UI | 210 | |
+| HUD and Gameplay UI | 215 | |
 | Menus and Modals | 42 | |
 | Player Ship | 21 | |
 | Player Weapons | 13 | |
@@ -52,11 +52,11 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 466 | |
+| active | 473 | |
 | unused | 15 | |
 | referenced | 53 | |
 | duplicate | 1 | |
-| needs_review | 175 | |
+| needs_review | 173 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
@@ -64,7 +64,7 @@ share).
 | OFL-1.1 | 9 | |
 | project-owned | 59 | |
 | CC-BY-4.0 | 57 | |
-| CC-BY-3.0 | 5 | |
+| CC-BY-3.0 | 10 | |
 
 The usage status is a manifest label. It answers only one of four separate
 questions about a file:
@@ -83,20 +83,21 @@ questions about a file:
   `docs/architecture/style-contract.md`, Section 1, and in
   `docs/tracking/completion-report.md`.
 
-The provenance register contains exactly 598 records: 75 audio files,
-32 badge SVGs, 312 Futuristic files, 161 Modern files (117 SVG, 42 WebP,
+The provenance register contains exactly 603 records: 75 audio files,
+32 badge SVGs, 312 Futuristic files, 166 Modern files (122 SVG, 42 WebP,
 1 CSS, 1 SCSS) and 18 Retro space objects. It records a SHA-256 for each
 file and the exact evidence limits. Thirteen Modern HUD SVGs, including the
 pause icon, have an embedded Font Awesome Free 7.1.0 notice and are recorded
-as CC-BY-4.0 with attribution. Five Futuristic mission icons are rendered from
-Game Icons and recorded as CC-BY-3.0 with their authors. The other 580 records
+as CC-BY-4.0 with attribution. The five mission icons come
+from Game Icons, as SVG for Modern and rendered for Futuristic; all ten files
+are recorded as CC-BY-3.0 with their authors. The other 580 records
 retain `license: null` and `needs-licence`, which says that no licence is
 recorded, not where a file came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
 | owner-confirmed | 353 | 75 audio, 32 badges, 168 Futuristic, 78 Modern |
-| partially-verified | 64 | 13 HUD SVGs, 51 Iconify icons |
+| partially-verified | 69 | 13 HUD SVGs, 56 Iconify icons |
 | unverified | 181 | 179 images of 2026-12-23 and 24, 2 Modern stylesheets |
 | verified | 0 | |
 

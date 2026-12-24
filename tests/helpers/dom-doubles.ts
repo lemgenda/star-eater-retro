@@ -63,7 +63,10 @@ function recordingContext(): RecordingContext {
 export function installCanvas(): RecordingContext {
   const rec = recordingContext();
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => rec.context);
-  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(DOMRect.fromRect({ width: 1280, height: 720 }));
+  // The play area at its full size; counters and gauges at the size of a gauge, as in a browser.
+  vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+    return DOMRect.fromRect(this.matches('.hud-item, .power') ? { width: 72, height: 72 } : { width: 1280, height: 720 });
+  });
   vi.stubGlobal(
     'ResizeObserver',
     class {

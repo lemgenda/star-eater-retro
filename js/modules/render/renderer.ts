@@ -146,7 +146,7 @@ export class Renderer {
       ctx.drawImage(buffer.canvas, ox, oy, w * s, h * s);
     }
     this.#modernEffects.render(this.#sprites.style === 'modern' ? world : null, this.#effects, w, h, this.#time, this.reducedMotion, { at, shake: { x: sx, y: sy } });
-    this.#retroHud.render(this.#sprites.style === 'retro');
+    this.#retroHud.render(this.#sprites.style === 'retro' ? { time: this.#time, reducedMotion: this.reducedMotion } : null);
   }
 
   #scene(ctx: CanvasRenderingContext2D, world: World | null, at: DrawFrame['at'], dt: number, w: number, h: number, grid: number | null): void {

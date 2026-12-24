@@ -1,0 +1,332 @@
+/*
+ * Where everything stands in the HUD of Modern and Retro. Modern paints the
+ * boxes with CSS (hud-modern.css), Retro paints them on its canvas
+ * (render/retro-hud-layer.ts). Futuristic has its own images and sizes
+ * (hud-futuristic.css). Sizes follow `--hud-bar` and `--hud-dial`.
+ */
+body:not([data-style="futuristic"]) {
+  --hud-bar: 2.25rem;
+  --hud-dial: 3.75rem;
+  --hud-target: 4rem;
+  --above-arena: 14.75rem;
+
+  .hud,
+  .powers {
+    align-items: center;
+    gap: 0.5rem 0.625rem;
+  }
+
+  /* Pictures name these values; the words stay for screen readers. */
+  .best-label,
+  .power > :is(span:not(.power-seconds), label, meter),
+  .hud-item:is([data-hud="pilot"], [data-hud="score"], [data-hud="level"], [data-hud="lives"], [data-hud="stars"], [data-hud="ammo"], [data-hud="pool"], [data-hud="mission"], [data-hud="target"], [data-hud="goal"]) > .hud-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .best-number {
+    display: inline;
+  }
+
+  .hud-item {
+    position: relative;
+    height: var(--hud-bar);
+    padding-inline: 0.625rem;
+  }
+
+  .hud-value {
+    white-space: nowrap;
+  }
+
+  /* The Endless badge says nothing the mode icon does not. */
+  #power-endless {
+    display: none;
+  }
+
+  :is([data-hud="lives"], [data-hud="stars"], [data-hud="radar"]) > img {
+    display: none;
+  }
+
+  /* An icon, then a centred value. */
+  .hud-item:is([data-hud="score"], [data-hud="level"], [data-hud="ammo"], [data-hud="pool"]) {
+    padding-inline: calc(var(--hud-bar) * 0.95) 0.5rem;
+  }
+
+  .hud-item:is([data-hud="score"], [data-hud="level"], [data-hud="ammo"], [data-hud="pool"]) > img {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--hud-bar) * 0.2);
+    width: calc(var(--hud-bar) * 0.55);
+    height: calc(var(--hud-bar) * 0.55);
+    margin-block: auto;
+  }
+
+  .hud-item:is([data-hud="score"], [data-hud="level"], [data-hud="ammo"], [data-hud="goal"]) > .hud-value {
+    flex: 1;
+    text-align: center;
+  }
+
+  .hud-item[data-hud="score"] {
+    min-width: calc(var(--hud-bar) * 3);
+  }
+
+  .hud-item[data-hud="level"] {
+    min-width: calc(var(--hud-bar) * 2);
+  }
+
+  .hud-item:is([data-hud="mode"], [data-hud="mission"]) {
+    width: var(--hud-bar);
+    padding: 0;
+  }
+
+  /* The name, right of the stripes of the rank (ui/pilot-tag.ts). */
+  .hud-item[data-hud="pilot"] {
+    padding-inline-start: calc(var(--hud-bar) * 0.95);
+  }
+
+  /* Nine lives and ten Gold Stars: `--pips` is the live count (ui/hud.ts). */
+  [data-hud="lives"],
+  [data-hud="stars"] {
+    --slots: 9;
+    --pitch: calc(var(--hud-bar) * 0.45);
+
+    width: calc(var(--slots) * var(--pitch) + 1rem);
+    padding-inline: 0.5rem;
+  }
+
+  [data-hud="stars"] {
+    --slots: 10;
+  }
+
+  /* The bar fills the box and the number stands on it. */
+  .hud-item[data-hud="pool"] {
+    width: calc(var(--hud-bar) * 4.1);
+    padding-inline-end: calc(var(--hud-bar) * 0.15);
+  }
+
+  [data-hud="pool"] > .hud-meter {
+    width: 100%;
+    height: calc(var(--hud-bar) * 0.62);
+  }
+
+  .hud-item[data-hud="pool"] > .hud-value {
+    position: absolute;
+    inset: 0 calc(var(--hud-bar) * 0.15) 0 calc(var(--hud-bar) * 0.95);
+    display: grid;
+    place-items: center;
+  }
+
+  /* The slots show the count; the number stays for screen readers. */
+  .hud-item:is([data-hud="lives"], [data-hud="stars"]) > .hud-value {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* Round gauges: `--charge` is the lit share of the ring (ui/power-gauge.ts). */
+  .power {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .power[data-hud="dial"] {
+    width: var(--hud-dial);
+    height: var(--hud-dial);
+  }
+
+  .power[data-hud="dial"] > img {
+    width: 42%;
+    height: 42%;
+  }
+
+  .power[data-hud="radar"] {
+    width: calc(var(--hud-bar) * 1.9);
+    height: var(--hud-bar);
+  }
+
+  .power-seconds {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  /* The stars come last, so the other gauges keep their place. */
+  .power:is([data-dial="green"], [data-dial="blue"]) {
+    order: 1;
+  }
+
+  .mission {
+    min-height: var(--hud-target);
+  }
+
+  /* The target is a picture; its place stays free for the other missions. */
+  .hud-item[data-hud="target"] {
+    display: grid;
+    place-items: center;
+    width: var(--hud-target);
+    height: var(--hud-target);
+    padding: 0;
+  }
+
+  .mission-target {
+    width: 78%;
+    height: 78%;
+  }
+
+  .hud-item[data-hud="goal"] {
+    min-width: calc(var(--hud-bar) * 3);
+  }
+
+  .game:has(> .hud[data-mode="endless"]) {
+    --above-arena: 15.25rem;
+  }
+
+  .arena {
+    max-height: max(12rem, 100dvh - var(--above-arena) - var(--boss-room, 0rem));
+  }
+
+  @media (width <= 48rem) {
+    --hud-bar: 1.9rem;
+    --hud-dial: 3rem;
+    --hud-target: 3.4rem;
+
+    .hud,
+    .powers {
+      gap: 0.35rem 0.4rem;
+    }
+  }
+}
+
+/* Retro has the wide pixel font, and room for two pixels per cell in the life and star slots. */
+body[data-style="retro"] {
+  @media (width > 48rem) {
+    [data-hud="lives"],
+    [data-hud="stars"] {
+      --pitch: calc(var(--hud-bar) * 0.56);
+    }
+  }
+
+  .hud,
+  .powers {
+    font-size: 0.625rem;
+  }
+
+  .power-seconds {
+    font-size: 1rem;
+  }
+}
+
+/* Modern has a root size a quarter larger. */
+body[data-style="modern"] {
+  --hud-bar: 1.8rem;
+  --hud-dial: 3rem;
+  --hud-target: 3.2rem;
+  --above-arena: 13.5rem;
+
+  .hud,
+  .powers {
+    font-size: 0.75rem;
+  }
+
+  .power-seconds {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .game:has(> .hud[data-mode="endless"]) {
+    --above-arena: 13.75rem;
+  }
+
+  @media (width <= 48rem) {
+    --hud-bar: 1.5rem;
+    --hud-dial: 2.4rem;
+    --hud-target: 2.7rem;
+
+    .hud {
+      font-size: 0.65rem;
+    }
+  }
+}
+
+/* Touch play: the arena gets the screen, so bars and gauges shrink. */
+html[data-play="touch"] {
+  body:not([data-style="futuristic"]) {
+    --hud-bar: 1.75rem;
+    --hud-dial: 2.5rem;
+    --hud-target: 2.75rem;
+    --hud-room: 7rem;
+
+    .topbar-best {
+      display: none;
+    }
+
+    .hud,
+    .powers {
+      gap: 0.25rem 0.3rem;
+    }
+
+    .hud,
+    .powers,
+    .mission {
+      grid-column: 1 / -1;
+    }
+
+    .powers {
+      order: -1;
+      min-height: var(--hud-dial);
+      margin-inline-end: 6.5rem;
+    }
+
+    .power-seconds {
+      width: auto;
+      height: auto;
+      clip-path: none;
+    }
+
+    .arena {
+      width: min(100%, (100dvh - var(--hud-room) - var(--boss-room, 0rem)) * 16 / 9);
+      max-height: none;
+    }
+
+    .game:has(> .boss-bar:not([hidden])) {
+      --boss-room: 2rem;
+    }
+  }
+
+  body[data-style="retro"] {
+    .hud,
+    .powers {
+      font-size: 0.5rem;
+    }
+  }
+
+  body[data-style="modern"] {
+    --hud-bar: 1.35rem;
+    --hud-dial: 2rem;
+    --hud-target: 2.2rem;
+    --hud-room: 5.5rem;
+
+    .hud,
+    .powers {
+      font-size: 0.6rem;
+    }
+
+    .power-seconds {
+      font-size: 0.85rem;
+    }
+  }
+}

@@ -212,7 +212,7 @@ describe('Retro HUD layer', () => {
     const layer = new RetroHudLayer(host);
     const semanticHud = byId('hud-score', HTMLOutputElement);
     const control = byId('touch-shield', HTMLButtonElement);
-    layer.render(true);
+    layer.render({ time: 0, reducedMotion: false });
     const canvas = host.querySelector<HTMLCanvasElement>('.retro-hud-layer');
     if (canvas === null) throw new Error('Retro HUD canvas was not inserted');
     expect(canvas.getAttribute('aria-hidden')).toBe('true');
@@ -226,7 +226,7 @@ describe('Retro HUD layer', () => {
     expect(getComputedStyle(control).pointerEvents).not.toBe('none');
     control.focus();
     expect(document.activeElement).toBe(control);
-    layer.render(false);
+    layer.render(null);
     expect(canvas.hidden).toBe(true);
     layer.dispose();
     layer.dispose();

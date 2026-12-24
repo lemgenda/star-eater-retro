@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**710 files · 34223.5 KiB total.**
+**715 files · 34229.6 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -369,7 +369,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 
 ## HUD and Gameplay UI
 
-189 files · 10557.1 KiB.
+215 files · 10145.6 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -536,13 +536,18 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/modern/hud/hud-controls-pause.svg` | not measured | 0.5 KiB | CC-BY-4.0 | needs_review | keep |
 | `assets/images/styles/modern/hud/hud-controls-sound-off.svg` | not measured | 0.5 KiB | CC-BY-4.0 | needs_review | keep |
 | `assets/images/styles/modern/hud/hud-controls-sound-on.svg` | not measured | 1.3 KiB | CC-BY-4.0 | needs_review | keep |
-| `assets/images/styles/modern/hud/hud-icons/campaign-hud.svg` | 24 × 24 | 0.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-icons/campaign-hud.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/hud-icons/hotseat-coop-hud.svg` | 24 × 24 | 0.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-icons/mission-bosses.svg` | 512 × 512 | 1.9 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/styles/modern/hud/hud-icons/mission-hunt.svg` | 512 × 512 | 0.6 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/styles/modern/hud/hud-icons/mission-kill-all.svg` | 512 × 512 | 1.2 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/styles/modern/hud/hud-icons/mission-survive.svg` | 512 × 512 | 0.8 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/styles/modern/hud/hud-icons/mission-waves.svg` | 512 × 512 | 1.6 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/modern/hud/hud-icons/network-coop-hud.svg` | 24 × 24 | 0.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/hud/hud-icons/skynet-home-team-hud.svg` | 24 × 24 | 0.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/hud/hud-icons/skynet-hud.svg` | 24 × 24 | 0.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/hud/hud-icons/skynet-team-hud.svg` | 24 × 24 | 0.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/hud/hud-icons/survival-hud.svg` | 24 × 24 | 0.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/hud/hud-icons/survival-hud.svg` | 24 × 24 | 0.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/hud-player-ammo.svg` | not measured | 0.2 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/hud/hud-player-endless-mode.svg` | not measured | 0.8 KiB | CC-BY-4.0 | needs_review | keep |
 | `assets/images/styles/modern/hud/hud-player-ion-pulse.svg` | not measured | 0.8 KiB | CC-BY-4.0 | needs_review | keep |

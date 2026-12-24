@@ -38,8 +38,8 @@ function fakeScreen(overrides: Partial<ScreenPort> = {}): ScreenPort & { calls: 
       full = false;
       return Promise.resolve();
     },
-    lockLandscape: () => {
-      calls.push('lock');
+    lock: (to) => {
+      calls.push(to);
       return Promise.resolve();
     },
     unlockOrientation: () => {
@@ -70,7 +70,8 @@ describe('LandscapePlay', () => {
     const { root, screen, play } = setup();
     await play.enter();
     expect(root.dataset['play']).toBe('touch');
-    expect((screen as ReturnType<typeof fakeScreen>).calls).toEqual(['fullscreen', 'lock']);
+    await play.play();
+    expect((screen as ReturnType<typeof fakeScreen>).calls).toEqual(['fullscreen', 'landscape']);
   });
 
   it('leaves the page alone on a mouse and keyboard screen', async () => {
@@ -88,7 +89,7 @@ describe('LandscapePlay', () => {
   });
 
   it('plays on when the browser refuses the lock, as iOS Safari does', async () => {
-    const refusing = fakeScreen({ lockLandscape: () => Promise.reject(new DOMException('no', 'NotSupportedError')) });
+    const refusing = fakeScreen({ lock: () => Promise.reject(new DOMException('no', 'NotSupportedError')) });
     const { root, play } = setup({ screen: refusing });
     await expect(play.enter()).resolves.toBeUndefined();
     expect(root.dataset['play']).toBe('touch');
@@ -109,12 +110,77 @@ describe('LandscapePlay', () => {
     expect(pause).toHaveBeenCalledOnce();
   });
 
+  it('does not let a run play upright where the browser refuses the lock', async () => {
+    const refusing = fakeScreen({ lock: () => Promise.reject(new DOMException('no', 'NotSupportedError')) });
+    const { portrait, pause, play } = setup({ screen: refusing });
+    portrait.matches = true;
+    await play.play();
+    expect(pause).not.toHaveBeenCalled();
+    const entering = play.enter();
+    await play.play();
+    await entering;
+    expect(pause).toHaveBeenCalledOnce();
+    portrait.matches = false;
+    await play.play();
+    expect(pause).toHaveBeenCalledOnce();
+  });
+
+  it('waits for the lock to turn the screen before it judges', async () => {
+    const turning = new Query(true);
+    const pause = vi.fn();
+    const screen = fakeScreen({ lock: () => { turning.matches = false; return Promise.resolve(); } });
+    const play = new LandscapePlay({ root: document.createElement('html'), screen, touch: new Query(true), portrait: turning, lockEnabled: () => true, pause });
+    const entering = play.enter();
+    await play.play();
+    await entering;
+    expect(pause).not.toHaveBeenCalled();
+  });
+
+  it('lets a run play upright when the player turned the lock off (WCAG 1.3.4)', async () => {
+    const { portrait, pause, play } = setup({ lock: false });
+    portrait.matches = true;
+    await play.enter();
+    await play.play();
+    expect(pause).not.toHaveBeenCalled();
+  });
+
+  it('turns upright for a dialog that interrupts the run, and back when play goes on', async () => {
+    const { screen, play } = setup();
+    await play.rest();
+    await play.enter();
+    await play.play();
+    await play.rest();
+    await play.play();
+    expect((screen as ReturnType<typeof fakeScreen>).calls).toEqual(['fullscreen', 'landscape', 'portrait', 'landscape']);
+  });
+
+  it('does not turn sideways first when a run opens with a perk offer', async () => {
+    const { screen, pause, play } = setup();
+    const entering = play.enter();
+    await Promise.all([entering, play.play(), play.rest()]);
+    expect((screen as ReturnType<typeof fakeScreen>).calls).toEqual(['fullscreen', 'portrait']);
+    expect(pause).not.toHaveBeenCalled();
+  });
+
+  it('never turns the screen for a dialog when the setting is off or fullscreen was left', async () => {
+    const off = setup({ lock: false });
+    await off.play.enter();
+    await off.play.rest();
+    expect((off.screen as ReturnType<typeof fakeScreen>).calls).toEqual([]);
+    const { screen, play } = setup();
+    await play.enter();
+    await screen.exitFullscreen();
+    await play.rest();
+    expect((screen as ReturnType<typeof fakeScreen>).calls).not.toContain('portrait');
+  });
+
   it('gives the page and the screen back at the title', async () => {
     const { root, screen, play } = setup();
     await play.enter();
+    await play.play();
     await play.leave();
     expect(root.dataset['play']).toBeUndefined();
-    expect((screen as ReturnType<typeof fakeScreen>).calls).toEqual(['fullscreen', 'lock', 'unlock', 'exit']);
+    expect((screen as ReturnType<typeof fakeScreen>).calls).toEqual(['fullscreen', 'landscape', 'unlock', 'exit']);
     await play.leave();
     expect((screen as ReturnType<typeof fakeScreen>).calls).toHaveLength(4);
   });

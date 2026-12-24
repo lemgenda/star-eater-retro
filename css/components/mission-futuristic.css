@@ -9,7 +9,7 @@ body[data-style="futuristic"] {
   .game:has(> .hud[data-mode="endless"]) {
     --hud-bar: 1.85rem;
     --hud-target: calc(var(--hud-bar) * 2);
-    --above-arena: 18.5rem;
+    --above-arena: 14.5rem;
   }
 
   .hud[data-mode="endless"] {
@@ -132,42 +132,5 @@ html[data-play="touch"] body[data-style="futuristic"] {
 
   .mission {
     grid-column: 1 / -1;
-  }
-
-  /* In landscape the mission stands beside the power-ups, left of the pause button. */
-  @media (orientation: landscape) {
-    .game:has(> .hud[data-mode="endless"]) {
-      --hud-bar: 1.25rem;
-
-      column-gap: 0.5rem;
-
-      > .hud {
-        column-gap: 0.3rem;
-      }
-
-      > .powers {
-        grid-column: 1;
-        margin-inline-end: 0;
-      }
-
-      > .mission {
-        grid-column: 2;
-        order: -1;
-        margin-inline-end: 9.5rem;
-      }
-
-      /* The plate is only as high as its text here. */
-      #hud-miniboss-item {
-        font-size: 0.65rem;
-      }
-
-      > .arena {
-        width: min(100%, (100dvh - 4.75rem) * 16 / 9);
-      }
-
-      > .boss-bar:not([hidden]) ~ .arena {
-        width: min(100%, (100dvh - 6.75rem) * 16 / 9);
-      }
-    }
   }
 }

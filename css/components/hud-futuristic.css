@@ -122,6 +122,7 @@ body[data-style="futuristic"] {
   }
 
   .best-number,
+  #best-holder-name,
   #hud-pilot {
     display: inline;
     font-size: max(0.7rem, var(--hud-bar) * 0.42);
@@ -139,33 +140,33 @@ body[data-style="futuristic"] {
   }
 
   /* The name on the plate of the rank (ui/pilot-tag.ts): a badge, then a field that widens with the name. */
-  .hud-item[data-hud="pilot"] {
+  :is(.hud-item[data-hud="pilot"], .rank-tag) {
     min-width: calc(245 * var(--px));
     padding-inline: calc(76 * var(--px)) calc(20 * var(--px));
     border-image: var(--tag) / 0 calc(32 * var(--px)) 0 calc(125 * var(--px));
   }
 
-  .hud-item[data-rank="rookie"] {
+  [data-rank="rookie"] {
     --px: calc(var(--hud-bar) / 64);
     --tag: url("../../assets/images/styles/futuristic/hud/hud-elements/rookie-tag.webp") 7 32 5 125 fill;
   }
 
-  .hud-item[data-rank="pilot"] {
+  [data-rank="pilot"] {
     --px: calc(var(--hud-bar) / 64);
     --tag: url("../../assets/images/styles/futuristic/hud/hud-elements/pilot-tag.webp") 7 32 5 125 fill;
   }
 
-  .hud-item[data-rank="ace"] {
+  [data-rank="ace"] {
     --px: calc(var(--hud-bar) / 64);
     --tag: url("../../assets/images/styles/futuristic/hud/hud-elements/ace-tag.webp") 15 32 5 125 fill;
   }
 
-  .hud-item[data-rank="elite"] {
+  [data-rank="elite"] {
     --px: calc(var(--hud-bar) / 64);
     --tag: url("../../assets/images/styles/futuristic/hud/hud-elements/elite-tag.webp") 9 32 7 125 fill;
   }
 
-  .hud-item[data-rank="veteran"] {
+  [data-rank="veteran"] {
     --px: calc(var(--hud-bar) / 65);
     --tag: url("../../assets/images/styles/futuristic/hud/hud-elements/veteran-tag.webp") 9 32 3 125 fill;
   }
@@ -290,9 +291,9 @@ body[data-style="futuristic"] {
     background: var(--fill) 0 0 / 100% 100% no-repeat;
   }
 
-  /* The play area ends above the edge of the window, below this HUD's two rows (mission-futuristic.css: three in Endless). */
+  /* The play area ends above the edge of the window, below this HUD's two rows. */
   .arena {
-    max-height: max(12rem, 100dvh - var(--above-arena, 13.75rem));
+    max-height: max(12rem, 100dvh - var(--above-arena, 13.75rem) - var(--boss-room, 0rem));
   }
 
   /*
@@ -431,19 +432,13 @@ body[data-style="futuristic"] {
     background: url("../../assets/images/styles/futuristic/hud/hud-elements/laser-energy-fill.webp") 0 0 / 100% 100% no-repeat;
   }
 
-  /* Pause, sound and touch controls: the image is the whole control. */
+  /* Pause, sound and touch buttons: the image is the whole control. The stick is the same in every style. */
   .icon-button,
   .touch-button {
     padding: 0;
     border: 0;
     border-radius: 0;
     background: none;
-  }
-
-  .touch-stick {
-    border: 0;
-    border-radius: 0;
-    background: url("../../assets/images/styles/futuristic/hud/hud-elements/tactical-slot-standard.webp") 0 0 / 100% 100% no-repeat;
   }
 
   /* Dialogs and notices */
@@ -630,40 +625,6 @@ body[data-style="futuristic"] {
   }
 }
 
-/*
- * Where the row has no space left, the star gauges stand in the top left corner
- * of the play area, so a pickup never pushes the play area down.
- */
-@supports (position-area: top left) {
-  body[data-style="futuristic"] .arena {
-    anchor-name: --arena;
-  }
-
-  @media (width <= 48rem) {
-    body[data-style="futuristic"] .power:is([data-dial="green"], [data-dial="blue"]) {
-      position: absolute;
-      position-anchor: --arena;
-      inset: calc(anchor(top) + 0.6rem) auto auto calc(anchor(left) + 0.6rem);
-      z-index: 1;
-    }
-
-    body[data-style="futuristic"] .power[data-dial="blue"] {
-      margin-inline-start: calc(var(--hud-dial) + 0.6rem);
-    }
-  }
-
-  html[data-play="touch"] body[data-style="futuristic"] .power:is([data-dial="green"], [data-dial="blue"]) {
-    position: absolute;
-    position-anchor: --arena;
-    inset: calc(anchor(top) + 0.6rem) auto auto calc(anchor(left) + 0.6rem);
-    z-index: 1;
-  }
-
-  html[data-play="touch"] body[data-style="futuristic"] .power[data-dial="blue"] {
-    margin-inline-start: calc(var(--hud-dial) + 0.6rem);
-  }
-}
-
 /* Phones: a smaller plate for the best score. */
 @media (width <= 30rem) {
   body[data-style="futuristic"] .topbar-best {
@@ -703,29 +664,7 @@ html[data-play="touch"] body[data-style="futuristic"] {
     margin-inline-end: 9.5rem;
   }
 
-  /* The bars take two rows here. */
-  .arena {
-    width: min(100%, (100dvh - 6.25rem) * 16 / 9);
-    max-height: none;
-  }
-
-  /* Endless has more bars: they get the full width, below the power-ups. */
-  .game:has(> .hud[data-mode="endless"]) {
-    > .hud,
-    > .powers {
-      grid-column: 1 / -1;
-    }
-
-    > .powers {
-      order: -1;
-      min-height: var(--hud-dial);
-    }
-
-    > .arena {
-      width: min(100%, (100dvh - 8.5rem) * 16 / 9);
-    }
-  }
-
+  /* Landscape: touch-landscape.css. */
   @media (orientation: portrait) {
     .hud,
     .powers {
@@ -735,6 +674,29 @@ html[data-play="touch"] body[data-style="futuristic"] {
     .powers {
       order: -1;
       min-height: var(--hud-dial);
+    }
+
+    /* The bars take two rows here. */
+    .arena {
+      width: min(100%, (100dvh - 6.25rem) * 16 / 9);
+      max-height: none;
+    }
+
+    /* Endless has more bars: they get the full width, below the power-ups. */
+    .game:has(> .hud[data-mode="endless"]) {
+      > .hud,
+      > .powers {
+        grid-column: 1 / -1;
+      }
+
+      > .powers {
+        order: -1;
+        min-height: var(--hud-dial);
+      }
+
+      > .arena {
+        width: min(100%, (100dvh - 8.5rem) * 16 / 9);
+      }
     }
   }
 

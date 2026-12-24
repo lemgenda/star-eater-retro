@@ -2,6 +2,7 @@
 import { BOARD_LIMIT_MAX, boardIdSchema, type BoardResponse } from '../../../../shared/leaderboard-contract.ts';
 import type { Deps } from '../env.ts';
 import { readBoard } from '../services/boards.ts';
+import { holderRank } from '../services/holder-rank.ts';
 import { HttpError, json } from '../services/http.ts';
 
 const DEFAULT_LIMIT = 10;
@@ -17,6 +18,8 @@ export async function getBoard(boardName: string, url: URL, deps: Deps): Promise
   const board = boardIdSchema.safeParse(boardName);
   if (!board.success) throw new HttpError(404, 'notFound', 'Unknown board');
   const entries = await readBoard(deps.db, board.data, parseLimit(url.searchParams.get('limit')), deps.now());
-  const body: BoardResponse = { board: board.data, entries };
+  const [top, ...rest] = entries;
+  const ranked = top === undefined ? [] : [{ ...top, pilotRank: await holderRank(deps.db, top.name, deps.now()) }, ...rest];
+  const body: BoardResponse = { board: board.data, entries: ranked };
   return json(body, 200, { 'cache-control': 'public, max-age=30' });
 }

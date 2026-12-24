@@ -13,6 +13,12 @@
 @import url("components/run-screens.css") layer(components);
 @import url("components/icon-buttons.css") layer(components);
 @import url("components/font-exo-2.css") layer(components);
+@import url("components/hud-rows.css") layer(components);
+@import url("components/rank-tag.css") layer(components);
+@import url("components/hud-layout.css") layer(components);
 @import url("components/style-modern.css") layer(components);
+@import url("components/hud-modern.css") layer(components);
 @import url("components/style-retro.css") layer(components);
 @import url("components/style-futuristic.css") layer(components);
+@import url("components/hud-stars.css") layer(components);
+@import url("components/touch-landscape.css") layer(components);

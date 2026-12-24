@@ -991,8 +991,8 @@ the Assist boards and never compete with unassisted runs.
 3. The Game Over modal shows the global rank, or "Saved, will upload when
    online" when the request failed. Pending runs retry on the next launch
    while their ticket is valid (24 h).
-4. The top bar shows the global best score and holder; the device best is
-   the fallback when offline.
+4. The top bar shows the global best score and, on the tag of their rank, its
+   holder; the device best is the fallback when offline.
 5. The High Score modal has tabs: Campaign, Endless, Weekly, Assist, This
    device.
 
@@ -1409,7 +1409,19 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
   cools. The third row is the mission (Section 13.2): its icon in a golden slot,
   a red frame twice as high with the enemy to hunt or the remaining bosses in
   turn, and the progress or a countdown. The next mini-boss stands at its end.
-  Modern and Retro show the same row as text.
+- Built in v0.63.0 (owner, 2026-12-24): Modern and Retro have the same HUD for
+  Campaign and Endless, with the same rows, gauges and star countdowns. Modern
+  is SVG and CSS in solid colours: plates with a coloured edge, icon slots for
+  lives and Gold Stars, and rings. Retro paints all of it in pixels on a canvas
+  over the page. A rank has one to five stripes in its own colour instead of a
+  plate. The words stay in the page for screen readers in every style.
+- Also in v0.63.0 (owner, 2026-12-24), in every style: the mission stands at the
+  right of the gauges, not in a third row, and the next mini-boss is hidden
+  where it does not fit. On phones and tablets a run plays in landscape and
+  takes the whole screen; where the browser cannot hold landscape, it pauses
+  while the device is upright. A perk offer, Game Over and Victory turn the
+  screen upright; a pause stays in landscape. The setting that turns the lock off
+  stays. The touch stick looks the same in every style.
 - Ranks on the name plate (owner, 2026-12-24), each needing the one before it:
   Rookie, not registered; Pilot, registered; Ace, completed the campaign; Elite
   Ace, had every ship component and every mastery track at its maximum in one

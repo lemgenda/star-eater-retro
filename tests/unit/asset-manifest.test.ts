@@ -123,18 +123,18 @@ describe('asset manifest', () => {
     }
   });
 
-  it('audits all 598 registered assets with matching paths, sizes, hashes, and licence states', () => {
-    expect(provenance.records).toHaveLength(598);
-    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(598);
+  it('audits all 603 registered assets with matching paths, sizes, hashes, and licence states', () => {
+    expect(provenance.records).toHaveLength(603);
+    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(603);
     expect(Object.fromEntries(provenance.statusValues.map((status) => [
       status,
       provenance.records.filter((record) => record.verificationStatus === status).length,
-    ]))).toEqual({ 'verified': 0, 'owner-confirmed': 353, 'partially-verified': 64, 'unverified': 181, 'requires-replacement': 0 });
+    ]))).toEqual({ 'verified': 0, 'owner-confirmed': 353, 'partially-verified': 69, 'unverified': 181, 'requires-replacement': 0 });
     expect(Object.keys(provenance.statusDefinitions).sort()).toEqual([...provenance.statusValues].sort());
     expect(Object.fromEntries(['audio', 'badges', 'futuristic', 'modern', 'retro'].map((category) => [
       category,
       provenance.records.filter((record) => record.category === category).length,
-    ]))).toEqual({ audio: 75, badges: 32, futuristic: 312, modern: 161, retro: 18 });
+    ]))).toEqual({ audio: 75, badges: 32, futuristic: 312, modern: 166, retro: 18 });
 
     for (const record of provenance.records) {
       const path = join(ROOT, record.path);
@@ -171,9 +171,10 @@ describe('asset manifest', () => {
     }
   });
 
-  it('records author, source and licence of the five mission icons made from Game Icons', () => {
+  it('records author, source and licence of the mission icons of Futuristic and Modern, made from Game Icons', () => {
     const made = provenance.records.filter((record) => record.license === 'CC-BY-3.0');
-    expect(made.map((record) => record.path.split('/').at(-1))).toEqual(['bosses', 'hunt', 'kill-all', 'survive', 'waves'].map((name) => `mission-${name}.webp`));
+    const files = (extension: string): string[] => ['bosses', 'hunt', 'kill-all', 'survive', 'waves'].map((name) => `mission-${name}.${extension}`);
+    expect(made.map((record) => record.path.split('/').at(-1))).toEqual([...files('webp'), ...files('svg')]);
     for (const record of made) {
       expect(record.verificationStatus, record.path).toBe('partially-verified');
       expect(record.sourceUrl, record.path).toMatch(/^https:\/\/game-icons\.net\/1x1\/(?:lorc|delapouite)\//u);
@@ -207,12 +208,12 @@ describe('asset manifest', () => {
     for (const sheet of sheets) expect(sheet.dimensions, sheet.path).toMatchObject({ width: 10 * 256, height: 6 * 256 });
   });
 
-  it('accounts for every Modern file type and validates all 117 Modern SVGs', () => {
+  it('accounts for every Modern file type and validates all 122 Modern SVGs', () => {
     const modern = provenance.records.filter((record) => record.category === 'modern');
     expect(Object.fromEntries(['svg', 'webp', 'css', 'scss'].map((fileType) => [
       fileType,
       modern.filter((record) => record.fileType === fileType).length,
-    ]))).toEqual({ svg: 117, webp: 42, css: 1, scss: 1 });
-    expect(modern.filter((record) => record.fileType === 'svg' && record.svgMetadata?.xmlWellFormed)).toHaveLength(117);
+    ]))).toEqual({ svg: 122, webp: 42, css: 1, scss: 1 });
+    expect(modern.filter((record) => record.fileType === 'svg' && record.svgMetadata?.xmlWellFormed)).toHaveLength(122);
   });
 });
