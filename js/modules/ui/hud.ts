@@ -7,16 +7,19 @@ import { beamStats } from '../weapons/weapon-stats.ts';
 import type { PowerState, World } from '../world/types.ts';
 import { byId, setText } from './dom.ts';
 import { t } from './i18n.ts';
+import { powerCharge } from './power-gauge.ts';
 import type { StringKey } from './strings-en.ts';
 
 interface PowerView {
   readonly item: HTMLElement;
   readonly status: HTMLElement | null;
+  /** The bare number in the middle of a star's gauge. */
+  readonly seconds: HTMLElement | null;
 }
 
 function powerView(id: string): PowerView {
   const item = byId(id, HTMLElement);
-  return { item, status: item.querySelector<HTMLElement>('.power-status') };
+  return { item, status: item.querySelector<HTMLElement>('.power-status'), seconds: item.querySelector<HTMLElement>('.power-seconds') };
 }
 
 interface PoolView {
@@ -45,6 +48,12 @@ const STAR_SLOTS = 10;
 function showPips(item: HTMLElement, count: number): void {
   const pips = String(Math.max(0, Math.floor(count)));
   if (item.style.getPropertyValue('--pips') !== pips) item.style.setProperty('--pips', pips);
+}
+
+/** The share of a round gauge that is lit (css/components/hud-futuristic.css). */
+function showCharge(item: HTMLElement, charge: number): void {
+  const shown = charge.toFixed(2);
+  if (item.style.getPropertyValue('--charge') !== shown) item.style.setProperty('--charge', shown);
 }
 
 interface BeamView {
@@ -77,6 +86,7 @@ function beamView(world: World): BeamView {
 }
 
 export class Hud {
+  readonly #row = byId('hud-row', HTMLElement);
   readonly #score = byId('hud-score', HTMLOutputElement);
   readonly #level = byId('hud-level', HTMLOutputElement);
   readonly #lives = byId('hud-lives', HTMLOutputElement);
@@ -102,6 +112,7 @@ export class Hud {
   readonly #bossName = byId('boss-name', HTMLLabelElement);
   readonly #bossText = byId('boss-hp-text', HTMLElement);
   readonly #powers = {
+    freeze: powerView('power-freeze'),
     starPower: powerView('power-starPower'),
     radar: powerView('power-radar'),
     shield: powerView('power-shield'),
@@ -113,6 +124,7 @@ export class Hud {
 
   update(world: World): void {
     const run = world.run;
+    if (this.#row.dataset['mode'] !== run.mode) this.#row.dataset['mode'] = run.mode;
     setText(this.#score, run.score.toString());
     setText(this.#level, run.level.toString());
     setText(this.#lives, world.player.lives.toString());
@@ -124,10 +136,12 @@ export class Hud {
     this.#nextMiniBoss(world);
     this.#power(this.#powers.shield, world.powers.shield);
     this.#power(this.#powers.ionPulse, world.powers.ionPulse);
+    showCharge(this.#powers.shield.item, powerCharge(world, 'shield'));
+    showCharge(this.#powers.ionPulse.item, powerCharge(world, 'ionPulse'));
     this.#setStatus(this.#powers.radar, run.unlocks.has('radar') ? 'passive' : 'locked', t(run.unlocks.has('radar') ? 'power.passive' : 'power.locked'));
-    const star = world.player.starPower;
-    this.#powers.starPower.item.hidden = star <= 0;
-    if (star > 0) this.#setStatus(this.#powers.starPower, 'active', `${Math.ceil(star)} s`);
+    const rules = world.config.rules.powerups;
+    this.#countdown(this.#powers.freeze, Math.max(world.freeze, world.bossSlow), rules.freeze.duration);
+    this.#countdown(this.#powers.starPower, world.player.starPower, rules.starPower.duration);
     this.#powers.endless.item.hidden = !run.unlocks.has('endless');
     this.#boss(world);
   }
@@ -203,6 +217,17 @@ export class Hud {
     this.#setStatus(this.#powers.noseBeam, view.status, view.text);
     const heat = Math.round(view.heat * 100) / 100;
     if (this.#heat.value !== heat) this.#heat.value = heat;
+    showCharge(this.#powers.noseBeam.item, 1 - heat);
+  }
+
+  /** The effect of a star: shown only while it lasts, with the seconds left. */
+  #countdown(view: PowerView, left: number, duration: number): void {
+    view.item.hidden = left <= 0;
+    if (left <= 0) return;
+    const seconds = Math.ceil(left).toString();
+    this.#setStatus(view, 'active', `${seconds} s`);
+    if (view.seconds !== null) setText(view.seconds, seconds);
+    showCharge(view.item, Math.min(1, left / duration));
   }
 
   #setStatus(view: PowerView, status: string, text: string): void {

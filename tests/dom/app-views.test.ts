@@ -129,28 +129,31 @@ describe('BestScoreBadge', () => {
   };
   const local: LocalScore = { name: 'ME', score: 120, level: 3, mode: 'campaign', assist: false, continues: 0, date: 0 };
   const node = (): HTMLElement => byId('global-best', HTMLElement);
+  const number = (): HTMLElement => byId('global-best-number', HTMLElement);
 
   it('shows the shared top score when online', async () => {
     const board: BestScoreBoard = { online: true, board: () => Promise.resolve([entry]) };
-    await new BestScoreBadge(node(), board, () => local).update();
+    await new BestScoreBadge(node(), number(), board, () => local).update();
     expect(node().textContent).toBe('9000 by NOVA');
+    expect(number().textContent).toBe('9000');
     expect(node().hasAttribute('data-i18n')).toBe(false);
   });
 
   it('falls back to the device best when offline, empty or unavailable', async () => {
-    await new BestScoreBadge(node(), { online: false, board: () => Promise.resolve([]) }, () => null).update();
+    await new BestScoreBadge(node(), number(), { online: false, board: () => Promise.resolve([]) }, () => null).update();
     expect(node().textContent).toBe('No scores yet');
-    await new BestScoreBadge(node(), { online: true, board: () => Promise.resolve([]) }, () => local).update();
+    expect(number().textContent).toBe('0');
+    await new BestScoreBadge(node(), number(), { online: true, board: () => Promise.resolve([]) }, () => local).update();
     expect(node().textContent).toBe('120 by ME');
     const failing = { online: true, board: () => Promise.reject(new LeaderboardError('offline', 'down')) };
-    await new BestScoreBadge(node(), failing, () => local).update();
+    await new BestScoreBadge(node(), number(), failing, () => local).update();
     expect(node().textContent).toBe('120 by ME');
     expect(logRecords.map((r) => r.event)).toContain('best.boardUnavailable');
   });
 
   it('rethrows errors that are not leaderboard errors', async () => {
     const broken = { online: true, board: () => Promise.reject(new TypeError('bug')) };
-    await expect(new BestScoreBadge(node(), broken, () => null).update()).rejects.toThrow(TypeError);
+    await expect(new BestScoreBadge(node(), number(), broken, () => null).update()).rejects.toThrow(TypeError);
   });
 });
 

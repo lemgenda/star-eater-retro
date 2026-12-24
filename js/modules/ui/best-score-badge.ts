@@ -1,6 +1,8 @@
 /**
  * The title screen's best score: the shared board's top campaign run when
- * the leaderboard is online and answers, else this device's best.
+ * the leaderboard is online and answers, else this device's best. The full text
+ * names the player; a second node holds the number alone for the Futuristic
+ * plate (css/components/hud-futuristic.css).
  */
 import { errorContext, logger } from '../core/logger.ts';
 import { LeaderboardError } from '../leaderboard/leaderboard-port.ts';
@@ -13,11 +15,13 @@ export type BestScoreBoard = Pick<LeaderboardService, 'online' | 'board'>;
 
 export class BestScoreBadge {
   readonly #node: HTMLElement;
+  readonly #number: HTMLElement;
   readonly #board: BestScoreBoard;
   readonly #deviceBest: () => LocalScore | null;
 
-  constructor(node: HTMLElement, board: BestScoreBoard, deviceBest: () => LocalScore | null) {
+  constructor(node: HTMLElement, number: HTMLElement, board: BestScoreBoard, deviceBest: () => LocalScore | null) {
     this.#node = node;
+    this.#number = number;
     this.#board = board;
     this.#deviceBest = deviceBest;
     // The text is dynamic from now on: a language change must not reset it.
@@ -32,7 +36,7 @@ export class BestScoreBadge {
     try {
       const [top] = await this.#board.board('campaign', 1);
       if (top === undefined) this.#showDevice();
-      else setText(this.#node, t('hud.bestBy', { score: top.score, name: top.name }));
+      else this.#show(top);
     } catch (error) {
       if (!(error instanceof LeaderboardError)) throw error;
       logger.info('best.boardUnavailable', errorContext(error));
@@ -41,7 +45,11 @@ export class BestScoreBadge {
   }
 
   #showDevice(): void {
-    const local = this.#deviceBest();
-    setText(this.#node, local === null ? t('hud.bestNone') : t('hud.bestBy', { score: local.score, name: local.name }));
+    this.#show(this.#deviceBest());
+  }
+
+  #show(best: Pick<LocalScore, 'score' | 'name'> | null): void {
+    setText(this.#node, best === null ? t('hud.bestNone') : t('hud.bestBy', { score: best.score, name: best.name }));
+    setText(this.#number, (best?.score ?? 0).toString());
   }
 }

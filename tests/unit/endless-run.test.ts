@@ -21,7 +21,10 @@ import { loadHighScores, recordHighScore } from '../../js/modules/persistence/hi
 import { loadMeta, updateMeta } from '../../js/modules/persistence/meta-progress.ts';
 import { STORAGE_KEYS } from '../../js/modules/persistence/storage-keys.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
+import { ELITE_BADGE, fullyUpgraded } from '../../js/modules/profile/elite-ace.ts';
 import { defaultProfile, loadProfile } from '../../js/modules/profile/hangar-profile.ts';
+import { MASTERY_COUNTERS } from '../../shared/progress-contract.ts';
+import { COMPONENT_IDS } from '../../js/modules/config/endless-schema.ts';
 import { captureRun } from '../../js/modules/saves/run-snapshot.ts';
 import { NO_INPUT } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
@@ -136,6 +139,25 @@ describe('what a run starts with', () => {
     const profile = loadProfile(s);
     expect(profile.counters.blasterShots).toBe(900);
     expect(profile.badges.length).toBeGreaterThan(1);
+  });
+
+  it('keeps the Elite Ace badge once every upgrade of a run is at its maximum', () => {
+    const s = store();
+    const world = newWorld({ mode: 'endless' });
+    for (const id of COMPONENT_IDS) world.run.components[id] = world.config.endless.components[id].steps;
+    for (const counter of MASTERY_COUNTERS) world.run.mastery.counters[counter] = 50_000;
+    world.run.mastery.counters.thrustSeconds = 0;
+    keepRunProgress(s, world);
+    expect(loadProfile(s).badges).not.toContain(ELITE_BADGE);
+    world.run.mastery.counters.thrustSeconds = 50_000;
+    world.run.components.energyCell -= 1;
+    expect(fullyUpgraded(world)).toBe(false);
+    world.run.components.energyCell += 1;
+    keepRunProgress(s, world);
+    keepRunProgress(s, world);
+    expect(loadProfile(s).badges.filter((b) => b === ELITE_BADGE)).toHaveLength(1);
+    resetEndlessRun(s);
+    expect(loadProfile(s).badges).toContain(ELITE_BADGE);
   });
 
   it('shows the Endless run in the Hangar, or nothing but badges without one', () => {

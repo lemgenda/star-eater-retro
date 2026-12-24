@@ -198,7 +198,9 @@ historical.
   `hud/uncut/` as source art. Keep baked labels out of production UI, and map
   every required HUD/control surface and responsive state. Since v0.55.0 the
   game uses 35 of them (`css/components/hud-futuristic.css`), reviewed by the
-  agent at 1280, 768, 390 and 320 px. Open: owner review and the sandbox HUD.
+  agent at 1280, 768, 390 and 320 px. Version 0.61.0 rebuilds the campaign HUD
+  as the owner marked it on 2026-12-24 and uses 41. Open: the Endless HUD, owner
+  review and the sandbox HUD.
 - [x] Visually inspect representative background families: the untiled
   galaxy/space maps are full-scene backgrounds; the central/extension tiles and
   planet/star parallax tiles are separate full-square background layers; the two

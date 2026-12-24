@@ -36,6 +36,47 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.61.0] - 2026-12-24
+
+#### Features & Architecture (v0.61.0)
+
+- **[FEAT] HUD: Futuristic Campaign HUD of Images and Numbers**
+  (`css/components/hud-futuristic.css`, `js/modules/ui/power-gauge.ts`,
+  `js/modules/ui/pilot-tag.ts`, `js/modules/ui/hud.ts`, `index.html`)
+  - **Mechanism**: the best score stands on its own plate. The row begins with
+    the icon of the game mode in a slot and the player's name on the plate of
+    their rank, and all its items have one height. Power-ups lose their frame
+    and words, and their round gauges are larger. The Shield and Ion Pulse rings
+    fill during the cooldown and blink when ready; an active Shield empties its
+    ring with the time left, an Ion Pulse at once. The Green and Blue Star get a
+    gauge with the seconds left, shown only while they work.
+  - **Control Planes**: the style setting; Reduce motion replaces the blink with
+    a steady glow.
+  - **Invariants & Config**: `powerCharge` is the one source of the lit share.
+    The words stay for screen readers. Retro and Modern look the same as before.
+    Durations and cooldowns are unchanged.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Ranks: Rookie, Pilot, Ace, Elite Ace and Veteran**
+  (`js/modules/ui/pilot-tag.ts`, `js/modules/profile/elite-ace.ts`)
+  - **Mechanism**: each rank needs the one before it. An Elite Ace had every
+    component and mastery track at its maximum in one Endless run; the hangar
+    profile keeps that as the badge `EliteAce`. A Veteran is an Elite Ace
+    registered for more than one year.
+  - **Control Planes**: none; the rank follows from the account and progress.
+  - **Invariants & Config**: a rank is for display only. Rights still follow from
+    the account tier. Practice runs give no badge.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.61.0)
+
+- **[BOUNDARY] HUD: Endless Keeps Its Numbers**
+  (`css/components/hud-futuristic.css`)
+  - **Limitation**: the Endless bars keep their words and numbers until the owner
+    decides on them; the sandbox has no matching HUD yet.
+  - **Enforcement**: the rules that hide the star count apply only to
+    `data-mode="campaign"`.
+
 ### [v0.60.0] - 2026-12-24
 
 #### Features & Architecture (v0.60.0)

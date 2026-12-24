@@ -32,8 +32,12 @@ describe('style-aware HUD icons', () => {
     const image = document.createElement('img');
     setHudIcon(image, 'hud-controls-sound-off.svg', 'futuristic');
     expect(image.src).toContain('/assets/images/styles/futuristic/hud/hud-elements/sound-off.webp');
+    setHudIcon(image, 'hud-top-highscore.svg', 'futuristic');
+    expect(image.src).toContain('/assets/images/styles/futuristic/collectables/gold_star.webp');
     setHudIcon(image, 'hud-player-shield.svg', 'futuristic');
     expect(image.src).toContain('/assets/images/styles/futuristic/hud/hud-elements/shield-cooldown.webp');
+    setHudIcon(image, 'hud-player-freeze.svg', 'futuristic');
+    expect(image.src).toContain('/assets/images/styles/futuristic/collectables/green_star.webp');
     setHudIcon(image, 'hud-player-score.svg', 'futuristic');
     expect(image.src).toContain('/assets/images/branding/hud-player-score.svg');
   });

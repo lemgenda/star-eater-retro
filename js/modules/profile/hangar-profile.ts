@@ -110,6 +110,12 @@ export function recordBadges(storage: StoragePort, world: World): HangarProfile 
   return next;
 }
 
+/** Keep one badge that a run earned outside the mastery tracks. */
+export function recordBadge(storage: StoragePort, badge: string): void {
+  const stored = loadProfile(storage);
+  if (!stored.badges.includes(badge)) storage.write(STORAGE_KEYS.hangar, { ...stored, badges: [...stored.badges, badge] });
+}
+
 /** Merge a run into the stored profile; nothing kept ever goes down. */
 export function recordRun(storage: StoragePort, world: World): HangarProfile {
   const stored = loadProfile(storage);

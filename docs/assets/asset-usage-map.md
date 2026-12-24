@@ -99,14 +99,14 @@ four galaxy tiles) and 18 space objects. These facts about it are separate:
 `assets/images/styles/futuristic/` holds 307 files. The game loads the six
 chassis sheets, the 21 boss and enemy sprites, the 18 space objects, the 25
 background tiles, 23 collectables, 12 projectile sheets, eight
-enemy beams, four player beams, six ion bursts, two explosion strips, 40 HUD
-elements, 40 icon button images and one mode icon: 206 files. The other 101 are
+enemy beams, four player beams, six ion bursts, two explosion strips, 45 HUD
+elements, 40 icon button images and two mode icons: 212 files. The other 95 are
 not integrated:
 
 - 29 VFX files: 12 shared (beams, explosions, ion bursts and projectiles) and 17
   in the boss, enemy, player and Xmas folders;
 - 12 single-frame projectiles that the sheets replace;
-- 33 HUD elements, six game-mode icons and five uncut sheets;
+- 28 HUD elements, five game-mode icons and five uncut sheets;
 - two collectables that no game data names;
 - 14 icon button images of seven icons that no control uses yet.
 
@@ -158,7 +158,7 @@ in place pending owner confirmation.
 - `futuristic/hud/hud-elements/` holds the HUD as single WebP files: bars and
   fills, pips, slots, rank icons and tags, form controls, popups and toggles.
   `futuristic/hud/hud-icons/` and `modern/hud/hud-icons/` hold the game-mode
-  icons. `css/components/hud-futuristic.css` puts 35 of the elements on the panels,
+  icons. `css/components/hud-futuristic.css` puts 41 of the elements on the panels,
   counters, meters, dials, buttons, form controls and dialogs of the Futuristic
   style; `js/modules/ui/modern-hud-icons.ts` swaps the HUD icons per style.
 - `futuristic/hud/uncut/` keeps five uncut source sheets (PNG). They must

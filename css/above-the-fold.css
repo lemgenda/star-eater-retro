@@ -194,6 +194,11 @@
     color: var(--muted);
   }
 
+  /* Only Futuristic shows the best score as a bare number (hud-futuristic.css). */
+  .best-number {
+    display: none;
+  }
+
   .topbar-actions {
     display: flex;
     gap: 0.5rem;
@@ -282,6 +287,11 @@
     display: flex;
     align-items: center;
     gap: 0.4rem;
+  }
+
+  /* Only Futuristic shows the game mode, the player's name and the star countdowns (hud-futuristic.css). */
+  body:not([data-style="futuristic"]) :is([data-hud="mode"], [data-hud="pilot"], #power-freeze, .power-seconds) {
+    display: none;
   }
 
   .hud-label {
