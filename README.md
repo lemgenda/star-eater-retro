@@ -74,9 +74,9 @@ cascade layers. A gamepad is optional (Gamepad API).
 - **[FEAT] HUD: Endless Mission Beside the Gauges** (`css/components/hud-rows.css`)
   - **Mechanism**: the mission stands at the right of the gauge row in every
     style instead of in a third row.
-  - **Control Planes**: a container query on the mission.
-  - **Invariants & Config**: below 560 px of room the next mini-boss is hidden.
-    From 480 px down the mission has a row of its own.
+  - **Control Planes**: the media queries of `hud-rows.css`.
+  - **Invariants & Config**: below 1152 px of width, and on phones, the next
+    mini-boss is hidden. From 480 px down the mission has a row of its own.
   - **Status**: `ACTIVE`
 - **[FEAT] Touch Play: Landscape Only, on the Whole Screen**
   (`css/components/touch-landscape.css`, `js/modules/app/landscape-play.ts`)

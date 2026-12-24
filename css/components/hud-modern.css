@@ -246,10 +246,12 @@ body[data-style="modern"] {
   }
 
   [data-hud="radar"]::before {
+    --shape: url("../../assets/images/styles/modern/hud/hud-player-radar.svg");
+
     inset-inline-start: 18%;
     width: calc(var(--hud-bar) * 0.6);
     height: calc(var(--hud-bar) * 0.6);
-    mask: url("../../assets/images/styles/modern/hud/hud-player-radar.svg") 50% 50% / contain no-repeat;
+    mask: var(--shape) 50% 50% / contain no-repeat;
   }
 
   [data-hud="radar"]::after {
@@ -265,11 +267,12 @@ body[data-style="modern"] {
 
 /* A ready gauge calls for attention once per second. */
 body[data-style="modern"]:not(.reduced-motion) .power[data-hud="dial"][data-status="ready"] {
-  animation: modern-gauge-ready 1s steps(2, jump-none) infinite;
+  animation: modern-gauge-ready 1s step-end infinite;
 }
 
 @keyframes modern-gauge-ready {
-  to {
+  50%,
+  100% {
     outline-color: transparent;
   }
 }

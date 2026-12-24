@@ -173,7 +173,6 @@
       grid-area: 2 / 3;
       align-items: flex-end;
       margin: 48px 0 0;
-      container-type: normal;
     }
 
     .game > .boss-bar {

@@ -20,14 +20,13 @@
   grid-column: 2;
   flex-wrap: nowrap;
   justify-content: flex-end;
-  container-type: inline-size;
 }
 
 .mission > .hud-item {
   flex: none;
 }
 
-@container (width < 560px) {
+@media (width < 72rem) {
   #hud-miniboss-item {
     display: none;
   }
