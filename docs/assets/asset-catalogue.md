@@ -388,7 +388,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/branding/hud-player-star-power.svg` | 640 × 640 | 0.6 KiB | CC-BY-4.0 | active | keep |
 | `assets/images/branding/hud-top-highscore.svg` | 640 × 640 | 1.0 KiB | CC-BY-4.0 | active | keep |
 | `assets/images/branding/hud-top-star.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | duplicate | keep |
-| `assets/images/styles/futuristic/hud/hud-elements/ace-icon.webp` | 256 × 253 | 15.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/ace-icon.webp` | 256 × 253 | 15.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/ace-tag.webp` | 255 × 84 | 5.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/ammo-storage.webp` | 289 × 76 | 20.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/checkbox-off.webp` | 32 × 32 | 1.0 KiB | Not recorded | active | needs-licence |
@@ -398,7 +398,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-elements/critical-normal.webp` | 266 × 76 | 5.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/current-score.webp` | 241 × 76 | 16.9 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/dropdown.webp` | 244 × 52 | 2.3 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/elite-icon.webp` | 256 × 253 | 18.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/elite-icon.webp` | 256 × 253 | 18.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/elite-tag.webp` | 252 × 80 | 4.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-1.webp` | 115 × 164 | 5.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-2.webp` | 129 × 163 | 5.4 KiB | Not recorded | needs_review | needs-licence |
@@ -430,12 +430,12 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-elements/main-modal-window-close.webp` | 928 × 444 | 35.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/missile-storage.webp` | 290 × 76 | 22.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/pause.webp` | 83 × 82 | 7.6 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/pilot-icon.webp` | 256 × 253 | 14.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/pilot-icon.webp` | 256 × 253 | 14.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/pilot-tag.webp` | 244 × 76 | 4.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/play.webp` | 83 × 82 | 8.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/radar-off.webp` | 218 × 83 | 20.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/radar-on.webp` | 219 × 82 | 21.9 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/rookie-icon.webp` | 256 × 253 | 11.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/rookie-icon.webp` | 256 × 253 | 11.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/rookie-tag.webp` | 252 × 76 | 3.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/selectbox-off.webp` | 32 × 32 | 0.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/selectbox-on.webp` | 32 × 32 | 0.9 KiB | Not recorded | active | needs-licence |
@@ -459,7 +459,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-elements/textbox.webp` | 245 × 52 | 2.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/toast-notification-banner.webp` | 284 × 84 | 25.1 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/top-pointer-tooltip.webp` | 287 × 172 | 40.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/veteran-icon.webp` | 256 × 253 | 21.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/veteran-icon.webp` | 256 × 253 | 21.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/veteran-tag.webp` | 260 × 77 | 5.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/campaign-hud.webp` | 256 × 256 | 13.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/hotseat-coop-hud.webp` | 256 × 256 | 21.5 KiB | Not recorded | needs_review | needs-licence |

@@ -1,0 +1,121 @@
+/*
+ * The start screen: the account buttons beside the title, one row for every
+ * way to start a run, all of one size, and a last row with the tools at the
+ * left and the references at the right.
+ */
+.intro-head {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.intro-account-buttons,
+.intro-modes,
+.intro-tool-row,
+.intro-reference-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.intro-modes,
+.intro-tools {
+  flex-wrap: wrap;
+}
+
+.intro-saves:not([hidden]) {
+  display: contents;
+}
+
+.intro-tools {
+  display: flex;
+  gap: 0 0.75rem;
+  justify-content: space-between;
+}
+
+.intro-reference-row {
+  margin-inline-start: auto;
+}
+
+/* Starting a run is no larger than resuming one. */
+.intro-modes > .icon-action.button-primary {
+  --icon-size: 56px;
+}
+
+body[data-style="retro"] .intro-modes > .icon-action.button-primary {
+  --icon-size: 48px;
+}
+
+body[data-style="futuristic"] .intro-modes > .icon-action.button-primary {
+  --icon-size: 68px;
+}
+
+@media (width <= 30rem) {
+  .intro-modes > .icon-action.button-primary,
+  body[data-style="futuristic"] .intro-modes > .icon-action.button-primary {
+    --icon-size: 50px;
+  }
+}
+
+.account-bar.intro-account-bar {
+  display: contents;
+}
+
+.intro-account-label {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.intro-account-label:empty {
+  display: none;
+}
+
+/* The tooltips of the outer buttons stay inside the window. */
+@media (hover: hover) {
+  :is(.intro-modes, .intro-tool-row) > :first-child > .button-label {
+    inset-inline-start: 0;
+    transform: none;
+  }
+
+  .intro-reference-row > .icon-action > .button-label {
+    inset-inline: auto 0;
+    transform: none;
+  }
+
+  /* Between the title and the buttons, where nothing is covered. */
+  .intro-account-buttons {
+    position: relative;
+  }
+
+  .intro-account-buttons > .icon-action {
+    position: static;
+    margin-block-end: 0;
+  }
+
+  .intro-account-buttons > .icon-action > .button-label {
+    inset-block-start: 50%;
+    inset-inline: auto calc(100% + 0.5rem);
+    transform: translateY(-50%);
+  }
+}
+
+/* On the narrowest phones a long title gets its own line. */
+@media (width <= 22rem) {
+  .intro-head {
+    flex-wrap: wrap;
+  }
+
+  .intro-account-buttons {
+    margin-inline-start: auto;
+  }
+}
+
+/* The labels under the icons keep the buttons apart. */
+@media (hover: none) {
+  .intro-account-buttons,
+  .intro-modes,
+  .intro-tool-row,
+  .intro-reference-row {
+    column-gap: 0;
+  }
+}

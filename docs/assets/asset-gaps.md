@@ -15,9 +15,9 @@ files under `assets/`. The manifest is the file-level source of truth.
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox.
 - The Futuristic folder holds 312 files, 23.63 MiB:
-  - 195 have the manifest status `active`: six chassis sheets, 21 boss and enemy
+  - 200 have the manifest status `active`: six chassis sheets, 21 boss and enemy
     sprites, 18 space objects, 23 collectables, 12 projectile sheets, eight
-    enemy beams, four player beams, six ion bursts, two explosion strips, 48 HUD
+    enemy beams, four player beams, six ion bursts, two explosion strips, 53 HUD
     elements, 40 icon button images, two mode icons and five mission icons. The
     game loads all of them.
   - 14 have the status `referenced`: the images of seven icon buttons
@@ -26,7 +26,7 @@ files under `assets/`. The manifest is the file-level source of truth.
     `css/components/icon-buttons-futuristic.css` but no control yet.
   - 12 have the status `unused`: single-frame projectiles in the boss and enemy
     folders, replaced by the sheets in `ships/vfx/projectiles/`.
-  - 91 have the status `needs_review`: 29 VFX files, 25 HUD elements, 25
+  - 86 have the status `needs_review`: 29 VFX files, 20 HUD elements, 25
     background tiles, five game-mode icons, five uncut HUD sheets and two
     collectables (`nick_changer_token` and `present`) that no game data names.
 - `needs_review` does not mean "not loaded". The 25 Futuristic background tiles

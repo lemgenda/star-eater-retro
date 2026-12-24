@@ -1,7 +1,7 @@
 # Completion Report
 
 The state of the project on the way to a production release: milestones,
-evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.63.2.
+evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.64.0.
 
 This report sums up. The open work itself is listed in
 `docs/implementation-plan.md`, and the style contract is in
@@ -40,7 +40,7 @@ support one.
   beams and hazards (29 VFX files are not used), and a matching sandbox HUD.
 - **All styles:** the state matrix of game against sandbox is not complete.
 
-## 3. Validation evidence for v0.63.2
+## 3. Validation evidence for v0.64.0
 
 Run on 2026-12-24 on Windows, gate by gate and not as one `validate:all`
 command.
@@ -49,7 +49,7 @@ command.
 | -------------------------------------- | ----------------------------------- |
 | `npm audit`                            | 0 vulnerabilities                   |
 | Types, ESLint, knip, stylelint, HTML   | No errors, no warnings              |
-| `test:coverage`                        | 1,458 passed; 92.92 % lines         |
+| `test:coverage`                        | 1,463 passed; 92.89 % lines         |
 | `lint:md`                              | No issues                           |
 | `build`                                | No warnings                         |
 | `validate:w3c`                         | No errors                           |
@@ -64,12 +64,13 @@ command.
   should be loaded on demand.
 - **Visual review by the agent:** Futuristic HUD, dialogs and gameplay at 1280,
   768, 390 and 320 px, with Modern and Retro checked for side effects.
-- **Owner review:** the owner accepted the Futuristic campaign HUD on 2026-12-24.
-  The new Endless HUD, dialogs and gameplay still wait for a review.
+- **Owner review:** the owner accepted the Futuristic campaign HUD
+  and the Endless HUD. Dialogs, gameplay and the Campaign HUD in Modern and Retro
+  still wait for a review.
 
 ## 4. Assets
 
-- 714 files; 472 are `active`, 173 need review. Totals are in
+- 714 files; 477 are `active`, 168 need review. Totals are in
   `docs/assets/README.md`.
 - 580 files have no recorded licence. The origin of 181 is unverified. An
   origin that the owner confirmed is not a licence.

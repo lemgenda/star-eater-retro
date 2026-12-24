@@ -36,6 +36,49 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.64.0] - 2026-12-24
+
+#### Features & Architecture (v0.64.0)
+
+- **[FEAT] UI: Start Screen Layout** (`index.html`,
+  `css/components/start-screen.css`, `js/modules/ui/account-bar.ts`)
+  - **Mechanism**: Profile and Sign out, or Sign up and Sign in, stand at the top
+    right. Every way to start or continue a run is in one row at one size. The
+    last row holds the settings at the left and the manuals at the right.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: signed out, the hangar button stands beside Settings.
+    On phones the names stand under the icons, so a row may wrap.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Profile with Style, Rank and Chosen Badges** (`index.html`,
+  `js/modules/ui/style-picker.ts`, `js/modules/ui/stats-panel.ts`,
+  `js/modules/ui/pilot-tag.ts`)
+  - **Mechanism**: the style moved from Settings to a list beside the hangar
+    button. The rank sign stands before the nickname. Nickname and avatar share
+    a row. The achievements list only the badges chosen for the profile until
+    the player opens all of them. Sign out everywhere is beside the device
+    heading.
+  - **Control Planes**: `STYLE_RIGHTS` in `shared/accounts-contract.ts`.
+  - **Invariants & Config**: signed out there is no profile, so the style is
+    Retro. The style can no longer be changed from the pause menu.
+  - **Status**: `ACTIVE`
+- **[FEAT] Accounts: Emails in the Language of the Game**
+  (`js/modules/ui/account-bar.ts`, `js/main.ts`)
+  - **Mechanism**: the language chosen in Settings is saved as the language of the
+    account's emails. The profile no longer has its own language list.
+  - **Control Planes**: `locale` in `PATCH /me/profile`.
+  - **Invariants & Config**: without a choice in Settings the account keeps its
+    language until the profile is saved. A refused change is logged and tried
+    again.
+  - **Status**: `ACTIVE`
+- **[FEAT] Admin: Test Run Options in Staff Tools**
+  (`js/modules/ui/admin-test-run.ts`, `js/modules/ui/settings-modal.ts`)
+  - **Mechanism**: Indestructible, Warp and Killer Ram moved from Settings to
+    Staff tools, and show after the second factor is entered.
+  - **Control Planes**: the `devTools` right in `shared/accounts-contract.ts`.
+  - **Invariants & Config**: stored with the settings as before. The key reset
+    button in Settings stands on the top right corner of the key bindings box.
+  - **Status**: `ACTIVE`
+
 ### [v0.63.2] - 2026-12-24
 
 #### Features & Architecture (v0.63.2)

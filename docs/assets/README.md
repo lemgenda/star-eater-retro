@@ -55,11 +55,11 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 472 | |
+| active | 477 | |
 | unused | 15 | |
 | referenced | 53 | |
 | duplicate | 1 | |
-| needs_review | 173 | |
+| needs_review | 168 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |

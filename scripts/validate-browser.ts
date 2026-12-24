@@ -1337,14 +1337,33 @@ async function inspectLanguage(page: Page, locale: string): Promise<{ lang: stri
   };
 }
 
+/** Choose a style in the profile, the way a signed-in player does, from the start screen. */
+async function chooseStyle(page: Page, style: CheckedStyle): Promise<void> {
+  await page.click('#intro-profile');
+  await page.waitForSelector('#dlg-profile[open]');
+  await page.waitForFunction((wanted) =>
+    document.querySelector<HTMLOptionElement>(`#profile-style option[value="${wanted}"]`)?.disabled === false, style);
+  await page.selectOption('#profile-style', style);
+  await page.waitForFunction((wanted) =>
+    document.body.dataset['style'] === wanted && (window as unknown as StageWindow).__STAR_EATER_TEST__.activeStyle() === wanted, style);
+  await page.click('#dlg-profile .modal-close');
+  await page.waitForSelector('#dlg-profile', { state: 'hidden' });
+}
+
+/** Change one setting and change it back: the whole form is stored each time, the language too. */
+async function changeASetting(page: Page): Promise<void> {
+  await page.click('#intro-settings');
+  await page.waitForSelector('#dlg-settings[open]');
+  for (let turn = 0; turn < 2; turn += 1) await page.click('#set-landscape');
+  await page.click('#dlg-settings .modal-close');
+  await page.waitForSelector('#dlg-settings', { state: 'hidden' });
+}
+
 async function startStage1Run(page: Page, origin: string): Promise<void> {
   await page.goto(origin + '?invincible&level=15', { waitUntil: 'networkidle' });
   await page.waitForSelector('#dlg-intro[open]');
-  await page.click('#intro-settings');
-  await page.check('#set-style-modern');
-  await page.waitForFunction(() =>
-    document.body.dataset['style'] === 'modern' && (window as unknown as StageWindow).__STAR_EATER_TEST__.activeStyle() === 'modern');
-  await page.keyboard.press('Escape');
+  await chooseStyle(page, 'modern');
+  await changeASetting(page);
   await page.click('#intro-start');
   await page.waitForFunction(() => {
     const world = (window as unknown as StageWindow).__STAR_EATER_TEST__.world() as ReturnType<StageWindow['__STAR_EATER_TEST__']['world']> | null;
@@ -1362,14 +1381,22 @@ async function resumeStage1Run(page: Page): Promise<void> {
   await page.waitForFunction((time) => (window as unknown as StageWindow).__STAR_EATER_TEST__.world().run.playTime > time, before);
 }
 
-/** Change style the way a player does, mid-run, through pause and settings. */
+/**
+ * Change style mid-run. The profile opens only from the start screen, so its
+ * list is set while the run is paused: a run must survive a style change,
+ * which sign-in and season changes also cause.
+ */
 async function switchStage1Style(page: Page, style: CheckedStyle, reduceMotion = false): Promise<void> {
   await resumeStage1Run(page);
   await page.click('#btn-pause');
   await page.waitForSelector('#dlg-pause[open]');
   await page.click('#pause-settings');
   await page.waitForSelector('#dlg-settings[open]');
-  await page.check(`#set-style-${style}`);
+  await page.locator('#profile-style').evaluate((list, wanted) => {
+    if (!(list instanceof HTMLSelectElement)) throw new Error('The style list is missing');
+    list.value = wanted;
+    list.dispatchEvent(new Event('change', { bubbles: true }));
+  }, style);
   if (reduceMotion) await page.check('#set-motion');
   await page.waitForFunction(({ wanted, still }) =>
     document.body.dataset['style'] === wanted &&
@@ -1855,19 +1882,8 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   });
   for (const style of ['retro', 'modern', 'futuristic'] as const) {
     if (style !== 'retro') {
-      await page.click('#intro-settings');
-      if (!(await opened(page, '#dlg-settings'))) problems.push(`${label}: settings did not open to select ${style}`);
-      await page.waitForFunction((wanted) => {
-        const option = document.getElementById(`set-style-${wanted}`) as HTMLInputElement | null;
-        return option?.disabled === false;
-      }, style);
-      await page.check(`#set-style-${style}`);
-      await page.waitForFunction((wanted) => {
-        const api = (window as unknown as { __STAR_EATER_TEST__?: { activeStyle: () => string } }).__STAR_EATER_TEST__;
-        return document.body.dataset['style'] === wanted && api?.activeStyle() === wanted;
-      }, style);
-      await page.keyboard.press('Escape');
-      if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: settings did not return to the intro after selecting ${style}`);
+      await chooseStyle(page, style);
+      if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the profile did not return to the intro after selecting ${style}`);
     }
     await page.click('#intro-start');
     await page.waitForTimeout(1800);
@@ -2076,18 +2092,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     watch(bossPage, label + ' boss ' + style);
     await bossPage.goto(origin + '?invincible&level=15', { waitUntil: 'networkidle' });
     if (!(await opened(bossPage, '#dlg-intro'))) problems.push(label + ': boss fixture intro did not open for ' + style);
-    await bossPage.click('#intro-settings');
-    if (!(await opened(bossPage, '#dlg-settings'))) problems.push(label + ': boss fixture settings did not open for ' + style);
-    await bossPage.waitForFunction((wanted) => {
-      const option = document.getElementById('set-style-' + wanted) as HTMLInputElement | null;
-      return option?.disabled === false;
-    }, style);
-    await bossPage.check('#set-style-' + style);
-    await bossPage.waitForFunction((wanted) => {
-      const api = (window as unknown as { __STAR_EATER_TEST__?: { activeStyle: () => string } }).__STAR_EATER_TEST__;
-      return document.body.dataset['style'] === wanted && api?.activeStyle() === wanted;
-    }, style);
-    await bossPage.keyboard.press('Escape');
+    await chooseStyle(bossPage, style);
     await bossPage.click('#intro-start');
     const bossLoaded = await bossPage.waitForFunction(() => {
       const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean }[] } | null } }).__STAR_EATER_TEST__;
@@ -2119,14 +2124,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     watch(bossPage, label + ' boss ' + bossId);
     await bossPage.goto(origin + '?invincible&level=' + String(level), { waitUntil: 'networkidle' });
     if (!(await opened(bossPage, '#dlg-intro'))) problems.push(label + ': boss fixture intro did not open for ' + bossId);
-    await bossPage.click('#intro-settings');
-    if (!(await opened(bossPage, '#dlg-settings'))) problems.push(label + ': boss fixture settings did not open for ' + bossId);
-    await bossPage.check('#set-style-futuristic');
-    await bossPage.waitForFunction(() => {
-      const api = (window as unknown as { __STAR_EATER_TEST__?: { activeStyle: () => string } }).__STAR_EATER_TEST__;
-      return document.body.dataset['style'] === 'futuristic' && api?.activeStyle() === 'futuristic';
-    });
-    await bossPage.keyboard.press('Escape');
+    await chooseStyle(bossPage, 'futuristic');
     await bossPage.click('#intro-start');
     const bossLoaded = await bossPage.waitForFunction((wanted) => {
       const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean; def: { id: string } }[] } | null } }).__STAR_EATER_TEST__;
