@@ -66,6 +66,10 @@ const adminPlaySchema = z.object({
 export type AdminPlay = z.infer<typeof adminPlaySchema>;
 export const NO_ADMIN_PLAY: AdminPlay = { indestructible: false, warp: false, killerRam: false };
 
+/** Limits of the touch settings: the smallest button stays 44 px (WCAG 2.5.5) and the faintest can still be seen. */
+export const TOUCH_SIZE = { min: 0.8, max: 1.2 } as const;
+export const TOUCH_OPACITY = { min: 0.4, max: 1 } as const;
+
 const settingsSchema = z.object({
   locale: z.enum(LOCALES).nullable(),
   musicVolume: volume,
@@ -79,6 +83,12 @@ const settingsSchema = z.object({
   holdToggle: z.boolean().default(false),
   /** Phones and tablets: fullscreen and landscape while a run is on; defaults on for older saves. */
   landscapeLock: z.boolean().default(true),
+  /** Touch controls: size, visibility and hand; normal, full and right for older saves. */
+  touchSize: z.number().min(TOUCH_SIZE.min).max(TOUCH_SIZE.max).default(1),
+  touchOpacity: z.number().min(TOUCH_OPACITY.min).max(TOUCH_OPACITY.max).default(1),
+  leftHanded: z.boolean().default(false),
+  /** Phones: vibrate on hits and when the Ion Pulse is ready. */
+  vibration: z.boolean().default(true),
   assist: z.boolean(),
   playerName: z.string().max(NAME_MAX),
   bindings,
@@ -100,6 +110,10 @@ export const defaultSettings = (): Settings => ({
   singleKeyShortcuts: true,
   holdToggle: false,
   landscapeLock: true,
+  touchSize: 1,
+  touchOpacity: 1,
+  leftHanded: false,
+  vibration: true,
   assist: false,
   playerName: '',
   bindings: defaultBindings(),

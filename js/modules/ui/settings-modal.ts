@@ -1,9 +1,11 @@
-/** Settings form: audio, accessibility, language, key remapping and admin test options. */
+/** Settings form: audio, accessibility, language and key remapping. */
 import {
   ACTIONS,
   ADMIN_ACTIONS,
   KEY_SETS,
   SINGLE_KEY_ACTIONS,
+  TOUCH_OPACITY,
+  TOUCH_SIZE,
   defaultBindings,
   type Action,
   type Settings,
@@ -15,7 +17,7 @@ import { isLocale } from '../../../shared/locales.ts';
 export interface SettingsModalOptions {
   get(): Settings;
   change(next: Settings): void;
-  /** True for accounts with the `devTools` right: shows the admin options and admin keys. */
+  /** True for accounts with the `devTools` right: shows the admin keys. */
   admin(): boolean;
 }
 
@@ -36,6 +38,12 @@ function rebind(bindings: Settings['bindings'], slot: Slot, code: string): Setti
   return next;
 }
 
+/** The limits of a slider in percent. */
+function percentRange(input: HTMLInputElement, limits: { readonly min: number; readonly max: number }): void {
+  input.min = String(limits.min * 100);
+  input.max = String(limits.max * 100);
+}
+
 export class SettingsModal {
   readonly dialog = byId('dlg-settings', HTMLDialogElement);
   readonly #locale = byId('set-locale', HTMLSelectElement);
@@ -48,16 +56,18 @@ export class SettingsModal {
   readonly #single = byId('set-single', HTMLInputElement);
   readonly #holdToggle = byId('set-hold-toggle', HTMLInputElement);
   readonly #landscape = byId('set-landscape', HTMLInputElement);
-  readonly #adminTools = byId('set-admin', HTMLFieldSetElement);
-  readonly #indestructible = byId('set-admin-indestructible', HTMLInputElement);
-  readonly #warp = byId('set-admin-warp', HTMLInputElement);
-  readonly #killerRam = byId('set-admin-ram', HTMLInputElement);
+  readonly #touchSize = byId('set-touch-size', HTMLInputElement);
+  readonly #touchOpacity = byId('set-touch-opacity', HTMLInputElement);
+  readonly #leftHanded = byId('set-left-handed', HTMLInputElement);
+  readonly #vibration = byId('set-vibration', HTMLInputElement);
   readonly #keys = byId('keys-body', HTMLElement);
   readonly #options: SettingsModalOptions;
   #listening: Slot | null = null;
 
   constructor(options: SettingsModalOptions) {
     this.#options = options;
+    percentRange(this.#touchSize, TOUCH_SIZE);
+    percentRange(this.#touchOpacity, TOUCH_OPACITY);
     const form = byId('settings-form', HTMLFormElement);
     form.addEventListener('input', () => {
       this.#commit();
@@ -105,9 +115,10 @@ export class SettingsModal {
       singleKeyShortcuts: this.#single.checked,
       holdToggle: this.#holdToggle.checked,
       landscapeLock: this.#landscape.checked,
-      adminPlay: this.#options.admin()
-        ? { indestructible: this.#indestructible.checked, warp: this.#warp.checked, killerRam: this.#killerRam.checked }
-        : s.adminPlay,
+      touchSize: Number(this.#touchSize.value) / 100,
+      touchOpacity: Number(this.#touchOpacity.value) / 100,
+      leftHanded: this.#leftHanded.checked,
+      vibration: this.#vibration.checked,
     });
     if (relabel) this.render();
   }
@@ -125,10 +136,10 @@ export class SettingsModal {
     this.#single.checked = s.singleKeyShortcuts;
     this.#holdToggle.checked = s.holdToggle;
     this.#landscape.checked = s.landscapeLock;
-    this.#adminTools.hidden = !admin;
-    this.#indestructible.checked = s.adminPlay.indestructible;
-    this.#warp.checked = s.adminPlay.warp;
-    this.#killerRam.checked = s.adminPlay.killerRam;
+    this.#touchSize.value = String(Math.round(s.touchSize * 100));
+    this.#touchOpacity.value = String(Math.round(s.touchOpacity * 100));
+    this.#leftHanded.checked = s.leftHanded;
+    this.#vibration.checked = s.vibration;
     this.#keys.replaceChildren();
     for (const action of ACTIONS) {
       if (ADMIN_ACTIONS.has(action) && !admin) continue;

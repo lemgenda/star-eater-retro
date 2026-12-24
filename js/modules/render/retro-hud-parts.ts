@@ -124,17 +124,18 @@ export function gauge(ctx: Ctx, box: Box, charge: number, tone: string, halo: bo
   }
 }
 
-/** Centred text, with a dark outline where it stands on a bar. */
+/** Centred text, with a dark outline where it stands on a bar. A count that is too wide loses its spaces. */
 export function label(ctx: Ctx, text: string, box: Box, size: number, tone: string, outlined = false): void {
   ctx.font = `${size}px "Press Start 2P", monospace`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
+  const shown = ctx.measureText(text).width > box.w ? text.replace(' / ', '/') : text;
   const x = Math.round(box.x + box.w / 2);
   const y = Math.round(box.y + box.h / 2) + 1;
   if (outlined) {
     ctx.fillStyle = HUD_INK;
-    for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 2], [0, -2], [2, 0], [-2, 0]] as const) ctx.fillText(text, x + dx, y + dy);
+    for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 2], [0, -2], [2, 0], [-2, 0]] as const) ctx.fillText(shown, x + dx, y + dy);
   }
   ctx.fillStyle = tone;
-  ctx.fillText(text, x, y);
+  ctx.fillText(shown, x, y);
 }

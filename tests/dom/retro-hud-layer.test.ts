@@ -5,13 +5,16 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { RETRO_HUD_ICONS, RETRO_ICON_SIZE } from '../../js/modules/render/retro-hud-icons.ts';
 import { RetroHudLayer, type RetroHudFrame } from '../../js/modules/render/retro-hud-layer.ts';
-import { blocks, gauge, HUD_SLOT, slots, stripes } from '../../js/modules/render/retro-hud-parts.ts';
+import { blocks, gauge, HUD_SLOT, label, slots, stripes } from '../../js/modules/render/retro-hud-parts.ts';
 
 const FRAME: RetroHudFrame = { time: 0, reducedMotion: false };
 
 afterEach(() => {
   vi.restoreAllMocks();
 });
+
+/** Width of one letter on the recorded canvas. */
+const LETTER_WIDTH = 2;
 
 interface Recording {
   readonly ctx: CanvasRenderingContext2D;
@@ -28,9 +31,11 @@ function recorder(): Recording {
   let colour = '';
   const ctx = new Proxy({}, {
     get: (_target, key) => (...args: unknown[]) => {
+      if (key === 'measureText') return { width: String(args[0]).length * LETTER_WIDTH };
       if (key === 'fillText') words.push(String(args[0]));
       if (key === 'fillRect') area.set(colour, (area.get(colour) ?? 0) + Number(args[2]) * Number(args[3]));
       if (key === 'drawImage') pictures.push(args[0]);
+      return undefined;
     },
     set: (_target, key, value) => {
       if (key === 'fillStyle') colour = String(value);
@@ -73,6 +78,17 @@ describe('Retro HUD layer', () => {
     const pool = paint('<p class="hud-item" data-hud="pool"><meter data-pool="hull" min="0" max="100" value="50"></meter><output class="hud-value">50 / 100</output></p>');
     expect(pool.words.at(-1)).toBe('50 / 100');
     expect(pool.area.get('#18763f')).toBeGreaterThan(0);
+  });
+
+  it('drops the spaces of a count that is wider than its box, and keeps those of one that fits', () => {
+    const text = '100 / 100';
+    const shown = (room: number): string[] => {
+      const { ctx, words } = recorder();
+      label(ctx, text, { x: 0, y: 0, w: text.length * LETTER_WIDTH + room, h: 20 }, 11, '#fff');
+      return words;
+    };
+    expect(shown(0)).toEqual(['100 / 100']);
+    expect(shown(-1)).toEqual(['100/100']);
   });
 
   it('gives each rank its colour', () => {

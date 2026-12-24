@@ -7,6 +7,7 @@ import { playerNameSchema } from '../shared/leaderboard-contract.ts';
 import { CHIP_SOUND_STYLES } from '../shared/visual-styles.ts';
 import { readDevOptions } from './modules/app/dev-options.ts';
 import { GameSession } from './modules/app/game-session.ts';
+import { connectHaptics, deviceVibrate } from './modules/app/haptics.ts';
 import { presentSettings } from './modules/app/settings-presenter.ts';
 import { connectAudio } from './modules/audio/audio-director.ts';
 import { engineLevel } from './modules/audio/engine-level.ts';
@@ -31,9 +32,10 @@ import { Renderer } from './modules/render/renderer.ts';
 import { shipLayers } from './modules/render/ship-layers.ts';
 import { FrozenThrottle } from './modules/render/frozen-throttle.ts';
 import { SpriteCache } from './modules/render/sprite-cache.ts';
+import { wireAdminTestRun } from './modules/ui/admin-test-run.ts';
 import { Announcer } from './modules/ui/announcer.ts';
 import { loadProfile } from './modules/profile/hangar-profile.ts';
-import { showPilotTag } from './modules/ui/pilot-tag.ts';
+import { showPilotTag, showProfileRank } from './modules/ui/pilot-tag.ts';
 import { ELITE_BADGE, pilotRank, type PilotRank } from '../shared/pilot-rank.ts';
 import { BestScoreBadge } from './modules/ui/best-score-badge.ts';
 import { RunEndDialogs } from './modules/ui/run-end-dialogs.ts';
@@ -42,7 +44,10 @@ import { Cutscene } from './modules/ui/cutscene.ts';
 import { Notice } from './modules/ui/notice.ts';
 import { connectRunNotices } from './modules/ui/run-notices.ts';
 import { RunSummary } from './modules/ui/run-summary.ts';
+import { wireFolds } from './modules/ui/folds.ts';
 import { LevelMap } from './modules/ui/level-map.ts';
+import { wireStartLayout } from './modules/ui/start-layout.ts';
+import { applyTouchLayout } from './modules/ui/touch-layout.ts';
 import { byId, labelOf, setText } from './modules/ui/dom.ts';
 import { showFatal } from './modules/ui/fatal-error.ts';
 import { HangarModal } from './modules/ui/hangar-modal.ts';
@@ -128,6 +133,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     text: byId('notice-text', HTMLElement),
   });
   const runSummary = new RunSummary();
+  const phone = window.matchMedia('(width <= 30rem), (height <= 30rem)');
+  wireStartLayout(phone);
+  wireFolds(phone);
   const levelMap = new LevelMap(config, byId('level-map', HTMLOListElement), byId('level-map-best', HTMLElement));
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
@@ -155,7 +163,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     },
   });
   // Accounts share the leaderboard Worker; without one the game stays local only.
-  // Admin test options live in Settings; they count only for accounts with the devTools right.
+  // Admin test options live in Staff tools; they count only for accounts with the devTools right.
   let adminAvailable = false;
   let cloud: CloudProgressView | null = null;
   let introName: IntroName | null = null;
@@ -179,6 +187,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
               if (username instanceof HTMLInputElement) username.value = profile?.email ?? '';
             }
             joinedAt = profile?.joinedAt ?? null;
+            showProfileRank(ownRank());
+            detach(accountBar?.syncEmailLocale(settings.locale), 'accounts.emailLocaleRejected');
             saveShipLook(storage, profile);
             shipLook = loadShipLook(storage);
             detach(styles.profile(profile?.visualStyle ?? null).then(renderStyles), 'style.profileRejected');
@@ -210,6 +220,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const hangar = new HangarModal(config, () => hangarView(storage, config.endless));
 
   const applySettings = (): void => {
+    applyTouchLayout(document.documentElement, settings);
     presentSettings(settings, {
       audio,
       motion: [renderer, effects],
@@ -227,7 +238,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     settings = next;
     saveSettings(storage, settings);
     applySettings();
+    detach(accountBar?.syncEmailLocale(next.locale), 'accounts.emailLocaleRejected');
   };
+  wireAdminTestRun({ get: () => settings, change: changeSettings });
   const settingsModal = new SettingsModal({ get: () => settings, change: changeSettings, admin: () => adminAvailable });
   const stylePicker = new StylePicker({
     current: () => styles.current,
@@ -265,6 +278,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         connectAudio(world.events, audio, {
           endlessStartLevel: config.progression.endless.startLevel,
           rareCue: config.rules.collectables.rareCue,
+        }),
+        connectHaptics(world.events, world, (pattern) => {
+          if (settings.vibration) deviceVibrate(pattern);
         }),
         announcer.connect(world.events),
         runSummary.attach(world, world.events),
@@ -443,9 +459,15 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     }), 'slots.saveRejected');
   });
 
+  const pauseMuted = byId('pause-muted', HTMLInputElement);
+  pauseMuted.addEventListener('change', () => {
+    changeSettings({ ...settings, muted: pauseMuted.checked });
+  });
+
   const togglePause = (): void => {
     if (session.state !== 'playing') return;
     renderPauseSave();
+    pauseMuted.checked = settings.muted;
     session.pause();
     audio.setPaused(true);
     detach(modals.open(byId('dlg-pause', HTMLDialogElement), { dismissable: true }).then((choice) => {
@@ -495,20 +517,20 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     },
   });
   const touch = new TouchInput({
+    zone: byId('touch-zone', HTMLElement),
     stick: byId('touch-stick', HTMLElement),
     knob: byId('touch-knob', HTMLElement),
     shield: byId('touch-shield', HTMLButtonElement),
     ion: byId('touch-ion', HTMLButtonElement),
     fire: byId('touch-fire', HTMLButtonElement),
     beam: byId('touch-beam', HTMLButtonElement),
-  });
+  }, () => settings.touchSize);
   const pad = new GamepadInput();
 
   byId('btn-pause', HTMLButtonElement).addEventListener('click', togglePause);
   byId('btn-mute', HTMLButtonElement).addEventListener('click', toggleMute);
   byId('pause-settings', HTMLButtonElement).addEventListener('click', () => {
     settingsModal.render();
-    stylePicker.render();
     detach(modals.open(settingsModal.dialog, { dismissable: true }), 'settings.openRejected');
   });
   document.addEventListener('visibilitychange', () => {
@@ -588,7 +610,6 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   byId('intro-hangar', HTMLButtonElement).addEventListener('click', openHangar);
   byId('intro-settings', HTMLButtonElement).addEventListener('click', () => {
     settingsModal.render();
-    stylePicker.render();
     openNested(settingsModal.dialog);
   });
 

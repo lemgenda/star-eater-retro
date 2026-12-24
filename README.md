@@ -4,7 +4,7 @@ Design and implementation documents:
 
 - `docs/README.md`: which document decides what.
 - `docs/game-design-spec.md`: reconciled game rules (v3.0).
-- `docs/ts-implementation-guide.md`: TypeScript architecture and migration.
+- `docs/implementation-plan.md`: the only list of open work.
 - `docs/architecture/modular-ship.md`: player ship layers and mount sheet.
 - `manual.html`: player manual.
 - `src/docs/game-spec.html`: published game specification summary.
@@ -35,6 +35,138 @@ ES2024; play needs Canvas 2D, the Web Audio API, `<dialog>` and CSS
 cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
+
+### [v0.65.0] - 2026-12-24
+
+#### Features & Architecture (v0.65.0)
+
+- **[FEAT] Touch: Joystick Under the Thumb** (`js/modules/input/touch-input.ts`,
+  `css/components/touch-controls.css`)
+  - **Mechanism**: `#touch-zone` takes the first finger, and where it lands is the
+    middle of the stick. The stick is drawn there in the next frame and returns
+    to its corner when the finger lifts.
+  - **Control Planes**: Settings, "Size of the controls".
+  - **Invariants & Config**: full speed at 60 px of travel, times the chosen size;
+    dead zone 0.15. A second finger in the zone does not steer.
+  - **Status**: `ACTIVE`
+- **[FEAT] Touch: Buttons Around the Thumb, with Their Charge**
+  (`js/modules/ui/touch-status.ts`, `js/modules/ui/power-view.ts`)
+  - **Mechanism**: the fire button is 72 px in the corner and the others, 56 px,
+    stand around it. A ring shows the charge of Shield and Ion Pulse, the heat
+    left of the Nose Beam and the bullets left. The round gauges of these
+    three are not shown in touch play.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: each button names its state for screen readers.
+    Without the gun, the Shield has the corner.
+  - **Status**: `ACTIVE`
+- **[FEAT] Touch: Larger HUD Text and a Slim Notice**
+  (`css/components/touch-landscape.css`, `css/components/touch-play.css`)
+  - **Mechanism**: the name and the mode icon are hidden in touch play, so the
+    other counters are larger. Notices and missions take one line. Pause is
+    48 px; mute moved to the pause dialog.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: HUD text is at least 11 px.
+  - **Status**: `ACTIVE`
+- **[FEAT] Settings: Touch Controls and Vibration** (`js/modules/app/haptics.ts`,
+  `js/modules/ui/touch-layout.ts`, `js/modules/persistence/settings.ts`)
+  - **Mechanism**: size, visibility, a left-handed layout and vibration on hits,
+    on low hull and when the Ion Pulse is ready again.
+  - **Control Planes**: Settings, "Touch controls", on touch screens.
+  - **Invariants & Config**: `touchSize` 0.8 to 1.2, `touchOpacity` 0.4 to 1,
+    `leftHanded` off and `vibration` on; older saves get these defaults.
+  - **Status**: `ACTIVE`
+- **[FEAT] Phones: Modes First, Long Parts Folded**
+  (`js/modules/ui/start-layout.ts`, `js/modules/ui/folds.ts`)
+  - **Mechanism**: up to 30 rem of width or height, the game modes follow the
+    title in the page itself, so the keyboard keeps the order that is seen.
+    The campaign map and the password, email, devices and data parts of the
+    Profile open on a tap.
+  - **Control Planes**: `data-fold` on a box with an `h3`.
+  - **Invariants & Config**: on larger screens every part is open.
+  - **Status**: `ACTIVE`
+- **[FEAT] Install as an App** (`tooling/web-manifest.ts`, `deploy/htaccess`)
+  - **Mechanism**: the build writes `manifest.webmanifest` with the final name of
+    the icon and links it from `index.html`.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: every URL is relative; display is full screen.
+  - **Status**: `ACTIVE`
+
+#### Bug Fixes & Pathologies (v0.65.0)
+
+- **[PATHOLOGY-NEW] Shield and Ion Pulse Ignored a Second Finger**
+  (`js/modules/input/touch-input.ts`)
+  - **Symptom**: with a thumb on the stick, a tap on Shield or Ion Pulse did
+    nothing.
+  - **Root Cause**: both listened for `click`, which browsers send only for the
+    first finger on the screen.
+  - **Remediation**: they act on `pointerdown`; a click without a pointer, from
+    a keyboard or switch device, still counts.
+  - **Verification**: `tests/dom/touch-input.test.ts`; the phone scenario of
+    `scripts/validate-browser.ts` holds the stick with one finger and taps the
+    Shield with another.
+- **[PATHOLOGY-NEW] A Sliding Thumb Ended Held Fire**
+  (`css/components/touch-controls.css`)
+  - **Symptom**: firing stopped when the thumb moved on the button.
+  - **Root Cause**: the browser took the movement for a scroll and sent
+    `pointercancel`.
+  - **Remediation**: `touch-action: none` on all touch controls; no text
+    selection and no long-press menu on them.
+  - **Verification**: two-finger run in Chromium with a phone layout.
+
+#### System Boundaries (v0.65.0)
+
+- **[BOUNDARY] Long Retro Notices Take More Than One Line**
+  (`css/components/touch-landscape.css`)
+  - **Limitation**: the pixel letters are wide, so on a phone a title with a long
+    sentence wraps to two or three lines.
+  - **Enforcement**: none; text below 11 px would be hard to read.
+- **[BOUNDARY] No Vibration on iPhone and iPad** (`js/modules/app/haptics.ts`)
+  - **Limitation**: Safari has no Vibration API.
+  - **Enforcement**: `deviceVibrate` checks for the API and does nothing without
+    it; the manual says so.
+
+### [v0.64.0] - 2026-12-24
+
+#### Features & Architecture (v0.64.0)
+
+- **[FEAT] UI: Start Screen Layout** (`index.html`,
+  `css/components/start-screen.css`, `js/modules/ui/account-bar.ts`)
+  - **Mechanism**: Profile and Sign out, or Sign up and Sign in, stand at the top
+    right. Every way to start or continue a run is in one row at one size. The
+    last row holds the settings at the left and the manuals at the right.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: signed out, the hangar button stands beside Settings.
+    On phones the names stand under the icons, so a row may wrap.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Profile with Style, Rank and Chosen Badges** (`index.html`,
+  `js/modules/ui/style-picker.ts`, `js/modules/ui/stats-panel.ts`,
+  `js/modules/ui/pilot-tag.ts`)
+  - **Mechanism**: the style moved from Settings to a list beside the hangar
+    button. The rank sign stands before the nickname. Nickname and avatar share
+    a row. The achievements list only the badges chosen for the profile until
+    the player opens all of them. Sign out everywhere is beside the device
+    heading.
+  - **Control Planes**: `STYLE_RIGHTS` in `shared/accounts-contract.ts`.
+  - **Invariants & Config**: signed out there is no profile, so the style is
+    Retro. The style can no longer be changed from the pause menu.
+  - **Status**: `ACTIVE`
+- **[FEAT] Accounts: Emails in the Language of the Game**
+  (`js/modules/ui/account-bar.ts`, `js/main.ts`)
+  - **Mechanism**: the language chosen in Settings is saved as the language of the
+    account's emails. The profile no longer has its own language list.
+  - **Control Planes**: `locale` in `PATCH /me/profile`.
+  - **Invariants & Config**: without a choice in Settings the account keeps its
+    language until the profile is saved. A refused change is logged and tried
+    again.
+  - **Status**: `ACTIVE`
+- **[FEAT] Admin: Test Run Options in Staff Tools**
+  (`js/modules/ui/admin-test-run.ts`, `js/modules/ui/settings-modal.ts`)
+  - **Mechanism**: Indestructible, Warp and Killer Ram moved from Settings to
+    Staff tools, and show after the second factor is entered.
+  - **Control Planes**: the `devTools` right in `shared/accounts-contract.ts`.
+  - **Invariants & Config**: stored with the settings as before. The key reset
+    button in Settings stands on the top right corner of the key bindings box.
+  - **Status**: `ACTIVE`
 
 ### [v0.63.2] - 2026-12-24
 

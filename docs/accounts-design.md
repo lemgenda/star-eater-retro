@@ -146,7 +146,8 @@ Notes:
   once (Section 7.5).
 - **Admin tools** are unlocked by the session, not by URL flags. Today
   `?invincible` and `?level=N` work only on the dev server; in production
-  they become admin rights, set in **Settings**: Indestructible (a
+  they become admin rights, set in **Staff tools** once the second
+  factor is entered: Indestructible (a
   permanent shield), Warp (the warp key, `R` or `'`, opens a box for a
   level number and jumps to the start of that level) and Killer Ram
   (ramming an enemy or a boss destroys it). Any of them makes a practice
@@ -586,8 +587,9 @@ entry, like the Endless evolution.
   consents in the setup form), send reset links, delete non-admin
   accounts, reset a lost second factor and read the audit log. Every
   staff action is audited.
-- Admin test runs: Indestructible, Warp and Killer Ram in the Settings
-  dialog, applied from the next run. Warp's key opens a level box during
+- Admin test runs: Indestructible, Warp and Killer Ram in Staff tools
+  (since v0.64.0), shown to admins after the second factor and applied
+  from the next run. Warp's key opens a level box during
   the run. Such runs are practice runs, never ranked or saved.
 
 ### 15.5 Phase E: cloud progress
@@ -734,9 +736,13 @@ entry, like the Endless evolution.
   and on every change. A lost right falls back to the highest permitted
   style and logs `style.fallback` at info level; the stored choice is
   kept, so it returns when the right does.
-- Settings shows the three styles as one radio group; a locked style is
-  disabled and keeps its unlock condition as text, linked with
-  `aria-describedby`.
+- The profile lists the three styles beside the hangar button (since
+  v0.64.0; before, Settings did). A locked style is disabled, and a line
+  under the list, linked with `aria-describedby`, says how Futuristic
+  unlocks. Signed out there is no profile and no choice: Retro.
+- The profile has no language choice (since v0.64.0). The account's
+  `locale`, the language of its emails, follows the language chosen in
+  Settings, on a change and on the next profile load.
 
 ### 15.9 Revision: password proofs for Workers Free
 

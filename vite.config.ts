@@ -4,6 +4,7 @@ import { loadEnv } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { PAGES } from './tooling/pages.ts';
 import { siteMeta, siteUrl } from './tooling/site-meta.ts';
+import { webManifest } from './tooling/web-manifest.ts';
 
 const assetDir = (name: string): string => {
   if (name.endsWith('.css')) return 'css';
@@ -43,7 +44,7 @@ export default defineConfig(({ mode }) => ({
   base: './',
   // Several real pages, no client router: a missing file is a 404, not index.html.
   appType: 'mpa',
-  plugins: [contentSecurityPolicy(mode), ...siteMeta(siteUrl(loadEnv(mode, root, 'VITE_')['VITE_SITE_URL']))],
+  plugins: [contentSecurityPolicy(mode), ...siteMeta(siteUrl(loadEnv(mode, root, 'VITE_')['VITE_SITE_URL'])), webManifest()],
   worker: {
     format: 'es',
     rolldownOptions: { output: { entryFileNames: 'js/modules/[name]-[hash].js' } },

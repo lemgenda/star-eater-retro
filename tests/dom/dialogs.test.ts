@@ -67,6 +67,11 @@ describe('SettingsModal', () => {
     music.value = '40';
     byId('settings-form', HTMLFormElement).dispatchEvent(new Event('input'));
     expect(settings.musicVolume).toBeCloseTo(0.4);
+    expect([settings.touchSize, settings.touchOpacity, settings.leftHanded, settings.vibration]).toEqual([1, 1, false, true]);
+    byId('set-touch-size', HTMLInputElement).value = '120';
+    byId('set-left-handed', HTMLInputElement).checked = true;
+    byId('settings-form', HTMLFormElement).dispatchEvent(new Event('change'));
+    expect([settings.touchSize, settings.leftHanded]).toEqual([1.2, true]);
 
     const rebind = rows[0]?.querySelector('button');
     rebind?.click();
@@ -85,26 +90,14 @@ describe('SettingsModal', () => {
     expect(settings.bindings.up).toEqual(defaultSettings().bindings.up);
   });
 
-  it('shows the admin options and the warp key only to admins', () => {
-    let settings: Settings = defaultSettings();
+  it('shows the warp key only to admins', () => {
     let admin = false;
-    const modal = new SettingsModal({
-      get: () => settings,
-      change: (next) => {
-        settings = next;
-      },
-      admin: () => admin,
-    });
+    const modal = new SettingsModal({ get: () => defaultSettings(), change: () => undefined, admin: () => admin });
     modal.render();
-    expect(byId('set-admin', HTMLFieldSetElement).hidden).toBe(true);
     expect(byId('keys-body', HTMLElement).textContent).not.toContain('Warp');
     admin = true;
     modal.render();
-    expect(byId('set-admin', HTMLFieldSetElement).hidden).toBe(false);
     expect(byId('keys-body', HTMLElement).querySelectorAll('tr').length).toBe(11);
-    byId('set-admin-ram', HTMLInputElement).checked = true;
-    byId('settings-form', HTMLFormElement).dispatchEvent(new Event('change'));
-    expect(settings.adminPlay).toEqual({ indestructible: false, warp: false, killerRam: true });
   });
 
   it('gives mute a single key', () => {

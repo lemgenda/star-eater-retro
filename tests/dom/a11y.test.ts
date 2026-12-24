@@ -63,20 +63,19 @@ describe('ready pilot navigation', () => {
   it('keeps the start-screen actions in the requested groups', () => {
     load('index.html');
     const intro = document.querySelector('#intro-form');
-    expect(intro?.querySelector('.intro-top-row #intro-hangar')).not.toBeNull();
-    expect([...intro?.querySelectorAll('.intro-top-row button') ?? []].map((button) => button.id)).toEqual([
-      'intro-profile',
-      'intro-hangar',
-      'intro-signin',
-      'intro-signout',
+    const idsIn = (row: string): string[] =>
+      [...(intro?.querySelectorAll(`${row} .icon-action`) ?? [])].map((control) => control.id || (control.getAttribute('href') ?? ''));
+    expect(idsIn('.intro-head')).toEqual(['intro-profile', 'intro-register', 'intro-signin', 'intro-signout']);
+    expect(idsIn('.intro-modes')).toEqual([
+      'intro-start',
+      'intro-endless',
+      'intro-new-endless',
+      'intro-continue-campaign',
+      'intro-continue-endless',
+      'intro-load',
     ]);
-    expect(intro?.querySelector('.intro-endless-actions #intro-endless')).not.toBeNull();
-    expect(intro?.querySelector('.intro-campaign-button')).not.toBeNull();
-    expect(intro?.querySelector('.intro-tool-row #intro-settings')).not.toBeNull();
-    expect(intro?.querySelector('.intro-tool-row #intro-staff')).not.toBeNull();
-    expect(intro?.querySelector('.intro-reference-row #intro-rules')).not.toBeNull();
-    expect(intro?.querySelector('.intro-reference-row a[href="manual.html"]')).not.toBeNull();
-    expect(intro?.querySelector('.intro-reference-row #intro-scores')).not.toBeNull();
+    expect(idsIn('.intro-tools > .intro-tool-row')).toEqual(['intro-settings', 'intro-staff', 'intro-hangar']);
+    expect(idsIn('.intro-tools > .intro-reference-row')).toEqual(['intro-rules', 'manual.html', 'intro-scores']);
   });
 });
 

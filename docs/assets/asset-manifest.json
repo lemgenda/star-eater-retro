@@ -19150,8 +19150,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/rank-tag.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -19564,8 +19566,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/rank-tag.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -20884,8 +20888,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/rank-tag.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -21090,8 +21096,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/rank-tag.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -22081,8 +22089,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/rank-tag.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"

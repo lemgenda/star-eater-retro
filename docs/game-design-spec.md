@@ -229,7 +229,7 @@ is deliberate arcade fairness: near misses feel good, near pickups count.
 | Shield         | Q                   | Button        | A          |
 | Ion Pulse      | E                   | Button        | B          |
 | Pause / resume | P, Escape           | HUD button    | Start      |
-| Mute           | M                   | HUD button    | -          |
+| Mute           | M                   | Pause dialog  | -          |
 
 All keys are remappable (Section 16). Activations are edge-triggered with a
 150 ms input buffer, so a press just before a cooldown ends still fires.

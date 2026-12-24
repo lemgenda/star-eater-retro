@@ -42,4 +42,19 @@ describe('stats panel', () => {
     expect(badges.querySelector<HTMLInputElement>('input[value=veteran]')?.disabled).toBe(true);
     expect(badges.querySelector<HTMLInputElement>('input[value=veteran]')?.closest('li')?.classList.contains('badge-locked')).toBe(true);
   });
+
+  it('lists only the chosen badges until the player asks for all', async () => {
+    const api = { mine: () => Promise.resolve(MINE) } as unknown as StatsApi;
+    await new StatsPanel(api).load();
+    const visible = (): number => byId('stats-badges', HTMLUListElement).querySelectorAll('li:not([hidden])').length;
+    const toggle = byId('stats-badges-toggle', HTMLButtonElement);
+    const total = byId('stats-badges', HTMLUListElement).children.length;
+    expect(visible()).toBe(1);
+    expect(toggle.textContent).toBe(`Show all achievements (1 of ${String(total)} earned)`);
+    toggle.click();
+    expect(visible()).toBe(total);
+    expect(toggle.textContent).toBe('Show only the chosen badges');
+    toggle.click();
+    expect(visible()).toBe(1);
+  });
 });

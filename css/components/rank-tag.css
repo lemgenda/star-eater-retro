@@ -70,6 +70,51 @@ body[data-style="retro"] .rank-tag {
   }
 }
 
+.rank-icon {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+
+body[data-style="modern"] .rank-icon {
+  height: calc(var(--stripes) * 0.4rem);
+  background: repeating-linear-gradient(var(--tone) 0 62%, transparent 62% 100%) 0 0 / 100% 0.4rem;
+  transform: skewY(-18deg) scaleX(0.75);
+}
+
+body[data-style="retro"] .rank-icon > .rank-sign {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+body[data-style="futuristic"] .rank-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--icon) center / contain no-repeat;
+
+  &[data-rank="rookie"] {
+    --icon: url("../../assets/images/styles/futuristic/hud/hud-elements/rookie-icon.webp");
+  }
+
+  &[data-rank="pilot"] {
+    --icon: url("../../assets/images/styles/futuristic/hud/hud-elements/pilot-icon.webp");
+  }
+
+  &[data-rank="ace"] {
+    --icon: url("../../assets/images/styles/futuristic/hud/hud-elements/ace-icon.webp");
+  }
+
+  &[data-rank="elite"] {
+    --icon: url("../../assets/images/styles/futuristic/hud/hud-elements/elite-icon.webp");
+  }
+
+  &[data-rank="veteran"] {
+    --icon: url("../../assets/images/styles/futuristic/hud/hud-elements/veteran-icon.webp");
+  }
+}
+
 html[data-play="touch"] .topbar-record {
   display: none;
 }

@@ -308,27 +308,21 @@ describe('input', () => {
   });
 
   it('reads the touch stick and buttons', () => {
-    const stick = byId('touch-stick', HTMLElement);
-    stick.setPointerCapture = vi.fn();
-    let updateOrigin: FrameRequestCallback | undefined;
-    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
-      updateOrigin = callback;
-      return 1;
-    });
-    vi.spyOn(stick, 'getBoundingClientRect').mockReturnValue(DOMRect.fromRect({ x: 0, y: 0, width: 120, height: 120 }));
+    const zone = byId('touch-zone', HTMLElement);
+    zone.setPointerCapture = vi.fn();
     const touch = new TouchInput({
-      stick,
+      zone,
+      stick: byId('touch-stick', HTMLElement),
       knob: byId('touch-knob', HTMLElement),
       shield: byId('touch-shield', HTMLButtonElement),
       ion: byId('touch-ion', HTMLButtonElement),
       fire: byId('touch-fire', HTMLButtonElement),
       beam: byId('touch-beam', HTMLButtonElement),
     });
-    updateOrigin?.(0);
     const pointer = (type: string, x: number, y: number): void => {
       const event = new MouseEvent(type, { clientX: x, clientY: y });
       Object.defineProperty(event, 'pointerId', { value: 1 });
-      stick.dispatchEvent(event);
+      zone.dispatchEvent(event);
     };
     pointer('pointerdown', 60, 60);
     pointer('pointermove', 180, 60);

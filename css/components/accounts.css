@@ -62,6 +62,75 @@
   image-rendering: pixelated;
 }
 
+/* The rank in front of the nickname: pilot-tag.ts, colours and stripes in rank-tag.css. */
+.profile-name {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Hangar button and style list; the space below is for the button's tooltip. */
+.profile-look {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-block-end: 1rem;
+}
+
+.profile-look > .field {
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+
+.profile-look > .icon-action,
+.profile-avatar-pick > .icon-action,
+.section-head > .icon-action {
+  margin-block-end: 0;
+}
+
+.profile-pilot {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem 2rem;
+}
+
+.profile-avatar-pick {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.section-head {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#profile-form {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#profile-form .field:not(.field-check) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (hover: hover) {
+  .profile-avatar-pick > .label-beside > .button-label {
+    inset-inline: calc(100% + 0.25rem) auto;
+  }
+}
+
+/* Without hover the label stands under the icon and needs its room. */
+@media (hover: none) {
+  .profile-look > .icon-action,
+  .profile-avatar-pick > .icon-action,
+  .section-head > .icon-action {
+    margin-block-end: 2rem;
+  }
+}
+
 .session-list {
   display: grid;
   gap: 0.5rem;
@@ -125,6 +194,10 @@
   border-radius: 0.5rem;
 }
 
+#staff-tools > .admin-tools {
+  margin-block-end: 1rem;
+}
+
 /* Manual save slots (accounts phase F): one full-width button per slot. */
 .slot-list {
   display: grid;
@@ -162,6 +235,10 @@
   margin: 0 0 0.5rem;
   padding: 0;
   list-style: none;
+}
+
+.badge-toggle {
+  width: 100%;
 }
 
 /* Achievements: framed arcade badge cards, with a clear earned/locked state. */
