@@ -1920,8 +1920,12 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
           failures.push(style + ' background is visible while ' + activeStyle + ' is active');
         }
       }
-      const tiles = [...(active?.querySelectorAll<HTMLElement>(`.${activeStyle}-tile`) ?? [])];
-      if (tiles.length !== 6) failures.push(activeStyle + ' must render exactly six background tile cells; found ' + String(tiles.length));
+      // Modern keeps the pictures of all six cells in one element per layer.
+      const kind = activeStyle === 'modern' ? 'layer' : 'tile';
+      const tiles = activeStyle === 'modern' ? (active === null ? [] : [active]) : [...(active?.querySelectorAll<HTMLElement>(`.${activeStyle}-tile`) ?? [])];
+      const basePictures = [...(active?.querySelectorAll<HTMLElement>(`.${activeStyle}-${kind}-base`) ?? [])]
+        .reduce((sum, element) => sum + [...getComputedStyle(element).backgroundImage.matchAll(/url\(/gu)].length, 0);
+      if (basePictures !== 6) failures.push(activeStyle + ' must render exactly six background base pictures; found ' + String(basePictures));
       const layerClasses = ['base', 'stars', 'gas', 'galaxy', 'object'] as const;
       const urls = new Set<string>();
       let gasCount = 0;
@@ -1929,7 +1933,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       let objectCount = 0;
       for (const [index, tile] of tiles.entries()) {
         for (const layer of layerClasses) {
-          const element = tile.querySelector<HTMLElement>(`.${activeStyle}-tile-${layer}`);
+          const element = tile.querySelector<HTMLElement>(`.${activeStyle}-${kind}-${layer}`);
           if (element === null) {
             failures.push(activeStyle + ' tile ' + String(index + 1) + ' is missing ' + layer);
             continue;
@@ -1971,7 +1975,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       root.style.setProperty('--px', '0.4');
       root.style.setProperty('--py', '0.3');
       const matrixFor = (layer: string): DOMMatrixReadOnly | null => {
-        const elements = active?.querySelectorAll<HTMLElement>('.' + activeStyle + '-tile-' + layer) ?? [];
+        const elements = active?.querySelectorAll<HTMLElement>(`.${activeStyle}-${kind}-${layer}`) ?? [];
         const element = [...elements].find((candidate) =>
           !candidate.hidden && getComputedStyle(candidate).display !== 'none',
         );
@@ -1998,7 +2002,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
 
       document.body.classList.add('reduced-motion');
       const reduced = ['stars', 'gas', 'galaxy', 'object'].map((layer) => {
-        const element = active?.querySelector<HTMLElement>(`.${activeStyle}-tile-${layer}`);
+        const element = active?.querySelector<HTMLElement>(`.${activeStyle}-${kind}-${layer}`);
         return element === null || element === undefined || element.hidden
           ? true
           : getComputedStyle(element).transform === 'none';

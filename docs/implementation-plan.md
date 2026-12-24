@@ -141,6 +141,9 @@ beams since v0.69.0.
       four beams, old canvas and new layer both run at 60 frames a second on
       the same computer when it is idle; the page needs 7.8 to 11.6 ms against
       11.2 to 14.6 ms a frame. Played fights peak at 35 objects, shots included.
+- [x] The background shows its pictures whole, without a line across the arena
+      (v0.69.2, asked for by the owner). On a 1920 px screen the graphics card
+      needs 15 to 21 ms a frame instead of 30 to 36 ms, measured in turns.
 - [ ] The owner accepts the player's beam in Modern: enemy shots inside it are a
       little less bright than before.
 - [ ] Remaining effects, including explosions.

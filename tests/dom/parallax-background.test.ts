@@ -10,6 +10,13 @@ import { describe, expect, it, vi } from 'vitest';
 import type { World } from '../../js/modules/world/types.ts';
 import { Parallax } from '../../js/modules/ui/parallax.ts';
 
+/** The pictures of one layer of Modern with their places. */
+function pictures(root: HTMLElement, layer: string): { url: string; at: string }[] {
+  const style = root.querySelector<HTMLElement>(`.modern-layer-${layer}`)?.style;
+  const places = style?.backgroundPosition.split(', ') ?? [];
+  return [...(style?.backgroundImage ?? '').matchAll(/url\("?([^")]+)"?\)/gu)].map((match, index) => ({ url: match[1] ?? '', at: places[index] ?? '' }));
+}
+
 describe('Futuristic parallax compositor', () => {
   it('creates six base/stars/gas/galaxy tile cells', () => {
     const root = document.createElement('div');
@@ -37,19 +44,18 @@ describe('Futuristic parallax compositor', () => {
     delete document.body.dataset['style'];
   });
 
-  it('provides six Modern WebP tile cells alongside the Retro tile compositor', () => {
-    document.body.dataset['style'] = 'modern';
+  it('holds the six cells of Modern in five layers, every picture whole', () => {
     const root = document.createElement('div');
-    const parallax = new Parallax(root);
-    expect(root.querySelectorAll('.modern-tile')).toHaveLength(6);
-    expect(root.querySelectorAll('.modern-tile-base')).toHaveLength(6);
-    expect(root.querySelectorAll('.modern-tile-stars')).toHaveLength(6);
-    expect(root.querySelectorAll('.modern-tile-gas')).toHaveLength(6);
-    expect(root.querySelectorAll('.modern-tile-galaxy')).toHaveLength(6);
-    expect(root.querySelectorAll('.modern-tile-object')).toHaveLength(6);
-    expect(root.querySelector('.star-layer-far')).toBeNull();
-    expect(parallax).toBeInstanceOf(Parallax);
-    delete document.body.dataset['style'];
+    new Parallax(root);
+    expect([...root.querySelectorAll('.modern-background > *')].map((element) => element.className.split('-').at(-1))).toEqual(['base', 'stars', 'gas', 'galaxy', 'object']);
+    const base = pictures(root, 'base');
+    expect(new Set(base.map(({ url }) => url)).size).toBe(6);
+    expect(base.map(({ at }) => at)).toEqual(['8% 0%', '50% 0%', '92% 0%', '8% 100%', '50% 100%', '92% 100%']);
+    expect(pictures(root, 'stars')).toHaveLength(2);
+    // A cropped picture ends in a straight line across the arena.
+    const rules = readFileSync(join(process.cwd(), 'css/components/starfield.css'), 'utf8').split('}').filter((rule) => rule.includes('\n.modern-'));
+    expect(rules.length).toBeGreaterThan(5);
+    for (const rule of rules) expect(rule).not.toMatch(/background-size: (cover|100%)|mask/u);
   });
 
   it('guarantees visible gas, galaxy and object layers in Retro and Modern even when random picks omit every cell', () => {
@@ -60,7 +66,7 @@ describe('Futuristic parallax compositor', () => {
         const root = document.createElement('div');
         new Parallax(root);
         for (const layer of ['gas', 'galaxy', 'object'] as const) {
-          const visible = [...root.querySelectorAll<HTMLElement>(`.${style}-tile-${layer}`)]
+          const visible = style === 'modern' ? pictures(root, layer) : [...root.querySelectorAll<HTMLElement>(`.${style}-tile-${layer}`)]
             .filter((element) => !element.hidden);
           expect(visible.length, `${style} should retain at least one visible ${layer} cell`).toBeGreaterThan(0);
         }
@@ -74,7 +80,7 @@ describe('Futuristic parallax compositor', () => {
   it('draws one whole transparent sprite per object cell in every style', () => {
     const root = document.createElement('div');
     new Parallax(root);
-    for (const style of ['retro', 'modern', 'futuristic'] as const) {
+    for (const style of ['retro', 'futuristic'] as const) {
       const shown = [...root.querySelectorAll<HTMLElement>(`.${style}-tile-object`)].filter((element) => !element.hidden);
       expect(shown.length, style).toBeGreaterThan(0);
       for (const element of shown) {
@@ -86,8 +92,17 @@ describe('Futuristic parallax compositor', () => {
         }
       }
     }
+    const objects = pictures(root, 'object');
+    expect(objects).toHaveLength(pictures(root, 'galaxy').length);
+    for (const { url, at } of objects) {
+      expect(url).toMatch(/styles\/modern\/background\/spawnable-objects\/[a-z-]+\.webp/u);
+      for (const percent of at.split(' ').map((part) => Number.parseFloat(part))) {
+        expect(percent).toBeGreaterThanOrEqual(5);
+        expect(percent).toBeLessThanOrEqual(95);
+      }
+    }
     const starfield = readFileSync(join(process.cwd(), 'css/components/starfield.css'), 'utf8');
-    expect(starfield.match(/background-size: auto 50%;/gu)).toHaveLength(3);
+    expect(starfield.match(/background-size: auto 50%;/gu)).toHaveLength(2);
     expect(starfield).not.toContain('300% 300%');
   });
 

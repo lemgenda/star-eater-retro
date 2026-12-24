@@ -36,6 +36,24 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.69.2] - 2026-12-24
+
+#### Bug Fixes & Pathologies (v0.69.2)
+
+- **[PATHOLOGY-NEW] Straight Line Across the Modern Background**
+  - **Symptom**: in Modern, planets, ships and stars of the background ended in
+    a straight line across the middle of the arena.
+  - **Root Cause**: each of the six tiles in `css/components/starfield.css`
+    stretched a square picture over a wide cell and cropped its top and bottom.
+    The space pictures have planets and ships painted into them.
+  - **Remediation**: `js/modules/ui/modern-background.ts` holds the pictures of
+    all six cells in one element per layer, whole and blended by their lighter
+    parts. The browser moves 5 layers instead of up to 30. The random helpers
+    moved to `js/modules/ui/random-pick.ts`.
+  - **Verification**: `tests/dom/parallax-background.test.ts` (`holds the six
+    cells of Modern in five layers, every picture whole`) and the background
+    audit in `scripts/validate-browser.ts`.
+
 ### [v0.69.1] - 2026-12-24
 
 #### Bug Fixes & Pathologies (v0.69.1)
