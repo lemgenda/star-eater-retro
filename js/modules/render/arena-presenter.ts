@@ -2,11 +2,11 @@
  * The arena layer: hazards, enemy and boss beams, and radar warnings.
  * Colour is never the only cue: telegraphs are dashed and hatched.
  */
-import { beamEnd, isBeamLive, isHazardLive } from '../combat/spawn.ts';
+import { isBeamLive, isHazardLive } from '../combat/spawn.ts';
 import type { BeamState, HazardState, World } from '../world/types.ts';
+import { enemyBeamStrokes } from './beam-strokes.ts';
 import { drawBeamArt } from './futuristic-beam-art.ts';
 import { BossArt, drawBossBeam } from './futuristic-boss-art.ts';
-import { enemyFireColour } from './enemy-fire-colours.ts';
 import { arenaFont, DANGER, type DrawFrame, type Presenter, TELEGRAPH } from './presenter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
@@ -106,32 +106,19 @@ function hazard(ctx: CanvasRenderingContext2D, hz: HazardState, world: World, pi
 }
 
 function beam(ctx: CanvasRenderingContext2D, b: BeamState, sprites: SpriteCache, santa: boolean): void {
-  if (b.dead) return;
-  const end = beamEnd(b);
-  const live = isBeamLive(b);
-  if (live && sprites.style === 'futuristic' && (drawBeamArt(ctx, sprites, b) || drawBossBeam(ctx, sprites, b))) return;
+  if (sprites.style === 'futuristic' && !b.dead && isBeamLive(b) && (drawBeamArt(ctx, sprites, b) || drawBossBeam(ctx, sprites, b))) return;
   ctx.save();
   ctx.lineCap = 'round';
-  if (live) {
-    ctx.strokeStyle = b.kind === 'cosmicRay' ? '#c77dff' : enemyFireColour(DANGER, santa);
-    ctx.lineWidth = b.width + 6;
-    ctx.globalAlpha = 0.35;
+  for (const stroke of enemyBeamStrokes(b, santa)) {
+    ctx.strokeStyle = stroke.color;
+    ctx.lineWidth = stroke.width;
+    ctx.globalAlpha = stroke.opacity;
+    if (stroke.dash !== undefined) ctx.setLineDash([...stroke.dash]);
     ctx.beginPath();
-    ctx.moveTo(b.origin.x, b.origin.y);
-    ctx.lineTo(end.x, end.y);
+    ctx.moveTo(stroke.from.x, stroke.from.y);
+    ctx.lineTo(stroke.to.x, stroke.to.y);
     ctx.stroke();
-    ctx.globalAlpha = 1;
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = Math.max(2, b.width / 2);
-  } else {
-    ctx.strokeStyle = TELEGRAPH;
-    ctx.lineWidth = 2;
-    ctx.setLineDash([12, 10]);
   }
-  ctx.beginPath();
-  ctx.moveTo(b.origin.x, b.origin.y);
-  ctx.lineTo(end.x, end.y);
-  ctx.stroke();
   ctx.restore();
 }
 
@@ -156,12 +143,14 @@ function radar(f: DrawFrame, world: World): void {
 export class ArenaPresenter implements Presenter {
   readonly #sprites: SpriteCache;
   readonly #santa: () => boolean;
+  readonly #inPage: () => boolean;
   readonly #bossArt: BossArt;
 
-  /** `santa` says whether the player flies the Santa ship, whose red beam enemy beams must not match. */
-  constructor(sprites: SpriteCache, santa: () => boolean = () => false) {
+  /** `santa` says whether the player flies the Santa ship, whose red beam enemy beams must not match; `inPage` that Modern shows the beams as page elements. */
+  constructor(sprites: SpriteCache, santa: () => boolean = () => false, inPage: () => boolean = () => false) {
     this.#sprites = sprites;
     this.#santa = santa;
+    this.#inPage = inPage;
     this.#bossArt = new BossArt(sprites);
   }
 
@@ -174,7 +163,7 @@ export class ArenaPresenter implements Presenter {
     if (pictures) this.#bossArt.begin(f, world);
     for (const hz of world.hazards) hazard(f.ctx, hz, world, pictures && this.#bossArt.hazard(f, hz));
     const santa = this.#santa();
-    for (const b of world.beams) beam(f.ctx, b, this.#sprites, santa);
+    if (!this.#inPage()) for (const b of world.beams) beam(f.ctx, b, this.#sprites, santa);
     radar(f, world);
   }
 }

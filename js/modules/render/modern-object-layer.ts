@@ -1,12 +1,12 @@
 /**
- * Collectables, enemies, bosses and boss wrecks of Modern as SVG pictures in the page, not
- * on the canvas (style contract, section 1). Each object keeps one element for
- * its life and only its transform changes per frame, which the browser moves
- * without painting again. The layer lies between two canvases: hazards and
- * cues below it, fire and the player's ship above it. This module and its art
+ * Collectables, enemies, bosses, boss wrecks and fire of Modern as SVG in the
+ * page, not on the canvas (style contract, section 1). Each object keeps one
+ * element for its life and only its transform changes per frame, which the
+ * browser moves without painting again. The layer lies between two canvases:
+ * hazards and cues below it, the player's ship above it. This module and its art
  * are their own file, which `renderer.ts` loads when Modern is first shown.
  */
-import type { Vec2 } from '../core/vec2.ts';
+import type { ShipLook } from '../accounts/ship-look.ts';
 import type { World } from '../world/types.ts';
 import { bossDef } from '../config/game-config.ts';
 import { bossColour, bossDrawPos, HeadingTracker, wreckPose } from './boss-presenter.ts';
@@ -14,22 +14,12 @@ import { COLLECTABLE_COLORS, collectableMotion, isBlinkedOut, phaseOf } from './
 import type { Wreck } from './effects.ts';
 import { enemyColour } from './entity-presenter.ts';
 import { objectPicture } from './modern-object-art.ts';
+import { ModernBeamLines } from './modern-beam-lines.ts';
+import { enemyBeams, PlayerBeams, shotViews } from './modern-fire-views.ts';
+import type { ObjectView } from './modern-object-view.ts';
 import type { DrawFrame } from './presenter.ts';
 
-type Pictures = (id: string, color: string) => string | null;
-
-interface ObjectView {
-  readonly key: string;
-  readonly sprite: string;
-  readonly color: string;
-  readonly at: Vec2;
-  readonly size: number;
-  readonly angle: number;
-  readonly scale?: number;
-  readonly opacity?: number;
-  readonly pips?: number;
-  readonly twinkle?: number;
-}
+type Pictures = (id: string, color: string | null) => string | null;
 
 /** The elements of one object, side by side: a picture that turned inside a moving box would be painted again every frame. */
 interface ObjectNode {
@@ -54,21 +44,28 @@ export class ModernObjectLayer {
   readonly #pictures: Pictures;
   readonly #nodes = new Map<string, ObjectNode>();
   readonly #headings = new HeadingTracker();
+  readonly #look: () => ShipLook;
+  readonly #under: ModernBeamLines;
+  readonly #over: ModernBeamLines;
+  readonly #playerBeams = new PlayerBeams();
   #unit = 0;
 
   /** `before` is the canvas the objects lie under. */
-  constructor(before: HTMLCanvasElement, pictures: Pictures = objectPicture) {
+  constructor(before: HTMLCanvasElement, look: () => ShipLook, pictures: Pictures = objectPicture) {
     this.#pictures = pictures;
     this.#host = before.ownerDocument.createElement('div');
     this.#host.className = 'modern-object-layer';
     this.#host.setAttribute('aria-hidden', 'true');
+    this.#look = look;
+    this.#under = new ModernBeamLines(this.#host, 'under');
+    this.#over = new ModernBeamLines(this.#host, 'over');
     before.before(this.#host);
   }
 
   clear(): void {
-    if (this.#nodes.size === 0) return;
+    for (const beams of [this.#under, this.#over]) beams.render([], NOWHERE);
+    for (const node of this.#nodes.values()) remove(node);
     this.#nodes.clear();
-    this.#host.replaceChildren();
     this.#headings.clear();
   }
 
@@ -83,8 +80,11 @@ export class ModernObjectLayer {
       this.#unit = place.scale;
       this.#host.style.setProperty('--arena-unit', `${place.scale.toFixed(4)}px`);
     }
+    const look = this.#look();
+    this.#under.render(enemyBeams(world, look), place);
+    this.#over.render(this.#playerBeams.strokes(f, world, look), place);
     const seen = new Set<string>();
-    for (const view of [...collectables(f, world), ...enemies(f, world), ...this.#bosses(f, world), ...wreckViews(f, world, wrecks)]) {
+    for (const view of [...collectables(f, world), ...enemies(f, world), ...this.#bosses(f, world), ...wreckViews(f, world, wrecks), ...eyes(world), ...shotViews(f, world, look)]) {
       const src = this.#pictures(view.sprite, view.color);
       if (src === null) continue;
       seen.add(view.key);
@@ -92,7 +92,7 @@ export class ModernObjectLayer {
     }
     for (const [key, node] of this.#nodes) {
       if (seen.has(key)) continue;
-      for (const element of [node.picture, node.pips, node.glint]) element?.remove();
+      remove(node);
       this.#nodes.delete(key);
     }
   }
@@ -129,7 +129,7 @@ export class ModernObjectLayer {
     const y = place.y + view.at.y * place.scale;
     const scale = view.scale ?? 1;
     const opacity = view.opacity ?? 1;
-    node.picture.style.transform = `${move(x - size / 2, y - size / 2)} rotate(${view.angle.toFixed(4)}rad) scale(${scale.toFixed(3)})`;
+    node.picture.style.transform = `${move(x - size * (view.pivot?.x ?? 0.5), y - size * (view.pivot?.y ?? 0.5))} rotate(${view.angle.toFixed(4)}rad) scale(${scale.toFixed(3)})`;
     if (node.opacity !== opacity) {
       node.opacity = opacity;
       node.picture.style.opacity = String(opacity);
@@ -170,6 +170,8 @@ export class ModernObjectLayer {
     };
     const picture = image('modern-object');
     picture.dataset['object'] = view.key;
+    if (view.depth !== undefined) picture.dataset['depth'] = view.depth;
+    if (view.pivot !== undefined) picture.style.transformOrigin = `${(view.pivot.x * 100).toFixed(2)}% ${(view.pivot.y * 100).toFixed(2)}%`;
     const count = view.pips ?? 0;
     const pips = count > 0 ? image('modern-pips') : null;
     if (pips !== null) {
@@ -181,6 +183,12 @@ export class ModernObjectLayer {
     return node;
   }
 }
+
+const remove = (node: ObjectNode): void => {
+  for (const element of [node.picture, node.pips, node.glint]) element?.remove();
+};
+
+const NOWHERE: ArenaPlace = { scale: 1, x: 0, y: 0 };
 
 const move = (x: number, y: number): string => `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
 
@@ -203,6 +211,9 @@ function wreckViews(f: DrawFrame, world: World, wrecks: readonly Wreck[]): Objec
     return { key: `wreck-${w.boss}-${w.x.toFixed(1)}-${w.y.toFixed(1)}`, sprite: def.sprite, ...wreckPose(w, def.color, f.reducedMotion) };
   });
 }
+
+const eyes = (world: World): ObjectView[] =>
+  world.eyes.filter((eye) => !eye.dead).map((eye) => ({ key: `eye-${String(eye.id)}`, sprite: 'boss-eye', color: null, at: eye.pos, size: 32, angle: 0, depth: 'eye' }));
 
 function collectables(f: DrawFrame, world: World): ObjectView[] {
   const { kinds, blinkLast } = world.config.rules.collectables;

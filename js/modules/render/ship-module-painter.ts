@@ -121,6 +121,27 @@ export interface BeamVisualSegment {
   readonly opacity?: number;
 }
 
+/** One line of a beam, in arena units. */
+export interface Stroke {
+  readonly from: Vec2;
+  readonly to: Vec2;
+  readonly color: string;
+  readonly width: number;
+  readonly opacity: number;
+  readonly dash?: readonly number[];
+}
+
+/** A beam of the player in the smooth styles: a glow, the colour and a light core. */
+export function playerBeamStrokes(segment: BeamVisualSegment, tint: string | null): Stroke[] {
+  const glow = weaponGlow(tint, 'beam');
+  const line = { from: segment.from, to: segment.to, opacity: segment.opacity ?? 1 };
+  return [
+    { ...line, color: withAlpha(glow, 0.45), width: segment.width + 8 },
+    { ...line, color: withAlpha(glow, 0.9), width: segment.width },
+    { ...line, color: BEAM_CORE, width: Math.max(2, segment.width / 3) },
+  ];
+}
+
 /** Shared Nose Beam / Dual Laser visual treatment used by production and the sandbox. */
 export function drawBeamSegment(
   ctx: CanvasRenderingContext2D,
@@ -128,7 +149,6 @@ export function drawBeamSegment(
   tint: string | null,
   style: VisualStyleId,
 ): void {
-  const glow = weaponGlow(tint, 'beam');
   ctx.save();
   ctx.globalAlpha *= segment.opacity ?? 1;
   ctx.globalCompositeOperation = style === 'retro' ? 'source-over' : 'lighter';
@@ -137,19 +157,15 @@ export function drawBeamSegment(
   ctx.moveTo(segment.from.x, segment.from.y);
   ctx.lineTo(segment.to.x, segment.to.y);
   if (style === 'retro') {
-    ctx.strokeStyle = glow;
+    ctx.strokeStyle = weaponGlow(tint, 'beam');
     ctx.lineWidth = Math.max(2, Math.round(segment.width / 2) * 2);
     ctx.stroke();
   } else {
-    ctx.strokeStyle = withAlpha(glow, 0.45);
-    ctx.lineWidth = segment.width + 8;
-    ctx.stroke();
-    ctx.strokeStyle = withAlpha(glow, 0.9);
-    ctx.lineWidth = segment.width;
-    ctx.stroke();
-    ctx.strokeStyle = BEAM_CORE;
-    ctx.lineWidth = Math.max(2, segment.width / 3);
-    ctx.stroke();
+    for (const stroke of playerBeamStrokes(segment, tint)) {
+      ctx.strokeStyle = stroke.color;
+      ctx.lineWidth = stroke.width;
+      ctx.stroke();
+    }
   }
   ctx.restore();
 }

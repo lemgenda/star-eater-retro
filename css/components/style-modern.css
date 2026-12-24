@@ -59,6 +59,33 @@ body[data-style="modern"] .button-primary {
   object-fit: contain;
 }
 
+.modern-object[data-depth="eye"] {
+  z-index: 1;
+}
+
+.modern-object[data-depth="fire"] {
+  z-index: 2;
+}
+
+/* Beams: those of the enemies under every object, those of the player over them. */
+.modern-beams {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+}
+
+.modern-beams-under {
+  z-index: -1;
+}
+
+/* The player's beam adds its light to what it crosses, so enemy fire stays visible in it. */
+.modern-beams-over,
+.modern-beams-over line {
+  mix-blend-mode: screen;
+}
+
 /* White squares under an enemy, 6 arena units apart. */
 .modern-pips {
   width: calc(var(--pips) * 6 * var(--arena-unit));
