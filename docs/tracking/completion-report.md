@@ -1,7 +1,7 @@
 # Completion Report
 
 The state of the project on the way to a production release: milestones,
-evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.67.0.
+evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.68.0.
 
 This report sums up. The open work itself is listed in
 `docs/implementation-plan.md`, and the style contract is in
@@ -29,8 +29,10 @@ support one.
   projectiles are pixel bitmaps; v0.63.0 paints the whole HUD in pixels. Open:
   the sandbox telemetry is a DOM overlay.
 - **Modern:** v0.60.0 gives projectiles and collectables SVG icons, drawn into
-  the canvas, and v0.63.0 rebuilds the HUD in SVG and CSS. Ship modules, beams
-  and enemies are still painted on canvas. The contract asks for SVG or CSS.
+  the canvas, and v0.63.0 rebuilds the HUD in SVG and CSS. Since v0.68.0
+  collectables, enemies, bosses and wrecks are SVG pictures in the page. Ship
+  modules, fire, explosions and glows are still painted on canvas. The contract
+  asks for SVG or CSS.
 - **Futuristic:** v0.55.0 adds the prepared-image HUD and dialogs, 23
   collectables and four boss projectiles; v0.56.0 adds explosions; v0.57.0 adds
   animated projectiles with hits and enemy beams, and repairs 127 images;
@@ -40,7 +42,7 @@ support one.
   draws the boss attacks with their prepared art. Open: a matching sandbox HUD.
 - **All styles:** the state matrix of game against sandbox is not complete.
 
-## 3. Validation evidence for v0.67.0
+## 3. Validation evidence for v0.68.0
 
 Run on 2026-12-24 on Windows, gate by gate and not as one `validate:all`
 command.
@@ -49,25 +51,27 @@ command.
 | -------------------------------------- | ----------------------------------- |
 | `npm audit`                            | 0 vulnerabilities                   |
 | Types, ESLint, knip, stylelint, HTML   | No errors, no warnings              |
-| `test:coverage`                        | 1,502 passed; 92.84 % lines         |
+| `test:coverage`                        | 1,511 passed; 92.95 % lines         |
 | `lint:md`                              | No issues                           |
 | `build`                                | No code warnings; a timing notice   |
 | `validate:w3c`                         | No errors                           |
 | `validate:browser`                     | 28 of 28 scenarios, 0 problems      |
 
-- **Test load:** the result is from a run with `VITEST_MAX_WORKERS=3` on a
-  computer whose processor other programs kept at 100 %. Two runs before it
-  failed on one drawing test that played seven levels within 5 s. It is now one
-  test per level with the same checks. No limit was raised.
-- **Bundle size:** the main script is 497 kB; with accounts it is 547 kB, so
-  that build shows Vite's size notice. The next large feature should be loaded
-  on demand.
+- **Test load:** with `VITEST_MAX_WORKERS=3`, on a computer that other programs
+  keep busy. In two earlier full runs the bot fight of level 75 passed its 240 s
+  (86 s alone), and in one the browser gate had two boss fights at 3 frames a
+  second. Each passed when run by itself; the results above are from those runs.
+- **Bundle size:** the main script is 498 kB; with accounts it is 541 kB, so
+  that build shows Vite's size notice. Modern's objects and the staff tools are
+  loaded on demand.
 - **Visual review by the agent:** Futuristic HUD, dialogs and gameplay at 1280,
   768, 390 and 320 px, with Modern and Retro checked for side effects. Touch
   play and the folded windows in all styles at 844 x 390, 667 x 375, 390 x 844,
   320 x 700 and 1024 x 768 in an emulated phone. No real device was used. The
   way into Survival as a guest and as a new player (v0.67.0) at 1280, 844 x 390
-  and 320 px, in Retro, with a stand-in for the Worker.
+  and 320 px, in Retro, with a stand-in for the Worker. Every enemy, collectable
+  and two bosses in Modern, old canvas against new pictures, at 1280 and
+  844 x 390 (v0.68.0).
 - **Owner review:** the owner accepted the Futuristic campaign HUD and the
   Endless HUD, the controls and HUD on phones, and the Futuristic boss attacks
   with the light behind the bosses. Dialogs, gameplay and the

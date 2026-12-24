@@ -102,6 +102,8 @@
     }
 
     .arena-canvas,
+    .modern-under-canvas,
+    .modern-object-layer,
     .modern-effects-layer {
       position: absolute;
       inset: var(--field-top) 0 auto;

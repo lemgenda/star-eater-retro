@@ -1559,7 +1559,9 @@ async function paintedBy(page: Page): Promise<{ painters: Record<string, string>
       };
       const frame = (): { canvas: string; svg: string } => {
         api.render();
-        return { canvas: arena.toDataURL(), svg: svg.innerHTML };
+        // In Modern the scene lies on two canvases with the objects between them.
+        const under = document.querySelector<HTMLCanvasElement>('.modern-under-canvas:not([hidden])');
+        return { canvas: arena.toDataURL() + (under?.toDataURL() ?? ''), svg: svg.innerHTML + (document.querySelector('.modern-object-layer')?.innerHTML ?? '') };
       };
       const home = { ...boss().pos };
       clear();
@@ -1732,11 +1734,13 @@ async function stage1(browser: Browser, page: Page, origin: string, locale: stri
   await resumeStage1Run(page);
   const wreck = await page.evaluate(async () => {
     const api = (window as unknown as StageWindow).__STAR_EATER_TEST__;
-    const read = (): { x: number; y: number; width: number; transform: string | null } | null => {
-      const image = document.querySelector('.modern-effects-layer image');
-      if (image === null) return null;
-      const width = Number(image.getAttribute('width'));
-      return { x: Number(image.getAttribute('x')) + width / 2, y: Number(image.getAttribute('y')) + width / 2, width, transform: image.getAttribute('transform') };
+    const read = (): { x: number; y: number; width: number; transform: string } | null => {
+      const box = document.querySelector<HTMLElement>('.modern-object[data-object^="wreck-"]');
+      if (box === null) return null;
+      const width = Number.parseFloat(box.style.width);
+      // The picture is moved to its corner, then turned about its middle.
+      const { m41, m42 } = new DOMMatrixReadOnly(box.style.transform);
+      return { x: m41 + width / 2, y: m42 + width / 2, width, transform: box.style.transform };
     };
     api.applyWreckFixture();
     const first = read();
@@ -1750,8 +1754,9 @@ async function stage1(browser: Browser, page: Page, origin: string, locale: stri
   });
   record(
     'Reduced motion keeps the Modern wreck stationary',
-    wreck.first !== null && wreck.latest !== null && wreck.latest.transform === '' &&
-      Math.abs(wreck.first.x - wreck.latest.x) < 0.01 && Math.abs(wreck.first.y - wreck.latest.y) < 0.01,
+    wreck.first !== null && wreck.latest !== null && wreck.latest.transform.includes('rotate(0rad)') &&
+      // Place and size are written in hundredths of a pixel, so the middle can round by one of them.
+      Math.abs(wreck.first.x - wreck.latest.x) < 0.02 && Math.abs(wreck.first.y - wreck.latest.y) < 0.02,
     await shoot(page, 'reduced-motion-wreck'),
     wreck,
   );

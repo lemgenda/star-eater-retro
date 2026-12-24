@@ -8,6 +8,8 @@ import { createBoss } from '../../js/modules/bosses/boss-system.ts';
 import { bossDef } from '../../js/modules/config/game-config.ts';
 import type { BossState, World } from '../../js/modules/world/types.ts';
 import { Effects } from '../../js/modules/render/effects.ts';
+// Loaded up front, so no test waits for its import.
+import '../../js/modules/render/modern-object-layer.ts';
 import { ModernEffectsLayer } from '../../js/modules/render/modern-effects-layer.ts';
 import { Renderer } from '../../js/modules/render/renderer.ts';
 import { RetroHudLayer } from '../../js/modules/render/retro-hud-layer.ts';
@@ -42,9 +44,8 @@ describe('Modern effects layer', () => {
   it('renders SVG cues and effects, clears hidden worlds, and disposes safely', () => {
     installCanvas();
     const canvas = byId('arena', HTMLCanvasElement);
-    const cache = sprites();
     const effects = new Effects();
-    const layer = new ModernEffectsLayer(canvas, cache, look);
+    const layer = new ModernEffectsLayer(canvas, look);
     const world = newWorld();
     effects.ring({ x: 120, y: 180 }, '#ffffff', 5, 40, 1);
     effects.popup({ x: 140, y: 200 }, '+10');
@@ -68,14 +69,13 @@ describe('Modern effects layer', () => {
 
   it('converts hit events into presentation effects without changing world state', () => {
     installCanvas();
-    const cache = sprites();
     const world = newWorld();
     const effects = new Effects();
     const disconnect = effects.connect(world.events, () => world.player.pos);
     world.events.emit('player:hit', { livesLeft: world.player.lives, source: 'projectile', hullDestroyed: false });
     expect(effects.hitTint).toBe(1);
     expect(effects.particles.length).toBeGreaterThan(0);
-    const layer = new ModernEffectsLayer(byId('arena', HTMLCanvasElement), cache, look);
+    const layer = new ModernEffectsLayer(byId('arena', HTMLCanvasElement), look);
     layer.render(world, effects, 1280, 720, 1, true);
     expect(document.querySelector('.modern-effects-layer rect[fill="#ff283c"]')).not.toBeNull();
     disconnect();
@@ -87,7 +87,7 @@ describe('Modern effects layer', () => {
     installCss('style-modern.css', 'cutscene.css', 'hud-cues.css');
     document.body.dataset['style'] = 'modern';
     const canvas = byId('arena', HTMLCanvasElement);
-    const layer = new ModernEffectsLayer(canvas, sprites(), look);
+    const layer = new ModernEffectsLayer(canvas, look);
     const world = newWorld();
     const effects = new Effects();
     effects.hitTint = 1;
@@ -153,8 +153,14 @@ describe('world effect ownership', () => {
         const frame = (): { canvas: string[]; svg: number } => {
           recording.calls.length = 0;
           renderer.render(world, 1, 0);
-          return { canvas: [...recording.calls], svg: svg?.childElementCount ?? 0 };
+          return { canvas: [...recording.calls], svg: (svg?.childElementCount ?? 0) + document.querySelectorAll('.modern-object').length };
         };
+        if (style === 'modern') {
+          await vi.waitFor(() => {
+            frame();
+            expect(document.querySelector<HTMLElement>('.modern-under-canvas')?.hidden).toBe(false);
+          });
+        }
         const plain = frame();
         turnOn(world, boss, effects);
         const shown = frame();
@@ -279,24 +285,26 @@ describe('renderer style transitions', () => {
     const canvas = byId('arena', HTMLCanvasElement);
     const cache = sprites();
     await cache.load('modern');
-    const wreckSprite = document.createElement('canvas');
-    vi.spyOn(wreckSprite, 'toDataURL').mockReturnValue('data:image/png;base64,AA==');
-    vi.spyOn(cache, 'get').mockReturnValue(wreckSprite);
+    const raster = vi.spyOn(HTMLCanvasElement.prototype, 'toDataURL');
     const effects = new Effects();
     effects.bossDeath('theMachine', { x: 300, y: 240 }, 80);
     effects.ring({ x: 120, y: 180 }, '#fff', 5, 40, 1);
     const renderer = new Renderer(canvas, cache, effects, look);
-    renderer.render(newWorld(), 1, 0);
-    const wreck = document.querySelector<SVGImageElement>('.modern-effects-layer image');
-    expect(wreck).not.toBeNull();
-    expect(wreck?.getAttribute('transform')).toContain('rotate(');
+    const wreck = (): HTMLImageElement | null => document.querySelector<HTMLImageElement>('[data-object^="wreck-theMachine"]');
+    await vi.waitFor(() => {
+      renderer.render(newWorld(), 1, 0.01);
+      expect(wreck()).not.toBeNull();
+    });
+    expect(wreck()?.src).toMatch(/^data:image\/svg/u);
+    expect(wreck()?.style.transform).not.toContain('rotate(0.0000rad)');
     expect(document.querySelector('.modern-effects-layer circle')).not.toBeNull();
     renderer.reducedMotion = true;
     renderer.render(newWorld(), 1, 0);
-    expect(document.querySelector('.modern-effects-layer image')?.getAttribute('transform')).toBe('');
+    expect(wreck()?.style.transform).toContain('rotate(0.0000rad)');
+    expect(raster).not.toHaveBeenCalled();
     renderer.dispose();
     renderer.dispose();
-    expect(document.querySelector('.modern-effects-layer')).toBeNull();
+    expect(document.querySelector('.modern-effects-layer, .modern-object-layer, .modern-under-canvas')).toBeNull();
     expect(document.querySelector('.retro-hud-layer')).toBeNull();
   });
 

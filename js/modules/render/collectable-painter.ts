@@ -85,6 +85,9 @@ export function collectableMotion(kind: CollectableKind, age: number, phase: num
   return { dx: 0, dy, scale: pop, rotate: Math.sin(age * 1.5 + phase) * 0.22, glow, twinkle, ring: null };
 }
 
+/** Blinks in its last seconds: true while it is off. */
+export const isBlinkedOut = (item: Pick<CollectableState, 'life'>, last: number, time: number): boolean => item.life < last && Math.floor(time * 4) % 2 === 0;
+
 /** The middle nearest to `at` that puts a picture of `pixels` on whole grid cells. */
 const onGrid = (at: number, pixels: number, grid: number): number => (Math.round(at / grid - pixels / 2) + pixels / 2) * grid;
 
@@ -95,7 +98,8 @@ export class CollectablePainter {
     this.#sprites = sprites;
   }
 
-  draw(ctx: CanvasRenderingContext2D, item: CollectableState, radius: number, sprite: string, reduced: boolean): void {
+  /** `glowOnly`: the picture itself is a page element. */
+  draw(ctx: CanvasRenderingContext2D, item: CollectableState, radius: number, sprite: string, reduced: boolean, glowOnly = false): void {
     const color = COLLECTABLE_COLORS[item.kind];
     const m = collectableMotion(item.kind, item.age, phaseOf(item.id), reduced);
     const size = radius * 2.4;
@@ -122,6 +126,7 @@ export class CollectablePainter {
       ctx.stroke();
     }
     ctx.restore();
+    if (glowOnly) return;
     ctx.save();
     ctx.globalAlpha = fade;
     const image = this.#sprites.get(sprite, color, size);

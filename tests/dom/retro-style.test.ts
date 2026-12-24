@@ -108,7 +108,7 @@ describe('the Retro pixel grid', () => {
   it('draws the whole arena into a 640 x 360 buffer and scales it up without smoothing', async () => {
     const canvases = await renderOnce('retro');
     const screen = canvases.find((entry) => entry.canvas.id === 'arena');
-    const buffer = canvases.find((entry) => entry.canvas.id !== 'arena' && !entry.canvas.classList.contains('retro-hud-layer'));
+    const buffer = canvases.find((entry) => entry.canvas.id !== 'arena' && !entry.canvas.matches('.retro-hud-layer, .modern-under-canvas'));
     expect(buffer?.canvas.width).toBe(640);
     expect(buffer?.canvas.height).toBe(360);
     expect(buffer?.calls).toContain('setTransform(0.5,0,0,0.5,0,0)');
@@ -122,7 +122,7 @@ describe('the Retro pixel grid', () => {
   it('draws a smooth style straight to the screen', async () => {
     const canvases = await renderOnce('modern');
     const screen = canvases.find((entry) => entry.canvas.id === 'arena');
-    expect(canvases.filter((entry) => !entry.canvas.classList.contains('retro-hud-layer'))).toHaveLength(1);
+    expect(canvases.filter((entry) => !entry.canvas.matches('.retro-hud-layer, .modern-under-canvas'))).toHaveLength(1);
     expect(screen?.props.has('imageSmoothingEnabled')).toBe(false);
   });
 

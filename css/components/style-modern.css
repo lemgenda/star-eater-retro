@@ -26,10 +26,52 @@ body[data-style="modern"] .button-primary {
   font-weight: 700;
 }
 
-.modern-effects-layer {
+.modern-effects-layer,
+.modern-object-layer,
+.modern-under-canvas {
   position: absolute;
   inset: 0;
   pointer-events: none;
+}
+
+/* Strict containment keeps the moving pictures out of the page's own layout and styles. */
+.modern-object-layer {
+  overflow: hidden;
+  contain: strict;
+}
+
+.modern-under-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Collectables, enemies, bosses and wrecks: the script moves them, nothing is painted again. */
+.modern-object,
+.modern-pips,
+.modern-glint {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.modern-object {
+  object-fit: contain;
+}
+
+/* White squares under an enemy, 6 arena units apart. */
+.modern-pips {
+  width: calc(var(--pips) * 6 * var(--arena-unit));
+  height: calc(4 * var(--arena-unit));
+}
+
+/* A four-point star, scaled to its brightness; the script knows its 32 pixels. */
+.modern-glint {
+  width: 32px;
+  height: 32px;
+  margin: -16px;
+  background: #fff;
+  clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
 }
 
 .modern-effects-layer svg {
