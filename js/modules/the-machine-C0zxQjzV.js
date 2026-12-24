@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/the-machine-Cdhh-DaY.webp`,import.meta.url).href;export{e as default};

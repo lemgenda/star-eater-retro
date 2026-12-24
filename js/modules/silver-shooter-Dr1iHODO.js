@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/silver-shooter-C9G79ApP.webp`,import.meta.url).href;export{e as default};

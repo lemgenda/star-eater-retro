@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/silver-destroyer-Dutf8YPt.webp`,import.meta.url).href;export{e as default};

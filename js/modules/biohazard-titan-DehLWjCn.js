@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/biohazard-titan-D6jt_-DQ.webp`,import.meta.url).href;export{e as default};

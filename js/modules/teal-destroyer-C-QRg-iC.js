@@ -1,1 +1,0 @@
-var e=new URL(`../../assets/images/design/teal-destroyer-BB36XgnT.webp`,import.meta.url).href;export{e as default};
