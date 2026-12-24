@@ -350,7 +350,7 @@ export const stringsEn = {
   'ship.heading': 'Ship appearance',
   'ship.design': 'Ship design',
   'ship.design.starfighter': 'Starfighter',
-  'ship.design.spaceship': 'Spaceship',
+  'ship.design.battlestar': 'Battle Star',
   'ship.design.scout': 'Scout',
   'ship.design.interceptor': 'Interceptor',
   'ship.design.comet': 'Blue and orange',

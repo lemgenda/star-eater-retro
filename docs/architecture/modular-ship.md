@@ -88,7 +88,7 @@ wing-tip emitters.
 - **Retro:** the hull, decal, engine, weapons and shield layers share the
   one selected hull tint. The profile exposes only one colour control.
 - **Modern:** the player chooses one of four ships in the hangar:
-  Starfighter, Spaceship, Scout and Interceptor. Each body is an icon of
+  Starfighter, Battle Star, Scout and Interceptor. Each body is an icon of
   Game-icons.net cut into panels (`shared/modern-ship-panels.ts`).
   `shared/modern-ship-parts.ts` builds one SVG picture of the body with its
   engine, weapons and ion core, in solid colours: the hull and decal colours

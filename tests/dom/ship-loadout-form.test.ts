@@ -149,10 +149,10 @@ describe('the ship form in the hangar', () => {
 
   it('leaves Santa in Modern for one of the four ships', () => {
     vi.setSystemTime(CHRISTMAS);
-    const ship = form('modern', { futuristicDesign: 'santa', modernDesign: 'spaceship' });
+    const ship = form('modern', { futuristicDesign: 'santa', modernDesign: 'battlestar' });
     expect(modernDesign().value).toBe('santa');
-    choose('spaceship', modernDesign());
-    expect(ship.update()).toMatchObject({ modernDesign: 'spaceship', futuristicDesign: null });
+    choose('battlestar', modernDesign());
+    expect(ship.update()).toMatchObject({ modernDesign: 'battlestar', futuristicDesign: null });
   });
 });
 

@@ -127,7 +127,7 @@ export const SHIP_BODIES: Readonly<Record<ModernShipDesign, ShipBody>> = {
     ],
   },
   // game-icons:spaceship
-  spaceship: {
+  battlestar: {
     start: 0.66,
     scale: 0.94,
     shift: 30,

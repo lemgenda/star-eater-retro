@@ -714,7 +714,7 @@ entry, like the Survival evolution.
   `futuristicDesign` in `profiles.futuristic_design` (migration
   `0010_futuristic_ship_design.sql`), accepts `white`, `black`, `blue` or
   `cherry`, and requires Ace access.
-- Modern ship (v0.70.0): `modernDesign` is one of `starfighter`, `spaceship`,
+- Modern ship (v0.70.0): `modernDesign` is one of `starfighter`, `battlestar`,
   `scout` and `interceptor` (`MODERN_SHIP_DESIGN_IDS` in
   `shared/ship-designs.ts`) or null for the first, needs `styleModern`, and is
   stored in `profiles.modern_design` (migration `0013_modern_ship_design.sql`,

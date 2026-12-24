@@ -36,6 +36,19 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.70.1] - 2026-12-24
+
+#### Features & Architecture (v0.70.1)
+
+- **[FEAT] Battle Star**
+  - **Mechanism**: the Modern ship named Spaceship is now Battle Star, in
+    Croatian Borbena zvijezda (owner, 2026-12-24).
+  - **Control Planes**: `MODERN_SHIP_DESIGN_IDS` in `shared/ship-designs.ts`,
+    `ship.design.battlestar` in the interface strings, both manuals.
+  - **Invariants & Config**: the saved id is `battlestar`. No released version
+    stored the old id, so no migration is needed.
+  - **Status**: Complete. `tests/dom/ship-loadout-form.test.ts`.
+
 ### [v0.70.0] - 2026-12-24
 
 #### Features & Architecture (v0.70.0)

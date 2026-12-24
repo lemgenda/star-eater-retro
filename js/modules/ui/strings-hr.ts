@@ -352,7 +352,7 @@ export const stringsHr = {
   'ship.heading': 'Izgled broda',
   'ship.design': 'Dizajn broda',
   'ship.design.starfighter': 'Zvjezdani lovac',
-  'ship.design.spaceship': 'Svemirski brod',
+  'ship.design.battlestar': 'Borbena zvijezda',
   'ship.design.scout': 'Izviđač',
   'ship.design.interceptor': 'Presretač',
   'ship.design.comet': 'Plava i narančasta',
