@@ -11,7 +11,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://lemgenda.hr/merry-fucking-xmas/">
     <meta property="og:title" content="Star Eater Retro">
-    <meta property="og:description" content="Collect the stars. Dodge everything else. A retro arcade game with five bosses and an endless mode.">
+    <meta property="og:description" content="Collect the stars. Dodge everything else. A retro arcade game with five bosses and a survival mode.">
     <meta property="og:image" content="https://lemgenda.hr/merry-fucking-xmas/assets/images/branding/icon-512-X7_5DZIG.webp">
     <link rel="canonical" href="https://lemgenda.hr/merry-fucking-xmas/">
     <link itemprop="url" href="https://lemgenda.hr/merry-fucking-xmas/">
@@ -27,7 +27,7 @@
     <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-D4m5gvD4.webp">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-CdC7IhJY.js"></script>
+    <script type="module" crossorigin src="./js/main-Bq7tD877.js"></script>
     <link rel="stylesheet" crossorigin href="./css/main-_KWI-OXk.css">
   </head>
   <body>
@@ -154,7 +154,7 @@
         </li>
         <li class="power" id="power-endless" data-status="locked" hidden>
           <img src="./assets/images/branding/hud-player-endless-mode-D-lKffRK.svg" data-hud-icon="hud-player-endless-mode.svg" alt="" width="24" height="24">
-          <span data-i18n="hud.endless">Endless</span>
+          <span data-i18n="hud.endless">Survival</span>
         </li>
       </ul>
       <h3 class="visually-hidden" id="mission-heading" data-i18n="mission.heading" hidden>Mission</h3>
@@ -268,11 +268,11 @@
           <div class="intro-play" id="intro-play">
             <div class="intro-modes">
               <button type="submit" value="campaign" class="button icon-action button-primary" id="intro-start" data-icon="campaign"><span class="button-label" data-i18n="intro.start">Start campaign</span></button>
-              <button type="submit" value="endless" class="button icon-action" id="intro-endless" hidden data-icon="survival"><span class="button-label" data-i18n="intro.endless">Start Endless</span></button>
-              <button type="button" class="button icon-action" id="intro-new-endless" hidden data-icon="reset"><span class="button-label" data-i18n="intro.newEndless">New Endless run</span></button>
+              <button type="submit" value="endless" class="button icon-action" id="intro-endless" data-icon="survival"><span class="button-label" data-i18n="intro.endless">Start Survival</span></button>
+              <button type="button" class="button icon-action" id="intro-new-endless" hidden data-icon="reset"><span class="button-label" data-i18n="intro.newEndless">New Survival run</span></button>
               <div class="intro-saves" id="intro-saves" hidden>
                 <button type="submit" value="auto-campaign" class="button icon-action" id="intro-continue-campaign" hidden data-icon="continue"><span class="button-label" data-i18n="saves.continueCampaignShort">Continue campaign</span></button>
-                <button type="submit" value="auto-endless" class="button icon-action" id="intro-continue-endless" hidden data-icon="continue"><span class="button-label" data-i18n="saves.continueEndlessShort">Continue Endless</span></button>
+                <button type="submit" value="auto-endless" class="button icon-action" id="intro-continue-endless" hidden data-icon="continue"><span class="button-label" data-i18n="saves.continueEndlessShort">Continue Survival</span></button>
                 <button type="button" class="button icon-action" id="intro-load" hidden data-icon="load-game"><span class="button-label" data-i18n="slots.loadButton">Load game</span></button>
               </div>
             </div>
@@ -294,10 +294,36 @@
       </form>
     </dialog>
 
+    <dialog id="dlg-opt-out" class="modal" aria-labelledby="opt-out-title" aria-describedby="opt-out-body">
+      <form method="dialog" class="modal-body">
+        <h2 id="opt-out-title" data-i18n="optOut.heading">Skip the campaign?</h2>
+        <p id="opt-out-body" data-i18n="optOut.body">You can play Survival now, but without the bonus perk at the start. You get that only after finishing the campaign.</p>
+        <p data-i18n="optOut.kept">The campaign stays open: start it whenever you like.</p>
+        <div class="modal-actions">
+          <button type="submit" value="cancel" class="button" id="opt-out-cancel" data-i18n="optOut.cancel">Back</button>
+          <button type="submit" value="confirm" class="button button-primary" id="opt-out-confirm" autofocus data-i18n="optOut.confirm">Start Survival</button>
+        </div>
+      </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
+    </dialog>
+
+    <dialog id="dlg-survival-account" class="modal" aria-labelledby="survival-account-title" aria-describedby="survival-account-body">
+      <form method="dialog" class="modal-body">
+        <h2 id="survival-account-title" data-i18n="survivalAccount.heading">Survival needs an account</h2>
+        <p id="survival-account-body" data-i18n="survivalAccount.body">Sign up to play Survival, or sign in if you have an account. You can bring the progress of this device with you.</p>
+        <div class="modal-actions">
+          <button type="submit" value="cancel" class="button" id="survival-account-cancel" data-i18n="optOut.cancel">Back</button>
+          <button type="submit" value="signin" class="button" id="survival-account-signin" data-i18n="auth.signin">Sign in</button>
+          <button type="submit" value="register" class="button button-primary" id="survival-account-register" autofocus data-i18n="login.signup">Sign up</button>
+        </div>
+      </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
+    </dialog>
+
     <dialog id="dlg-new-run" class="modal" aria-labelledby="new-run-title" aria-describedby="new-run-body">
       <form method="dialog" class="modal-body">
-        <h2 id="new-run-title" data-i18n="newRun.heading">Start a new Endless run?</h2>
-        <p id="new-run-body" data-i18n="newRun.body">Your current Endless run ends for good and cannot be resumed.</p>
+        <h2 id="new-run-title" data-i18n="newRun.heading">Start a new Survival run?</h2>
+        <p id="new-run-body" data-i18n="newRun.body">Your current Survival run ends for good and cannot be resumed.</p>
         <ul>
           <li data-i18n="newRun.reset">Reset: ship upgrades, capacities, weapon unlocks, perks and weapon mastery.</li>
           <li data-i18n="newRun.kept">Kept: badges, achievements, statistics and scores.</li>
@@ -386,12 +412,12 @@
           <span class="threat-eye"></span>
         </div>
         <h2 id="end-title" class="ending-title ending-title-victory" data-i18n="end.heading">The End</h2>
-        <p data-i18n="end.body">The Cosmic Horror is defeated. Endless Mode is unlocked.</p>
+        <p data-i18n="end.body">The Cosmic Horror is defeated. Every new Survival run now starts with a bonus perk.</p>
         <p class="ending-line ending-omen" data-i18n="end.omen">Far past the last star, something opens its eye.</p>
         <p id="end-score"></p>
         <p id="end-status" role="status"></p>
         <div class="modal-actions">
-          <button type="submit" value="endless" class="button icon-action button-primary" data-icon="survival"><span class="button-label" data-i18n="end.endless">Continue into Endless</span></button>
+          <button type="submit" value="endless" class="button icon-action button-primary" data-icon="survival"><span class="button-label" data-i18n="end.endless">Continue into Survival</span></button>
           <button type="submit" value="restart" class="button icon-action" data-icon="replay"><span class="button-label" data-i18n="end.restart">Restart campaign</span></button>
         </div>
       </form>
@@ -403,7 +429,7 @@
         <h2 id="scores-title" data-i18n="scores.heading">High scores</h2>
         <div class="tabs" role="tablist" aria-label="Boards">
           <button type="button" role="tab" class="tab" id="tab-campaign" aria-controls="scores-panel" aria-selected="true" data-board="campaign" data-i18n="scores.campaign">Campaign</button>
-          <button type="button" role="tab" class="tab" id="tab-endless" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="endless" data-i18n="scores.endless">Endless</button>
+          <button type="button" role="tab" class="tab" id="tab-endless" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="endless" data-i18n="scores.endless">Survival</button>
           <button type="button" role="tab" class="tab" id="tab-weekly" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="weekly" data-i18n="scores.weekly">Weekly</button>
           <button type="button" role="tab" class="tab" id="tab-assist" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="assist" data-i18n="scores.assist">Assist</button>
           <button type="button" role="tab" class="tab" id="tab-device" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="device" data-i18n="scores.device">This device</button>
@@ -450,7 +476,7 @@
           </div>
         </form>
         <h3 data-i18n="hangar.progress.heading">Weapon mastery</h3>
-        <p data-i18n="hangar.note">Weapons grow with use during your Endless run; a new run starts them over, and badges stay. The campaign always uses the starting values.</p>
+        <p data-i18n="hangar.note">Weapons grow with use during your Survival run; a new run starts them over, and badges stay. The campaign always uses the starting values.</p>
         <p id="hangar-summary"></p>
         <div id="hangar-tables"></div>
       </div>
@@ -945,7 +971,7 @@
           <li data-i18n="rules.bosses">On boss levels collect Azure Bombs to damage the boss. A glowing core doubles the damage.</li>
           <li data-i18n="rules.powers">Shield (Q) and Ion Pulse (E) unlock by defeating bosses.</li>
           <li data-i18n="rules.blaster">From level 61 you may find the StarBlaster. Hold Space to fire; bullets are limited.</li>
-          <li data-i18n="rules.beam">In Endless Mode hold F to fire the Nose Beam. It uses energy, cools down after each sweep and may overheat.</li>
+          <li data-i18n="rules.beam">In Survival Mode hold F to fire the Nose Beam. It uses energy, cools down after each sweep and may overheat.</li>
         </ul>
         <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0), Material Design Icons (Apache 2.0). Fonts: Press Start 2P and Exo 2 (SIL OFL 1.1).</p>
       </div>
