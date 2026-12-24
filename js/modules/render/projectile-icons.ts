@@ -61,16 +61,21 @@ interface IconShot extends Vec2 {
   readonly heading: number;
 }
 
-function drawVectorIcon(ctx: CanvasRenderingContext2D, sprites: Pick<SpriteCache, 'get'>, icon: ProjectileIcon, shot: IconShot, color: string): boolean {
+/** How the vector icon lies when its body fills `radius`: its size, its turn, and the middle of the body as shares of the size. */
+export function iconPlace(icon: ProjectileIcon, radius: number, heading: number): { size: number; angle: number; pivot: Vec2 } {
   const { x, y, r, nose } = ICONS[icon];
-  const scale = shot.radius / r;
+  return { size: (BOX * radius) / r, angle: nose === null ? 0 : heading - nose, pivot: { x: x / BOX, y: y / BOX } };
+}
+
+function drawVectorIcon(ctx: CanvasRenderingContext2D, sprites: Pick<SpriteCache, 'get'>, icon: ProjectileIcon, shot: IconShot, color: string): boolean {
+  const { size, angle, pivot } = iconPlace(icon, shot.radius, shot.heading);
   // The skull has a colour of its own.
-  const raster = sprites.get(icon, icon === 'shot-skull' ? '#ffffff' : color, BOX * scale * DETAIL);
+  const raster = sprites.get(icon, icon === 'shot-skull' ? '#ffffff' : color, size * DETAIL);
   if (raster === null) return false;
   ctx.save();
   ctx.translate(shot.x, shot.y);
-  if (nose !== null) ctx.rotate(shot.heading - nose);
-  ctx.drawImage(raster, -x * scale, -y * scale, BOX * scale, BOX * scale);
+  if (angle !== 0) ctx.rotate(angle);
+  ctx.drawImage(raster, -pivot.x * size, -pivot.y * size, size, size);
   ctx.restore();
   return true;
 }

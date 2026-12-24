@@ -3,7 +3,7 @@
  * presenters back to front (guide 8.13, spec 20.1): arena (hazards,
  * telegraphs, radar), blasts (explosion art), entities (collectables, enemies), bosses, fire
  * (projectiles, player weapons), player, overlay (effects, cues, tints).
- * In Modern the collectables, enemies, bosses and wrecks are page elements
+ * In Modern the collectables, enemies, bosses, wrecks and fire are page elements
  * between two canvases (`modern-object-layer.ts`).
  * Rendering only reads the world; a presentation style changes the art a
  * presenter draws, never what the simulation does.
@@ -58,6 +58,7 @@ export class Renderer {
   /** Modern's objects in the page; null until they are loaded, and the canvas draws them so long. */
   #objects: ModernObjectLayer | null = null;
   #askedObjects = false;
+  readonly #look: () => ShipLook;
   /** Modern's canvas under the object layer. */
   readonly #under: { readonly canvas: HTMLCanvasElement; readonly ctx: CanvasRenderingContext2D };
   /** The pixel-grid buffer, made on first use by a pixel-art style. */
@@ -93,18 +94,19 @@ export class Renderer {
       const current = look();
       return sprites.style === 'futuristic' ? { ...current, hull: '#e8edf2', decal: null } : current;
     };
+    this.#look = look;
     this.#under = underCanvas(canvas);
     const inPage = (): boolean => sprites.style === 'modern' && this.#objects !== null;
     this.#back = [
-      new ArenaPresenter(sprites, () => fliesSanta(look(), sprites.style)),
+      new ArenaPresenter(sprites, () => fliesSanta(look(), sprites.style), inPage),
       // Below everything that can hurt the player, so smoke never hides it.
       new BlastPresenter(sprites, effects),
       new EntityPresenter(sprites, inPage),
       new BossPresenter(sprites, effects, inPage),
     ];
     this.#front = [
-      new EyePresenter(sprites),
-      new FirePresenter(sprites, renderLook),
+      new EyePresenter(sprites, inPage),
+      new FirePresenter(sprites, renderLook, inPage),
       new PlayerPresenter(sprites, renderLook),
       new OverlayPresenter(effects, () => sprites.style === 'modern'),
     ];
@@ -209,7 +211,7 @@ export class Renderer {
 
   async #loadObjects(): Promise<void> {
     const { ModernObjectLayer: Layer } = await import('./modern-object-layer.ts');
-    if (!this.#disposed) this.#objects = new Layer(this.#canvas);
+    if (!this.#disposed) this.#objects = new Layer(this.#canvas, this.#look);
   }
 
   /** Draws the world, its lower half into `under`; the two are the same canvas unless page elements lie between them. */

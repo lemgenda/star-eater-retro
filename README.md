@@ -36,6 +36,32 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.69.0] - 2026-12-24
+
+#### Features & Architecture (v0.69.0)
+
+- **[FEAT] Modern Shots and Beams Are SVG in the Page**
+  (`js/modules/render/modern-fire-views.ts`,
+  `js/modules/render/modern-beam-lines.ts`)
+  - **Mechanism**: in Modern, the shots of enemies, bosses and the player and the
+    eyes of the Cosmic Horror are SVG pictures of the object layer. Beams are SVG
+    lines: those of enemies under every object, those of the player over them.
+  - **Control Planes**: `iconPlace()` in
+    `js/modules/render/projectile-icons.ts` and the beam strokes in
+    `js/modules/render/beam-strokes.ts` and
+    `js/modules/render/ship-module-painter.ts` serve the canvas and the page.
+  - **Invariants & Config**: hit areas and colours are unchanged. The player's
+    beam is blended with `screen`, so enemy fire stays visible in it; shots
+    inside it are a little less bright than on the canvas.
+  - **Status**: `ACTIVE`
+
+#### System Boundaries (v0.69.0)
+
+- **[BOUNDARY] Modern Ship, Explosions and Glows Stay on the Canvas**
+  - **Limitation**: the ship with its modules, explosions and the soft glows of
+    collectables are still drawn on the canvas in Modern.
+  - **Enforcement**: listed as open in `docs/implementation-plan.md`, Phase 3.
+
 ### [v0.68.0] - 2026-12-24
 
 #### Features & Architecture (v0.68.0)

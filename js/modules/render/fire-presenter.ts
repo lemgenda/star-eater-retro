@@ -2,8 +2,9 @@
  * The fire layer: enemy projectiles, StarBlaster shots, the Nose Beam and
  * the Purple Star wave. Player shots and beams use the hangar's choice: a
  * colour in Modern, a prepared effect in Futuristic. Without one they glow in
- * the decal colour and keep their light core (D-15). In Modern the wave belongs to the SVG layer
- * (`modern-effects-layer.ts`).
+ * the decal colour and keep their light core (D-15). In Modern the wave belongs
+ * to the SVG layer (`modern-effects-layer.ts`), and the shots and beams to
+ * `modern-object-layer.ts` once it is loaded.
  */
 import type { DrawnWeapons } from '../../../shared/weapon-loadout.ts';
 import { drawnWeapons, fliesSanta, type ShipLook } from '../accounts/ship-look.ts';
@@ -68,19 +69,37 @@ function purpleWaves(ctx: CanvasRenderingContext2D, world: World): void {
   ctx.restore();
 }
 
+/** Which look each beam has: two beams show both, a single one keeps a random one for its sweep. */
+export class BeamSweep {
+  /** The look of a single beam for the sweep on screen; null between sweeps. */
+  #first: number | null = null;
+
+  looks(count: number, beams: DrawnWeapons['beams']): DrawnWeapons['beams'][number][] {
+    if (count === 0) {
+      this.#first = null;
+      return [];
+    }
+    this.#first ??= Math.floor(Math.random() * beams.length);
+    const first = count > 1 ? 0 : this.#first;
+    return Array.from({ length: count }, (_, index) => beams[(first + index) % beams.length] ?? beams[0]);
+  }
+}
+
 export class FirePresenter implements Presenter {
   readonly #sprites: SpriteCache;
   readonly #look: () => ShipLook;
-  /** Which look a single beam has for the sweep on screen; null between sweeps. */
-  #sweep: number | null = null;
+  readonly #inPage: () => boolean;
+  readonly #sweep = new BeamSweep();
 
-  /** `look` reads the ship colours each frame, so a profile change shows at once. */
-  constructor(sprites: SpriteCache, look: () => ShipLook) {
+  /** `look` reads the ship colours each frame, so a profile change shows at once. `inPage`: Modern shows the fire as page elements. */
+  constructor(sprites: SpriteCache, look: () => ShipLook, inPage: () => boolean = () => false) {
     this.#sprites = sprites;
     this.#look = look;
+    this.#inPage = inPage;
   }
 
   draw(f: DrawFrame, world: World): void {
+    if (this.#inPage()) return;
     const weapons = drawnWeapons(this.#look(), this.#sprites.style);
     if (this.#sprites.style === 'futuristic') requestPlayerFire(this.#sprites, weapons);
     this.#projectiles(f, world);
@@ -92,14 +111,9 @@ export class FirePresenter implements Presenter {
   /** The Nose Beam, or the two Dual Laser wing beams. */
   #playerBeams(f: DrawFrame, world: World, { beams }: DrawnWeapons): void {
     const segments = beamSegments(world, f.reducedMotion);
-    if (segments.length === 0) {
-      this.#sweep = null;
-      return;
-    }
-    this.#sweep ??= Math.floor(Math.random() * beams.length);
-    const first = segments.length > 1 ? 0 : this.#sweep;
+    const looks = this.#sweep.looks(segments.length, beams);
     for (const [index, segment] of segments.entries()) {
-      const look = beams[(first + index) % beams.length] ?? beams[0];
+      const look = looks[index] ?? beams[0];
       if (this.#sprites.style === 'futuristic' && drawPlayerBeamArt(f.ctx, this.#sprites, look.effect, segment, beamSize(world))) continue;
       drawBeamSegment(f.ctx, segment, look.colour, this.#sprites.style);
     }

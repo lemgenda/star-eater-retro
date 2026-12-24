@@ -2,19 +2,23 @@
  * @vitest-environment jsdom
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { ShipLook } from '../../js/modules/accounts/ship-look.ts';
 import { createBoss } from '../../js/modules/bosses/boss-system.ts';
 import { spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
 import { bossDef } from '../../js/modules/config/game-config.ts';
 import { spawnEnemyOfType } from '../../js/modules/enemies/director.ts';
 import { assetRegistry } from '../../js/modules/render/asset-registry.ts';
 import { Effects } from '../../js/modules/render/effects.ts';
+import { PROJECTILE_COLORS } from '../../js/modules/render/enemy-fire-colours.ts';
+import { shotViews } from '../../js/modules/render/modern-fire-views.ts';
 import { objectPicture } from '../../js/modules/render/modern-object-art.ts';
 import { ModernObjectLayer } from '../../js/modules/render/modern-object-layer.ts';
 import type { DrawFrame } from '../../js/modules/render/presenter.ts';
+import { iconPlace } from '../../js/modules/render/projectile-icons.ts';
 import { Renderer } from '../../js/modules/render/renderer.ts';
 import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
-import type { World } from '../../js/modules/world/types.ts';
+import type { BeamState, ProjectileState, World } from '../../js/modules/world/types.ts';
 import { installCanvas, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { STANDARD_WEAPONS } from '../helpers/ship-look.ts';
 import { config, newWorld } from '../helpers/world.ts';
@@ -24,9 +28,12 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
+
+const look = (): ShipLook => ({ hull: '#daa520', decal: '#ffffff', futuristicDesign: 'white', ...STANDARD_WEAPONS });
 
 const PLACE = { scale: 0.5, x: 10, y: 20 };
 
@@ -50,7 +57,7 @@ function scene(): World {
 
 function layerWith(): ModernObjectLayer {
   installCanvas();
-  return new ModernObjectLayer(byId('arena', HTMLCanvasElement), (id, color) => `data:,${id}${color}`);
+  return new ModernObjectLayer(byId('arena', HTMLCanvasElement), look, (id, color) => `data:,${id}${color ?? ''}`);
 }
 
 const node = (kind: string): HTMLImageElement => {
@@ -144,6 +151,89 @@ describe('Modern object layer', () => {
   });
 });
 
+describe('Modern fire', () => {
+  const shot = (over: Partial<ProjectileState>): ProjectileState => ({
+    id: 900, kind: 'burst', radius: 8, fromBoss: false, skin: null, pos: { x: 200, y: 100 }, prev: { x: 200, y: 100 }, vel: { x: 0, y: 100 },
+    life: 9, age: 0, turnRate: 0, splitAfter: 0, splitCount: 0, splitSpeed: 0, dead: false, ...over,
+  });
+  const beam = (over: Partial<BeamState> = {}): BeamState => ({
+    id: 901, kind: 'beam', owner: 1, origin: { x: 10, y: 20 }, angle: 0, length: 100, width: 8, telegraph: 1, active: 1, age: 1.5, dead: false, ...over,
+  } as unknown as BeamState);
+  const lines = (depth: 'under' | 'over'): SVGLineElement[] => [...document.querySelectorAll<SVGLineElement>(`.modern-beams-${depth} line`)];
+
+  it('lays the body of a shot on its place, turned along its flight, over the objects', () => {
+    const layer = layerWith();
+    const world = scene();
+    world.projectiles.push(shot({ skin: 'enemy-shooter-teal' }));
+    layer.render(frame(), world, [], PLACE);
+    const { size, angle, pivot } = iconPlace('shot-teal', 8, Math.PI / 2);
+    const picture = node('shot');
+    expect(picture.src).toContain('shot-teal');
+    expect(picture.dataset['depth']).toBe('fire');
+    expect(picture.style.transformOrigin).toBe(`${(pivot.x * 100).toFixed(2)}% ${(pivot.y * 100).toFixed(2)}%`);
+    expect(picture.style.transform).toBe(
+      `translate(${(10 + 100 - size * 0.5 * pivot.x).toFixed(2)}px, ${(20 + 50 - size * 0.5 * pivot.y).toFixed(2)}px) rotate(${angle.toFixed(4)}rad) scale(1.000)`,
+    );
+    for (const projectile of world.projectiles) projectile.dead = true;
+    layer.render(frame(), world, [], PLACE);
+    expect(document.querySelector('[data-object^="shot-"]')).toBeNull();
+  });
+
+  it('has a picture for every shot an enemy, a boss or the player can fire, so none is invisible', () => {
+    // In season, so the Santa ship fires its gifts.
+    vi.useFakeTimers({ now: new Date(2026, 11, 24), toFake: ['Date'] });
+    const skins = [...config().enemies.values()].map((def) => def.sprite);
+    const kinds = Object.keys(PROJECTILE_COLORS) as ProjectileState['kind'][];
+    const world = newWorld();
+    world.playerShots.push({ id: 1, pos: { x: 1, y: 1 }, vel: { x: 1, y: 0 }, life: 1, damage: 1, dead: false });
+    world.projectiles.push(...kinds.flatMap((kind) => [null, ...skins].map((skin) => shot({ kind, skin }))));
+    for (const santa of [false, true]) {
+      const views = shotViews(frame(), world, { ...look(), futuristicDesign: santa ? 'santa' : 'white' });
+      expect(views).toHaveLength(world.projectiles.length + 1);
+      for (const view of views) expect(objectPicture(view.sprite, view.color), view.sprite).not.toBeNull();
+      expect(views.at(-1)?.sprite).toBe(santa ? 'gift' : 'shot-player');
+    }
+  });
+
+  it('draws enemy beams under the objects: dashed as a warning, solid when live', () => {
+    const layer = layerWith();
+    const world = scene();
+    world.beams.push(beam({ age: 0.5 }));
+    layer.render(frame(), world, [], PLACE);
+    expect(lines('under').map((line) => line.getAttribute('stroke-dasharray'))).toEqual(['12 10']);
+    const [first] = lines('under');
+    world.beams[0] = beam();
+    layer.render(frame(), world, [], PLACE);
+    expect(lines('under').map((line) => line.getAttribute('stroke-dasharray'))).toEqual(['none', 'none']);
+    expect(lines('under')[0]).toBe(first);
+    expect(lines('under')[0]?.getAttribute('x2')).toBe('110.00');
+    layer.clear();
+    expect(lines('under')).toEqual([]);
+  });
+
+  it('draws the beam of the player over the objects, and nothing before it has a length', () => {
+    const layer = layerWith();
+    const world = scene();
+    world.bosses.length = 0;
+    world.enemies.length = 0;
+    Object.assign(world.run.arsenal.beam, { status: 'firing', timer: 0 });
+    layer.render(frame(), world, [], PLACE);
+    expect(lines('over')).toEqual([]);
+    world.run.arsenal.beam.timer = 0.2;
+    layer.render(frame(), world, [], PLACE);
+    expect(lines('over')).toHaveLength(3);
+  });
+
+  it("shows the Cosmic Horror's eyes between the objects and the fire", () => {
+    const layer = layerWith();
+    const world = scene();
+    world.eyes.push({ id: 5, boss: 1, pos: { x: 100, y: 100 }, life: 1, dead: false });
+    layer.render(frame(), world, [], PLACE);
+    expect(node('eye').dataset['depth']).toBe('eye');
+    expect(objectPicture('boss-eye', null)).toContain(encodeURIComponent('#c77dff'));
+  });
+});
+
 describe('Modern art', () => {
   it('has a picture in the asked colour for every enemy, boss and collectable', () => {
     const { enemies, bosses, rules } = config();
@@ -173,7 +263,7 @@ describe('renderer in Modern', () => {
     };
     vi.stubGlobal('Image', class { decode = (): Promise<void> => Promise.resolve(); });
     await load('modern');
-    const renderer = new Renderer(byId('arena', HTMLCanvasElement), cache, new Effects(), () => ({ hull: '#daa520', decal: '#ffffff', futuristicDesign: 'white', ...STANDARD_WEAPONS }));
+    const renderer = new Renderer(byId('arena', HTMLCanvasElement), cache, new Effects(), look);
     const world = scene();
     const under = document.querySelector<HTMLCanvasElement>('.modern-under-canvas');
     renderer.render(world, 1, 0);

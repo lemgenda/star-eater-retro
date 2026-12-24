@@ -167,12 +167,15 @@ export class BossPresenter implements Presenter {
 /** The eyes of the Cosmic Horror, over the boss itself. */
 export class EyePresenter implements Presenter {
   readonly #sprites: SpriteCache;
+  readonly #inPage: () => boolean;
 
-  constructor(sprites: SpriteCache) {
+  constructor(sprites: SpriteCache, inPage: () => boolean = () => false) {
     this.#sprites = sprites;
+    this.#inPage = inPage;
   }
 
   draw(f: DrawFrame, world: World): void {
+    if (this.#inPage()) return;
     for (const eye of world.eyes) {
       if (eye.dead || (this.#sprites.style === 'futuristic' && drawBossEye(f.ctx, this.#sprites, eye.pos))) continue;
       dot(f.ctx, eye.pos, 16, '#ffffff');

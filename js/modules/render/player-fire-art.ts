@@ -29,7 +29,7 @@ export function requestPlayerFire(sprites: Sprites, { blaster, beams, ion }: Dra
 }
 
 /** Drawn edge of the gift icon Santa fires in Modern, in arena units. */
-const GIFT_SIZE = 16;
+export const GIFT_SIZE = 16;
 
 /** Draws the gift upright; false while the icon is not loaded. */
 export function drawGift(ctx: CanvasRenderingContext2D, sprites: Sprites, at: Vec2): boolean {

@@ -119,8 +119,8 @@ reason.
 ### Phase 3. Modern in SVG and CSS
 
 The contract asks for SVG or CSS objects and HTML/CSS effects. Collectables,
-enemies, bosses and wrecks are SVG pictures in the page since v0.68.0;
-projectiles have SVG icons since v0.60.0 but are drawn into the canvas.
+enemies, bosses and wrecks are SVG pictures in the page since v0.68.0, shots and
+beams since v0.69.0.
 
 - [x] Measure how many moving SVG or CSS objects the game can show at 60 frames
       a second, before the renderer is changed (Intel UHD 630, 1280 x 720): up
@@ -131,11 +131,16 @@ projectiles have SVG icons since v0.60.0 but are drawn into the canvas.
       computer under load from other programs: 34 objects, 45 and 54 against 53
       and 60 frames a second; 60 objects, 27 and 60 against 50 and 55. The page
       needs up to twice the processor time at 60 objects, so measure again
-      before fire moves into the page too.
+      before more moves into the page.
 - [ ] Ship modules, with ten steps each.
 - [x] Enemies and bosses (v0.68.0).
 - [x] Collectables (v0.68.0); their soft glow is still on the canvas.
-- [ ] Projectiles and beams.
+- [x] Projectiles and beams (v0.69.0). With 34 objects, half of them shots, and
+      four beams, old canvas and new layer both run at 60 frames a second on
+      the same computer when it is idle; the page needs 7.8 to 11.6 ms against
+      11.2 to 14.6 ms a frame. Played fights peak at 35 objects, shots included.
+- [ ] The owner accepts the player's beam in Modern: enemy shots inside it are a
+      little less bright than before.
 - [ ] Remaining effects, including explosions.
 - [x] Boss wrecks without the raster picture that `modern-effects-layer.ts`
       made with `toDataURL()` (v0.68.0).
