@@ -73,6 +73,6 @@ share that folder.
 
 Profile-owned hull/decal choices and Futuristic design choices continue
 to take precedence over defaults. Account tier checks still decide which
-visual styles are available. Endless mastery and milestone state still
+visual styles are available. Survival mastery and milestone state still
 decide which modules and visual upgrade tiers are unlocked; the sandbox
 changes their design and placement, not progression.

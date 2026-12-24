@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { errorResponseSchema, runTicketSchema, submitResultSchema } from '../../../shared/leaderboard-contract.ts';
 import { emptyProgress, progressSchema, resumeSchema, saveListSchema, type SaveWrite } from '../../../shared/progress-contract.ts';
+import { validRun } from '../../../tests/helpers/runs.ts';
 import { harness, type Harness } from './helpers/account-harness.ts';
 
 let h: Harness;
@@ -196,5 +197,36 @@ describe('save and load tokens', () => {
     h.deps.clock += 400_000;
     expect((await gain(runId, 'save', 400)).status).toBe(403);
     expect(saveListSchema.parse(await (await h.call('GET', '/me/saves')).json()).tokens).toEqual({ save: 0, load: 0 });
+  });
+});
+
+describe('Survival needs an account', () => {
+  const start = (mode: 'campaign' | 'endless'): Promise<Response> => h.call('POST', '/runs', { mode });
+
+  it('refuses a Survival run without a session, and still issues campaign runs', async () => {
+    h.cookie = '';
+    const refused = await start('endless');
+    expect(refused.status).toBe(401);
+    expect(await errorOf(refused)).toBe('unauthorized');
+    expect((await start('campaign')).status).toBe(201);
+    expect(one('SELECT COUNT(*) FROM runs')).toBe(1);
+  });
+
+  it('gives a player who has not finished the campaign a run bound to the account', async () => {
+    const runId = await newRun('endless');
+    expect(one(`SELECT user_id FROM runs WHERE id = '${runId}'`)).toBe(one("SELECT id FROM users WHERE nickname = 'Pilot'"));
+    const campaign = await newRun('campaign');
+    expect(one(`SELECT user_id FROM runs WHERE id = '${campaign}'`)).toBeNull();
+  });
+
+  it('takes the score of a campaign run that went on into Survival only with a session', async () => {
+    const runId = await newRun('campaign');
+    h.deps.clock += 3 * 3_600_000;
+    const run = validRun({ runId, mode: 'campaign', level: 77, bosses: 5, score: 1000, durationS: 10_000 });
+    const { cookie } = h;
+    h.cookie = '';
+    expect((await h.call('POST', '/scores', run)).status).toBe(401);
+    h.cookie = cookie;
+    expect((await h.call('POST', '/scores', run)).status).toBe(201);
   });
 });

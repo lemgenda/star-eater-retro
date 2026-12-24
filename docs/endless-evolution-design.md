@@ -4,6 +4,10 @@ Status: **APPROVED DESIGN**, all owner decisions taken on 2026-12-11
 (Section 12). Nothing here is implemented yet. Supersedes the player gun
 proposal.
 
+Note of 2026-12-24 (v0.67.0): the owner renamed Endless Mode to Survival
+Mode, opened it to players who skip the campaign, and keeps the opening perk
+for those who finished it. This record keeps the old name.
+
 ## 1. Vision
 
 The campaign (levels 1 to 75) stays a "dodge and collect" arcade game. Its

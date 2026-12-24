@@ -57,13 +57,16 @@ export function meOf(user: UserRow): Me {
   };
 }
 
-export async function currentSession(ctx: AuthContext): Promise<Session | null> {
+/** What finding the signed-in player needs. */
+type SessionContext = Pick<AuthContext, 'deps' | 'request'>;
+
+export async function currentSession(ctx: SessionContext): Promise<Session | null> {
   const secret = sessionSecretOf(ctx.request.headers.get('cookie'));
   return secret === null ? null : readSession(ctx.deps.db, secret, ctx.deps.now());
 }
 
 /** The signed-in, active account behind a full session, or 401. */
-export async function requireUser(ctx: AuthContext): Promise<SignedIn> {
+export async function requireUser(ctx: SessionContext): Promise<SignedIn> {
   const session = await currentSession(ctx);
   const user = session?.kind === 'full' ? await getUser(ctx.deps.db, session.userId) : null;
   if (session === null || user?.status !== 'active') throw new HttpError(401, 'unauthorized', 'Not signed in');
@@ -71,7 +74,7 @@ export async function requireUser(ctx: AuthContext): Promise<SignedIn> {
 }
 
 /** A signed-in user whose tier has `right`; 403 otherwise. */
-export async function requireRight(ctx: AuthContext, right: Right): Promise<SignedIn> {
+export async function requireRight(ctx: SessionContext, right: Right): Promise<SignedIn> {
   const signedIn = await requireUser(ctx);
   if (!can(tierOfUser(signedIn.user), right)) throw new HttpError(403, 'forbidden', 'Not allowed for this tier');
   return signedIn;

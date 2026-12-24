@@ -9,6 +9,7 @@ import type { World } from '../world/types.ts';
 import { byId, labelOf, make, setText } from './dom.ts';
 import { t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
+import type { SurvivalGate } from './survival-gate.ts';
 import type { SummaryLine } from './run-summary.ts';
 
 export type RunEndSession = Pick<GameSession, 'finish' | 'continueRun' | 'continueIntoEndless' | 'quitToTitle'>;
@@ -22,6 +23,8 @@ export interface RunEndOptions {
   readonly backToTitle: () => Promise<void>;
   /** What the run achieved, for the result screen. */
   readonly summary: () => readonly SummaryLine[];
+  /** Sends a guest to registration before Survival. */
+  readonly gate: Pick<SurvivalGate, 'closed' | 'prompt'>;
 }
 
 /** The result line for a submitted run. */
@@ -89,13 +92,16 @@ export class RunEndDialogs {
     else await this.#result(world, false);
   }
 
-  /** The campaign is won: go on into Endless Mode or end the run. */
+  /**
+   * The campaign is won: go on into Survival Mode or end the run. A guest who
+   * wants to go on keeps the victory and is asked to register on the title.
+   */
   async victory(world: World): Promise<void> {
     setText(this.#endScore, t('over.score', { score: world.run.score }));
     setText(this.#endStatus, '');
     const choice = await this.#o.modals.open(this.#end, { dismissable: false });
-    if (choice === 'endless') this.#o.session.continueIntoEndless();
-    else await this.#result(world, true);
+    if (choice === 'endless' && !this.#o.gate.closed) this.#o.session.continueIntoEndless();
+    else await this.#result(world, true, choice === 'endless');
   }
 
   #showSummary(lines: readonly SummaryLine[]): void {
@@ -108,7 +114,7 @@ export class RunEndDialogs {
     this.#note.hidden = text === '';
   }
 
-  async #result(world: World, victory: boolean): Promise<void> {
+  async #result(world: World, victory: boolean, wantsSurvival = false): Promise<void> {
     setText(this.#score, t('over.score', { score: world.run.bestScore }));
     setText(this.#level, t('over.level', { level: world.run.maxLevel }));
     this.#continue.hidden = true;
@@ -126,6 +132,8 @@ export class RunEndDialogs {
     this.#o.scoreSubmitted();
     await pending;
     this.#o.session.quitToTitle();
-    await this.#o.backToTitle();
+    const title = this.#o.backToTitle();
+    if (wantsSurvival) this.#o.gate.prompt();
+    await title;
   }
 }

@@ -1,7 +1,7 @@
 # Completion Report
 
 The state of the project on the way to a production release: milestones,
-evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.66.0.
+evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.67.0.
 
 This report sums up. The open work itself is listed in
 `docs/implementation-plan.md`, and the style contract is in
@@ -40,7 +40,7 @@ support one.
   draws the boss attacks with their prepared art. Open: a matching sandbox HUD.
 - **All styles:** the state matrix of game against sandbox is not complete.
 
-## 3. Validation evidence for v0.66.0
+## 3. Validation evidence for v0.67.0
 
 Run on 2026-12-24 on Windows, gate by gate and not as one `validate:all`
 command.
@@ -49,27 +49,27 @@ command.
 | -------------------------------------- | ----------------------------------- |
 | `npm audit`                            | 0 vulnerabilities                   |
 | Types, ESLint, knip, stylelint, HTML   | No errors, no warnings              |
-| `test:coverage`                        | 1,486 passed; 92.86 % lines         |
+| `test:coverage`                        | 1,502 passed; 92.84 % lines         |
 | `lint:md`                              | No issues                           |
 | `build`                                | No code warnings; a timing notice   |
 | `validate:w3c`                         | No errors                           |
 | `validate:browser`                     | 28 of 28 scenarios, 0 problems      |
 
-- **Test load:** with the default 12 workers, on a computer that was also
-  running other programs, one or two tests ran into the 5 s limit. They were
-  different tests in each run, and each passes alone in about 1 to 2.6 s. The
-  result above is from a run with `VITEST_MAX_WORKERS=3`. With 4 workers a
-  drawing test and the bot fight of level 75 ran out of time; alone they take
-  about 8 s for the whole file and 87 s of 240 s. No limit was raised.
-- **Bundle size:** the main script is 496 kB; with the online client it is just
-  over 500 kB, so that build shows Vite's size notice. The next large feature
+- **Test load:** the result is from a run with `VITEST_MAX_WORKERS=3` on a
+  computer whose processor other programs kept at 100 %. Two runs before it
+  failed on one drawing test that played seven levels within 5 s. It is now one
+  test per level with the same checks. No limit was raised.
+- **Bundle size:** the main script is 497 kB; with accounts it is 547 kB, so that build shows Vite's size notice. The next large feature
   should be loaded on demand.
 - **Visual review by the agent:** Futuristic HUD, dialogs and gameplay at 1280,
   768, 390 and 320 px, with Modern and Retro checked for side effects. Touch
   play and the folded windows in all styles at 844 x 390, 667 x 375, 390 x 844,
-  320 x 700 and 1024 x 768 in an emulated phone. No real device was used.
+  320 x 700 and 1024 x 768 in an emulated phone. No real device was used. The
+  way into Survival as a guest and as a new player (v0.67.0) at 1280, 844 x 390
+  and 320 px, in Retro, with a stand-in for the Worker.
 - **Owner review:** the owner accepted the Futuristic campaign HUD and the
-  Endless HUD, and the controls and HUD on phones. Dialogs, gameplay and the
+  Endless HUD, the controls and HUD on phones, and the Futuristic boss attacks
+  with the light behind the bosses. Dialogs, gameplay and the
   Campaign HUD in Modern and Retro still wait for a review.
 
 ## 4. Assets
