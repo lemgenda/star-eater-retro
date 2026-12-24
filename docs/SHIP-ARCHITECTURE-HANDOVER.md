@@ -57,9 +57,12 @@ open. Report the contradiction and correct the losing document.
   parts were saved in v0.58.1; their branches stay. Not taken over: the audio
   replacement and its register, the HUD atlas and the reports, which newer work
   has overtaken.
-- The pull request of v0.60.0 is open. Modern projectiles and
-  collectables are the icons the owner chose on 2026-12-24, and Retro draws
-  pixel bitmaps of the same subjects.
+- #190 (v0.60.0) is in `main`, and `lemgenda.hr` serves it: on 2026-12-24 all 16
+  pages, scripts and style sheets were identical to the built files. Modern
+  projectiles and collectables are the icons the owner chose on 2026-12-24, and
+  Retro draws pixel bitmaps of the same subjects.
+- The pull request of v0.61.0 follows v0.60.0. It rebuilds the Futuristic HUD as
+  the owner marked it for the campaign. The owner's notes for Endless follow.
 
 ### Files to protect
 

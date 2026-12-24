@@ -18,9 +18,9 @@ const MODERN = import.meta.glob<string>('../../../assets/images/styles/modern/hu
 
 const FUTURISTIC = import.meta.glob<string>(
   [
-    '../../../assets/images/styles/futuristic/hud/hud-elements/{pause,sound-on,sound-off,elite-icon,shield-cooldown,ion-pulse-cooldown,laser-cooldown}.webp',
+    '../../../assets/images/styles/futuristic/hud/hud-elements/{pause,sound-on,sound-off,shield-cooldown,ion-pulse-cooldown,laser-cooldown}.webp',
     '../../../assets/images/styles/futuristic/hud/hud-icons/survival-hud.webp',
-    '../../../assets/images/styles/futuristic/collectables/{blue_star,star_blaster}.webp',
+    '../../../assets/images/styles/futuristic/collectables/{blue_star,gold_star,green_star,star_blaster}.webp',
   ],
   { query: '?url', import: 'default', eager: true },
 );
@@ -29,11 +29,12 @@ const FUTURISTIC_NAMES: Readonly<Record<string, string>> = {
   'hud-controls-pause.svg': 'pause.webp',
   'hud-controls-sound-on.svg': 'sound-on.webp',
   'hud-controls-sound-off.svg': 'sound-off.webp',
-  'hud-top-highscore.svg': 'elite-icon.webp',
+  'hud-top-highscore.svg': 'gold_star.webp',
   'hud-player-shield.svg': 'shield-cooldown.webp',
   'hud-player-ion-pulse.svg': 'ion-pulse-cooldown.webp',
   'hud-player-nose-beam.svg': 'laser-cooldown.webp',
   'hud-player-star-power.svg': 'blue_star.webp',
+  'hud-player-freeze.svg': 'green_star.webp',
   'hud-player-star-blaster.svg': 'star_blaster.webp',
   'hud-player-endless-mode.svg': 'survival-hud.webp',
 };

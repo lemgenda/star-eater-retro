@@ -22,12 +22,18 @@ body[data-style="futuristic"] {
   --hud-unit: 0.035rem;
   --hud-frame: 25 32 / calc(25 * var(--hud-unit)) calc(32 * var(--hud-unit)) / calc(12 * var(--hud-unit));
   --hud-field: url("../../assets/images/styles/futuristic/hud/hud-elements/textbox.webp");
-  --hud-bar: 1.6rem;
 
-  /* Image sizes; an image that is the whole control or dial fills it. */
+  /*
+   * The height of every item except the round gauges, which are larger. The images have clear edges of
+   * different sizes, so each rule below cuts its image to the visible part:
+   * `--px` is the drawn size of one source pixel at that height.
+   */
+  --hud-bar: 2rem;
+  --hud-dial: 3.25rem;
+
   .power > img {
-    width: 1.8rem;
-    height: 1.8rem;
+    width: var(--hud-bar);
+    height: var(--hud-bar);
     object-fit: contain;
   }
 
@@ -43,15 +49,33 @@ body[data-style="futuristic"] {
   }
 
   /* Panels */
-  .hud {
-    gap: 0.5rem 0.75rem;
+  .hud,
+  .powers {
     align-items: center;
   }
 
-  .hud-item,
-  .power {
+  .hud {
+    gap: 0.5rem 0.75rem;
+  }
+
+  /* The images name these values; the words stay for screen readers. */
+  .best-label,
+  .power > :is(span:not(.power-seconds), label, meter),
+  .hud-item:is([data-hud="pilot"], [data-hud="score"], [data-hud="level"], [data-hud="lives"], [data-hud="ammo"]) > .hud-label,
+  [data-hud="lives"] > .hud-value,
+  .hud[data-mode="campaign"] > [data-hud="stars"] > :is(.hud-label, .hud-value) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .hud-item {
     position: relative;
-    min-height: 2.4rem;
+    height: var(--hud-bar);
     padding: 0 0.5rem;
     border: 0.45rem solid transparent;
     border-radius: 0;
@@ -59,15 +83,17 @@ body[data-style="futuristic"] {
     background: var(--hud-ink) padding-box;
   }
 
-  .power[data-status="active"] {
-    border-image: var(--hud-gold) var(--hud-frame);
-    background-color: var(--hud-gold-ink);
+  /* Power-ups are their image alone. */
+  .power {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: none;
   }
 
-  .power[data-status="overheated"],
+  /* The last life: the bar has no text to colour. */
   .hud-item[data-warn="true"] {
-    border-image: var(--hud-alert) var(--hud-frame);
-    background-color: var(--hud-alert-ink);
+    filter: drop-shadow(0 0 0.35rem var(--danger));
   }
 
   /* Counters and pools whose own image is the panel. */
@@ -78,23 +104,100 @@ body[data-style="futuristic"] {
     background: none;
   }
 
-  [data-hud="radar"] > img,
-  .hud-item[data-hud] > img {
+  :is([data-hud="radar"], [data-hud="level"], [data-hud="lives"], [data-hud="stars"], [data-hud="ammo"], [data-hud="pool"]) > img {
     display: none;
+  }
+
+  /* The best score: a plate that keeps its shape and grows only for a long value. */
+  .topbar-best {
+    --plate: 2.9rem;
+
+    justify-content: center;
+    height: var(--plate);
+    min-width: calc(var(--plate) * 242 / 84);
+    padding: calc(var(--plate) * 0.12) calc(var(--plate) * 0.3) 0;
+    background: url("../../assets/images/styles/futuristic/hud/hud-elements/high-score.webp") 0 0 / 100% 100% no-repeat;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .best-number,
+  #hud-pilot {
+    display: inline;
+    font-size: max(0.7rem, var(--hud-bar) * 0.42);
+    line-height: 1;
+  }
+
+  /* Plates with a stretching middle: the slices cut the clear edges above and below. */
+  .hud-item[data-hud="score"] {
+    --px: calc(var(--hud-bar) / 70);
+
+    justify-content: center;
+    min-width: calc(237 * var(--px));
+    padding-inline: calc(22 * var(--px));
+    border-image: var(--hud-panel) 3 46 3 46 fill / 0 calc(46 * var(--px));
+  }
+
+  /* The name on the plate of the rank (ui/pilot-tag.ts): a badge, then a field that widens with the name. */
+  .hud-item[data-hud="pilot"] {
+    min-width: calc(245 * var(--px));
+    padding-inline: calc(76 * var(--px)) calc(20 * var(--px));
+    border-image: var(--tag) / 0 calc(32 * var(--px)) 0 calc(125 * var(--px));
+  }
+
+  .hud-item[data-rank="rookie"] {
+    --px: calc(var(--hud-bar) / 64);
+    --tag: url("../../assets/images/styles/futuristic/hud/hud-elements/rookie-tag.webp") 7 32 5 125 fill;
+  }
+
+  .hud-item[data-rank="pilot"] {
+    --px: calc(var(--hud-bar) / 64);
+    --tag: url("../../assets/images/styles/futuristic/hud/hud-elements/pilot-tag.webp") 7 32 5 125 fill;
+  }
+
+  .hud-item[data-rank="ace"] {
+    --px: calc(var(--hud-bar) / 64);
+    --tag: url("../../assets/images/styles/futuristic/hud/hud-elements/ace-tag.webp") 15 32 5 125 fill;
+  }
+
+  .hud-item[data-rank="elite"] {
+    --px: calc(var(--hud-bar) / 64);
+    --tag: url("../../assets/images/styles/futuristic/hud/hud-elements/elite-tag.webp") 9 32 7 125 fill;
+  }
+
+  .hud-item[data-rank="veteran"] {
+    --px: calc(var(--hud-bar) / 65);
+    --tag: url("../../assets/images/styles/futuristic/hud/hud-elements/veteran-tag.webp") 9 32 3 125 fill;
+  }
+
+  /* The game mode: its icon, half as high as the slot it stands in. */
+  .hud-item[data-hud="mode"] {
+    --mode-image: url("../../assets/images/styles/futuristic/hud/hud-icons/campaign-hud.webp");
+    --px: calc(var(--hud-bar) / 200);
+    --icon: calc(var(--hud-bar) * 0.5 / 199);
+
+    width: var(--hud-bar);
+    background:
+      var(--mode-image) calc(50% + 0.5 * var(--icon)) calc((var(--hud-bar) - 199 * var(--icon)) / 2 - 34 * var(--icon)) / calc(256 * var(--icon)) auto no-repeat,
+      url("../../assets/images/styles/futuristic/hud/hud-elements/tactical-slot-standard.webp") calc(-4 * var(--px)) calc(-6 * var(--px)) / calc(212 * var(--px)) auto no-repeat;
+  }
+
+  [data-mode="endless"] > .hud-item[data-hud="mode"] {
+    --mode-image: url("../../assets/images/styles/futuristic/hud/hud-icons/survival-hud.webp");
   }
 
   /* Lives (9 slots) and Gold Stars (10 slots): `--pips` is the live count (ui/hud.ts). */
   [data-hud="lives"],
   [data-hud="stars"] {
-    --unit: calc(var(--hud-bar) / 77);
+    --px: calc(var(--hud-bar) / 72);
   }
 
   [data-hud="lives"]::before,
   [data-hud="stars"]::before {
     flex: none;
-    width: calc(343 * var(--unit));
+    width: calc(339 * var(--px));
     height: var(--hud-bar);
-    background: url("../../assets/images/styles/futuristic/hud/hud-elements/lives.webp") 0 0 / 100% 100% no-repeat;
+    background: url("../../assets/images/styles/futuristic/hud/hud-elements/lives.webp") calc(-2 * var(--px)) calc(-2 * var(--px)) / calc(343 * var(--px)) auto no-repeat;
     content: "";
   }
 
@@ -108,11 +211,11 @@ body[data-style="futuristic"] {
 
     position: absolute;
     inset-block: 0;
-    inset-inline-start: calc(80.5 * var(--unit));
-    width: calc(var(--pips, 0) * var(--pitch) * var(--unit));
+    inset-inline-start: calc(78.5 * var(--px));
+    width: calc(var(--pips, 0) * var(--pitch) * var(--px));
     margin-block: auto;
-    height: calc(58 * var(--unit));
-    background: url("../../assets/images/styles/futuristic/hud/hud-elements/lives-pip-2.webp") 0 50% / calc(var(--pitch) * var(--unit)) 100% repeat-x;
+    height: calc(58 * var(--px));
+    background: url("../../assets/images/styles/futuristic/hud/hud-elements/lives-pip-2.webp") 0 50% / calc(var(--pitch) * var(--px)) 100% repeat-x;
     content: "";
   }
 
@@ -123,20 +226,24 @@ body[data-style="futuristic"] {
   }
 
   [data-hud="level"] > .hud-value {
+    --px: calc(var(--hud-bar) / 71);
+
     display: grid;
     place-items: center;
-    width: calc(var(--hud-bar) * 313 / 76);
+    width: calc(309 * var(--px));
     height: var(--hud-bar);
-    background: url("../../assets/images/styles/futuristic/hud/hud-elements/level.webp") 0 0 / 100% 100% no-repeat;
+    background: url("../../assets/images/styles/futuristic/hud/hud-elements/level.webp") calc(-2 * var(--px)) calc(-2 * var(--px)) / calc(313 * var(--px)) auto no-repeat;
   }
 
   [data-hud="ammo"] > .hud-value {
+    --px: calc(var(--hud-bar) / 72);
+
     display: grid;
     place-items: center;
-    min-width: calc(var(--hud-bar) * 289 / 76);
+    min-width: calc(287 * var(--px));
     height: var(--hud-bar);
-    padding-inline: calc(var(--hud-bar) * 1.15) 0.4rem;
-    border-image: url("../../assets/images/styles/futuristic/hud/hud-elements/ammo-storage.webp") 0 10 0 78 fill / 0 calc(var(--hud-bar) * 0.13) 0 calc(var(--hud-bar) * 1.03);
+    padding-inline: calc(82 * var(--px)) calc(14 * var(--px));
+    border-image: url("../../assets/images/styles/futuristic/hud/hud-elements/ammo-storage.webp") 2 12 2 78 fill / 0 calc(12 * var(--px)) 0 calc(78 * var(--px));
   }
 
   /* Meters: the frame is the element, the fill image is the value. */
@@ -183,34 +290,122 @@ body[data-style="futuristic"] {
     background: var(--fill) 0 0 / 100% 100% no-repeat;
   }
 
-  /* Power dials: the ring lights when the power can be used or is running. */
+  /* The play area ends above the edge of the window, below this HUD's two rows, or four in Endless. */
+  .arena {
+    max-height: max(12rem, 100dvh - var(--above-arena, 13.75rem));
+  }
+
+  .game:has(> .hud[data-mode="endless"]) {
+    --above-arena: 18.75rem;
+  }
+
+  /*
+   * Power gauges: `--charge` is the lit share of the ring (ui/power-gauge.ts).
+   * Ready blinks, an active Shield glows steadily, and nothing glows while
+   * the ring fills up.
+   */
+  [data-hud="dial"] {
+    --glow: #35d6ff;
+    --ring: url("../../assets/images/styles/futuristic/hud/hud-elements/shield-cooldown-fill.webp");
+
+    width: var(--hud-dial);
+    height: var(--hud-dial);
+  }
+
+  [data-dial="ion"] {
+    --glow: #a566ff;
+    --ring: url("../../assets/images/styles/futuristic/hud/hud-elements/ion-pulse-cooldown-fill.webp");
+  }
+
+  [data-dial="beam"] {
+    --glow: #ff5b3d;
+    --ring: url("../../assets/images/styles/futuristic/hud/hud-elements/laser-cooldown-fill.webp");
+  }
+
+  /* The metal rim fills 119 of the image's 128 pixels. */
+  [data-hud="dial"] > img {
+    flex: none;
+    width: calc(var(--hud-dial) * 128 / 119);
+    height: calc(var(--hud-dial) * 128 / 119);
+    margin: calc(var(--hud-dial) * -4.5 / 119);
+  }
+
+  [data-hud="dial"]::before,
   [data-hud="dial"]::after {
     position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0.5rem;
-    width: 1.8rem;
-    height: 1.8rem;
-    margin-block: auto;
-    background: url("../../assets/images/styles/futuristic/hud/hud-elements/shield-cooldown-fill.webp") 0 0 / 100% 100% no-repeat;
+    inset: 0;
+    border-radius: 50%;
     content: "";
   }
 
-  [data-dial="ion"]::after {
-    background-image: url("../../assets/images/styles/futuristic/hud/hud-elements/ion-pulse-cooldown-fill.webp");
+  [data-hud="dial"]::before {
+    box-shadow:
+      0 0 0.8rem 0.15rem var(--glow),
+      inset 0 0 0.6rem var(--glow);
+    opacity: 0;
   }
 
-  [data-dial="beam"]::after {
-    background-image: url("../../assets/images/styles/futuristic/hud/hud-elements/laser-cooldown-fill.webp");
+  [data-hud="dial"]:is([data-status="ready"], [data-status="active"])::before {
+    opacity: 1;
   }
 
-  .power:is([data-status="locked"], [data-status="cooldown"], [data-status="overheated"])::after {
-    display: none;
+  [data-hud="dial"]::after {
+    background: var(--ring) 50% 50% / calc(100% * 128 / 119) auto no-repeat;
+    mask: conic-gradient(#000 calc(var(--charge, 0) * 1turn), transparent 0);
+  }
+
+  /*
+   * The stars have no gauge image: theirs is the Shield's rim with a dark
+   * middle, the star and the seconds left. They come last in the row, so the
+   * other gauges keep their place.
+   */
+  .power:is([data-dial="green"], [data-dial="blue"]) {
+    --glow: #4d8dff;
+    --turn: 25deg;
+
+    order: 1;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, #0b141c 47%, transparent 48%),
+      url("../../assets/images/styles/futuristic/hud/hud-elements/shield-cooldown.webp") 50% 50% / calc(100% * 128 / 119) auto no-repeat;
+  }
+
+  .power[data-dial="green"] {
+    --glow: #3dff8f;
+    --turn: -45deg;
+  }
+
+  :is([data-dial="green"], [data-dial="blue"])::after {
+    filter: hue-rotate(var(--turn));
+  }
+
+  .power:is([data-dial="green"], [data-dial="blue"]) > img {
+    width: 62%;
+    height: 62%;
+    margin: auto;
+  }
+
+  .power-seconds {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--text);
+    font-size: calc(var(--hud-dial) * 0.32);
+    font-weight: 700;
+    line-height: 1;
+    text-shadow:
+      0 0 0.2rem #000,
+      0 0 0.2rem #000,
+      0 0 0.35rem #000;
   }
 
   [data-hud="radar"]::before {
-    width: calc(1.5rem * 218 / 83);
-    height: 1.5rem;
-    background: url("../../assets/images/styles/futuristic/hud/hud-elements/radar-on.webp") 0 0 / 100% 100% no-repeat;
+    --px: calc(var(--hud-bar) / 78);
+
+    width: calc(213 * var(--px));
+    height: var(--hud-bar);
+    background: url("../../assets/images/styles/futuristic/hud/hud-elements/radar-on.webp") calc(-3 * var(--px)) calc(-2 * var(--px)) / calc(219 * var(--px)) auto no-repeat;
     content: "";
   }
 
@@ -407,31 +602,15 @@ body[data-style="futuristic"] {
   }
 
   @media (width <= 48rem) {
-    --hud-bar: 1.1rem;
+    --hud-bar: 1.7rem;
+    --hud-dial: 2.6rem;
 
     .hud {
       gap: 0.25rem 0.5rem;
     }
 
-    .hud-item,
-    .power {
-      min-height: 1.9rem;
+    .hud-item {
       padding-inline: 0.25rem;
-    }
-
-    .power > img,
-    [data-hud="dial"]::after {
-      width: 1.3rem;
-      height: 1.3rem;
-    }
-
-    [data-hud="dial"]::after {
-      inset-inline-start: 0.25rem;
-    }
-
-    [data-hud="radar"]::before {
-      width: calc(1.1rem * 218 / 83);
-      height: 1.1rem;
     }
 
     .hud-meter {
@@ -455,32 +634,115 @@ body[data-style="futuristic"] {
   }
 }
 
-/* Phones: the image names the value, and the label stays for screen readers. */
-@media (width <= 30rem) {
-  body[data-style="futuristic"] .hud-item[data-hud] > .hud-label:not(#hud-stars-label) {
+/*
+ * Where the row has no space left, the star gauges stand in the top left corner
+ * of the play area, so a pickup never pushes the play area down.
+ */
+@supports (position-area: top left) {
+  body[data-style="futuristic"] .arena {
+    anchor-name: --arena;
+  }
+
+  @media (width <= 48rem) {
+    body[data-style="futuristic"] .power:is([data-dial="green"], [data-dial="blue"]) {
+      position: absolute;
+      position-anchor: --arena;
+      inset: calc(anchor(top) + 0.6rem) auto auto calc(anchor(left) + 0.6rem);
+      z-index: 1;
+    }
+
+    body[data-style="futuristic"] .power[data-dial="blue"] {
+      margin-inline-start: calc(var(--hud-dial) + 0.6rem);
+    }
+  }
+
+  html[data-play="touch"] body[data-style="futuristic"] .power:is([data-dial="green"], [data-dial="blue"]) {
     position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    position-anchor: --arena;
+    inset: calc(anchor(top) + 0.6rem) auto auto calc(anchor(left) + 0.6rem);
+    z-index: 1;
+  }
+
+  html[data-play="touch"] body[data-style="futuristic"] .power[data-dial="blue"] {
+    margin-inline-start: calc(var(--hud-dial) + 0.6rem);
+  }
+}
+
+/* Phones: a smaller plate for the best score. */
+@media (width <= 30rem) {
+  body[data-style="futuristic"] .topbar-best {
+    --plate: 2.1rem;
+  }
+}
+
+/* A ready gauge calls for attention once per second. */
+body[data-style="futuristic"]:not(.reduced-motion) [data-hud="dial"][data-status="ready"]::before {
+  animation: gauge-ready 1s ease-in-out infinite;
+}
+
+@keyframes gauge-ready {
+  50% {
+    opacity: 0.1;
   }
 }
 
 /* Touch play: the arena gets the screen, so bars and controls shrink. */
 html[data-play="touch"] body[data-style="futuristic"] {
-  --hud-bar: 1rem;
+  --hud-bar: 1.4rem;
+  --hud-dial: 2.1rem;
 
-  .hud-item,
-  .power {
-    min-height: 1.6rem;
+  .topbar-best {
+    display: none;
+  }
+
+  /* The countdown is a number, so it stays when the words go. */
+  .power > .power-seconds {
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  /* Room for the pause and sound images over the corner. */
+  .powers {
+    margin-inline-end: 9.5rem;
+  }
+
+  /* The bars take two rows here. */
+  .arena {
+    width: min(100%, (100dvh - 6.25rem) * 16 / 9);
+    max-height: none;
+  }
+
+  /* Endless has more bars: they get the full width, below the power-ups. */
+  .game:has(> .hud[data-mode="endless"]) {
+    > .hud,
+    > .powers {
+      grid-column: 1 / -1;
+    }
+
+    > .powers {
+      order: -1;
+      min-height: var(--hud-dial);
+    }
+
+    > .arena {
+      width: min(100%, (100dvh - 8.5rem) * 16 / 9);
+    }
+  }
+
+  @media (orientation: portrait) {
+    .hud,
+    .powers {
+      grid-column: 1 / -1;
+    }
+
+    .powers {
+      order: -1;
+      min-height: var(--hud-dial);
+    }
   }
 
   .icon-button > img {
     height: 32px;
-  }
-
-  .power .hud-meter {
-    width: calc(var(--hud-bar) * 4);
   }
 }

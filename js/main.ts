@@ -32,6 +32,9 @@ import { shipLayers } from './modules/render/ship-layers.ts';
 import { FrozenThrottle } from './modules/render/frozen-throttle.ts';
 import { SpriteCache } from './modules/render/sprite-cache.ts';
 import { Announcer } from './modules/ui/announcer.ts';
+import { ELITE_BADGE } from './modules/profile/elite-ace.ts';
+import { loadProfile } from './modules/profile/hangar-profile.ts';
+import { pilotRank, showPilotTag } from './modules/ui/pilot-tag.ts';
 import { BestScoreBadge } from './modules/ui/best-score-badge.ts';
 import { RunEndDialogs } from './modules/ui/run-end-dialogs.ts';
 import { WarpPrompt } from './modules/ui/warp-prompt.ts';
@@ -153,6 +156,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   let adminAvailable = false;
   let cloud: CloudProgressView | null = null;
   let introName: IntroName | null = null;
+  let joinedAt: number | null = null;
   const accountBar =
     url === ''
       ? null
@@ -170,6 +174,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
               const username = document.getElementById(id);
               if (username instanceof HTMLInputElement) username.value = profile?.email ?? '';
             }
+            joinedAt = profile?.joinedAt ?? null;
             saveShipLook(storage, profile);
             shipLook = loadShipLook(storage);
             detach(styles.profile(profile?.visualStyle ?? null).then(renderStyles), 'style.profileRejected');
@@ -507,7 +512,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   });
   window.addEventListener('blur', togglePause);
 
-  const best = new BestScoreBadge(byId('global-best', HTMLElement), leaderboard, () => deviceBest(storage));
+  const best = new BestScoreBadge(byId('global-best', HTMLElement), byId('global-best-number', HTMLElement), leaderboard, () => deviceBest(storage));
   const runEnd = new RunEndDialogs({
     modals,
     session,
@@ -600,6 +605,20 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     // The nickname is not a guest name: keep the saved one for when the player signs out.
     const playerName = introNameField.locked ? settings.playerName : parsed.success ? parsed.data : '';
     changeSettings({ ...settings, playerName, assist: assistInput.checked });
+    const account = accountBar?.account ?? null;
+    showPilotTag(
+      name,
+      pilotRank(
+        {
+          registered: account !== null,
+          // Staff tiers do not say whether the campaign is done; this device's synced progress does.
+          campaignCompleted: account?.tier === 'ace' || (account?.role !== 'player' && loadMeta(storage).endlessUnlocked),
+          fullyUpgraded: loadProfile(storage).badges.includes(ELITE_BADGE),
+          joinedAt,
+        },
+        Date.now(),
+      ),
+    );
     keyboard.reset();
     byId('game', HTMLElement).focus();
     if (isSaveSlot(choice)) {

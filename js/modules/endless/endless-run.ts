@@ -16,7 +16,8 @@ import type { EndlessRules } from '../config/endless-schema.ts';
 import { EMPTY_HANGAR } from '../mastery/mastery-tracker.ts';
 import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
-import { loadProfile, recordBadges, recordRun, toSnapshot } from '../profile/hangar-profile.ts';
+import { ELITE_BADGE, fullyUpgraded } from '../profile/elite-ace.ts';
+import { loadProfile, recordBadge, recordBadges, recordRun, toSnapshot } from '../profile/hangar-profile.ts';
 import { runSnapshotSchema, SNAPSHOT_FORMAT, snapshotFormatSchema, type RunSnapshot } from '../saves/run-snapshot.ts';
 import type { GameMode, HangarSnapshot, World } from '../world/types.ts';
 
@@ -65,6 +66,7 @@ export function hangarForRun(storage: StoragePort, rules: EndlessRules, start: R
 export function keepRunProgress(storage: StoragePort, world: World): void {
   if (world.config.endless.run.resetMastery) recordBadges(storage, world);
   else recordRun(storage, world);
+  if (fullyUpgraded(world)) recordBadge(storage, ELITE_BADGE);
 }
 
 /** What the Hangar screen shows: the current Endless run's mastery and capacities, and every badge. */

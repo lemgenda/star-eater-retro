@@ -1368,6 +1368,24 @@ Section 20.8).
   brightness. The ship mount table now fits the hull design all styles
   draw. Art that needs a 3D package has briefs F-1 to F-6 in
   `docs/assets/asset-generation-briefs.md`.
+- Built in v0.61.0, Futuristic 3D (owner, 2026-12-24): the campaign HUD shows
+  images and numbers without words, which stay for screen readers. The best
+  score is a gold star and a number on its plate. The first row has the icon of
+  the game mode in a slot, the player's name on the plate of their rank, score,
+  level, lives, Gold Stars and ammo, all of one height. The second row has the
+  radar and larger round gauges on one centre line. The Shield and Ion Pulse
+  rings fill during the cooldown and blink once per second when ready. An active
+  Shield glows steadily while its ring empties; an Ion Pulse empties its ring at
+  once. Reduce motion keeps a steady glow instead of the blink. The Green and
+  Blue Star have a gauge only while they work: its ring empties and a number
+  counts the seconds. On narrow screens and in touch play these two stand in the
+  top left corner of the play area.
+- Ranks on the name plate (owner, 2026-12-24), each needing the one before it:
+  Rookie, not registered; Pilot, registered; Ace, completed the campaign; Elite
+  Ace, had every ship component and every mastery track at its maximum in one
+  Endless run; Veteran, an Elite Ace registered for more than one year. The
+  Elite Ace badge stays when a new run starts. A rank is for display only and
+  gives no rights.
 - Built in v0.58.0, all styles: the common dialog buttons are icons. Their label
   is a tooltip on hover and keyboard focus, a caption on touch screens, and
   always the accessible name. Retro paints them in pixels on a canvas, Modern

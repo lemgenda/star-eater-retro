@@ -19235,8 +19235,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -19607,10 +19609,8 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "js/modules/ui/modern-hud-icons.ts"
-      ],
+      "usageStatus": "needs_review",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -19649,8 +19649,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -20013,8 +20015,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -20965,8 +20969,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -21169,8 +21175,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -22155,8 +22163,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -22195,8 +22205,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -22437,6 +22449,7 @@
       "attribution": null,
       "usageStatus": "active",
       "usageReferences": [
+        "css/components/hud-futuristic.css",
         "js/modules/ui/modern-hud-icons.ts"
       ],
       "gameModes": [
