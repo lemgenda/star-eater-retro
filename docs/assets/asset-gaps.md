@@ -14,7 +14,7 @@ files under `assets/`. The manifest is the file-level source of truth.
 - The six player and Xmas chassis sheets are loaded from
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox.
-- The Futuristic folder holds 312 files, 26.71 MiB:
+- The Futuristic folder holds 312 files, 23.63 MiB:
   - 195 have the manifest status `active`: six chassis sheets, 21 boss and enemy
     sprites, 18 space objects, 23 collectables, 12 projectile sheets, eight
     enemy beams, four player beams, six ion bursts, two explosion strips, 48 HUD

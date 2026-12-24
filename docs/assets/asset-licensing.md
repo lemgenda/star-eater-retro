@@ -24,7 +24,7 @@ objects, renamed 49 files without changing their bytes and added 162 images.
     individual geometry match is verified.
 - Group: Futuristic
   - Files: 312
-  - File types: 307 WebP, 5 PNG
+  - File types: 312 WebP
   - Status and finding: 184 owner-confirmed Gemini generation based on Iconify;
     source icon/set/licence and transformation remain unresolved. 112 added on
     2026-12-23 without an origin statement: unverified. 11 made in this project

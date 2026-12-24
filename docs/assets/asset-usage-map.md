@@ -164,7 +164,7 @@ in place pending owner confirmation.
   elements on the panels, counters, meters, dials, buttons, form controls and
   dialogs of the Futuristic style; `js/modules/ui/modern-hud-icons.ts` swaps the
   HUD icons per style.
-- `futuristic/hud/uncut/` keeps five uncut source sheets (PNG). They must
+- `futuristic/hud/uncut/` keeps five uncut source sheets. They must
   not be rendered as runtime art.
 - The icon buttons are mapped by `css/components/icon-buttons-futuristic.css`
   and `css/components/icons-modern.css`.
