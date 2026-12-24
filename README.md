@@ -2,6 +2,7 @@
 
 Design and implementation documents:
 
+- `docs/README.md`: which document decides what.
 - `docs/game-design-spec.md`: reconciled game rules (v3.0).
 - `docs/ts-implementation-guide.md`: TypeScript architecture and migration.
 - `docs/architecture/modular-ship.md`: player ship layers and mount sheet.
@@ -34,6 +35,35 @@ ES2024; play needs Canvas 2D, the Web Audio API, `<dialog>` and CSS
 cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
+
+### [v0.58.1] - 2026-12-24
+
+#### Features & Architecture (v0.58.1)
+
+- **[FEAT] Docs: Documentation Index**
+  (`docs/README.md`)
+  - **Mechanism**: names the one document that decides each subject, and the
+    rules for keeping documents current. Rewritten from draft PR #175.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: data and code outrank numbers typed by hand.
+  - **Status**: `ACTIVE`
+- **[FEAT] Tests: Ship Sheets and Enemy Orientation**
+  (`tests/unit/asset-manifest.test.ts`, `tests/unit/entity-presenter.test.ts`)
+  - **Mechanism**: all six ship sheets must have 10 by 6 cells of 256 px, and
+    Futuristic enemies must be drawn facing their heading. Taken from draft PR
+    #173.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: no drawing code changed.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.58.1)
+
+- **[BOUNDARY] Events: Santa Season Is a Design Only**
+  (`docs/events/santa-season-2026.md`, `shared/santa-season-2026.ts`)
+  - **Limitation**: the event design and its calendar are saved from draft PR
+    #173, but no game code uses them. Six owner decisions are open.
+  - **Enforcement**: `tests/unit/santa-season-2026.test.ts` checks the calendar
+    and that it opens and closes with the seasonal Santa ship.
 
 ### [v0.58.0] - 2026-12-24
 

@@ -190,6 +190,12 @@ describe('asset manifest', () => {
     }
   });
 
+  it('gives all six ship sheets the same grid of 10 by 6 square cells', () => {
+    const sheets = manifest.assets.filter((asset) => asset.path.endsWith('_topdown.webp'));
+    expect(sheets).toHaveLength(6);
+    for (const sheet of sheets) expect(sheet.dimensions, sheet.path).toMatchObject({ width: 10 * 256, height: 6 * 256 });
+  });
+
   it('accounts for every Modern file type and validates all 86 Modern SVGs', () => {
     const modern = provenance.records.filter((record) => record.category === 'modern');
     expect(Object.fromEntries(['svg', 'webp', 'css', 'scss'].map((fileType) => [

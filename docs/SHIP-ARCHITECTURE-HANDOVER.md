@@ -48,17 +48,14 @@ open. Report the contradiction and correct the losing document.
 
 ### Open pull requests
 
-- [#173](https://github.com/lemgenda/star-eater-retro/pull/173), draft,
-  conflicts with `main`: a runtime and asset audit. Do not merge it whole: it
-  deletes the 75 audio files and builds a HUD on images that have since been
-  replaced. Material to review before it is closed: the Santa season design and
-  contract, an audio provenance register, a Futuristic HUD atlas map, a
-  remaining-work report, a reconciliation record and several unit tests.
-- [#175](https://github.com/lemgenda/star-eater-retro/pull/175), draft,
-  conflicts with `main`: a consolidation of the audit documents. Its counts are
-  outdated; its idea of a documentation index is still useful.
-
-Both stay open until the owner decides.
+- #184, #185, #186 and #187 build on each other (v0.55.0 to v0.58.0). #187
+  contains the other three and points at `main`.
+- The pull request of v0.58.1 follows #187. It saves the useful parts of the
+  drafts #173 and #175: the Santa season design and calendar, a documentation
+  index and two checks of the ship and enemy art. The owner decided on
+  2026-12-24 to close both drafts once these parts are saved; their branches
+  stay. Not taken over: the audio replacement and its register, the HUD atlas and
+  the reports, which newer work has overtaken.
 
 ### Files to protect
 
@@ -412,8 +409,11 @@ The checklist holds the details, under P5 and A1.
 - Mount marks A to F, the mastery goals (D-07) and the missing
   `Futuristic3D.jpg` reference.
 - Retro fractional pixel scaling and the Exo 2 font fallback.
-- Whether the Santa season design in PR #173 is still wanted. The Santa ship is
-  available until January 15.
+- Whether the Santa season in `docs/events/santa-season-2026.md` is still
+  wanted, and its six open decisions. The Santa ship is available until
+  January 15.
+- Whether the Futuristic beam weapon should be drawn above the hull, as draft
+  #173 proposed. Today the hull covers it.
 
 ## 5. Required GitHub workflow
 
