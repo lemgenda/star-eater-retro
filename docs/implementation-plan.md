@@ -78,29 +78,32 @@ The owner wants the same HUD work as in Futuristic, for Campaign and Endless.
       map and Profile, touch settings, vibration and install as an app.
 - [ ] Try landscape play, the touch controls, vibration and the installed app on
       a real iPhone, iPad and Android phone.
+- [x] The owner accepts the phone controls and the HUD on phones (2026-12-24).
 - [ ] The owner accepts both HUDs. Endless is accepted (2026-12-24); Campaign
-      in Modern and Retro is open.
+      in Modern and Retro on a desktop is open.
 
 **Done when** the owner accepts both HUDs and no size scrolls sideways.
 
 ### Phase 2. Futuristic effects and art
 
-29 effect files are not in use: beams, explosions, ion bursts and projectiles in
-the shared folder, and files in the boss, enemy, player and Santa folders.
+The 13 boss effects are in the game since v0.66.0. The other 60 files that no
+code loads are not needed; the reason for each is in the asset manifest.
 
-- [ ] Look at every unused effect sheet at full size, and record its order of
-      frames, its speed and its use.
-- [ ] Boss beams, hazards and boss effects, with tests for start, hit and end.
-- [ ] Decide which remaining player and Santa effects replace drawn ones, and
-      which files are not needed.
+- [x] Look at every unused effect sheet at full size, and record its order of
+      frames, its speed and its use (`docs/assets/asset-usage-map.md`).
+- [x] Boss beams, hazards and boss effects, with tests for start, hit and end.
+- [x] Decide which remaining player and Santa effects replace drawn ones, and
+      which files are not needed: none replaces a drawn one.
 - [x] Rename `vfx_beam.webp.webp` in `ships/player/vfx/`, with its references.
 - [x] Every image is an SVG or a WebP (v0.63.1).
 - [ ] Shield, Ion Pulse, beam start and hit: add art only where the output shows
       a gap.
-- [ ] Check that enemies and collectables stand out from the dark background.
-- [ ] Set the right manifest status for the loaded background tiles, and check
+- [x] Check that enemies and collectables stand out from the dark background.
+      They do; the bosses did not and have a soft light behind them now.
+- [x] Set the right manifest status for the loaded background tiles, and check
       that their edges meet.
-- [ ] Draw the Futuristic files in use within the 15 MiB budget.
+- [x] Draw the Futuristic files in use within the 15 MiB budget (14.55 MiB).
+- [ ] The owner looks at the boss attacks and the light behind the bosses.
 
 **Done when** every Futuristic file is in use, or listed as not needed with a
 reason.

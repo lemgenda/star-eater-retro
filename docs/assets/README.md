@@ -32,7 +32,7 @@ Every image in the repository is an SVG or a WebP
 
 ## Totals
 
-714 files, 30.22 MiB (files under `assets/`, which the game and the sandbox
+714 files, 27.22 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -55,11 +55,11 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 477 | |
-| unused | 15 | |
+| active | 539 | |
+| unused | 63 | |
 | referenced | 53 | |
 | duplicate | 1 | |
-| needs_review | 168 | |
+| needs_review | 58 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
@@ -73,10 +73,10 @@ The usage status is a manifest label. It answers only one of four separate
 questions about a file:
 
 - **Loaded:** does the game request the file? Read the code or
-  `asset-usage-map.md`. A file with the status `needs_review` can be loaded: 24
-  Modern and 25 Futuristic background tiles are.
+  `asset-usage-map.md`. A file with the status `needs_review` can be loaded:
+  some Modern files are.
 - **Integrated:** is it mapped to its intended place and state? `active` means
-  yes; the 49 loaded tiles above are integrated too, without that status.
+  yes.
   `referenced` means that a file names it; the 14 Futuristic button images with
   that status belong to seven icons that no control uses yet.
 - **Reviewed:** `needs_review` means that the file's use, metadata or quality is
@@ -126,16 +126,17 @@ contract is Phase 3 of `docs/implementation-plan.md`.
 WebPs (27 normal and hover pairs), 73 single HUD elements, seven game-mode
 icons, five mission icons, 18 space objects, backgrounds, boss/enemy art,
 player/Xmas ship art and VFX. The registry maps 21 boss/enemy sprites, 23
-collectables, four boss projectile and four enemy shot sheets, eight enemy
-beams and two explosion strips to logical IDs; six player/Xmas chassis sheets
-are loaded by production and sandbox. The HUD uses 44 HUD elements, two mode
-icons and the mission icons through `css/components/hud-futuristic.css`,
-`css/components/mission-futuristic.css` and
-`js/modules/ui/modern-hud-icons.ts`. The other HUD elements, five mode icons
-and 29 VFX files are not integrated yet, and 12 single-frame projectiles are
-replaced by the sheets. The five sheets in `hud/uncut/` are source art that no
-code loads. Any other logical ID falls back to its base design SVG, tinted as
-in the other styles.
+collectables, four boss projectile and four enemy shot sheets, eight enemy beams
+and two explosion strips to logical IDs, and
+`js/modules/render/boss-attack-sprites.ts` maps the 13 boss effects; six
+player/Xmas chassis sheets are loaded by production and sandbox. The HUD uses 44
+HUD elements, two mode icons and the mission icons through
+`css/components/hud-futuristic.css`, `css/components/mission-futuristic.css` and
+`js/modules/ui/modern-hud-icons.ts`. The other HUD elements, five mode icons and
+16 VFX files are not needed, and 12 single-frame projectiles are replaced by the
+sheets; the manifest gives the reason for each. The five sheets in `hud/uncut/`
+are source art that no code loads. Any other logical ID falls back to its base
+design SVG, tinted as in the other styles.
 
 Every WebP in a style's `background/spawnable-objects/` folder joins the
 random background pick (`js/modules/ui/parallax.ts`). The icon stylesheets

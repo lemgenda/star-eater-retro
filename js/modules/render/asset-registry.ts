@@ -43,7 +43,7 @@ export class AssetRegistry {
     return (await this.#styles[style]?.()) ?? NO_ART;
   }
 
-  /** Art of `style` that only some players need, such as the weapon effect one player chose. */
+  /** Art of `style` that only some players need, such as the weapon effect one player chose, or the attacks of one boss. */
   async choices(style: VisualStyleId): Promise<ReadonlyMap<string, string>> {
     return (await this.#choices[style]?.()) ?? NO_ART;
   }
@@ -64,6 +64,9 @@ export const assetRegistry = new AssetRegistry(
   {
     // The Santa ship fires this gift in Modern.
     modern: () => Promise.resolve(new Map([['player-shot-present', giftUrl]])),
-    futuristic: async () => (await import('./player-fire-sprites.ts')).PLAYER_FIRE_SPRITES,
+    futuristic: async () => new Map([
+      ...(await import('./player-fire-sprites.ts')).PLAYER_FIRE_SPRITES,
+      ...(await import('./boss-attack-sprites.ts')).BOSS_ATTACK_SPRITES,
+    ]),
   },
 );

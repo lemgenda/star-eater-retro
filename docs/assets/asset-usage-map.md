@@ -98,21 +98,45 @@ four galaxy tiles) and 18 space objects. These facts about it are separate:
 
 `assets/images/styles/futuristic/` holds 312 files. The game loads the six
 chassis sheets, the 21 boss and enemy sprites, the 18 space objects, the 25
-background tiles, 23 collectables, 12 projectile sheets, eight
-enemy beams, four player beams, six ion bursts, two explosion strips, 48 HUD
-elements, 40 icon button images, two mode icons and five mission icons: 220
-files. The other 92 are
-not integrated:
+background tiles, 23 collectables, 12 projectile sheets, eight enemy beams, four
+player beams, six ion bursts, two explosion strips, 13 boss effects, 53 HUD
+elements, 40 icon button images, two mode icons and five mission icons: 238
+files. The other 74 are not loaded:
 
-- 29 VFX files: 12 shared (beams, explosions, ion bursts and projectiles) and 17
-  in the boss, enemy, player and Xmas folders;
+- 16 VFX files: beams, explosions and projectiles that no weapon or enemy uses,
+  and earlier versions of the player effects;
 - 12 single-frame projectiles that the sheets replace;
-- 25 HUD elements, five game-mode icons and five uncut sheets;
+- 20 HUD elements, five game-mode icons and five uncut sheets;
 - two collectables that no game data names;
 - 14 icon button images of seven icons that no control uses yet.
 
-Each needs a metadata, source-integrity, runtime-use and provenance/licence
-review before it can be considered production-ready. The manifest records the
+### Boss effects
+
+`js/modules/render/futuristic-boss-art.ts` plays them, and they are loaded when
+a boss that uses them appears. A sheet has six frames: warning, attack, and one
+frame that fades out in 0.4 s after the attack. The frames of the attack last as
+long as the attack itself.
+
+| Effect | Warning | Attack | Use |
+| --- | --- | --- | --- |
+| `vfx_orbital_strike` | 1-2 | 3-5 | Orbital strike, one per width of the lane |
+| `vfx_machine_laser_grid` | 1 | 2-5 | Laser grid lanes |
+| `vfx_biohazard_toxic_cloud` | 1-2 | 3-5 | Toxic clouds |
+| `vfx_biohazard_acid_puddle` | 1 | 2-4 | Acid rain |
+| `vfx_cosmic_void_blast` | 1-3 | 4-5 | Void blast |
+| `vfx_cosmic_black_hole` | 1 | 2-5 | Black hole |
+| `vfx_reaper_sweep_beam` | none | strip | Both sides of the reaper sweep |
+| `vfx_cosmic_ray` | none | strip | Cosmic ray |
+| `vfx_machine_rotating_lasers` | none | arm of frame 4 | Rotating lasers |
+| `vfx_death_spiral` | none | 5, turning | Behind the boss in the death spiral |
+| `vfx_biohazard_summon_pod` | 1-5 | none | Arrival of a summoned enemy |
+| `vfx_cosmic_reality_warp` | none | 1-6 in 0.9 s | Around the ship at a warp |
+| `vfx_cosmic_eye` | none | single | The eyes of the black hole |
+
+The tentacle whip has no prepared art and keeps its drawn shape.
+
+Each needs a provenance and licence review before it can be considered
+production-ready. The manifest records the
 measured dimensions and transparency of all 312 files, and the frame counts of
 the 73 VFX files, but no licence for any of them. The VFX sheets were inspected
 at source resolution on 2026-12-24: strips have six square frames, beam sheets

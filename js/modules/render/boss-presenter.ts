@@ -8,13 +8,31 @@ import { turnToward, wrapAngle } from '../core/math.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { BossState, EntityId, World } from '../world/types.ts';
 import type { Effects } from './effects.ts';
+import { drawBossEye, drawBossSpiral } from './futuristic-boss-art.ts';
 import { dot, type DrawFrame, type Presenter } from './presenter.ts';
+import { withAlpha } from './ship-module-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
 /** Radians per second a boss's facing can turn toward its motion. */
 const BOSS_TURN_RATE = 4;
 /** The Cosmic Horror cycles through the four enemy colour families. */
 const HORROR_COLORS = ['#20b2aa', '#c0c0c0', '#1e90ff', '#ff69b4'];
+
+/** Starlight behind the dark Futuristic boss art; neutral, so it suits every boss and is no signal. */
+const BACKLIGHT = '#8fa8d8';
+
+/** A soft light behind a boss, so its outline stands out from space. */
+function backlight(ctx: CanvasRenderingContext2D, b: BossState, p: Vec2): void {
+  const r = b.def.size * 0.75;
+  const g = ctx.createRadialGradient(p.x, p.y, b.def.size * 0.15, p.x, p.y, r);
+  g.addColorStop(0, withAlpha(BACKLIGHT, 0.45));
+  g.addColorStop(0.5, withAlpha(BACKLIGHT, 0.18));
+  g.addColorStop(1, withAlpha(BACKLIGHT, 0));
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
 
 /** Where a boss is drawn: during its intro it swoops in from above the arena. */
 export function bossDrawPos(world: World, b: BossState, p: Vec2, reducedMotion: boolean): Vec2 {
@@ -68,8 +86,10 @@ export class BossPresenter implements Presenter {
       if (b.dead) continue;
       const p = bossDrawPos(world, b, f.at(b), f.reducedMotion);
       const angle = f.reducedMotion ? 0 : this.#heading(b, p, f.dt);
+      if (this.#sprites.style === 'futuristic') drawBossSpiral(f, this.#sprites, b, p);
       ctx.save();
       if (b.move.fade > 0) ctx.globalAlpha = 0.35;
+      if (this.#sprites.style === 'futuristic') backlight(ctx, b, p);
       if (canvasEffects && b.vulnerable > 0) {
         const g = ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, b.def.size * 0.7);
         g.addColorStop(0, 'rgba(255,255,180,0.9)');
@@ -97,7 +117,7 @@ export class BossPresenter implements Presenter {
       ctx.restore();
     }
     for (const eye of world.eyes) {
-      if (eye.dead) continue;
+      if (eye.dead || (this.#sprites.style === 'futuristic' && drawBossEye(ctx, this.#sprites, eye.pos))) continue;
       dot(ctx, eye.pos, 16, '#ffffff');
       dot(ctx, eye.pos, 7, '#c77dff');
     }

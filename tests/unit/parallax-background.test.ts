@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { generateBackgroundLayout } from '../../js/modules/ui/parallax.ts';
@@ -40,5 +40,13 @@ describe('Futuristic background layout', () => {
       for (const tile of generateBackgroundLayout(() => step / 100)) if (tile.object !== null) picked.add(tile.object);
     }
     expect([...picked].sort()).toEqual([...OBJECTS].sort());
+  });
+
+  it('lets neighbouring Futuristic tiles overlap and fades only their still picture', () => {
+    const css = readFileSync(join(import.meta.dirname, '..', '..', 'css', 'components', 'starfield.css'), 'utf8');
+    const rule = (selector: string): string => css.split(`\n${selector} {`)[1]?.split('}')[0] ?? '';
+    expect(rule('.futuristic-tile')).toContain('margin: -8%');
+    expect(rule('.futuristic-tile')).not.toContain('mask');
+    expect(rule('.futuristic-tile-base')).toContain('mask-composite: intersect');
   });
 });

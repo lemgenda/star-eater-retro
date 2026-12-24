@@ -36,6 +36,51 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.66.0] - 2026-12-24
+
+#### Features & Architecture (v0.66.0)
+
+- **[FEAT] Futuristic: Boss Attacks in Prepared Art**
+  (`js/modules/render/futuristic-boss-art.ts`,
+  `js/modules/render/boss-attack-sprites.ts`)
+  - **Mechanism**: 13 effects show the warning, the attack and its end: orbital
+    strike, reaper sweep, death spiral, rotating lasers, laser grid, summoning,
+    toxic clouds, acid rain, cosmic ray, void blast, black hole with its eyes
+    and reality warp. They load when a boss that uses them appears.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: the art is clipped to the shape that hurts, and the
+    warning pattern and the red edge stay on top. Reduce motion shows still
+    frames. A missing image leaves the drawn shape; so do Retro and Modern.
+  - **Status**: `ACTIVE`
+- **[FEAT] Futuristic: Light Behind the Bosses**
+  (`js/modules/render/boss-presenter.ts`)
+  - **Mechanism**: a soft, neutral light stands behind the art of a boss.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: radius 0.75 of the boss size. The art itself is
+    unchanged. Before, the mean contrast of the Cosmic Horror was 2.0:1.
+  - **Status**: `ACTIVE`
+
+#### Bug Fixes & Pathologies (v0.66.0)
+
+- **[PATHOLOGY-NEW] Straight Edges in the Futuristic Background**
+  (`css/components/starfield.css`)
+  - **Symptom**: a nebula ended in a straight line where its tile ended.
+  - **Root Cause**: the six tiles stood side by side, each cut off at its cell,
+    and the art does not end in black.
+  - **Remediation**: the tiles overlap and their still pictures fade into each
+    other. The moving layers are not masked, so the frame rate stays the same.
+  - **Verification**: `tests/unit/parallax-background.test.ts`; frame rate
+    measured against v0.65.0 in the same browser.
+
+#### System Boundaries (v0.66.0)
+
+- **[BOUNDARY] Image Budget of the Futuristic Style**
+  (`tests/unit/futuristic-style.test.ts`)
+  - **Limitation**: the 25 background tiles now count as files in use, so the
+    space objects are packed at 90 % quality and five boss sheets have frames of
+    256 px. In use are 14.55 MiB; 60 files are listed as not needed.
+  - **Enforcement**: the test allows 15 MiB.
+
 ### [v0.65.0] - 2026-12-24
 
 #### Features & Architecture (v0.65.0)
