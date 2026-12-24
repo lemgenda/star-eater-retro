@@ -155,8 +155,11 @@ body:not(.reduced-motion) .star-layer-mid::before {
   grid-template-rows: repeat(2, minmax(0, 1fr));
 }
 
+/* Neighbouring tiles overlap, and their still pictures fade into each other, so
+   no tile ends in a straight line. The moving layers end in black by themselves. */
 .futuristic-tile {
   position: relative;
+  margin: -8%;
   overflow: hidden;
 }
 
@@ -172,7 +175,13 @@ body:not(.reduced-motion) .star-layer-mid::before {
 
 .futuristic-tile-base {
   z-index: 0;
+  inset: 0;
   filter: brightness(0.3) saturate(0.7);
+  mask-image:
+    linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
+  mask-composite: intersect;
+  will-change: auto;
 }
 
 .futuristic-tile-layer {

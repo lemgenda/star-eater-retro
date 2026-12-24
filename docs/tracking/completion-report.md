@@ -1,7 +1,7 @@
 # Completion Report
 
 The state of the project on the way to a production release: milestones,
-evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.65.0.
+evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.66.0.
 
 This report sums up. The open work itself is listed in
 `docs/implementation-plan.md`, and the style contract is in
@@ -35,12 +35,12 @@ support one.
   collectables and four boss projectiles; v0.56.0 adds explosions; v0.57.0 adds
   animated projectiles with hits and enemy beams, and repairs 127 images;
   v0.58.0 adds icon buttons and the dialog frame with its close button; v0.59.0
-  adds the player's shots, beams and ion bursts; v0.61.0 rebuilds the campaign HUD
-  as the owner marked it, and v0.62.0 the Endless HUD with missions. Open: boss
-  beams and hazards (29 VFX files are not used), and a matching sandbox HUD.
+  adds the player's shots, beams and ion bursts; v0.61.0 rebuilds the campaign
+  HUD as the owner marked it, and v0.62.0 the Endless HUD with missions; v0.66.0
+  draws the boss attacks with their prepared art. Open: a matching sandbox HUD.
 - **All styles:** the state matrix of game against sandbox is not complete.
 
-## 3. Validation evidence for v0.65.0
+## 3. Validation evidence for v0.66.0
 
 Run on 2026-12-24 on Windows, gate by gate and not as one `validate:all`
 command.
@@ -49,34 +49,36 @@ command.
 | -------------------------------------- | ----------------------------------- |
 | `npm audit`                            | 0 vulnerabilities                   |
 | Types, ESLint, knip, stylelint, HTML   | No errors, no warnings              |
-| `test:coverage`                        | 1,473 passed; 92.83 % lines         |
+| `test:coverage`                        | 1,486 passed; 92.86 % lines         |
 | `lint:md`                              | No issues                           |
-| `build`                                | No warnings                         |
+| `build`                                | No code warnings; a timing notice   |
 | `validate:w3c`                         | No errors                           |
 | `validate:browser`                     | 28 of 28 scenarios, 0 problems      |
 
 - **Test load:** with the default 12 workers, on a computer that was also
   running other programs, one or two tests ran into the 5 s limit. They were
   different tests in each run, and each passes alone in about 1 to 2.6 s. The
-  result above is from a run with `VITEST_MAX_WORKERS=4`. No limit was raised.
-- **Bundle size:** the main script is 487 kB; with the online client it is just
+  result above is from a run with `VITEST_MAX_WORKERS=3`. With 4 workers a
+  drawing test and the bot fight of level 75 ran out of time; alone they take
+  about 8 s for the whole file and 87 s of 240 s. No limit was raised.
+- **Bundle size:** the main script is 496 kB; with the online client it is just
   over 500 kB, so that build shows Vite's size notice. The next large feature
   should be loaded on demand.
 - **Visual review by the agent:** Futuristic HUD, dialogs and gameplay at 1280,
-  768, 390 and 320 px, with Modern and Retro checked for side effects. Touch play
-  and the folded windows in all styles at 844 x 390, 667 x 375, 390 x 844,
+  768, 390 and 320 px, with Modern and Retro checked for side effects. Touch
+  play and the folded windows in all styles at 844 x 390, 667 x 375, 390 x 844,
   320 x 700 and 1024 x 768 in an emulated phone. No real device was used.
-- **Owner review:** the owner accepted the Futuristic campaign HUD
-  and the Endless HUD. Dialogs, gameplay and the Campaign HUD in Modern and Retro
-  still wait for a review.
+- **Owner review:** the owner accepted the Futuristic campaign HUD and the
+  Endless HUD, and the controls and HUD on phones. Dialogs, gameplay and the
+  Campaign HUD in Modern and Retro still wait for a review.
 
 ## 4. Assets
 
-- 714 files; 477 are `active`, 168 need review. Totals are in
+- 714 files; 539 are `active`, 58 need review. Totals are in
   `docs/assets/README.md`.
 - 580 files have no recorded licence. The origin of 181 is unverified. An
   origin that the owner confirmed is not a licence.
-- The Futuristic files in use are 14.03 MiB; the owner set the budget to
+- The Futuristic files in use are 14.55 MiB; the owner set the budget to
   15 MiB on 2026-12-24.
 
 ## 5. Decisions and files needed from the owner
@@ -85,12 +87,10 @@ The full list is in `docs/implementation-plan.md`, Phase 10. Those that hold up
 the next steps:
 
 1. **Enemy shot and beam files:** say how the 16 images replaced on 2026-12-24
-   were made.
-2. **Futuristic HUD:** approve the look, now with the repaired buttons and dialog
-   window.
-3. **Modern effects:** accept or replace the ion ring, the transition ring and
-   the boss wrecks in the SVG layer.
-4. **Licences:** the 580 files above.
+were made. 2. **Futuristic HUD:** approve the look, now with the repaired
+buttons and dialog window. 3. **Modern effects:** accept or replace the ion
+ring, the transition ring and the boss wrecks in the SVG layer. 4. **Licences:**
+the 580 files above.
 
 ## 6. Release checklist
 

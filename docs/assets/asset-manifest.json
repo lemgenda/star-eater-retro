@@ -8259,8 +8259,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8299,8 +8301,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8339,8 +8343,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8379,8 +8385,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8419,8 +8427,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8459,8 +8469,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8499,8 +8511,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8539,8 +8553,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8579,8 +8595,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8619,8 +8637,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8659,8 +8679,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8699,8 +8721,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8739,8 +8763,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8779,8 +8805,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8819,8 +8847,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8859,8 +8889,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8899,8 +8931,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8939,8 +8973,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -8979,8 +9015,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9019,8 +9057,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9059,8 +9099,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9099,8 +9141,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9139,8 +9183,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9179,8 +9225,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9219,8 +9267,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9862,7 +9912,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -9876,7 +9926,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+      "notes": "Not needed yet: no game data names this collectable. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
     },
     {
       "id": "asset.images-styles-futuristic-collectables-present-webp",
@@ -9902,7 +9952,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -9916,7 +9966,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+      "notes": "Not needed yet: no game data names this collectable. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
     },
     {
       "id": "asset.images-styles-futuristic-collectables-purple-star-webp",
@@ -10358,24 +10408,27 @@
       "mediaType": "image/webp",
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/biohazard-titan/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
+      "description": "Prepared effect of a boss attack in the Futuristic style.",
       "dimensions": {
-        "width": 3072,
-        "height": 512,
+        "width": 1536,
+        "height": 256,
         "unit": "px"
       },
       "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 351568,
+      "fileSize": 157746,
       "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/boss-attack-sprites.ts",
+        "js/modules/render/futuristic-boss-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10398,24 +10451,27 @@
       "mediaType": "image/webp",
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/biohazard-titan/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
+      "description": "Prepared effect of a boss attack in the Futuristic style.",
       "dimensions": {
-        "width": 3072,
-        "height": 512,
+        "width": 1536,
+        "height": 256,
         "unit": "px"
       },
       "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 324516,
+      "fileSize": 150540,
       "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/boss-attack-sprites.ts",
+        "js/modules/render/futuristic-boss-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10438,7 +10494,7 @@
       "mediaType": "image/webp",
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/biohazard-titan/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
+      "description": "Prepared effect of a boss attack in the Futuristic style.",
       "dimensions": {
         "width": 3072,
         "height": 512,
@@ -10454,8 +10510,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/boss-attack-sprites.ts",
+        "js/modules/render/futuristic-boss-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10522,7 +10581,7 @@
       "mediaType": "image/webp",
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
+      "description": "Prepared effect of a boss attack in the Futuristic style.",
       "dimensions": {
         "width": 3072,
         "height": 512,
@@ -10538,8 +10597,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/boss-attack-sprites.ts",
+        "js/modules/render/futuristic-boss-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10562,7 +10624,7 @@
       "mediaType": "image/webp",
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
+      "description": "Prepared effect of a boss attack in the Futuristic style.",
       "dimensions": {
         "width": 256,
         "height": 256,
@@ -10578,8 +10640,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/boss-attack-sprites.ts",
+        "js/modules/render/futuristic-boss-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10602,7 +10667,7 @@
       "mediaType": "image/webp",
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
+      "description": "Prepared effect of a boss attack in the Futuristic style.",
       "dimensions": {
         "width": 256,
         "height": 128,
@@ -10618,8 +10683,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/boss-attack-sprites.ts",
+        "js/modules/render/futuristic-boss-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10642,7 +10710,7 @@
       "mediaType": "image/webp",
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
+      "description": "Prepared effect of a boss attack in the Futuristic style.",
       "dimensions": {
         "width": 3072,
         "height": 512,
@@ -10658,8 +10726,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/boss-attack-sprites.ts",
+        "js/modules/render/futuristic-boss-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10682,7 +10753,7 @@
       "mediaType": "image/webp",
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
+      "description": "Prepared effect of a boss attack in the Futuristic style.",
       "dimensions": {
         "width": 3072,
         "height": 512,
@@ -10698,8 +10769,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/boss-attack-sprites.ts",
+        "js/modules/render/futuristic-boss-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10846,24 +10920,27 @@
       "mediaType": "image/webp",
       "category": "bosses",
       "subcategory": "vfx",
-      "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
+      "description": "Prepared effect of a boss attack in the Futuristic style.",
       "dimensions": {
-        "width": 3072,
-        "height": 512,
+        "width": 1536,
+        "height": 256,
         "unit": "px"
       },
       "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 350484,
+      "fileSize": 156638,
       "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/boss-attack-sprites.ts",
+        "js/modules/render/futuristic-boss-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10930,7 +11007,7 @@
       "mediaType": "image/webp",
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/skull-reaper/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
+      "description": "Prepared effect of a boss attack in the Futuristic style.",
       "dimensions": {
         "width": 3072,
         "height": 512,
@@ -10946,8 +11023,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/boss-attack-sprites.ts",
+        "js/modules/render/futuristic-boss-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10970,7 +11050,7 @@
       "mediaType": "image/webp",
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/skull-reaper/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
+      "description": "Prepared effect of a boss attack in the Futuristic style.",
       "dimensions": {
         "width": 256,
         "height": 128,
@@ -10986,8 +11066,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/boss-attack-sprites.ts",
+        "js/modules/render/futuristic-boss-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11094,24 +11177,27 @@
       "mediaType": "image/webp",
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/the-machine/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
+      "description": "Prepared effect of a boss attack in the Futuristic style.",
       "dimensions": {
-        "width": 3072,
-        "height": 512,
+        "width": 1536,
+        "height": 256,
         "unit": "px"
       },
       "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 278990,
+      "fileSize": 142074,
       "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/boss-attack-sprites.ts",
+        "js/modules/render/futuristic-boss-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11174,24 +11260,27 @@
       "mediaType": "image/webp",
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/the-machine/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
+      "description": "Prepared effect of a boss attack in the Futuristic style.",
       "dimensions": {
-        "width": 3072,
-        "height": 512,
+        "width": 1536,
+        "height": 256,
         "unit": "px"
       },
       "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 257950,
+      "fileSize": 123530,
       "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/boss-attack-sprites.ts",
+        "js/modules/render/futuristic-boss-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -12818,7 +12907,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -12832,7 +12921,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not needed: an earlier version of the player effects, replaced by the sheets in ships/vfx/. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.futuristic.ships-player-vfx-vfx-blaster",
@@ -12858,7 +12947,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -12872,7 +12961,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not needed: an earlier version of the player effects, replaced by the sheets in ships/vfx/. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.futuristic.ships-player-vfx-vfx-ion-burst",
@@ -12898,7 +12987,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -12912,7 +13001,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not needed: an earlier version of the player effects, replaced by the sheets in ships/vfx/. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images-images-styles-futuristic-ships-vfx-beams-vfx-beam-alien",
@@ -12981,7 +13070,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -12995,7 +13084,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not needed: the owner limited the player to beam colours that no enemy uses; this effect is not one of the choices. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images-images-styles-futuristic-ships-vfx-beams-vfx-beam-ice",
@@ -13021,7 +13110,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -13035,7 +13124,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not needed: the owner limited the player to beam colours that no enemy uses; this effect is not one of the choices. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "futuristic.ships-vfx-beams-vfx-beam-plasma",
@@ -13104,7 +13193,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -13118,7 +13207,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not needed: the owner limited the player to beam colours that no enemy uses; this effect is not one of the choices. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images-images-styles-futuristic-ships-vfx-beams-vfx-beam-void",
@@ -13144,7 +13233,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -13158,7 +13247,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not needed: the owner limited the player to beam colours that no enemy uses; this effect is not one of the choices. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-electric",
@@ -13184,7 +13273,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -13198,7 +13287,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not needed: every blast is a fire or a plasma explosion; the game has no other kind of damage. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-fire",
@@ -13267,7 +13356,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -13281,7 +13370,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not needed: every blast is a fire or a plasma explosion; the game has no other kind of damage. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-ice",
@@ -13307,7 +13396,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -13321,7 +13410,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not needed: every blast is a fire or a plasma explosion; the game has no other kind of damage. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-organic",
@@ -13347,7 +13436,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -13361,7 +13450,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not needed: every blast is a fire or a plasma explosion; the game has no other kind of damage. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-plasma",
@@ -13903,7 +13992,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -13917,7 +14006,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
+      "notes": "Not needed: not one of the player shots the owner chose, and no enemy fires it. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
     },
     {
       "id": "asset.images-styles-futuristic-ships-vfx-projectiles-vfx-proj-flaming-webp",
@@ -13986,7 +14075,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -14000,7 +14089,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
+      "notes": "Not needed: not one of the player shots the owner chose, and no enemy fires it. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
     },
     {
       "id": "asset.images-styles-futuristic-ships-vfx-projectiles-vfx-proj-photonic-webp",
@@ -14026,7 +14115,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -14040,7 +14129,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
+      "notes": "Not needed: not one of the player shots the owner chose, and no enemy fires it. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
     },
     {
       "id": "asset.images-styles-futuristic-ships-vfx-projectiles-vfx-proj-pink-webp",
@@ -14109,7 +14198,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -14123,7 +14212,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
+      "notes": "Not needed: not one of the player shots the owner chose, and no enemy fires it. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
     },
     {
       "id": "asset.images-styles-futuristic-ships-vfx-projectiles-vfx-proj-silver-webp",
@@ -14451,7 +14540,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -14465,7 +14554,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not needed: single frame, replaced by the animated sheet in ships/vfx/projectiles/. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.futuristic.ships-xmas-vfx-vfx-xmas-wreath-burst",
@@ -14530,8 +14619,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14566,8 +14657,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14602,8 +14695,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14638,8 +14733,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14674,8 +14771,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14710,8 +14809,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14746,8 +14847,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14782,8 +14885,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14818,8 +14923,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14854,8 +14961,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14890,8 +14999,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14926,8 +15037,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14962,8 +15075,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14998,8 +15113,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -15034,8 +15151,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -15070,8 +15189,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -15106,8 +15227,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -15142,8 +15265,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -15178,8 +15303,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -15214,8 +15341,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -15250,8 +15379,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -15286,8 +15417,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -15322,8 +15455,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -15358,8 +15493,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/parallax.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -18370,7 +18507,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 198358,
+      "fileSize": 43148,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -18413,7 +18550,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 113254,
+      "fileSize": 48166,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -18456,7 +18593,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 131072,
+      "fileSize": 60856,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -18499,7 +18636,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 246274,
+      "fileSize": 65900,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -18542,7 +18679,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 198924,
+      "fileSize": 46860,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -18585,7 +18722,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 199398,
+      "fileSize": 41258,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -18628,7 +18765,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 214078,
+      "fileSize": 50576,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -18671,7 +18808,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 254158,
+      "fileSize": 94896,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -18714,7 +18851,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 184870,
+      "fileSize": 39000,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -18757,7 +18894,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 202110,
+      "fileSize": 44442,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -18800,7 +18937,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 238162,
+      "fileSize": 65032,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -18843,7 +18980,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 158094,
+      "fileSize": 79332,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -18886,7 +19023,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 169222,
+      "fileSize": 31432,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -18929,7 +19066,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 82818,
+      "fileSize": 31282,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -18972,7 +19109,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 97140,
+      "fileSize": 38930,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -19015,7 +19152,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 178112,
+      "fileSize": 70700,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -19058,7 +19195,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 179784,
+      "fileSize": 35936,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -19101,7 +19238,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 199774,
+      "fileSize": 41570,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
@@ -19360,7 +19497,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -19374,7 +19511,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.critical-hover",
@@ -19400,7 +19537,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -19414,7 +19551,7 @@
       "customizationDependency": null,
       "animationState": "hover",
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.critical-normal",
@@ -19650,7 +19787,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -19664,7 +19801,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.gold-star-pip-2",
@@ -19690,7 +19827,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -19704,7 +19841,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.gold-star-pip-3",
@@ -19730,7 +19867,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -19744,7 +19881,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.gold-stars-bar",
@@ -19770,7 +19907,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -19784,7 +19921,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.gold-stars-pip-1",
@@ -19810,7 +19947,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -19824,7 +19961,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.gold-stars-pip-2",
@@ -19892,7 +20029,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -19906,7 +20043,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.gold-stars",
@@ -20184,7 +20321,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -20198,7 +20335,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.ion-pulse-cooldown-fill",
@@ -20518,7 +20655,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -20532,7 +20669,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.lives-pip-1",
@@ -20558,7 +20695,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -20572,7 +20709,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.lives-pip-2",
@@ -20640,7 +20777,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -20654,7 +20791,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.lives",
@@ -20806,7 +20943,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -20820,7 +20957,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.pause",
@@ -20972,7 +21109,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -20986,7 +21123,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.radar-off",
@@ -21432,7 +21569,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -21446,7 +21583,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.shield-on",
@@ -21472,7 +21609,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -21486,7 +21623,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.side-pointer-callout",
@@ -21512,7 +21649,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -21526,7 +21663,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.slider",
@@ -21803,7 +21940,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -21817,7 +21954,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.tactical-slot-critical",
@@ -22009,7 +22146,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -22023,7 +22160,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.top-pointer-tooltip",
@@ -22049,7 +22186,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -22063,7 +22200,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.veteran-icon",
@@ -22215,7 +22352,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -22229,7 +22366,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Not needed yet: the icon of a game mode that is not in the game. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-icons.hotseat-coop-hud",
@@ -22255,7 +22392,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -22269,7 +22406,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Not needed yet: the icon of a game mode that is not in the game. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-icons.mission-bosses",
@@ -22500,7 +22637,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -22514,7 +22651,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Not needed yet: the icon of a game mode that is not in the game. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-icons.skynet-hud",
@@ -22540,7 +22677,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -22554,7 +22691,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Not needed yet: the icon of a game mode that is not in the game. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-icons.skynet-team-hud",
@@ -22580,7 +22717,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -22594,7 +22731,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Not needed yet: the icon of a game mode that is not in the game. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-icons.survival-hud",
@@ -24971,7 +25108,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -24985,7 +25122,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Source sheet of the cut HUD parts; not loaded by the game. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.uncut.hud-elements-game-empty",
@@ -25011,7 +25148,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -25025,7 +25162,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Source sheet of the cut HUD parts; not loaded by the game. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.uncut.hud-elements-game-fillings",
@@ -25051,7 +25188,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -25065,7 +25202,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Source sheet of the cut HUD parts; not loaded by the game. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.uncut.hud-elements-game",
@@ -25091,7 +25228,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -25105,7 +25242,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Source sheet of the cut HUD parts; not loaded by the game. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.uncut.hud-frames",
@@ -25131,7 +25268,7 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -25145,7 +25282,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Source sheet of the cut HUD parts; not loaded by the game. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.styles.modern.background.spawnable-objects.alien-ocean-planet",

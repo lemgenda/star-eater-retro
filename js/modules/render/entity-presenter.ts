@@ -5,6 +5,7 @@
  */
 import type { World } from '../world/types.ts';
 import { CollectablePainter } from './collectable-painter.ts';
+import { drawSummonPod } from './futuristic-boss-art.ts';
 import { dot, type DrawFrame, type Presenter, TELEGRAPH } from './presenter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
@@ -47,6 +48,7 @@ export class EntityPresenter implements Presenter {
       const p = f.at(e);
       if (e.spawning > 0) {
         const t = 1 - e.spawning / world.config.rules.levelFlow.portal;
+        if (this.#sprites.style === 'futuristic') drawSummonPod(f, this.#sprites, e, p, t);
         ctx.strokeStyle = '#8888ff';
         ctx.setLineDash([6, 6]);
         ctx.lineWidth = 2;

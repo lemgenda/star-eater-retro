@@ -5,6 +5,7 @@
 import { beamEnd, isBeamLive, isHazardLive } from '../combat/spawn.ts';
 import type { BeamState, HazardState, World } from '../world/types.ts';
 import { drawBeamArt } from './futuristic-beam-art.ts';
+import { BossArt, drawBossBeam } from './futuristic-boss-art.ts';
 import { enemyFireColour } from './enemy-fire-colours.ts';
 import { arenaFont, DANGER, type DrawFrame, type Presenter, TELEGRAPH } from './presenter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
@@ -43,7 +44,8 @@ function hatch(ctx: CanvasRenderingContext2D, path: () => void, color: string): 
   ctx.restore();
 }
 
-function hazard(ctx: CanvasRenderingContext2D, hz: HazardState, world: World): void {
+/** `pictured`: the style has drawn the hazard, so only its warning pattern and its edge are missing. */
+function hazard(ctx: CanvasRenderingContext2D, hz: HazardState, world: World, pictured: boolean): void {
   const live = isHazardLive(hz);
   const color = live ? DANGER : TELEGRAPH;
   const sh = hz.shape;
@@ -63,14 +65,14 @@ function hazard(ctx: CanvasRenderingContext2D, hz: HazardState, world: World): v
     }
   };
   if (hz.kind === 'blackHole' && sh.type === 'circle') {
-    if (live) {
+    if (live && !pictured) {
       const g = ctx.createRadialGradient(sh.x, sh.y, 4, sh.x, sh.y, sh.r);
       g.addColorStop(0, 'rgba(0,0,0,0.95)');
       g.addColorStop(1, 'rgba(120,60,200,0.05)');
       ctx.fillStyle = g;
       path();
       ctx.fill();
-    } else {
+    } else if (!live) {
       // A black hole is still a hazard during its wind-up: keep its danger
       // boundary visible without showing the active singularity early.
       hatch(ctx, path, color);
@@ -88,11 +90,11 @@ function hazard(ctx: CanvasRenderingContext2D, hz: HazardState, world: World): v
     ctx.fillStyle = TELEGRAPH;
     ctx.fillRect(sh.gapX, 0, sh.gapW, 6);
   }
-  if (live) {
+  if (live && !pictured) {
     ctx.fillStyle = hz.kind === 'toxicCloud' || hz.kind === 'acidDrop' ? 'rgba(120, 255, 80, 0.35)' : 'rgba(255, 51, 85, 0.45)';
     path();
     ctx.fill();
-  } else {
+  } else if (!live) {
     hatch(ctx, path, color);
   }
   ctx.setLineDash(live ? [] : [10, 8]);
@@ -107,7 +109,7 @@ function beam(ctx: CanvasRenderingContext2D, b: BeamState, sprites: SpriteCache,
   if (b.dead) return;
   const end = beamEnd(b);
   const live = isBeamLive(b);
-  if (live && sprites.style === 'futuristic' && drawBeamArt(ctx, sprites, b)) return;
+  if (live && sprites.style === 'futuristic' && (drawBeamArt(ctx, sprites, b) || drawBossBeam(ctx, sprites, b))) return;
   ctx.save();
   ctx.lineCap = 'round';
   if (live) {
@@ -154,15 +156,23 @@ function radar(f: DrawFrame, world: World): void {
 export class ArenaPresenter implements Presenter {
   readonly #sprites: SpriteCache;
   readonly #santa: () => boolean;
+  readonly #bossArt: BossArt;
 
   /** `santa` says whether the player flies the Santa ship, whose red beam enemy beams must not match. */
   constructor(sprites: SpriteCache, santa: () => boolean = () => false) {
     this.#sprites = sprites;
     this.#santa = santa;
+    this.#bossArt = new BossArt(sprites);
+  }
+
+  reset(): void {
+    this.#bossArt.reset();
   }
 
   draw(f: DrawFrame, world: World): void {
-    for (const hz of world.hazards) hazard(f.ctx, hz, world);
+    const pictures = this.#sprites.style === 'futuristic';
+    if (pictures) this.#bossArt.begin(f, world);
+    for (const hz of world.hazards) hazard(f.ctx, hz, world, pictures && this.#bossArt.hazard(f, hz));
     const santa = this.#santa();
     for (const b of world.beams) beam(f.ctx, b, this.#sprites, santa);
     radar(f, world);
