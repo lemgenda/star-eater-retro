@@ -5,7 +5,7 @@ import type { LeaderboardPort } from '../../js/modules/leaderboard/leaderboard-p
 import type { RunSubmission, RunTicket } from '../../shared/leaderboard-contract.ts';
 import { GameSession, type StartOptions } from '../../js/modules/app/game-session.ts';
 import { LeaderboardService } from '../../js/modules/leaderboard/leaderboard-service.ts';
-import { loadMeta } from '../../js/modules/persistence/meta-progress.ts';
+import { loadMeta, updateMeta } from '../../js/modules/persistence/meta-progress.ts';
 import { STORAGE_KEYS } from '../../js/modules/persistence/storage-keys.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 import { NO_INPUT, type World } from '../../js/modules/world/types.ts';
@@ -65,13 +65,24 @@ describe('ranked runs', () => {
     expect(pending()).toBe(0);
   });
 
-  it('does not record the campaign as won after an Endless run an admin opened', async () => {
+  it('opens Survival with the bonus perk only after a finished campaign', async () => {
+    for (const finished of [false, true]) {
+      const { s, storage, log } = session();
+      if (finished) updateMeta(storage, { level: 75, bosses: 5, endless: true });
+      await s.start({ ...START, mode: 'endless' });
+      for (let i = 0; i < 10; i++) s.step(NO_INPUT, 1 / 60);
+      expect(s.state).toBe(finished ? 'choosing' : 'playing');
+      expect(log).toEqual(finished ? ['perk'] : []);
+    }
+  });
+
+  it('leaves the campaign progress alone after Survival without the campaign', async () => {
     const { s, storage } = session();
     await s.start({ ...START, mode: 'endless' });
     expect(worldOf(s).run.unlocks.has('endless')).toBe(true);
     gameOver(s);
     await s.finish(false);
-    expect(loadMeta(storage).endlessUnlocked).toBe(false);
+    expect(loadMeta(storage)).toEqual({ endlessUnlocked: false, bestLevel: 0, bossesDefeated: 0 });
   });
 
   it('reports a token with the ticket of its run', async () => {

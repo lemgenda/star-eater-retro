@@ -159,6 +159,8 @@ export interface RestoreOptions {
   readonly seed: number;
   readonly options: SimulationOptions;
   readonly hangar: HangarSnapshot;
+  /** Whether the campaign is finished, which earns the opening perk of Survival. */
+  readonly bonusPerk?: boolean;
   /** The account's tokens; omitted where tokens cannot drop. */
   readonly tokens?: TokenPurse;
 }
@@ -175,6 +177,7 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
     startLevel: snap.level,
     options: opts.options,
     hangar: opts.hangar,
+    ...(opts.bonusPerk === undefined ? {} : { bonusPerk: opts.bonusPerk }),
     ...(opts.tokens === undefined ? {} : { tokens: opts.tokens }),
   });
   const run = world.run;

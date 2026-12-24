@@ -7,7 +7,7 @@ import type { TokenKind, TokenPurse } from '../../../shared/progress-contract.ts
 import type { GameConfig } from '../config/game-config.ts';
 import { StateMachine } from '../core/state-machine.ts';
 import type { FinishedRun, LeaderboardService, SubmitOutcome } from '../leaderboard/leaderboard-service.ts';
-import { updateMeta } from '../persistence/meta-progress.ts';
+import { loadMeta, updateMeta } from '../persistence/meta-progress.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 import { canContinue, continueFromCheckpoint, enterEndless, jumpToLevel } from '../progression/level-flow.ts';
 import type { PerkId, PerkOfferReason } from '../config/endless-schema.ts';
@@ -120,6 +120,7 @@ export class GameSession {
     this.#detach?.();
     this.#practice = isPracticeRun(opts.options) || opts.startLevel !== undefined;
     const hangar = hangarForRun(this.#storage, this.#config.endless, runStartOf(opts.mode, opts.resume !== undefined));
+    const bonusPerk = loadMeta(this.#storage).endlessUnlocked;
     const tokens = opts.tokens === undefined || started.ticket === null || this.#practice ? {} : { tokens: opts.tokens };
     const world =
       opts.resume === undefined
@@ -129,10 +130,11 @@ export class GameSession {
             assist: opts.assist,
             options: opts.options,
             hangar,
+            bonusPerk,
             ...(opts.startLevel === undefined ? {} : this.#practiceStart(opts.startLevel)),
             ...tokens,
           })
-        : restoreRun(this.#config, opts.resume, { seed: started.seed, options: opts.options, hangar, ...tokens });
+        : restoreRun(this.#config, opts.resume, { seed: started.seed, options: opts.options, hangar, bonusPerk, ...tokens });
     this.#begin(world);
   }
 
@@ -147,6 +149,7 @@ export class GameSession {
       seed: opts.ticket.seed,
       options: opts.options,
       hangar: hangarForRun(this.#storage, this.#config.endless, 'resume'),
+      bonusPerk: loadMeta(this.#storage).endlessUnlocked,
       ...(opts.tokens === undefined ? {} : { tokens: opts.tokens }),
     });
     this.#begin(world);
@@ -292,12 +295,15 @@ export class GameSession {
       this.#ticket = null;
       return { status: 'practice', localRank: null };
     }
-    updateMeta(this.#storage, {
-      level: finished.level,
-      bosses: finished.bosses,
-      // An Endless run holds every unlock from the start, also when an admin opened it: only a campaign run earns it.
-      endless: victory || (finished.mode === 'campaign' && (world?.run.unlocks.has('endless') ?? false)),
-    });
+    // Survival played after skipping the campaign leaves the campaign map as it was.
+    if (finished.mode === 'campaign' || loadMeta(this.#storage).endlessUnlocked) {
+      updateMeta(this.#storage, {
+        level: finished.level,
+        bosses: finished.bosses,
+        // An Endless run holds every unlock from the start: only a campaign run earns it.
+        endless: victory || (finished.mode === 'campaign' && (world?.run.unlocks.has('endless') ?? false)),
+      });
+    }
     const outcome = await this.#leaderboard.finishRun(this.#ticket, finished);
     this.#ticket = null;
     return outcome;

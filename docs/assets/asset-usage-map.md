@@ -183,7 +183,7 @@ in place pending owner confirmation.
 - `futuristic/hud/hud-elements/` holds the HUD as single WebP files: bars and
   fills, pips, slots, rank icons and tags, form controls, popups and toggles.
   `futuristic/hud/hud-icons/` and `modern/hud/hud-icons/` hold the game-mode
-  icons and the Endless mission icons; `css/components/hud-modern.css` uses the
+  icons and the Survival mission icons; `css/components/hud-modern.css` uses the
   Modern ones as masks. `css/components/hud-futuristic.css` puts 41 of the
   elements on the panels, counters, meters, dials, buttons, form controls and
   dialogs of the Futuristic style; `js/modules/ui/modern-hud-icons.ts` swaps the
@@ -265,8 +265,8 @@ modules:
 
 ## By game mode
 
-Campaign and Endless share the core sprite, ship, enemy, boss, projectile,
-HUD, badge, branding and audio systems. Endless additionally exposes its
+Campaign and Survival share the core sprite, ship, enemy, boss, projectile,
+HUD, badge, branding and audio systems. Survival additionally exposes its
 progression-dependent collectables and modular ship upgrades; the actual
 availability of an item is driven by game configuration and progression
 logic, not by whether its asset file is bundled.

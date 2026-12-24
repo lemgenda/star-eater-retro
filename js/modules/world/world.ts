@@ -40,6 +40,8 @@ export interface NewRunOptions {
   readonly armed?: boolean;
   /** The hangar profile; a run without one starts from nothing. */
   readonly hangar?: HangarSnapshot;
+  /** False for a player who skipped the campaign: Survival then opens without the bonus perk. Default true. */
+  readonly bonusPerk?: boolean;
   /** The account's Save and Load Tokens; omitted where tokens cannot drop. */
   readonly tokens?: TokenPurse;
 }
@@ -185,6 +187,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       sectorTime: 0,
       recharge: 0,
       perks: {},
+      bonusPerk: opts.bonusPerk ?? true,
       perkOffer: null,
       hangar,
       mastery: newMastery(hangar),

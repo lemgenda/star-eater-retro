@@ -94,7 +94,7 @@ describe('game over note', () => {
   function dialogs() {
     const session = { finish: vi.fn(() => Promise.resolve({ status: 'offline', localRank: null } as const)), continueRun: vi.fn(), continueIntoEndless: vi.fn(), quitToTitle: vi.fn() } satisfies RunEndSession;
     const modals = new ModalController();
-    return { modals, view: new RunEndDialogs({ modals, session, scoreSubmitted: vi.fn(), backToTitle: () => Promise.resolve(), summary: () => [] }) };
+    return { modals, view: new RunEndDialogs({ modals, session, scoreSubmitted: vi.fn(), backToTitle: () => Promise.resolve(), summary: () => [], gate: { closed: false, prompt: vi.fn() } }) };
   }
 
   it('says where a continue starts and what it keeps', async () => {
@@ -173,7 +173,7 @@ describe('run notices', () => {
     const world = newWorld({ mode: 'endless' });
     const pool = world.player.health;
     if (pool === null) throw new Error('Endless world has no health pool');
-    expect(upgradeCard(world, 'hullPlate', true)).toEqual({ title: `Hull Plate: hull ${String(Math.round(pool.hullMax))}`, text: 'Kept for the rest of this Endless run.' });
+    expect(upgradeCard(world, 'hullPlate', true)).toEqual({ title: `Hull Plate: hull ${String(Math.round(pool.hullMax))}`, text: 'Kept for the rest of this Survival run.' });
     expect(upgradeCard(world, 'batteryBank', false).text).toBe('Test run: not kept.');
   });
 

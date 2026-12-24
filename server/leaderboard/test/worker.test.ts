@@ -12,6 +12,7 @@ import { validRun } from '../../../tests/helpers/runs.ts';
 import { handle } from '../src/router.ts';
 import { allowedOrigins } from '../src/services/cors.ts';
 import { cleanup } from '../src/services/cleanup.ts';
+import { issueTicket } from '../src/services/run-tickets.ts';
 import { filterName, isBlocked, normalise } from '../src/services/name-filter.ts';
 import { HOURLY_LIMIT } from '../src/services/rate-limiter.ts';
 import { freshDb, testDeps, type FakeD1, type TestDeps } from './helpers/sql-fake.ts';
@@ -34,6 +35,8 @@ function call(path: string, init: RequestInit & { ip?: string; origin?: string |
 }
 
 async function ticket(mode: 'campaign' | 'endless' = 'campaign', ip?: string): Promise<RunTicket> {
+  // A Survival run belongs to an account; the account tests cover how it gets one.
+  if (mode === 'endless') return issueTicket(deps, mode, null, 'player-1');
   const res = await call('/runs', { method: 'POST', body: JSON.stringify({ mode }), ...(ip === undefined ? {} : { ip }) });
   expect(res.status).toBe(201);
   return runTicketSchema.parse(await res.json());

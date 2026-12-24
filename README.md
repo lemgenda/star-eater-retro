@@ -36,6 +36,58 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.67.0] - 2026-12-24
+
+#### Features & Architecture (v0.67.0)
+
+- **[FEAT] Survival Mode Without the Campaign**
+  (`js/modules/ui/endless-run-view.ts`, `js/modules/endless/perks.ts`,
+  `js/modules/app/game-session.ts`)
+  - **Mechanism**: "Start Survival" is always on the start screen. A player who
+    has not finished the campaign confirms in `#dlg-opt-out` that the run opens
+    without the bonus perk. A finished campaign offers it at level 76.
+  - **Control Planes**: `perks.atStart` in `data/endless.json`.
+  - **Invariants & Config**: `run.bonusPerk` follows `endlessUnlocked` of the
+    device progress. Perks after a mini-boss are for everybody. A Survival run
+    of a player who skipped the campaign does not change the campaign map and
+    does not give the Ace tier.
+  - **Status**: `ACTIVE`
+- **[FEAT] Survival Needs an Account**
+  (`js/modules/ui/survival-gate.ts`,
+  `server/leaderboard/src/routes/create-run.ts`,
+  `server/leaderboard/src/routes/submit-score.ts`)
+  - **Mechanism**: a guest who chooses Survival, on the start screen or after
+    winning the campaign, is asked in `#dlg-survival-account` to sign up or sign
+    in. The Worker answers 401 to a Survival run without a session, and to the
+    score of an unbound run that reached level 76.
+  - **Control Planes**: the right `playEndless` in
+    `shared/accounts-contract.ts`; every account has it.
+  - **Invariants & Config**: runs and scores are sent with the session cookie. A
+    Survival run belongs to its account. A score refused with 401 stays on the
+    device and is sent again later. A build without a leaderboard address has no
+    accounts and leaves Survival open.
+  - **Status**: `ACTIVE`
+- **[FEAT] Endless Mode Is Now Survival Mode**
+  (`js/modules/ui/strings-en.ts`, `js/modules/ui/strings-hr.ts`)
+  - **Mechanism**: the game, the manual, the specification, the legal page and
+    the documents say Survival (Croatian: preživljavanje).
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: file names, saves, boards and the API keep the id
+    `endless`, so runs and scores stay valid. Older changelog entries and the
+    approved design record keep the old name.
+  - **Status**: `ACTIVE`
+
+#### Bug Fixes & Pathologies (v0.67.0)
+
+- **[PATHOLOGY-NEW] Drawing Test Out of Time on a Busy Computer**
+  (`tests/dom/presentation.test.ts`)
+  - **Symptom**: "draws every layer of live worlds" ran past 5 s in full runs.
+  - **Root Cause**: one test played and drew seven levels, 2 to 4 s of work even
+    alone, while other programs used the whole processor.
+  - **Remediation**: one test per level with the same checks, and one test for
+    the change of worlds. No limit was raised.
+  - **Verification**: `tests/dom/presentation.test.ts` in a full coverage run.
+
 ### [v0.66.0] - 2026-12-24
 
 #### Features & Architecture (v0.66.0)

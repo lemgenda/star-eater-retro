@@ -44,7 +44,8 @@ describe('overStatus', () => {
 });
 
 describe('RunEndDialogs', () => {
-  function setup(finish: RunEndSession['finish'] = () => Promise.resolve({ status: 'offline', localRank: 4 })) {
+  function setup(finish: RunEndSession['finish'] = () => Promise.resolve({ status: 'offline', localRank: 4 }), guest = false) {
+    const gate = { closed: guest, prompt: vi.fn() };
     const modals = new ModalController();
     const session = {
       finish: vi.fn(finish),
@@ -54,8 +55,8 @@ describe('RunEndDialogs', () => {
     } satisfies RunEndSession;
     const scoreSubmitted = vi.fn();
     const backToTitle = vi.fn(() => Promise.resolve());
-    const dialogs = new RunEndDialogs({ modals, session, scoreSubmitted, backToTitle, summary: () => [] });
-    return { modals, session, scoreSubmitted, backToTitle, dialogs };
+    const dialogs = new RunEndDialogs({ modals, session, scoreSubmitted, backToTitle, summary: () => [], gate });
+    return { gate, modals, session, scoreSubmitted, backToTitle, dialogs };
   }
 
   it('continues from the checkpoint when the player chooses to', async () => {
@@ -104,6 +105,20 @@ describe('RunEndDialogs', () => {
     expect(logRecords.map((r) => r.event)).toContain('run.finishFailed');
     modals.close(byId('dlg-over', HTMLDialogElement), 'finish');
     await done;
+  });
+
+  it('saves the victory of a guest and asks for an account instead of going on', async () => {
+    const { gate, modals, session, backToTitle, dialogs } = setup(undefined, true);
+    const done = dialogs.victory(newWorld());
+    modals.close(byId('dlg-end', HTMLDialogElement), 'endless');
+    await settle();
+    expect(session.continueIntoEndless).not.toHaveBeenCalled();
+    expect(session.finish).toHaveBeenCalledWith(true);
+    expect(gate.prompt).not.toHaveBeenCalled();
+    modals.close(byId('dlg-over', HTMLDialogElement), 'finish');
+    await done;
+    expect(backToTitle).toHaveBeenCalledOnce();
+    expect(gate.prompt).toHaveBeenCalledOnce();
   });
 
   it('goes on into Endless Mode after a victory, or submits a won run', async () => {

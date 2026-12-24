@@ -60,6 +60,8 @@ export class HttpLeaderboard implements LeaderboardPort {
       const code = parsed.success ? parsed.data.error : null;
       logger.warning('leaderboard.rejected', { path, status: response.status, code });
       if (response.status === 429) throw new LeaderboardError('rateLimited', 'Too many requests', code);
+      // Signed out in the meantime: the score waits for the next sign-in.
+      if (response.status === 401) throw new LeaderboardError('offline', 'Not signed in', code);
       if (response.status >= 500) throw new LeaderboardError('offline', 'Server error', code);
       throw new LeaderboardError('rejected', parsed.success ? (parsed.data.reason ?? code ?? 'rejected') : 'rejected', code);
     }
@@ -71,12 +73,13 @@ export class HttpLeaderboard implements LeaderboardPort {
     return parsed.data;
   }
 
+  /** Runs and scores carry the session cookie: Survival needs an account. */
   createRun(mode: GameModeWire): Promise<RunTicket> {
-    return this.#request('/runs', runTicketSchema, { method: 'POST', body: JSON.stringify({ mode }) });
+    return this.#request('/runs', runTicketSchema, { method: 'POST', credentials: 'include', body: JSON.stringify({ mode }) });
   }
 
   submit(run: RunSubmission): Promise<SubmitResult> {
-    return this.#request('/scores', submitResultSchema, { method: 'POST', body: JSON.stringify(run) });
+    return this.#request('/scores', submitResultSchema, { method: 'POST', credentials: 'include', body: JSON.stringify(run) });
   }
 
   async board(board: BoardId, limit: number): Promise<readonly BoardEntry[]> {

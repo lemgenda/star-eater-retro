@@ -1,5 +1,6 @@
 /** POST /v1/scores: validate and store a finished run. */
 import { SCORE_RULESET, boardsFor, runSubmissionSchema, type SubmitResult } from '../../../../shared/leaderboard-contract.ts';
+import { startLevelFor } from '../../../../shared/score-bounds.ts';
 import type { Deps } from '../env.ts';
 import { rankOf } from '../services/boards.ts';
 import { HttpError, json, readJson } from '../services/http.ts';
@@ -8,6 +9,7 @@ import { filterName } from '../services/name-filter.ts';
 import { checkSubmitRate } from '../services/rate-limiter.ts';
 import { elapsedSeconds, openTicket } from '../services/run-tickets.ts';
 import { validateSubmission } from '../services/score-validator.ts';
+import { requireRight } from './account-context.ts';
 
 export async function submitScore(request: Request, deps: Deps, hash: string | null): Promise<Response> {
   const parsed = runSubmissionSchema.safeParse(await readJson(request));
@@ -15,6 +17,9 @@ export async function submitScore(request: Request, deps: Deps, hash: string | n
   const run = parsed.data;
   await checkSubmitRate(deps.db, hash, deps.now());
   const ticket = await openTicket(deps, run.runId, run.mode);
+  // Survival needs an account, also when a campaign run went on into it.
+  const survival = run.mode === 'endless' || run.level >= startLevelFor('endless');
+  if (survival && ticket.user_id === null) await requireRight({ deps, request }, 'playEndless');
   try {
     validateSubmission(run, elapsedSeconds(deps, ticket), ticket.loads);
   } catch (error) {

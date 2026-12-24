@@ -14,7 +14,7 @@ Rarity is **not** a drop chance (audit finding F-04). The timed spawn
 table (`js/modules/collectables/spawn-table.ts`) works like this:
 
 1. Every `spawnTime` seconds of active play on a normal level is one
-   **turn** (campaign 20 s, Endless 15 s). Clocks keep running across
+   **turn** (campaign 20 s, Survival 15 s). Clocks keep running across
    levels; boss levels, intros and clears do not count.
 2. An item takes part in a turn only when it is **eligible**: it has
    reached its first level, its **cooldown** has passed since it last
@@ -24,7 +24,7 @@ table (`js/modules/collectables/spawn-table.ts`) works like this:
    `min(1, 0.20 + recovery / 100 x misses)`, where `misses` counts its
    failed or capped rolls since it last appeared.
 4. Winners are sorted by **rarity**, rarest first; only `maxSpawn` may
-   appear (campaign 2, Endless 3). The rest count as misses.
+   appear (campaign 2, Survival 3). The rest count as misses.
 5. Each winner appears at a random moment in the first 75 % of the turn
    (`spread`), at a safe point at least 150 px from the ship. When that
    moment comes, its own rules and "not on the field" are checked again;
@@ -69,7 +69,7 @@ finding F-05):
 Turn 20 s, at most 2 per turn, base chance 0.20, spread 0.75. An item
 gives its rarity and first level; cooldown and recovery come from the
 rarity table `collectables.rarities` in `data/game.json`, shared with
-the Endless table (v0.32.0, audit finding S-01).
+the Survival table (v0.32.0, audit finding S-01).
 
 | Kind          | Rarity | From | Cool | Recov | Rolls | Min | Max   | Mean |
 | ------------- | ------ | ---- | ---- | ----- | ----- | --- | ----- | ---- |
@@ -168,9 +168,9 @@ run during the fight (`updateBossSpawns`).
   it is still on the field when the 3 s defeat phase ends, the clear
   sweep collects it (audit finding C-03, fixed in v0.31.0).
 
-## 2. Endless
+## 2. Survival
 
-Gold Stars, the StarBlaster roll and Red Rockets do not exist in Endless
+Gold Stars, the StarBlaster roll and Red Rockets do not exist in Survival
 Mode: sectors clear by kills, the gun is part of the starting kit and
 lives are replaced by shield and hull.
 
@@ -214,12 +214,12 @@ consumables (`weldingSet`, `bullet`, `batteryPack`, `bulletPack`,
 `starEnergy`) one rarity step commoner per pick, down to rarity 1
 (cooldown 17 s, recovery 30); component pickups never move.
 
-`hullPlate` and `shieldUpgrade` left the Endless table in v0.43.0
+`hullPlate` and `shieldUpgrade` left the Survival table in v0.43.0
 (P-15): Structural Elements and Shield Generators replace them.
 `alienLaser` joined the table in v0.45.0 (spec 20.5): it is eligible
 from Structural Integrity level 5 until it is picked up, once a run.
 
-#### Endless Item Benefits and Rules
+#### Survival Item Benefits and Rules
 
 | Kind                | Benefit                           | Extra rule         |
 | ------------------- | --------------------------------- | ------------------ |
@@ -247,7 +247,7 @@ damage resolution since v0.44.0 (spec 20.4). A Battery Pack needs the
 Nose Beam (the Alien Laser) as well as room in the cell; SI is
 Structural Integrity. Lives
 are 10 s for every item here except the Green Star (8 s) and the
-tokens and Alien Laser (12 s). Endless has no combo, so no item pays
+tokens and Alien Laser (12 s). Survival has no combo, so no item pays
 combo points. Upgrade logic and caps are in `upgrades-manifest.md`.
 
 ### 2.2 Purple Star (Streak Reward)
@@ -309,7 +309,7 @@ stopped.
 | `bullet`      | 1.3     | 1.0       | 0.3     | 0       |
 | `ammoStorage` | 1.0     | 0.7       | 0.3     | 0       |
 
-### 3.2 Endless (30 Minutes from Level 76)
+### 3.2 Survival (30 Minutes from Level 76)
 
 Re-measured on v0.43.0 with the D-07 telemetry helper
 (`tests/helpers/telemetry.ts`, `measureEndless`), seeds 1 to 3, after
@@ -349,17 +349,17 @@ Added on 2026-12-13 and built in v0.43.0. Rules: `docs/game-design-spec.md`, Sec
 20.3. Every kind is in `COLLECTABLE_KINDS`, with art in all three
 styles and English and Croatian names.
 
-| Kind                | Raises or restores           | Rarity  | Mode    |
-| ------------------- | ---------------------------- | ------- | ------- |
-| `structuralElement` | `structuralIntegrity` +1     | 4 to 12 | Endless |
-| `armourPlate`       | `armourPlating` +1           | 6 to 15 | Endless |
-| `shieldGenerator`   | `shieldGenerators` +1        | 5 to 15 | Endless |
-| `engineParts`       | `maneuveringThrusters` +1    | 6 to 15 | Endless |
-| `starEnergy`        | 50 shield HP (P-09)          | 4       | Endless |
-| `alienLaser`        | Beam unlock, once per run    | 8       | Endless |
+| Kind                | Raises or restores        | Rarity  | Mode     |
+| ------------------- | ------------------------- | ------- | -------- |
+| `structuralElement` | `structuralIntegrity` +1  | 4 to 12 | Survival |
+| `armourPlate`       | `armourPlating` +1        | 6 to 15 | Survival |
+| `shieldGenerator`   | `shieldGenerators` +1     | 5 to 15 | Survival |
+| `engineParts`       | `maneuveringThrusters` +1 | 6 to 15 | Survival |
+| `starEnergy`        | 50 shield HP (P-09)       | 4       | Survival |
+| `alienLaser`        | Beam unlock, once per run | 8       | Survival |
 
-The consumable rarities of P-20 are in force in Endless:
+The consumable rarities of P-20 are in force in Survival:
 `weldingSet` 2 (was 3), `bullet` 2 (was 4), `bulletPack` 5 (was 7),
 `batteryPack` 5 (was 6). `ammoStorage` and `batteryBank` take the rarity
-of the next `ammoMagazine` and `energyCell` level in Endless and keep
+of the next `ammoMagazine` and `energyCell` level in Survival and keep
 their fixed steps in the campaign (P-19).

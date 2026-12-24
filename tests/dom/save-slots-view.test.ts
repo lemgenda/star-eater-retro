@@ -48,7 +48,7 @@ describe('SaveSlotsView', () => {
     expect(view.anySaved).toBe(true);
     view.render('load');
     expect(byId('slot-manual-1', HTMLButtonElement).disabled).toBe(true);
-    expect(byId('slot-manual-2', HTMLButtonElement).textContent).toBe('Slot 2: Endless, level 81, 5000 points');
+    expect(byId('slot-manual-2', HTMLButtonElement).textContent).toBe('Slot 2: Survival, level 81, 5000 points');
     expect(byId('slots-tokens', HTMLElement).textContent).toContain('Load Tokens: 1');
   });
 

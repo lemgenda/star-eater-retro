@@ -119,6 +119,7 @@ export function enterEndless(world: World): void {
   world.run.arsenal.energy = world.run.arsenal.energyCapacity;
   world.run.spawnTable = newSpawnTable(world.config, 'endless');
   world.run.mode = 'endless';
+  world.run.bonusPerk = true;
   world.run.level = campaignEnd(world.config) + 1;
   world.run.maxLevel = Math.max(world.run.maxLevel, world.run.level);
   world.run.plan = planLevel(world.config, world.run.level, world.rng);

@@ -34,7 +34,7 @@ is right; for values already in the game, `data/*.json` and the code are right.
 It is not rewritten to follow the code. A dated note is added when the code
 departs from it on purpose.
 
-- [Endless evolution design](endless-evolution-design.md)
+- [Survival evolution design](endless-evolution-design.md)
 
 ## History
 

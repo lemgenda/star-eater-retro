@@ -14,7 +14,7 @@ as the exclusive boundary 16 January 00:00).
 
 Santa Sled is the event ship used **inside Santa Adventure**. It is not a
 separate mode or separate experience. Santa Adventure is a dedicated
-Endless-derived event run with its own score and highscore board.
+Survival-derived event run with its own score and highscore board.
 
 ## Entry and participation
 
@@ -23,8 +23,8 @@ Endless-derived event run with its own score and highscore board.
 - Offer Santa Adventure in Modern or Futuristic style.
 - An unauthenticated player may view the invitation, but must register or log in
   before entering a ranked event run.
-- Santa Adventure starts Endless gameplay using the Santa Sled ship.
-- The event score and leaderboard must remain separate from normal Endless
+- Santa Adventure starts Survival gameplay using the Santa Sled ship.
+- The event score and leaderboard must remain separate from normal Survival
   scores and rankings.
 
 ## Santa Sled rules
@@ -91,7 +91,7 @@ tie-breaking and account eligibility before finalization.
 - Use the existing Santa ship assets in Modern and Futuristic. Santa Sled is a
   ship design within the Santa Adventure run.
 - Use an explicit event run type and dedicated event board; do not overload
-  normal Endless board IDs.
+  normal Survival board IDs.
 - The server must validate event window, authenticated account, run mode, event
   score, and one-time submission.
 - Persist event participation and peak active-play time server-side to prevent

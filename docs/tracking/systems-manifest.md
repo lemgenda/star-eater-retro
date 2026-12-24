@@ -135,7 +135,7 @@ every level 1 to 74 and the planning bot beats level 75.
 v0.34.0 collectable spawns, pickups, expiries and removals are recorded
 per mode (audit finding S-06).
 
-## 2. Endless
+## 2. Survival
 
 ### 2.1 Sector Scaling
 
@@ -211,7 +211,7 @@ hazards apply these per second.
 
 Every field is a running maximum; practice runs never write it.
 
-### 2.6 Measures to Track (Endless)
+### 2.6 Measures to Track (Survival)
 
 | Measure                          | Why                          | Now  |
 | -------------------------------- | ---------------------------- | ---- |
@@ -245,7 +245,7 @@ Every field is a running maximum; practice runs never write it.
 | `marathon`            | a 2-hour session                     | no     |
 | `regular`             | 7-day play streak                    | no     |
 | `veteran`             | 30-day play streak                   | no     |
-| `untouchable`         | one flawless Endless sector          | yes    |
+| `untouchable`         | one flawless Survival sector         | yes    |
 | `hoarder`             | hold 5 save and 5 load tokens        | yes    |
 
 ### 3.2 Statistics Keys
@@ -266,12 +266,12 @@ keys.
 
 - **Boards** (`shared/leaderboard-contract.ts`): `campaign`, `endless`,
   their weekly boards and their assist boards; ranked by score only.
-  Endless boards list only scores of the current Endless ruleset (2).
+  Survival boards list only scores of the current Survival ruleset (2).
 - **Save slots** (`shared/progress-contract.ts`): `auto-campaign`,
   `auto-endless` and manual slots; the game autosaves at the start of
   the level after a boss.
 - **Tokens:** up to 5 save and 5 load tokens per account
-  (`TOKEN_MAX`), collected in Endless Mode, spent on manual saves and
+  (`TOKEN_MAX`), collected in Survival Mode, spent on manual saves and
   loads.
 
 ### 3.4 Local Storage Keys
@@ -286,7 +286,7 @@ is added there and to `legal.html` and `legal-hr.html`.
 Decided on 2026-12-13 and built in v0.39.1 to v0.52.0.
 Rules: `docs/game-design-spec.md`, Section 20.
 
-### 4.1 Damage Resolution (Built, Endless)
+### 4.1 Damage Resolution (Built, Survival)
 
 Built in v0.44.0; see Section 2.3. One function for every source.
 Order: Shield Generator absorption `DA` (a hit below `DA` bypasses the
@@ -295,7 +295,7 @@ least 1 hull damage per hit. A hit the shield takes whole repairs the
 hull by the Shield Generator level. The shield absorbs only while the
 Shield power-up is active and regenerates during its cooldown (O-01).
 
-### 4.2 One Endless Run (Built)
+### 4.2 One Survival Run (Built)
 
 | State           | Holds                                          |
 | --------------- | ---------------------------------------------- |
@@ -309,9 +309,9 @@ action; the hangar's counters, ship upgrades and capacities (Section
 2.5) are retired behind one data switch.
 
 Built in v0.42.0: `js/modules/endless/endless-run.ts` owns the run. Each
-Endless level start stores the run snapshot under the local key
-`endlessRun`; "Resume Endless run" restores it, and the confirmed "New
-Endless run" (`#dlg-new-run`) drops it. `run.resetMastery`
+Survival level start stores the run snapshot under the local key
+`endlessRun`; "Resume Survival run" restores it, and the confirmed "New
+Survival run" (`#dlg-new-run`) drops it. `run.resetMastery`
 (`data/endless.json`) is the D-03 switch. Built in v0.43.0: run
 components (`js/modules/endless/components.ts`), kept in the snapshot
 from format 2 on; a format 1 snapshot migrates its capacities to

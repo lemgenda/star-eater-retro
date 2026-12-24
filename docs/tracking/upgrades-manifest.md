@@ -9,18 +9,18 @@ Categories:
 
 - **Unlock:** a boss reward, held for the rest of the run.
 - **Pickup:** a collectable with a lasting effect.
-- **Mastery:** a stat that grows with use (Endless only; counted in both
+- **Mastery:** a stat that grows with use (Survival only; counted in both
   modes).
-- **Ship:** shield and hull capacity (Endless only).
+- **Ship:** shield and hull capacity (Survival only).
 - **Capacity:** magazine and energy cell size.
-- **Perk:** a run bonus chosen after an Endless mini-boss.
+- **Perk:** a run bonus chosen after a Survival mini-boss.
 
 Persistence: **run** lasts for the run; **hangar** is merged into the
 hangar profile (`js/modules/profile/hangar-profile.ts`, `recordRun`) at
 every level clear, boss defeat, badge, game over and victory, and never
 goes down. Practice runs (warp, invincible, Killer Ram, dev start level)
 never reach the hangar. Since v0.42.0, with `run.resetMastery` on
-(`data/endless.json`), **hangar** rows last for the one Endless run
+(`data/endless.json`), **hangar** rows last for the one Survival run
 (`js/modules/endless/endless-run.ts`) and reset with a confirmed new
 run; only badges still reach the hangar profile (`recordBadges`).
 
@@ -53,7 +53,8 @@ grants the rewards of the bosses it skips.
 - **`extendedPower`:** switches `shield`, `ionPulse` and `radar` to
   their extended values.
 - **`ammoStorage`:** an empty magazine of 20 (`unlockCapacity`).
-- **`endless`:** unlocks Endless Mode on this device (meta storage).
+- **`endless`:** marks the campaign as finished on this device (meta
+  storage), so new Survival runs open with the bonus perk.
 - **`energyStorage`:** a full energy cell of 50 (`unlockCapacity`).
 
 ### 1.2 Pickups with a Lasting Effect
@@ -71,7 +72,7 @@ grants the rewards of the bosses it skips.
   are immune to it in the campaign. If no magazine exists yet it brings
   one of 20.
 - **`ammoStorage` in the campaign:** grows capacity only; the campaign
-  has no fabricator, so the gain pays off in Endless Mode through the
+  has no fabricator, so the gain pays off in Survival Mode through the
   hangar.
 
 ### 1.3 Mastery Counting
@@ -79,13 +80,13 @@ grants the rewards of the bosses it skips.
 Campaign play counts toward mastery but does not apply it: shots,
 pulses and Star Power seconds raise the counters and can award badges;
 stats stay at their start values (`weapon-stats.ts`, `power-stats.ts`).
-The three ship component counters count in Endless only.
+The three ship component counters count in Survival only.
 
-## 2. Endless
+## 2. Survival
 
 ### 2.1 Starting Kit
 
-`enterEndless` (from a campaign victory) and `startRun` in Endless Mode
+`enterEndless` (from a campaign victory) and `startRun` in Survival Mode
 grant every reward id, the StarBlaster with a full magazine, the hangar's
 magazine and energy capacity (full), and a shield and hull fitted from
 the hangar's ship upgrades. Extended power values apply.
@@ -156,18 +157,18 @@ Notes on the logic:
   (D-09). The Ion Pulse goals are the pack's divided by 20, so the
   first equals today's measured 1.5-hour radius goal (D-10). The ship
   component goals are P-01 to P-03. All stay provisional for the owner.
-- The Ion Pulse in Endless follows its tracks; the campaign keeps its
+- The Ion Pulse in Survival follows its tracks; the campaign keeps its
   fixed values and pushes no regular enemy. Bosses are pushed to the
   ring's edge in both modes.
-- Star Power in Endless burns everything inside its aura at the
+- Star Power in Survival burns everything inside its aura at the
   damage per second; in the campaign it kills on contact instead.
-- The Nose Beam fires only in Endless Mode, once the Alien Laser is
+- The Nose Beam fires only in Survival Mode, once the Alien Laser is
   picked up. Its reach grows from the nose at `reachSpeed` up to its
   range. It overheats with `overheatChance` per sweep and then locks
   for 3 cooldowns (`overheatLock`).
 - The Capacitor and Regulator raise the shield pool's maximum and rate
   as they grow (never down, capped at 500 and 20/s); new capacity is
-  not filled. The Rear Jets multiply thrust and top speed in Endless.
+  not filled. The Rear Jets multiply thrust and top speed in Survival.
 
 ### 2.3 Mastery Badges and Milestones
 
@@ -233,7 +234,7 @@ are drawn by the ship layers; the simulation only reports them.
 | `ammoStorage` | Magazine +20    | 1,000 | hangar      |
 | `batteryBank` | Energy cell +50 | 5,000 | hangar      |
 
-These fixed steps are the campaign's (P-19). In Endless both pickups
+These fixed steps are the campaign's (P-19). In Survival both pickups
 raise the `ammoMagazine` and `energyCell` components (Section 2.6).
 
 Refills that are not upgrades, listed for completeness: Ammo Fabricator
@@ -248,7 +249,7 @@ Built in v0.43.0: `js/modules/endless/components.ts`, numbers in
 raises its component one level; a component at its maximum stops
 spawning its pickup and refuses one already on the field. Capacity
 upgrades never refill. The levels are **run** state: they live in the
-Endless run snapshot (format 2) and reset with a new run.
+Survival run snapshot (format 2) and reset with a new run.
 
 | Component id           | Value per level              | Steps | Rarity  |
 | ---------------------- | ---------------------------- | ----- | ------- |
@@ -272,7 +273,8 @@ Endless run snapshot (format 2) and reset with a new run.
 
 ### 2.7 Run Perks (Perk)
 
-In the intro of level 76 (while no perk is held, `perks.atStart`) and
+In the intro of level 76 (once the campaign is finished and while no
+perk is held, `perks.atStart` and `run.bonusPerk`) and
 after each beaten mini-boss (levels 90, 105, 120, ...) the game offers up
 to 3 different perks at random, only perks below their `maxPicks`; the
 pick lasts for the run, continues included, and stacks: the bonus is
@@ -300,7 +302,7 @@ the opening choice since v0.33.0 (audit findings E-01, E-02).
 
 Decided on 2026-12-13. The rules are in `docs/game-design-spec.md`, Section 20;
 numbers marked P-nn are proposals the owner approved. Components, capacities,
-unlocks and mastery are state of the one Endless run (D-02, D-03).
+unlocks and mastery are state of the one Survival run (D-02, D-03).
 
 ### 3.1 Collectable Components (Built)
 

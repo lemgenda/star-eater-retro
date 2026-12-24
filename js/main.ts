@@ -51,8 +51,8 @@ import { applyTouchLayout } from './modules/ui/touch-layout.ts';
 import { byId, labelOf, setText } from './modules/ui/dom.ts';
 import { showFatal } from './modules/ui/fatal-error.ts';
 import { HangarModal } from './modules/ui/hangar-modal.ts';
+import { SurvivalGate } from './modules/ui/survival-gate.ts';
 import { EndlessRunView } from './modules/ui/endless-run-view.ts';
-import { endlessOpen } from './modules/endless/endless-access.ts';
 import { hangarView, loadEndlessRun } from './modules/endless/endless-run.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
@@ -139,10 +139,17 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const levelMap = new LevelMap(config, byId('level-map', HTMLOListElement), byId('level-map-best', HTMLElement));
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
-  const endlessRun = new EndlessRunView({ storage, modals, intro });
+  const survivalGate = new SurvivalGate({
+    modals,
+    isGuest: () => accountBar !== null && accountBar.account === null,
+    register: () => accountBar?.openSignUp(),
+    signIn: () => accountBar?.openSignIn(),
+  });
+  const endlessRun = new EndlessRunView({ storage, modals, intro, gate: survivalGate });
   const syncIntroProgress = (): void => {
     const meta = loadMeta(storage);
-    endlessRun.sync(endlessOpen(meta, accountBar?.account?.rights ?? []));
+    endlessRun.sync(meta.endlessUnlocked);
+    survivalGate.sync();
     const campaignKey = meta.endlessUnlocked ? 'intro.restart' : 'intro.start';
     const campaignButton = labelOf(byId('intro-start', HTMLButtonElement));
     campaignButton.dataset['i18n'] = campaignKey;
@@ -565,6 +572,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     },
     backToTitle: () => showIntro(),
     summary: () => runSummary.lines(),
+    gate: survivalGate,
   });
 
   const nameInput = byId('intro-name', HTMLInputElement);
