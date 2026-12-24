@@ -4,7 +4,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS } from '../../shared/ship-designs.ts';
 import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
-import { buildModernShipSvg } from '../../shared/modern-ship-svg.ts';
 import { Exhaust } from '../../js/modules/render/exhaust.ts';
 import { PlayerPainter } from '../../js/modules/render/player-painter.ts';
 import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
@@ -60,15 +59,18 @@ describe('PlayerPainter Modern hull direction', () => {
     vi.unstubAllGlobals();
   });
 
-  // The art of both hulls points up; ship space points along +x.
-  it.each(['white', 'santa'] as const)('turns the nose of the %s hull along the flight direction', (futuristicDesign) => {
+  // The art of both ships points up; ship space points along +x.
+  it.each(['white', 'santa'] as const)('turns the nose of the %s hull along the flight direction', async (futuristicDesign) => {
     vi.useFakeTimers({ now: new Date(2026, 11, 24), toFake: ['Date'] });
     vi.stubGlobal('Image', class { complete = true; naturalWidth = 120; decoding = ''; src = ''; });
     installCanvas();
-    const painter = new PlayerPainter(new LoadedSprites(), new Exhaust(), () => ({ hull: '#dcc300', decal: null, futuristicDesign, ...STANDARD_WEAPONS }));
+    const repaint = vi.fn();
+    const painter = new PlayerPainter(new LoadedSprites(), new Exhaust(), () => ({ hull: '#dcc300', decal: null, futuristicDesign, ...STANDARD_WEAPONS }), repaint);
     const world = newWorld();
     const ctx = document.createElement('canvas').getContext('2d');
     if (ctx === null) throw new Error('no context');
+    painter.draw({ ctx, time: 0, reducedMotion: false }, world, world.player.pos, false);
+    await vi.waitFor(() => { expect(repaint).toHaveBeenCalled(); });
     let angle = 0;
     const saved: number[] = [];
     const drawn: number[] = [];
@@ -91,98 +93,36 @@ describe('PlayerPainter Modern hull direction', () => {
   });
 });
 
-describe('PlayerPainter Modern SVG hull loading', () => {
-  it('uses the fallback only while the cached recolourable SVG image is loading', () => {
-    class ControlledImage {
-      static readonly instances: ControlledImage[] = [];
-      complete = false;
-      naturalWidth = 0;
-      decoding = '';
-      src = '';
-
-      constructor() {
-        ControlledImage.instances.push(this);
-      }
-    }
-    vi.stubGlobal('Image', ControlledImage);
-    try {
-      const recording = installCanvas();
-      const sprites = new LoadedSprites();
-      const painter = new PlayerPainter(sprites, new Exhaust(), () => ({
-        hull: '#dcc300',
-        decal: null,
-        futuristicDesign: 'white', ...STANDARD_WEAPONS,
-      }));
-      const world = newWorld();
-      const ctx = document.createElement('canvas').getContext('2d');
-      if (ctx === null) throw new Error('no context');
-
-      painter.draw({ ctx, time: 0, reducedMotion: false }, world, world.player.pos, false);
-      expect(sprites.tints).toContain('player-avatar:#dcc300');
-      expect(ControlledImage.instances).toHaveLength(1);
-
-      const image = ControlledImage.instances[0];
-      if (image === undefined) throw new Error('Modern SVG image was not created');
-      image.complete = true;
-      image.naturalWidth = 120;
-      const drawCallsBeforeLoad = recording.calls.filter((call) => call === 'drawImage').length;
-
-      painter.draw({ ctx, time: 0.016, reducedMotion: false }, world, world.player.pos, false);
-
-      expect(sprites.tints.filter((tint) => tint === 'player-avatar:#dcc300')).toHaveLength(1);
-      expect(recording.calls.filter((call) => call === 'drawImage').length).toBeGreaterThan(drawCallsBeforeLoad);
-      expect(ControlledImage.instances).toHaveLength(1);
-    } finally {
-      vi.unstubAllGlobals();
-    }
-  });
-
-  it('passes every Structural Integrity rank and independent colours to the production SVG hull', () => {
-    class ControlledImage {
-      static readonly instances: ControlledImage[] = [];
-      complete = false;
-      naturalWidth = 0;
-      decoding = '';
-      src = '';
-
-      constructor() {
-        ControlledImage.instances.push(this);
-      }
-    }
-    vi.stubGlobal('Image', ControlledImage);
+describe('PlayerPainter Modern ship picture', () => {
+  it('paints the parts one by one only until the picture is there', async () => {
+    const images: { complete: boolean; naturalWidth: number }[] = [];
+    vi.stubGlobal('Image', class { complete = false; naturalWidth = 0; src = ''; constructor() { images.push(this); } });
     try {
       installCanvas();
       const sprites = new LoadedSprites();
-      const hull = '#123456';
-      const decal = '#abcdef';
-      const painter = new PlayerPainter(sprites, new Exhaust(), () => ({
-        hull,
-        decal,
-        futuristicDesign: 'comet', ...STANDARD_WEAPONS,
-      }));
-      const world = newWorld({ mode: 'endless' });
-      const steps = world.config.endless.components.structuralIntegrity.steps;
-      expect(steps).toBe(10);
+      const repaint = vi.fn();
+      const painter = new PlayerPainter(sprites, new Exhaust(), () => ({ hull: '#dcc300', decal: null, futuristicDesign: 'white', ...STANDARD_WEAPONS }), repaint);
+      const world = newWorld();
       const ctx = document.createElement('canvas').getContext('2d');
       if (ctx === null) throw new Error('no context');
-
-      for (let level = 1; level <= steps; level += 1) {
-        world.run.components.structuralIntegrity = level;
-        painter.draw({ ctx, time: level / 60, reducedMotion: false }, world, world.player.pos, false);
-        const rank = Math.min(10, Math.max(1, Math.floor((10 * level) / steps)));
-        const image = ControlledImage.instances.at(-1);
-        expect(image, `production Modern hull image should exist at structural level ${level}`).toBeDefined();
-        expect(image?.src, `production Modern hull should use rank ${rank} at structural level ${level}`)
-          .toBe(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(buildModernShipSvg(hull, decal, rank))}`);
-      }
-      expect(ControlledImage.instances).toHaveLength(10);
+      const draw = (): number => {
+        sprites.tints.length = 0;
+        painter.draw({ ctx, time: 0, reducedMotion: false }, world, world.player.pos, false);
+        return sprites.tints.length;
+      };
+      expect(draw()).toBe(1);
+      await vi.waitFor(() => { expect(repaint).toHaveBeenCalledTimes(1); });
+      expect(draw()).toBe(1);
+      const [image] = images;
+      if (image === undefined) throw new Error('no ship picture was made');
+      Object.assign(image, { complete: true, naturalWidth: 180 });
+      expect(draw()).toBe(0);
+      expect(images).toHaveLength(1);
     } finally {
       vi.unstubAllGlobals();
     }
   });
 });
-
-
 
 describe('PlayerPainter Futuristic sheet recovery', () => {
   it('retries the selected sheet after a transient decode failure', async () => {

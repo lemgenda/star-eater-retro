@@ -706,13 +706,20 @@ entry, like the Survival evolution.
   save; signed out, the ship is gold. A custom hull below 3:1 contrast
   on the arena gets a light outline (`needsOutline`).
 - The Hangar form (`js/modules/ui/ship-loadout-form.ts`) changes with the
-  active style: Retro shows the hull wheel; Modern shows hull, decal or none,
+  active style: Retro shows the hull wheel; Modern shows four ships, hull,
+  decal or none,
   and three weapon wheels; Futuristic shows a fixed-design selector and an
   effect for each weapon. Signed out, the Hangar opens from the start screen
   and shows an invitation instead of the form. The Futuristic design is stored as
   `futuristicDesign` in `profiles.futuristic_design` (migration
   `0010_futuristic_ship_design.sql`), accepts `white`, `black`, `blue` or
   `cherry`, and requires Ace access.
+- Modern ship (v0.70.0): `modernDesign` is one of `starfighter`, `battlestar`,
+  `scout` and `interceptor` (`MODERN_SHIP_DESIGN_IDS` in
+  `shared/ship-designs.ts`) or null for the first, needs `styleModern`, and is
+  stored in `profiles.modern_design` (migration `0013_modern_ship_design.sql`,
+  one nullable column). Santa stays in `futuristicDesign` for both styles. A
+  Worker without the migration ignores the field.
 - Weapon look (v0.59.0, `shared/weapon-loadout.ts`): `weaponColours` (a
   `#rrggbb` colour or null for each of `blaster`, `beam` and `ion`; null follows
   the decal) needs `styleModern`, and `weaponEffects` needs `styleFuturistic`.

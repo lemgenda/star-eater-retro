@@ -358,22 +358,24 @@
   filter: drop-shadow(1px 0 0 #eaf8f8) drop-shadow(-1px 0 0 #eaf8f8) drop-shadow(0 1px 0 #eaf8f8) drop-shadow(0 -1px 0 #eaf8f8);
 }
 
-.ship-preview[data-art="image"],
-.ship-preview[data-art="sheet"],
-.ship-preview[data-art="santa-sheet"] {
-  background: var(--ship-image) 0 0 / contain no-repeat;
-}
-
 /* The first hull of a sheet of 10 by 6 cells. */
 .ship-preview[data-art="sheet"],
 .ship-preview[data-art="santa-sheet"] {
-  background-size: 1000% 600%;
+  background: var(--ship-image) 0 0 / 1000% 600% no-repeat;
 }
 
 /* Santa in the full sleigh: the last cell of the bottom and the top row. */
 .ship-preview[data-art="santa-sheet"] {
   background-image: var(--ship-image), var(--ship-image);
   background-position: 100% 100%, 100% 0;
+}
+
+/* The Modern ship at its first and its last upgrade step, side by side. */
+.ship-preview[data-art="modern"] {
+  background-image: var(--ship-image);
+  background-repeat: no-repeat;
+  background-position: 0 50%, 100% 50%;
+  background-size: auto 100%;
 }
 
 .ship-preview:not([data-art="colours"]) > * {
@@ -408,6 +410,12 @@
   block-size: 6rem;
 }
 
+#hangar-form .ship-preview[data-art="modern"] {
+  inline-size: 15rem;
+  block-size: 7.5rem;
+}
+
+#ship-modern-design-field,
 #ship-futuristic-design-field {
   grid-template-columns: minmax(0, 1fr);
 }

@@ -111,8 +111,10 @@ selection, tint, animation, or shield state.
   shared contract.
 - Sandbox imports/exports the production appearance schema and workbench
   settings; it must not maintain parallel rules.
-- Retro hull uses shared normalized pixel-native `retroHull()`; Modern hull uses
-  `buildModernShipSvg()`; Futuristic uses `PlayerPainter` and top-down sheets.
+- Retro hull uses shared normalized pixel-native `retroHull()`; the Modern ship
+  is one SVG picture of its hull, engine, weapons and ion core from
+  `buildModernShipPicture()`, in production and sandbox; Futuristic uses
+  `PlayerPainter` and top-down sheets.
 - Player Ion Pulse, projectile tracer and beam-segment rendering have shared
   production/sandbox helpers. This does not imply enemy-effect parity.
 

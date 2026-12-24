@@ -1,11 +1,11 @@
 /**
  * The ship form in the hangar (design Section 10). Retro has a hull colour,
- * Modern adds the decal and the fire of each weapon, and Futuristic chooses a
+ * Modern adds the ship, the decal and the fire of each weapon, and Futuristic chooses a
  * prepared ship and an effect for each weapon. Every colour is a free colour
  * wheel. The seasonal Santa ship brings its own colours and weapons.
  */
 import { can, type Profile, type ProfileUpdate } from '../../../shared/accounts-contract.ts';
-import { FUTURISTIC_SHIP_DESIGN_IDS, type FuturisticShipDesign } from '../../../shared/ship-designs.ts';
+import { DEFAULT_MODERN_SHIP_DESIGN, FUTURISTIC_SHIP_DESIGN_IDS, MODERN_SHIP_DESIGN_IDS, type FuturisticShipDesign, type ModernShipDesign } from '../../../shared/ship-designs.ts';
 import { isSantaShipAvailable } from '../../../shared/seasonal-ships.ts';
 import { baseHex, decalHex, needsOutline } from '../../../shared/ship-colours.ts';
 import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, type VisualStyleId } from '../../../shared/visual-styles.ts';
@@ -19,7 +19,7 @@ import {
 } from '../../../shared/weapon-loadout.ts';
 import hullUrl from '../../../assets/images/design/player-avatar.svg?url';
 import decalUrl from '../../../assets/images/design/player-decal.svg?url';
-import santaUrl from '../../../assets/images/styles/modern/ships/santa.svg?url';
+import { detach } from '../core/detach.ts';
 import { looksLikeEnemyFire } from '../render/enemy-fire-colours.ts';
 import { shipSheetUrl } from '../render/futuristic-ship-sheets.ts';
 import { ION_COLOUR, WEAPON_COLOUR } from '../render/ship-module-painter.ts';
@@ -27,10 +27,10 @@ import { byId, setText } from './dom.ts';
 import { EffectChoice } from './effect-choice.ts';
 import { t } from './i18n.ts';
 
-type ShipFields = Pick<ProfileUpdate, 'shipBase' | 'shipBaseCustom' | 'shipDecal' | 'shipDecalCustom' | 'futuristicDesign' | 'weaponColours' | 'weaponEffects'>;
+type ShipFields = Pick<ProfileUpdate, 'shipBase' | 'shipBaseCustom' | 'shipDecal' | 'shipDecalCustom' | 'futuristicDesign' | 'modernDesign' | 'weaponColours' | 'weaponEffects'>;
 
 const OWN_FIRE: Readonly<Record<PlayerWeapon, string>> = { ...WEAPON_COLOUR, ion: ION_COLOUR };
-/** The ship every style starts with; Modern has this one and Santa. */
+/** The ship Futuristic starts with. */
 const STANDARD: FuturisticShipDesign = 'hunter';
 
 const wheel = (id: string): HTMLInputElement => byId(id, HTMLInputElement);
@@ -42,6 +42,7 @@ const shownStyle = (): VisualStyleId =>
 
 export class ShipLoadoutForm {
   readonly #design = byId('ship-futuristic-design', HTMLSelectElement);
+  readonly #modernDesign = byId('ship-modern-design', HTMLSelectElement);
   readonly #hullWheel = wheel('ship-base');
   readonly #decalWheel = wheel('ship-decal');
   readonly #noDecal = wheel('ship-decal-none');
@@ -53,12 +54,16 @@ export class ShipLoadoutForm {
   /** Null draws no decal. */
   #decal: string | null = null;
   #fire: WeaponColours = DEFAULT_WEAPON_COLOURS;
-  #shownDesign: string = STANDARD;
+  /** Modern showed Santa when the form was filled. */
+  #shownSanta = false;
+  #modernArt: typeof import('../render/modern-ship-pictures.ts') | null = null;
 
   constructor() {
-    this.#design.addEventListener('change', () => {
-      this.#draw();
-    });
+    for (const select of [this.#design, this.#modernDesign]) {
+      select.addEventListener('change', () => {
+        this.#draw();
+      });
+    }
     this.#hullWheel.addEventListener('input', () => {
       this.#hull = this.#hullWheel.value.toLowerCase();
       this.#draw();
@@ -91,7 +96,12 @@ export class ShipLoadoutForm {
     this.#decal = profile.shipDecalCustom ?? decalHex(profile.shipDecal);
     this.#fire = profile.weaponColours ?? DEFAULT_WEAPON_COLOURS;
     this.#decalWheel.value = this.#decal ?? '#f3f5f7';
-    this.#fillDesigns(profile.futuristicDesign);
+    this.#fillDesigns(this.#design, profile.futuristicDesign ?? STANDARD, STANDARD);
+    this.#fillDesigns(this.#modernDesign, profile.futuristicDesign === 'santa' ? 'santa' : profile.modernDesign ?? DEFAULT_MODERN_SHIP_DESIGN, DEFAULT_MODERN_SHIP_DESIGN);
+    this.#shownSanta = this.#modernDesign.value === 'santa';
+    hide('ship-futuristic-design-field', this.#style !== 'futuristic');
+    hide('ship-modern-design-field', this.#style !== 'modern');
+    if (this.#style === 'modern') detach(this.#loadModernArt(), 'hangar.modernArtRejected');
     if (this.#style === 'futuristic') {
       const effects = profile.weaponEffects ?? DEFAULT_WEAPON_EFFECTS;
       for (const weapon of PLAYER_WEAPONS) this.#effects[weapon].show(effects[weapon]);
@@ -109,30 +119,40 @@ export class ShipLoadoutForm {
     }
     const hull = { shipBase: null, shipBaseCustom: this.#hull };
     if (this.#style === 'retro') return hull;
-    // Modern knows two ships only; an untouched choice keeps the Futuristic design saved in the profile.
-    const changed = design === this.#shownDesign ? {} : { futuristicDesign: design === 'santa' ? design : null };
-    return design === 'santa' ? changed : { ...hull, shipDecal: null, shipDecalCustom: this.#decal, weaponColours: this.#fire, ...changed };
+    if (this.#modernDesign.value === 'santa') return { futuristicDesign: 'santa' };
+    return {
+      ...hull,
+      shipDecal: null,
+      shipDecalCustom: this.#decal,
+      weaponColours: this.#fire,
+      modernDesign: this.#modernChoice(),
+      // Both styles share the Santa choice; any other Futuristic design is kept.
+      ...(this.#shownSanta ? { futuristicDesign: null } : {}),
+    };
   }
 
-  #fillDesigns(saved: FuturisticShipDesign | null): void {
-    const modern = this.#style === 'modern';
+  readonly #modernChoice = (): ModernShipDesign =>
+    MODERN_SHIP_DESIGN_IDS.find((id) => id === this.#modernDesign.value) ?? DEFAULT_MODERN_SHIP_DESIGN;
+
+  /** Offer Santa in season only, and show the saved ship when it is on offer. */
+  #fillDesigns(select: HTMLSelectElement, wanted: string, standard: string): void {
     const santa = isSantaShipAvailable();
-    for (const option of this.#design.options) {
-      const offered = option.value === 'santa' ? santa : !modern || option.value === STANDARD;
+    for (const option of select.options) {
+      const offered = option.value !== 'santa' || santa;
       option.hidden = !offered;
       option.disabled = !offered;
-      if (option.value === STANDARD) setText(option, t(modern ? 'ship.design.standard' : 'ship.design.hunter'));
     }
-    const wanted = saved ?? STANDARD;
-    const offered = [...this.#design.options].some((option) => option.value === wanted && !option.disabled);
-    this.#design.value = offered ? wanted : STANDARD;
-    this.#shownDesign = this.#design.value;
-    hide('ship-futuristic-design-field', this.#style === 'retro' || (modern && !santa));
+    select.value = [...select.options].some((option) => option.value === wanted && !option.disabled) ? wanted : standard;
+  }
+
+  async #loadModernArt(): Promise<void> {
+    this.#modernArt ??= await import('../render/modern-ship-pictures.ts');
+    if (this.#style === 'modern') this.#draw();
   }
 
   #draw(): void {
     const style = this.#style;
-    const santa = style !== 'retro' && this.#design.value === 'santa';
+    const santa = style !== 'retro' && (style === 'modern' ? this.#modernDesign : this.#design).value === 'santa';
     hide('ship-colours', style === 'futuristic' || santa);
     hide('ship-decal-field', style !== 'modern');
     hide('ship-decal-none-field', style !== 'modern');
@@ -157,16 +177,29 @@ export class ShipLoadoutForm {
 
   #drawPreview(hull: string, santa: boolean): void {
     const outline = this.#style !== 'futuristic' && !santa && needsOutline(hull);
-    this.#preview.classList.toggle('ship-preview-outline', outline);
+    // The Modern picture has the outline in its art.
+    this.#preview.classList.toggle('ship-preview-outline', outline && this.#style === 'retro');
     setText(byId('ship-outline-note', HTMLElement), outline ? t('ship.outline') : '');
-    const design = FUTURISTIC_SHIP_DESIGN_IDS.find((id) => id === this.#design.value) ?? STANDARD;
-    const image = this.#style === 'futuristic' ? shipSheetUrl(design) : santa ? santaUrl : null;
-    this.#preview.dataset['art'] = image === null ? 'colours' : this.#style !== 'futuristic' ? 'image' : santa ? 'santa-sheet' : 'sheet';
     const css = this.#preview.style;
-    css.setProperty('--ship-image', image === null ? 'none' : `url("${image}")`);
+    const design = FUTURISTIC_SHIP_DESIGN_IDS.find((id) => id === this.#design.value) ?? STANDARD;
+    if (this.#style === 'futuristic') {
+      this.#preview.dataset['art'] = santa ? 'santa-sheet' : 'sheet';
+      css.setProperty('--ship-image', `url("${shipSheetUrl(design)}")`);
+      return;
+    }
+    if (this.#style === 'modern') {
+      this.#preview.dataset['art'] = 'modern';
+      const pictures = this.#modernArt?.modernShipPreview({
+        hull, decal: this.#decal, futuristicDesign: santa ? 'santa' : STANDARD, modernDesign: this.#modernChoice(),
+        weaponColours: this.#fire, weaponEffects: DEFAULT_WEAPON_EFFECTS,
+      });
+      css.setProperty('--ship-image', pictures?.map((svg) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`).join(', ') ?? 'none');
+      return;
+    }
+    this.#preview.dataset['art'] = 'colours';
     css.setProperty('--ship-hull-mask', `url("${hullUrl}")`);
     css.setProperty('--ship-decal-mask', `url("${decalUrl}")`);
     css.setProperty('--ship-hull', hull);
-    css.setProperty('--ship-decal', this.#style === 'retro' ? hull : (this.#decal ?? 'transparent'));
+    css.setProperty('--ship-decal', hull);
   }
 }

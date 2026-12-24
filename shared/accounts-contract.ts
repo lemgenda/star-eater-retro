@@ -13,7 +13,7 @@ import { COUNTRY_CODES } from './countries.ts';
 import { NAME_PATTERN } from './leaderboard-contract.ts';
 import { passwordProofSchema, passwordSaltSchema } from './password-proof.ts';
 import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, type VisualStyleId } from './visual-styles.ts';
-import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS, FUTURISTIC_SHIP_DESIGN_IDS } from './ship-designs.ts';
+import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS, FUTURISTIC_SHIP_DESIGN_IDS, MODERN_SHIP_DESIGN_IDS } from './ship-designs.ts';
 
 const MINUTE_MS = 60 * 1000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
@@ -237,6 +237,8 @@ export const profileSchema = z.object({
   visualStyle: z.enum(VISUAL_STYLE_IDS).nullable().default(null),
   /** Fixed PNG sprite-sheet design used only by the Futuristic ship renderer. */
   futuristicDesign: z.enum(CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS).nullable().default(null),
+  /** The ship of Modern; null is the default. Added in v0.70.0, optional like the above. */
+  modernDesign: z.enum(MODERN_SHIP_DESIGN_IDS).nullable().default(null),
   /** Weapon colours (Modern) and effects (Futuristic); null is no choice. Added in v0.59.0, optional like the above. */
   weaponColours: weaponColoursSchema.nullable().default(null),
   weaponEffects: weaponEffectsSchema.nullable().default(null),
@@ -258,6 +260,7 @@ export const profileUpdateSchema = z
     /** Checked against the tier: a style above it is refused (403). */
     visualStyle: z.enum(VISUAL_STYLE_IDS).nullable(),
     futuristicDesign: z.enum(FUTURISTIC_SHIP_DESIGN_IDS).nullable(),
+    modernDesign: z.enum(MODERN_SHIP_DESIGN_IDS).nullable(),
     weaponColours: weaponColoursSchema.nullable(),
     weaponEffects: weaponEffectsSchema.nullable(),
   })

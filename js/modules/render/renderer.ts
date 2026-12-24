@@ -107,7 +107,7 @@ export class Renderer {
     this.#front = [
       new EyePresenter(sprites, inPage),
       new FirePresenter(sprites, renderLook, inPage),
-      new PlayerPresenter(sprites, renderLook),
+      new PlayerPresenter(sprites, renderLook, () => { this.#dirty = true; }),
       new OverlayPresenter(effects, () => sprites.style === 'modern'),
     ];
     this.#observer = new ResizeObserver((entries) => {
@@ -130,7 +130,7 @@ export class Renderer {
     this.#dirty = true;
   }
 
-  /** True after a resize cleared the canvas, until the next render. */
+  /** True after a resize cleared the canvas or a ship picture loaded, until the next render. */
   get dirty(): boolean {
     return this.#dirty;
   }

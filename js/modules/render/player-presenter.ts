@@ -31,8 +31,9 @@ export class PlayerPresenter implements Presenter {
   readonly #look: () => ShipLook;
   readonly #sprites: SpriteCache;
 
-  constructor(sprites: SpriteCache, look: () => ShipLook) {
-    this.#painter = new PlayerPainter(sprites, this.#exhaust, look);
+  /** `repaint` asks for a frame when a ship picture has loaded. */
+  constructor(sprites: SpriteCache, look: () => ShipLook, repaint: () => void) {
+    this.#painter = new PlayerPainter(sprites, this.#exhaust, look, repaint);
     this.#look = look;
     this.#sprites = sprites;
   }

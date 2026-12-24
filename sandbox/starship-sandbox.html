@@ -199,6 +199,15 @@
           <option value="santa">Santa (seasonal)</option>
         </select>
       </div>
+      <div class="row" id="modernDesignRow">
+        <label for="modernDesign">Modern Ship</label>
+        <select id="modernDesign">
+          <option value="starfighter">Starfighter</option>
+          <option value="battlestar">Battle Star</option>
+          <option value="scout">Scout</option>
+          <option value="interceptor">Interceptor</option>
+        </select>
+      </div>
       <div class="row" id="hullColorRow">
         <label for="hullColor">Hull / Base Colour</label>
         <input type="color" id="hullColor" value="#cbd5e1">
@@ -436,8 +445,9 @@ import { shipAppearanceConfig as shipAppearanceDefaults, parseShipAppearanceConf
 import { buildShipPresentation, FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/ship-presentation.ts';
 import { centeredShipModuleMount, shipMountToArena } from '../shared/ship-mount-geometry.ts';
 import { distancePointToSegment, nearestBandEntry, nearestCircleEntry, nearestRectEntry, pointAlongSegment } from '../shared/beam-geometry.ts';
-import { buildModernShipSvg } from '../shared/modern-ship-svg.ts';
-import santaAvatarUrl from '../assets/images/styles/modern/ships/santa.svg?url';
+import { MODERN_SHIP_DESIGN_IDS } from '../shared/ship-designs.ts';
+import { MODERN_SHIP_SPAN } from '../shared/modern-ship-span.ts';
+import { modernShipSvg } from '../js/modules/render/modern-ship-pictures.ts';
 import { isSantaShipAvailable } from '../shared/seasonal-ships.ts';
 import giftUrl from '../assets/images/styles/modern/ships/vfx/gift.svg?url';
 import { PLAYER_WEAPONS, WEAPON_EFFECTS } from '../shared/weapon-loadout.ts';
@@ -635,6 +645,9 @@ const fireControl = (kind, weapon) => document.getElementById(`fire${kind}${weap
 for (const weapon of PLAYER_WEAPONS) {
   fireControl('Effect', weapon).replaceChildren(...WEAPON_EFFECTS[weapon].map(effect => new Option(effect, effect)));
 }
+function applyModernDesign(saved) {
+  if (MODERN_SHIP_DESIGN_IDS.includes(saved)) document.getElementById('modernDesign').value = saved;
+}
 /** The hangar's weapon choice; a colour not yet picked follows the decal, as in the game. */
 function readWeaponLoadout() {
   return {
@@ -777,6 +790,7 @@ function buildPresetConfig() {
     exportedAt: new Date().toISOString(),
     visualStyle: document.getElementById('visualStyle').value,
     chassisPreset: document.getElementById('chassisPreset').value,
+    modernDesign: document.getElementById('modernDesign').value,
     appearance: {
       hullColor: document.getElementById('hullColor').value,
       decalColor: document.getElementById('decalColor').value,
@@ -828,6 +842,7 @@ function restoreSavedPresetConfig() {
     const legacyDesigns = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' };
     const savedDesign = legacyDesigns[saved.chassisPreset] || saved.chassisPreset;
     if (Object.hasOwn(PRESET_META, savedDesign)) document.getElementById('chassisPreset').value = savedDesign;
+    applyModernDesign(saved.modernDesign);
     if (saved.flight) applyFlightSettings(saved.flight);
     if (saved.mounts) {
       if (['retro', 'modern', 'futuristic'].every(style => saved.mounts[style])) {
@@ -1306,6 +1321,7 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
     const importedLegacy = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' };
     const importedDesign = importedLegacy[imported.chassisPreset] || imported.chassisPreset;
     if (Object.hasOwn(PRESET_META, importedDesign)) document.getElementById('chassisPreset').value = importedDesign;
+    applyModernDesign(imported.modernDesign);
     if (imported.flight) applyFlightSettings(imported.flight);
     const mountStyles = ['retro', 'modern', 'futuristic'];
     const hasCompleteMountTables = imported.mountTables
@@ -1395,6 +1411,7 @@ function updateChassisPresetVisibility() {
   const isFuturistic = document.getElementById('visualStyle').value === '3d';
   // Chassis presets belong exclusively to the futuristic 3D visual style.
   document.getElementById('chassisPresetRow').hidden = !isFuturistic;
+  document.getElementById('modernDesignRow').hidden = document.getElementById('visualStyle').value !== '2d';
   // Futuristic chassis use fixed sprite-sheet materials, not editable 2D colours.
   document.getElementById('hullColorRow').hidden = isFuturistic;
   document.getElementById('decalColorRow').hidden = isFuturistic;
@@ -1428,7 +1445,7 @@ MOUNT_CONTROL_IDS.forEach(id => {
   control.addEventListener('change', persistPresetConfig);
 });
 
-['hullColor', 'decalColor', 'decalNone', 'chassisPreset'].forEach(id => {
+['hullColor', 'decalColor', 'decalNone', 'chassisPreset', 'modernDesign'].forEach(id => {
   const control = document.getElementById(id);
   control.addEventListener('input', persistPresetConfig);
   control.addEventListener('change', persistPresetConfig);
@@ -2094,7 +2111,8 @@ function loop(now) {
 
   // Shared back layers: engine glow, engine and beam modules render before the hull.
   // This is the same painter and mount table used by PlayerPainter in the game.
-  if (vStyle === '8bit' || vStyle === '2d') {
+  // Modern has all its parts in one picture, below.
+  if (vStyle === '8bit') {
     const shipSize = 86 + presentationById.hull.variation * 2.2;
     ctx.save();
     ctx.translate(ship.x, ship.y);
@@ -2123,11 +2141,20 @@ function loop(now) {
     const deg = (ship.angle * 180) / Math.PI + 90;
     const bankScale = 1 - Math.abs(ship.bank) * 0.16;
     svgRig.style.transform = `translate(-50%, -50%) rotate(${deg}deg) scaleX(${bankScale})`;
-    if (document.getElementById('chassisPreset').value === 'santa' && isSantaShipAvailable()) {
-      // Match PlayerPainter's seasonal Modern hull artwork, not the generic SVG.
-      svgRig.innerHTML = `<img data-ship-art="santa" src="${santaAvatarUrl}" alt="" style="width:100%;height:100%;object-fit:contain">`;
-    } else {
-      svgRig.innerHTML = buildModernShipSvg(hullColor, decalNone ? null : decalColor, presentationById.hull.variation);
+    const rigSize = `${(86 + presentationById.hull.variation * 2.2) * MODERN_SHIP_SPAN}px`;
+    svgRig.style.width = rigSize;
+    svgRig.style.height = rigSize;
+    // The same picture as PlayerPainter's, with the seasonal Santa hull.
+    const shipMarkup = modernShipSvg(shipPresentation, {
+      hull: hullColor,
+      decal: decalNone ? null : decalColor,
+      futuristicDesign: document.getElementById('chassisPreset').value,
+      modernDesign: document.getElementById('modernDesign').value,
+      ...readWeaponLoadout()
+    }, activeMountTable);
+    if (svgRig.dataset.markup !== shipMarkup) {
+      svgRig.dataset.markup = shipMarkup;
+      svgRig.innerHTML = shipMarkup;
     }
   } else {
     svgRig.style.display = 'none';
@@ -2224,10 +2251,10 @@ function loop(now) {
     ctx.save();
     ctx.translate(ship.x, ship.y);
     ctx.rotate(ship.angle - Math.PI / 2);
-    if (presentationById.projectileWeapon.visible) {
-      drawProjectileWeapon(ctx, presentationById.projectileWeapon, activeMountTable, shipSize);
+    if (vStyle === '8bit') {
+      if (presentationById.projectileWeapon.visible) drawProjectileWeapon(ctx, presentationById.projectileWeapon, activeMountTable, shipSize);
+      drawIonCore(ctx, presentationById.ionCore, shipSize, styleId);
     }
-    drawIonCore(ctx, presentationById.ionCore, shipSize, styleId);
     ctx.restore();
     cssShield.style.display = 'none';
     if (ship.shieldOn) {
