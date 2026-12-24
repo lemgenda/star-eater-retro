@@ -85,6 +85,8 @@ class HeadlessStarEaterSim {
     this.score = 0;
     this.wave = this.role === 'assassin' ? 4 : this.role === 'hunter' ? 3 : 1;
     this.level = 1;
+    this.shipTier = 1;
+    this.nextUpgradeScore = 250;
     this.levelStars = 0;
     this.levelStarQuota = 6;
     this.kills = 0;
@@ -121,18 +123,43 @@ class HeadlessStarEaterSim {
 
   spawnWave(wave) {
     const count = Math.min(12, 3 + wave);
+    const isBossWave = wave > 0 && wave % 5 === 0;
     for (let i = 0; i < count; i += 1) {
       const a = this.rng.uniform(0, Math.PI * 2);
       const r = this.rng.uniform(0.55, 0.92);
+      const roll = this.rng.next();
+      const archetype = roll < 0.3 ? 'rusher' : roll < 0.6 ? 'sniper' : 'standard';
+      const hpScale = archetype === 'rusher' ? 0.75 : archetype === 'sniper' ? 0.9 : 1.0;
+      const fireCd =
+        archetype === 'sniper'
+          ? this.rng.uniform(0.35, 0.95)
+          : archetype === 'rusher'
+            ? this.rng.uniform(1.0, 2.0)
+            : this.rng.uniform(0.5, 1.8);
       this.enemies.push({
         x: Math.cos(a) * r,
         y: Math.sin(a) * r,
         vx: 0,
         vy: 0,
-        hp: 1.0 + 0.15 * (wave - 1),
-        fireCd: this.rng.uniform(0.5, 1.8),
+        hp: (1.0 + 0.15 * (wave - 1)) * hpScale,
+        fireCd,
         frozen: 0,
-        radius: 0.045,
+        radius: archetype === 'rusher' ? 0.038 : 0.045,
+        archetype,
+      });
+    }
+    if (isBossWave) {
+      const a = this.rng.uniform(0, Math.PI * 2);
+      this.enemies.push({
+        x: Math.cos(a) * 0.8,
+        y: Math.sin(a) * 0.8,
+        vx: 0,
+        vy: 0,
+        hp: 4.5 + 0.5 * wave,
+        fireCd: 0.45,
+        frozen: 0,
+        radius: 0.08,
+        archetype: 'boss',
       });
     }
   }
@@ -197,10 +224,17 @@ class HeadlessStarEaterSim {
 
   spawnStars(count) {
     for (let i = 0; i < count; i += 1) {
+      const roll = this.rng.next();
+      const kind = roll < 0.2 ? 'powerup' : roll < 0.45 ? 'bonus_star' : 'star';
+      const value = kind === 'powerup' ? 2.0 : kind === 'bonus_star' ? 1.5 : 1.0;
+      const quotaWeight = kind === 'bonus_star' ? 2 : 1;
       this.stars.push({
         x: this.rng.uniform(-0.85, 0.85),
         y: this.rng.uniform(-0.85, 0.85),
-        radius: 0.032,
+        radius: kind === 'powerup' ? 0.038 : 0.032,
+        kind,
+        value,
+        quotaWeight,
       });
     }
   }
@@ -356,7 +390,7 @@ class HeadlessStarEaterSim {
       if (pr.friendly) {
         for (const e of this.enemies) {
           if (Math.hypot(pr.x - e.x, pr.y - e.y) < e.radius + 0.02) {
-            e.hp -= 0.5;
+            e.hp -= 0.5 + 0.15 * (this.shipTier - 1);
             hit = true;
             reward += this.rw.hit;
             break;
@@ -384,14 +418,18 @@ class HeadlessStarEaterSim {
     }
     this.enemies = aliveEnemies;
 
-    // Star collection
+    // Star & collectable prioritization (powerups > bonus_stars > basic stars)
     const remainingStars = [];
     for (const s of this.stars) {
       if (Math.hypot(p.x - s.x, p.y - s.y) < s.radius + 0.04) {
         this.starsCollected += 1;
-        this.levelStars += 1;
-        this.score += 50;
-        reward += this.rw.star;
+        this.levelStars += s.quotaWeight ?? 1;
+        this.score += Math.round(50 * (s.value ?? 1.0));
+        if (s.kind === 'powerup') {
+          p.shield = Math.min(1.0, p.shield + 0.35);
+          p.ammo = Math.min(1.0, p.ammo + 0.35);
+        }
+        reward += this.rw.star * (s.value ?? 1.0);
       } else {
         remainingStars.push(s);
       }
@@ -417,6 +455,14 @@ class HeadlessStarEaterSim {
       this.spawnWave(this.wave);
     }
 
+    // Fast ship-upgrade progression: earlier tier-ups earn higher speed-weighted bonuses
+    while (this.shipTier < 5 && this.score >= this.nextUpgradeScore) {
+      this.shipTier += 1;
+      this.nextUpgradeScore += 250 * this.shipTier;
+      const speedFactor = 1.0 + Math.max(0, 1.0 - this.stepCount / MAX_STEPS);
+      reward += 1.5 * speedFactor;
+    }
+
     const terminated = this.isCampaign ? p.lives <= 0 : p.hp <= 0;
     if (terminated) {
       reward -= 2.0;
@@ -432,6 +478,7 @@ class HeadlessStarEaterSim {
       info: {
         score: this.score,
         wave: this.wave,
+        shipTier: this.shipTier,
         kills: this.kills,
         stars: this.starsCollected,
         step: this.stepCount,
@@ -483,7 +530,7 @@ class HeadlessStarEaterSim {
       const dy = s.y - p.y;
       raw.push({
         dist: Math.hypot(dx, dy),
-        vec: [dx, dy, 0, 0, -1, 0, 1.0, s.radius],
+        vec: [dx, dy, 0, 0, -1, 0, s.value ?? 1.0, s.radius],
       });
     }
     raw.sort((a, b) => a.dist - b.dist);
