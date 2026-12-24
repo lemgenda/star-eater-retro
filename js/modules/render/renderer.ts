@@ -1,7 +1,7 @@
 /**
  * Canvas 2D renderer: scales the arena to the canvas, then runs the
  * presenters back to front (guide 8.13, spec 20.1): arena (hazards,
- * telegraphs, radar), entities (collectables, enemies), bosses, fire
+ * telegraphs, radar), blasts (explosion art), entities (collectables, enemies), bosses, fire
  * (projectiles, player weapons), player, overlay (effects, cues, tints).
  * Rendering only reads the world; a presentation style changes the art a
  * presenter draws, never what the simulation does.
@@ -17,6 +17,7 @@ import type { Vec2 } from '../core/vec2.ts';
 import type { ShipLook } from '../accounts/ship-look.ts';
 import type { Body, World } from '../world/types.ts';
 import { ArenaPresenter, drawGrid } from './arena-presenter.ts';
+import { BlastPresenter } from './blast-presenter.ts';
 import { BossPresenter } from './boss-presenter.ts';
 import type { Effects } from './effects.ts';
 import { EntityPresenter } from './entity-presenter.ts';
@@ -69,6 +70,8 @@ export class Renderer {
     };
     this.#presenters = [
       new ArenaPresenter(),
+      // Below everything that can hurt the player, so smoke never hides it.
+      new BlastPresenter(sprites, effects),
       new EntityPresenter(sprites),
       new BossPresenter(sprites, effects),
       new FirePresenter(sprites, renderLook),

@@ -10409,7 +10409,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -10449,7 +10449,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -10489,7 +10489,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -10573,7 +10573,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -10613,7 +10613,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -10653,7 +10653,7 @@
         "height": 128,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -10693,7 +10693,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -10733,7 +10733,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -10817,7 +10817,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -10860,7 +10860,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -10903,7 +10903,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -10987,7 +10987,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -11027,7 +11027,7 @@
         "height": 128,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -11067,7 +11067,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -11154,7 +11154,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -11194,7 +11194,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -11237,7 +11237,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -11453,7 +11453,7 @@
         "height": 128,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -11493,7 +11493,7 @@
         "height": 128,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -11533,7 +11533,7 @@
         "height": 128,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -11573,7 +11573,7 @@
         "height": 128,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -11789,7 +11789,7 @@
         "height": 128,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -11829,7 +11829,7 @@
         "height": 128,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -11869,7 +11869,7 @@
         "height": 128,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -11909,7 +11909,7 @@
         "height": 128,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -11949,7 +11949,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -11989,7 +11989,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -12029,7 +12029,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -12069,7 +12069,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -12461,7 +12461,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -12501,7 +12501,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -12541,7 +12541,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -12581,7 +12581,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -12841,7 +12841,7 @@
         "height": 1280,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 10,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -12881,7 +12881,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -12921,7 +12921,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -12961,7 +12961,7 @@
         "height": 1280,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 10,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13001,7 +13001,7 @@
         "height": 1280,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 10,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13041,7 +13041,7 @@
         "height": 1280,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 10,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13081,7 +13081,7 @@
         "height": 1280,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 10,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13121,7 +13121,7 @@
         "height": 1280,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 10,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13161,7 +13161,7 @@
         "height": 1280,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 10,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13201,7 +13201,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13241,7 +13241,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13251,8 +13251,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/futuristic-sprites.ts",
+        "js/modules/render/blast-presenter.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -13281,7 +13284,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13321,7 +13324,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13361,7 +13364,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13401,7 +13404,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13411,8 +13414,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/futuristic-sprites.ts",
+        "js/modules/render/blast-presenter.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -13441,7 +13447,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13481,7 +13487,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13521,7 +13527,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13561,7 +13567,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13601,7 +13607,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13641,7 +13647,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13681,7 +13687,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13721,7 +13727,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13761,7 +13767,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13801,7 +13807,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13841,7 +13847,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13881,7 +13887,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13921,7 +13927,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -13961,7 +13967,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -14001,7 +14007,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -14041,7 +14047,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -14081,7 +14087,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -14121,7 +14127,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -14161,7 +14167,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -14201,7 +14207,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -14241,7 +14247,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -14325,7 +14331,7 @@
         "height": 1280,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 10,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -14365,7 +14371,7 @@
         "height": 1280,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 10,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -14405,7 +14411,7 @@
         "height": 256,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "webp",
@@ -14445,7 +14451,7 @@
         "height": 512,
         "unit": "px"
       },
-      "frameCount": null,
+      "frameCount": 6,
       "frameRate": null,
       "duration": null,
       "format": "webp",

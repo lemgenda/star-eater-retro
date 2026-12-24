@@ -35,6 +35,41 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.56.0] - 2026-12-24
+
+#### Features & Architecture (v0.56.0)
+
+- **[FEAT] Render: Prepared Explosions for Futuristic 3D**
+  (`js/modules/render/blast-presenter.ts`, `js/modules/render/effects.ts`,
+  `js/modules/render/futuristic-sprites.ts`)
+  - **Mechanism**: a kill plays the six-frame fire strip for 0.5 s, a Purple
+    Star kill the plasma strip. A boss wreck throws small fire blasts and ends in
+    one three times the size of the boss. Each frame is placed by its measured
+    centre. The particles and rings of the other styles stay.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `EFFECT_CAPS.blasts` is 32. Blasts are drawn
+    behind enemies, shots and the ship, so smoke hides no danger. With Reduce
+    motion one still frame fades out. Retro and Modern are unchanged.
+  - **Status**: `ACTIVE`
+- **[FEAT] Docs: Measured Frame Layout of the Futuristic VFX**
+  (`docs/assets/asset-manifest.json`,
+  `docs/MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`)
+  - **Mechanism**: all 73 VFX files were measured at source resolution. Strips
+    have six square frames, beam sheets ten rows of 128 px, and no sheet has an
+    opaque background. `frameCount` is recorded for each.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: licence and provenance values are unchanged.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.56.0)
+
+- **[BOUNDARY] Render: Four Explosion Strips Are Not Used**
+  (`js/modules/render/blast-presenter.ts`)
+  - **Limitation**: electric, gas, ice and organic have no matching cause of
+    death in the game rules. The Futuristic files in use are now 10.11 MiB
+    against the recorded budget of 1.5 MiB.
+  - **Enforcement**: `BlastKind` allows `fire` and `plasma` only.
+
 ### [v0.55.0] - 2026-12-24
 
 #### Features & Architecture (v0.55.0)

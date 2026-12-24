@@ -1,7 +1,7 @@
 # Completion Report
 
 The state of the project on the way to a production release: milestones,
-evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.55.0.
+evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.56.0.
 
 This report sums up. The open work itself is listed in
 `docs/MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`, and the style contract is
@@ -30,11 +30,12 @@ support one.
 - **Modern:** ship modules, shots, beams, enemies and collectables are still
   painted on canvas. The contract asks for SVG or CSS.
 - **Futuristic:** v0.55.0 adds the prepared-image HUD and dialogs, 23
-  collectables and four boss projectiles. Open: explosions, beams, ion bursts
-  and hazards (69 VFX files), the burst shot, and a matching sandbox HUD.
+  collectables and four boss projectiles; v0.56.0 adds explosions. Open: beams,
+  ion bursts and hazards (67 VFX files), the burst shot, and a matching sandbox
+  HUD.
 - **All styles:** the state matrix of game against sandbox is not complete.
 
-## 3. Validation evidence for v0.55.0
+## 3. Validation evidence for v0.56.0
 
 Run on 2026-12-24 on Windows, gate by gate and not as one `validate:all`
 command.
@@ -43,7 +44,7 @@ command.
 | -------------------------------------- | ----------------------------------- |
 | `npm audit`                            | 0 vulnerabilities                   |
 | Types, ESLint, knip, stylelint, HTML   | No errors, no warnings              |
-| `test:coverage`                        | 1,335 passed, 1 todo; 92.78 % lines |
+| `test:coverage`                        | 1,342 passed, 1 todo; 92.78 % lines |
 | `lint:md`                              | No issues                           |
 | `build`                                | No warnings                         |
 | `validate:w3c`                         | No errors                           |
@@ -62,11 +63,11 @@ command.
 
 ## 4. Assets
 
-- 658 files; 328 are `active`, 229 need review. Totals are in
+- 658 files; 330 are `active`, 227 need review. Totals are in
   `docs/assets/README.md`.
 - 533 files have no recorded licence. The origin of 164 is unverified. An
   origin that the owner confirmed is not a licence.
-- The Futuristic files in use are 9.86 MiB against a recorded budget of 1.5 MiB.
+- The Futuristic files in use are 10.11 MiB against a recorded budget of 1.5 MiB.
 
 ## 5. Decisions and files needed from the owner
 

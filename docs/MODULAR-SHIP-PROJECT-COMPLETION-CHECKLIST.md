@@ -46,9 +46,9 @@ What still departs from the style contract:
   production (`retro-hud-layer.ts`, PR #177). The sandbox telemetry is still a
   DOM overlay, and no visual review of the canvas HUD is recorded.
 - **Futuristic** has prepared images on its HUD and dialogs, 23 collectables and
-  four boss projectiles since v0.55.0, without an owner review yet. The burst
-  shot still falls back to a base SVG, 69 VFX files are not integrated, and the
-  sandbox has no matching HUD.
+  four boss projectiles since v0.55.0, and explosions since v0.56.0, without an
+  owner review yet. The burst shot still falls back to a base SVG, 67 VFX files
+  are not integrated, and the sandbox has no matching HUD.
 - Image metadata, frame geometry, transparency and licences remain unverified
   for much of the Futuristic inventory, and the integrated payload is above its
   cap.
@@ -82,11 +82,10 @@ historical.
   - [ ] Trace each remaining matrix case through both adapters to actual
     rendered output; identify additional bypass paths or different defaults.
 - [x] Reconcile the asset manifest against the tracked Git tree: 658 files, 296
-  of them Futuristic (manifest status: 108 active, 44 referenced by a
-  stylesheet, 144 under review; 25 of the 144 are background tiles that the game
-  loads).
-  `tests/unit/asset-manifest.test.ts` fails on a missing, stale or resized file;
-  the current totals are kept in `docs/assets/README.md`.
+  of them Futuristic (manifest status: 110 active, 44 referenced by a
+  stylesheet, 142 under review; 25 of the 142 are background tiles that the game
+  loads). `tests/unit/asset-manifest.test.ts` fails on a missing, stale or
+  resized file; the current totals are kept in `docs/assets/README.md`.
 - [x] Correct the generic Futuristic registry test and adapter to map the five
   boss and 16 enemy WebP images to the logical IDs consumed by
   `data/bosses.json` and `data/enemies.json`; preserve full-colour artwork
@@ -130,21 +129,23 @@ historical.
   does not close any previously open visual matrix cells.
 - [ ] Bring the integrated Futuristic payload under the recorded 1.5 MiB cap, or
   obtain explicit owner approval for a revised cap. Measured 2026-12-24: the 27
-  ship, boss and enemy sprites are 4.49 MiB; all 108 active files are 9.86 MiB.
+  ship, boss and enemy sprites are 4.49 MiB; all 110 active files are 10.11 MiB.
   `tests/unit/futuristic-style.test.ts` records this as an open `it.todo`.
-- [ ] Integrate the 163 Futuristic files that the game does not show yet (119 of
-  the 144 under review, and 44 button images that only unused stylesheet classes
+- [ ] Integrate the 161 Futuristic files that the game does not show yet (117 of
+  the 142 under review, and 44 button images that only unused stylesheet classes
   reference) into their intended production and sandbox rendering paths, with
-  focused tests. 23 collectables and four boss projectiles are mapped
-  since v0.55.0. Add approved art for the burst shot or explicitly accept the
-  base fallback. Preserve base fallback only where an intentional exception is
+  focused tests. 23 collectables and four boss projectiles are mapped since
+  v0.55.0. Add approved art for the burst shot or explicitly accept the base
+  fallback. Preserve base fallback only where an intentional exception is
   documented.
 - [ ] Complete binary-level dimension, alpha/transparency, orientation and
   frame-layout inspection for the 296 Futuristic files. Dimensions and
-  transparency of all 296 were measured on 2026-12-24. All 296 frame counts are
-  still unknown, and none has a recorded licence.
-- [ ] Complete source-resolution visual inspection of all 73 current VFX files;
-  the prior review covered 47 files of an earlier tree. Preliminary
+  transparency of all 296 were measured on 2026-12-24. Frame counts are recorded
+  for the 73 VFX files and unknown for the other 223, and none has a recorded
+  licence.
+- [ ] Complete source-resolution visual inspection of all 73 current VFX files
+  (all measured on 2026-12-24; only the explosion strips were also viewed at
+  full size); the prior review covered 47 files of an earlier tree. Preliminary
   classification: many explosion/projectile/boss effects are horizontal
   multi-stage strips; player `vfx_beam.webp.webp` is a multi-row beam atlas;
   several boss/enemy beam files are long beam textures rather than ordinary
@@ -163,10 +164,10 @@ historical.
   acid/pod/cloud effects, Cosmic Horror black-hole/reality-warp/void-blast
   effects, Meteor Commander effects, all three Skull Reaper effects, The Machine
   effects, multiple enemy projectile variants and the organic explosion. This is
-  a source-art integrity blocker, not a renderer fallback issue. Re-inspection
-  on 2026-12-24: a reduced-size contact sheet of the 73 current files shows no
-  such rectangles, so the finding may belong to the earlier tree. Confirm at
-  source resolution before closing.
+  a source-art integrity blocker, not a renderer fallback issue. Measured on
+  2026-12-24 in all 73 current files: no sheet has an opaque background. In the
+  strips at most 4 % of the pixels on a frame border are visible, so the finding
+  belongs to the earlier tree. Close it when the other strips have been viewed.
 - [ ] Correct VFX variant identity before mapping. The 2026-12-19 review found
   that `enemies/shooter/vfx/vfx_proj_pink.webp` contained the green projectile,
   that `vfx_proj_tieal.webp` was a white/blue starburst matching the player
@@ -177,9 +178,10 @@ historical.
   which enemy colour.
   Byte-identical VFX pairs remain and need the owner's confirmation
   (`docs/assets/asset-gaps.md`).
-- [ ] Establish exact frame rectangles, order, frame rate and runtime role for
-  each repaired VFX sheet; the visual strip patterns are not sufficient to guess
-  cell bounds or animation timing.
+- [ ] Establish frame order, frame rate and runtime role for each VFX sheet.
+  Frame rectangles were measured on 2026-12-24: strips have six square frames,
+  beam sheets ten rows of 256 x 128. Fire and plasma explosions are done
+  (`js/modules/render/blast-presenter.ts`).
 - [x] Visually inspect the nine Futuristic HUD atlases. The atlas set includes a
   clean transparent frame strip, but several general/game/dialog sheets visibly
   carry a grey textured backplate, and labeled reference variants bake

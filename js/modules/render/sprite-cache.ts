@@ -54,6 +54,11 @@ export class SpriteCache {
     );
   }
 
+  /** The decoded image itself, for art drawn frame by frame; null while it is not loaded. */
+  image(name: string): HTMLImageElement | null {
+    return this.#images.get(name) ?? null;
+  }
+
   /**
    * The sprite tinted `color`, `size` arena units across. On a pixel grid
    * the raster has one pixel per grid cell, so it lands on the grid 1:1.

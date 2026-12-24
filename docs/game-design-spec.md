@@ -1354,6 +1354,9 @@ Section 20.8).
   brightness. The ship mount table now fits the hull design all styles
   draw. Art that needs a 3D package has briefs F-1 to F-6 in
   `docs/assets/asset-generation-briefs.md`.
+- Built in v0.56.0, Futuristic 3D: kills and boss defeats play prepared
+  explosions, drawn behind enemies, shots and the ship so that they hide no
+  danger. With Reduce motion one still frame fades out.
 - Built in v0.55.0, Futuristic 3D: prepared images on the HUD, controls and
   dialogs, 23 collectables and four boss projectiles. The solid body of a
   projectile image covers its hit circle, so hitboxes stay as they were.

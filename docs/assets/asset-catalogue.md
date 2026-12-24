@@ -345,11 +345,11 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
 | `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_electric.webp` | 1536 × 256 | 152.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_fire.webp` | 1536 × 256 | 120.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_fire.webp` | 1536 × 256 | 120.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_gas.webp` | 1536 × 256 | 128.9 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_ice.webp` | 1536 × 256 | 147.0 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_organic.webp` | 1536 × 256 | 86.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_plasma.webp` | 1536 × 256 | 140.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_plasma.webp` | 1536 × 256 | 140.4 KiB | Not recorded | active | needs-licence |
 
 ## Fonts
 

@@ -346,6 +346,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       world.spawners.radar = [{ pos: { x: center.x + 230, y: center.y - 170 }, timer: 2 }];
       // Also drops queued wreck explosions, which would surface in a later scene.
       effects.clear();
+      effects.blast({ x: center.x - 90, y: center.y - 90 }, 'fire', 120, 0.5);
+      effects.blast({ x: center.x + 300, y: center.y - 60 }, 'plasma', 120, 0.5);
+      effects.update(0.2);
       effects.ring({ x: center.x + 80, y: center.y - 20 }, '#7fd4ff', 12, 110, 0.8, 5);
       effects.popup({ x: center.x + 100, y: center.y + 100 }, '+250');
       effects.hitTint = 0.35;

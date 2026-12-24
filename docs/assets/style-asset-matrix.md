@@ -7,7 +7,7 @@ signed off.
 
 ## Current implementation state
 
-Checked on 2026-12-24 (v0.55.0).
+Checked on 2026-12-24 (v0.56.0).
 
 - **Retro:** The game world uses a 2-unit pixel grid and canvas drawing for
   ships, shots, beams, exhaust, shields, aura and particles. Sprites come from
@@ -23,9 +23,9 @@ Checked on 2026-12-24 (v0.55.0).
   contract remains open.
 - **Futuristic:** Production and sandbox load the six 10×6 player/Xmas chassis
   sheets. The registry maps five boss, 16 enemy and 23 collectable WebP sprites
-  and four boss projectiles to their logical IDs; the burst shot falls back to
-  its base SVG. The game HUD and dialogs use prepared images; the sandbox does
-  not. The other VFX are not integrated (`asset-usage-map.md`).
+  four boss projectiles and two explosion strips to their logical IDs; the burst
+  shot falls back to its base SVG. The game HUD and dialogs use prepared images;
+  the sandbox does not. The other VFX are not integrated (`asset-usage-map.md`).
 - **Backgrounds:** all three styles draw WebP tiles and space objects through
   `js/modules/ui/parallax.ts`. Being loaded is not a visual review or an owner
   approval.
@@ -97,9 +97,9 @@ with a prepared-image HUD, and code or CSS only for small transient effects.
   - Modern: HTML/CSS effects; no image sheets or canvas painters. Five effects
     are painted in SVG in production, the rest on canvas. Only the purple wave
     and the boss glow are approved in SVG.
-  - Futuristic: 69 boss/enemy/player/explosion/beam/seasonal VFX images are
-    present but not integrated; four boss projectiles are. Small transient
-    CSS/code effects remain allowed.
+  - Futuristic: 67 boss/enemy/player/explosion/beam/seasonal VFX images are
+    present but not integrated; four boss projectiles and the fire and plasma
+    explosions are. Small transient CSS/code effects remain allowed.
 
 - **Exhaust, shield and aura**
   - Retro: canvas pixel art.

@@ -77,7 +77,8 @@ describe('asset registry', () => {
     expect(retro).toEqual([]);
 
     // Nested boss, enemy and collectable WebP files are mapped onto the logical
-    // IDs consumed by data/*.json, and four boss VFX files onto projectiles.
+    // IDs consumed by data/*.json, four boss VFX files onto
+    // projectiles and two explosion strips onto blasts.
     // Other nested VFX, chassis, background and HUD assets remain separate
     // from this generic registry.
     const futuristicRoot = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
@@ -94,7 +95,8 @@ describe('asset registry', () => {
     const futuristic = [...(await assetRegistry.own('futuristic')).keys()];
     const objectIds = drawn.filter((id) => /^(?:boss|enemy|collectable)-/u.test(id));
     const projectileIds = ['projectile-meteor', 'projectile-big-meteor', 'projectile-skull', 'projectile-missile'];
-    expect([...futuristic].sort()).toEqual([...objectIds, ...projectileIds].sort());
+    const blastIds = ['blast-fire', 'blast-plasma'];
+    expect([...futuristic].sort()).toEqual([...objectIds, ...projectileIds, ...blastIds].sort());
   });
 
   it('keeps Modern free of prepared raster sprites and resolves its objects to vector base art', async () => {

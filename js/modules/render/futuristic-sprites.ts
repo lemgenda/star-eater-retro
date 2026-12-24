@@ -54,6 +54,15 @@ function projectileId(path: string): string {
   return id;
 }
 
+/** Explosion strips of square frames; `blast-presenter.ts` plays them. */
+const futuristicBlastFiles = import.meta.glob<string>(
+  '../../../assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_{fire,plasma}.webp',
+  { query: '?url', import: 'default', eager: true },
+);
+
+/** `vfx_explosion_fire.webp` is `blast-fire`. */
+const blastId = (path: string): string => assetId(path).replace('vfx_explosion_', 'blast-');
+
 const named = (files: Record<string, string>, idOf: (path: string) => string): [string, string][] =>
   Object.entries(files).map(([path, url]) => [idOf(path), url]);
 
@@ -62,4 +71,5 @@ export const FUTURISTIC_SPRITES: ReadonlyMap<string, string> = new Map([
   ...named(futuristicShipFiles, shipId),
   ...named(futuristicCollectableFiles, collectableId),
   ...named(futuristicProjectileFiles, projectileId),
+  ...named(futuristicBlastFiles, blastId),
 ]);
