@@ -125,7 +125,7 @@
 <div class="table-wrap"><table><caption>API ljestvice (verzija v1)</caption><thead><tr><th scope="col">Ruta</th><th scope="col">Namjena</th><th scope="col">Pogreške</th></tr></thead><tbody>
 <tr><th scope="row"><code>POST /v1/runs</code></th><td>Izdaje kartu igre: id, sjeme, način, vrijedi 24 h</td><td>400, 429</td></tr>
 <tr><th scope="row"><code>POST /v1/scores</code></th><td>Šalje završenu igru jednom po karti; vraća sveukupni i tjedni poredak</td><td>400, 404, 409, 410, 422, 429</td></tr>
-<tr><th scope="row"><code>GET /v1/boards/:board?limit=N</code></th><td>Čita campaign, endless, weekly-campaign, weekly-endless, assist-campaign ili assist-endless (limit 1 do 100, predmemorija 30 s)</td><td>400, 404</td></tr>
+<tr><th scope="row"><code>GET /v1/boards/:board?limit=N</code></th><td>Čita campaign, endless, weekly-campaign, weekly-endless, assist-campaign ili assist-endless (limit 1 do 100, predmemorija 30 s). Prvi zapis ima i čin svojeg igrača</td><td>400, 404</td></tr>
 </tbody></table></div>
 <ul>
 <li><strong>Uvjerljivost:</strong> broj pobijeđenih bossova mora odgovarati razini, vrijeme igre mora biti barem 12 s po razini i 30 s po bossu i ne smije premašiti starost karte, a bodovi moraju ostati ispod gornje granice izvedene iz podatkovnih datoteka. Nastavci vrijede samo nakon dolaska u beskonačni način.</li>

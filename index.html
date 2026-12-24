@@ -2,7 +2,7 @@
 <html lang="en" itemscope itemtype="https://schema.org/VideoGame">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.pwnedpasswords.com https://lemgenda.hr; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <title data-i18n="page.title">Star Eater Retro: retro arcade space survival game</title>
     <meta name="description" content="Star Eater Retro is a free browser arcade game: collect gold stars, dodge enemy fire, defeat five bosses and climb the shared leaderboard.">
@@ -27,8 +27,8 @@
     <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-SPWj_A93.png">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-CHZCbRul.js"></script>
-    <link rel="stylesheet" crossorigin href="./css/main-Ch6Ace8E.css">
+    <script type="module" crossorigin src="./js/main-72aiQhH6.js"></script>
+    <link rel="stylesheet" crossorigin href="./css/main-_KWI-OXk.css">
   </head>
   <body>
     <a class="skip-link" href="#game" data-i18n="nav.skip">Skip to the game</a>
@@ -37,12 +37,18 @@
         <img src="./assets/images/design/logo-B210wa-0.svg" alt="" width="32" height="32">
         <span itemprop="name" data-i18n="app.title">Star Eater Retro</span>
       </h1>
-      <p class="topbar-best">
-        <img src="./assets/images/branding/hud-top-highscore-DK-b7LxF.svg" data-hud-icon="hud-top-highscore.svg" alt="" width="20" height="20">
-        <span class="best-label"><span data-i18n="hud.best">Best</span>:</span>
-        <span id="global-best" class="best-label" data-i18n="hud.bestNone">No scores yet</span>
-        <span id="global-best-number" class="best-number" aria-hidden="true">0</span>
-      </p>
+      <div class="topbar-record">
+        <p class="rank-tag" id="best-holder" data-rank="rookie" hidden>
+          <canvas class="rank-sign" id="best-holder-sign" aria-hidden="true"></canvas>
+          <span id="best-holder-name" aria-hidden="true"></span>
+        </p>
+        <p class="topbar-best">
+          <img src="./assets/images/branding/hud-top-highscore-DK-b7LxF.svg" data-hud-icon="hud-top-highscore.svg" alt="" width="20" height="20">
+          <span class="best-label"><span data-i18n="hud.best">Best</span>:</span>
+          <span id="global-best" class="best-label" data-i18n="hud.bestNone">No scores yet</span>
+          <span id="global-best-number" class="best-number" aria-hidden="true">0</span>
+        </p>
+      </div>
       <nav class="topbar-actions" aria-label="Game controls">
         <button type="button" id="btn-pause" class="icon-button" aria-label="Pause" data-i18n-label="hud.pause">
           <img src="./assets/images/branding/hud-controls-pause-D662u-DA.svg" data-hud-icon="hud-controls-pause.svg" alt="" width="24" height="24">
