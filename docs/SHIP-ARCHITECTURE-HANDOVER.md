@@ -43,7 +43,7 @@ open. Report the contradiction and correct the losing document.
 - **Style contract:** no style fully meets Section 2 yet. Version 0.55.0 adds
   the prepared-image HUD, collectables and boss projectiles of Futuristic. The
   checklist names the gaps under A1.
-- **Assets:** 705 files, 33.29 MiB. 580 of them have no recorded licence, so the
+- **Assets:** 710 files, 33.42 MiB. 580 of them have no recorded licence, so the
   collection is not legally cleared.
 
 ### Open pull requests
@@ -61,8 +61,12 @@ open. Report the contradiction and correct the losing document.
   pages, scripts and style sheets were identical to the built files. Modern
   projectiles and collectables are the icons the owner chose on 2026-12-24, and
   Retro draws pixel bitmaps of the same subjects.
-- The pull request of v0.61.0 follows v0.60.0. It rebuilds the Futuristic HUD as
-  the owner marked it for the campaign. The owner's notes for Endless follow.
+- #191 (v0.61.0) is in `main`. It rebuilds the Futuristic HUD as the owner marked
+  it for the campaign.
+- The pull request of v0.62.0 follows. It gives Endless its missions and the
+  matching Futuristic HUD. The owner wants the same HUD work for Modern and Retro
+  next. The Worker and the game must be deployed together, because the limits for
+  plausible scores change.
 
 ### Files to protect
 

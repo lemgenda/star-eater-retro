@@ -21715,10 +21715,11 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/mission-futuristic.css"
+      ],
       "gameModes": [
-        "campaign",
         "endless"
       ],
       "visualStyles": [
@@ -21879,10 +21880,11 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/mission-futuristic.css"
+      ],
       "gameModes": [
-        "campaign",
         "endless"
       ],
       "visualStyles": [
@@ -21919,10 +21921,11 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/mission-futuristic.css"
+      ],
       "gameModes": [
-        "campaign",
         "endless"
       ],
       "visualStyles": [
@@ -22302,6 +22305,211 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hud-icons.mission-bosses",
+      "name": "mission bosses",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/mission-bosses.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "hud-icons",
+      "description": "Futuristic style HUD asset: Endless mission icon bosses",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 24152,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-24 as a metal rendering of the icon crowned-skull by Lorc from Game-icons.net. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon crowned-skull by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/mission-futuristic.css"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-24. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hud-icons.mission-hunt",
+      "name": "mission hunt",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/mission-hunt.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "hud-icons",
+      "description": "Futuristic style HUD asset: Endless mission icon hunt",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 26126,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-24 as a metal rendering of the icon crosshair by Delapouite from Game-icons.net. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon crosshair by Delapouite, game-icons.net, CC BY 3.0; rendered as metal",
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/mission-futuristic.css"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-24. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hud-icons.mission-kill-all",
+      "name": "mission kill all",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/mission-kill-all.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "hud-icons",
+      "description": "Futuristic style HUD asset: Endless mission icon kill-all",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 27196,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-24 as a metal rendering of the icon crossed-swords by Lorc from Game-icons.net. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon crossed-swords by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/mission-futuristic.css"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-24. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hud-icons.mission-survive",
+      "name": "mission survive",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/mission-survive.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "hud-icons",
+      "description": "Futuristic style HUD asset: Endless mission icon survive",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 25628,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-24 as a metal rendering of the icon heart-shield by Delapouite from Game-icons.net. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon heart-shield by Delapouite, game-icons.net, CC BY 3.0; rendered as metal",
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/mission-futuristic.css"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-24. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hud-icons.mission-waves",
+      "name": "mission waves",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/mission-waves.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "hud-icons",
+      "description": "Futuristic style HUD asset: Endless mission icon waves",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 31756,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-24 as a metal rendering of the icon missile-swarm by Lorc from Game-icons.net. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon missile-swarm by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/mission-futuristic.css"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-24. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-icons.skynet-home-team-hud",

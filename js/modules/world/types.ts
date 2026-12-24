@@ -348,6 +348,8 @@ export interface BossState extends Body {
   lastPulse: number;
   move: BossMoveState;
   running: BossAttackRun | null;
+  /** Its score, reward and statistics are given; it leaves the field on the next tick. */
+  defeated: boolean;
   dead: boolean;
 }
 
@@ -379,6 +381,15 @@ export interface LevelScaling {
   readonly points: number;
 }
 
+/** What an Endless level asks for (spec 13.2); `goal` counts kills, seconds, waves or bosses. */
+export type Mission =
+  | { readonly id: 'killAll'; readonly goal: number }
+  | { readonly id: 'hunt'; readonly goal: number; readonly target: EnemyTypeId }
+  | { readonly id: 'survive'; readonly goal: number }
+  | { readonly id: 'waves'; readonly goal: number; readonly size: number }
+  | { readonly id: 'bosses'; readonly goal: number };
+export type MissionId = Mission['id'];
+
 export interface LevelPlan {
   readonly level: number;
   readonly kind: 'normal' | 'boss' | 'endlessBoss';
@@ -386,6 +397,8 @@ export interface LevelPlan {
   readonly bosses: readonly BossId[];
   readonly attackTokens: number;
   readonly scaling: LevelScaling;
+  /** Endless Mode only. */
+  readonly mission: Mission | null;
 }
 
 export interface Checkpoint {
@@ -436,6 +449,8 @@ interface RunState {
   purpleDue: number;
   /** Endless Mode: active seconds spent in the current sector. */
   sectorTime: number;
+  /** Endless Mode: seconds left of the pause between two waves; 0 outside it. */
+  recharge: number;
   /** Endless Mode: run perks taken so far, by how many times each was picked. */
   perks: Partial<Record<PerkId, number>>;
   /** Endless Mode: the perks offered after a mini-boss, until one is chosen. */

@@ -26,7 +26,8 @@ export interface SceneText {
 
 /** The words for a scene: boss names, and on defeat the powers they unlock. */
 export function sceneText(world: World, scene: Exclude<Scene, 'none'>): SceneText {
-  const names = world.bosses.map((b) => t(`boss.${b.def.id}`)).join(' + ');
+  // From the plan: bosses beaten earlier in the fight are no longer on the field.
+  const names = world.run.plan.bosses.map((id) => t(`boss.${id}`)).join(' + ');
   if (scene === 'intro') return { kicker: t('scene.warning'), title: names, sub: t('scene.approach') };
   const rewards = world.bosses
     .filter((b) => !b.mini)

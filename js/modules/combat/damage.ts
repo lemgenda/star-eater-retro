@@ -2,6 +2,7 @@
 import { fromAngle, normalize, sub, add, scale, type Vec2 } from '../core/vec2.ts';
 import { takeDamage } from '../endless/endless-damage.ts';
 import { onEndlessKill } from '../endless/endless-kills.ts';
+import { enemiesReturn } from '../endless/mission-flow.ts';
 import { addScore, breakCombo } from '../progression/scoring.ts';
 import { clampToArena } from '../world/arena.ts';
 import type { HitSource } from '../world/events.ts';
@@ -58,7 +59,7 @@ export function killEnemy(world: World, enemy: EnemyState, cause: KillCause): vo
   world.run.levelKillPoints += points;
   world.events.enqueue('enemy:killed', { id: enemy.id, type: enemy.def.id, points, cause, pos: { ...enemy.pos } });
   if (world.run.mode === 'endless') onEndlessKill(world, enemy);
-  if (!enemy.summoned && world.run.plan.kind === 'normal') {
+  if (!enemy.summoned && enemiesReturn(world)) {
     world.director.queue.push({ type: enemy.def.id, delay: world.config.rules.levelFlow.respawnDelay });
   }
 }

@@ -289,6 +289,11 @@
     gap: 0.4rem;
   }
 
+  .mission-target,
+  body:not([data-style="futuristic"]) [data-hud="target"][data-empty="true"] {
+    display: none;
+  }
+
   /* Only Futuristic shows the game mode, the player's name and the star countdowns (hud-futuristic.css). */
   body:not([data-style="futuristic"]) :is([data-hud="mode"], [data-hud="pilot"], #power-freeze, .power-seconds) {
     display: none;

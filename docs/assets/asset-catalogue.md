@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**705 files · 34091.8 KiB total.**
+**710 files · 34223.5 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -450,12 +450,12 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-elements/slider.webp` | 244 × 36 | 2.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/sound-off.webp` | 218 × 82 | 18.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/sound-on.webp` | 219 × 82 | 19.4 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/stage.webp` | 324 × 76 | 23.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/stage.webp` | 324 × 76 | 23.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/standard-hover.webp` | 266 × 76 | 10.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/standard-normal.webp` | 266 × 76 | 3.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-active.webp` | 225 × 225 | 20.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-critical.webp` | 212 × 212 | 10.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-important.webp` | 212 × 219 | 9.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-critical.webp` | 212 × 212 | 10.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-important.webp` | 212 × 219 | 9.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-standard.webp` | 212 × 212 | 7.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/textbox.webp` | 245 × 52 | 2.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/toast-notification-banner.webp` | 284 × 84 | 25.1 KiB | Not recorded | needs_review | needs-licence |
@@ -464,6 +464,11 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-elements/veteran-tag.webp` | 260 × 77 | 5.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/campaign-hud.webp` | 256 × 256 | 13.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/hotseat-coop-hud.webp` | 256 × 256 | 21.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-icons/mission-bosses.webp` | 256 × 256 | 23.6 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/styles/futuristic/hud/hud-icons/mission-hunt.webp` | 256 × 256 | 25.5 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/styles/futuristic/hud/hud-icons/mission-kill-all.webp` | 256 × 256 | 26.6 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/styles/futuristic/hud/hud-icons/mission-survive.webp` | 256 × 256 | 25.0 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/styles/futuristic/hud/hud-icons/mission-waves.webp` | 256 × 256 | 31.0 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/futuristic/hud/hud-icons/network-coop-hud.webp` | 256 × 256 | 19.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/skynet-home-team-hud.webp` | 256 × 256 | 21.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/skynet-hud.webp` | 256 × 256 | 18.4 KiB | Not recorded | needs_review | needs-licence |

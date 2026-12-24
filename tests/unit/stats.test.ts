@@ -144,7 +144,7 @@ describe('stat tracker', () => {
     w.events.enqueue('player:damaged', { amount: 12.5, shield: 0, hull: 80, source: 'beam' });
     w.events.enqueue('player:hit', { livesLeft: 2, source: 'beam', hullDestroyed: false });
     w.events.enqueue('level:cleared', { level: 1, bonus: 0, noHit: true });
-    w.events.enqueue('boss:defeated', { boss: BOSS_IDS[0], reward: null, score: 0, pos: { x: 0, y: 0 }, size: 1 });
+    w.events.enqueue('boss:defeated', { boss: BOSS_IDS[0], reward: null, score: 0, pos: { x: 0, y: 0 }, size: 1, last: true });
     w.events.enqueue('game:victory', { score: 1 });
     w.events.flush();
     w.run.mastery.counters.starPowerSeconds += 3.9;

@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { connectAudio } from '../../js/modules/audio/audio-director.ts';
 import { spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
 import { EventBus } from '../../js/modules/core/event-bus.ts';
-import { drawFallbackRing, drawFlyers, drawRareMarkers, edgeMark, fallbackShare, flyerPos, outline } from '../../js/modules/render/arena-cues.ts';
+import { drawSurviveRing, drawFlyers, drawRareMarkers, edgeMark, surviveShare, flyerPos, outline } from '../../js/modules/render/arena-cues.ts';
 import { Effects, FLY_TIME } from '../../js/modules/render/effects.ts';
 import type { GameEvents } from '../../js/modules/world/events.ts';
 import { installCanvas, loadIndexHtml, RecordingAudio } from '../helpers/dom-doubles.ts';
@@ -50,13 +50,15 @@ describe('rare pickup cue', () => {
   });
 });
 
-describe('sector fallback ring', () => {
-  it('fills with the sector time, only in an Endless sector in play', () => {
-    expect(fallbackShare(newWorld())).toBeNull();
+describe('survival ring', () => {
+  it('fills with the time survived, only in a survival mission in play', () => {
+    expect(surviveShare(newWorld())).toBeNull();
     const world = newWorld({ mode: 'endless', invincible: true });
     runUntil(world, (w) => w.flow.phase === 'active', 10);
-    world.run.sectorTime = cfg.endless.sector.survivalFallback / 4;
-    expect(fallbackShare(world)).toBeCloseTo(0.25);
+    expect(surviveShare(world)).toBeNull();
+    world.run.plan = { ...world.run.plan, mission: { id: 'survive', goal: 60 } };
+    world.run.sectorTime = 15;
+    expect(surviveShare(world)).toBeCloseTo(0.25);
   });
 
   it('follows the arena outline clockwise from the top centre', () => {
@@ -71,16 +73,17 @@ describe('sector fallback ring', () => {
     expect(whole.at(-1)).toEqual(whole[0]);
   });
 
-  it('strokes the ring only while some fallback time is used', () => {
+  it('strokes the ring only once some time is survived', () => {
     loadIndexHtml();
     const rec = installCanvas();
     const world = newWorld({ mode: 'endless', invincible: true });
     runUntil(world, (w) => w.flow.phase === 'active', 10);
+    world.run.plan = { ...world.run.plan, mission: { id: 'survive', goal: 60 } };
     world.run.sectorTime = 0;
-    drawFallbackRing(rec.context, world, W, H);
+    drawSurviveRing(rec.context, world, W, H);
     expect(rec.calls).not.toContain('stroke');
     world.run.sectorTime = 30;
-    drawFallbackRing(rec.context, world, W, H);
+    drawSurviveRing(rec.context, world, W, H);
     expect(rec.calls).toContain('stroke');
   });
 });

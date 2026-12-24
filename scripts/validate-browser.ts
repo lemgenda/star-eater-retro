@@ -1332,8 +1332,7 @@ async function inspectLanguage(page: Page, locale: string): Promise<{ lang: stri
   return {
     ...rest,
     checked: labels.length,
-    // The HUD renames the star counter while the player is in a timed sector.
-    wrong: labels.filter(({ key, text }) => strings[key] !== text && !(key === 'hud.stars' && strings['hud.quota'] === text)).map(({ key, text }) => `${key}: ${text}`),
+    wrong: labels.filter(({ key, text }) => strings[key] !== text).map(({ key, text }) => `${key}: ${text}`),
     noticeTranslated: (strings['announce.unlocked'] ?? '{power}').split('{power}').every((part) => found.notice.includes(part)),
   };
 }

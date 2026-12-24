@@ -4,7 +4,6 @@ import { isEligible, rollTurn, updateSpawnTable } from '../../js/modules/collect
 import { damageBoss, killEnemy, resolvePlayerHit } from '../../js/modules/combat/damage.ts';
 import { newHealthPool, regenPool, resolveDamage, upgradeShield } from '../../js/modules/combat/health-pool.ts';
 import { hitDamage, sectorOf } from '../../js/modules/endless/endless-damage.ts';
-import { sectorCleared, sectorQuota } from '../../js/modules/endless/sector-flow.ts';
 import { survivalSystem } from '../../js/modules/endless/survival.ts';
 import { campaignEnd, enemyHpScale } from '../../js/modules/progression/level-planner.ts';
 import { createBoss } from '../../js/modules/bosses/boss-system.ts';
@@ -110,18 +109,8 @@ describe('Endless damage (design Section 5.2)', () => {
   });
 });
 
-describe('Endless sectors and kills (design Section 5.4)', () => {
-  it('clears a sector on its kill quota or after 90 s', () => {
-    const w = endlessWorld();
-    expect(sectorCleared(w)).toBe(false);
-    w.run.progress = sectorQuota(w);
-    expect(sectorCleared(w)).toBe(true);
-    w.run.progress = 0;
-    w.run.sectorTime = rules.sector.survivalFallback;
-    expect(sectorCleared(w)).toBe(true);
-  });
-
-  it('counts kills toward the quota and drops bullet scrap into the magazine', () => {
+describe('Endless kills (design Section 5.4)', () => {
+  it('counts kills toward the mission and drops bullet scrap into the magazine', () => {
     const w = endlessWorld();
     w.run.arsenal.capacity = 20;
     w.run.arsenal.bullets = 0;

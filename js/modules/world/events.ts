@@ -8,7 +8,7 @@ import type {
 } from '../config/schemas.ts';
 import type { ComponentId, PerkId, PerkOfferReason } from '../config/endless-schema.ts';
 import type { Vec2 } from '../core/vec2.ts';
-import type { ChosenAttack, EntityId, FlowPhase, NoseBeamStatus, PowerStatus, ProjectileKind } from './types.ts';
+import type { ChosenAttack, EntityId, FlowPhase, Mission, NoseBeamStatus, PowerStatus, ProjectileKind } from './types.ts';
 
 import type { KillCause } from '../../../shared/stats-contract.ts';
 export type PowerUpId = 'shield' | 'ionPulse' | 'starPower' | 'radar';
@@ -17,7 +17,11 @@ export type HitSource = 'contact' | 'projectile' | 'beam' | 'hazard' | 'boss';
 /** Domain events emitted by the simulation (queued, flushed after a tick). */
 export interface GameEvents {
   'flow:phase': { phase: FlowPhase; level: number };
-  'level:started': { level: number; isBoss: boolean };
+  /** `mission`: Endless Mode only. */
+  'level:started': { level: number; isBoss: boolean; mission: Mission | null };
+  'wave:started': { wave: number };
+  /** A wave was beaten and another follows after `seconds`. */
+  'wave:cleared': { wave: number; goal: number; seconds: number };
   'level:cleared': { level: number; bonus: number; noHit: boolean };
   /** A life lost, or in Endless Mode the hull destroyed (`hullDestroyed`). */
   'player:hit': { livesLeft: number; source: HitSource; hullDestroyed: boolean };
@@ -76,7 +80,8 @@ export interface GameEvents {
   'boss:phase': { boss: BossId; phase: 1 | 2 | 3 };
   'boss:attack': { boss: BossId; attack: BossAttackId };
   'boss:vulnerable': { boss: BossId; duration: number };
-  'boss:defeated': { boss: BossId; reward: RewardId | null; score: number; pos: Vec2; size: number };
+  /** `last`: no other boss of the level is left. */
+  'boss:defeated': { boss: BossId; reward: RewardId | null; score: number; pos: Vec2; size: number; last: boolean };
   'warp:countdown': { seconds: number };
   'score:changed': { score: number; delta: number };
   'combo:changed': { combo: number };

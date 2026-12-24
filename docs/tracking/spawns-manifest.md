@@ -270,10 +270,18 @@ Scrap goes straight to the ship; it never appears as a collectable.
 
 `n` is the number of Salvager picks; both chances stop at 1.
 
-### 2.4 Mini-Boss Levels
+### 2.4 Supplies Between Waves
+
+During the 15 s pause of "Keep 'em coming" (`missions.recharge` in
+`data/endless.json`) a `weldingSet`, `starEnergy`, `bulletPack` and
+`batteryPack` appear at the start and every 5 s, each only while it helps.
+They do not touch the clocks of the spawn table.
+
+### 2.5 Mini-Boss Levels
 
 Levels 90, 105, 120 and every 15th after; from 106 the boss is random,
-from 120 a second boss joins with chance 0.2. The boss-level timers of
+up to two come at once from 120, three from 165, four from 210 and five from
+255 (`bossCounts` in `data/progression.json`). The boss-level timers of
 Section 1.5 apply (Azure Bombs, Green and Blue Stars), and each defeat
 drops a `weldingSet` instead of a Red Rocket while the hull is damaged,
 otherwise a `bulletPack` (v0.33.0, audit finding E-05).

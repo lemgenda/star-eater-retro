@@ -290,13 +290,9 @@ body[data-style="futuristic"] {
     background: var(--fill) 0 0 / 100% 100% no-repeat;
   }
 
-  /* The play area ends above the edge of the window, below this HUD's two rows, or four in Endless. */
+  /* The play area ends above the edge of the window, below this HUD's two rows (mission-futuristic.css: three in Endless). */
   .arena {
     max-height: max(12rem, 100dvh - var(--above-arena, 13.75rem));
-  }
-
-  .game:has(> .hud[data-mode="endless"]) {
-    --above-arena: 18.75rem;
   }
 
   /*

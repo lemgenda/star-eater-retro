@@ -1,7 +1,7 @@
 # Completion Report
 
 The state of the project on the way to a production release: milestones,
-evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.61.0.
+evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.62.0.
 
 This report sums up. The open work itself is listed in
 `docs/MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`, and the style contract is
@@ -36,11 +36,11 @@ support one.
   animated projectiles with hits and enemy beams, and repairs 127 images;
   v0.58.0 adds icon buttons and the dialog frame with its close button; v0.59.0
   adds the player's shots, beams and ion bursts; v0.61.0 rebuilds the campaign HUD
-  as the owner marked it. Open: boss beams and hazards (29
-  VFX files are not used), and a matching sandbox HUD.
+  as the owner marked it, and v0.62.0 the Endless HUD with missions. Open: boss
+  beams and hazards (29 VFX files are not used), and a matching sandbox HUD.
 - **All styles:** the state matrix of game against sandbox is not complete.
 
-## 3. Validation evidence for v0.61.0
+## 3. Validation evidence for v0.62.0
 
 Run on 2026-12-24 on Windows, gate by gate and not as one `validate:all`
 command.
@@ -49,7 +49,7 @@ command.
 | -------------------------------------- | ----------------------------------- |
 | `npm audit`                            | 0 vulnerabilities                   |
 | Types, ESLint, knip, stylelint, HTML   | No errors, no warnings              |
-| `test:coverage`                        | 1,402 passed; 92.68 % lines         |
+| `test:coverage`                        | 1,428 passed; 92.72 % lines         |
 | `lint:md`                              | No issues                           |
 | `build`                                | No warnings                         |
 | `validate:w3c`                         | No errors                           |
@@ -59,21 +59,21 @@ command.
   running other programs, one or two tests ran into the 5 s limit. They were
   different tests in each run, and each passes alone in about 1 to 2.6 s. The
   result above is from a run with `VITEST_MAX_WORKERS=4`. No limit was raised.
-- **Bundle size:** the main script is 449 kB; with the online client it is just
+- **Bundle size:** the main script is 479 kB; with the online client it is just
   over 500 kB, so that build shows Vite's size notice. The next large feature
   should be loaded on demand.
 - **Visual review by the agent:** Futuristic HUD, dialogs and gameplay at 1280,
   768, 390 and 320 px, with Modern and Retro checked for side effects.
 - **Owner review:** the owner accepted the Futuristic campaign HUD on 2026-12-24.
-  The Endless HUD, dialogs and gameplay still wait for a review.
+  The new Endless HUD, dialogs and gameplay still wait for a review.
 
 ## 4. Assets
 
-- 705 files; 458 are `active`, 178 need review. Totals are in
+- 710 files; 466 are `active`, 175 need review. Totals are in
   `docs/assets/README.md`.
 - 580 files have no recorded licence. The origin of 181 is unverified. An
   origin that the owner confirmed is not a licence.
-- The Futuristic files in use are 13.86 MiB; the owner set the budget to
+- The Futuristic files in use are 14.03 MiB; the owner set the budget to
   15 MiB on 2026-12-24.
 
 ## 5. Decisions and files needed from the owner

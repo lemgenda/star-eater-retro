@@ -29,6 +29,10 @@ export const startLevelFor = (mode: GameModeWire): number => (mode === 'campaign
 const isMiniBossLevel = (level: number): boolean =>
   level >= endless.miniBossFirst && (level - endless.miniBossFirst) % endless.miniBossEvery === 0;
 
+/** The most bosses an Endless boss level may have. */
+const mostBosses = (level: number): number =>
+  Math.max(1, ...endless.bossCounts.filter((c) => level >= c.fromLevel).map((c) => c.max));
+
 /** Campaign bosses defeated is fixed by the level reached. */
 export function bossesRange(mode: GameModeWire, level: number, victory: boolean): readonly [number, number] {
   if (mode === 'endless' || level > campaignEnd) return [5, 5];
@@ -65,7 +69,7 @@ export function maxScore(facts: RunFacts): number {
     if (boss !== undefined) {
       total += (bossScores.get(boss) ?? maxBossScore) * noHit + b.comboCapPerLevel;
     } else if (l > campaignEnd && isMiniBossLevel(l)) {
-      total += maxBossScore * noHit * 2 + b.comboCapPerLevel;
+      total += maxBossScore * noHit * mostBosses(l) + b.comboCapPerLevel;
     } else {
       const specials = s.greenStar * 2 + s.blueStar;
       total += (s.levelClearPerLevel + s.noHitPerLevel) * l + s.goldStar * rules.levelFlow.goal + specials + b.comboCapPerLevel;

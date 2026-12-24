@@ -2,12 +2,12 @@
  * Arena cues drawn over the play field (project audit, UX plans 6.1 steps
  * 2 and 4, 6.2 step 7): a marker on the nearest arena edge for each rare
  * pickup (`collectables.rareCue`), the pickups a clear's sweep collects
- * flying to the ship, and in an Endless sector a thin line around the
- * arena that fills toward the survival fallback. They only read the world
+ * flying to the ship, and in an Endless survival mission a thin line around
+ * the arena that fills with the time survived. They only read the world
  * and the effects.
  */
 import type { Vec2 } from '../core/vec2.ts';
-import { sectorTimeLeft } from '../endless/sector-flow.ts';
+import { surviveLeft } from '../endless/mission-flow.ts';
 import type { World } from '../world/types.ts';
 import { COLLECTABLE_COLORS } from './collectable-painter.ts';
 import type { Flyer } from './effects.ts';
@@ -37,11 +37,11 @@ export function edgeMark(p: Vec2, w: number, h: number): EdgeMark {
   return best.mark;
 }
 
-/** Share of the survival fallback used, 0 to 1; null outside an Endless sector in play. */
-export function fallbackShare(world: World): number | null {
-  if (world.run.mode !== 'endless' || world.run.plan.kind !== 'normal' || world.flow.phase !== 'active') return null;
-  const total = world.config.endless.sector.survivalFallback;
-  return Math.min(1, Math.max(0, 1 - sectorTimeLeft(world) / total));
+/** Share of a survival mission's time survived, 0 to 1; null outside one in play. */
+export function surviveShare(world: World): number | null {
+  const mission = world.run.plan.mission;
+  if (mission?.id !== 'survive' || world.flow.phase !== 'active') return null;
+  return 1 - surviveLeft(world) / mission.goal;
 }
 
 /**
@@ -84,8 +84,8 @@ export function outline(share: number, w: number, h: number): Vec2[] {
   return points;
 }
 
-export function drawFallbackRing(ctx: CanvasRenderingContext2D, world: World, w: number, h: number): void {
-  const share = fallbackShare(world);
+export function drawSurviveRing(ctx: CanvasRenderingContext2D, world: World, w: number, h: number): void {
+  const share = surviveShare(world);
   if (share === null || share <= 0) return;
   const [first, ...rest] = outline(share, w, h);
   if (first === undefined) return;

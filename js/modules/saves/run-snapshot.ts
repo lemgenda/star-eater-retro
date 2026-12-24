@@ -8,11 +8,13 @@
  */
 import * as z from 'zod';
 import { MASTERY_COUNTERS, type MasteryCounter, type TokenPurse } from '../../../shared/progress-contract.ts';
-import { COMPONENT_IDS, PERK_IDS } from '../config/endless-schema.ts';
+import { COMPONENT_IDS, FIELD_MISSION_IDS, PERK_IDS } from '../config/endless-schema.ts';
 import { componentsFromValues, noComponents } from '../endless/components.ts';
+import { missionChoice, type MissionChoice } from '../endless/missions.ts';
 import type { GameConfig } from '../config/game-config.ts';
-import { collectableKindSchema, rewardIdSchema } from '../config/schemas.ts';
+import { collectableKindSchema, enemyTypeIdSchema, rewardIdSchema } from '../config/schemas.ts';
 import { startLevel } from '../progression/level-flow.ts';
+import { planLevel } from '../progression/level-planner.ts';
 import type { GameMode, HangarSnapshot, SimulationOptions, World } from '../world/types.ts';
 import { createWorld, newPower, newSpawnTable } from '../world/world.ts';
 
@@ -30,6 +32,8 @@ export const snapshotFormatSchema = z.int().min(OLDEST_SNAPSHOT_FORMAT).max(SNAP
 
 const count = z.number().min(0);
 const modeSchema = z.enum(['campaign', 'endless']);
+
+const missionChoiceSchema: z.ZodType<MissionChoice> = z.object({ id: z.enum(FIELD_MISSION_IDS), target: enemyTypeIdSchema.nullable() });
 
 export const runSnapshotSchema = z.object({
   mode: modeSchema,
@@ -49,6 +53,8 @@ export const runSnapshotSchema = z.object({
   streak: z.int().min(0),
   purpleDue: z.int().min(0),
   sectorTime: count,
+  /** The Endless mission of the level, so loading a save does not draw another. Absent before v0.62.0. */
+  mission: missionChoiceSchema.optional(),
   checkpoint: z.object({ level: z.int().min(1), score: z.int().min(0) }).nullable(),
   arsenal: z.object({
     blaster: z.boolean(),
@@ -101,6 +107,7 @@ export function captureRun(world: World): RunSnapshot {
     streak: run.streak,
     purpleDue: run.purpleDue,
     sectorTime: run.sectorTime,
+    mission: missionChoice(run.plan.mission),
     checkpoint: run.checkpoint === null ? null : { ...run.checkpoint },
     arsenal: {
       blaster: a.blaster,
@@ -209,6 +216,7 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
   world.player.health = h === null ? null : { ...h, contactGrace: 0 };
   world.powers.shield = newPower(run.unlocks.has('shield'));
   world.powers.ionPulse = newPower(run.unlocks.has('ionPulse'));
+  if (snap.mission !== undefined) run.plan = planLevel(config, snap.level, world.rng, { keep: snap.mission });
   startLevel(world);
   return world;
 }

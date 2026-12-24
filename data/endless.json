@@ -31,7 +31,16 @@
   "enemyHpGrowthPerSector": 0.04,
   "enemyHpGrowthLate": { "fromSector": 50, "share": 0.5 },
   "azureBombBossShare": 0.1,
-  "sector": { "survivalFallback": 90, "quotaPerEnemy": 2 },
+  "missions": {
+    "first": "killAll",
+    "killAll": { "start": 16, "step": 2, "every": 4 },
+    "hunt": { "start": 6, "step": 1, "every": 6 },
+    "huntTargetShare": 0.35,
+    "survive": { "start": 60, "step": 5, "every": 10 },
+    "waves": { "start": 3, "step": 1, "every": 25 },
+    "waveSize": { "start": 6, "step": 1, "every": 10 },
+    "recharge": { "seconds": 15, "supplyEvery": 5, "supplies": ["weldingSet", "starEnergy", "bulletPack", "batteryPack"] }
+  },
   "drops": {
     "bullet": { "chance": 0.5, "amount": 1 },
     "energy": { "chance": 0.3, "amount": 5 }

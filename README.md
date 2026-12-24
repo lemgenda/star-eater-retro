@@ -36,6 +36,79 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.62.0] - 2026-12-24
+
+#### Features & Architecture (v0.62.0)
+
+- **[FEAT] Endless: Five Missions**
+  (`js/modules/endless/missions.ts`, `js/modules/endless/mission-flow.ts`,
+  `js/modules/endless/wave-system.ts`, `js/modules/progression/level-planner.ts`,
+  `data/endless.json`)
+  - **Mechanism**: a level asks for kills, kills of one enemy type, survival for
+    a time, whole waves, or every boss. Level 76 asks for kills; later levels
+    draw a mission at random, never the one before. Between two waves there is a
+    pause of 15 s, with repairs, energy and bullets every 5 s.
+  - **Control Planes**: `missions` in `data/endless.json` holds every start
+    value, step and interval.
+  - **Invariants & Config**: goals grow without an upper limit. At most 16
+    enemies are on the field. A saved run keeps its mission and target; older
+    saves load and draw one. The exit after 90 s of survival is gone.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Endless: Up to Five Bosses at Once**
+  (`js/modules/progression/level-flow.ts`, `js/modules/bosses/boss-system.ts`,
+  `data/progression.json`, `shared/score-bounds.ts`)
+  - **Mechanism**: a random number of different bosses, up to two from level 120,
+    three from 165, four from 210 and five from 255. Each gives its score, its
+    explosion and its statistics when it falls.
+  - **Control Planes**: `bossCounts` in `data/progression.json`.
+  - **Invariants & Config**: never two of a kind; the level ends after the last.
+    The score limit follows the same table, so the Worker and the game have to be
+    deployed together.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] HUD: Futuristic Endless HUD with a Mission Row**
+  (`css/components/mission-futuristic.css`, `js/modules/ui/mission-panel.ts`,
+  `js/modules/ui/enemy-name.ts`, `index.html`)
+  - **Mechanism**: the first row holds all counters, with the numbers of shield,
+    hull and energy inside their bars. The Nose Beam is a gauge alone. The third
+    row shows the mission icon, the enemy to hunt or the remaining bosses in turn,
+    and the progress or a countdown. A notice names the mission at the start.
+  - **Control Planes**: the style setting.
+  - **Invariants & Config**: names stay for screen readers, in English and
+    Croatian. The five icons are metal renderings of Game Icons by Lorc and
+    Delapouite (CC BY 3.0). The campaign HUD is unchanged.
+  - **Status**: `ACTIVE`
+
+#### Bug Fixes & Pathologies (v0.62.0)
+
+- **[PATHOLOGY-NEW] Endless: The First of Two Bosses Fell Without a Trace**
+  (`js/modules/progression/level-flow.ts`)
+  - **Symptom**: with two bosses, the one beaten first gave no score, explosion
+    or statistics entry.
+  - **Root Cause**: rewards were given only when all bosses were beaten, and by
+    then the first had been removed from the field.
+  - **Remediation**: each boss is rewarded on the tick its health runs out.
+  - **Verification**: `tests/unit/missions.test.ts`, "counts and pays each boss
+    when it falls, and ends after the last".
+
+- **[PATHOLOGY-NEW] HUD: Retro Painted Hidden Words on Phones**
+  (`js/modules/render/retro-hud-layer.ts`)
+  - **Symptom**: in touch play, names and numbers of the Retro HUD were painted
+    over each other.
+  - **Root Cause**: the canvas painted every label, also those kept only for
+    screen readers.
+  - **Remediation**: a label clipped to one pixel is not painted.
+  - **Verification**: `tests/dom/retro-hud-layer.test.ts`.
+
+#### Boundaries & Negative Constraints (v0.62.0)
+
+- **[BOUNDARY] HUD: Modern and Retro Show the Mission as Text**
+  (`index.html`)
+  - **Limitation**: their own drawn HUD follows in the next version.
+  - **Enforcement**: `css/components/mission-futuristic.css` applies only to
+    `data-style="futuristic"`.
+
 ### [v0.61.0] - 2026-12-24
 
 #### Features & Architecture (v0.61.0)

@@ -7,15 +7,16 @@ import { freeEnemyResources, queuePopulation } from '../enemies/director.ts';
 import { REWARD_IDS, type CollectableKind } from '../config/schemas.ts';
 import { canRepairHull } from '../combat/health-pool.ts';
 import { grantReward } from '../powerups/powerup-system.ts';
-import { sectorCleared } from '../endless/sector-flow.ts';
+import { missionCleared } from '../endless/mission-flow.ts';
 import { awaitsOpeningPerk, offerPerks } from '../endless/perks.ts';
 import { restoreStoredEnergy } from '../weapons/energy-cell.ts';
 import { resetBeam } from '../weapons/nose-beam.ts';
 import { fitComponents } from '../endless/components.ts';
 import { fitHull } from '../endless/survival.ts';
 import { equipBlaster, restoreStoredMagazine } from '../weapons/magazine.ts';
+import type { Vec2 } from '../core/vec2.ts';
 import { clearArena, newPower, newSpawnTable } from '../world/world.ts';
-import type { CollectableState, FlowPhase, System, World } from '../world/types.ts';
+import type { BossState, CollectableState, FlowPhase, System, World } from '../world/types.ts';
 import { campaignEnd, isMiniBossLevel, planLevel } from './level-planner.ts';
 import { addScore, levelClearBonus, updateCombo } from './scoring.ts';
 
@@ -37,6 +38,7 @@ export function startLevel(world: World): void {
   resetSpawners(world);
   run.progress = 0;
   run.sectorTime = 0;
+  run.recharge = 0;
   run.hitThisLevel = false;
   run.purpleThisLevel = 0;
   run.levelKillPoints = 0;
@@ -51,7 +53,7 @@ export function startLevel(world: World): void {
     setPhase(world, 'intro', lf.intro);
   }
   world.player.invulnerable = Math.max(world.player.invulnerable, world.flow.timer);
-  world.events.enqueue('level:started', { level: run.level, isBoss: boss });
+  world.events.enqueue('level:started', { level: run.level, isBoss: boss, mission: run.plan.mission });
 }
 
 /**
@@ -75,7 +77,7 @@ export function advanceLevel(world: World): void {
   const wasMiniBoss = run.mode === 'endless' && isMiniBossLevel(world.config, run.level);
   run.level += 1;
   run.maxLevel = Math.max(run.maxLevel, run.level);
-  run.plan = planLevel(world.config, run.level, world.rng);
+  run.plan = planLevel(world.config, run.level, world.rng, { avoid: run.plan.mission?.id });
   if (wasMiniBoss) {
     setCheckpoint(world);
     // A beaten mini-boss earns a run perk; the session holds play until one is chosen.
@@ -100,7 +102,7 @@ export function jumpToLevel(world: World, level: number): boolean {
   const run = world.run;
   run.level = level;
   run.maxLevel = Math.max(run.maxLevel, level);
-  run.plan = planLevel(world.config, level, world.rng);
+  run.plan = planLevel(world.config, level, world.rng, { avoid: run.plan.mission?.id });
   startLevel(world);
   return true;
 }
@@ -136,7 +138,7 @@ export function continueFromCheckpoint(world: World): void {
   run.combo = 0;
   run.comboTimer = 0;
   run.level = cp.level;
-  run.plan = planLevel(world.config, cp.level, world.rng);
+  run.plan = planLevel(world.config, cp.level, world.rng, { avoid: run.plan.mission?.id });
   const p = world.player;
   fitHull(world);
   restoreStoredEnergy(world);
@@ -184,32 +186,35 @@ function clearLevel(world: World): void {
   setPhase(world, 'clear', world.config.rules.levelFlow.clear);
 }
 
-function defeatBosses(world: World): void {
+/** Give a beaten boss's score and reward at once, whether or not others fight on. */
+function awardBoss(world: World, boss: BossState): void {
   const run = world.run;
+  boss.defeated = true;
   const share = world.config.rules.scoring.bossNoHitShare;
+  const score = boss.def.score + (run.hitThisLevel ? 0 : Math.round(boss.def.score * share));
+  addScore(world, score);
+  const reward = boss.mini ? null : boss.def.reward;
+  if (reward !== null) {
+    grantReward(world, reward);
+    if (boss.def.bonusReward !== undefined) grantReward(world, boss.def.bonusReward);
+    run.bossesDefeated += 1;
+  }
+  const last = world.bosses.every((b) => b.defeated);
+  world.events.enqueue('boss:defeated', { boss: boss.def.id, reward, score, pos: { ...boss.pos }, size: boss.def.size, last });
+}
+
+/** Clear the level after its last boss, which fell at `at`. */
+function clearBossLevel(world: World, at: Vec2): void {
   dissolveEnemies(world);
   removeCollectables(world, (c) => c.kind === 'azureBomb');
-  let dropAt = { x: world.config.rules.arena.width / 2, y: world.config.rules.arena.height / 2 };
-  for (const boss of world.bosses) {
-    const score = boss.def.score + (run.hitThisLevel ? 0 : Math.round(boss.def.score * share));
-    addScore(world, score);
-    const reward = boss.mini ? null : boss.def.reward;
-    if (reward !== null) {
-      grantReward(world, reward);
-      if (boss.def.bonusReward !== undefined) grantReward(world, boss.def.bonusReward);
-      run.bossesDefeated += 1;
-    }
-    dropAt = boss.pos;
-    world.events.enqueue('boss:defeated', { boss: boss.def.id, reward, score, pos: { ...boss.pos }, size: boss.def.size });
-  }
   // A reward drop, not a spawn-table appearance: the table's clock runs on.
-  spawnCollectable(world, bossDrop(world), dropAt, { resetsClock: false });
+  spawnCollectable(world, bossDrop(world), at, { resetsClock: false });
   setPhase(world, 'bossDefeat', world.config.rules.levelFlow.bossDefeat);
 }
 
-/** Campaign: the Gold Star goal. Endless: the sector quota or its survival fallback. */
+/** Campaign: the Gold Star goal. Endless: the level's mission. */
 function levelGoalReached(world: World): boolean {
-  return world.run.mode === 'endless' ? sectorCleared(world) : world.run.progress >= world.config.rules.levelFlow.goal;
+  return world.run.mode === 'endless' ? missionCleared(world) : world.run.progress >= world.config.rules.levelFlow.goal;
 }
 
 function gameOver(world: World): void {
@@ -275,8 +280,10 @@ export const progressionSystem: System = {
       clearLevel(world);
       return;
     }
-    if (world.flow.phase === 'bossFight' && world.bosses.length > 0 && world.bosses.every((b) => b.dead || b.hp <= 0)) {
-      defeatBosses(world);
-    }
+    if (world.flow.phase !== 'bossFight') return;
+    const beaten = world.bosses.filter((b) => !b.defeated && b.hp <= 0);
+    for (const boss of beaten) awardBoss(world, boss);
+    const last = beaten.at(-1);
+    if (last !== undefined && world.bosses.every((b) => b.defeated)) clearBossLevel(world, last.pos);
   },
 };

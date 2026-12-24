@@ -95,8 +95,11 @@ export const directorSystem: System = {
       for (const req of d.queue) req.delay -= dt;
       const ready = d.queue.filter((r) => r.delay <= 0);
       if (ready.length > 0) {
-        d.queue = d.queue.filter((r) => r.delay > 0);
-        for (const req of ready) spawnEnemyOfType(world, req.type, false);
+        // A large wave fills up as its enemies are destroyed.
+        const room = Math.max(0, world.config.progression.endless.populationCap - world.enemies.filter((e) => !e.dead).length);
+        const entering = world.run.plan.mission?.id === 'waves' ? ready.slice(0, room) : ready;
+        d.queue = d.queue.filter((r) => !entering.includes(r));
+        for (const req of entering) spawnEnemyOfType(world, req.type, false);
       }
     }
     for (const enemy of world.enemies) {

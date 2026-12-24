@@ -86,3 +86,76 @@ html[data-play="touch"] {
     max-height: none;
   }
 }
+
+/*
+ * Endless has more to show: the power-ups come first, then the mission, and
+ * the counters get a row of their own. In landscape the mission stands beside
+ * the power-ups, left of the pause button.
+ */
+html[data-play="touch"] .game:has(> .hud[data-mode="endless"]) {
+  row-gap: 0.125rem;
+
+  > .powers,
+  > .hud {
+    grid-column: 1 / -1;
+  }
+
+  > .powers {
+    order: -1;
+  }
+
+  @media (orientation: landscape) {
+    > .powers {
+      grid-column: 1;
+      margin-inline-end: 0;
+    }
+
+    > .mission {
+      grid-column: 2 / -1;
+      order: -1;
+      margin-inline-end: calc(80px + 1rem);
+    }
+  }
+}
+
+/* Modern and Retro: shorter bars, below the pause button, and an arena that ends on the screen. */
+html[data-play="touch"] body:not([data-style="futuristic"]) .game:has(> .hud[data-mode="endless"]) {
+  > .powers {
+    align-items: center;
+    min-height: 42px;
+  }
+
+  > .hud .hud-meter {
+    width: 3.5rem;
+  }
+
+  @media (orientation: landscape) {
+    --hud-room: 4.5rem;
+
+    > .arena {
+      width: min(100%, (100dvh - var(--hud-room)) * 16 / 9);
+    }
+
+    > .boss-bar:not([hidden]) ~ .arena {
+      --hud-room: 6rem;
+    }
+  }
+}
+
+@media (orientation: landscape) {
+  html[data-play="touch"] body[data-style="retro"] .game:has(> .hud[data-mode="endless"]) {
+    --hud-room: 7.25rem;
+
+    > .boss-bar:not([hidden]) ~ .arena {
+      --hud-room: 8.75rem;
+    }
+  }
+}
+
+/* Modern and Retro name the mission and its target in words. */
+html[data-play="touch"] body:not([data-style="futuristic"]) .mission > :is([data-hud="mission"], [data-hud="target"]) > .hud-label {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+}

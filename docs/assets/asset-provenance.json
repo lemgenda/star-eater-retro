@@ -8980,6 +8980,191 @@
       "creationClassification": "origin not stated"
     },
     {
+      "path": "assets/images/styles/futuristic/hud/hud-icons/mission-bosses.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 24152,
+      "sha256": "c7da3d689509e54d77e98e71ec90f0e6bb9af08d101973c45a593822c8a64f0f",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the mission on 2026-12-24.",
+      "evidence": [
+        "Rendered in this project on 2026-12-24 from the Iconify icon game-icons:crowned-skull",
+        "The page of the icon at Game-icons.net exists under the name of its author"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/lorc/crowned-skull.html",
+      "originalAssetName": "crowned-skull",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon crowned-skull by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "project rendering of a third-party icon"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hud-icons/mission-hunt.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 26126,
+      "sha256": "59f384949f187d1d809b28fc604caa6dab41a654a269f6c6e8aa22624ee56877",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the mission on 2026-12-24.",
+      "evidence": [
+        "Rendered in this project on 2026-12-24 from the Iconify icon game-icons:crosshair",
+        "The page of the icon at Game-icons.net exists under the name of its author"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/delapouite/crosshair.html",
+      "originalAssetName": "crosshair",
+      "originalCreator": "Delapouite",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon crosshair by Delapouite, game-icons.net, CC BY 3.0; rendered as metal",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "project rendering of a third-party icon"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hud-icons/mission-kill-all.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 27196,
+      "sha256": "0a5e65064da3467f7a9122828818e7b70bec768ba3c4b77f4b56107b2bf73484",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the mission on 2026-12-24.",
+      "evidence": [
+        "Rendered in this project on 2026-12-24 from the Iconify icon game-icons:crossed-swords",
+        "The page of the icon at Game-icons.net exists under the name of its author"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/lorc/crossed-swords.html",
+      "originalAssetName": "crossed-swords",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon crossed-swords by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "project rendering of a third-party icon"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hud-icons/mission-survive.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 25628,
+      "sha256": "a3e6e6de7b0d3d0b8ba86703eec561f57cab38304ff2750557855f61d1be74ac",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the mission on 2026-12-24.",
+      "evidence": [
+        "Rendered in this project on 2026-12-24 from the Iconify icon game-icons:heart-shield",
+        "The page of the icon at Game-icons.net exists under the name of its author"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/delapouite/heart-shield.html",
+      "originalAssetName": "heart-shield",
+      "originalCreator": "Delapouite",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon heart-shield by Delapouite, game-icons.net, CC BY 3.0; rendered as metal",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "project rendering of a third-party icon"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hud-icons/mission-waves.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 31756,
+      "sha256": "91a9eed16a1c77d8991a96f49c341880c13fb4e414079a56762811db8e29bdb2",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the mission on 2026-12-24.",
+      "evidence": [
+        "Rendered in this project on 2026-12-24 from the Iconify icon game-icons:missile-swarm",
+        "The page of the icon at Game-icons.net exists under the name of its author"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/lorc/missile-swarm.html",
+      "originalAssetName": "missile-swarm",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon missile-swarm by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "project rendering of a third-party icon"
+    },
+    {
       "path": "assets/images/styles/futuristic/hud/hud-icons/skynet-home-team-hud.webp",
       "category": "futuristic",
       "fileType": "webp",

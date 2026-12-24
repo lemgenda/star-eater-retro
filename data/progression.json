@@ -50,7 +50,12 @@
     "miniBossRandomFrom": 106,
     "miniBossHpScale": 0.3,
     "miniBossCooldownDivisor": 1.5,
-    "doubleBossFrom": 120,
-    "doubleBossChance": 0.2
+    "bossCounts": [
+      { "fromLevel": 90, "max": 1 },
+      { "fromLevel": 120, "max": 2 },
+      { "fromLevel": 165, "max": 3 },
+      { "fromLevel": 210, "max": 4 },
+      { "fromLevel": 255, "max": 5 }
+    ]
   }
 }

@@ -54,7 +54,7 @@ describe('announcer', () => {
 
   it('names each change of the run', () => {
     const { events, heard } = announcer();
-    events.enqueue('level:started', { level: 4, isBoss: false });
+    events.enqueue('level:started', { level: 4, isBoss: false, mission: null });
     events.enqueue('boss:intro', { boss: 'meteorCommander', mini: false });
     events.enqueue('boss:phase', { boss: 'meteorCommander', phase: 2 });
     events.enqueue('player:lifeGained', { lives: 4 });
@@ -86,7 +86,7 @@ describe('announcer', () => {
 
   it('tells a lost life from a destroyed hull, and leaves boss levels to the boss', () => {
     const { events, heard } = announcer();
-    events.enqueue('level:started', { level: 5, isBoss: true });
+    events.enqueue('level:started', { level: 5, isBoss: true, mission: null });
     events.enqueue('beam:changed', { status: 'ready', overheated: false });
     events.enqueue('player:hit', { livesLeft: 2, source: 'beam', hullDestroyed: false });
     events.enqueue('player:hit', { livesLeft: 0, source: 'beam', hullDestroyed: true });
@@ -110,6 +110,8 @@ describe('run notices', () => {
     const world = newWorld({ mode });
     const cards: NoticeCard[] = [];
     const said: string[] = [];
+    // The start of the first level is not what these tests are about.
+    world.events.flush();
     connectRunNotices(world.events, world, {
       show: (card) => cards.push(card),
       say: (text) => said.push(text),
@@ -143,6 +145,17 @@ describe('run notices', () => {
         `${t('notice.component.structuralIntegrity', { value: 110 })} ${end}`,
       ]);
     }
+  });
+
+  it('shows and says the mission of an Endless level and the pauses between waves', () => {
+    const { world, cards, said } = notices('endless');
+    world.events.enqueue('level:started', { level: 80, isBoss: false, mission: { id: 'waves', goal: 3, size: 6 } });
+    world.events.enqueue('wave:cleared', { wave: 1, goal: 3, seconds: 15 });
+    world.events.enqueue('wave:started', { wave: 2 });
+    world.events.enqueue('level:started', { level: 90, isBoss: true, mission: { id: 'bosses', goal: 1 } });
+    world.events.flush();
+    expect(cards.map((c) => c.title)).toEqual([t('mission.waves'), t('mission.waveCleared', { wave: 1, goal: 3 })]);
+    expect(said).toEqual([...cards.map((c) => `${c.title}. ${c.text}`), t('mission.wave', { wave: 2 })]);
   });
 
   it('says why a pickup was refused, and stays quiet for one that is no component', () => {

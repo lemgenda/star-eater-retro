@@ -1,10 +1,10 @@
 /**
  * The overlay layer, drawn last: shock rings, particles and score popups,
  * pickups flying to the ship, rare-pickup edge markers, the survival
- * fallback ring, the hit tint, the boss-defeat flash and the warp border.
+ * survival ring, the hit tint, the boss-defeat flash and the warp border.
  */
 import type { World } from '../world/types.ts';
-import { drawFallbackRing, drawFlyers, drawRareMarkers } from './arena-cues.ts';
+import { drawSurviveRing, drawFlyers, drawRareMarkers } from './arena-cues.ts';
 import type { Effects } from './effects.ts';
 import { arenaFont, type DrawFrame, type Presenter } from './presenter.ts';
 
@@ -31,7 +31,7 @@ export class OverlayPresenter implements Presenter {
     this.#fx(ctx, arenaFont(f, 12));
     drawFlyers(ctx, this.#effects.flyers, f.at(world.player));
     drawRareMarkers(ctx, world, f.time, f.reducedMotion);
-    drawFallbackRing(ctx, world, w, h);
+    drawSurviveRing(ctx, world, w, h);
     if (this.#effects.hitTint > 0) {
       ctx.fillStyle = `rgba(255, 40, 60, ${0.18 * this.#effects.hitTint})`;
       ctx.fillRect(0, 0, w, h);

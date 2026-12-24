@@ -174,9 +174,9 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
     events.on('boss:vulnerable', () => {
       audio.play('boss-vulnerable');
     }),
-    events.on('boss:defeated', () => {
+    events.on('boss:defeated', (e) => {
       audio.play('boss-explode');
-      theme();
+      if (e.last) theme();
     }),
     events.on('checkpoint:reached', () => {
       audio.play('ui-checkpoint');

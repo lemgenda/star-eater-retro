@@ -50,6 +50,14 @@ export type PerkOfferReason = 'endlessStart' | 'miniBoss';
  */
 const endlessItem = z.object({ rarity: rarityLevel, consumable: z.boolean().optional() });
 
+/** Missions of a level without bosses (spec 13.2), in display order. */
+export const FIELD_MISSION_IDS = ['killAll', 'hunt', 'survive', 'waves'] as const;
+export type FieldMissionId = (typeof FIELD_MISSION_IDS)[number];
+
+/** A goal that grows without a limit: `start` at the first Endless level, `step` more after every `every` levels. */
+const growingGoal = z.object({ start: z.int().min(1), step: z.int().min(0), every: z.int().min(1) });
+export type GrowingGoal = z.infer<typeof growingGoal>;
+
 export const endlessFileSchema = z.object({
   /**
    * The Endless run (spec 20.2). `resetMastery`: mastery counters,
@@ -94,8 +102,22 @@ export const endlessFileSchema = z.object({
   enemyHpGrowthLate: z.object({ fromSector: z.int().min(1), share: fraction }),
   /** Share of a boss's maximum HP one Azure Bomb removes. */
   azureBombBossShare: fraction,
-  /** A sector clears at `quotaPerEnemy` kills per enemy in its wave, or after `survivalFallback` s. */
-  sector: z.object({ survivalFallback: positive, quotaPerEnemy: positive }),
+  /** What clears an Endless level without bosses (spec 13.2). */
+  missions: z.object({
+    /** The mission of the first Endless level; the others are drawn at random. */
+    first: z.enum(FIELD_MISSION_IDS),
+    /** Kills of any kind. */
+    killAll: growingGoal,
+    /** Kills of the target type, which makes up `huntTargetShare` of the enemies. */
+    hunt: growingGoal,
+    huntTargetShare: fraction,
+    /** Seconds. */
+    survive: growingGoal,
+    waves: growingGoal,
+    waveSize: growingGoal,
+    /** The pause between two waves; every `supplyEvery` s the supplies that help appear. */
+    recharge: z.object({ seconds: positive, supplyEvery: positive, supplies: z.array(collectableKindSchema).min(1) }),
+  }),
   drops: z.object({
     bullet: z.object({ chance: fraction, amount: z.int().min(1) }),
     energy: z.object({ chance: fraction, amount: z.int().min(1) }),
