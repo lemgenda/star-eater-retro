@@ -1,7 +1,7 @@
 /**
  * The mission row of the Endless HUD (spec 13.2): the mission, a picture of
- * its target, and how far it is. Every style uses the same elements; only
- * Futuristic frames them so far (css/components/hud-futuristic.css).
+ * its target, and how far it is. Every style uses the same elements and frames
+ * them its own way (css/components/hud-*.css, render/retro-hud-layer.ts).
  */
 import { bossDef, enemyDef } from '../config/game-config.ts';
 import { missionDone, surviveLeft } from '../endless/mission-flow.ts';
@@ -13,8 +13,9 @@ import { t } from './i18n.ts';
 
 /** Seconds each remaining boss is shown. */
 const BOSS_TURN = 2;
-/** Picture size in canvas pixels. */
+/** Picture size in canvas pixels; Retro scales few pixels up (render/retro-hud-layer.ts). */
 const PICTURE = 128;
+const RETRO_PICTURE = 28;
 
 interface Target {
   readonly name: string;
@@ -64,8 +65,6 @@ export class MissionPanel {
 
   constructor(sprites: Pick<SpriteCache, 'get' | 'style'>) {
     this.#sprites = sprites;
-    this.#picture.width = PICTURE;
-    this.#picture.height = PICTURE;
   }
 
   update(world: World): void {
@@ -87,13 +86,17 @@ export class MissionPanel {
     const empty = target === null ? 'true' : 'false';
     if (this.#targetItem.dataset['empty'] !== empty) this.#targetItem.dataset['empty'] = empty;
     setText(this.#targetName, target?.name ?? '');
-    const sprite = target === null ? null : this.#sprites.get(target.sprite, target.color, PICTURE);
-    if (sprite === this.#drawn) return;
+    const retro = this.#sprites.style === 'retro';
+    const size = retro ? RETRO_PICTURE : PICTURE;
+    const sprite = target === null ? null : this.#sprites.get(target.sprite, target.color, size);
+    if (sprite === this.#drawn && this.#picture.width === size) return;
     const ctx = this.#picture.getContext('2d');
     if (ctx === null) return;
-    ctx.clearRect(0, 0, PICTURE, PICTURE);
-    ctx.imageSmoothingEnabled = this.#sprites.style !== 'retro';
-    if (sprite !== null) ctx.drawImage(sprite, 0, 0, PICTURE, PICTURE);
+    // Setting the size also clears the canvas.
+    this.#picture.width = size;
+    this.#picture.height = size;
+    ctx.imageSmoothingEnabled = !retro;
+    if (sprite !== null) ctx.drawImage(sprite, 0, 0, size, size);
     this.#drawn = sprite;
   }
 }

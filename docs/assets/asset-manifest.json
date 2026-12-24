@@ -25980,8 +25980,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon game-icons:flag-objective; not verified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-modern.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -26035,6 +26037,211 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.hud.hud-icons.mission-bosses",
+      "name": "mission bosses",
+      "path": "assets/images/styles/modern/hud/hud-icons/mission-bosses.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "hud-icons",
+      "description": "Modern style HUD asset: Endless mission icon bosses",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1916,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:crowned-skull, downloaded from the Iconify API on 2026-12-24. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon crowned-skull by Lorc, game-icons.net, CC BY 3.0",
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-modern.css"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-24. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.hud.hud-icons.mission-hunt",
+      "name": "mission hunt",
+      "path": "assets/images/styles/modern/hud/hud-icons/mission-hunt.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "hud-icons",
+      "description": "Modern style HUD asset: Endless mission icon hunt",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 617,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:crosshair, downloaded from the Iconify API on 2026-12-24. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon crosshair by Delapouite, game-icons.net, CC BY 3.0; lines made thicker",
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-modern.css"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-24. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.hud.hud-icons.mission-kill-all",
+      "name": "mission kill all",
+      "path": "assets/images/styles/modern/hud/hud-icons/mission-kill-all.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "hud-icons",
+      "description": "Modern style HUD asset: Endless mission icon kill-all",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1247,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:crossed-swords, downloaded from the Iconify API on 2026-12-24. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon crossed-swords by Lorc, game-icons.net, CC BY 3.0",
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-modern.css"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-24. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.hud.hud-icons.mission-survive",
+      "name": "mission survive",
+      "path": "assets/images/styles/modern/hud/hud-icons/mission-survive.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "hud-icons",
+      "description": "Modern style HUD asset: Endless mission icon survive",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 806,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:heart-shield, downloaded from the Iconify API on 2026-12-24. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon heart-shield by Delapouite, game-icons.net, CC BY 3.0",
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-modern.css"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-24. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.hud.hud-icons.mission-waves",
+      "name": "mission waves",
+      "path": "assets/images/styles/modern/hud/hud-icons/mission-waves.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "hud-icons",
+      "description": "Modern style HUD asset: Endless mission icon waves",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1676,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:missile-swarm, downloaded from the Iconify API on 2026-12-24. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon missile-swarm by Lorc, game-icons.net, CC BY 3.0",
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-modern.css"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-24. See asset-provenance.json."
     },
     {
       "id": "images.styles.modern.hud.hud-icons.network-coop-hud",
@@ -26220,8 +26427,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon game-icons:skull-shield; not verified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-modern.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"

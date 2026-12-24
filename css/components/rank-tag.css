@@ -1,0 +1,88 @@
+/*
+ * The name tag of the player in the HUD and of the record holder in front of
+ * the best score. Modern and Retro mark a rank (shared/pilot-rank.ts) with one
+ * to five stripes in its colour; Futuristic has a plate for each
+ * (hud-futuristic.css).
+ */
+[data-rank="rookie"] {
+  --stripes: 1;
+  --tone: #9aa6c8;
+}
+
+[data-rank="pilot"] {
+  --stripes: 2;
+  --tone: #35d6ff;
+}
+
+[data-rank="ace"] {
+  --stripes: 3;
+  --tone: #5c9dff;
+}
+
+[data-rank="elite"] {
+  --stripes: 4;
+  --tone: #ffd700;
+}
+
+[data-rank="veteran"] {
+  --stripes: 5;
+  --tone: #ff7be0;
+}
+
+.topbar-record {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rank-tag {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--hud-bar);
+  white-space: nowrap;
+}
+
+.rank-sign {
+  display: none;
+}
+
+body[data-style="modern"] .rank-tag {
+  height: 2rem;
+  padding-inline: 1.7rem 0.75rem;
+  border-inline-start: 3px solid var(--tone);
+  background: var(--plate);
+  font-weight: 600;
+}
+
+body[data-style="retro"] .rank-tag {
+  gap: 0.4rem;
+  padding-inline: 0.4rem 0.6rem;
+  border: 2px solid var(--tone);
+  background: var(--bg);
+  font-size: 0.625rem;
+
+  .rank-sign {
+    display: block;
+    width: 28px;
+    height: 28px;
+    image-rendering: pixelated;
+  }
+}
+
+html[data-play="touch"] .topbar-record {
+  display: none;
+}
+
+/* Narrow screens: the title gives way to the record, but stays for screen readers. */
+@media (width <= 30rem) {
+  .topbar-record {
+    flex: 1 0 100%;
+    order: 1;
+    justify-content: center;
+  }
+
+  .topbar-actions {
+    margin-inline-start: auto;
+  }
+}

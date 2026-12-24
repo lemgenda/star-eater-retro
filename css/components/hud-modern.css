@@ -1,0 +1,278 @@
+/*
+ * The HUD of Modern 2D: straight edges and solid colours, with the vector
+ * icons of assets/images/styles/modern/hud/ as masks. Places and sizes are in
+ * hud-layout.css. The gradients here only cut stripes and rings with hard
+ * edges; no colour blends into another.
+ */
+body[data-style="modern"] {
+  --plate: #0f1730;
+  --slot: #263257;
+  --tone: #35d6ff;
+
+  .hud-item,
+  .topbar-best {
+    border-inline-start: 3px solid var(--tone);
+    background: var(--plate);
+  }
+
+  .topbar-best {
+    --tone: #ffd700;
+
+    gap: 0.5rem;
+    height: 2rem;
+    padding-inline: 0.75rem 1rem;
+    color: var(--text);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hud-value {
+    font-weight: 600;
+  }
+
+  .hud-item:is([data-hud="stars"], [data-hud="ammo"], [data-hud="mission"]) {
+    --tone: #ffd700;
+  }
+
+  .hud-item[data-warn="true"] {
+    --tone: var(--danger);
+  }
+
+  .hud-item[data-hud="target"] {
+    --tone: #ff5b6e;
+
+    border: 2px solid var(--tone);
+  }
+
+  .hud-item[data-hud="target"][data-empty="true"] {
+    --tone: var(--slot);
+  }
+
+  [data-recharge="true"] > .hud-item[data-hud="goal"] {
+    --tone: #3dff8f;
+  }
+
+  /* Rank: one stripe more for each step (rank-tag.css). */
+  :is([data-hud="pilot"], .rank-tag)::before {
+    --step: calc(var(--hud-bar) * 0.14);
+
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--hud-bar) * 0.25);
+    width: calc(var(--hud-bar) * 0.45);
+    height: calc(var(--stripes) * var(--step));
+    margin-block: auto;
+    background: repeating-linear-gradient(var(--tone) 0 62%, transparent 62% 100%) 0 0 / 100% var(--step);
+    transform: skewY(-18deg);
+    content: "";
+  }
+
+  /* Icons cut out of a solid colour */
+  .hud-item:is([data-hud="mode"], [data-hud="mission"])::before {
+    --shape: url("../../assets/images/styles/modern/hud/hud-icons/campaign-hud.svg");
+
+    width: 100%;
+    height: 100%;
+    background: var(--tone);
+    mask: var(--shape) 50% 50% / 66% auto no-repeat;
+    content: "";
+  }
+
+  [data-mode="endless"] > [data-hud="mode"]::before {
+    --shape: url("../../assets/images/styles/modern/hud/hud-icons/survival-hud.svg");
+  }
+
+  .hud-item[data-hud="mission"]::before {
+    --shape: url("../../assets/images/styles/modern/hud/hud-icons/mission-kill-all.svg");
+  }
+
+  [data-mission="hunt"] > .hud-item[data-hud="mission"]::before {
+    --shape: url("../../assets/images/styles/modern/hud/hud-icons/mission-hunt.svg");
+  }
+
+  [data-mission="survive"] > .hud-item[data-hud="mission"]::before {
+    --shape: url("../../assets/images/styles/modern/hud/hud-icons/mission-survive.svg");
+  }
+
+  [data-mission="waves"] > .hud-item[data-hud="mission"]::before {
+    --shape: url("../../assets/images/styles/modern/hud/hud-icons/mission-waves.svg");
+  }
+
+  [data-mission="bosses"] > .hud-item[data-hud="mission"]::before {
+    --shape: url("../../assets/images/styles/modern/hud/hud-icons/mission-bosses.svg");
+  }
+
+  /* Lives and Gold Stars: every slot dark, the live count lit */
+  :is([data-hud="lives"], [data-hud="stars"])::before,
+  :is([data-hud="lives"], [data-hud="stars"])::after {
+    --shape: url("../../assets/images/styles/modern/hud/hud-player-life.svg");
+
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0.5rem;
+    width: calc(var(--slots) * var(--pitch));
+    background: var(--slot);
+    mask: var(--shape) 0 50% / var(--pitch) 60% repeat-x;
+    content: "";
+  }
+
+  :is([data-hud="lives"], [data-hud="stars"])::after {
+    width: calc(min(var(--pips, 0), var(--slots)) * var(--pitch));
+    background: var(--tone);
+  }
+
+  [data-hud="stars"]::before,
+  [data-hud="stars"]::after {
+    --shape: url("../../assets/images/styles/modern/hud/hud-top-star.svg");
+  }
+
+  /* Bars, dark enough for the white number on them */
+  #hud-hull-item {
+    --tone: #3ddc84;
+    --bar: #18763f;
+  }
+
+  #hud-shield-item {
+    --bar: #1a66ab;
+  }
+
+  #hud-energy-item {
+    --tone: #ff4fd8;
+    --bar: #a02585;
+  }
+
+  [data-hud="pool"] > .hud-meter {
+    border: 0;
+    background: var(--slot);
+    appearance: none;
+  }
+
+  /* Chromium gives the bar the middle half of the meter; here it gets all of it. */
+  .hud-meter::-webkit-meter-inner-element {
+    grid-template-rows: 0 [line1] 1fr [line2] 0;
+  }
+
+  .hud-meter::-webkit-meter-bar {
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .hud-meter::-webkit-meter-optimum-value {
+    background: var(--bar);
+  }
+
+  .hud-meter::-moz-meter-bar {
+    background: var(--bar);
+  }
+
+  /* Gauges */
+  .power {
+    border-radius: 0;
+  }
+
+  .power[data-hud="dial"] {
+    border-radius: 50%;
+    background: var(--plate);
+  }
+
+  .power[data-dial="ion"] {
+    --tone: #b98aff;
+  }
+
+  .power[data-dial="beam"] {
+    --tone: #ff4fd8;
+  }
+
+  .power[data-dial="green"] {
+    --tone: #3dff8f;
+  }
+
+  .power[data-dial="blue"] {
+    --tone: #5c9dff;
+  }
+
+  .power[data-status="overheated"] {
+    --tone: var(--danger);
+  }
+
+  [data-hud="dial"]::before,
+  [data-hud="dial"]::after {
+    position: absolute;
+    inset: 0;
+    border: 0.3rem solid var(--slot);
+    border-radius: 50%;
+    content: "";
+  }
+
+  [data-hud="dial"]::after {
+    border-color: var(--tone);
+    mask: conic-gradient(#000 calc(var(--charge, 0) * 1turn), transparent 0);
+  }
+
+  .power[data-hud="dial"]:is([data-status="ready"], [data-status="active"]) {
+    outline: 2px solid var(--tone);
+    outline-offset: 2px;
+  }
+
+  @media (width <= 48rem) {
+    .powers {
+      gap: 0.5rem;
+    }
+  }
+
+  /* The number stands alone; the ring has the colour of the star. */
+  .power:is([data-dial="green"], [data-dial="blue"]) > img {
+    display: none;
+  }
+
+  /* The radar: its icon and a lamp */
+  .power[data-hud="radar"] {
+    border-inline-start: 3px solid var(--tone);
+    background: var(--plate);
+  }
+
+  .power[data-hud="radar"][data-status="locked"] {
+    --tone: #5a678f;
+  }
+
+  [data-hud="radar"]::before,
+  [data-hud="radar"]::after {
+    position: absolute;
+    inset-block: 0;
+    margin-block: auto;
+    background: var(--tone);
+    content: "";
+  }
+
+  [data-hud="radar"]::before {
+    --shape: url("../../assets/images/styles/modern/hud/hud-player-radar.svg");
+
+    inset-inline-start: 18%;
+    width: calc(var(--hud-bar) * 0.6);
+    height: calc(var(--hud-bar) * 0.6);
+    mask: var(--shape) 50% 50% / contain no-repeat;
+  }
+
+  [data-hud="radar"]::after {
+    inset-inline-end: 14%;
+    width: calc(var(--hud-bar) * 0.2);
+    height: calc(var(--hud-bar) * 0.5);
+  }
+
+  .boss-progress {
+    border-radius: 0;
+  }
+}
+
+/* A ready gauge calls for attention once per second. */
+body[data-style="modern"]:not(.reduced-motion) .power[data-hud="dial"][data-status="ready"] {
+  animation: modern-gauge-ready 1s step-end infinite;
+}
+
+@keyframes modern-gauge-ready {
+  50%,
+  100% {
+    outline-color: transparent;
+  }
+}

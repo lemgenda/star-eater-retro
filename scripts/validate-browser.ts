@@ -1755,7 +1755,8 @@ async function stage1Touch(
   shoot: (page: Page, name: string) => Promise<string>,
   record: (name: string, passed: boolean, screenshot: string, detail: unknown) => void,
 ): Promise<void> {
-  const context = await browser.newContext({ locale, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  // Landscape: a run does not play on an upright phone (app/landscape-play.ts).
+  const context = await browser.newContext({ locale, viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
   try {
     await mockAceAccount(context, locale);
     const page = await context.newPage();

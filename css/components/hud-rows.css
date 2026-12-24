@@ -1,0 +1,54 @@
+/*
+ * The rows above the play area, in every style: the counters, then the gauges
+ * with the Endless mission at their right. The next mini-boss is shown only
+ * where that row has room for it.
+ */
+.game {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+/* Not the Retro canvas: placed in a column, it would lose the padding it covers. */
+.game > :not(canvas) {
+  grid-column: 1 / -1;
+}
+
+.game > .powers {
+  grid-column: 1;
+}
+
+.game > .mission {
+  grid-column: 2;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+}
+
+.mission > .hud-item {
+  flex: none;
+}
+
+@media (width < 72rem) {
+  #hud-miniboss-item {
+    display: none;
+  }
+}
+
+/* The two star countdowns have a place of their own, so a pickup never moves the mission. */
+@media (width > 48rem) {
+  .game:has(> .hud[data-mode="endless"]) > .powers {
+    min-width: calc(var(--hud-bar) * 2.6 + var(--hud-dial) * 5 + 4rem);
+  }
+}
+
+@media (width <= 30rem) {
+  .game > :is(.powers, .mission) {
+    grid-column: 1 / -1;
+  }
+
+  .game > .mission {
+    justify-content: flex-start;
+  }
+}
+
+.game:has(> .boss-bar:not([hidden])) {
+  --boss-room: 2.5rem;
+}

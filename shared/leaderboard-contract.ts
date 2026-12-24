@@ -3,6 +3,7 @@
  * Free of DOM and Worker APIs (guide Section 5).
  */
 import * as z from 'zod';
+import { PILOT_RANKS } from './pilot-rank.ts';
 
 // Keep schema validation compatible with the site's strict CSP. This disables
 // Zod's dynamic-code JIT optimization; parsing and validation remain enabled.
@@ -81,6 +82,8 @@ const boardEntrySchema = z.object({
   continues: z.int().min(0),
   assist: z.boolean(),
   createdAt: z.int().nonnegative(),
+  /** The player's rank; only on the first entry, and never from a Worker before v0.63.0. */
+  pilotRank: z.enum(PILOT_RANKS).optional(),
 });
 
 export const boardResponseSchema = z.object({

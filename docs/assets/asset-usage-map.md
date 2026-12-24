@@ -159,9 +159,11 @@ in place pending owner confirmation.
 - `futuristic/hud/hud-elements/` holds the HUD as single WebP files: bars and
   fills, pips, slots, rank icons and tags, form controls, popups and toggles.
   `futuristic/hud/hud-icons/` and `modern/hud/hud-icons/` hold the game-mode
-  icons. `css/components/hud-futuristic.css` puts 41 of the elements on the panels,
-  counters, meters, dials, buttons, form controls and dialogs of the Futuristic
-  style; `js/modules/ui/modern-hud-icons.ts` swaps the HUD icons per style.
+  icons and the Endless mission icons; `css/components/hud-modern.css` uses the
+  Modern ones as masks. `css/components/hud-futuristic.css` puts 41 of the
+  elements on the panels, counters, meters, dials, buttons, form controls and
+  dialogs of the Futuristic style; `js/modules/ui/modern-hud-icons.ts` swaps the
+  HUD icons per style.
 - `futuristic/hud/uncut/` keeps five uncut source sheets (PNG). They must
   not be rendered as runtime art.
 - The icon buttons are mapped by `css/components/icon-buttons-futuristic.css`

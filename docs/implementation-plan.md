@@ -25,7 +25,7 @@ The only list of open work, from v0.62.0 to the production release. Written on
 | Phase | Subject                             | Old item   | State       |
 | ----- | ----------------------------------- | ---------- | ----------- |
 | 0     | Endless missions and Futuristic HUD | A1         | Merged      |
-| 1     | Modern and Retro HUD                | A1, P2     | Next        |
+| 1     | Modern and Retro HUD                | A1, P2     | In review   |
 | 2     | Futuristic effects and art          | A1, F-4/5  | In progress |
 | 3     | Modern in SVG and CSS               | A1, M-1/5  | Open        |
 | 4     | Sandbox parity, close A1            | A1         | Open        |
@@ -55,12 +55,18 @@ The only list of open work, from v0.62.0 to the production release. Written on
 
 The owner wants the same HUD work as in Futuristic, for Campaign and Endless.
 
-- [ ] Modern: name tag with rank, mode icon, round gauges, star countdowns and
+- [x] Modern: name tag with rank, mode icon, round gauges, star countdowns and
       mission row as clean SVG and CSS, in solid colours.
-- [ ] Retro: the same parts as pixel art on the canvas.
-- [ ] Keep the text for screen readers and the keyboard controls in the page.
-- [ ] Look at both at 1920, 1280, 768, 390 and 320 px and in phone landscape.
-- [ ] Show the owner pictures of both before the work is finished.
+- [x] Retro: the same parts as pixel art on the canvas.
+- [x] Keep the text for screen readers and the keyboard controls in the page.
+- [x] Look at both at 1920, 1280, 768, 390 and 320 px and in phone landscape.
+- [x] Show the owner pictures of both before the work is finished.
+- [x] Name tag of the record holder before the best score, in every style.
+- [x] Endless mission in the gauge row; the next mini-boss hides if it does not
+      fit.
+- [x] Phones and tablets: a run plays in landscape on the whole screen.
+- [ ] Try landscape play on a real iPhone, iPad and Android phone.
+- [ ] The owner accepts both HUDs.
 
 **Done when** the owner accepts both HUDs and no size scrolls sideways.
 

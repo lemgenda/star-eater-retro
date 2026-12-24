@@ -553,6 +553,9 @@ entry, like the Endless evolution.
   email and nickname are cleared, scores keep the name `DeletedPilot`,
   and the daily cron removes the account row after 30 days. An admin
   cannot delete their own account, which also protects the last admin.
+- The first entry of a board carries the rank of its player for the name tag in
+  the top bar (`pilotRank`, v0.63.0). The account is found by nickname; a
+  private profile shows Pilot at most, a name without an account Rookie.
 - Public profile by nickname: private profiles show only the nickname.
 - Re-entering a password counts towards the sign-in failure delay.
 

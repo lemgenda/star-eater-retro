@@ -36,6 +36,93 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.63.0] - 2026-12-24
+
+#### Features & Architecture (v0.63.0)
+
+- **[FEAT] HUD: Modern and Retro Rebuilt for Campaign and Endless**
+  (`css/components/hud-layout.css`, `css/components/hud-modern.css`,
+  `css/components/hud-stars.css`, `js/modules/render/retro-hud-layer.ts`,
+  `js/modules/render/retro-hud-parts.ts`,
+  `js/modules/render/retro-hud-icons.ts`, `js/modules/ui/mission-panel.ts`)
+  - **Mechanism**: both styles show what Futuristic shows: mode icon, name with
+    rank, counters, bars with their number inside, round gauges, star countdowns
+    and the mission row with its target. Modern is SVG and CSS in solid colours.
+    Retro reads the values and places from the page and paints them in pixels on
+    its canvas.
+  - **Control Planes**: the player's Style setting. `hud-layout.css` places the
+    parts for both styles; `--pips` and `--charge` from `js/modules/ui/hud.ts`
+    drive slots and rings.
+  - **Invariants & Config**: every value and word stays in the page for screen
+    readers. A star countdown never moves the play area, and the play area makes
+    room for the boss bar. The five Modern mission icons come from Game Icons
+    (CC BY 3.0).
+  - **Status**: `ACTIVE`
+- **[FEAT] Top Bar: Name Tag of the Record Holder** (`shared/pilot-rank.ts`,
+  `server/leaderboard/src/services/holder-rank.ts`,
+  `js/modules/ui/best-score-badge.ts`, `css/components/rank-tag.css`)
+  - **Mechanism**: the best score has the name of its player in front of it, on
+    the tag of that player's rank. The Worker finds the account by nickname and
+    sends the rank with the first entry of a board.
+  - **Control Planes**: `GET /v1/boards/:board`, new optional field `pilotRank`;
+    `pilotRank()` holds the rank rules for the game and the Worker.
+  - **Invariants & Config**: a name without an active account is a Rookie. A
+    private profile shows no progress, so its rank stops at Pilot. With a Worker
+    that sends no rank, the game uses the player's own rank for their own name
+    and Rookie for others. No migration.
+  - **Status**: `ACTIVE`
+- **[FEAT] HUD: Endless Mission Beside the Gauges** (`css/components/hud-rows.css`)
+  - **Mechanism**: the mission stands at the right of the gauge row in every
+    style instead of in a third row.
+  - **Control Planes**: the media queries of `hud-rows.css`.
+  - **Invariants & Config**: below 1152 px of width, and on phones, the next
+    mini-boss is hidden. From 480 px down the mission has a row of its own.
+  - **Status**: `ACTIVE`
+- **[FEAT] Touch Play: Landscape Only, on the Whole Screen**
+  (`css/components/touch-landscape.css`, `js/modules/app/landscape-play.ts`)
+  - **Mechanism**: on phones and tablets the background fills the display and the
+    16:9 field is as large as fits below the counters. Wide phones put the gauges
+    and the mission at the sides. Where the browser refuses the orientation lock,
+    a run pauses while the device is upright. A perk offer, Game Over and Victory
+    turn the screen upright; a pause stays in landscape. The stick looks the same
+    in every style.
+  - **Control Planes**: the setting "Fullscreen and landscape during play", on
+    by default; turned off, a run plays in any orientation (WCAG 1.3.4).
+  - **Invariants & Config**: `viewport-fit=cover` with safe-area insets. The
+    phone scenario of `scripts/validate-browser.ts` runs in landscape, because
+    an upright run now pauses.
+  - **Status**: `ACTIVE`
+
+#### Bug Fixes & Pathologies (v0.63.0)
+
+- **[PATHOLOGY-NEW] Futuristic HUD: Boss Bar Pushed the Play Area Down**
+  (`css/components/hud-futuristic.css`)
+  - **Symptom**: during a boss fight the play area ended about 40 px below a
+    1920x1080 window.
+  - **Root Cause**: its height did not count the boss bar.
+  - **Remediation**: `--boss-room` is taken off the height in every style.
+  - **Verification**: pictures of a boss mission in every style; no automated
+    test measures it.
+- **[PATHOLOGY-NEW] Retro HUD: Painted One Frame Behind the Page**
+  (`js/main.ts`)
+  - **Symptom**: in a paused game the Retro HUD could show the values of the frame
+    before the pause.
+  - **Root Cause**: the renderer copied the HUD before the page had the values of
+    the new frame, and a paused game draws no further frame.
+  - **Remediation**: the HUD and the mission row are updated before the renderer
+    runs.
+  - **Verification**: pictures of a paused Endless boss fight in Retro, which
+    showed the previous mission before the change; no automated test covers the
+    order.
+
+#### Boundaries & Constraints (v0.63.0)
+
+- **[BOUNDARY] Small 16:9 Phones: Gauges Over the Edge of the Field**
+  - **Limitation**: at 667x375 the sides of the field are narrower than the
+    gauges, so gauges and touch buttons cover its edges.
+  - **Enforcement**: none; phones of 19.5:9 have room beside the field for the
+    gauges.
+
 ### [v0.62.1] - 2026-12-24
 
 #### Features & Architecture (v0.62.1)

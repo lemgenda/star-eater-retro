@@ -1,10 +1,60 @@
-/** Pixel styled HUD paint over the semantic DOM HUD. */
+/**
+ * The Retro HUD, painted in pixels over the live DOM HUD. The DOM keeps every
+ * value, the words for screen readers and the places (css/components/hud-layout.css);
+ * this layer reads them and paints.
+ */
+import type { RetroHudIcon } from './retro-hud-icons.ts';
+import { blocks, gauge, HUD_PIXEL, HUD_SLOT, icon, label, plate, rankSign, slots, stripes, type Box } from './retro-hud-parts.ts';
+
 const HUD_SELECTOR = '.hud-item, .power, .boss-bar';
+const TEXT = '#f5f5f5';
+const CYAN = '#35d6ff';
+const GOLD = '#ffd700';
+const RED = '#ff5b6e';
+const GREEN = '#3dff8f';
+const PINK = '#ff4fd8';
+const LIFE_SLOTS = 9;
+const STAR_SLOTS = 10;
+
+interface Look {
+  readonly icon: RetroHudIcon;
+  readonly tone: string;
+}
+
+/** Counters with an icon and a value, and the bars with a number on them. */
+const COUNTERS: Readonly<Record<string, Look>> = {
+  score: { icon: 'star', tone: CYAN },
+  level: { icon: 'level', tone: CYAN },
+  ammo: { icon: 'ammo', tone: GOLD },
+};
+const POOLS: Readonly<Record<string, Look & { readonly bar: string }>> = {
+  shield: { icon: 'shield', tone: CYAN, bar: '#1a66ab' },
+  hull: { icon: 'hull', tone: GREEN, bar: '#18763f' },
+  energy: { icon: 'energy', tone: PINK, bar: '#a02585' },
+};
+/** Gauges by `data-dial`; the Shield has none. */
+const DIALS: Readonly<Record<string, Look>> = {
+  ion: { icon: 'ion', tone: '#b98aff' },
+  beam: { icon: 'beam', tone: PINK },
+  green: { icon: 'star', tone: GREEN },
+  blue: { icon: 'star', tone: '#5c9dff' },
+};
+const SHIELD_DIAL: Look = { icon: 'shield', tone: CYAN };
+const MISSIONS: Readonly<Record<string, RetroHudIcon>> = { killAll: 'killAll', hunt: 'hunt', survive: 'survive', waves: 'waves', bosses: 'bosses' };
 
 /** The text of `selector`, or null when it is kept for screen readers only (clipped to one pixel). */
 function shownText(item: HTMLElement, selector: string): string | null {
   const node = item.querySelector<HTMLElement>(selector);
   return node === null || node.getBoundingClientRect().width === 1 ? null : node.textContent.trim();
+}
+
+const variable = (item: HTMLElement, name: string): number => Number(item.style.getPropertyValue(name)) || 0;
+const inset = (box: Box, left: number, right: number, top = 0): Box => ({ x: box.x + left, y: box.y + top, w: box.w - left - right, h: box.h - 2 * top });
+
+export interface RetroHudFrame {
+  /** Seconds the game has been drawn. */
+  readonly time: number;
+  readonly reducedMotion: boolean;
 }
 
 export class RetroHudLayer {
@@ -32,10 +82,11 @@ export class RetroHudLayer {
     this.#canvas.remove();
   }
 
-  render(active: boolean): void {
+  /** Paints the HUD for one frame; null hides the layer. */
+  render(frame: RetroHudFrame | null): void {
     if (this.#disposed) return;
-    this.#canvas.hidden = !active;
-    if (!active) return;
+    this.#canvas.hidden = frame === null;
+    if (frame === null) return;
     const bounds = this.#host.getBoundingClientRect();
     const dpr = globalThis.devicePixelRatio || 1;
     const width = Math.max(1, Math.round(bounds.width * dpr));
@@ -44,52 +95,132 @@ export class RetroHudLayer {
     if (this.#canvas.height !== height) this.#canvas.height = height;
     this.#canvas.style.width = `${bounds.width}px`;
     this.#canvas.style.height = `${bounds.height}px`;
-    const ctx = this.#ctx;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, bounds.width, bounds.height);
-    ctx.textBaseline = 'middle';
-    ctx.font = '8px "Press Start 2P", monospace';
+    this.#ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.#ctx.clearRect(0, 0, bounds.width, bounds.height);
+    this.#ctx.imageSmoothingEnabled = false;
+    // Half of each second a ready gauge has its outer line; with Reduce motion it stays.
+    const lit = frame.reducedMotion || frame.time % 1 < 0.5;
     for (const item of this.#host.querySelectorAll<HTMLElement>(HUD_SELECTOR)) {
       if (item.hidden || item.closest('[hidden]') !== null) continue;
       const rect = item.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) continue;
-      const x = rect.left - bounds.left;
-      const y = rect.top - bounds.top;
-      const w = rect.width;
-      const h = rect.height;
-      ctx.fillStyle = 'rgba(5, 6, 15, 0.92)';
-      ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
-      ctx.strokeStyle = '#6e7895';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(Math.round(x) + 0.5, Math.round(y) + 0.5, Math.max(0, Math.round(w) - 1), Math.max(0, Math.round(h) - 1));
-      const icon = item.querySelector<HTMLImageElement>('img');
-      let textX = x + 7;
-      if (icon?.complete === true && icon.naturalWidth > 0) {
-        const size = Math.min(16, h - 6);
-        ctx.drawImage(icon, textX, y + (h - size) / 2, size, size);
-        textX += size + 5;
-      }
-      const label = shownText(item, '.hud-label, label, [data-i18n]');
-      const value = shownText(item, '.hud-value, output, .power-status');
-      ctx.fillStyle = '#d8e6ff';
-      if (label !== null) ctx.fillText(label, textX, y + h / 2, Math.max(0, w - (textX - x) - 8));
-      if (value !== null) {
-        ctx.textAlign = 'right';
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText(value, x + w - 7, y + h / 2, Math.max(0, w * 0.55));
-        ctx.textAlign = 'left';
-      }
-      const meter = item.querySelector<HTMLMeterElement | HTMLProgressElement>('meter, progress');
-      if (meter !== null) {
-        const min = 'min' in meter ? meter.min : 0;
-        const ratio = meter.max > min ? Math.max(0, Math.min(1, (meter.value - min) / (meter.max - min))) : 0;
-        const barY = y + h - 5;
-        const barWidth = Math.max(0, w - 12);
-        ctx.fillStyle = '#26314d';
-        ctx.fillRect(x + 6, barY, barWidth, 3);
-        ctx.fillStyle = item.classList.contains('boss-bar') ? '#f05b72' : '#50c8ff';
-        ctx.fillRect(x + 6, barY, barWidth * ratio, 3);
-      }
+      const box = { x: Math.round(rect.left - bounds.left), y: Math.round(rect.top - bounds.top), w: Math.round(rect.width), h: Math.round(rect.height) };
+      this.#item(item, box, Number.parseFloat(getComputedStyle(item).fontSize) || 10, lit);
     }
+  }
+
+  #item(item: HTMLElement, box: Box, size: number, lit: boolean): void {
+    const ctx = this.#ctx;
+    const kind = item.dataset['hud'] ?? '';
+    const middle = box.y + box.h / 2;
+    const unit = Math.max(1, Math.round(box.h / 18));
+    const counter = COUNTERS[kind];
+    if (counter !== undefined) {
+      plate(ctx, box, counter.tone);
+      icon(ctx, counter.icon, box.x + box.h * 0.5, middle, unit, counter.tone);
+      label(ctx, shownText(item, '.hud-value') ?? '', inset(box, box.h * 0.95, 4), size, TEXT);
+      return;
+    }
+    switch (kind) {
+      case 'mode': {
+        const endless = item.closest<HTMLElement>('.hud')?.dataset['mode'] === 'endless';
+        plate(ctx, box, CYAN);
+        icon(ctx, endless ? 'endless' : 'campaign', box.x + box.w / 2, middle, unit, CYAN);
+        break;
+      }
+      case 'pilot': {
+        const { count, tone } = rankSign(item);
+        plate(ctx, box, tone);
+        stripes(ctx, box.x + box.h * 0.5, middle, count, tone);
+        label(ctx, shownText(item, '.hud-value') ?? '', inset(box, box.h * 0.9, 4), size, TEXT);
+        break;
+      }
+      case 'lives': {
+        const tone = item.dataset['warn'] === 'true' ? RED : CYAN;
+        plate(ctx, box, tone);
+        slots(ctx, inset(box, 6, 6), 'life', LIFE_SLOTS, variable(item, '--pips'), tone);
+        break;
+      }
+      case 'stars':
+        plate(ctx, box, GOLD);
+        slots(ctx, inset(box, 6, 6), 'star', STAR_SLOTS, variable(item, '--pips'), GOLD);
+        break;
+      case 'pool':
+        this.#pool(item, box, size, unit);
+        break;
+      case 'dial':
+        this.#dial(item, box, size, lit);
+        break;
+      case 'radar': {
+        const on = item.dataset['status'] !== 'locked';
+        const tone = on ? GREEN : '#5a678f';
+        plate(ctx, box, tone);
+        icon(ctx, 'radar', box.x + box.h * 0.6, middle, unit, tone);
+        ctx.fillStyle = on ? GREEN : HUD_SLOT;
+        ctx.fillRect(box.x + box.w - 7 * HUD_PIXEL, Math.round(middle - box.h * 0.22), 3 * HUD_PIXEL, Math.round(box.h * 0.44));
+        break;
+      }
+      case 'mission': {
+        const name = MISSIONS[item.closest<HTMLElement>('.mission')?.dataset['mission'] ?? ''];
+        plate(ctx, box, GOLD);
+        if (name !== undefined) icon(ctx, name, box.x + box.w / 2, middle, unit, GOLD);
+        break;
+      }
+      case 'target': {
+        const empty = item.dataset['empty'] === 'true';
+        plate(ctx, box, empty ? HUD_SLOT : RED);
+        const picture = item.querySelector('canvas');
+        const edge = Math.round(box.w * 0.12);
+        if (!empty && picture !== null) ctx.drawImage(picture, box.x + edge, box.y + edge, box.w - 2 * edge, box.h - 2 * edge);
+        break;
+      }
+      case 'goal': {
+        const tone = item.closest<HTMLElement>('.mission')?.dataset['recharge'] === 'true' ? GREEN : CYAN;
+        plate(ctx, box, tone);
+        label(ctx, shownText(item, '.hud-value') ?? '', box, size, tone === GREEN ? GREEN : TEXT);
+        break;
+      }
+      default:
+        if (item.classList.contains('boss-bar')) this.#boss(item, box, size);
+        else this.#words(item, box, size);
+    }
+  }
+
+  #pool(item: HTMLElement, box: Box, size: number, unit: number): void {
+    const meter = item.querySelector('meter');
+    const look = POOLS[meter?.dataset['pool'] ?? ''];
+    if (meter === null || look === undefined) return;
+    plate(this.#ctx, box, look.tone);
+    icon(this.#ctx, look.icon, box.x + box.h * 0.5, box.y + box.h / 2, unit, look.tone);
+    const bar = inset(box, Math.round(box.h * 0.95), 6, 3 * HUD_PIXEL);
+    blocks(this.#ctx, bar, meter.max > 0 ? Math.min(1, meter.value / meter.max) : 0, look.bar);
+    label(this.#ctx, shownText(item, '.hud-value') ?? '', bar, size, TEXT, true);
+  }
+
+  #dial(item: HTMLElement, box: Box, size: number, lit: boolean): void {
+    const status = item.dataset['status'];
+    const look = DIALS[item.dataset['dial'] ?? ''] ?? SHIELD_DIAL;
+    const tone = status === 'overheated' ? RED : look.tone;
+    gauge(this.#ctx, box, variable(item, '--charge'), tone, status === 'active' || (status === 'ready' && lit));
+    const seconds = shownText(item, '.power-seconds') ?? '';
+    if (seconds === '') icon(this.#ctx, look.icon, box.x + box.w / 2, box.y + box.h / 2, box.w >= 48 ? 3 : 2, status === 'locked' ? '#5a678f' : tone);
+    else label(this.#ctx, seconds, box, Math.round(size * 1.6), TEXT);
+  }
+
+  #boss(item: HTMLElement, box: Box, size: number): void {
+    const bar = item.querySelector('progress');
+    const name = item.querySelector<HTMLElement>('label');
+    if (bar === null || name === null) return;
+    plate(this.#ctx, box, item.dataset['vulnerable'] === 'true' ? GOLD : RED);
+    const text = Math.round(name.getBoundingClientRect().width) + 12;
+    label(this.#ctx, name.textContent.trim(), { ...box, w: text }, size, TEXT);
+    blocks(this.#ctx, inset(box, text, 8, 3 * HUD_PIXEL), bar.max > 0 ? bar.value / bar.max : 0, RED);
+  }
+
+  /** Any other counter: its name and its value. */
+  #words(item: HTMLElement, box: Box, size: number): void {
+    plate(this.#ctx, box, '#6e7895');
+    const words = [shownText(item, '.hud-label'), shownText(item, '.hud-value'), item.querySelector<HTMLElement>('.hud-goal:not([hidden])')?.textContent];
+    label(this.#ctx, words.filter((word) => word !== null && word !== undefined).join(' '), box, size, TEXT);
   }
 }

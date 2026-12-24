@@ -21,7 +21,8 @@ import { loadHighScores, recordHighScore } from '../../js/modules/persistence/hi
 import { loadMeta, updateMeta } from '../../js/modules/persistence/meta-progress.ts';
 import { STORAGE_KEYS } from '../../js/modules/persistence/storage-keys.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
-import { ELITE_BADGE, fullyUpgraded } from '../../js/modules/profile/elite-ace.ts';
+import { fullyUpgraded } from '../../js/modules/profile/elite-ace.ts';
+import { ELITE_BADGE } from '../../shared/pilot-rank.ts';
 import { defaultProfile, loadProfile } from '../../js/modules/profile/hangar-profile.ts';
 import { MASTERY_COUNTERS } from '../../shared/progress-contract.ts';
 import { COMPONENT_IDS } from '../../js/modules/config/endless-schema.ts';

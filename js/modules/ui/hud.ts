@@ -43,13 +43,13 @@ function showPool(view: PoolView, value: number, max: number): void {
 /** Slots of the Gold Star counter image. */
 const STAR_SLOTS = 10;
 
-/** The live count behind a slotted counter image (css/components/hud-futuristic.css). */
+/** The live count behind a slotted counter image (css/components/hud-*.css). */
 function showPips(item: HTMLElement, count: number): void {
   const pips = String(Math.max(0, Math.floor(count)));
   if (item.style.getPropertyValue('--pips') !== pips) item.style.setProperty('--pips', pips);
 }
 
-/** The share of a round gauge that is lit (css/components/hud-futuristic.css). */
+/** The share of a round gauge that is lit (css/components/hud-*.css). */
 function showCharge(item: HTMLElement, charge: number): void {
   const shown = charge.toFixed(2);
   if (item.style.getPropertyValue('--charge') !== shown) item.style.setProperty('--charge', shown);

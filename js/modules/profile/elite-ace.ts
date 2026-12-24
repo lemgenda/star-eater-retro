@@ -10,8 +10,6 @@ import { milestoneReached } from '../mastery/mastery-curve.ts';
 import { masteryTracks } from '../mastery/mastery-tracks.ts';
 import type { World } from '../world/types.ts';
 
-export const ELITE_BADGE = 'EliteAce';
-
 export const fullyUpgraded = (world: World): boolean =>
   COMPONENT_IDS.every((id) => isMaxed(world, id)) &&
   masteryTracks(world.config).every((ref) => milestoneReached(ref.track, world.run.mastery.counters[ref.counter]));

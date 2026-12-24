@@ -32,9 +32,9 @@ import { shipLayers } from './modules/render/ship-layers.ts';
 import { FrozenThrottle } from './modules/render/frozen-throttle.ts';
 import { SpriteCache } from './modules/render/sprite-cache.ts';
 import { Announcer } from './modules/ui/announcer.ts';
-import { ELITE_BADGE } from './modules/profile/elite-ace.ts';
 import { loadProfile } from './modules/profile/hangar-profile.ts';
-import { pilotRank, showPilotTag } from './modules/ui/pilot-tag.ts';
+import { showPilotTag } from './modules/ui/pilot-tag.ts';
+import { ELITE_BADGE, pilotRank, type PilotRank } from '../shared/pilot-rank.ts';
 import { BestScoreBadge } from './modules/ui/best-score-badge.ts';
 import { RunEndDialogs } from './modules/ui/run-end-dialogs.ts';
 import { WarpPrompt } from './modules/ui/warp-prompt.ts';
@@ -416,11 +416,11 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         pause: () => { session.pause(); },
         resume: () => { session.resume(); },
         render: () => {
-          renderer.render(session.world, 1, 0);
           if (session.world !== null) {
             hud.update(session.world);
             missionPanel.update(session.world);
           }
+          renderer.render(session.world, 1, 0);
         },
       },
     });
@@ -452,8 +452,6 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         session.quitToTitle();
         detach(showIntro(), 'intro.showRejected');
       } else {
-        // Resume is a tap: the moment the browser allows fullscreen again.
-        if (landscape.active) detach(landscape.enter(), 'play.enterRejected');
         session.resume();
       }
     }), 'pause.dialogRejected');
@@ -468,6 +466,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   });
   session.fsm.onChange((_from, to) => {
     if (to === 'title') detach(landscape.leave(), 'play.leaveRejected');
+    // Resume is a tap: the moment the browser allows fullscreen again.
+    if (to === 'playing') detach(landscape.play(), 'play.turnRejected');
+    if (to === 'choosing' || to === 'over' || to === 'victory') detach(landscape.rest(), 'play.restRejected');
   });
   const toggleMute = (): void => {
     changeSettings({ ...settings, muted: !settings.muted });
@@ -517,7 +518,21 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   });
   window.addEventListener('blur', togglePause);
 
-  const best = new BestScoreBadge(byId('global-best', HTMLElement), byId('global-best-number', HTMLElement), leaderboard, () => deviceBest(storage));
+  /** The rank of whoever plays on this device. */
+  const ownRank = (): PilotRank => {
+    const account = accountBar?.account ?? null;
+    return pilotRank(
+      {
+        registered: account !== null,
+        // Staff tiers do not say whether the campaign is done; this device's synced progress does.
+        campaignCompleted: account?.tier === 'ace' || (account?.role !== 'player' && loadMeta(storage).endlessUnlocked),
+        fullyUpgraded: loadProfile(storage).badges.includes(ELITE_BADGE),
+        joinedAt,
+      },
+      Date.now(),
+    );
+  };
+  const best = new BestScoreBadge(byId('global-best', HTMLElement), byId('global-best-number', HTMLElement), leaderboard, () => deviceBest(storage), (name) => (name === accountBar?.account?.nickname ? ownRank() : 'rookie'));
   const runEnd = new RunEndDialogs({
     modals,
     session,
@@ -610,20 +625,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     // The nickname is not a guest name: keep the saved one for when the player signs out.
     const playerName = introNameField.locked ? settings.playerName : parsed.success ? parsed.data : '';
     changeSettings({ ...settings, playerName, assist: assistInput.checked });
-    const account = accountBar?.account ?? null;
-    showPilotTag(
-      name,
-      pilotRank(
-        {
-          registered: account !== null,
-          // Staff tiers do not say whether the campaign is done; this device's synced progress does.
-          campaignCompleted: account?.tier === 'ace' || (account?.role !== 'player' && loadMeta(storage).endlessUnlocked),
-          fullyUpgraded: loadProfile(storage).badges.includes(ELITE_BADGE),
-          joinedAt,
-        },
-        Date.now(),
-      ),
-    );
+    showPilotTag(name, ownRank());
     keyboard.reset();
     byId('game', HTMLElement).focus();
     if (isSaveSlot(choice)) {
@@ -748,15 +750,16 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       last = now;
       const world = session.world;
       const frozen = session.state !== 'playing';
+      // The HUD first: Retro paints a copy of it.
+      if (world !== null) {
+        hud.update(world);
+        missionPanel.update(world);
+      }
       if (redraw.due(now, frozen, renderer.dirty)) renderer.render(world, frozen ? 1 : alpha, frozen ? 0 : frameDt);
       audio.setThrust(frozen || world === null ? 0 : engineLevel(world));
       cutscene.sync(world, frozen);
       notice.sync(frozen ? 0 : frameDt);
       parallax.update(world);
-      if (world !== null) {
-        hud.update(world);
-        missionPanel.update(world);
-      }
     },
     fault(error) {
       logger.error('loop.fault', errorContext(error));

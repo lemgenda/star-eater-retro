@@ -1,0 +1,47 @@
+/*
+ * Where the row has no space left, the star gauges stand in the top left corner
+ * of the play area, so a pickup never pushes the play area down.
+ */
+@supports (position-area: top left) {
+  body[data-style] .arena {
+    anchor-name: --arena;
+  }
+
+  @media (width <= 48rem) {
+    body[data-style] .power:is([data-dial="green"], [data-dial="blue"]) {
+      position: absolute;
+      position-anchor: --arena;
+      inset: calc(anchor(top) + 0.6rem) auto auto calc(anchor(left) + 0.6rem);
+      z-index: 1;
+    }
+
+    body[data-style] .power[data-dial="blue"] {
+      margin-inline-start: calc(var(--hud-dial) + 0.6rem);
+    }
+  }
+
+  html[data-play="touch"] body[data-style] .power:is([data-dial="green"], [data-dial="blue"]) {
+    position: absolute;
+    position-anchor: --arena;
+    inset: calc(anchor(top) + 0.6rem) auto auto calc(anchor(left) + 0.6rem);
+    z-index: 1;
+  }
+
+  html[data-play="touch"] body[data-style] .power[data-dial="blue"] {
+    margin-inline-start: calc(var(--hud-dial) + 0.6rem);
+  }
+}
+
+/* The notice card stands below the countdowns there. */
+@media (width <= 48rem) {
+  .game:has(> .powers > .power:is([data-dial="green"], [data-dial="blue"]):not([hidden])) .notice {
+    inset-block-start: calc(var(--hud-dial) + 1rem);
+    padding-block: 0.4rem;
+  }
+}
+
+@media (orientation: portrait) {
+  html[data-play="touch"] .game:has(> .powers > .power:is([data-dial="green"], [data-dial="blue"]):not([hidden])) .notice {
+    inset-block-start: calc(var(--hud-dial) + 1rem);
+  }
+}
