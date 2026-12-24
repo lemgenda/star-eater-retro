@@ -27,8 +27,8 @@
     <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-SPWj_A93.png">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-CCsEB87Q.js"></script>
-    <link rel="stylesheet" crossorigin href="./css/main-CIcE-6IZ.css">
+    <script type="module" crossorigin src="./js/main-k8E-A_Ei.js"></script>
+    <link rel="stylesheet" crossorigin href="./css/main-DlHuQM_s.css">
   </head>
   <body>
     <a class="skip-link" href="#game" data-i18n="nav.skip">Skip to the game</a>
@@ -39,8 +39,9 @@
       </h1>
       <p class="topbar-best">
         <img src="./assets/images/branding/hud-top-highscore-DK-b7LxF.svg" data-hud-icon="hud-top-highscore.svg" alt="" width="20" height="20">
-        <span><span data-i18n="hud.best">Best</span>:</span>
-        <span id="global-best" data-i18n="hud.bestNone">No scores yet</span>
+        <span class="best-label"><span data-i18n="hud.best">Best</span>:</span>
+        <span id="global-best" class="best-label" data-i18n="hud.bestNone">No scores yet</span>
+        <span id="global-best-number" class="best-number" aria-hidden="true">0</span>
       </p>
       <nav class="topbar-actions" aria-label="Game controls">
         <button type="button" id="btn-pause" class="icon-button" aria-label="Pause" data-i18n-label="hud.pause">
@@ -55,8 +56,13 @@
     <main id="game" class="game" tabindex="-1">
       <h2 class="visually-hidden" data-i18n="arena.label">Game arena</h2>
       <h3 class="visually-hidden" data-i18n="hud.status">Status</h3>
-      <ul class="hud">
-        <li class="hud-item">
+      <ul class="hud" id="hud-row" data-mode="campaign">
+        <li class="hud-item" data-hud="mode" aria-hidden="true"></li>
+        <li class="hud-item" id="hud-pilot-item" data-hud="pilot" data-rank="rookie">
+          <span class="hud-label" data-i18n="hud.pilot">Pilot</span>
+          <span id="hud-pilot" class="hud-value"></span>
+        </li>
+        <li class="hud-item" data-hud="score">
           <img src="./assets/images/branding/hud-player-score-CIJzBxsU.svg" data-hud-icon="hud-player-score.svg" alt="" width="20" height="20">
           <span class="hud-label" data-i18n="hud.score">Score</span>
           <output id="hud-score" class="hud-value" aria-live="off">0</output>
@@ -111,10 +117,17 @@
       </ul>
       <h3 class="visually-hidden" data-i18n="hud.powers">Power-ups</h3>
       <ul class="powers">
-        <li class="power" id="power-starPower" data-status="ready" hidden>
+        <li class="power" id="power-freeze" data-hud="dial" data-dial="green" data-status="active" hidden>
+          <img src="./assets/images/design/collectable-green-star-B7rq9tuo.svg" data-hud-icon="hud-player-freeze.svg" alt="" width="24" height="24">
+          <span data-i18n="hud.freeze">Freeze</span>
+          <span class="power-status"></span>
+          <span class="power-seconds" aria-hidden="true"></span>
+        </li>
+        <li class="power" id="power-starPower" data-hud="dial" data-dial="blue" data-status="ready" hidden>
           <img src="./assets/images/branding/hud-player-star-power-B-a595Oj.svg" data-hud-icon="hud-player-star-power.svg" alt="" width="24" height="24">
           <span data-i18n="hud.starPower">Star Power</span>
           <span class="power-status"></span>
+          <span class="power-seconds" aria-hidden="true"></span>
         </li>
         <li class="power" id="power-radar" data-hud="radar" data-status="locked">
           <img src="./assets/images/branding/hud-player-radar-DWD1y9XO.svg" data-hud-icon="hud-player-radar.svg" alt="" width="24" height="24">
