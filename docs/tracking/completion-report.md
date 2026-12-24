@@ -59,8 +59,9 @@ command.
   computer whose processor other programs kept at 100 %. Two runs before it
   failed on one drawing test that played seven levels within 5 s. It is now one
   test per level with the same checks. No limit was raised.
-- **Bundle size:** the main script is 497 kB; with accounts it is 547 kB, so that build shows Vite's size notice. The next large feature
-  should be loaded on demand.
+- **Bundle size:** the main script is 497 kB; with accounts it is 547 kB, so
+  that build shows Vite's size notice. The next large feature should be loaded
+  on demand.
 - **Visual review by the agent:** Futuristic HUD, dialogs and gameplay at 1280,
   768, 390 and 320 px, with Modern and Retro checked for side effects. Touch
   play and the folded windows in all styles at 844 x 390, 667 x 375, 390 x 844,
