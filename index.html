@@ -26,7 +26,7 @@
     <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-D4m5gvD4.webp">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-DiRqQnii.js"></script>
+    <script type="module" crossorigin src="./js/main-CCejfaR4.js"></script>
     <link rel="stylesheet" crossorigin href="./css/main-_KWI-OXk.css">
   </head>
   <body>
@@ -233,7 +233,15 @@
 
     <dialog id="dlg-intro" class="modal" aria-labelledby="intro-title">
       <form method="dialog" class="modal-body" id="intro-form">
-        <h2 id="intro-title" data-i18n="intro.heading">Ready, pilot?</h2>
+        <div class="intro-head">
+          <h2 id="intro-title" data-i18n="intro.heading">Ready, pilot?</h2>
+          <div class="intro-account-buttons">
+            <button type="button" class="button icon-action" id="intro-profile" hidden data-icon="profile"><span class="button-label" data-i18n="auth.profile">Profile</span></button>
+            <button type="button" class="button icon-action" id="intro-register" hidden data-icon="register"><span class="button-label" data-i18n="login.signup">Sign up</span></button>
+            <button type="button" class="button icon-action" id="intro-signin" hidden data-icon="log-in"><span class="button-label" data-i18n="auth.signin">Sign in</span></button>
+            <button type="button" class="button icon-action" id="intro-signout" hidden data-icon="log-out"><span class="button-label" data-i18n="auth.signout">Sign out</span></button>
+          </div>
+        </div>
         <p itemprop="description" data-i18n="intro.body">Collect 10 Gold Stars to clear each level. Every 15th level is a boss. Beat a boss to unlock a power-up.</p>
         <h3 class="level-map-heading" id="level-map-h" data-i18n="map.heading">Campaign map</h3>
         <ol class="level-map" id="level-map"></ol>
@@ -248,34 +256,33 @@
           <label for="intro-assist" data-i18n="intro.assist">Assist mode (slower game, 2 extra lives, separate boards)</label>
         </p>
         <p class="note" data-i18n="intro.public">Names and scores on the shared leaderboard are public.</p>
-        <div class="intro-top-row">
-          <p class="account-bar intro-account-bar" id="intro-account-bar" hidden>
-            <span id="intro-account" class="intro-account-label"></span>
-          </p>
-          <button type="button" class="button icon-action" id="intro-profile" hidden data-icon="profile"><span class="button-label" data-i18n="auth.profile">Profile</span></button>
-          <button type="button" class="button icon-action" id="intro-hangar" data-icon="hangar"><span class="button-label" data-i18n="intro.hangar">Hangar</span></button>
-          <button type="button" class="button icon-action" id="intro-signin" hidden data-icon="log-in"><span class="button-label" data-i18n="auth.signin">Sign in</span></button>
-          <button type="button" class="button icon-action" id="intro-signout" hidden data-icon="log-out"><span class="button-label" data-i18n="auth.signout">Sign out</span></button>
-        </div>
-        <div class="intro-endless-actions">
-          <button type="submit" value="endless" class="button icon-action" id="intro-endless" hidden data-icon="survival"><span class="button-label" data-i18n="intro.endless">Start Endless</span></button>
-          <button type="button" class="button icon-action" id="intro-new-endless" hidden data-icon="reset"><span class="button-label" data-i18n="intro.newEndless">New Endless run</span></button>
-        </div>
-        <button type="submit" value="campaign" class="button icon-action button-primary intro-campaign-button" id="intro-start" data-icon="campaign"><span class="button-label" data-i18n="intro.start">Start campaign</span></button>
-        <div class="modal-actions" id="intro-saves" hidden>
-          <button type="submit" value="auto-campaign" class="button icon-action" id="intro-continue-campaign" hidden data-icon="continue"><span class="button-label" data-i18n="saves.continueCampaignShort">Continue campaign</span></button>
-          <button type="submit" value="auto-endless" class="button icon-action" id="intro-continue-endless" hidden data-icon="continue"><span class="button-label" data-i18n="saves.continueEndlessShort">Continue Endless</span></button>
-          <button type="button" class="button icon-action" id="intro-load" hidden data-icon="load-game"><span class="button-label" data-i18n="slots.loadButton">Load game</span></button>
-        </div>
-        <p class="form-error" id="intro-saves-error" role="alert"></p>
-        <div class="intro-tool-row">
-          <button type="button" class="button icon-action" id="intro-settings" data-icon="game-settings"><span class="button-label" data-i18n="intro.settings">Settings</span></button>
-          <button type="button" class="button icon-action" id="intro-staff" hidden data-icon="admin-settings"><span class="button-label" data-i18n="staff.open">Staff tools</span></button>
-        </div>
-        <div class="intro-reference-row">
-          <button type="button" class="button icon-action" id="intro-rules" data-icon="game-tips"><span class="button-label" data-i18n="intro.rules">How to play</span></button>
-          <a class="button icon-action" href="manual.html" target="_blank" rel="noopener" data-i18n-href="link.manual" data-icon="game-manual"><span class="button-label" data-i18n="intro.manual">Full manual</span></a>
-          <button type="button" class="button icon-action" id="intro-scores" data-icon="high-scores"><span class="button-label" data-i18n="intro.scores">High scores</span></button>
+        <p class="account-bar intro-account-bar" id="intro-account-bar" hidden>
+          <span id="intro-account" class="intro-account-label"></span>
+        </p>
+        <div class="intro-actions">
+          <div class="intro-modes">
+            <button type="submit" value="campaign" class="button icon-action button-primary" id="intro-start" data-icon="campaign"><span class="button-label" data-i18n="intro.start">Start campaign</span></button>
+            <button type="submit" value="endless" class="button icon-action" id="intro-endless" hidden data-icon="survival"><span class="button-label" data-i18n="intro.endless">Start Endless</span></button>
+            <button type="button" class="button icon-action" id="intro-new-endless" hidden data-icon="reset"><span class="button-label" data-i18n="intro.newEndless">New Endless run</span></button>
+            <div class="intro-saves" id="intro-saves" hidden>
+              <button type="submit" value="auto-campaign" class="button icon-action" id="intro-continue-campaign" hidden data-icon="continue"><span class="button-label" data-i18n="saves.continueCampaignShort">Continue campaign</span></button>
+              <button type="submit" value="auto-endless" class="button icon-action" id="intro-continue-endless" hidden data-icon="continue"><span class="button-label" data-i18n="saves.continueEndlessShort">Continue Endless</span></button>
+              <button type="button" class="button icon-action" id="intro-load" hidden data-icon="load-game"><span class="button-label" data-i18n="slots.loadButton">Load game</span></button>
+            </div>
+          </div>
+          <p class="form-error" id="intro-saves-error" role="alert"></p>
+          <div class="intro-tools">
+            <div class="intro-tool-row">
+              <button type="button" class="button icon-action" id="intro-settings" data-icon="game-settings"><span class="button-label" data-i18n="intro.settings">Settings</span></button>
+              <button type="button" class="button icon-action" id="intro-staff" hidden data-icon="admin-settings"><span class="button-label" data-i18n="staff.open">Staff tools</span></button>
+              <button type="button" class="button icon-action" id="intro-hangar" data-icon="hangar"><span class="button-label" data-i18n="intro.hangar">Hangar</span></button>
+            </div>
+            <div class="intro-reference-row">
+              <button type="button" class="button icon-action" id="intro-rules" data-icon="game-tips"><span class="button-label" data-i18n="intro.rules">How to play</span></button>
+              <a class="button icon-action" href="manual.html" target="_blank" rel="noopener" data-i18n-href="link.manual" data-icon="game-manual"><span class="button-label" data-i18n="intro.manual">Full manual</span></a>
+              <button type="button" class="button icon-action" id="intro-scores" data-icon="high-scores"><span class="button-label" data-i18n="intro.scores">High scores</span></button>
+            </div>
+          </div>
         </div>
       </form>
     </dialog>
@@ -563,10 +570,25 @@
         <div class="profile-head">
           <span class="profile-avatar" id="profile-avatar"></span>
           <div>
-            <h2 id="profile-title">Profile</h2>
+            <div class="profile-name">
+              <span class="rank-icon" id="profile-rank" data-rank="rookie" aria-hidden="true"><canvas class="rank-sign" id="profile-rank-sign"></canvas></span>
+              <h2 id="profile-title">Profile</h2>
+            </div>
             <p class="note" id="profile-meta"></p>
           </div>
+        </div>
+
+        <div class="profile-look">
           <button type="button" class="button icon-action" id="profile-hangar" data-icon="hangar"><span class="button-label" data-i18n="intro.hangar">Hangar</span></button>
+          <p class="field">
+            <label class="visually-hidden" for="profile-style" data-i18n="settings.style">Style</label>
+            <select id="profile-style" name="visualStyle" autocomplete="off" aria-describedby="profile-style-lock">
+              <option value="retro" data-i18n="settings.style.retro">Retro 8-bit</option>
+              <option value="modern" data-i18n="settings.style.modern">Modern 2D</option>
+              <option value="futuristic" data-i18n="settings.style.futuristic">Futuristic 3D</option>
+            </select>
+            <small id="profile-style-lock" data-i18n="settings.style.lockedFuturistic">Unlocks as an Ace: clear the campaign while signed in</small>
+          </p>
         </div>
 
         <section class="stats-panel" aria-labelledby="stats-title">
@@ -577,29 +599,29 @@
           <h3 data-i18n="stats.badgesHeading">Achievements</h3>
           <p class="note" data-i18n="stats.badgesNote">Choose up to 3 earned badges to show on your profile.</p>
           <ul class="badge-list" id="stats-badges"></ul>
+          <button type="button" class="button badge-toggle" id="stats-badges-toggle" hidden>Show all achievements</button>
           <p class="form-error" id="stats-badges-error" role="status"></p>
         </section>
 
         <form class="auth-form" id="profile-form">
           <h3 data-i18n="profile.details">Pilot details</h3>
-          <p class="field">
-            <label for="profile-nickname" data-i18n="setup.nickname">Nickname</label>
-            <input id="profile-nickname" name="nickname" type="text" required minlength="3" maxlength="12" autocomplete="off" spellcheck="false" aria-describedby="profile-nickname-hint">
-            <small id="profile-nickname-hint"></small>
-          </p>
-          <p class="field">
-            <button type="button" class="button icon-action" id="profile-reroll" data-icon="reset"><span class="button-label" data-i18n="profile.reroll">New avatar</span></button>
-          </p>
+          <div class="profile-pilot">
+            <p class="field">
+              <label for="profile-nickname" data-i18n="setup.nickname">Nickname</label>
+              <input id="profile-nickname" name="nickname" type="text" required minlength="3" maxlength="12" autocomplete="off" spellcheck="false" aria-describedby="profile-nickname-hint">
+              <small id="profile-nickname-hint"></small>
+            </p>
+            <div class="field" role="group" aria-labelledby="profile-avatar-label">
+              <span id="profile-avatar-label" data-i18n="profile.avatar">Avatar</span>
+              <div class="profile-avatar-pick">
+                <span class="profile-avatar" id="profile-avatar-new"></span>
+                <button type="button" class="button icon-action label-beside" id="profile-reroll" data-icon="reset"><span class="button-label" data-i18n="profile.reroll">New avatar</span></button>
+              </div>
+            </div>
+          </div>
           <p class="field">
             <label for="profile-country" data-i18n="profile.country">Country</label>
             <select id="profile-country" name="country" autocomplete="country-name"></select>
-          </p>
-          <p class="field">
-            <label for="profile-locale" data-i18n="profile.locale">Email language</label>
-            <select id="profile-locale" name="locale" autocomplete="off">
-              <option value="en" lang="en">English</option>
-              <option value="hr" lang="hr">Hrvatski</option>
-            </select>
           </p>
           <p class="field field-check">
             <input id="profile-public" name="public" type="checkbox">
@@ -649,12 +671,12 @@
         </form>
 
         <section class="auth-form" aria-labelledby="devices-title">
-          <h3 id="devices-title" data-i18n="profile.devices">Signed-in devices</h3>
+          <div class="section-head">
+            <h3 id="devices-title" data-i18n="profile.devices">Signed-in devices</h3>
+            <button type="button" class="button icon-action label-beside" id="profile-signout-all" data-icon="log-out"><span class="button-label" data-i18n="profile.signOutAll">Sign out everywhere</span></button>
+          </div>
           <ul class="session-list" id="profile-sessions"></ul>
           <p class="form-error" id="devices-error" role="alert"></p>
-          <div class="modal-actions">
-            <button type="button" class="button icon-action" id="profile-signout-all" data-icon="log-out"><span class="button-label" data-i18n="profile.signOutAll">Sign out everywhere</span></button>
-          </div>
         </section>
 
         <section class="auth-form" aria-labelledby="data-title">
@@ -708,6 +730,22 @@
         </section>
 
         <div id="staff-tools" hidden>
+          <fieldset class="admin-tools" data-admin id="set-admin">
+            <legend data-i18n="admin.legend">Admin test run (never ranked or saved)</legend>
+            <p class="field field-check">
+              <input id="set-admin-indestructible" name="indestructible" type="checkbox">
+              <label for="set-admin-indestructible" data-i18n="admin.indestructible">Indestructible: a permanent shield</label>
+            </p>
+            <p class="field field-check">
+              <input id="set-admin-warp" name="warp" type="checkbox">
+              <label for="set-admin-warp" data-i18n="admin.warp">Warp: press the warp key in a run and type a level to jump there</label>
+            </p>
+            <p class="field field-check">
+              <input id="set-admin-ram" name="killerRam" type="checkbox">
+              <label for="set-admin-ram" data-i18n="admin.killerRam">Killer Ram: ramming an enemy or a boss destroys it</label>
+            </p>
+            <p class="note" data-i18n="admin.nextRun">Changes apply from the next run.</p>
+          </fieldset>
           <form class="auth-form" id="staff-search-form" role="search">
             <h3 data-i18n="staff.users">Players</h3>
             <p class="field">
@@ -949,42 +987,9 @@
           <input id="set-single" name="single" type="checkbox">
           <label for="set-single" data-i18n="settings.singleKey">Single-key shortcuts</label>
         </p>
-        <fieldset class="style-choice" id="set-style">
-          <legend data-i18n="settings.style">Style</legend>
-          <p class="field field-check">
-            <input id="set-style-retro" name="visualStyle" type="radio" value="retro">
-            <label for="set-style-retro" data-i18n="settings.style.retro">Retro 8-bit</label>
-          </p>
-          <p class="field field-check">
-            <input id="set-style-modern" name="visualStyle" type="radio" value="modern" aria-describedby="set-style-modern-lock">
-            <label for="set-style-modern" data-i18n="settings.style.modern">Modern 2D</label>
-            <small id="set-style-modern-lock" class="style-lock" data-i18n="settings.style.lockedModern">Unlocks with a Pilot account: sign up for free</small>
-          </p>
-          <p class="field field-check">
-            <input id="set-style-futuristic" name="visualStyle" type="radio" value="futuristic" aria-describedby="set-style-futuristic-lock">
-            <label for="set-style-futuristic" data-i18n="settings.style.futuristic">Futuristic 3D</label>
-            <small id="set-style-futuristic-lock" class="style-lock" data-i18n="settings.style.lockedFuturistic">Unlocks as an Ace: clear the campaign while signed in</small>
-          </p>
-          <p class="note" data-i18n="settings.style.note">A style changes only how the game looks, never how it plays.</p>
-        </fieldset>
-        <fieldset class="admin-tools" id="set-admin" hidden>
-          <legend data-i18n="admin.legend">Admin test run (never ranked or saved)</legend>
-          <p class="field field-check">
-            <input id="set-admin-indestructible" name="indestructible" type="checkbox">
-            <label for="set-admin-indestructible" data-i18n="admin.indestructible">Indestructible: a permanent shield</label>
-          </p>
-          <p class="field field-check">
-            <input id="set-admin-warp" name="warp" type="checkbox">
-            <label for="set-admin-warp" data-i18n="admin.warp">Warp: press the warp key in a run and type a level to jump there</label>
-          </p>
-          <p class="field field-check">
-            <input id="set-admin-ram" name="killerRam" type="checkbox">
-            <label for="set-admin-ram" data-i18n="admin.killerRam">Killer Ram: ramming an enemy or a boss destroys it</label>
-          </p>
-          <p class="note" data-i18n="admin.nextRun">Changes apply from the next run.</p>
-        </fieldset>
         <fieldset class="keys">
           <legend data-i18n="settings.keys">Key bindings</legend>
+          <button type="button" class="button icon-action label-beside" id="keys-reset" data-icon="reset"><span class="button-label" data-i18n="settings.reset">Reset keys</span></button>
           <div class="keys-scroll">
           <table class="keys-table">
             <thead>
@@ -997,7 +1002,6 @@
             <tbody id="keys-body"></tbody>
           </table>
           </div>
-          <button type="button" class="button icon-action" id="keys-reset" data-icon="reset"><span class="button-label" data-i18n="settings.reset">Reset keys</span></button>
         </fieldset>
       </form>
       <button type="submit" form="settings-form" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
