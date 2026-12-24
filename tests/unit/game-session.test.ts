@@ -65,6 +65,15 @@ describe('ranked runs', () => {
     expect(pending()).toBe(0);
   });
 
+  it('does not record the campaign as won after an Endless run an admin opened', async () => {
+    const { s, storage } = session();
+    await s.start({ ...START, mode: 'endless' });
+    expect(worldOf(s).run.unlocks.has('endless')).toBe(true);
+    gameOver(s);
+    await s.finish(false);
+    expect(loadMeta(storage).endlessUnlocked).toBe(false);
+  });
+
   it('reports a token with the ticket of its run', async () => {
     const { s, log } = session();
     await s.start({ ...START, tokens: { save: 0, load: 0 } });

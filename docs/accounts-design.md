@@ -152,6 +152,10 @@ Notes:
   (ramming an enemy or a boss destroys it). Any of them makes a practice
   run: never ranked, never saved, never counted in statistics. Only
   accounts with the `devTools` right see these options and the warp key.
+- **All modes** (v0.63.2): the start screen offers an account with the
+  `devTools` right every game mode, whatever its progress. The right
+  does not unlock Endless in the saved progress. An Endless run on its
+  own no longer does so either: only a campaign run earns it.
 - **Banned** accounts can still play as Tourists in their browser but
   cannot sign in; their scores are hidden.
 - **Styles** (v0.47.0, decisions D-01 and D-14): Retro 8-bit is open

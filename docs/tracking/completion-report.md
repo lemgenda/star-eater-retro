@@ -1,7 +1,7 @@
 # Completion Report
 
 The state of the project on the way to a production release: milestones,
-evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.63.1.
+evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.63.2.
 
 This report sums up. The open work itself is listed in
 `docs/implementation-plan.md`, and the style contract is in
@@ -40,7 +40,7 @@ support one.
   beams and hazards (29 VFX files are not used), and a matching sandbox HUD.
 - **All styles:** the state matrix of game against sandbox is not complete.
 
-## 3. Validation evidence for v0.63.1
+## 3. Validation evidence for v0.63.2
 
 Run on 2026-12-24 on Windows, gate by gate and not as one `validate:all`
 command.
@@ -49,7 +49,7 @@ command.
 | -------------------------------------- | ----------------------------------- |
 | `npm audit`                            | 0 vulnerabilities                   |
 | Types, ESLint, knip, stylelint, HTML   | No errors, no warnings              |
-| `test:coverage`                        | 1,455 passed; 92.93 % lines         |
+| `test:coverage`                        | 1,458 passed; 92.92 % lines         |
 | `lint:md`                              | No issues                           |
 | `build`                                | No warnings                         |
 | `validate:w3c`                         | No errors                           |

@@ -295,7 +295,8 @@ export class GameSession {
     updateMeta(this.#storage, {
       level: finished.level,
       bosses: finished.bosses,
-      endless: victory || (world?.run.unlocks.has('endless') ?? false),
+      // An Endless run holds every unlock from the start, also when an admin opened it: only a campaign run earns it.
+      endless: victory || (finished.mode === 'campaign' && (world?.run.unlocks.has('endless') ?? false)),
     });
     const outcome = await this.#leaderboard.finishRun(this.#ticket, finished);
     this.#ticket = null;

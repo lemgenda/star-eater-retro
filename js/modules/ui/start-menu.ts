@@ -1,35 +1,11 @@
 /**
- * The start screen as a question: which run? Closing it without a choice shows
- * the empty arena with one button that opens it again.
+ * The start screen as a question: which run? It has no close button. A browser
+ * may still close a dialog on a second Escape, so an empty answer asks again.
  */
-import { byId } from './dom.ts';
 
-export class StartMenu {
-  readonly #reopen = byId('open-menu', HTMLButtonElement);
-  readonly #ask: () => Promise<string>;
-
-  /** `ask` shows the start screen and resolves with its return value, empty when it was closed. */
-  constructor(ask: () => Promise<string>) {
-    this.#ask = ask;
-  }
-
-  async choose(): Promise<string> {
-    let choice = await this.#ask();
-    while (choice === '') {
-      await this.#reopened();
-      choice = await this.#ask();
-    }
-    return choice;
-  }
-
-  #reopened(): Promise<void> {
-    this.#reopen.hidden = false;
-    this.#reopen.focus();
-    return new Promise((resolve) => {
-      this.#reopen.addEventListener('click', () => {
-        this.#reopen.hidden = true;
-        resolve();
-      }, { once: true });
-    });
-  }
+/** `ask` shows the start screen and resolves with its return value, empty when it was closed. */
+export async function chooseRun(ask: () => Promise<string>): Promise<string> {
+  let choice = await ask();
+  while (choice === '') choice = await ask();
+  return choice;
 }

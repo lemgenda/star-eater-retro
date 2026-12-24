@@ -67,6 +67,10 @@ The owner wants the same HUD work as in Futuristic, for Campaign and Endless.
 - [x] Endless mission in the gauge row; the next mini-boss hides if it does not
       fit.
 - [x] Phones and tablets: a run plays in landscape on the whole screen.
+- [x] Admin accounts can always start every mode (v0.63.2).
+- [x] The start screen has no close button (v0.63.2).
+- [ ] New layout of the main screen, Profile, Settings and Staff tools. The owner
+      has the preview of 2026-12-24 and has not confirmed it yet.
 - [ ] Try landscape play on a real iPhone, iPad and Android phone.
 - [ ] The owner accepts both HUDs.
 

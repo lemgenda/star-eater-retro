@@ -36,6 +36,39 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.63.2] - 2026-12-24
+
+#### Features & Architecture (v0.63.2)
+
+- **[FEAT] Accounts: Every Mode for Admins**
+  (`js/modules/endless/endless-access.ts`, `js/main.ts`)
+  - **Mechanism**: the start screen offers Endless to an account with the
+    `devTools` right, also when its campaign is not won. The buttons follow each
+    sign-in and sign-out.
+  - **Control Planes**: the `devTools` right in `shared/accounts-contract.ts`.
+  - **Invariants & Config**: the right does not change saved progress. Admin runs
+    without test options are ranked like any other run.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Start Screen Without a Close Button** (`index.html`,
+  `js/modules/ui/start-menu.ts`)
+  - **Mechanism**: the start screen is left by choosing a run. The button that
+    opened it again from the empty arena is gone with it.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: a browser may close a dialog on a second Escape, so
+    an empty answer shows the start screen again.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Fixes (v0.63.2)
+
+- **[PATHOLOGY-NEW] Endless Run Recorded the Campaign as Won**
+  - **Symptom**: finishing an Endless run set `endlessUnlocked` in the saved
+    progress, also for an account that had not won the campaign.
+  - **Root Cause**: an Endless world holds every unlock from its start, and
+    `finish` read the unlock from the world. This was harmless while only players
+    with the unlock could start Endless.
+  - **Remediation**: only a campaign run records the unlock.
+  - **Verification**: `tests/unit/game-session.test.ts`.
+
 ### [v0.63.1] - 2026-12-24
 
 #### Features & Architecture (v0.63.1)

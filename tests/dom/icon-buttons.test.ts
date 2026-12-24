@@ -8,11 +8,11 @@ import { byId } from '../../js/modules/ui/dom.ts';
 import { wireModalClose } from '../../js/modules/ui/modal-close.ts';
 import { FRAME, paintRetroIcons } from '../../js/modules/ui/retro-icon-buttons.ts';
 import { RETRO_ICON_SIZE, RETRO_ICONS } from '../../js/modules/ui/retro-icons.ts';
-import { StartMenu } from '../../js/modules/ui/start-menu.ts';
+import { chooseRun } from '../../js/modules/ui/start-menu.ts';
 import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
 
 /** A dialog that asks for a decision and offers no way round it. */
-const WITHOUT_CLOSE = ['dlg-perk', 'dlg-error'];
+const WITHOUT_CLOSE = ['dlg-intro', 'dlg-perk', 'dlg-error'];
 
 beforeEach(() => {
   loadIndexHtml();
@@ -99,15 +99,10 @@ describe('dialog close button', () => {
 });
 
 describe('start screen', () => {
-  it('waits behind its reopen button after it was closed without a choice', async () => {
+  it('asks again when it was closed without a choice', async () => {
     const answers = ['', 'campaign'];
-    const ask = vi.fn(() => Promise.resolve(answers.shift() ?? ''));
-    const reopen = byId('open-menu', HTMLButtonElement);
-    const choice = new StartMenu(ask).choose();
-    await vi.waitFor(() => { expect(reopen.hidden).toBe(false); });
-    expect(ask).toHaveBeenCalledTimes(1);
-    reopen.click();
-    expect(await choice).toBe('campaign');
-    expect(reopen.hidden).toBe(true);
+    const ask = vi.fn(() => Promise.resolve(answers.shift() ?? 'none'));
+    expect(await chooseRun(ask)).toBe('campaign');
+    expect(ask).toHaveBeenCalledTimes(2);
   });
 });

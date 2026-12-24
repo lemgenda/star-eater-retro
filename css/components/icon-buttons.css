@@ -143,13 +143,6 @@ body:not([data-style="futuristic"]) .modal:has(> .modal-close)::before {
   content: "";
 }
 
-.open-menu {
-  position: absolute;
-  z-index: 3;
-  inset: 0;
-  margin: auto;
-}
-
 /* Rows of icon buttons */
 .modal-actions:has(> .icon-action),
 .modal-links:has(> .icon-action) {
