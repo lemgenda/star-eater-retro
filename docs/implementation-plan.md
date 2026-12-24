@@ -53,8 +53,8 @@ The only list of open work, from v0.62.0 to the production release. Written on
       bonus perk; finishing the campaign earns it (v0.67.0).
 - [x] Survival needs an account: a guest is asked to register, and the Worker
       refuses the run (v0.67.0). Deploy the Worker and the game together.
-- [ ] The live site accepts a Survival score. The board was empty on
-      2026-12-24.
+- [x] The live site accepts a Survival score: the owner played a run and saw it
+      saved (2026-12-24).
 - [x] Owner looks at the new Survival HUD: accepted on 2026-12-24.
 
 **Done when** the live site runs v0.62.0 and accepts a Survival score.
@@ -82,11 +82,13 @@ The owner wants the same HUD work as in Futuristic, for Campaign and Survival.
       least 11 px, notices are slim and mute is in the pause dialog.
 - [x] Phones (v0.65.0): game modes first on the start screen, folded campaign
       map and Profile, touch settings, vibration and install as an app.
-- [ ] Try landscape play, the touch controls, vibration and the installed app on
-      a real iPhone, iPad and Android phone.
+- [x] The owner played on a real iPhone and Android phone: looks right
+      (2026-12-24).
+- [ ] Try it on a real iPad, and try vibration and the installed app.
 - [x] The owner accepts the phone controls and the HUD on phones (2026-12-24).
-- [ ] The owner accepts both HUDs. Survival is accepted (2026-12-24); Campaign
-      in Modern and Retro on a desktop is open.
+- [x] The owner accepts both HUDs: Survival, and Campaign in Modern and Retro on
+      a desktop (2026-12-24).
+- [x] The Modern ship points where it flies (v0.69.1).
 
 **Done when** the owner accepts both HUDs and no size scrolls sideways.
 

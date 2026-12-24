@@ -36,6 +36,20 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.69.1] - 2026-12-24
+
+#### Bug Fixes & Pathologies (v0.69.1)
+
+- **[PATHOLOGY-NEW] Modern Ship Points 90 Degrees off Its Flight**
+  - **Symptom**: in Modern, the standard ship and the Santa ship pointed a
+    quarter turn away from the direction of flight and from the engine flame.
+  - **Root Cause**: `js/modules/render/player-painter.ts` turns the canvas so
+    that the nose lies on +x, but the art of both hulls points up and was drawn
+    without a turn. The sandbox already added it.
+  - **Remediation**: `drawNoseUp()` turns the art of both hulls by 90 degrees.
+  - **Verification**: `tests/dom/player-painter.test.ts` (`PlayerPainter Modern
+    hull direction`) checks both hulls in four directions.
+
 ### [v0.69.0] - 2026-12-24
 
 #### Features & Architecture (v0.69.0)

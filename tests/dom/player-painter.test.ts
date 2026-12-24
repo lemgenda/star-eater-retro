@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS } from '../../shared/ship-designs.ts';
 import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
 import { buildModernShipSvg } from '../../shared/modern-ship-svg.ts';
@@ -53,6 +53,43 @@ describe('PlayerPainter hull outline', () => {
   });
 });
 
+
+describe('PlayerPainter Modern hull direction', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  // The art of both hulls points up; ship space points along +x.
+  it.each(['white', 'santa'] as const)('turns the nose of the %s hull along the flight direction', (futuristicDesign) => {
+    vi.useFakeTimers({ now: new Date(2026, 11, 24), toFake: ['Date'] });
+    vi.stubGlobal('Image', class { complete = true; naturalWidth = 120; decoding = ''; src = ''; });
+    installCanvas();
+    const painter = new PlayerPainter(new LoadedSprites(), new Exhaust(), () => ({ hull: '#dcc300', decal: null, futuristicDesign, ...STANDARD_WEAPONS }));
+    const world = newWorld();
+    const ctx = document.createElement('canvas').getContext('2d');
+    if (ctx === null) throw new Error('no context');
+    let angle = 0;
+    const saved: number[] = [];
+    const drawn: number[] = [];
+    const turns: Partial<CanvasRenderingContext2D> = {
+      save: () => { saved.push(angle); },
+      restore: () => { angle = saved.pop() ?? 0; },
+      rotate: (by) => { angle += by; },
+      drawImage: (image: CanvasImageSource) => {
+        if (image instanceof Image) drawn.push(angle);
+      },
+    };
+    const tracked = new Proxy(ctx, { get: (target, key): unknown => Reflect.get(key in turns ? turns : target, key) });
+    for (const facing of [0, Math.PI / 2, Math.PI, -Math.PI / 6]) {
+      drawn.length = 0;
+      world.player.facing = facing;
+      painter.draw({ ctx: tracked, time: 0, reducedMotion: false }, world, world.player.pos, false);
+      expect(drawn).toHaveLength(1);
+      expect(drawn[0]).toBeCloseTo(facing + Math.PI / 2);
+    }
+  });
+});
 
 describe('PlayerPainter Modern SVG hull loading', () => {
   it('uses the fallback only while the cached recolourable SVG image is loading', () => {
