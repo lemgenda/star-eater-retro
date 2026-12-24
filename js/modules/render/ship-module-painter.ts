@@ -1,6 +1,6 @@
 /**
  * Placeholder art for the ship layers that today's sprites do not draw
- * (spec 20.6, prompt pack Stage 7): engine glow, engine, beam weapon,
+ * (spec 20.6, Stage 7): engine glow, engine, beam weapon,
  * projectile weapon and shield, built from simple shapes so the layer
  * system can be seen and tested before each style's ship art exists.
  * Everything here draws in ship space: the caller has translated to the

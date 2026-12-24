@@ -1,5 +1,5 @@
 /**
- * The presentation styles (docs/modular-ship-prompt-pack.md, Part II):
+ * The presentation styles (docs/architecture/style-contract.md, Section 1):
  * one game, three looks. IDs stay stable for profile and rights contracts;
  * the sandbox-authored appearance file supplies the default style.
  */

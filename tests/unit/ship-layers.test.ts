@@ -1,5 +1,5 @@
 /**
- * The modular ship layer model (spec 20.6, prompt pack Stage 7): variations
+ * The modular ship layer model (spec 20.6, Stage 7): variations
  * from levels and ranks, mount modules from milestones, tints per layer,
  * draw order, run reset and the campaign's base layers.
  */

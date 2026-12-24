@@ -1,0 +1,247 @@
+# Implementation Plan
+
+The only list of open work, from v0.62.0 to the production release. Written on
+2026-12-24. It replaces the completion checklist and the project handover.
+
+- **How a style must look, and what may not change:**
+  `docs/architecture/style-contract.md`.
+- **Test results and release readiness:** `docs/tracking/completion-report.md`.
+- **Game rules and numbers:** `docs/game-design-spec.md`.
+
+## 1. Rules for this plan
+
+1. Work through the phases in order. Finish and verify one phase before starting
+   the next. Phase 10 belongs to the owner and runs beside the others.
+2. A box is ticked only when the work is built, tested and, where something is
+   visible, looked at in the running game. A merged pull request alone does not
+   tick a box.
+3. One branch and one pull request per coherent change. The owner merges and
+   deploys.
+4. If the specification is silent, the question goes to Phase 10. No rule or
+   number is invented.
+5. Update this file in the pull request that does the work. Test results and
+   asset counts belong in the completion report and `docs/assets/README.md`.
+
+| Phase | Subject                             | Old item   | State       |
+| ----- | ----------------------------------- | ---------- | ----------- |
+| 0     | Endless missions and Futuristic HUD | A1         | Merged      |
+| 1     | Modern and Retro HUD                | A1, P2     | Next        |
+| 2     | Futuristic effects and art          | A1, F-4/5  | In progress |
+| 3     | Modern in SVG and CSS               | A1, M-1/5  | Open        |
+| 4     | Sandbox parity, close A1            | A1         | Open        |
+| 5     | Ship parts, weapons and loading     | A2 to A6   | Partly done |
+| 6     | Visual review of the game           | A7, P2     | Not started |
+| 7     | Loading and cache on the live site  | A8         | Partly done |
+| 8     | Saving and importing ship settings  | B          | Partly done |
+| 9     | Sandbox and staff tools             | P3         | Open        |
+| 10    | Owner decisions and licences        | P5         | Open        |
+| 11    | Release                             | P4         | Open        |
+
+## 2. Phases
+
+### Phase 0. Endless missions and Futuristic HUD (v0.62.0)
+
+- [x] Five Endless missions with progress, target picture and notices.
+- [x] Futuristic Endless HUD to the owner's drawing of 2026-12-24.
+- [x] Every boss is rewarded when it falls, also in a group.
+- [x] Owner merged the pull request on 2026-12-24.
+- [ ] Owner deploys the Worker and the game together, because the limits for
+      plausible scores change.
+- [ ] Owner looks at the new Endless HUD.
+
+**Done when** the live site runs v0.62.0 and accepts an Endless score.
+
+### Phase 1. Modern and Retro HUD (v0.63.0)
+
+The owner wants the same HUD work as in Futuristic, for Campaign and Endless.
+
+- [ ] Modern: name tag with rank, mode icon, round gauges, star countdowns and
+      mission row as clean SVG and CSS, in solid colours.
+- [ ] Retro: the same parts as pixel art on the canvas.
+- [ ] Keep the text for screen readers and the keyboard controls in the page.
+- [ ] Look at both at 1920, 1280, 768, 390 and 320 px and in phone landscape.
+- [ ] Show the owner pictures of both before the work is finished.
+
+**Done when** the owner accepts both HUDs and no size scrolls sideways.
+
+### Phase 2. Futuristic effects and art
+
+29 effect files are not in use: beams, explosions, ion bursts and projectiles in
+the shared folder, and files in the boss, enemy, player and Santa folders.
+
+- [ ] Look at every unused effect sheet at full size, and record its order of
+      frames, its speed and its use.
+- [ ] Boss beams, hazards and boss effects, with tests for start, hit and end.
+- [ ] Decide which remaining player and Santa effects replace drawn ones, and
+      which files are not needed.
+- [ ] Rename `vfx_beam.webp.webp` in `ships/player/vfx/`, with its references.
+- [ ] Shield, Ion Pulse, beam start and hit: add art only where the output shows
+      a gap.
+- [ ] Check that enemies and collectables stand out from the dark background.
+- [ ] Set the right manifest status for the loaded background tiles, and check
+      that their edges meet.
+- [ ] Draw the Futuristic files in use within the 15 MiB budget.
+
+**Done when** every Futuristic file is in use, or listed as not needed with a
+reason.
+
+### Phase 3. Modern in SVG and CSS
+
+The contract asks for SVG or CSS objects and HTML/CSS effects. Projectiles and
+collectables have SVG icons since v0.60.0 but are drawn into the canvas.
+
+- [ ] Measure how many moving SVG or CSS objects the game can show at 60 frames
+      a second, before the renderer is changed.
+- [ ] Ship modules, with ten steps each.
+- [ ] Enemies and bosses.
+- [ ] Projectiles, collectables and beams.
+- [ ] Remaining effects, including explosions.
+- [ ] Boss wrecks without the raster picture that `modern-effects-layer.ts`
+      makes with `toDataURL()`.
+- [ ] Achievement badges.
+- [ ] A test that no Modern image outside the approved background is loaded.
+- [ ] Keep the purple wave and the boss glow exactly as they are.
+
+**Done when** Modern meets the contract, or the owner accepts a listed
+deviation.
+
+### Phase 4. Sandbox parity, close A1
+
+- [ ] Sandbox HUD for Retro (canvas), Modern (SVG and CSS) and Futuristic
+      (prepared images).
+- [ ] Game and sandbox compared, state by state, in all three styles: start and
+      progress, movement and thrust, shield, weapons, damage and effects, style
+      change, loading and fallback.
+- [ ] Every difference fixed with a test, or accepted by the owner.
+
+**Done when** the comparison has no empty cell. Item A1 is then closed.
+
+### Phase 5. Ship parts, weapons and loading
+
+Automated tests exist for most of this; the look on screen is not checked.
+
+- [ ] **A2, visibility and colour:** six ship parts in three styles, shown and
+      hidden, with hull colour, decal colour and engine glow.
+- [ ] **A3, loading:** permanent failure, end of the retries, change of design
+      while loading, and recovery, in the game and the sandbox.
+- [ ] **A4, weapon placement:** every mount, angle, size and offset against the
+      drawn art, for all styles and Futuristic designs.
+- [ ] **A5, beam origin:** every rank and style, seen on screen.
+- [ ] **A6, rank 10 sweep:** seen in the game at several sizes and with reduced
+      motion.
+- [ ] Changing style or design leaves hitboxes, balance and score limits alone.
+
+**Done when** A2 to A6 each have a filled table of what was looked at.
+
+### Phase 6. Visual review of the game
+
+- [ ] All three styles in the live game: ranks, shields, thrust, weapons, damage,
+      effects, loading and style change.
+- [ ] All Futuristic designs: Comet, Hunter, Shadow, Striker, Thunder and Santa.
+- [ ] Desktop, tablet, phone and 320 px, with console and network checked.
+- [ ] For each case: size, style, state, expected, seen and decision.
+- [ ] Retro pixel scaling and the Exo 2 fallback font.
+- [ ] Owner approves the look of the three styles.
+
+**Done when** the owner has approved all three styles.
+
+### Phase 7. Loading and cache on the live site
+
+- [x] Public files identical to the build, and headers checked, on 2026-12-23.
+- [ ] First load against repeat load, measured.
+- [ ] Recovery after a failed request.
+- [ ] Decide whether hashed sounds are cached as long as the other files.
+- [ ] Web host fetches new builds by itself (its cron job, `hosting-lemgenda.md`,
+      Section 5).
+
+**Done when** the results are in the completion report. Item A8 is then closed.
+
+### Phase 8. Saving and importing ship settings
+
+- [x] Hull and shield direction and uneven mount tables survive saving and
+      importing.
+- [ ] Every other appearance field, with old and unknown fields.
+- [ ] Image assignments and mapper settings of each design.
+- [ ] Own images after an import: the file holds names, not pictures, so the
+      sandbox must ask for them again and reconnect them.
+- [ ] All five designs and Santa through selecting, saving, importing and style
+      change.
+- [ ] `docs/architecture/ship-workbench.md` checked against the code.
+
+**Done when** nothing is lost on any way out and back in.
+
+### Phase 9. Sandbox and staff tools
+
+- [x] Three export buttons in one row, with Import and Reset below.
+- [ ] Bot controls: hull, shield, projectile, beam and Ion Pulse values change
+      the real result, including an empty and a switched-off shield.
+- [ ] Ship editor: move single modules and change their order, without moving
+      the points where shots start.
+- [ ] Boss showroom: every boss, phase and attack in three styles.
+- [ ] Enemy showroom: every enemy, its movement and attack in three styles.
+- [ ] Sandbox button for signed-in staff, in a new tab.
+- [ ] Saving a configuration for the game: checked on the server, admins only,
+      with a log and a way back.
+- [ ] Links to documents and files open in a new tab, safely.
+- [ ] Layout on desktop and phone, and long tasks in the console.
+
+**Done when** each tool uses the game's own data and drawing code.
+
+### Phase 10. Owner decisions and licences
+
+Runs beside the other phases. Nothing here is decided by an agent.
+
+Licences and origin:
+
+- [ ] Licence of the 25 sounds (75 files), or replacements.
+- [ ] Licence and credit of the 32 badge icons, or replacements.
+- [ ] Origin of the 162 images added on 2026-12-23.
+- [ ] Origin of the 16 enemy shot and beam images replaced on 2026-12-24.
+- [ ] Which file belongs to the teal and which to the silver enemies; the sheets
+      look alike.
+- [ ] Licence of the remaining Futuristic and Modern files.
+- [ ] Duplicate files: keep or remove.
+
+Look:
+
+- [ ] Modern ion ring, boss transition ring and boss wrecks in SVG.
+- [ ] Futuristic beam weapon above or below the hull. Today the hull covers it.
+- [ ] Any new Retro background. The existing one stays until then.
+- [ ] Mount marks A to F, and whether `Futuristic3D.jpg` is still needed.
+- [ ] Hangar, icon buttons and dialog windows of v0.58.0 and v0.59.0.
+
+Game rules:
+
+- [ ] Two wing beams on one target: both do damage today.
+- [ ] Balance of the two- and three-shot volleys in Endless.
+- [ ] Mastery goals (D-07), from measured play time.
+- [ ] Whether the present and the nickname token become items in the game.
+- [ ] Whether the seven sounds that are only synthesised need recordings.
+- [ ] Santa season: whether it is still wanted, and its six open points
+      (`docs/events/santa-season-2026.md`).
+
+Repository and hosting:
+
+- [ ] Protect `main` on GitHub: pull request and checks required.
+- [ ] Set the `SITE_URL` variable for the build, if it is still missing.
+
+**Done when** each line has an answer, recorded in the document it affects.
+
+### Phase 11. Release
+
+- [ ] Phases 1 to 9 closed, and Phase 10 answered.
+- [ ] `npm run validate:all` green on the last commit, here and on GitHub.
+- [ ] Saved looks, profiles and progress still work after the changes.
+- [ ] Release report given to the owner.
+- [ ] Owner approves, merges and deploys.
+- [ ] On the live site: files, scores, sign-in at every tier, saved style and
+      design.
+
+**Done when** the live check has passed.
+
+## 3. Not planned
+
+- Icons exist for co-op on one screen, co-op over a network and the Skynet
+  modes. No such mode is specified, so the icons are not used.
+- More raster art for Modern. The contract forbids it, and the briefs M-1 to M-5
+  are withdrawn.

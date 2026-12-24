@@ -8,10 +8,9 @@ drafts, the enemy and collectable overviews and the beam showcase) and the
 in-repo page `src/docs/game-spec.html` (v2.1). Where the drafts disagreed,
 Section 2.3 records the conflict and the decision taken.
 
-Once `data/*.json` exists (see `docs/ts-implementation-guide.md`), the JSON
-files become the canonical source for every number in this document. The
-tables here are then a readable mirror and must be updated in the same change
-as the JSON.
+The `data/*.json` files are the canonical source for every number in this
+document. The tables here are a readable mirror and must be updated in the same
+change as the JSON.
 
 ## Contents
 
@@ -34,7 +33,7 @@ as the JSON.
 17. Feedback map (audio and visual)
 18. Cut and deferred features
 19. Open questions for the owner
-20. Planned: modular ship, components and presentation styles
+20. Modular ship, components and presentation styles
 
 ## 1. Purpose and scope
 
@@ -78,7 +77,7 @@ base stats only, one magazine of 20, and bosses are immune to it, so
 
 The implementation guides were written for an engine with prefabs, scenes and
 materials. Their architecture vocabulary does not map to a browser game and
-has been translated in the implementation guide.
+has been translated for this project.
 
 ### 2.2 Codebase state (findings)
 
@@ -160,8 +159,9 @@ Rationale for the decisions that change the drafts most:
 - **Owner decisions 2026-12-10.** Weaponless player (revised 2026-12-11:
   StarBlaster from level 61), 9-life cap, English then Croatian UI,
   Endless-only continues, separate Assist boards (Section 19).
-- **C27.** See the implementation guide, decision D2. Approved by the owner
-  on 2026-12-10: no React.
+- **C27.** Approved by the owner on 2026-12-10: no React. The arena is Canvas
+  2D, and the HUD and dialogs are plain DOM, because a 60 Hz simulation should
+  not run through a UI framework.
 
 ## 3. Design pillars and core loop
 
@@ -962,8 +962,10 @@ Its goal grows with the level and has no upper limit
 
 Players on any machine compete on one global leaderboard. The game itself is
 static and hosted on GitHub Pages; scores go to a small serverless API
-(implementation guide, decision D10), because GitHub Pages cannot store
-data.
+because GitHub Pages cannot store data. The owner approved a Cloudflare Worker
+with a D1 database on 2026-12-10: it keeps one language and lets the server
+check scores with the game's own rules. The game talks to it only through
+`LeaderboardPort`.
 
 #### Boards
 
@@ -1282,35 +1284,26 @@ loops are seamless and need no audio files.
    the player manual.
 8. Resolved 2026-12-10: English first, Croatian second.
 9. Resolved 2026-12-10: Cloudflare (free plan) hosts the leaderboard API
-   and database (implementation guide, D10).
+   and database (Section 14.1).
 10. Opened 2026-12-13: the modular ship, components and presentation
     styles. Decided rules and the proposals awaiting approval are in
     Section 20.
 
-## 20. Planned: modular ship, components and presentation styles
+## 20. Modular ship, components and presentation styles
 
-**Note, 2026-12-23:** the status below is from 2026-12-13. Stages 1 to 13 were
-built in v0.39.1 to v0.52.0; the "Built in" and "Implementation notes" entries
-in this section say what exists. Open work is in
-`docs/MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`.
+Decided by the owner on 2026-12-13 and built in v0.39.1 to v0.52.0; later
+changes carry their own version. The "Built in" and "Implementation notes"
+entries say what exists. Open work is in `docs/implementation-plan.md`.
 
-Added 2026-12-13 (prompt pack Stage 1). Status: **planned**. Nothing in
-this section is implemented yet, and no number below is in `data/` yet.
-The owner approved every proposal of Section 20.8 and settled the open
-points of Section 20.9 on 2026-12-13. The source is
-`docs/modular-ship-prompt-pack.md`: the owner's goals, the conflicts
-with the code (C-01 to C-17), the missing numbers (M-01 to M-14), the
-ambiguities (A-01 to A-06) and the owner decisions D-01 to D-16 of
-2026-12-13. Rules the owner decided are written as rules here.
-Numbers that were missing are in Section 20.8, approved by the owner;
-each enters `data/` in the stage that implements it (D-12). The sections above keep
-describing the game as it plays today; each will be revised by the stage
-that implements its part.
+Section 20.10 lists the owner decisions D-01 to D-16. The numbers that were
+missing are in Section 20.8 (P-nn). The code and the notes also use the ids of
+the review that led to them: C-nn for a conflict with the code, M-nn for a
+missing number, A-nn for an ambiguity, O-nn for a point settled in Section 20.9.
+"Stage n" is a step of that work, finished on 2026-12-14.
 
-Each rule below is tagged with where it comes from: **owner** (a
-decision or a requirement of the original pack), **project** (a rule of
-`CLAUDE.md` or `.claude/rules/`) or **P-nn** (an approved proposal of
-Section 20.8).
+Each rule below is tagged with where it comes from: **owner** (a decision or a
+requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
+**P-nn** (an approved proposal of Section 20.8).
 
 ### 20.1 Presentation styles
 
@@ -1382,8 +1375,7 @@ Section 20.8).
   (square, triangle and noise). Colours, hitboxes and timings are
   unchanged; positions still move every frame, only snapped to the grid.
 - Audited in v0.52.0 (Stage 13): gameplay, styles, access and assets
-  checked together; the closing report is
-  `docs/tracking/modular-ship-handover.md`.
+  checked together.
 - Built in v0.51.0 (Stage 12), animation, atmosphere and audio: the
   player's own shots, beam, overheat, shield off, scrap and mastery
   badges get sounds of their own instead of borrowing enemy or combo
@@ -1397,8 +1389,7 @@ Section 20.8).
   it; the Exo 2 font, near-square panels with a cyan edge glow, and the
   starfield dimmed to 40 % so no background detail reaches projectile
   brightness. The ship mount table now fits the hull design all styles
-  draw. Art that needs a 3D package has briefs F-1 to F-6 in
-  `docs/assets/asset-generation-briefs.md`.
+  draw.
 - Built in v0.61.0, Futuristic 3D (owner, 2026-12-24): the campaign HUD shows
   images and numbers without words, which stay for screen readers. The best
   score is a gold star and a number on its plate. The first row has the icon of
@@ -1449,8 +1440,7 @@ Section 20.8).
   decal, enemies, bosses, projectiles, six collectables), the Exo 2 UI
   font (latin and latin-ext, self-hosted), text a quarter larger, and
   rounded panels with a soft shadow. Effects stay the smooth code
-  drawing. Still missing art has briefs in
-  `docs/assets/asset-generation-briefs.md`.
+  drawing.
 
 ### 20.2 One Endless run per player
 
@@ -1939,3 +1929,28 @@ All three were settled by the owner on 2026-12-13.
   references, not game assets: nothing in them ships until the owner
   supplies production art with a recorded source and licence (D-16).
   `Futuristic3D.jpg` itself is still not in the repository.
+
+### 20.10 Owner decisions
+
+Answered on 2026-12-13. D-07 is still open: the goals are provisional until play
+time is measured. Rule A-01 stays as written unless it breaks a fairness
+rule; then it goes back to the owner.
+
+| Id   | Decision                                                       |
+| ---- | -------------------------------------------------------------- |
+| D-01 | Retro 8-bit pixel art is the default style                     |
+| D-02 | One Endless run per player; a new run resets everything        |
+| D-03 | Mastery belongs to that run and resets with it                 |
+| D-04 | Keep the timed Shield power-up (Q)                             |
+| D-05 | "Armour Plating"; every hit costs at least 1                   |
+| D-06 | Fit today's rarity table and interpolate decimals              |
+| D-07 | Measure play time first, then set the mastery goals            |
+| D-08 | The pack's order: rate at 10,000, range at 15,000              |
+| D-09 | Keep overheat and duration; speed = reach growth per second    |
+| D-10 | The pack's four Ion Pulse tracks; details set in Stage 1       |
+| D-11 | Rear Jets in Endless only; fairness suite must stay green      |
+| D-12 | Missing numbers proposed in Stage 1 for owner approval         |
+| D-13 | Campaign shows the base variation of every layer               |
+| D-14 | Style saved on the device and in the profile, checked by tier  |
+| D-15 | Shots keep a fixed shape and a light core; glow in decal       |
+| D-16 | Art briefs written here; the owner supplies or licenses art    |

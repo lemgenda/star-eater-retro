@@ -4,8 +4,8 @@ The state of the project on the way to a production release: milestones,
 evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.62.0.
 
 This report sums up. The open work itself is listed in
-`docs/MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`, and the style contract is
-in `docs/SHIP-ARCHITECTURE-HANDOVER.md`, Section 2.
+`docs/implementation-plan.md`, and the style contract is in
+`docs/architecture/style-contract.md`, Section 1.
 
 ## 1. Milestones
 
@@ -78,8 +78,8 @@ command.
 
 ## 5. Decisions and files needed from the owner
 
-The full list is in `docs/SHIP-ARCHITECTURE-HANDOVER.md`, Section 4. Those that
-hold up the next steps:
+The full list is in `docs/implementation-plan.md`, Phase 10. Those that hold up
+the next steps:
 
 1. **Enemy shot and beam files:** say how the 16 images replaced on 2026-12-24
    were made.

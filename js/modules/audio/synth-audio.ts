@@ -1,5 +1,5 @@
 /**
- * Web Audio implementation of AudioPort (guide D12). Effects play the recorded
+ * Web Audio implementation of AudioPort. Effects play the recorded
  * samples in data/sounds.json, falling back to synthesised patches; music is
  * the chiptune score in data/music.json, played by MusicPlayer. Pausing,
  * or hiding the page on any screen, suspends the whole AudioContext, so every

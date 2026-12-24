@@ -8,7 +8,7 @@
 import * as z from 'zod';
 import { VISUAL_STYLE_IDS } from '../shared/visual-styles.ts';
 
-/** Categories from the prompt pack, Part II (kebab case). */
+/** Asset categories (kebab case). */
 const ASSET_CATEGORIES = [
   'player-ship',
   'player-ship-components',

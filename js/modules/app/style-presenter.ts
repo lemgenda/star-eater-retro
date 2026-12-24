@@ -1,6 +1,6 @@
 /**
  * Which presentation style the game shows, and showing it (D-01, D-14,
- * prompt pack Stage 8). The wanted style is the profile's choice when
+ * Stage 8). The wanted style is the profile's choice when
  * signed in, else the device setting; it is checked against the tier on
  * every load and every change, and a style above the tier falls back to
  * the highest one permitted. A style changes only the art and the page

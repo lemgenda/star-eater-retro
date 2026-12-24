@@ -1,5 +1,5 @@
 /**
- * Modern 2D (prompt pack Stage 10): the self-hosted Exo 2 UI font in
+ * Modern 2D (Stage 10): the self-hosted Exo 2 UI font in
  * latin and latin-ext, the `--font-ui` token every page face goes
  * through, and the font's credit in both languages.
  */

@@ -49,7 +49,7 @@
   list-style: square;
 }
 
-/* Presentation style choice (prompt pack Stage 8): a locked style shows its unlock condition. */
+/* Presentation style choice (Stage 8): a locked style shows its unlock condition. */
 .style-choice {
   display: grid;
   gap: 0.5rem;

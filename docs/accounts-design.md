@@ -154,7 +154,7 @@ Notes:
   accounts with the `devTools` right see these options and the warp key.
 - **Banned** accounts can still play as Tourists in their browser but
   cannot sign in; their scores are hidden.
-- **Styles** (v0.47.0, prompt pack D-01 and D-14): Retro 8-bit is open
+- **Styles** (v0.47.0, decisions D-01 and D-14): Retro 8-bit is open
   to everyone and is the only style signed out. `STYLE_RIGHTS` and
   `permittedStyle` in `shared/accounts-contract.ts` give the rule both
   sides use: a style above the tier falls back to the highest one it

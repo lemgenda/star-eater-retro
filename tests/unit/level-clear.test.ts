@@ -1,5 +1,5 @@
 /**
- * What a clear does to pickups and the combo (docs/tracking/project-audit.md,
+ * What a clear does to pickups and the combo (audit of 2026-12-13,
  * findings C-01 to C-04): nothing the player earned is lost to a level
  * change.
  */

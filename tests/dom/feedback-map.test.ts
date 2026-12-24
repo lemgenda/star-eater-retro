@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * Animation, atmosphere and audio (prompt pack Stage 12): one audio event
+ * Animation, atmosphere and audio (Stage 12): one audio event
  * map in which every sound keeps one meaning, the player's own events
  * sound like the player's, capped effects, and no full redraw every frame
  * while the arena is frozen.

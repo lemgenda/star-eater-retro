@@ -281,9 +281,9 @@ keys.
 `endlessRun` (since v0.42.0). A new key
 is added there and to `legal.html` and `legal-hr.html`.
 
-## 4. Planned (Not Implemented)
+## 4. Modular Ship and Styles
 
-Added 2026-12-13 by Stage 1 of `docs/modular-ship-prompt-pack.md`.
+Decided on 2026-12-13 and built in v0.39.1 to v0.52.0.
 Rules: `docs/game-design-spec.md`, Section 20.
 
 ### 4.1 Damage Resolution (Built, Endless)
@@ -295,9 +295,9 @@ least 1 hull damage per hit. A hit the shield takes whole repairs the
 hull by the Shield Generator level. The shield absorbs only while the
 Shield power-up is active and regenerates during its cooldown (O-01).
 
-### 4.2 One Endless Run (Partly Built)
+### 4.2 One Endless Run (Built)
 
-| Planned state   | Holds                                          |
+| State           | Holds                                          |
 | --------------- | ---------------------------------------------- |
 | Run components  | levels of every component in Section 20.3      |
 | Run mastery     | the weapon and component counters (D-03)       |
@@ -320,10 +320,10 @@ levels. Built in v0.45.0: the `alienLaser` unlock
 keeps the beam it could fire) and the three new counters
 `shieldSeconds`, `shieldRegenerated` and `thrustSeconds`.
 
-### 4.3 Presentation Styles (Partly Built)
+### 4.3 Presentation Styles (Built)
 
 Style ids `retro`, `modern`, `futuristic` (`shared/visual-styles.ts`).
-Planned rights `styleModern` (Pilot and up) and `styleFuturistic` (Ace
+Rights `styleModern` (Pilot and up) and `styleFuturistic` (Ace
 and up). The choice is a device setting and, when signed in, a profile
 field, checked against the tier on every load.
 
@@ -350,7 +350,7 @@ Exo 2 UI font through `--font-ui` (`css/components/style-modern.css`),
 rounded panels with a soft shadow, and a root size a quarter larger.
 The asset registry now lets every style, Modern included, override
 today's art per asset. The browser gate checks every dialog in Modern
-too. Briefs for the rest: `docs/assets/asset-generation-briefs.md`.
+too.
 
 Built in v0.48.0: the Retro 8-bit style. The arena is drawn on one
 pixel grid of 2 arena units (`pixelGridOf`, `shared/visual-styles.ts`)

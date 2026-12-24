@@ -1,8 +1,7 @@
 # Asset Gaps
 
 Genuine gaps, duplicates and owner decisions, checked on 2026-12-24 against 710
-files under `assets/`. The manifest is the file-level source of truth. The
-report of 2026-12-19 is kept in `docs/archive/asset-gaps-2026-12-19.md`.
+files under `assets/`. The manifest is the file-level source of truth.
 
 ## Broken or Missing Today
 
@@ -75,46 +74,9 @@ report of 2026-12-19 is kept in `docs/archive/asset-gaps-2026-12-19.md`.
 
 ## Remaining Art Work
 
-- Need: Retro ship layers and objects
-  - Current state: Drawn in code on the pixel grid; objects start from base SVGs
-  - Remaining action: Complete the pixel-art layers on canvas and review the
-    output
-- Need: Modern ship, objects and effects
-  - Current state: Hull from an SVG drawn on canvas; five effects in SVG, two of
-    them approved; modules, shots, enemies and collectables on canvas
-  - Remaining action: Move the canvas paths to SVG or CSS; settle the ion ring,
-    transition ring, wrecks and the raster wreck image
-- Need: Futuristic projectiles and collectables
-  - Current state: 23 collectables mapped; enemy shots and boss projectiles play
-    the owner's sheets, two frames of flight and four of the hit; player shots
-    are drawn in code
-  - Remaining action: Integrate the player projectile art
-- Need: Futuristic VFX
-  - Current state: 43 of 73 files wait for integration and 12 are replaced;
-    explosions, enemy beams, enemy shots and boss projectiles are in use
-  - Remaining action: Integrate player and boss beams, ion bursts and boss
-  effects with tests
-- Need: Futuristic HUD
-  - Current state: Prepared images on the panels, counters, meters, dials,
-    buttons, form controls and dialogs of the game
-  - Remaining action: Owner review; sandbox HUD
-- Need: Futuristic player ships
-  - Current state: Five standard designs and Santa, 10×6 WebP sheets
-  - Remaining action: Verify layers, mounts and animation in production and
-    sandbox
-- Need: Futuristic colour visibility
-  - Current state: Collectables now use full-colour art; enemies were hard to
-    see in sampled screenshots
-  - Remaining action: Review against the dark background
-- Need: Sound recordings
-  - Current state: 25 stems in three formats; origin confirmed by the owner
-  - Remaining action: Establish the licence or replace the 75 files
-- Need: Achievement badge icons
-  - Current state: 32 referenced SVGs; source group confirmed by the owner
-  - Remaining action: Establish licence and credit, or replace
-
-The older requests for Modern raster art (background, explosion flipbooks,
-collectables and badges) are superseded; see `asset-generation-briefs.md`.
+The open work is in `docs/implementation-plan.md`: Phase 2 for Futuristic, Phase
+3 for Modern, Phase 4 for the sandbox and Phase 10 for licences. No raster art is
+made for Modern; its contract forbids it.
 
 ## Blockers and Owner Decisions
 

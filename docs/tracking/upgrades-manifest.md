@@ -296,16 +296,11 @@ the opening choice since v0.33.0 (audit findings E-01, E-02).
   reach rarity 1: Welding Set 2, Bullet 3, Battery Pack 5, Bullet Pack 6.
 - With every perk at its cap (23 picks), nothing more is offered.
 
-## 3. Planned (Not Implemented)
+## 3. Modular Ship (Built)
 
-Added 2026-12-13 by Stage 1 of `docs/modular-ship-prompt-pack.md`. Every
-id below is **planned**: it is not in the code or `data/` yet, and the
-tracking test does not check it. The rules are in
-`docs/game-design-spec.md`, Section 20; numbers marked P-nn are
-proposals the owner approved on 2026-12-13. Persistence changes with the
-plan: components, capacities, unlocks and mastery become **run** state
-of the one Endless run (D-02, D-03), and the hangar's ship upgrades,
-capacities and counters are retired.
+Decided on 2026-12-13. The rules are in `docs/game-design-spec.md`, Section 20;
+numbers marked P-nn are proposals the owner approved. Components, capacities,
+unlocks and mastery are state of the one Endless run (D-02, D-03).
 
 ### 3.1 Collectable Components (Built)
 

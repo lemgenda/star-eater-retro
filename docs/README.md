@@ -7,11 +7,11 @@ is right; for values already in the game, `data/*.json` and the code are right.
 
 - **Game rules, modes, owner decisions:**
   [game design specification](game-design-spec.md).
-- **What is finished and what is next:**
-  [completion checklist](MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md), with
-  test evidence in the [completion report](tracking/completion-report.md).
-- **Branches, open pull requests, open owner decisions:**
-  [ship architecture handover](SHIP-ARCHITECTURE-HANDOVER.md).
+- **What is next, and open owner decisions:**
+  [implementation plan](implementation-plan.md), with test evidence in the
+  [completion report](tracking/completion-report.md).
+- **How each style must look, invariants, protected files:**
+  [style contract](architecture/style-contract.md).
 - **Ship layers and mounts:**
   [modular ship](architecture/modular-ship.md) and
   [ship workbench](architecture/ship-workbench.md).
@@ -29,19 +29,27 @@ is right; for values already in the game, `data/*.json` and the code are right.
 - [Santa Season 2026/27](events/santa-season-2026.md): event design with open
   owner decisions.
 
-## Approved design records
+## Approved design record
 
-These are not rewritten to follow the code. A dated note is added when the code
-departs from them on purpose.
+It is not rewritten to follow the code. A dated note is added when the code
+departs from it on purpose.
 
-- [TypeScript implementation guide](ts-implementation-guide.md)
 - [Endless evolution design](endless-evolution-design.md)
 
 ## History
 
-- [Modular ship prompt pack](modular-ship-prompt-pack.md)
-- `archive/`: earlier checklists, handovers and gap lists. They are not
-  instructions.
+Finished and replaced documents are deleted, not archived; git keeps them. The
+commit `43ae047` (v0.61.0) holds the last versions of:
+
+- the completion checklist and the project handover, replaced by the
+  implementation plan and the style contract;
+- `docs/archive/`, with the record of pull requests 52 to 170 and the first
+  comparison of game and sandbox;
+- the modular ship prompt pack and its closing report, whose decisions are in
+  the game design specification, Section 20.10;
+- the project audit of 2026-12-13, whose findings are all fixed or decided;
+- the TypeScript implementation and migration guide, finished in December 2026;
+- the style asset audit, the style asset matrix and the asset briefs.
 
 ## Maintenance rules
 
