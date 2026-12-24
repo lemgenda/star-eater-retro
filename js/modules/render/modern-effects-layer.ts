@@ -1,7 +1,8 @@
 /**
- * Modern style effects rendered in a logical-coordinate SVG overlay. It is
- * the only painter of these effects in Modern, in solid colours without
- * gradients; Retro and Futuristic paint them on the canvas.
+ * Cues and lights of Modern in a logical-coordinate SVG overlay. It is the
+ * only painter of these effects in Modern, in solid colours without gradients;
+ * Retro and Futuristic paint them on the canvas. Explosions, sprays and shock
+ * rings are page elements (`modern-effect-views.ts`).
  */
 import { drawnWeapons, type ShipLook } from '../accounts/ship-look.ts';
 import type { Vec2 } from '../core/vec2.ts';
@@ -101,12 +102,6 @@ export class ModernEffectsLayer {
       add('circle', { cx: String(pulse.origin.x), cy: String(pulse.origin.y), r: String(pulse.radius), fill: 'none', stroke: withAlpha(tint, envelope * 0.72), 'stroke-width': String(3 + progress * 8) });
       add('circle', { cx: String(pulse.origin.x), cy: String(pulse.origin.y), r: String(pulse.radius), fill: 'none', stroke: withAlpha('#ffffff', envelope * 0.85), 'stroke-width': String(1.5 + progress * 2) });
     }
-    for (const ring of fx.rings) {
-      const progress = 1 - ring.life / ring.max;
-      const eased = 1 - (1 - progress) * (1 - progress);
-      add('circle', { cx: String(ring.x), cy: String(ring.y), r: String(ring.from + (ring.to - ring.from) * eased), fill: 'none', stroke: ring.color, 'stroke-width': String(ring.width * (1 - progress * 0.6)), opacity: String(Math.max(0, 1 - progress)) });
-    }
-    for (const particle of fx.particles) add('rect', { x: String(particle.x - particle.size / 2), y: String(particle.y - particle.size / 2), width: String(particle.size), height: String(particle.size), fill: particle.color, opacity: String(Math.max(0, particle.life / particle.max)) });
     for (const popup of fx.popups) {
       const node = add('text', { x: String(popup.x), y: String(popup.y), fill: '#fff', 'font-family': '"Exo 2", system-ui, sans-serif', 'font-size': '12', 'font-weight': '700', 'text-anchor': 'middle', opacity: String(Math.min(1, popup.life * 2)), 'paint-order': 'stroke', stroke: '#111827', 'stroke-width': '2' });
       node.textContent = popup.text;

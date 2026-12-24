@@ -47,7 +47,6 @@ describe('Modern effects layer', () => {
     const effects = new Effects();
     const layer = new ModernEffectsLayer(canvas, look);
     const world = newWorld();
-    effects.ring({ x: 120, y: 180 }, '#ffffff', 5, 40, 1);
     effects.popup({ x: 140, y: 200 }, '+10');
     effects.hitTint = 0.5;
     layer.render(world, effects, 1280, 720, 1, false);
@@ -56,7 +55,6 @@ describe('Modern effects layer', () => {
     const svg = host?.querySelector('svg');
     expect(host?.getAttribute('aria-hidden')).toBe('true');
     expect(svg?.getAttribute('viewBox')).toBe('0 0 1280 720');
-    expect(svg?.querySelector('circle')).not.toBeNull();
     expect(svg?.querySelector('text')?.textContent).toBe('+10');
     expect(svg?.querySelector('rect[fill="#ff283c"]')).not.toBeNull();
     layer.render(null, effects, 1280, 720, 1, false);
@@ -297,7 +295,7 @@ describe('renderer style transitions', () => {
     });
     expect(wreck()?.src).toMatch(/^data:image\/svg/u);
     expect(wreck()?.style.transform).not.toContain('rotate(0.0000rad)');
-    expect(document.querySelector('.modern-effects-layer circle')).not.toBeNull();
+    expect(document.querySelector('.modern-effect[data-shape="ring"]')).not.toBeNull();
     renderer.reducedMotion = true;
     renderer.render(newWorld(), 1, 0);
     expect(wreck()?.style.transform).toContain('rotate(0.0000rad)');

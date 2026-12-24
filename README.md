@@ -36,6 +36,42 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.71.0] - 2026-12-24
+
+#### Features & Architecture (v0.71.0)
+
+- **[FEAT] Modern Explosions and Ship Lights as Solid Shapes**
+  - **Mechanism**: in Modern an explosion is four jagged stars that burst open
+    and go out from the middle, with one spray of splinters and shock rings
+    around it. Shield ring, brake jets, exhaust sparks and Star Power are solid
+    shapes too; the afterimages of Star Power show the chosen ship in blue.
+    `ModernEffectBoxes` draws them as page elements cut by CSS and uses the
+    elements again.
+  - **Control Planes**: `js/modules/render/modern-effect-boxes.ts`,
+    `js/modules/render/modern-effect-views.ts`,
+    `js/modules/render/modern-ship-effects.ts`,
+    `js/modules/render/modern-object-layer.ts`, `Effects.sprays` in
+    `js/modules/render/effects.ts`, `sandbox/starship-sandbox.html`.
+  - **Invariants & Config**: one colour for each shape and no gradients. The
+    purple wave and the boss glow are unchanged. Explosions lie under everything
+    that can hurt the player. Reduce motion fades the shapes without growing or
+    turning them. `EFFECT_CAPS.sprays` is 32. Retro and Futuristic keep their
+    effects.
+  - **Status**: Complete. `tests/dom/modern-effects.test.ts`.
+
+#### System Boundaries (v0.71.0)
+
+- **[BOUNDARY] Cut Shapes Inside the Moving Box**
+  - **Limitation**: a `clip-path` on an element that moves in every frame halves
+    the frame rate, because the browser cuts it again each time.
+  - **Enforcement**: `ModernEffectBoxes` cuts a child of the moving box. With
+    about seven kills a second during Star Power the game still falls from 60 to
+    50 to 57 frames a second on a 1920 px screen.
+- **[BOUNDARY] Two Modern Gradients Left**
+  - **Limitation**: the glow of collectables and the light of a black hole are
+    still painted on the canvas with gradients.
+  - **Enforcement**: open item in Phase 3 of `docs/implementation-plan.md`.
+
 ### [v0.70.1] - 2026-12-24
 
 #### Features & Architecture (v0.70.1)

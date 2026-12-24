@@ -78,6 +78,20 @@ export interface Blast {
   readonly max: number;
 }
 
+/** One burst of particles as a whole, for the style that shows it as a single shape (`modern-effect-views.ts`). */
+export interface Spray {
+  readonly x: number;
+  readonly y: number;
+  readonly color: string;
+  /** Particles of the burst, before Reduce motion thins them. */
+  readonly count: number;
+  /** Arena units the fastest particles travel. */
+  readonly reach: number;
+  readonly angle: number;
+  life: number;
+  readonly max: number;
+}
+
 interface Scheduled {
   delay: number;
   readonly run: () => void;
@@ -89,6 +103,8 @@ export const WRECK_TIME = 1.8;
 const DEBRIS_EVERY = 0.14;
 /** Width of an enemy's explosion, about the reach of its particles, and its seconds on screen. */
 const KILL_BLAST = { size: 120, time: 0.5 } as const;
+/** Seconds a spray is on screen, about the life of its particles. */
+const SPRAY_TIME = 0.5;
 /** Seconds the four hit frames of a projectile take. */
 const HIT_TIME = 0.32;
 
@@ -96,7 +112,7 @@ const HIT_TIME = 0.32;
  * Caps on live effects (Stage 12): past a cap the oldest give way, so a
  * busy screen never grows the per-frame work without bound.
  */
-export const EFFECT_CAPS = { particles: 600, rings: 48, popups: 32, blasts: 32 } as const;
+export const EFFECT_CAPS = { particles: 600, rings: 48, popups: 32, blasts: 32, sprays: 32 } as const;
 
 /** Drop the oldest entries so `list` keeps room for `adding` more within `cap`. */
 function makeRoom(list: unknown[], adding: number, cap: number): void {
@@ -111,6 +127,7 @@ export class Effects {
   readonly wrecks: Wreck[] = [];
   readonly flyers: Flyer[] = [];
   readonly blasts: Blast[] = [];
+  readonly sprays: Spray[] = [];
   readonly #queue: Scheduled[] = [];
   shake = 0;
   hitTint = 0;
@@ -127,6 +144,8 @@ export class Effects {
       const life = 0.3 + Math.random() * 0.4;
       this.particles.push({ x: at.x, y: at.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life, max: life, color, size });
     }
+    makeRoom(this.sprays, 1, EFFECT_CAPS.sprays);
+    this.sprays.push({ x: at.x, y: at.y, color, count, reach: speed * SPRAY_TIME, angle: Math.random() * Math.PI * 2, life: SPRAY_TIME, max: SPRAY_TIME });
   }
 
   ring(at: Vec2, color: string, from: number, to: number, duration: number, width = 4): void {
@@ -212,6 +231,7 @@ export class Effects {
     for (const r of this.rings) r.life -= dt;
     for (const f of this.flyers) f.life -= dt;
     for (const b of this.blasts) b.life -= dt;
+    for (const s of this.sprays) s.life -= dt;
     for (const w of this.wrecks) w.age += dt;
     for (const job of this.#queue) job.delay -= dt;
     const due = this.#queue.filter((j) => j.delay <= 0);
@@ -231,6 +251,7 @@ export class Effects {
     alive(this.rings);
     alive(this.flyers);
     alive(this.blasts);
+    alive(this.sprays);
     const wrecks = this.wrecks.filter((w) => w.age < w.duration);
     this.wrecks.length = 0;
     this.wrecks.push(...wrecks);
@@ -309,6 +330,7 @@ export class Effects {
     this.wrecks.length = 0;
     this.flyers.length = 0;
     this.blasts.length = 0;
+    this.sprays.length = 0;
     this.#queue.length = 0;
     this.shake = 0;
     this.hitTint = 0;
