@@ -8,6 +8,7 @@
 import type { ShipLook } from '../accounts/ship-look.ts';
 import { beamSegments } from '../weapons/nose-beam.ts';
 import type { World } from '../world/types.ts';
+import { drawProjectileArt, FUTURISTIC_PROJECTILE_ART } from './futuristic-projectile-art.ts';
 import { dot, type DrawFrame, type Presenter } from './presenter.ts';
 import { drawBeamSegment, drawPlayerShot } from './ship-module-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
@@ -91,6 +92,9 @@ export class FirePresenter implements Presenter {
       if (pr.dead) continue;
       const p = f.at(pr);
       const color = PROJECTILE_COLORS[pr.kind];
+      const art = this.#sprites.style === 'futuristic' ? FUTURISTIC_PROJECTILE_ART[pr.kind] : undefined;
+      const heading = Math.atan2(pr.vel.y, pr.vel.x);
+      if (art !== undefined && drawProjectileArt(f.ctx, this.#sprites, art, { ...p, radius: pr.radius, heading, color })) continue;
       const name = PROJECTILE_SPRITES[pr.kind];
       const sprite = name === null ? null : this.#sprites.get(name, color, pr.radius * 2.4);
       if (sprite !== null) f.ctx.drawImage(sprite, p.x - pr.radius * 1.2, p.y - pr.radius * 1.2, pr.radius * 2.4, pr.radius * 2.4);

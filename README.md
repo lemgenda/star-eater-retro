@@ -35,6 +35,76 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.55.0] - 2026-12-24
+
+#### Features & Architecture (v0.55.0)
+
+- **[FEAT] UI: Prepared-Image HUD and Dialogs for Futuristic 3D**
+  (`css/components/hud-futuristic.css`, `js/modules/ui/hud.ts`,
+  `js/modules/ui/modern-hud-icons.ts`, `index.html`)
+  - **Mechanism**: 35 WebP HUD elements frame the panels, counters, meters,
+    dials, radar state, boss bar, notice card, buttons, form controls and
+    dialogs. The controls stay HTML, so text, focus and labels are unchanged.
+    `Hud` writes the number of lives and stars to `--pips`, which sets how many
+    slots of the image are lit.
+  - **Control Planes**: `data-hud`, `data-dial` and `data-pool` hooks in
+    `index.html`; `#hud-lives-item`, `#hud-stars-item`; the Style choice in
+    `#dlg-settings`.
+  - **Invariants & Config**: the rules apply under
+    `body[data-style="futuristic"]` only. Text on the images keeps 4.5:1.
+    Layouts at 48rem and 30rem and below use narrower meters.
+  - **Status**: `ACTIVE`
+- **[FEAT] Render: Futuristic Collectables and Boss Projectiles**
+  (`js/modules/render/futuristic-sprites.ts`,
+  `js/modules/render/asset-registry.ts`,
+  `js/modules/render/futuristic-projectile-art.ts`,
+  `js/modules/render/fire-presenter.ts`)
+  - **Mechanism**: 23 collectables and the meteor, big meteor, skull and
+    missile shots use their WebP art. `drawProjectileArt` scales each image so
+    that its solid body covers the hit circle and turns it to the flight path.
+    The map from file to sprite is its own chunk and loads with the style.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `FUTURISTIC_PROJECTILE_ART` holds the measured
+    body of each image. Hitboxes, damage and speed are unchanged.
+  - **Status**: `ACTIVE`
+- **[FEAT] Docs: Completion Report and Measured Futuristic Inventory**
+  (`docs/tracking/completion-report.md`, `docs/assets/asset-manifest.json`)
+  - **Mechanism**: one report sums up milestones, evidence, blockers and
+    release readiness. The manifest marks 63 more files as `active` (328 in
+    all) and holds the measured size and transparency of all 296 Futuristic
+    files.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: licence and provenance values are unchanged.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.55.0)
+
+- **[PATHOLOGY-NEW] Futuristic Drew Some Pickups Black and Shots Green**
+  (`js/modules/render/sprite-cache.ts`)
+  - **Symptom / Recognition**: Hull Plate and Star Energy were black on the
+    dark arena, and burst shots were green instead of the danger red `#ff6b6b`.
+  - **Root Cause**: `SpriteCache` skipped the tint for every sprite in
+    Futuristic, also for the base SVGs that the style falls back to. Those need
+    the tint to get their colour.
+  - **Remediation**: only the style's own full-colour art skips the tint.
+  - **Verification**: `tests/dom/presentation-styles.test.ts`, "preserves
+    full-colour boss and enemy WebP art instead of applying a second gameplay
+    tint".
+
+#### Boundaries & Negative Constraints (v0.55.0)
+
+- **[BOUNDARY] Render: Burst Shot Keeps Its Base Sprite in Futuristic**
+  (`js/modules/render/futuristic-projectile-art.ts`)
+  - **Limitation**: the names of the supplied enemy shot files do not match
+    their colours, so the owner must say which file belongs to which shot.
+  - **Enforcement**: `tests/unit/enemy-fire-paths.test.ts` checks the requested
+    sprites.
+- **[BOUNDARY] Build: Futuristic Art Is Above Its Size Budget**
+  (`tests/unit/futuristic-style.test.ts`)
+  - **Limitation**: the active files are 9.86 MiB against a recorded budget of
+    1.5 MiB; this version adds 2.27 MiB. The owner must keep or raise the budget.
+  - **Enforcement**: the budget case stays an `it.todo`.
+
 ### [v0.54.5] - 2026-12-23
 
 #### Features & Architecture (v0.54.5)

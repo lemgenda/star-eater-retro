@@ -36,7 +36,7 @@ describe('the Futuristic style pack', () => {
     const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0);
     expect(totalBytes).toBe(entries.reduce((sum, asset) => sum + asset.fileSize, 0));
     const active = entries.filter((asset) => asset.usageStatus === 'active');
-    expect(active).toHaveLength(45);
+    expect(active).toHaveLength(108);
     const activeBytes = active.reduce((sum, asset) => sum + asset.fileSize, 0);
     expect(activeBytes).toBeGreaterThan(FUTURISTIC_BUDGET_BYTES);
   });
@@ -45,9 +45,12 @@ describe('the Futuristic style pack', () => {
 
   it('loads Futuristic gameplay sprites from nested paths on demand, and only Ace and above may show the style', () => {
     const registry = read('js', 'modules', 'render', 'asset-registry.ts');
-    const glob = /const futuristicShipFiles = import\.meta\.glob<string>\([^)]*\)/su.exec(registry)?.[0] ?? '';
-    expect(glob).toContain('styles/futuristic/ships/{bosses,enemies}/*/*.webp');
-    expect(glob).not.toContain('eager');
+    // The sprite map is its own chunk, fetched only when the style loads.
+    expect(registry).toContain("await import('./futuristic-sprites.ts')");
+    expect(registry).not.toMatch(/from '\.\/futuristic-sprites\.ts'/u);
+    expect(registry).not.toContain('styles/futuristic/');
+    const sprites = read('js', 'modules', 'render', 'futuristic-sprites.ts');
+    expect(sprites).toContain('styles/futuristic/ships/{bosses,enemies}/*/*.webp');
     const sheets = read('js', 'modules', 'render', 'futuristic-ship-sheets.ts');
     expect(sheets).toContain('styles/futuristic/ships/player/*.webp');
     expect(sheets).toContain('styles/futuristic/ships/xmas/*.webp');

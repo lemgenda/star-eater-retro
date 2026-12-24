@@ -1,6 +1,6 @@
 # Asset Gaps
 
-Genuine gaps, duplicates and owner decisions, checked on 2026-12-23 against 658
+Genuine gaps, duplicates and owner decisions, checked on 2026-12-24 against 658
 files under `assets/`. The manifest is the file-level source of truth. The
 report of 2026-12-19 is kept in `docs/archive/asset-gaps-2026-12-19.md`.
 
@@ -16,21 +16,22 @@ report of 2026-12-19 is kept in `docs/archive/asset-gaps-2026-12-19.md`.
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox.
 - The Futuristic folder holds 296 files, 27.72 MiB:
-  - 45 have the manifest status `active`: six chassis sheets, 21 boss and enemy
-    sprites and 18 space objects. The game loads all of them.
+  - 108 have the manifest status `active`: six chassis sheets, 21 boss and enemy
+    sprites, 18 space objects, 23 collectables, four boss projectiles, 35 HUD
+    elements and one mode icon. The game loads all of them.
   - 44 have the status `referenced`: icon button images named only in
     `css/components/icon-buttons-futuristic.css`, whose classes no control uses,
     so the game does not show them.
-  - 207 have the status `needs_review`: 73 VFX files, 72 single HUD elements, 25
-    background tiles, 25 collectables, seven game-mode icons and five uncut HUD
-    sheets.
+  - 144 have the status `needs_review`: 69 VFX files, 37 HUD elements, 25
+    background tiles, six game-mode icons, five uncut HUD sheets and two
+    collectables (`nick_changer_token` and `present`) that no game data names.
 - `needs_review` does not mean "not loaded". The 25 Futuristic background tiles
   are loaded and shown by `js/modules/ui/parallax.ts` but still have that
-  status, as do the 24 Modern tiles. The other 182 Futuristic files under review
+  status, as do the 24 Modern tiles. The other 119 Futuristic files under review
   have no runtime path. Correcting a status is a manifest change.
 - The 27 ship, boss and enemy images total 4.49 MiB, about 3 MiB above the
-  recorded 1.5 MiB budget. With the space objects, the active files total 7.59
-  MiB.
+  recorded 1.5 MiB budget. All active files total 9.86
+  MiB; the 63 files connected on 2026-12-24 added 2.27 MiB of that.
 
 ## Duplicates and Near-Duplicates
 
@@ -51,10 +52,10 @@ report of 2026-12-19 is kept in `docs/archive/asset-gaps-2026-12-19.md`.
 ## Existing Fallbacks and Style Coverage
 
 - `AssetRegistry` resolves style files by logical ID. Retro and Modern own no
-  generic sprite; Futuristic owns 21 (five bosses and 16 enemies). Every other
-  ID falls back to the base SVG file in `assets/images/design/`, including
-  Futuristic projectiles and collectables. `SpriteCache` draws all of these as
-  canvas rasters.
+  generic sprite; Futuristic owns 48 (five bosses, 16 enemies, 23
+  collectables and four boss projectiles). Every other ID falls back to the base
+  SVG file in `assets/images/design/`, including the burst shot in Futuristic.
+  `SpriteCache` draws all of these as canvas rasters.
 - The former Retro set (49 sprites) and Modern set (32 WebP files) are no longer
   in the tree.
 - All three styles draw image backgrounds: tiles from `background/tiled/` and
@@ -76,24 +77,27 @@ report of 2026-12-19 is kept in `docs/archive/asset-gaps-2026-12-19.md`.
   - Remaining action: Move the canvas paths to SVG or CSS; settle the ion ring,
     transition ring, wrecks and the raster wreck image
 - Need: Futuristic projectiles and collectables
-  - Current state: 25 collectable WebP files present, not mapped; projectiles
-    fall back
-  - Remaining action: Review and map the approved files
+  - Current state: 23 collectables and four boss projectiles mapped; the burst
+    shot and the player and enemy shots do not use prepared art
+  - Remaining action: The owner decides which colour file belongs to which enemy
+    shot, then map them
 - Need: Futuristic VFX
-  - Current state: 73 files present, not loaded
+  - Current state: 69 of 73 files are not loaded
   - Remaining action: Inspect the layouts, repair damaged sheets, then integrate
     with tests
 - Need: Futuristic HUD
-  - Current state: 72 single elements present, not loaded; the game uses the
-    shared DOM HUD
-  - Remaining action: Map every control and state, then integrate
+  - Current state: Prepared images on the panels, counters, meters, dials,
+    buttons, form controls and dialogs of the game
+  - Remaining action: Owner review; sandbox HUD; new exports of the hover
+    buttons (ragged white edges) and of the main dialog window (it has a painted
+    close button)
 - Need: Futuristic player ships
   - Current state: Five standard designs and Santa, 10×6 WebP sheets
   - Remaining action: Verify layers, mounts and animation in production and
     sandbox
 - Need: Futuristic colour visibility
-  - Current state: Enemies and collectables were hard to see in sampled
-    screenshots
+  - Current state: Collectables now use full-colour art; enemies were hard to
+    see in sampled screenshots
   - Remaining action: Review against the dark background
 - Need: Sound recordings
   - Current state: 25 stems in three formats; origin confirmed by the owner

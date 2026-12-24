@@ -33,10 +33,11 @@ export class SpriteCache {
   /** Loads `style`'s art (falling back to the base art per sprite) and drops the old rasters. */
   async load(style: VisualStyleId = DEFAULT_VISUAL_STYLE): Promise<void> {
     const urls = await this.#registry.resolve(style);
+    const own = await this.#registry.own(style);
     this.#images.clear();
     this.#tinted.clear();
     this.#style = style;
-    this.#shaded = new Set(this.#registry.ownIds(style));
+    this.#shaded = new Set(own.keys());
     await Promise.all(
       [...urls].map(async ([name, url]) => {
         const img = new Image();
@@ -76,9 +77,10 @@ export class SpriteCache {
     const y = (px - h) / 2;
     ctx.imageSmoothingEnabled = !PIXEL_ART_STYLES.includes(this.#style);
     ctx.drawImage(img, x, y, w, h);
-    // Futuristic sprites are authored as finished, coloured image assets;
-    // preserve their material and palette instead of applying gameplay tint.
-    if (this.#style !== 'futuristic') {
+    // Futuristic's own sprites are finished, coloured art and keep their
+    // palette. Base art it falls back to is single-colour and needs the tint:
+    // without it some sprites are black on the dark arena.
+    if (this.#style !== 'futuristic' || !this.#shaded.has(name)) {
       ctx.fillStyle = color;
       if (this.#shaded.has(name)) {
         ctx.globalCompositeOperation = 'multiply';

@@ -1354,6 +1354,9 @@ Section 20.8).
   brightness. The ship mount table now fits the hull design all styles
   draw. Art that needs a 3D package has briefs F-1 to F-6 in
   `docs/assets/asset-generation-briefs.md`.
+- Built in v0.55.0, Futuristic 3D: prepared images on the HUD, controls and
+  dialogs, 23 collectables and four boss projectiles. The solid body of a
+  projectile image covers its hit circle, so hitboxes stay as they were.
 - Built in v0.49.0 (Stage 10), Modern 2D: today's art, with its own flat
   cel-shaded sprites for the 32 objects that were generic icons (hull,
   decal, enemies, bosses, projectiles, six collectables), the Exo 2 UI

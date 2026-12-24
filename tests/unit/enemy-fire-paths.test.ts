@@ -6,6 +6,7 @@ import { spawnEnemyOfType } from '../../js/modules/enemies/director.ts';
 import { updateAttack } from '../../js/modules/enemies/attacks.ts';
 import { ArenaPresenter } from '../../js/modules/render/arena-presenter.ts';
 import { FirePresenter, PROJECTILE_COLORS } from '../../js/modules/render/fire-presenter.ts';
+import { drawProjectileArt, FUTURISTIC_PROJECTILE_ART } from '../../js/modules/render/futuristic-projectile-art.ts';
 import { DANGER, TELEGRAPH, type DrawFrame } from '../../js/modules/render/presenter.ts';
 import type { ShipLook } from '../../js/modules/accounts/ship-look.ts';
 import type { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
@@ -99,9 +100,35 @@ describe('enemy projectile presentation', () => {
       ['projectile-burst', PROJECTILE_COLORS.burst],
       ['projectile-meteor', PROJECTILE_COLORS.meteor],
       ['projectile-big-meteor', PROJECTILE_COLORS.bigMeteor],
-    ]);
-    // Skull and missile deliberately use the high-contrast procedural fallback.
+      // Only Futuristic has prepared skull and missile art; it asks for all four boss images, then the base sprites.
+    ].flatMap((request) => (style === 'futuristic' && request[0] !== 'projectile-burst' ? [request, request] : [request]))
+      .concat(style === 'futuristic' ? [['projectile-skull', PROJECTILE_COLORS.skull], ['projectile-missile', PROJECTILE_COLORS.missile]] : []));
+    // Without an image every kind still shows as a high-contrast dot.
     expect(rec.arcs).toHaveLength(kinds.length * 2);
+  });
+
+  it('lays the solid body of each prepared Futuristic projectile over its hit circle, nose along its heading', () => {
+    for (const [kind, art] of Object.entries(FUTURISTIC_PROJECTILE_ART)) {
+      const calls: { translate: number[]; rotate: number; draw: number[] } = { translate: [], rotate: Number.NaN, draw: [] };
+      const ctx = {
+        save: noOp,
+        restore: noOp,
+        translate: (...at: number[]) => { calls.translate = at; },
+        rotate: (angle: number) => { calls.rotate = angle; },
+        drawImage: (_image: unknown, ...box: number[]) => { calls.draw = box; },
+      } as unknown as CanvasRenderingContext2D;
+      const sprites = { get: () => ({ width: 128, height: 128 }) } as unknown as SpriteCache;
+      expect(drawProjectileArt(ctx, sprites, art, { x: 300, y: 200, radius: 12, heading: Math.PI / 2, color: '#fff' }), kind).toBe(true);
+      expect(calls.translate, kind).toEqual([300, 200]);
+      // The source art already flies downward, so a downward shot is not turned.
+      expect(calls.rotate, kind).toBeCloseTo(0);
+      const [sx = 0, , sw = 0, sh = 0, dx = 0, dy = 0, dw = 0, dh = 0] = calls.draw;
+      const scaleX = dw / (sw * 2);
+      // Where the source body centre lands, and how large it is drawn.
+      expect(dx + (art.body.x - sx * 2) * scaleX, kind).toBeCloseTo(0);
+      expect(dy + art.body.y * (dh / (sh * 2)), kind).toBeCloseTo(0);
+      expect(art.body.r * scaleX, kind).toBeCloseTo(12);
+    }
   });
 });
 

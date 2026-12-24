@@ -8289,13 +8289,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 25136,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8325,13 +8329,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 20138,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8361,13 +8369,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 21878,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8397,13 +8409,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 22236,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8433,13 +8449,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 20510,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8469,13 +8489,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 17934,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8505,13 +8529,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 54978,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8541,13 +8569,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 75820,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8577,13 +8609,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 34874,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8613,13 +8649,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 53488,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8649,13 +8689,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 20076,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8685,13 +8729,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 66736,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8721,13 +8769,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 37490,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8757,13 +8809,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 20552,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8793,13 +8849,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 9812,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8829,13 +8889,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 22666,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8865,13 +8929,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 14300,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8901,13 +8969,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 34362,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8937,13 +9009,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 19222,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -8973,13 +9049,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 33138,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -9009,13 +9089,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": null,
       "description": "Futuristic style asset: paralax-layer-glaxy-object-tile-04.webp",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 12302,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -9045,13 +9129,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 76064,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -9081,13 +9169,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 22390,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -9117,13 +9209,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 47268,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -9153,13 +9249,17 @@
       "category": "backgrounds-and-environments",
       "subcategory": "tiled",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 6166,
-      "transparency": null,
+      "transparency": false,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -9189,19 +9289,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 51314,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9225,19 +9332,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 47264,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9261,19 +9375,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 50324,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9297,19 +9418,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 51790,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9333,19 +9461,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 56746,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9369,19 +9504,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 50448,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9405,19 +9547,27 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 61300,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts",
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9441,19 +9591,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 47040,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9477,19 +9634,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 35508,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9513,19 +9677,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 61630,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9549,19 +9720,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 63684,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9585,19 +9763,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 54530,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9621,19 +9806,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 54092,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9657,19 +9849,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 63366,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9693,13 +9892,17 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 66788,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -9729,13 +9932,17 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 73524,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -9765,19 +9972,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 51580,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9801,19 +10015,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 43892,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9837,19 +10058,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 56040,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9873,19 +10101,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 60182,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9909,19 +10144,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 61204,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9945,19 +10187,27 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 44092,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts",
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -9981,19 +10231,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 58650,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10017,19 +10274,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 56608,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10053,19 +10317,26 @@
       "category": "collectibles",
       "subcategory": "collectables",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 48984,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10089,13 +10360,17 @@
       "category": "bosses",
       "subcategory": "ships/bosses/biohazard-titan",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 32886,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10103,7 +10378,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/bosses.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -10129,13 +10404,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/biohazard-titan/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 351568,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10165,13 +10444,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/biohazard-titan/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 324516,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10201,13 +10484,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/biohazard-titan/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 247144,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10237,13 +10524,17 @@
       "category": "bosses",
       "subcategory": "ships/bosses/cosmic-horror",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 41798,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10251,7 +10542,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/bosses.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -10277,13 +10568,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 166596,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10313,13 +10608,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 13762,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10349,13 +10648,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 128,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 5956,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10385,13 +10688,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 208788,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10421,13 +10728,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/cosmic-horror/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 220828,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10457,13 +10768,17 @@
       "category": "bosses",
       "subcategory": "ships/bosses/meteor-commander",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 29410,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10471,7 +10786,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/bosses.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -10497,19 +10812,26 @@
       "category": "bosses",
       "subcategory": "vfx",
       "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 15602,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/futuristic-sprites.ts",
+        "js/modules/render/futuristic-projectile-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10533,19 +10855,26 @@
       "category": "bosses",
       "subcategory": "vfx",
       "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 13984,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/futuristic-sprites.ts",
+        "js/modules/render/futuristic-projectile-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10569,13 +10898,17 @@
       "category": "bosses",
       "subcategory": "vfx",
       "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 350484,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10605,13 +10938,17 @@
       "category": "bosses",
       "subcategory": "ships/bosses/skull-reaper",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 32378,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10619,7 +10956,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/bosses.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -10645,13 +10982,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/skull-reaper/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 388814,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10681,13 +11022,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/skull-reaper/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 128,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 12474,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10717,19 +11062,26 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/skull-reaper/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 18520,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/futuristic-sprites.ts",
+        "js/modules/render/futuristic-projectile-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10753,13 +11105,17 @@
       "category": "bosses",
       "subcategory": "ships/bosses/the-machine",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 33738,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10767,7 +11123,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/bosses.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -10793,13 +11149,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/the-machine/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 278990,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10829,19 +11189,26 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/the-machine/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 7986,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/futuristic-sprites.ts",
+        "js/modules/render/futuristic-projectile-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -10865,13 +11232,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ships/bosses/the-machine/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 257950,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10901,13 +11272,17 @@
       "category": "enemies",
       "subcategory": "ships/enemies/beam-shooter",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 9790,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10915,7 +11290,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -10941,13 +11316,17 @@
       "category": "enemies",
       "subcategory": "ships/enemies/beam-shooter",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 9296,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10955,7 +11334,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -10981,13 +11360,17 @@
       "category": "enemies",
       "subcategory": "ships/enemies/beam-shooter",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 10540,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -10995,7 +11378,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -11021,13 +11404,17 @@
       "category": "enemies",
       "subcategory": "ships/enemies/beam-shooter",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 9534,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11035,7 +11422,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -11061,13 +11448,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/beam-shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 128,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 4398,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11097,13 +11488,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/beam-shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 128,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 4490,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11133,13 +11528,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/beam-shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 128,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 3604,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11169,13 +11568,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/beam-shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 128,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 7212,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11205,13 +11608,17 @@
       "category": "enemies",
       "subcategory": "ships/enemies/destroyer",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 7790,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11219,7 +11626,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -11245,13 +11652,17 @@
       "category": "enemies",
       "subcategory": "ships/enemies/destroyer",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 7594,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11259,7 +11670,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -11285,13 +11696,17 @@
       "category": "enemies",
       "subcategory": "ships/enemies/destroyer",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 8038,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11299,7 +11714,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -11325,13 +11740,17 @@
       "category": "enemies",
       "subcategory": "ships/enemies/destroyer",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 7470,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11339,7 +11758,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -11365,13 +11784,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 128,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 4398,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11401,13 +11824,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 128,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 4490,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11437,13 +11864,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 128,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 3604,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11473,13 +11904,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 128,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 7212,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11509,13 +11944,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 19082,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11545,13 +11984,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 4812,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11581,13 +12024,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 6718,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11617,13 +12064,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/destroyer/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 11676,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11653,13 +12104,17 @@
       "category": "enemies",
       "subcategory": "ships/enemies/rammer",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 8872,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11667,7 +12122,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -11693,13 +12148,17 @@
       "category": "enemies",
       "subcategory": "ships/enemies/rammer",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 8660,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11707,7 +12166,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -11733,13 +12192,17 @@
       "category": "enemies",
       "subcategory": "ships/enemies/rammer",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 9670,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11747,7 +12210,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -11773,13 +12236,17 @@
       "category": "enemies",
       "subcategory": "ships/enemies/rammer",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 8800,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11787,7 +12254,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -11813,13 +12280,17 @@
       "category": "enemies",
       "subcategory": "ships/enemies/shooter",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 7996,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11827,7 +12298,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -11853,13 +12324,17 @@
       "category": "enemies",
       "subcategory": "ships/enemies/shooter",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 8300,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11867,7 +12342,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -11893,13 +12368,17 @@
       "category": "enemies",
       "subcategory": "ships/enemies/shooter",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 9410,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11907,7 +12386,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -11933,13 +12412,17 @@
       "category": "enemies",
       "subcategory": "ships/enemies/shooter",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 8030,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -11947,7 +12430,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
-        "js/modules/render/asset-registry.ts",
+        "js/modules/render/futuristic-sprites.ts",
         "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
@@ -11973,13 +12456,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 19082,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12009,13 +12496,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 4812,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12045,13 +12536,17 @@
       "category": "enemy-weapons",
       "subcategory": "ships/enemies/shooter/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 6718,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12081,13 +12576,17 @@
       "category": "projectiles",
       "subcategory": "vfx",
       "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 11676,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12118,8 +12617,8 @@
       "subcategory": "ships/player",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
-        "width": 1279,
-        "height": 768,
+        "width": 2560,
+        "height": 1536,
         "unit": "px"
       },
       "frameCount": null,
@@ -12127,7 +12626,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 616674,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12162,8 +12661,8 @@
       "subcategory": "ships/player",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
-        "width": 1279,
-        "height": 768,
+        "width": 2560,
+        "height": 1536,
         "unit": "px"
       },
       "frameCount": null,
@@ -12171,7 +12670,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 608304,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12206,8 +12705,8 @@
       "subcategory": "ships/player",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
-        "width": 1344,
-        "height": 756,
+        "width": 2560,
+        "height": 1536,
         "unit": "px"
       },
       "frameCount": null,
@@ -12215,7 +12714,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 826114,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12250,8 +12749,8 @@
       "subcategory": "ships/player",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
-        "width": 1279,
-        "height": 768,
+        "width": 2560,
+        "height": 1536,
         "unit": "px"
       },
       "frameCount": null,
@@ -12259,7 +12758,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 772676,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12294,8 +12793,8 @@
       "subcategory": "ships/player",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
-        "width": 1279,
-        "height": 768,
+        "width": 2560,
+        "height": 1536,
         "unit": "px"
       },
       "frameCount": null,
@@ -12303,7 +12802,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 673820,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12337,13 +12836,17 @@
       "category": "player-weapons",
       "subcategory": "vfx",
       "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 49010,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12373,13 +12876,17 @@
       "category": "player-weapons",
       "subcategory": "ships/player/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 3538,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12409,13 +12916,17 @@
       "category": "player-weapons",
       "subcategory": "ships/player/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 323214,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12445,13 +12956,17 @@
       "category": "player-weapons",
       "subcategory": "ships/vfx/beams",
       "description": "Futuristic beam progression sprite sheet; exact frame geometry, alpha bounds, tiling and runtime role require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 98160,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12481,13 +12996,17 @@
       "category": "player-weapons",
       "subcategory": "ships/vfx/beams",
       "description": "Futuristic beam progression sprite sheet; exact frame geometry, alpha bounds, tiling and runtime role require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 66118,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12517,13 +13036,17 @@
       "category": "player-weapons",
       "subcategory": "ships/vfx/beams",
       "description": "Futuristic beam progression sprite sheet; exact frame geometry, alpha bounds, tiling and runtime role require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 60134,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12553,13 +13076,17 @@
       "category": "player-weapons",
       "subcategory": "vfx",
       "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 49010,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12589,13 +13116,17 @@
       "category": "player-weapons",
       "subcategory": "vfx",
       "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 37488,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12625,13 +13156,17 @@
       "category": "player-weapons",
       "subcategory": "ships/vfx/beams",
       "description": "Futuristic beam progression sprite sheet; exact frame geometry, alpha bounds, tiling and runtime role require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 68062,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12661,13 +13196,17 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 155878,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12697,13 +13236,17 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 123170,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12733,13 +13276,17 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 132018,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12769,13 +13316,17 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 150526,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12805,13 +13356,17 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 88468,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12841,13 +13396,17 @@
       "category": "explosions-and-impacts",
       "subcategory": "ships/vfx/explosions",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 143766,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12877,13 +13436,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ion-burst",
       "description": "Owner-supplied asset added during shared style integration; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 362598,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12913,13 +13476,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ion-burst",
       "description": "Owner-supplied asset added during shared style integration; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 315210,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12949,13 +13516,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ion-burst",
       "description": "Owner-supplied asset added during shared style integration; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 333462,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -12985,13 +13556,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ion-burst",
       "description": "Owner-supplied asset added during shared style integration; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 306720,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13021,13 +13596,17 @@
       "category": "animation-and-particle-definitions",
       "subcategory": "ion-burst",
       "description": "Owner-supplied asset added during shared style integration; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 323214,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13057,13 +13636,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 223960,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13093,13 +13676,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 90710,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13129,13 +13716,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 179644,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13165,13 +13756,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 74712,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13201,13 +13796,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 98474,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13237,13 +13836,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 73944,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13273,13 +13876,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 98474,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13309,13 +13916,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 62616,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13345,13 +13956,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 65096,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13381,13 +13996,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 54634,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13417,13 +14036,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 58194,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13453,13 +14076,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 58194,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13489,13 +14116,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 54634,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13525,13 +14156,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 65096,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13561,13 +14196,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 94292,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13597,13 +14236,17 @@
       "category": "projectiles",
       "subcategory": "projectiles",
       "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 1536,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 92702,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13634,8 +14277,8 @@
       "subcategory": "ships/xmas",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
       "dimensions": {
-        "width": 1750,
-        "height": 1098,
+        "width": 2560,
+        "height": 1536,
         "unit": "px"
       },
       "frameCount": null,
@@ -13643,7 +14286,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 901066,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13677,13 +14320,17 @@
       "category": "player-weapons",
       "subcategory": "ships/xmas/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 65644,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13713,13 +14360,17 @@
       "category": "player-weapons",
       "subcategory": "ships/xmas/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 1280,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 71742,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13749,13 +14400,17 @@
       "category": "player-weapons",
       "subcategory": "ships/xmas/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 14046,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -13785,13 +14440,17 @@
       "category": "player-weapons",
       "subcategory": "ships/xmas/vfx",
       "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": null,
+      "dimensions": {
+        "width": 3072,
+        "height": 512,
+        "unit": "px"
+      },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
       "fileSize": 378372,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -18530,8 +19189,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -18570,8 +19231,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -18610,8 +19273,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -18730,8 +19395,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -18770,8 +19437,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -18810,8 +19479,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -18850,8 +19521,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -19130,8 +19803,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -19210,8 +19885,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -19290,8 +19967,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -19330,8 +20009,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -19410,8 +20091,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -19490,8 +20173,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -19530,8 +20215,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -19570,8 +20257,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -19610,8 +20299,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -19650,8 +20341,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -19690,8 +20383,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -19730,8 +20425,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -19850,8 +20547,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -19930,8 +20629,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -20050,8 +20751,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -20210,8 +20913,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -20250,8 +20955,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -20370,8 +21077,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -20410,8 +21119,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -20450,8 +21161,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -20490,8 +21203,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -20530,8 +21245,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -20570,8 +21287,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -20730,8 +21449,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -20770,8 +21491,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -20810,8 +21533,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -21090,8 +21815,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -21130,8 +21857,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -21570,8 +22299,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -21605,7 +22336,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 36864,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -21647,7 +22378,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 25976,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -21773,7 +22504,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 25374,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -21815,7 +22546,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 23944,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -21857,7 +22588,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 36542,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -21899,7 +22630,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 25360,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -21941,7 +22672,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 35636,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -21983,7 +22714,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 24734,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22025,7 +22756,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 35664,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22067,7 +22798,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 24522,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22109,7 +22840,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 36660,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22151,7 +22882,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 25066,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22193,7 +22924,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 36198,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22235,7 +22966,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 24778,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22277,7 +23008,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 36522,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22319,7 +23050,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 25350,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22445,7 +23176,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 35392,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22487,7 +23218,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 24322,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22529,7 +23260,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 35676,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22571,7 +23302,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 24732,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22697,7 +23428,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 35464,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22739,7 +23470,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 24284,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22781,7 +23512,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 34762,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22823,7 +23554,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 23646,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22865,7 +23596,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 35076,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22907,7 +23638,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 24154,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22949,7 +23680,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 35760,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -22991,7 +23722,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 24760,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -23033,7 +23764,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 37236,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
@@ -23075,7 +23806,7 @@
       "duration": null,
       "format": "webp",
       "fileSize": 26032,
-      "transparency": null,
+      "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,

@@ -63,7 +63,8 @@ mount point lies on the hull.
 - **Budget: 1.5 MiB** for `assets/images/styles/futuristic/`, agreed in the
   Stage 11 report. On 2026-12-23 the folder holds 27.72 MiB. The 27 player, boss
   and enemy images are 4.49 MiB, about 3 MiB above the recorded cap; with the 18
-  space objects the active files are 7.59 MiB. The former 49 top-level
+  space objects, collectables, boss projectiles and HUD images the active files
+  are 9.86 MiB. The former 49 top-level
   logical-ID sprites (556 KiB) were removed in commit `60775342`. The 1.5 MiB
   budget remains the recorded owner decision until explicitly changed.
 - **Loading.** The generic style registry maps five nested boss and 16 enemy

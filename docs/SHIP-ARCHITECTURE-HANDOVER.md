@@ -3,7 +3,7 @@
 This is the only current handover. It holds the state of the project, the
 approved style contract, the architecture rules and the rules for evidence.
 
-- **Last reviewed:** 2026-12-23, against `main` at `9f79ada` (v0.54.2)
+- **Last reviewed:** 2026-12-24, against `main` at `bf81063` (v0.54.5)
 - **Repository:**
   [lemgenda/star-eater-retro](https://github.com/lemgenda/star-eater-retro)
 - **Production:** `/merry-fucking-xmas/` on `www.lemgenda.hr`
@@ -16,6 +16,8 @@ Where to find the rest:
 - **Game rules and numbers:** `docs/game-design-spec.md`.
 - **Assets:** `docs/assets/README.md` for the inventory and
   `docs/assets/asset-licensing.md` for origin and licence.
+- **Milestones, evidence and release readiness:**
+  `docs/tracking/completion-report.md`.
 - **History:** `docs/archive/`. The archived documents are evidence, not
   instructions.
 
@@ -25,8 +27,9 @@ open. Report the contradiction and correct the losing document.
 
 ## 1. Current state
 
-- **Released version:** 0.54.2, from `9f79ada`, the merge of PR
-  [#179](https://github.com/lemgenda/star-eater-retro/pull/179).
+- **Version on `main`:** 0.54.5, from `bf81063`, the merge of PR
+  [#183](https://github.com/lemgenda/star-eater-retro/pull/183). The production
+  check below was made for 0.54.2 and has not been repeated.
 - **Production check, 2026-12-23:** all 474 public files on `www.lemgenda.hr`
   were identical to the built files (`deploy` branch commit `3b98987`). GitHub
   Pages serves 0.54.2 as well.
@@ -37,8 +40,9 @@ open. Report the contradiction and correct the losing document.
   (the Futuristic size budget); 90.14% of lines are covered (the gate is 80%);
   28 of 28 browser scenarios passed; lint, build, W3C and audit were clean.
 - **Active phase:** Workstream A. None of A1 to A8 is closed. A1 comes first.
-- **Style contract:** no style fully meets Section 2 yet. The checklist names
-  the gaps under A1.
+- **Style contract:** no style fully meets Section 2 yet. Version 0.55.0 adds
+  the prepared-image HUD, collectables and boss projectiles of Futuristic. The
+  checklist names the gaps under A1.
 - **Assets:** 658 files, 35.82 MiB. 533 of them have no recorded licence, so the
   collection is not legally cleared.
 
@@ -476,6 +480,18 @@ PRs #52 to #170 are recorded with their evidence in
   objects and reworked HUD art (v0.54.0 and v0.54.1). Merged at `5d8a8ed`.
 - [#179](https://github.com/lemgenda/star-eater-retro/pull/179): asset notes
   point to the shared assets folder (v0.54.2). Merged at `9f79ada`.
+- [#180](https://github.com/lemgenda/star-eater-retro/pull/180):
+  consolidated the handover and the checklist.
+  Merged at `12b5011`.
+- [#181](https://github.com/lemgenda/star-eater-retro/pull/181):
+  campaign rules in the training simulator (v0.54.3).
+  Merged at `865844f`.
+- [#182](https://github.com/lemgenda/star-eater-retro/pull/182):
+  tests for saves, scores, accounts and combat (v0.54.4).
+  Merged at `ac94b3d`.
+- [#183](https://github.com/lemgenda/star-eater-retro/pull/183):
+  British English in the editor spell checker (v0.54.5).
+  Merged at `bf81063`.
 
 ## 8. Next session
 

@@ -2,7 +2,7 @@
 
 Stage 0 of `docs/modular-ship-prompt-pack.md`, taken on 2026-12-13 at
 v0.38.2, and kept current since. The manifest below is the current
-inventory snapshot (updated 2026-12-23).
+inventory snapshot (updated 2026-12-24).
 
 ## Files
 
@@ -55,11 +55,11 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 265 | |
+| active | 328 | |
 | unused | 2 | |
 | referenced | 98 | |
 | duplicate | 1 | |
-| needs_review | 292 | |
+| needs_review | 229 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
@@ -122,13 +122,15 @@ contract remains an open A1 task.
 `assets/images/styles/futuristic/` contains 296 files, including 44 icon
 button WebPs (22 normal and hover pairs), 72 single HUD elements, seven
 game-mode icons, 18 space objects, backgrounds, boss/enemy art, player/Xmas
-ship art and VFX. Twenty-one boss/enemy sprites (five bosses and 16 enemy
-variants) are mapped to game-data logical IDs; six player/Xmas chassis
-sheets are loaded by production and sandbox. The single HUD elements, the
-mode icons and many VFX are not integrated yet, and no control uses the icon
-button classes yet. The five sheets in `hud/uncut/` are source art that no
-code loads. Other generic IDs (including projectiles and collectables) still
-fall back to base design SVGs.
+ship art and VFX. The registry maps 21 boss/enemy sprites, 23 collectables and
+four boss projectiles to logical IDs; six player/Xmas chassis sheets are
+loaded by production and sandbox. The HUD uses 35 HUD elements and one mode
+icon through `css/components/hud-futuristic.css` and
+`js/modules/ui/modern-hud-icons.ts`. The other HUD elements, six mode icons
+and 69 VFX files are not integrated yet, and no control uses the icon button
+classes. The five sheets in `hud/uncut/` are source art that no code loads.
+Any other logical ID falls back to its base design SVG, tinted as in the
+other styles.
 
 Every WebP in a style's `background/spawnable-objects/` folder joins the
 random background pick (`js/modules/ui/parallax.ts`). The icon stylesheets

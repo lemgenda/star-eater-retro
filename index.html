@@ -60,42 +60,42 @@
           <span class="hud-label" data-i18n="hud.score">Score</span>
           <output id="hud-score" class="hud-value" aria-live="off">0</output>
         </li>
-        <li class="hud-item">
+        <li class="hud-item" data-hud="level">
           <img src="assets/images/branding/hud-player-level.svg" data-hud-icon="hud-player-level.svg" alt="" width="20" height="20">
           <span class="hud-label" data-i18n="hud.level">Level</span>
           <output id="hud-level" class="hud-value" aria-live="off">1</output>
         </li>
-        <li class="hud-item" id="hud-lives-item">
+        <li class="hud-item" id="hud-lives-item" data-hud="lives">
           <img src="assets/images/branding/hud-player-life.svg" data-hud-icon="hud-player-life.svg" alt="" width="20" height="20">
           <span class="hud-label" data-i18n="hud.lives">Lives</span>
           <output id="hud-lives" class="hud-value" aria-live="off">3</output>
         </li>
-        <li class="hud-item" id="hud-shield-item" hidden>
+        <li class="hud-item" id="hud-shield-item" data-hud="pool" hidden>
           <img src="assets/images/branding/hud-player-shield.svg" data-hud-icon="hud-player-shield.svg" alt="" width="20" height="20">
           <label class="hud-label" for="hud-shield-meter" data-i18n="hud.shieldPool">Shield</label>
           <meter id="hud-shield-meter" class="hud-meter" data-pool="shield" min="0" max="100" value="100"></meter>
           <output id="hud-shield" class="hud-value" aria-live="off" for="hud-shield-meter">100 / 100</output>
         </li>
-        <li class="hud-item" id="hud-hull-item" hidden>
+        <li class="hud-item" id="hud-hull-item" data-hud="pool" hidden>
           <img src="assets/images/branding/hud-player-life.svg" data-hud-icon="hud-player-life.svg" alt="" width="20" height="20">
           <label class="hud-label" for="hud-hull-meter" data-i18n="hud.hull">Hull</label>
           <meter id="hud-hull-meter" class="hud-meter" data-pool="hull" min="0" max="100" value="100"></meter>
           <output id="hud-hull" class="hud-value" aria-live="off" for="hud-hull-meter">100 / 100</output>
         </li>
-        <li class="hud-item">
+        <li class="hud-item" id="hud-stars-item" data-hud="stars">
           <img src="assets/images/branding/hud-top-star.svg" data-hud-icon="hud-top-star.svg" alt="" width="20" height="20">
           <span class="hud-label" id="hud-stars-label" data-i18n="hud.stars">Stars</span>
           <output id="hud-stars" class="hud-value" aria-live="off">0 / 10</output>
         </li>
-        <li class="hud-item" id="hud-ammo-item" hidden>
+        <li class="hud-item" id="hud-ammo-item" data-hud="ammo" hidden>
           <img src="assets/images/branding/hud-player-ammo.svg" data-hud-icon="hud-player-ammo.svg" alt="" width="20" height="20">
           <span class="hud-label" data-i18n="hud.ammo">Ammo</span>
           <output id="hud-ammo" class="hud-value" aria-live="off">0 / 0</output>
         </li>
-        <li class="hud-item" id="hud-energy-item" hidden>
+        <li class="hud-item" id="hud-energy-item" data-hud="pool" hidden>
           <img src="assets/images/branding/hud-player-nose-beam.svg" data-hud-icon="hud-player-nose-beam.svg" alt="" width="20" height="20">
           <label class="hud-label" for="hud-energy-meter" data-i18n="hud.energy">Energy</label>
-          <meter id="hud-energy-meter" class="hud-meter" min="0" max="50" value="50"></meter>
+          <meter id="hud-energy-meter" class="hud-meter" data-pool="energy" min="0" max="50" value="50"></meter>
           <output id="hud-energy" class="hud-value" aria-live="off" for="hud-energy-meter">50 / 50</output>
         </li>
         <li class="hud-item" id="hud-combo-item" hidden>
@@ -115,25 +115,25 @@
           <span data-i18n="hud.starPower">Star Power</span>
           <span class="power-status"></span>
         </li>
-        <li class="power" id="power-radar" data-status="locked">
+        <li class="power" id="power-radar" data-hud="radar" data-status="locked">
           <img src="assets/images/branding/hud-player-radar.svg" data-hud-icon="hud-player-radar.svg" alt="" width="24" height="24">
           <span data-i18n="hud.radar">Radar</span>
           <span class="power-status"></span>
         </li>
-        <li class="power" id="power-shield" data-status="locked">
+        <li class="power" id="power-shield" data-hud="dial" data-status="locked">
           <img src="assets/images/branding/hud-player-shield.svg" data-hud-icon="hud-player-shield.svg" alt="" width="24" height="24">
           <span data-i18n="hud.shield">Shield</span>
           <span class="power-status"></span>
         </li>
-        <li class="power" id="power-ionPulse" data-status="locked">
+        <li class="power" id="power-ionPulse" data-hud="dial" data-dial="ion" data-status="locked">
           <img src="assets/images/branding/hud-player-ion-pulse.svg" data-hud-icon="hud-player-ion-pulse.svg" alt="" width="24" height="24">
           <span data-i18n="hud.ionPulse">Ion Pulse</span>
           <span class="power-status"></span>
         </li>
-        <li class="power" id="power-noseBeam" data-status="ready" hidden>
+        <li class="power" id="power-noseBeam" data-hud="dial" data-dial="beam" data-status="ready" hidden>
           <img src="assets/images/branding/hud-player-nose-beam.svg" data-hud-icon="hud-player-nose-beam.svg" alt="" width="24" height="24">
           <label for="hud-heat" data-i18n="hud.noseBeam">Nose Beam</label>
-          <meter id="hud-heat" class="hud-meter" min="0" max="1" value="0"></meter>
+          <meter id="hud-heat" class="hud-meter" data-pool="energy" min="0" max="1" value="0"></meter>
           <span class="power-status"></span>
         </li>
         <li class="power" id="power-endless" data-status="locked" hidden>

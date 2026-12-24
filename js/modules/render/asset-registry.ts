@@ -2,65 +2,29 @@
  * Art per presentation style, keyed by logical asset id (spec 20.1).
  *
  * Today's sprites (`assets/images/design/*.svg`) are the vector base art
- * every style can fall back to. Retro and Futuristic register their own
- * approved sprite files lazily. Modern deliberately registers no prepared
- * raster sprite pack: its game objects resolve to SVG base art while its
- * remaining ship/effect presentation is migrated to the approved SVG/CSS
- * contract. Any missing style asset falls back per logical ID, so a style
- * never shows a hole.
+ * every style can fall back to. Futuristic registers its own approved sprite
+ * files, loaded with the style. Retro and Modern deliberately register no
+ * prepared raster sprite pack: Retro objects are drawn on the pixel grid, and
+ * Modern objects resolve to SVG base art while its remaining ship/effect
+ * presentation is migrated to the approved SVG/CSS contract. Any missing style
+ * asset falls back per logical ID, so a style never shows a hole.
  */
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
+import { assetId } from './asset-id.ts';
 
-/** Loads the URL of one style file on demand. */
-export type AssetLoader = () => Promise<string>;
+/** Loads the URLs of a style's own art, by logical id, on demand. */
+export type StyleArtLoader = () => Promise<ReadonlyMap<string, string>>;
 
-/** Logical id of an asset path: the file name without its extension. */
-export function assetId(path: string): string {
-  const name = path.slice(path.lastIndexOf('/') + 1);
-  const dot = name.lastIndexOf('.');
-  return dot > 0 ? name.slice(0, dot) : name;
-}
-
-const byId = <T>(entries: Record<string, T>): Map<string, T> =>
-  new Map(Object.entries(entries).map(([path, value]) => [assetId(path), value]));
-
-/** The nested Futuristic ship files are mapped onto the logical IDs in data/*.json. */
-const futuristicShipFiles = import.meta.glob<string>(
-  '../../../assets/images/styles/futuristic/ships/{bosses,enemies}/*/*.webp',
-  { query: '?url', import: 'default' },
-);
-
-function futuristicLogicalSprites(files: Record<string, AssetLoader>): Record<string, AssetLoader> {
-  const entries: [string, AssetLoader][] = [];
-  for (const [path, load] of Object.entries(files)) {
-    const boss = /\/ships\/bosses\/([^/]+)\/([^/]+)\.webp$/u.exec(path);
-    if (boss !== null && boss[1] === boss[2]) {
-      entries.push([`boss-${boss[1]}.webp`, load]);
-      continue;
-    }
-    const enemy = /\/ships\/enemies\/([^/]+)\/(blue|pink|silver|teal)-(.+)\.webp$/u.exec(path);
-    if (enemy !== null && enemy[1] === enemy[3]) {
-      entries.push([`enemy-${enemy[1]}-${enemy[2]}.webp`, load]);
-      continue;
-    }
-    throw new Error(`Unmapped Futuristic gameplay sprite path: ${path}`);
-  }
-  return Object.fromEntries(entries);
-}
-
-const FUTURISTIC_LOGICAL_SPRITES = futuristicLogicalSprites(futuristicShipFiles);
+const NO_ART: ReadonlyMap<string, string> = new Map();
 
 export class AssetRegistry {
   readonly #base: ReadonlyMap<string, string>;
-  readonly #styles: ReadonlyMap<VisualStyleId, ReadonlyMap<string, AssetLoader>>;
+  readonly #styles: Partial<Record<VisualStyleId, StyleArtLoader>>;
 
-  /**
-   * `base` maps file paths to URLs of the base art; `styles` maps each
-   * style to its own files' loaders, keyed by path.
-   */
-  constructor(base: Record<string, string>, styles: Partial<Record<VisualStyleId, Record<string, AssetLoader>>>) {
-    this.#base = byId(base);
-    this.#styles = new Map(Object.entries(styles).map(([style, files]) => [style as VisualStyleId, byId(files)]));
+  /** `base` maps file paths to URLs of the base art; `styles` holds the loader of each style that has art of its own. */
+  constructor(base: Record<string, string>, styles: Partial<Record<VisualStyleId, StyleArtLoader>>) {
+    this.#base = new Map(Object.entries(base).map(([path, url]) => [assetId(path), url]));
+    this.#styles = styles;
   }
 
   /** Every logical id of the base art. */
@@ -68,30 +32,19 @@ export class AssetRegistry {
     return [...this.#base.keys()];
   }
 
-  /** The ids `style` draws with its own art; the rest fall back to the base. */
-  ownIds(style: VisualStyleId): readonly string[] {
-    return [...(this.#styles.get(style)?.keys() ?? [])];
+  /** The art `style` draws itself; every other id falls back to the base. */
+  async own(style: VisualStyleId): Promise<ReadonlyMap<string, string>> {
+    return (await this.#styles[style]?.()) ?? NO_ART;
   }
 
-  /** URL of every logical id for `style`: its own file where it has one, else the base art. */
+  /** URL of every logical id for `style`: its own file where it has one, else the base art. A style may own ids the base has not. */
   async resolve(style: VisualStyleId): Promise<Map<string, string>> {
-    const urls = new Map(this.#base);
-    const own = this.#styles.get(style);
-    if (own === undefined) return urls;
-    const loaded = await Promise.all([...own].map(async ([id, load]) => [id, await load()] as const));
-    for (const [id, url] of loaded) urls.set(id, url);
-    return urls;
+    return new Map([...this.#base, ...(await this.own(style))]);
   }
 }
 
-/** The game's registry: base art eagerly, each style's own art lazily. */
+/** The game's registry: base art eagerly, a style's own art when the style loads. */
 export const assetRegistry = new AssetRegistry(
   import.meta.glob<string>('../../../assets/images/design/*.svg', { query: '?url', import: 'default', eager: true }),
-  {
-    // Modern must not load the legacy 32-file WebP pack; use vector base art.
-    modern: {},
-    // Retro gameplay sprites are drawn on the pixel grid; its raster assets are background tiles, not generic sprites.
-    retro: {},
-    futuristic: FUTURISTIC_LOGICAL_SPRITES,
-  },
+  { futuristic: async () => (await import('./futuristic-sprites.ts')).FUTURISTIC_SPRITES },
 );
