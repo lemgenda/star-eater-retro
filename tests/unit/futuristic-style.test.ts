@@ -15,11 +15,11 @@ import { MOUNT_TABLES } from '../../js/modules/render/ship-mounts.ts';
 const ROOT = process.cwd();
 const read = (...path: string[]): string => readFileSync(join(ROOT, ...path), 'utf8');
 
-/** The Futuristic pack budget agreed in the Stage 11 report (docs/assets/futuristic-art-direction.md). */
-const FUTURISTIC_BUDGET_BYTES = 1.5 * 1024 * 1024;
+/** Budget for the Futuristic files in use, set by the owner on 2026-12-24 (docs/assets/futuristic-art-direction.md). */
+const FUTURISTIC_BUDGET_BYTES = 15 * 1024 * 1024;
 
 describe('the Futuristic style pack', () => {
-  it('recursively inventories every nested Futuristic file and measures the active payload', () => {
+  it('inventories every nested Futuristic file and keeps the files in use within the 15 MiB budget', () => {
     const dir = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
     const walk = (folder: string): string[] => readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
       const path = join(folder, entry.name);
@@ -36,12 +36,10 @@ describe('the Futuristic style pack', () => {
     const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0);
     expect(totalBytes).toBe(entries.reduce((sum, asset) => sum + asset.fileSize, 0));
     const active = entries.filter((asset) => asset.usageStatus === 'active');
-    expect(active).toHaveLength(110);
+    expect(active).toHaveLength(126);
     const activeBytes = active.reduce((sum, asset) => sum + asset.fileSize, 0);
-    expect(activeBytes).toBeGreaterThan(FUTURISTIC_BUDGET_BYTES);
+    expect(activeBytes).toBeLessThanOrEqual(FUTURISTIC_BUDGET_BYTES);
   });
-
-  it.todo('Bring the integrated Futuristic payload back under 1.5 MiB or record an owner-approved budget change.');
 
   it('loads Futuristic gameplay sprites from nested paths on demand, and only Ace and above may show the style', () => {
     const registry = read('js', 'modules', 'render', 'asset-registry.ts');

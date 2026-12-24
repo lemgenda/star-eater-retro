@@ -1,7 +1,7 @@
 # Completion Report
 
 The state of the project on the way to a production release: milestones,
-evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.56.0.
+evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.57.0.
 
 This report sums up. The open work itself is listed in
 `docs/MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`, and the style contract is
@@ -30,12 +30,13 @@ support one.
 - **Modern:** ship modules, shots, beams, enemies and collectables are still
   painted on canvas. The contract asks for SVG or CSS.
 - **Futuristic:** v0.55.0 adds the prepared-image HUD and dialogs, 23
-  collectables and four boss projectiles; v0.56.0 adds explosions. Open: beams,
-  ion bursts and hazards (67 VFX files), the burst shot, and a matching sandbox
-  HUD.
+  collectables and four boss projectiles; v0.56.0 adds explosions; v0.57.0 adds
+  animated projectiles with hits and enemy beams, and repairs 127 images. Open:
+  player and boss beams, ion bursts and hazards (43 VFX files), and a matching
+  sandbox HUD.
 - **All styles:** the state matrix of game against sandbox is not complete.
 
-## 3. Validation evidence for v0.56.0
+## 3. Validation evidence for v0.57.0
 
 Run on 2026-12-24 on Windows, gate by gate and not as one `validate:all`
 command.
@@ -63,27 +64,25 @@ command.
 
 ## 4. Assets
 
-- 658 files; 330 are `active`, 227 need review. Totals are in
+- 658 files; 346 are `active`, 199 need review. Totals are in
   `docs/assets/README.md`.
-- 533 files have no recorded licence. The origin of 164 is unverified. An
+- 533 files have no recorded licence. The origin of 180 is unverified. An
   origin that the owner confirmed is not a licence.
-- The Futuristic files in use are 10.11 MiB against a recorded budget of 1.5 MiB.
+- The Futuristic files in use are 10.42 MiB; the owner set the budget to
+  15 MiB on 2026-12-24.
 
 ## 5. Decisions and files needed from the owner
 
 The full list is in `docs/SHIP-ARCHITECTURE-HANDOVER.md`, Section 4. Those that
 hold up the next steps:
 
-1. **Size budget:** keep 1.5 MiB for Futuristic or approve another figure.
-2. **Enemy shot files:** say which file belongs to which enemy colour.
-   `vfx_proj_pink.webp` shows a white and blue needle, `vfx_proj_teal.webp` a
-   green shot.
-3. **Futuristic HUD:** approve the look, and supply new exports of the hover
-   buttons (ragged white edges) and of the main dialog window (it has a painted
-   close button).
-4. **Modern effects:** accept or replace the ion ring, the transition ring and
+1. **Enemy shot and beam files:** say how the 16 images replaced on 2026-12-24
+   were made.
+2. **Futuristic HUD:** approve the look, now with the repaired buttons and dialog
+   window.
+3. **Modern effects:** accept or replace the ion ring, the transition ring and
    the boss wrecks in the SVG layer.
-5. **Licences:** the 533 files above.
+4. **Licences:** the 533 files above.
 
 ## 6. Release checklist
 

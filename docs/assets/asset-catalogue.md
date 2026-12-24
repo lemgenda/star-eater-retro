@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**658 files · 36680.8 KiB total.**
+**658 files · 33945.5 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -22,9 +22,9 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/futuristic/ships/bosses/cosmic-horror/vfx/vfx_cosmic_void_blast.webp` | 3072 × 512 | 215.7 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_death_spiral.webp` | 3072 × 512 | 379.7 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_reaper_sweep_beam.webp` | 256 × 128 | 12.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_skull_barrage.webp` | 256 × 256 | 18.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_skull_barrage.webp` | 256 × 256 | 18.1 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_laser_grid.webp` | 3072 × 512 | 272.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_missile_barrage.webp` | 256 × 256 | 7.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_missile_barrage.webp` | 256 × 256 | 7.8 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_rotating_lasers.webp` | 3072 × 512 | 251.9 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_electric.webp` | 3072 × 512 | 354.1 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_fire.webp` | 3072 × 512 | 307.8 KiB | Not recorded | needs_review | needs-licence |
@@ -81,24 +81,24 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile02.webp` | 1024 × 1024 | 21.9 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile03.webp` | 1024 × 1024 | 46.2 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/background/tiled/paralax-layer-stars-tile04.webp` | 1024 × 1024 | 6.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/alien-ocean-planet.webp` | 512 × 512 | 109.6 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/asteroid-cluster.webp` | 512 × 512 | 72.4 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/black-hole.webp` | 512 × 512 | 68.4 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/continents-planet.webp` | 512 × 512 | 133.4 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/cracked-ice-planet.webp` | 512 × 512 | 108.0 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/cratered-moon.webp` | 512 × 512 | 79.9 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/cyber-tech-planet.webp` | 512 × 512 | 119.5 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/desert-planet.webp` | 512 × 512 | 120.0 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/earth-like-planet.webp` | 512 × 512 | 111.7 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/oceanic-world.webp` | 512 × 512 | 124.5 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/pulsar-star.webp` | 512 × 512 | 142.0 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/purple-gas-giant.webp` | 512 × 512 | 77.7 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/ringed-gas-giant.webp` | 512 × 512 | 83.1 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/ringworld-megastructure.webp` | 512 × 512 | 84.5 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/shattered-molten-planet.webp` | 512 × 512 | 122.7 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/spiral-galaxy.webp` | 512 × 512 | 115.3 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/toxic-gas-planet.webp` | 512 × 512 | 97.0 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/background/spawnable-objects/volcanic-lava-planet.webp` | 512 × 512 | 106.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/alien-ocean-planet.webp` | 512 × 512 | 35.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/asteroid-cluster.webp` | 512 × 512 | 32.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/black-hole.webp` | 512 × 512 | 27.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/continents-planet.webp` | 512 × 512 | 34.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/cracked-ice-planet.webp` | 512 × 512 | 32.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/cratered-moon.webp` | 512 × 512 | 24.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/cyber-tech-planet.webp` | 512 × 512 | 41.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/desert-planet.webp` | 512 × 512 | 28.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/earth-like-planet.webp` | 512 × 512 | 39.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/oceanic-world.webp` | 512 × 512 | 32.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/pulsar-star.webp` | 512 × 512 | 60.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/purple-gas-giant.webp` | 512 × 512 | 21.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/ringed-gas-giant.webp` | 512 × 512 | 25.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/ringworld-megastructure.webp` | 512 × 512 | 34.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/shattered-molten-planet.webp` | 512 × 512 | 60.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/spiral-galaxy.webp` | 512 × 512 | 46.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/toxic-gas-planet.webp` | 512 × 512 | 24.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/background/spawnable-objects/volcanic-lava-planet.webp` | 512 × 512 | 29.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/background/tiled/background-layer-extension-tile-01.webp` | not measured | 29.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/background/tiled/background-layer-extension-tile-02.webp` | not measured | 37.8 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/background/tiled/background-layer-extension-tile-03.webp` | not measured | 39.5 KiB | Not recorded | needs_review | needs-licence |
@@ -123,7 +123,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/modern/background/tiled/paralax-layer-stars-tile02.webp` | not measured | 10.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/background/tiled/paralax-layer-stars-tile03.webp` | not measured | 12.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/background/tiled/paralax-layer-stars-tile04.webp` | not measured | 7.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/retro/background/spawnable-objects/alien-ocean-planet.webp` | 512 × 512 | 98.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/alien-ocean-planet.webp` | 512 × 512 | 52.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/retro/background/spawnable-objects/arid-mountain-planet.webp` | 512 × 512 | 72.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/retro/background/spawnable-objects/asteroid-cluster.webp` | 512 × 512 | 39.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/retro/background/spawnable-objects/black-hole.webp` | 512 × 512 | 60.7 KiB | Not recorded | active | needs-licence |
@@ -131,14 +131,14 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/retro/background/spawnable-objects/cracked-ice-planet.webp` | 512 × 512 | 81.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/retro/background/spawnable-objects/cratered-moon.webp` | 512 × 512 | 46.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/retro/background/spawnable-objects/cyber-tech-planet.webp` | 512 × 512 | 77.9 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/retro/background/spawnable-objects/desert-canyon-planet.webp` | 512 × 512 | 80.6 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/retro/background/spawnable-objects/earth-like-planet.webp` | 512 × 512 | 87.9 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/retro/background/spawnable-objects/pulsar-star.webp` | 512 × 512 | 59.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/desert-canyon-planet.webp` | 512 × 512 | 38.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/earth-like-planet.webp` | 512 × 512 | 41.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/pulsar-star.webp` | 512 × 512 | 24.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/retro/background/spawnable-objects/purple-gas-giant.webp` | 512 × 512 | 70.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/retro/background/spawnable-objects/ringed-gas-giant.webp` | 512 × 512 | 60.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/retro/background/spawnable-objects/shattered-molten-planet.webp` | 512 × 512 | 87.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/retro/background/spawnable-objects/spiral-galaxy.webp` | 512 × 512 | 82.3 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/retro/background/spawnable-objects/toxic-swirl-planet.webp` | 512 × 512 | 76.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/retro/background/spawnable-objects/toxic-swirl-planet.webp` | 512 × 512 | 40.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/retro/background/spawnable-objects/volcanic-lava-planet.webp` | 512 × 512 | 79.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/retro/background/spawnable-objects/yellow-gas-giant.webp` | 512 × 512 | 76.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/retro/background/tiled/background-layer-extension-tile-01.webp` | 1024 × 1024 | 14.3 KiB | project-owned | active | keep |
@@ -179,9 +179,9 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/design/boss-the-machine.svg` | 640 × 640 | 1.3 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/styles/futuristic/ships/bosses/biohazard-titan/biohazard-titan.webp` | 512 × 512 | 32.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/cosmic-horror/cosmic-horror.webp` | 512 × 512 | 40.8 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp` | 512 × 512 | 28.7 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_big_meteor_split.webp` | 256 × 256 | 15.2 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_meteor_spread.webp` | 256 × 256 | 13.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp` | 512 × 512 | 40.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_big_meteor_split.webp` | 256 × 256 | 15.2 KiB | Not recorded | unused | needs-licence |
+| `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_meteor_spread.webp` | 256 × 256 | 13.7 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_orbital_strike.webp` | 3072 × 512 | 342.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/skull-reaper/skull-reaper.webp` | 512 × 512 | 31.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/the-machine/the-machine.webp` | 512 × 512 | 32.9 KiB | Not recorded | active | needs-licence |
@@ -226,31 +226,31 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/design/collectable-star-energy.svg` | 640 × 640 | 0.3 KiB | project-owned | active | keep |
 | `assets/images/design/collectable-structural-element.svg` | 640 × 640 | 0.4 KiB | project-owned | active | keep |
 | `assets/images/design/collectable-welding-set.svg` | 640 × 640 | 0.3 KiB | project-owned | active | keep |
-| `assets/images/styles/futuristic/collectables/alien_laser.webp` | 256 × 256 | 50.1 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/ammo_storage.webp` | 256 × 256 | 46.2 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/armour_plate.webp` | 256 × 256 | 49.1 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/azure_bomb.webp` | 256 × 256 | 50.6 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/battery_bank.webp` | 256 × 256 | 55.4 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/battery_pack.webp` | 256 × 256 | 49.3 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/blue_star.webp` | 256 × 256 | 59.9 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/bullet.webp` | 256 × 256 | 34.7 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/bullet_pack.webp` | 256 × 256 | 45.9 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/engine_parts.webp` | 256 × 256 | 60.2 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/gold_star.webp` | 256 × 256 | 62.2 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/green_star.webp` | 256 × 256 | 53.3 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/hull_plate.webp` | 256 × 256 | 52.8 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/load_token.webp` | 256 × 256 | 61.9 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/nick_changer_token.webp` | 256 × 256 | 65.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/collectables/present.webp` | 256 × 256 | 71.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/collectables/purple_star.webp` | 256 × 256 | 50.4 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/red_rocket.webp` | 256 × 256 | 42.9 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/save_token.webp` | 256 × 256 | 54.7 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/shield_generator.webp` | 256 × 256 | 58.8 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/shield_upgrade.webp` | 256 × 256 | 59.8 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/star_blaster.webp` | 256 × 256 | 43.1 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/star_energy.webp` | 256 × 256 | 57.3 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/structural_element.webp` | 256 × 256 | 55.3 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/collectables/welding_set.webp` | 256 × 256 | 47.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/alien_laser.webp` | 256 × 256 | 23.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/ammo_storage.webp` | 256 × 256 | 19.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/armour_plate.webp` | 256 × 256 | 21.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/azure_bomb.webp` | 256 × 256 | 21.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/battery_bank.webp` | 256 × 256 | 22.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/battery_pack.webp` | 256 × 256 | 21.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/blue_star.webp` | 256 × 256 | 22.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/bullet.webp` | 256 × 256 | 15.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/bullet_pack.webp` | 256 × 256 | 19.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/engine_parts.webp` | 256 × 256 | 26.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/gold_star.webp` | 256 × 256 | 24.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/green_star.webp` | 256 × 256 | 21.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/hull_plate.webp` | 256 × 256 | 21.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/load_token.webp` | 256 × 256 | 23.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/nick_changer_token.webp` | 256 × 256 | 24.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/present.webp` | 256 × 256 | 26.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/collectables/purple_star.webp` | 256 × 256 | 21.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/red_rocket.webp` | 256 × 256 | 17.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/save_token.webp` | 256 × 256 | 20.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/shield_generator.webp` | 256 × 256 | 24.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/shield_upgrade.webp` | 256 × 256 | 23.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/star_blaster.webp` | 256 × 256 | 20.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/star_energy.webp` | 256 × 256 | 22.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/structural_element.webp` | 256 × 256 | 23.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/welding_set.webp` | 256 × 256 | 21.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/alien_laser.svg` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/collectables/ammo_storage.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/collectables/armour_plate.svg` | not measured | 0.4 KiB | Not recorded | needs_review | needs-licence |
@@ -299,22 +299,22 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/design/enemy-shooter-pink.svg` | 640 × 640 | 0.9 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/design/enemy-shooter-silver.svg` | 640 × 640 | 0.9 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/design/enemy-shooter-teal.svg` | 640 × 640 | 0.9 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/blue-beam-shooter.webp` | 256 × 256 | 9.6 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/pink-beam-shooter.webp` | 256 × 256 | 9.1 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/silver-beam-shooter.webp` | 256 × 256 | 10.3 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/teal-beam-shooter.webp` | 256 × 256 | 9.3 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/blue-destroyer.webp` | 256 × 256 | 7.6 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/pink-destroyer.webp` | 256 × 256 | 7.4 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/silver-destroyer.webp` | 256 × 256 | 7.8 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/teal-destroyer.webp` | 256 × 256 | 7.3 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/rammer/blue-rammer.webp` | 256 × 256 | 8.7 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/rammer/pink-rammer.webp` | 256 × 256 | 8.5 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/rammer/silver-rammer.webp` | 256 × 256 | 9.4 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/rammer/teal-rammer.webp` | 256 × 256 | 8.6 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/blue-shooter.webp` | 256 × 256 | 7.8 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/pink-shooter.webp` | 256 × 256 | 8.1 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/silver-shooter.webp` | 256 × 256 | 9.2 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/teal-shooter.webp` | 256 × 256 | 7.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/blue-beam-shooter.webp` | 256 × 256 | 13.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/pink-beam-shooter.webp` | 256 × 256 | 13.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/silver-beam-shooter.webp` | 256 × 256 | 14.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/teal-beam-shooter.webp` | 256 × 256 | 13.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/blue-destroyer.webp` | 256 × 256 | 11.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/pink-destroyer.webp` | 256 × 256 | 11.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/silver-destroyer.webp` | 256 × 256 | 11.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/teal-destroyer.webp` | 256 × 256 | 11.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/rammer/blue-rammer.webp` | 256 × 256 | 13.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/rammer/pink-rammer.webp` | 256 × 256 | 13.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/rammer/silver-rammer.webp` | 256 × 256 | 13.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/rammer/teal-rammer.webp` | 256 × 256 | 13.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/blue-shooter.webp` | 256 × 256 | 11.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/pink-shooter.webp` | 256 × 256 | 11.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/silver-shooter.webp` | 256 × 256 | 12.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/teal-shooter.webp` | 256 × 256 | 11.3 KiB | Not recorded | active | needs-licence |
 
 ## Enemy Weapons
 
@@ -322,21 +322,21 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_blue.webp` | 256 × 128 | 4.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_pink.webp` | 256 × 128 | 4.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_silver.webp` | 256 × 128 | 3.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_teal.webp` | 256 × 128 | 7.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_blue.webp` | 256 × 128 | 4.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_pink.webp` | 256 × 128 | 4.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_silver.webp` | 256 × 128 | 3.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_teal.webp` | 256 × 128 | 7.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_blue.webp` | 256 × 256 | 18.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_pink.webp` | 256 × 256 | 4.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_silver.webp` | 256 × 256 | 6.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_teal.webp` | 256 × 256 | 11.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_blue.webp` | 256 × 256 | 18.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_pink.webp` | 256 × 256 | 4.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_silver.webp` | 256 × 256 | 6.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_blue.webp` | 256 × 128 | 4.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_pink.webp` | 256 × 128 | 4.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_silver.webp` | 256 × 128 | 4.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_teal.webp` | 256 × 128 | 2.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_blue.webp` | 256 × 128 | 4.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_pink.webp` | 256 × 128 | 4.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_silver.webp` | 256 × 128 | 4.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_teal.webp` | 256 × 128 | 2.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_blue.webp` | 256 × 256 | 6.3 KiB | Not recorded | unused | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_pink.webp` | 256 × 256 | 3.5 KiB | Not recorded | unused | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_silver.webp` | 256 × 256 | 3.9 KiB | Not recorded | unused | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_teal.webp` | 256 × 256 | 3.5 KiB | Not recorded | unused | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_blue.webp` | 256 × 256 | 6.3 KiB | Not recorded | unused | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_pink.webp` | 256 × 256 | 3.5 KiB | Not recorded | unused | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_silver.webp` | 256 × 256 | 3.9 KiB | Not recorded | unused | needs-licence |
 
 ## Explosions and Impacts
 
@@ -389,78 +389,78 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/branding/hud-player-star-power.svg` | 640 × 640 | 0.6 KiB | CC-BY-4.0 | active | keep |
 | `assets/images/branding/hud-top-highscore.svg` | 640 × 640 | 1.0 KiB | CC-BY-4.0 | active | keep |
 | `assets/images/branding/hud-top-star.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | duplicate | keep |
-| `assets/images/styles/futuristic/hud/hud-elements/ace-icon.webp` | 256 × 253 | 26.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/ace-tag.webp` | 255 × 84 | 17.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/ace-icon.webp` | 256 × 253 | 15.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/ace-tag.webp` | 255 × 84 | 5.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/ammo-storage.webp` | 289 × 76 | 20.7 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/checkbox-off.webp` | 32 × 32 | 1.6 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/checkbox-on.webp` | 32 × 32 | 1.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/checkbox-off.webp` | 32 × 32 | 1.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/checkbox-on.webp` | 32 × 32 | 1.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/critical-alert-popup.webp` | 448 × 276 | 119.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/critical-hover.webp` | 253 × 68 | 18.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/critical-normal.webp` | 252 × 60 | 13.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/critical-hover.webp` | 266 × 76 | 9.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/critical-normal.webp` | 266 × 76 | 5.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/current-score.webp` | 241 × 76 | 16.9 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/dropdown.webp` | 244 × 52 | 6.1 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/elite-icon.webp` | 256 × 253 | 31.7 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/elite-tag.webp` | 252 × 80 | 16.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-1.webp` | 115 × 164 | 26.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-2.webp` | 129 × 163 | 29.3 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-3.webp` | 114 × 163 | 25.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/dropdown.webp` | 244 × 52 | 2.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/elite-icon.webp` | 256 × 253 | 18.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/elite-tag.webp` | 252 × 80 | 4.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-1.webp` | 115 × 164 | 5.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-2.webp` | 129 × 163 | 5.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-3.webp` | 114 × 163 | 5.2 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/gold-stars-bar.webp` | 570 × 128 | 52.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/gold-stars-pip-1.webp` | 54 × 128 | 6.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/gold-stars-pip-2.webp` | 54 × 128 | 5.8 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/gold-stars-pip-3.webp` | 54 × 128 | 5.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/gold-stars-pip-1.webp` | 54 × 128 | 2.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/gold-stars-pip-2.webp` | 54 × 128 | 2.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/gold-stars-pip-3.webp` | 54 × 128 | 2.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/gold-stars.webp` | 343 × 77 | 27.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/high-score.webp` | 242 × 84 | 19.8 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/hull-hp-fill.webp` | 983 × 152 | 176.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/hull-hp.webp` | 459 × 79 | 33.1 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/important-hover.webp` | 260 × 62 | 14.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/important-normal.webp` | 251 × 64 | 9.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/important-hover.webp` | 266 × 76 | 9.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/important-normal.webp` | 266 × 76 | 4.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/info-confirmation-popup.webp` | 448 × 276 | 119.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/ion-pulse-cooldown-fill.webp` | 128 × 128 | 15.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/ion-pulse-cooldown-fill.webp` | 128 × 128 | 8.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/ion-pulse-cooldown.webp` | 128 × 128 | 17.5 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/laser-cooldown-fill.webp` | 128 × 128 | 15.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/laser-cooldown-fill.webp` | 128 × 128 | 8.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/laser-cooldown.webp` | 128 × 128 | 17.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/laser-energy-fill.webp` | 982 × 153 | 180.9 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/laser-energy.webp` | 459 × 78 | 31.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/level.webp` | 313 × 76 | 24.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/lives-bar.webp` | 569 × 128 | 45.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/lives-pip-1.webp` | 54 × 128 | 5.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/lives-pip-2.webp` | 54 × 128 | 5.7 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/lives-pip-3.webp` | 54 × 128 | 5.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/lives-pip-1.webp` | 54 × 128 | 2.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/lives-pip-2.webp` | 54 × 128 | 2.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/lives-pip-3.webp` | 54 × 128 | 2.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/lives.webp` | 343 × 77 | 25.8 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/main-modal-window.webp` | 928 × 444 | 378.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/main-modal-window.webp` | 928 × 444 | 48.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/missile-storage.webp` | 290 × 76 | 22.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/pause.webp` | 83 × 82 | 7.6 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/pilot-icon.webp` | 256 × 253 | 22.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/pilot-tag.webp` | 244 × 76 | 10.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/pilot-icon.webp` | 256 × 253 | 14.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/pilot-tag.webp` | 244 × 76 | 4.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/play.webp` | 83 × 82 | 8.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/radar-off.webp` | 218 × 83 | 20.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/radar-on.webp` | 219 × 82 | 21.9 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/rookie-icon.webp` | 256 × 253 | 17.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/rookie-tag.webp` | 252 × 76 | 8.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/selectbox-off.webp` | 32 × 32 | 1.4 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/selectbox-on.webp` | 32 × 32 | 1.4 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/shield-cooldown-fill.webp` | 128 × 128 | 16.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/rookie-icon.webp` | 256 × 253 | 11.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/rookie-tag.webp` | 252 × 76 | 3.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/selectbox-off.webp` | 32 × 32 | 0.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/selectbox-on.webp` | 32 × 32 | 0.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/shield-cooldown-fill.webp` | 128 × 128 | 8.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/shield-cooldown.webp` | 128 × 128 | 19.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/shield-hp-fill.webp` | 983 × 153 | 180.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/shield-hp.webp` | 459 × 78 | 32.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/shield-off.webp` | 218 × 82 | 19.8 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/shield-on.webp` | 219 × 83 | 21.7 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/side-pointer-callout.webp` | 297 × 171 | 46.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/slider.webp` | 244 × 36 | 6.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/slider.webp` | 244 × 36 | 2.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/sound-off.webp` | 218 × 82 | 18.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/sound-on.webp` | 219 × 82 | 19.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/stage.webp` | 324 × 76 | 23.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/standard-hover.webp` | 254 × 63 | 14.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/standard-normal.webp` | 259 × 60 | 8.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-active.webp` | 225 × 225 | 50.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-critical.webp` | 212 × 212 | 36.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-important.webp` | 212 × 219 | 29.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-standard.webp` | 212 × 212 | 23.9 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/textbox.webp` | 245 × 52 | 4.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/standard-hover.webp` | 266 × 76 | 10.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/standard-normal.webp` | 266 × 76 | 3.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-active.webp` | 225 × 225 | 20.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-critical.webp` | 212 × 212 | 10.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-important.webp` | 212 × 219 | 9.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-standard.webp` | 212 × 212 | 7.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/textbox.webp` | 245 × 52 | 2.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/toast-notification-banner.webp` | 284 × 84 | 25.1 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/top-pointer-tooltip.webp` | 287 × 172 | 40.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/veteran-icon.webp` | 256 × 253 | 30.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/veteran-tag.webp` | 260 × 77 | 18.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/veteran-icon.webp` | 256 × 253 | 21.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/veteran-tag.webp` | 260 × 77 | 5.8 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/campaign-hud.webp` | 256 × 256 | 13.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/hotseat-coop-hud.webp` | 256 × 256 | 21.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/network-coop-hud.webp` | 256 × 256 | 19.6 KiB | Not recorded | needs_review | needs-licence |
@@ -620,12 +620,12 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | --- | --- | ---: | --- | --- | --- |
 | `assets/images/design/player-avatar.svg` | 640 × 640 | 0.9 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/design/player-decal.svg` | 640 × 640 | 0.2 KiB | project-owned | active | keep |
-| `assets/images/styles/futuristic/ships/player/comet_topdown.webp` | 2560 × 1536 | 602.2 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/player/hunter_topdown.webp` | 2560 × 1536 | 594.0 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/player/shadow_topdown.webp` | 2560 × 1536 | 806.8 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/player/striker_topdown.webp` | 2560 × 1536 | 754.6 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/player/thunder_topdown.webp` | 2560 × 1536 | 658.0 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/xmas/santa_topdown.webp` | 2560 × 1536 | 879.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/comet_topdown.webp` | 2560 × 1536 | 640.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/hunter_topdown.webp` | 2560 × 1536 | 676.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/shadow_topdown.webp` | 2560 × 1536 | 741.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/striker_topdown.webp` | 2560 × 1536 | 729.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/thunder_topdown.webp` | 2560 × 1536 | 694.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/xmas/santa_topdown.webp` | 2560 × 1536 | 1157.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/ships/beam-shooter.svg` | not measured | 0.7 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/ships/biohazard-titan.svg` | not measured | 2.8 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/ships/cosmic-horror.svg` | not measured | 1.4 KiB | Not recorded | needs_review | needs-licence |
@@ -669,23 +669,23 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/design/projectile-big-meteor.svg` | 640 × 640 | 1.2 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/design/projectile-burst.svg` | 640 × 640 | 1.0 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/design/projectile-meteor.svg` | 640 × 640 | 0.9 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_teal.webp` | 256 × 256 | 11.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_big_meteor_split.webp` | 1536 × 256 | 218.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_machine_missile_barrage.webp` | 1536 × 256 | 88.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_meteor_spread.webp` | 1536 × 256 | 175.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_alien.webp` | 1536 × 256 | 73.0 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_blue.webp` | 1536 × 256 | 96.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_bullet.webp` | 1536 × 256 | 72.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_electric.webp` | 1536 × 256 | 96.2 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_flaming.webp` | 1536 × 256 | 61.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_ice.webp` | 1536 × 256 | 63.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_photonic.webp` | 1536 × 256 | 53.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_pink.webp` | 1536 × 256 | 56.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_plasma.webp` | 1536 × 256 | 56.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_silver.webp` | 1536 × 256 | 53.4 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_teal.webp` | 1536 × 256 | 63.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_skull_barrage.webp` | 1536 × 256 | 92.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_xmas_present_projectile.webp` | 1536 × 256 | 90.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_teal.webp` | 256 × 256 | 3.5 KiB | Not recorded | unused | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_big_meteor_split.webp` | 1536 × 256 | 94.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_machine_missile_barrage.webp` | 1536 × 256 | 89.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_meteor_spread.webp` | 1536 × 256 | 80.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_alien.webp` | 1536 × 256 | 75.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_blue.webp` | 1536 × 256 | 98.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_bullet.webp` | 1536 × 256 | 72.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_electric.webp` | 1536 × 256 | 98.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_flaming.webp` | 1536 × 256 | 63.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_ice.webp` | 1536 × 256 | 65.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_photonic.webp` | 1536 × 256 | 53.8 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_pink.webp` | 1536 × 256 | 58.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_plasma.webp` | 1536 × 256 | 58.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_silver.webp` | 1536 × 256 | 53.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_teal.webp` | 1536 × 256 | 65.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_skull_barrage.webp` | 1536 × 256 | 96.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_xmas_present_projectile.webp` | 1536 × 256 | 96.7 KiB | Not recorded | needs_review | needs-licence |
 
 ## Sound Effects
 

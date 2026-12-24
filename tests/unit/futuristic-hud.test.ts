@@ -42,8 +42,8 @@ describe('Futuristic prepared-image HUD', () => {
     ]) expect(names, name).toContain(name);
   });
 
-  it('leaves out art with a painted close button and the ragged hover buttons', () => {
-    for (const url of urls) expect(url).not.toMatch(/main-modal-window|-popup|-hover/u);
+  it('leaves out the popups, which have a painted close button', () => {
+    for (const url of urls) expect(url).not.toMatch(/-popup/u);
   });
 
   it('keeps text at 4.5:1 or more on every solid interior', () => {

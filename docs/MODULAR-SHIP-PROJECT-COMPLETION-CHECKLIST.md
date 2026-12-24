@@ -46,12 +46,11 @@ What still departs from the style contract:
   production (`retro-hud-layer.ts`, PR #177). The sandbox telemetry is still a
   DOM overlay, and no visual review of the canvas HUD is recorded.
 - **Futuristic** has prepared images on its HUD and dialogs, 23 collectables and
-  four boss projectiles since v0.55.0, and explosions since v0.56.0, without an
-  owner review yet. The burst shot still falls back to a base SVG, 67 VFX files
-  are not integrated, and the sandbox has no matching HUD.
+  four boss projectiles since v0.55.0, and explosions since v0.56.0, and enemy
+  shots and beams since v0.57.0, without an owner review yet. 43 VFX files are
+  not integrated, and the sandbox has no matching HUD.
 - Image metadata, frame geometry, transparency and licences remain unverified
-  for much of the Futuristic inventory, and the integrated payload is above its
-  cap.
+  for much of the Futuristic inventory.
 - Full production/sandbox state parity and reviewed visual evidence across
   representative viewports remain outstanding.
 
@@ -82,8 +81,8 @@ historical.
   - [ ] Trace each remaining matrix case through both adapters to actual
     rendered output; identify additional bypass paths or different defaults.
 - [x] Reconcile the asset manifest against the tracked Git tree: 658 files, 296
-  of them Futuristic (manifest status: 110 active, 44 referenced by a
-  stylesheet, 142 under review; 25 of the 142 are background tiles that the game
+  of them Futuristic (manifest status: 126 active, 12 unused, 44 referenced by a
+  stylesheet, 114 under review; 25 of the 114 are background tiles that the game
   loads). `tests/unit/asset-manifest.test.ts` fails on a missing, stale or
   resized file; the current totals are kept in `docs/assets/README.md`.
 - [x] Correct the generic Futuristic registry test and adapter to map the five
@@ -127,17 +126,19 @@ historical.
   panels) rather than prepared-image HUD elements. This confirms the known
   Futuristic HUD contract failure persists on the latest head; the new artifact
   does not close any previously open visual matrix cells.
-- [ ] Bring the integrated Futuristic payload under the recorded 1.5 MiB cap, or
-  obtain explicit owner approval for a revised cap. Measured 2026-12-24: the 27
-  ship, boss and enemy sprites are 4.49 MiB; all 110 active files are 10.11 MiB.
-  `tests/unit/futuristic-style.test.ts` records this as an open `it.todo`.
-- [ ] Integrate the 161 Futuristic files that the game does not show yet (117 of
-  the 142 under review, and 44 button images that only unused stylesheet classes
+- [x] Bring the integrated Futuristic payload under the recorded cap, or obtain
+  explicit owner approval for a revised cap. The owner set 15 MiB on 2026-12-24;
+  the 126 active files are 10.42 MiB. `tests/unit/futuristic-style.test.ts`
+  enforces it.
+- [x] Audit every raster image and repair the damaged ones, at the owner's
+  request of 2026-12-24 (127 files, v0.57.0). The painted close button is gone
+  from the main dialog window, which now frames the dialogs.
+- [ ] Integrate the 133 Futuristic files that the game does not show yet (89 of
+  the 114 under review, and 44 button images that only unused stylesheet classes
   reference) into their intended production and sandbox rendering paths, with
   focused tests. 23 collectables and four boss projectiles are mapped since
-  v0.55.0. Add approved art for the burst shot or explicitly accept the base
-  fallback. Preserve base fallback only where an intentional exception is
-  documented.
+  v0.55.0, and the shots and beams of all enemy colours since v0.57.0. Preserve
+  base fallback only where an intentional exception is documented.
 - [ ] Complete binary-level dimension, alpha/transparency, orientation and
   frame-layout inspection for the 296 Futuristic files. Dimensions and
   transparency of all 296 were measured on 2026-12-24. Frame counts are recorded
@@ -521,9 +522,9 @@ Deferred. These gates also apply to every release until then.
   style/design preferences, all styles, and server-side profile persistence.
   Workflow success and integration tests alone do not prove this production
   smoke test.
-- [ ] Verify the complete Futuristic art pack remains under 1.5 MiB and record
-  the actual production sheet payload/transfer size. The folder is 27.72 MiB on
-  2026-12-23; see the A1 payload item for the part the game loads.
+- [ ] Verify the complete Futuristic art pack remains under 15 MiB and record
+  the actual production sheet payload/transfer size. The folder is 26.46 MiB on
+  2026-12-24; see the A1 payload item for the part the game loads.
 - [ ] Update changelog/release notes if an established destination is
   identified; do not create an arbitrary release-note destination just to close
   this item.
@@ -677,8 +678,8 @@ reopen their implementation as if the assets were absent.
   2026-12-23. The Modern background WebP tiles and galaxy objects (42 files) are
   permitted; no other Modern artwork is. The comment in
   `css/components/starfield.css` agrees.
-- [ ] **Futuristic art-pack budget:** keep 1.5 MiB or approve a new figure (A1
-  payload item).
+- [x] **Futuristic art-pack budget:** 15 MiB for the files in use, set by the
+  owner on 2026-12-24.
 
 ## 3. Sandbox, accounts and production checks
 

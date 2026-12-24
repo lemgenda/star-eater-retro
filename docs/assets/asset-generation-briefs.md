@@ -80,10 +80,10 @@ Production and sandbox load them from
 copies under `sandbox/` have been removed. The 49 former top-level generic
 Futuristic sprites were removed in commit `60775342`; generic entities without a
 nested replacement fall back to base SVGs. The Futuristic folder now holds 296
-files, 27.72 MiB. The previous 1.5 MiB art-pack budget is still recorded: the 27
-ship, boss and enemy images alone are 4.49 MiB. Source, licence, animation
-metadata and many dimensions remain under review. Do not mark art integrated, or
-F-3/F-4/F-5/F-6 complete, based on file presence alone.
+files, 26.46 MiB. The budget for the files in use is 15 MiB (2026-12-24), and
+they are 10.42 MiB. Source, licence, animation metadata and many dimensions
+remain under review. Do not mark art integrated, or F-3/F-4/F-5/F-6 complete,
+based on file presence alone.
 
 - Id: Player hull and fixed design
   - Placeholder today: Five standard plus Santa 10×6 WebP sheets in

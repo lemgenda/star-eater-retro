@@ -43,10 +43,10 @@ objects, renamed 49 files without changing their bytes and added 162 images.
 - Group: **Total**
   - Files: **546**
 
-Register statuses: **369 owner-confirmed** (75 audio, 32 badges, 184 Futuristic,
+Register statuses: **353 owner-confirmed** (75 audio, 32 badges, 168 Futuristic,
 78 Modern), **13 partially-verified** (the Modern HUD SVGs with an embedded
-Font Awesome Free 7.1.0 notice, including the pause icon), **164 unverified**
-(162 images added on 2026-12-23 and two Modern stylesheets) and
+Font Awesome Free 7.1.0 notice, including the pause icon), **180 unverified**
+(178 images added on 2026-12-23 and 24, and two Modern stylesheets) and
 **0 verified**. The owner statements of 2026-12-22 predate the added images, so
 the register does not apply them. In the asset manifest, 533 of these files
 keep `license: null` and `needs-licence`; the 13 Font Awesome files

@@ -32,7 +32,7 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-658 files, 35.82 MiB (files under `assets/`, which the game and the sandbox
+658 files, 33.15 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -55,11 +55,11 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 330 | |
-| unused | 2 | |
+| active | 346 | |
+| unused | 14 | |
 | referenced | 98 | |
 | duplicate | 1 | |
-| needs_review | 227 | |
+| needs_review | 199 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
@@ -96,9 +96,9 @@ came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
-| owner-confirmed | 369 | 75 audio, 32 badges, 184 Futuristic, 78 Modern |
+| owner-confirmed | 353 | 75 audio, 32 badges, 168 Futuristic, 78 Modern |
 | partially-verified | 13 | Modern HUD SVGs with a Font Awesome notice |
-| unverified | 164 | 162 images added on 2026-12-23, 2 Modern stylesheets |
+| unverified | 180 | 178 images of 2026-12-23 and 24, 2 Modern stylesheets |
 | verified | 0 | |
 
 A provenance status describes origin only. It does not establish copyright
@@ -123,11 +123,14 @@ contract remains an open A1 task.
 button WebPs (22 normal and hover pairs), 72 single HUD elements, seven
 game-mode icons, 18 space objects, backgrounds, boss/enemy art, player/Xmas
 ship art and VFX. The registry maps 21 boss/enemy sprites, 23 collectables, four
-boss projectiles and two explosion strips to logical IDs; six player/Xmas
-chassis sheets are loaded by production and sandbox. The HUD uses 35 HUD
+boss projectile and four enemy shot sheets, eight enemy beams and two explosion
+strips to logical
+IDs; six player/Xmas
+chassis sheets are loaded by production and sandbox. The HUD uses 39 HUD
 elements and one mode icon through `css/components/hud-futuristic.css` and
 `js/modules/ui/modern-hud-icons.ts`. The other HUD elements, six mode icons and
-67 VFX files are not integrated yet, and no control uses the icon button
+43 VFX files are not integrated yet, 12 single-frame projectiles are replaced by
+the sheets, and no control uses the icon button
 classes. The five sheets in `hud/uncut/` are source art that no code loads. Any
 other logical ID falls back to its base design SVG, tinted as in the other
 styles.

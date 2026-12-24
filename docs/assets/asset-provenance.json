@@ -5231,14 +5231,15 @@
       "path": "assets/images/styles/futuristic/collectables/alien_laser.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 51314,
-      "sha256": "a2bc6f85550fbecfd9c19d415e5283ab8b76ac093cfcffb71472b4bcc82e14be",
+      "fileSize": 24278,
+      "sha256": "6a2cf36716b00e2938d5d75fd61b7d851ef86a38e7dc899ebdd997586fe7a76e",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5263,14 +5264,15 @@
       "path": "assets/images/styles/futuristic/collectables/ammo_storage.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 47264,
-      "sha256": "e18fdaf173f0dfa94d95e9ff3fbb3e81c95d69eccbb52930e9d62f0225e27468",
+      "fileSize": 19908,
+      "sha256": "84b3cd5492877071f04aefe1d00c9771e4797b155c4a5ce9939ecf122f1c4cea",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5295,14 +5297,15 @@
       "path": "assets/images/styles/futuristic/collectables/armour_plate.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 50324,
-      "sha256": "4ad2ef6912d24b1d8602fc003ae0108defc38e88c1affed67ac87a4c8dbf1424",
+      "fileSize": 21520,
+      "sha256": "189e34580418fb7a6bbec555dc9f8c744c58e7e03942e2a339f0746dce942c4a",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5327,14 +5330,15 @@
       "path": "assets/images/styles/futuristic/collectables/azure_bomb.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 51790,
-      "sha256": "81c8c608b54d94305813b6cec40649ea7c86f0da4900f09de22a119786aaa26b",
+      "fileSize": 21464,
+      "sha256": "bd49513c67e77285264fa5e4eaab953fdb68203e28481b42a46319905eb721ca",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5359,14 +5363,15 @@
       "path": "assets/images/styles/futuristic/collectables/battery_bank.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 56746,
-      "sha256": "01acec8563567fe58353783b43db9cdeb16fc8866469864ea9b5f411c2e603b5",
+      "fileSize": 22934,
+      "sha256": "1c1a6625abc1969df97a16b35964b2b8e6ccd04b109fcbe29f01f0adfd942972",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5391,14 +5396,15 @@
       "path": "assets/images/styles/futuristic/collectables/battery_pack.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 50448,
-      "sha256": "2446762b8b5bf09f70f9aae5464a9e61c6ccd5ac6c47c9407a494a88d22c2538",
+      "fileSize": 21498,
+      "sha256": "e8d1b5d446e2530be8bbafa414563d7b7fb64d8f5bbf0c1aa087429537f161c6",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5423,14 +5429,15 @@
       "path": "assets/images/styles/futuristic/collectables/blue_star.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 61300,
-      "sha256": "6eee82444d0f6e5daca44e1bf84fe86c2afaa64b3725ef0068065ab89167cdf6",
+      "fileSize": 23466,
+      "sha256": "98c4cc4609e9e500d4ee2b1aa0424d035ae3b2651a2d80976c084a1e1c9e524e",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5455,14 +5462,15 @@
       "path": "assets/images/styles/futuristic/collectables/bullet.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 35508,
-      "sha256": "515b051f079fc1b096adfe1e3b1c835288a6df5ba2ceb66179a4808a13c90b22",
+      "fileSize": 15644,
+      "sha256": "19e5132dc4e864962cfcd93a63df6e8e80ca2c471d53de566b6f794fa0040b49",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5487,14 +5495,15 @@
       "path": "assets/images/styles/futuristic/collectables/bullet_pack.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 47040,
-      "sha256": "42a6fdfea961e9e7a4814df634b4d50048614f2c0add13fffb4d318eed90f228",
+      "fileSize": 19782,
+      "sha256": "e3d8bb8f149ff3f8c21f378c4a60966b2d8908d1e816240bd8854b4f61b17a75",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5519,14 +5528,15 @@
       "path": "assets/images/styles/futuristic/collectables/engine_parts.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 61630,
-      "sha256": "0a22d7ad345a09a33acfa68446f9ed73492ef219e0bf848deb40d36de3664c04",
+      "fileSize": 27184,
+      "sha256": "62e9008f3ef21cf2b25987eb365585c8cb7e501048992ffde455a63448872333",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5551,14 +5561,15 @@
       "path": "assets/images/styles/futuristic/collectables/gold_star.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 63684,
-      "sha256": "819a67ed175316040ab2fd608fb3885e54bcb3030d5cca3797965307668f6776",
+      "fileSize": 24884,
+      "sha256": "c56e4e6624cd5132da464f83325c7b371316a425a8abd1706acefa97e1561f01",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5583,14 +5594,15 @@
       "path": "assets/images/styles/futuristic/collectables/green_star.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 54530,
-      "sha256": "704cceb00d4738e2821cca0b5388c5e2d6f4c9637a1b06f6143c97f61269f6f2",
+      "fileSize": 22276,
+      "sha256": "67d59dd158174a3ba19352075d662b1cc5bb8254804b1d39b131a0afd8a20e54",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5615,14 +5627,15 @@
       "path": "assets/images/styles/futuristic/collectables/hull_plate.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 54092,
-      "sha256": "571bc3acd1b695bd4ae254d20ab66604586804be2d35bf6e19153a542f7ddbe8",
+      "fileSize": 22222,
+      "sha256": "a65eb8f8ad3ce5217dc4664e24f75b4e3559f13c296774b6339a6fa9fa60c395",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5647,14 +5660,15 @@
       "path": "assets/images/styles/futuristic/collectables/load_token.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 63366,
-      "sha256": "1fa35030940ace98d7294cbd3d027e1faadb4a69b24f40911e638fdeda6c883a",
+      "fileSize": 23966,
+      "sha256": "133df1241a72f96b67e42e7d42957f16706ed4a4dc8b289dcd11532c728e18c9",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5679,14 +5693,15 @@
       "path": "assets/images/styles/futuristic/collectables/nick_changer_token.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 66788,
-      "sha256": "de2995ecbb310c9e7d770a268b95bb65be7f9577de335c5a95e14699228250ba",
+      "fileSize": 25264,
+      "sha256": "d8fccc0c25dbe2d87030373caa31dea4427395b2894e78b32a41a4b0640f2d7b",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5711,14 +5726,15 @@
       "path": "assets/images/styles/futuristic/collectables/present.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 73524,
-      "sha256": "061a63040d668c68a04cdf9177e480ab32d2513486503e3359c9af5d513f0819",
+      "fileSize": 27156,
+      "sha256": "ee7ffa7ffc7f71de435be0b92ebeecc8293ffd48251ec5a73f53bb82082e4c10",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5743,14 +5759,15 @@
       "path": "assets/images/styles/futuristic/collectables/purple_star.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 51580,
-      "sha256": "c83df957eef1d2cd573fb4c4c90037c9bf75231ba925fe8b3d1c8e8f552c12f4",
+      "fileSize": 21706,
+      "sha256": "d8a4ab5597792342c1f7a679896fe227239be70527637d0097bfd4a1e76375c7",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5775,14 +5792,15 @@
       "path": "assets/images/styles/futuristic/collectables/red_rocket.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 43892,
-      "sha256": "ca6cbf864ea3c4ba57ed0ef204b8079ff1aa0f4b39b8d03d7003d7a7d22aa719",
+      "fileSize": 18236,
+      "sha256": "b55b51d61f331ca8250d825c2932cf9db844c0e2121e83abbf59035932005ff4",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5807,14 +5825,15 @@
       "path": "assets/images/styles/futuristic/collectables/save_token.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 56040,
-      "sha256": "bdc08e2c41a3132328f74f62abf971f6cf6aeafc6ba8d44f5a693dc6b4b15dca",
+      "fileSize": 20560,
+      "sha256": "da3cbdc9ba8d042f756c1a80765359d253e46e61ef5e7f25533bd1366b084f60",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5839,14 +5858,15 @@
       "path": "assets/images/styles/futuristic/collectables/shield_generator.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 60182,
-      "sha256": "30a016269ab8f1eeaff5e9293cd1b77b35b97385d6b491f3c11a92bd78fe3261",
+      "fileSize": 24562,
+      "sha256": "43ff6c2d430921b0c267485ad18fb7f715c466692e5c8e1d2ada38f70cfb7633",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5871,14 +5891,15 @@
       "path": "assets/images/styles/futuristic/collectables/shield_upgrade.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 61204,
-      "sha256": "e84dfb5f952e9bb25f32f917efa2bfc666980d336496fbe2e3d419168e5eef80",
+      "fileSize": 24072,
+      "sha256": "228c778c32dc8d22989d3260b4a14e7a71b1c5456077a0889f34234dfdda8fdc",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5903,14 +5924,15 @@
       "path": "assets/images/styles/futuristic/collectables/star_blaster.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 44092,
-      "sha256": "2edc0ee350089f0acd61223cbbdc0bebdcdce64f6fbfcc6bf8efb459833e4562",
+      "fileSize": 20814,
+      "sha256": "bfa9d888218eb903490897ab00a34d0a3394c3d0846d1b050052d71a2ffd5b52",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5935,14 +5957,15 @@
       "path": "assets/images/styles/futuristic/collectables/star_energy.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 58650,
-      "sha256": "f2cb3bcca49ce761d94f349151b45ed19dcc01ea887bd3dcc5339c05d704d0c7",
+      "fileSize": 23244,
+      "sha256": "448cb160a80f01985e273b5a058feca7a424fc31f3595a1bb696d740b5ccdd80",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5967,14 +5990,15 @@
       "path": "assets/images/styles/futuristic/collectables/structural_element.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 56608,
-      "sha256": "1f2d4472be88b93655670d181182a7d615ffeaf6cb19ecdc19f7424e02ddd603",
+      "fileSize": 23700,
+      "sha256": "de5515ad15f09f75fd31421a11603982fa6f14b07ee7d97513e9e55a43c68650",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5999,14 +6023,15 @@
       "path": "assets/images/styles/futuristic/collectables/welding_set.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 48984,
-      "sha256": "cf574bbad6c3365dcb812f5d3bfa17c16a78d39019464ac70711bdf1e55e3a6d",
+      "fileSize": 21470,
+      "sha256": "c827539c7db68468969b17c6527d4479ce5dfa27be859f07762fe08df607f29e",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -6031,14 +6056,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/ace-icon.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 26808,
-      "sha256": "5f20dbb3a3f198fc41a51d6276e51fde5c9ed9cc73b3618d23cc8675c7340efa",
+      "fileSize": 15490,
+      "sha256": "c463410bfa41268e6731b48f1980d74c5c2c2fbaf7b5975b25a76e904e058dce",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6069,14 +6095,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/ace-tag.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 17728,
-      "sha256": "087d68607d0312cc6655cd1e69fa5fe191a31f3f8fdb1f5f9e61e57b587283b7",
+      "fileSize": 5700,
+      "sha256": "2a0af410cc17342358b5993fec6995ed042fee2a773514ada7fe242586161bae",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6145,14 +6172,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/checkbox-off.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 1628,
-      "sha256": "a9574295f2fe38ee7b43d50357aaf25e3558e16f0f9c880ae4cc7618c7da4443",
+      "fileSize": 1020,
+      "sha256": "e6fe3813531df985931d2fb3ae164d8a622aeb03c2eb45c91c48fd646539667a",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6183,14 +6211,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/checkbox-on.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 1924,
-      "sha256": "10377e909e2e9ecd830c222b5b9c31d8001c2c7b9aa1173cafe826098dd81cd5",
+      "fileSize": 1070,
+      "sha256": "daa2ced38b6bf5edbd9074f3ac029be2c1330df306e7b3e5c40c2fb9a4ef16be",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6259,14 +6288,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/critical-hover.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 18762,
-      "sha256": "9cf0c6301932d7dbb20f8997643e7e33a835380bd84124894abc827fff812104",
+      "fileSize": 10178,
+      "sha256": "905121c11bb63868324b366f6219acc159b260ef8f78ec95b3e5d5d09bf56873",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6285,8 +6315,8 @@
       ],
       "rasterMetadata": {
         "format": "WEBP",
-        "width": 253,
-        "height": 68,
+        "width": 266,
+        "height": 76,
         "mode": "RGBA",
         "frames": 1
       },
@@ -6297,14 +6327,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/critical-normal.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 13506,
-      "sha256": "b990d42323a05c1705f2122ab74861dd7bdeb0c8a1654596851a3861b5bfc5ab",
+      "fileSize": 5388,
+      "sha256": "2290e5c34245e1c30493f94759da5d407e36860ca5d6a96a53857a202c02efb1",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6323,8 +6354,8 @@
       ],
       "rasterMetadata": {
         "format": "WEBP",
-        "width": 252,
-        "height": 60,
+        "width": 266,
+        "height": 76,
         "mode": "RGBA",
         "frames": 1
       },
@@ -6373,14 +6404,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/dropdown.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 6216,
-      "sha256": "afcf0ed531111075b051163cd481a6e7d93d206b341ddc92e90afcfea37f91fa",
+      "fileSize": 2372,
+      "sha256": "2fe9be6e6105c5a0c41e44be864faa24c94101905289dc9b9ee5d1f0ce9bb4ad",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6411,14 +6443,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/elite-icon.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 32420,
-      "sha256": "ea6739d3286aade22111f21d84cb9e9fe88ce8f178ffc2e48889ed35cdac66bf",
+      "fileSize": 18524,
+      "sha256": "8c2169081a200e2a446785490a99172a99d3678bce5f961b65ce305851377853",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6449,14 +6482,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/elite-tag.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 16378,
-      "sha256": "68cffddfbe615457950618f01815e4cb76211d7a3737a0dc62ca649897b69b42",
+      "fileSize": 4464,
+      "sha256": "8a7cc359c0eca6aac12641980517a77bf8c766349c6ebd17a07cae87c1256fea",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6487,14 +6521,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-1.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 27006,
-      "sha256": "0f37cfb617e013c20bdba2309f00f45a342719ae4641957002b72e07ee75140d",
+      "fileSize": 5752,
+      "sha256": "448646a5aad36ee084f8feeae25c16676864a63638ec3da8f729566eafa6deee",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6525,14 +6560,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-2.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 29962,
-      "sha256": "afd8fb6442325a4d3e2b90ec0cf65f32c0e95c0d295f2f85e4200ff4c25e4d61",
+      "fileSize": 5574,
+      "sha256": "862d75260b7793469317220c6ac46b716e9ed323ec348d89015f267f050c2fab",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6563,14 +6599,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-3.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 25728,
-      "sha256": "6891833c27aeefbce595db4b2ce3334a9f05c4b5d658648812753e07f748fe4d",
+      "fileSize": 5296,
+      "sha256": "795271041c0829fedc0d76e5b9d2950cf4df0a47bbebd7c5aa43edc882210c3f",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6639,14 +6676,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/gold-stars-pip-1.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 6170,
-      "sha256": "09a22d0e7a8ee2314e8480523ed7ccaec3bcd36169f80ce6c31fc409022612e3",
+      "fileSize": 2696,
+      "sha256": "1a8104bdcaf10b8bef2bc359752f05c57393ce139f51e351ad3f73f387e4424d",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6677,14 +6715,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/gold-stars-pip-2.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 5962,
-      "sha256": "c9a77c4c3314a53b994e223298b21c93d1adc769e7c308c7e7eff1a5623e9ff3",
+      "fileSize": 2586,
+      "sha256": "f8563a85bdee41d69add0513f1971aac56a2864148aa6e32b34f7307234b89a1",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6715,14 +6754,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/gold-stars-pip-3.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 6052,
-      "sha256": "0075af862cd43f188a347c9c75d2c758b0c787e16540bec27b3919ee040f292f",
+      "fileSize": 2600,
+      "sha256": "7c8a420aab3467421ccf1b416607a5a66485b93da0e994edc50085d484060679",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6905,14 +6945,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/important-hover.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 15186,
-      "sha256": "6364cfda399981a47e7801fca38a20407c5616cd9abc762d15f5c56c64edee54",
+      "fileSize": 9380,
+      "sha256": "5d397efaf4e7798a3349c68fabce7f4b32efee51f9ded53eba0318ce420062ee",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6931,8 +6972,8 @@
       ],
       "rasterMetadata": {
         "format": "WEBP",
-        "width": 260,
-        "height": 62,
+        "width": 266,
+        "height": 76,
         "mode": "RGBA",
         "frames": 1
       },
@@ -6943,14 +6984,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/important-normal.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 9270,
-      "sha256": "77ecd61cac9e54fb4730cc47c21e7d78600e6386fc1eb569119b1ce34970ab99",
+      "fileSize": 4630,
+      "sha256": "b811532985a4ba8256fc17d49119788d7b9ee4bf6696f09ab81ebe0b52898868",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -6969,8 +7011,8 @@
       ],
       "rasterMetadata": {
         "format": "WEBP",
-        "width": 251,
-        "height": 64,
+        "width": 266,
+        "height": 76,
         "mode": "RGBA",
         "frames": 1
       },
@@ -7019,14 +7061,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/ion-pulse-cooldown-fill.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 15980,
-      "sha256": "0892ed3a0ad8311b6a01c7ecbf5a5c3ee378fb15173476cc7b8b544a1d98f8f3",
+      "fileSize": 8810,
+      "sha256": "b2bf6543ff34b42b76e941a4cfd9de1819ed88d4db9eb46f0a0dff7f81d5eeb3",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -7095,14 +7138,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/laser-cooldown-fill.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 15840,
-      "sha256": "062aaee4c009f174e0f2b4711e3d51b5892ffe768f56047c1cdd20d50e961fca",
+      "fileSize": 8750,
+      "sha256": "d4fb0d8898c6d83a59753fe98a33bcdee553779d5d19eaf3791644d98c44d841",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -7323,14 +7367,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/lives-pip-1.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 6008,
-      "sha256": "9a01298d9223d00464f05597d2639578b05d3ca6fe1bfd2bb2626f2a9ffecfa1",
+      "fileSize": 2578,
+      "sha256": "fe24379ae07b95501f99dec35fe99b534a8efe75c57ee58ca0b5349f4d9d2236",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -7361,14 +7406,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/lives-pip-2.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 5866,
-      "sha256": "f96bd8953160c1bf813faaed3c5f48f5b6588397c90f9c71de606a45c93e54b4",
+      "fileSize": 2542,
+      "sha256": "34fd0272746422d9eec6a2cc9c3bccb69a5304c962b55d4a661265bc8c12aee3",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -7399,14 +7445,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/lives-pip-3.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 5804,
-      "sha256": "c25f7a034756ef6441b7e35867754dfb880ff1ab64fbf5ac2905494f00f7295f",
+      "fileSize": 2534,
+      "sha256": "bf252784ee9739f6c350e3846a22d9a450c406d090caf775b21a360c64c55413",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -7475,14 +7522,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/main-modal-window.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 387440,
-      "sha256": "99cee7ada23b6c89c81925d984118cbf10c79dddfd1f34b92d42a22259f690c8",
+      "fileSize": 49350,
+      "sha256": "3e0a6a9028d526966dcf8202634d908456d7bdcfce06e73bc8e8cee7e0a7c706",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: painted close button covered with the mirrored corner of the same image."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -7589,14 +7637,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/pilot-icon.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 22484,
-      "sha256": "e72cff584fee6dee80424e500433e0457b1d4c9b2a7baa314eece0bbb8f0b7f4",
+      "fileSize": 14924,
+      "sha256": "8ca493a4077509f9dbfd782db090336a5c3ec66cbab8d418103f8ea8831f5330",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -7627,14 +7676,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/pilot-tag.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 11198,
-      "sha256": "58652ce559c7cc95e2ddaea98bf4d050cc37624f56f05b56ff2e4ff5e18fa493",
+      "fileSize": 4360,
+      "sha256": "b58ea2a4ab465b15ba217a2861b57826532570e357cf72719d1d1f24bb5589b5",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -7779,14 +7829,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/rookie-icon.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 18008,
-      "sha256": "15a94406b76bd078c1fa2235c58748c2e975194b39f1bf2128b5d53642bd1209",
+      "fileSize": 11240,
+      "sha256": "20f8cabd75f5b6bb5c6d99dc00aaa960995803d10991de4aad7047478cce8dbc",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -7817,14 +7868,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/rookie-tag.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 9144,
-      "sha256": "a041bb773abf733f751fb43220012acbc3cebee3615076fb7db91848fedc7e3c",
+      "fileSize": 3338,
+      "sha256": "2cd2dd28d47fcf84aa52829192e21d8a94293f1987b39d6b58fa464702594043",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -7855,14 +7907,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/selectbox-off.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 1454,
-      "sha256": "2bb72d6526b731300bde183ea69c35fa8c9524fad5bc61ead34155fab8ad0f64",
+      "fileSize": 794,
+      "sha256": "6d7dd375dd518a54d39c82614acb950a072e5c8c7e10917d4628506474198ab2",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -7893,14 +7946,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/selectbox-on.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 1424,
-      "sha256": "8f9c1df461422c46b50bf39dd338e1d7f6b03397b3482c6bc891e5efa8437851",
+      "fileSize": 912,
+      "sha256": "7cbb6703e9d825e16eb1ef1c740cfdd3c7f986f6068152db5f727180a241e722",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -7931,14 +7985,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/shield-cooldown-fill.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 16644,
-      "sha256": "835f990212e0521c91c2004d83db580e51cc9778d6538b76520049a45a08efc9",
+      "fileSize": 8568,
+      "sha256": "ded1c92f01e488964c4f354102e089b67b117dc8aba4bb42ee2d0f83ae3af02a",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -8197,14 +8252,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/slider.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 6104,
-      "sha256": "843c138534ee8297c236fbef1baa5226c5d9e9ffc5bc0a4449d380d6500902c1",
+      "fileSize": 2540,
+      "sha256": "6f4e6704b8f80264dedf3534912757e7b724ad06b6a4e6b84da4fabee89442fa",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -8349,14 +8405,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/standard-hover.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 15022,
-      "sha256": "56837402fed4bf3181c70b247cfe14d55ca4a2fa08c6d9a086437d952b0eac0c",
+      "fileSize": 10354,
+      "sha256": "ce3bde6265f823a0373865fb5c063d5efe7c00484ce13d685ba6813f9d773ad0",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -8375,8 +8432,8 @@
       ],
       "rasterMetadata": {
         "format": "WEBP",
-        "width": 254,
-        "height": 63,
+        "width": 266,
+        "height": 76,
         "mode": "RGBA",
         "frames": 1
       },
@@ -8387,14 +8444,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/standard-normal.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 8808,
-      "sha256": "3bed8b8f8f5812e15f9726afc92d5011d61880b90b2537ebf240986a134c2340",
+      "fileSize": 3714,
+      "sha256": "433ca174901189bf8801437e60e714f80261beee917ba0625dbfc86b5ca4dafd",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -8413,8 +8471,8 @@
       ],
       "rasterMetadata": {
         "format": "WEBP",
-        "width": 259,
-        "height": 60,
+        "width": 266,
+        "height": 76,
         "mode": "RGBA",
         "frames": 1
       },
@@ -8425,14 +8483,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/tactical-slot-active.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 51194,
-      "sha256": "ec82be980b13d160d35078299eb5fd9a0ae27ead8d4c1d733160a2f877a2ce4f",
+      "fileSize": 21206,
+      "sha256": "52c1e963c063fa016dd988a3ddcffd1ffe0f2121f60d9c334f763f4e17531ff6",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -8463,14 +8522,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/tactical-slot-critical.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 36984,
-      "sha256": "b8442d9ab75407a516d58802a6c6c308d9d3bbd416fad7d443ece0f3320f4916",
+      "fileSize": 10636,
+      "sha256": "5b1c9ca00a1050c3b6a2354271f07b4ee3a30e5cd020824b31eb2f5982d03236",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -8501,14 +8561,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/tactical-slot-important.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 30598,
-      "sha256": "e659844382f1c4dd6b4fac902abe8161d085cd1a769875eb7b50efcff118e444",
+      "fileSize": 9964,
+      "sha256": "5bcbda5d4c063401ef540cd7303320789987ee1799dc8269a3ce8acf15cd4559",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -8539,14 +8600,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/tactical-slot-standard.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 24474,
-      "sha256": "276ac7a42bf1e23c7fe3976557849205d766cf241b6abc5b886e33c5eb49ef24",
+      "fileSize": 7614,
+      "sha256": "bc3a14a2f108aca622611e2558135d628d70e6c226e48c4b0bc9accc5acf48e9",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -8577,14 +8639,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/textbox.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 4682,
-      "sha256": "213b76bcbcbe31b09911a56017111bcf599f11662de91e49381a25675098f1bf",
+      "fileSize": 2166,
+      "sha256": "185f5132a3189f0f0c494a6ff993583dd0516a1f5f16e7e7216135af2df4870e",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -8691,14 +8754,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/veteran-icon.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 30866,
-      "sha256": "4154e231c891e96fae5bb84b32846e6dccbff738cb208cfc780cc0c3040578c4",
+      "fileSize": 21942,
+      "sha256": "d36266c2b306f4dcdc2199bd91a9c77a56905a5ce0104e0c233841dd37f0efe1",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -8729,14 +8793,15 @@
       "path": "assets/images/styles/futuristic/hud/hud-elements/veteran-tag.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 19254,
-      "sha256": "ff16bd0e83458936600f3a3246f1bab5e69c2fb1777d23cd298ca7860645f91d",
+      "fileSize": 5978,
+      "sha256": "8637824e4cb5c18f9a7144cd847fe2b464e9656999d73e70bce9c6ce3bebff8f",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -11045,14 +11110,15 @@
       "path": "assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 29410,
-      "sha256": "19ede4079381fb3f1ff38bdd76f4c6a2ff7f1b9b316b3cf96e336dcaeaf8ac9a",
+      "fileSize": 41290,
+      "sha256": "f62b75a9ad5b587bb7a70cc41c6d62b9559b169bafa10be33c73293dc3bba1a9",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -11429,14 +11495,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/beam-shooter/blue-beam-shooter.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 9790,
-      "sha256": "4d31df0011ec980e1658ee640570f9600e074833291a4983170ef746d953e40a",
+      "fileSize": 14214,
+      "sha256": "414ed5428bb7d211fe15ceac716b5723fc52cf9acacc75600e9d252eb2ef9ce4",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -11461,14 +11528,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/beam-shooter/pink-beam-shooter.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 9296,
-      "sha256": "1fd645ed4ca02e8c84554fe8094182665fc6e5a2d46ba947eb642bbfc46752dc",
+      "fileSize": 13628,
+      "sha256": "38db8a136ff33f57bd0717aaa588d025681bbc6caf2b3d0a89fd638b9ede51df",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -11493,14 +11561,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/beam-shooter/silver-beam-shooter.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 10540,
-      "sha256": "21a4c7db23eafb8acfd79fd556ebc9e7505f24faf4d75d160a85cb0a388dc67b",
+      "fileSize": 14784,
+      "sha256": "fd35df5033695c877c5714d762a42542916fd6e0c3cbf93c68598e74733c17d8",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -11525,14 +11594,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/beam-shooter/teal-beam-shooter.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 9534,
-      "sha256": "53e9b3adfba6ecb3f5ec99b76f11bc7b155684405d9ea730b9b2d1759eddc512",
+      "fileSize": 14200,
+      "sha256": "d205a91e1e1081292a5d52ae0f9e1f3ce1dcf6e51f2751e4eed7c8b3f069cf12",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -11557,16 +11627,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_blue.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 4398,
-      "sha256": "9cede997ddc5129daf34594479661db44b36e6834c50a69b42778137dec6b7fd",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
-      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "fileSize": 4856,
+      "sha256": "d51cc3618a1e8a08b6de7d6d914dc9dfa03e65044a16881a463783479f20a393",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
       "evidence": [
-        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "Replacement file supplied by the project owner in the working folder on 2026-12-24, with colours that match the enemies"
       ],
-      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "sourceUrl": null,
       "originalAssetName": null,
       "originalCreator": null,
       "iconSet": null,
@@ -11574,31 +11643,29 @@
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
       "modifiedFromSource": null,
       "uncertainty": [
-        "Underlying Iconify collection and icon are unknown.",
-        "Applicable source-set licence and required attribution are unknown.",
-        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
       ],
-      "verificationDate": "2026-12-22",
-      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+      "verificationDate": "2026-12-24",
+      "creationClassification": "origin not stated"
     },
     {
       "path": "assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_pink.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 4490,
-      "sha256": "1dcd8104934973fc3058b6d50128c19c874c8d887d59bb5c9feeabe904a5bde5",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
-      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "fileSize": 4642,
+      "sha256": "4797f32a1c061cb50663657bd460398a26eff8bf88713cbe609e1c2e33c18977",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
       "evidence": [
-        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "Replacement file supplied by the project owner in the working folder on 2026-12-24, with colours that match the enemies"
       ],
-      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "sourceUrl": null,
       "originalAssetName": null,
       "originalCreator": null,
       "iconSet": null,
@@ -11606,31 +11673,29 @@
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
       "modifiedFromSource": null,
       "uncertainty": [
-        "Underlying Iconify collection and icon are unknown.",
-        "Applicable source-set licence and required attribution are unknown.",
-        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
       ],
-      "verificationDate": "2026-12-22",
-      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+      "verificationDate": "2026-12-24",
+      "creationClassification": "origin not stated"
     },
     {
       "path": "assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_silver.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 3604,
-      "sha256": "b42065632139c363e0b40f5bd4ba712d13ab6376a81fbc25fd8fc3ac8083d23b",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
-      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "fileSize": 4196,
+      "sha256": "32fb313f097da5c9d339eb32b33020ed41f2568d1a94ab1d328597c0b6d3a37f",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
       "evidence": [
-        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "Replacement file supplied by the project owner in the working folder on 2026-12-24, with colours that match the enemies"
       ],
-      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "sourceUrl": null,
       "originalAssetName": null,
       "originalCreator": null,
       "iconSet": null,
@@ -11638,31 +11703,29 @@
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
       "modifiedFromSource": null,
       "uncertainty": [
-        "Underlying Iconify collection and icon are unknown.",
-        "Applicable source-set licence and required attribution are unknown.",
-        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
       ],
-      "verificationDate": "2026-12-22",
-      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+      "verificationDate": "2026-12-24",
+      "creationClassification": "origin not stated"
     },
     {
       "path": "assets/images/styles/futuristic/ships/enemies/beam-shooter/vfx/vfx_beam_teal.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 7212,
-      "sha256": "2d1f9b52306d0c56635bc7b16611cff585502e14feeaf770a64fc5d00abc7676",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
-      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "fileSize": 2914,
+      "sha256": "94d4800cdf7b23f9205cd288f32205386cd2954656ac045d07add081f806cb1e",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
       "evidence": [
-        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "Replacement file supplied by the project owner in the working folder on 2026-12-24, with colours that match the enemies"
       ],
-      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "sourceUrl": null,
       "originalAssetName": null,
       "originalCreator": null,
       "iconSet": null,
@@ -11670,29 +11733,29 @@
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
       "modifiedFromSource": null,
       "uncertainty": [
-        "Underlying Iconify collection and icon are unknown.",
-        "Applicable source-set licence and required attribution are unknown.",
-        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
       ],
-      "verificationDate": "2026-12-22",
-      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+      "verificationDate": "2026-12-24",
+      "creationClassification": "origin not stated"
     },
     {
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/blue-destroyer.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 7790,
-      "sha256": "1967996c2b70c7f234f4226483b5209b81d371f369be539b50f158d9f289f802",
+      "fileSize": 11842,
+      "sha256": "08d4a3c4b8f14c25884cdc64606e368991d9d55ee35c88ba048b9ef475e7835e",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -11717,14 +11780,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/pink-destroyer.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 7594,
-      "sha256": "dca9fe57f08787531739d217ebcd5072dd30ac0b5cce8010d46726800014e1d9",
+      "fileSize": 11798,
+      "sha256": "b76cd177b922fde8f731ac7cdd3b1f9f246630ff0f888beb3af7e039c4f5c414",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -11749,14 +11813,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/silver-destroyer.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 8038,
-      "sha256": "e92693c41899720cbe275040076099851ddb8f642262344377fe20ccb7ae33b1",
+      "fileSize": 11988,
+      "sha256": "184b08c3909d922191243ca42f722f7b0a9ed2ffae68b59712e2b05049d62b79",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -11781,14 +11846,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/teal-destroyer.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 7470,
-      "sha256": "501f20f56dc912f65a254c4ad4d92093a948dd3421a5599760d1aa6f50abd98f",
+      "fileSize": 11494,
+      "sha256": "43014114670870672b98a4f9253df39d0407cba7202e3c123c8f8926a1429045",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -11813,16 +11879,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_blue.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 4398,
-      "sha256": "9cede997ddc5129daf34594479661db44b36e6834c50a69b42778137dec6b7fd",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
-      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "fileSize": 4856,
+      "sha256": "d51cc3618a1e8a08b6de7d6d914dc9dfa03e65044a16881a463783479f20a393",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
       "evidence": [
-        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "Replacement file supplied by the project owner in the working folder on 2026-12-24, with colours that match the enemies"
       ],
-      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "sourceUrl": null,
       "originalAssetName": null,
       "originalCreator": null,
       "iconSet": null,
@@ -11830,31 +11895,29 @@
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
       "modifiedFromSource": null,
       "uncertainty": [
-        "Underlying Iconify collection and icon are unknown.",
-        "Applicable source-set licence and required attribution are unknown.",
-        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
       ],
-      "verificationDate": "2026-12-22",
-      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+      "verificationDate": "2026-12-24",
+      "creationClassification": "origin not stated"
     },
     {
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_pink.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 4490,
-      "sha256": "1dcd8104934973fc3058b6d50128c19c874c8d887d59bb5c9feeabe904a5bde5",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
-      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "fileSize": 4642,
+      "sha256": "4797f32a1c061cb50663657bd460398a26eff8bf88713cbe609e1c2e33c18977",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
       "evidence": [
-        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "Replacement file supplied by the project owner in the working folder on 2026-12-24, with colours that match the enemies"
       ],
-      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "sourceUrl": null,
       "originalAssetName": null,
       "originalCreator": null,
       "iconSet": null,
@@ -11862,31 +11925,29 @@
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
       "modifiedFromSource": null,
       "uncertainty": [
-        "Underlying Iconify collection and icon are unknown.",
-        "Applicable source-set licence and required attribution are unknown.",
-        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
       ],
-      "verificationDate": "2026-12-22",
-      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+      "verificationDate": "2026-12-24",
+      "creationClassification": "origin not stated"
     },
     {
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_silver.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 3604,
-      "sha256": "b42065632139c363e0b40f5bd4ba712d13ab6376a81fbc25fd8fc3ac8083d23b",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
-      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "fileSize": 4196,
+      "sha256": "32fb313f097da5c9d339eb32b33020ed41f2568d1a94ab1d328597c0b6d3a37f",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
       "evidence": [
-        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "Replacement file supplied by the project owner in the working folder on 2026-12-24, with colours that match the enemies"
       ],
-      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "sourceUrl": null,
       "originalAssetName": null,
       "originalCreator": null,
       "iconSet": null,
@@ -11894,31 +11955,29 @@
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
       "modifiedFromSource": null,
       "uncertainty": [
-        "Underlying Iconify collection and icon are unknown.",
-        "Applicable source-set licence and required attribution are unknown.",
-        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
       ],
-      "verificationDate": "2026-12-22",
-      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+      "verificationDate": "2026-12-24",
+      "creationClassification": "origin not stated"
     },
     {
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_beam_teal.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 7212,
-      "sha256": "2d1f9b52306d0c56635bc7b16611cff585502e14feeaf770a64fc5d00abc7676",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
-      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "fileSize": 2914,
+      "sha256": "94d4800cdf7b23f9205cd288f32205386cd2954656ac045d07add081f806cb1e",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
       "evidence": [
-        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "Replacement file supplied by the project owner in the working folder on 2026-12-24, with colours that match the enemies"
       ],
-      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "sourceUrl": null,
       "originalAssetName": null,
       "originalCreator": null,
       "iconSet": null,
@@ -11926,31 +11985,29 @@
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
       "modifiedFromSource": null,
       "uncertainty": [
-        "Underlying Iconify collection and icon are unknown.",
-        "Applicable source-set licence and required attribution are unknown.",
-        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
       ],
-      "verificationDate": "2026-12-22",
-      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+      "verificationDate": "2026-12-24",
+      "creationClassification": "origin not stated"
     },
     {
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_blue.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 19082,
-      "sha256": "4e7202d36814007ccd00fe23acc0114b56a50074706f412081c2361b56383e3a",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
-      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "fileSize": 6472,
+      "sha256": "9a67e182f0ac7b428db1c12fd6766a544686d6fcd88320fcc39f552752c1f271",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
       "evidence": [
-        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "Replacement file supplied by the project owner in the working folder on 2026-12-24, with colours that match the enemies"
       ],
-      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "sourceUrl": null,
       "originalAssetName": null,
       "originalCreator": null,
       "iconSet": null,
@@ -11958,31 +12015,29 @@
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
       "modifiedFromSource": null,
       "uncertainty": [
-        "Underlying Iconify collection and icon are unknown.",
-        "Applicable source-set licence and required attribution are unknown.",
-        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
       ],
-      "verificationDate": "2026-12-22",
-      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+      "verificationDate": "2026-12-24",
+      "creationClassification": "origin not stated"
     },
     {
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_pink.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 4812,
-      "sha256": "bf947d4795545e245bd64b544e09193546d76c6e5dafe63758f292a4d8ab71c3",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
-      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "fileSize": 3560,
+      "sha256": "7953b75b5bef73d539ce9ee108bb0998bd4e9b8eaa4f5cf85011351cadb7931a",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
       "evidence": [
-        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "Replacement file supplied by the project owner in the working folder on 2026-12-24, with colours that match the enemies"
       ],
-      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "sourceUrl": null,
       "originalAssetName": null,
       "originalCreator": null,
       "iconSet": null,
@@ -11990,31 +12045,29 @@
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
       "modifiedFromSource": null,
       "uncertainty": [
-        "Underlying Iconify collection and icon are unknown.",
-        "Applicable source-set licence and required attribution are unknown.",
-        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
       ],
-      "verificationDate": "2026-12-22",
-      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+      "verificationDate": "2026-12-24",
+      "creationClassification": "origin not stated"
     },
     {
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_silver.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 6718,
-      "sha256": "55c5a72650201b669e9277b424849c5b4865527ac6df12abd3fc371b50a13388",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
-      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "fileSize": 3954,
+      "sha256": "b44ad80969ffbfaa7f176c3973c4336368088088a537e3376b8ad9bfd8158620",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
       "evidence": [
-        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "Replacement file supplied by the project owner in the working folder on 2026-12-24, with colours that match the enemies"
       ],
-      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "sourceUrl": null,
       "originalAssetName": null,
       "originalCreator": null,
       "iconSet": null,
@@ -12022,31 +12075,29 @@
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
       "modifiedFromSource": null,
       "uncertainty": [
-        "Underlying Iconify collection and icon are unknown.",
-        "Applicable source-set licence and required attribution are unknown.",
-        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
       ],
-      "verificationDate": "2026-12-22",
-      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+      "verificationDate": "2026-12-24",
+      "creationClassification": "origin not stated"
     },
     {
       "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_teal.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 11676,
-      "sha256": "5b5bf13b9ff50da04af1dedda547f6eeff32effc7d1408e36c8b4e7e3063fb6a",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
-      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "fileSize": 3598,
+      "sha256": "296121ee491c0e3862cdd22a5e6f1ae6287c9ea9215832352dd56412ad1f1ca1",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
       "evidence": [
-        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "Replacement file supplied by the project owner in the working folder on 2026-12-24, with colours that match the enemies"
       ],
-      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "sourceUrl": null,
       "originalAssetName": null,
       "originalCreator": null,
       "iconSet": null,
@@ -12054,29 +12105,29 @@
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
       "modifiedFromSource": null,
       "uncertainty": [
-        "Underlying Iconify collection and icon are unknown.",
-        "Applicable source-set licence and required attribution are unknown.",
-        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
       ],
-      "verificationDate": "2026-12-22",
-      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+      "verificationDate": "2026-12-24",
+      "creationClassification": "origin not stated"
     },
     {
       "path": "assets/images/styles/futuristic/ships/enemies/rammer/blue-rammer.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 8872,
-      "sha256": "ad303b5fdcadc2f4deb0b4d2e80d9de8ec678bc02554ca9d1fb88dc8b6cd882b",
+      "fileSize": 13852,
+      "sha256": "1fbfb98d3852fc578f8111a0e15778cb3fd3366c2f086b2905db3b60a425f970",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -12101,14 +12152,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/rammer/pink-rammer.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 8660,
-      "sha256": "0fc98f4fec368788b2ec989a52868774f0958d028ecb1fa0f415aadf0e64b06e",
+      "fileSize": 13654,
+      "sha256": "9b3428d92d090afe485177448084e53337c4232fbac2a328250ee0538837bd72",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -12133,14 +12185,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/rammer/silver-rammer.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 9670,
-      "sha256": "c55f3738f76703225b429bd90d50c2107a8bd47837d322434a3182b5ee47e5bf",
+      "fileSize": 14258,
+      "sha256": "7792bcf6e0ffd7a2800b016a75128c27b64bf76f5d2b7c2ac747cb44e1ba630f",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -12165,14 +12218,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/rammer/teal-rammer.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 8800,
-      "sha256": "d87479f8203f8e18dfd70db344202c138401fe39659093cab61e1871fe80655e",
+      "fileSize": 13500,
+      "sha256": "bd27174d11dd97e51177ca4ab830b4daefe3a51a3542186f71a760e779928692",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -12197,14 +12251,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/shooter/blue-shooter.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 7996,
-      "sha256": "293e38063e526c985094e6defa1745ae47957a41e916f3a6c1b162745667f9ef",
+      "fileSize": 11310,
+      "sha256": "1583ee10773981bede90e7a90df47eb84a6f430e5c0bdd04740d464fd5ea5736",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -12229,14 +12284,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/shooter/pink-shooter.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 8300,
-      "sha256": "7475b112f5b5e0e3f8b413a7feb8927f0d6ed4f4bd7bc000c43d08586b10aa21",
+      "fileSize": 11776,
+      "sha256": "b0359e4ccbe5c7664d34c197a5f302f809264bef617ded6a301a2b41d64f10ee",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -12261,14 +12317,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/shooter/silver-shooter.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 9410,
-      "sha256": "1b75b0bac1a27710122f88ab0c65b8557b56fc2a192ecef00e0781fb6e946eb2",
+      "fileSize": 13140,
+      "sha256": "9c96ad9befa695e3ee3a2bc683e29b62674e0f9fd1c011390b8aaf5a5ac8d0a6",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -12293,14 +12350,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/shooter/teal-shooter.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 8030,
-      "sha256": "bc6c46c6b769f7cb28f23ac4e14ef9cadddf27e68f25d8ca0b40aef504a2b03b",
+      "fileSize": 11552,
+      "sha256": "c174ab7515be4d6edcd15ce1f82ddc48f3d9810c3fccd8863b6cc297cf709393",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -12325,16 +12383,15 @@
       "path": "assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_blue.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 19082,
-      "sha256": "4e7202d36814007ccd00fe23acc0114b56a50074706f412081c2361b56383e3a",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
-      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "fileSize": 6472,
+      "sha256": "9a67e182f0ac7b428db1c12fd6766a544686d6fcd88320fcc39f552752c1f271",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
       "evidence": [
-        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "Replacement file supplied by the project owner in the working folder on 2026-12-24, with colours that match the enemies"
       ],
-      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "sourceUrl": null,
       "originalAssetName": null,
       "originalCreator": null,
       "iconSet": null,
@@ -12342,31 +12399,29 @@
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
       "modifiedFromSource": null,
       "uncertainty": [
-        "Underlying Iconify collection and icon are unknown.",
-        "Applicable source-set licence and required attribution are unknown.",
-        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
       ],
-      "verificationDate": "2026-12-22",
-      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+      "verificationDate": "2026-12-24",
+      "creationClassification": "origin not stated"
     },
     {
       "path": "assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_pink.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 4812,
-      "sha256": "bf947d4795545e245bd64b544e09193546d76c6e5dafe63758f292a4d8ab71c3",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
-      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "fileSize": 3560,
+      "sha256": "7953b75b5bef73d539ce9ee108bb0998bd4e9b8eaa4f5cf85011351cadb7931a",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
       "evidence": [
-        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "Replacement file supplied by the project owner in the working folder on 2026-12-24, with colours that match the enemies"
       ],
-      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "sourceUrl": null,
       "originalAssetName": null,
       "originalCreator": null,
       "iconSet": null,
@@ -12374,31 +12429,29 @@
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
       "modifiedFromSource": null,
       "uncertainty": [
-        "Underlying Iconify collection and icon are unknown.",
-        "Applicable source-set licence and required attribution are unknown.",
-        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
       ],
-      "verificationDate": "2026-12-22",
-      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+      "verificationDate": "2026-12-24",
+      "creationClassification": "origin not stated"
     },
     {
       "path": "assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_silver.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 6718,
-      "sha256": "55c5a72650201b669e9277b424849c5b4865527ac6df12abd3fc371b50a13388",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
-      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "fileSize": 3954,
+      "sha256": "b44ad80969ffbfaa7f176c3973c4336368088088a537e3376b8ad9bfd8158620",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
       "evidence": [
-        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "Replacement file supplied by the project owner in the working folder on 2026-12-24, with colours that match the enemies"
       ],
-      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "sourceUrl": null,
       "originalAssetName": null,
       "originalCreator": null,
       "iconSet": null,
@@ -12406,31 +12459,29 @@
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
       "modifiedFromSource": null,
       "uncertainty": [
-        "Underlying Iconify collection and icon are unknown.",
-        "Applicable source-set licence and required attribution are unknown.",
-        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
       ],
-      "verificationDate": "2026-12-22",
-      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+      "verificationDate": "2026-12-24",
+      "creationClassification": "origin not stated"
     },
     {
       "path": "assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_teal.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 11676,
-      "sha256": "5b5bf13b9ff50da04af1dedda547f6eeff32effc7d1408e36c8b4e7e3063fb6a",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
-      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "fileSize": 3598,
+      "sha256": "296121ee491c0e3862cdd22a5e6f1ae6287c9ea9215832352dd56412ad1f1ca1",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
       "evidence": [
-        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "Replacement file supplied by the project owner in the working folder on 2026-12-24, with colours that match the enemies"
       ],
-      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "sourceUrl": null,
       "originalAssetName": null,
       "originalCreator": null,
       "iconSet": null,
@@ -12438,29 +12489,29 @@
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
       "modifiedFromSource": null,
       "uncertainty": [
-        "Underlying Iconify collection and icon are unknown.",
-        "Applicable source-set licence and required attribution are unknown.",
-        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
       ],
-      "verificationDate": "2026-12-22",
-      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+      "verificationDate": "2026-12-24",
+      "creationClassification": "origin not stated"
     },
     {
       "path": "assets/images/styles/futuristic/ships/player/comet_topdown.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 616674,
-      "sha256": "0b43c82fb9e66ea5738a075490988e673edd7f4c7b9f497678de6fec665dbd95",
+      "fileSize": 656322,
+      "sha256": "8bff8520e213923521686ff1fcb1a9e7b32fdbb9ef04d48f82c36e1240d4add9",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -12485,14 +12536,15 @@
       "path": "assets/images/styles/futuristic/ships/player/hunter_topdown.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 608304,
-      "sha256": "af132fb905206cb1e7d1ba1c7222dccc5dcc8ecdc6ef6fc1083dd01a4b763f14",
+      "fileSize": 692932,
+      "sha256": "803798ca55ef76048c7b5eb40fd5e83ab3f9cde3e3a8679d5b00f7b0e9c0847d",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -12517,14 +12569,15 @@
       "path": "assets/images/styles/futuristic/ships/player/shadow_topdown.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 826114,
-      "sha256": "60da4fb1310d44dff7067bb3b37bbc975d21cc0aaac49af95c96d374180eea63",
+      "fileSize": 758978,
+      "sha256": "1cd7f87112e5b0cdd64eea7a923a1a48a86655b570713c5e450b3e3e8139c591",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -12549,14 +12602,15 @@
       "path": "assets/images/styles/futuristic/ships/player/striker_topdown.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 772676,
-      "sha256": "d4bd96caa5a55d3d45a469d4f496258d5ad34a3421fca9d3af5f8520be643b37",
+      "fileSize": 746534,
+      "sha256": "84cdcd644dc7d868a3a586e4c25237ad0e35b61bcc0c7e57a6d5e878f679aff2",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -12581,14 +12635,15 @@
       "path": "assets/images/styles/futuristic/ships/player/thunder_topdown.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 673820,
-      "sha256": "3610024c779660e0dc4bea8b1006150536d76e40f9d6ff771c9a05a3a0f5d720",
+      "fileSize": 710958,
+      "sha256": "602a4bdce60e868177d183c3fdac3ab51c8db9d58989576da3f956983f794b8f",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13253,14 +13308,15 @@
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_big_meteor_split.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 223960,
-      "sha256": "ae183b0a851abe17703d960e023b3f5b11941e0e501c4062d93a0439639cad3f",
+      "fileSize": 96366,
+      "sha256": "8318dad84edb94f35bb99b41dfe99ce9b78519420a4b62f7ee64ea4faffcf453",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13285,14 +13341,15 @@
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_machine_missile_barrage.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 90710,
-      "sha256": "45279149c03f57b651acb3eb05c2cdc84b0f12fd5b740c830d6fbef92a9727db",
+      "fileSize": 91912,
+      "sha256": "336ecfb0a3ee25cd8e43e70d1719fe559377f74e5f531efc2e9dfc3157f3ae9e",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13317,14 +13374,15 @@
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_meteor_spread.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 179644,
-      "sha256": "c399254dd6b0c0d41c4e871ad60f56e53686a05e4fd64e60a888d578e738fe2d",
+      "fileSize": 82240,
+      "sha256": "695d86b0881a63dca59725323d0a95ca34cc1a50a6b6cda017dc39d8cb75fa94",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13349,14 +13407,15 @@
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_alien.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 74712,
-      "sha256": "135ff4e962dca110971ce546bef7efaf8e0801c103f169f91b2d2000b02d0c20",
+      "fileSize": 76872,
+      "sha256": "31a87f775f8bcbce946bdc2065129a51a9db8e279f9eb9b71d35df0a5abb8913",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13381,14 +13440,15 @@
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_blue.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 98474,
-      "sha256": "428c1b55491c36af6297027a0acaa448fcaefea17c033c532590e784d1ba0164",
+      "fileSize": 100454,
+      "sha256": "6e96e311c1aa13942e700fa210ee3850641c436d924643fc0fb254abf9d624a0",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13413,14 +13473,15 @@
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_bullet.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 73944,
-      "sha256": "a5ac23784f2a5b500ad8ffae59e8eb1d29a1db8fa5fabca41f117bdd1b7a31e3",
+      "fileSize": 74190,
+      "sha256": "c7e5636cfbc0ea562bfc315783a03885944064fdb948341cf95ae31708d27e69",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13445,14 +13506,15 @@
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_electric.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 98474,
-      "sha256": "428c1b55491c36af6297027a0acaa448fcaefea17c033c532590e784d1ba0164",
+      "fileSize": 100454,
+      "sha256": "6e96e311c1aa13942e700fa210ee3850641c436d924643fc0fb254abf9d624a0",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13477,14 +13539,15 @@
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_flaming.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 62616,
-      "sha256": "8328ca965eb46936a326c710fc253ebc32131aeea3b024d3ce9a105292b83233",
+      "fileSize": 64518,
+      "sha256": "08ace74424f6223ee26f6e031dc116a0eb1754ec21079cc8e31a9b8bc8894708",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13509,14 +13572,15 @@
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_ice.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 65096,
-      "sha256": "0bf8c255eb1027a922fbd7893cb0d748e3fd359447a5f29dfb57e85078fccabf",
+      "fileSize": 66568,
+      "sha256": "080161355f1e15fbd30f0d429f89de91d93b75c597c0d2d26607913dbd99497b",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13541,14 +13605,15 @@
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_photonic.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 54634,
-      "sha256": "e9b0cdb49e14127e905c95241c7a312c74eae8da7356a054b8c73eebfb475a88",
+      "fileSize": 55126,
+      "sha256": "04eebc819b0ecf34d118dba0356b7f9d95b7f8c0f0026e2c4e50366097997f4d",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13573,14 +13638,15 @@
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_pink.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 58194,
-      "sha256": "dd6ca3b20891d86dbfd4e491de7f36ad3a8a2fed5455e7a9af9459df986a0df8",
+      "fileSize": 60304,
+      "sha256": "8e2fd59996d25379720513a15f1de991792b35fc161c17611e7d3932611852f4",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13605,14 +13671,15 @@
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_plasma.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 58194,
-      "sha256": "dd6ca3b20891d86dbfd4e491de7f36ad3a8a2fed5455e7a9af9459df986a0df8",
+      "fileSize": 60304,
+      "sha256": "8e2fd59996d25379720513a15f1de991792b35fc161c17611e7d3932611852f4",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13637,14 +13704,15 @@
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_silver.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 54634,
-      "sha256": "e9b0cdb49e14127e905c95241c7a312c74eae8da7356a054b8c73eebfb475a88",
+      "fileSize": 55126,
+      "sha256": "04eebc819b0ecf34d118dba0356b7f9d95b7f8c0f0026e2c4e50366097997f4d",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13669,14 +13737,15 @@
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_teal.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 65096,
-      "sha256": "0bf8c255eb1027a922fbd7893cb0d748e3fd359447a5f29dfb57e85078fccabf",
+      "fileSize": 66568,
+      "sha256": "080161355f1e15fbd30f0d429f89de91d93b75c597c0d2d26607913dbd99497b",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13701,14 +13770,15 @@
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_skull_barrage.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 94292,
-      "sha256": "5c74c7382328ca9eefd7a4d94ef8098cbedc4b4638a82969a3b37844b8f14a08",
+      "fileSize": 99046,
+      "sha256": "4e6faa4df57fa1e918368e2959026715a1e25cf59a844a1c4b7c5cbe58276cbd",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13733,14 +13803,15 @@
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_xmas_present_projectile.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 92702,
-      "sha256": "f6840ec1904b00e9103f66616a3f82827b40f5ad72ec2e275f2876ed1a4efc49",
+      "fileSize": 99034,
+      "sha256": "aefee60441bfd9a958b75c418870fb7ceb87a9131b889a24335724508feb2d8c",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13765,14 +13836,15 @@
       "path": "assets/images/styles/futuristic/ships/xmas/santa_topdown.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 901066,
-      "sha256": "572dc3197f52cffb408aae1ea621bb81dfc42f4698ade2dec92046fd0837c09d",
+      "fileSize": 1185076,
+      "sha256": "1236617e241ba4358ee2f3e43a48bd1bfb08156ae76b7375542041f22d1808ab",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13925,14 +13997,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/alien-ocean-planet.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 112276,
-      "sha256": "3f3322b061b5bc9a8fefc67d0871cbffc7e99e865d40fd363e7633d6663d6ac6",
+      "fileSize": 36458,
+      "sha256": "89e36977bb03a59e171da4ed4a161e02c98299940068216f69126989b216bf54",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -13963,14 +14036,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/asteroid-cluster.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 74162,
-      "sha256": "2673ccb85cd2a630d76aebffd06c71092328860dc178aadda6168c28e9e50dd6",
+      "fileSize": 33242,
+      "sha256": "bed3e09ec95c47e94fdbe137596835f8d6935ae0505631cc8cbca3b5b6af2701",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -14001,14 +14075,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/black-hole.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 70052,
-      "sha256": "73db534d04fc0fa2e5d446448b69c88c08965d625afc8e4db5e53442491cfb80",
+      "fileSize": 28208,
+      "sha256": "074a3b80d02aa355d9b9f6c6f552ef44d1b2658698cfc3471fb76e7a7f3db7d1",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -14039,14 +14114,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/continents-planet.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 136586,
-      "sha256": "db4ce73e76bb456bfe72e8e73dcc4434af07d5bb266351b8dc923c75306e9adf",
+      "fileSize": 35760,
+      "sha256": "ac3db736d070dec6f246c47bdc16d521ea53462b6758b33c6f5ed80fde8f84e0",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -14077,14 +14153,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/cracked-ice-planet.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 110628,
-      "sha256": "e7178f32fbde7f6808f279d0f68d904acb8058792b689853ab98fd3faf482f2d",
+      "fileSize": 33506,
+      "sha256": "68a8e98012bda4744cf2fadd29b05a2002c0a835f6ba15963626d1b57059ab12",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -14115,14 +14192,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/cratered-moon.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 81808,
-      "sha256": "8bb276dc563d9e73efef6280acceb9e066f526b52b514dde7a38d519bce5255d",
+      "fileSize": 24704,
+      "sha256": "63f599e5bcb6481a8b1073afe4264c2f7b50f47e9600387258f9d2dd1455f60b",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -14153,14 +14231,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/cyber-tech-planet.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 122336,
-      "sha256": "44d22d3b5f90d69f089096e9fcacd110e74c5ff3285810802e0da669c68e8016",
+      "fileSize": 42242,
+      "sha256": "d5abfbd1f9ff6538cc5ec968259d908f27493bb38f49c4d4a6f97a7f8cf55980",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -14191,14 +14270,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/desert-planet.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 122928,
-      "sha256": "f6e03f973a91d1c2303bdb385380ea3c0a7ab16d0b0e21c1a3da710be583054e",
+      "fileSize": 29644,
+      "sha256": "52a8c08e251cb64c09e539808567282219ca2b4d2995a74a79a3b280b07268d4",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -14229,14 +14309,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/earth-like-planet.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 114348,
-      "sha256": "bb66db679e23c2f3e15b3b9b04fc3bfc0a6f551b577c40624afe3d9960ab192a",
+      "fileSize": 40030,
+      "sha256": "00a2c5970eba2504c44254efa8c71d3ae931f4e8bf7c98815c4dc71aabce673f",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -14267,14 +14348,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/oceanic-world.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 127524,
-      "sha256": "fe617f9c40532f6b513e46cb5ef20930f68386ee62125c09322c9e4c277a8eeb",
+      "fileSize": 33338,
+      "sha256": "164235f5ae2dd83d9ae9ee8d4b2261df4fede29d86b89d7c59d2578986b8b1e3",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -14305,14 +14387,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/pulsar-star.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 145374,
-      "sha256": "5392f2fc36d9755ab207331adc634f7eca1fd15056ca5e1a14cc798a573580fe",
+      "fileSize": 62280,
+      "sha256": "7a027d928ace50642bfa9e4d0f25d57177e443a1cec1292a54980ad471bf0392",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -14343,14 +14426,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/purple-gas-giant.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 79558,
-      "sha256": "bf8f341c727268a79d8e698f5495818cfaf5fc8e0dca6324f7756a08fbbdd318",
+      "fileSize": 22406,
+      "sha256": "6822fdd4a6a8360e8a18f546a1470ba9b52ff8a1d41af1815a17b1a8e51693a7",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -14381,14 +14465,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/ringed-gas-giant.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 85070,
-      "sha256": "51cf6cfa5725e9c83a175d33f62f551976ab5083e63d831ef12a2ee2aeb35546",
+      "fileSize": 26310,
+      "sha256": "a39d102baf9218f1a5060e3d876fb1dca110a656316c3b13c8f4207834e135a9",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -14419,14 +14504,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/ringworld-megastructure.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 86548,
-      "sha256": "645ccc565ca36fd6e2f220ed45b64b4b1b1a3787654963c676c7589500a06e80",
+      "fileSize": 35004,
+      "sha256": "ca66d5feb302df8e9855cbea14d4d857b6013668209630e3871adcd17640f109",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -14457,14 +14543,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/shattered-molten-planet.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 125616,
-      "sha256": "22874bc4f9da8b1b1221e463bdf7b56e980e992dbd86939272f88a510e36ee0b",
+      "fileSize": 62112,
+      "sha256": "72f5bb7b736a1a49f476658d4ae2aa13a7a009574c0e0604409270fa820e6e2e",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -14495,14 +14582,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/spiral-galaxy.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 118070,
-      "sha256": "fdee4b0973cffa4ec598e1bf5e4afc6270ca562e708334a5e59a7cb2226eb34b",
+      "fileSize": 47854,
+      "sha256": "7c960189a010e6697686cabfe3c115d407d4c59df8aee2b8e14a7e382dc2afde",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -14533,14 +14621,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/toxic-gas-planet.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 99328,
-      "sha256": "95b03387b65c13defb1c9ae62754d7420e9f4b752607a61bb85b9906eb7dff77",
+      "fileSize": 25504,
+      "sha256": "4b01b012ca2affc699bc891fddc19f37363c6ceac351a0aba41b1a625d98fcab",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -14571,14 +14660,15 @@
       "path": "assets/images/styles/modern/background/spawnable-objects/volcanic-lava-planet.webp",
       "category": "modern",
       "fileType": "webp",
-      "fileSize": 109090,
-      "sha256": "16c90203fa5985bc1341b9891934710d1534927c666ec04f30cc421f65842d01",
+      "fileSize": 30040,
+      "sha256": "5aa0452f11b67d7a1bdfcc28eeeef34b05793f9a73ac5f5e174c039472920353",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheet in the repository history."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -20145,14 +20235,15 @@
       "path": "assets/images/styles/retro/background/spawnable-objects/alien-ocean-planet.webp",
       "category": "retro",
       "fileType": "webp",
-      "fileSize": 101058,
-      "sha256": "b5895ab691293e06a5c7d86795592e753a944f01129b67d437f41eda1416acaa",
+      "fileSize": 54012,
+      "sha256": "5fa9ce548e2bd40c8e98764c001100ffc07af7b03d29bae35e93426ff54efd2b",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -20449,14 +20540,15 @@
       "path": "assets/images/styles/retro/background/spawnable-objects/desert-canyon-planet.webp",
       "category": "retro",
       "fileType": "webp",
-      "fileSize": 82508,
-      "sha256": "b22c85b19f4fc692f5d8d003d6cf1922c2f4facea4cb4845aee44a7634091084",
+      "fileSize": 38920,
+      "sha256": "df79f872a9b8a8de116108a669d47b4e9cb99f4aa120120be528e663b9d57780",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -20487,14 +20579,15 @@
       "path": "assets/images/styles/retro/background/spawnable-objects/earth-like-planet.webp",
       "category": "retro",
       "fileType": "webp",
-      "fileSize": 90000,
-      "sha256": "9dc82157cb8ffda3692103afd96c494d90fa5c41a883efb9a3ffcaa184b8f187",
+      "fileSize": 42182,
+      "sha256": "2a56c123cdfbe59d9fb0b7502ace2499a10179e329edfd32e2fb8534f1422416",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -20525,14 +20618,15 @@
       "path": "assets/images/styles/retro/background/spawnable-objects/pulsar-star.webp",
       "category": "retro",
       "fileType": "webp",
-      "fileSize": 60984,
-      "sha256": "14851f9ee9bb3d304ee02f820fa40b0656b1e2a8a92df3a6aac31ca5ee37b837",
+      "fileSize": 25372,
+      "sha256": "9f176da6aa68d7fdab83419765c0883d89370ee0382e71af668ad4a608703c9c",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -20715,14 +20809,15 @@
       "path": "assets/images/styles/retro/background/spawnable-objects/toxic-swirl-planet.webp",
       "category": "retro",
       "fileType": "webp",
-      "fileSize": 78166,
-      "sha256": "a4c32fb3e622cebbc68689cb15bba4ff9c54c755c0c69814e9b2cf5b1a918506",
+      "fileSize": 41828,
+      "sha256": "b8be61f4a211d4e8e40db90f96defb7f7c3f4abeff9f136694cda2f71cc3d774",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
       ],
       "sourceUrl": null,
       "originalAssetName": null,

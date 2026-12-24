@@ -49,9 +49,11 @@ The registry loads style-owned sprites only for the active visual style:
   played by `blast-presenter.ts`. The 49 former top-level sprites were removed
   in commit `60775342`.
 
-Every other logical ID falls back to the base SVG, including the burst shot in
-Futuristic. That remains a gap against the approved Futuristic WebP object-art
-contract.
+Enemy shots and beams have the colour of the ship that fires them
+(`projectileArt` and `futuristic-beam-art.ts`). A projectile sheet alternates
+two frames in flight; `blast-presenter.ts` plays its other four on a hit. Every
+other logical ID falls back to the base SVG. That remains a gap against the
+approved Futuristic WebP object-art contract.
 
 ### Other drawing paths
 
@@ -94,12 +96,14 @@ four galaxy tiles) and 18 space objects. These facts about it are separate:
 
 `assets/images/styles/futuristic/` holds 296 files. The game loads the six
 chassis sheets, the 21 boss and enemy sprites, the 18 space objects, the 25
-background tiles, 23 collectables, four boss projectiles, two explosion strips,
-35 HUD elements and one mode icon: 135 files. The other 161 are not integrated:
+background tiles, 23 collectables, eight projectile sheets, eight
+enemy beams, two explosion strips, 39 HUD elements and one mode icon: 151 files.
+The other 145 are not integrated:
 
-- 67 VFX files: 31 shared (beams, explosions, ion bursts and projectiles) and 36
+- 43 VFX files: 23 shared (beams, explosions, ion bursts and projectiles) and 20
   in the boss, enemy, player and Xmas folders;
-- 37 HUD elements, six game-mode icons and five uncut sheets;
+- 12 single-frame projectiles that the sheets replace;
+- 33 HUD elements, six game-mode icons and five uncut sheets;
 - two collectables that no game data names;
 - 44 icon button images, referenced by an unused stylesheet class.
 

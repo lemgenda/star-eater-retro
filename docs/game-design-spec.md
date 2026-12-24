@@ -1354,6 +1354,12 @@ Section 20.8).
   brightness. The ship mount table now fits the hull design all styles
   draw. Art that needs a 3D package has briefs F-1 to F-6 in
   `docs/assets/asset-generation-briefs.md`.
+- Built in v0.57.0, Futuristic 3D: enemy shots and beams show prepared art in
+  the colour of the ship that fires them. Shots and boss projectiles alternate
+  two flight frames, and play four hit frames where they strike the ship or its
+  shield or are shot down. Reduce motion shows one still frame of each. Hit
+  circles, beam widths and dashed telegraphs are unchanged. The size budget is
+  15 MiB since 2026-12-24.
 - Built in v0.56.0, Futuristic 3D: kills and boss defeats play prepared
   explosions, drawn behind enemies, shots and the ship so that they hide no
   danger. With Reduce motion one still frame fades out.

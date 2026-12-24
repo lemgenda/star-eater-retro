@@ -7,6 +7,7 @@ import type { EventBus } from '../core/event-bus.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { GameEvents } from '../world/events.ts';
 import { COLLECTABLE_COLORS } from './collectable-painter.ts';
+import { artTurn, hitSize, projectileArt, type ProjectileArt } from './futuristic-projectile-art.ts';
 
 export interface Particle {
   x: number;
@@ -59,7 +60,8 @@ export interface Wreck {
   readonly duration: number;
 }
 
-export type BlastKind = 'fire' | 'plasma';
+/** An explosion, or the hit of a projectile with prepared art. */
+export type BlastKind = 'fire' | 'plasma' | ProjectileArt;
 
 /** An explosion for the styles that have prepared art for it (`blast-presenter.ts`). */
 export interface Blast {
@@ -68,6 +70,8 @@ export interface Blast {
   readonly y: number;
   /** Width and height in arena units. */
   readonly size: number;
+  /** Turn of the art, in radians. */
+  readonly angle: number;
   life: number;
   readonly max: number;
 }
@@ -83,6 +87,8 @@ export const WRECK_TIME = 1.8;
 const DEBRIS_EVERY = 0.14;
 /** Width of an enemy's explosion, about the reach of its particles, and its seconds on screen. */
 const KILL_BLAST = { size: 120, time: 0.5 } as const;
+/** Seconds the four hit frames of a projectile take. */
+const HIT_TIME = 0.32;
 
 /**
  * Caps on live effects (Stage 12): past a cap the oldest give way, so a
@@ -126,9 +132,9 @@ export class Effects {
     this.rings.push({ x: at.x, y: at.y, from, to, color, width, life: duration, max: duration });
   }
 
-  blast(at: Vec2, kind: BlastKind, size: number, duration: number): void {
+  blast(at: Vec2, kind: BlastKind, size: number, duration: number, angle = 0): void {
     makeRoom(this.blasts, 1, EFFECT_CAPS.blasts);
-    this.blasts.push({ kind, x: at.x, y: at.y, size, life: duration, max: duration });
+    this.blasts.push({ kind, x: at.x, y: at.y, size, angle, life: duration, max: duration });
   }
 
   popup(at: Vec2, text: string): void {
@@ -256,6 +262,10 @@ export class Effects {
       }),
       events.on('shot:deflected', (e) => {
         this.burst(e.pos, '#cfe8ff', 5, 120, 2);
+      }),
+      events.on('projectile:hit', (e) => {
+        const art = projectileArt(e);
+        if (art !== undefined) this.blast(e.pos, art, hitSize(art, e.radius), HIT_TIME, artTurn(e.heading));
       }),
       events.on('enemy:killed', (e) => {
         const purple = e.cause === 'purpleStar';

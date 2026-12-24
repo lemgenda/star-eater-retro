@@ -69,7 +69,7 @@ export class Renderer {
       return sprites.style === 'futuristic' ? { ...current, hull: '#e8edf2', decal: null } : current;
     };
     this.#presenters = [
-      new ArenaPresenter(),
+      new ArenaPresenter(sprites),
       // Below everything that can hurt the player, so smoke never hides it.
       new BlastPresenter(sprites, effects),
       new EntityPresenter(sprites),

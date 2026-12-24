@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { spawnHazard } from '../../js/modules/combat/spawn.ts';
 import { ArenaPresenter } from '../../js/modules/render/arena-presenter.ts';
 import { DANGER, TELEGRAPH, type DrawFrame } from '../../js/modules/render/presenter.ts';
+import type { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 import type { HazardKind, HazardShape } from '../../js/modules/world/types.ts';
 import { newWorld } from '../helpers/world.ts';
 
@@ -67,7 +68,7 @@ function drawHazard(kind: HazardKind, shape: HazardShape, age: number) {
     width: world.config.rules.arena.width,
     height: world.config.rules.arena.height,
   };
-  new ArenaPresenter().draw(frame, world);
+  new ArenaPresenter({ style: 'retro', image: () => null } as unknown as SpriteCache).draw(frame, world);
   return rec;
 }
 

@@ -31,16 +31,13 @@ const futuristicCollectableFiles = import.meta.glob<string>(
 /** `gold_star.webp` draws `collectable-gold-star`. */
 const collectableId = (path: string): string => `collectable-${assetId(path).replaceAll('_', '-')}`;
 
+/** Projectile sheets: two flight frames and four hit frames each (`futuristic-projectile-art.ts`). */
 const futuristicProjectileFiles = import.meta.glob<string>(
-  [
-    '../../../assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_{meteor_spread,big_meteor_split}.webp',
-    '../../../assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_skull_barrage.webp',
-    '../../../assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_missile_barrage.webp',
-  ],
+  '../../../assets/images/styles/futuristic/ships/vfx/projectiles/vfx_{meteor_spread,big_meteor_split,skull_barrage,machine_missile_barrage,proj_blue,proj_pink,proj_silver,proj_teal}.webp',
   { query: '?url', import: 'default', eager: true },
 );
 
-/** Boss projectile art by file; `futuristic-projectile-art.ts` places each one on its hit circle. */
+/** Boss projectile sheets by file; the sheets of the enemy shots are named after their colour. */
 const PROJECTILE_IDS: Readonly<Record<string, string>> = {
   vfx_meteor_spread: 'projectile-meteor',
   vfx_big_meteor_split: 'projectile-big-meteor',
@@ -48,10 +45,20 @@ const PROJECTILE_IDS: Readonly<Record<string, string>> = {
   vfx_machine_missile_barrage: 'projectile-missile',
 };
 
-function projectileId(path: string): string {
-  const id = PROJECTILE_IDS[assetId(path)];
-  if (id === undefined) throw new Error(`Unmapped Futuristic projectile path: ${path}`);
-  return id;
+/** `vfx_proj_blue.webp` is `shot-blue`. */
+const projectileId = (path: string): string => PROJECTILE_IDS[assetId(path)] ?? assetId(path).replace('vfx_proj_', 'shot-');
+
+/** Beams in the colour of the ship that fires them. */
+const futuristicEnemyBeamFiles = import.meta.glob<string>(
+  '../../../assets/images/styles/futuristic/ships/enemies/{beam-shooter,destroyer}/vfx/vfx_beam_{blue,pink,silver,teal}.webp',
+  { query: '?url', import: 'default', eager: true },
+);
+
+/** `destroyer/vfx/vfx_beam_blue.webp` is `beam-enemy-destroyer-blue`: the ship's sprite id after its prefix. */
+function enemyBeamId(path: string): string {
+  const [, ship, colour] = /\/enemies\/([^/]+)\/vfx\/vfx_beam_([a-z]+)\.webp$/u.exec(path) ?? [];
+  if (ship === undefined || colour === undefined) throw new Error(`Unmapped Futuristic enemy beam path: ${path}`);
+  return `beam-enemy-${ship}-${colour}`;
 }
 
 /** Explosion strips of square frames; `blast-presenter.ts` plays them. */
@@ -71,5 +78,6 @@ export const FUTURISTIC_SPRITES: ReadonlyMap<string, string> = new Map([
   ...named(futuristicShipFiles, shipId),
   ...named(futuristicCollectableFiles, collectableId),
   ...named(futuristicProjectileFiles, projectileId),
+  ...named(futuristicEnemyBeamFiles, enemyBeamId),
   ...named(futuristicBlastFiles, blastId),
 ]);

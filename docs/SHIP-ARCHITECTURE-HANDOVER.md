@@ -396,11 +396,10 @@ a separate pickup kind is explicitly introduced.
 
 The checklist holds the details, under P5 and A1.
 
-- Origin of the 162 images added on 2026-12-23.
+- Origin of the 162 images added on 2026-12-23 and of the 16 enemy shot and beam
+  images replaced on 2026-12-24.
 - Licences of the audio, the achievement badges and the style artwork, and
   whether to credit Game-icons.net on the public pages.
-- The Futuristic size budget: 1.5 MiB is recorded, and the ship, boss and enemy
-  sprites alone are 4.49 MiB.
 - Whether two wing beams on one target should both deal damage, as they do
   today.
 - The balance of the two- and three-shot blaster volleys in Endless Mode.

@@ -7,6 +7,7 @@
  */
 import { distance, fromAngle, add, scale } from '../core/vec2.ts';
 import { damageBossBy, damageEnemy } from '../combat/damage.ts';
+import { hitProjectile } from '../combat/projectile-hit.ts';
 import { allocateId } from '../world/world.ts';
 import type { PlayerShot, System, World } from '../world/types.ts';
 import { hasMilestone, recordUse } from '../mastery/mastery-tracker.ts';
@@ -91,7 +92,7 @@ function hit(world: World, shot: PlayerShot): void {
   }
   for (const proj of world.projectiles) {
     if (proj.dead || distance(proj.pos, shot.pos) > r + proj.radius) continue;
-    proj.dead = true;
+    hitProjectile(world, proj);
     shot.dead = true;
     world.events.enqueue('shot:hit', { target: 'projectile' });
     return;

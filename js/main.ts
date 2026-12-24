@@ -12,6 +12,7 @@ import { connectAudio } from './modules/audio/audio-director.ts';
 import { engineLevel } from './modules/audio/engine-level.ts';
 import { MENU_THEME, playWhile, unlockOnFirstGesture, WINNER_THEME } from './modules/audio/menu-music.ts';
 import { SynthAudio } from './modules/audio/synth-audio.ts';
+import { spawnProjectile } from './modules/combat/spawn.ts';
 import { ConfigError, loadConfig, type GameConfig } from './modules/config/game-config.ts';
 import { startLoop } from './modules/core/game-loop.ts';
 import { errorContext, logger } from './modules/core/logger.ts';
@@ -336,8 +337,16 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       world.player.pos = { x: center.x, y: center.y + 250 };
       world.player.prev = { ...world.player.pos };
       world.playerShots = [{ id: nextId(), pos: { x: center.x + 70, y: center.y - 100 }, vel: { x: 0, y: -520 }, life: 1, damage: 10, dead: false }];
-      world.projectiles = [{ id: nextId(), kind: 'meteor', radius: 12, fromBoss: true, pos: { x: center.x - 100, y: center.y - 80 }, prev: { x: center.x - 100, y: center.y - 80 }, vel: { x: 20, y: 80 }, life: 4, age: 1, turnRate: 0, splitAfter: 0, splitCount: 0, splitSpeed: 0, dead: false }];
-      world.beams = [{ id: nextId(), kind: 'enemy', owner: 0, ownerIsBoss: false, origin: { x: center.x - 180, y: center.y - 160 }, prevOrigin: { x: center.x - 180, y: center.y - 160 }, angle: Math.PI / 2, prevAngle: Math.PI / 2, baseAngle: Math.PI / 2, length: 300, width: 18, hitWidth: 18, telegraph: 0, active: 2, age: 1, prevAge: 1, trackRate: 0, sweep: 0, spin: 0, dead: false }];
+      world.projectiles = [{ id: nextId(), kind: 'meteor', radius: 12, fromBoss: true, skin: null, pos: { x: center.x - 100, y: center.y - 80 }, prev: { x: center.x - 100, y: center.y - 80 }, vel: { x: 20, y: 80 }, life: 4, age: 1, turnRate: 0, splitAfter: 0, splitCount: 0, splitSpeed: 0, dead: false }];
+      // Both flight frames and one hit per enemy colour, clear of the other effects.
+      for (const [index, colour] of ['teal', 'silver', 'blue', 'pink'].entries()) {
+        for (const flight of [0, 1]) {
+          spawnProjectile(world, { kind: 'burst', pos: { x: 40 + index * 40, y: center.y + 60 + flight * 70 }, angle: Math.PI / 2, speed: 80, fromBoss: false, skin: `enemy-shooter-${colour}` });
+          const shot = world.projectiles.at(-1);
+          if (shot !== undefined) shot.age = flight * 0.13;
+        }
+      }
+      world.beams = [{ id: nextId(), kind: 'enemy', owner: 0, ownerIsBoss: false, skin: 'enemy-beam-shooter-teal', origin: { x: center.x - 180, y: center.y - 160 }, prevOrigin: { x: center.x - 180, y: center.y - 160 }, angle: Math.PI / 2, prevAngle: Math.PI / 2, baseAngle: Math.PI / 2, length: 300, width: 18, hitWidth: 18, telegraph: 0, active: 2, age: 1, prevAge: 1, trackRate: 0, sweep: 0, spin: 0, dead: false }];
       world.hazards = [{ id: nextId(), kind: 'blackHole', owner: 0, shape: { type: 'circle', x: center.x + 170, y: center.y + 70, r: 42 }, prevShape: { type: 'circle', x: center.x + 170, y: center.y + 70, r: 42 }, telegraph: 0, active: 2, age: 1, prevAge: 1, speed: 0, pull: 0, track: 0, dead: false }];
       world.collectables = (['goldStar', 'redRocket', 'shieldUpgrade', 'structuralElement', 'saveToken'] as const).map((kind, index) => ({
         id: nextId(), kind, pos: { x: center.x - 180 + index * 80, y: center.y + 130 }, life: 10, age: 1 + index * 0.1, fadeIn: 0, dead: false,
@@ -348,7 +357,11 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       effects.clear();
       effects.blast({ x: center.x - 90, y: center.y - 90 }, 'fire', 120, 0.5);
       effects.blast({ x: center.x + 300, y: center.y - 60 }, 'plasma', 120, 0.5);
-      effects.update(0.2);
+      effects.update(0.1);
+      for (const [index, colour] of ['teal', 'silver', 'blue', 'pink'].entries()) {
+        world.events.emit('projectile:hit', { kind: 'burst', skin: `enemy-shooter-${colour}`, radius: 8, pos: { x: 40 + index * 60, y: center.y + 210 }, heading: Math.PI / 2 });
+      }
+      effects.update(0.1);
       effects.ring({ x: center.x + 80, y: center.y - 20 }, '#7fd4ff', 12, 110, 0.8, 5);
       effects.popup({ x: center.x + 100, y: center.y + 100 }, '+250');
       effects.hitTint = 0.35;

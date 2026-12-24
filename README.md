@@ -35,6 +35,79 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.57.0] - 2026-12-24
+
+#### Features & Architecture (v0.57.0)
+
+- **[FEAT] Render: Enemy Fire in the Colour of the Ship**
+  (`js/modules/render/futuristic-beam-art.ts`,
+  `js/modules/render/futuristic-projectile-art.ts`,
+  `js/modules/combat/spawn.ts`)
+  - **Mechanism**: a shot or beam carries `skin`, the sprite id of the ship that
+    fired it, and Futuristic 3D draws the owner's prepared art for that colour.
+    The bright core of the beam is as wide as the beam.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `skin` is for drawing only. Hit circles, beam
+    widths, timings and dashed telegraphs are unchanged, as are Retro and Modern.
+  - **Status**: `ACTIVE`
+- **[FEAT] Render: Animated Projectiles and Hits**
+  (`js/modules/render/futuristic-projectile-art.ts`,
+  `js/modules/render/blast-presenter.ts`,
+  `js/modules/combat/projectile-hit.ts`)
+  - **Mechanism**: enemy shots and boss projectiles use the owner's six-frame
+    sheets instead of single images. The first two frames alternate in flight;
+    the other four play where the projectile strikes the ship or its shield, or
+    where a StarBlaster shot or the Nose Beam destroys it. The simulation reports
+    these with the event `projectile:hit`.
+  - **Control Planes**: Reduce motion shows one still frame of flight and hit.
+  - **Invariants & Config**: in both flight frames the solid body lies on the
+    hit circle. Hits are drawn behind enemies, shots and the ship. Projectiles
+    that a level clear, the mercy rule, an Ion Pulse or a Purple Star wave
+    removes show no hit.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Repaired Buttons and Dialog Window in Use**
+  (`css/components/hud-futuristic.css`)
+  - **Mechanism**: buttons take the standard and important images with their
+    hover states, and dialogs the main window image without its painted close
+    button.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: labels stand on solid colours, so contrast does not
+    depend on the art.
+  - **Status**: `ACTIVE`
+- **[FEAT] Assets: Futuristic Budget of 15 MiB**
+  (`tests/unit/futuristic-style.test.ts`)
+  - **Mechanism**: the owner replaced the 1.5 MiB cap. The files in use are
+    10.42 MiB, and the test now fails above the budget instead of being a todo.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `FUTURISTIC_BUDGET_BYTES` is 15 MiB.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.57.0)
+
+- **[PATHOLOGY-NEW] Assets: Images Damaged by Background Removal**
+  (`assets/images/styles/`)
+  - **Symptom**: 127 images had visible faults: ragged or white edges, holes in
+    ships and pickups, black clumps round enemies, and black streaks beside the
+    Modern space objects.
+  - **Root Cause**: automatic background removal had cut into dark parts of the
+    art and left remains of the old background.
+  - **Remediation**: HUD parts and Modern space objects were cut again from the
+    owner's original sheets. Elsewhere the colour was still stored under the
+    transparent pixels, so the transparency was corrected. File names are
+    unchanged.
+  - **Verification**: before and after comparison of every repaired file, a
+    browser review of all three styles, and the hashes in
+    `docs/assets/asset-provenance.json`.
+
+#### Boundaries & Negative Constraints (v0.57.0)
+
+- **[BOUNDARY] Assets: Origin of the New Enemy Fire Images Not Stated**
+  (`docs/assets/asset-provenance.json`)
+  - **Limitation**: the 16 images that the owner replaced are new files, so the
+    earlier statement of origin does not cover them. They are `unverified`.
+  - **Enforcement**: `tests/unit/asset-manifest.test.ts` checks the count and
+    that no licence is claimed.
+
 ### [v0.56.0] - 2026-12-24
 
 #### Features & Architecture (v0.56.0)

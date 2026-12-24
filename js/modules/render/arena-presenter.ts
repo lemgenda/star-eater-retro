@@ -4,7 +4,9 @@
  */
 import { beamEnd, isBeamLive, isHazardLive } from '../combat/spawn.ts';
 import type { BeamState, HazardState, World } from '../world/types.ts';
+import { drawBeamArt } from './futuristic-beam-art.ts';
 import { arenaFont, DANGER, type DrawFrame, type Presenter, TELEGRAPH } from './presenter.ts';
+import type { SpriteCache } from './sprite-cache.ts';
 
 /** The grid only: the starfield is CSS layers behind the transparent canvas. */
 export function drawGrid(ctx: CanvasRenderingContext2D, w: number, h: number): void {
@@ -100,10 +102,11 @@ function hazard(ctx: CanvasRenderingContext2D, hz: HazardState, world: World): v
   ctx.setLineDash([]);
 }
 
-function beam(ctx: CanvasRenderingContext2D, b: BeamState): void {
+function beam(ctx: CanvasRenderingContext2D, b: BeamState, sprites: SpriteCache): void {
   if (b.dead) return;
   const end = beamEnd(b);
   const live = isBeamLive(b);
+  if (live && sprites.style === 'futuristic' && drawBeamArt(ctx, sprites, b)) return;
   ctx.save();
   ctx.lineCap = 'round';
   if (live) {
@@ -148,9 +151,15 @@ function radar(f: DrawFrame, world: World): void {
 }
 
 export class ArenaPresenter implements Presenter {
+  readonly #sprites: SpriteCache;
+
+  constructor(sprites: SpriteCache) {
+    this.#sprites = sprites;
+  }
+
   draw(f: DrawFrame, world: World): void {
     for (const hz of world.hazards) hazard(f.ctx, hz, world);
-    for (const b of world.beams) beam(f.ctx, b);
+    for (const b of world.beams) beam(f.ctx, b, this.#sprites);
     radar(f, world);
   }
 }
