@@ -7,6 +7,7 @@ import { LeaderboardService, type FinishedRun } from '../../js/modules/leaderboa
 import { loadHighScores } from '../../js/modules/persistence/high-scores.ts';
 import { STORAGE_KEYS } from '../../js/modules/persistence/storage-keys.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
+import { validRun } from '../helpers/runs.ts';
 import { logRecords } from '../setup.ts';
 
 const NOW = Date.UTC(2026, 11, 9);
@@ -82,6 +83,17 @@ describe('HttpLeaderboard', () => {
     expect(await kindOf(port.createRun('campaign'))).toBe('invalid');
     expect(await kindOf(port.createRun('campaign'))).toBe('invalid');
     expect(await kindOf(port.createRun('campaign'))).toBe('offline');
+  });
+
+  it('sends runs and scores with the session, and keeps a score refused for a missing one', async () => {
+    const inits: (RequestInit | undefined)[] = [];
+    const port = new HttpLeaderboard('https://lb.example', (_input, init) => {
+      inits.push(init);
+      return Promise.resolve(json({ error: 'unauthorized' }, 401));
+    });
+    expect(await kindOf(port.createRun('endless'))).toBe('offline');
+    expect(await kindOf(port.submit(validRun()))).toBe('offline');
+    expect(inits.map((init) => init?.credentials)).toEqual(['include', 'include']);
   });
 
   it('gives up on a server that never answers', async () => {

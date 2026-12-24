@@ -78,10 +78,10 @@ export class AccountBar {
       },
     });
     this.#register.addEventListener('click', () => {
-      this.#dialogs.openSignUp();
+      this.openSignUp();
     });
     this.#signIn.addEventListener('click', () => {
-      this.#dialogs.openSignIn();
+      this.openSignIn();
     });
     this.#profile = new ProfileDialog({
       api: this.#api,
@@ -117,6 +117,14 @@ export class AccountBar {
     this.#register.hidden = false;
     this.#signIn.hidden = false;
     this.#bar.hidden = false;
+  }
+
+  openSignUp(): void {
+    this.#dialogs.openSignUp();
+  }
+
+  openSignIn(): void {
+    this.#dialogs.openSignIn();
   }
 
   /** The HTTP layer, shared with the other account clients (session cookie). */

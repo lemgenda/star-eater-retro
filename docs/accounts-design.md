@@ -119,31 +119,31 @@ Tourist is "not signed in". Pilot and Ace are the same role (`player`);
 the tier follows from progress (`endless_unlocked`), so it can never get
 out of step. Moderator is a suggested addition (Section 13).
 
-| Right                               | Tourist | Pilot | Ace  | Mod | Admin |
-| ----------------------------------- | ------- | ----- | ---- | --- | ----- |
-| Play campaign                       | yes     | yes   | yes  | yes | yes   |
-| Play Endless                        | no      | no    | yes  | yes | yes   |
-| Progress kept beyond this browser   | no      | yes   | yes  | yes | yes   |
-| Ship base colour                    | no      | yes   | yes  | yes | yes   |
-| Ship decal colour                   | no      | yes   | yes  | yes | yes   |
-| Modern 2D style (`styleModern`)     | no      | yes   | yes  | yes | yes   |
-| Futuristic 3D (`styleFuturistic`)   | no      | no    | yes  | yes | yes   |
-| Campaign autosave after a boss      | no      | yes   | yes  | yes | yes   |
-| Endless autosave after each boss    | no      | no    | yes  | yes | yes   |
-| Save and load tokens, 5 slots       | no      | no    | yes  | yes | yes   |
-| Profile, badges, statistics         | no      | yes   | yes  | yes | yes   |
-| Hide scores, ban, unban             | no      | no    | no   | yes | yes   |
-| Add, delete users, change roles     | no      | no    | no   | no  | yes   |
-| Send password reset to any user     | no      | no    | no   | no  | yes   |
-| Indestructible, Warp, Killer Ram    | no      | no    | no   | no  | yes   |
+| Right                             | Tourist | Pilot | Ace | Mod | Admin |
+| --------------------------------- | ------- | ----- | --- | --- | ----- |
+| Play campaign                     | yes     | yes   | yes | yes | yes   |
+| Play Survival                     | no      | yes   | yes | yes | yes   |
+| Progress kept beyond this browser | no      | yes   | yes | yes | yes   |
+| Ship base colour                  | no      | yes   | yes | yes | yes   |
+| Ship decal colour                 | no      | yes   | yes | yes | yes   |
+| Modern 2D style (`styleModern`)   | no      | yes   | yes | yes | yes   |
+| Futuristic 3D (`styleFuturistic`) | no      | no    | yes | yes | yes   |
+| Campaign autosave after a boss    | no      | yes   | yes | yes | yes   |
+| Survival autosave after each boss | no      | no    | yes | yes | yes   |
+| Save and load tokens, 5 slots     | no      | no    | yes | yes | yes   |
+| Profile, badges, statistics       | no      | yes   | yes | yes | yes   |
+| Hide scores, ban, unban           | no      | no    | no  | yes | yes   |
+| Add, delete users, change roles   | no      | no    | no  | no  | yes   |
+| Send password reset to any user   | no      | no    | no  | no  | yes   |
+| Indestructible, Warp, Killer Ram  | no      | no    | no  | no  | yes   |
 
 Notes:
 
-- **Tourist** keeps today's behaviour: a nickname only, campaign only,
-  progress in this browser only. Today a Tourist who beats the campaign
-  unlocks Endless locally; under these rules Endless needs an account
-  (Decision 3), and on sign-up the browser's progress can be imported
-  once (Section 7.5).
+- **Tourist** keeps today's behaviour: a nickname only,
+  progress in this browser only. On sign-up the browser's progress can be
+  imported once (Section 7.5). Survival needs an account (Decision 3), which the
+  game and the Worker enforce since v0.67.0: a Tourist who wants to play it
+  is asked to sign up or sign in.
 - **Admin tools** are unlocked by the session, not by URL flags. Today
   `?invincible` and `?level=N` work only on the dev server; in production
   they become admin rights, set in **Staff tools** once the second
@@ -153,10 +153,16 @@ Notes:
   (ramming an enemy or a boss destroys it). Any of them makes a practice
   run: never ranked, never saved, never counted in statistics. Only
   accounts with the `devTools` right see these options and the warp key.
-- **All modes** (v0.63.2): the start screen offers an account with the
-  `devTools` right every game mode, whatever its progress. The right
-  does not unlock Endless in the saved progress. An Endless run on its
-  own no longer does so either: only a campaign run earns it.
+- **Survival without the campaign** (v0.67.0; owner, 2026-12-24): every
+  account may skip the campaign. Such a run opens without the bonus perk
+  and does not finish the campaign in the saved progress, so it gives
+  neither the Ace tier nor its other rights: only a campaign run earns
+  them.
+- **How Survival is closed to Tourists** (v0.67.0): `POST /v1/runs` with
+  mode `endless` answers 401 without a session and binds the run to the
+  account. `POST /v1/scores` asks for a session when an unbound run
+  reached level 76. A build without a leaderboard address has no accounts
+  and leaves Survival open.
 - **Banned** accounts can still play as Tourists in their browser but
   cannot sign in; their scores are hidden.
 - **Styles** (v0.47.0, decisions D-01 and D-14): Retro 8-bit is open
@@ -169,24 +175,24 @@ Notes:
 
 ### 6.1 Autosave
 
-- One autosave slot per mode (campaign, Endless) per account.
+- One autosave slot per mode (campaign, Survival) per account.
 - Pilot: the campaign autosaves after each completed boss level.
 - Ace: the campaign (re-runs) autosaves after each boss level, and
-  Endless after each boss and mini-boss encounter.
+  Survival after each boss and mini-boss encounter.
 - Continuing from the autosave is free and unlimited, on any device.
 - A continued run is a new leaderboard run that records the continue,
-  like Endless continues do today (Decision 4).
+  like Survival continues do today (Decision 4).
 
 ### 6.2 Save and load tokens (Ace)
 
-- Two new Endless collectables, **Save Token** and **Load Token**,
+- Two new Survival collectables, **Save Token** and **Load Token**,
   rarity 5 (cooldown 190 s, recovery 2.8), eligible only while the
   account holds fewer than 5 of that token.
 - Spending a Save Token writes the current run into one of **5 manual
   slots** (overwriting with confirmation). Spending a Load Token restores
   a slot. Tokens and slots belong to the account and persist.
 - The server enforces the cap of 5 per token, and accepts a token gain
-  only from a run with enough Endless play time for it (one token of
+  only from a run with enough Survival play time for it (one token of
   each kind per 190 s of play at most), so forged gains stay small. The
   190 s is the token's spawn cooldown: `TOKEN_GAIN_SECONDS` in
   `shared/progress-contract.ts` reads it from the token's rarity in the
@@ -202,7 +208,7 @@ Notes:
   overwrites the other.
 - A save made on game version N loads only while its `format` is known;
   older formats are migrated like the hangar profile.
-- Since v0.42.0 a player has one Endless run (game design spec,
+- Since v0.42.0 a player has one Survival run (game design spec,
   Section 20.2). The `auto-endless` slot and the manual slots hold
   snapshots of that run; loading one replaces the run, and the next
   level start stores it on the device too. The progress API is
@@ -276,15 +282,15 @@ value per counter and capacity, so importing never lowers anything.
 
 ### 8.1 Tracked per account
 
-| Key family                | Examples                                    |
-| ------------------------- | ------------------------------------------- |
-| Weapon use                | shots and hits per weapon, energy drawn     |
-| Skills                    | Ion Pulses fired, Star Power seconds        |
-| Kills                     | per weapon or cause, per enemy type, bosses |
-| Survival                  | damage taken, deaths, continues             |
-| Pickups                   | per collectable kind                        |
-| Progress                  | best level, sectors cleared, bosses beaten  |
-| Time                      | total active play, longest session          |
+| Key family | Examples                                    |
+| ---------- | ------------------------------------------- |
+| Weapon use | shots and hits per weapon, energy drawn     |
+| Skills     | Ion Pulses fired, Star Power seconds        |
+| Kills      | per weapon or cause, per enemy type, bosses |
+| Survival   | damage taken, deaths, continues             |
+| Pickups    | per collectable kind                        |
+| Progress   | best level, sectors cleared, bosses beaten  |
+| Time       | total active play, longest session          |
 
 Hit and miss ratio per weapon is `hits / shots`, so both are counted.
 Beams and auras have no misses; for them the profile shows damage dealt
@@ -457,11 +463,11 @@ next to the leaderboard contract, so client and Worker cannot drift.
 2. **Email provider.** Cloudflare Email Service, Resend or Postmark.
    *Recommended:* Resend or Postmark (simple HTTPS API, good delivery),
    with SPF, DKIM and DMARC on the domain.
-3. **Endless needs an account.** *Recommended:* yes, as requested; a
+3. **Survival needs an account.** *Recommended:* yes, as requested; a
    Tourist who wins the campaign is invited to sign up and keeps the
    unlock through the import.
 4. **Continued runs on the leaderboard.** *Recommended:* a run continued
-   from an autosave or a token slot is ranked like today's Endless
+   from an autosave or a token slot is ranked like today's Survival
    continues (the `continues` column shows it); loading a manual slot
    counts as a continue.
 5. **Password hashing and breach check.** Workers have no Argon2; PBKDF2
@@ -486,7 +492,7 @@ next to the leaderboard contract, so client and Worker cannot drift.
 ## 15. Implementation phases
 
 Each phase is one pull request with tests, EN and HR docs and a changelog
-entry, like the Endless evolution.
+entry, like the Survival evolution.
 
 | Phase | Content                                                         |
 | ----- | --------------------------------------------------------------- |
@@ -600,7 +606,7 @@ entry, like the Endless evolution.
 - Progress: `POST /me/progress` merges the hangar profile and campaign
   meta, taking the larger value per counter and capacity and the union of
   badges, and answers the result; ship upgrades are bounded by the pools'
-  maximums in `data/endless.json`. An unlocked Endless makes the account
+  maximums in `data/endless.json`. A finished campaign makes the account
   an Ace. Mastery counters now live in `shared/progress-contract.ts` for
   the game and the Worker.
 - Import: the first sign-in on a device with local progress asks once
@@ -627,7 +633,7 @@ entry, like the Endless evolution.
   `runs.load_gains` count the tokens each run reported, and `saves.mode`
   records the mode a saved run started in, since a manual slot holds
   either mode.
-- Pickups: **Save Token** and **Load Token** join the Endless spawn table
+- Pickups: **Save Token** and **Load Token** join the Survival spawn table
   at rarity 5. They roll only in a ranked online run of a signed-in Ace
   and only while the account holds fewer than 5 of that token
   (`world.run.tokens`). A pickup raises `token:collected`; the game

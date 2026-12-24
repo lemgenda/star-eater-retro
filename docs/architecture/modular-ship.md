@@ -113,7 +113,7 @@ still replace a sheet for experimentation.
    beam origin from mark D and the Dual Laser origins from mark E using the
    shared ship-space-to-arena transform. The two wing beams replace the nose
    beam at the rank-8 milestone.
-3. **Extra blasters fire.** Built in PR #98: in Endless Mode every active mount
+3. **Extra blasters fire.** Built in PR #98: in Survival Mode every active mount
    fires one projectile, from mark B at the inner-wing milestone and also from
    mark C at the third-blaster milestone. A volley of one, two or three
    projectiles uses one unit of ammunition. The owner still has to confirm the

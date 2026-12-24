@@ -26,7 +26,7 @@ change as the JSON.
 10. Projectiles and hazards
 11. Level progression
 12. Bosses
-13. Endless mode
+13. Survival mode
 14. Meta progression and persistence
 15. Fairness invariants
 16. Accessibility requirements
@@ -40,18 +40,18 @@ change as the JSON.
 Star Eater Retro is a single-player, retro-styled arcade survival and
 collection game in the browser. The player pilots a small ship in a closed
 arena, collects stars to clear levels and avoids 16 enemy variants and 5
-bosses over 75 levels, followed by an endless mode.
+bosses over 75 levels, followed by a survival mode.
 
 For its first 60 levels the player has no gun. Offence comes only from
 collectables (Blue Star, Purple Star, Azure Bomb) and boss-reward power-ups
 (Ion Pulse, Shield knockback). This is the defining constraint of the
 design: every system must keep "dodge and collect" as the primary verb.
 
-Revised 2026-12-11 by the Endless evolution design
+Revised 2026-12-11 by the Survival evolution design
 (`docs/endless-evolution-design.md`): from level 61 the player may find the
 StarBlaster, a gun with limited ammunition. In the campaign it is a teaser:
 base stats only, one magazine of 20, and bosses are immune to it, so
-"dodge and collect" stays the primary verb until Endless Mode.
+"dodge and collect" stays the primary verb until Survival Mode.
 
 ## 2. Audit summary
 
@@ -129,7 +129,7 @@ greenfield build that reuses the assets and the one audio module.
 | C22 | Combo windows         | 3 s and 2 s                   | One 3 s window |
 | C23 | Beam line of sight    | Needs obstacles; none exist   | No LOS         |
 | C24 | Burst projectile      | Fragments vs volley 1/2/3/5   | Volley         |
-| C25 | Endless start         | Button vs automatic           | Button, saved  |
+| C25 | Survival start        | Button vs automatic           | Button, saved  |
 | C26 | Boss time-to-kill     | Boss 5 takes 14 min on bombs  | Bomb damage    |
 | C27 | Tech stack            | React CRA vs broken install   | Vite + TS      |
 | C28 | Icons                 | FA icon font vs SVG rule      | SVG sprite     |
@@ -158,7 +158,7 @@ Rationale for the decisions that change the drafts most:
   unchanged.
 - **Owner decisions 2026-12-10.** Weaponless player (revised 2026-12-11:
   StarBlaster from level 61), 9-life cap, English then Croatian UI,
-  Endless-only continues, separate Assist boards (Section 19).
+  Survival-only continues, separate Assist boards (Section 19).
 - **C27.** Approved by the owner on 2026-12-10: no React. The arena is Canvas
   2D, and the HUD and dialogs are plain DOM, because a 60 Hz simulation should
   not run through a UI framework.
@@ -188,7 +188,7 @@ Level intro (1.5 s)
 
 Session loop: start at level 1 with 3 lives, progress through 5 bosses, each
 boss unlocks a permanent (for the run) power-up, the final boss unlocks
-Endless Mode.
+Survival Mode.
 
 ## 4. Arena, units and time
 
@@ -316,7 +316,7 @@ replaced by a timed spawn table (`data/game.json`
 `collectables.spawnTable`); `docs/tracking/spawns-manifest.md` lists every
 value and the measured intervals. Revised again in v0.32.0: an item gives
 only its rarity and first level; its cooldown and recovery come from the
-one rarity table, `collectables.rarities`, which the Endless table uses
+one rarity table, `collectables.rarities`, which the Survival table uses
 too. The amounts of the Bullet, Bullet Pack and Battery Pack live in
 `collectables.kinds` of the same file, for both modes.
 
@@ -359,7 +359,7 @@ too. The amounts of the Bullet, Bullet Pack and Battery Pack live in
 - **Blue Star.** From phase 2, one every 40 s, life 8 s.
 - **Radar.** When unlocked, shows each bomb position 3 s (5 s with Extended
   Power) before it spawns.
-- **Defeat drop.** Every boss drops a Red Rocket. In Endless Mode it
+- **Defeat drop.** Every boss drops a Red Rocket. In Survival Mode it
   drops a Welding Set while the hull is damaged, otherwise a Bullet Pack
   (v0.33.0). At the end of the 3.0 s defeat phase, pickups still on
   the field are collected for the player, except Azure Bombs.
@@ -397,7 +397,7 @@ levels. Star Power has no Locked state: it is granted by Blue Stars only.
 | Shield     | Boss 2 | Q          | 10 s     | 30 s     | hud-player-shield |
 | Ion Pulse  | Boss 3 | E          | 0.75 s   | 25 s     | hud-player-ion-   |
 | Extended   | Boss 4 | Passive    | Run      | -        | none              |
-| Endless    | Boss 5 | End modal  | -        | -        | hud-player-end-   |
+| Survival   | Boss 5 | End modal  | -        | -        | hud-player-end-   |
 
 HUD icon names are truncated in the table; the files are
 `hud-player-star-power.svg`, `hud-player-ion-pulse.svg` and
@@ -477,7 +477,7 @@ Each colour is one act of the campaign (Section 11.1) and introduces all
 four archetypes in the order above. A type's index (1 to 16) is its
 introduction order: Teal Rammer 1, Teal Shooter 2, Teal Beam 3, Teal
 Destroyer 4, Silver Rammer 5, and so on to Pink Destroyer 16. Type ranges
-elsewhere in this document (levels 61 to 74, summons, Endless weights) use
+elsewhere in this document (levels 61 to 74, summons, Survival weights) use
 this index.
 
 ### 9.2 AI building blocks
@@ -521,7 +521,7 @@ Windup --> Active (charge, volley or beam) --> Recover --> Idle
   An enemy whose cooldown is ready waits for a token (re-check every
   0.25 s). Tokens are released 0.3 s after Active ends.
   Tokens per tier are listed in Section 11.1 (2 to 4, rising across the
-  acts); levels 61 to 74: 4, Endless: 5 (6 from level 100).
+  acts); levels 61 to 74: 4, Survival: 5 (6 from level 100).
 - **Angle slots.** Flank and interceptPosition enemies reserve one of 8
   slots around the player, so groups spread out and cut escape routes
   instead of stacking. This implements the drafts' "coordination" without
@@ -680,7 +680,7 @@ which the tiers leave a gap or overlap outside the boss levels (v0.32.0).
 | 60     | Boss     | -                | -                | 1      | B4   |
 | 61-74  | Mixed    | Types 5-16       | See 11.3         | 4      |      |
 | 75     | Boss     | -                | -                | 1      | B5   |
-| 76+    | Endless  | All              | Section 13       | 5, 6   | 15k  |
+| 76+    | Survival | All              | Section 13       | 5, 6   | 15k  |
 
 ### 11.2 Composition rule (levels 1 to 59)
 
@@ -753,7 +753,7 @@ Remaining collectables vanish at Clear without effect.
 | Skull Reaper     | 30  | 500  | 10       | 50   | 100  | Shield         |
 | The Machine      | 45  | 1000 | 20       | 50   | 120  | Ion Pulse      |
 | Biohazard Titan  | 60  | 2000 | 30       | 67   | 130  | Extended Power |
-| Cosmic Horror    | 75  | 5000 | 50       | 100  | 160  | Endless Mode   |
+| Cosmic Horror    | 75  | 5000 | 50       | 100  | 160  | Survival Mode  |
 
 "Hits" is bombs needed without vulnerability windows.
 
@@ -850,11 +850,19 @@ Reality Warp (weight 0.5, never twice within 30 s).
 - **Reality Warp accessibility.** With "Disable control inversion" on, the
   attack shows its visual distortion only (Section 16).
 - **Defeat.** Victory sequence, `ui-final-theme`, The End modal with
-  Restart and Endless buttons.
+  Restart and Survival buttons.
 
-## 13. Endless mode
+## 13. Survival mode
 
-- Entered from The End modal, or from the intro once unlocked (persisted).
+- Called Endless Mode until v0.67.0 (owner, 2026-12-24). Code, data files,
+  saves, boards and the API keep the id `endless`.
+- Needs an account (owner, 2026-12-24). A guest who chooses it is asked to
+  sign up or sign in, also after winning the campaign; the victory is saved
+  first. The Worker refuses Survival runs and scores without a session.
+- Entered from The End modal, or from the intro at any time. A player who
+  has not finished the campaign may opt out of it (owner, 2026-12-24): a
+  dialog says that the run opens without the bonus perk. Such a run leaves
+  the campaign map as it was, and gives neither the Ace tier nor its rank.
 - Starts at level 76 with every power-up and Extended Power.
 - Let `e = level - 75`.
 
@@ -880,10 +888,11 @@ Mini-bosses every 15 levels (90, 105, 120, ...):
   random and no two are of the same kind. Each gives its score when it falls;
   the level ends after the last (v0.62.0).
 - Mini-bosses grant score and a perk choice (below); no rewards.
-- **Perks.** The intro of level 76 (while no perk is held) and every
-  beaten mini-boss offer up to 3 perks below their `maxPicks` in
-  `data/endless.json` (Salvager 5, Quartermaster 6, the others 4); with
-  every perk at its cap, nothing is offered (v0.33.0).
+- **Perks.** The intro of level 76 (the bonus perk: only once the
+  campaign is finished, while no perk is held) and every beaten mini-boss
+  offer up to 3 perks below their `maxPicks` in `data/endless.json`
+  (Salvager 5, Quartermaster 6, the others 4); with every perk at its cap,
+  nothing is offered (v0.33.0).
 - **Survival (v0.44.0).** No lives: a shield and a hull. The Shield
   power-up (key Q) switches the shield on: while it is active the shield
   absorbs hits by the rules of Section 20.4, and while it recharges the
@@ -895,15 +904,15 @@ Mini-bosses every 15 levels (90, 105, 120, ...):
   survives 10 enemy bullets up to sector 50, 7 at sector 100, and 3 boss
   contacts at sector 1 (the guards in `tests/unit/balance.test.ts`).
 
-### 13.1 Endless checkpoints
+### 13.1 Survival checkpoints
 
 The campaign (levels 1 to 75) has no continues: Game Over ends the run.
-Once a run reaches Endless Mode, checkpoints apply:
+Once a run reaches Survival Mode, checkpoints apply:
 
 - Checkpoints: level 76, and the level after each cleared mini-boss level
-  (91, 106, 121, ...). An Endless run started from the intro starts at the
+  (91, 106, 121, ...). A Survival run started from the intro starts at the
   level 76 checkpoint.
-- On Game Over in Endless, the modal offers "Continue from level N" or
+- On Game Over in Survival, the modal offers "Continue from level N" or
   "Finish run". Continuing restarts at the last checkpoint with 3 lives,
   all power-ups, and the score the run had when it first reached that
   checkpoint.
@@ -916,7 +925,7 @@ Once a run reaches Endless Mode, checkpoints apply:
 
 ### 13.2 Missions
 
-Since v0.62.0 (owner, 2026-12-24) every Endless level asks for one mission.
+Since v0.62.0 (owner, 2026-12-24) every Survival level asks for one mission.
 Its goal grows with the level and has no upper limit
 (`data/endless.json`, `missions`):
 
@@ -944,14 +953,14 @@ Its goal grows with the level and has no upper limit
 
 ## 14. Meta progression and persistence
 
-| Data          | Scope   | Contents                                      |
-| ------------- | ------- | --------------------------------------------- |
-| Run state     | Session | Level, score, lives, unlocks, combo           |
-| Global scores | Server  | Shared leaderboard for all players (14.1)     |
-| Local scores  | Device  | Top 10 on this device, offline fallback       |
-| Pending runs  | Device  | Finished runs not yet sent to the server      |
-| Settings      | Device  | Volumes, mute, key bindings, accessibility    |
-| Meta progress | Device  | Endless unlocked, best level, bosses defeated |
+| Data          | Scope   | Contents                                       |
+| ------------- | ------- | ---------------------------------------------- |
+| Run state     | Session | Level, score, lives, unlocks, combo            |
+| Global scores | Server  | Shared leaderboard for all players (14.1)      |
+| Local scores  | Device  | Top 10 on this device, offline fallback        |
+| Pending runs  | Device  | Finished runs not yet sent to the server       |
+| Settings      | Device  | Volumes, mute, key bindings, accessibility     |
+| Meta progress | Device  | Campaign finished, best level, bosses defeated |
 
 - A new run resets all run state, including boss unlocks.
 - Player name: 1 to 12 characters, trimmed; letters, digits, space, `-`,
@@ -969,16 +978,16 @@ check scores with the game's own rules. The game talks to it only through
 
 #### Boards
 
-| Board       | Contents                                  | Shown       |
-| ----------- | ----------------------------------------- | ----------- |
-| Campaign    | Best runs, ranked by score                | Top 100     |
-| Endless     | Endless runs, ranked by score             | Top 100     |
-| Weekly      | Campaign and Endless, Monday 00:00 UTC on | Top 10 each |
-| Assist      | Assist-mode runs, Campaign and Endless    | Top 100     |
-| This device | Local top 10, any mode                    | Top 10      |
+| Board       | Contents                                   | Shown       |
+| ----------- | ------------------------------------------ | ----------- |
+| Campaign    | Best runs, ranked by score                 | Top 100     |
+| Survival    | Survival runs, ranked by score             | Top 100     |
+| Weekly      | Campaign and Survival, Monday 00:00 UTC on | Top 10 each |
+| Assist      | Assist-mode runs, Campaign and Survival    | Top 100     |
+| This device | Local top 10, any mode                     | Top 10      |
 
 Each entry shows rank, name, score, level reached, date, continues used
-(Endless only) and an "assist" marker. Assist-mode runs are listed only on
+(Survival only) and an "assist" marker. Assist-mode runs are listed only on
 the Assist boards and never compete with unassisted runs.
 
 #### Player flow
@@ -993,7 +1002,7 @@ the Assist boards and never compete with unassisted runs.
    while their ticket is valid (24 h).
 4. The top bar shows the global best score and, on the tag of their rank, its
    holder; the device best is the fallback when offline.
-5. The High Score modal has tabs: Campaign, Endless, Weekly, Assist, This
+5. The High Score modal has tabs: Campaign, Survival, Weekly, Assist, This
    device.
 
 #### Fair play rules (server side)
@@ -1194,7 +1203,7 @@ loops are seamless and need no audio files.
 | Variant                | Plays on          | BPM | Key      | Layers |
 | ---------------------- | ----------------- | --- | -------- | ------ |
 | `level`                | Levels 1-74       | 120 | A minor  | 1      |
-| `endless`              | Endless levels    | 126 | D minor  | 1      |
+| `endless`              | Survival levels   | 126 | D minor  | 1      |
 | `victory`              | Victory           | 112 | A minor  | 1      |
 | `gameOver`             | Game Over dialog  | 66  | F# minor | 1      |
 | `boss.meteorCommander` | Boss 1 (level 15) | 128 | A minor  | 3      |
@@ -1209,7 +1218,7 @@ loops are seamless and need no audio files.
   under a three-voice detuned saw pad. Above them, a staccato square
   pluck arpeggio and the bandpass-filtered saw "vox" lead carry the
   melody.
-- **Endless:** a fourth higher and faster, with a driving 8th-note octave
+- **Survival:** a fourth higher and faster, with a driving 8th-note octave
   bass, 16th hats, computer bleeps and a reworked second half of the
   melody.
 - **Bosses:** each boss is faster than the last (128 to 154 BPM), driven by
@@ -1226,13 +1235,13 @@ loops are seamless and need no audio files.
   arpeggio with toms, the pad, the bass or the riser, by boss); phase 3
   adds layer 3 (crash cymbal every 4 bars and a snare roll into each
   4-bar phrase).
-- The level or Endless theme loops without stopping, across levels and
+- The level or Survival theme loops without stopping, across levels and
   deaths, until a boss arrives, and returns after the boss is defeated.
   Game Over switches to `gameOver` while its dialog is open; continuing
   starts the checkpoint level, whose intro brings back its theme (or the
   boss's), and leaving returns to the menu theme. Music
   pauses with the game and follows the Music volume slider and Mute.
-  Mini-bosses in Endless use their boss's variant.
+  Mini-bosses in Survival use their boss's variant.
 - **Menus:** the title screen and its dialogs (How to play, Settings) play
   the level theme, starting at the first click or key press, since
   browsers block audio until a gesture. High scores plays the `victory`
@@ -1269,7 +1278,7 @@ loops are seamless and need no audio files.
 1. Resolved 2026-12-10: React is dropped for a framework-free canvas
    build (C27).
 2. Resolved 2026-12-10: no continues in the campaign; checkpoints and
-   continues exist only in Endless Mode (Section 13.1).
+   continues exist only in Survival Mode (Section 13.1).
 3. Resolved 2026-12-10: assist runs are marked and ranked on separate
    Assist boards (Section 14.1).
 4. Resolved 2026-12-10: the player stays weaponless. Revised 2026-12-11:
@@ -1321,12 +1330,12 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
   every style falls back to today's art per asset.
 - Access (owner, D-14, A-05 as recommended):
 
-  | Tier                    | Styles                     | Right             |
-  | ----------------------- | -------------------------- | ----------------- |
-  | Tourist (signed out)    | Retro                      | none              |
-  | Pilot                   | Retro, Modern              | `styleModern`     |
-  | Ace (Endless unlocked)  | Retro, Modern, Futuristic  | `styleFuturistic` |
-  | Moderator, Admin        | All three                  | every right       |
+  | Tier                    | Styles                    | Right             |
+  | ----------------------- | ------------------------- | ----------------- |
+  | Tourist (signed out)    | Retro                     | none              |
+  | Pilot                   | Retro, Modern             | `styleModern`     |
+  | Ace (campaign finished) | Retro, Modern, Futuristic | `styleFuturistic` |
+  | Moderator, Admin        | All three                 | every right       |
 
 - The choice is saved on the device and, for signed-in players, in the
   profile. It is checked against the tier on display, on selection and
@@ -1402,7 +1411,7 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
   Blue Star have a gauge only while they work: its ring empties and a number
   counts the seconds. On narrow screens and in touch play these two stand in the
   top left corner of the play area.
-- Built in v0.62.0 (owner, 2026-12-24): the Endless HUD of Futuristic follows
+- Built in v0.62.0 (owner, 2026-12-24): the Survival HUD of Futuristic follows
   the campaign. Its first row has the mode icon, name, score, level, the bars of
   shield, hull and energy with their numbers inside, and ammo. The second row
   has the gauges; the Nose Beam ring empties while it fires and fills as it
@@ -1410,7 +1419,7 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
   a red frame twice as high with the enemy to hunt or the remaining bosses in
   turn, and the progress or a countdown. The next mini-boss stands at its end.
 - Built in v0.63.0 (owner, 2026-12-24): Modern and Retro have the same HUD for
-  Campaign and Endless, with the same rows, gauges and star countdowns. Modern
+  Campaign and Survival, with the same rows, gauges and star countdowns. Modern
   is SVG and CSS in solid colours: plates with a coloured edge, icon slots for
   lives and Gold Stars, and rings. Retro paints all of it in pixels on a canvas
   over the page. A rank has one to five stripes in its own colour instead of a
@@ -1425,7 +1434,7 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
 - Ranks on the name plate (owner, 2026-12-24), each needing the one before it:
   Rookie, not registered; Pilot, registered; Ace, completed the campaign; Elite
   Ace, had every ship component and every mastery track at its maximum in one
-  Endless run; Veteran, an Elite Ace registered for more than one year. The
+  Survival run; Veteran, an Elite Ace registered for more than one year. The
   Elite Ace badge stays when a new run starts. A rank is for display only and
   gives no rights.
 - Built in v0.58.0, all styles: the common dialog buttons are icons. Their label
@@ -1454,14 +1463,14 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
   rounded panels with a soft shadow. Effects stay the smooth code
   drawing.
 
-### 20.2 One Endless run per player
+### 20.2 One Survival run per player
 
 Built in v0.42.0 (Stage 3) except the run components (Stage 4) and the
 Alien Laser (Stage 6): see the notes at the end of this section.
 
-- A player has at most one Endless run. It holds the run's components,
+- A player has at most one Survival run. It holds the run's components,
   capacities, unlocks, perks, mastery counters and checkpoint, and lives
-  in the Endless autosave slot on the server (owner, D-02).
+  in the Survival autosave slot on the server (owner, D-02).
 - Continue and checkpoint continue resume it without limit, as today.
   Manual save slots hold snapshots of the same run; loading one replaces
   the run state and never creates a second run.
@@ -1482,7 +1491,7 @@ Implementation notes (v0.42.0):
 
 - The run's latest level start is stored on the device
   (`star-eater:v1:endless-run`) online or offline, and in the
-  `auto-endless` slot for accounts that have it. "Resume Endless run"
+  `auto-endless` slot for accounts that have it. "Resume Survival run"
   restores it as a new ranked run that counts one continue, as loading
   a save already did.
 - `run.resetMastery` in `data/endless.json` is the D-03 switch. While it
@@ -1491,7 +1500,7 @@ Implementation notes (v0.42.0):
   badges reach the hangar profile. The profile keeps its older values
   for compatibility: the cloud merge still reads them and never lowers
   them.
-- The first Endless run on a device without a stored run starts from
+- The first Survival run on a device without a stored run starts from
   the hangar's older values, so no player loses progress the day this
   ships. A confirmed new run starts from zero.
 - The save format is unchanged: a snapshot already holds capacities,
@@ -1530,13 +1539,13 @@ same curve and ranks as weapon tracks (Section 20.5).
 | -------------------------- | -------------- | ------------------------ |
 | Shield Integrity Capacitor | 50 to 500 HP   | seconds of active shield |
 | Shield Regulator           | 1 to 10 HP/s   | shield HP regenerated    |
-| Rear Jets (Endless only)   | 1x to 3x speed | seconds of thrust        |
+| Rear Jets (Survival only)  | 1x to 3x speed | seconds of thrust        |
 
 - The timed Shield power-up (key Q) stays (owner, D-04). "Shield-on
   time" is time with the power-up active, and the shield regenerates
   only during its cooldown. The Capacitor sets the shield's HP, the
   Generators its absorption.
-- Rear Jets exist only in Endless, and the fairness suite (F1 to F11)
+- Rear Jets exist only in Survival, and the fairness suite (F1 to F11)
   must stay green with them (owner, D-11). See P-07.
 
 Consumables (owner): Welding Tools (rarity 2, repairs existing hull
@@ -1566,7 +1575,7 @@ Implementation notes (v0.43.0, Stage 4):
   data whose Ammo Magazine and Energy Cell maximums differ from
   `data/arsenal.json` or whose Structural Integrity range differs from
   the hull's start and maximum (`hull.max` is now 1,000). Levels are
-  `run.components`, run state of the one Endless run
+  `run.components`, run state of the one Survival run
   (`js/modules/endless/components.ts`).
 - Decimal rarity: `rarityTiming` in `js/modules/config/spawn-tables.ts`,
   with the P-10 fit as `collectables.rarityFit` in `data/game.json`.
@@ -1574,12 +1583,12 @@ Implementation notes (v0.43.0, Stage 4):
   `component:raised`, which shows a notice card and is spoken.
 - Armour Plating and Shield Generators are levels only until damage
   resolution (Section 20.4, Stage 5).
-- An Endless run starts at the component bases: magazine 50 (was 20).
+- A Survival run starts at the component bases: magazine 50 (was 20).
   Hangar values from before the change map to the highest level they
   reach and keep their exact size.
 - Save snapshots are format 2 and carry the levels; a format 1 snapshot
   derives them from its hull and capacities. The mirror, the cloud slots
-  and the local Endless run read both formats.
+  and the local Survival run read both formats.
 - Hours to each maximum, from the spawn model in
   `tests/unit/balance.test.ts`: Structural Integrity 1.5, Shield
   Generators 2.15, Armour Plating 2.3, Thrusters 2.3, Ammo Magazine
@@ -1587,9 +1596,9 @@ Implementation notes (v0.43.0, Stage 4):
   long grind; the measured spawn totals are in
   `docs/tracking/spawns-manifest.md`, Section 3.2.
 
-### 20.4 Damage resolution (Endless)
+### 20.4 Damage resolution (Survival)
 
-One function resolves all player damage in Endless: contact, bullets,
+One function resolves all player damage in Survival: contact, bullets,
 heavy shots, beams, boss shots and boss contact (owner). `D` is the
 incoming damage, `DA` the Shield Generator absorption, `S` the shield
 HP and `L` the Shield Generator level.
@@ -1616,7 +1625,7 @@ Implementation notes (v0.44.0, Stage 5):
   boss shots and boss contact. `damageGuard` reads `DA` from the Shield
   Generators value (1 to 10), `L` from their level (0 to 10) and the
   reduction from Armour Plating (0 to 9).
-- In Endless the Shield power-up no longer blocks hits outright
+- In Survival the Shield power-up no longer blocks hits outright
   (`shieldBlocks`): it still knocks enemies back and freezes them on
   contact, and pushes the ship off a boss, while the blow goes through
   the shield. The campaign and the invincible option still block
@@ -1648,7 +1657,7 @@ owner then sets the goals in `data/` (owner, D-07). With one run per
 player, a goal must be reachable within one long run.
 
 Telemetry (v0.43.0): `measureEndless` in `tests/helpers/telemetry.ts`
-runs the invincible scripted bot in Endless and extrapolates the minutes
+runs the invincible scripted bot in Survival and extrapolates the minutes
 to each goal from the counter's rate. Over 30 minutes, seeds 1 to 3, at
 today's goals: the gun fires 18.3 shots a minute (range 9.1 h, fire
 interval 13.7 h, bullet speed 18.2 h, damage 22.8 h); the Ion Pulse
@@ -1731,24 +1740,24 @@ Implementation notes (v0.45.0, Stage 6):
   blasters, third nose blaster, rank 10 beam sweep) are reported by
   `hasMilestone` and drawn by the ship layers (Stages 7 and 12); they do not
   change the simulation. Superseded on 2026-12-18 by PR #98 and by PRs #95
-  and #97: in Endless Mode each active blaster mount fires its own projectile,
+  and #97: in Survival Mode each active blaster mount fires its own projectile,
   the wing beams start at the wing-tip mounts, and the rank 10 sweep is visual
   only.
-- Ion Pulse: in Endless the tracks replace the campaign values; the ring
+- Ion Pulse: in Survival the tracks replace the campaign values; the ring
   carries its own expansion time, damage and push. The secondary pulse
   is scheduled 0.25 s after a player ring fades, fires with half the
   damage and push, emits `ion:fired` with `secondary: true`, and is not
   counted by mastery or by the `skills.ionPulse` statistic.
 - Nose Beam: unavailable until the Alien Laser is picked up
   (`run.arsenal.alienLaser`); its reach grows at `reachSpeed` from the
-  nose during a sweep. The Alien Laser enters the Endless spawn table at
+  nose during a sweep. The Alien Laser enters the Survival spawn table at
   rarity 8, eligible from Structural Integrity level 5 until picked up.
   A Battery Pack spawns only once the beam is unlocked.
 - The Capacitor, Regulator and Rear Jets are mastery tracks
   (`shieldCapacitor`, `shieldRegulator`, `rearJets` in `arsenal.json`)
   fed by `shieldSeconds`, `shieldRegenerated` and `thrustSeconds`
-  (`endless/ship-mastery.ts`), counted in Endless only. P-07 holds:
-  `tests/integration/simulation.test.ts` plays Endless with the jets at
+  (`endless/ship-mastery.ts`), counted in Survival only. P-07 holds:
+  `tests/integration/simulation.test.ts` plays Survival with the jets at
   3x, and F1, F4, F8 and F10 stay green, so no cap is needed.
 - The Hangar shows a rank column (0 to 10) and one row per milestone
   with the track and rank that unlocks it.
@@ -1781,7 +1790,7 @@ world, never stored as a second truth.
 Implementation notes (v0.46.0, Stage 7):
 
 - `shipLayers` (`js/modules/render/ship-layers.ts`) derives the layers
-  from the world every frame; nothing is stored. Outside Endless every
+  from the world every frame; nothing is stored. Outside Survival every
   layer shows variation 1 and only the base mount modules, whatever the
   counters hold (D-13). The decal layer has no variation of its own.
 - The projectile and beam layers take their damage track's rank; their
@@ -1799,7 +1808,7 @@ Implementation notes (v0.46.0, Stage 7):
 
 ### 20.7 Spawning
 
-The planned collectables join the Endless spawn table with the rarity of
+The planned collectables join the Survival spawn table with the rarity of
 their next upgrade. Existing spawn priorities, the Quartermaster perk and
 the boss defeat drops keep working; the Quartermaster also works on
 decimal rarities. Planned collectable ids are listed in
@@ -1839,13 +1848,13 @@ reports play time, as recommended.
 | P-17 | C-13       | Shield glow in hull colour, with a light core rim     |
 | P-18 | M-13       | Campaign keeps lives; no shield or hull pools         |
 | P-19 | Magazine   | Campaign magazine unchanged (20, +20)                 |
-| P-20 | Spawning   | Adopt the pack's consumable rarities in Endless       |
+| P-20 | Spawning   | Adopt the pack's consumable rarities in Survival      |
 
 Reasoning:
 
-- **P-01 to P-03 (goals).** The Endless Shield power-up is active 15 s
+- **P-01 to P-03 (goals).** The Survival Shield power-up is active 15 s
   of every 40 s, so 3,600 s of active shield is about 2.7 hours of
-  Endless play with the shield used on cooldown. 50,000 HP regenerated
+  Survival play with the shield used on cooldown. 50,000 HP regenerated
   takes at least 4 hours: at the Regulator's mean rate (5.5 HP/s) over
   the 25 s cooldown of every 40 s cycle, with the shield always low.
   36,000 s of thrust is about 10 hours of flying. All three are
@@ -1853,7 +1862,7 @@ Reasoning:
   control is added: "propulsion" is the thrust input the game already
   reads, so no new key is needed.
 - **P-04 (Armour Plating).** D-05 caps the reduction below the smallest
-  damage, so a hit always costs something. The smallest Endless damage
+  damage, so a hit always costs something. The smallest Survival damage
   is a bullet's 10 (before sector growth), so the reduction stops at 9:
   0.9 per level over 10 levels. The pack's 5 to 50 would reduce bullets,
   heavy shots and contact to 1 from the first sectors on, which removes
@@ -1891,7 +1900,7 @@ Reasoning:
   once. Proposal: the reach grows at 600 px/s at the start (0.5 s to the
   start range of 300 px) and 3,000 px/s at best (0.49 s to 1,470 px),
   so a longer beam does not feel slower.
-- **P-13 (Ion Pulse).** Pulse Generator radius 300 to 576 px (Endless
+- **P-13 (Ion Pulse).** Pulse Generator radius 300 to 576 px (Survival
   never goes below today's extended 300 px). Frequency Modulator: ring
   expansion 0.75 s to 0.3 s, and +64 px at rank 10. Ionizer: damage 20
   to 100 (today's values) and push of regular enemies 0 to 120 px;
@@ -1918,7 +1927,7 @@ Reasoning:
   component progression. Its magazine stays 20 with +20 Ammo Storage.
 - **P-20 (consumable rarities).** The pack gives Welding Tools rarity 2
   (today 3), Bullet 2 (today 4), Ammo Box 5 (today 7) and Battery Pack 5
-  (today 6). Adopting them makes consumables commoner in Endless; the
+  (today 6). Adopting them makes consumables commoner in Survival; the
   spawn manifest's measured totals are re-measured in Stage 4.
 
 ### 20.9 Settled points
@@ -1927,7 +1936,7 @@ All three were settled by the owner on 2026-12-13.
 
 - **O-01, the passive shield pool: confirmed.** The shield absorbs only
   while the Shield power-up is active (damage rule 1) and regenerates
-  during its cooldown. Today's always-on Endless shield pool, which
+  during its cooldown. Today's always-on Survival shield pool, which
   regenerates after 3 s without damage, ends in Stage 5.
 - **O-02, perk names: renamed.** The perks `capacitor` and `plating`
   share words with the Shield Integrity Capacitor and Armour Plating.
@@ -1948,21 +1957,21 @@ Answered on 2026-12-13. D-07 is still open: the goals are provisional until play
 time is measured. Rule A-01 stays as written unless it breaks a fairness
 rule; then it goes back to the owner.
 
-| Id   | Decision                                                       |
-| ---- | -------------------------------------------------------------- |
-| D-01 | Retro 8-bit pixel art is the default style                     |
-| D-02 | One Endless run per player; a new run resets everything        |
-| D-03 | Mastery belongs to that run and resets with it                 |
-| D-04 | Keep the timed Shield power-up (Q)                             |
-| D-05 | "Armour Plating"; every hit costs at least 1                   |
-| D-06 | Fit today's rarity table and interpolate decimals              |
-| D-07 | Measure play time first, then set the mastery goals            |
-| D-08 | The pack's order: rate at 10,000, range at 15,000              |
-| D-09 | Keep overheat and duration; speed = reach growth per second    |
-| D-10 | The pack's four Ion Pulse tracks; details set in Stage 1       |
-| D-11 | Rear Jets in Endless only; fairness suite must stay green      |
-| D-12 | Missing numbers proposed in Stage 1 for owner approval         |
-| D-13 | Campaign shows the base variation of every layer               |
-| D-14 | Style saved on the device and in the profile, checked by tier  |
-| D-15 | Shots keep a fixed shape and a light core; glow in decal       |
-| D-16 | Art briefs written here; the owner supplies or licenses art    |
+| Id   | Decision                                                      |
+| ---- | ------------------------------------------------------------- |
+| D-01 | Retro 8-bit pixel art is the default style                    |
+| D-02 | One Survival run per player; a new run resets everything      |
+| D-03 | Mastery belongs to that run and resets with it                |
+| D-04 | Keep the timed Shield power-up (Q)                            |
+| D-05 | "Armour Plating"; every hit costs at least 1                  |
+| D-06 | Fit today's rarity table and interpolate decimals             |
+| D-07 | Measure play time first, then set the mastery goals           |
+| D-08 | The pack's order: rate at 10,000, range at 15,000             |
+| D-09 | Keep overheat and duration; speed = reach growth per second   |
+| D-10 | The pack's four Ion Pulse tracks; details set in Stage 1      |
+| D-11 | Rear Jets in Survival only; fairness suite must stay green    |
+| D-12 | Missing numbers proposed in Stage 1 for owner approval        |
+| D-13 | Campaign shows the base variation of every layer              |
+| D-14 | Style saved on the device and in the profile, checked by tier |
+| D-15 | Shots keep a fixed shape and a light core; glow in decal      |
+| D-16 | Art briefs written here; the owner supplies or licenses art   |

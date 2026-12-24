@@ -14,6 +14,7 @@ import { Renderer } from '../../js/modules/render/renderer.ts';
 import { SpriteCache, spriteNames } from '../../js/modules/render/sprite-cache.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
 import type { GameEvents } from '../../js/modules/world/events.ts';
+import type { World } from '../../js/modules/world/types.ts';
 import { botInput } from '../helpers/bot.ts';
 import { installCanvas, loadIndexHtml, RecordingAudio } from '../helpers/dom-doubles.ts';
 import { newWorld, run } from '../helpers/world.ts';
@@ -219,26 +220,47 @@ describe('effects', () => {
 });
 
 describe('renderer', () => {
-  it('draws every layer of live worlds without throwing', () => {
+  const LEVELS = [1, 15, 30, 45, 60, 75, 44] as const;
+  const setup = (): { rec: ReturnType<typeof installCanvas>; fx: Effects; renderer: Renderer } => {
     const rec = installCanvas();
     const fx = new Effects();
     const renderer = new Renderer(byId('arena', HTMLCanvasElement), new SpriteCache(), fx, () => ({ hull: '#daa520', decal: '#ffffff', futuristicDesign: 'white', ...STANDARD_WEAPONS }));
     renderer.render(null, 1, 1 / 60);
-    for (const level of [1, 15, 30, 45, 60, 75, 44]) {
-      const world = newWorld({ startLevel: level, seed: level });
-      world.player.lives = 9;
-      world.player.starPower = 2;
-      fx.connect(world.events, () => world.player.pos);
-      for (let i = 0; i < 20; i++) {
-        run(world, 0.5, botInput);
-        renderer.render(world, 0.5, 1 / 60);
-      }
+    return { rec, fx, renderer };
+  };
+  const livingWorld = (level: number, fx: Effects): World => {
+    const world = newWorld({ startLevel: level, seed: level });
+    world.player.lives = 9;
+    world.player.starPower = 2;
+    fx.connect(world.events, () => world.player.pos);
+    return world;
+  };
+
+  // One test per level: together they play 70 s of the game, too long for one time limit on a busy computer.
+  it.each(LEVELS)('draws every layer of a live world at level %i without throwing', (level) => {
+    const { rec, fx, renderer } = setup();
+    const world = livingWorld(level, fx);
+    for (let i = 0; i < 20; i++) {
+      run(world, 0.5, botInput);
+      renderer.render(world, 0.5, 1 / 60);
+    }
+    renderer.dispose();
+    expect(rec.calls).toContain('fillRect');
+    // The Machine's level has no dashed cue in its first seconds.
+    expect(level === 45 || rec.calls.includes('setLineDash')).toBe(true);
+  });
+
+  it('goes from world to world with one renderer, also with reduced motion', () => {
+    const { rec, fx, renderer } = setup();
+    for (const level of LEVELS) {
+      const world = livingWorld(level, fx);
+      run(world, 0.5, botInput);
+      renderer.render(world, 0.5, 1 / 60);
     }
     renderer.reducedMotion = true;
     renderer.render(newWorld(), 1, 1 / 60);
     renderer.dispose();
     expect(rec.calls).toContain('fillRect');
-    expect(rec.calls).toContain('setLineDash');
     expect(rec.calls).toContain('ResizeObserver.disconnect');
   });
 

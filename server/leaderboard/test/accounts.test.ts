@@ -76,6 +76,8 @@ describe('accounts contract', () => {
   it('matches the rights table of design Section 5', () => {
     expect(can('tourist', 'playCampaign')).toBe(true);
     expect(can('tourist', 'playEndless')).toBe(false);
+    expect(can('pilot', 'playEndless')).toBe(true);
+    expect(can('pilot', 'endlessAutosave')).toBe(false);
     expect(can('tourist', 'cloudProgress')).toBe(false);
     expect(can('pilot', 'shipBaseColour')).toBe(true);
     expect(can('pilot', 'shipDecalColour')).toBe(true);

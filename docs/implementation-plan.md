@@ -22,40 +22,46 @@ The only list of open work, from v0.62.0 to the production release. Written on
 5. Update this file in the pull request that does the work. Test results and
    asset counts belong in the completion report and `docs/assets/README.md`.
 
-| Phase | Subject                             | Old item   | State       |
-| ----- | ----------------------------------- | ---------- | ----------- |
-| 0     | Endless missions and Futuristic HUD | A1         | Merged      |
-| 1     | Modern and Retro HUD                | A1, P2     | In review   |
-| 2     | Futuristic effects and art          | A1, F-4/5  | In progress |
-| 3     | Modern in SVG and CSS               | A1, M-1/5  | Open        |
-| 4     | Sandbox parity, close A1            | A1         | Open        |
-| 5     | Ship parts, weapons and loading     | A2 to A6   | Partly done |
-| 6     | Visual review of the game           | A7, P2     | Not started |
-| 7     | Loading and cache on the live site  | A8         | Partly done |
-| 8     | Saving and importing ship settings  | B          | Partly done |
-| 9     | Sandbox and staff tools             | P3         | Open        |
-| 10    | Owner decisions and licences        | P5         | Open        |
-| 11    | Release                             | P4         | Open        |
+| Phase | Subject                              | Old item  | State       |
+| ----- | ------------------------------------ | --------- | ----------- |
+| 0     | Survival missions and Futuristic HUD | A1        | Merged      |
+| 1     | Modern and Retro HUD                 | A1, P2    | In review   |
+| 2     | Futuristic effects and art           | A1, F-4/5 | In progress |
+| 3     | Modern in SVG and CSS                | A1, M-1/5 | Open        |
+| 4     | Sandbox parity, close A1             | A1        | Open        |
+| 5     | Ship parts, weapons and loading      | A2 to A6  | Partly done |
+| 6     | Visual review of the game            | A7, P2    | Not started |
+| 7     | Loading and cache on the live site   | A8        | Partly done |
+| 8     | Saving and importing ship settings   | B         | Partly done |
+| 9     | Sandbox and staff tools              | P3        | Open        |
+| 10    | Owner decisions and licences         | P5        | Open        |
+| 11    | Release                              | P4        | Open        |
 
 ## 2. Phases
 
-### Phase 0. Endless missions and Futuristic HUD (v0.62.0)
+### Phase 0. Survival missions and Futuristic HUD (v0.62.0)
 
-- [x] Five Endless missions with progress, target picture and notices.
-- [x] Futuristic Endless HUD to the owner's drawing of 2026-12-24.
+- [x] Five Survival missions with progress, target picture and notices.
+- [x] Futuristic Survival HUD to the owner's drawing of 2026-12-24.
 - [x] Every boss is rewarded when it falls, also in a group.
 - [x] Owner merged the pull request on 2026-12-24.
 - [x] Owner deploys the Worker and the game together, because the limits for
       plausible scores change. Seen live on 2026-12-24: v0.62.1.
-- [ ] The live site accepts an Endless score. The board was empty on
+- [x] Endless Mode is called Survival Mode in the game, the pages and the
+      documents (v0.67.0). Files, saves and the API keep the id `endless`.
+- [x] A player may skip the campaign and play Survival at once, without the
+      bonus perk; finishing the campaign earns it (v0.67.0).
+- [x] Survival needs an account: a guest is asked to register, and the Worker
+      refuses the run (v0.67.0). Deploy the Worker and the game together.
+- [ ] The live site accepts a Survival score. The board was empty on
       2026-12-24.
-- [x] Owner looks at the new Endless HUD: accepted on 2026-12-24.
+- [x] Owner looks at the new Survival HUD: accepted on 2026-12-24.
 
-**Done when** the live site runs v0.62.0 and accepts an Endless score.
+**Done when** the live site runs v0.62.0 and accepts a Survival score.
 
 ### Phase 1. Modern and Retro HUD (v0.63.0)
 
-The owner wants the same HUD work as in Futuristic, for Campaign and Endless.
+The owner wants the same HUD work as in Futuristic, for Campaign and Survival.
 
 - [x] Modern: name tag with rank, mode icon, round gauges, star countdowns and
       mission row as clean SVG and CSS, in solid colours.
@@ -64,7 +70,7 @@ The owner wants the same HUD work as in Futuristic, for Campaign and Endless.
 - [x] Look at both at 1920, 1280, 768, 390 and 320 px and in phone landscape.
 - [x] Show the owner pictures of both before the work is finished.
 - [x] Name tag of the record holder before the best score, in every style.
-- [x] Endless mission in the gauge row; the next mini-boss hides if it does not
+- [x] Survival mission in the gauge row; the next mini-boss hides if it does not
       fit.
 - [x] Phones and tablets: a run plays in landscape on the whole screen.
 - [x] Admin accounts can always start every mode (v0.63.2).
@@ -79,7 +85,7 @@ The owner wants the same HUD work as in Futuristic, for Campaign and Endless.
 - [ ] Try landscape play, the touch controls, vibration and the installed app on
       a real iPhone, iPad and Android phone.
 - [x] The owner accepts the phone controls and the HUD on phones (2026-12-24).
-- [ ] The owner accepts both HUDs. Endless is accepted (2026-12-24); Campaign
+- [ ] The owner accepts both HUDs. Survival is accepted (2026-12-24); Campaign
       in Modern and Retro on a desktop is open.
 
 **Done when** the owner accepts both HUDs and no size scrolls sideways.
@@ -96,14 +102,16 @@ code loads are not needed; the reason for each is in the asset manifest.
       which files are not needed: none replaces a drawn one.
 - [x] Rename `vfx_beam.webp.webp` in `ships/player/vfx/`, with its references.
 - [x] Every image is an SVG or a WebP (v0.63.1).
-- [ ] Shield, Ion Pulse, beam start and hit: add art only where the output shows
-      a gap.
+- [x] Shield, Ion Pulse, beam start and hit: add art only where the output shows
+      a gap. Looked at on 2026-12-24: there is none. The pulse has a start and a
+      fade-out, and a beam throws sparks where it hits.
 - [x] Check that enemies and collectables stand out from the dark background.
       They do; the bosses did not and have a soft light behind them now.
 - [x] Set the right manifest status for the loaded background tiles, and check
       that their edges meet.
 - [x] Draw the Futuristic files in use within the 15 MiB budget (14.55 MiB).
-- [ ] The owner looks at the boss attacks and the light behind the bosses.
+- [x] The owner accepts the boss attacks and the light behind the bosses
+      (2026-12-24).
 
 **Done when** every Futuristic file is in use, or listed as not needed with a
 reason.
@@ -173,6 +181,8 @@ Automated tests exist for most of this; the look on screen is not checked.
 - [x] Public files identical to the build, and headers checked, on 2026-12-23.
 - [ ] First load against repeat load, measured.
 - [ ] Recovery after a failed request.
+- [ ] The main script of a build with accounts is 547 kB, over the 500 kB at
+      which the build warns: load the account dialogs or one language on demand.
 - [ ] Decide whether hashed sounds are cached as long as the other files.
 - [ ] Web host fetches new builds by itself (its cron job, `hosting-lemgenda.md`,
       Section 5).
@@ -236,7 +246,7 @@ Look:
 Game rules:
 
 - [ ] Two wing beams on one target: both do damage today.
-- [ ] Balance of the two- and three-shot volleys in Endless.
+- [ ] Balance of the two- and three-shot volleys in Survival.
 - [ ] Mastery goals (D-07), from measured play time.
 - [ ] Whether the present and the nickname token become items in the game.
 - [ ] Whether the seven sounds that are only synthesised need recordings.

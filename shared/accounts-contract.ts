@@ -99,8 +99,8 @@ export const RIGHTS = [
 ] as const;
 export type Right = (typeof RIGHTS)[number];
 
-const PLAYER: readonly Right[] = ['playCampaign', 'cloudProgress', 'shipBaseColour', 'shipDecalColour', 'campaignAutosave', 'profile', 'styleModern'];
-const ACE: readonly Right[] = [...PLAYER, 'playEndless', 'shipDecalColour', 'endlessAutosave', 'saveTokens', 'styleFuturistic'];
+const PLAYER: readonly Right[] = ['playCampaign', 'playEndless', 'cloudProgress', 'shipBaseColour', 'shipDecalColour', 'campaignAutosave', 'profile', 'styleModern'];
+const ACE: readonly Right[] = [...PLAYER, 'shipDecalColour', 'endlessAutosave', 'saveTokens', 'styleFuturistic'];
 const MODERATOR: readonly Right[] = [...ACE, 'moderate'];
 
 /** The rights table of design Section 5. */

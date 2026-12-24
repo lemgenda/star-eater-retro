@@ -31,6 +31,13 @@ import { NO_INPUT } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
 const store = (): VersionedStorage => new VersionedStorage(new MemoryStore());
+
+/** A device whose player finished the campaign, so a new run opens with the bonus perk. */
+const campaignFinished = (): VersionedStorage => {
+  const storage = store();
+  updateMeta(storage, { level: 75, bosses: 5, endless: true });
+  return storage;
+};
 const rules = (resetMastery: boolean): EndlessRules => ({ ...config().endless, run: { resetMastery } });
 
 /** A device whose hangar holds progress from before one-run Endless. */
@@ -175,7 +182,7 @@ describe('what a run starts with', () => {
 
 describe('session and the Endless run', () => {
   it('keeps an offline Endless run at its level start and resumes it as a continue', async () => {
-    const s = store();
+    const s = campaignFinished();
     const first = session(s);
     await first.start({ mode: 'endless', assist: false, name: 'Tester', options: { disableInversion: false } });
     pastOpeningPerk(first);
@@ -192,7 +199,7 @@ describe('session and the Endless run', () => {
   });
 
   it('never stores a campaign run or a practice run as the Endless run', async () => {
-    const s = store();
+    const s = campaignFinished();
     const campaign = session(s);
     await campaign.start({ mode: 'campaign', assist: false, name: 'Tester', options: { disableInversion: false } });
     campaign.step(NO_INPUT, 1 / 60);

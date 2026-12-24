@@ -6,13 +6,14 @@ import { runRowSchema, type RunRow } from './rows.ts';
 
 export type { RunRow };
 
-export async function issueTicket(deps: Deps, mode: GameModeWire, hash: string | null): Promise<RunTicket> {
+/** `userId` binds the run to its player; null for a campaign run, which needs no account. */
+export async function issueTicket(deps: Deps, mode: GameModeWire, hash: string | null, userId: string | null): Promise<RunTicket> {
   const runId = deps.uuid();
   const seed = deps.seed() >>> 0;
   const issuedAt = deps.now();
   await deps.db
-    .prepare('INSERT INTO runs (id, seed, mode, issued_at, ip_hash) VALUES (?, ?, ?, ?, ?)')
-    .bind(runId, seed, mode, issuedAt, hash)
+    .prepare('INSERT INTO runs (id, seed, mode, issued_at, ip_hash, user_id) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(runId, seed, mode, issuedAt, hash, userId)
     .run();
   return { runId, seed, mode, issuedAt, expiresAt: issuedAt + TICKET_TTL_MS };
 }

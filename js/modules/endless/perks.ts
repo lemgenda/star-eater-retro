@@ -36,13 +36,15 @@ export function offerPerks(world: World, reason: PerkOfferReason): void {
 }
 
 /**
- * Whether the run is at the start of Endless Mode with no perk yet, where
- * `perks.atStart` offers the first choice before the first sector plays.
+ * Whether the run is at the start of Survival Mode with no perk yet, where
+ * `perks.atStart` offers the bonus perk before the first sector plays. Only
+ * a finished campaign earns it (`bonusPerk`).
  */
 export function awaitsOpeningPerk(world: World): boolean {
   const run = world.run;
   return (
     world.config.endless.perks.atStart &&
+    run.bonusPerk &&
     run.mode === 'endless' &&
     run.level === world.config.progression.endless.startLevel &&
     world.flow.phase === 'intro' &&
