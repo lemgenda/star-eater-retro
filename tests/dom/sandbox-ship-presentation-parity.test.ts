@@ -19,7 +19,7 @@ describe('sandbox ship presentation contract integration', () => {
     expect(sandbox).toContain('if (presentationById.engine.visible) drawEngine');
     expect(sandbox).toContain('if (presentationById.beamWeapon.visible) drawBeamWeapon');
     expect(sandbox).toContain('if (!layer.visible) continue');
-    expect(sandbox).toContain('if (presentationById.projectileWeapon.visible) {');
+    expect(sandbox).toContain('if (presentationById.projectileWeapon.visible) drawProjectileWeapon');
     expect(sandbox).toContain('drawIonCore(ctx, presentationById.ionCore');
     expect(sandbox).toContain('drawShipShield(');
     expect(sandbox).toContain('img.src = `../assets/images/styles/futuristic/ships/${name}`');
@@ -33,7 +33,7 @@ describe('sandbox ship presentation contract integration', () => {
 
   it('keeps hull/decal colour ownership style-specific', () => {
     expect(sandbox).toContain('drawRetroHull(ctx, 86 + presentationById.hull.variation * 2.2, hullColor');
-    expect(sandbox).toContain('buildModernShipSvg(hullColor, decalNone ? null : decalColor, presentationById.hull.variation)');
-
+    expect(sandbox).toContain('modernShipSvg(shipPresentation, {');
+    expect(sandbox).toContain('decal: decalNone ? null : decalColor');
   });
 });

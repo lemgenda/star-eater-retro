@@ -134,7 +134,14 @@ beams since v0.69.0.
       and 60 frames a second; 60 objects, 27 and 60 against 50 and 55. The page
       needs up to twice the processor time at 60 objects, so measure again
       before more moves into the page.
-- [ ] Ship modules, with ten steps each.
+- [x] Four Modern ships to choose from in the hangar, each one SVG picture of
+      panels, engine, weapons and ion core with ten steps (v0.70.0). The owner
+      chose the look (2026-12-24). In turns on a 1920 px screen, old and new
+      ship both run at 60 frames a second.
+- [ ] Deploy the Worker with migration `0013_modern_ship_design.sql`, so that
+      accounts keep the chosen Modern ship.
+- [ ] Shield ring, brake jets, exhaust sparks and Star Power, which are still
+      on the canvas, some with gradients.
 - [x] Enemies and bosses (v0.68.0).
 - [x] Collectables (v0.68.0); their soft glow is still on the canvas.
 - [x] Projectiles and beams (v0.69.0). With 34 objects, half of them shots, and

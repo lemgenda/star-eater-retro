@@ -22,6 +22,7 @@ const profileRowSchema = z.object({
   ship_decal: z.string().nullable(),
   visual_style: z.string().nullable(),
   futuristic_design: z.string().nullable(),
+  modern_design: z.string().nullable(),
   weapon_colours: z.string().nullable(),
   weapon_effects: z.string().nullable(),
   created_at: z.number().int(),
@@ -33,7 +34,7 @@ export type ProfileRow = z.infer<typeof profileRowSchema>;
 export async function getProfileRow(db: SqlDatabase, userId: string): Promise<ProfileRow | null> {
   const row = await db
     .prepare(
-      'SELECT p.avatar_seed, p.country, p.locale, p.public, p.ship_base, p.ship_decal, p.visual_style, p.futuristic_design, p.weapon_colours, p.weapon_effects, u.created_at, u.nickname_changed_at FROM users u JOIN profiles p ON p.user_id = u.id WHERE u.id = ?',
+      'SELECT p.avatar_seed, p.country, p.locale, p.public, p.ship_base, p.ship_decal, p.visual_style, p.futuristic_design, p.modern_design, p.weapon_colours, p.weapon_effects, u.created_at, u.nickname_changed_at FROM users u JOIN profiles p ON p.user_id = u.id WHERE u.id = ?',
     )
     .bind(userId)
     .first();
@@ -79,6 +80,7 @@ export async function updateProfile(
   if (decal !== undefined) fields.push(['ship_decal', decal]);
   if (update.visualStyle !== undefined) fields.push(['visual_style', update.visualStyle]);
   if (update.futuristicDesign !== undefined) fields.push(['futuristic_design', canonicalFuturisticShipDesign(update.futuristicDesign)]);
+  if (update.modernDesign !== undefined) fields.push(['modern_design', update.modernDesign]);
   if (update.weaponColours !== undefined) fields.push(['weapon_colours', jsonColumn(update.weaponColours)]);
   if (update.weaponEffects !== undefined) fields.push(['weapon_effects', jsonColumn(update.weaponEffects)]);
   if (fields.length > 0) {

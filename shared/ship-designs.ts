@@ -31,4 +31,9 @@ export function canonicalFuturisticShipDesign(design: string | null): CanonicalF
   return null;
 }
 
+/** The ships of Modern, drawn by `modern-ship-parts.ts`. */
+export const MODERN_SHIP_DESIGN_IDS = ['starfighter', 'spaceship', 'scout', 'interceptor'] as const;
+export type ModernShipDesign = (typeof MODERN_SHIP_DESIGN_IDS)[number];
+export const DEFAULT_MODERN_SHIP_DESIGN: ModernShipDesign = 'starfighter';
+
 export const DEFAULT_FUTURISTIC_SHIP_DESIGN: CanonicalFuturisticShipDesign = 'hunter';

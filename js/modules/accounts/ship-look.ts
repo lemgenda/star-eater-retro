@@ -9,7 +9,14 @@ import type { Profile } from '../../../shared/accounts-contract.ts';
 import { baseHex, decalHex } from '../../../shared/ship-colours.ts';
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
-import { DEFAULT_FUTURISTIC_SHIP_DESIGN, FUTURISTIC_SHIP_DESIGN_IDS, type FuturisticShipDesign } from '../../../shared/ship-designs.ts';
+import {
+  DEFAULT_FUTURISTIC_SHIP_DESIGN,
+  DEFAULT_MODERN_SHIP_DESIGN,
+  FUTURISTIC_SHIP_DESIGN_IDS,
+  MODERN_SHIP_DESIGN_IDS,
+  type FuturisticShipDesign,
+  type ModernShipDesign,
+} from '../../../shared/ship-designs.ts';
 import {
   DEFAULT_WEAPON_COLOURS,
   DEFAULT_WEAPON_EFFECTS,
@@ -41,6 +48,7 @@ const cachedSchema = z.object({
   base: z.string().nullable(),
   decal: z.string().nullable(),
   design: z.string().nullable().default(null).transform(cachedDesign),
+  modernDesign: z.enum(MODERN_SHIP_DESIGN_IDS).nullable().catch(null),
   weaponColours: weaponColoursSchema.nullable().catch(null),
   weaponEffects: weaponEffectsSchema.nullable().catch(null),
   useDefaults: z.boolean().default(false),
@@ -52,6 +60,7 @@ export interface ShipLook {
   /** Null draws no decal. */
   readonly decal: string | null;
   readonly futuristicDesign: FuturisticShipDesign;
+  readonly modernDesign: ModernShipDesign;
   /** The player's own choice; `drawnWeapons` says what is really shown. */
   readonly weaponColours: WeaponColours;
   readonly weaponEffects: WeaponEffects;
@@ -80,6 +89,7 @@ export function loadShipLook(storage: StoragePort): ShipLook {
       hull: shipAppearanceConfig.defaults.hullColor,
       decal: shipAppearanceConfig.defaults.decalColor,
       futuristicDesign: DEFAULT_FUTURISTIC_SHIP_DESIGN,
+      modernDesign: DEFAULT_MODERN_SHIP_DESIGN,
       weaponColours: DEFAULT_WEAPON_COLOURS,
       weaponEffects: DEFAULT_WEAPON_EFFECTS,
     };
@@ -88,6 +98,7 @@ export function loadShipLook(storage: StoragePort): ShipLook {
     hull: baseHex(cached.base),
     decal: decalHex(cached.decal),
     futuristicDesign: cached.design ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,
+    modernDesign: cached.modernDesign ?? DEFAULT_MODERN_SHIP_DESIGN,
     weaponColours: cached.weaponColours ?? DEFAULT_WEAPON_COLOURS,
     weaponEffects: cached.weaponEffects ?? DEFAULT_WEAPON_EFFECTS,
   };
@@ -96,13 +107,14 @@ export function loadShipLook(storage: StoragePort): ShipLook {
 /** Cache the profile's choice; null (signed out) returns to the default ship. */
 export function saveShipLook(
   storage: StoragePort,
-  profile: Pick<Profile, 'shipBase' | 'shipDecal' | 'shipBaseCustom' | 'shipDecalCustom' | 'futuristicDesign' | 'weaponColours' | 'weaponEffects'> | null,
+  profile: Pick<Profile, 'shipBase' | 'shipDecal' | 'shipBaseCustom' | 'shipDecalCustom' | 'futuristicDesign' | 'modernDesign' | 'weaponColours' | 'weaponEffects'> | null,
 ): void {
   // A custom colour wins over the palette id; the cache holds whichever applies.
   storage.write(STORAGE_KEYS.shipLook, {
     base: profile?.shipBaseCustom ?? profile?.shipBase ?? null,
     decal: profile?.shipDecalCustom ?? profile?.shipDecal ?? null,
     design: profile?.futuristicDesign ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,
+    modernDesign: profile?.modernDesign ?? null,
     weaponColours: profile?.weaponColours ?? null,
     weaponEffects: profile?.weaponEffects ?? null,
     useDefaults: profile === null,

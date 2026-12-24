@@ -36,6 +36,47 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.70.0] - 2026-12-24
+
+#### Features & Architecture (v0.70.0)
+
+- **[FEAT] Four Modern Ships with Modular Upgrades**
+  - **Mechanism**: Modern offers four ships in the hangar: Starfighter,
+    Spaceship, Scout and Interceptor, in the player's hull and decal colours.
+    `buildModernShipPicture()` draws a ship as one SVG picture of separate
+    panels in solid colours. Upgrades bolt parts on in ten steps: larger wings,
+    plates and pods, more engines, longer guns, larger beam emitters, and one
+    more lit segment on the ion core. Each weapon has the colour of what it
+    fires. The hangar shows the ship new and fully upgraded.
+  - **Control Planes**: `shared/modern-ship-panels.ts`,
+    `shared/modern-ship-parts.ts`, `shared/ship-designs.ts`,
+    `js/modules/render/modern-ship-pictures.ts`,
+    `js/modules/ui/ship-loadout-form.ts`, `modernDesign` in
+    `shared/accounts-contract.ts`,
+    `server/leaderboard/migrations/0013_modern_ship_design.sql`,
+    `sandbox/starship-sandbox.html`.
+  - **Invariants & Config**: layer order, visibility and mounts come from the
+    shared ship presentation; Santa keeps its own hull. The bodies are icons of
+    Game-icons.net (CC BY 3.0, found on Iconify), cut into panels and recoloured.
+    Hitboxes, damage and firing are unchanged. The art loads when Modern first
+    draws a ship.
+  - **Status**: Complete. `tests/unit/modern-ship-parts.test.ts`,
+    `tests/dom/modern-ship-pictures.test.ts`,
+    `tests/dom/ship-loadout-form.test.ts`,
+    `server/leaderboard/test/profile.test.ts`.
+
+#### System Boundaries (v0.70.0)
+
+- **[BOUNDARY] Modern Ship Choice Needs the New Worker**
+  - **Limitation**: until the Worker is deployed with its migration, an account
+    does not keep the chosen Modern ship and shows the Starfighter.
+  - **Enforcement**: `modernDesign` is optional in the profile contract, so
+    either side may be older.
+- **[BOUNDARY] Modern Ship Effects Still on the Canvas**
+  - **Limitation**: the shield ring, brake jets, exhaust sparks and Star Power
+    of Modern are still painted on the canvas, some of them with gradients.
+  - **Enforcement**: open item in Phase 3 of `docs/implementation-plan.md`.
+
 ### [v0.69.2] - 2026-12-24
 
 #### Bug Fixes & Pathologies (v0.69.2)

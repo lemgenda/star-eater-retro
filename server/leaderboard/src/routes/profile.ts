@@ -18,7 +18,7 @@ import {
 import { BASE_IDS, DECAL_IDS, isCustomColour } from '../../../../shared/ship-colours.ts';
 import { weaponColoursSchema, weaponEffectsSchema } from '../../../../shared/weapon-loadout.ts';
 import { VISUAL_STYLE_IDS, type VisualStyleId } from '../../../../shared/visual-styles.ts';
-import { canonicalFuturisticShipDesign } from '../../../../shared/ship-designs.ts';
+import { canonicalFuturisticShipDesign, MODERN_SHIP_DESIGN_IDS } from '../../../../shared/ship-designs.ts';
 import { isSantaShipAvailable } from '../../../../shared/seasonal-ships.ts';
 import { anonymiseAccount } from '../accounts/account-deletion.ts';
 import { audit } from '../accounts/audit.ts';
@@ -72,6 +72,7 @@ export async function getProfile(ctx: AuthContext): Promise<Response> {
     // An id that is no longer a style reads as no choice; the game checks the tier itself on every load.
     visualStyle: VISUAL_STYLE_IDS.find((id): id is VisualStyleId => id === row.visual_style) ?? null,
     futuristicDesign: canonicalFuturisticShipDesign(row.futuristic_design),
+    modernDesign: MODERN_SHIP_DESIGN_IDS.find((id) => id === row.modern_design) ?? null,
     // A stored effect that is no longer offered reads as no choice.
     weaponColours: weaponColoursSchema.nullable().safeParse(JSON.parse(row.weapon_colours ?? 'null')).data ?? null,
     weaponEffects: weaponEffectsSchema.nullable().safeParse(JSON.parse(row.weapon_effects ?? 'null')).data ?? null,
@@ -88,6 +89,7 @@ export async function patchProfile(ctx: AuthContext): Promise<Response> {
   const decal = update.shipDecal !== undefined || update.shipDecalCustom !== undefined;
   if (base && !can(tier, 'shipBaseColour')) throw new HttpError(403, 'forbidden', 'Ship colours need a Pilot account');
   if (decal && !can(tier, 'shipDecalColour')) throw new HttpError(403, 'forbidden', 'The decal colour needs a Pilot account');
+  if (update.modernDesign != null && !canUseStyle(tier, 'modern')) throw new HttpError(403, 'forbidden', 'Modern ships need a Pilot account');
   if (update.weaponColours != null && !canUseStyle(tier, 'modern')) throw new HttpError(403, 'forbidden', 'Weapon colours need a Pilot account');
   if (update.weaponEffects != null && !canUseStyle(tier, 'futuristic')) throw new HttpError(403, 'forbidden', 'Weapon effects need an Ace account');
   if (update.futuristicDesign === 'santa' && !isSantaShipAvailable(new Date(ctx.deps.now()))) {

@@ -87,8 +87,27 @@ wing-tip emitters.
 
 - **Retro:** the hull, decal, engine, weapons and shield layers share the
   one selected hull tint. The profile exposes only one colour control.
-- **Modern:** the modular renderer draws the hull with the base colour and
-  the decal and weapon accents with the independent decal colour.
+- **Modern:** the player chooses one of four ships in the hangar:
+  Starfighter, Spaceship, Scout and Interceptor. Each body is an icon of
+  Game-icons.net cut into panels (`shared/modern-ship-panels.ts`).
+  `shared/modern-ship-parts.ts` builds one SVG picture of the body with its
+  engine, weapons and ion core, in solid colours: the hull and decal colours
+  for the panels, and for each weapon the colour of what it fires.
+  `modern-ship-pictures.ts` keeps one picture for each state the run reaches;
+  the sandbox and the hangar show the same markup. All ships share the mounts
+  of Section 2 and the same upgrade parts (owner, 2026-12-24):
+
+  | Part              | What changes with the ten steps                       |
+  | ----------------- | ----------------------------------------------------- |
+  | Hull              | Wings grow; plates and pods bolt on                   |
+  | Engine            | Wider nozzles, longer flames; two more from 5         |
+  | Projectile weapon | Longer; more rings; muzzle from 6                     |
+  | Beam weapon       | Larger lens, longer claws                             |
+  | Ion core          | One more lit segment each step                        |
+  | Shield            | Thicker ring; still drawn on the canvas               |
+
+  The beam emitters are drawn above the hull, because they sit on it; only the
+  boom of the nose emitter lies in the beam layer.
 - **Futuristic:** the player ship is drawn from checked-in 10-column by
   6-row WebP sheets, one top-down sheet per design: Comet, Hunter, Shadow,
   Striker, Thunder and the seasonal Santa. The older ids `white`, `black`,

@@ -1,6 +1,7 @@
 /**
  * @vitest-environment jsdom
  */
+import { MODERN_SHIP_DESIGN_IDS } from '../../shared/ship-designs.ts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Profile } from '../../shared/accounts-contract.ts';
 import { AccountsError } from '../../js/modules/accounts/api-transport.ts';
@@ -17,9 +18,10 @@ const pick = (id: string, colour: string): void => {
   input(id).dispatchEvent(new Event('input', { bubbles: true }));
 };
 const design = (): HTMLSelectElement => byId('ship-futuristic-design', HTMLSelectElement);
-const choose = (id: string): void => {
-  design().value = id;
-  design().dispatchEvent(new Event('change'));
+const modernDesign = (): HTMLSelectElement => byId('ship-modern-design', HTMLSelectElement);
+const choose = (id: string, select = design()): void => {
+  select.value = id;
+  select.dispatchEvent(new Event('change'));
 };
 const shown = (id: string): boolean => byId(id, HTMLElement).closest('[hidden]') === null;
 const form = (style: string, over: Partial<Profile> = {}): ShipLoadoutForm => {
@@ -84,7 +86,7 @@ describe('the ship form in the hangar', () => {
     pick('ship-fire-ion', '#00ff88');
     expect(ship.update()).toEqual({
       shipBase: null, shipBaseCustom: null, shipDecal: null, shipDecalCustom: '#a0e5ff',
-      weaponColours: { blaster: null, beam: null, ion: '#00ff88' },
+      weaponColours: { blaster: null, beam: null, ion: '#00ff88' }, modernDesign: 'starfighter',
     });
     expect(shown('ship-futuristic-design')).toBe(false);
   });
@@ -114,7 +116,7 @@ describe('the ship form in the hangar', () => {
   it.each(['modern', 'futuristic'])('offers no colours or weapons for Santa in %s', (style) => {
     vi.setSystemTime(CHRISTMAS);
     const ship = form(style);
-    choose('santa');
+    choose('santa', style === 'modern' ? modernDesign() : design());
     expect(['ship-colours', 'ship-weapon-colours', 'ship-weapon-effects'].some(shown)).toBe(false);
     expect(shown('ship-santa-note')).toBe(true);
     expect(ship.update()).toEqual({ futuristicDesign: 'santa' });
@@ -129,6 +131,28 @@ describe('the ship form in the hangar', () => {
   it('does not overwrite the Futuristic ship from Modern', () => {
     vi.setSystemTime(CHRISTMAS);
     expect(form('modern', { futuristicDesign: 'shadow' }).update()).not.toHaveProperty('futuristicDesign');
+  });
+
+  it('offers the four ships of Modern, with a picture of the first and the last step in the chosen colours', async () => {
+    const ship = form('modern', { modernDesign: 'scout', shipBaseCustom: '#12ab34' });
+    expect(shown('ship-modern-design')).toBe(true);
+    expect([...modernDesign().options].filter((option) => !option.disabled).map((option) => option.value)).toEqual(MODERN_SHIP_DESIGN_IDS);
+    expect(modernDesign().value).toBe('scout');
+    const preview = byId('ship-preview', HTMLElement);
+    const image = (): string => decodeURIComponent(preview.style.getPropertyValue('--ship-image'));
+    await vi.waitFor(() => { expect(image().split('data-ship-art="scout"')).toHaveLength(3); });
+    expect(image()).toContain('#12ab34');
+    choose('interceptor', modernDesign());
+    expect(image()).toContain('data-ship-art="interceptor"');
+    expect(ship.update()).toMatchObject({ modernDesign: 'interceptor' });
+  });
+
+  it('leaves Santa in Modern for one of the four ships', () => {
+    vi.setSystemTime(CHRISTMAS);
+    const ship = form('modern', { futuristicDesign: 'santa', modernDesign: 'spaceship' });
+    expect(modernDesign().value).toBe('santa');
+    choose('spaceship', modernDesign());
+    expect(ship.update()).toMatchObject({ modernDesign: 'spaceship', futuristicDesign: null });
   });
 });
 

@@ -114,11 +114,12 @@ describe('export and deletion', () => {
     expect(text).not.toContain('id_hash');
   });
 
-  it('includes the saved Futuristic design in the account data export', async () => {
+  it('includes the saved ships in the account data export', async () => {
     h.db.raw.run('UPDATE users SET endless_unlocked = 1');
-    await h.call('PATCH', '/me/profile', { futuristicDesign: 'cherry' });
+    await h.call('PATCH', '/me/profile', { futuristicDesign: 'cherry', modernDesign: 'scout' });
     const data = (await (await h.call('GET', '/me/export')).json()) as { profile: Record<string, unknown>[] };
     expect(data.profile[0]).toHaveProperty('futuristic_design', 'striker');
+    expect(data.profile[0]).toHaveProperty('modern_design', 'scout');
   });
 
   it('anonymises at once and removes the rest after 30 days', async () => {
@@ -228,6 +229,15 @@ describe('ship colours', () => {
     }
     h.db.raw.run("UPDATE profiles SET futuristic_design = 'unknown-retired'");
     expect((await profile()).futuristicDesign).toBeNull();
+  });
+
+  it('keeps the ship of Modern apart from the Futuristic one', async () => {
+    expect((await profile()).modernDesign).toBeNull();
+    expect((await h.call('PATCH', '/me/profile', { modernDesign: 'scout' })).status).toBe(200);
+    expect(await profile()).toMatchObject({ modernDesign: 'scout', futuristicDesign: null });
+    expect((await h.call('PATCH', '/me/profile', { modernDesign: 'neon' })).status).toBe(400);
+    h.db.raw.run("UPDATE profiles SET modern_design = 'retired'");
+    expect((await profile()).modernDesign).toBeNull();
   });
 
   it('keeps weapon colours for Modern and weapon effects for an Ace', async () => {

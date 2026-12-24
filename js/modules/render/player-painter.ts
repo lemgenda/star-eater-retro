@@ -3,13 +3,12 @@
  * the Star Power aura with afterimages, then the ship's layers back to
  * front (spec 20.6) through one ship transform: engine glow, engine, beam
  * weapon, hull, projectile weapon, decal and shield. Retro uses one tint
- * for all ship layers, Modern uses the account's hull and decal colours,
- * and Futuristic draws the selected WebP sprite-sheet design. Flicker warnings
+ * for all ship layers, Modern is one SVG picture of all its parts in the
+ * account's hull and decal colours (`shared/modern-ship-parts.ts`), and Futuristic draws the selected WebP sprite-sheet design. Flicker warnings
  * near expiry stay at 2 Hz, under the three-flashes limit.
  */
 import { needsOutline } from '../../../shared/ship-colours.ts';
-import { buildModernShipSvg } from '../../../shared/modern-ship-svg.ts';
-import santaAvatarUrl from '../../../assets/images/styles/modern/ships/santa.svg?url';
+import { MODERN_SHIP_SPAN } from '../../../shared/modern-ship-span.ts';
 import { isSantaShipAvailable } from '../../../shared/seasonal-ships.ts';
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
@@ -24,12 +23,16 @@ import type { SpriteCache } from './sprite-cache.ts';
 import type { ShipLook } from '../accounts/ship-look.ts';
 import { shipLayers, type ShipLayer, type ShipLayerId } from './ship-layers.ts';
 import { drawFuturisticSheetLayer, FuturisticShipSheets } from './futuristic-ship-sheets.ts';
+import { detach } from '../core/detach.ts';
 import { errorContext, logger } from '../core/logger.ts';
+import type { ModernShipPictures } from './modern-ship-pictures.ts';
 import { MOUNT_TABLES, type MountTable } from './ship-mounts.ts';
 import { beamWeapon, engine, engineGlow, ionCore, projectileWeapon, retroHull, shield, warnOff } from './ship-module-painter.ts';
 
 const STAR_BLUE = '#1e90ff';
 const TRAIL_LENGTH = 6;
+/** Flame pictures of the Modern ship per second. */
+const FLICKER_FPS = 12;
 
 /** What the ship's layers are drawn with this frame. */
 interface LayerFrame {
@@ -47,7 +50,7 @@ const OUTLINE_OFFSETS: readonly (readonly [number, number])[] = [
   [0, 2],
 ];
 
-/** Draws a hull whose art points up, turned so its nose lies on +x of ship space. */
+/** Draws a ship whose art points up, turned so its nose lies on +x of ship space. */
 function drawNoseUp(ctx: CanvasRenderingContext2D, image: HTMLImageElement, size: number): void {
   ctx.save();
   ctx.rotate(Math.PI / 2);
@@ -62,14 +65,19 @@ export class PlayerPainter {
   readonly #look: () => ShipLook;
   readonly #futuristicSheets = new FuturisticShipSheets();
   #requestedSheet: FuturisticShipDesign | null = null;
-  readonly #modernHullImages = new Map<string, HTMLImageElement>();
-   #santaHullImage: HTMLImageElement | null = null;
+  readonly #repaint: () => void;
+  #modernShips: ModernShipPictures | null = null;
+  #askedModernShips = false;
 
-  /** `look` reads the ship colours each frame, so a profile change shows at once. */
-  constructor(sprites: SpriteCache, exhaust: Exhaust, look: () => ShipLook) {
+  /**
+   * `look` reads the ship colours each frame, so a profile change shows at
+   * once; `repaint` asks for a frame when a ship picture has loaded.
+   */
+  constructor(sprites: SpriteCache, exhaust: Exhaust, look: () => ShipLook, repaint: () => void = () => undefined) {
     this.#sprites = sprites;
     this.#exhaust = exhaust;
     this.#look = look;
+    this.#repaint = repaint;
   }
 
   reset(): void {
@@ -92,9 +100,10 @@ export class PlayerPainter {
     const look = this.#look();
     const layers = shipLayers(world, look, this.#sprites.style);
     if (!blinking) {
-      this.#nozzle(f, p, pl.facing, pl.thrust, size);
+      // The picture of the Modern ship has its own flames.
+      if (this.#sprites.style !== 'modern' || this.#modernShips === null) this.#nozzle(f, p, pl.facing, pl.thrust, size);
       this.#brakeNozzles(f, p, pl.facing, pl.braking, size);
-      this.#layers(f.ctx, layers, p, pl.facing, size, look, pl.health === null || pl.health.shieldMax <= 0 ? 1 : pl.health.shield / pl.health.shieldMax);
+      this.#layers(f, layers, p, pl.facing, size, look, pl.health === null || pl.health.shieldMax <= 0 ? 1 : pl.health.shield / pl.health.shieldMax);
     }
     const shieldLayer = layers.find((l) => l.id === 'shield');
     if (shieldLayer?.visible === true) {
@@ -108,7 +117,8 @@ export class PlayerPainter {
   }
 
   /** Every visible layer but the shield, back to front, in ship space. */
-  #layers(ctx: CanvasRenderingContext2D, layers: readonly ShipLayer[], p: Vec2, facing: number, size: number, look: ShipLook, shieldIntegrity: number): void {
+  #layers(f: PaintFrame, layers: readonly ShipLayer[], p: Vec2, facing: number, size: number, look: ShipLook, shieldIntegrity: number): void {
+    const ctx = f.ctx;
     const frame: LayerFrame = { ctx, mounts: MOUNT_TABLES[this.#sprites.style], size };
     ctx.save();
     ctx.translate(p.x, p.y);
@@ -123,8 +133,26 @@ export class PlayerPainter {
         return;
       }
     }
-    for (const layer of layers) if (layer.visible) this.#layer(frame, layer, look);
+    const shortFlame = !f.reducedMotion && layers.some((layer) => layer.id === 'engineGlow' && layer.visible) && Math.floor(f.time * FLICKER_FPS) % 2 === 1;
+    const picture = this.#sprites.style === 'modern' ? this.#modernPictures()?.get(layers, look, shortFlame) ?? null : null;
+    if (picture !== null) drawNoseUp(ctx, picture, size * MODERN_SHIP_SPAN);
+    else for (const layer of layers) if (layer.visible) this.#layer(frame, layer, look);
     ctx.restore();
+  }
+
+  /** The pictures of the Modern ship; the first call loads their module. Until then the parts are painted one by one. */
+  #modernPictures(): ModernShipPictures | null {
+    if (!this.#askedModernShips) {
+      this.#askedModernShips = true;
+      detach(this.#loadModernPictures(), 'ship.modernPicturesLoadRejected');
+    }
+    return this.#modernShips;
+  }
+
+  async #loadModernPictures(): Promise<void> {
+    const { ModernShipPictures: Pictures } = await import('./modern-ship-pictures.ts');
+    this.#modernShips = new Pictures(this.#repaint);
+    this.#repaint();
   }
 
   #requestFuturisticSheets(design: FuturisticShipDesign): void {
@@ -220,7 +248,7 @@ export class PlayerPainter {
         beamWeapon(f.ctx, layer, f.mounts, f.size);
       },
       hull: () => {
-        this.#hull(f.ctx, f.size, look.hull, layer.variation, look.decal);
+        this.#hull(f.ctx, f.size, look.hull, layer.variation);
       },
       projectileWeapon: () => {
         projectileWeapon(f.ctx, layer, f.mounts, f.size);
@@ -238,33 +266,10 @@ export class PlayerPainter {
   }
 
   /** The hull sprite; a custom hull too dark for the arena gets a light outline, the silhouette drawn offset behind it. */
-  #hull(ctx: CanvasRenderingContext2D, size: number, color: string, variation: number, decal: string | null): void {
+  #hull(ctx: CanvasRenderingContext2D, size: number, color: string, variation: number): void {
     if (this.#sprites.style === 'retro') {
       retroHull(ctx, size, color, variation);
       return;
-    }
-    if (this.#sprites.style === 'modern') {
-      if (this.#look().futuristicDesign === 'santa' && isSantaShipAvailable()) {
-        this.#santaHullImage ??= new Image();
-        this.#santaHullImage.decoding = 'async';
-        if (this.#santaHullImage.src === '') this.#santaHullImage.src = santaAvatarUrl;
-        if (this.#santaHullImage.complete && this.#santaHullImage.naturalWidth > 0) {
-          drawNoseUp(ctx, this.#santaHullImage, size);
-          return;
-        }
-      }
-      const key = `${color}|${decal ?? 'none'}|${variation}`;
-      let image = this.#modernHullImages.get(key);
-      if (image === undefined) {
-        image = new Image();
-        image.decoding = 'async';
-        image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(buildModernShipSvg(color, decal, variation))}`;
-        this.#modernHullImages.set(key, image);
-      }
-      if (image.complete && image.naturalWidth > 0) {
-        drawNoseUp(ctx, image, size);
-        return;
-      }
     }
     const sprite = this.#sprites.get('player-avatar', color, size);
     if (sprite === null) {
