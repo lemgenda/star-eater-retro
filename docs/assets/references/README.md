@@ -5,12 +5,13 @@ point O-03 (`docs/game-design-spec.md`, Section 20.9). They guide the
 art direction. They are **not game assets**: they are not under
 `assets/`, not in `asset-manifest.json`, and never loaded or shipped.
 
-| File                         | Size        | Bytes   |
-| ---------------------------- | ----------- | ------- |
-| `ship-layer-variations.jpg`  | 1344 x 756  | 199,311 |
-| `futuristic-style-sheet.jpg` | 1344 x 756  | 210,422 |
+| File                          | Size       | Bytes   |
+| ----------------------------- | ---------- | ------- |
+| `ship-layer-variations.webp`  | 1344 x 756 | 604,370 |
+| `futuristic-style-sheet.webp` | 1344 x 756 | 621,784 |
 
-Source: supplied by the owner. Their origin and licence are not
+Source: supplied by the owner as JPEG and converted to WebP without loss on
+2026-12-24. Their origin and licence are not
 recorded. Before any part of them becomes a game asset, the owner
 records a source and a licence (decision D-16, `asset-licensing.md`).
 

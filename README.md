@@ -36,6 +36,31 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.63.1] - 2026-12-24
+
+#### Features & Architecture (v0.63.1)
+
+- **[FEAT] Images: Only SVG and WebP** (`assets/images/`,
+  `docs/assets/references/`, `index.html`, `tests/unit/image-formats.test.ts`)
+  - **Mechanism**: the ten images in another format are gone. Seven PNG and two
+    JPEG files are lossless WebP with the same pixels, and `favicon.ico` is
+    removed, because the SVG logo is already the tab icon. The player effect
+    `vfx_beam.webp.webp` is now `vfx_beam.webp`.
+  - **Control Planes**: `tests/unit/image-formats.test.ts` checks the name and
+    the content of every image in the repository.
+  - **Invariants & Config**: `assets/` shrinks from 33.43 to 30.22 MiB. Origin and
+    licence records are unchanged; each converted file keeps the hash of its
+    original in `asset-provenance.json`.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Constraints (v0.63.1)
+
+- **[BOUNDARY] Site Icons as WebP**
+  - **Limitation**: Apple documents PNG for home screen icons, and some apps may
+    not show a WebP picture in a link preview. Browsers without SVG tab icons
+    show their default icon.
+  - **Enforcement**: none; not tried on a device.
+
 ### [v0.63.0] - 2026-12-24
 
 #### Features & Architecture (v0.63.0)

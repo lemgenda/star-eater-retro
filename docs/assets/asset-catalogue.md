@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**715 files · 34229.6 KiB total.**
+**714 files · 30945.5 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -34,7 +34,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 
 ## Backgrounds and Environments
 
-127 files · 8067.0 KiB.
+127 files · 6618.7 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -168,7 +168,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 
 ## Bosses
 
-13 files · 544.4 KiB.
+13 files · 556.0 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -188,18 +188,17 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 
 ## Branding
 
-4 files · 297.4 KiB.
+3 files · 165.2 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/branding/apple-touch-icon.png` | 180 × 180 | 32.3 KiB | project-owned | active | keep |
-| `assets/images/branding/favicon.ico` | 16 × 16 | 15.0 KiB | project-owned | active | keep |
-| `assets/images/branding/icon-512.png` | 512 × 512 | 249.6 KiB | project-owned | active | keep |
+| `assets/images/branding/apple-touch-icon.webp` | 180 × 180 | 18.8 KiB | project-owned | active | keep |
+| `assets/images/branding/icon-512.webp` | 512 × 512 | 145.9 KiB | project-owned | active | keep |
 | `assets/images/branding/logo.svg` | 64 × 64 | 0.5 KiB | project-owned | active | keep |
 
 ## Collectibles
 
-73 files · 1358.3 KiB.
+73 files · 568.4 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -279,7 +278,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 
 ## Enemies
 
-32 files · 149.8 KiB.
+32 files · 215.5 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -318,7 +317,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 
 ## Enemy Weapons
 
-15 files · 109.7 KiB.
+15 files · 63.3 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -369,7 +368,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 
 ## HUD and Gameplay UI
 
-215 files · 10145.6 KiB.
+246 files · 7017.0 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -528,11 +527,11 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/futuristic/hud/icon-buttons/skynet.webp` | 256 × 256 | 8.0 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/styles/futuristic/hud/icon-buttons/survival-hover.webp` | 256 × 256 | 13.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/icon-buttons/survival.webp` | 256 × 256 | 9.0 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/uncut/hud-dialogs.png` | 1024 × 1024 | 2066.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/uncut/hud-elements-game-empty.png` | 1024 × 1024 | 1937.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/uncut/hud-elements-game-fillings.png` | 1024 × 1024 | 2250.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/uncut/hud-elements-game.png` | 864 × 688 | 360.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/hud/uncut/hud-frames.png` | 1024 × 250 | 305.4 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/uncut/hud-dialogs.webp` | 1024 × 1024 | 1014.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/uncut/hud-elements-game-empty.webp` | 1024 × 1024 | 989.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/uncut/hud-elements-game-fillings.webp` | 1024 × 1024 | 1319.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/uncut/hud-elements-game.webp` | 864 × 688 | 250.3 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/hud/uncut/hud-frames.webp` | 1024 × 250 | 194.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/hud/hud-controls-pause.svg` | not measured | 0.5 KiB | CC-BY-4.0 | needs_review | keep |
 | `assets/images/styles/modern/hud/hud-controls-sound-off.svg` | not measured | 0.5 KiB | CC-BY-4.0 | needs_review | keep |
 | `assets/images/styles/modern/hud/hud-controls-sound-on.svg` | not measured | 1.3 KiB | CC-BY-4.0 | needs_review | keep |
@@ -671,7 +670,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 
 ## Player Ship
 
-21 files · 4338.4 KiB.
+21 files · 4682.3 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -703,7 +702,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/styles/futuristic/ships/player/vfx/vfx_beam.webp.webp` | 256 × 1280 | 47.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/player/vfx/vfx_beam.webp` | 256 × 1280 | 47.9 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/player/vfx/vfx_blaster.webp` | 256 × 256 | 3.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/player/vfx/vfx_ion_burst.webp` | 3072 × 512 | 315.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_alien.webp` | 256 × 1280 | 95.9 KiB | Not recorded | active | needs-licence |
@@ -719,7 +718,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 
 ## Projectiles
 
-20 files · 1426.0 KiB.
+20 files · 1226.5 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |

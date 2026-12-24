@@ -45,8 +45,10 @@ The only list of open work, from v0.62.0 to the production release. Written on
 - [x] Futuristic Endless HUD to the owner's drawing of 2026-12-24.
 - [x] Every boss is rewarded when it falls, also in a group.
 - [x] Owner merged the pull request on 2026-12-24.
-- [ ] Owner deploys the Worker and the game together, because the limits for
-      plausible scores change.
+- [x] Owner deploys the Worker and the game together, because the limits for
+      plausible scores change. Seen live on 2026-12-24: v0.62.1.
+- [ ] The live site accepts an Endless score. The board was empty on
+      2026-12-24.
 - [ ] Owner looks at the new Endless HUD.
 
 **Done when** the live site runs v0.62.0 and accepts an Endless score.
@@ -80,7 +82,8 @@ the shared folder, and files in the boss, enemy, player and Santa folders.
 - [ ] Boss beams, hazards and boss effects, with tests for start, hit and end.
 - [ ] Decide which remaining player and Santa effects replace drawn ones, and
       which files are not needed.
-- [ ] Rename `vfx_beam.webp.webp` in `ships/player/vfx/`, with its references.
+- [x] Rename `vfx_beam.webp.webp` in `ships/player/vfx/`, with its references.
+- [x] Every image is an SVG or a WebP (v0.63.1).
 - [ ] Shield, Ion Pulse, beam start and hit: add art only where the output shows
       a gap.
 - [ ] Check that enemies and collectables stand out from the dark background.

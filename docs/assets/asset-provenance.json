@@ -11159,18 +11159,19 @@
       "creationClassification": "origin not stated"
     },
     {
-      "path": "assets/images/styles/futuristic/hud/uncut/hud-dialogs.png",
+      "path": "assets/images/styles/futuristic/hud/uncut/hud-dialogs.webp",
       "category": "futuristic",
-      "fileType": "png",
-      "fileSize": 2115661,
-      "sha256": "1b0282561b0a373d7df234014ff39fc2036d947119391e2c1a4f95de0ca1be59",
+      "fileType": "webp",
+      "fileSize": 1038626,
+      "sha256": "1638b27c1f68956eb0f4c990004333bb3e1f0c6494f13b373d9cfc20aded9a1c",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
         "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
-        "Renamed from assets/images/styles/futuristic/hud/hud-dialogs.png on 2026-12-23; the bytes are unchanged (same SHA-256)"
+        "Renamed from assets/images/styles/futuristic/hud/hud-dialogs.png on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Converted without loss from assets/images/styles/futuristic/hud/uncut/hud-dialogs.png (SHA-256 1b0282561b0a373d7df234014ff39fc2036d947119391e2c1a4f95de0ca1be59) on 2026-12-24; every pixel is the same"
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -11192,18 +11193,19 @@
       "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
     },
     {
-      "path": "assets/images/styles/futuristic/hud/uncut/hud-elements-game-empty.png",
+      "path": "assets/images/styles/futuristic/hud/uncut/hud-elements-game-empty.webp",
       "category": "futuristic",
-      "fileType": "png",
-      "fileSize": 1984303,
-      "sha256": "50015bf2fde3197fb387dc37aa3e6a4a47cb2c44092363053686324b76455d3d",
+      "fileType": "webp",
+      "fileSize": 1013658,
+      "sha256": "213d9855e83c9dc3413328de4e81f86edaee7f91c7ea2e09dd5489e0aaa8219f",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
         "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
-        "Renamed from assets/images/styles/futuristic/hud/hud-elements-game-empty.png on 2026-12-23; the bytes are unchanged (same SHA-256)"
+        "Renamed from assets/images/styles/futuristic/hud/hud-elements-game-empty.png on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Converted without loss from assets/images/styles/futuristic/hud/uncut/hud-elements-game-empty.png (SHA-256 50015bf2fde3197fb387dc37aa3e6a4a47cb2c44092363053686324b76455d3d) on 2026-12-24; every pixel is the same"
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -11225,18 +11227,19 @@
       "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
     },
     {
-      "path": "assets/images/styles/futuristic/hud/uncut/hud-elements-game-fillings.png",
+      "path": "assets/images/styles/futuristic/hud/uncut/hud-elements-game-fillings.webp",
       "category": "futuristic",
-      "fileType": "png",
-      "fileSize": 2304756,
-      "sha256": "ff4302eab71277a07e4afc514a3eb3488cdcb26b7fb18be9ffcf798d7c5dfeea",
+      "fileType": "webp",
+      "fileSize": 1351540,
+      "sha256": "0cb23fa355e17120bc49a44023030e98fed30e6e6ac5d4773b321b71951fd238",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
         "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
-        "Renamed from assets/images/styles/futuristic/hud/hud-elements-game-fillings.png on 2026-12-23; the bytes are unchanged (same SHA-256)"
+        "Renamed from assets/images/styles/futuristic/hud/hud-elements-game-fillings.png on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Converted without loss from assets/images/styles/futuristic/hud/uncut/hud-elements-game-fillings.png (SHA-256 ff4302eab71277a07e4afc514a3eb3488cdcb26b7fb18be9ffcf798d7c5dfeea) on 2026-12-24; every pixel is the same"
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -11258,17 +11261,18 @@
       "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
     },
     {
-      "path": "assets/images/styles/futuristic/hud/uncut/hud-elements-game.png",
+      "path": "assets/images/styles/futuristic/hud/uncut/hud-elements-game.webp",
       "category": "futuristic",
-      "fileType": "png",
-      "fileSize": 369271,
-      "sha256": "fc4bfa1976b219ac9cda023a01263b459fc71ca35f436cd29987b090a19de1a0",
+      "fileType": "webp",
+      "fileSize": 256350,
+      "sha256": "a92794c9f08a3956ec441fd70b6e79046f52c972e6ca34d2361b8c6ed43e2602",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
         "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below"
+        "File metadata recorded below",
+        "Converted without loss from assets/images/styles/futuristic/hud/uncut/hud-elements-game.png (SHA-256 fc4bfa1976b219ac9cda023a01263b459fc71ca35f436cd29987b090a19de1a0) on 2026-12-24; every pixel is the same"
       ],
       "sourceUrl": null,
       "originalAssetName": null,
@@ -11296,18 +11300,19 @@
       "creationClassification": "origin not stated"
     },
     {
-      "path": "assets/images/styles/futuristic/hud/uncut/hud-frames.png",
+      "path": "assets/images/styles/futuristic/hud/uncut/hud-frames.webp",
       "category": "futuristic",
-      "fileType": "png",
-      "fileSize": 312722,
-      "sha256": "5a29d9e7d89b8542edc2f74558c53ceb8f80bad4d43daa5bc46c6a114ef4e64e",
+      "fileType": "webp",
+      "fileSize": 198960,
+      "sha256": "61b73a0a248c9acfea9dc1d6c1cf73bcb439afcd62c3aa5bd5159b088444af06",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
         "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
-        "Renamed from assets/images/styles/futuristic/hud/hud-frames.png on 2026-12-23; the bytes are unchanged (same SHA-256)"
+        "Renamed from assets/images/styles/futuristic/hud/hud-frames.png on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Converted without loss from assets/images/styles/futuristic/hud/uncut/hud-frames.png (SHA-256 5a29d9e7d89b8542edc2f74558c53ceb8f80bad4d43daa5bc46c6a114ef4e64e) on 2026-12-24; every pixel is the same"
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -13207,7 +13212,7 @@
       "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
     },
     {
-      "path": "assets/images/styles/futuristic/ships/player/vfx/vfx_beam.webp.webp",
+      "path": "assets/images/styles/futuristic/ships/player/vfx/vfx_beam.webp",
       "category": "futuristic",
       "fileType": "webp",
       "fileSize": 49010,
@@ -13217,7 +13222,8 @@
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
-        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding"
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/ships/player/vfx/vfx_beam.webp.webp on 2026-12-24; the bytes are unchanged (same SHA-256)"
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,

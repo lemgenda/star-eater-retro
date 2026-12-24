@@ -27,9 +27,12 @@ files drift apart:
 
 Update the manifest in the same commit as any asset change.
 
+Every image in the repository is an SVG or a WebP
+(`tests/unit/image-formats.test.ts`).
+
 ## Totals
 
-715 files, 33.43 MiB (files under `assets/`, which the game and the sandbox
+714 files, 30.22 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -37,7 +40,7 @@ share).
 | Animation and Particle Definitions | 19 | |
 | Backgrounds and Environments | 127 | |
 | Bosses | 13 | |
-| Branding | 4 | |
+| Branding | 3 | |
 | Collectibles | 94 | |
 | Enemies | 32 | |
 | Enemy Weapons | 15 | |
@@ -45,14 +48,14 @@ share).
 | Fonts | 9 | |
 | HUD and Gameplay UI | 215 | |
 | Menus and Modals | 42 | |
-| Player Ship | 21 | |
+| Player Ship | 22 | |
 | Player Weapons | 13 | |
 | Projectiles | 29 | |
 | Sound Effects | 75 | |
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 473 | |
+| active | 472 | |
 | unused | 15 | |
 | referenced | 53 | |
 | duplicate | 1 | |
@@ -62,7 +65,7 @@ share).
 | --- | ---: | --- |
 | Not recorded | 580 | |
 | OFL-1.1 | 9 | |
-| project-owned | 59 | |
+| project-owned | 58 | |
 | CC-BY-4.0 | 57 | |
 | CC-BY-3.0 | 10 | |
 

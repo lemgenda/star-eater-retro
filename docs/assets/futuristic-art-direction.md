@@ -1,7 +1,7 @@
 # Futuristic 3D Art Direction
 
 The look of the Futuristic style, taken from the owner's reference sheet
-`references/futuristic-style-sheet.jpg`. The owner also named
+`references/futuristic-style-sheet.webp`. The owner also named
 `Futuristic3D.jpg`; that file is still not in the repository, and the sheet
 stands in for it. Every Futuristic asset, made by a tool or by an artist,
 follows this page.
