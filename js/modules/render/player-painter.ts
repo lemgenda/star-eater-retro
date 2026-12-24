@@ -47,6 +47,14 @@ const OUTLINE_OFFSETS: readonly (readonly [number, number])[] = [
   [0, 2],
 ];
 
+/** Draws a hull whose art points up, turned so its nose lies on +x of ship space. */
+function drawNoseUp(ctx: CanvasRenderingContext2D, image: HTMLImageElement, size: number): void {
+  ctx.save();
+  ctx.rotate(Math.PI / 2);
+  ctx.drawImage(image, -size / 2, -size / 2, size, size);
+  ctx.restore();
+}
+
 export class PlayerPainter {
   readonly #sprites: SpriteCache;
   readonly #exhaust: Exhaust;
@@ -241,7 +249,7 @@ export class PlayerPainter {
         this.#santaHullImage.decoding = 'async';
         if (this.#santaHullImage.src === '') this.#santaHullImage.src = santaAvatarUrl;
         if (this.#santaHullImage.complete && this.#santaHullImage.naturalWidth > 0) {
-          ctx.drawImage(this.#santaHullImage, -size / 2, -size / 2, size, size);
+          drawNoseUp(ctx, this.#santaHullImage, size);
           return;
         }
       }
@@ -254,7 +262,7 @@ export class PlayerPainter {
         this.#modernHullImages.set(key, image);
       }
       if (image.complete && image.naturalWidth > 0) {
-        ctx.drawImage(image, -size / 2, -size / 2, size, size);
+        drawNoseUp(ctx, image, size);
         return;
       }
     }
