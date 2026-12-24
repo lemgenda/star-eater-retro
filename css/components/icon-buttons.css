@@ -80,6 +80,15 @@
   opacity: 1;
 }
 
+/* A button with free space at its left or right: the tooltip stands there and covers nothing. */
+@media (hover: hover) {
+  .label-beside > .button-label {
+    inset-block-start: 50%;
+    inset-inline: auto calc(100% + 0.25rem);
+    transform: translateY(-50%);
+  }
+}
+
 @media (hover: none) {
   .icon-action {
     margin-block-end: 2.75rem;
@@ -103,9 +112,6 @@
 }
 
 @media (hover: none) {
-  .intro-top-row,
-  .intro-tool-row,
-  .intro-reference-row,
   .modal-actions:has(> .icon-action) {
     column-gap: 0;
   }

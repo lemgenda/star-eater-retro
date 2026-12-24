@@ -49,7 +49,7 @@ The only list of open work, from v0.62.0 to the production release. Written on
       plausible scores change. Seen live on 2026-12-24: v0.62.1.
 - [ ] The live site accepts an Endless score. The board was empty on
       2026-12-24.
-- [ ] Owner looks at the new Endless HUD.
+- [x] Owner looks at the new Endless HUD: accepted on 2026-12-24.
 
 **Done when** the live site runs v0.62.0 and accepts an Endless score.
 
@@ -69,10 +69,11 @@ The owner wants the same HUD work as in Futuristic, for Campaign and Endless.
 - [x] Phones and tablets: a run plays in landscape on the whole screen.
 - [x] Admin accounts can always start every mode (v0.63.2).
 - [x] The start screen has no close button (v0.63.2).
-- [ ] New layout of the main screen, Profile, Settings and Staff tools. The owner
-      has the preview of 2026-12-24 and has not confirmed it yet.
+- [x] New layout of the main screen, Profile, Settings and Staff tools, as the
+      owner marked it on the preview of 2026-12-24 (v0.64.0).
 - [ ] Try landscape play on a real iPhone, iPad and Android phone.
-- [ ] The owner accepts both HUDs.
+- [ ] The owner accepts both HUDs. Endless is accepted (2026-12-24); Campaign
+      in Modern and Retro is open.
 
 **Done when** the owner accepts both HUDs and no size scrolls sideways.
 

@@ -1,8 +1,9 @@
 /**
  * Statistics and achievements in the profile dialog (design Sections 8
- * and 9, phase G): the daily streak, the main numbers, every achievement
- * with its badge (hidden ones stay masked until earned), and the choice of
- * up to 3 earned badges to show on the public profile.
+ * and 9, phase G): the daily streak, the main numbers and the achievements,
+ * of which up to 3 earned badges show on the public profile. The panel lists
+ * those; a button opens the whole list, where hidden ones stay masked until
+ * earned and the choice is made.
  */
 import { ACHIEVEMENTS, SHOWCASE_MAX, type MyStats } from '../../../shared/stats-contract.ts';
 import type { StatsApi } from '../accounts/stats-api.ts';
@@ -52,10 +53,17 @@ export class StatsPanel {
   readonly #status = byId('stats-status', HTMLElement);
   readonly #list = byId('stats-list', HTMLElement);
   readonly #badges = byId('stats-badges', HTMLUListElement);
+  readonly #toggle = byId('stats-badges-toggle', HTMLButtonElement);
   readonly #error = byId('stats-badges-error', HTMLElement);
+  #earned = 0;
+  /** The whole list is open, not only the badges chosen for the profile. */
+  #all = false;
 
   constructor(api: StatsApi) {
     this.#api = api;
+    this.#toggle.addEventListener('click', () => {
+      this.#showBadges(!this.#all);
+    });
     this.#badges.addEventListener('change', (event) => {
       if (event.target instanceof HTMLInputElement) detach(this.#saveShowcase(event.target), 'stats.showcaseRejected');
     });
@@ -118,6 +126,18 @@ export class StatsPanel {
         return li;
       }),
     );
+    this.#earned = ACHIEVEMENTS.filter((def) => earned.has(def.id)).length;
+    this.#toggle.hidden = false;
+    this.#showBadges(false);
+  }
+
+  /** List every achievement, or only the badges chosen for the profile. */
+  #showBadges(all: boolean): void {
+    for (const li of this.#badges.children) {
+      if (li instanceof HTMLLIElement) li.hidden = !all && li.querySelector('input:checked') === null;
+    }
+    this.#all = all;
+    setText(this.#toggle, all ? t('stats.showChosen') : t('stats.showAll', { earned: this.#earned, total: ACHIEVEMENTS.length }));
   }
 
   async #saveShowcase(changed: HTMLInputElement): Promise<void> {

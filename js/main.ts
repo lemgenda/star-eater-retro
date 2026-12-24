@@ -31,9 +31,10 @@ import { Renderer } from './modules/render/renderer.ts';
 import { shipLayers } from './modules/render/ship-layers.ts';
 import { FrozenThrottle } from './modules/render/frozen-throttle.ts';
 import { SpriteCache } from './modules/render/sprite-cache.ts';
+import { wireAdminTestRun } from './modules/ui/admin-test-run.ts';
 import { Announcer } from './modules/ui/announcer.ts';
 import { loadProfile } from './modules/profile/hangar-profile.ts';
-import { showPilotTag } from './modules/ui/pilot-tag.ts';
+import { showPilotTag, showProfileRank } from './modules/ui/pilot-tag.ts';
 import { ELITE_BADGE, pilotRank, type PilotRank } from '../shared/pilot-rank.ts';
 import { BestScoreBadge } from './modules/ui/best-score-badge.ts';
 import { RunEndDialogs } from './modules/ui/run-end-dialogs.ts';
@@ -155,7 +156,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     },
   });
   // Accounts share the leaderboard Worker; without one the game stays local only.
-  // Admin test options live in Settings; they count only for accounts with the devTools right.
+  // Admin test options live in Staff tools; they count only for accounts with the devTools right.
   let adminAvailable = false;
   let cloud: CloudProgressView | null = null;
   let introName: IntroName | null = null;
@@ -179,6 +180,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
               if (username instanceof HTMLInputElement) username.value = profile?.email ?? '';
             }
             joinedAt = profile?.joinedAt ?? null;
+            showProfileRank(ownRank());
+            detach(accountBar?.syncEmailLocale(settings.locale), 'accounts.emailLocaleRejected');
             saveShipLook(storage, profile);
             shipLook = loadShipLook(storage);
             detach(styles.profile(profile?.visualStyle ?? null).then(renderStyles), 'style.profileRejected');
@@ -227,7 +230,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     settings = next;
     saveSettings(storage, settings);
     applySettings();
+    detach(accountBar?.syncEmailLocale(next.locale), 'accounts.emailLocaleRejected');
   };
+  wireAdminTestRun({ get: () => settings, change: changeSettings });
   const settingsModal = new SettingsModal({ get: () => settings, change: changeSettings, admin: () => adminAvailable });
   const stylePicker = new StylePicker({
     current: () => styles.current,
@@ -508,7 +513,6 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   byId('btn-mute', HTMLButtonElement).addEventListener('click', toggleMute);
   byId('pause-settings', HTMLButtonElement).addEventListener('click', () => {
     settingsModal.render();
-    stylePicker.render();
     detach(modals.open(settingsModal.dialog, { dismissable: true }), 'settings.openRejected');
   });
   document.addEventListener('visibilitychange', () => {
@@ -588,7 +592,6 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   byId('intro-hangar', HTMLButtonElement).addEventListener('click', openHangar);
   byId('intro-settings', HTMLButtonElement).addEventListener('click', () => {
     settingsModal.render();
-    stylePicker.render();
     openNested(settingsModal.dialog);
   });
 

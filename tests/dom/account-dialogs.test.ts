@@ -298,7 +298,8 @@ describe('ProfileDialog', () => {
     click('profile-reroll');
     type('profile-nickname', 'Nova');
     byId('profile-country', HTMLSelectElement).value = '';
-    byId('profile-locale', HTMLSelectElement).value = 'hr';
+    expect(byId('profile-avatar-new', HTMLElement).innerHTML).not.toBe(byId('profile-avatar', HTMLElement).innerHTML);
+    setLocale('hr');
     submit('profile-form');
     await vi.waitFor(() => {
       expect(h.events).toContain('renamed:Nova');
@@ -433,6 +434,37 @@ describe('AccountBar', () => {
     expect(byId('intro-signin', HTMLButtonElement).hidden).toBe(false);
     click('intro-signin');
     expect(isOpen('dlg-login')).toBe(true);
+  });
+
+  it('offers Sign up beside Sign in while nobody is signed in', async () => {
+    withFetch(new FakeBackend().fail('GET', '/me', 'unauthorized', 401));
+    const bar = new AccountBar('https://lb.test', new ModalController());
+    await bar.start();
+    expect(byId('intro-register', HTMLButtonElement).hidden).toBe(false);
+    expect(byId('intro-profile', HTMLButtonElement).hidden).toBe(true);
+    click('intro-register');
+    expect(isOpen('dlg-signup')).toBe(true);
+  });
+
+  it('lets the emails follow the language chosen in Settings', async () => {
+    const backend = new FakeBackend().on('GET', '/me', me({ rights: ['profile'] })).on('GET', '/me/profile', profile({ locale: 'en' }));
+    withFetch(backend);
+    const loaded = vi.fn();
+    const bar = new AccountBar('https://lb.test', new ModalController(), undefined, loaded);
+    await bar.start();
+    await vi.waitFor(() => {
+      expect(loaded).toHaveBeenCalled();
+    });
+    await bar.syncEmailLocale(null);
+    await bar.syncEmailLocale('en');
+    expect(backend.sent('PATCH', '/me/profile')).toHaveLength(0);
+    // A refused change is tried again with the next one.
+    backend.fail('PATCH', '/me/profile', 'unavailable', 503);
+    await bar.syncEmailLocale('hr');
+    backend.on('PATCH', '/me/profile', profile({ locale: 'hr' }));
+    await bar.syncEmailLocale('hr');
+    await bar.syncEmailLocale('hr');
+    expect(backend.sent('PATCH', '/me/profile').map((call) => call.body)).toEqual([{ locale: 'hr' }, { locale: 'hr' }]);
   });
 
   it('acts on an email link in the address bar', async () => {

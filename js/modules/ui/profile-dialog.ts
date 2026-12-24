@@ -47,7 +47,6 @@ export class ProfileDialog {
   readonly dialog = byId('dlg-profile', HTMLDialogElement);
   readonly #deleteDialog = byId('dlg-delete', HTMLDialogElement);
   readonly #country = byId('profile-country', HTMLSelectElement);
-  readonly #locale = byId('profile-locale', HTMLSelectElement);
   readonly #sessions = byId('profile-sessions', HTMLUListElement);
   #profile: Profile | null = null;
   #avatarSeed = 0;
@@ -61,7 +60,7 @@ export class ProfileDialog {
     this.#form('delete-form', 'delete-error', () => this.#deleteAccount());
     byId('profile-reroll', HTMLButtonElement).addEventListener('click', () => {
       this.#avatarSeed = randomSeed() % (AVATAR_SEED_MAX + 1);
-      renderAvatar(byId('profile-avatar', HTMLElement), this.#avatarSeed);
+      renderAvatar(byId('profile-avatar-new', HTMLElement), this.#avatarSeed);
     });
     byId('profile-hangar', HTMLButtonElement).addEventListener('click', () => {
       this.#o.onHangar?.();
@@ -109,7 +108,7 @@ export class ProfileDialog {
     }
     this.#o.onProfile?.(profile);
     this.#avatarSeed = profile.avatarSeed;
-    renderAvatar(byId('profile-avatar', HTMLElement), profile.avatarSeed);
+    for (const id of ['profile-avatar', 'profile-avatar-new']) renderAvatar(byId(id, HTMLElement), profile.avatarSeed);
     setText(byId('profile-title', HTMLElement), profile.nickname);
     setText(
       byId('profile-meta', HTMLElement),
@@ -125,7 +124,6 @@ export class ProfileDialog {
         : t('profile.nicknameWait', { date: formatDate(profile.nicknameChangeAt) }),
     );
     this.#country.value = profile.country ?? '';
-    this.#locale.value = profile.locale;
     input('profile-public').checked = profile.public;
   }
 
@@ -177,12 +175,12 @@ export class ProfileDialog {
     if (old === null) return;
     const nickname = input('profile-nickname').value.trim();
     const country = this.#country.value;
-    const locale = this.#locale.value === 'hr' ? 'hr' : 'en';
     const updated = await this.#o.api.updateProfile({
       ...(nickname === old.nickname ? {} : { nickname }),
       avatarSeed: this.#avatarSeed,
       country: COUNTRY_CODES.find((c) => c === country) ?? null,
-      locale,
+      // Emails come in the language of the game.
+      locale: getLocale(),
       public: input('profile-public').checked,
     });
     this.#show(updated);

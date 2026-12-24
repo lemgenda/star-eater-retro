@@ -4,10 +4,11 @@
  * constructs it (docs/accounts-design.md, phase B).
  */
 import type { Me, Profile } from '../../../shared/accounts-contract.ts';
+import type { Locale } from '../../../shared/locales.ts';
 import { AccountsApi } from '../accounts/accounts-api.ts';
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 import { StaffApi } from '../accounts/staff-api.ts';
-import type { ApiTransport } from '../accounts/api-transport.ts';
+import { AccountsError, type ApiTransport } from '../accounts/api-transport.ts';
 import { takeAuthLink } from '../accounts/auth-link.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { AuthDialogs } from './auth-dialogs.ts';
@@ -24,6 +25,7 @@ import { detach } from '../core/detach.ts';
 export class AccountBar {
   readonly #bar = byId('intro-account-bar', HTMLElement);
   readonly #label = byId('intro-account', HTMLElement);
+  readonly #register = byId('intro-register', HTMLButtonElement);
   readonly #signIn = byId('intro-signin', HTMLButtonElement);
   readonly #signOut = byId('intro-signout', HTMLButtonElement);
   readonly #profileButton = byId('intro-profile', HTMLButtonElement);
@@ -37,6 +39,8 @@ export class AccountBar {
   readonly #profile: ProfileDialog;
   readonly #hangar: HangarForm;
   #me: Me | null = null;
+  /** The language of the account's emails; null while no profile is loaded. */
+  #emailLocale: Locale | null = null;
   /** The account `onChange` last heard about, so a redraw alone does not repeat it. */
   #notified: Me | null | undefined = undefined;
 
@@ -57,6 +61,7 @@ export class AccountBar {
     this.#onChange = onChange;
     this.#hangar = new HangarForm(this.#api);
     this.#onProfile = (profile) => {
+      this.#emailLocale = profile?.locale ?? null;
       this.#hangar.show(profile);
       onProfile(profile);
     };
@@ -71,6 +76,9 @@ export class AccountBar {
         this.#me = me;
         this.render();
       },
+    });
+    this.#register.addEventListener('click', () => {
+      this.#dialogs.openSignUp();
     });
     this.#signIn.addEventListener('click', () => {
       this.#dialogs.openSignIn();
@@ -105,7 +113,8 @@ export class AccountBar {
     this.#staffButton.addEventListener('click', () => {
       if (this.#me !== null) detach(this.#staff.open(this.#me), 'staff.openRejected');
     });
-    // Keep Sign in available while the initial session lookup is in flight.
+    // Keep Sign up and Sign in available while the initial session lookup is in flight.
+    this.#register.hidden = false;
     this.#signIn.hidden = false;
     this.#bar.hidden = false;
   }
@@ -124,6 +133,20 @@ export class AccountBar {
     this.#onProfile(await this.#api.updateProfile({ visualStyle: style }));
   }
 
+  /** Emails follow the language chosen in Settings; null is no choice and changes nothing. */
+  async syncEmailLocale(chosen: Locale | null): Promise<void> {
+    const before = this.#emailLocale;
+    if (chosen === null || before === null || before === chosen) return;
+    this.#emailLocale = chosen;
+    try {
+      await this.#api.updateProfile({ locale: chosen });
+    } catch (error) {
+      if (!(error instanceof AccountsError)) throw error;
+      this.#emailLocale = before;
+      logger.warning('accounts.emailLocaleFailed', errorContext(error));
+    }
+  }
+
   /** Restore the session and act on an email link in the address bar. */
   async start(): Promise<void> {
     const link = takeAuthLink(location, history);
@@ -140,6 +163,7 @@ export class AccountBar {
   render(): void {
     const me = this.#me;
     setText(this.#label, me === null ? '' : t('auth.signedInAs', { name: me.nickname, tier: t(`auth.tier.${me.tier}`) }));
+    this.#register.hidden = me !== null;
     this.#signIn.hidden = me !== null;
     this.#signOut.hidden = me === null;
     this.#profileButton.hidden = me === null;
