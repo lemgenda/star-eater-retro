@@ -4,6 +4,11 @@ RewriteEngine Off
 DirectoryIndex index.html
 Options -Indexes
 
+# The web app manifest: phones read it to keep the game on the home screen.
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
 # HTML contains hashed asset names. Never let a browser keep an old HTML
 # document pointing at bundles that a later deployment has replaced.
 <IfModule mod_headers.c>

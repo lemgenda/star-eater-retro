@@ -1,0 +1,22 @@
+{
+  "name": "Star Eater Retro",
+  "short_name": "Star Eater",
+  "description": "A retro arcade space survival game.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#05060f",
+  "theme_color": "#05060f",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "assets/images/branding/icon-512-X7_5DZIG.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

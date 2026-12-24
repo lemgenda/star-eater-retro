@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://api.pwnedpasswords.com https://lemgenda.hr; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
     <title data-i18n="page.title">Star Eater Retro: retro arcade space survival game</title>
+    <link rel="manifest" href="manifest.webmanifest">
     <meta name="description" content="Star Eater Retro is a free browser arcade game: collect gold stars, dodge enemy fire, defeat five bosses and climb the shared leaderboard.">
     <meta name="theme-color" content="#05060f">
     <meta property="og:type" content="website">
@@ -26,7 +27,7 @@
     <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-D4m5gvD4.webp">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-CCejfaR4.js"></script>
+    <script type="module" crossorigin src="./js/main-CewGFjRd.js"></script>
     <link rel="stylesheet" crossorigin href="./css/main-_KWI-OXk.css">
   </head>
   <body>
@@ -200,8 +201,10 @@
           <p class="notice-text" id="notice-text"></p>
         </div>
         <div class="touch-controls" id="touch-controls">
-          <div class="touch-stick" id="touch-stick" role="presentation">
-            <div class="touch-knob" id="touch-knob"></div>
+          <div class="touch-zone" id="touch-zone" role="presentation">
+            <div class="touch-stick" id="touch-stick">
+              <div class="touch-knob" id="touch-knob"></div>
+            </div>
           </div>
           <div class="touch-buttons">
             <button type="button" class="touch-button" id="touch-shield" aria-label="Activate shield" data-i18n-label="touch.shield">
@@ -233,7 +236,7 @@
 
     <dialog id="dlg-intro" class="modal" aria-labelledby="intro-title">
       <form method="dialog" class="modal-body" id="intro-form">
-        <div class="intro-head">
+        <div class="intro-head" id="intro-head">
           <h2 id="intro-title" data-i18n="intro.heading">Ready, pilot?</h2>
           <div class="intro-account-buttons">
             <button type="button" class="button icon-action" id="intro-profile" hidden data-icon="profile"><span class="button-label" data-i18n="auth.profile">Profile</span></button>
@@ -243,9 +246,11 @@
           </div>
         </div>
         <p itemprop="description" data-i18n="intro.body">Collect 10 Gold Stars to clear each level. Every 15th level is a boss. Beat a boss to unlock a power-up.</p>
-        <h3 class="level-map-heading" id="level-map-h" data-i18n="map.heading">Campaign map</h3>
-        <ol class="level-map" id="level-map"></ol>
-        <p class="note" id="level-map-best" hidden></p>
+        <div class="level-map-box" data-fold>
+          <h3 class="level-map-heading" id="level-map-h" data-i18n="map.heading">Campaign map</h3>
+          <ol class="level-map" id="level-map"></ol>
+          <p class="note" id="level-map-best" hidden></p>
+        </div>
         <p class="field">
           <label for="intro-name" data-i18n="intro.name">Pilot name</label>
           <input id="intro-name" name="name" type="text" maxlength="12" autocomplete="off" aria-describedby="intro-name-hint" spellcheck="false">
@@ -259,18 +264,20 @@
         <p class="account-bar intro-account-bar" id="intro-account-bar" hidden>
           <span id="intro-account" class="intro-account-label"></span>
         </p>
-        <div class="intro-actions">
-          <div class="intro-modes">
-            <button type="submit" value="campaign" class="button icon-action button-primary" id="intro-start" data-icon="campaign"><span class="button-label" data-i18n="intro.start">Start campaign</span></button>
-            <button type="submit" value="endless" class="button icon-action" id="intro-endless" hidden data-icon="survival"><span class="button-label" data-i18n="intro.endless">Start Endless</span></button>
-            <button type="button" class="button icon-action" id="intro-new-endless" hidden data-icon="reset"><span class="button-label" data-i18n="intro.newEndless">New Endless run</span></button>
-            <div class="intro-saves" id="intro-saves" hidden>
-              <button type="submit" value="auto-campaign" class="button icon-action" id="intro-continue-campaign" hidden data-icon="continue"><span class="button-label" data-i18n="saves.continueCampaignShort">Continue campaign</span></button>
-              <button type="submit" value="auto-endless" class="button icon-action" id="intro-continue-endless" hidden data-icon="continue"><span class="button-label" data-i18n="saves.continueEndlessShort">Continue Endless</span></button>
-              <button type="button" class="button icon-action" id="intro-load" hidden data-icon="load-game"><span class="button-label" data-i18n="slots.loadButton">Load game</span></button>
+        <div class="intro-actions" id="intro-actions">
+          <div class="intro-play" id="intro-play">
+            <div class="intro-modes">
+              <button type="submit" value="campaign" class="button icon-action button-primary" id="intro-start" data-icon="campaign"><span class="button-label" data-i18n="intro.start">Start campaign</span></button>
+              <button type="submit" value="endless" class="button icon-action" id="intro-endless" hidden data-icon="survival"><span class="button-label" data-i18n="intro.endless">Start Endless</span></button>
+              <button type="button" class="button icon-action" id="intro-new-endless" hidden data-icon="reset"><span class="button-label" data-i18n="intro.newEndless">New Endless run</span></button>
+              <div class="intro-saves" id="intro-saves" hidden>
+                <button type="submit" value="auto-campaign" class="button icon-action" id="intro-continue-campaign" hidden data-icon="continue"><span class="button-label" data-i18n="saves.continueCampaignShort">Continue campaign</span></button>
+                <button type="submit" value="auto-endless" class="button icon-action" id="intro-continue-endless" hidden data-icon="continue"><span class="button-label" data-i18n="saves.continueEndlessShort">Continue Endless</span></button>
+                <button type="button" class="button icon-action" id="intro-load" hidden data-icon="load-game"><span class="button-label" data-i18n="slots.loadButton">Load game</span></button>
+              </div>
             </div>
+            <p class="form-error" id="intro-saves-error" role="alert"></p>
           </div>
-          <p class="form-error" id="intro-saves-error" role="alert"></p>
           <div class="intro-tools">
             <div class="intro-tool-row">
               <button type="button" class="button icon-action" id="intro-settings" data-icon="game-settings"><span class="button-label" data-i18n="intro.settings">Settings</span></button>
@@ -307,6 +314,10 @@
       <form method="dialog" class="modal-body">
         <h2 id="pause-title" data-i18n="pause.heading">Paused</h2>
         <p class="rotate-hint" data-i18n="pause.rotate">Turn your device sideways to keep playing.</p>
+        <p class="field field-check touch-mute">
+          <input id="pause-muted" name="muted" type="checkbox">
+          <label for="pause-muted" data-i18n="settings.muted">Mute all sound</label>
+        </p>
         <div class="modal-actions">
           <button type="submit" value="resume" class="button icon-action button-primary" data-icon="resume"><span class="button-label" data-i18n="pause.resume">Resume</span></button>
           <button type="button" class="button icon-action" id="pause-save" hidden data-icon="save-game"><span class="button-label" data-i18n="slots.saveButton">Save game</span></button>
@@ -633,7 +644,7 @@
           </div>
         </form>
 
-        <form class="auth-form" id="password-form">
+        <form class="auth-form" id="password-form" data-fold>
           <h3 data-i18n="profile.passwordHeading">Change password</h3>
           <label class="visually-hidden" for="password-username">Account email</label>
           <input id="password-username" class="visually-hidden" type="email" name="username" autocomplete="username" tabindex="-1" aria-hidden="true">
@@ -652,7 +663,7 @@
           </div>
         </form>
 
-        <form class="auth-form" id="email-form">
+        <form class="auth-form" id="email-form" data-fold>
           <label class="visually-hidden" for="email-username">Account email</label>
           <input id="email-username" class="visually-hidden" type="email" name="username" autocomplete="username" tabindex="-1" aria-hidden="true">
           <h3 data-i18n="profile.emailHeading">Change email</h3>
@@ -670,7 +681,7 @@
           </div>
         </form>
 
-        <section class="auth-form" aria-labelledby="devices-title">
+        <section class="auth-form" aria-labelledby="devices-title" data-fold>
           <div class="section-head">
             <h3 id="devices-title" data-i18n="profile.devices">Signed-in devices</h3>
             <button type="button" class="button icon-action label-beside" id="profile-signout-all" data-icon="log-out"><span class="button-label" data-i18n="profile.signOutAll">Sign out everywhere</span></button>
@@ -679,7 +690,7 @@
           <p class="form-error" id="devices-error" role="alert"></p>
         </section>
 
-        <section class="auth-form" aria-labelledby="data-title">
+        <section class="auth-form" aria-labelledby="data-title" data-fold>
           <h3 id="data-title" data-i18n="profile.data">Your data</h3>
           <p class="form-error" id="data-error" role="alert"></p>
           <div class="modal-actions">
@@ -987,6 +998,25 @@
           <input id="set-single" name="single" type="checkbox">
           <label for="set-single" data-i18n="settings.singleKey">Single-key shortcuts</label>
         </p>
+        <fieldset class="touch-settings">
+          <legend data-i18n="settings.touch">Touch controls</legend>
+          <p class="field">
+            <label for="set-touch-size" data-i18n="settings.touchSize">Size of the controls</label>
+            <input id="set-touch-size" name="touchSize" type="range" min="80" max="120" step="5" value="100">
+          </p>
+          <p class="field">
+            <label for="set-touch-opacity" data-i18n="settings.touchOpacity">Visibility of the controls</label>
+            <input id="set-touch-opacity" name="touchOpacity" type="range" min="40" max="100" step="5" value="100">
+          </p>
+          <p class="field field-check">
+            <input id="set-left-handed" name="leftHanded" type="checkbox">
+            <label for="set-left-handed" data-i18n="settings.leftHanded">Left-handed: buttons on the left, joystick on the right</label>
+          </p>
+          <p class="field field-check">
+            <input id="set-vibration" name="vibration" type="checkbox">
+            <label for="set-vibration" data-i18n="settings.vibration">Vibrate on hits and when the Ion Pulse is ready</label>
+          </p>
+        </fieldset>
         <fieldset class="keys">
           <legend data-i18n="settings.keys">Key bindings</legend>
           <button type="button" class="button icon-action label-beside" id="keys-reset" data-icon="reset"><span class="button-label" data-i18n="settings.reset">Reset keys</span></button>
