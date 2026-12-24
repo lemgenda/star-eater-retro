@@ -44,29 +44,26 @@ export function bossDrawPos(world: World, b: BossState, p: Vec2, reducedMotion: 
   return { x: p.x + Math.sin(t * Math.PI) * 60, y: startY + (p.y - startY) * e };
 }
 
-export class BossPresenter implements Presenter {
-  readonly #sprites: SpriteCache;
-  readonly #effects: Effects;
+/** The colour of a boss now. */
+export const bossColour = (b: BossState, time: number): string =>
+  b.def.id === 'cosmicHorror' ? (HORROR_COLORS[Math.floor(time / 2) % HORROR_COLORS.length] ?? b.def.color) : b.def.color;
+
+/**
+ * Smoothed facing from on-screen motion. A boss sprite faces down the
+ * screen (toward the player) at rest, so its bottom edge leads.
+ */
+export class HeadingTracker {
   readonly #headings = new Map<EntityId, { heading: number; last: Vec2 }>();
 
-  constructor(sprites: SpriteCache, effects: Effects) {
-    this.#sprites = sprites;
-    this.#effects = effects;
+  clear(): void {
+    this.#headings.clear();
   }
 
-  draw(f: DrawFrame, world: World): void {
-    this.#bosses(f, world);
-    if (this.#sprites.style !== 'modern') this.#wrecks(f, world);
-  }
-
-  /**
-   * Smoothed facing from on-screen motion. A boss sprite faces down the
-   * screen (toward the player) at rest, so its bottom edge leads.
-   */
-  #heading(b: BossState, p: Vec2, dt: number): number {
-    const entry = this.#headings.get(b.id);
+  /** The turn of the boss's picture, now that it is drawn at `p`. */
+  turn(id: EntityId, p: Vec2, dt: number): number {
+    const entry = this.#headings.get(id);
     if (entry === undefined) {
-      this.#headings.set(b.id, { heading: Math.PI / 2, last: { ...p } });
+      this.#headings.set(id, { heading: Math.PI / 2, last: { ...p } });
       return 0;
     }
     const dx = p.x - entry.last.x;
@@ -77,15 +74,35 @@ export class BossPresenter implements Presenter {
     entry.last = { ...p };
     return entry.heading - Math.PI / 2;
   }
+}
+
+export class BossPresenter implements Presenter {
+  readonly #sprites: SpriteCache;
+  readonly #effects: Effects;
+  readonly #inPage: () => boolean;
+  readonly #headings = new HeadingTracker();
+
+  /** `inPage`: Modern shows the bosses as page elements (`modern-object-layer.ts`). */
+  constructor(sprites: SpriteCache, effects: Effects, inPage: () => boolean = () => false) {
+    this.#sprites = sprites;
+    this.#effects = effects;
+    this.#inPage = inPage;
+  }
+
+  draw(f: DrawFrame, world: World): void {
+    this.#bosses(f, world);
+    if (this.#sprites.style !== 'modern') this.#wrecks(f, world);
+  }
 
   #bosses(f: DrawFrame, world: World): void {
     const ctx = f.ctx;
     const canvasEffects = this.#sprites.style !== 'modern';
     if (world.bosses.length === 0) this.#headings.clear();
+    const inPage = this.#inPage();
     for (const b of world.bosses) {
-      if (b.dead) continue;
+      if (b.dead || inPage) continue;
       const p = bossDrawPos(world, b, f.at(b), f.reducedMotion);
-      const angle = f.reducedMotion ? 0 : this.#heading(b, p, f.dt);
+      const angle = f.reducedMotion ? 0 : this.#headings.turn(b.id, p, f.dt);
       if (this.#sprites.style === 'futuristic') drawBossSpiral(f, this.#sprites, b, p);
       ctx.save();
       if (b.move.fade > 0) ctx.globalAlpha = 0.35;
@@ -99,8 +116,7 @@ export class BossPresenter implements Presenter {
         ctx.arc(p.x, p.y, b.def.size * 0.7, 0, Math.PI * 2);
         ctx.fill();
       }
-      const color =
-        b.def.id === 'cosmicHorror' ? (HORROR_COLORS[Math.floor(f.time / 2) % HORROR_COLORS.length] ?? b.def.color) : b.def.color;
+      const color = bossColour(b, f.time);
       const sprite = this.#sprites.get(b.def.sprite, color, b.def.size);
       ctx.translate(p.x, p.y);
       ctx.rotate(angle);

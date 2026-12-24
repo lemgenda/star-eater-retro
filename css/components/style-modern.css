@@ -26,10 +26,63 @@ body[data-style="modern"] .button-primary {
   font-weight: 700;
 }
 
-.modern-effects-layer {
+.modern-effects-layer,
+.modern-object-layer,
+.modern-under-canvas {
   position: absolute;
   inset: 0;
   pointer-events: none;
+}
+
+.modern-object-layer {
+  overflow: hidden;
+}
+
+.modern-under-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* One collectable, enemy or boss: the script moves it, nothing is painted again. */
+.modern-object {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.modern-object img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.modern-glint {
+  position: absolute;
+  top: 8%;
+  right: 8%;
+  width: 38%;
+  height: 38%;
+  opacity: 0;
+  background: #fff;
+  clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+}
+
+.modern-pips {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 0;
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+  width: 100%;
+}
+
+.modern-pips i {
+  width: 4px;
+  height: 4px;
+  background: #fff;
 }
 
 .modern-effects-layer svg {

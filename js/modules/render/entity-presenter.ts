@@ -3,8 +3,8 @@
  * gameplay information (spec 9); variants also carry pips, a non-colour
  * cue (spec 9.1).
  */
-import type { World } from '../world/types.ts';
-import { CollectablePainter } from './collectable-painter.ts';
+import type { EnemyState, World } from '../world/types.ts';
+import { CollectablePainter, isBlinkedOut } from './collectable-painter.ts';
 import { drawSummonPod } from './futuristic-boss-art.ts';
 import { dot, type DrawFrame, type Presenter, TELEGRAPH } from './presenter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
@@ -17,12 +17,18 @@ export function enemySpriteRotation(heading: number, style: SpriteCache['style']
   return style === 'futuristic' ? heading - Math.PI / 2 : heading;
 }
 
+/** An enemy's colour now: its own, or ice while it is frozen. */
+export const enemyColour = (e: EnemyState, world: World): string => (e.frozen > 0 || world.freeze > 0 ? '#9fdfff' : e.def.color);
+
 export class EntityPresenter implements Presenter {
   readonly #sprites: SpriteCache;
   readonly #pickups: CollectablePainter;
+  readonly #inPage: () => boolean;
 
-  constructor(sprites: SpriteCache) {
+  /** `inPage`: Modern shows the objects as page elements (`modern-object-layer.ts`), so only their cues are drawn here. */
+  constructor(sprites: SpriteCache, inPage: () => boolean = () => false) {
     this.#sprites = sprites;
+    this.#inPage = inPage;
     this.#pickups = new CollectablePainter(sprites);
   }
 
@@ -35,14 +41,15 @@ export class EntityPresenter implements Presenter {
     const rules = world.config.rules.collectables;
     for (const c of world.collectables) {
       if (c.dead) continue;
-      if (c.life < rules.blinkLast && Math.floor(f.time * 4) % 2 === 0) continue;
+      if (isBlinkedOut(c, rules.blinkLast, f.time)) continue;
       const def = rules.kinds[c.kind];
-      this.#pickups.draw(f.ctx, c, def.radius, def.sprite, f.reducedMotion);
+      this.#pickups.draw(f.ctx, c, def.radius, def.sprite, f.reducedMotion, this.#inPage());
     }
   }
 
   #enemies(f: DrawFrame, world: World): void {
     const ctx = f.ctx;
+    const inPage = this.#inPage();
     for (const e of world.enemies) {
       if (e.dead) continue;
       const p = f.at(e);
@@ -58,9 +65,6 @@ export class EntityPresenter implements Presenter {
         ctx.setLineDash([]);
         continue;
       }
-      const frozen = e.frozen > 0 || world.freeze > 0;
-      const color = frozen ? '#9fdfff' : e.def.color;
-      const sprite = this.#sprites.get(e.def.sprite, color, e.def.size);
       ctx.save();
       ctx.translate(p.x, p.y);
       if (e.attack.phase === 'windup') {
@@ -78,6 +82,12 @@ export class EntityPresenter implements Presenter {
           ctx.stroke();
         }
       }
+      if (inPage) {
+        ctx.restore();
+        continue;
+      }
+      const color = enemyColour(e, world);
+      const sprite = this.#sprites.get(e.def.sprite, color, e.def.size);
       // Base/Modern sprites point +x; Futuristic top-down avatars point +y.
       ctx.rotate(enemySpriteRotation(e.heading, this.#sprites.style));
       if (sprite !== null) ctx.drawImage(sprite, -e.def.size / 2, -e.def.size / 2, e.def.size, e.def.size);

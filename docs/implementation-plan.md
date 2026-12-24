@@ -103,7 +103,8 @@ code loads are not needed; the reason for each is in the asset manifest.
 - [x] Set the right manifest status for the loaded background tiles, and check
       that their edges meet.
 - [x] Draw the Futuristic files in use within the 15 MiB budget (14.55 MiB).
-- [ ] The owner looks at the boss attacks and the light behind the bosses.
+- [x] The owner accepts the boss attacks and the light behind the bosses
+      (2026-12-24).
 
 **Done when** every Futuristic file is in use, or listed as not needed with a
 reason.
