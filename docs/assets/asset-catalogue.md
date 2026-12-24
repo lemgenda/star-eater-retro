@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**675 files · 34069.1 KiB total.**
+**705 files · 34091.8 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -559,6 +559,36 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/modern/hud/icon-buttons/continue.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/resume.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/ships/vfx/gift.svg` | 1024 × 1024 | 0.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-alien-laser.svg` | 512 × 512 | 1.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-ammo-storage.svg` | 24 × 24 | 0.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-armour-plate.svg` | 256 × 256 | 0.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-azure-bomb.svg` | 512 × 512 | 0.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-battery-bank.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-battery-pack.svg` | 256 × 256 | 0.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-blue-star.svg` | 256 × 256 | 0.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-engine-parts.svg` | 512 × 512 | 1.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-gold-star.svg` | 256 × 256 | 0.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-green-star.svg` | 448 × 512 | 1.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-load-token.svg` | 100 × 100 | 0.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-nick-changer-token.svg` | 100 × 100 | 0.7 KiB | Not recorded | unused | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-purple-star.svg` | 512 × 512 | 1.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-red-rocket.svg` | 512 × 512 | 0.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-save-token.svg` | 100 × 100 | 0.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-shield-generator.svg` | 24 × 24 | 0.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-shield-upgrade.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-star-blaster.svg` | 512 × 512 | 0.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-star-energy.svg` | 256 × 256 | 0.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-structural-element.svg` | 256 × 256 | 0.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-welding-set.svg` | 512 × 512 | 0.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/projectiles/shot-big-meteor.svg` | 512 × 512 | 0.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/projectiles/shot-blue.svg` | 512 × 512 | 0.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/projectiles/shot-meteor.svg` | 512 × 512 | 1.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/projectiles/shot-missile.svg` | 512 × 512 | 1.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/projectiles/shot-pink.svg` | 512 × 512 | 0.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/projectiles/shot-player.svg` | 512 × 512 | 1.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/projectiles/shot-silver.svg` | 512 × 512 | 0.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/projectiles/shot-skull.svg` | 64 × 64 | 0.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/projectiles/shot-teal.svg` | 512 × 512 | 0.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/high-scores.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/finish-game.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/game-manual.svg` | 24 × 24 | 0.4 KiB | Not recorded | active | needs-licence |

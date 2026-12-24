@@ -1,12 +1,12 @@
 # Asset Gaps
 
-Genuine gaps, duplicates and owner decisions, checked on 2026-12-24 against 675
+Genuine gaps, duplicates and owner decisions, checked on 2026-12-24 against 705
 files under `assets/`. The manifest is the file-level source of truth. The
 report of 2026-12-19 is kept in `docs/archive/asset-gaps-2026-12-19.md`.
 
 ## Broken or Missing Today
 
-- The manifest matches all 675 files exactly once, with exact sizes.
+- The manifest matches all 705 files exactly once, with exact sizes.
   `tests/unit/asset-manifest.test.ts` checks file presence, size, duplicate
   paths and ids, and references from game data. No referenced file is missing.
 - The 32 achievement badge icons are present and loaded by the statistics panel.
@@ -117,8 +117,8 @@ collectables and badges) are superseded; see `asset-generation-briefs.md`.
 
 ## Blockers and Owner Decisions
 
-- **Licences:** 550 files are marked `needs-licence`: 75 audio files, 32 badge
-  icons, 307 Futuristic files, 131 Modern files and 18 Retro space objects. This
+- **Licences:** 580 files are marked `needs-licence`: 75 audio files, 32 badge
+  icons, 307 Futuristic files, 161 Modern files and 18 Retro space objects. This
   is an unresolved clearance status, not a finding of infringement. See
   `asset-licensing.md`.
 - **Origin:** 162 images added on 2026-12-23 have no origin statement. 54 of

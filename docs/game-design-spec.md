@@ -1308,12 +1308,18 @@ Section 20.8).
   profile. It is checked against the tier on display, on selection and
   on every load; when access is lost, the highest permitted style is
   used. Choosing a style never grants a right (owner, D-14).
-- Player shots keep a fixed shape and a light core in Retro and Modern; only
-  their glow takes a colour, so a custom colour can never make a player shot
-  look like an enemy shot (owner, D-15). Since v0.59.0 Modern has one colour for
-  each weapon, which follows the decal until it is chosen, and Futuristic has
-  one prepared effect for each weapon, none of which enemies use (owner,
-  2026-12-24).
+- Player shots keep a fixed shape in Retro and Modern; only their colour changes,
+  so a player shot never looks like an enemy shot (owner, D-15). Since v0.60.0
+  that shape is an icon, `steam-blast`, which no enemy uses, instead of a line
+  with a light core.
+- Projectiles and collectables are icons in Modern and pixel bitmaps of the same
+  subjects in Retro (owner, 2026-12-24). Each shooter colour and each kind of
+  boss projectile has its own icon. The nose points along the flight, in eight
+  directions in Retro; the skull stays upright. The solid body of a shot lies on
+  its hit circle. The save and load tokens are coins.
+- Since v0.59.0 Modern has one colour for each weapon, which follows the decal
+  until it is chosen, and Futuristic has one prepared effect for each weapon,
+  none of which enemies use (owner, 2026-12-24).
 - The Santa ship has its own fire in Modern and Futuristic (owner, 2026-12-24):
   gifts from the StarBlaster, gold in Modern; a single beam that is red or green
   at random for each sweep; with two wing beams, red on the left and green on

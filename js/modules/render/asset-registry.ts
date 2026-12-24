@@ -3,11 +3,10 @@
  *
  * Today's sprites (`assets/images/design/*.svg`) are the vector base art
  * every style can fall back to. Futuristic registers its own approved sprite
- * files, loaded with the style. Retro and Modern deliberately register no
- * prepared raster sprite pack: Retro objects are drawn on the pixel grid, and
- * Modern objects resolve to SVG base art while its remaining ship/effect
- * presentation is migrated to the approved SVG/CSS contract. Any missing style
- * asset falls back per logical ID, so a style never shows a hole.
+ * files, loaded with the style, and Modern its vector icons of projectiles and
+ * collectables. Neither Retro nor Modern registers a raster sprite pack: Retro
+ * draws its objects on the pixel grid. Any missing style asset falls back per
+ * logical ID, so a style never shows a hole.
  */
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 import giftUrl from '../../../assets/images/styles/modern/ships/vfx/gift.svg?url';
@@ -58,7 +57,10 @@ export class AssetRegistry {
 /** The game's registry: base art eagerly, a style's own art when the style loads. */
 export const assetRegistry = new AssetRegistry(
   import.meta.glob<string>('../../../assets/images/design/*.svg', { query: '?url', import: 'default', eager: true }),
-  { futuristic: async () => (await import('./futuristic-sprites.ts')).FUTURISTIC_SPRITES },
+  {
+    modern: async () => (await import('./modern-sprites.ts')).MODERN_SPRITES,
+    futuristic: async () => (await import('./futuristic-sprites.ts')).FUTURISTIC_SPRITES,
+  },
   {
     // The Santa ship fires this gift in Modern.
     modern: () => Promise.resolve(new Map([['player-shot-present', giftUrl]])),

@@ -181,7 +181,7 @@ export const stringsHr = {
   'rules.specials': 'Zelena zvijezda zamrzava neprijatelje. Plava daje zvjezdanu moć. Ljubičasta čisti ekran. Crvena raketa daje život.',
   'rules.bosses': 'Na razinama s bossom skupljaj azurne bombe. Užarena jezgra udvostručuje štetu.',
   'rules.powers': 'Štit (Q) i ionski puls (E) otključavaju se pobjedom nad bossovima.',
-  'rules.credits': 'Ikone: Font Awesome Free (CC BY 4.0), Material Design Icons (Apache 2.0), Ant Design Icons (MIT). Fontovi: Press Start 2P i Exo 2 (SIL OFL 1.1).',
+  'rules.credits': 'Ikone: Font Awesome Free (CC BY 4.0), Material Design Icons (Apache 2.0), Ant Design Icons, Phosphor, Fluent UI System Icons (MIT), Game Icons, autori Lorc, Delapouite i Sbed (CC BY 3.0), Emoji One (CC BY 4.0). Fontovi: Press Start 2P i Exo 2 (SIL OFL 1.1).',
   'settings.heading': 'Postavke',
   'settings.language': 'Jezik',
   'settings.music': 'Glasnoća glazbe',

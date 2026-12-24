@@ -3,7 +3,7 @@
 Audit date: 2026-12-22, updated 2026-12-24. Baseline:
 `b92c8076ecf26c24ce4b8b7baa4bbdabc866822c`.
 The file-level register at `docs/assets/asset-provenance.json` contains exactly
-563 records. It records SHA-256 of raw file bytes, source claims, evidence,
+593 records. It records SHA-256 of raw file bytes, source claims, evidence,
 verification status, and per-file uncertainty. The asset manifest remains the
 inventory authority; its source/licence fields are aligned with the register.
 The 2026-12-23 update replaced the galaxy-object atlases with single space
@@ -30,28 +30,33 @@ objects, renamed 49 files without changing their bytes and added 162 images.
     2026-12-23 without an origin statement: unverified. 11 made in this project
     on 2026-12-24 from owner-supplied art: ten button images and a dialog frame.
 - Group: Modern
-  - Files: 131
-  - File types: 87 SVG, 42 WebP, 1 CSS, 1 SCSS
+  - Files: 161
+  - File types: 117 SVG, 42 WebP, 1 CSS, 1 SCSS
   - Status and finding: 78 images owner-confirmed as an Iconify source group,
     except Santa (Gemini); 13 HUD SVGs partially verified through embedded Font
     Awesome Free notices; 32 images added on 2026-12-23 and 2 stylesheets
     unverified; 5 button icons from Material Design Icons and the
-    gift of the Santa ship from Ant Design Icons partially verified.
+    gift of the Santa ship from Ant Design Icons partially verified. 30 icons of
+    projectiles and collectables from Phosphor, Material Design Icons, Font
+    Awesome 6, Fluent UI, Game Icons and Emoji One, partially verified. The Retro
+    bitmaps in `js/modules/render/retro-collectables.ts` and
+    `retro-projectiles.ts` show the same subjects and share their open questions.
 - Group: Retro space objects
   - Files: 18
   - File types: 18 WebP
   - Status and finding: Added on 2026-12-23 without an origin statement:
     unverified.
 - Group: **Total**
-  - Files: **563**
+  - Files: **593**
 
 Register statuses: **353 owner-confirmed** (75 audio, 32 badges, 168 Futuristic,
-78 Modern), **29 partially-verified** (13 Modern HUD SVGs with an embedded
+78 Modern), **59 partially-verified** (13 Modern HUD SVGs with an embedded
 Font Awesome Free 7.1.0 notice, including the pause icon, 15 button images
-with Material Design Icons and one Ant Design icon), **181 unverified**
+with Material Design Icons, one Ant Design icon and 30 projectile and
+collectable icons), **181 unverified**
 (179 images added on 2026-12-23 and 24, and two Modern stylesheets) and
 **0 verified**. The owner statements of 2026-12-22 predate the added images, so
-the register does not apply them. In the asset manifest, 550 of these files
+the register does not apply them. In the asset manifest, 580 of these files
 keep `license: null` and `needs-licence`; the 13 Font Awesome files
 record `CC-BY-4.0`. No Iconify set or individual Game-icons icon is marked
 verified because source-asset comparison was unavailable. No file is treated as

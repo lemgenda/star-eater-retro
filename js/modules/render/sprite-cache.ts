@@ -10,6 +10,13 @@ import { detach } from '../core/detach.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { DEFAULT_VISUAL_STYLE, PIXEL_ART_STYLES, pixelGridOf, type VisualStyleId } from '../../../shared/visual-styles.ts';
 import { assetRegistry, type AssetRegistry } from './asset-registry.ts';
+import { RETRO_COLLECTABLES } from './retro-collectables.ts';
+
+/** Fixed tones of a pixel bitmap; `#` takes the gameplay colour. */
+const HIGHLIGHT = '#ffffff';
+const DARK = '#10131f';
+
+const isPixelArt = (name: string): name is keyof typeof RETRO_COLLECTABLES => Object.hasOwn(RETRO_COLLECTABLES, name);
 
 /** Every logical sprite id of the base art. */
 export const spriteNames = (): readonly string[] => assetRegistry.ids();
@@ -18,6 +25,8 @@ export class SpriteCache {
   readonly #registry: AssetRegistry;
   readonly #images = new Map<string, HTMLImageElement>();
   readonly #tinted = new Map<string, HTMLCanvasElement>();
+  /** Pixel bitmaps by their rows, then by colour. */
+  readonly #pixels = new WeakMap<readonly string[], Map<string, HTMLCanvasElement>>();
   /** Sprites drawn from the style's own shaded art rather than the base art. */
   #shaded = new Set<string>();
   /** Art still to be fetched when it is first asked for. */
@@ -69,6 +78,29 @@ export class SpriteCache {
     return this.#images.get(name) ?? null;
   }
 
+  /** A pixel bitmap painted in `color`, one canvas pixel per character. */
+  pixels(rows: readonly string[], color: string): HTMLCanvasElement | null {
+    const painted = this.#pixels.get(rows) ?? new Map<string, HTMLCanvasElement>();
+    this.#pixels.set(rows, painted);
+    const hit = painted.get(color);
+    if (hit !== undefined) return hit;
+    const canvas = document.createElement('canvas');
+    canvas.width = rows[0]?.length ?? 0;
+    canvas.height = rows.length;
+    const ctx = canvas.getContext('2d');
+    if (ctx === null) return null;
+    for (const [y, row] of rows.entries()) {
+      for (let x = 0; x < row.length; x++) {
+        const tone = row[x];
+        if (tone === '.') continue;
+        ctx.fillStyle = tone === '#' ? color : tone === '+' ? HIGHLIGHT : DARK;
+        ctx.fillRect(x, y, 1, 1);
+      }
+    }
+    painted.set(color, canvas);
+    return canvas;
+  }
+
   /**
    * The sprite tinted `color`, `size` arena units across. On a pixel grid
    * the raster has one pixel per grid cell, so it lands on the grid 1:1.
@@ -78,13 +110,21 @@ export class SpriteCache {
     const key = `${name}|${color}|${px}`;
     const hit = this.#tinted.get(key);
     if (hit !== undefined) return hit;
+    const bitmap = this.#style === 'retro' && isPixelArt(name) ? this.pixels(RETRO_COLLECTABLES[name], color) : null;
     const img = this.#images.get(name);
-    if (img === undefined) return null;
+    if (bitmap === null && img === undefined) return null;
     const canvas = document.createElement('canvas');
     canvas.width = px;
     canvas.height = px;
     const ctx = canvas.getContext('2d');
     if (ctx === null) return null;
+    if (bitmap !== null) {
+      // Pixel for pixel: a bitmap is centred, never scaled.
+      ctx.drawImage(bitmap, Math.floor((px - bitmap.width) / 2), Math.floor((px - bitmap.height) / 2));
+      this.#tinted.set(key, canvas);
+      return canvas;
+    }
+    if (img === undefined) return null;
     const ratio = img.naturalWidth > 0 ? img.naturalHeight / img.naturalWidth : 1;
     const w = ratio > 1 ? px / ratio : px;
     const h = ratio > 1 ? px : px * ratio;

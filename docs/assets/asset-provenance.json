@@ -21593,6 +21593,1594 @@
       },
       "verificationDate": "2026-12-24",
       "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-gold-star.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 375,
+      "sha256": "2d110cc807fd28f52ef89fc3448e04164502ff61b6c7368080d552d496b4ba9c",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Phosphor",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon ph:star-fill fetched from the Iconify API on 2026-12-24; Iconify lists the collection as MIT"
+      ],
+      "sourceUrl": "https://github.com/phosphor-icons/core",
+      "originalAssetName": "ph:star-fill",
+      "originalCreator": "Phosphor Icons",
+      "iconSet": "Phosphor",
+      "collectionPrefix": "ph",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 256 256",
+        "width": "256",
+        "height": "256",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 257,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-green-star.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 1323,
+      "sha256": "3e4115ba0c25976b874974fd1b879ce7ae2c624b0efcc67f42eb2ca2a4bdca0b",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Font Awesome 6 Solid",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon fa6-solid:snowflake fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 4.0"
+      ],
+      "sourceUrl": "https://github.com/FortAwesome/Font-Awesome",
+      "originalAssetName": "fa6-solid:snowflake",
+      "originalCreator": "Font Awesome",
+      "iconSet": "Font Awesome 6 Solid",
+      "collectionPrefix": "fa6-solid",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 448 512",
+        "width": "448",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 1205,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-blue-star.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 268,
+      "sha256": "134174d5c890be53bb0f9d769f72c8757b96b9b21056fd848550517630cac0f6",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Phosphor",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon ph:lightning-fill fetched from the Iconify API on 2026-12-24; Iconify lists the collection as MIT"
+      ],
+      "sourceUrl": "https://github.com/phosphor-icons/core",
+      "originalAssetName": "ph:lightning-fill",
+      "originalCreator": "Phosphor Icons",
+      "iconSet": "Phosphor",
+      "collectionPrefix": "ph",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 256 256",
+        "width": "256",
+        "height": "256",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 150,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-purple-star.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 1770,
+      "sha256": "de037be9b562960742fd0881280c05ca527b9dd060de9d835a4ec78e9e693ff3",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Game Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon game-icons:sonic-boom fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 3.0",
+        "The game-icons repository holds the icon in the folder of this author; its licence file names CC BY 3.0 and asks for the credit \"Icons made by {author}\""
+      ],
+      "sourceUrl": "https://github.com/game-icons/icons",
+      "originalAssetName": "game-icons:sonic-boom",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 1652,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-red-rocket.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 607,
+      "sha256": "66724c8a33d3bc6823c7cf6c3f858e1f8bbea364453c754c27167646a0ef9772",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Font Awesome 6 Solid",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon fa6-solid:rocket fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 4.0"
+      ],
+      "sourceUrl": "https://github.com/FortAwesome/Font-Awesome",
+      "originalAssetName": "fa6-solid:rocket",
+      "originalCreator": "Font Awesome",
+      "iconSet": "Font Awesome 6 Solid",
+      "collectionPrefix": "fa6-solid",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 489,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-azure-bomb.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 708,
+      "sha256": "d870a6817fb5ecf2470c642c3a4a6229b071424dd1747fcd0750596cf6c4fa76",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Font Awesome 6 Solid",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon fa6-solid:bomb fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 4.0"
+      ],
+      "sourceUrl": "https://github.com/FortAwesome/Font-Awesome",
+      "originalAssetName": "fa6-solid:bomb",
+      "originalCreator": "Font Awesome",
+      "iconSet": "Font Awesome 6 Solid",
+      "collectionPrefix": "fa6-solid",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 590,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-star-blaster.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 798,
+      "sha256": "db0c5d8bcb91d3b4b35529c29628d937877980c70a13a0d899eeddb48acd6534",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Font Awesome 6 Solid",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon fa6-solid:crosshairs fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 4.0"
+      ],
+      "sourceUrl": "https://github.com/FortAwesome/Font-Awesome",
+      "originalAssetName": "fa6-solid:crosshairs",
+      "originalCreator": "Font Awesome",
+      "iconSet": "Font Awesome 6 Solid",
+      "collectionPrefix": "fa6-solid",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 680,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-alien-laser.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 1663,
+      "sha256": "15f0a765a31aa892e8bcce50e7add1f6a78862373ea5517a7021739812fdf9fe",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Game Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon game-icons:laser-blast fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 3.0",
+        "The game-icons repository holds the icon in the folder of this author; its licence file names CC BY 3.0 and asks for the credit \"Icons made by {author}\""
+      ],
+      "sourceUrl": "https://github.com/game-icons/icons",
+      "originalAssetName": "game-icons:laser-blast",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 1545,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-ammo-storage.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 455,
+      "sha256": "a8c081bb4cd1c83a28a226d7a968913b6f7b76e87c1cdec103eb079427f7adb5",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Fluent UI System Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon fluent:box-24-filled fetched from the Iconify API on 2026-12-24; Iconify lists the collection as MIT"
+      ],
+      "sourceUrl": "https://github.com/microsoft/fluentui-system-icons",
+      "originalAssetName": "fluent:box-24-filled",
+      "originalCreator": "Microsoft Corporation",
+      "iconSet": "Fluent UI System Icons",
+      "collectionPrefix": "fluent",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": "24",
+        "height": "24",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 341,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-armour-plate.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 421,
+      "sha256": "c4ab71a1209b6ba9b7a20bbe39158a8c3cfec3811f17e007aaa1813414c5ae67",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Phosphor",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon ph:shield-check-fill fetched from the Iconify API on 2026-12-24; Iconify lists the collection as MIT"
+      ],
+      "sourceUrl": "https://github.com/phosphor-icons/core",
+      "originalAssetName": "ph:shield-check-fill",
+      "originalCreator": "Phosphor Icons",
+      "iconSet": "Phosphor",
+      "collectionPrefix": "ph",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 256 256",
+        "width": "256",
+        "height": "256",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 303,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-shield-generator.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 609,
+      "sha256": "8f9cc603b9dab97913643d61274b3e2d64a00e67b6c6068c8167ad6c426f1229",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:shield-sun fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache 2.0"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:shield-sun",
+      "originalCreator": "Pictogrammers",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": "24",
+        "height": "24",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 495,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-shield-upgrade.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 275,
+      "sha256": "1ef54288aee6662285a6284268ce3647c64748ab0970e3072aefb9e3aff488fd",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:shield-plus fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache 2.0"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:shield-plus",
+      "originalCreator": "Pictogrammers",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": "24",
+        "height": "24",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 161,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-structural-element.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 477,
+      "sha256": "5e6bd33670570cc4e52e0e44f6960b1d2ac50481a790f98e4cc06dc5a986935e",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Phosphor",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon ph:wall-fill fetched from the Iconify API on 2026-12-24; Iconify lists the collection as MIT"
+      ],
+      "sourceUrl": "https://github.com/phosphor-icons/core",
+      "originalAssetName": "ph:wall-fill",
+      "originalCreator": "Phosphor Icons",
+      "iconSet": "Phosphor",
+      "collectionPrefix": "ph",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 256 256",
+        "width": "256",
+        "height": "256",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 359,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-battery-pack.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 414,
+      "sha256": "e331a3c01e416fa2ec0cad66369449bcdf6c2df2abd90faeae953227d30ef9c5",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Phosphor",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon ph:battery-charging-fill fetched from the Iconify API on 2026-12-24; Iconify lists the collection as MIT"
+      ],
+      "sourceUrl": "https://github.com/phosphor-icons/core",
+      "originalAssetName": "ph:battery-charging-fill",
+      "originalCreator": "Phosphor Icons",
+      "iconSet": "Phosphor",
+      "collectionPrefix": "ph",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 256 256",
+        "width": "256",
+        "height": "256",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 296,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-battery-bank.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 287,
+      "sha256": "f54a3776c873875358a24f5045391273d5a388b6a751023b225572b37e0df59e",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:battery-high fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache 2.0"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:battery-high",
+      "originalCreator": "Pictogrammers",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": "24",
+        "height": "24",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 173,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-engine-parts.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 1150,
+      "sha256": "6f06edecb50b0c847219a59407964d3fd42015f064de2f98b8fb97a428722a3e",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Font Awesome 6 Solid",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon fa6-solid:gear fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 4.0"
+      ],
+      "sourceUrl": "https://github.com/FortAwesome/Font-Awesome",
+      "originalAssetName": "fa6-solid:gear",
+      "originalCreator": "Font Awesome",
+      "iconSet": "Font Awesome 6 Solid",
+      "collectionPrefix": "fa6-solid",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 1032,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-welding-set.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 563,
+      "sha256": "079ca1f3b4d38db7ff81a73487bec4d329b8d505077063630810f19c0116ce09",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Font Awesome 6 Solid",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon fa6-solid:wrench fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 4.0"
+      ],
+      "sourceUrl": "https://github.com/FortAwesome/Font-Awesome",
+      "originalAssetName": "fa6-solid:wrench",
+      "originalCreator": "Font Awesome",
+      "iconSet": "Font Awesome 6 Solid",
+      "collectionPrefix": "fa6-solid",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 445,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-star-energy.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 507,
+      "sha256": "73b2ad71ce1a00e96ea07326af0a822535c544674aee768e8108ff3664f20166",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Phosphor",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon ph:sparkle-fill fetched from the Iconify API on 2026-12-24; Iconify lists the collection as MIT"
+      ],
+      "sourceUrl": "https://github.com/phosphor-icons/core",
+      "originalAssetName": "ph:sparkle-fill",
+      "originalCreator": "Phosphor Icons",
+      "iconSet": "Phosphor",
+      "collectionPrefix": "ph",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 256 256",
+        "width": "256",
+        "height": "256",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 389,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-save-token.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 425,
+      "sha256": "efff6120335311c35d557d34e9f474cd5622aefeea9afdeb400a2e7a548c6930",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:content-save fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache 2.0"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:content-save",
+      "originalCreator": "Pictogrammers",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon and set on a coin drawn for this project.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 100 100",
+        "width": "100",
+        "height": "100",
+        "elementCounts": {
+          "circle": 2,
+          "g": 1,
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 132,
+        "fillStrokeValues": [
+          "#10131f",
+          "#fff",
+          "none"
+        ],
+        "transformCount": 1,
+        "transforms": [
+          "translate(22 22) scale(2.3333)"
+        ],
+        "groupCount": 1,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-load-token.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 402,
+      "sha256": "fd8ffde8c4f3ec6f654a611eee1f2c59a18afb3b541d897f5370c1d7fa716934",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:folder-download fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache 2.0"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:folder-download",
+      "originalCreator": "Pictogrammers",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon and set on a coin drawn for this project.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 100 100",
+        "width": "100",
+        "height": "100",
+        "elementCounts": {
+          "circle": 2,
+          "g": 1,
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 109,
+        "fillStrokeValues": [
+          "#10131f",
+          "#fff",
+          "none"
+        ],
+        "transformCount": 1,
+        "transforms": [
+          "translate(22 22) scale(2.3333)"
+        ],
+        "groupCount": 1,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-nick-changer-token.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 752,
+      "sha256": "b054241510808583e08c5f46c43938430a2a3579f650fa7e52cf0dd89881ea30",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Font Awesome 6 Solid",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon fa6-solid:user-pen fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 4.0"
+      ],
+      "sourceUrl": "https://github.com/FortAwesome/Font-Awesome",
+      "originalAssetName": "fa6-solid:user-pen",
+      "originalCreator": "Font Awesome",
+      "iconSet": "Font Awesome 6 Solid",
+      "collectionPrefix": "fa6-solid",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon and set on a coin drawn for this project.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 100 100",
+        "width": "100",
+        "height": "100",
+        "elementCounts": {
+          "circle": 2,
+          "g": 1,
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 457,
+        "fillStrokeValues": [
+          "#10131f",
+          "#fff",
+          "none"
+        ],
+        "transformCount": 1,
+        "transforms": [
+          "translate(22 27.6) scale(0.0875)"
+        ],
+        "groupCount": 1,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/projectiles/shot-teal.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 705,
+      "sha256": "1a4b20af7854e9c5de9f8dbe531c8ae49f1df83aa900f950fee3bf867a65a713",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Game Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon game-icons:blast fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 3.0",
+        "The game-icons repository holds the icon in the folder of this author; its licence file names CC BY 3.0 and asks for the credit \"Icons made by {author}\""
+      ],
+      "sourceUrl": "https://github.com/game-icons/icons",
+      "originalAssetName": "game-icons:blast",
+      "originalCreator": "Sbed",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 587,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/projectiles/shot-silver.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 519,
+      "sha256": "ff893172cdcfb433736c55539e7097866133a0d7481f8b7bf6a6c05e3b01e71d",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Game Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon game-icons:striking-splinter fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 3.0",
+        "The game-icons repository holds the icon in the folder of this author; its licence file names CC BY 3.0 and asks for the credit \"Icons made by {author}\""
+      ],
+      "sourceUrl": "https://github.com/game-icons/icons",
+      "originalAssetName": "game-icons:striking-splinter",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 401,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/projectiles/shot-blue.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 380,
+      "sha256": "f653ee3cf26c17fe9bcafab3f25b18bf4087deaa30e380cda6f3cd334b9c98aa",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Game Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon game-icons:focused-lightning fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 3.0",
+        "The game-icons repository holds the icon in the folder of this author; its licence file names CC BY 3.0 and asks for the credit \"Icons made by {author}\""
+      ],
+      "sourceUrl": "https://github.com/game-icons/icons",
+      "originalAssetName": "game-icons:focused-lightning",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 262,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/projectiles/shot-pink.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 928,
+      "sha256": "5312ca42090f92880eb5a7a2e3cf4e50160115a2a22a7b4d9d958f39c1d7585d",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Game Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon game-icons:comet-spark fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 3.0",
+        "The game-icons repository holds the icon in the folder of this author; its licence file names CC BY 3.0 and asks for the credit \"Icons made by {author}\""
+      ],
+      "sourceUrl": "https://github.com/game-icons/icons",
+      "originalAssetName": "game-icons:comet-spark",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 810,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/projectiles/shot-meteor.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 1062,
+      "sha256": "e99bdc4032afa2ebfd7723e656bc4738aca1df2b120d0721afa9d0594bc447a7",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Game Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon game-icons:burning-meteor fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 3.0",
+        "The game-icons repository holds the icon in the folder of this author; its licence file names CC BY 3.0 and asks for the credit \"Icons made by {author}\""
+      ],
+      "sourceUrl": "https://github.com/game-icons/icons",
+      "originalAssetName": "game-icons:burning-meteor",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 944,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/projectiles/shot-big-meteor.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 784,
+      "sha256": "57dd636d5730a2bde3d4eecbd20bc7486babee6741552ebe90fea146dfcbbcbd",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Game Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon game-icons:fragmented-meteor fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 3.0",
+        "The game-icons repository holds the icon in the folder of this author; its licence file names CC BY 3.0 and asks for the credit \"Icons made by {author}\""
+      ],
+      "sourceUrl": "https://github.com/game-icons/icons",
+      "originalAssetName": "game-icons:fragmented-meteor",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 666,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/projectiles/shot-skull.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 970,
+      "sha256": "1f31dec8f3f7e1653c1e1c76402d9e7583a84d13f95b553ce55e5fd3f5566f68",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Emoji One (Colored)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon emojione:skull fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 4.0"
+      ],
+      "sourceUrl": "https://github.com/EmojiTwo/emojitwo",
+      "originalAssetName": "emojione:skull",
+      "originalCreator": "Emoji One",
+      "iconSet": "Emoji One (Colored)",
+      "collectionPrefix": "emojione",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 64 64",
+        "width": "64",
+        "height": "64",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 853,
+        "fillStrokeValues": [
+          "#bab6b6"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/projectiles/shot-missile.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 1856,
+      "sha256": "98e7097eef58b345d124d9518acc509c28b050f73249f93d301bc95da6d5977c",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Game Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon game-icons:rocket fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 3.0",
+        "The game-icons repository holds the icon in the folder of this author; its licence file names CC BY 3.0 and asks for the credit \"Icons made by {author}\""
+      ],
+      "sourceUrl": "https://github.com/game-icons/icons",
+      "originalAssetName": "game-icons:rocket",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 1738,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/projectiles/shot-player.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 1842,
+      "sha256": "9d393c45350df106c3522c9b5bdbc7a0982e3194b5d83e70d4e44332abfdd05f",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Game Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon game-icons:steam-blast fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 3.0",
+        "The game-icons repository holds the icon in the folder of this author; its licence file names CC BY 3.0 and asks for the credit \"Icons made by {author}\""
+      ],
+      "sourceUrl": "https://github.com/game-icons/icons",
+      "originalAssetName": "game-icons:steam-blast",
+      "originalCreator": "Delapouite",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 1724,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
     }
   ],
   "providerTerms": {

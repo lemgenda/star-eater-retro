@@ -36,6 +36,33 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.60.0] - 2026-12-24
+
+#### Features & Architecture (v0.60.0)
+
+- **[FEAT] Render: Icons for Projectiles and Collectables**
+  (`js/modules/render/projectile-icons.ts`,
+  `js/modules/render/modern-sprites.ts`,
+  `js/modules/render/retro-projectiles.ts`,
+  `js/modules/render/retro-collectables.ts`)
+  - **Mechanism**: Modern draws the solid icons the owner chose; tokens are
+    coins. Retro draws pixel bitmaps of the same subjects. Every shooter colour
+    and every kind of boss projectile has its own icon, turned along its flight;
+    Retro uses eight directions so the pixels stay on the grid.
+  - **Control Planes**: the style setting; in the sandbox, Enemy Projectile and
+    Show Collectables.
+  - **Invariants & Config**: the solid body of a shot lies on its hit circle.
+    Damage, speed and hit areas are unchanged. Hull Plate, Bullet and Bullet Pack
+    keep their Modern icon. Futuristic keeps its sheets.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.60.0)
+
+- **[BOUNDARY] Assets: Nickname Change Token Has No Item Yet**
+  (`assets/images/styles/modern/collectables/solid/`)
+  - **Limitation**: its coin is stored, but the game has no such collectable.
+  - **Enforcement**: the asset manifest lists the file as `unused`.
+
 ### [v0.59.0] - 2026-12-24
 
 #### Features & Architecture (v0.59.0)

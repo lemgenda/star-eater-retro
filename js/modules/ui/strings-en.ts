@@ -179,7 +179,7 @@ export const stringsEn = {
   'rules.specials': 'Green Star freezes enemies. Blue Star gives Star Power. Purple Star clears the screen. Red Rocket adds a life.',
   'rules.bosses': 'On boss levels collect Azure Bombs to damage the boss. A glowing core doubles the damage.',
   'rules.powers': 'Shield (Q) and Ion Pulse (E) unlock by defeating bosses.',
-  'rules.credits': 'Icons: Font Awesome Free (CC BY 4.0), Material Design Icons (Apache 2.0), Ant Design Icons (MIT). Fonts: Press Start 2P and Exo 2 (SIL OFL 1.1).',
+  'rules.credits': 'Icons: Font Awesome Free (CC BY 4.0), Material Design Icons (Apache 2.0), Ant Design Icons, Phosphor, Fluent UI System Icons (MIT), Game Icons by Lorc, Delapouite and Sbed (CC BY 3.0), Emoji One (CC BY 4.0). Fonts: Press Start 2P and Exo 2 (SIL OFL 1.1).',
   'settings.heading': 'Settings',
   'settings.language': 'Language',
   'settings.music': 'Music volume',

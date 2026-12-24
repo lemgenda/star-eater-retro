@@ -92,6 +92,7 @@ describe('enemy projectile presentation', () => {
 
     const requests: { name: string; color: string; size: number }[] = [];
     const sheets: string[] = [];
+    const bitmaps: string[] = [];
     const sprites = {
       style,
       image(name: string) {
@@ -103,13 +104,22 @@ describe('enemy projectile presentation', () => {
         requests.push({ name, color, size });
         return null;
       },
+      pixels(_rows: readonly string[], color: string) {
+        bitmaps.push(color);
+        return null;
+      },
     } as unknown as SpriteCache;
     const look = (): ShipLook => ({ hull: '#ffffff', decal: null, futuristicDesign: 'comet', ...STANDARD_WEAPONS });
     const rec = recordingCanvas();
     const presenter = new FirePresenter(sprites, look);
     presenter.draw(frame(rec.context, world), world);
 
-    expect(requests.map((request) => [request.name, request.color])).toEqual([
+    // Modern asks for its icons and Retro for its bitmaps, both before the base art.
+    const icons = requests.filter((request) => request.name.startsWith('shot-')).map((request) => request.name);
+    expect(icons).toEqual(style === 'modern' ? ['shot-meteor', 'shot-big-meteor', 'shot-skull', 'shot-missile'] : []);
+    const { meteor, bigMeteor, skull, missile } = PROJECTILE_COLORS;
+    expect(bitmaps).toEqual(style === 'retro' ? [meteor, bigMeteor, skull, missile] : []);
+    expect(requests.filter((request) => !icons.includes(request.name)).map((request) => [request.name, request.color])).toEqual([
       ['projectile-burst', PROJECTILE_COLORS.burst],
       ['projectile-meteor', PROJECTILE_COLORS.meteor],
       ['projectile-big-meteor', PROJECTILE_COLORS.bigMeteor],

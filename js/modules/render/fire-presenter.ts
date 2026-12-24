@@ -5,16 +5,17 @@
  * the decal colour and keep their light core (D-15). In Modern the wave belongs to the SVG layer
  * (`modern-effects-layer.ts`).
  */
-import type { BlasterEffect, DrawnWeapons } from '../../../shared/weapon-loadout.ts';
+import type { DrawnWeapons } from '../../../shared/weapon-loadout.ts';
 import { drawnWeapons, fliesSanta, type ShipLook } from '../accounts/ship-look.ts';
 import { beamSegments } from '../weapons/nose-beam.ts';
 import type { PlayerShot, World } from '../world/types.ts';
 import { enemyFireColour, PROJECTILE_COLORS } from './enemy-fire-colours.ts';
 import { drawProjectileArt, projectileArt } from './futuristic-projectile-art.ts';
-import { drawGift, drawPlayerBeamArt, drawPlayerShotArt, requestPlayerFire } from './player-fire-art.ts';
+import { drawGift, drawPlayerBeamArt, drawPlayerShotArt, requestPlayerFire, SHOT_BODY } from './player-fire-art.ts';
+import { drawProjectileIcon, projectileIcon } from './projectile-icons.ts';
 import { dot, type DrawFrame, type Presenter } from './presenter.ts';
 import { beamSize } from './ship-layers.ts';
-import { drawBeamSegment, drawPlayerShot } from './ship-module-painter.ts';
+import { drawBeamSegment, drawPlayerShot, WEAPON_COLOUR } from './ship-module-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
 const PROJECTILE_SPRITES = {
@@ -26,15 +27,17 @@ const PROJECTILE_SPRITES = {
 } as const;
 
 /** One shot in the prepared art of its style; false when the style or the ship has none. */
-function shotArt(f: DrawFrame, shot: PlayerShot, effect: BlasterEffect, sprites: SpriteCache): boolean {
+function shotArt(f: DrawFrame, shot: PlayerShot, { effect, colour }: DrawnWeapons['blaster'], sprites: SpriteCache): boolean {
   if (sprites.style === 'futuristic') return drawPlayerShotArt(f.ctx, sprites, effect, shot, f.time, f.reducedMotion);
-  return sprites.style === 'modern' && effect === 'present' && drawGift(f.ctx, sprites, shot.pos);
+  if (sprites.style === 'modern' && effect === 'present') return drawGift(f.ctx, sprites, shot.pos);
+  const heading = Math.atan2(shot.vel.y, shot.vel.x);
+  return drawProjectileIcon(f.ctx, sprites, 'shot-player', { ...shot.pos, radius: SHOT_BODY, heading }, colour ?? WEAPON_COLOUR.blaster);
 }
 
 /** StarBlaster shots: prepared art, else the painter shared with the sandbox. */
 function playerShots(f: DrawFrame, world: World, { blaster }: DrawnWeapons, sprites: SpriteCache): void {
   for (const shot of world.playerShots) {
-    if (shot.dead || shotArt(f, shot, blaster.effect, sprites)) continue;
+    if (shot.dead || shotArt(f, shot, blaster, sprites)) continue;
     drawPlayerShot(f.ctx, shot, blaster.colour, sprites.style, world.config.rules.player.size);
   }
 }
@@ -111,6 +114,8 @@ export class FirePresenter implements Presenter {
       const art = this.#sprites.style === 'futuristic' ? projectileArt(pr) : undefined;
       const heading = Math.atan2(pr.vel.y, pr.vel.x);
       if (art !== undefined && drawProjectileArt(f.ctx, this.#sprites, art, { ...p, radius: pr.radius, heading, age: pr.age }, f.reducedMotion)) continue;
+      const icon = projectileIcon(pr);
+      if (icon !== null && drawProjectileIcon(f.ctx, this.#sprites, icon, { ...p, radius: pr.radius, heading }, color)) continue;
       const name = PROJECTILE_SPRITES[pr.kind];
       const sprite = name === null ? null : this.#sprites.get(name, color, pr.radius * 2.4);
       if (sprite !== null) f.ctx.drawImage(sprite, p.x - pr.radius * 1.2, p.y - pr.radius * 1.2, pr.radius * 2.4, pr.radius * 2.4);
