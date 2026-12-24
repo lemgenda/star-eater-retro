@@ -420,6 +420,16 @@ describe('AccountBar', () => {
     expect(changes).toEqual([moderator]);
   });
 
+  it('loads the staff tools at the first click and opens them', async () => {
+    withFetch(new FakeBackend().on('GET', '/me', me({ role: 'moderator', tier: 'moderator', rights: ['moderate'] })));
+    const bar = new AccountBar('https://lb.test', new ModalController(), () => undefined, () => undefined);
+    await bar.start();
+    byId('intro-staff', HTMLButtonElement).click();
+    await vi.waitFor(() => {
+      expect(byId('dlg-staff', HTMLDialogElement).open).toBe(true);
+    }, 4000);
+  });
+
   it('signs out from the bar and opens the sign-in form', async () => {
     const backend = new FakeBackend().on('GET', '/me', me({ rights: [] })).on('POST', '/auth/logout', { next: 'signedOut' });
     withFetch(backend);

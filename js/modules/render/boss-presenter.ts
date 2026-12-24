@@ -1,13 +1,14 @@
 /**
- * The boss layer: bosses, the Cosmic Horror's eyes and the wrecks of
- * defeated bosses. In Modern the glow, the transition ring and the wrecks
- * belong to the SVG layer (`modern-effects-layer.ts`), not to the canvas.
+ * The boss layer: bosses, the wrecks of defeated bosses and, over them, the
+ * Cosmic Horror's eyes. In Modern the glow and the transition ring belong to
+ * the SVG layer (`modern-effects-layer.ts`), and the bosses and wrecks to
+ * `modern-object-layer.ts` once its art is there.
  */
 import { bossDef } from '../config/game-config.ts';
 import { turnToward, wrapAngle } from '../core/math.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { BossState, EntityId, World } from '../world/types.ts';
-import type { Effects } from './effects.ts';
+import type { Effects, Wreck } from './effects.ts';
 import { drawBossEye, drawBossSpiral } from './futuristic-boss-art.ts';
 import { dot, type DrawFrame, type Presenter } from './presenter.ts';
 import { withAlpha } from './ship-module-painter.ts';
@@ -42,6 +43,18 @@ export function bossDrawPos(world: World, b: BossState, p: Vec2, reducedMotion: 
   const e = 1 - (1 - t) ** 3;
   const startY = -b.def.size;
   return { x: p.x + Math.sin(t * Math.PI) * 60, y: startY + (p.y - startY) * e };
+}
+
+/** How a wreck tumbles now: it shrinks, shakes, turns ever faster and flashes white. */
+export function wreckPose(w: Wreck, color: string, reducedMotion: boolean): { at: Vec2; size: number; angle: number; color: string; opacity: number } {
+  const t = w.age / w.duration;
+  return {
+    at: { x: w.x + (reducedMotion ? 0 : (Math.random() - 0.5) * 6 * t), y: w.y },
+    size: w.size * (1 - 0.6 * t * t),
+    angle: reducedMotion ? 0 : w.age * w.age * 4,
+    color: Math.floor(w.age * 5) % 2 === 0 ? '#ffffff' : color,
+    opacity: 1 - t * 0.5,
+  };
 }
 
 /** The colour of a boss now. */
@@ -91,7 +104,7 @@ export class BossPresenter implements Presenter {
 
   draw(f: DrawFrame, world: World): void {
     this.#bosses(f, world);
-    if (this.#sprites.style !== 'modern') this.#wrecks(f, world);
+    if (!this.#inPage()) this.#wrecks(f, world);
   }
 
   #bosses(f: DrawFrame, world: World): void {
@@ -132,28 +145,38 @@ export class BossPresenter implements Presenter {
       }
       ctx.restore();
     }
-    for (const eye of world.eyes) {
-      if (eye.dead || (this.#sprites.style === 'futuristic' && drawBossEye(ctx, this.#sprites, eye.pos))) continue;
-      dot(ctx, eye.pos, 16, '#ffffff');
-      dot(ctx, eye.pos, 7, '#c77dff');
-    }
   }
 
   #wrecks(f: DrawFrame, world: World): void {
     const ctx = f.ctx;
     for (const w of this.#effects.wrecks) {
       const def = bossDef(world.config, w.boss);
-      const t = w.age / w.duration;
-      const size = w.size * (1 - 0.6 * t * t);
-      const hot = Math.floor(w.age * 5) % 2 === 0;
-      const sprite = this.#sprites.get(def.sprite, hot ? '#ffffff' : def.color, size);
+      const pose = wreckPose(w, def.color, f.reducedMotion);
+      const sprite = this.#sprites.get(def.sprite, pose.color, pose.size);
       ctx.save();
-      ctx.translate(w.x + (f.reducedMotion ? 0 : (Math.random() - 0.5) * 6 * t), w.y);
-      ctx.rotate(f.reducedMotion ? 0 : w.age * w.age * 4);
-      ctx.globalAlpha = 1 - t * 0.5;
-      if (sprite !== null) ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
-      else dot(ctx, { x: 0, y: 0 }, size / 2, def.color);
+      ctx.translate(pose.at.x, pose.at.y);
+      ctx.rotate(pose.angle);
+      ctx.globalAlpha = pose.opacity;
+      if (sprite !== null) ctx.drawImage(sprite, -pose.size / 2, -pose.size / 2, pose.size, pose.size);
+      else dot(ctx, { x: 0, y: 0 }, pose.size / 2, def.color);
       ctx.restore();
+    }
+  }
+}
+
+/** The eyes of the Cosmic Horror, over the boss itself. */
+export class EyePresenter implements Presenter {
+  readonly #sprites: SpriteCache;
+
+  constructor(sprites: SpriteCache) {
+    this.#sprites = sprites;
+  }
+
+  draw(f: DrawFrame, world: World): void {
+    for (const eye of world.eyes) {
+      if (eye.dead || (this.#sprites.style === 'futuristic' && drawBossEye(f.ctx, this.#sprites, eye.pos))) continue;
+      dot(f.ctx, eye.pos, 16, '#ffffff');
+      dot(f.ctx, eye.pos, 7, '#c77dff');
     }
   }
 }

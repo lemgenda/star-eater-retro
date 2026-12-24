@@ -36,6 +36,43 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.68.0] - 2026-12-24
+
+#### Features & Architecture (v0.68.0)
+
+- **[FEAT] Modern Objects Are SVG Pictures in the Page**
+  (`js/modules/render/modern-object-layer.ts`,
+  `js/modules/render/modern-object-art.ts`)
+  - **Mechanism**: in Modern, collectables, enemies, bosses and boss wrecks are
+    `img` elements with coloured SVG, moved by their CSS transform. They lie
+    between two canvases: hazards, glows and cues below, fire and the ship
+    above. Until the art is loaded the canvas draws them as before.
+  - **Control Planes**: `Renderer` loads the layer when Modern is first shown;
+    `wreckPose()` in `js/modules/render/boss-presenter.ts` is shared with the
+    canvas styles.
+  - **Invariants & Config**: the look is unchanged, and so are the purple wave
+    and the boss glow. No canvas becomes a raster picture any more
+    (`toDataURL()` is gone). Sizes, colours and opacity are written only when
+    they change, and the layer has strict containment: without both, a crowded
+    scene was clearly slower. Retro and Futuristic draw as before.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Staff Tools Load When Opened** (`js/modules/ui/account-bar.ts`)
+  - **Mechanism**: the staff panel and its client are their own file, fetched at
+    the first click on the Staff tools button.
+  - **Control Planes**: `AccountBar`; a failed load is logged as
+    `staff.openRejected` and tried again at the next click.
+  - **Invariants & Config**: makes the main script of a build with accounts
+    smaller; it is still over 500 kB, where the build warns.
+  - **Status**: `ACTIVE`
+
+#### System Boundaries (v0.68.0)
+
+- **[BOUNDARY] Modern Fire, Ship and Glows Stay on the Canvas**
+  - **Limitation**: projectiles, beams, the ship, explosions and the soft glows
+    of collectables are still drawn on the canvas in Modern.
+  - **Enforcement**: listed as open in `docs/implementation-plan.md`, Phase 3.
+
 ### [v0.67.0] - 2026-12-24
 
 #### Features & Architecture (v0.67.0)

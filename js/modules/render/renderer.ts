@@ -3,6 +3,8 @@
  * presenters back to front (guide 8.13, spec 20.1): arena (hazards,
  * telegraphs, radar), blasts (explosion art), entities (collectables, enemies), bosses, fire
  * (projectiles, player weapons), player, overlay (effects, cues, tints).
+ * In Modern the collectables, enemies, bosses and wrecks are page elements
+ * between two canvases (`modern-object-layer.ts`).
  * Rendering only reads the world; a presentation style changes the art a
  * presenter draws, never what the simulation does.
  *
@@ -12,18 +14,19 @@
  * whole steps (`PIXEL_ANIMATION_FPS`); positions still follow the world.
  */
 import { PIXEL_ANIMATION_FPS, pixelGridOf } from '../../../shared/visual-styles.ts';
+import { detach } from '../core/detach.ts';
 import { lerp } from '../core/math.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { fliesSanta, type ShipLook } from '../accounts/ship-look.ts';
 import type { Body, World } from '../world/types.ts';
 import { ArenaPresenter, drawGrid } from './arena-presenter.ts';
 import { BlastPresenter } from './blast-presenter.ts';
-import { BossPresenter } from './boss-presenter.ts';
+import { BossPresenter, EyePresenter } from './boss-presenter.ts';
 import type { Effects } from './effects.ts';
 import { EntityPresenter } from './entity-presenter.ts';
 import { FirePresenter } from './fire-presenter.ts';
 import { ModernEffectsLayer } from './modern-effects-layer.ts';
-import { ModernObjectLayer } from './modern-object-layer.ts';
+import type { ModernObjectLayer } from './modern-object-layer.ts';
 import { OverlayPresenter } from './overlay-presenter.ts';
 import { PlayerPresenter } from './player-presenter.ts';
 import { RetroHudLayer } from './retro-hud-layer.ts';
@@ -52,7 +55,9 @@ export class Renderer {
   /** What lies under the objects, and what lies over them. */
   readonly #back: readonly Presenter[];
   readonly #front: readonly Presenter[];
-  readonly #objects: ModernObjectLayer;
+  /** Modern's objects in the page; null until they are loaded, and the canvas draws them so long. */
+  #objects: ModernObjectLayer | null = null;
+  #askedObjects = false;
   /** Modern's canvas under the object layer. */
   readonly #under: { readonly canvas: HTMLCanvasElement; readonly ctx: CanvasRenderingContext2D };
   /** The pixel-grid buffer, made on first use by a pixel-art style. */
@@ -79,7 +84,7 @@ export class Renderer {
     const retroHud = new RetroHudLayer(game);
     this.#retroHud = retroHud;
     try {
-      this.#modernEffects = new ModernEffectsLayer(canvas, sprites, look);
+      this.#modernEffects = new ModernEffectsLayer(canvas, look);
     } catch (error) {
       retroHud.dispose();
       throw error;
@@ -89,8 +94,7 @@ export class Renderer {
       return sprites.style === 'futuristic' ? { ...current, hull: '#e8edf2', decal: null } : current;
     };
     this.#under = underCanvas(canvas);
-    this.#objects = new ModernObjectLayer(canvas);
-    const inPage = (): boolean => sprites.style === 'modern' && this.#objects.ready();
+    const inPage = (): boolean => sprites.style === 'modern' && this.#objects !== null;
     this.#back = [
       new ArenaPresenter(sprites, () => fliesSanta(look(), sprites.style)),
       // Below everything that can hurt the player, so smoke never hides it.
@@ -99,6 +103,7 @@ export class Renderer {
       new BossPresenter(sprites, effects, inPage),
     ];
     this.#front = [
+      new EyePresenter(sprites),
       new FirePresenter(sprites, renderLook),
       new PlayerPresenter(sprites, renderLook),
       new OverlayPresenter(effects, () => sprites.style === 'modern'),
@@ -133,7 +138,7 @@ export class Renderer {
     this.#disposed = true;
     this.#observer.disconnect();
     this.#modernEffects.dispose();
-    this.#objects.dispose();
+    this.#objects?.dispose();
     this.#under.canvas.remove();
     this.#retroHud.dispose();
   }
@@ -170,7 +175,8 @@ export class Renderer {
       target.setTransform(1 / grid, 0, 0, 1 / grid, Math.round(sx / grid), Math.round(sy / grid));
     }
     const at = (b: Body): Vec2 => ({ x: lerp(b.prev.x, b.pos.x, alpha), y: lerp(b.prev.y, b.pos.y, alpha) });
-    const layered = world !== null && this.#sprites.style === 'modern' && this.#objects.ready();
+    const objects = world !== null && this.#sprites.style === 'modern' ? this.#modernObjects() : null;
+    const layered = world !== null && objects !== null;
     this.#under.canvas.hidden = !layered;
     if (layered) {
       const under = this.#under.ctx;
@@ -179,10 +185,10 @@ export class Renderer {
       under.setTransform(s, 0, 0, s, ox + sx * s, oy + sy * s);
       const frame = this.#scene(under, target, world, at, frameDt, w, h, grid);
       const css = this.#cssScale;
-      if (frame !== null) this.#objects.render(frame, world, { scale: s * css, x: (ox + sx * s) * css, y: (oy + sy * s) * css });
+      if (frame !== null) objects.render(frame, world, this.#effects.wrecks, { scale: s * css, x: (ox + sx * s) * css, y: (oy + sy * s) * css });
     } else {
       this.#scene(target, target, world, at, frameDt, w, h, grid);
-      this.#objects.clear();
+      this.#objects?.clear();
     }
     if (buffer !== null) {
       ctx.imageSmoothingEnabled = false;
@@ -190,6 +196,20 @@ export class Renderer {
     }
     this.#modernEffects.render(this.#sprites.style === 'modern' ? world : null, this.#effects, w, h, this.#time, this.reducedMotion, { at, shake: { x: sx, y: sy } });
     this.#retroHud.render(this.#sprites.style === 'retro' ? { time: this.#time, reducedMotion: this.reducedMotion } : null);
+  }
+
+  /** The layer of page elements; the first call loads it. */
+  #modernObjects(): ModernObjectLayer | null {
+    if (!this.#askedObjects) {
+      this.#askedObjects = true;
+      detach(this.#loadObjects(), 'modernObjects.loadRejected');
+    }
+    return this.#objects;
+  }
+
+  async #loadObjects(): Promise<void> {
+    const { ModernObjectLayer: Layer } = await import('./modern-object-layer.ts');
+    if (!this.#disposed) this.#objects = new Layer(this.#canvas);
   }
 
   /** Draws the world, its lower half into `under`; the two are the same canvas unless page elements lie between them. */

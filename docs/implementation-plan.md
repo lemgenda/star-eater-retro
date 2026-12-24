@@ -118,19 +118,30 @@ reason.
 
 ### Phase 3. Modern in SVG and CSS
 
-The contract asks for SVG or CSS objects and HTML/CSS effects. Projectiles and
-collectables have SVG icons since v0.60.0 but are drawn into the canvas.
+The contract asks for SVG or CSS objects and HTML/CSS effects. Collectables,
+enemies, bosses and wrecks are SVG pictures in the page since v0.68.0;
+projectiles have SVG icons since v0.60.0 but are drawn into the canvas.
 
-- [ ] Measure how many moving SVG or CSS objects the game can show at 60 frames
-      a second, before the renderer is changed.
+- [x] Measure how many moving SVG or CSS objects the game can show at 60 frames
+      a second, before the renderer is changed (Intel UHD 630, 1280 x 720): up
+      to 120 coloured SVG pictures moved by a transform (58 to 60), 200 at 51
+      to 57. SVG elements in the page: 100 at 19 to 29. The game itself showed
+      up to 34 objects at once in level 74.
+- [x] Measure the change itself, old canvas against new layer, on the same
+      computer under load from other programs: 34 objects, 45 and 54 against 53
+      and 60 frames a second; 60 objects, 27 and 60 against 50 and 55. The page
+      needs up to twice the processor time at 60 objects, so measure again
+      before fire moves into the page too.
 - [ ] Ship modules, with ten steps each.
-- [ ] Enemies and bosses.
-- [ ] Projectiles, collectables and beams.
+- [x] Enemies and bosses (v0.68.0).
+- [x] Collectables (v0.68.0); their soft glow is still on the canvas.
+- [ ] Projectiles and beams.
 - [ ] Remaining effects, including explosions.
-- [ ] Boss wrecks without the raster picture that `modern-effects-layer.ts`
-      makes with `toDataURL()`.
+- [x] Boss wrecks without the raster picture that `modern-effects-layer.ts`
+      made with `toDataURL()` (v0.68.0).
 - [ ] Achievement badges.
-- [ ] A test that no Modern image outside the approved background is loaded.
+- [x] A test that no Modern image outside the approved background is loaded
+      (`tests/dom/modern-object-layer.test.ts`).
 - [ ] Keep the purple wave and the boss glow exactly as they are.
 
 **Done when** Modern meets the contract, or the owner accepts a listed
@@ -181,7 +192,7 @@ Automated tests exist for most of this; the look on screen is not checked.
 - [x] Public files identical to the build, and headers checked, on 2026-12-23.
 - [ ] First load against repeat load, measured.
 - [ ] Recovery after a failed request.
-- [ ] The main script of a build with accounts is 547 kB, over the 500 kB at
+- [ ] The main script of a build with accounts is 541 kB, over the 500 kB at
       which the build warns: load the account dialogs or one language on demand.
 - [ ] Decide whether hashed sounds are cached as long as the other files.
 - [ ] Web host fetches new builds by itself (its cron job, `hosting-lemgenda.md`,

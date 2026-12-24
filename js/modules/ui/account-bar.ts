@@ -7,7 +7,6 @@ import type { Me, Profile } from '../../../shared/accounts-contract.ts';
 import type { Locale } from '../../../shared/locales.ts';
 import { AccountsApi } from '../accounts/accounts-api.ts';
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
-import { StaffApi } from '../accounts/staff-api.ts';
 import { AccountsError, type ApiTransport } from '../accounts/api-transport.ts';
 import { takeAuthLink } from '../accounts/auth-link.ts';
 import { errorContext, logger } from '../core/logger.ts';
@@ -17,7 +16,7 @@ import { HangarForm } from './hangar-form.ts';
 import { ProfileDialog } from './profile-dialog.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
-import { StaffPanel } from './staff-panel.ts';
+import type { StaffPanel } from './staff-panel.ts';
 import { StatsPanel } from './stats-panel.ts';
 import { StatsApi } from '../accounts/stats-api.ts';
 import { detach } from '../core/detach.ts';
@@ -32,7 +31,8 @@ export class AccountBar {
   readonly #hangarButton = byId('intro-hangar', HTMLButtonElement);
   readonly #staffButton = byId('intro-staff', HTMLButtonElement);
   readonly #api: AccountsApi;
-  readonly #staff: StaffPanel;
+  readonly #modals: ModalController;
+  #staff: Promise<StaffPanel> | null = null;
   readonly #onChange: (me: Me | null) => void;
   readonly #onProfile: (profile: Profile | null) => void;
   readonly #dialogs: AuthDialogs;
@@ -66,7 +66,7 @@ export class AccountBar {
       onProfile(profile);
     };
     this.#hangar.onSaved = this.#onProfile;
-    this.#staff = new StaffPanel(new StaffApi(this.#api.transport, this.#api.prover), modals);
+    this.#modals = modals;
     const stats = new StatsPanel(new StatsApi(this.#api.transport));
     this.#dialogs = new AuthDialogs({
       api: this.#api,
@@ -111,7 +111,7 @@ export class AccountBar {
       detach(this.#profile.open(), 'profile.openRejected');
     });
     this.#staffButton.addEventListener('click', () => {
-      if (this.#me !== null) detach(this.#staff.open(this.#me), 'staff.openRejected');
+      if (this.#me !== null) detach(this.#openStaff(this.#me), 'staff.openRejected');
     });
     // Keep Sign up and Sign in available while the initial session lookup is in flight.
     this.#register.hidden = false;
@@ -183,6 +183,24 @@ export class AccountBar {
       this.#onChange(me);
       detach(this.#loadProfile(me), 'accounts.profileRejected');
     }
+  }
+
+  /** The staff tools are their own file: few players ever open them. A failed load can be tried again. */
+  async #openStaff(me: Me): Promise<void> {
+    this.#staff ??= this.#loadStaff();
+    let panel: StaffPanel;
+    try {
+      panel = await this.#staff;
+    } catch (error) {
+      this.#staff = null;
+      throw error;
+    }
+    await panel.open(me);
+  }
+
+  async #loadStaff(): Promise<StaffPanel> {
+    const [{ StaffPanel: Panel }, { StaffApi }] = await Promise.all([import('./staff-panel.ts'), import('../accounts/staff-api.ts')]);
+    return new Panel(new StaffApi(this.#api.transport, this.#api.prover), this.#modals);
   }
 
   async #loadProfile(me: Me | null): Promise<void> {

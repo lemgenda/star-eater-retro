@@ -15,6 +15,10 @@ const ART: ReadonlyMap<string, string> = new Map([
 /** Every fill but `none` and the dark rim of the tokens takes the colour of the object. */
 const BODY_FILL = /fill="(?!none|#10131f)[^"]*"/gu;
 
+/** One-colour art without any fill would be black: it takes the colour from its root. */
+const coloured = (svg: string, color: string): string =>
+  svg.includes('fill="') ? svg.replace(BODY_FILL, `fill="${color}"`) : svg.replace('<svg ', `<svg fill="${color}" `);
+
 const urls = new Map<string, string>();
 
 /** URL of the picture `id` in `color`; null for an id without vector art. */
@@ -24,7 +28,7 @@ export function objectPicture(id: string, color: string): string | null {
   if (hit !== undefined) return hit;
   const svg = ART.get(id);
   if (svg === undefined) return null;
-  const url = `data:image/svg+xml,${encodeURIComponent(svg.replace(BODY_FILL, `fill="${color}"`))}`;
+  const url = `data:image/svg+xml,${encodeURIComponent(coloured(svg, color))}`;
   urls.set(key, url);
   return url;
 }

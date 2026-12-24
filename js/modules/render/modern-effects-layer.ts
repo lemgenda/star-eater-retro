@@ -3,7 +3,6 @@
  * the only painter of these effects in Modern, in solid colours without
  * gradients; Retro and Futuristic paint them on the canvas.
  */
-import { bossDef } from '../config/game-config.ts';
 import { drawnWeapons, type ShipLook } from '../accounts/ship-look.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { Body, World } from '../world/types.ts';
@@ -12,7 +11,6 @@ import { bossDrawPos } from './boss-presenter.ts';
 import { COLLECTABLE_COLORS } from './collectable-painter.ts';
 import type { Effects } from './effects.ts';
 import { ION_COLOUR, withAlpha } from './ship-module-painter.ts';
-import type { SpriteCache } from './sprite-cache.ts';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 /** How far the Purple Star wave's band trails behind its front, in arena pixels. */
@@ -32,16 +30,13 @@ export class ModernEffectsLayer {
   readonly #host: HTMLDivElement;
   readonly #svg: SVGSVGElement;
   readonly #doc: Document;
-  readonly #sprites: SpriteCache;
   readonly #look: () => ShipLook;
-  readonly #wreckImages = new Map<string, string>();
   #disposed = false;
 
-  constructor(canvas: HTMLCanvasElement, sprites: SpriteCache, look: () => ShipLook) {
+  constructor(canvas: HTMLCanvasElement, look: () => ShipLook) {
     const parent = canvas.parentElement;
     if (parent === null) throw new Error('Arena canvas needs a parent element');
     this.#doc = canvas.ownerDocument;
-    this.#sprites = sprites;
     this.#look = look;
     this.#host = this.#doc.createElement('div');
     this.#host.className = 'modern-effects-layer';
@@ -57,7 +52,6 @@ export class ModernEffectsLayer {
     if (this.#disposed) return;
     this.#disposed = true;
     this.#svg.replaceChildren();
-    this.#wreckImages.clear();
     this.#host.remove();
   }
 
@@ -92,31 +86,6 @@ export class ModernEffectsLayer {
       if (boss.transition > 0) ring(boss.def.size * 0.6, '#fff', 4, 1);
     }
 
-    for (const wreck of fx.wrecks) {
-      const def = bossDef(world.config, wreck.boss);
-      const progress = wreck.age / wreck.duration;
-      const size = wreck.size * (1 - 0.6 * progress * progress);
-      const x = wreck.x + (reducedMotion ? 0 : (Math.random() - 0.5) * 6 * progress);
-      const opacity = String(1 - progress * 0.5);
-      const color = Math.floor(wreck.age * 5) % 2 === 0 ? '#fff' : def.color;
-      const key = `${this.#sprites.style}:${def.sprite}:${color}:${Math.max(4, Math.round(size))}`;
-      let href = this.#wreckImages.get(key);
-      if (href === undefined) {
-        const sprite = this.#sprites.get(def.sprite, color, size);
-        href = sprite?.toDataURL() ?? '';
-        if (href !== '') this.#wreckImages.set(key, href);
-      }
-      if (href === '') add('circle', { cx: String(x), cy: String(wreck.y), r: String(size / 2), fill: def.color, opacity });
-      else add('image', {
-        href,
-        x: String(x - size / 2),
-        y: String(wreck.y - size / 2),
-        width: String(size),
-        height: String(size),
-        opacity,
-        transform: reducedMotion ? '' : `rotate(${wreck.age * wreck.age * 4 * 180 / Math.PI} ${x} ${wreck.y})`,
-      });
-    }
     for (const wave of world.purpleWaves) {
       const fade = 1 - wave.radius / wave.maxRadius;
       // The front is where the wave hits, so the band ends there and trails inward.
