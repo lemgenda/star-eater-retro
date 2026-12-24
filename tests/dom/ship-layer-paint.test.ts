@@ -18,6 +18,7 @@ import { BEAM_CORE, SHIELD_RIM, SHOT_CORE, WEAPON_COLOUR, retroHull, withAlpha }
 import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 import type { World } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
+import { STANDARD_WEAPONS } from '../helpers/ship-look.ts';
 
 /** A sprite cache that always has the sprite, logging each request into the shared log. */
 class LoggedSprites extends SpriteCache {
@@ -60,7 +61,7 @@ function loggingContext(log: string[]): CanvasRenderingContext2D {
   return proxy as CanvasRenderingContext2D;
 }
 
-const LOOK: ShipLook = { hull: '#dcc300', decal: '#ff2299', futuristicDesign: 'white' };
+const LOOK: ShipLook = { hull: '#dcc300', decal: '#ff2299', futuristicDesign: 'white', ...STANDARD_WEAPONS };
 
 function armedEndless(): World {
   const w = newWorld({ mode: 'endless', startLevel: campaignEnd(config()) + 1 });
@@ -139,7 +140,7 @@ describe('ship layers on the canvas', () => {
   });
 
   it('falls back to the weapons own colours without a decal', () => {
-    const log = paint(armedEndless(), { hull: LOOK.hull, decal: null, futuristicDesign: 'white' });
+    const log = paint(armedEndless(), { hull: LOOK.hull, decal: null, futuristicDesign: 'white', ...STANDARD_WEAPONS });
     expect(log).toContain(`fillStyle ${WEAPON_COLOUR.blaster}`);
     expect(log).toContain(`fillStyle ${WEAPON_COLOUR.beam}`);
     expect(log.some((c) => c.startsWith('sprite player-decal'))).toBe(false);
@@ -149,7 +150,7 @@ describe('ship layers on the canvas', () => {
     const w = armedEndless();
     w.powers.shield.status = 'active';
     w.powers.shield.remaining = 5;
-    const log = paint(w, { hull: '#030414', decal: null, futuristicDesign: 'white' });
+    const log = paint(w, { hull: '#030414', decal: null, futuristicDesign: 'white', ...STANDARD_WEAPONS });
     const decal = log.lastIndexOf('sprite player-avatar #030414');
     const glow = log.indexOf('strokeStyle #030414');
     const rim = log.indexOf(`strokeStyle ${SHIELD_RIM}`);
@@ -199,7 +200,7 @@ describe('player shots and beams (D-15)', () => {
   });
 
   it('keeps todays orange and magenta without a decal', () => {
-    const log = fire({ hull: LOOK.hull, decal: null, futuristicDesign: 'white' });
+    const log = fire({ hull: LOOK.hull, decal: null, futuristicDesign: 'white', ...STANDARD_WEAPONS });
     expect(log).toContain(`strokeStyle ${withAlpha(WEAPON_COLOUR.blaster, 0.85)}`);
     expect(log).toContain(`strokeStyle ${withAlpha(WEAPON_COLOUR.beam, 0.9)}`);
   });

@@ -2,7 +2,7 @@
 
 Stage 0 of `docs/modular-ship-prompt-pack.md`, taken on 2026-12-13 at
 v0.38.2, and kept current since. The manifest below is the current
-inventory snapshot (updated 2026-12-23).
+inventory snapshot (updated 2026-12-24).
 
 ## Files
 
@@ -32,7 +32,7 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-658 files, 35.82 MiB (files under `assets/`, which the game and the sandbox
+675 files, 33.27 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -46,7 +46,7 @@ share).
 | Enemy Weapons | 15 | |
 | Explosions and Impacts | 6 | |
 | Fonts | 9 | |
-| HUD and Gameplay UI | 189 | |
+| HUD and Gameplay UI | 205 | |
 | Menus and Modals | 42 | |
 | Player Ship | 21 | |
 | Player Weapons | 13 | |
@@ -55,15 +55,15 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 265 | |
-| unused | 2 | |
-| referenced | 98 | |
+| active | 423 | |
+| unused | 14 | |
+| referenced | 53 | |
 | duplicate | 1 | |
-| needs_review | 292 | |
+| needs_review | 184 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 533 | |
+| Not recorded | 550 | |
 | OFL-1.1 | 9 | |
 | project-owned | 59 | |
 | CC-BY-4.0 | 57 | |
@@ -76,8 +76,8 @@ questions about a file:
   Modern and 25 Futuristic background tiles are.
 - **Integrated:** is it mapped to its intended place and state? `active` means
   yes; the 49 loaded tiles above are integrated too, without that status.
-  `referenced` means that a file names it; the 44 Futuristic button images are
-  named only by stylesheet classes that no control uses.
+  `referenced` means that a file names it; the 14 Futuristic button images with
+  that status belong to seven icons that no control uses yet.
 - **Reviewed:** `needs_review` means that the file's use, metadata or quality is
   still to be checked.
 - **Visually approved by the owner:** the manifest has no field for this and no
@@ -85,20 +85,20 @@ questions about a file:
   `docs/SHIP-ARCHITECTURE-HANDOVER.md`, Section 2, and in the completion
   checklist.
 
-The provenance register contains exactly 546 records: 75 audio files,
-32 badge SVGs, 296 Futuristic files, 125 Modern files (81 SVG, 42 WebP,
+The provenance register contains exactly 563 records: 75 audio files,
+32 badge SVGs, 307 Futuristic files, 131 Modern files (87 SVG, 42 WebP,
 1 CSS, 1 SCSS) and 18 Retro space objects. It records a SHA-256 for each
 file and the exact evidence limits. Thirteen Modern HUD SVGs, including the
 pause icon, have an embedded Font Awesome Free 7.1.0 notice and are recorded
-as CC-BY-4.0 with attribution. The other 533 records retain `license: null`
+as CC-BY-4.0 with attribution. The other 550 records retain `license: null`
 and `needs-licence`, which says that no licence is recorded, not where a file
 came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
-| owner-confirmed | 369 | 75 audio, 32 badges, 184 Futuristic, 78 Modern |
-| partially-verified | 13 | Modern HUD SVGs with a Font Awesome notice |
-| unverified | 164 | 162 images added on 2026-12-23, 2 Modern stylesheets |
+| owner-confirmed | 353 | 75 audio, 32 badges, 168 Futuristic, 78 Modern |
+| partially-verified | 28 | 13 HUD SVGs, 15 button icons (Iconify) |
+| unverified | 181 | 179 images of 2026-12-23 and 24, 2 Modern stylesheets |
 | verified | 0 | |
 
 A provenance status describes origin only. It does not establish copyright
@@ -119,16 +119,21 @@ tiles and space objects are WebP, an approved exception to the vector-only rule
 that covers no other Modern artwork. The full SVG/CSS-only world-renderer
 contract remains an open A1 task.
 
-`assets/images/styles/futuristic/` contains 296 files, including 44 icon
-button WebPs (22 normal and hover pairs), 72 single HUD elements, seven
+`assets/images/styles/futuristic/` contains 307 files, including 54 icon
+button WebPs (27 normal and hover pairs), 73 single HUD elements, seven
 game-mode icons, 18 space objects, backgrounds, boss/enemy art, player/Xmas
-ship art and VFX. Twenty-one boss/enemy sprites (five bosses and 16 enemy
-variants) are mapped to game-data logical IDs; six player/Xmas chassis
-sheets are loaded by production and sandbox. The single HUD elements, the
-mode icons and many VFX are not integrated yet, and no control uses the icon
-button classes yet. The five sheets in `hud/uncut/` are source art that no
-code loads. Other generic IDs (including projectiles and collectables) still
-fall back to base design SVGs.
+ship art and VFX. The registry maps 21 boss/enemy sprites, 23 collectables, four
+boss projectile and four enemy shot sheets, eight enemy beams and two explosion
+strips to logical
+IDs; six player/Xmas
+chassis sheets are loaded by production and sandbox. The HUD uses 39 HUD
+elements and one mode icon through `css/components/hud-futuristic.css` and
+`js/modules/ui/modern-hud-icons.ts`. The other HUD elements, six mode icons and
+43 VFX files are not integrated yet, 12 single-frame projectiles are replaced by
+the sheets, and no control uses the icon button
+classes. The five sheets in `hud/uncut/` are source art that no code loads. Any
+other logical ID falls back to its base design SVG, tinted as in the other
+styles.
 
 Every WebP in a style's `background/spawnable-objects/` folder joins the
 random background pick (`js/modules/ui/parallax.ts`). The icon stylesheets

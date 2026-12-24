@@ -19,6 +19,7 @@ export interface ProjectileSpec {
   angle: number;
   speed: number;
   fromBoss: boolean;
+  skin?: string;
   life?: number;
   turnRate?: number;
   split?: { after: number; count: number; speed: number };
@@ -49,6 +50,7 @@ export function spawnProjectile(world: World, spec: ProjectileSpec): ProjectileS
     kind: spec.kind,
     radius: projectileRadius(world, spec.kind),
     fromBoss: spec.fromBoss,
+    skin: spec.skin ?? null,
     pos: { ...spec.pos },
     prev: { ...spec.pos },
     vel: fromAngle(spec.angle, spec.speed),
@@ -68,6 +70,7 @@ export interface BeamSpec {
   kind: BeamKind;
   owner: number;
   ownerIsBoss: boolean;
+  skin?: string;
   origin: Vec2;
   angle: number;
   length: number;
@@ -86,6 +89,7 @@ export function spawnBeam(world: World, spec: BeamSpec): BeamState {
     kind: spec.kind,
     owner: spec.owner,
     ownerIsBoss: spec.ownerIsBoss,
+    skin: spec.skin ?? null,
     origin: { ...spec.origin },
     prevOrigin: { ...spec.origin },
     angle: spec.angle,

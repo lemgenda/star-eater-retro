@@ -11,6 +11,7 @@ record what was measured.
 | `upgrades-manifest.md` | Player upgrades and their logic, by mode          |
 | `spawns-manifest.md`   | Item spawns: logic, rarity, intervals, benefits   |
 | `systems-manifest.md`  | Levels, enemies, bosses, scoring, saves, measures |
+| `completion-report.md` | Milestones, evidence, blockers, readiness         |
 
 `modular-ship-handover.md` is the closing report of the modular ship prompt pack
 (Stages 0 to 13): what was built, measured and left open on 2026-12-14. It is a

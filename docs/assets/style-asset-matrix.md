@@ -7,7 +7,7 @@ signed off.
 
 ## Current implementation state
 
-Checked on 2026-12-23 (v0.54.2).
+Checked on 2026-12-24 (v0.56.0).
 
 - **Retro:** The game world uses a 2-unit pixel grid and canvas drawing for
   ships, shots, beams, exhaust, shields, aura and particles. Sprites come from
@@ -22,10 +22,10 @@ Checked on 2026-12-23 (v0.54.2).
   unresolved, and so is the raster boss image inside each wreck. The complete
   contract remains open.
 - **Futuristic:** Production and sandbox load the six 10×6 player/Xmas chassis
-  sheets. The registry maps five boss and 16 enemy WebP sprites to their logical
-  IDs. Generic projectiles and collectables still fall back to base SVGs. The
-  VFX, collectable and HUD images are present but not integrated
-  (`asset-usage-map.md`).
+  sheets. The registry maps five boss, 16 enemy and 23 collectable WebP sprites,
+  eight projectile sheets, eight enemy beams and two explosion strips to their
+  logical IDs. The game HUD and dialogs use prepared images;
+  the sandbox does not. The other VFX are not integrated (`asset-usage-map.md`).
 - **Backgrounds:** all three styles draw WebP tiles and space objects through
   `js/modules/ui/parallax.ts`. Being loaded is not a visual review or an owner
   approval.
@@ -66,9 +66,8 @@ with a prepared-image HUD, and code or CSS only for small transient effects.
   - Retro: canvas pixel art.
   - Modern: Iconify SVG or pure CSS is required; today base SVG files are drawn
     as canvas rasters.
-  - Futuristic: no nested generic replacements are mapped yet; base SVG
-    fallbacks remain. Separate player/enemy projectile VFX sheets are present
-    but not integrated.
+  - Futuristic: 23 collectables, four boss projectiles and all enemy shots use
+    prepared art. Player projectile VFX sheets are present but not integrated.
 
 - **Achievement badges**
   - Retro: retain the project-drawn pixel badges.
@@ -80,8 +79,9 @@ with a prepared-image HUD, and code or CSS only for small transient effects.
   - Retro: canvas-first HUD; production paints the values on canvas, the sandbox
     does not yet, and visual review is open.
   - Modern: HTML/CSS with Iconify SVG icons; no raster HUD images.
-  - Futuristic: 72 single WebP elements and seven mode icons are present but not
-    integrated. Five uncut sheets stay as source art.
+  - Futuristic: 35 HUD elements and one mode icon are integrated in the game;
+    owner review and the sandbox HUD are open. Five uncut sheets stay as source
+    art.
 
 - **Background**
   - Retro: the existing background is 24 WebP tiles and 18 space objects, shown
@@ -96,8 +96,9 @@ with a prepared-image HUD, and code or CSS only for small transient effects.
   - Modern: HTML/CSS effects; no image sheets or canvas painters. Five effects
     are painted in SVG in production, the rest on canvas. Only the purple wave
     and the boss glow are approved in SVG.
-  - Futuristic: 73 boss/enemy/player/explosion/beam/seasonal VFX images are
-    present but not integrated. Small transient CSS/code effects remain allowed.
+  - Futuristic: 43 boss/enemy/player/explosion/beam/seasonal VFX images are
+    present but not integrated; the projectile sheets, the enemy beams and the
+    fire and plasma explosions are. Small transient CSS/code effects remain allowed.
 
 - **Exhaust, shield and aura**
   - Retro: canvas pixel art.

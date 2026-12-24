@@ -6,6 +6,7 @@ import { collect } from '../collectables/collectable-effects.ts';
 import { isEnemyHarmful } from '../enemies/enemy-system.ts';
 import type { BeamState, HazardShape, System, World } from '../world/types.ts';
 import { damageBoss, isShielded, killEnemy, knockPlayer, ramBoss, resolvePlayerHit, shieldBlocks } from './damage.ts';
+import { hitProjectile } from './projectile-hit.ts';
 import { hitDamage, projectileDamageKind } from '../endless/endless-damage.ts';
 import { perkBonus } from '../endless/perks.ts';
 
@@ -56,12 +57,12 @@ function projectileContacts(world: World): void {
     const relativeEnd = { x: proj.pos.x - p.pos.x, y: proj.pos.y - p.pos.y };
     if (proj.dead || distPointSegment({ x: 0, y: 0 }, relativeStart, relativeEnd) > r + proj.radius) continue;
     if (shielded) {
-      proj.dead = true;
+      hitProjectile(world, proj);
       world.events.enqueue('player:absorbed', { source: 'projectile' });
       continue;
     }
     const outcome = resolvePlayerHit(world, 'projectile', null, hitDamage(world, projectileDamageKind(proj), 0));
-    if (outcome === 'lifeLost' || outcome === 'absorbed' || outcome === 'damaged') proj.dead = true;
+    if (outcome === 'lifeLost' || outcome === 'absorbed' || outcome === 'damaged') hitProjectile(world, proj);
   }
 }
 

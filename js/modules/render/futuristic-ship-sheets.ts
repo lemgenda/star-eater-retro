@@ -28,6 +28,9 @@ function imageUrl(name: string): string {
   return url;
 }
 
+/** The sheet of a design, for the hangar preview. */
+export const shipSheetUrl = (design: FuturisticShipDesign): string => imageUrl(filename(design));
+
 async function processSheet(name: string, keyThreshold: number): Promise<ProcessedSheet> {
   const image = new Image();
   image.decoding = 'async';

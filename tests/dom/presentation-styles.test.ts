@@ -8,7 +8,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { AssetRegistry, assetId, assetRegistry } from '../../js/modules/render/asset-registry.ts';
+import { assetId } from '../../js/modules/render/asset-id.ts';
+import { AssetRegistry, assetRegistry } from '../../js/modules/render/asset-registry.ts';
 import { Effects } from '../../js/modules/render/effects.ts';
 import { Renderer } from '../../js/modules/render/renderer.ts';
 import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
@@ -17,6 +18,7 @@ import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS } from '../../shared/visual-styl
 import { botInput } from '../helpers/bot.ts';
 import { installCanvas, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { newWorld, run } from '../helpers/world.ts';
+import { STANDARD_WEAPONS } from '../helpers/ship-look.ts';
 
 beforeEach(() => {
   loadIndexHtml();
@@ -33,7 +35,7 @@ const RENDER = join(ROOT, 'js', 'modules', 'render');
 describe('asset registry', () => {
   const registry = new AssetRegistry(
     { 'design/ship.svg': 'base-ship', 'design/enemy.svg': 'base-enemy' },
-    { retro: { 'styles/retro/ship.png': () => Promise.resolve('retro-ship') } },
+    { retro: () => Promise.resolve(new Map([['ship', 'retro-ship']])) },
   );
 
   it('names an asset by its file name without the extension', () => {
@@ -45,7 +47,7 @@ describe('asset registry', () => {
     const retro = await registry.resolve('retro');
     expect(retro.get('ship')).toBe('retro-ship');
     expect(retro.get('enemy')).toBe('base-enemy');
-    expect(registry.ownIds('retro')).toEqual(['ship']);
+    expect([...(await registry.own('retro')).keys()]).toEqual(['ship']);
   });
 
   it('gives a style without art of its own the base art for every asset', async () => {
@@ -54,29 +56,32 @@ describe('asset registry', () => {
       ['ship', 'base-ship'],
       ['enemy', 'base-enemy'],
     ]);
-    expect(registry.ownIds('futuristic')).toEqual([]);
-    expect(registry.ownIds('modern')).toEqual([]);
+    expect((await registry.own('futuristic')).size).toBe(0);
+    expect((await registry.own('modern')).size).toBe(0);
   });
 
   it('registers today art as the base, so every style can draw every sprite', async () => {
     const files = readdirSync(join(ROOT, 'assets', 'images', 'design')).filter((f) => f.endsWith('.svg'));
     expect([...assetRegistry.ids()].sort()).toEqual(files.map((f) => assetId(f)).sort());
     const resolved = await Promise.all(VISUAL_STYLE_IDS.map(async (style) => [style, await assetRegistry.resolve(style)] as const));
-    for (const [style, urls] of resolved) expect([...urls.keys()].sort(), style).toEqual([...assetRegistry.ids()].sort());
+    // A style may add ids the base art does not have; it may not lack one.
+    for (const [style, urls] of resolved) expect(assetRegistry.ids().filter((id) => !urls.has(id)), style).toEqual([]);
     // Loads every sprite module of every style: 1.2 s alone, up to 6.2 s under coverage on a loaded machine.
   }, 30_000);
 
-  it('keeps Retro on its procedural pixel renderer and treats nested Futuristic art as a separate asset family', () => {
+  it('keeps Retro on its procedural pixel renderer and treats nested Futuristic art as a separate asset family', async () => {
     const base = new Set(assetRegistry.ids());
     const drawn = [...base].filter((id) => !id.startsWith('achievement-'));
-    const retro = assetRegistry.ownIds('retro');
+    const retro = [...(await assetRegistry.own('retro')).keys()];
     expect(retro.filter((id) => !base.has(id)), 'retro stray ids').toEqual([]);
     // Retro no longer ships generic PNG sprites: its gameplay art is drawn procedurally on the pixel grid.
     expect(retro).toEqual([]);
 
-    // Nested boss/enemy WebP files are mapped onto the logical IDs consumed
-    // by data/*.json. Other nested VFX, chassis, background, HUD and extras
-    // assets remain separate from this generic registry.
+    // Nested boss, enemy and collectable WebP files are mapped onto the logical
+    // IDs consumed by data/*.json, eight projectile sheets onto shots, eight
+    // beams onto the ships that fire them and two explosion strips onto blasts.
+    // Other nested VFX, chassis, background and HUD assets remain separate
+    // from this generic registry.
     const futuristicRoot = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
     const nestedFiles = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
       const path = join(dir, entry.name);
@@ -86,15 +91,19 @@ describe('asset registry', () => {
     expect(futuristicFiles.length).toBeGreaterThan(0);
     const imageFiles = futuristicFiles.filter((path) => /\.(?:png|jpe?g|webp)$/iu.test(path));
     const sourceFiles = futuristicFiles.filter((path) => !/\.(?:png|jpe?g|webp)$/iu.test(path));
-    expect(imageFiles).toHaveLength(296);
+    expect(imageFiles).toHaveLength(307);
     expect(sourceFiles).toEqual([]);
-    const futuristic = assetRegistry.ownIds('futuristic');
-    const bossAndEnemyIds = drawn.filter((id) => id.startsWith('boss-') || id.startsWith('enemy-'));
-    expect([...futuristic].sort()).toEqual(bossAndEnemyIds.sort());
+    const futuristic = [...(await assetRegistry.own('futuristic')).keys()];
+    const objectIds = drawn.filter((id) => /^(?:boss|enemy|collectable)-/u.test(id));
+    const projectileIds = ['projectile-meteor', 'projectile-big-meteor', 'projectile-skull', 'projectile-missile'];
+    const colours = ['blue', 'pink', 'silver', 'teal'];
+    const fireIds = colours.flatMap((colour) => [`shot-${colour}`, `beam-enemy-beam-shooter-${colour}`, `beam-enemy-destroyer-${colour}`]);
+    const blastIds = ['blast-fire', 'blast-plasma'];
+    expect([...futuristic].sort()).toEqual([...objectIds, ...projectileIds, ...fireIds, ...blastIds].sort());
   });
 
   it('keeps Modern free of prepared raster sprites and resolves its objects to vector base art', async () => {
-    expect(assetRegistry.ownIds('modern')).toEqual([]);
+    expect((await assetRegistry.own('modern')).size).toBe(0);
     const modern = await assetRegistry.resolve('modern');
     expect([...modern.keys()].sort()).toEqual([...assetRegistry.ids()].sort());
     expect([...modern.values()].every((url) => url.endsWith('.svg'))).toBe(true);
@@ -126,13 +135,19 @@ describe('Futuristic sprite colour handling', () => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context);
     const registry = new AssetRegistry(
       { 'design/base.svg': 'base-url' },
-      { futuristic: { 'boss-biohazard-titan.webp': () => Promise.resolve('futuristic-boss-url') } },
+      { futuristic: () => Promise.resolve(new Map([['boss-biohazard-titan', 'futuristic-boss-url']])) },
     );
     const sprites = new SpriteCache(registry);
     await sprites.load('futuristic');
     expect(sprites.get('boss-biohazard-titan', '#20b2aa', 32)).not.toBeNull();
     expect(fillRect).not.toHaveBeenCalled();
     expect(context.globalCompositeOperation).toBe('source-over');
+
+    // The single-colour base art it falls back to is black or the wrong colour without the tint.
+    expect(sprites.get('base', '#ff6b6b', 32)).not.toBeNull();
+    expect(context.globalCompositeOperation).toBe('source-in');
+    expect(context.fillStyle).toBe('#ff6b6b');
+    expect(fillRect).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -150,7 +165,7 @@ describe('style independence', () => {
       const renderer = new Renderer(byId('arena', HTMLCanvasElement), sprites, new Effects(), () => ({
         hull: '#daa520',
         decal: '#ffffff',
-        futuristicDesign: 'white',
+        futuristicDesign: 'white', ...STANDARD_WEAPONS,
       }));
       for (let i = 0; i < 5; i++) renderer.render(world, 0.5, 1 / 60);
       renderer.dispose();

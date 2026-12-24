@@ -4,9 +4,12 @@
  */
 import type { BossId, CollectableKind } from '../config/schemas.ts';
 import type { EventBus } from '../core/event-bus.ts';
+import type { DrawnWeapons } from '../../../shared/weapon-loadout.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { GameEvents } from '../world/events.ts';
 import { COLLECTABLE_COLORS } from './collectable-painter.ts';
+import { artTurn, hitSize, projectileArt, type ProjectileArt } from './futuristic-projectile-art.ts';
+import { playerShotArt, SHOT_BODY } from './player-fire-art.ts';
 
 export interface Particle {
   x: number;
@@ -59,6 +62,22 @@ export interface Wreck {
   readonly duration: number;
 }
 
+/** An explosion, or the hit of a projectile with prepared art. */
+export type BlastKind = 'fire' | 'plasma' | ProjectileArt;
+
+/** An explosion for the styles that have prepared art for it (`blast-presenter.ts`). */
+export interface Blast {
+  readonly kind: BlastKind;
+  readonly x: number;
+  readonly y: number;
+  /** Width and height in arena units. */
+  readonly size: number;
+  /** Turn of the art, in radians. */
+  readonly angle: number;
+  life: number;
+  readonly max: number;
+}
+
 interface Scheduled {
   delay: number;
   readonly run: () => void;
@@ -68,12 +87,16 @@ const BLAST_COLORS = ['#fff6c8', '#ffd23f', '#ff8a1f', '#d6332a'] as const;
 /** Seconds a wreck tumbles before the final blast. */
 export const WRECK_TIME = 1.8;
 const DEBRIS_EVERY = 0.14;
+/** Width of an enemy's explosion, about the reach of its particles, and its seconds on screen. */
+const KILL_BLAST = { size: 120, time: 0.5 } as const;
+/** Seconds the four hit frames of a projectile take. */
+const HIT_TIME = 0.32;
 
 /**
  * Caps on live effects (Stage 12): past a cap the oldest give way, so a
  * busy screen never grows the per-frame work without bound.
  */
-export const EFFECT_CAPS = { particles: 600, rings: 48, popups: 32 } as const;
+export const EFFECT_CAPS = { particles: 600, rings: 48, popups: 32, blasts: 32 } as const;
 
 /** Drop the oldest entries so `list` keeps room for `adding` more within `cap`. */
 function makeRoom(list: unknown[], adding: number, cap: number): void {
@@ -87,6 +110,7 @@ export class Effects {
   readonly rings: ShockRing[] = [];
   readonly wrecks: Wreck[] = [];
   readonly flyers: Flyer[] = [];
+  readonly blasts: Blast[] = [];
   readonly #queue: Scheduled[] = [];
   shake = 0;
   hitTint = 0;
@@ -108,6 +132,11 @@ export class Effects {
   ring(at: Vec2, color: string, from: number, to: number, duration: number, width = 4): void {
     makeRoom(this.rings, 1, EFFECT_CAPS.rings);
     this.rings.push({ x: at.x, y: at.y, from, to, color, width, life: duration, max: duration });
+  }
+
+  blast(at: Vec2, kind: BlastKind, size: number, duration: number, angle = 0): void {
+    makeRoom(this.blasts, 1, EFFECT_CAPS.blasts);
+    this.blasts.push({ kind, x: at.x, y: at.y, size, angle, life: duration, max: duration });
   }
 
   popup(at: Vec2, text: string): void {
@@ -136,12 +165,14 @@ export class Effects {
         const spot = { x: at.x + Math.cos(a) * r, y: at.y + Math.sin(a) * r };
         const color = BLAST_COLORS[Math.floor(Math.random() * BLAST_COLORS.length)] ?? '#ffd23f';
         this.burst(spot, color, 10, 160, 5);
+        this.blast(spot, 'fire', size * 0.7, 0.45);
         this.ring(spot, color, 4, size * 0.35, 0.35, 3);
         this.shake = Math.max(this.shake, 0.25);
       });
     }
     this.after(WRECK_TIME, () => {
       this.flash = 1;
+      this.blast(at, 'fire', size * 3, 0.9);
       this.shake = 1;
       this.ring(at, '#ffffff', size * 0.2, size * 2.6, 0.7, 10);
       this.ring(at, '#ff8a1f', size * 0.1, size * 1.8, 1.0, 6);
@@ -180,6 +211,7 @@ export class Effects {
     }
     for (const r of this.rings) r.life -= dt;
     for (const f of this.flyers) f.life -= dt;
+    for (const b of this.blasts) b.life -= dt;
     for (const w of this.wrecks) w.age += dt;
     for (const job of this.#queue) job.delay -= dt;
     const due = this.#queue.filter((j) => j.delay <= 0);
@@ -198,6 +230,7 @@ export class Effects {
     alive(this.popups);
     alive(this.rings);
     alive(this.flyers);
+    alive(this.blasts);
     const wrecks = this.wrecks.filter((w) => w.age < w.duration);
     this.wrecks.length = 0;
     this.wrecks.push(...wrecks);
@@ -206,7 +239,8 @@ export class Effects {
     this.flash = Math.max(0, this.flash - dt * 2.5);
   }
 
-  connect(events: EventBus<GameEvents>, playerPos: () => Vec2): () => void {
+  /** `weapons` reads what the player's weapons show now, for muzzle sparks and shot hits. */
+  connect(events: EventBus<GameEvents>, playerPos: () => Vec2, weapons?: () => DrawnWeapons): () => void {
     const offs = [
       events.on('collectable:collected', (e) => {
         if (e.swept) {
@@ -219,7 +253,13 @@ export class Effects {
         if (e.score > 0) this.popup(e.pos, `+${e.score}`);
       }),
       events.on('weapon:fired', (e) => {
-        this.burst(e.pos, e.weapon === 'noseBeam' ? '#ff4fd8' : '#ffd23f', 3, 90, 2);
+        const now = weapons?.();
+        this.burst(e.pos, e.weapon === 'noseBeam' ? (now?.beams[0].colour ?? '#ff4fd8') : (now?.blaster.colour ?? '#ffd23f'), 3, 90, 2);
+      }),
+      events.on('shot:hit', (e) => {
+        if (weapons === undefined) return;
+        const art = playerShotArt(weapons().blaster.effect);
+        this.blast(e.pos, art, hitSize(art, SHOT_BODY), HIT_TIME, artTurn(e.heading));
       }),
       events.on('mastery:badge', (e) => {
         const at = playerPos();
@@ -232,8 +272,14 @@ export class Effects {
       events.on('shot:deflected', (e) => {
         this.burst(e.pos, '#cfe8ff', 5, 120, 2);
       }),
+      events.on('projectile:hit', (e) => {
+        const art = projectileArt(e);
+        if (art !== undefined) this.blast(e.pos, art, hitSize(art, e.radius), HIT_TIME, artTurn(e.heading));
+      }),
       events.on('enemy:killed', (e) => {
-        this.burst(e.pos, e.cause === 'purpleStar' ? '#e0aaff' : '#ff8844', 18, 180);
+        const purple = e.cause === 'purpleStar';
+        this.burst(e.pos, purple ? '#e0aaff' : '#ff8844', 18, 180);
+        this.blast(e.pos, purple ? 'plasma' : 'fire', KILL_BLAST.size, KILL_BLAST.time);
         this.popup(e.pos, `+${e.points}`);
       }),
       events.on('player:hit', () => {
@@ -262,6 +308,7 @@ export class Effects {
     this.rings.length = 0;
     this.wrecks.length = 0;
     this.flyers.length = 0;
+    this.blasts.length = 0;
     this.#queue.length = 0;
     this.shake = 0;
     this.hitTint = 0;

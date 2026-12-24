@@ -60,42 +60,42 @@
           <span class="hud-label" data-i18n="hud.score">Score</span>
           <output id="hud-score" class="hud-value" aria-live="off">0</output>
         </li>
-        <li class="hud-item">
+        <li class="hud-item" data-hud="level">
           <img src="assets/images/branding/hud-player-level.svg" data-hud-icon="hud-player-level.svg" alt="" width="20" height="20">
           <span class="hud-label" data-i18n="hud.level">Level</span>
           <output id="hud-level" class="hud-value" aria-live="off">1</output>
         </li>
-        <li class="hud-item" id="hud-lives-item">
+        <li class="hud-item" id="hud-lives-item" data-hud="lives">
           <img src="assets/images/branding/hud-player-life.svg" data-hud-icon="hud-player-life.svg" alt="" width="20" height="20">
           <span class="hud-label" data-i18n="hud.lives">Lives</span>
           <output id="hud-lives" class="hud-value" aria-live="off">3</output>
         </li>
-        <li class="hud-item" id="hud-shield-item" hidden>
+        <li class="hud-item" id="hud-shield-item" data-hud="pool" hidden>
           <img src="assets/images/branding/hud-player-shield.svg" data-hud-icon="hud-player-shield.svg" alt="" width="20" height="20">
           <label class="hud-label" for="hud-shield-meter" data-i18n="hud.shieldPool">Shield</label>
           <meter id="hud-shield-meter" class="hud-meter" data-pool="shield" min="0" max="100" value="100"></meter>
           <output id="hud-shield" class="hud-value" aria-live="off" for="hud-shield-meter">100 / 100</output>
         </li>
-        <li class="hud-item" id="hud-hull-item" hidden>
+        <li class="hud-item" id="hud-hull-item" data-hud="pool" hidden>
           <img src="assets/images/branding/hud-player-life.svg" data-hud-icon="hud-player-life.svg" alt="" width="20" height="20">
           <label class="hud-label" for="hud-hull-meter" data-i18n="hud.hull">Hull</label>
           <meter id="hud-hull-meter" class="hud-meter" data-pool="hull" min="0" max="100" value="100"></meter>
           <output id="hud-hull" class="hud-value" aria-live="off" for="hud-hull-meter">100 / 100</output>
         </li>
-        <li class="hud-item">
+        <li class="hud-item" id="hud-stars-item" data-hud="stars">
           <img src="assets/images/branding/hud-top-star.svg" data-hud-icon="hud-top-star.svg" alt="" width="20" height="20">
           <span class="hud-label" id="hud-stars-label" data-i18n="hud.stars">Stars</span>
           <output id="hud-stars" class="hud-value" aria-live="off">0 / 10</output>
         </li>
-        <li class="hud-item" id="hud-ammo-item" hidden>
+        <li class="hud-item" id="hud-ammo-item" data-hud="ammo" hidden>
           <img src="assets/images/branding/hud-player-ammo.svg" data-hud-icon="hud-player-ammo.svg" alt="" width="20" height="20">
           <span class="hud-label" data-i18n="hud.ammo">Ammo</span>
           <output id="hud-ammo" class="hud-value" aria-live="off">0 / 0</output>
         </li>
-        <li class="hud-item" id="hud-energy-item" hidden>
+        <li class="hud-item" id="hud-energy-item" data-hud="pool" hidden>
           <img src="assets/images/branding/hud-player-nose-beam.svg" data-hud-icon="hud-player-nose-beam.svg" alt="" width="20" height="20">
           <label class="hud-label" for="hud-energy-meter" data-i18n="hud.energy">Energy</label>
-          <meter id="hud-energy-meter" class="hud-meter" min="0" max="50" value="50"></meter>
+          <meter id="hud-energy-meter" class="hud-meter" data-pool="energy" min="0" max="50" value="50"></meter>
           <output id="hud-energy" class="hud-value" aria-live="off" for="hud-energy-meter">50 / 50</output>
         </li>
         <li class="hud-item" id="hud-combo-item" hidden>
@@ -115,25 +115,25 @@
           <span data-i18n="hud.starPower">Star Power</span>
           <span class="power-status"></span>
         </li>
-        <li class="power" id="power-radar" data-status="locked">
+        <li class="power" id="power-radar" data-hud="radar" data-status="locked">
           <img src="assets/images/branding/hud-player-radar.svg" data-hud-icon="hud-player-radar.svg" alt="" width="24" height="24">
           <span data-i18n="hud.radar">Radar</span>
           <span class="power-status"></span>
         </li>
-        <li class="power" id="power-shield" data-status="locked">
+        <li class="power" id="power-shield" data-hud="dial" data-status="locked">
           <img src="assets/images/branding/hud-player-shield.svg" data-hud-icon="hud-player-shield.svg" alt="" width="24" height="24">
           <span data-i18n="hud.shield">Shield</span>
           <span class="power-status"></span>
         </li>
-        <li class="power" id="power-ionPulse" data-status="locked">
+        <li class="power" id="power-ionPulse" data-hud="dial" data-dial="ion" data-status="locked">
           <img src="assets/images/branding/hud-player-ion-pulse.svg" data-hud-icon="hud-player-ion-pulse.svg" alt="" width="24" height="24">
           <span data-i18n="hud.ionPulse">Ion Pulse</span>
           <span class="power-status"></span>
         </li>
-        <li class="power" id="power-noseBeam" data-status="ready" hidden>
+        <li class="power" id="power-noseBeam" data-hud="dial" data-dial="beam" data-status="ready" hidden>
           <img src="assets/images/branding/hud-player-nose-beam.svg" data-hud-icon="hud-player-nose-beam.svg" alt="" width="24" height="24">
           <label for="hud-heat" data-i18n="hud.noseBeam">Nose Beam</label>
-          <meter id="hud-heat" class="hud-meter" min="0" max="1" value="0"></meter>
+          <meter id="hud-heat" class="hud-meter" data-pool="energy" min="0" max="1" value="0"></meter>
           <span class="power-status"></span>
         </li>
         <li class="power" id="power-endless" data-status="locked" hidden>
@@ -166,6 +166,7 @@
           <p class="notice-title" id="notice-title"></p>
           <p class="notice-text" id="notice-text"></p>
         </div>
+        <button type="button" class="button icon-action button-primary open-menu" id="open-menu" hidden data-icon="campaign"><span class="button-label" data-i18n="menu.open">Open the start screen</span></button>
         <div class="touch-controls" id="touch-controls">
           <div class="touch-stick" id="touch-stick" role="presentation">
             <div class="touch-knob" id="touch-knob"></div>
@@ -195,7 +196,7 @@
         <span aria-hidden="true">|</span>
         <a href="src/docs/game-spec.html" target="_blank" rel="noopener" data-i18n="footer.spec" data-i18n-href="link.spec">Game specification</a>
       </p>
-      <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0). Fonts: Press Start 2P and Exo 2 (SIL OFL 1.1).</p>
+      <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0), Material Design Icons (Apache 2.0). Fonts: Press Start 2P and Exo 2 (SIL OFL 1.1).</p>
     </footer>
 
     <dialog id="dlg-intro" class="modal" aria-labelledby="intro-title">
@@ -219,32 +220,33 @@
           <p class="account-bar intro-account-bar" id="intro-account-bar" hidden>
             <span id="intro-account" class="intro-account-label"></span>
           </p>
-          <button type="button" class="button button-small" id="intro-profile" hidden data-i18n="auth.profile">Profile</button>
-          <button type="button" class="button button-small" id="intro-hangar" data-i18n="intro.hangar">Hangar</button>
-          <button type="button" class="button button-small" id="intro-signin" hidden data-i18n="auth.signin">Sign in</button>
-          <button type="button" class="button button-small" id="intro-signout" hidden data-i18n="auth.signout">Sign out</button>
+          <button type="button" class="button icon-action" id="intro-profile" hidden data-icon="profile"><span class="button-label" data-i18n="auth.profile">Profile</span></button>
+          <button type="button" class="button icon-action" id="intro-hangar" data-icon="hangar"><span class="button-label" data-i18n="intro.hangar">Hangar</span></button>
+          <button type="button" class="button icon-action" id="intro-signin" hidden data-icon="log-in"><span class="button-label" data-i18n="auth.signin">Sign in</span></button>
+          <button type="button" class="button icon-action" id="intro-signout" hidden data-icon="log-out"><span class="button-label" data-i18n="auth.signout">Sign out</span></button>
         </div>
         <div class="intro-endless-actions">
-          <button type="submit" value="endless" class="button" id="intro-endless" hidden data-i18n="intro.endless">Start Endless</button>
-          <button type="button" class="button" id="intro-new-endless" hidden data-i18n="intro.newEndless">New Endless run</button>
+          <button type="submit" value="endless" class="button icon-action" id="intro-endless" hidden data-icon="survival"><span class="button-label" data-i18n="intro.endless">Start Endless</span></button>
+          <button type="button" class="button icon-action" id="intro-new-endless" hidden data-icon="reset"><span class="button-label" data-i18n="intro.newEndless">New Endless run</span></button>
         </div>
-        <button type="submit" value="campaign" class="button button-primary intro-campaign-button" id="intro-start" data-i18n="intro.start">Start campaign</button>
+        <button type="submit" value="campaign" class="button icon-action button-primary intro-campaign-button" id="intro-start" data-icon="campaign"><span class="button-label" data-i18n="intro.start">Start campaign</span></button>
         <div class="modal-actions" id="intro-saves" hidden>
-          <button type="submit" value="auto-campaign" class="button" id="intro-continue-campaign" hidden data-i18n="saves.continueCampaignShort">Continue campaign</button>
-          <button type="submit" value="auto-endless" class="button" id="intro-continue-endless" hidden data-i18n="saves.continueEndlessShort">Continue Endless</button>
-          <button type="button" class="button" id="intro-load" hidden data-i18n="slots.loadButton">Load game</button>
+          <button type="submit" value="auto-campaign" class="button icon-action" id="intro-continue-campaign" hidden data-icon="continue"><span class="button-label" data-i18n="saves.continueCampaignShort">Continue campaign</span></button>
+          <button type="submit" value="auto-endless" class="button icon-action" id="intro-continue-endless" hidden data-icon="continue"><span class="button-label" data-i18n="saves.continueEndlessShort">Continue Endless</span></button>
+          <button type="button" class="button icon-action" id="intro-load" hidden data-icon="load-game"><span class="button-label" data-i18n="slots.loadButton">Load game</span></button>
         </div>
         <p class="form-error" id="intro-saves-error" role="alert"></p>
         <div class="intro-tool-row">
-          <button type="button" class="button button-small" id="intro-settings" data-i18n="intro.settings">Settings</button>
-          <button type="button" class="button button-small" id="intro-staff" hidden data-i18n="staff.open">Staff tools</button>
+          <button type="button" class="button icon-action" id="intro-settings" data-icon="game-settings"><span class="button-label" data-i18n="intro.settings">Settings</span></button>
+          <button type="button" class="button icon-action" id="intro-staff" hidden data-icon="admin-settings"><span class="button-label" data-i18n="staff.open">Staff tools</span></button>
         </div>
         <div class="intro-reference-row">
-          <button type="button" class="button button-small" id="intro-rules" data-i18n="intro.rules">How to play</button>
-          <a class="button button-small" href="manual.html" target="_blank" rel="noopener" data-i18n="intro.manual" data-i18n-href="link.manual">Full manual</a>
-          <button type="button" class="button button-small" id="intro-scores" data-i18n="intro.scores">High scores</button>
+          <button type="button" class="button icon-action" id="intro-rules" data-icon="game-tips"><span class="button-label" data-i18n="intro.rules">How to play</span></button>
+          <a class="button icon-action" href="manual.html" target="_blank" rel="noopener" data-i18n-href="link.manual" data-icon="game-manual"><span class="button-label" data-i18n="intro.manual">Full manual</span></a>
+          <button type="button" class="button icon-action" id="intro-scores" data-icon="high-scores"><span class="button-label" data-i18n="intro.scores">High scores</span></button>
         </div>
       </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-new-run" class="modal" aria-labelledby="new-run-title" aria-describedby="new-run-body">
@@ -260,6 +262,7 @@
           <button type="submit" value="confirm" class="button" id="new-run-confirm" data-i18n="newRun.confirm">Start new run</button>
         </div>
       </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-pause" class="modal" aria-labelledby="pause-title">
@@ -267,12 +270,13 @@
         <h2 id="pause-title" data-i18n="pause.heading">Paused</h2>
         <p class="rotate-hint" data-i18n="pause.rotate">Turn your device sideways to keep playing.</p>
         <div class="modal-actions">
-          <button type="submit" value="resume" class="button button-primary" data-i18n="pause.resume">Resume</button>
-          <button type="button" class="button" id="pause-save" hidden data-i18n="slots.saveButton">Save game</button>
-          <button type="button" class="button" id="pause-settings" data-i18n="intro.settings">Settings</button>
-          <button type="submit" value="quit" class="button" data-i18n="pause.quit">Quit to title</button>
+          <button type="submit" value="resume" class="button icon-action button-primary" data-icon="resume"><span class="button-label" data-i18n="pause.resume">Resume</span></button>
+          <button type="button" class="button icon-action" id="pause-save" hidden data-icon="save-game"><span class="button-label" data-i18n="slots.saveButton">Save game</span></button>
+          <button type="button" class="button icon-action" id="pause-settings" data-icon="game-settings"><span class="button-label" data-i18n="intro.settings">Settings</span></button>
+          <button type="submit" value="quit" class="button icon-action" data-icon="finish-game"><span class="button-label" data-i18n="pause.quit">Quit to title</span></button>
         </div>
       </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-warp" class="modal" aria-labelledby="warp-title">
@@ -285,9 +289,9 @@
         <p class="form-error" id="warp-error" role="alert"></p>
         <div class="modal-actions">
           <button type="submit" value="warp" class="button button-primary" data-i18n="warp.go">Warp</button>
-          <button type="submit" value="cancel" class="button" formnovalidate data-i18n="warp.cancel">Cancel</button>
         </div>
       </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-over" class="modal modal-ending" aria-labelledby="over-title">
@@ -312,10 +316,11 @@
         <p id="over-note" class="ending-note" hidden></p>
         <p id="over-status" role="status"></p>
         <div class="modal-actions">
-          <button type="submit" value="continue" class="button button-primary" id="over-continue" hidden>Continue</button>
-          <button type="submit" value="finish" class="button" id="over-finish" data-i18n="over.again">Play again</button>
+          <button type="submit" value="continue" class="button icon-action button-primary" id="over-continue" hidden data-icon="continue"><span class="button-label">Continue</span></button>
+          <button type="submit" value="finish" class="button icon-action" id="over-finish" data-icon="replay"><span class="button-label" data-i18n="over.again">Play again</span></button>
         </div>
       </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-end" class="modal modal-ending" aria-labelledby="end-title">
@@ -337,10 +342,11 @@
         <p id="end-score"></p>
         <p id="end-status" role="status"></p>
         <div class="modal-actions">
-          <button type="submit" value="endless" class="button button-primary" data-i18n="end.endless">Continue into Endless</button>
-          <button type="submit" value="restart" class="button" data-i18n="end.restart">Restart campaign</button>
+          <button type="submit" value="endless" class="button icon-action button-primary" data-icon="survival"><span class="button-label" data-i18n="end.endless">Continue into Endless</span></button>
+          <button type="submit" value="restart" class="button icon-action" data-icon="replay"><span class="button-label" data-i18n="end.restart">Restart campaign</span></button>
         </div>
       </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-scores" class="modal modal-wide" aria-labelledby="scores-title">
@@ -357,22 +363,49 @@
           <p id="scores-status" role="status"></p>
           <div id="scores-tables"></div>
         </div>
-        <form method="dialog" class="modal-actions">
-          <button type="submit" class="button button-primary" data-i18n="settings.close">Close</button>
-        </form>
       </div>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-hangar" class="modal modal-wide" aria-labelledby="hangar-title">
-      <div class="modal-body">
+      <div class="modal-body" role="group" aria-labelledby="hangar-title" tabindex="0">
         <h2 id="hangar-title" data-i18n="hangar.heading">Hangar</h2>
+        <p class="note" id="hangar-signin" data-i18n="ship.signIn">Sign in to choose the look of your ship and its weapons.</p>
+        <form class="auth-form" id="hangar-form" hidden>
+          <h3 data-i18n="ship.heading">Ship appearance</h3>
+          <span class="ship-preview" id="ship-preview" aria-hidden="true"><span class="ship-preview-hull"></span><span class="ship-preview-decal"></span></span>
+          <p class="field" id="ship-futuristic-design-field"><label for="ship-futuristic-design" data-i18n="ship.design">Ship design</label> <select id="ship-futuristic-design" name="futuristicDesign" autocomplete="off"><option value="comet" data-i18n="ship.design.comet">Blue and orange</option><option value="hunter" data-i18n="ship.design.hunter">White and gunmetal</option><option value="shadow" data-i18n="ship.design.shadow">Black and gold</option><option value="striker" data-i18n="ship.design.striker">Cherry red and chrome</option><option value="thunder" data-i18n="ship.design.thunder">Thunder</option><option value="santa" data-i18n="ship.design.santa">Santa (Dec 15 – Jan 15)</option></select></p>
+          <div id="ship-colours">
+            <p class="field ship-wheel" id="ship-base-field"><label for="ship-base" data-i18n="ship.base">Hull colour</label> <input id="ship-base" type="color" value="#dcc300" autocomplete="off"></p>
+            <p class="field ship-wheel" id="ship-decal-field"><label for="ship-decal" data-i18n="ship.decal">Decal colour</label> <input id="ship-decal" type="color" value="#dcc300" autocomplete="off"></p>
+            <p class="field field-check" id="ship-decal-none-field"><input id="ship-decal-none" type="checkbox"> <label for="ship-decal-none" data-i18n="ship.noDecal">No decal</label></p>
+            <p class="note" id="ship-outline-note" role="status"></p>
+          </div>
+          <div id="ship-weapon-colours">
+            <h3 data-i18n="ship.weaponColours">Weapon fire colours</h3>
+            <p class="field ship-wheel" id="ship-fire-blaster-field"><label for="ship-fire-blaster" data-i18n="ship.weapon.blaster">StarBlaster</label> <input id="ship-fire-blaster" type="color" value="#dcc300" autocomplete="off"></p>
+            <p class="field ship-wheel" id="ship-fire-beam-field"><label for="ship-fire-beam" data-i18n="ship.weapon.beam">Nose Beam and wing beams</label> <input id="ship-fire-beam" type="color" value="#dcc300" autocomplete="off"></p>
+            <p class="field ship-wheel" id="ship-fire-ion-field"><label for="ship-fire-ion" data-i18n="ship.weapon.ion">Ion Pulse</label> <input id="ship-fire-ion" type="color" value="#dcc300" autocomplete="off"></p>
+            <p class="note" id="ship-fire-note" role="status"></p>
+          </div>
+          <div id="ship-weapon-effects">
+            <h3 data-i18n="ship.weaponEffects">Weapon effects</h3>
+            <fieldset class="ship-effects" id="ship-effect-blaster-field"><legend data-i18n="ship.weapon.blaster">StarBlaster</legend><div class="effect-choices" id="ship-effect-blaster"></div></fieldset>
+            <fieldset class="ship-effects" id="ship-effect-beam-field"><legend data-i18n="ship.weapon.beam">Nose Beam and wing beams</legend><div class="effect-choices" id="ship-effect-beam"></div></fieldset>
+            <fieldset class="ship-effects" id="ship-effect-ion-field"><legend data-i18n="ship.weapon.ion">Ion Pulse</legend><div class="effect-choices" id="ship-effect-ion"></div></fieldset>
+          </div>
+          <p class="note" id="ship-santa-note" data-i18n="ship.santaNote" hidden>The Santa ship has its own weapons. They cannot be changed.</p>
+          <p class="form-error" id="hangar-error" role="alert"></p>
+          <div class="modal-actions">
+            <button type="submit" class="button button-primary" data-i18n="ship.save">Save ship</button>
+          </div>
+        </form>
+        <h3 data-i18n="hangar.progress.heading">Weapon mastery</h3>
         <p data-i18n="hangar.note">Weapons grow with use during your Endless run; a new run starts them over, and badges stay. The campaign always uses the starting values.</p>
         <p id="hangar-summary"></p>
         <div id="hangar-tables"></div>
-        <form method="dialog" class="modal-actions">
-          <button type="submit" class="button button-primary" data-i18n="settings.close">Close</button>
-        </form>
       </div>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-signup" class="modal" aria-labelledby="signup-title">
@@ -394,9 +427,10 @@
         <p class="form-error" id="signup-error" role="alert"></p>
         <div class="modal-actions">
           <button type="submit" class="button button-primary" data-i18n="signup.submit">Send link</button>
-          <button type="button" class="button button-small" id="signup-login" data-i18n="signup.haveAccount">I have an account</button>
+          <button type="button" class="button icon-action" id="signup-login" data-icon="log-in"><span class="button-label" data-i18n="signup.haveAccount">I have an account</span></button>
         </div>
       </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-login" class="modal" aria-labelledby="login-title">
@@ -412,14 +446,15 @@
         </p>
         <p class="form-error" id="login-error" role="alert"></p>
         <div class="modal-actions">
-          <button type="submit" class="button button-primary" data-i18n="login.submit">Sign in</button>
+          <button type="submit" class="button icon-action button-primary" data-icon="log-in"><span class="button-label" data-i18n="login.submit">Sign in</span></button>
         </div>
         <div class="modal-links">
           <button type="button" class="button button-small" id="login-forgot" data-i18n="login.forgot">Forgot password?</button>
           <button type="button" class="button button-small" id="login-link" data-i18n="login.link">Email me a sign-in link</button>
-          <button type="button" class="button button-small" id="login-signup" data-i18n="login.signup">Sign up</button>
+          <button type="button" class="button icon-action" id="login-signup" data-icon="register"><span class="button-label" data-i18n="login.signup">Sign up</span></button>
         </div>
       </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-forgot" class="modal" aria-labelledby="forgot-title">
@@ -435,6 +470,7 @@
           <button type="submit" class="button button-primary" data-i18n="signup.submit">Send link</button>
         </div>
       </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-setup" class="modal" aria-labelledby="setup-title">
@@ -470,6 +506,7 @@
           <button type="submit" class="button button-primary" data-i18n="setup.submit">Save and continue</button>
         </div>
       </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-reset" class="modal" aria-labelledby="reset-title">
@@ -487,6 +524,7 @@
           <button type="submit" class="button button-primary" data-i18n="reset.submit">Save password</button>
         </div>
       </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-profile" class="modal modal-wide" aria-labelledby="profile-title">
@@ -497,6 +535,7 @@
             <h2 id="profile-title">Profile</h2>
             <p class="note" id="profile-meta"></p>
           </div>
+          <button type="button" class="button icon-action" id="profile-hangar" data-icon="hangar"><span class="button-label" data-i18n="intro.hangar">Hangar</span></button>
         </div>
 
         <section class="stats-panel" aria-labelledby="stats-title">
@@ -518,7 +557,7 @@
             <small id="profile-nickname-hint"></small>
           </p>
           <p class="field">
-            <button type="button" class="button button-small" id="profile-reroll" data-i18n="profile.reroll">New avatar</button>
+            <button type="button" class="button icon-action" id="profile-reroll" data-icon="reset"><span class="button-label" data-i18n="profile.reroll">New avatar</span></button>
           </p>
           <p class="field">
             <label for="profile-country" data-i18n="profile.country">Country</label>
@@ -531,19 +570,6 @@
               <option value="hr" lang="hr">Hrvatski</option>
             </select>
           </p>
-          <fieldset class="ship-colours" id="profile-ship">
-            <legend data-i18n="ship.heading">Ship colours</legend>
-            <span class="ship-preview" id="ship-preview" aria-hidden="true"><span class="ship-preview-hull"></span><span class="ship-preview-decal"></span></span>
-            <p id="ship-base-label" data-i18n="ship.base">Base colour</p>
-            <div class="swatches" id="ship-base" role="radiogroup" aria-labelledby="ship-base-label"></div>
-            <p class="field ship-custom"><label for="ship-base-custom" data-i18n="ship.customBase">Custom base colour</label> <input id="ship-base-custom" type="color" value="#dcc300" autocomplete="off"></p>
-            <p id="ship-decal-label" data-i18n="ship.decal">Decal colour</p>
-            <div class="swatches" id="ship-decal" role="radiogroup" aria-labelledby="ship-decal-label"></div>
-            <p class="field ship-custom"><label for="ship-decal-custom" data-i18n="ship.customDecal">Custom decal colour</label> <input id="ship-decal-custom" type="color" value="#f3f5f7" autocomplete="off"></p>
-            <p class="field" id="ship-futuristic-design-field" hidden><label for="ship-futuristic-design" data-i18n="ship.design">Futuristic ship design</label> <select id="ship-futuristic-design" name="futuristicDesign" autocomplete="off"><option value="comet" data-i18n="ship.design.comet">Blue and orange</option><option value="hunter" data-i18n="ship.design.hunter">White and gunmetal</option><option value="shadow" data-i18n="ship.design.shadow">Black and gold</option><option value="striker" data-i18n="ship.design.striker">Cherry red and chrome</option><option value="thunder" data-i18n="ship.design.thunder">Thunder</option><option value="santa" data-i18n="ship.design.santa">Santa (Dec 15 – Jan 15)</option></select></p>
-            <p class="note" id="ship-note"></p>
-            <p class="note" id="ship-outline-note"></p>
-          </fieldset>
           <p class="field field-check">
             <input id="profile-public" name="public" type="checkbox">
             <label for="profile-public" data-i18n="setup.public">Show my profile to other players</label>
@@ -596,7 +622,7 @@
           <ul class="session-list" id="profile-sessions"></ul>
           <p class="form-error" id="devices-error" role="alert"></p>
           <div class="modal-actions">
-            <button type="button" class="button" id="profile-signout-all" data-i18n="profile.signOutAll">Sign out everywhere</button>
+            <button type="button" class="button icon-action" id="profile-signout-all" data-icon="log-out"><span class="button-label" data-i18n="profile.signOutAll">Sign out everywhere</span></button>
           </div>
         </section>
 
@@ -609,10 +635,8 @@
           </div>
         </section>
 
-        <div class="modal-actions">
-          <button type="button" class="button button-primary" id="profile-close" data-i18n="profile.close">Close</button>
-        </div>
       </div>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-staff" class="modal modal-wide" aria-labelledby="staff-title">
@@ -743,9 +767,9 @@
           <button type="submit" form="mfa-enrol-form" class="button button-primary" id="mfa-enrol-submit" hidden data-i18n="mfa.start">Get setup key</button>
           <button type="submit" form="mfa-confirm-form" class="button button-primary" id="mfa-confirm-submit" hidden data-i18n="mfa.confirm">Confirm</button>
           <button type="submit" form="mfa-verify-form" class="button button-primary" id="mfa-verify-submit" hidden data-i18n="mfa.unlock">Unlock staff tools</button>
-          <button type="button" class="button" id="staff-close" data-i18n="profile.close">Close</button>
         </div>
       </div>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-delete" class="modal" aria-labelledby="delete-title">
@@ -768,6 +792,7 @@
           <button type="button" class="button" id="delete-cancel" data-i18n="delete.cancel">Keep my account</button>
         </div>
       </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-auth-message" class="modal" aria-labelledby="auth-message-title">
@@ -778,6 +803,7 @@
           <button type="submit" class="button button-primary" data-i18n="auth.ok">OK</button>
         </div>
       </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-import" class="modal" aria-labelledby="import-title">
@@ -789,6 +815,7 @@
           <button type="submit" value="no" class="button" data-i18n="import.no">Keep it on this device</button>
         </div>
       </form>
+      <button type="button" class="modal-close" value="no" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-slots" class="modal" aria-labelledby="slots-title">
@@ -804,10 +831,8 @@
           <li><button type="submit" value="manual-5" class="button slot-button" id="slot-manual-5">Slot 5</button></li>
         </ol>
         <p class="form-error" id="slots-error" role="alert"></p>
-        <div class="modal-actions">
-          <button type="submit" value="cancel" class="button" data-i18n="slots.cancel">Cancel</button>
-        </div>
       </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-overwrite" class="modal" aria-labelledby="overwrite-title">
@@ -819,6 +844,7 @@
           <button type="submit" value="yes" class="button" data-i18n="slots.overwriteYes">Overwrite</button>
         </div>
       </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-perk" class="modal" aria-labelledby="perk-title">
@@ -830,7 +856,7 @@
     </dialog>
 
     <dialog id="dlg-rules" class="modal" aria-labelledby="rules-title">
-      <div class="modal-body readable">
+      <div class="modal-body readable" role="group" aria-labelledby="rules-title" tabindex="0">
         <h2 id="rules-title" data-i18n="rules.heading">How to play</h2>
         <ul class="rules-list">
           <li data-i18n="rules.move">Move with W A S D or the arrow keys.</li>
@@ -841,11 +867,9 @@
           <li data-i18n="rules.blaster">From level 61 you may find the StarBlaster. Hold Space to fire; bullets are limited.</li>
           <li data-i18n="rules.beam">In Endless Mode hold F to fire the Nose Beam. It uses energy, cools down after each sweep and may overheat.</li>
         </ul>
-        <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0). Fonts: Press Start 2P and Exo 2 (SIL OFL 1.1).</p>
-        <form method="dialog" class="modal-actions">
-          <button type="submit" class="button button-primary" data-i18n="settings.close">Close</button>
-        </form>
+        <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0), Material Design Icons (Apache 2.0). Fonts: Press Start 2P and Exo 2 (SIL OFL 1.1).</p>
       </div>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-settings" class="modal modal-wide" aria-labelledby="settings-title">
@@ -930,6 +954,7 @@
         </fieldset>
         <fieldset class="keys">
           <legend data-i18n="settings.keys">Key bindings</legend>
+          <div class="keys-scroll">
           <table class="keys-table">
             <thead>
               <tr>
@@ -940,16 +965,15 @@
             </thead>
             <tbody id="keys-body"></tbody>
           </table>
-          <button type="button" class="button button-small" id="keys-reset" data-i18n="settings.reset">Reset keys</button>
+          </div>
+          <button type="button" class="button icon-action" id="keys-reset" data-icon="reset"><span class="button-label" data-i18n="settings.reset">Reset keys</span></button>
         </fieldset>
-        <div class="modal-actions">
-          <button type="submit" class="button button-primary" data-i18n="settings.close">Close</button>
-        </div>
       </form>
+      <button type="submit" form="settings-form" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-error" class="modal" aria-labelledby="error-title">
-      <div class="modal-body">
+      <div class="modal-body" role="group" aria-labelledby="error-title" tabindex="0">
         <h2 id="error-title">Error</h2>
         <p id="error-text" data-i18n="error.config">The game data failed to load. Please reload the page.</p>
       </div>

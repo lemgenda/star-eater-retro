@@ -91,5 +91,7 @@ export const profile = (over: Partial<Profile> = {}): Profile => ({
   visualStyle: null,
   ...over,
   futuristicDesign: over.futuristicDesign ?? null,
+  weaponColours: over.weaponColours ?? null,
+  weaponEffects: over.weaponEffects ?? null,
 });
 

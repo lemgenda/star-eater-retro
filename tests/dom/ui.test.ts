@@ -123,6 +123,21 @@ describe('Hud', () => {
     expect(byId('power-shield', HTMLElement).dataset['status']).toBe('locked');
   });
 
+  it('gives the slotted lives and star images their live count', () => {
+    const hud = new Hud();
+    const pips = (id: string): string => byId(id, HTMLElement).style.getPropertyValue('--pips');
+    const world = newWorld();
+    world.run.progress = 3;
+    hud.update(world);
+    expect(pips('hud-lives-item')).toBe('3');
+    expect(pips('hud-stars-item')).toBe('3');
+    world.player.lives = 2;
+    world.run.progress = 10;
+    hud.update(world);
+    expect(pips('hud-lives-item')).toBe('2');
+    expect(pips('hud-stars-item')).toBe('10');
+  });
+
   it('shows whole shield numbers when mastery gives the pool a fractional maximum', () => {
     const hud = new Hud();
     const world = newWorld();

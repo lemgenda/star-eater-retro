@@ -7,6 +7,7 @@ import { loadShipLook, saveShipLook } from '../../js/modules/accounts/ship-look.
 import { STORAGE_KEYS } from '../../js/modules/persistence/storage-keys.ts';
 import { MemoryStore, VersionedStorage, browserStorage, type RawStore } from '../../js/modules/persistence/storage-port.ts';
 import { logRecords } from '../setup.ts';
+import { STANDARD_WEAPONS } from '../helpers/ship-look.ts';
 
 const score = (n: number, date = n): LocalScore => ({
   name: `P${n}`,
@@ -118,14 +119,14 @@ describe('cached ship look compatibility', () => {
       data: { base: '#123456', decal: '#abcdef', design: 'cherry', useDefaults: false },
     }));
 
-    expect(loadShipLook(store)).toEqual({ hull: '#123456', decal: '#abcdef', futuristicDesign: 'striker' });
+    expect(loadShipLook(store)).toEqual({ hull: '#123456', decal: '#abcdef', futuristicDesign: 'striker', ...STANDARD_WEAPONS });
   });
 
   it('falls back only the design for an unknown cached ID and preserves colours', () => {
     const store = new VersionedStorage(new MemoryStore());
     store.write(STORAGE_KEYS.shipLook, { base: '#123456', decal: '#abcdef', design: 'retired-design', useDefaults: false });
 
-    expect(loadShipLook(store)).toEqual({ hull: '#123456', decal: '#abcdef', futuristicDesign: 'hunter' });
+    expect(loadShipLook(store)).toEqual({ hull: '#123456', decal: '#abcdef', futuristicDesign: 'hunter', ...STANDARD_WEAPONS });
   });
 
   it('writes canonical profile designs to the cache', () => {
@@ -135,7 +136,7 @@ describe('cached ship look compatibility', () => {
       shipDecal: null,
       shipBaseCustom: '#123456',
       shipDecalCustom: null,
-      futuristicDesign: 'striker',
+      futuristicDesign: 'striker', ...STANDARD_WEAPONS,
     });
 
     expect(loadShipLook(store).futuristicDesign).toBe('striker');

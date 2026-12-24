@@ -2,6 +2,7 @@
 
 Design and implementation documents:
 
+- `docs/README.md`: which document decides what.
 - `docs/game-design-spec.md`: reconciled game rules (v3.0).
 - `docs/ts-implementation-guide.md`: TypeScript architecture and migration.
 - `docs/architecture/modular-ship.md`: player ship layers and mount sheet.
@@ -34,6 +35,340 @@ ES2024; play needs Canvas 2D, the Web Audio API, `<dialog>` and CSS
 cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
+
+### [v0.59.0] - 2026-12-24
+
+#### Features & Architecture (v0.59.0)
+
+- **[FEAT] Hangar: One Place for the Ship's Look**
+  (`js/modules/ui/ship-loadout-form.ts`, `js/modules/ui/hangar-form.ts`,
+  `js/modules/ui/effect-choice.ts`, `index.html`)
+  - **Mechanism**: signed in, the Hangar opens from the profile; signed out it
+    stays on the start screen. Retro has a colour wheel for the hull. Modern adds
+    a wheel for the decal, or none, and one for the fire of each weapon.
+    Futuristic has the ship and an effect for each weapon. The predefined colours
+    are gone; a colour saved earlier stays as it was.
+  - **Control Planes**: the Hangar form; `weaponColours` and `weaponEffects` in
+    `PATCH /me/profile`.
+  - **Invariants & Config**: `shared/weapon-loadout.ts` is the one list of
+    weapons and effects. The look changes no damage, range or hit area. A fire
+    colour close to enemy fire is allowed with a warning.
+  - **Status**: `ACTIVE`
+- **[FEAT] Render: The Player's Own Weapon Effects**
+  (`js/modules/render/player-fire-art.ts`,
+  `js/modules/render/player-fire-sprites.ts`)
+  - **Mechanism**: Futuristic draws shots with their hits, beams in ten sizes and
+    ion bursts from the prepared sheets in `ships/vfx/`. Only the chosen effects
+    are loaded.
+  - **Control Planes**: the Hangar form; the same choices in the sandbox.
+  - **Invariants & Config**: the solid part of a shot, the core of a beam and
+    the ring of a pulse lie where the simulation puts them.
+  - **Status**: `ACTIVE`
+- **[FEAT] Render: Fixed Fire of the Santa Ship**
+  (`shared/weapon-loadout.ts`, `js/modules/render/fire-presenter.ts`,
+  `js/modules/render/enemy-fire-colours.ts`)
+  - **Mechanism**: Santa fires gifts, a gold gift icon in Modern. A single beam
+    is red or green at random for each sweep; of two wing beams the left is red
+    and the right green. Red and orange enemy fire is drawn in blue while the
+    Santa ship flies.
+  - **Control Planes**: none; the form hides the weapon choices for Santa.
+  - **Invariants & Config**: only in season and never in Retro. The random colour
+    is chosen while drawing and does not touch the seeded simulation.
+  - **Status**: `ACTIVE`
+- **[FEAT] Server: Weapon Look in the Profile**
+  (`server/leaderboard/migrations/0012_weapon_loadout.sql`,
+  `server/leaderboard/src/routes/profile.ts`)
+  - **Mechanism**: two nullable columns keep the choice as JSON, and the data
+    export contains them.
+  - **Control Planes**: `styleModern` for colours, `styleFuturistic` for effects.
+  - **Invariants & Config**: no existing row changes; a stored effect that is no
+    longer offered reads as no choice.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.59.0)
+
+- **[BOUNDARY] Hangar: Effects Enemies Use Are Not Offered**
+  (`shared/weapon-loadout.ts`)
+  - **Limitation**: four shot sheets are the same files as the enemy shots, and
+    four beam sheets look like enemy beams, so the player cannot choose them.
+  - **Enforcement**: `tests/unit/weapon-loadout.test.ts` compares the offered
+    sheets with the enemy sheets.
+
+### [v0.58.1] - 2026-12-24
+
+#### Features & Architecture (v0.58.1)
+
+- **[FEAT] Docs: Documentation Index**
+  (`docs/README.md`)
+  - **Mechanism**: names the one document that decides each subject, and the
+    rules for keeping documents current. Rewritten from draft PR #175.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: data and code outrank numbers typed by hand.
+  - **Status**: `ACTIVE`
+- **[FEAT] Tests: Ship Sheets and Enemy Orientation**
+  (`tests/unit/asset-manifest.test.ts`, `tests/unit/entity-presenter.test.ts`)
+  - **Mechanism**: all six ship sheets must have 10 by 6 cells of 256 px, and
+    Futuristic enemies must be drawn facing their heading. Taken from draft PR
+    #173.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: no drawing code changed.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.58.1)
+
+- **[BOUNDARY] Events: Santa Season Is a Design Only**
+  (`docs/events/santa-season-2026.md`, `shared/santa-season-2026.ts`)
+  - **Limitation**: the event design and its calendar are saved from draft PR
+    #173, but no game code uses them. Six owner decisions are open.
+  - **Enforcement**: `tests/unit/santa-season-2026.test.ts` checks the calendar
+    and that it opens and closes with the seasonal Santa ship.
+
+### [v0.58.0] - 2026-12-24
+
+#### Features & Architecture (v0.58.0)
+
+- **[FEAT] UI: Icon Buttons in All Three Styles**
+  (`css/components/icon-buttons.css`,
+  `css/components/icon-buttons-futuristic.css`,
+  `css/components/icons-modern.css`, `js/modules/ui/retro-icon-buttons.ts`,
+  `js/modules/ui/retro-icons.ts`)
+  - **Mechanism**: a button with `data-icon` shows a picture instead of its text.
+    Futuristic uses the prepared normal and hover images, Modern masks an SVG and
+    adds the hover effect in CSS, and Retro paints a 24 by 24 pixel button on a
+    canvas. The label is a tooltip on hover and keyboard focus.
+  - **Control Planes**: a device without hover shows the label under the icon.
+  - **Invariants & Config**: the label stays in the page, so the accessible name
+    does not depend on hover. Code that changes a label goes through `labelOf`
+    in `js/modules/ui/dom.ts`. A test requires every icon in all three styles.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Close Button in the Dialog Frame**
+  (`js/modules/ui/modal-close.ts`, `js/modules/ui/start-menu.ts`,
+  `css/components/hud-futuristic.css`)
+  - **Mechanism**: dialogs have a close button in the top right corner. The
+    Futuristic frame has a socket for it; Retro and Modern have a title bar. It
+    replaces the Close and Cancel buttons at the bottom of eight dialogs.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: it answers like Escape. Closing the start screen
+    leaves the arena with a button that opens it again. The dialog body scrolls,
+    not the frame.
+  - **Status**: `ACTIVE`
+- **[FEAT] Assets: Five New Button Icons and a Dialog Frame**
+  (`docs/assets/asset-manifest.json`)
+  - **Mechanism**: High scores, Resume, Continue, Load game and Save game use
+    icons from Material Design Icons, as SVG for Modern and on the owner's button
+    plate for Futuristic. The credits name the set.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: the Futuristic files in use are 11.32 MiB of the
+    15 MiB budget.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.58.0)
+
+- **[PATHOLOGY-NEW] Sandbox: Cleared Drones Came Back**
+  (`sandbox/starship-sandbox.html`, `scripts/validate-browser.ts`)
+  - **Symptom**: the browser gate sometimes reported that a Futuristic shield was
+    not at full opacity, as in one of the two CI runs of v0.57.0.
+  - **Root Cause**: a destroyed drone respawned one second later through a timer
+    that "Clear drones" did not cancel. It then shot the ship, so the shield was
+    no longer full when the gate measured it.
+  - **Remediation**: clearing the drones cancels pending respawns and removes
+    enemy pulses.
+  - **Verification**: the browser gate destroys a drone, clears, waits past the
+    respawn time and expects none.
+
+#### Boundaries & Negative Constraints (v0.58.0)
+
+- **[BOUNDARY] UI: Dialogs and Buttons without the New Controls**
+  (`index.html`)
+  - **Limitation**: the perk choice and the fatal error have no close button,
+    because closing them would skip a decision. Buttons without a matching icon,
+    such as deleting an account or banning a player, keep their text.
+  - **Enforcement**: `tests/dom/icon-buttons.test.ts` names the two dialogs.
+- **[BOUNDARY] Assets: Licence of the New Icons**
+  (`docs/assets/asset-provenance.json`)
+  - **Limitation**: the source states Apache 2.0 for the set but notes that some
+    icons have their own licences. This was not checked per icon, so no licence
+    is recorded for them.
+  - **Enforcement**: `tests/unit/asset-manifest.test.ts` checks the count and
+    that no licence is claimed.
+
+### [v0.57.0] - 2026-12-24
+
+#### Features & Architecture (v0.57.0)
+
+- **[FEAT] Render: Enemy Fire in the Colour of the Ship**
+  (`js/modules/render/futuristic-beam-art.ts`,
+  `js/modules/render/futuristic-projectile-art.ts`,
+  `js/modules/combat/spawn.ts`)
+  - **Mechanism**: a shot or beam carries `skin`, the sprite id of the ship that
+    fired it, and Futuristic 3D draws the owner's prepared art for that colour.
+    The bright core of the beam is as wide as the beam.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `skin` is for drawing only. Hit circles, beam
+    widths, timings and dashed telegraphs are unchanged, as are Retro and Modern.
+  - **Status**: `ACTIVE`
+- **[FEAT] Render: Animated Projectiles and Hits**
+  (`js/modules/render/futuristic-projectile-art.ts`,
+  `js/modules/render/blast-presenter.ts`,
+  `js/modules/combat/projectile-hit.ts`)
+  - **Mechanism**: enemy shots and boss projectiles use the owner's six-frame
+    sheets instead of single images. The first two frames alternate in flight;
+    the other four play where the projectile strikes the ship or its shield, or
+    where a StarBlaster shot or the Nose Beam destroys it. The simulation reports
+    these with the event `projectile:hit`.
+  - **Control Planes**: Reduce motion shows one still frame of flight and hit.
+  - **Invariants & Config**: in both flight frames the solid body lies on the
+    hit circle. Hits are drawn behind enemies, shots and the ship. Projectiles
+    that a level clear, the mercy rule, an Ion Pulse or a Purple Star wave
+    removes show no hit.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Repaired Buttons and Dialog Window in Use**
+  (`css/components/hud-futuristic.css`)
+  - **Mechanism**: buttons take the standard and important images with their
+    hover states, and dialogs the main window image without its painted close
+    button.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: labels stand on solid colours, so contrast does not
+    depend on the art.
+  - **Status**: `ACTIVE`
+- **[FEAT] Assets: Futuristic Budget of 15 MiB**
+  (`tests/unit/futuristic-style.test.ts`)
+  - **Mechanism**: the owner replaced the 1.5 MiB cap. The files in use are
+    10.42 MiB, and the test now fails above the budget instead of being a todo.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `FUTURISTIC_BUDGET_BYTES` is 15 MiB.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.57.0)
+
+- **[PATHOLOGY-NEW] Assets: Images Damaged by Background Removal**
+  (`assets/images/styles/`)
+  - **Symptom**: 127 images had visible faults: ragged or white edges, holes in
+    ships and pickups, black clumps round enemies, and black streaks beside the
+    Modern space objects.
+  - **Root Cause**: automatic background removal had cut into dark parts of the
+    art and left remains of the old background.
+  - **Remediation**: HUD parts and Modern space objects were cut again from the
+    owner's original sheets. Elsewhere the colour was still stored under the
+    transparent pixels, so the transparency was corrected. File names are
+    unchanged.
+  - **Verification**: before and after comparison of every repaired file, a
+    browser review of all three styles, and the hashes in
+    `docs/assets/asset-provenance.json`.
+
+#### Boundaries & Negative Constraints (v0.57.0)
+
+- **[BOUNDARY] Assets: Origin of the New Enemy Fire Images Not Stated**
+  (`docs/assets/asset-provenance.json`)
+  - **Limitation**: the 16 images that the owner replaced are new files, so the
+    earlier statement of origin does not cover them. They are `unverified`.
+  - **Enforcement**: `tests/unit/asset-manifest.test.ts` checks the count and
+    that no licence is claimed.
+
+### [v0.56.0] - 2026-12-24
+
+#### Features & Architecture (v0.56.0)
+
+- **[FEAT] Render: Prepared Explosions for Futuristic 3D**
+  (`js/modules/render/blast-presenter.ts`, `js/modules/render/effects.ts`,
+  `js/modules/render/futuristic-sprites.ts`)
+  - **Mechanism**: a kill plays the six-frame fire strip for 0.5 s, a Purple
+    Star kill the plasma strip. A boss wreck throws small fire blasts and ends in
+    one three times the size of the boss. Each frame is placed by its measured
+    centre. The particles and rings of the other styles stay.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `EFFECT_CAPS.blasts` is 32. Blasts are drawn
+    behind enemies, shots and the ship, so smoke hides no danger. With Reduce
+    motion one still frame fades out. Retro and Modern are unchanged.
+  - **Status**: `ACTIVE`
+- **[FEAT] Docs: Measured Frame Layout of the Futuristic VFX**
+  (`docs/assets/asset-manifest.json`,
+  `docs/MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`)
+  - **Mechanism**: all 73 VFX files were measured at source resolution. Strips
+    have six square frames, beam sheets ten rows of 128 px, and no sheet has an
+    opaque background. `frameCount` is recorded for each.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: licence and provenance values are unchanged.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.56.0)
+
+- **[BOUNDARY] Render: Four Explosion Strips Are Not Used**
+  (`js/modules/render/blast-presenter.ts`)
+  - **Limitation**: electric, gas, ice and organic have no matching cause of
+    death in the game rules. The Futuristic files in use are now 10.11 MiB
+    against the recorded budget of 1.5 MiB.
+  - **Enforcement**: `BlastKind` allows `fire` and `plasma` only.
+
+### [v0.55.0] - 2026-12-24
+
+#### Features & Architecture (v0.55.0)
+
+- **[FEAT] UI: Prepared-Image HUD and Dialogs for Futuristic 3D**
+  (`css/components/hud-futuristic.css`, `js/modules/ui/hud.ts`,
+  `js/modules/ui/modern-hud-icons.ts`, `index.html`)
+  - **Mechanism**: 35 WebP HUD elements frame the panels, counters, meters,
+    dials, radar state, boss bar, notice card, buttons, form controls and
+    dialogs. The controls stay HTML, so text, focus and labels are unchanged.
+    `Hud` writes the number of lives and stars to `--pips`, which sets how many
+    slots of the image are lit.
+  - **Control Planes**: `data-hud`, `data-dial` and `data-pool` hooks in
+    `index.html`; `#hud-lives-item`, `#hud-stars-item`; the Style choice in
+    `#dlg-settings`.
+  - **Invariants & Config**: the rules apply under
+    `body[data-style="futuristic"]` only. Text on the images keeps 4.5:1.
+    Layouts at 48rem and 30rem and below use narrower meters.
+  - **Status**: `ACTIVE`
+- **[FEAT] Render: Futuristic Collectables and Boss Projectiles**
+  (`js/modules/render/futuristic-sprites.ts`,
+  `js/modules/render/asset-registry.ts`,
+  `js/modules/render/futuristic-projectile-art.ts`,
+  `js/modules/render/fire-presenter.ts`)
+  - **Mechanism**: 23 collectables and the meteor, big meteor, skull and
+    missile shots use their WebP art. `drawProjectileArt` scales each image so
+    that its solid body covers the hit circle and turns it to the flight path.
+    The map from file to sprite is its own chunk and loads with the style.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `FUTURISTIC_PROJECTILE_ART` holds the measured
+    body of each image. Hitboxes, damage and speed are unchanged.
+  - **Status**: `ACTIVE`
+- **[FEAT] Docs: Completion Report and Measured Futuristic Inventory**
+  (`docs/tracking/completion-report.md`, `docs/assets/asset-manifest.json`)
+  - **Mechanism**: one report sums up milestones, evidence, blockers and
+    release readiness. The manifest marks 63 more files as `active` (328 in
+    all) and holds the measured size and transparency of all 296 Futuristic
+    files.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: licence and provenance values are unchanged.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.55.0)
+
+- **[PATHOLOGY-NEW] Futuristic Drew Some Pickups Black and Shots Green**
+  (`js/modules/render/sprite-cache.ts`)
+  - **Symptom / Recognition**: Hull Plate and Star Energy were black on the
+    dark arena, and burst shots were green instead of the danger red `#ff6b6b`.
+  - **Root Cause**: `SpriteCache` skipped the tint for every sprite in
+    Futuristic, also for the base SVGs that the style falls back to. Those need
+    the tint to get their colour.
+  - **Remediation**: only the style's own full-colour art skips the tint.
+  - **Verification**: `tests/dom/presentation-styles.test.ts`, "preserves
+    full-colour boss and enemy WebP art instead of applying a second gameplay
+    tint".
+
+#### Boundaries & Negative Constraints (v0.55.0)
+
+- **[BOUNDARY] Render: Burst Shot Keeps Its Base Sprite in Futuristic**
+  (`js/modules/render/futuristic-projectile-art.ts`)
+  - **Limitation**: the names of the supplied enemy shot files do not match
+    their colours, so the owner must say which file belongs to which shot.
+  - **Enforcement**: `tests/unit/enemy-fire-paths.test.ts` checks the requested
+    sprites.
+- **[BOUNDARY] Build: Futuristic Art Is Above Its Size Budget**
+  (`tests/unit/futuristic-style.test.ts`)
+  - **Limitation**: the active files are 9.86 MiB against a recorded budget of
+    1.5 MiB; this version adds 2.27 MiB. The owner must keep or raise the budget.
+  - **Enforcement**: the budget case stays an `it.todo`.
 
 ### [v0.54.5] - 2026-12-23
 

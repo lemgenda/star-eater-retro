@@ -1308,9 +1308,17 @@ Section 20.8).
   profile. It is checked against the tier on display, on selection and
   on every load; when access is lost, the highest permitted style is
   used. Choosing a style never grants a right (owner, D-14).
-- Player shots keep a fixed shape and a light core in every style; only
-  their glow takes the decal colour, so a custom decal colour can never
-  make a player shot look like an enemy shot (owner, D-15).
+- Player shots keep a fixed shape and a light core in Retro and Modern; only
+  their glow takes a colour, so a custom colour can never make a player shot
+  look like an enemy shot (owner, D-15). Since v0.59.0 Modern has one colour for
+  each weapon, which follows the decal until it is chosen, and Futuristic has
+  one prepared effect for each weapon, none of which enemies use (owner,
+  2026-12-24).
+- The Santa ship has its own fire in Modern and Futuristic (owner, 2026-12-24):
+  gifts from the StarBlaster, gold in Modern; a single beam that is red or green
+  at random for each sweep; with two wing beams, red on the left and green on
+  the right; a wreath, or a white ring in Modern, from the Ion Pulse. Enemy fire
+  drawn in red or orange is blue while the Santa ship flies.
 - Every style meets WCAG 2.2 AA: HUD text 4.5:1, HUD graphics 3:1,
   Reduce motion honoured, at most 3 flashes per second (project).
 - Built in v0.40.0 (Stage 2): the asset registry
@@ -1354,6 +1362,25 @@ Section 20.8).
   brightness. The ship mount table now fits the hull design all styles
   draw. Art that needs a 3D package has briefs F-1 to F-6 in
   `docs/assets/asset-generation-briefs.md`.
+- Built in v0.58.0, all styles: the common dialog buttons are icons. Their label
+  is a tooltip on hover and keyboard focus, a caption on touch screens, and
+  always the accessible name. Retro paints them in pixels on a canvas, Modern
+  masks SVG icons, and Futuristic uses prepared images. Every dialog has a close
+  button in its top right corner, except the perk choice and the fatal error,
+  which need a decision. Closing the start screen shows the empty arena with a
+  button that opens it again.
+- Built in v0.57.0, Futuristic 3D: enemy shots and beams show prepared art in
+  the colour of the ship that fires them. Shots and boss projectiles alternate
+  two flight frames, and play four hit frames where they strike the ship or its
+  shield or are shot down. Reduce motion shows one still frame of each. Hit
+  circles, beam widths and dashed telegraphs are unchanged. The size budget is
+  15 MiB since 2026-12-24.
+- Built in v0.56.0, Futuristic 3D: kills and boss defeats play prepared
+  explosions, drawn behind enemies, shots and the ship so that they hide no
+  danger. With Reduce motion one still frame fades out.
+- Built in v0.55.0, Futuristic 3D: prepared images on the HUD, controls and
+  dialogs, 23 collectables and four boss projectiles. The solid body of a
+  projectile image covers its hit circle, so hitboxes stay as they were.
 - Built in v0.49.0 (Stage 10), Modern 2D: today's art, with its own flat
   cel-shaded sprites for the 32 objects that were generic icons (hull,
   decal, enemies, bosses, projectiles, six collectables), the Exo 2 UI
@@ -1700,7 +1727,8 @@ Implementation notes (v0.46.0, Stage 7):
   exists. Every layer is drawn through one translate and rotate.
 - Without a decal colour, weapons keep today's orange and magenta and
   the Ion Pulse ring stays white. With one, shots, beams, weapon parts
-  and the ring's glow take it, keeping their light cores (D-15).
+  and the ring's glow take it, keeping their light cores (D-15). A Modern weapon
+  colour or a Futuristic effect replaces it for that weapon (v0.59.0).
 - The mount positions and open questions for the owner are in
   `docs/architecture/modular-ship.md`.
 

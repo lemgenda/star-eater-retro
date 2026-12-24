@@ -10,7 +10,7 @@ const QUERIES = {
   account:
     'SELECT id, email, nickname, role, status, endless_unlocked, nickname_changed_at, created_at, updated_at FROM users WHERE id = ?',
   profile:
-    'SELECT avatar_seed, country, locale, public, ship_base, ship_decal, visual_style, futuristic_design, hangar_json, meta_json, save_tokens, load_tokens, revision, updated_at FROM profiles WHERE user_id = ?',
+    'SELECT avatar_seed, country, locale, public, ship_base, ship_decal, visual_style, futuristic_design, weapon_colours, weapon_effects, hangar_json, meta_json, save_tokens, load_tokens, revision, updated_at FROM profiles WHERE user_id = ?',
   consents: 'SELECT kind, version, granted_at FROM consents WHERE user_id = ? ORDER BY granted_at',
   saves: 'SELECT slot, format, game_ver, data_json, revision, saved_at FROM saves WHERE user_id = ? ORDER BY slot',
   stats: 'SELECT key, value FROM stats WHERE user_id = ? ORDER BY key',

@@ -1,7 +1,7 @@
 # Asset Usage Map
 
 Runtime loading and presentation paths rechecked against the source on
-2026-12-23 (v0.54.2). The file-level source of truth is `asset-manifest.json`;
+2026-12-24 (v0.56.0). The file-level source of truth is `asset-manifest.json`;
 this document describes how those files are loaded, selected and drawn.
 
 ## Sprite assets
@@ -21,8 +21,8 @@ this document describes how those files are loaded, selected and drawn.
 - **Tinting:** `SpriteCache.get(name, colour, size)` creates and caches a canvas
   raster keyed by sprite, colour and pixel size. Base single-colour SVGs use
   source-in tinting; shaded greyscale art uses multiply plus destination-in.
-  Futuristic boss/enemy WebP art is already colour-coded and is drawn without a
-  second tint.
+  Futuristic's own WebP art is already colour-coded and is drawn without a
+  second tint; a base SVG that Futuristic falls back to is tinted.
 - **Runtime form:** the source file is an SVG or WebP, but the game never draws
   it directly. `get()` paints the decoded image on a small canvas, tints it
   where needed and returns that canvas, in all three styles. An SVG sprite is
@@ -42,13 +42,18 @@ The registry loads style-owned sprites only for the active visual style:
 - **Modern: none.** Objects use the base SVG files, drawn through `SpriteCache`
   as canvas rasters, not as live SVG. The former 32-file WebP pack is no longer
   in the tree. The 25 Modern collectable SVGs are not mapped.
-- **Futuristic: 21.** Five boss and 16 enemy WebP sprites are mapped from nested
-  paths to the logical IDs in `data/*.json`. The 49 former top-level sprites
-  were removed in commit `60775342`.
+- **Futuristic: 50.** Five boss, 16 enemy and 23 collectable WebP sprites are
+  mapped from nested paths to the logical IDs in `data/*.json`, and four boss
+  projectiles to projectile IDs. `futuristic-projectile-art.ts` lays the solid
+  body of each projectile image on its hit circle. Two explosion strips are
+  played by `blast-presenter.ts`. The 49 former top-level sprites were removed
+  in commit `60775342`.
 
-Every other logical ID falls back to the base SVG, including Futuristic
-projectiles and collectables. That remains a gap against the approved Futuristic
-WebP object-art contract.
+Enemy shots and beams have the colour of the ship that fires them
+(`projectileArt` and `futuristic-beam-art.ts`). A projectile sheet alternates
+two frames in flight; `blast-presenter.ts` plays its other four on a hit. Every
+other logical ID falls back to the base SVG. That remains a gap against the
+approved Futuristic WebP object-art contract.
 
 ### Other drawing paths
 
@@ -89,23 +94,27 @@ four galaxy tiles) and 18 space objects. These facts about it are separate:
 
 ## Futuristic images that the game does not show
 
-`assets/images/styles/futuristic/` holds 296 files. The game loads the six
-chassis sheets, the 21 boss and enemy sprites, the 18 space objects and the 25
-background tiles: 70 files. The other 226 are not integrated:
+`assets/images/styles/futuristic/` holds 307 files. The game loads the six
+chassis sheets, the 21 boss and enemy sprites, the 18 space objects, the 25
+background tiles, 23 collectables, 12 projectile sheets, eight
+enemy beams, four player beams, six ion bursts, two explosion strips, 40 HUD
+elements, 40 icon button images and one mode icon: 206 files. The other 101 are
+not integrated:
 
-- 73 VFX files: 33 shared (beams, explosions, ion bursts and projectiles) and 40
+- 29 VFX files: 12 shared (beams, explosions, ion bursts and projectiles) and 17
   in the boss, enemy, player and Xmas folders;
-- 72 single HUD elements, seven game-mode icons and five uncut sheets;
-- 25 collectables;
-- 44 icon button images, referenced by an unused stylesheet class.
+- 12 single-frame projectiles that the sheets replace;
+- 33 HUD elements, six game-mode icons and five uncut sheets;
+- two collectables that no game data names;
+- 14 icon button images of seven icons that no control uses yet.
 
 Each needs a metadata, source-integrity, runtime-use and provenance/licence
-review before it can be considered production-ready. The manifest records
-unknown dimensions for 144 of the 296 files, unknown frame counts for all 296
-and unknown transparency for 180, and no licence for any of them. Known
-corrupted or striped source sheets must be repaired and re-inspected before
-slicing or integration. Exact duplicates stay in place pending owner
-confirmation.
+review before it can be considered production-ready. The manifest records the
+measured dimensions and transparency of all 307 files, and the frame counts of
+the 73 VFX files, but no licence for any of them. The VFX sheets were inspected
+at source resolution on 2026-12-24: strips have six square frames, beam sheets
+ten rows of 128 px, and no sheet has an opaque background. Exact duplicates stay
+in place pending owner confirmation.
 
 ## Achievement badge icons
 
@@ -147,7 +156,9 @@ confirmation.
 - `futuristic/hud/hud-elements/` holds the HUD as single WebP files: bars and
   fills, pips, slots, rank icons and tags, form controls, popups and toggles.
   `futuristic/hud/hud-icons/` and `modern/hud/hud-icons/` hold the game-mode
-  icons. No production code loads them yet.
+  icons. `css/components/hud-futuristic.css` puts 35 of the elements on the panels,
+  counters, meters, dials, buttons, form controls and dialogs of the Futuristic
+  style; `js/modules/ui/modern-hud-icons.ts` swaps the HUD icons per style.
 - `futuristic/hud/uncut/` keeps five uncut source sheets (PNG). They must
   not be rendered as runtime art.
 - The icon buttons are mapped by `css/components/icon-buttons-futuristic.css`

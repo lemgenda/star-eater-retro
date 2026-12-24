@@ -12,6 +12,7 @@ import { connectAudio } from './modules/audio/audio-director.ts';
 import { engineLevel } from './modules/audio/engine-level.ts';
 import { MENU_THEME, playWhile, unlockOnFirstGesture, WINNER_THEME } from './modules/audio/menu-music.ts';
 import { SynthAudio } from './modules/audio/synth-audio.ts';
+import { spawnProjectile } from './modules/combat/spawn.ts';
 import { ConfigError, loadConfig, type GameConfig } from './modules/config/game-config.ts';
 import { startLoop } from './modules/core/game-loop.ts';
 import { errorContext, logger } from './modules/core/logger.ts';
@@ -39,7 +40,7 @@ import { Notice } from './modules/ui/notice.ts';
 import { connectRunNotices } from './modules/ui/run-notices.ts';
 import { RunSummary } from './modules/ui/run-summary.ts';
 import { LevelMap } from './modules/ui/level-map.ts';
-import { byId, setText } from './modules/ui/dom.ts';
+import { byId, labelOf, setText } from './modules/ui/dom.ts';
 import { showFatal } from './modules/ui/fatal-error.ts';
 import { HangarModal } from './modules/ui/hangar-modal.ts';
 import { EndlessRunView } from './modules/ui/endless-run-view.ts';
@@ -52,7 +53,7 @@ import { IntroName } from './modules/ui/intro-name.ts';
 import { CloudProgressView, isSaveSlot } from './modules/ui/cloud-progress-view.ts';
 import { slotNumber } from './modules/ui/save-slots-view.ts';
 import { StatsApi } from './modules/accounts/stats-api.ts';
-import { loadShipLook, saveShipLook } from './modules/accounts/ship-look.ts';
+import { drawnWeapons, loadShipLook, saveShipLook } from './modules/accounts/ship-look.ts';
 import { StatTracker } from './modules/stats/stat-tracker.ts';
 import { achievementName } from './modules/ui/achievement-text.ts';
 import { t } from './modules/ui/i18n.ts';
@@ -61,6 +62,7 @@ import { Parallax } from './modules/ui/parallax.ts';
 import { PerkModal } from './modules/ui/perk-modal.ts';
 import { SettingsModal } from './modules/ui/settings-modal.ts';
 import { StylePicker } from './modules/ui/style-picker.ts';
+import { StartMenu } from './modules/ui/start-menu.ts';
 import { StylePresenter } from './modules/app/style-presenter.ts';
 import type { World } from './modules/world/types.ts';
 import { detach } from './modules/core/detach.ts';
@@ -128,7 +130,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     const meta = loadMeta(storage);
     endlessRun.sync(meta.endlessUnlocked);
     const campaignKey = meta.endlessUnlocked ? 'intro.restart' : 'intro.start';
-    const campaignButton = byId('intro-start', HTMLButtonElement);
+    const campaignButton = labelOf(byId('intro-start', HTMLButtonElement));
     campaignButton.dataset['i18n'] = campaignKey;
     setText(campaignButton, t(campaignKey));
     levelMap.render(meta);
@@ -171,6 +173,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
             saveShipLook(storage, profile);
             shipLook = loadShipLook(storage);
             detach(styles.profile(profile?.visualStyle ?? null).then(renderStyles), 'style.profileRejected');
+          },
+          () => {
+            openHangar();
           },
         );
   if (accountBar !== null) {
@@ -237,7 +242,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       hud.reset();
       notice.clear();
       const offs = [
-        effects.connect(world.events, () => world.player.pos),
+        effects.connect(world.events, () => world.player.pos, () => drawnWeapons(shipLook, sprites.style)),
         connectRunNotices(world.events, world, {
           show: (card) => {
             notice.show(card);
@@ -336,8 +341,16 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       world.player.pos = { x: center.x, y: center.y + 250 };
       world.player.prev = { ...world.player.pos };
       world.playerShots = [{ id: nextId(), pos: { x: center.x + 70, y: center.y - 100 }, vel: { x: 0, y: -520 }, life: 1, damage: 10, dead: false }];
-      world.projectiles = [{ id: nextId(), kind: 'meteor', radius: 12, fromBoss: true, pos: { x: center.x - 100, y: center.y - 80 }, prev: { x: center.x - 100, y: center.y - 80 }, vel: { x: 20, y: 80 }, life: 4, age: 1, turnRate: 0, splitAfter: 0, splitCount: 0, splitSpeed: 0, dead: false }];
-      world.beams = [{ id: nextId(), kind: 'enemy', owner: 0, ownerIsBoss: false, origin: { x: center.x - 180, y: center.y - 160 }, prevOrigin: { x: center.x - 180, y: center.y - 160 }, angle: Math.PI / 2, prevAngle: Math.PI / 2, baseAngle: Math.PI / 2, length: 300, width: 18, hitWidth: 18, telegraph: 0, active: 2, age: 1, prevAge: 1, trackRate: 0, sweep: 0, spin: 0, dead: false }];
+      world.projectiles = [{ id: nextId(), kind: 'meteor', radius: 12, fromBoss: true, skin: null, pos: { x: center.x - 100, y: center.y - 80 }, prev: { x: center.x - 100, y: center.y - 80 }, vel: { x: 20, y: 80 }, life: 4, age: 1, turnRate: 0, splitAfter: 0, splitCount: 0, splitSpeed: 0, dead: false }];
+      // Both flight frames and one hit per enemy colour, clear of the other effects.
+      for (const [index, colour] of ['teal', 'silver', 'blue', 'pink'].entries()) {
+        for (const flight of [0, 1]) {
+          spawnProjectile(world, { kind: 'burst', pos: { x: 40 + index * 40, y: center.y + 60 + flight * 70 }, angle: Math.PI / 2, speed: 80, fromBoss: false, skin: `enemy-shooter-${colour}` });
+          const shot = world.projectiles.at(-1);
+          if (shot !== undefined) shot.age = flight * 0.13;
+        }
+      }
+      world.beams = [{ id: nextId(), kind: 'enemy', owner: 0, ownerIsBoss: false, skin: 'enemy-beam-shooter-teal', origin: { x: center.x - 180, y: center.y - 160 }, prevOrigin: { x: center.x - 180, y: center.y - 160 }, angle: Math.PI / 2, prevAngle: Math.PI / 2, baseAngle: Math.PI / 2, length: 300, width: 18, hitWidth: 18, telegraph: 0, active: 2, age: 1, prevAge: 1, trackRate: 0, sweep: 0, spin: 0, dead: false }];
       world.hazards = [{ id: nextId(), kind: 'blackHole', owner: 0, shape: { type: 'circle', x: center.x + 170, y: center.y + 70, r: 42 }, prevShape: { type: 'circle', x: center.x + 170, y: center.y + 70, r: 42 }, telegraph: 0, active: 2, age: 1, prevAge: 1, speed: 0, pull: 0, track: 0, dead: false }];
       world.collectables = (['goldStar', 'redRocket', 'shieldUpgrade', 'structuralElement', 'saveToken'] as const).map((kind, index) => ({
         id: nextId(), kind, pos: { x: center.x - 180 + index * 80, y: center.y + 130 }, life: 10, age: 1 + index * 0.1, fadeIn: 0, dead: false,
@@ -346,6 +359,13 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       world.spawners.radar = [{ pos: { x: center.x + 230, y: center.y - 170 }, timer: 2 }];
       // Also drops queued wreck explosions, which would surface in a later scene.
       effects.clear();
+      effects.blast({ x: center.x - 90, y: center.y - 90 }, 'fire', 120, 0.5);
+      effects.blast({ x: center.x + 300, y: center.y - 60 }, 'plasma', 120, 0.5);
+      effects.update(0.1);
+      for (const [index, colour] of ['teal', 'silver', 'blue', 'pink'].entries()) {
+        world.events.emit('projectile:hit', { kind: 'burst', skin: `enemy-shooter-${colour}`, radius: 8, pos: { x: 40 + index * 60, y: center.y + 210 }, heading: Math.PI / 2 });
+      }
+      effects.update(0.1);
       effects.ring({ x: center.x + 80, y: center.y - 20 }, '#7fd4ff', 12, 110, 0.8, 5);
       effects.popup({ x: center.x + 100, y: center.y + 100 }, '+250');
       effects.hitTint = 0.35;
@@ -534,10 +554,11 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     detach(playWhile(audio, WINNER_THEME, modals.open(scores.dialog, { dismissable: true })), 'scores.musicRejected');
     detach(scores.show(), 'scores.showRejected');
   });
-  byId('intro-hangar', HTMLButtonElement).addEventListener('click', () => {
+  const openHangar = (): void => {
     openNested(hangar.dialog);
     detach(hangar.renderAsync(), 'hangar.renderRejected');
-  });
+  };
+  byId('intro-hangar', HTMLButtonElement).addEventListener('click', openHangar);
   byId('intro-settings', HTMLButtonElement).addEventListener('click', () => {
     settingsModal.render();
     stylePicker.render();
@@ -561,12 +582,13 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     }
     return modals.open(intro, { dismissable: false });
   };
+  const startMenu = new StartMenu(waitForIntro);
 
   const showIntro = async (): Promise<void> => {
     audio.playMusic(MENU_THEME);
     // A finished or abandoned run may have grown the hangar: merge it into the account.
     detach(cloud?.sync.push(), 'cloud.pushRejected');
-    const choice = await waitForIntro();
+    const choice = await startMenu.choose();
     const admin = adminAvailable ? settings.adminPlay : NO_ADMIN_PLAY;
     const invincible = dev.invincible || admin.indestructible;
     // The dev ?invincible run has always allowed level jumps.

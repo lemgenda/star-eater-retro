@@ -18,6 +18,7 @@ import { botInput } from '../helpers/bot.ts';
 import { installCanvas, loadIndexHtml, RecordingAudio } from '../helpers/dom-doubles.ts';
 import { newWorld, run } from '../helpers/world.ts';
 import { logRecords } from '../setup.ts';
+import { STANDARD_WEAPONS } from '../helpers/ship-look.ts';
 
 beforeEach(() => {
   loadIndexHtml();
@@ -221,7 +222,7 @@ describe('renderer', () => {
   it('draws every layer of live worlds without throwing', () => {
     const rec = installCanvas();
     const fx = new Effects();
-    const renderer = new Renderer(byId('arena', HTMLCanvasElement), new SpriteCache(), fx, () => ({ hull: '#daa520', decal: '#ffffff', futuristicDesign: 'white' }));
+    const renderer = new Renderer(byId('arena', HTMLCanvasElement), new SpriteCache(), fx, () => ({ hull: '#daa520', decal: '#ffffff', futuristicDesign: 'white', ...STANDARD_WEAPONS }));
     renderer.render(null, 1, 1 / 60);
     for (const level of [1, 15, 30, 45, 60, 75, 44]) {
       const world = newWorld({ startLevel: level, seed: level });

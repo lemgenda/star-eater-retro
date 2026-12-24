@@ -1,0 +1,96 @@
+# Completion Report
+
+The state of the project on the way to a production release: milestones,
+evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.59.0.
+
+This report sums up. The open work itself is listed in
+`docs/MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`, and the style contract is
+in `docs/SHIP-ARCHITECTURE-HANDOVER.md`, Section 2.
+
+## 1. Milestones
+
+No percentages are given: none of the milestones has a measure that would
+support one.
+
+| Item                      | State       | What is still missing             |
+| ------------------------- | ----------- | --------------------------------- |
+| A1 Style audit            | In progress | See Section 2                     |
+| A2 Visibility and colours | Not closed  | Visual review, after A1           |
+| A3 Animation and loading  | Not closed  | Visual review, after A1           |
+| A4 Weapon art, placement  | Not closed  | Visual review, after A1           |
+| A5 Beam origins           | Not closed  | Visual review, after A1           |
+| A6 Rank-10 sweep          | Not closed  | Visual review, after A1           |
+| A7 Review of the game     | Not started | Owner review of game and sandbox  |
+| A8 Deployed loading       | Not closed  | Load and cache tests, new release |
+
+## 2. A1 by style
+
+- **Retro:** the game meets the contract in code. Open: the sandbox telemetry is
+  a DOM overlay, and no visual review of the canvas HUD is recorded.
+- **Modern:** ship modules, shots, beams, enemies and collectables are still
+  painted on canvas. The contract asks for SVG or CSS.
+- **Futuristic:** v0.55.0 adds the prepared-image HUD and dialogs, 23
+  collectables and four boss projectiles; v0.56.0 adds explosions; v0.57.0 adds
+  animated projectiles with hits and enemy beams, and repairs 127 images;
+  v0.58.0 adds icon buttons and the dialog frame with its close button; v0.59.0
+  adds the player's shots, beams and ion bursts. Open: boss beams and hazards (29
+  VFX files are not used), and a matching sandbox HUD.
+- **All styles:** the state matrix of game against sandbox is not complete.
+
+## 3. Validation evidence for v0.59.0
+
+Run on 2026-12-24 on Windows, gate by gate and not as one `validate:all`
+command.
+
+| Gate                                   | Result                              |
+| -------------------------------------- | ----------------------------------- |
+| `npm audit`                            | 0 vulnerabilities                   |
+| Types, ESLint, knip, stylelint, HTML   | No errors, no warnings              |
+| `test:coverage`                        | 1,383 passed; 92.69 % lines         |
+| `lint:md`                              | No issues                           |
+| `build`                                | No warnings                         |
+| `validate:w3c`                         | No errors                           |
+| `validate:browser`                     | 28 of 28 scenarios, 0 problems      |
+
+- **Test load:** with the default 12 workers, on a computer that was also
+  running other programs, one or two tests ran into the 5 s limit. They were
+  different tests in each run, and each passes alone in about 1 to 2.6 s. The
+  result above is from a run with `VITEST_MAX_WORKERS=4`. No limit was raised.
+- **Bundle size:** the main script is 449 kB; with the online client it is just
+  over 500 kB, so that build shows Vite's size notice. The next large feature
+  should be loaded on demand.
+- **Visual review by the agent:** Futuristic HUD, dialogs and gameplay at 1280,
+  768, 390 and 320 px, with Modern and Retro checked for side effects. This is
+  not an owner approval.
+
+## 4. Assets
+
+- 675 files; 423 are `active`, 184 need review. Totals are in
+  `docs/assets/README.md`.
+- 550 files have no recorded licence. The origin of 181 is unverified. An
+  origin that the owner confirmed is not a licence.
+- The Futuristic files in use are 13.82 MiB; the owner set the budget to
+  15 MiB on 2026-12-24.
+
+## 5. Decisions and files needed from the owner
+
+The full list is in `docs/SHIP-ARCHITECTURE-HANDOVER.md`, Section 4. Those that
+hold up the next steps:
+
+1. **Enemy shot and beam files:** say how the 16 images replaced on 2026-12-24
+   were made.
+2. **Futuristic HUD:** approve the look, now with the repaired buttons and dialog
+   window.
+3. **Modern effects:** accept or replace the ion ring, the transition ring and
+   the boss wrecks in the SVG layer.
+4. **Licences:** the 550 files above.
+
+## 6. Release checklist
+
+- [ ] A1 to A8 closed with their evidence.
+- [ ] Owner decisions of Section 5 recorded.
+- [ ] Every gate green on the final commit, locally and in CI.
+- [ ] Owner approves the visual review of all three styles.
+- [ ] Owner merges and approves the deployment.
+- [ ] After the deployment: public files, scores, sign-in and saved style
+      checked on the live site.

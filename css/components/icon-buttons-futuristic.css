@@ -1,229 +1,222 @@
-/* Futuristic HUD action buttons: prepared WebP artwork with authored hover states. */
-.futuristic-icon-button {
-  display: inline-block;
-  inline-size: var(--futuristic-button-size, 64px);
-  block-size: var(--futuristic-button-size, 64px);
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background-color: transparent;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: contain;
-  cursor: pointer;
-  transition: transform 120ms ease, filter 150ms ease;
-}
+/* Futuristic icon buttons: the prepared images with their own hover and focus states. */
+body[data-style="futuristic"] {
+  [data-icon]::before {
+    background: center / contain no-repeat;
+  }
 
-.futuristic-icon-button:active {
-  transform: scale(0.96);
-}
+  [data-icon="admin-settings"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/admin-settings.webp");
+  }
 
-.futuristic-icon-button:focus-visible {
-  outline: 2px solid currentcolor;
-  outline-offset: 3px;
-}
+  [data-icon="admin-settings"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/admin-settings-hover.webp");
+  }
 
-.futuristic-icon-button:disabled,
-.futuristic-icon-button[aria-disabled="true"] {
-  cursor: not-allowed;
-  filter: grayscale(1);
-  opacity: 0.55;
-}
+  [data-icon="campaign"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/campaign.webp");
+  }
 
-.futuristic-icon-admin-settings {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/admin-settings.webp");
-}
+  [data-icon="campaign"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/campaign-hover.webp");
+  }
 
-.futuristic-icon-admin-settings:hover,
-.futuristic-icon-admin-settings:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/admin-settings-hover.webp");
-}
+  [data-icon="close"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/close.webp");
+  }
 
-.futuristic-icon-campaign {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/campaign.webp");
-}
+  [data-icon="close"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/close-hover.webp");
+  }
 
-.futuristic-icon-campaign:hover,
-.futuristic-icon-campaign:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/campaign-hover.webp");
-}
+  [data-icon="continue"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/continue.webp");
+  }
 
-.futuristic-icon-close {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/close.webp");
-}
+  [data-icon="continue"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/continue-hover.webp");
+  }
 
-.futuristic-icon-close:hover,
-.futuristic-icon-close:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/close-hover.webp");
-}
+  [data-icon="finish-game"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/finish-game.webp");
+  }
 
-.futuristic-icon-finish-game {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/finish-game.webp");
-}
+  [data-icon="finish-game"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/finish-game-hover.webp");
+  }
 
-.futuristic-icon-finish-game:hover,
-.futuristic-icon-finish-game:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/finish-game-hover.webp");
-}
+  [data-icon="game-manual"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/game-manual.webp");
+  }
 
-.futuristic-icon-game-manual {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/game-manual.webp");
-}
+  [data-icon="game-manual"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/game-manual-hover.webp");
+  }
 
-.futuristic-icon-game-manual:hover,
-.futuristic-icon-game-manual:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/game-manual-hover.webp");
-}
+  [data-icon="game-settings"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/game-settings.webp");
+  }
 
-.futuristic-icon-game-settings {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/game-settings.webp");
-}
+  [data-icon="game-settings"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/game-settings-hover.webp");
+  }
 
-.futuristic-icon-game-settings:hover,
-.futuristic-icon-game-settings:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/game-settings-hover.webp");
-}
+  [data-icon="game-specs"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/game-specs.webp");
+  }
 
-.futuristic-icon-game-specs {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/game-specs.webp");
-}
+  [data-icon="game-specs"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/game-specs-hover.webp");
+  }
 
-.futuristic-icon-game-specs:hover,
-.futuristic-icon-game-specs:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/game-specs-hover.webp");
-}
+  [data-icon="game-tips"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/game-tips.webp");
+  }
 
-.futuristic-icon-game-tips {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/game-tips.webp");
-}
+  [data-icon="game-tips"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/game-tips-hover.webp");
+  }
 
-.futuristic-icon-game-tips:hover,
-.futuristic-icon-game-tips:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/game-tips-hover.webp");
-}
+  [data-icon="hangar"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/hangar.webp");
+  }
 
-.futuristic-icon-hangar {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/hangar.webp");
-}
+  [data-icon="hangar"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/hangar-hover.webp");
+  }
 
-.futuristic-icon-hangar:hover,
-.futuristic-icon-hangar:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/hangar-hover.webp");
-}
+  [data-icon="high-scores"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/high-scores.webp");
+  }
 
-.futuristic-icon-hotseat-coop {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/hotseat-coop.webp");
-}
+  [data-icon="high-scores"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/high-scores-hover.webp");
+  }
 
-.futuristic-icon-hotseat-coop:hover,
-.futuristic-icon-hotseat-coop:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/hotseat-coop-hover.webp");
-}
+  [data-icon="hotseat-coop"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/hotseat-coop.webp");
+  }
 
-.futuristic-icon-log-in {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/log-in.webp");
-}
+  [data-icon="hotseat-coop"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/hotseat-coop-hover.webp");
+  }
 
-.futuristic-icon-log-in:hover,
-.futuristic-icon-log-in:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/log-in-hover.webp");
-}
+  [data-icon="load-game"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/load-game.webp");
+  }
 
-.futuristic-icon-log-out {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/log-out.webp");
-}
+  [data-icon="load-game"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/load-game-hover.webp");
+  }
 
-.futuristic-icon-log-out:hover,
-.futuristic-icon-log-out:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/log-out-hover.webp");
-}
+  [data-icon="log-in"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/log-in.webp");
+  }
 
-.futuristic-icon-network-coop {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/network-coop.webp");
-}
+  [data-icon="log-in"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/log-in-hover.webp");
+  }
 
-.futuristic-icon-network-coop:hover,
-.futuristic-icon-network-coop:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/network-coop-hover.webp");
-}
+  [data-icon="log-out"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/log-out.webp");
+  }
 
-.futuristic-icon-profile {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/profile.webp");
-}
+  [data-icon="log-out"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/log-out-hover.webp");
+  }
 
-.futuristic-icon-profile:hover,
-.futuristic-icon-profile:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/profile-hover.webp");
-}
+  [data-icon="network-coop"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/network-coop.webp");
+  }
 
-.futuristic-icon-register {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/register.webp");
-}
+  [data-icon="network-coop"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/network-coop-hover.webp");
+  }
 
-.futuristic-icon-register:hover,
-.futuristic-icon-register:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/register-hover.webp");
-}
+  [data-icon="profile"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/profile.webp");
+  }
 
-.futuristic-icon-replay {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/replay.webp");
-}
+  [data-icon="profile"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/profile-hover.webp");
+  }
 
-.futuristic-icon-replay:hover,
-.futuristic-icon-replay:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/replay-hover.webp");
-}
+  [data-icon="register"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/register.webp");
+  }
 
-.futuristic-icon-reset {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/reset.webp");
-}
+  [data-icon="register"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/register-hover.webp");
+  }
 
-.futuristic-icon-reset:hover,
-.futuristic-icon-reset:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/reset-hover.webp");
-}
+  [data-icon="replay"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/replay.webp");
+  }
 
-.futuristic-icon-sandbox {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/sandbox.webp");
-}
+  [data-icon="replay"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/replay-hover.webp");
+  }
 
-.futuristic-icon-sandbox:hover,
-.futuristic-icon-sandbox:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/sandbox-hover.webp");
-}
+  [data-icon="reset"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/reset.webp");
+  }
 
-.futuristic-icon-skynet {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/skynet.webp");
-}
+  [data-icon="reset"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/reset-hover.webp");
+  }
 
-.futuristic-icon-skynet:hover,
-.futuristic-icon-skynet:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/skynet-hover.webp");
-}
+  [data-icon="resume"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/resume.webp");
+  }
 
-.futuristic-icon-skynet-home-team {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/skynet-home-team.webp");
-}
+  [data-icon="resume"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/resume-hover.webp");
+  }
 
-.futuristic-icon-skynet-home-team:hover,
-.futuristic-icon-skynet-home-team:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/skynet-home-team-hover.webp");
-}
+  [data-icon="sandbox"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/sandbox.webp");
+  }
 
-.futuristic-icon-skynet-team {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/skynet-team.webp");
-}
+  [data-icon="sandbox"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/sandbox-hover.webp");
+  }
 
-.futuristic-icon-skynet-team:hover,
-.futuristic-icon-skynet-team:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/skynet-team-hover.webp");
-}
+  [data-icon="save-game"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/save-game.webp");
+  }
 
-.futuristic-icon-survival {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/survival.webp");
-}
+  [data-icon="save-game"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/save-game-hover.webp");
+  }
 
-.futuristic-icon-survival:hover,
-.futuristic-icon-survival:focus-visible {
-  background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/survival-hover.webp");
+  [data-icon="skynet"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/skynet.webp");
+  }
+
+  [data-icon="skynet"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/skynet-hover.webp");
+  }
+
+  [data-icon="skynet-home-team"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/skynet-home-team.webp");
+  }
+
+  [data-icon="skynet-home-team"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/skynet-home-team-hover.webp");
+  }
+
+  [data-icon="skynet-team"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/skynet-team.webp");
+  }
+
+  [data-icon="skynet-team"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/skynet-team-hover.webp");
+  }
+
+  [data-icon="survival"]::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/survival.webp");
+  }
+
+  [data-icon="survival"]:is(:hover, :focus-visible):not(:disabled)::before {
+    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/survival-hover.webp");
+  }
 }

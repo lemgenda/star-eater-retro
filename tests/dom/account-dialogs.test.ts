@@ -241,6 +241,7 @@ describe('ProfileDialog', () => {
       onSignedOut: () => events.push('signedOut'),
       onRenamed: (name) => events.push(`renamed:${name}`),
       onOpened: () => events.push('opened'),
+      onHangar: () => events.push('hangar'),
       onProfile: (p) => profiles.push(p),
     });
     return { backend, dialog, messages, events, profiles };
@@ -253,7 +254,7 @@ describe('ProfileDialog', () => {
     return h;
   };
 
-  it('shows the profile, the colours and the signed-in devices', async () => {
+  it('shows the profile, the hangar button and the signed-in devices', async () => {
     document.body.dataset['style'] = 'modern';
     const h = await opened(new FakeBackend());
     expect(isOpen('dlg-profile')).toBe(true);
@@ -270,10 +271,9 @@ describe('ProfileDialog', () => {
     expect(items).toHaveLength(2);
     expect(items[0]?.querySelector('button')).toBeNull();
     expect(items[1]?.querySelector('button')).not.toBeNull();
-    expect(byId('ship-base', HTMLElement).querySelectorAll('input:not([disabled])').length).toBeGreaterThan(0);
-    expect(byId('ship-decal', HTMLElement).querySelector('input')?.disabled).toBe(false);
-    byId('ship-base', HTMLElement).dispatchEvent(new Event('change'));
-    click('profile-close');
+    click('profile-hangar');
+    expect(h.events).toEqual(['opened', 'hangar']);
+    byId('dlg-profile', HTMLDialogElement).close();
     expect(isOpen('dlg-profile')).toBe(false);
   });
 
@@ -283,7 +283,6 @@ describe('ProfileDialog', () => {
     const h = make(backend);
     await h.dialog.open();
     expect(byId('profile-nickname', HTMLInputElement).readOnly).toBe(true);
-    expect(byId('ship-decal', HTMLElement).querySelector('input')?.disabled).toBe(true);
     h.dialog.dialog.close();
 
     const broken = make(new FakeBackend().fail('GET', '/me/profile', 'unavailable', 503));

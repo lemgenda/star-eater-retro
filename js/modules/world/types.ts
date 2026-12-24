@@ -139,6 +139,8 @@ export interface ProjectileState extends Body {
   readonly kind: ProjectileKind;
   readonly radius: number;
   readonly fromBoss: boolean;
+  /** Sprite id of the enemy ship that fired it, for its art only; null for a boss. */
+  readonly skin: string | null;
   life: number;
   age: number;
   turnRate: number;
@@ -155,6 +157,8 @@ export interface BeamState {
   readonly kind: BeamKind;
   readonly owner: EntityId;
   readonly ownerIsBoss: boolean;
+  /** Sprite id of the enemy ship that fires it, for its art only; null for a boss. */
+  readonly skin: string | null;
   origin: Vec2;
   /** Beam geometry at the start of the most recent simulation tick. */
   prevOrigin: Vec2;

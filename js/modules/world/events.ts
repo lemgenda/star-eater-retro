@@ -8,7 +8,7 @@ import type {
 } from '../config/schemas.ts';
 import type { ComponentId, PerkId, PerkOfferReason } from '../config/endless-schema.ts';
 import type { Vec2 } from '../core/vec2.ts';
-import type { ChosenAttack, EntityId, FlowPhase, NoseBeamStatus, PowerStatus } from './types.ts';
+import type { ChosenAttack, EntityId, FlowPhase, NoseBeamStatus, PowerStatus, ProjectileKind } from './types.ts';
 
 import type { KillCause } from '../../../shared/stats-contract.ts';
 export type PowerUpId = 'shield' | 'ionPulse' | 'starPower' | 'radar';
@@ -59,8 +59,10 @@ export interface GameEvents {
   'weapon:unlocked': { weapon: 'starBlaster' | 'noseBeam' };
   'weapon:fired': { weapon: 'starBlaster' | 'noseBeam'; pos: Vec2; angle: number };
   'shot:deflected': { pos: Vec2 };
-  /** A StarBlaster shot hit something (accuracy statistics). */
-  'shot:hit': { target: 'enemy' | 'projectile' | 'boss' };
+  /** A StarBlaster shot hit something (accuracy statistics, hit effect). */
+  'shot:hit': { target: 'enemy' | 'projectile' | 'boss'; pos: Vec2; heading: number };
+  /** An enemy projectile hit the ship or its shield, or was shot down (presentation only). */
+  'projectile:hit': { kind: ProjectileKind; skin: string | null; radius: number; pos: Vec2; heading: number };
   'mastery:badge': { track: string; badge: string };
   /** A Save or Load Token was picked up; the account learns of it from the session. */
   'token:collected': { kind: TokenKind };

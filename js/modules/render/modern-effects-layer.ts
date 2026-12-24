@@ -4,14 +4,14 @@
  * gradients; Retro and Futuristic paint them on the canvas.
  */
 import { bossDef } from '../config/game-config.ts';
-import type { ShipLook } from '../accounts/ship-look.ts';
+import { drawnWeapons, type ShipLook } from '../accounts/ship-look.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { Body, World } from '../world/types.ts';
 import { edgeMark, fallbackShare, flyerPos, outline } from './arena-cues.ts';
 import { bossDrawPos } from './boss-presenter.ts';
 import { COLLECTABLE_COLORS } from './collectable-painter.ts';
 import type { Effects } from './effects.ts';
-import { withAlpha } from './ship-module-painter.ts';
+import { ION_COLOUR, withAlpha } from './ship-module-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -128,7 +128,7 @@ export class ModernEffectsLayer {
     if (pulse !== null && world.player.lives > 0) {
       const progress = Math.max(0, Math.min(1, pulse.radius / Math.max(1, pulse.maxRadius)));
       const envelope = Math.min(1, progress * 2.2, Math.max(0, (1 - progress) * 2.4));
-      const tint = this.#look().decal ?? '#7fd4ff';
+      const tint = drawnWeapons(this.#look(), 'modern').ion.colour ?? ION_COLOUR;
       add('circle', { cx: String(pulse.origin.x), cy: String(pulse.origin.y), r: String(pulse.radius), fill: 'none', stroke: withAlpha(tint, envelope * 0.72), 'stroke-width': String(3 + progress * 8) });
       add('circle', { cx: String(pulse.origin.x), cy: String(pulse.origin.y), r: String(pulse.radius), fill: 'none', stroke: withAlpha('#ffffff', envelope * 0.85), 'stroke-width': String(1.5 + progress * 2) });
     }

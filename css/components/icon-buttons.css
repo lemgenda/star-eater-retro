@@ -1,0 +1,271 @@
+/*
+ * Icon buttons: a square with the picture, and the label as a tooltip on hover
+ * and keyboard focus. The label is always in the accessibility tree. A device
+ * without hover shows it under the icon. The picture is a masked SVG in Modern
+ * (icons-modern.css), a prepared image in Futuristic
+ * (icon-buttons-futuristic.css) and a painted canvas in Retro
+ * (ui/retro-icon-buttons.ts).
+ */
+.icon-action,
+.modal-close {
+  --icon-size: 56px;
+  --caption-extra: 28px;
+
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  grid-template: 100% / 100%;
+  place-items: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Room for the tooltip, so that it covers nothing. */
+.icon-action {
+  margin-block-end: 1.75rem;
+}
+
+.icon-action.button-primary {
+  --icon-size: 72px;
+}
+
+[data-icon]::before {
+  width: 100%;
+  height: 100%;
+  content: "";
+}
+
+[data-icon]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button-label {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: calc(100% + 0.25rem);
+  inset-inline-start: 50%;
+  width: max-content;
+  max-width: 9rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.625rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+/* Its tooltip lies on the frame, beside the button. */
+.modal-close > .button-label {
+  inset-block-start: 50%;
+  inset-inline: auto calc(100% + 0.25rem);
+  transform: translateY(-50%);
+}
+
+[data-icon]:is(:hover, :focus-visible) > .button-label {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .icon-action {
+    margin-block-end: 2.75rem;
+    margin-inline: calc(var(--caption-extra) / 2);
+  }
+
+  .icon-action > .button-label {
+    width: calc(var(--icon-size) + var(--caption-extra));
+    font-size: 0.55rem;
+    padding: 0;
+    border-color: transparent;
+    background: none;
+    overflow-wrap: anywhere;
+    opacity: 1;
+  }
+}
+
+/* Wide enough for a row of buttons and their tooltips. */
+.modal {
+  min-width: min(24rem, 94vw);
+}
+
+@media (hover: none) {
+  .intro-top-row,
+  .intro-tool-row,
+  .intro-reference-row,
+  .modal-actions:has(> .icon-action) {
+    column-gap: 0;
+  }
+}
+
+/* The dialog itself never scrolls, so the close button can sit on its frame. */
+.modal[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+
+.modal > .modal-body {
+  flex: 0 1 auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden auto;
+}
+
+.modal > .modal-close {
+  --icon-size: 48px;
+
+  position: absolute;
+  z-index: 4;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+}
+
+/* A title bar holds the button in the styles whose frame is a plain line. */
+body:not([data-style="futuristic"]) .modal:has(> .modal-close)::before {
+  flex: none;
+  height: 48px;
+  border-block-end: 2px solid var(--accent);
+  background: var(--surface-2);
+  content: "";
+}
+
+.open-menu {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  margin: auto;
+}
+
+/* Rows of icon buttons */
+.modal-actions:has(> .icon-action),
+.modal-links:has(> .icon-action) {
+  align-items: center;
+  justify-content: center;
+}
+
+body[data-style="retro"] .icon-action {
+  --icon-size: 48px;
+  --caption-extra: 34px;
+}
+
+body[data-style="retro"] .icon-action.button-primary {
+  --icon-size: 72px;
+}
+
+body[data-style="futuristic"] .icon-action {
+  --icon-size: 68px;
+}
+
+body[data-style="futuristic"] .icon-action.button-primary {
+  --icon-size: 88px;
+}
+
+@media (width <= 30rem) {
+  .icon-action,
+  body[data-style="futuristic"] .icon-action {
+    --icon-size: 50px;
+  }
+
+  .icon-action.button-primary,
+  body[data-style="futuristic"] .icon-action.button-primary {
+    --icon-size: 64px;
+  }
+}
+
+/* Retro: the canvas holds both frames, normal above hover. */
+.retro-icon {
+  display: none;
+}
+
+body[data-style="retro"] {
+  .retro-icon {
+    display: block;
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+    image-rendering: pixelated;
+  }
+
+  [data-icon]::before {
+    display: none;
+  }
+
+  .icon-action:active > .retro-icon {
+    transform: translateY(2px);
+  }
+
+  [data-icon]:is(:hover, :focus-visible):not(:disabled) > .retro-icon {
+    object-position: 0 100%;
+  }
+
+}
+
+/* Modern: a soft plate with the icon in the text colour. */
+body[data-style="modern"] {
+  .icon-action,
+  .modal-close {
+    border: 2px solid rgb(255 255 255 / 22%);
+    border-radius: 14px;
+    background: linear-gradient(160deg, #33457c, #1b2447);
+    transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+  }
+
+  [data-icon]::before {
+    width: 58%;
+    height: 58%;
+    background: currentcolor;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+
+  .icon-action.button-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .modal-close {
+    border-width: 0 0 0 2px;
+    border-radius: 0 calc(var(--radius) - 2px) 0 0;
+    background: none;
+    color: #ff8f9c;
+  }
+
+  [data-icon]:is(:hover, :focus-visible):not(:disabled) {
+    background: #00e5ff;
+    box-shadow: 0 0 1.1rem rgb(0 229 255 / 55%);
+    color: #071022;
+  }
+
+  .icon-action:is(:hover, :focus-visible):not(:disabled) {
+    border-color: #b9f7ff;
+    transform: translateY(-3px);
+  }
+
+  .icon-action:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  .modal > .modal-close:is(:hover, :focus-visible) {
+    background: #c62a3f;
+    box-shadow: none;
+    color: #fff;
+  }
+}

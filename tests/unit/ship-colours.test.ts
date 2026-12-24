@@ -5,8 +5,7 @@ import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
 import { DEFAULT_FUTURISTIC_SHIP_DESIGN } from '../../shared/ship-designs.ts';
 import { loadShipLook, saveShipLook } from '../../js/modules/accounts/ship-look.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
-import { stringsEn } from '../../js/modules/ui/strings-en.ts';
-import { stringsHr } from '../../js/modules/ui/strings-hr.ts';
+import { STANDARD_WEAPONS } from '../helpers/ship-look.ts';
 
 function enemyColours(node: unknown, found = new Set<string>()): Set<string> {
   if (Array.isArray(node)) for (const v of node) enemyColours(v, found);
@@ -34,12 +33,6 @@ describe('ship palette', () => {
     }
   });
 
-  it('names every colour in both languages', () => {
-    for (const c of all) {
-      for (const table of [stringsEn, stringsHr] as Record<string, string>[]) expect(table[`ship.colour.${c.id}`]).toBeTruthy();
-    }
-  });
-
   it('falls back to the configured hull and no decal', () => {
     expect(baseHex(null)).toBe(shipAppearanceConfig.defaults.hullColor);
     expect(baseHex('retired')).toBe(shipAppearanceConfig.defaults.hullColor);
@@ -61,12 +54,12 @@ describe('ship palette', () => {
 describe('ship look cache', () => {
   it('follows profile choices and returns to configured defaults when signed out', () => {
     const storage = new VersionedStorage(new MemoryStore());
-    const defaults = { hull: shipAppearanceConfig.defaults.hullColor, decal: shipAppearanceConfig.defaults.decalColor, futuristicDesign: DEFAULT_FUTURISTIC_SHIP_DESIGN };
+    const defaults = { hull: shipAppearanceConfig.defaults.hullColor, decal: shipAppearanceConfig.defaults.decalColor, futuristicDesign: DEFAULT_FUTURISTIC_SHIP_DESIGN, ...STANDARD_WEAPONS };
     expect(loadShipLook(storage)).toEqual(defaults);
-    saveShipLook(storage, { shipBase: 'scarlet', shipDecal: 'ivory', shipBaseCustom: null, shipDecalCustom: null, futuristicDesign: 'shadow' });
-    expect(loadShipLook(storage)).toEqual({ hull: '#f53900', decal: '#f3f5f7', futuristicDesign: 'shadow' });
-    saveShipLook(storage, { shipBase: null, shipDecal: 'ivory', shipBaseCustom: '#030414', shipDecalCustom: '#a0e5ff', futuristicDesign: 'striker' });
-    expect(loadShipLook(storage)).toEqual({ hull: '#030414', decal: '#a0e5ff', futuristicDesign: 'striker' });
+    saveShipLook(storage, { shipBase: 'scarlet', shipDecal: 'ivory', shipBaseCustom: null, shipDecalCustom: null, futuristicDesign: 'shadow', ...STANDARD_WEAPONS });
+    expect(loadShipLook(storage)).toEqual({ hull: '#f53900', decal: '#f3f5f7', futuristicDesign: 'shadow', ...STANDARD_WEAPONS });
+    saveShipLook(storage, { shipBase: null, shipDecal: 'ivory', shipBaseCustom: '#030414', shipDecalCustom: '#a0e5ff', futuristicDesign: 'striker', ...STANDARD_WEAPONS });
+    expect(loadShipLook(storage)).toEqual({ hull: '#030414', decal: '#a0e5ff', futuristicDesign: 'striker', ...STANDARD_WEAPONS });
     saveShipLook(storage, null);
     expect(loadShipLook(storage)).toEqual(defaults);
   });

@@ -13,6 +13,7 @@ import { shipMountToArena, type ShipMount } from '../../../shared/ship-mount-geo
 import { nearestBandEntry, nearestCircleEntry, nearestRectEntry } from '../../../shared/beam-geometry.ts';
 import { add, distPointSegment, fromAngle, scale } from '../core/vec2.ts';
 import { damageBossBy, damageEnemy } from '../combat/damage.ts';
+import { hitProjectile } from '../combat/projectile-hit.ts';
 import { isHazardLive } from '../combat/spawn.ts';
 import { hasMilestone, recordUse } from '../mastery/mastery-tracker.ts';
 import type { Vec2 } from '../core/vec2.ts';
@@ -221,7 +222,7 @@ function burn(
   activeFraction: number,
 ): void {
   for (const projectile of world.projectiles) {
-    if (!projectile.dead && sweptProjectileHitsBeam(projectile, previous, s, activeFraction)) projectile.dead = true;
+    if (!projectile.dead && sweptProjectileHitsBeam(projectile, previous, s, activeFraction)) hitProjectile(world, projectile);
   }
   const target = nearestTargetEntry(world, s);
   if (target === null || activeDt <= 0) return;

@@ -1,7 +1,8 @@
 /**
  * @vitest-environment jsdom
  *
- * Modern owns the HUD icon URLs; other styles use the shared branding set.
+ * Modern owns the HUD icon URLs, Futuristic uses its prepared images where one
+ * has the icon's meaning, and everything else uses the shared branding set.
  */
 import { describe, expect, it } from 'vitest';
 import { setHudIcon, syncHudIcons } from '../../js/modules/ui/modern-hud-icons.ts';
@@ -25,6 +26,16 @@ describe('style-aware HUD icons', () => {
     setHudIcon(image, 'hud-controls-sound-off.svg', 'modern');
     expect(image.dataset['hudIcon']).toBe('hud-controls-sound-off.svg');
     expect(image.src).toContain('/assets/images/styles/modern/hud/hud-controls-sound-off.svg');
+  });
+
+  it('uses the prepared Futuristic images and falls back to the shared icon where there is none', () => {
+    const image = document.createElement('img');
+    setHudIcon(image, 'hud-controls-sound-off.svg', 'futuristic');
+    expect(image.src).toContain('/assets/images/styles/futuristic/hud/hud-elements/sound-off.webp');
+    setHudIcon(image, 'hud-player-shield.svg', 'futuristic');
+    expect(image.src).toContain('/assets/images/styles/futuristic/hud/hud-elements/shield-cooldown.webp');
+    setHudIcon(image, 'hud-player-score.svg', 'futuristic');
+    expect(image.src).toContain('/assets/images/branding/hud-player-score.svg');
   });
 
   it('leaves images without a HUD icon key untouched', () => {

@@ -22,6 +22,8 @@ const profileRowSchema = z.object({
   ship_decal: z.string().nullable(),
   visual_style: z.string().nullable(),
   futuristic_design: z.string().nullable(),
+  weapon_colours: z.string().nullable(),
+  weapon_effects: z.string().nullable(),
   created_at: z.number().int(),
   nickname_changed_at: z.number().int().nullable(),
 });
@@ -31,7 +33,7 @@ export type ProfileRow = z.infer<typeof profileRowSchema>;
 export async function getProfileRow(db: SqlDatabase, userId: string): Promise<ProfileRow | null> {
   const row = await db
     .prepare(
-      'SELECT p.avatar_seed, p.country, p.locale, p.public, p.ship_base, p.ship_decal, p.visual_style, p.futuristic_design, u.created_at, u.nickname_changed_at FROM users u JOIN profiles p ON p.user_id = u.id WHERE u.id = ?',
+      'SELECT p.avatar_seed, p.country, p.locale, p.public, p.ship_base, p.ship_decal, p.visual_style, p.futuristic_design, p.weapon_colours, p.weapon_effects, u.created_at, u.nickname_changed_at FROM users u JOIN profiles p ON p.user_id = u.id WHERE u.id = ?',
     )
     .bind(userId)
     .first();
@@ -55,6 +57,8 @@ function shipColumn(custom: string | null | undefined, id: string | null | undef
   return id !== undefined ? id : custom;
 }
 
+const jsonColumn = (value: object | null): string | null => (value === null ? null : JSON.stringify(value));
+
 /** Apply a profile edit; a nickname change also reserves the old name. */
 export async function updateProfile(
   db: SqlDatabase,
@@ -75,6 +79,8 @@ export async function updateProfile(
   if (decal !== undefined) fields.push(['ship_decal', decal]);
   if (update.visualStyle !== undefined) fields.push(['visual_style', update.visualStyle]);
   if (update.futuristicDesign !== undefined) fields.push(['futuristic_design', canonicalFuturisticShipDesign(update.futuristicDesign)]);
+  if (update.weaponColours !== undefined) fields.push(['weapon_colours', jsonColumn(update.weaponColours)]);
+  if (update.weaponEffects !== undefined) fields.push(['weapon_effects', jsonColumn(update.weaponEffects)]);
   if (fields.length > 0) {
     const set = fields.map(([column]) => `${column} = ?`).join(', ');
     statements.push(

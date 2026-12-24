@@ -74,6 +74,7 @@ function startWindup(world: World, enemy: EnemyState): void {
         kind: 'enemy',
         owner: enemy.id,
         ownerIsBoss: false,
+        skin: enemy.def.sprite,
         origin: enemy.pos,
         angle: beam.sweepDeg > 0 ? start : atk.aim,
         length: beam.length,
@@ -103,6 +104,7 @@ function fireBurst(world: World, enemy: EnemyState): void {
       angle: aim + offset,
       speed: burst.projectileSpeed,
       fromBoss: false,
+      skin: enemy.def.sprite,
       life: burst.range / burst.projectileSpeed,
     });
   }

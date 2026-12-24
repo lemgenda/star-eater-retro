@@ -8,18 +8,18 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { stylesFor, TIERS } from '../../shared/accounts-contract.ts';
 import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
-import { PROJECTILE_COLORS } from '../../js/modules/render/fire-presenter.ts';
+import { PROJECTILE_COLORS } from '../../js/modules/render/enemy-fire-colours.ts';
 import { enemySpriteRotation } from '../../js/modules/render/entity-presenter.ts';
 import { MOUNT_TABLES } from '../../js/modules/render/ship-mounts.ts';
 
 const ROOT = process.cwd();
 const read = (...path: string[]): string => readFileSync(join(ROOT, ...path), 'utf8');
 
-/** The Futuristic pack budget agreed in the Stage 11 report (docs/assets/futuristic-art-direction.md). */
-const FUTURISTIC_BUDGET_BYTES = 1.5 * 1024 * 1024;
+/** Budget for the Futuristic files in use, set by the owner on 2026-12-24 (docs/assets/futuristic-art-direction.md). */
+const FUTURISTIC_BUDGET_BYTES = 15 * 1024 * 1024;
 
 describe('the Futuristic style pack', () => {
-  it('recursively inventories every nested Futuristic file and measures the active payload', () => {
+  it('inventories every nested Futuristic file and keeps the files in use within the 15 MiB budget', () => {
     const dir = join(ROOT, 'assets', 'images', 'styles', 'futuristic');
     const walk = (folder: string): string[] => readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
       const path = join(folder, entry.name);
@@ -31,23 +31,24 @@ describe('the Futuristic style pack', () => {
     };
     const entries = manifest.assets.filter((asset) => asset.path.startsWith('assets/images/styles/futuristic/'));
     const relativePaths = files.map((file) => file.slice(ROOT.length + 1).replaceAll('\\', '/')).sort();
-    expect(entries).toHaveLength(296);
+    expect(entries).toHaveLength(307);
     expect(relativePaths).toEqual(entries.map((asset) => asset.path).sort());
     const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0);
     expect(totalBytes).toBe(entries.reduce((sum, asset) => sum + asset.fileSize, 0));
     const active = entries.filter((asset) => asset.usageStatus === 'active');
-    expect(active).toHaveLength(45);
+    expect(active).toHaveLength(181);
     const activeBytes = active.reduce((sum, asset) => sum + asset.fileSize, 0);
-    expect(activeBytes).toBeGreaterThan(FUTURISTIC_BUDGET_BYTES);
+    expect(activeBytes).toBeLessThanOrEqual(FUTURISTIC_BUDGET_BYTES);
   });
-
-  it.todo('Bring the integrated Futuristic payload back under 1.5 MiB or record an owner-approved budget change.');
 
   it('loads Futuristic gameplay sprites from nested paths on demand, and only Ace and above may show the style', () => {
     const registry = read('js', 'modules', 'render', 'asset-registry.ts');
-    const glob = /const futuristicShipFiles = import\.meta\.glob<string>\([^)]*\)/su.exec(registry)?.[0] ?? '';
-    expect(glob).toContain('styles/futuristic/ships/{bosses,enemies}/*/*.webp');
-    expect(glob).not.toContain('eager');
+    // The sprite map is its own chunk, fetched only when the style loads.
+    expect(registry).toContain("await import('./futuristic-sprites.ts')");
+    expect(registry).not.toMatch(/from '\.\/futuristic-sprites\.ts'/u);
+    expect(registry).not.toContain('styles/futuristic/');
+    const sprites = read('js', 'modules', 'render', 'futuristic-sprites.ts');
+    expect(sprites).toContain('styles/futuristic/ships/{bosses,enemies}/*/*.webp');
     const sheets = read('js', 'modules', 'render', 'futuristic-ship-sheets.ts');
     expect(sheets).toContain('styles/futuristic/ships/player/*.webp');
     expect(sheets).toContain('styles/futuristic/ships/xmas/*.webp');

@@ -69,7 +69,7 @@ describe('stat tracker', () => {
     expect(sent).toEqual([{ sessionId: SESSION, activeS: 0, deltas: {} }]);
     w.events.enqueue('enemy:killed', { id: 1, type: 'rammer.blue', points: 1, cause: 'starBlaster', pos: { x: 0, y: 0 } });
     w.events.enqueue('weapon:fired', { weapon: 'starBlaster', pos: { x: 0, y: 0 }, angle: 0 });
-    w.events.enqueue('shot:hit', { target: 'enemy' });
+    w.events.enqueue('shot:hit', { target: 'enemy', pos: { x: 0, y: 0 }, heading: 0 });
     w.events.enqueue('level:cleared', { level: 80, bonus: 0, noHit: true });
     w.events.flush();
     w.run.playTime += 12.6;

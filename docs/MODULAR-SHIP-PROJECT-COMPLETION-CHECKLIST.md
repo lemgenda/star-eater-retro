@@ -4,7 +4,9 @@ This is the only list of open work for the ships, the three visual styles, the
 sandbox and their assets. The current state, the style contract and the rules
 for evidence are in `docs/SHIP-ARCHITECTURE-HANDOVER.md`.
 
-Baseline: `main` at `9f79ada` (v0.54.2), reviewed 2026-12-23.
+Baseline: `main` at `bf81063` (v0.54.5), reviewed 2026-12-24. Milestone state,
+evidence and release readiness are summed up in
+`docs/tracking/completion-report.md`.
 
 A checked box means implemented or decided, with the evidence named in the item.
 It does not imply visual sign-off. An empty box means that the item still needs
@@ -16,7 +18,7 @@ Work through Section 2 from top to bottom. Finish and verify one parent item
 before starting the next. Do not jump to a later item because it has an easier
 isolated test or because a related PR was merged. Sections 3 and 4 follow.
 
-| Item                             | State on 2026-12-23                  |
+| Item                             | State on 2026-12-24                  |
 | -------------------------------- | ------------------------------------ |
 | A1 Style audit, game and sandbox | In progress                          |
 | A2 Visibility and colours        | Partly tested; visual review open    |
@@ -43,12 +45,13 @@ What still departs from the style contract:
 - **Retro** paints the HUD values on a canvas over the semantic DOM HUD in
   production (`retro-hud-layer.ts`, PR #177). The sandbox telemetry is still a
   DOM overlay, and no visual review of the canvas HUD is recorded.
-- **Futuristic** uses the common DOM HUD without prepared images; the VFX and
-  collectable images are not mapped, so projectiles and collectables fall back
-  to base SVGs.
+- **Futuristic** has prepared images on its HUD and dialogs, 23 collectables
+  and four boss projectiles since v0.55.0, and explosions since v0.56.0, and
+  enemy shots and beams since v0.57.0, and the player's own weapon effects
+  since v0.59.0, without an owner review yet. 29 VFX files are not integrated,
+  and the sandbox has no matching HUD.
 - Image metadata, frame geometry, transparency and licences remain unverified
-  for much of the Futuristic inventory, and the integrated payload is above its
-  cap.
+  for much of the Futuristic inventory.
 - Full production/sandbox state parity and reviewed visual evidence across
   representative viewports remain outstanding.
 
@@ -78,11 +81,11 @@ historical.
     review remain open.
   - [ ] Trace each remaining matrix case through both adapters to actual
     rendered output; identify additional bypass paths or different defaults.
-- [x] Reconcile the asset manifest against the tracked Git tree: 658 files, 296
-  of them Futuristic (manifest status: 45 active, 44 referenced by a stylesheet,
-  207 under review; 25 of the 207 are background tiles that the game loads).
-  `tests/unit/asset-manifest.test.ts` fails on a missing, stale or resized file;
-  the current totals are kept in `docs/assets/README.md`.
+- [x] Reconcile the asset manifest against the tracked Git tree: 675 files, 307
+  of them Futuristic (manifest status: 167 active, 12 unused, 14 referenced by a
+  stylesheet, 114 under review; 25 of the 114 are background tiles that the game
+  loads). `tests/unit/asset-manifest.test.ts` fails on a missing, stale or
+  resized file; the current totals are kept in `docs/assets/README.md`.
 - [x] Correct the generic Futuristic registry test and adapter to map the five
   boss and 16 enemy WebP images to the logical IDs consumed by
   `data/bosses.json` and `data/enemies.json`; preserve full-colour artwork
@@ -124,24 +127,31 @@ historical.
   panels) rather than prepared-image HUD elements. This confirms the known
   Futuristic HUD contract failure persists on the latest head; the new artifact
   does not close any previously open visual matrix cells.
-- [ ] Bring the integrated Futuristic payload under the recorded 1.5 MiB cap, or
-  obtain explicit owner approval for a revised cap. Measured 2026-12-23: the 27
-  ship, boss and enemy sprites are 4.49 MiB; with the 18 space objects the
-  active files are 7.59 MiB. `tests/unit/futuristic-style.test.ts` records this
-  as an open `it.todo`.
-- [ ] Integrate the 226 Futuristic files that the game does not show yet (182 of
-  the 207 under review, and 44 button images that only unused stylesheet classes
-  reference) into their intended production and sandbox rendering paths, with
-  focused tests. Add approved Futuristic projectile/collectable sprites or
-  explicitly accept the base fallback; 25 collectable WebP files are present and
-  not mapped. Preserve base fallback only where an intentional exception is
-  documented.
+- [x] Bring the integrated Futuristic payload under the recorded cap, or obtain
+  explicit owner approval for a revised cap. The owner set 15 MiB on 2026-12-24;
+  the 167 active files are 13.82 MiB. `tests/unit/futuristic-style.test.ts`
+  enforces it.
+- [x] Audit every raster image and repair the damaged ones, at the owner's
+  request of 2026-12-24 (127 files, v0.57.0). The painted close button is gone
+  from the main dialog window, which now frames the dialogs.
+- [x] Replace the common dialog buttons by icon buttons in all three styles and
+  give the dialogs a close button in the frame, at the owner's request of
+  2026-12-24 (v0.58.0). Owner review of the look is open. Buttons without a
+  matching icon, such as deleting an account, keep their text.
+- [ ] Integrate the 103 Futuristic files that the game does not show yet (89 of
+  the 114 under review, and 14 button images of seven icons without a control)
+  into their intended production and sandbox rendering paths, with focused
+  tests. 23 collectables and four boss projectiles are mapped since v0.55.0, and
+  the shots and beams of all enemy colours since v0.57.0. Preserve base fallback
+  only where an intentional exception is documented.
 - [ ] Complete binary-level dimension, alpha/transparency, orientation and
-  frame-layout inspection for the 296 Futuristic files. The manifest still has
-  144 unknown dimensions, 180 unknown transparency values and 296 unknown frame
-  counts, and none of the 296 has a recorded licence.
-- [ ] Complete source-resolution visual inspection of all 73 current VFX files;
-  the prior review covered 47 files of an earlier tree. Preliminary
+  frame-layout inspection for the 307 Futuristic files. Dimensions and
+  transparency of all 307 were measured on 2026-12-24. Frame counts are recorded
+  for the 73 VFX files and unknown for the other 234, and none has a recorded
+  licence.
+- [ ] Complete source-resolution visual inspection of all 73 current VFX files
+  (all measured on 2026-12-24; only the explosion strips were also viewed at
+  full size); the prior review covered 47 files of an earlier tree. Preliminary
   classification: many explosion/projectile/boss effects are horizontal
   multi-stage strips; player `vfx_beam.webp.webp` is a multi-row beam atlas;
   several boss/enemy beam files are long beam textures rather than ordinary
@@ -160,27 +170,35 @@ historical.
   acid/pod/cloud effects, Cosmic Horror black-hole/reality-warp/void-blast
   effects, Meteor Commander effects, all three Skull Reaper effects, The Machine
   effects, multiple enemy projectile variants and the organic explosion. This is
-  a source-art integrity blocker, not a renderer fallback issue.
+  a source-art integrity blocker, not a renderer fallback issue. Measured on
+  2026-12-24 in all 73 current files: no sheet has an opaque background. In the
+  strips at most 4 % of the pixels on a frame border are visible, so the finding
+  belongs to the earlier tree. Close it when the other strips have been viewed.
 - [ ] Correct VFX variant identity before mapping. The 2026-12-19 review found
   that `enemies/shooter/vfx/vfx_proj_pink.webp` contained the green projectile,
   that `vfx_proj_tieal.webp` was a white/blue starburst matching the player
   blaster art, and that the teal enemy beam had visible magenta strip artifacts.
-  The misspelled file is no longer in the tree; re-inspect the current files.
+  The misspelled file is no longer in the tree. Seen on
+  2026-12-24: `vfx_proj_pink.webp` is a white/blue needle and
+  `vfx_proj_teal.webp` is green, so the owner must say which file belongs to
+  which enemy colour.
   Byte-identical VFX pairs remain and need the owner's confirmation
   (`docs/assets/asset-gaps.md`).
-- [ ] Establish exact frame rectangles, order, frame rate and runtime role for
-  each repaired VFX sheet; the visual strip patterns are not sufficient to guess
-  cell bounds or animation timing.
+- [ ] Establish frame order, frame rate and runtime role for each VFX sheet.
+  Frame rectangles were measured on 2026-12-24: strips have six square frames,
+  beam sheets ten rows of 256 x 128. Fire and plasma explosions are done
+  (`js/modules/render/blast-presenter.ts`).
 - [x] Visually inspect the nine Futuristic HUD atlases. The atlas set includes a
   clean transparent frame strip, but several general/game/dialog sheets visibly
   carry a grey textured backplate, and labeled reference variants bake
   descriptive text into the pixels; the empty/fillings sheets are not
   individually isolated production sprites.
-- [ ] Use the 72 single HUD elements in `futuristic/hud/hud-elements/` (added in
+- [ ] Use the 72 HUD elements in `futuristic/hud/hud-elements/` (added in
   v0.54.0) instead of slicing the grey-backed atlases; five uncut sheets stay in
   `hud/uncut/` as source art. Keep baked labels out of production UI, and map
-  every required HUD/control surface and responsive state before integration. No
-  code loads the elements yet.
+  every required HUD/control surface and responsive state. Since v0.55.0 the
+  game uses 35 of them (`css/components/hud-futuristic.css`), reviewed by the
+  agent at 1280, 768, 390 and 320 px. Open: owner review and the sandbox HUD.
 - [x] Visually inspect representative background families: the untiled
   galaxy/space maps are full-scene backgrounds; the central/extension tiles and
   planet/star parallax tiles are separate full-square background layers; the two
@@ -199,7 +217,7 @@ historical.
   selectors, ships) are no longer in the tree.
 - [ ] Inspect the remaining backgrounds visually and map their intended gameplay
   roles and responsive/runtime loading rules.
-- [ ] Verify provenance/licensing for all 296 Futuristic files (184
+- [ ] Verify provenance/licensing for all 307 Futuristic files (184
   owner-confirmed origin, 112 unverified; none has a recorded licence) and
   confirm the duplicate files with the owner; metadata inspection is not licence
   clearance.
@@ -509,9 +527,9 @@ Deferred. These gates also apply to every release until then.
   style/design preferences, all styles, and server-side profile persistence.
   Workflow success and integration tests alone do not prove this production
   smoke test.
-- [ ] Verify the complete Futuristic art pack remains under 1.5 MiB and record
-  the actual production sheet payload/transfer size. The folder is 27.72 MiB on
-  2026-12-23; see the A1 payload item for the part the game loads.
+- [ ] Verify the complete Futuristic art pack remains under 15 MiB and record
+  the actual production sheet payload/transfer size. The folder is 26.46 MiB on
+  2026-12-24; see the A1 payload item for the part the game loads.
 - [ ] Update changelog/release notes if an established destination is
   identified; do not create an arbitrary release-note destination just to close
   this item.
@@ -547,7 +565,7 @@ approval to generate Modern raster art.
   presentation uses Iconify SVG or pure CSS; no raster artwork.
 - [ ] **Modern existing-asset migration:** the former 32-file WebP sprite pack
   is no longer in the tree and `asset-registry.ts` loads no Modern raster
-  sprite. The Modern folder now holds 81 SVG and 42 WebP files; the WebP files
+  sprite. The Modern folder now holds 87 SVG and 42 WebP files; the WebP files
   are the approved background tiles and galaxy objects, which stay (see "Modern
   WebP backgrounds" below). Remove or replace every other raster-image
   dependency that violates the approved contract, including the rasterised wreck
@@ -593,7 +611,7 @@ reopen their implementation as if the assets were absent.
   2026-12-23** (112 Futuristic, 32 Modern and 18 Retro, listed in
   `docs/assets/asset-provenance.json`); 54 of them, the space objects, are
   already shown in the game. Do not infer an origin.
-- [ ] Establish source and licence for the 296 Futuristic and 125 Modern style
+- [ ] Establish source and licence for the 307 Futuristic and 131 Modern style
   files, or replace uncleared assets. The figures per status are in
   `docs/assets/asset-licensing.md`.
 - [ ] Reconcile the legacy checklist's separate reference to **seven synth-only
@@ -665,8 +683,8 @@ reopen their implementation as if the assets were absent.
   2026-12-23. The Modern background WebP tiles and galaxy objects (42 files) are
   permitted; no other Modern artwork is. The comment in
   `css/components/starfield.css` agrees.
-- [ ] **Futuristic art-pack budget:** keep 1.5 MiB or approve a new figure (A1
-  payload item).
+- [x] **Futuristic art-pack budget:** 15 MiB for the files in use, set by the
+  owner on 2026-12-24.
 
 ## 3. Sandbox, accounts and production checks
 
@@ -706,17 +724,18 @@ for production browser verification.
   the existing mount contract is used for physical weapon/beam origins, so
   visual alignment must not silently change hit positions, balance or
   simulation.
-- [ ] Futuristic ship editor: choose blaster, beam and Ion Burst VFX from
-  validated dedicated libraries under
-  `assets/images/styles/futuristic/ships/vfx/`; validate file references and
-  persist the selections in the versioned production ship-appearance
-  configuration consumed by the game.
-- [ ] Reconcile the current VFX asset layout before wiring selectors: player VFX
+- [x] Futuristic ship editor: choose blaster, beam and Ion Burst VFX from
+  `assets/images/styles/futuristic/ships/vfx/`. Done in v0.59.0: the Hangar
+  saves the choice in the player's profile, and the sandbox offers the same
+  effects from the same modules. Effects that enemies use are not offered.
+- [ ] Reconcile the VFX asset layout (the selectors of v0.59.0 read `ships/vfx/`
+  only; `ships/player/vfx/` is unused): player VFX
   currently sit under `ships/player/vfx/`, while shared beam and ion-burst
   libraries sit under `ships/vfx/`; inspect and correct the `vfx_beam.webp.webp`
   double-extension filename without breaking references.
-- [ ] Keep Santa ship settings outside the editable player-ship VFX selector; do
-  not silently inherit or overwrite its seasonal configuration.
+- [x] Keep Santa ship settings outside the editable player-ship VFX selector; do
+  not silently inherit or overwrite its seasonal configuration. Done in v0.59.0
+  (`SANTA_WEAPONS` in `shared/weapon-loadout.ts`).
 - [ ] Boss showroom: select every boss, select each configured phase, trigger
   each phase-eligible attack individually, and demonstrate the production
   movement and attack patterns. Render it in Retro, Modern and Futuristic using
@@ -782,8 +801,8 @@ in the same change.
 
 ### Asset inventory
 
-- [x] Reconcile the asset inventory README totals with the current manifest (658
-  entries; 533 without a recorded licence).
+- [x] Reconcile the asset inventory README totals with the current manifest (675
+  entries; 550 without a recorded licence).
 - [x] Add tests that keep every unrecorded licence flagged for owner review.
 - [x] Review all 31 `adapt` entries and the manifest's `unused`, `duplicate` and
   `referenced` groups against current code; the two unused entries are font

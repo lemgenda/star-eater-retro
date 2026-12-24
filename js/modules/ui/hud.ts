@@ -38,6 +38,15 @@ function showPool(view: PoolView, value: number, max: number): void {
   setText(view.text, `${shown} / ${limit}`);
 }
 
+/** Slots of the Gold Star counter image; a sector quota is shown as its share of them. */
+const STAR_SLOTS = 10;
+
+/** The live count behind a slotted counter image (css/components/hud-futuristic.css). */
+function showPips(item: HTMLElement, count: number): void {
+  const pips = String(Math.max(0, Math.floor(count)));
+  if (item.style.getPropertyValue('--pips') !== pips) item.style.setProperty('--pips', pips);
+}
+
 interface BeamView {
   readonly status: string;
   readonly text: string;
@@ -75,6 +84,7 @@ export class Hud {
   readonly #shield = poolView('hud-shield');
   readonly #hull = poolView('hud-hull');
   readonly #stars = byId('hud-stars', HTMLOutputElement);
+  readonly #starsItem = byId('hud-stars-item', HTMLElement);
   readonly #starsLabel = byId('hud-stars-label', HTMLElement);
   readonly #combo = byId('hud-combo', HTMLOutputElement);
   readonly #comboItem = byId('hud-combo-item', HTMLElement);
@@ -130,6 +140,7 @@ export class Hud {
     // One life left: the counter pulses (the Reduce motion setting keeps it still, in a warning colour).
     const warn = pool === null && world.player.lives === 1 ? 'true' : 'false';
     if (this.#livesItem.dataset['warn'] !== warn) this.#livesItem.dataset['warn'] = warn;
+    showPips(this.#livesItem, world.player.lives);
     this.#shield.item.hidden = pool === null;
     this.#hull.item.hidden = pool === null;
     const label = t(pool === null ? 'hud.stars' : 'hud.quota');
@@ -138,6 +149,8 @@ export class Hud {
       showPool(this.#shield, pool.shield, pool.shieldMax);
       showPool(this.#hull, pool.hull, pool.hullMax);
     }
+    const target = pool === null ? world.config.rules.levelFlow.goal : sectorQuota(world);
+    showPips(this.#starsItem, run.plan.kind === 'normal' ? Math.min(1, run.progress / target) * STAR_SLOTS : 0);
     if (run.plan.kind !== 'normal') {
       setText(this.#stars, '-');
     } else if (pool !== null) {
