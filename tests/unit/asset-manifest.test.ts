@@ -94,7 +94,7 @@ describe('asset manifest', () => {
 
   it('gives the Futuristic and Modern game-mode icons the same names', () => {
     const names = (style: string, extension: string): string[] => readdirSync(join(ROOT, 'assets/images/styles', style, 'hud/hud-icons'))
-      .map((file) => file.replace(new RegExp(`\\.${extension}$`, 'u'), '')).sort();
+      .filter((file) => !file.startsWith('mission-')).map((file) => file.replace(new RegExp(`\\.${extension}$`, 'u'), '')).sort();
     expect(names('futuristic', 'webp')).toHaveLength(7);
     expect(names('futuristic', 'webp')).toEqual(names('modern', 'svg'));
   });
@@ -123,18 +123,18 @@ describe('asset manifest', () => {
     }
   });
 
-  it('audits all 593 registered assets with matching paths, sizes, hashes, and licence states', () => {
-    expect(provenance.records).toHaveLength(593);
-    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(593);
+  it('audits all 598 registered assets with matching paths, sizes, hashes, and licence states', () => {
+    expect(provenance.records).toHaveLength(598);
+    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(598);
     expect(Object.fromEntries(provenance.statusValues.map((status) => [
       status,
       provenance.records.filter((record) => record.verificationStatus === status).length,
-    ]))).toEqual({ 'verified': 0, 'owner-confirmed': 353, 'partially-verified': 59, 'unverified': 181, 'requires-replacement': 0 });
+    ]))).toEqual({ 'verified': 0, 'owner-confirmed': 353, 'partially-verified': 64, 'unverified': 181, 'requires-replacement': 0 });
     expect(Object.keys(provenance.statusDefinitions).sort()).toEqual([...provenance.statusValues].sort());
     expect(Object.fromEntries(['audio', 'badges', 'futuristic', 'modern', 'retro'].map((category) => [
       category,
       provenance.records.filter((record) => record.category === category).length,
-    ]))).toEqual({ audio: 75, badges: 32, futuristic: 307, modern: 161, retro: 18 });
+    ]))).toEqual({ audio: 75, badges: 32, futuristic: 312, modern: 161, retro: 18 });
 
     for (const record of provenance.records) {
       const path = join(ROOT, record.path);
@@ -161,13 +161,24 @@ describe('asset manifest', () => {
   it('records the licence of exactly the audited SVGs that embed a Font Awesome notice', () => {
     const noticed = provenance.records.filter((record) => record.fileType === 'svg' && readFileSync(join(ROOT, record.path), 'utf8').includes('Font Awesome Free'));
     expect(noticed).toHaveLength(13);
-    expect(noticed.map((record) => record.path)).toEqual(provenance.records.filter((record) => record.license !== null).map((record) => record.path));
+    expect(noticed.map((record) => record.path)).toEqual(provenance.records.filter((record) => record.license !== null && record.license !== 'CC-BY-3.0').map((record) => record.path));
     for (const record of noticed) {
       expect(record.verificationStatus, record.path).toBe('partially-verified');
       expect(record.license, record.path).toBe('CC-BY-4.0');
       expect(record.svgMetadata?.embeddedNotices, record.path).toHaveLength(1);
       expect(record.requiredAttribution, record.path).toContain('Font Awesome Free 7.1.0');
       expect(byPath.get(record.path)?.attribution, record.path).toContain('Font Awesome Free 7.1.0');
+    }
+  });
+
+  it('records author, source and licence of the five mission icons made from Game Icons', () => {
+    const made = provenance.records.filter((record) => record.license === 'CC-BY-3.0');
+    expect(made.map((record) => record.path.split('/').at(-1))).toEqual(['bosses', 'hunt', 'kill-all', 'survive', 'waves'].map((name) => `mission-${name}.webp`));
+    for (const record of made) {
+      expect(record.verificationStatus, record.path).toBe('partially-verified');
+      expect(record.sourceUrl, record.path).toMatch(/^https:\/\/game-icons\.net\/1x1\/(?:lorc|delapouite)\//u);
+      expect(record.requiredAttribution, record.path).toMatch(/by (?:Lorc|Delapouite), game-icons\.net, CC BY 3\.0/u);
+      expect(byPath.get(record.path)?.attribution, record.path).toBe(record.requiredAttribution);
     }
   });
 

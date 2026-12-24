@@ -50,6 +50,7 @@ import { EndlessRunView } from './modules/ui/endless-run-view.ts';
 import { hangarView, loadEndlessRun } from './modules/endless/endless-run.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
+import { MissionPanel } from './modules/ui/mission-panel.ts';
 import { browserScreen, LandscapePlay } from './modules/app/landscape-play.ts';
 import { AccountBar } from './modules/ui/account-bar.ts';
 import { IntroName } from './modules/ui/intro-name.ts';
@@ -112,6 +113,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   let shipLook = loadShipLook(storage);
   const renderer = new Renderer(canvas, sprites, effects, () => shipLook);
   const hud = new Hud();
+  const missionPanel = new MissionPanel(sprites);
   const announcer = new Announcer(byId('announcer', HTMLElement));
   const cutscene = new Cutscene({
     root: byId('cutscene', HTMLElement),
@@ -415,7 +417,10 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         resume: () => { session.resume(); },
         render: () => {
           renderer.render(session.world, 1, 0);
-          if (session.world !== null) hud.update(session.world);
+          if (session.world !== null) {
+            hud.update(session.world);
+            missionPanel.update(session.world);
+          }
         },
       },
     });
@@ -748,7 +753,10 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       cutscene.sync(world, frozen);
       notice.sync(frozen ? 0 : frameDt);
       parallax.update(world);
-      if (world !== null) hud.update(world);
+      if (world !== null) {
+        hud.update(world);
+        missionPanel.update(world);
+      }
     },
     fault(error) {
       logger.error('loop.fault', errorContext(error));

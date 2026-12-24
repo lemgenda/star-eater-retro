@@ -1,18 +1,19 @@
 /**
  * What a kill does in Endless Mode (design Sections 5.4 and 9): it counts
- * toward the sector quota, extends the no-damage streak that awards a
+ * toward the mission that asks for it, extends the no-damage streak that awards a
  * Purple Star, and may drop scrap that goes straight into the magazine or
  * the energy cell.
  */
 import { addEnergy, isEnergyFull } from '../weapons/energy-cell.ts';
 import { addBullets, isMagazineFull } from '../weapons/magazine.ts';
 import type { EnemyState, World } from '../world/types.ts';
+import { countMissionKill } from './mission-flow.ts';
 import { perkBonus } from './perks.ts';
 
 export function onEndlessKill(world: World, enemy: EnemyState): void {
   const run = world.run;
   const rules = world.config.endless;
-  if (run.plan.kind === 'normal') run.progress += 1;
+  countMissionKill(world, enemy);
   run.streak += 1;
   if (run.streak % rules.purpleStreak === 0) run.purpleDue += 1;
   // Salvager raises both scrap chances (design Section 8).

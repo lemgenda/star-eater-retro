@@ -1,6 +1,5 @@
 /** HUD binding: labelled text values updated from world state. */
 import type { BossId } from '../config/schemas.ts';
-import { sectorQuota, sectorTimeLeft } from '../endless/sector-flow.ts';
 import { nextMiniBossLevel } from '../progression/level-planner.ts';
 import { hasNoseBeam } from '../weapons/nose-beam.ts';
 import { beamStats } from '../weapons/weapon-stats.ts';
@@ -41,7 +40,7 @@ function showPool(view: PoolView, value: number, max: number): void {
   setText(view.text, `${shown} / ${limit}`);
 }
 
-/** Slots of the Gold Star counter image; a sector quota is shown as its share of them. */
+/** Slots of the Gold Star counter image. */
 const STAR_SLOTS = 10;
 
 /** The live count behind a slotted counter image (css/components/hud-futuristic.css). */
@@ -95,7 +94,6 @@ export class Hud {
   readonly #hull = poolView('hud-hull');
   readonly #stars = byId('hud-stars', HTMLOutputElement);
   readonly #starsItem = byId('hud-stars-item', HTMLElement);
-  readonly #starsLabel = byId('hud-stars-label', HTMLElement);
   readonly #combo = byId('hud-combo', HTMLOutputElement);
   readonly #comboItem = byId('hud-combo-item', HTMLElement);
   readonly #comboGoal = byId('hud-combo-goal', HTMLElement);
@@ -146,7 +144,7 @@ export class Hud {
     this.#boss(world);
   }
 
-  /** Campaign: lives and Gold Stars. Endless: shield, hull and the sector quota. */
+  /** Campaign: lives and Gold Stars. Endless: shield and hull. */
   #survival(world: World): void {
     const run = world.run;
     const pool = world.player.health;
@@ -157,23 +155,17 @@ export class Hud {
     showPips(this.#livesItem, world.player.lives);
     this.#shield.item.hidden = pool === null;
     this.#hull.item.hidden = pool === null;
-    const label = t(pool === null ? 'hud.stars' : 'hud.quota');
-    setText(this.#starsLabel, label);
+    // Endless levels ask for a mission instead (ui/mission-panel.ts).
+    this.#starsItem.hidden = pool !== null;
     if (pool !== null) {
       showPool(this.#shield, pool.shield, pool.shieldMax);
       showPool(this.#hull, pool.hull, pool.hullMax);
+      return;
     }
-    const target = pool === null ? world.config.rules.levelFlow.goal : sectorQuota(world);
-    showPips(this.#starsItem, run.plan.kind === 'normal' ? Math.min(1, run.progress / target) * STAR_SLOTS : 0);
-    if (run.plan.kind !== 'normal') {
-      setText(this.#stars, '-');
-    } else if (pool !== null) {
-      const values = { kills: Math.min(run.progress, sectorQuota(world)), quota: sectorQuota(world), seconds: Math.ceil(sectorTimeLeft(world)) };
-      setText(this.#stars, t('hud.quotaValue', values));
-    } else {
-      const goal = world.config.rules.levelFlow.goal;
-      setText(this.#stars, `${Math.min(run.progress, goal)} / ${goal}`);
-    }
+    const goal = world.config.rules.levelFlow.goal;
+    const normal = run.plan.kind === 'normal';
+    showPips(this.#starsItem, normal ? Math.min(1, run.progress / goal) * STAR_SLOTS : 0);
+    setText(this.#stars, normal ? `${Math.min(run.progress, goal)} / ${goal}` : '-');
   }
 
   /** Campaign, from the Purple Star level: the combo's progress to the next Purple Star. */

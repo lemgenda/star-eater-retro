@@ -157,8 +157,10 @@ late types dominate.
 
 ### 2.2 Sector Clear
 
-- Quota: `ceil(2 x enemies)` kills, or 90 s of survival
-  (`survivalFallback`), whichever comes first.
+- The mission of the level (spec 13.2, `missions` in `data/endless.json`):
+  kills, kills of one type, seconds survived, waves or every boss.
+- The goals grow with the level without an upper limit. Until v0.61.0 it was
+  a quota of 2 kills per enemy, or 90 s of survival.
 - No Gold Stars and no combo.
 
 ### 2.3 Damage Taken
@@ -214,7 +216,7 @@ Every field is a running maximum; practice runs never write it.
 | Measure                          | Why                          | Now  |
 | -------------------------------- | ---------------------------- | ---- |
 | Seconds per sector               | Pacing (measured about 68 s) | No   |
-| Sectors cleared by quota vs time | E-04 endgame shape           | No   |
+| Sectors cleared per mission      | E-04 endgame shape           | No   |
 | Damage taken per sector          | Difficulty curve             | Part |
 | Perks offered and picked         | E-01, E-02                   | Part |
 | Upgrades collected per hour      | Grind length                 | No   |

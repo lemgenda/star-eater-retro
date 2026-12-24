@@ -2,7 +2,8 @@
 import { enemyByIndex, type GameConfig } from '../config/game-config.ts';
 import type { BossId, EnemyTypeId, TierDef } from '../config/schemas.ts';
 import type { Rng, WeightedEntry } from '../core/rng.ts';
-import type { LevelPlan, LevelPopulation, LevelScaling } from '../world/types.ts';
+import { drawMission, type MissionRequest } from '../endless/missions.ts';
+import type { LevelPlan, LevelPopulation, LevelScaling, Mission } from '../world/types.ts';
 
 const NO_SCALING: LevelScaling = { speed: 1, cooldown: 1, hpScale: 1, points: 1 };
 
@@ -96,6 +97,15 @@ function weightedTypes(
   return tally(Array.from({ length: count }, () => rng.weighted(entries)));
 }
 
+/** One entry per type, in the order of first appearance. */
+function merge(parts: readonly LevelPopulation[]): LevelPopulation[] {
+  return tally(parts.flatMap((p) => Array.from({ length: p.count }, () => p.type)));
+}
+
+/** The most bosses a boss level may have. */
+export const mostBosses = (config: GameConfig, level: number): number =>
+  Math.max(1, ...config.progression.endless.bossCounts.filter((c) => level >= c.fromLevel).map((c) => c.max));
+
 function endlessBosses(config: GameConfig, level: number, rng: Rng): BossId[] {
   const e = config.progression.endless;
   const order = config.bossOrder.map((b) => b.id);
@@ -104,43 +114,61 @@ function endlessBosses(config: GameConfig, level: number, rng: Rng): BossId[] {
     const id = order[index % order.length];
     return id === undefined ? [] : [id];
   }
-  const first = rng.pick(order);
-  if (level >= e.doubleBossFrom && rng.chance(e.doubleBossChance)) {
-    const second = rng.pick(order.filter((id) => id !== first));
-    return [first, second];
-  }
-  return [first];
+  const count = rng.int(1, mostBosses(config, level));
+  const picked: BossId[] = [];
+  while (picked.length < count) picked.push(rng.pick(order.filter((id) => !picked.includes(id))));
+  return picked;
 }
 
-export function planLevel(config: GameConfig, level: number, rng: Rng): LevelPlan {
+/** Endless enemies: all types, weighted by tier. */
+export const endlessPopulation = (config: GameConfig, rng: Rng, count: number): LevelPopulation[] =>
+  weightedTypes(config, rng, count, (k) => k, 1, config.enemies.size);
+
+/** The enemies of a mission's level, or of its first wave. */
+function missionPopulation(config: GameConfig, rng: Rng, mission: Mission, count: number): LevelPopulation[] {
+  if (mission.id === 'waves') return endlessPopulation(config, rng, mission.size);
+  if (mission.id !== 'hunt') return endlessPopulation(config, rng, count);
+  const targets = Math.max(1, Math.round(count * config.endless.missions.huntTargetShare));
+  const others = endlessPopulation(config, rng, count - targets);
+  return merge([{ type: mission.target, count: targets }, ...others]);
+}
+
+export function planLevel(config: GameConfig, level: number, rng: Rng, request: MissionRequest = {}): LevelPlan {
   const prog = config.progression;
   const boss = bossForLevel(config, level);
   if (boss !== null) {
-    return { level, kind: 'boss', population: [], bosses: [boss], attackTokens: 1, scaling: NO_SCALING };
+    return { level, kind: 'boss', population: [], bosses: [boss], attackTokens: 1, scaling: NO_SCALING, mission: null };
   }
   if (level > campaignEnd(config)) {
     const e = prog.endless;
     const scaling = endlessScaling(config, level);
     const tokens = level >= e.tokensLateFrom ? e.tokensLate : e.tokens;
     if (isMiniBossLevel(config, level)) {
+      const bosses = endlessBosses(config, level, rng);
       return {
         level,
         kind: 'endlessBoss',
         population: [],
-        bosses: endlessBosses(config, level, rng),
+        bosses,
         attackTokens: tokens,
         scaling,
+        mission: { id: 'bosses', goal: bosses.length },
       };
     }
     const n = level - campaignEnd(config);
     const population = Math.min(e.populationCap, e.populationBase + Math.floor((n - 1) / e.populationStep));
+    const mission = drawMission(config, n, rng, request, () => {
+      const [drawn] = endlessPopulation(config, rng, 1);
+      return drawn?.type ?? enemyByIndex(config, 1).id;
+    });
     return {
       level,
       kind: 'normal',
-      population: weightedTypes(config, rng, population, (k) => k, 1, 16),
+      population: missionPopulation(config, rng, mission, population),
       bosses: [],
       attackTokens: tokens,
       scaling,
+      mission,
     };
   }
   const [from, to] = prog.mixed.levels;
@@ -161,6 +189,7 @@ export function planLevel(config: GameConfig, level: number, rng: Rng): LevelPla
       bosses: [],
       attackTokens: prog.mixed.tokens,
       scaling: NO_SCALING,
+      mission: null,
     };
   }
   const tier = prog.tiers.find((t) => level >= t.levels[0] && level <= t.levels[1]);
@@ -172,6 +201,7 @@ export function planLevel(config: GameConfig, level: number, rng: Rng): LevelPla
     bosses: [],
     attackTokens: tier.tokens,
     scaling: NO_SCALING,
+    mission: null,
   };
 }
 

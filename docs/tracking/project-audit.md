@@ -218,6 +218,7 @@ gun milestones stay hours of play.
 - A sector also clears after 90 s of survival (`survivalFallback`), so
   late Endless becomes a timer to outlast rather than a quota to meet.
 - This needs an owner decision: it may be the intended endgame.
+  Decided on 2026-12-24: v0.62.0 replaces both exits with missions.
 **Status:** fixed in v0.33.0 (half the HP growth rate after sector 50).
 
 #### E-05 The Endless boss drop ignores its own rule (Low)

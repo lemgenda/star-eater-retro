@@ -12,7 +12,8 @@ import type { CollectableKind, RewardId } from '../config/schemas.ts';
 import { componentOf } from '../endless/components.ts';
 import type { Action, KeyPair } from '../persistence/settings.ts';
 import type { GameEvents } from '../world/events.ts';
-import type { World } from '../world/types.ts';
+import type { Mission, World } from '../world/types.ts';
+import { enemyName } from './enemy-name.ts';
 import { t } from './i18n.ts';
 import type { NoticeCard } from './notice.ts';
 import type { StringKey } from './strings-en.ts';
@@ -119,12 +120,42 @@ function componentCard(world: World, id: ComponentId, level: number, value: numb
   };
 }
 
+/** What an Endless level asks for; a boss level has its own scene instead. */
+export function missionCard(mission: Mission): NoticeCard | null {
+  switch (mission.id) {
+    case 'killAll':
+      return { title: t('mission.killAll'), text: t('mission.killAll.goal', { goal: mission.goal }) };
+    case 'hunt':
+      return { title: t('mission.hunt'), text: t('mission.hunt.goal', { goal: mission.goal, target: enemyName(mission.target) }) };
+    case 'survive':
+      return { title: t('mission.survive'), text: t('mission.survive.goal', { goal: mission.goal }) };
+    case 'waves':
+      return { title: t('mission.waves'), text: t('mission.waves.goal', { goal: mission.goal, size: mission.size }) };
+    case 'bosses':
+      return null;
+  }
+}
+
 /** In Endless Mode a component pickup is announced by `component:raised`, not as an upgrade. */
 const isComponentPickup = (world: World, kind: CollectableKind): boolean =>
   world.run.mode === 'endless' && componentOf(world.config.endless, kind) !== undefined;
 
 export function connectRunNotices(events: EventBus<GameEvents>, world: World, o: RunNoticeOptions): () => void {
+  const tell = (card: NoticeCard): void => {
+    o.show(card);
+    o.say(`${card.title}. ${card.text}`);
+  };
   const offs = [
+    events.on('level:started', (e) => {
+      const card = e.mission === null ? null : missionCard(e.mission);
+      if (card !== null) tell(card);
+    }),
+    events.on('wave:cleared', (e) => {
+      tell({ title: t('mission.waveCleared', { wave: e.wave, goal: e.goal }), text: t('mission.recharge', { seconds: e.seconds }) });
+    }),
+    events.on('wave:started', (e) => {
+      o.say(t('mission.wave', { wave: e.wave }));
+    }),
     events.on('powerup:unlocked', (e) => {
       const card = rewardCard(world, e.id, o.keys());
       o.show(card);
@@ -137,14 +168,10 @@ export function connectRunNotices(events: EventBus<GameEvents>, world: World, o:
     }),
     events.on('collectable:collected', (e) => {
       if (!isUpgrade(e.kind) || isComponentPickup(world, e.kind)) return;
-      const card = upgradeCard(world, e.kind, o.kept());
-      o.show(card);
-      o.say(`${card.title}. ${card.text}`);
+      tell(upgradeCard(world, e.kind, o.kept()));
     }),
     events.on('component:raised', (e) => {
-      const card = componentCard(world, e.id, e.level, e.value, o.kept());
-      o.show(card);
-      o.say(`${card.title}. ${card.text}`);
+      tell(componentCard(world, e.id, e.level, e.value, o.kept()));
     }),
     events.on('collectable:refused', (e) => {
       const part = componentOf(world.config.endless, e.kind);

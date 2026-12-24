@@ -9,6 +9,7 @@ import { playerSystem } from '../player/player-system.ts';
 import { powerupSystem } from '../powerups/powerup-system.ts';
 import { starBlasterSystem } from '../weapons/star-blaster.ts';
 import { survivalSystem } from '../endless/survival.ts';
+import { waveSystem } from '../endless/wave-system.ts';
 import { noseBeamSystem } from '../weapons/nose-beam.ts';
 import { starPowerAuraSystem } from '../powerups/star-power-aura.ts';
 import { levelFlowSystem, progressionSystem } from '../progression/level-flow.ts';
@@ -41,6 +42,7 @@ const SYSTEMS: readonly System[] = [
   // Pulse interactions must resolve after enemy/projectile motion and before contacts.
   powerupSystem,
   collisionSystem,
+  waveSystem,
   progressionSystem,
   cleanupSystem,
 ];

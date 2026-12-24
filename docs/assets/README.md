@@ -32,7 +32,7 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-705 files, 33.29 MiB (files under `assets/`, which the game and the sandbox
+710 files, 33.42 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -46,7 +46,7 @@ share).
 | Enemy Weapons | 15 | |
 | Explosions and Impacts | 6 | |
 | Fonts | 9 | |
-| HUD and Gameplay UI | 205 | |
+| HUD and Gameplay UI | 210 | |
 | Menus and Modals | 42 | |
 | Player Ship | 21 | |
 | Player Weapons | 13 | |
@@ -55,11 +55,11 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 458 | |
+| active | 466 | |
 | unused | 15 | |
 | referenced | 53 | |
 | duplicate | 1 | |
-| needs_review | 178 | |
+| needs_review | 175 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
@@ -67,6 +67,7 @@ share).
 | OFL-1.1 | 9 | |
 | project-owned | 59 | |
 | CC-BY-4.0 | 57 | |
+| CC-BY-3.0 | 5 | |
 
 The usage status is a manifest label. It answers only one of four separate
 questions about a file:
@@ -85,19 +86,20 @@ questions about a file:
   `docs/SHIP-ARCHITECTURE-HANDOVER.md`, Section 2, and in the completion
   checklist.
 
-The provenance register contains exactly 593 records: 75 audio files,
-32 badge SVGs, 307 Futuristic files, 161 Modern files (117 SVG, 42 WebP,
+The provenance register contains exactly 598 records: 75 audio files,
+32 badge SVGs, 312 Futuristic files, 161 Modern files (117 SVG, 42 WebP,
 1 CSS, 1 SCSS) and 18 Retro space objects. It records a SHA-256 for each
 file and the exact evidence limits. Thirteen Modern HUD SVGs, including the
 pause icon, have an embedded Font Awesome Free 7.1.0 notice and are recorded
-as CC-BY-4.0 with attribution. The other 580 records retain `license: null`
-and `needs-licence`, which says that no licence is recorded, not where a file
-came from.
+as CC-BY-4.0 with attribution. Five Futuristic mission icons are rendered from
+Game Icons and recorded as CC-BY-3.0 with their authors. The other 580 records
+retain `license: null` and `needs-licence`, which says that no licence is
+recorded, not where a file came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
 | owner-confirmed | 353 | 75 audio, 32 badges, 168 Futuristic, 78 Modern |
-| partially-verified | 59 | 13 HUD SVGs, 46 Iconify icons |
+| partially-verified | 64 | 13 HUD SVGs, 51 Iconify icons |
 | unverified | 181 | 179 images of 2026-12-23 and 24, 2 Modern stylesheets |
 | verified | 0 | |
 
@@ -119,21 +121,20 @@ tiles and space objects are WebP, an approved exception to the vector-only rule
 that covers no other Modern artwork. The full SVG/CSS-only world-renderer
 contract remains an open A1 task.
 
-`assets/images/styles/futuristic/` contains 307 files, including 54 icon
+`assets/images/styles/futuristic/` contains 312 files, including 54 icon
 button WebPs (27 normal and hover pairs), 73 single HUD elements, seven
-game-mode icons, 18 space objects, backgrounds, boss/enemy art, player/Xmas
-ship art and VFX. The registry maps 21 boss/enemy sprites, 23 collectables, four
-boss projectile and four enemy shot sheets, eight enemy beams and two explosion
-strips to logical
-IDs; six player/Xmas
-chassis sheets are loaded by production and sandbox. The HUD uses 39 HUD
-elements and one mode icon through `css/components/hud-futuristic.css` and
-`js/modules/ui/modern-hud-icons.ts`. The other HUD elements, six mode icons and
-43 VFX files are not integrated yet, 12 single-frame projectiles are replaced by
-the sheets, and no control uses the icon button
-classes. The five sheets in `hud/uncut/` are source art that no code loads. Any
-other logical ID falls back to its base design SVG, tinted as in the other
-styles.
+game-mode icons, five mission icons, 18 space objects, backgrounds, boss/enemy
+art, player/Xmas ship art and VFX. The registry maps 21 boss/enemy sprites, 23
+collectables, four boss projectile and four enemy shot sheets, eight enemy beams
+and two explosion strips to logical IDs; six player/Xmas chassis sheets are
+loaded by production and sandbox. The HUD uses 44 HUD elements, two mode icons
+and the mission icons through `css/components/hud-futuristic.css`,
+`css/components/mission-futuristic.css` and `js/modules/ui/modern-hud-icons.ts`.
+The other HUD elements, five mode icons and 43 VFX files are not integrated yet,
+12 single-frame projectiles are replaced by the sheets, and no control uses the
+icon button classes. The five sheets in `hud/uncut/` are source art that no code
+loads. Any other logical ID falls back to its base design SVG, tinted as in the
+other styles.
 
 Every WebP in a style's `background/spawnable-objects/` folder joins the
 random background pick (`js/modules/ui/parallax.ts`). The icon stylesheets

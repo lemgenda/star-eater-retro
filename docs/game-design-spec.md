@@ -875,7 +875,10 @@ Mini-bosses every 15 levels (90, 105, 120, ...):
   multiplier above and attack cooldowns (divided by 1.5 at level 90)
   shrink by the cooldown multiplier, both relative to level 90. Rounded up
   to whole bomb hits.
-- From level 120, 20% chance of two different mini-bosses at once.
+- Up to two mini-bosses at once from level 120, three from 165, four from 210
+  and five from 255 (`bossCounts` in `data/progression.json`). The number is
+  random and no two are of the same kind. Each gives its score when it falls;
+  the level ends after the last (v0.62.0).
 - Mini-bosses grant score and a perk choice (below); no rewards.
 - **Perks.** The intro of level 76 (while no perk is held) and every
   beaten mini-boss offer up to 3 perks below their `maxPicks` in
@@ -910,6 +913,34 @@ Once a run reaches Endless Mode, checkpoints apply:
 - The best attempt so far is saved as a pending run after every Game
   Over, so closing the tab instead of choosing still submits the run on
   the next launch.
+
+### 13.2 Missions
+
+Since v0.62.0 (owner, 2026-12-24) every Endless level asks for one mission.
+Its goal grows with the level and has no upper limit
+(`data/endless.json`, `missions`):
+
+| Mission           | Goal                     | Level 76 | Grows by          |
+| ----------------- | ------------------------ | -------- | ----------------- |
+| Kill 'em all      | Kills of any kind        | 16       | 2 every 4 levels  |
+| Hunt 'em down     | Kills of one enemy type  | 6        | 1 every 6 levels  |
+| Stayin' alive     | Seconds to survive       | 60       | 5 every 10 levels |
+| Keep 'em coming   | Waves to beat            | 3        | 1 every 25 levels |
+| (its waves)       | Enemies in a wave        | 6        | 1 every 10 levels |
+| Who's the boss    | Every boss of the level  | -        | see above         |
+
+- Level 76 is always "Kill 'em all", and every boss level is "Who's the
+  boss". Other levels draw one of the first four, never the one of the level
+  before. No level ends by a time limit any more, except "Stayin' alive".
+- "Hunt 'em down" fills 35 % of the enemy places with its target, and at least
+  one; other kills give score but do not count.
+- "Keep 'em coming" sends the next wave when the last one is destroyed and a
+  pause of 15 s is over. At the start of the pause and every 5 s a Welding Set,
+  Star Energy, a Bullet Pack and a Battery Pack appear, each only while it
+  helps. There is no pause after the last wave. At most 16 enemies are on the
+  field; the rest of a larger wave enters as they fall.
+- The mission is named on a notice when the level starts and announced to
+  screen readers. A saved run keeps its mission and target.
 
 ## 14. Meta progression and persistence
 
@@ -1067,7 +1098,7 @@ while a recording loads or if it fails to load.
 | Combo at 5, 10, 15... | combo-up*            | Combo counter       |
 | Rare pickup appears   | collectable-rare*    | Arena-edge marker   |
 | Clear sweep           | (pickup sound)       | Pickups fly to ship |
-| Endless sector timer  | -                    | Ring fills to 90 s  |
+| Survival mission      | -                    | Ring fills to goal  |
 | Green Star pickup     | collectable-freeze   | Ice tint on enemies |
 | Enemies freeze        | enemy-frozen         | Ice tint            |
 | Blue Star pickup      | player-powerup       | Blue glow           |
@@ -1380,6 +1411,14 @@ Section 20.8).
   Blue Star have a gauge only while they work: its ring empties and a number
   counts the seconds. On narrow screens and in touch play these two stand in the
   top left corner of the play area.
+- Built in v0.62.0 (owner, 2026-12-24): the Endless HUD of Futuristic follows
+  the campaign. Its first row has the mode icon, name, score, level, the bars of
+  shield, hull and energy with their numbers inside, and ammo. The second row
+  has the gauges; the Nose Beam ring empties while it fires and fills as it
+  cools. The third row is the mission (Section 13.2): its icon in a golden slot,
+  a red frame twice as high with the enemy to hunt or the remaining bosses in
+  turn, and the progress or a countdown. The next mini-boss stands at its end.
+  Modern and Retro show the same row as text.
 - Ranks on the name plate (owner, 2026-12-24), each needing the one before it:
   Rookie, not registered; Pilot, registered; Ace, completed the campaign; Elite
   Ace, had every ship component and every mastery track at its maximum in one

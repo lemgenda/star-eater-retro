@@ -183,6 +183,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       streak: 0,
       purpleDue: 0,
       sectorTime: 0,
+      recharge: 0,
       perks: {},
       perkOffer: null,
       hangar,

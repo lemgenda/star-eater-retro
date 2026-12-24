@@ -10,7 +10,7 @@ const range = z.tuple([nonNegative, nonNegative]);
 
 const ARCHETYPES = ['rammer', 'shooter', 'beamShooter', 'destroyer'] as const;
 const VARIANTS = ['teal', 'silver', 'blue', 'pink'] as const;
-const ENEMY_TYPE_IDS = ARCHETYPES.flatMap((a) =>
+export const ENEMY_TYPE_IDS = ARCHETYPES.flatMap((a) =>
   VARIANTS.map((v) => `${a}.${v}` as const),
 );
 
@@ -28,7 +28,7 @@ const MOVEMENT_IDS = [
 
 const AIM_LEVELS = ['current', 'lead', 'intercept', 'interceptBiased'] as const;
 
-const enemyTypeIdSchema = z.enum(
+export const enemyTypeIdSchema = z.enum(
   ENEMY_TYPE_IDS as [(typeof ENEMY_TYPE_IDS)[number], ...(typeof ENEMY_TYPE_IDS)[number][]],
 );
 const movementIdSchema = z.enum(MOVEMENT_IDS);
@@ -326,8 +326,8 @@ export const progressionFileSchema = z.object({
     miniBossRandomFrom: z.int().min(1),
     miniBossHpScale: fraction,
     miniBossCooldownDivisor: positive,
-    doubleBossFrom: z.int().min(1),
-    doubleBossChance: fraction,
+    /** The most bosses, each of another kind, a boss level may have; the number is random up to it. */
+    bossCounts: z.array(z.object({ fromLevel: z.int().min(1), max: z.int().min(1).max(5) })).min(1),
   }),
 });
 

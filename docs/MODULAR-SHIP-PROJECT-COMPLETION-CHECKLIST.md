@@ -81,7 +81,7 @@ historical.
     review remain open.
   - [ ] Trace each remaining matrix case through both adapters to actual
     rendered output; identify additional bypass paths or different defaults.
-- [x] Reconcile the asset manifest against the tracked Git tree: 705 files, 307
+- [x] Reconcile the asset manifest against the tracked Git tree: 710 files, 312
   of them Futuristic (manifest status: 167 active, 12 unused, 14 referenced by a
   stylesheet, 114 under review; 25 of the 114 are background tiles that the game
   loads). `tests/unit/asset-manifest.test.ts` fails on a missing, stale or
@@ -145,8 +145,8 @@ historical.
   the shots and beams of all enemy colours since v0.57.0. Preserve base fallback
   only where an intentional exception is documented.
 - [ ] Complete binary-level dimension, alpha/transparency, orientation and
-  frame-layout inspection for the 307 Futuristic files. Dimensions and
-  transparency of all 307 were measured on 2026-12-24. Frame counts are recorded
+  frame-layout inspection for the 312 Futuristic files. Dimensions and
+  transparency of all 312 were measured on 2026-12-24. Frame counts are recorded
   for the 73 VFX files and unknown for the other 234, and none has a recorded
   licence.
 - [ ] Complete source-resolution visual inspection of all 73 current VFX files
@@ -199,8 +199,8 @@ historical.
   every required HUD/control surface and responsive state. Since v0.55.0 the
   game uses 35 of them (`css/components/hud-futuristic.css`), reviewed by the
   agent at 1280, 768, 390 and 320 px. Version 0.61.0 rebuilds the campaign HUD
-  as the owner marked it on 2026-12-24 and uses 41. Open: the Endless HUD, owner
-  review and the sandbox HUD.
+  as the owner marked it on 2026-12-24 and uses 41; v0.62.0 does the same for
+  Endless and uses 44. Open: owner review of the Endless HUD and the sandbox HUD.
 - [x] Visually inspect representative background families: the untiled
   galaxy/space maps are full-scene backgrounds; the central/extension tiles and
   planet/star parallax tiles are separate full-square background layers; the two
@@ -219,7 +219,7 @@ historical.
   selectors, ships) are no longer in the tree.
 - [ ] Inspect the remaining backgrounds visually and map their intended gameplay
   roles and responsive/runtime loading rules.
-- [ ] Verify provenance/licensing for all 307 Futuristic files (184
+- [ ] Verify provenance/licensing for all 312 Futuristic files (184
   owner-confirmed origin, 112 unverified; none has a recorded licence) and
   confirm the duplicate files with the owner; metadata inspection is not licence
   clearance.
@@ -615,7 +615,7 @@ reopen their implementation as if the assets were absent.
   2026-12-23** (112 Futuristic, 32 Modern and 18 Retro, listed in
   `docs/assets/asset-provenance.json`); 54 of them, the space objects, are
   already shown in the game. Do not infer an origin.
-- [ ] Establish source and licence for the 307 Futuristic and 161 Modern style
+- [ ] Establish source and licence for the 312 Futuristic and 161 Modern style
   files, or replace uncleared assets. The figures per status are in
   `docs/assets/asset-licensing.md`.
 - [ ] Reconcile the legacy checklist's separate reference to **seven synth-only
@@ -805,7 +805,7 @@ in the same change.
 
 ### Asset inventory
 
-- [x] Reconcile the asset inventory README totals with the current manifest (705
+- [x] Reconcile the asset inventory README totals with the current manifest (710
   entries; 580 without a recorded licence).
 - [x] Add tests that keep every unrecorded licence flagged for owner review.
 - [x] Review all 31 `adapt` entries and the manifest's `unused`, `duplicate` and

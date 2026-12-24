@@ -168,7 +168,7 @@ describe('Announcer', () => {
     const announcer = new Announcer(region);
     const events = new EventBus<GameEvents>();
     const off = announcer.connect(events);
-    events.emit('level:started', { level: 4, isBoss: false });
+    events.emit('level:started', { level: 4, isBoss: false, mission: null });
     events.emit('player:hit', { livesLeft: 2, source: 'beam', hullDestroyed: false });
     expect(region.textContent).toContain('4');
     vi.advanceTimersByTime(499);

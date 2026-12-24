@@ -7,7 +7,7 @@ import { bossDef } from '../config/game-config.ts';
 import { drawnWeapons, type ShipLook } from '../accounts/ship-look.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { Body, World } from '../world/types.ts';
-import { edgeMark, fallbackShare, flyerPos, outline } from './arena-cues.ts';
+import { edgeMark, surviveShare, flyerPos, outline } from './arena-cues.ts';
 import { bossDrawPos } from './boss-presenter.ts';
 import { COLLECTABLE_COLORS } from './collectable-painter.ts';
 import type { Effects } from './effects.ts';
@@ -154,7 +154,7 @@ export class ModernEffectsLayer {
         add('path', { d: 'M 14 0 L 0 -10 L 0 10 Z', fill: COLLECTABLE_COLORS[collectable.kind], stroke: '#05060f', 'stroke-width': '2', transform: `translate(${mark.at.x} ${mark.at.y}) rotate(${mark.angle * 180 / Math.PI})` });
       }
     }
-    const share = fallbackShare(world);
+    const share = surviveShare(world);
     if (share !== null && share > 0) {
       const points = outline(share, width, height);
       if (points.length > 1) add('polyline', { points: points.map((point) => `${point.x},${point.y}`).join(' '), fill: 'none', stroke: 'rgba(127,212,255,0.7)', 'stroke-width': '3' });

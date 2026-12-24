@@ -62,6 +62,7 @@ export function createBoss(world: World, def: BossDef, mini: boolean, slot: numb
     lastPulse: -1,
     move: { target: null, rest: 0, anchor: 0, relocate: 0, fade: 0 },
     running: null,
+    defeated: false,
     dead: false,
   };
   for (const phase of def.phases) {

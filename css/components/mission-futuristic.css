@@ -1,0 +1,173 @@
+/*
+ * The Endless HUD of Futuristic 3D: shorter bars with their numbers inside,
+ * and the mission row (ui/mission-panel.ts) from the prepared images in
+ * assets/images/styles/futuristic/hud/. Sizes follow `--hud-bar`; `--px` is
+ * the drawn size of one source pixel (hud-futuristic.css).
+ */
+body[data-style="futuristic"] {
+  /* Eight items share the first row, so all of them are a little lower. */
+  .game:has(> .hud[data-mode="endless"]) {
+    --hud-bar: 1.85rem;
+    --hud-target: calc(var(--hud-bar) * 2);
+    --above-arena: 18.5rem;
+  }
+
+  .hud[data-mode="endless"] {
+    column-gap: 0.5rem;
+  }
+
+  /* The Endless badge says nothing the mode icon does not. */
+  #power-endless {
+    display: none;
+  }
+
+  [data-hud="pool"] > .hud-label,
+  .mission > .hud-item:is([data-hud="mission"], [data-hud="target"], [data-hud="goal"]) > .hud-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  [data-hud="pool"] > .hud-meter {
+    width: calc(var(--hud-bar) * 4.25);
+    padding-inline: calc(var(--hud-bar) * 0.77) calc(var(--hud-bar) * 0.13);
+  }
+
+  /* The number stands on the bar, right of its icon. */
+  [data-hud="pool"] > .hud-value {
+    position: absolute;
+    inset: 0 0 0 calc(var(--hud-bar) * 0.7);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: calc(var(--hud-bar) * 0.4);
+    font-weight: 700;
+    line-height: 1;
+    text-shadow:
+      1px 1px 0 #000,
+      -1px 1px 0 #000,
+      1px -1px 0 #000,
+      -1px -1px 0 #000,
+      0 0 3px #000;
+  }
+
+  .mission {
+    min-height: var(--hud-target);
+  }
+
+  /* The mission: its icon in the golden slot. */
+  .hud-item[data-hud="mission"] {
+    --mission-image: url("../../assets/images/styles/futuristic/hud/hud-icons/mission-kill-all.webp");
+    --px: calc(var(--hud-bar) / 202);
+
+    width: var(--hud-bar);
+    background:
+      var(--mission-image) 50% 50% / 62% auto no-repeat,
+      url("../../assets/images/styles/futuristic/hud/hud-elements/tactical-slot-important.webp") calc(-5 * var(--px)) calc(-11 * var(--px)) / calc(212 * var(--px)) auto no-repeat;
+  }
+
+  [data-mission="hunt"] > .hud-item[data-hud="mission"] {
+    --mission-image: url("../../assets/images/styles/futuristic/hud/hud-icons/mission-hunt.webp");
+  }
+
+  [data-mission="survive"] > .hud-item[data-hud="mission"] {
+    --mission-image: url("../../assets/images/styles/futuristic/hud/hud-icons/mission-survive.webp");
+  }
+
+  [data-mission="waves"] > .hud-item[data-hud="mission"] {
+    --mission-image: url("../../assets/images/styles/futuristic/hud/hud-icons/mission-waves.webp");
+  }
+
+  [data-mission="bosses"] > .hud-item[data-hud="mission"] {
+    --mission-image: url("../../assets/images/styles/futuristic/hud/hud-icons/mission-bosses.webp");
+  }
+
+  /* The target: an enemy or a boss in the red slot, which stays empty for the other missions. */
+  .hud-item[data-hud="target"] {
+    --px: calc(var(--hud-target) / 204);
+
+    display: grid;
+    place-items: center;
+    width: var(--hud-target);
+    height: var(--hud-target);
+    background: url("../../assets/images/styles/futuristic/hud/hud-elements/tactical-slot-critical.webp") calc(-5 * var(--px)) calc(-2 * var(--px)) / calc(212 * var(--px)) auto no-repeat;
+  }
+
+  .mission-target {
+    display: block;
+    width: 72%;
+    height: 72%;
+    filter: brightness(1.45) drop-shadow(0 0 0.2rem rgb(255 255 255 / 35%));
+  }
+
+  .hud-item[data-hud="goal"] {
+    --px: calc(var(--hud-bar) / 73);
+
+    display: grid;
+    place-items: center;
+    width: calc(320 * var(--px));
+    background: url("../../assets/images/styles/futuristic/hud/hud-elements/stage.webp") calc(-2 * var(--px)) calc(-1 * var(--px)) / calc(324 * var(--px)) auto no-repeat;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The pause between two waves counts down in the colour of the supplies. */
+  [data-recharge="true"] > .hud-item[data-hud="goal"] {
+    color: #6dffa8;
+  }
+
+  @media (width <= 48rem) {
+    .game:has(> .hud[data-mode="endless"]) {
+      --hud-bar: 1.7rem;
+    }
+  }
+}
+
+html[data-play="touch"] body[data-style="futuristic"] {
+  .game:has(> .hud[data-mode="endless"]) {
+    --hud-bar: 1.4rem;
+  }
+
+  .mission {
+    grid-column: 1 / -1;
+  }
+
+  /* In landscape the mission stands beside the power-ups, left of the pause button. */
+  @media (orientation: landscape) {
+    .game:has(> .hud[data-mode="endless"]) {
+      --hud-bar: 1.25rem;
+
+      column-gap: 0.5rem;
+
+      > .hud {
+        column-gap: 0.3rem;
+      }
+
+      > .powers {
+        grid-column: 1;
+        margin-inline-end: 0;
+      }
+
+      > .mission {
+        grid-column: 2;
+        order: -1;
+        margin-inline-end: 9.5rem;
+      }
+
+      /* The plate is only as high as its text here. */
+      #hud-miniboss-item {
+        font-size: 0.65rem;
+      }
+
+      > .arena {
+        width: min(100%, (100dvh - 4.75rem) * 16 / 9);
+      }
+
+      > .boss-bar:not([hidden]) ~ .arena {
+        width: min(100%, (100dvh - 6.75rem) * 16 / 9);
+      }
+    }
+  }
+}

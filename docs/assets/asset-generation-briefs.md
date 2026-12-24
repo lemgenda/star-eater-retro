@@ -79,7 +79,7 @@ Production and sandbox load them from
 `assets/images/styles/futuristic/ships/player/` and `ships/xmas/`. The former
 copies under `sandbox/` have been removed. The 49 former top-level generic
 Futuristic sprites were removed in commit `60775342`; generic entities without a
-nested replacement fall back to base SVGs. The Futuristic folder now holds 307
+nested replacement fall back to base SVGs. The Futuristic folder now holds 312
 files, 26.58 MiB. The budget for the files in use is 15 MiB (2026-12-24), and
 they are 13.82 MiB. Source, licence, animation metadata and many dimensions
 remain under review. Do not mark art integrated, or F-3/F-4/F-5/F-6 complete,

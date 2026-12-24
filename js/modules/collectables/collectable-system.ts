@@ -157,7 +157,7 @@ function updateBossSpawns(world: World, dt: number): void {
 function updateGold(world: World, dt: number): void {
   const s = world.spawners;
   const rules = world.config.rules;
-  // Endless sectors clear by quota; Gold Stars are not used (design 5.4).
+  // Endless levels clear by mission; Gold Stars are not used (design 5.4).
   if (world.run.mode === 'endless' || world.run.progress >= rules.levelFlow.goal) return;
   s.goldTimer -= dt;
   if (s.goldTimer > 0) return;

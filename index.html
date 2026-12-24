@@ -93,25 +93,21 @@
           <span class="hud-label" id="hud-stars-label" data-i18n="hud.stars">Stars</span>
           <output id="hud-stars" class="hud-value" aria-live="off">0 / 10</output>
         </li>
-        <li class="hud-item" id="hud-ammo-item" data-hud="ammo" hidden>
-          <img src="assets/images/branding/hud-player-ammo.svg" data-hud-icon="hud-player-ammo.svg" alt="" width="20" height="20">
-          <span class="hud-label" data-i18n="hud.ammo">Ammo</span>
-          <output id="hud-ammo" class="hud-value" aria-live="off">0 / 0</output>
-        </li>
         <li class="hud-item" id="hud-energy-item" data-hud="pool" hidden>
           <img src="assets/images/branding/hud-player-nose-beam.svg" data-hud-icon="hud-player-nose-beam.svg" alt="" width="20" height="20">
           <label class="hud-label" for="hud-energy-meter" data-i18n="hud.energy">Energy</label>
           <meter id="hud-energy-meter" class="hud-meter" data-pool="energy" min="0" max="50" value="50"></meter>
           <output id="hud-energy" class="hud-value" aria-live="off" for="hud-energy-meter">50 / 50</output>
         </li>
+        <li class="hud-item" id="hud-ammo-item" data-hud="ammo" hidden>
+          <img src="assets/images/branding/hud-player-ammo.svg" data-hud-icon="hud-player-ammo.svg" alt="" width="20" height="20">
+          <span class="hud-label" data-i18n="hud.ammo">Ammo</span>
+          <output id="hud-ammo" class="hud-value" aria-live="off">0 / 0</output>
+        </li>
         <li class="hud-item" id="hud-combo-item" hidden>
           <span class="hud-label" data-i18n="hud.combo">Combo</span>
           <output id="hud-combo" class="hud-value" aria-live="off">0</output>
           <span id="hud-combo-goal" class="hud-goal" hidden></span>
-        </li>
-        <li class="hud-item" id="hud-miniboss-item" hidden>
-          <span class="hud-label" data-i18n="hud.miniBoss">Mini-boss</span>
-          <output id="hud-miniboss" class="hud-value" aria-live="off"></output>
         </li>
       </ul>
       <h3 class="visually-hidden" data-i18n="hud.powers">Power-ups</h3>
@@ -152,6 +148,24 @@
         <li class="power" id="power-endless" data-status="locked" hidden>
           <img src="assets/images/branding/hud-player-endless-mode.svg" data-hud-icon="hud-player-endless-mode.svg" alt="" width="24" height="24">
           <span data-i18n="hud.endless">Endless</span>
+        </li>
+      </ul>
+      <h3 class="visually-hidden" id="mission-heading" data-i18n="mission.heading" hidden>Mission</h3>
+      <ul class="hud mission" id="mission" hidden>
+        <li class="hud-item" data-hud="mission">
+          <span class="hud-label" id="mission-name"></span>
+        </li>
+        <li class="hud-item" id="mission-target-item" data-hud="target" data-empty="true">
+          <canvas class="mission-target" id="mission-target" aria-hidden="true"></canvas>
+          <span class="hud-label" id="mission-target-name"></span>
+        </li>
+        <li class="hud-item" data-hud="goal">
+          <span class="hud-label" id="mission-progress-label"></span>
+          <output id="mission-progress" class="hud-value" aria-live="off"></output>
+        </li>
+        <li class="hud-item" id="hud-miniboss-item" hidden>
+          <span class="hud-label" data-i18n="hud.miniBoss">Mini-boss</span>
+          <output id="hud-miniboss" class="hud-value" aria-live="off"></output>
         </li>
       </ul>
       <div class="boss-bar" id="boss-bar-wrap" hidden>

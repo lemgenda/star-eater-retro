@@ -458,6 +458,8 @@ All accepted on 2026-12-11.
 5. Upgrades, mastery and badges persist between runs; bullets, energy,
    hull and shield start full each run (Section 7).
 6. Sector goal: a wave quota, with a 90 s survival fallback (Section 5.4).
+   Note of 2026-12-24: v0.62.0 replaces it with five missions, by decision of
+   the owner (`docs/game-design-spec.md`, Section 13.2).
 7. Dual Laser adds two wing beams to the Nose Beam (Section 4.2).
 8. Build: one of three run perks after each mini-boss (Section 8).
 9. A new Endless leaderboard, since old scores are not comparable
