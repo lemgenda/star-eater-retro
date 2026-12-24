@@ -1,8 +1,16 @@
-/** Touch source: virtual stick, two power buttons and held fire and beam buttons (guide 8.2). */
+/**
+ * Touch source: a joystick that stands wherever the thumb lands, two power
+ * buttons and held fire and beam buttons (guide 8.2). Every button acts when
+ * the finger lands: browsers send no click for a second finger, and one thumb
+ * is always on the stick.
+ */
 const DEAD_ZONE = 0.15;
+/** Finger travel for full speed, in pixels at the normal control size. */
 const STICK_RADIUS = 60;
 
 export interface TouchElements {
+  /** Where a thumb may land to steer. */
+  readonly zone: HTMLElement;
   readonly stick: HTMLElement;
   readonly knob: HTMLElement;
   readonly shield: HTMLButtonElement;
@@ -32,36 +40,49 @@ class HeldButton {
   }
 }
 
+/** Runs `press` when a finger lands, and for a click made without a pointer (keyboard, switch access). */
+function onPress(el: HTMLButtonElement, press: () => void): void {
+  el.addEventListener('pointerdown', press);
+  el.addEventListener('click', (event) => {
+    if (event.detail === 0) press();
+  });
+}
+
 export class TouchInput {
   #pointer: number | null = null;
+  /** Where the thumb landed: the middle of the stick until it lifts. */
   #origin = { x: 0, y: 0 };
-  #originFrame: number | null = null;
-  #originReady = false;
-  #lastPointerEvent: PointerEvent | null = null;
+  #placing: number | null = null;
   #move = { x: 0, y: 0 };
   #shield = false;
   #ion = false;
   readonly #fire: HeldButton;
   readonly #beam: HeldButton;
   readonly #els: TouchElements;
+  readonly #scale: () => number;
 
-  constructor(els: TouchElements) {
+  /** `scale`: the size of the controls the player chose, 1 for normal. */
+  constructor(els: TouchElements, scale: () => number = () => 1) {
     this.#els = els;
-    this.#scheduleOriginUpdate();
-    window.addEventListener('resize', this.#scheduleOriginUpdate, { passive: true });
-    window.addEventListener('scroll', this.#scheduleOriginUpdate, { capture: true, passive: true });
-    els.stick.addEventListener('pointerdown', this.#onDown);
-    els.stick.addEventListener('pointermove', this.#onMove);
-    els.stick.addEventListener('pointerup', this.#onUp);
-    els.stick.addEventListener('pointercancel', this.#onUp);
-    els.shield.addEventListener('click', () => {
+    this.#scale = scale;
+    els.zone.addEventListener('pointerdown', this.#onDown);
+    els.zone.addEventListener('pointermove', this.#onMove);
+    els.zone.addEventListener('pointerup', this.#onUp);
+    els.zone.addEventListener('pointercancel', this.#onUp);
+    onPress(els.shield, () => {
       this.#shield = true;
     });
-    els.ion.addEventListener('click', () => {
+    onPress(els.ion, () => {
       this.#ion = true;
     });
     this.#fire = new HeldButton(els.fire);
     this.#beam = new HeldButton(els.beam);
+    // A long press belongs to the game, not to the browser's menu.
+    for (const el of [els.zone, els.shield, els.ion, els.fire, els.beam]) {
+      el.addEventListener('contextmenu', (event) => {
+        event.preventDefault();
+      });
+    }
   }
 
   /** Whether the fire button is held down. */
@@ -74,46 +95,43 @@ export class TouchInput {
     return this.#beam.held;
   }
 
-  /** Coalesce geometry reads into the next frame, outside input and scroll handlers. */
-  readonly #scheduleOriginUpdate = (): void => {
-    if (this.#originFrame !== null) return;
-    this.#originFrame = window.requestAnimationFrame(() => {
-      this.#originFrame = null;
-      const rect = this.#els.stick.getBoundingClientRect();
-      this.#origin = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-      this.#originReady = true;
-      if (this.#pointer !== null && this.#lastPointerEvent) this.#applyMove(this.#lastPointerEvent);
-    });
+  readonly #onDown = (event: PointerEvent): void => {
+    if (this.#pointer !== null) return;
+    this.#pointer = event.pointerId;
+    this.#origin = { x: event.clientX, y: event.clientY };
+    this.#els.zone.setPointerCapture(event.pointerId);
+    this.#place();
   };
 
-  readonly #onDown = (event: PointerEvent): void => {
-    this.#pointer = event.pointerId;
-    this.#lastPointerEvent = event;
-    this.#els.stick.setPointerCapture(event.pointerId);
-    this.#onMove(event);
-  };
+  /** Draw the stick around the thumb in the next frame: measuring here would force a layout in the handler. */
+  #place(): void {
+    this.#placing = window.requestAnimationFrame(() => {
+      this.#placing = null;
+      const rest = this.#els.stick.getBoundingClientRect();
+      const x = this.#origin.x - rest.left - rest.width / 2;
+      const y = this.#origin.y - rest.top - rest.height / 2;
+      this.#els.stick.style.translate = `${x}px ${y}px`;
+    });
+  }
 
   readonly #onMove = (event: PointerEvent): void => {
     if (event.pointerId !== this.#pointer) return;
-    this.#lastPointerEvent = event;
-    if (!this.#originReady) return;
-    this.#applyMove(event);
-  };
-
-  #applyMove(event: PointerEvent): void {
-    const dx = (event.clientX - this.#origin.x) / STICK_RADIUS;
-    const dy = (event.clientY - this.#origin.y) / STICK_RADIUS;
+    const radius = STICK_RADIUS * this.#scale();
+    const dx = (event.clientX - this.#origin.x) / radius;
+    const dy = (event.clientY - this.#origin.y) / radius;
     const len = Math.hypot(dx, dy);
     const clamped = len > 1 ? { x: dx / len, y: dy / len } : { x: dx, y: dy };
     this.#move = len < DEAD_ZONE ? { x: 0, y: 0 } : clamped;
-    this.#els.knob.style.translate = `${clamped.x * STICK_RADIUS}px ${clamped.y * STICK_RADIUS}px`;
+    this.#els.knob.style.translate = `${clamped.x * radius}px ${clamped.y * radius}px`;
   };
 
   readonly #onUp = (event: PointerEvent): void => {
     if (event.pointerId !== this.#pointer) return;
     this.#pointer = null;
-    this.#lastPointerEvent = null;
     this.#move = { x: 0, y: 0 };
+    if (this.#placing !== null) window.cancelAnimationFrame(this.#placing);
+    this.#placing = null;
+    this.#els.stick.style.translate = '0 0';
     this.#els.knob.style.translate = '0 0';
   };
 

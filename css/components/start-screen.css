@@ -119,3 +119,36 @@ body[data-style="futuristic"] .intro-modes > .icon-action.button-primary {
     column-gap: 0;
   }
 }
+
+.intro-play {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Boxes that fold on phones: ui/folds.ts. */
+[data-fold="closed"] > :not(.fold-head) {
+  display: none;
+}
+
+.level-map-box {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.fold-toggle {
+  justify-content: space-between;
+  width: 100%;
+
+  &::after {
+    width: 0.6em;
+    height: 0.6em;
+    border: solid currentcolor;
+    border-width: 0 2px 2px 0;
+    content: "";
+    transform: translateY(-25%) rotate(45deg);
+  }
+
+  &[aria-expanded="true"]::after {
+    transform: translateY(25%) rotate(225deg);
+  }
+}

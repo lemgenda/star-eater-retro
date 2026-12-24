@@ -43,7 +43,7 @@ body[data-style="futuristic"] {
     display: grid;
     place-items: center;
     color: #fff;
-    font-size: calc(var(--hud-bar) * 0.4);
+    font-size: max(11px, var(--hud-bar) * 0.4);
     font-weight: 700;
     line-height: 1;
     text-shadow:

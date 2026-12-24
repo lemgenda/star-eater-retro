@@ -67,6 +67,11 @@ describe('SettingsModal', () => {
     music.value = '40';
     byId('settings-form', HTMLFormElement).dispatchEvent(new Event('input'));
     expect(settings.musicVolume).toBeCloseTo(0.4);
+    expect([settings.touchSize, settings.touchOpacity, settings.leftHanded, settings.vibration]).toEqual([1, 1, false, true]);
+    byId('set-touch-size', HTMLInputElement).value = '120';
+    byId('set-left-handed', HTMLInputElement).checked = true;
+    byId('settings-form', HTMLFormElement).dispatchEvent(new Event('change'));
+    expect([settings.touchSize, settings.leftHanded]).toEqual([1.2, true]);
 
     const rebind = rows[0]?.querySelector('button');
     rebind?.click();
