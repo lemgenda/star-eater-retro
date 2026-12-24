@@ -40,7 +40,7 @@ import { Notice } from './modules/ui/notice.ts';
 import { connectRunNotices } from './modules/ui/run-notices.ts';
 import { RunSummary } from './modules/ui/run-summary.ts';
 import { LevelMap } from './modules/ui/level-map.ts';
-import { byId, setText } from './modules/ui/dom.ts';
+import { byId, labelOf, setText } from './modules/ui/dom.ts';
 import { showFatal } from './modules/ui/fatal-error.ts';
 import { HangarModal } from './modules/ui/hangar-modal.ts';
 import { EndlessRunView } from './modules/ui/endless-run-view.ts';
@@ -62,6 +62,7 @@ import { Parallax } from './modules/ui/parallax.ts';
 import { PerkModal } from './modules/ui/perk-modal.ts';
 import { SettingsModal } from './modules/ui/settings-modal.ts';
 import { StylePicker } from './modules/ui/style-picker.ts';
+import { StartMenu } from './modules/ui/start-menu.ts';
 import { StylePresenter } from './modules/app/style-presenter.ts';
 import type { World } from './modules/world/types.ts';
 import { detach } from './modules/core/detach.ts';
@@ -129,7 +130,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     const meta = loadMeta(storage);
     endlessRun.sync(meta.endlessUnlocked);
     const campaignKey = meta.endlessUnlocked ? 'intro.restart' : 'intro.start';
-    const campaignButton = byId('intro-start', HTMLButtonElement);
+    const campaignButton = labelOf(byId('intro-start', HTMLButtonElement));
     campaignButton.dataset['i18n'] = campaignKey;
     setText(campaignButton, t(campaignKey));
     levelMap.render(meta);
@@ -577,12 +578,13 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     }
     return modals.open(intro, { dismissable: false });
   };
+  const startMenu = new StartMenu(waitForIntro);
 
   const showIntro = async (): Promise<void> => {
     audio.playMusic(MENU_THEME);
     // A finished or abandoned run may have grown the hangar: merge it into the account.
     detach(cloud?.sync.push(), 'cloud.pushRejected');
-    const choice = await waitForIntro();
+    const choice = await startMenu.choose();
     const admin = adminAvailable ? settings.adminPlay : NO_ADMIN_PLAY;
     const invincible = dev.invincible || admin.indestructible;
     // The dev ?invincible run has always allowed level jumps.

@@ -90,7 +90,7 @@ describe('asset registry', () => {
     expect(futuristicFiles.length).toBeGreaterThan(0);
     const imageFiles = futuristicFiles.filter((path) => /\.(?:png|jpe?g|webp)$/iu.test(path));
     const sourceFiles = futuristicFiles.filter((path) => !/\.(?:png|jpe?g|webp)$/iu.test(path));
-    expect(imageFiles).toHaveLength(296);
+    expect(imageFiles).toHaveLength(307);
     expect(sourceFiles).toEqual([]);
     const futuristic = [...(await assetRegistry.own('futuristic')).keys()];
     const objectIds = drawn.filter((id) => /^(?:boss|enemy|collectable)-/u.test(id));

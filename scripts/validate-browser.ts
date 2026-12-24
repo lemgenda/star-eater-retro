@@ -571,6 +571,19 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.locator('#clearDroneBtn').click();
     await page.locator('#resetShipBtn').click();
 
+    // A drone destroyed just before the clear must not come back after it: its
+    // shots would lower the shield that the parity checks below expect full.
+    const droneCount = (): Promise<number> => page.evaluate(() => (window as unknown as { __sandboxBeamPreviewDebug: { drones: unknown[] } }).__sandboxBeamPreviewDebug.drones.length);
+    await page.locator('#spawnDroneBtn').click();
+    await page.evaluate(() => {
+      for (const drone of (window as unknown as { __sandboxBeamPreviewDebug: { drones: { hp: number }[] } }).__sandboxBeamPreviewDebug.drones) drone.hp = 0;
+    });
+    await page.waitForFunction(() => (window as unknown as { __sandboxBeamPreviewDebug: { drones: unknown[] } }).__sandboxBeamPreviewDebug.drones.length === 0);
+    await page.locator('#clearDroneBtn').click();
+    await page.waitForTimeout(1200);
+    check((await droneCount()) === 0, 'clearing the drones must also cancel destroyed drones that are due to respawn.');
+    await page.locator('#resetShipBtn').click();
+
     // Exercise live circle/rectangle/band occlusion and telegraph/expired pass-through
     // against the real canvas frame loop. The sandbox exposes only this focused
     // collision trace so the browser gate can assert the segment actually drawn.

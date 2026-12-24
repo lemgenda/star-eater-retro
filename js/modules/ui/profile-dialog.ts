@@ -80,9 +80,6 @@ export class ProfileDialog {
     byId('delete-cancel', HTMLButtonElement).addEventListener('click', () => {
       this.#o.modals.close(this.#deleteDialog);
     });
-    byId('profile-close', HTMLButtonElement).addEventListener('click', () => {
-      this.#o.modals.close(this.dialog);
-    });
   }
 
   /** Load the profile and devices, then open the dialog. */

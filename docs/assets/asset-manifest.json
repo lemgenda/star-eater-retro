@@ -20734,6 +20734,48 @@
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: painted close button covered with the mirrored corner of the same image."
     },
     {
+      "id": "images.styles.futuristic.hud.hud-elements.main-modal-window-close",
+      "name": "main modal window close",
+      "path": "assets/images/styles/futuristic/hud/hud-elements/main-modal-window-close.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "hud-elements",
+      "description": "Futuristic style HUD asset: main modal window close",
+      "dimensions": {
+        "width": 928,
+        "height": 444,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 36350,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hud-futuristic.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Made in this project on 2026-12-24 from main-modal-window.webp: a socket for the close button in the top right corner."
+    },
+    {
       "id": "images.styles.futuristic.hud.hud-elements.missile-storage",
       "name": "missile storage",
       "path": "assets/images/styles/futuristic/hud/hud-elements/missile-storage.webp",
@@ -22391,9 +22433,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -22433,9 +22476,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -22475,9 +22519,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -22517,9 +22562,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -22559,9 +22605,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -22576,6 +22623,221 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.icon-buttons.save-game-hover",
+      "name": "save-game-hover hover",
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/save-game-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Futuristic style asset: save-game-hover.webp",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 12366,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:content-save. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
+    },
+    {
+      "id": "images.styles.futuristic.hud.icon-buttons.load-game-hover",
+      "name": "load-game-hover hover",
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/load-game-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Futuristic style asset: load-game-hover.webp",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 12320,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:folder-open. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
+    },
+    {
+      "id": "images.styles.futuristic.hud.icon-buttons.continue-hover",
+      "name": "continue-hover hover",
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/continue-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Futuristic style asset: continue-hover.webp",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 12480,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:fast-forward. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
+    },
+    {
+      "id": "images.styles.futuristic.hud.icon-buttons.resume-hover",
+      "name": "resume-hover hover",
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/resume-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Futuristic style asset: resume-hover.webp",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 12144,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:play. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
+    },
+    {
+      "id": "images.styles.futuristic.hud.icon-buttons.high-scores-hover",
+      "name": "high-scores-hover hover",
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/high-scores-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Futuristic style asset: high-scores-hover.webp",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 12618,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:trophy. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.close",
@@ -22601,9 +22863,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -22618,6 +22881,221 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.icon-buttons.save-game",
+      "name": "save-game",
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/save-game.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Futuristic style asset: save-game.webp",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 5292,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:content-save. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
+    },
+    {
+      "id": "images.styles.futuristic.hud.icon-buttons.load-game",
+      "name": "load-game",
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/load-game.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Futuristic style asset: load-game.webp",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 5222,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:folder-open. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
+    },
+    {
+      "id": "images.styles.futuristic.hud.icon-buttons.continue",
+      "name": "continue",
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/continue.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Futuristic style asset: continue.webp",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 5336,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:fast-forward. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
+    },
+    {
+      "id": "images.styles.futuristic.hud.icon-buttons.resume",
+      "name": "resume",
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/resume.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Futuristic style asset: resume.webp",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 5060,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:play. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
+    },
+    {
+      "id": "images.styles.futuristic.hud.icon-buttons.high-scores",
+      "name": "high-scores",
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/high-scores.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Futuristic style asset: high-scores.webp",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 5542,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:trophy. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.finish-game-hover",
@@ -22643,9 +23121,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -22685,9 +23164,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -22727,9 +23207,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -22769,9 +23250,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -22811,9 +23293,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -22853,9 +23336,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -22979,9 +23463,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -23021,9 +23506,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -23063,9 +23549,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -23105,9 +23592,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -23231,9 +23719,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -23273,9 +23762,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -23315,9 +23805,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -23357,9 +23848,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -23483,9 +23975,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -23525,9 +24018,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -23567,9 +24061,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -23609,9 +24104,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -23651,9 +24147,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -23693,9 +24190,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -23735,9 +24233,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -23777,9 +24276,10 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -24155,9 +24655,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -24197,9 +24698,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
+        "css/components/icon-buttons-futuristic.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -25493,9 +25995,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -25535,9 +26038,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon game-icons:flag-objective; not verified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -25577,9 +26081,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -25594,6 +26099,221 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.hud.icon-buttons.save-game",
+      "name": "save-game",
+      "path": "assets/images/styles/modern/hud/icon-buttons/save-game.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Modern style asset: save-game.svg",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 290,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon mdi:content-save (Material Design Icons by Pictogrammers). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icons-modern.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Colour set to currentColor; geometry unchanged. The collection states Apache-2.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.hud.icon-buttons.load-game",
+      "name": "load-game",
+      "path": "assets/images/styles/modern/hud/icon-buttons/load-game.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Modern style asset: load-game.svg",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 273,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon mdi:folder-open (Material Design Icons by Pictogrammers). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icons-modern.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Colour set to currentColor; geometry unchanged. The collection states Apache-2.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.hud.icon-buttons.continue",
+      "name": "continue",
+      "path": "assets/images/styles/modern/hud/icon-buttons/continue.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Modern style asset: continue.svg",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 188,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon mdi:fast-forward (Material Design Icons by Pictogrammers). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icons-modern.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Colour set to currentColor; geometry unchanged. The collection states Apache-2.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.hud.icon-buttons.resume",
+      "name": "resume",
+      "path": "assets/images/styles/modern/hud/icon-buttons/resume.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Modern style asset: resume.svg",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 166,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon mdi:play (Material Design Icons by Pictogrammers). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icons-modern.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Colour set to currentColor; geometry unchanged. The collection states Apache-2.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.hud.icon-buttons.high-scores",
+      "name": "high-scores",
+      "path": "assets/images/styles/modern/hud/icon-buttons/high-scores.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Modern style asset: high-scores.svg",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 330,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon mdi:trophy (Material Design Icons by Pictogrammers). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icons-modern.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Colour set to currentColor; geometry unchanged. The collection states Apache-2.0; see asset-provenance.json."
     },
     {
       "id": "images.styles.modern.hud.icon-buttons.finish-game",
@@ -25619,9 +26339,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -25661,9 +26382,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -25703,9 +26425,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -25787,9 +26510,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -25829,9 +26553,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -25913,9 +26638,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -25955,9 +26681,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -26039,9 +26766,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -26081,9 +26809,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -26123,9 +26852,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -26165,9 +26895,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -26375,9 +27106,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon game-icons:skull-shield; not verified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",

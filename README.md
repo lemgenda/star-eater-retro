@@ -35,6 +35,75 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.58.0] - 2026-12-24
+
+#### Features & Architecture (v0.58.0)
+
+- **[FEAT] UI: Icon Buttons in All Three Styles**
+  (`css/components/icon-buttons.css`,
+  `css/components/icon-buttons-futuristic.css`,
+  `css/components/icons-modern.css`, `js/modules/ui/retro-icon-buttons.ts`,
+  `js/modules/ui/retro-icons.ts`)
+  - **Mechanism**: a button with `data-icon` shows a picture instead of its text.
+    Futuristic uses the prepared normal and hover images, Modern masks an SVG and
+    adds the hover effect in CSS, and Retro paints a 24 by 24 pixel button on a
+    canvas. The label is a tooltip on hover and keyboard focus.
+  - **Control Planes**: a device without hover shows the label under the icon.
+  - **Invariants & Config**: the label stays in the page, so the accessible name
+    does not depend on hover. Code that changes a label goes through `labelOf`
+    in `js/modules/ui/dom.ts`. A test requires every icon in all three styles.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Close Button in the Dialog Frame**
+  (`js/modules/ui/modal-close.ts`, `js/modules/ui/start-menu.ts`,
+  `css/components/hud-futuristic.css`)
+  - **Mechanism**: dialogs have a close button in the top right corner. The
+    Futuristic frame has a socket for it; Retro and Modern have a title bar. It
+    replaces the Close and Cancel buttons at the bottom of eight dialogs.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: it answers like Escape. Closing the start screen
+    leaves the arena with a button that opens it again. The dialog body scrolls,
+    not the frame.
+  - **Status**: `ACTIVE`
+- **[FEAT] Assets: Five New Button Icons and a Dialog Frame**
+  (`docs/assets/asset-manifest.json`)
+  - **Mechanism**: High scores, Resume, Continue, Load game and Save game use
+    icons from Material Design Icons, as SVG for Modern and on the owner's button
+    plate for Futuristic. The credits name the set.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: the Futuristic files in use are 11.32 MiB of the
+    15 MiB budget.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.58.0)
+
+- **[PATHOLOGY-NEW] Sandbox: Cleared Drones Came Back**
+  (`sandbox/starship-sandbox.html`, `scripts/validate-browser.ts`)
+  - **Symptom**: the browser gate sometimes reported that a Futuristic shield was
+    not at full opacity, as in one of the two CI runs of v0.57.0.
+  - **Root Cause**: a destroyed drone respawned one second later through a timer
+    that "Clear drones" did not cancel. It then shot the ship, so the shield was
+    no longer full when the gate measured it.
+  - **Remediation**: clearing the drones cancels pending respawns and removes
+    enemy pulses.
+  - **Verification**: the browser gate destroys a drone, clears, waits past the
+    respawn time and expects none.
+
+#### Boundaries & Negative Constraints (v0.58.0)
+
+- **[BOUNDARY] UI: Dialogs and Buttons without the New Controls**
+  (`index.html`)
+  - **Limitation**: the perk choice and the fatal error have no close button,
+    because closing them would skip a decision. Buttons without a matching icon,
+    such as deleting an account or banning a player, keep their text.
+  - **Enforcement**: `tests/dom/icon-buttons.test.ts` names the two dialogs.
+- **[BOUNDARY] Assets: Licence of the New Icons**
+  (`docs/assets/asset-provenance.json`)
+  - **Limitation**: the source states Apache 2.0 for the set but notes that some
+    icons have their own licences. This was not checked per icon, so no licence
+    is recorded for them.
+  - **Enforcement**: `tests/unit/asset-manifest.test.ts` checks the count and
+    that no licence is claimed.
+
 ### [v0.57.0] - 2026-12-24
 
 #### Features & Architecture (v0.57.0)

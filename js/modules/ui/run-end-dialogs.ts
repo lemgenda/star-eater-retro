@@ -6,7 +6,7 @@ import { errorContext, logger } from '../core/logger.ts';
 import type { GameSession } from '../app/game-session.ts';
 import type { SubmitOutcome } from '../leaderboard/leaderboard-service.ts';
 import type { World } from '../world/types.ts';
-import { byId, make, setText } from './dom.ts';
+import { byId, labelOf, make, setText } from './dom.ts';
 import { t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
 import type { SummaryLine } from './run-summary.ts';
@@ -82,8 +82,8 @@ export class RunEndDialogs {
     this.#setNote(checkpoint === null ? '' : t('over.continueNote', { level: checkpoint.level, score: checkpoint.score }));
     this.#showSummary([]);
     this.#continue.hidden = false;
-    setText(this.#continue, t('over.continue', { level: world.run.checkpoint?.level ?? world.run.level }));
-    setText(this.#finish, t('over.finish'));
+    setText(labelOf(this.#continue), t('over.continue', { level: world.run.checkpoint?.level ?? world.run.level }));
+    setText(labelOf(this.#finish), t('over.finish'));
     const choice = await this.#o.modals.open(this.#over, { dismissable: false });
     if (choice === 'continue') this.#o.session.continueRun();
     else await this.#result(world, false);
@@ -114,7 +114,7 @@ export class RunEndDialogs {
     this.#continue.hidden = true;
     this.#setNote(victory ? '' : assistHint(world));
     this.#showSummary(this.#o.summary());
-    setText(this.#finish, t('over.again'));
+    setText(labelOf(this.#finish), t('over.again'));
     setText(this.#status, t('over.submitting'));
     const pending = this.#o.modals.open(this.#over, { dismissable: false });
     try {

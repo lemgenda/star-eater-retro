@@ -273,7 +273,7 @@ describe('ProfileDialog', () => {
     expect(byId('ship-base', HTMLElement).querySelectorAll('input:not([disabled])').length).toBeGreaterThan(0);
     expect(byId('ship-decal', HTMLElement).querySelector('input')?.disabled).toBe(false);
     byId('ship-base', HTMLElement).dispatchEvent(new Event('change'));
-    click('profile-close');
+    byId('dlg-profile', HTMLDialogElement).close();
     expect(isOpen('dlg-profile')).toBe(false);
   });
 

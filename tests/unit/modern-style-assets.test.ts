@@ -16,20 +16,20 @@ describe('Modern style asset paths', () => {
   });
 
   it.each([
-    ['tactical-icon', 'hud/icon-buttons', 22],
-    ['collectable-icon', 'collectables', 25],
-  ])('maps every %s SVG in %s exactly once', (prefix, folder, count) => {
+    ['hud/icon-buttons', 27, (name: string, url: string) => `  [data-icon="${name}"]::before {\n    mask-image: url("${url}");`],
+    ['collectables', 25, (name: string, url: string) => `.collectable-icon-${name} {\n  mask-image: url("${url}");`],
+  ] as const)('maps every SVG in %s exactly once', (folder, count, rule) => {
     const icons = readdirSync(join(ROOT, MODERN, folder)).filter((name) => name.endsWith('.svg'));
     expect(icons).toHaveLength(count);
     for (const icon of icons) {
       const url = `../../${MODERN}/${folder}/${icon}`;
       expect(urls.filter((entry) => entry === url), icon).toHaveLength(1);
-      expect(css).toContain(`.${prefix}-${icon.slice(0, -4).replaceAll('_', '-')} {\n  mask-image: url("${url}");`);
+      expect(css).toContain(rule(icon.slice(0, -4).replaceAll('_', '-'), url));
     }
   });
 
   it('resolves every icon URL and stays vector-only', () => {
-    expect(urls).toHaveLength(47);
+    expect(urls).toHaveLength(52);
     for (const url of urls) {
       expect(url.endsWith('.svg'), url).toBe(true);
       expect(existsSync(join(ROOT, 'css/components', url)), url).toBe(true);

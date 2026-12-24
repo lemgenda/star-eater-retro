@@ -10,7 +10,8 @@ stylesheets moved to `css/components/icons-modern.css`, which is plain CSS
 without an SCSS source. The sections below describe the audit base, except
 "Futuristic background composition", which is current. Two of their findings no
 longer hold: `js/modules/ui/parallax.ts` loads the Modern tiles and space
-objects, and the 2026-12-23 additions raised the action icons from 15 to 22. The
+objects, and the 2026-12-23 additions raised the action icons from 15 to 22,
+and those of 2026-12-24 to 27. The
 current state is in `asset-usage-map.md`.
 
 ## Modern asset structure

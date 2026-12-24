@@ -94,22 +94,22 @@ four galaxy tiles) and 18 space objects. These facts about it are separate:
 
 ## Futuristic images that the game does not show
 
-`assets/images/styles/futuristic/` holds 296 files. The game loads the six
+`assets/images/styles/futuristic/` holds 307 files. The game loads the six
 chassis sheets, the 21 boss and enemy sprites, the 18 space objects, the 25
 background tiles, 23 collectables, eight projectile sheets, eight
-enemy beams, two explosion strips, 39 HUD elements and one mode icon: 151 files.
-The other 145 are not integrated:
+enemy beams, two explosion strips, 40 HUD elements, 40 icon button images and
+one mode icon: 192 files. The other 115 are not integrated:
 
 - 43 VFX files: 23 shared (beams, explosions, ion bursts and projectiles) and 20
   in the boss, enemy, player and Xmas folders;
 - 12 single-frame projectiles that the sheets replace;
 - 33 HUD elements, six game-mode icons and five uncut sheets;
 - two collectables that no game data names;
-- 44 icon button images, referenced by an unused stylesheet class.
+- 14 icon button images of seven icons that no control uses yet.
 
 Each needs a metadata, source-integrity, runtime-use and provenance/licence
 review before it can be considered production-ready. The manifest records the
-measured dimensions and transparency of all 296 files, and the frame counts of
+measured dimensions and transparency of all 307 files, and the frame counts of
 the 73 VFX files, but no licence for any of them. The VFX sheets were inspected
 at source resolution on 2026-12-24: strips have six square frames, beam sheets
 ten rows of 128 px, and no sheet has an opaque background. Exact duplicates stay

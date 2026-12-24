@@ -43,7 +43,7 @@ open. Report the contradiction and correct the losing document.
 - **Style contract:** no style fully meets Section 2 yet. Version 0.55.0 adds
   the prepared-image HUD, collectables and boss projectiles of Futuristic. The
   checklist names the gaps under A1.
-- **Assets:** 658 files, 35.82 MiB. 533 of them have no recorded licence, so the
+- **Assets:** 674 files, 33.27 MiB. 549 of them have no recorded licence, so the
   collection is not legally cleared.
 
 ### Open pull requests

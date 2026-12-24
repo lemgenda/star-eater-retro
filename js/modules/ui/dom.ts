@@ -31,6 +31,9 @@ export function applyStaticText(root: ParentNode = document): void {
   }
 }
 
+/** Where a button keeps its visible label: in an icon button it is the tooltip. */
+export const labelOf = (button: HTMLElement): HTMLElement => button.querySelector<HTMLElement>('.button-label') ?? button;
+
 export function setText(node: HTMLElement, text: string): void {
   if (node.textContent !== text) node.textContent = text;
 }

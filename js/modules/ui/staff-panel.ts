@@ -87,9 +87,6 @@ export class StaffPanel {
         }),
       );
     });
-    byId('staff-close', HTMLButtonElement).addEventListener('click', () => {
-      this.#modals.close(this.dialog);
-    });
   }
 
   /** Open for a staff account; admin-only parts follow its role. */

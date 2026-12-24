@@ -61,9 +61,9 @@ mount point lies on the hull.
 ## Budget and Loading
 
 - **Budget: 15 MiB** for the Futuristic files the game uses, set by the owner on
-  2026-12-24 in place of the 1.5 MiB of the Stage 11 report. They are 10.42 MiB;
+  2026-12-24 in place of the 1.5 MiB of the Stage 11 report. They are 11.32 MiB;
   `tests/unit/futuristic-style.test.ts` fails above the budget. The whole folder,
-  with files that are not in use, is 26.46 MiB.
+  with files that are not in use, is 26.58 MiB.
 - **Loading.** The generic style registry maps five nested boss and 16 enemy
   WebP files to their logical IDs. Other generic IDs still fall back to base
   SVGs. The six player/Xmas chassis sheets load from

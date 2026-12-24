@@ -85,7 +85,7 @@ describe('StaffMfaView through the staff panel', () => {
     });
     expect(byId('mfa-recovery-list', HTMLUListElement).querySelectorAll('code')).toHaveLength(2);
     expect(hidden('mfa-recovery')).toBe(false);
-    click('staff-close');
+    byId('dlg-staff', HTMLDialogElement).close();
     expect(staff.dialog.open).toBe(false);
   });
 

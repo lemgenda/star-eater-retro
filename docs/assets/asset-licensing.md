@@ -1,9 +1,9 @@
 # Asset Provenance and Licensing Reconciliation
 
-Audit date: 2026-12-22, updated 2026-12-23. Baseline:
+Audit date: 2026-12-22, updated 2026-12-24. Baseline:
 `b92c8076ecf26c24ce4b8b7baa4bbdabc866822c`.
 The file-level register at `docs/assets/asset-provenance.json` contains exactly
-546 records. It records SHA-256 of raw file bytes, source claims, evidence,
+562 records. It records SHA-256 of raw file bytes, source claims, evidence,
 verification status, and per-file uncertainty. The asset manifest remains the
 inventory authority; its source/licence fields are aligned with the register.
 The 2026-12-23 update replaced the galaxy-object atlases with single space
@@ -23,32 +23,34 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Status and finding: Owner-confirmed Game-icons Space source group; no
     individual geometry match is verified.
 - Group: Futuristic
-  - Files: 296
-  - File types: 291 WebP, 5 PNG
+  - Files: 307
+  - File types: 302 WebP, 5 PNG
   - Status and finding: 184 owner-confirmed Gemini generation based on Iconify;
     source icon/set/licence and transformation remain unresolved. 112 added on
-    2026-12-23 without an origin statement: unverified.
+    2026-12-23 without an origin statement: unverified. 11 made in this project
+    on 2026-12-24 from owner-supplied art: ten button images and a dialog frame.
 - Group: Modern
-  - Files: 125
-  - File types: 81 SVG, 42 WebP, 1 CSS, 1 SCSS
+  - Files: 130
+  - File types: 86 SVG, 42 WebP, 1 CSS, 1 SCSS
   - Status and finding: 78 images owner-confirmed as an Iconify source group,
     except Santa (Gemini); 13 HUD SVGs partially verified through embedded Font
     Awesome Free notices; 32 images added on 2026-12-23 and 2 stylesheets
-    unverified.
+    unverified; 5 button icons from Material Design Icons partially verified.
 - Group: Retro space objects
   - Files: 18
   - File types: 18 WebP
   - Status and finding: Added on 2026-12-23 without an origin statement:
     unverified.
 - Group: **Total**
-  - Files: **546**
+  - Files: **562**
 
 Register statuses: **353 owner-confirmed** (75 audio, 32 badges, 168 Futuristic,
-78 Modern), **13 partially-verified** (the Modern HUD SVGs with an embedded
-Font Awesome Free 7.1.0 notice, including the pause icon), **180 unverified**
-(178 images added on 2026-12-23 and 24, and two Modern stylesheets) and
+78 Modern), **28 partially-verified** (13 Modern HUD SVGs with an embedded
+Font Awesome Free 7.1.0 notice, including the pause icon, and 15 button images
+with Material Design Icons), **181 unverified**
+(179 images added on 2026-12-23 and 24, and two Modern stylesheets) and
 **0 verified**. The owner statements of 2026-12-22 predate the added images, so
-the register does not apply them. In the asset manifest, 533 of these files
+the register does not apply them. In the asset manifest, 549 of these files
 keep `license: null` and `needs-licence`; the 13 Font Awesome files
 record `CC-BY-4.0`. No Iconify set or individual Game-icons icon is marked
 verified because source-asset comparison was unavailable. No file is treated as
@@ -101,12 +103,12 @@ decided to replace. The same definitions are stored in the register under
 ## Method and evidence limits
 
 The local audit calculated SHA-256 for every record, checked every referenced
-path, measured file sizes, parsed all 81 Modern SVGs as XML, extracted their
-viewBox, dimensions, element counts, path data lengths, fills/strokes,
-transforms, groups, clipping paths, comments, generator metadata, and embedded
-notices. Pillow inspected format, dimensions, mode, and frame count for the 42
-Modern WebP files. The two Modern CSS/SCSS files were inspected for embedded data,
-imports, external URLs, and local references.
+path, measured file sizes, parsed the 81 Modern SVGs of that date as XML,
+extracted their viewBox, dimensions, element counts, path data lengths,
+fills/strokes, transforms, groups, clipping paths, comments, generator metadata,
+and embedded notices. Pillow inspected format, dimensions, mode, and frame count
+for the 42 Modern WebP files. The two Modern CSS/SCSS files were inspected for
+embedded data, imports, external URLs, and local references.
 
 The official Iconify `collections.md` and `collections.json` were consulted as
 collection-level sources, but the official icon corpus was not locally
@@ -336,10 +338,10 @@ keep the notices.
 
 ## Modern SVG individual audit
 
-The list is the complete 81-file inventory. SHA-256 is over raw local bytes. All
-files parsed as XML; no exact Iconify source match is asserted unless the file's
-own attribution provides source evidence. `no-match` means no source match was
-established in this audit, not proof that no source exists.
+The list is the 81-file inventory of 2026-12-23. SHA-256 is over raw local
+bytes. All files parsed as XML; no exact Iconify source match is asserted unless
+the file's own attribution provides source evidence. `no-match` means no source
+match was established in this audit, not proof that no source exists.
 
 - Path: `assets/images/styles/modern/collectables/alien_laser.svg`
   - SHA-256: `9a62ad8ee9465883cb707506c4a53e9d9f9060b086770eabed0c6fe45126b1a5`
@@ -927,13 +929,35 @@ presentation rules and references to local sibling SVG files. They are project
 code with undocumented authorship and are `unverified`. Any rights in the
 referenced SVGs are tracked on those SVG records.
 
+## Button icons of 2026-12-24
+
+At the owner's request, five button icons were taken from Iconify, all from the
+set Material Design Icons by Pictogrammers:
+
+- `high-scores`: `mdi:trophy`
+- `resume`: `mdi:play`
+- `continue`: `mdi:fast-forward`
+- `load-game`: `mdi:folder-open`
+- `save-game`: `mdi:content-save`
+
+The Modern files hold the unchanged geometry. The ten Futuristic files put the
+same icons on the button plate of the owner's set. The licence file of the
+[source repository](https://github.com/Templarian/MaterialDesign) states
+Apache 2.0 for the icons and adds that some are redistributed under their own
+licences. Whether one of these five is among them was not checked, so the
+register keeps `license: null`. The game credits the set in its footer and in
+How to play. The Retro versions are pixel bitmaps in
+`js/modules/ui/retro-icons.ts`; most were reduced from the Modern icons, so they
+share their open questions.
+
 ## Futuristic group
 
-The 296 individual files are inventoried and hashed. None has a source icon,
-collection, licence or comparison record. For 184 files the register records
+The 307 individual files are inventoried and hashed. Except for the ten button
+images of 2026-12-24, none has a source icon, collection or comparison record;
+none has a licence record. For 184 files the register records
 the owner-confirmed Gemini/Iconify statement and the exact missing source,
 licence, transformation and attribution evidence. The 112 files added on
-2026-12-23 have no origin statement. The group is not classified as 296
+2026-12-23 have no origin statement. The group is not classified as 307
 independent original works.
 
 ## Audio group

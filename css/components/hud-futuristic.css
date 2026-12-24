@@ -259,11 +259,33 @@ body[data-style="futuristic"] {
   .modal {
     --surface-2: #2b4452;
 
+    /* Drawn size of one source pixel of the frame. */
+    --frame-px: 0.0221rem;
+
     border: solid transparent;
     border-width: 2.4rem 1.3rem 1.2rem;
-    border-image: url("../../assets/images/styles/futuristic/hud/hud-elements/main-modal-window.webp") 122 124 72 / 2.7rem 2.7rem 1.6rem;
+    border-image: url("../../assets/images/styles/futuristic/hud/hud-elements/main-modal-window.webp") 122 124 72 / calc(122 * var(--frame-px)) calc(124 * var(--frame-px)) calc(72 * var(--frame-px));
     background: var(--hud-ink) padding-box;
     box-shadow: none;
+  }
+
+  /* This frame has a socket in its corner, 148 source pixels square, for the close button. */
+  .modal:has(> .modal-close) {
+    border-image: url("../../assets/images/styles/futuristic/hud/hud-elements/main-modal-window-close.webp") 148 148 72 124 / calc(148 * var(--frame-px)) calc(148 * var(--frame-px)) calc(72 * var(--frame-px)) calc(124 * var(--frame-px));
+  }
+
+  /* The body scrolls below the socket. */
+  .modal:has(> .modal-close) > .modal-body {
+    margin-block-start: 0.85rem;
+    padding-block-start: 0.65rem;
+  }
+
+  /* The centre of the socket is 74 source pixels from both outer edges, the button image 132 wide. */
+  .modal > .modal-close {
+    --icon-size: calc(132 * var(--frame-px));
+
+    inset-block-start: calc(8 * var(--frame-px) - 2.4rem);
+    inset-inline-end: calc(8 * var(--frame-px) - 1.3rem);
   }
 
   .notice {
@@ -273,7 +295,7 @@ body[data-style="futuristic"] {
     background: var(--hud-gold-ink) padding-box;
   }
 
-  .button {
+  .button:not(.icon-action) {
     border: 0.45rem solid transparent;
     border-radius: 0;
     border-image: var(--hud-button) var(--hud-frame);
@@ -281,18 +303,18 @@ body[data-style="futuristic"] {
     box-shadow: none;
   }
 
-  .button-primary {
+  .button-primary:not(.icon-action) {
     border-image: var(--hud-gold) var(--hud-frame);
     background: #5a4326 padding-box;
     color: var(--text);
   }
 
-  .button:not(:disabled):hover {
+  .button:not(:disabled, .icon-action):hover {
     border-image-source: var(--hud-button-hover);
     background-color: #234e66;
   }
 
-  .button-primary:not(:disabled):hover {
+  .button-primary:not(:disabled, .icon-action):hover {
     border-image-source: var(--hud-gold-hover);
     background-color: #6b461a;
   }
@@ -417,8 +439,18 @@ body[data-style="futuristic"] {
     }
 
     .modal {
-      border-width: 1.5rem 0.8rem 0.75rem;
-      border-image-width: 1.7rem 1.7rem 1rem;
+      --frame-px: 0.0168rem;
+
+      border-width: 1.8rem 0.9rem 0.8rem;
+    }
+
+    .modal > .modal-close {
+      inset-block-start: calc(8 * var(--frame-px) - 1.8rem);
+      inset-inline-end: calc(8 * var(--frame-px) - 0.9rem);
+    }
+
+    .modal > .modal-body {
+      padding-inline: 1rem;
     }
   }
 }

@@ -8,7 +8,7 @@
 import { detach } from '../core/detach.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 import { hasEndlessRun, resetEndlessRun } from '../endless/endless-run.ts';
-import { byId } from './dom.ts';
+import { byId, labelOf } from './dom.ts';
 import { t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
 
@@ -41,8 +41,9 @@ export class EndlessRunView {
     this.#start.hidden = !unlocked;
     this.#fresh.hidden = !run;
     const key = run ? 'intro.endlessResume' : 'intro.endless';
-    this.#start.dataset['i18n'] = key;
-    this.#start.textContent = t(key);
+    const label = labelOf(this.#start);
+    label.dataset['i18n'] = key;
+    label.textContent = t(key);
   }
 
   #chosen(choice: string): void {

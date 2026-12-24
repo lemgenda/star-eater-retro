@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**658 files · 33945.5 KiB total.**
+**674 files · 34068.5 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -428,6 +428,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-elements/lives-pip-3.webp` | 54 × 128 | 2.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/lives.webp` | 343 × 77 | 25.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/main-modal-window.webp` | 928 × 444 | 48.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/main-modal-window-close.webp` | 928 × 444 | 35.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/missile-storage.webp` | 290 × 76 | 22.3 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/pause.webp` | 83 × 82 | 7.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/pilot-icon.webp` | 256 × 253 | 14.6 KiB | Not recorded | needs_review | needs-licence |
@@ -468,40 +469,50 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-icons/skynet-hud.webp` | 256 × 256 | 18.4 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/skynet-team-hud.webp` | 256 × 256 | 21.2 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/survival-hud.webp` | 256 × 256 | 18.7 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/admin-settings-hover.webp` | 256 × 256 | 36.0 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/admin-settings.webp` | 256 × 256 | 25.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/campaign-hover.webp` | 256 × 256 | 11.0 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/campaign.webp` | 256 × 256 | 6.5 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/close-hover.webp` | 256 × 256 | 24.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/close.webp` | 256 × 256 | 23.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/finish-game-hover.webp` | 256 × 256 | 35.7 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/finish-game.webp` | 256 × 256 | 24.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/game-manual-hover.webp` | 256 × 256 | 34.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/game-manual.webp` | 256 × 256 | 24.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/game-settings-hover.webp` | 256 × 256 | 34.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/game-settings.webp` | 256 × 256 | 23.9 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/admin-settings-hover.webp` | 256 × 256 | 36.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/admin-settings.webp` | 256 × 256 | 25.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/campaign-hover.webp` | 256 × 256 | 11.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/campaign.webp` | 256 × 256 | 6.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/close-hover.webp` | 256 × 256 | 24.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/save-game-hover.webp` | 256 × 256 | 12.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/load-game-hover.webp` | 256 × 256 | 12.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/continue-hover.webp` | 256 × 256 | 12.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/resume-hover.webp` | 256 × 256 | 11.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/high-scores-hover.webp` | 256 × 256 | 12.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/close.webp` | 256 × 256 | 23.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/save-game.webp` | 256 × 256 | 5.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/load-game.webp` | 256 × 256 | 5.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/continue.webp` | 256 × 256 | 5.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/resume.webp` | 256 × 256 | 4.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/high-scores.webp` | 256 × 256 | 5.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/finish-game-hover.webp` | 256 × 256 | 35.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/finish-game.webp` | 256 × 256 | 24.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/game-manual-hover.webp` | 256 × 256 | 34.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/game-manual.webp` | 256 × 256 | 24.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/game-settings-hover.webp` | 256 × 256 | 34.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/game-settings.webp` | 256 × 256 | 23.9 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/icon-buttons/game-specs-hover.webp` | 256 × 256 | 35.8 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/styles/futuristic/hud/icon-buttons/game-specs.webp` | 256 × 256 | 24.5 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/game-tips-hover.webp` | 256 × 256 | 35.3 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/game-tips.webp` | 256 × 256 | 24.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/hangar-hover.webp` | 256 × 256 | 35.7 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/hangar.webp` | 256 × 256 | 24.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/game-tips-hover.webp` | 256 × 256 | 35.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/game-tips.webp` | 256 × 256 | 24.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/hangar-hover.webp` | 256 × 256 | 35.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/hangar.webp` | 256 × 256 | 24.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/icon-buttons/hotseat-coop-hover.webp` | 256 × 256 | 12.6 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/styles/futuristic/hud/icon-buttons/hotseat-coop.webp` | 256 × 256 | 8.3 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/log-in-hover.webp` | 256 × 256 | 34.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/log-in.webp` | 256 × 256 | 23.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/log-out-hover.webp` | 256 × 256 | 34.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/log-out.webp` | 256 × 256 | 24.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/log-in-hover.webp` | 256 × 256 | 34.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/log-in.webp` | 256 × 256 | 23.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/log-out-hover.webp` | 256 × 256 | 34.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/log-out.webp` | 256 × 256 | 24.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/icon-buttons/network-coop-hover.webp` | 256 × 256 | 13.0 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/styles/futuristic/hud/icon-buttons/network-coop.webp` | 256 × 256 | 9.1 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/profile-hover.webp` | 256 × 256 | 34.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/profile.webp` | 256 × 256 | 23.7 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/register-hover.webp` | 256 × 256 | 33.9 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/register.webp` | 256 × 256 | 23.1 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/replay-hover.webp` | 256 × 256 | 34.3 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/replay.webp` | 256 × 256 | 23.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/reset-hover.webp` | 256 × 256 | 34.9 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/reset.webp` | 256 × 256 | 24.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/profile-hover.webp` | 256 × 256 | 34.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/profile.webp` | 256 × 256 | 23.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/register-hover.webp` | 256 × 256 | 33.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/register.webp` | 256 × 256 | 23.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/replay-hover.webp` | 256 × 256 | 34.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/replay.webp` | 256 × 256 | 23.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/reset-hover.webp` | 256 × 256 | 34.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/reset.webp` | 256 × 256 | 24.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/icon-buttons/sandbox-hover.webp` | 256 × 256 | 36.4 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/styles/futuristic/hud/icon-buttons/sandbox.webp` | 256 × 256 | 25.4 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/styles/futuristic/hud/icon-buttons/skynet-home-team-hover.webp` | 256 × 256 | 13.3 KiB | Not recorded | referenced | needs-licence |
@@ -510,8 +521,8 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/futuristic/hud/icon-buttons/skynet-team-hover.webp` | 256 × 256 | 14.1 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/styles/futuristic/hud/icon-buttons/skynet-team.webp` | 256 × 256 | 9.8 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/styles/futuristic/hud/icon-buttons/skynet.webp` | 256 × 256 | 8.0 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/survival-hover.webp` | 256 × 256 | 13.7 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/survival.webp` | 256 × 256 | 9.0 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/survival-hover.webp` | 256 × 256 | 13.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/icon-buttons/survival.webp` | 256 × 256 | 9.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/uncut/hud-dialogs.png` | 1024 × 1024 | 2066.1 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/uncut/hud-elements-game-empty.png` | 1024 × 1024 | 1937.8 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/hud/uncut/hud-elements-game-fillings.png` | 1024 × 1024 | 2250.7 KiB | Not recorded | needs_review | needs-licence |
@@ -540,28 +551,33 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/modern/hud/hud-player-star-power.svg` | not measured | 0.6 KiB | CC-BY-4.0 | needs_review | keep |
 | `assets/images/styles/modern/hud/hud-top-highscore.svg` | not measured | 1.0 KiB | CC-BY-4.0 | needs_review | keep |
 | `assets/images/styles/modern/hud/hud-top-star.svg` | not measured | 0.7 KiB | CC-BY-4.0 | needs_review | keep |
-| `assets/images/styles/modern/hud/icon-buttons/admin-settings.svg` | 24 × 24 | 0.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/campaign.svg` | 24 × 24 | 0.3 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/close.svg` | 24 × 24 | 0.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/finish-game.svg` | 24 × 24 | 0.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/game-manual.svg` | 24 × 24 | 0.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/game-settings.svg` | 24 × 24 | 0.8 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/admin-settings.svg` | 24 × 24 | 0.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/campaign.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/close.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/save-game.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/load-game.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/continue.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/resume.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/high-scores.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/finish-game.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/game-manual.svg` | 24 × 24 | 0.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/game-settings.svg` | 24 × 24 | 0.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/game-specs.svg` | 24 × 24 | 0.3 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/game-tips.svg` | 24 × 24 | 0.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/hangar.svg` | 24 × 24 | 0.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/game-tips.svg` | 24 × 24 | 0.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/hangar.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/hotseat-coop.svg` | 24 × 24 | 0.5 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/log-in.svg` | 24 × 24 | 0.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/log-out.svg` | 24 × 24 | 0.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/log-in.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/log-out.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/network-coop.svg` | 24 × 24 | 0.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/profile.svg` | 24 × 24 | 0.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/register.svg` | 24 × 24 | 0.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/replay.svg` | 24 × 24 | 0.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/reset.svg` | 24 × 24 | 0.3 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/profile.svg` | 24 × 24 | 0.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/register.svg` | 24 × 24 | 0.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/replay.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/reset.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/sandbox.svg` | 24 × 24 | 0.4 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/skynet-home-team.svg` | 24 × 24 | 0.6 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/skynet-team.svg` | 24 × 24 | 0.5 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/skynet.svg` | 24 × 24 | 0.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/survival.svg` | 24 × 24 | 0.4 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/styles/modern/hud/icon-buttons/survival.svg` | 24 × 24 | 0.4 KiB | Not recorded | active | needs-licence |
 
 ## Menus and Modals
 

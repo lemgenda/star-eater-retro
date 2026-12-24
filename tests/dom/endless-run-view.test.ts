@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { hasEndlessRun, saveEndlessRun } from '../../js/modules/endless/endless-run.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 import { captureRun } from '../../js/modules/saves/run-snapshot.ts';
-import { byId } from '../../js/modules/ui/dom.ts';
+import { byId, labelOf } from '../../js/modules/ui/dom.ts';
 import { EndlessRunView } from '../../js/modules/ui/endless-run-view.ts';
 import { setLocale } from '../../js/modules/ui/i18n.ts';
 import { ModalController } from '../../js/modules/ui/modal-controller.ts';
@@ -45,7 +45,7 @@ describe('Endless run buttons', () => {
   it('offers Resume and New Endless run once a run exists', () => {
     setup(true);
     expect(start().textContent).toBe('Resume Endless run');
-    expect(start().dataset['i18n']).toBe('intro.endlessResume');
+    expect(labelOf(start()).dataset['i18n']).toBe('intro.endlessResume');
     expect(fresh().hidden).toBe(false);
   });
 
@@ -64,7 +64,7 @@ describe('new-run dialog', () => {
     for (const word of ['ship upgrades', 'capacities', 'weapon unlocks', 'perks', 'weapon mastery', 'badges', 'achievements', 'statistics', 'scores']) {
       expect(text).toContain(word);
     }
-    const buttons = [...view.dialog.querySelectorAll('button')];
+    const buttons = [...view.dialog.querySelectorAll<HTMLButtonElement>('.modal-actions button')];
     expect(buttons.map((b) => b.value)).toEqual(['cancel', 'confirm']);
     expect(buttons[0]?.hasAttribute('autofocus')).toBe(true);
   });

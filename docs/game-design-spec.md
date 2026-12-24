@@ -1354,6 +1354,13 @@ Section 20.8).
   brightness. The ship mount table now fits the hull design all styles
   draw. Art that needs a 3D package has briefs F-1 to F-6 in
   `docs/assets/asset-generation-briefs.md`.
+- Built in v0.58.0, all styles: the common dialog buttons are icons. Their label
+  is a tooltip on hover and keyboard focus, a caption on touch screens, and
+  always the accessible name. Retro paints them in pixels on a canvas, Modern
+  masks SVG icons, and Futuristic uses prepared images. Every dialog has a close
+  button in its top right corner, except the perk choice and the fatal error,
+  which need a decision. Closing the start screen shows the empty arena with a
+  button that opens it again.
 - Built in v0.57.0, Futuristic 3D: enemy shots and beams show prepared art in
   the colour of the ship that fires them. Shots and boss projectiles alternate
   two flight frames, and play four hit frames where they strike the ship or its

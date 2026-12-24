@@ -5,6 +5,14 @@
   border-radius: var(--radius);
 }
 
+.keys-scroll {
+  overflow-x: auto;
+}
+
+#settings-form fieldset {
+  min-width: 0;
+}
+
 .keys-table {
   border-collapse: collapse;
 }
@@ -163,22 +171,19 @@
   color: var(--muted);
 }
 
-/* Ready Pilot: stable, full-width mode actions and compact utility rows. */
+/* Ready Pilot: centred rows of icon buttons. */
 .intro-top-row,
 .intro-tool-row,
 .intro-reference-row,
 .intro-endless-actions {
-  display: grid;
-  gap: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  justify-content: center;
 }
 
-.intro-top-row,
-.intro-reference-row {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.intro-tool-row {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.intro-campaign-button {
+  justify-self: center;
 }
 
 .account-bar.intro-account-bar {
@@ -186,24 +191,11 @@
 }
 
 .intro-account-label {
-  grid-column: 1 / -1;
+  flex: 1 0 100%;
+  margin-block-end: 0.5rem;
   color: var(--muted);
   text-align: center;
   overflow-wrap: anywhere;
-}
-
-.intro-top-row .button,
-.intro-tool-row .button,
-.intro-reference-row .button {
-  width: 100%;
-  min-width: 0;
-  padding-inline: 0.45rem;
-  overflow-wrap: anywhere;
-}
-
-.intro-endless-actions .button,
-.intro-campaign-button {
-  width: 100%;
 }
 
 @media (width <= 30rem) {
@@ -215,19 +207,6 @@
     grid-template-columns: minmax(5.5rem, 0.8fr) minmax(0, 1.2fr);
     gap: 0.3rem 0.5rem;
     font-size: 0.85rem;
-  }
-
-  .intro-top-row,
-  .intro-tool-row,
-  .intro-reference-row {
-    gap: 0.35rem;
-  }
-
-  .intro-top-row .button,
-  .intro-tool-row .button,
-  .intro-reference-row .button {
-    padding-inline: 0.25rem;
-    font-size: 0.55rem;
   }
 }
 

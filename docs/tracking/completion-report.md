@@ -1,7 +1,7 @@
 # Completion Report
 
 The state of the project on the way to a production release: milestones,
-evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.57.0.
+evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.58.0.
 
 This report sums up. The open work itself is listed in
 `docs/MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`, and the style contract is
@@ -31,12 +31,13 @@ support one.
   painted on canvas. The contract asks for SVG or CSS.
 - **Futuristic:** v0.55.0 adds the prepared-image HUD and dialogs, 23
   collectables and four boss projectiles; v0.56.0 adds explosions; v0.57.0 adds
-  animated projectiles with hits and enemy beams, and repairs 127 images. Open:
+  animated projectiles with hits and enemy beams, and repairs 127 images;
+  v0.58.0 adds icon buttons and the dialog frame with its close button. Open:
   player and boss beams, ion bursts and hazards (43 VFX files), and a matching
   sandbox HUD.
 - **All styles:** the state matrix of game against sandbox is not complete.
 
-## 3. Validation evidence for v0.57.0
+## 3. Validation evidence for v0.58.0
 
 Run on 2026-12-24 on Windows, gate by gate and not as one `validate:all`
 command.
@@ -45,7 +46,7 @@ command.
 | -------------------------------------- | ----------------------------------- |
 | `npm audit`                            | 0 vulnerabilities                   |
 | Types, ESLint, knip, stylelint, HTML   | No errors, no warnings              |
-| `test:coverage`                        | 1,342 passed, 1 todo; 92.78 % lines |
+| `test:coverage`                        | 1,358 passed; 92.74 % lines         |
 | `lint:md`                              | No issues                           |
 | `build`                                | No warnings                         |
 | `validate:w3c`                         | No errors                           |
@@ -55,20 +56,20 @@ command.
   running other programs, one or two tests ran into the 5 s limit. They were
   different tests in each run, and each passes alone in about 1 to 2.6 s. The
   result above is from a run with `VITEST_MAX_WORKERS=4`. No limit was raised.
-- **Bundle size:** the main script is 446 kB, as before this version; with the
-  online client it is 498 kB, just under Vite's 500 kB notice. The next large
-  feature should be loaded on demand.
+- **Bundle size:** the main script is 449 kB; with the online client it is just
+  over 500 kB, so that build shows Vite's size notice. The next large feature
+  should be loaded on demand.
 - **Visual review by the agent:** Futuristic HUD, dialogs and gameplay at 1280,
   768, 390 and 320 px, with Modern and Retro checked for side effects. This is
   not an owner approval.
 
 ## 4. Assets
 
-- 658 files; 346 are `active`, 199 need review. Totals are in
+- 674 files; 407 are `active`, 199 need review. Totals are in
   `docs/assets/README.md`.
-- 533 files have no recorded licence. The origin of 180 is unverified. An
+- 549 files have no recorded licence. The origin of 181 is unverified. An
   origin that the owner confirmed is not a licence.
-- The Futuristic files in use are 10.42 MiB; the owner set the budget to
+- The Futuristic files in use are 11.32 MiB; the owner set the budget to
   15 MiB on 2026-12-24.
 
 ## 5. Decisions and files needed from the owner

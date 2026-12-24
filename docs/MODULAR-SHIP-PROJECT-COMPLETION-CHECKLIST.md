@@ -80,8 +80,8 @@ historical.
     review remain open.
   - [ ] Trace each remaining matrix case through both adapters to actual
     rendered output; identify additional bypass paths or different defaults.
-- [x] Reconcile the asset manifest against the tracked Git tree: 658 files, 296
-  of them Futuristic (manifest status: 126 active, 12 unused, 44 referenced by a
+- [x] Reconcile the asset manifest against the tracked Git tree: 674 files, 307
+  of them Futuristic (manifest status: 167 active, 12 unused, 14 referenced by a
   stylesheet, 114 under review; 25 of the 114 are background tiles that the game
   loads). `tests/unit/asset-manifest.test.ts` fails on a missing, stale or
   resized file; the current totals are kept in `docs/assets/README.md`.
@@ -128,21 +128,25 @@ historical.
   does not close any previously open visual matrix cells.
 - [x] Bring the integrated Futuristic payload under the recorded cap, or obtain
   explicit owner approval for a revised cap. The owner set 15 MiB on 2026-12-24;
-  the 126 active files are 10.42 MiB. `tests/unit/futuristic-style.test.ts`
+  the 167 active files are 11.32 MiB. `tests/unit/futuristic-style.test.ts`
   enforces it.
 - [x] Audit every raster image and repair the damaged ones, at the owner's
   request of 2026-12-24 (127 files, v0.57.0). The painted close button is gone
   from the main dialog window, which now frames the dialogs.
-- [ ] Integrate the 133 Futuristic files that the game does not show yet (89 of
-  the 114 under review, and 44 button images that only unused stylesheet classes
-  reference) into their intended production and sandbox rendering paths, with
-  focused tests. 23 collectables and four boss projectiles are mapped since
-  v0.55.0, and the shots and beams of all enemy colours since v0.57.0. Preserve
-  base fallback only where an intentional exception is documented.
+- [x] Replace the common dialog buttons by icon buttons in all three styles and
+  give the dialogs a close button in the frame, at the owner's request of
+  2026-12-24 (v0.58.0). Owner review of the look is open. Buttons without a
+  matching icon, such as deleting an account, keep their text.
+- [ ] Integrate the 103 Futuristic files that the game does not show yet (89 of
+  the 114 under review, and 14 button images of seven icons without a control)
+  into their intended production and sandbox rendering paths, with focused
+  tests. 23 collectables and four boss projectiles are mapped since v0.55.0, and
+  the shots and beams of all enemy colours since v0.57.0. Preserve base fallback
+  only where an intentional exception is documented.
 - [ ] Complete binary-level dimension, alpha/transparency, orientation and
-  frame-layout inspection for the 296 Futuristic files. Dimensions and
-  transparency of all 296 were measured on 2026-12-24. Frame counts are recorded
-  for the 73 VFX files and unknown for the other 223, and none has a recorded
+  frame-layout inspection for the 307 Futuristic files. Dimensions and
+  transparency of all 307 were measured on 2026-12-24. Frame counts are recorded
+  for the 73 VFX files and unknown for the other 234, and none has a recorded
   licence.
 - [ ] Complete source-resolution visual inspection of all 73 current VFX files
   (all measured on 2026-12-24; only the explosion strips were also viewed at
@@ -212,7 +216,7 @@ historical.
   selectors, ships) are no longer in the tree.
 - [ ] Inspect the remaining backgrounds visually and map their intended gameplay
   roles and responsive/runtime loading rules.
-- [ ] Verify provenance/licensing for all 296 Futuristic files (184
+- [ ] Verify provenance/licensing for all 307 Futuristic files (184
   owner-confirmed origin, 112 unverified; none has a recorded licence) and
   confirm the duplicate files with the owner; metadata inspection is not licence
   clearance.
@@ -560,7 +564,7 @@ approval to generate Modern raster art.
   presentation uses Iconify SVG or pure CSS; no raster artwork.
 - [ ] **Modern existing-asset migration:** the former 32-file WebP sprite pack
   is no longer in the tree and `asset-registry.ts` loads no Modern raster
-  sprite. The Modern folder now holds 81 SVG and 42 WebP files; the WebP files
+  sprite. The Modern folder now holds 86 SVG and 42 WebP files; the WebP files
   are the approved background tiles and galaxy objects, which stay (see "Modern
   WebP backgrounds" below). Remove or replace every other raster-image
   dependency that violates the approved contract, including the rasterised wreck
@@ -606,7 +610,7 @@ reopen their implementation as if the assets were absent.
   2026-12-23** (112 Futuristic, 32 Modern and 18 Retro, listed in
   `docs/assets/asset-provenance.json`); 54 of them, the space objects, are
   already shown in the game. Do not infer an origin.
-- [ ] Establish source and licence for the 296 Futuristic and 125 Modern style
+- [ ] Establish source and licence for the 307 Futuristic and 130 Modern style
   files, or replace uncleared assets. The figures per status are in
   `docs/assets/asset-licensing.md`.
 - [ ] Reconcile the legacy checklist's separate reference to **seven synth-only
@@ -795,7 +799,7 @@ in the same change.
 
 ### Asset inventory
 
-- [x] Reconcile the asset inventory README totals with the current manifest (658
+- [x] Reconcile the asset inventory README totals with the current manifest (674
   entries; 533 without a recorded licence).
 - [x] Add tests that keep every unrecorded licence flagged for owner review.
 - [x] Review all 31 `adapt` entries and the manifest's `unused`, `duplicate` and

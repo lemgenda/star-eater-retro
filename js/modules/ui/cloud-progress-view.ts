@@ -14,7 +14,7 @@ import { errorContext, logger } from '../core/logger.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 import { SaveWriter } from '../saves/save-writer.ts';
 import { runSnapshotSchema, snapshotFormatSchema, type RunSnapshot } from '../saves/run-snapshot.ts';
-import { byId, setText } from './dom.ts';
+import { byId, labelOf, setText } from './dom.ts';
 import { t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
 import { SaveSlotsView } from './save-slots-view.ts';
@@ -91,7 +91,7 @@ export class CloudProgressView {
       const button = byId(id, HTMLButtonElement);
       button.hidden = save === undefined;
       if (save !== undefined) {
-        setText(button, t(slot === 'auto-campaign' ? 'saves.continueCampaign' : 'saves.continueEndless', { level: save.level }));
+        setText(labelOf(button), t(slot === 'auto-campaign' ? 'saves.continueCampaign' : 'saves.continueEndless', { level: save.level }));
       }
     }
     byId('intro-load', HTMLButtonElement).hidden = !this.slots.anySaved;

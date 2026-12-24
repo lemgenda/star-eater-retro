@@ -1396,6 +1396,8 @@ function spawnDrone() {
     hp: botCombatSettings.botHp, maxHp: botCombatSettings.botHp, r: 24, cd: 1.2 + Math.random() * 1.4, beam: false
   });
 }
+/* Destroyed drones that are due to come back; clearing the drones cancels them. */
+const droneRespawns = new Set();
 for (let i = 0; i < 3; i++) spawnDrone();
 
 document.getElementById('spawnDroneBtn').onclick = spawnDrone;
@@ -1457,7 +1459,12 @@ shieldMaxHpInput.addEventListener('input', () => {
 document.getElementById('shieldEnabled').addEventListener('change', event => {
   ship.shieldOn = event.currentTarget.checked;
 });
-document.getElementById('clearDroneBtn').onclick = () => { drones.length = 0; enemyProjs.length = 0; };
+document.getElementById('clearDroneBtn').onclick = () => {
+  drones.length = 0; enemyProjs.length = 0;
+  droneRespawns.forEach(respawn => clearTimeout(respawn));
+  droneRespawns.clear();
+  pulses.splice(0, pulses.length, ...pulses.filter(pulse => !pulse.enemy));
+};
 document.getElementById('resetShipBtn').onclick = () => {
   ship.x = W / 2; ship.y = H / 2; ship.vx = 0; ship.vy = 0; ship.angVel = 0; ship.bank = 0;
   ship.hp = ship.maxHp; ship.shieldHp = ship.maxShieldHp;
@@ -1768,7 +1775,8 @@ function loop(now) {
     }
     if (d.hp <= 0) {
       drones.splice(i, 1);
-      setTimeout(spawnDrone, 1000);
+      const respawn = setTimeout(() => { droneRespawns.delete(respawn); spawnDrone(); }, 1000);
+      droneRespawns.add(respawn);
     }
   }
 

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "auditDate": "2026-12-23",
   "baselineCommit": "b92c8076ecf26c24ce4b8b7baa4bbdabc866822c",
-  "scopeCount": 546,
+  "scopeCount": 562,
   "methodology": {
     "hash": "SHA-256 of raw repository file bytes",
     "xml": "Python 3.12 standard-library ElementTree parse with comments retained",
@@ -7558,6 +7558,43 @@
       "creationClassification": "origin not stated"
     },
     {
+      "path": "assets/images/styles/futuristic/hud/hud-elements/main-modal-window-close.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 36350,
+      "sha256": "2eedc570edf40aa05b76a0d0215d0b0ae7fcd3b3ba16213938ebc852c773a679",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-24 from main-modal-window.webp, supplied by the project owner"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 928,
+        "height": 444,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-23",
+      "creationClassification": "origin not stated"
+    },
+    {
       "path": "assets/images/styles/futuristic/hud/hud-elements/missile-storage.webp",
       "category": "futuristic",
       "fileType": "webp",
@@ -9270,6 +9307,166 @@
       "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
     },
     {
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/save-game-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 12366,
+      "sha256": "81c83535e3d2eded46dda473957a0a39a18f04f66623bcf9fa1636b686936890",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:content-save fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons",
+        "Plate recovered from the owner-supplied steel buttons in the same folder"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:content-save",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded.",
+        "The licence of the button plate is not recorded."
+      ],
+      "verificationDate": "2026-12-24",
+      "creationClassification": "derived in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/load-game-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 12320,
+      "sha256": "aeda50d382ff04442f78b3cc5166ce42de00aac7fc49b9a87189525327a1993c",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:folder-open fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons",
+        "Plate recovered from the owner-supplied steel buttons in the same folder"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:folder-open",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded.",
+        "The licence of the button plate is not recorded."
+      ],
+      "verificationDate": "2026-12-24",
+      "creationClassification": "derived in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/continue-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 12480,
+      "sha256": "24506def262fb1febbfef0d2f91e427498d851352cfa29d958df06e2d77b3eeb",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:fast-forward fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons",
+        "Plate recovered from the owner-supplied steel buttons in the same folder"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:fast-forward",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded.",
+        "The licence of the button plate is not recorded."
+      ],
+      "verificationDate": "2026-12-24",
+      "creationClassification": "derived in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/resume-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 12144,
+      "sha256": "5ca311140fe05455f8d8f16ed865741272065d0a8bd67d9ef45c14016c022e9f",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:play fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons",
+        "Plate recovered from the owner-supplied steel buttons in the same folder"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:play",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded.",
+        "The licence of the button plate is not recorded."
+      ],
+      "verificationDate": "2026-12-24",
+      "creationClassification": "derived in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/high-scores-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 12618,
+      "sha256": "0092ee6e1ee7312b934d0c3d67df9ee82c78f35c1ff5ba27164f9efe7c4074a1",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:trophy fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons",
+        "Plate recovered from the owner-supplied steel buttons in the same folder"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:trophy",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded.",
+        "The licence of the button plate is not recorded."
+      ],
+      "verificationDate": "2026-12-24",
+      "creationClassification": "derived in this project"
+    },
+    {
       "path": "assets/images/styles/futuristic/hud/icon-buttons/close.webp",
       "category": "futuristic",
       "fileType": "webp",
@@ -9301,6 +9498,166 @@
       ],
       "verificationDate": "2026-12-22",
       "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/save-game.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 5292,
+      "sha256": "270b719608dd83e1420228901882c3c69e6d9d578f5f073d6022317f6bb66113",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:content-save fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons",
+        "Plate recovered from the owner-supplied steel buttons in the same folder"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:content-save",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded.",
+        "The licence of the button plate is not recorded."
+      ],
+      "verificationDate": "2026-12-24",
+      "creationClassification": "derived in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/load-game.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 5222,
+      "sha256": "94716cc6513c42bb31f650c64d450b27da9d135008f4daae722ac904bda11a92",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:folder-open fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons",
+        "Plate recovered from the owner-supplied steel buttons in the same folder"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:folder-open",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded.",
+        "The licence of the button plate is not recorded."
+      ],
+      "verificationDate": "2026-12-24",
+      "creationClassification": "derived in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/continue.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 5336,
+      "sha256": "d0895e4d98752fe3d5dca8d22eea1af8de0602bd13348cecebd7a01baa3e5340",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:fast-forward fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons",
+        "Plate recovered from the owner-supplied steel buttons in the same folder"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:fast-forward",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded.",
+        "The licence of the button plate is not recorded."
+      ],
+      "verificationDate": "2026-12-24",
+      "creationClassification": "derived in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/resume.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 5060,
+      "sha256": "fbcc986e8940d8872f7c5b01d8d6b5a907d631e867cd548c2d7f9118c29f947f",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:play fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons",
+        "Plate recovered from the owner-supplied steel buttons in the same folder"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:play",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded.",
+        "The licence of the button plate is not recorded."
+      ],
+      "verificationDate": "2026-12-24",
+      "creationClassification": "derived in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/icon-buttons/high-scores.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 5542,
+      "sha256": "94c56e83c3108de703e4932c059a6ee8fc91b85b3fed1b37cca58c4ea6674d3f",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:trophy fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons",
+        "Plate recovered from the owner-supplied steel buttons in the same folder"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:trophy",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded.",
+        "The licence of the button plate is not recorded."
+      ],
+      "verificationDate": "2026-12-24",
+      "creationClassification": "derived in this project"
     },
     {
       "path": "assets/images/styles/futuristic/hud/icon-buttons/finish-game-hover.webp",
@@ -18502,6 +18859,271 @@
       },
       "verificationDate": "2026-12-22",
       "creationClassification": "owner-claimed Iconify-derived asset; individual source identity and modification status unverified"
+    },
+    {
+      "path": "assets/images/styles/modern/hud/icon-buttons/save-game.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 290,
+      "sha256": "0ac2d77db59f6d2d79504cef0b604b7628e17594b8d99e5826ba8fa43185c5d8",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:content-save fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:content-save",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": "24",
+        "height": "24",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 132,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/hud/icon-buttons/load-game.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 273,
+      "sha256": "de19560f44329049ce130a9887ce37df8062cb18a851990f0510190c36c937ef",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:folder-open fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:folder-open",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": "24",
+        "height": "24",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 116,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/hud/icon-buttons/continue.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 188,
+      "sha256": "ba0200176b0e425551b4898d5b655a09bf91cf5a55a010808131b2d6633e5c4c",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:fast-forward fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:fast-forward",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": "24",
+        "height": "24",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 30,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/hud/icon-buttons/resume.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 166,
+      "sha256": "472297bdb68bbc0d059d944d9c92795b314e9eeca414b471dd6e2ff51c1cd328",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:play fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:play",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": "24",
+        "height": "24",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 16,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/hud/icon-buttons/high-scores.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 330,
+      "sha256": "c3f9533e5b4173e73f04a2e7b5475ce75330793624137bb715fd6ff32500fef1",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:trophy fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:trophy",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": "24",
+        "height": "24",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 178,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
     },
     {
       "path": "assets/images/styles/modern/hud/icon-buttons/finish-game.svg",
