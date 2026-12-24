@@ -5,6 +5,7 @@
 import { beamEnd, isBeamLive, isHazardLive } from '../combat/spawn.ts';
 import type { BeamState, HazardState, World } from '../world/types.ts';
 import { drawBeamArt } from './futuristic-beam-art.ts';
+import { enemyFireColour } from './enemy-fire-colours.ts';
 import { arenaFont, DANGER, type DrawFrame, type Presenter, TELEGRAPH } from './presenter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
@@ -102,7 +103,7 @@ function hazard(ctx: CanvasRenderingContext2D, hz: HazardState, world: World): v
   ctx.setLineDash([]);
 }
 
-function beam(ctx: CanvasRenderingContext2D, b: BeamState, sprites: SpriteCache): void {
+function beam(ctx: CanvasRenderingContext2D, b: BeamState, sprites: SpriteCache, santa: boolean): void {
   if (b.dead) return;
   const end = beamEnd(b);
   const live = isBeamLive(b);
@@ -110,7 +111,7 @@ function beam(ctx: CanvasRenderingContext2D, b: BeamState, sprites: SpriteCache)
   ctx.save();
   ctx.lineCap = 'round';
   if (live) {
-    ctx.strokeStyle = b.kind === 'cosmicRay' ? '#c77dff' : DANGER;
+    ctx.strokeStyle = b.kind === 'cosmicRay' ? '#c77dff' : enemyFireColour(DANGER, santa);
     ctx.lineWidth = b.width + 6;
     ctx.globalAlpha = 0.35;
     ctx.beginPath();
@@ -152,14 +153,18 @@ function radar(f: DrawFrame, world: World): void {
 
 export class ArenaPresenter implements Presenter {
   readonly #sprites: SpriteCache;
+  readonly #santa: () => boolean;
 
-  constructor(sprites: SpriteCache) {
+  /** `santa` says whether the player flies the Santa ship, whose red beam enemy beams must not match. */
+  constructor(sprites: SpriteCache, santa: () => boolean = () => false) {
     this.#sprites = sprites;
+    this.#santa = santa;
   }
 
   draw(f: DrawFrame, world: World): void {
     for (const hz of world.hazards) hazard(f.ctx, hz, world);
-    for (const b of world.beams) beam(f.ctx, b, this.#sprites);
+    const santa = this.#santa();
+    for (const b of world.beams) beam(f.ctx, b, this.#sprites, santa);
     radar(f, world);
   }
 }

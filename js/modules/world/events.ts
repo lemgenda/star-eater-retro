@@ -59,8 +59,8 @@ export interface GameEvents {
   'weapon:unlocked': { weapon: 'starBlaster' | 'noseBeam' };
   'weapon:fired': { weapon: 'starBlaster' | 'noseBeam'; pos: Vec2; angle: number };
   'shot:deflected': { pos: Vec2 };
-  /** A StarBlaster shot hit something (accuracy statistics). */
-  'shot:hit': { target: 'enemy' | 'projectile' | 'boss' };
+  /** A StarBlaster shot hit something (accuracy statistics, hit effect). */
+  'shot:hit': { target: 'enemy' | 'projectile' | 'boss'; pos: Vec2; heading: number };
   /** An enemy projectile hit the ship or its shield, or was shot down (presentation only). */
   'projectile:hit': { kind: ProjectileKind; skin: string | null; radius: number; pos: Vec2; heading: number };
   'mastery:badge': { track: string; badge: string };

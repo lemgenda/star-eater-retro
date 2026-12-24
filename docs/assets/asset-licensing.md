@@ -3,7 +3,7 @@
 Audit date: 2026-12-22, updated 2026-12-24. Baseline:
 `b92c8076ecf26c24ce4b8b7baa4bbdabc866822c`.
 The file-level register at `docs/assets/asset-provenance.json` contains exactly
-562 records. It records SHA-256 of raw file bytes, source claims, evidence,
+563 records. It records SHA-256 of raw file bytes, source claims, evidence,
 verification status, and per-file uncertainty. The asset manifest remains the
 inventory authority; its source/licence fields are aligned with the register.
 The 2026-12-23 update replaced the galaxy-object atlases with single space
@@ -30,27 +30,28 @@ objects, renamed 49 files without changing their bytes and added 162 images.
     2026-12-23 without an origin statement: unverified. 11 made in this project
     on 2026-12-24 from owner-supplied art: ten button images and a dialog frame.
 - Group: Modern
-  - Files: 130
-  - File types: 86 SVG, 42 WebP, 1 CSS, 1 SCSS
+  - Files: 131
+  - File types: 87 SVG, 42 WebP, 1 CSS, 1 SCSS
   - Status and finding: 78 images owner-confirmed as an Iconify source group,
     except Santa (Gemini); 13 HUD SVGs partially verified through embedded Font
     Awesome Free notices; 32 images added on 2026-12-23 and 2 stylesheets
-    unverified; 5 button icons from Material Design Icons partially verified.
+    unverified; 5 button icons from Material Design Icons and the
+    gift of the Santa ship from Ant Design Icons partially verified.
 - Group: Retro space objects
   - Files: 18
   - File types: 18 WebP
   - Status and finding: Added on 2026-12-23 without an origin statement:
     unverified.
 - Group: **Total**
-  - Files: **562**
+  - Files: **563**
 
 Register statuses: **353 owner-confirmed** (75 audio, 32 badges, 168 Futuristic,
-78 Modern), **28 partially-verified** (13 Modern HUD SVGs with an embedded
-Font Awesome Free 7.1.0 notice, including the pause icon, and 15 button images
-with Material Design Icons), **181 unverified**
+78 Modern), **29 partially-verified** (13 Modern HUD SVGs with an embedded
+Font Awesome Free 7.1.0 notice, including the pause icon, 15 button images
+with Material Design Icons and one Ant Design icon), **181 unverified**
 (179 images added on 2026-12-23 and 24, and two Modern stylesheets) and
 **0 verified**. The owner statements of 2026-12-22 predate the added images, so
-the register does not apply them. In the asset manifest, 549 of these files
+the register does not apply them. In the asset manifest, 550 of these files
 keep `license: null` and `needs-licence`; the 13 Font Awesome files
 record `CC-BY-4.0`. No Iconify set or individual Game-icons icon is marked
 verified because source-asset comparison was unavailable. No file is treated as

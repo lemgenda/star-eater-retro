@@ -18,6 +18,7 @@ import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS } from '../../shared/visual-styl
 import { botInput } from '../helpers/bot.ts';
 import { installCanvas, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { newWorld, run } from '../helpers/world.ts';
+import { STANDARD_WEAPONS } from '../helpers/ship-look.ts';
 
 beforeEach(() => {
   loadIndexHtml();
@@ -164,7 +165,7 @@ describe('style independence', () => {
       const renderer = new Renderer(byId('arena', HTMLCanvasElement), sprites, new Effects(), () => ({
         hull: '#daa520',
         decal: '#ffffff',
-        futuristicDesign: 'white',
+        futuristicDesign: 'white', ...STANDARD_WEAPONS,
       }));
       for (let i = 0; i < 5; i++) renderer.render(world, 0.5, 1 / 60);
       renderer.dispose();

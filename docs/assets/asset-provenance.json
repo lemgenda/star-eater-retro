@@ -21541,6 +21541,58 @@
       },
       "verificationDate": "2026-12-23",
       "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/modern/ships/vfx/gift.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 574,
+      "sha256": "a9078bd97d87ce41e9a63e5f77cb3e6d4ff310b33515f768376ee3fc113323a0",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Ant Design Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon ant-design:gift-filled fetched from the Iconify API on 2026-12-24; Iconify lists the collection as MIT"
+      ],
+      "sourceUrl": "https://github.com/ant-design/ant-design-icons",
+      "originalAssetName": "ant-design:gift-filled",
+      "originalCreator": "Ant Design contributors",
+      "iconSet": "Ant Design Icons",
+      "collectionPrefix": "ant-design",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 1024 1024",
+        "width": "64",
+        "height": "64",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 453,
+        "fillStrokeValues": [
+          "#f6bb28"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
     }
   ],
   "providerTerms": {

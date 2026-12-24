@@ -14,7 +14,7 @@
 import { PIXEL_ANIMATION_FPS, pixelGridOf } from '../../../shared/visual-styles.ts';
 import { lerp } from '../core/math.ts';
 import type { Vec2 } from '../core/vec2.ts';
-import type { ShipLook } from '../accounts/ship-look.ts';
+import { fliesSanta, type ShipLook } from '../accounts/ship-look.ts';
 import type { Body, World } from '../world/types.ts';
 import { ArenaPresenter, drawGrid } from './arena-presenter.ts';
 import { BlastPresenter } from './blast-presenter.ts';
@@ -69,7 +69,7 @@ export class Renderer {
       return sprites.style === 'futuristic' ? { ...current, hull: '#e8edf2', decal: null } : current;
     };
     this.#presenters = [
-      new ArenaPresenter(sprites),
+      new ArenaPresenter(sprites, () => fliesSanta(look(), sprites.style)),
       // Below everything that can hurt the player, so smoke never hides it.
       new BlastPresenter(sprites, effects),
       new EntityPresenter(sprites),

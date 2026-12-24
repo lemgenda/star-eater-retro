@@ -230,6 +230,28 @@ describe('ship colours', () => {
     expect((await profile()).futuristicDesign).toBeNull();
   });
 
+  it('keeps weapon colours for Modern and weapon effects for an Ace', async () => {
+    const weaponColours = { blaster: '#00ff88', beam: null, ion: '#ff00ff' };
+    const weaponEffects = { blaster: 'alien', beam: 'plasma', ion: 'fire' };
+    expect(await profile()).toMatchObject({ weaponColours: null, weaponEffects: null });
+    expect((await h.call('PATCH', '/me/profile', { weaponColours })).status).toBe(200);
+    expect(await errorOf(await h.call('PATCH', '/me/profile', { weaponEffects }))).toBe('forbidden');
+    h.db.raw.run('UPDATE users SET endless_unlocked = 1');
+    expect((await h.call('PATCH', '/me/profile', { weaponEffects })).status).toBe(200);
+    expect(await profile()).toMatchObject({ weaponColours, weaponEffects });
+    await h.call('PATCH', '/me/profile', { weaponColours: null });
+    expect(await profile()).toMatchObject({ weaponColours: null, weaponEffects });
+  });
+
+  it('refuses a weapon look it does not offer and ignores a stored one it no longer knows', async () => {
+    h.db.raw.run('UPDATE users SET endless_unlocked = 1');
+    expect((await h.call('PATCH', '/me/profile', { weaponEffects: { blaster: 'present', beam: 'plasma', ion: 'void' } })).status).toBe(400);
+    expect((await h.call('PATCH', '/me/profile', { weaponColours: { blaster: 'red', beam: null, ion: null } })).status).toBe(400);
+    const stored = '{"blaster":"retired","beam":"plasma","ion":"void"}';
+    h.db.raw.run('UPDATE profiles SET weapon_effects = ?, weapon_colours = ?', [stored, stored]);
+    expect(await profile()).toMatchObject({ weaponColours: null, weaponEffects: null });
+  });
+
   it('stores a custom colour from the free picker in place of a palette id', async () => {
     const res = await h.call('PATCH', '/me/profile', { shipBaseCustom: '#123456' });
     expect(profileSchema.parse(await res.json())).toMatchObject({ shipBase: null, shipBaseCustom: '#123456' });

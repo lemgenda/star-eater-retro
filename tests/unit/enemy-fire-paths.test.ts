@@ -5,7 +5,8 @@ import { projectileSystem } from '../../js/modules/combat/projectile-system.ts';
 import { spawnEnemyOfType } from '../../js/modules/enemies/director.ts';
 import { updateAttack } from '../../js/modules/enemies/attacks.ts';
 import { ArenaPresenter } from '../../js/modules/render/arena-presenter.ts';
-import { FirePresenter, PROJECTILE_COLORS } from '../../js/modules/render/fire-presenter.ts';
+import { PROJECTILE_COLORS } from '../../js/modules/render/enemy-fire-colours.ts';
+import { FirePresenter } from '../../js/modules/render/fire-presenter.ts';
 import { beamSprite } from '../../js/modules/render/futuristic-beam-art.ts';
 import { drawProjectileArt, projectileArt } from '../../js/modules/render/futuristic-projectile-art.ts';
 import { FUTURISTIC_SPRITES } from '../../js/modules/render/futuristic-sprites.ts';
@@ -14,6 +15,7 @@ import type { ShipLook } from '../../js/modules/accounts/ship-look.ts';
 import type { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
 import { newWorld } from '../helpers/world.ts';
+import { STANDARD_WEAPONS } from '../helpers/ship-look.ts';
 
 const noOp = (): void => undefined;
 
@@ -93,7 +95,8 @@ describe('enemy projectile presentation', () => {
     const sprites = {
       style,
       image(name: string) {
-        sheets.push(name);
+        // The player's own effects are asked for too; they are not what this test is about.
+        if (!name.startsWith('player-')) sheets.push(name);
         return null;
       },
       get(name: string, color: string, size: number) {
@@ -101,7 +104,7 @@ describe('enemy projectile presentation', () => {
         return null;
       },
     } as unknown as SpriteCache;
-    const look = (): ShipLook => ({ hull: '#ffffff', decal: null, futuristicDesign: 'comet' });
+    const look = (): ShipLook => ({ hull: '#ffffff', decal: null, futuristicDesign: 'comet', ...STANDARD_WEAPONS });
     const rec = recordingCanvas();
     const presenter = new FirePresenter(sprites, look);
     presenter.draw(frame(rec.context, world), world);
@@ -355,5 +358,10 @@ describe('enemy beam runtime and presentation', () => {
     expect(rec.strokeStyles).toEqual([DANGER, '#ffffff']);
     expect(rec.lineWidths).toEqual([beam.width + 6, Math.max(2, beam.width / 2)]);
     expect(rec.dashes).toHaveLength(0);
+
+    // Beside the Santa ship's own red beam an enemy beam is blue.
+    rec.strokeStyles.length = 0;
+    new ArenaPresenter(noArt, () => true).draw(frame(rec.context, world), world);
+    expect(rec.strokeStyles).toEqual(['#4d8dff', '#ffffff']);
   });
 });

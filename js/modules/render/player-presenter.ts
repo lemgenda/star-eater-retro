@@ -3,12 +3,13 @@
  * flame, its layers and the shield (`player-painter.ts`). In Modern the
  * ring belongs to the SVG layer (`modern-effects-layer.ts`).
  */
-import type { ShipLook } from '../accounts/ship-look.ts';
+import { drawnWeapons, type ShipLook } from '../accounts/ship-look.ts';
 import type { World } from '../world/types.ts';
 import { Exhaust, type ExhaustSource } from './exhaust.ts';
+import { drawPlayerBurstArt } from './player-fire-art.ts';
 import { PlayerPainter } from './player-painter.ts';
 import type { DrawFrame, Presenter } from './presenter.ts';
-import { ionPulseRing } from './ship-module-painter.ts';
+import { ION_COLOUR, ionPulseRing } from './ship-module-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
 function exhaustSource(world: World, f: DrawFrame): ExhaustSource | null {
@@ -51,8 +52,9 @@ export class PlayerPresenter implements Presenter {
     const p = f.at(pl);
     if (world.powers.ring !== null && this.#sprites.style !== 'modern') {
       const ring = world.powers.ring;
-      const decal = this.#look().decal ?? '#7fd4ff';
-      ionPulseRing(ctx, ring.origin, ring.radius, ring.maxRadius, decal, this.#sprites.style);
+      const { ion } = drawnWeapons(this.#look(), this.#sprites.style);
+      const drawn = this.#sprites.style === 'futuristic' && drawPlayerBurstArt(ctx, this.#sprites, ion.effect, ring.origin, ring.radius, ring.maxRadius, f.reducedMotion);
+      if (!drawn) ionPulseRing(ctx, ring.origin, ring.radius, ring.maxRadius, ion.colour ?? ION_COLOUR, this.#sprites.style);
     }
     const blinking = pl.sinceHit < rules.player.invulnerability && Math.floor(f.time * 5) % 2 === 0;
     this.#painter.draw(f, world, p, blinking);

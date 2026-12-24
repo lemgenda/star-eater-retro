@@ -12,7 +12,6 @@ import { randomSeed } from '../core/rng.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { authErrorText } from './auth-dialogs.ts';
 import { renderAvatar } from './avatar-view.ts';
-import { ShipColourPicker } from './ship-colour-picker.ts';
 import { byId, setText } from './dom.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
@@ -29,6 +28,8 @@ export interface ProfileDialogOptions {
   readonly onRenamed: (nickname: string) => void;
   /** The dialog opened; the statistics panel loads then. */
   readonly onOpened?: () => void;
+  /** The hangar button was pressed. */
+  readonly onHangar?: () => void;
   /** The profile was loaded or saved (ship colours follow it). */
   readonly onProfile?: (profile: Profile) => void;
 }
@@ -48,7 +49,6 @@ export class ProfileDialog {
   readonly #country = byId('profile-country', HTMLSelectElement);
   readonly #locale = byId('profile-locale', HTMLSelectElement);
   readonly #sessions = byId('profile-sessions', HTMLUListElement);
-  readonly #colours = new ShipColourPicker();
   #profile: Profile | null = null;
   #avatarSeed = 0;
   #countryOptionsLocale: string | null = null;
@@ -62,6 +62,9 @@ export class ProfileDialog {
     byId('profile-reroll', HTMLButtonElement).addEventListener('click', () => {
       this.#avatarSeed = randomSeed() % (AVATAR_SEED_MAX + 1);
       renderAvatar(byId('profile-avatar', HTMLElement), this.#avatarSeed);
+    });
+    byId('profile-hangar', HTMLButtonElement).addEventListener('click', () => {
+      this.#o.onHangar?.();
     });
     byId('profile-signout-all', HTMLButtonElement).addEventListener('click', () => {
       detach(this.#guard('devices-error', async () => {
@@ -104,7 +107,6 @@ export class ProfileDialog {
     for (const id of ['password-username', 'email-username', 'mfa-username', 'delete-username']) {
       input(id).value = profile.email;
     }
-    this.#colours.show(profile);
     this.#o.onProfile?.(profile);
     this.#avatarSeed = profile.avatarSeed;
     renderAvatar(byId('profile-avatar', HTMLElement), profile.avatarSeed);
@@ -182,7 +184,6 @@ export class ProfileDialog {
       country: COUNTRY_CODES.find((c) => c === country) ?? null,
       locale,
       public: input('profile-public').checked,
-      ...this.#colours.update(),
     });
     this.#show(updated);
     if (updated.nickname !== old.nickname) this.#o.onRenamed(updated.nickname);

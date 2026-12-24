@@ -36,6 +36,64 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.59.0] - 2026-12-24
+
+#### Features & Architecture (v0.59.0)
+
+- **[FEAT] Hangar: One Place for the Ship's Look**
+  (`js/modules/ui/ship-loadout-form.ts`, `js/modules/ui/hangar-form.ts`,
+  `js/modules/ui/effect-choice.ts`, `index.html`)
+  - **Mechanism**: signed in, the Hangar opens from the profile; signed out it
+    stays on the start screen. Retro has a colour wheel for the hull. Modern adds
+    a wheel for the decal, or none, and one for the fire of each weapon.
+    Futuristic has the ship and an effect for each weapon. The predefined colours
+    are gone; a colour saved earlier stays as it was.
+  - **Control Planes**: the Hangar form; `weaponColours` and `weaponEffects` in
+    `PATCH /me/profile`.
+  - **Invariants & Config**: `shared/weapon-loadout.ts` is the one list of
+    weapons and effects. The look changes no damage, range or hit area. A fire
+    colour close to enemy fire is allowed with a warning.
+  - **Status**: `ACTIVE`
+- **[FEAT] Render: The Player's Own Weapon Effects**
+  (`js/modules/render/player-fire-art.ts`,
+  `js/modules/render/player-fire-sprites.ts`)
+  - **Mechanism**: Futuristic draws shots with their hits, beams in ten sizes and
+    ion bursts from the prepared sheets in `ships/vfx/`. Only the chosen effects
+    are loaded.
+  - **Control Planes**: the Hangar form; the same choices in the sandbox.
+  - **Invariants & Config**: the solid part of a shot, the core of a beam and
+    the ring of a pulse lie where the simulation puts them.
+  - **Status**: `ACTIVE`
+- **[FEAT] Render: Fixed Fire of the Santa Ship**
+  (`shared/weapon-loadout.ts`, `js/modules/render/fire-presenter.ts`,
+  `js/modules/render/enemy-fire-colours.ts`)
+  - **Mechanism**: Santa fires gifts, a gold gift icon in Modern. A single beam
+    is red or green at random for each sweep; of two wing beams the left is red
+    and the right green. Red and orange enemy fire is drawn in blue while the
+    Santa ship flies.
+  - **Control Planes**: none; the form hides the weapon choices for Santa.
+  - **Invariants & Config**: only in season and never in Retro. The random colour
+    is chosen while drawing and does not touch the seeded simulation.
+  - **Status**: `ACTIVE`
+- **[FEAT] Server: Weapon Look in the Profile**
+  (`server/leaderboard/migrations/0012_weapon_loadout.sql`,
+  `server/leaderboard/src/routes/profile.ts`)
+  - **Mechanism**: two nullable columns keep the choice as JSON, and the data
+    export contains them.
+  - **Control Planes**: `styleModern` for colours, `styleFuturistic` for effects.
+  - **Invariants & Config**: no existing row changes; a stored effect that is no
+    longer offered reads as no choice.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.59.0)
+
+- **[BOUNDARY] Hangar: Effects Enemies Use Are Not Offered**
+  (`shared/weapon-loadout.ts`)
+  - **Limitation**: four shot sheets are the same files as the enemy shots, and
+    four beam sheets look like enemy beams, so the player cannot choose them.
+  - **Enforcement**: `tests/unit/weapon-loadout.test.ts` compares the offered
+    sheets with the enemy sheets.
+
 ### [v0.58.1] - 2026-12-24
 
 #### Features & Architecture (v0.58.1)

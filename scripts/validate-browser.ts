@@ -36,8 +36,24 @@ const INTRO_DIALOGS = [
   ['#intro-rules', '#dlg-rules'],
   ['#intro-scores', '#dlg-scores'],
   ['#intro-settings', '#dlg-settings'],
-  ['#intro-hangar', '#dlg-hangar'],
+  ['#intro-profile', '#dlg-profile'],
 ] as const;
+
+/** Signed in, the hangar opens from the profile. */
+async function openHangar(page: Page): Promise<boolean> {
+  await page.click('#intro-profile');
+  if (!(await opened(page, '#dlg-profile'))) return false;
+  await page.click('#profile-hangar');
+  return opened(page, '#dlg-hangar');
+}
+
+/** Closes the hangar and then the profile under it. */
+async function closeHangar(page: Page): Promise<boolean> {
+  await page.keyboard.press('Escape');
+  if (!(await opened(page, '#dlg-profile'))) return false;
+  await page.keyboard.press('Escape');
+  return opened(page, '#dlg-intro');
+}
 
 const RUN_ID = new Date().toISOString().replaceAll(/[:.]/gu, '-');
 const SHOTS = join(root, 'test-results', 'browser-gate', RUN_ID);
@@ -159,7 +175,9 @@ async function styled(page: Page, label: string, name: string, style: CheckedSty
 
 /** Opens each intro dialog in turn on the axe page, auditing and checking it in `style`. */
 async function dialogsIn(page: Page, label: string, style: CheckedStyle): Promise<void> {
-  await page.evaluate((s) => {
+  // Opening the profile applies the saved style, so the mocked profile gets it too.
+  await page.evaluate(async (s) => {
+    await fetch('/api/v1/me/profile', { method: 'PATCH', body: JSON.stringify({ visualStyle: s }) });
     document.body.dataset['style'] = s;
   }, style);
   await styled(page, label, '#dlg-intro', style);
@@ -173,6 +191,11 @@ async function dialogsIn(page: Page, label: string, style: CheckedStyle): Promis
     await page.keyboard.press('Escape');
     await opened(page, '#dlg-intro');
   }
+  if (await openHangar(page)) {
+    await audit(page, `${label} ${style} #dlg-hangar`);
+    await styled(page, label, '#dlg-hangar', style);
+  } else problems.push(`${label} ${style}: the hangar did not open from the profile`);
+  await closeHangar(page);
 }
 
 /** The game in one language: runtime in a normal context, axe in a CSP-bypassing one. */
@@ -1221,6 +1244,9 @@ async function mockAceAccount(context: BrowserContext, locale: string): Promise<
       await route.continue();
     }
   });
+  await context.route('**/api/v1/me/sessions', async (route) => {
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ sessions: [] }) });
+  });
   await context.route('**/api/v1/me/stats', async (route) => {
     const body = route.request().method() === 'POST'
       ? { earned: [] }
@@ -1818,6 +1844,9 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     await page.keyboard.press('Escape');
     if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the intro did not return after ${dialog}`);
   }
+  if (await page.locator('#intro-hangar').isVisible()) problems.push(`${label}: the start screen shows the hangar button to a signed-in player`);
+  if (!(await openHangar(page))) problems.push(`${label}: the hangar did not open from the profile`);
+  if (!(await closeHangar(page))) problems.push(`${label}: the intro did not return after the hangar`);
   const nameInput = page.locator('#intro-name');
   if (await nameInput.isEditable()) await nameInput.fill('TESTER');
   await page.waitForFunction(() => {

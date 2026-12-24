@@ -27,6 +27,7 @@ import {
 } from '../../shared/visual-styles.ts';
 import { loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { newWorld } from '../helpers/world.ts';
+import { STANDARD_WEAPONS } from '../helpers/ship-look.ts';
 
 beforeEach(() => {
   loadIndexHtml();
@@ -90,7 +91,7 @@ async function renderOnce(style: VisualStyleId): Promise<Canvas2D[]> {
   const sprites = new SpriteCache(new AssetRegistry({}, {}));
   await sprites.load(style);
   const world = newWorld({ startLevel: 3, seed: 5 });
-  const renderer = new Renderer(byId('arena', HTMLCanvasElement), sprites, new Effects(), () => ({ hull: '#daa520', decal: null, futuristicDesign: 'white' }));
+  const renderer = new Renderer(byId('arena', HTMLCanvasElement), sprites, new Effects(), () => ({ hull: '#daa520', decal: null, futuristicDesign: 'white', ...STANDARD_WEAPONS }));
   renderer.render(world, 0.5, 1 / 60);
   renderer.dispose();
   return canvases;

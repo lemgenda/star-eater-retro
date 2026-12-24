@@ -9,6 +9,7 @@ import { distance, fromAngle, add, scale } from '../core/vec2.ts';
 import { damageBossBy, damageEnemy } from '../combat/damage.ts';
 import { hitProjectile } from '../combat/projectile-hit.ts';
 import { allocateId } from '../world/world.ts';
+import type { GameEvents } from '../world/events.ts';
 import type { PlayerShot, System, World } from '../world/types.ts';
 import { hasMilestone, recordUse } from '../mastery/mastery-tracker.ts';
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
@@ -79,6 +80,10 @@ function outside(world: World, shot: PlayerShot): boolean {
   return shot.pos.x < 0 || shot.pos.y < 0 || shot.pos.x > width || shot.pos.y > height;
 }
 
+function reportHit(world: World, shot: PlayerShot, target: GameEvents['shot:hit']['target']): void {
+  world.events.enqueue('shot:hit', { target, pos: { ...shot.pos }, heading: Math.atan2(shot.vel.y, shot.vel.x) });
+}
+
 /** Resolve one shot against enemies, enemy projectiles and bosses. */
 function hit(world: World, shot: PlayerShot): void {
   const r = shotRules(world).radius;
@@ -87,21 +92,21 @@ function hit(world: World, shot: PlayerShot): void {
     if (distance(enemy.pos, shot.pos) > r + enemy.def.size * 0.4) continue;
     damageEnemy(world, enemy, shot.damage, 'starBlaster');
     shot.dead = true;
-    world.events.enqueue('shot:hit', { target: 'enemy' });
+    reportHit(world, shot, 'enemy');
     return;
   }
   for (const proj of world.projectiles) {
     if (proj.dead || distance(proj.pos, shot.pos) > r + proj.radius) continue;
     hitProjectile(world, proj);
     shot.dead = true;
-    world.events.enqueue('shot:hit', { target: 'projectile' });
+    reportHit(world, shot, 'projectile');
     return;
   }
   for (const boss of world.bosses) {
     if (boss.dead || boss.move.fade > 0) continue;
     if (distance(boss.pos, shot.pos) > r + boss.def.size * 0.4) continue;
     shot.dead = true;
-    world.events.enqueue('shot:hit', { target: 'boss' });
+    reportHit(world, shot, 'boss');
     // Campaign bosses are immune (decision 4); Endless bosses take weapon damage (design 5.3).
     if (world.run.mode === 'endless') damageBossBy(world, boss, shot.damage);
     else world.events.enqueue('shot:deflected', { pos: { ...shot.pos } });

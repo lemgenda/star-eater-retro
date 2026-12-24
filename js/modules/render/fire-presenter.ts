@@ -1,26 +1,21 @@
 /**
  * The fire layer: enemy projectiles, StarBlaster shots, the Nose Beam and
- * the Purple Star wave. Player shots and beams glow in the decal colour
- * (today's orange and magenta without one) and always keep their shape
- * and light core (D-15). In Modern the wave belongs to the SVG layer
+ * the Purple Star wave. Player shots and beams use the hangar's choice: a
+ * colour in Modern, a prepared effect in Futuristic. Without one they glow in
+ * the decal colour and keep their light core (D-15). In Modern the wave belongs to the SVG layer
  * (`modern-effects-layer.ts`).
  */
-import type { ShipLook } from '../accounts/ship-look.ts';
+import type { BlasterEffect, DrawnWeapons } from '../../../shared/weapon-loadout.ts';
+import { drawnWeapons, fliesSanta, type ShipLook } from '../accounts/ship-look.ts';
 import { beamSegments } from '../weapons/nose-beam.ts';
-import type { World } from '../world/types.ts';
+import type { PlayerShot, World } from '../world/types.ts';
+import { enemyFireColour, PROJECTILE_COLORS } from './enemy-fire-colours.ts';
 import { drawProjectileArt, projectileArt } from './futuristic-projectile-art.ts';
+import { drawGift, drawPlayerBeamArt, drawPlayerShotArt, requestPlayerFire } from './player-fire-art.ts';
 import { dot, type DrawFrame, type Presenter } from './presenter.ts';
+import { beamSize } from './ship-layers.ts';
 import { drawBeamSegment, drawPlayerShot } from './ship-module-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
-
-/** Enemy projectile colours: each must stay brighter than any background detail (spec 20.1). */
-export const PROJECTILE_COLORS = {
-  burst: '#ff6b6b',
-  meteor: '#ff9f43',
-  bigMeteor: '#ff7f11',
-  skull: '#e0e0e0',
-  missile: '#ff4d6d',
-} as const;
 
 const PROJECTILE_SPRITES = {
   burst: 'projectile-burst',
@@ -30,17 +25,18 @@ const PROJECTILE_SPRITES = {
   missile: null,
 } as const;
 
-/** StarBlaster shots use the shared game/sandbox style painter. */
-function playerShots(ctx: CanvasRenderingContext2D, world: World, tint: string | null, style: SpriteCache['style']): void {
-  for (const shot of world.playerShots) {
-    if (shot.dead) continue;
-    drawPlayerShot(ctx, shot, tint, style, world.config.rules.player.size);
-  }
+/** One shot in the prepared art of its style; false when the style or the ship has none. */
+function shotArt(f: DrawFrame, shot: PlayerShot, effect: BlasterEffect, sprites: SpriteCache): boolean {
+  if (sprites.style === 'futuristic') return drawPlayerShotArt(f.ctx, sprites, effect, shot, f.time, f.reducedMotion);
+  return sprites.style === 'modern' && effect === 'present' && drawGift(f.ctx, sprites, shot.pos);
 }
 
-/** Nose Beam and Dual Laser wing beams share the same style-specific treatment. */
-function noseBeam(ctx: CanvasRenderingContext2D, world: World, tint: string | null, style: SpriteCache['style'], reducedMotion: boolean): void {
-  for (const segment of beamSegments(world, reducedMotion)) drawBeamSegment(ctx, segment, tint, style);
+/** StarBlaster shots: prepared art, else the painter shared with the sandbox. */
+function playerShots(f: DrawFrame, world: World, { blaster }: DrawnWeapons, sprites: SpriteCache): void {
+  for (const shot of world.playerShots) {
+    if (shot.dead || shotArt(f, shot, blaster.effect, sprites)) continue;
+    drawPlayerShot(f.ctx, shot, blaster.colour, sprites.style, world.config.rules.player.size);
+  }
 }
 
 function purpleWaves(ctx: CanvasRenderingContext2D, world: World): void {
@@ -72,6 +68,8 @@ function purpleWaves(ctx: CanvasRenderingContext2D, world: World): void {
 export class FirePresenter implements Presenter {
   readonly #sprites: SpriteCache;
   readonly #look: () => ShipLook;
+  /** Which look a single beam has for the sweep on screen; null between sweeps. */
+  #sweep: number | null = null;
 
   /** `look` reads the ship colours each frame, so a profile change shows at once. */
   constructor(sprites: SpriteCache, look: () => ShipLook) {
@@ -80,18 +78,36 @@ export class FirePresenter implements Presenter {
   }
 
   draw(f: DrawFrame, world: World): void {
-    const decal = this.#look().decal;
+    const weapons = drawnWeapons(this.#look(), this.#sprites.style);
+    if (this.#sprites.style === 'futuristic') requestPlayerFire(this.#sprites, weapons);
     this.#projectiles(f, world);
-    playerShots(f.ctx, world, decal, this.#sprites.style);
-    noseBeam(f.ctx, world, decal, this.#sprites.style, f.reducedMotion);
+    playerShots(f, world, weapons, this.#sprites);
+    this.#playerBeams(f, world, weapons);
     if (this.#sprites.style !== 'modern') purpleWaves(f.ctx, world);
   }
 
+  /** The Nose Beam, or the two Dual Laser wing beams. */
+  #playerBeams(f: DrawFrame, world: World, { beams }: DrawnWeapons): void {
+    const segments = beamSegments(world, f.reducedMotion);
+    if (segments.length === 0) {
+      this.#sweep = null;
+      return;
+    }
+    this.#sweep ??= Math.floor(Math.random() * beams.length);
+    const first = segments.length > 1 ? 0 : this.#sweep;
+    for (const [index, segment] of segments.entries()) {
+      const look = beams[(first + index) % beams.length] ?? beams[0];
+      if (this.#sprites.style === 'futuristic' && drawPlayerBeamArt(f.ctx, this.#sprites, look.effect, segment, beamSize(world))) continue;
+      drawBeamSegment(f.ctx, segment, look.colour, this.#sprites.style);
+    }
+  }
+
   #projectiles(f: DrawFrame, world: World): void {
+    const santa = fliesSanta(this.#look(), this.#sprites.style);
     for (const pr of world.projectiles) {
       if (pr.dead) continue;
       const p = f.at(pr);
-      const color = PROJECTILE_COLORS[pr.kind];
+      const color = enemyFireColour(PROJECTILE_COLORS[pr.kind], santa);
       const art = this.#sprites.style === 'futuristic' ? projectileArt(pr) : undefined;
       const heading = Math.atan2(pr.vel.y, pr.vel.x);
       if (art !== undefined && drawProjectileArt(f.ctx, this.#sprites, art, { ...p, radius: pr.radius, heading, age: pr.age }, f.reducedMotion)) continue;

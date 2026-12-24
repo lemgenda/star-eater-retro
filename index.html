@@ -370,6 +370,37 @@
     <dialog id="dlg-hangar" class="modal modal-wide" aria-labelledby="hangar-title">
       <div class="modal-body" role="group" aria-labelledby="hangar-title" tabindex="0">
         <h2 id="hangar-title" data-i18n="hangar.heading">Hangar</h2>
+        <p class="note" id="hangar-signin" data-i18n="ship.signIn">Sign in to choose the look of your ship and its weapons.</p>
+        <form class="auth-form" id="hangar-form" hidden>
+          <h3 data-i18n="ship.heading">Ship appearance</h3>
+          <span class="ship-preview" id="ship-preview" aria-hidden="true"><span class="ship-preview-hull"></span><span class="ship-preview-decal"></span></span>
+          <p class="field" id="ship-futuristic-design-field"><label for="ship-futuristic-design" data-i18n="ship.design">Ship design</label> <select id="ship-futuristic-design" name="futuristicDesign" autocomplete="off"><option value="comet" data-i18n="ship.design.comet">Blue and orange</option><option value="hunter" data-i18n="ship.design.hunter">White and gunmetal</option><option value="shadow" data-i18n="ship.design.shadow">Black and gold</option><option value="striker" data-i18n="ship.design.striker">Cherry red and chrome</option><option value="thunder" data-i18n="ship.design.thunder">Thunder</option><option value="santa" data-i18n="ship.design.santa">Santa (Dec 15 – Jan 15)</option></select></p>
+          <div id="ship-colours">
+            <p class="field ship-wheel" id="ship-base-field"><label for="ship-base" data-i18n="ship.base">Hull colour</label> <input id="ship-base" type="color" value="#dcc300" autocomplete="off"></p>
+            <p class="field ship-wheel" id="ship-decal-field"><label for="ship-decal" data-i18n="ship.decal">Decal colour</label> <input id="ship-decal" type="color" value="#dcc300" autocomplete="off"></p>
+            <p class="field field-check" id="ship-decal-none-field"><input id="ship-decal-none" type="checkbox"> <label for="ship-decal-none" data-i18n="ship.noDecal">No decal</label></p>
+            <p class="note" id="ship-outline-note" role="status"></p>
+          </div>
+          <div id="ship-weapon-colours">
+            <h3 data-i18n="ship.weaponColours">Weapon fire colours</h3>
+            <p class="field ship-wheel" id="ship-fire-blaster-field"><label for="ship-fire-blaster" data-i18n="ship.weapon.blaster">StarBlaster</label> <input id="ship-fire-blaster" type="color" value="#dcc300" autocomplete="off"></p>
+            <p class="field ship-wheel" id="ship-fire-beam-field"><label for="ship-fire-beam" data-i18n="ship.weapon.beam">Nose Beam and wing beams</label> <input id="ship-fire-beam" type="color" value="#dcc300" autocomplete="off"></p>
+            <p class="field ship-wheel" id="ship-fire-ion-field"><label for="ship-fire-ion" data-i18n="ship.weapon.ion">Ion Pulse</label> <input id="ship-fire-ion" type="color" value="#dcc300" autocomplete="off"></p>
+            <p class="note" id="ship-fire-note" role="status"></p>
+          </div>
+          <div id="ship-weapon-effects">
+            <h3 data-i18n="ship.weaponEffects">Weapon effects</h3>
+            <fieldset class="ship-effects" id="ship-effect-blaster-field"><legend data-i18n="ship.weapon.blaster">StarBlaster</legend><div class="effect-choices" id="ship-effect-blaster"></div></fieldset>
+            <fieldset class="ship-effects" id="ship-effect-beam-field"><legend data-i18n="ship.weapon.beam">Nose Beam and wing beams</legend><div class="effect-choices" id="ship-effect-beam"></div></fieldset>
+            <fieldset class="ship-effects" id="ship-effect-ion-field"><legend data-i18n="ship.weapon.ion">Ion Pulse</legend><div class="effect-choices" id="ship-effect-ion"></div></fieldset>
+          </div>
+          <p class="note" id="ship-santa-note" data-i18n="ship.santaNote" hidden>The Santa ship has its own weapons. They cannot be changed.</p>
+          <p class="form-error" id="hangar-error" role="alert"></p>
+          <div class="modal-actions">
+            <button type="submit" class="button button-primary" data-i18n="ship.save">Save ship</button>
+          </div>
+        </form>
+        <h3 data-i18n="hangar.progress.heading">Weapon mastery</h3>
         <p data-i18n="hangar.note">Weapons grow with use during your Endless run; a new run starts them over, and badges stay. The campaign always uses the starting values.</p>
         <p id="hangar-summary"></p>
         <div id="hangar-tables"></div>
@@ -504,6 +535,7 @@
             <h2 id="profile-title">Profile</h2>
             <p class="note" id="profile-meta"></p>
           </div>
+          <button type="button" class="button icon-action" id="profile-hangar" data-icon="hangar"><span class="button-label" data-i18n="intro.hangar">Hangar</span></button>
         </div>
 
         <section class="stats-panel" aria-labelledby="stats-title">
@@ -538,19 +570,6 @@
               <option value="hr" lang="hr">Hrvatski</option>
             </select>
           </p>
-          <fieldset class="ship-colours" id="profile-ship">
-            <legend data-i18n="ship.heading">Ship colours</legend>
-            <span class="ship-preview" id="ship-preview" aria-hidden="true"><span class="ship-preview-hull"></span><span class="ship-preview-decal"></span></span>
-            <p id="ship-base-label" data-i18n="ship.base">Base colour</p>
-            <div class="swatches" id="ship-base" role="radiogroup" aria-labelledby="ship-base-label"></div>
-            <p class="field ship-custom"><label for="ship-base-custom" data-i18n="ship.customBase">Custom base colour</label> <input id="ship-base-custom" type="color" value="#dcc300" autocomplete="off"></p>
-            <p id="ship-decal-label" data-i18n="ship.decal">Decal colour</p>
-            <div class="swatches" id="ship-decal" role="radiogroup" aria-labelledby="ship-decal-label"></div>
-            <p class="field ship-custom"><label for="ship-decal-custom" data-i18n="ship.customDecal">Custom decal colour</label> <input id="ship-decal-custom" type="color" value="#f3f5f7" autocomplete="off"></p>
-            <p class="field" id="ship-futuristic-design-field" hidden><label for="ship-futuristic-design" data-i18n="ship.design">Futuristic ship design</label> <select id="ship-futuristic-design" name="futuristicDesign" autocomplete="off"><option value="comet" data-i18n="ship.design.comet">Blue and orange</option><option value="hunter" data-i18n="ship.design.hunter">White and gunmetal</option><option value="shadow" data-i18n="ship.design.shadow">Black and gold</option><option value="striker" data-i18n="ship.design.striker">Cherry red and chrome</option><option value="thunder" data-i18n="ship.design.thunder">Thunder</option><option value="santa" data-i18n="ship.design.santa">Santa (Dec 15 – Jan 15)</option></select></p>
-            <p class="note" id="ship-note"></p>
-            <p class="note" id="ship-outline-note"></p>
-          </fieldset>
           <p class="field field-check">
             <input id="profile-public" name="public" type="checkbox">
             <label for="profile-public" data-i18n="setup.public">Show my profile to other players</label>

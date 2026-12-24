@@ -4,10 +4,12 @@
  */
 import type { BossId, CollectableKind } from '../config/schemas.ts';
 import type { EventBus } from '../core/event-bus.ts';
+import type { DrawnWeapons } from '../../../shared/weapon-loadout.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { GameEvents } from '../world/events.ts';
 import { COLLECTABLE_COLORS } from './collectable-painter.ts';
 import { artTurn, hitSize, projectileArt, type ProjectileArt } from './futuristic-projectile-art.ts';
+import { playerShotArt, SHOT_BODY } from './player-fire-art.ts';
 
 export interface Particle {
   x: number;
@@ -237,7 +239,8 @@ export class Effects {
     this.flash = Math.max(0, this.flash - dt * 2.5);
   }
 
-  connect(events: EventBus<GameEvents>, playerPos: () => Vec2): () => void {
+  /** `weapons` reads what the player's weapons show now, for muzzle sparks and shot hits. */
+  connect(events: EventBus<GameEvents>, playerPos: () => Vec2, weapons?: () => DrawnWeapons): () => void {
     const offs = [
       events.on('collectable:collected', (e) => {
         if (e.swept) {
@@ -250,7 +253,13 @@ export class Effects {
         if (e.score > 0) this.popup(e.pos, `+${e.score}`);
       }),
       events.on('weapon:fired', (e) => {
-        this.burst(e.pos, e.weapon === 'noseBeam' ? '#ff4fd8' : '#ffd23f', 3, 90, 2);
+        const now = weapons?.();
+        this.burst(e.pos, e.weapon === 'noseBeam' ? (now?.beams[0].colour ?? '#ff4fd8') : (now?.blaster.colour ?? '#ffd23f'), 3, 90, 2);
+      }),
+      events.on('shot:hit', (e) => {
+        if (weapons === undefined) return;
+        const art = playerShotArt(weapons().blaster.effect);
+        this.blast(e.pos, art, hitSize(art, SHOT_BODY), HIT_TIME, artTurn(e.heading));
       }),
       events.on('mastery:badge', (e) => {
         const at = playerPos();

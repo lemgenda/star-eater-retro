@@ -43,7 +43,7 @@ open. Report the contradiction and correct the losing document.
 - **Style contract:** no style fully meets Section 2 yet. Version 0.55.0 adds
   the prepared-image HUD, collectables and boss projectiles of Futuristic. The
   checklist names the gaps under A1.
-- **Assets:** 674 files, 33.27 MiB. 549 of them have no recorded licence, so the
+- **Assets:** 675 files, 33.27 MiB. 550 of them have no recorded licence, so the
   collection is not legally cleared.
 
 ### Open pull requests
@@ -56,6 +56,11 @@ open. Report the contradiction and correct the losing document.
   2026-12-24 to close both drafts once these parts are saved; their branches
   stay. Not taken over: the audio replacement and its register, the HUD atlas and
   the reports, which newer work has overtaken.
+
+- The pull request of v0.59.0 follows v0.58.1. The Hangar opens from the profile
+  and holds every choice of the ship's look: hull, decal, a colour or effect for
+  each weapon, and the fixed loadout of the Santa ship. It adds the database
+  migration `0012_weapon_loadout.sql`, which runs when the change is deployed.
 
 ### Files to protect
 

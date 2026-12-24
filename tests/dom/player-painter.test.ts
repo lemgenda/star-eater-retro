@@ -10,6 +10,7 @@ import { PlayerPainter } from '../../js/modules/render/player-painter.ts';
 import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 import { installCanvas } from '../helpers/dom-doubles.ts';
 import { newWorld } from '../helpers/world.ts';
+import { STANDARD_WEAPONS } from '../helpers/ship-look.ts';
 
 /** A sprite cache that always has the sprite, recording each tint it is asked for. */
 class LoadedSprites extends SpriteCache {
@@ -30,7 +31,7 @@ class LoadedSprites extends SpriteCache {
 function paint(hull: string): string[] {
   installCanvas();
   const sprites = new LoadedSprites();
-  const painter = new PlayerPainter(sprites, new Exhaust(), () => ({ hull, decal: null, futuristicDesign: 'white' }));
+  const painter = new PlayerPainter(sprites, new Exhaust(), () => ({ hull, decal: null, futuristicDesign: 'white', ...STANDARD_WEAPONS }));
   const world = newWorld();
   const ctx = document.createElement('canvas').getContext('2d');
   if (ctx === null) throw new Error('no context');
@@ -73,7 +74,7 @@ describe('PlayerPainter Modern SVG hull loading', () => {
       const painter = new PlayerPainter(sprites, new Exhaust(), () => ({
         hull: '#dcc300',
         decal: null,
-        futuristicDesign: 'white',
+        futuristicDesign: 'white', ...STANDARD_WEAPONS,
       }));
       const world = newWorld();
       const ctx = document.createElement('canvas').getContext('2d');
@@ -120,7 +121,7 @@ describe('PlayerPainter Modern SVG hull loading', () => {
       const painter = new PlayerPainter(sprites, new Exhaust(), () => ({
         hull,
         decal,
-        futuristicDesign: 'comet',
+        futuristicDesign: 'comet', ...STANDARD_WEAPONS,
       }));
       const world = newWorld({ mode: 'endless' });
       const steps = world.config.endless.components.structuralIntegrity.steps;
@@ -177,7 +178,7 @@ describe('PlayerPainter Futuristic sheet recovery', () => {
       const painter = new PlayerPainter(sprites, new Exhaust(), () => ({
         hull: '#dcc300',
         decal: '#ffffff',
-        futuristicDesign: 'white',
+        futuristicDesign: 'white', ...STANDARD_WEAPONS,
       }));
       const world = newWorld({ mode: 'endless' });
       const ctx = document.createElement('canvas').getContext('2d');
@@ -251,7 +252,7 @@ describe('PlayerPainter Futuristic sheet fallback transition', () => {
       const painter = new PlayerPainter(sprites, new Exhaust(), () => ({
         hull: '#dcc300',
         decal: null,
-        futuristicDesign: 'white',
+        futuristicDesign: 'white', ...STANDARD_WEAPONS,
       }));
       const world = newWorld({ mode: 'endless' });
       const ctx = document.createElement('canvas').getContext('2d');
@@ -392,7 +393,7 @@ describe('PlayerPainter Futuristic runtime parity', () => {
         const painter = new PlayerPainter(
           new FuturisticSprites(),
           new Exhaust(),
-          () => ({ hull: '#dcc300', decal: '#ffffff', futuristicDesign: design }),
+          () => ({ hull: '#dcc300', decal: '#ffffff', futuristicDesign: design, ...STANDARD_WEAPONS }),
         );
         const ctx = document.createElement('canvas').getContext('2d');
         if (ctx === null) throw new Error('no context');
@@ -518,7 +519,7 @@ describe('PlayerPainter Futuristic runtime parity', () => {
       const painter = new PlayerPainter(
         new FuturisticSprites(),
         new Exhaust(),
-        () => ({ hull: '#dcc300', decal: null, futuristicDesign: 'comet' }),
+        () => ({ hull: '#dcc300', decal: null, futuristicDesign: 'comet', ...STANDARD_WEAPONS }),
       );
       const ctx = document.createElement('canvas').getContext('2d');
       if (ctx === null) throw new Error('no context');

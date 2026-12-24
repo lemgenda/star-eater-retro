@@ -53,7 +53,7 @@ import { IntroName } from './modules/ui/intro-name.ts';
 import { CloudProgressView, isSaveSlot } from './modules/ui/cloud-progress-view.ts';
 import { slotNumber } from './modules/ui/save-slots-view.ts';
 import { StatsApi } from './modules/accounts/stats-api.ts';
-import { loadShipLook, saveShipLook } from './modules/accounts/ship-look.ts';
+import { drawnWeapons, loadShipLook, saveShipLook } from './modules/accounts/ship-look.ts';
 import { StatTracker } from './modules/stats/stat-tracker.ts';
 import { achievementName } from './modules/ui/achievement-text.ts';
 import { t } from './modules/ui/i18n.ts';
@@ -174,6 +174,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
             shipLook = loadShipLook(storage);
             detach(styles.profile(profile?.visualStyle ?? null).then(renderStyles), 'style.profileRejected');
           },
+          () => {
+            openHangar();
+          },
         );
   if (accountBar !== null) {
     cloud = new CloudProgressView({
@@ -239,7 +242,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       hud.reset();
       notice.clear();
       const offs = [
-        effects.connect(world.events, () => world.player.pos),
+        effects.connect(world.events, () => world.player.pos, () => drawnWeapons(shipLook, sprites.style)),
         connectRunNotices(world.events, world, {
           show: (card) => {
             notice.show(card);
@@ -551,10 +554,11 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     detach(playWhile(audio, WINNER_THEME, modals.open(scores.dialog, { dismissable: true })), 'scores.musicRejected');
     detach(scores.show(), 'scores.showRejected');
   });
-  byId('intro-hangar', HTMLButtonElement).addEventListener('click', () => {
+  const openHangar = (): void => {
     openNested(hangar.dialog);
     detach(hangar.renderAsync(), 'hangar.renderRejected');
-  });
+  };
+  byId('intro-hangar', HTMLButtonElement).addEventListener('click', openHangar);
   byId('intro-settings', HTMLButtonElement).addEventListener('click', () => {
     settingsModal.render();
     stylePicker.render();

@@ -16,8 +16,10 @@ import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
 import { installCanvas, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { newWorld } from '../helpers/world.ts';
+import type { ShipLook } from '../../js/modules/accounts/ship-look.ts';
+import { STANDARD_WEAPONS } from '../helpers/ship-look.ts';
 
-const look = (): { hull: string; decal: string | null; futuristicDesign: 'white' } => ({ hull: '#daa520', decal: '#ffffff', futuristicDesign: 'white' });
+const look = (): ShipLook => ({ hull: '#daa520', decal: '#ffffff', futuristicDesign: 'white', ...STANDARD_WEAPONS });
 
 beforeEach(() => {
   loadIndexHtml();

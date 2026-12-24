@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { stylesFor, TIERS } from '../../shared/accounts-contract.ts';
 import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
-import { PROJECTILE_COLORS } from '../../js/modules/render/fire-presenter.ts';
+import { PROJECTILE_COLORS } from '../../js/modules/render/enemy-fire-colours.ts';
 import { enemySpriteRotation } from '../../js/modules/render/entity-presenter.ts';
 import { MOUNT_TABLES } from '../../js/modules/render/ship-mounts.ts';
 
@@ -36,7 +36,7 @@ describe('the Futuristic style pack', () => {
     const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0);
     expect(totalBytes).toBe(entries.reduce((sum, asset) => sum + asset.fileSize, 0));
     const active = entries.filter((asset) => asset.usageStatus === 'active');
-    expect(active).toHaveLength(167);
+    expect(active).toHaveLength(181);
     const activeBytes = active.reduce((sum, asset) => sum + asset.fileSize, 0);
     expect(activeBytes).toBeLessThanOrEqual(FUTURISTIC_BUDGET_BYTES);
   });

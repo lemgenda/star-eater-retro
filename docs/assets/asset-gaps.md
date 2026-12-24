@@ -1,12 +1,12 @@
 # Asset Gaps
 
-Genuine gaps, duplicates and owner decisions, checked on 2026-12-24 against 674
+Genuine gaps, duplicates and owner decisions, checked on 2026-12-24 against 675
 files under `assets/`. The manifest is the file-level source of truth. The
 report of 2026-12-19 is kept in `docs/archive/asset-gaps-2026-12-19.md`.
 
 ## Broken or Missing Today
 
-- The manifest matches all 674 files exactly once, with exact sizes.
+- The manifest matches all 675 files exactly once, with exact sizes.
   `tests/unit/asset-manifest.test.ts` checks file presence, size, duplicate
   paths and ids, and references from game data. No referenced file is missing.
 - The 32 achievement badge icons are present and loaded by the statistics panel.
@@ -16,24 +16,24 @@ report of 2026-12-19 is kept in `docs/archive/asset-gaps-2026-12-19.md`.
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox.
 - The Futuristic folder holds 307 files, 26.58 MiB:
-  - 167 have the manifest status `active`: six chassis sheets, 21 boss and enemy
-    sprites, 18 space objects, 23 collectables, eight projectile
-    sheets, eight enemy beams, two explosion strips, 40 HUD elements, 40
-    icon button images and one mode icon. The game loads all of them.
+  - 181 have the manifest status `active`: six chassis sheets, 21 boss and enemy
+    sprites, 18 space objects, 23 collectables, 12 projectile sheets, eight
+    enemy beams, four player beams, six ion bursts, two explosion strips, 40 HUD
+    elements, 40 icon button images and one mode icon. The game loads all of them.
   - 14 have the status `referenced`: the images of seven icon buttons
     (`game-specs`, `hotseat-coop`, `network-coop`, `sandbox`, `skynet`,
     `skynet-home-team`, `skynet-team`) that have rules in
     `css/components/icon-buttons-futuristic.css` but no control yet.
   - 12 have the status `unused`: single-frame projectiles in the boss and enemy
     folders, replaced by the sheets in `ships/vfx/projectiles/`.
-  - 114 have the status `needs_review`: 43 VFX files, 33 HUD elements, 25
+  - 100 have the status `needs_review`: 29 VFX files, 33 HUD elements, 25
     background tiles, six game-mode icons, five uncut HUD sheets and two
     collectables (`nick_changer_token` and `present`) that no game data names.
 - `needs_review` does not mean "not loaded". The 25 Futuristic background tiles
   are loaded and shown by `js/modules/ui/parallax.ts` but still have that
-  status, as do the 24 Modern tiles. The other 89 Futuristic files under review
+  status, as do the 24 Modern tiles. The other 75 Futuristic files under review
   have no runtime path. Correcting a status is a manifest change.
-- All active Futuristic files total 11.32 MiB, within the 15 MiB budget the owner
+- All active Futuristic files total 13.82 MiB, within the 15 MiB budget the owner
   set on 2026-12-24.
 - Every raster image was audited on 2026-12-24, and 127 damaged ones were
   repaired: fringed or holed HUD parts, pickups and ships with missing pieces,
@@ -117,8 +117,8 @@ collectables and badges) are superseded; see `asset-generation-briefs.md`.
 
 ## Blockers and Owner Decisions
 
-- **Licences:** 533 files are marked `needs-licence`: 75 audio files, 32 badge
-  icons, 307 Futuristic files, 112 Modern files and 18 Retro space objects. This
+- **Licences:** 550 files are marked `needs-licence`: 75 audio files, 32 badge
+  icons, 307 Futuristic files, 131 Modern files and 18 Retro space objects. This
   is an unresolved clearance status, not a finding of infringement. See
   `asset-licensing.md`.
 - **Origin:** 162 images added on 2026-12-23 have no origin statement. 54 of

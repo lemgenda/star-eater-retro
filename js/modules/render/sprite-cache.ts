@@ -6,6 +6,7 @@
  * its light and shadow survive while the colour still tells the enemy
  * kind (spec 9).
  */
+import { detach } from '../core/detach.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { DEFAULT_VISUAL_STYLE, PIXEL_ART_STYLES, pixelGridOf, type VisualStyleId } from '../../../shared/visual-styles.ts';
 import { assetRegistry, type AssetRegistry } from './asset-registry.ts';
@@ -19,6 +20,8 @@ export class SpriteCache {
   readonly #tinted = new Map<string, HTMLCanvasElement>();
   /** Sprites drawn from the style's own shaded art rather than the base art. */
   #shaded = new Set<string>();
+  /** Art still to be fetched when it is first asked for. */
+  #waiting = new Map<string, string>();
   #style: VisualStyleId = DEFAULT_VISUAL_STYLE;
 
   constructor(registry: AssetRegistry = assetRegistry) {
@@ -38,24 +41,31 @@ export class SpriteCache {
     this.#tinted.clear();
     this.#style = style;
     this.#shaded = new Set(own.keys());
-    await Promise.all(
-      [...urls].map(async ([name, url]) => {
-        const img = new Image();
-        img.decoding = 'async';
-        img.src = url;
-        try {
-          await img.decode();
-          this.#images.set(name, img);
-        } catch (error) {
-          if (!(error instanceof DOMException)) throw error;
-          logger.warning('sprite.loadFailed', { name, style, ...errorContext(error) });
-        }
-      }),
-    );
+    this.#waiting = new Map(await this.#registry.choices(style));
+    await Promise.all([...urls].map(([name, url]) => this.#fetch(name, url)));
   }
 
-  /** The decoded image itself, for art drawn frame by frame; null while it is not loaded. */
+  async #fetch(name: string, url: string): Promise<void> {
+    const style = this.#style;
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = url;
+    try {
+      await img.decode();
+      if (style === this.#style) this.#images.set(name, img);
+    } catch (error) {
+      if (!(error instanceof DOMException)) throw error;
+      logger.warning('sprite.loadFailed', { name, style, ...errorContext(error) });
+    }
+  }
+
+  /** The decoded image itself, for art drawn frame by frame; null while it is not loaded. Asking for a choice starts loading it. */
   image(name: string): HTMLImageElement | null {
+    const url = this.#waiting.get(name);
+    if (url !== undefined) {
+      this.#waiting.delete(name);
+      detach(this.#fetch(name, url), 'sprite.choiceRejected');
+    }
     return this.#images.get(name) ?? null;
   }
 

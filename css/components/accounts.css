@@ -42,6 +42,7 @@
 
 .profile-head {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   align-items: center;
 }
@@ -248,13 +249,7 @@
   outline-offset: 2px;
 }
 
-/* Ship colours in the profile (accounts phase H). */
-.ship-colours {
-  margin: 0 0 1rem;
-  padding: 0.75rem;
-  border: 1px solid var(--surface-2);
-}
-
+/* The ship form in the hangar. */
 .ship-preview {
   position: relative;
   display: block;
@@ -286,44 +281,115 @@
   filter: drop-shadow(1px 0 0 #eaf8f8) drop-shadow(-1px 0 0 #eaf8f8) drop-shadow(0 1px 0 #eaf8f8) drop-shadow(0 -1px 0 #eaf8f8);
 }
 
-.ship-custom {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  margin-block: -0.25rem 0.75rem;
+.ship-preview[data-art="image"],
+.ship-preview[data-art="sheet"],
+.ship-preview[data-art="santa-sheet"] {
+  background: var(--ship-image) 0 0 / contain no-repeat;
 }
 
-.ship-custom input[type="color"] {
+/* The first hull of a sheet of 10 by 6 cells. */
+.ship-preview[data-art="sheet"],
+.ship-preview[data-art="santa-sheet"] {
+  background-size: 1000% 600%;
+}
+
+/* Santa in the full sleigh: the last cell of the bottom and the top row. */
+.ship-preview[data-art="santa-sheet"] {
+  background-image: var(--ship-image), var(--ship-image);
+  background-position: 100% 100%, 100% 0;
+}
+
+.ship-preview:not([data-art="colours"]) > * {
+  display: none;
+}
+
+#hangar-form:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  justify-items: start;
+  margin-block-end: 2rem;
+}
+
+#hangar-form > * {
+  inline-size: 100%;
+  margin: 0;
+}
+
+#hangar-form > button {
+  inline-size: auto;
+}
+
+#hangar-form select {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 100%;
+}
+
+#hangar-form .ship-preview {
+  inline-size: 6rem;
+  block-size: 6rem;
+}
+
+#ship-futuristic-design-field {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.ship-wheel {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  max-inline-size: 24rem;
+  margin-block: 0.5rem;
+}
+
+.ship-wheel input[type="color"] {
+  flex: none;
   inline-size: 2.75rem;
   block-size: 2.75rem;
   padding: 0;
 }
 
-.swatches {
+.ship-effects {
+  min-inline-size: 0;
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--surface-2);
+}
+
+.effect-choices {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
-  margin-block-end: 0.75rem;
+  gap: 0.5rem 1rem;
 }
 
-.swatch {
+.effect-choice {
   display: inline-flex;
-  gap: 0.35rem;
+  gap: 0.5rem;
   align-items: center;
+  min-block-size: 2.75rem;
 }
 
-.swatch-chip {
-  display: inline-block;
-  inline-size: 1rem;
-  block-size: 1rem;
-  border: 1px solid currentcolor;
-  background: var(--swatch, transparent);
+.effect-picture {
+  inline-size: 3rem;
+  block-size: 3rem;
+  background-repeat: no-repeat;
 }
 
-.swatch-custom {
-  background: conic-gradient(#f53900, #dcc300, #76c409, #35c9b1, #357fc9, #af09c4, #f53900);
+/* One frame of the six in a shot or burst sheet, one row of the ten in a beam sheet. */
+.effect-picture-shot {
+  background-position: 20% 0;
+  background-size: 600% 100%;
 }
 
-.swatch-none {
-  background: linear-gradient(to top right, transparent 45%, currentcolor 45% 55%, transparent 55%);
+.effect-picture-burst {
+  background-position: 40% 0;
+  background-size: 600% 100%;
+}
+
+.effect-picture-beam {
+  inline-size: 6rem;
+  background-position: 0 66.7%;
+  background-size: 100% 1000%;
 }

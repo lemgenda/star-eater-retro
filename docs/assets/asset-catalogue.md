@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**674 files · 34068.5 KiB total.**
+**675 files · 34069.1 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -26,11 +26,11 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_laser_grid.webp` | 3072 × 512 | 272.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_missile_barrage.webp` | 256 × 256 | 7.8 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_rotating_lasers.webp` | 3072 × 512 | 251.9 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_electric.webp` | 3072 × 512 | 354.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_fire.webp` | 3072 × 512 | 307.8 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_ice.webp` | 3072 × 512 | 325.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_ion.webp` | 3072 × 512 | 299.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_void.webp` | 3072 × 512 | 315.6 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_electric.webp` | 3072 × 512 | 354.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_fire.webp` | 3072 × 512 | 307.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_ice.webp` | 3072 × 512 | 325.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_ion.webp` | 3072 × 512 | 299.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/ion-burst/vfx_burst_void.webp` | 3072 × 512 | 315.6 KiB | Not recorded | active | needs-licence |
 
 ## Backgrounds and Environments
 
@@ -558,6 +558,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/modern/hud/icon-buttons/load-game.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/continue.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/resume.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/ships/vfx/gift.svg` | 1024 × 1024 | 0.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/high-scores.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/finish-game.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/game-manual.svg` | 24 × 24 | 0.4 KiB | Not recorded | active | needs-licence |
@@ -651,7 +652,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/modern/ships/player-enemies.scss` | not measured | 0.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/ships/player-ship.svg` | not measured | 3.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/ships/rammer.svg` | not measured | 3.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/modern/ships/santa.svg` | not measured | 22.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/modern/ships/santa.svg` | not measured | 22.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/ships/shooter.svg` | not measured | 0.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/ships/skull-reaper.svg` | not measured | 0.7 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/modern/ships/the-machine.svg` | not measured | 3.3 KiB | Not recorded | needs_review | needs-licence |
@@ -665,16 +666,16 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/futuristic/ships/player/vfx/vfx_beam.webp.webp` | 256 × 1280 | 47.9 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/player/vfx/vfx_blaster.webp` | 256 × 256 | 3.5 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/player/vfx/vfx_ion_burst.webp` | 3072 × 512 | 315.6 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_alien.webp` | 256 × 1280 | 95.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_alien.webp` | 256 × 1280 | 95.9 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_electric7.webp` | 256 × 1280 | 64.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_ice.webp` | 256 × 1280 | 58.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_plasma.webp` | 256 × 1280 | 47.9 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_plasma.webp` | 256 × 1280 | 47.9 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_tachyon.webp` | 256 × 1280 | 36.6 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_void.webp` | 256 × 1280 | 66.5 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_beam_green.webp` | 256 × 1280 | 64.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_beam_red.webp` | 256 × 1280 | 70.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_beam_green.webp` | 256 × 1280 | 64.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_beam_red.webp` | 256 × 1280 | 70.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_present_projectile.webp` | 256 × 256 | 13.7 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_wreath_burst.webp` | 3072 × 512 | 369.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_wreath_burst.webp` | 3072 × 512 | 369.5 KiB | Not recorded | active | needs-licence |
 
 ## Projectiles
 
@@ -689,11 +690,11 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_big_meteor_split.webp` | 1536 × 256 | 94.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_machine_missile_barrage.webp` | 1536 × 256 | 89.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_meteor_spread.webp` | 1536 × 256 | 80.3 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_alien.webp` | 1536 × 256 | 75.1 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_alien.webp` | 1536 × 256 | 75.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_blue.webp` | 1536 × 256 | 98.1 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_bullet.webp` | 1536 × 256 | 72.5 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_bullet.webp` | 1536 × 256 | 72.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_electric.webp` | 1536 × 256 | 98.1 KiB | Not recorded | needs_review | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_flaming.webp` | 1536 × 256 | 63.0 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_flaming.webp` | 1536 × 256 | 63.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_ice.webp` | 1536 × 256 | 65.0 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_photonic.webp` | 1536 × 256 | 53.8 KiB | Not recorded | needs_review | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_pink.webp` | 1536 × 256 | 58.9 KiB | Not recorded | active | needs-licence |
@@ -701,7 +702,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_silver.webp` | 1536 × 256 | 53.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_teal.webp` | 1536 × 256 | 65.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_skull_barrage.webp` | 1536 × 256 | 96.7 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_xmas_present_projectile.webp` | 1536 × 256 | 96.7 KiB | Not recorded | needs_review | needs-licence |
+| `assets/images/styles/futuristic/ships/vfx/projectiles/vfx_xmas_present_projectile.webp` | 1536 × 256 | 96.7 KiB | Not recorded | active | needs-licence |
 
 ## Sound Effects
 

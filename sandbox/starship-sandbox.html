@@ -208,6 +208,30 @@
         <input type="checkbox" id="decalNone">
         <input type="color" id="decalColor" value="#38bdf8">
       </div>
+      <div class="row weapon-colour-row">
+        <label for="fireColorBlaster">StarBlaster Fire Colour</label>
+        <input type="color" id="fireColorBlaster" value="#ff9f1c">
+      </div>
+      <div class="row weapon-colour-row">
+        <label for="fireColorBeam">Beam Fire Colour</label>
+        <input type="color" id="fireColorBeam" value="#ff4fd8">
+      </div>
+      <div class="row weapon-colour-row">
+        <label for="fireColorIon">Ion Pulse Colour</label>
+        <input type="color" id="fireColorIon" value="#7fd4ff">
+      </div>
+      <div class="row weapon-effect-row">
+        <label for="fireEffectBlaster">StarBlaster Effect</label>
+        <select id="fireEffectBlaster"></select>
+      </div>
+      <div class="row weapon-effect-row">
+        <label for="fireEffectBeam">Beam Effect</label>
+        <select id="fireEffectBeam"></select>
+      </div>
+      <div class="row weapon-effect-row">
+        <label for="fireEffectIon">Ion Pulse Effect</label>
+        <select id="fireEffectIon"></select>
+      </div>
       <div class="row">
         <label for="shieldSource">3D Shield Source</label>
         <select id="shieldSource">
@@ -401,8 +425,15 @@ import { distancePointToSegment, nearestBandEntry, nearestCircleEntry, nearestRe
 import { buildModernShipSvg } from '../shared/modern-ship-svg.ts';
 import santaAvatarUrl from '../assets/images/styles/modern/ships/santa.svg?url';
 import { isSantaShipAvailable } from '../shared/seasonal-ships.ts';
+import giftUrl from '../assets/images/styles/modern/ships/vfx/gift.svg?url';
+import { PLAYER_WEAPONS, WEAPON_EFFECTS } from '../shared/weapon-loadout.ts';
+import { drawnWeapons, fliesSanta } from '../js/modules/accounts/ship-look.ts';
+import { drawGift, drawPlayerBeamArt, drawPlayerBurstArt, drawPlayerShotArt } from '../js/modules/render/player-fire-art.ts';
+import { PLAYER_FIRE_SPRITES } from '../js/modules/render/player-fire-sprites.ts';
+import { enemyFireColour } from '../js/modules/render/enemy-fire-colours.ts';
+import { DANGER } from '../js/modules/render/presenter.ts';
 
-import { beamWeapon as drawBeamWeapon, drawBeamSegment as drawSharedBeamSegment, drawPlayerShot as drawSharedPlayerShot, engine as drawEngine, engineGlow as drawEngineGlow, ionCore as drawIonCore, ionPulseRing as drawIonPulseRing, projectileWeapon as drawProjectileWeapon, retroHull as drawRetroHull, shield as drawShipShield } from '../js/modules/render/ship-module-painter.ts';
+import { ION_COLOUR, beamWeapon as drawBeamWeapon, drawBeamSegment as drawSharedBeamSegment, drawPlayerShot as drawSharedPlayerShot, engine as drawEngine, engineGlow as drawEngineGlow, ionCore as drawIonCore, ionPulseRing as drawIonPulseRing, projectileWeapon as drawProjectileWeapon, retroHull as drawRetroHull, shield as drawShipShield } from '../js/modules/render/ship-module-painter.ts';
 
 const SLIDERS = [
   { group: '4. Core Ship Modules', items: [
@@ -550,7 +581,51 @@ MOUNT_CONTROL_IDS.forEach(id => {
   });
 }
 
+/** The production weapon art, fetched when it is first drawn. */
+const fireImages = new Map();
+const fireSprites = {
+  image(name) {
+    const modern = document.getElementById('visualStyle').value === '2d';
+    const url = modern && name === 'player-shot-present' ? giftUrl : PLAYER_FIRE_SPRITES.get(name);
+    if (url === undefined) return null;
+    let image = fireImages.get(url);
+    if (image === undefined) {
+      image = new Image();
+      image.src = url;
+      fireImages.set(url, image);
+    }
+    return image.complete && image.naturalWidth > 0 ? image : null;
+  }
+};
+const fireControl = (kind, weapon) => document.getElementById(`fire${kind}${weapon[0].toUpperCase()}${weapon.slice(1)}`);
+for (const weapon of PLAYER_WEAPONS) {
+  fireControl('Effect', weapon).replaceChildren(...WEAPON_EFFECTS[weapon].map(effect => new Option(effect, effect)));
+}
+/** The hangar's weapon choice; a colour not yet picked follows the decal, as in the game. */
+function readWeaponLoadout() {
+  return {
+    weaponColours: Object.fromEntries(PLAYER_WEAPONS.map(weapon => {
+      const control = fireControl('Color', weapon);
+      return [weapon, control.dataset.chosen === 'true' ? control.value : null];
+    })),
+    weaponEffects: Object.fromEntries(PLAYER_WEAPONS.map(weapon => [weapon, fireControl('Effect', weapon).value]))
+  };
+}
+function applyWeaponLoadout(saved) {
+  for (const weapon of PLAYER_WEAPONS) {
+    const colour = saved?.weaponColours?.[weapon];
+    const control = fireControl('Color', weapon);
+    control.dataset.chosen = String(/^#[0-9a-f]{6}$/i.test(colour || ''));
+    if (control.dataset.chosen === 'true') control.value = colour;
+    const effect = saved?.weaponEffects?.[weapon];
+    fireControl('Effect', weapon).value = WEAPON_EFFECTS[weapon].includes(effect) ? effect : WEAPON_EFFECTS[weapon][0];
+  }
+}
+/** Which of Santa's beams a single beam shows during this sweep. */
+let sweepLook = null;
+
 function applyAppearanceDefaults() {
+  applyWeaponLoadout();
   const defaults = shipAppearanceDefaults.defaults;
   const styleValue = { retro: '8bit', modern: '2d', futuristic: '3d' }[defaults.visualStyle];
   document.getElementById('visualStyle').value = styleValue;
@@ -672,7 +747,8 @@ function buildPresetConfig() {
       hullColor: document.getElementById('hullColor').value,
       decalColor: document.getElementById('decalColor').value,
       decalNone: document.getElementById('decalNone').checked,
-      shieldSource: document.getElementById('shieldSource').value
+      shieldSource: document.getElementById('shieldSource').value,
+      ...readWeaponLoadout()
     },
     flight: readFlightSettings(),
     mounts: mountSettingsByStyle,
@@ -736,6 +812,7 @@ function restoreSavedPresetConfig() {
       if (/^#[0-9a-f]{6}$/i.test(saved.appearance.hullColor || '')) document.getElementById('hullColor').value = saved.appearance.hullColor;
       if (/^#[0-9a-f]{6}$/i.test(saved.appearance.decalColor || '')) document.getElementById('decalColor').value = saved.appearance.decalColor;
       document.getElementById('decalNone').checked = Boolean(saved.appearance.decalNone);
+      applyWeaponLoadout(saved.appearance);
       if (['sprite', 'css'].includes(saved.appearance.shieldSource)) {
         const bucket = Object.hasOwn(PRESET_META, savedDesign) ? savedDesign : '8bit';
         assetMapperSettings[bucket].shieldSource = saved.appearance.shieldSource;
@@ -1224,6 +1301,7 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
       if (/^#[0-9a-f]{6}$/i.test(imported.appearance.hullColor || '')) document.getElementById('hullColor').value = imported.appearance.hullColor;
       if (/^#[0-9a-f]{6}$/i.test(imported.appearance.decalColor || '')) document.getElementById('decalColor').value = imported.appearance.decalColor;
       document.getElementById('decalNone').checked = Boolean(imported.appearance.decalNone);
+      applyWeaponLoadout(imported.appearance);
       if (['sprite', 'css'].includes(imported.appearance.shieldSource)) {
         const bucket = Object.hasOwn(PRESET_META, importedDesign) ? importedDesign : '8bit';
         assetMapperSettings[bucket].shieldSource = imported.appearance.shieldSource;
@@ -1286,6 +1364,11 @@ function updateChassisPresetVisibility() {
   // Futuristic chassis use fixed sprite-sheet materials, not editable 2D colours.
   document.getElementById('hullColorRow').hidden = isFuturistic;
   document.getElementById('decalColorRow').hidden = isFuturistic;
+  // The Santa ship has a fixed loadout, as in the hangar.
+  const style = document.getElementById('visualStyle').value;
+  const fixedLoadout = style !== '8bit' && isSantaShipAvailable() && document.getElementById('chassisPreset').value === 'santa';
+  for (const row of document.querySelectorAll('.weapon-colour-row')) row.hidden = fixedLoadout || style !== '2d';
+  for (const row of document.querySelectorAll('.weapon-effect-row')) row.hidden = fixedLoadout || !isFuturistic;
 }
 
 document.getElementById('visualStyle').addEventListener('change', () => {
@@ -1295,6 +1378,7 @@ document.getElementById('visualStyle').addEventListener('change', () => {
   renderFileMapper();
   persistPresetConfig();
 });
+document.getElementById('chassisPreset').addEventListener('change', updateChassisPresetVisibility);
 updateChassisPresetVisibility();
 applyAssetMapperSettings(getActiveBucketKey());
 persistPresetConfig();
@@ -1315,6 +1399,14 @@ MOUNT_CONTROL_IDS.forEach(id => {
   control.addEventListener('input', persistPresetConfig);
   control.addEventListener('change', persistPresetConfig);
 });
+
+for (const weapon of PLAYER_WEAPONS) {
+  fireControl('Color', weapon).addEventListener('input', event => {
+    event.target.dataset.chosen = 'true';
+    persistPresetConfig();
+  });
+  fireControl('Effect', weapon).addEventListener('change', persistPresetConfig);
+}
 
 ['orientation', 'shieldOrientation', 'shieldY', 'shieldScale', 'keyThresh', 'showCrosshair'].forEach(id => {
   const control = document.getElementById(id);
@@ -1800,10 +1892,15 @@ function loop(now) {
   for (let gx = 0; gx < W; gx += 60) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
   for (let gy = 0; gy < H; gy += 60) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
 
+  const fireStyle = vStyle === '8bit' ? 'retro' : vStyle === '2d' ? 'modern' : 'futuristic';
+  const fireLook = { decal: vStyle === '3d' || decalNone ? null : decalColor, futuristicDesign: document.getElementById('chassisPreset').value, ...readWeaponLoadout() };
+  const weapons = drawnWeapons(fireLook, fireStyle);
+  const santaFlies = fliesSanta(fireLook, fireStyle);
+
   pulses.forEach(p => {
     if (!p.enemy) {
-      const styleId = vStyle === '8bit' ? 'retro' : vStyle === '2d' ? 'modern' : 'futuristic';
-      drawIonPulseRing(ctx, { x: p.x, y: p.y }, p.r, p.maxR, decalNone ? '#7fd4ff' : decalColor, styleId);
+      if (fireStyle === 'futuristic' && drawPlayerBurstArt(ctx, fireSprites, weapons.ion.effect, { x: p.x, y: p.y }, p.r, p.maxR, false)) return;
+      drawIonPulseRing(ctx, { x: p.x, y: p.y }, p.r, p.maxR, weapons.ion.colour ?? ION_COLOUR, fireStyle);
       return;
     }
     const alpha = Math.max(0, 1 - p.r / p.maxR);
@@ -1857,7 +1954,7 @@ function loop(now) {
     const dps = (35 + state.beamDmg * 28) * dt;
     const dualBeam = state.beamDmg >= 8;
     const mounts = dualBeam ? activeMountTable.modules.wingTipLasers : activeMountTable.modules.noseEmitter;
-    const effectStyle = vStyle === '8bit' ? 'retro' : vStyle === '2d' ? 'modern' : 'futuristic';
+    sweepLook ??= Math.floor(Math.random() * weapons.beams.length);
     mounts.forEach((mount, index) => {
       const from = shipMountToArena({ x: ship.x, y: ship.y }, ship.angle, hullSize, mount);
       const sweepDirection = dualBeam && index === 0 ? -1 : 1;
@@ -1915,22 +2012,23 @@ function loop(now) {
         }
       }
       beamPreviewDebug.segments.push({ from: { ...from }, to: { ...clippedTo }, blocker: firstDrone !== null ? 'drone' : firstObstacle?.type ?? null });
-      drawSharedBeamSegment(ctx, { from, to: clippedTo, width }, vStyle === '3d' || decalNone ? null : decalColor, effectStyle);
+      const beamLook = weapons.beams[((dualBeam ? 0 : sweepLook) + index) % weapons.beams.length];
+      const beamSegment = { from, to: clippedTo, width };
+      if (fireStyle !== 'futuristic' || !drawPlayerBeamArt(ctx, fireSprites, beamLook.effect, beamSegment, state.beamDmg)) {
+        drawSharedBeamSegment(ctx, beamSegment, beamLook.colour, fireStyle);
+      }
     });
-  }
+  } else sweepLook = null;
 
-  const effectStyle = vStyle === '8bit' ? 'retro' : vStyle === '2d' ? 'modern' : 'futuristic';
-  const effectTint = vStyle === '3d' || decalNone ? null : decalColor;
-  projectiles.forEach(p => drawSharedPlayerShot(
-    ctx,
-    { pos: { x: p.x, y: p.y }, vel: { x: p.vx, y: p.vy } },
-    effectTint,
-    effectStyle,
-    48
-  ));
+  projectiles.forEach(p => {
+    const shot = { pos: { x: p.x, y: p.y }, vel: { x: p.vx, y: p.vy } };
+    if (fireStyle === 'futuristic' && drawPlayerShotArt(ctx, fireSprites, weapons.blaster.effect, shot, now / 1000, false)) return;
+    if (fireStyle === 'modern' && weapons.blaster.effect === 'present' && drawGift(ctx, fireSprites, shot.pos)) return;
+    drawSharedPlayerShot(ctx, shot, weapons.blaster.colour, fireStyle, 48);
+  });
 
   enemyProjs.forEach(ep => {
-    ctx.fillStyle = '#f43f5e';
+    ctx.fillStyle = santaFlies ? enemyFireColour(DANGER, true) : '#f43f5e';
     ctx.beginPath(); ctx.arc(ep.x, ep.y, 4, 0, Math.PI * 2); ctx.fill();
   });
 

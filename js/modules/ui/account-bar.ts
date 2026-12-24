@@ -12,6 +12,7 @@ import { takeAuthLink } from '../accounts/auth-link.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { AuthDialogs } from './auth-dialogs.ts';
 import { byId, setText } from './dom.ts';
+import { HangarForm } from './hangar-form.ts';
 import { ProfileDialog } from './profile-dialog.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
@@ -26,6 +27,7 @@ export class AccountBar {
   readonly #signIn = byId('intro-signin', HTMLButtonElement);
   readonly #signOut = byId('intro-signout', HTMLButtonElement);
   readonly #profileButton = byId('intro-profile', HTMLButtonElement);
+  readonly #hangarButton = byId('intro-hangar', HTMLButtonElement);
   readonly #staffButton = byId('intro-staff', HTMLButtonElement);
   readonly #api: AccountsApi;
   readonly #staff: StaffPanel;
@@ -33,6 +35,7 @@ export class AccountBar {
   readonly #onProfile: (profile: Profile | null) => void;
   readonly #dialogs: AuthDialogs;
   readonly #profile: ProfileDialog;
+  readonly #hangar: HangarForm;
   #me: Me | null = null;
   /** The account `onChange` last heard about, so a redraw alone does not repeat it. */
   #notified: Me | null | undefined = undefined;
@@ -40,17 +43,24 @@ export class AccountBar {
   /**
    * `onChange` hears every sign-in and sign-out, for example to show admin
    * play tools; `onProfile` hears the profile after a sign-in and every
-   * profile load or save (null when signed out), for the ship colours.
+   * profile load or save (null when signed out), for the ship's look;
+   * `onHangar` opens the hangar from the profile.
    */
   constructor(
     apiBase: string,
     modals: ModalController,
     onChange: (me: Me | null) => void = () => undefined,
     onProfile: (profile: Profile | null) => void = () => undefined,
+    onHangar: () => void = () => undefined,
   ) {
     this.#api = new AccountsApi(apiBase);
     this.#onChange = onChange;
-    this.#onProfile = onProfile;
+    this.#hangar = new HangarForm(this.#api);
+    this.#onProfile = (profile) => {
+      this.#hangar.show(profile);
+      onProfile(profile);
+    };
+    this.#hangar.onSaved = this.#onProfile;
     this.#staff = new StaffPanel(new StaffApi(this.#api.transport, this.#api.prover), modals);
     const stats = new StatsPanel(new StatsApi(this.#api.transport));
     this.#dialogs = new AuthDialogs({
@@ -80,7 +90,11 @@ export class AccountBar {
       onOpened: () => {
         detach(stats.load(), 'stats.loadRejected');
       },
-      onProfile,
+      onProfile: this.#onProfile,
+      onHangar: () => {
+        this.#hangar.refresh();
+        onHangar();
+      },
     });
     this.#signOut.addEventListener('click', () => {
       detach(this.#dialogs.signOut(), 'accounts.signOutRejected');
@@ -129,6 +143,8 @@ export class AccountBar {
     this.#signIn.hidden = me !== null;
     this.#signOut.hidden = me === null;
     this.#profileButton.hidden = me === null;
+    // Signed in, the hangar opens from the profile.
+    this.#hangarButton.hidden = me !== null;
     this.#staffButton.hidden = me?.rights.includes('moderate') !== true;
     if (me !== this.#notified) {
       this.#notified = me;

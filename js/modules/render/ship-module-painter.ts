@@ -21,6 +21,8 @@ import { positionedShipModules } from '../../../shared/ship-mount-geometry.ts';
 
 /** Weapon colours when no decal is set: today's StarBlaster orange and Nose Beam magenta. */
 export const WEAPON_COLOUR = { blaster: '#ff9f1c', beam: '#ff4fd8' } as const;
+/** The Ion Pulse ring without a colour of its own. */
+export const ION_COLOUR = '#7fd4ff';
 /** The light cores every player shot, beam and weapon part keeps (D-15). */
 export const SHOT_CORE = '#fff6c8';
 export const BEAM_CORE = '#fff0fb';

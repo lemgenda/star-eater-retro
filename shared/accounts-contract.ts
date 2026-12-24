@@ -7,6 +7,7 @@
 import * as z from 'zod';
 import { LOCALES } from './locales.ts';
 import { customColourSchema, shipBaseSchema, shipDecalSchema } from './ship-colours.ts';
+import { weaponColoursSchema, weaponEffectsSchema } from './weapon-loadout.ts';
 import { publicStatsSchema } from './stats-contract.ts';
 import { COUNTRY_CODES } from './countries.ts';
 import { NAME_PATTERN } from './leaderboard-contract.ts';
@@ -236,6 +237,9 @@ export const profileSchema = z.object({
   visualStyle: z.enum(VISUAL_STYLE_IDS).nullable().default(null),
   /** Fixed PNG sprite-sheet design used only by the Futuristic ship renderer. */
   futuristicDesign: z.enum(CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS).nullable().default(null),
+  /** Weapon colours (Modern) and effects (Futuristic); null is no choice. Added in v0.59.0, optional like the above. */
+  weaponColours: weaponColoursSchema.nullable().default(null),
+  weaponEffects: weaponEffectsSchema.nullable().default(null),
 });
 
 /** PATCH /me/profile: any subset of the editable fields. */
@@ -254,6 +258,8 @@ export const profileUpdateSchema = z
     /** Checked against the tier: a style above it is refused (403). */
     visualStyle: z.enum(VISUAL_STYLE_IDS).nullable(),
     futuristicDesign: z.enum(FUTURISTIC_SHIP_DESIGN_IDS).nullable(),
+    weaponColours: weaponColoursSchema.nullable(),
+    weaponEffects: weaponEffectsSchema.nullable(),
   })
   .partial()
   .refine((v) => Object.keys(v).length > 0, 'Nothing to change');

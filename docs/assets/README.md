@@ -32,7 +32,7 @@ Update the manifest in the same commit as any asset change.
 
 ## Totals
 
-674 files, 33.27 MiB (files under `assets/`, which the game and the sandbox
+675 files, 33.27 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -55,15 +55,15 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 407 | |
+| active | 423 | |
 | unused | 14 | |
 | referenced | 53 | |
 | duplicate | 1 | |
-| needs_review | 199 | |
+| needs_review | 184 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 549 | |
+| Not recorded | 550 | |
 | OFL-1.1 | 9 | |
 | project-owned | 59 | |
 | CC-BY-4.0 | 57 | |
@@ -85,12 +85,12 @@ questions about a file:
   `docs/SHIP-ARCHITECTURE-HANDOVER.md`, Section 2, and in the completion
   checklist.
 
-The provenance register contains exactly 562 records: 75 audio files,
-32 badge SVGs, 307 Futuristic files, 130 Modern files (86 SVG, 42 WebP,
+The provenance register contains exactly 563 records: 75 audio files,
+32 badge SVGs, 307 Futuristic files, 131 Modern files (87 SVG, 42 WebP,
 1 CSS, 1 SCSS) and 18 Retro space objects. It records a SHA-256 for each
 file and the exact evidence limits. Thirteen Modern HUD SVGs, including the
 pause icon, have an embedded Font Awesome Free 7.1.0 notice and are recorded
-as CC-BY-4.0 with attribution. The other 549 records retain `license: null`
+as CC-BY-4.0 with attribution. The other 550 records retain `license: null`
 and `needs-licence`, which says that no licence is recorded, not where a file
 came from.
 

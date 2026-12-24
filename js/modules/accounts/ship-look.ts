@@ -10,6 +10,18 @@ import { baseHex, decalHex } from '../../../shared/ship-colours.ts';
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
 import { DEFAULT_FUTURISTIC_SHIP_DESIGN, FUTURISTIC_SHIP_DESIGN_IDS, type FuturisticShipDesign } from '../../../shared/ship-designs.ts';
+import {
+  DEFAULT_WEAPON_COLOURS,
+  DEFAULT_WEAPON_EFFECTS,
+  SANTA_WEAPONS,
+  weaponColoursSchema,
+  weaponEffectsSchema,
+  type DrawnWeapons,
+  type WeaponColours,
+  type WeaponEffects,
+} from '../../../shared/weapon-loadout.ts';
+import { isSantaShipAvailable } from '../../../shared/seasonal-ships.ts';
+import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 
 const LEGACY_DESIGN_IDS: Partial<Record<string, FuturisticShipDesign>> = {
@@ -29,6 +41,8 @@ const cachedSchema = z.object({
   base: z.string().nullable(),
   decal: z.string().nullable(),
   design: z.string().nullable().default(null).transform(cachedDesign),
+  weaponColours: weaponColoursSchema.nullable().catch(null),
+  weaponEffects: weaponEffectsSchema.nullable().catch(null),
   useDefaults: z.boolean().default(false),
 });
 
@@ -38,6 +52,25 @@ export interface ShipLook {
   /** Null draws no decal. */
   readonly decal: string | null;
   readonly futuristicDesign: FuturisticShipDesign;
+  /** The player's own choice; `drawnWeapons` says what is really shown. */
+  readonly weaponColours: WeaponColours;
+  readonly weaponEffects: WeaponEffects;
+}
+
+/** Whether the seasonal Santa ship is on screen; Retro has none. */
+export const fliesSanta = (look: ShipLook, style: VisualStyleId, now: Date = new Date()): boolean =>
+  style !== 'retro' && look.futuristicDesign === 'santa' && isSantaShipAvailable(now);
+
+/** Santa in season has a fixed loadout; Modern uses the chosen colours; the rest follows the decal. */
+export function drawnWeapons(look: ShipLook, style: VisualStyleId, now: Date = new Date()): DrawnWeapons {
+  if (fliesSanta(look, style, now)) return SANTA_WEAPONS;
+  const { decal, weaponEffects } = look;
+  const own = style === 'modern' ? look.weaponColours : DEFAULT_WEAPON_COLOURS;
+  return {
+    blaster: { colour: own.blaster ?? decal, effect: weaponEffects.blaster },
+    beams: [{ colour: own.beam ?? decal, effect: weaponEffects.beam }],
+    ion: { colour: own.ion ?? decal, effect: weaponEffects.ion },
+  };
 }
 
 export function loadShipLook(storage: StoragePort): ShipLook {
@@ -47,25 +80,31 @@ export function loadShipLook(storage: StoragePort): ShipLook {
       hull: shipAppearanceConfig.defaults.hullColor,
       decal: shipAppearanceConfig.defaults.decalColor,
       futuristicDesign: DEFAULT_FUTURISTIC_SHIP_DESIGN,
+      weaponColours: DEFAULT_WEAPON_COLOURS,
+      weaponEffects: DEFAULT_WEAPON_EFFECTS,
     };
   }
   return {
     hull: baseHex(cached.base),
     decal: decalHex(cached.decal),
     futuristicDesign: cached.design ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,
+    weaponColours: cached.weaponColours ?? DEFAULT_WEAPON_COLOURS,
+    weaponEffects: cached.weaponEffects ?? DEFAULT_WEAPON_EFFECTS,
   };
 }
 
 /** Cache the profile's choice; null (signed out) returns to the default ship. */
 export function saveShipLook(
   storage: StoragePort,
-  profile: Pick<Profile, 'shipBase' | 'shipDecal' | 'shipBaseCustom' | 'shipDecalCustom' | 'futuristicDesign'> | null,
+  profile: Pick<Profile, 'shipBase' | 'shipDecal' | 'shipBaseCustom' | 'shipDecalCustom' | 'futuristicDesign' | 'weaponColours' | 'weaponEffects'> | null,
 ): void {
   // A custom colour wins over the palette id; the cache holds whichever applies.
   storage.write(STORAGE_KEYS.shipLook, {
     base: profile?.shipBaseCustom ?? profile?.shipBase ?? null,
     decal: profile?.shipDecalCustom ?? profile?.shipDecal ?? null,
     design: profile?.futuristicDesign ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,
+    weaponColours: profile?.weaponColours ?? null,
+    weaponEffects: profile?.weaponEffects ?? null,
     useDefaults: profile === null,
   });
 }

@@ -8091,7 +8091,7 @@
         "css/components/endings.css",
         "js/modules/render/player-painter.ts",
         "js/modules/render/sprite-cache.ts",
-        "js/modules/ui/ship-colour-picker.ts"
+        "js/modules/ui/ship-loadout-form.ts"
       ],
       "gameModes": [
         "campaign",
@@ -8135,7 +8135,7 @@
       "usageReferences": [
         "js/modules/render/player-painter.ts",
         "js/modules/render/sprite-cache.ts",
-        "js/modules/ui/ship-colour-picker.ts"
+        "js/modules/ui/ship-loadout-form.ts"
       ],
       "gameModes": [
         "campaign",
@@ -12983,8 +12983,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/player-fire-sprites.ts",
+        "js/modules/render/player-fire-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -13103,8 +13106,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/player-fire-sprites.ts",
+        "js/modules/render/player-fire-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -13469,8 +13475,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/player-fire-sprites.ts",
+        "js/modules/render/player-fire-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -13509,8 +13518,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/player-fire-sprites.ts",
+        "js/modules/render/player-fire-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -13549,8 +13561,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/player-fire-sprites.ts",
+        "js/modules/render/player-fire-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -13589,8 +13604,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/player-fire-sprites.ts",
+        "js/modules/render/player-fire-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -13629,8 +13647,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/player-fire-sprites.ts",
+        "js/modules/render/player-fire-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -13798,8 +13819,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/player-fire-sprites.ts",
+        "js/modules/render/player-fire-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -13881,8 +13905,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/player-fire-sprites.ts",
+        "js/modules/render/player-fire-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -13961,8 +13988,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/player-fire-sprites.ts",
+        "js/modules/render/player-fire-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14293,8 +14323,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/player-fire-sprites.ts",
+        "js/modules/render/player-fire-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14377,8 +14410,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/player-fire-sprites.ts",
+        "js/modules/render/player-fire-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14417,8 +14453,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/player-fire-sprites.ts",
+        "js/modules/render/player-fire-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -14497,8 +14536,11 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/player-fire-sprites.ts",
+        "js/modules/render/player-fire-art.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -17197,8 +17239,10 @@
       "source": "Owner-confirmed Gemini-agent generation from owner prompts; no prompt/session records are available. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/ship-loadout-form.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -27898,6 +27942,49 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.ships.vfx.gift",
+      "name": "gift",
+      "path": "assets/images/styles/modern/ships/vfx/gift.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "player-ship",
+      "subcategory": null,
+      "description": "The gift the Santa ship fires in Modern",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 574,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon ant-design:gift-filled (Ant Design Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/asset-registry.ts",
+        "sandbox/starship-sandbox.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "ship",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Colour set to gold; geometry unchanged. The collection states MIT; see asset-provenance.json."
     }
   ]
 }

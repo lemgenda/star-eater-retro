@@ -1308,9 +1308,17 @@ Section 20.8).
   profile. It is checked against the tier on display, on selection and
   on every load; when access is lost, the highest permitted style is
   used. Choosing a style never grants a right (owner, D-14).
-- Player shots keep a fixed shape and a light core in every style; only
-  their glow takes the decal colour, so a custom decal colour can never
-  make a player shot look like an enemy shot (owner, D-15).
+- Player shots keep a fixed shape and a light core in Retro and Modern; only
+  their glow takes a colour, so a custom colour can never make a player shot
+  look like an enemy shot (owner, D-15). Since v0.59.0 Modern has one colour for
+  each weapon, which follows the decal until it is chosen, and Futuristic has
+  one prepared effect for each weapon, none of which enemies use (owner,
+  2026-12-24).
+- The Santa ship has its own fire in Modern and Futuristic (owner, 2026-12-24):
+  gifts from the StarBlaster, gold in Modern; a single beam that is red or green
+  at random for each sweep; with two wing beams, red on the left and green on
+  the right; a wreath, or a white ring in Modern, from the Ion Pulse. Enemy fire
+  drawn in red or orange is blue while the Santa ship flies.
 - Every style meets WCAG 2.2 AA: HUD text 4.5:1, HUD graphics 3:1,
   Reduce motion honoured, at most 3 flashes per second (project).
 - Built in v0.40.0 (Stage 2): the asset registry
@@ -1719,7 +1727,8 @@ Implementation notes (v0.46.0, Stage 7):
   exists. Every layer is drawn through one translate and rotate.
 - Without a decal colour, weapons keep today's orange and magenta and
   the Ion Pulse ring stays white. With one, shots, beams, weapon parts
-  and the ring's glow take it, keeping their light cores (D-15).
+  and the ring's glow take it, keeping their light cores (D-15). A Modern weapon
+  colour or a Futuristic effect replaces it for that weapon (v0.59.0).
 - The mount positions and open questions for the owner are in
   `docs/architecture/modular-ship.md`.
 

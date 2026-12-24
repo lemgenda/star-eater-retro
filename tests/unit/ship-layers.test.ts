@@ -16,8 +16,9 @@ import { startRun } from '../../js/modules/simulation/simulation.ts';
 import type { World } from '../../js/modules/world/types.ts';
 import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
 import { config, newWorld } from '../helpers/world.ts';
+import { STANDARD_WEAPONS } from '../helpers/ship-look.ts';
 
-const LOOK: ShipLook = { hull: '#dcc300', decal: '#ff2299', futuristicDesign: 'white' };
+const LOOK: ShipLook = { hull: '#dcc300', decal: '#ff2299', futuristicDesign: 'white', ...STANDARD_WEAPONS };
 const arsenal = config().arsenal;
 const ENDLESS_START = campaignEnd(config()) + 1;
 
@@ -128,7 +129,7 @@ describe('mount modules per milestone', () => {
     const w = endlessWorld();
     w.run.arsenal.blaster = false;
     expect(layerOf(w, 'projectileWeapon').visible).toBe(false);
-    expect(layerOf(w, 'decal', { hull: '#dcc300', decal: null, futuristicDesign: 'white' }).visible).toBe(false);
+    expect(layerOf(w, 'decal', { hull: '#dcc300', decal: null, futuristicDesign: 'white', ...STANDARD_WEAPONS }).visible).toBe(false);
     expect(layerOf(w, 'decal').visible).toBe(true);
   });
 
@@ -151,7 +152,7 @@ describe('tint per layer (Section 11, D-15, P-17)', () => {
   });
 
   it('leaves weapon layers untinted without a decal colour in Modern, so they keep their own colour', () => {
-    const layers = shipLayers(veteran(endlessWorld()), { hull: '#dcc300', decal: null, futuristicDesign: 'white' });
+    const layers = shipLayers(veteran(endlessWorld()), { hull: '#dcc300', decal: null, futuristicDesign: 'white', ...STANDARD_WEAPONS });
     expect(layers.filter((l) => l.tint === null).map((l) => l.id)).toEqual(['beamWeapon', 'projectileWeapon', 'decal']);
   });
 

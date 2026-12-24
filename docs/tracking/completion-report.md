@@ -1,7 +1,7 @@
 # Completion Report
 
 The state of the project on the way to a production release: milestones,
-evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.58.0.
+evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.59.0.
 
 This report sums up. The open work itself is listed in
 `docs/MODULAR-SHIP-PROJECT-COMPLETION-CHECKLIST.md`, and the style contract is
@@ -32,12 +32,12 @@ support one.
 - **Futuristic:** v0.55.0 adds the prepared-image HUD and dialogs, 23
   collectables and four boss projectiles; v0.56.0 adds explosions; v0.57.0 adds
   animated projectiles with hits and enemy beams, and repairs 127 images;
-  v0.58.0 adds icon buttons and the dialog frame with its close button. Open:
-  player and boss beams, ion bursts and hazards (43 VFX files), and a matching
-  sandbox HUD.
+  v0.58.0 adds icon buttons and the dialog frame with its close button; v0.59.0
+  adds the player's shots, beams and ion bursts. Open: boss beams and hazards (29
+  VFX files are not used), and a matching sandbox HUD.
 - **All styles:** the state matrix of game against sandbox is not complete.
 
-## 3. Validation evidence for v0.58.0
+## 3. Validation evidence for v0.59.0
 
 Run on 2026-12-24 on Windows, gate by gate and not as one `validate:all`
 command.
@@ -46,7 +46,7 @@ command.
 | -------------------------------------- | ----------------------------------- |
 | `npm audit`                            | 0 vulnerabilities                   |
 | Types, ESLint, knip, stylelint, HTML   | No errors, no warnings              |
-| `test:coverage`                        | 1,358 passed; 92.74 % lines         |
+| `test:coverage`                        | 1,383 passed; 92.69 % lines         |
 | `lint:md`                              | No issues                           |
 | `build`                                | No warnings                         |
 | `validate:w3c`                         | No errors                           |
@@ -65,11 +65,11 @@ command.
 
 ## 4. Assets
 
-- 674 files; 407 are `active`, 199 need review. Totals are in
+- 675 files; 423 are `active`, 184 need review. Totals are in
   `docs/assets/README.md`.
-- 549 files have no recorded licence. The origin of 181 is unverified. An
+- 550 files have no recorded licence. The origin of 181 is unverified. An
   origin that the owner confirmed is not a licence.
-- The Futuristic files in use are 11.32 MiB; the owner set the budget to
+- The Futuristic files in use are 13.82 MiB; the owner set the budget to
   15 MiB on 2026-12-24.
 
 ## 5. Decisions and files needed from the owner
@@ -83,7 +83,7 @@ hold up the next steps:
    window.
 3. **Modern effects:** accept or replace the ion ring, the transition ring and
    the boss wrecks in the SVG layer.
-4. **Licences:** the 533 files above.
+4. **Licences:** the 550 files above.
 
 ## 6. Release checklist
 

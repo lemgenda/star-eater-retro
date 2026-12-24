@@ -14,6 +14,7 @@ import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 import type { MasteryCounter } from '../../../shared/progress-contract.ts';
 import {
   buildShipPresentation,
+  variationFor,
   type LayerAnimation,
   type ShipLayer,
 } from '../../../shared/ship-presentation.ts';
@@ -50,6 +51,9 @@ function hullRank(world: World): number {
   const steps = world.config.endless.components.structuralIntegrity.steps;
   return steps > 0 ? (10 * world.run.components.structuralIntegrity) / steps : 0;
 }
+
+/** Which of the ten beam sizes the run has reached, as the beam emitter on the ship shows. */
+export const beamSize = (world: World): number => variationFor(trackRank(world, 'beamEnergy', 'damagePerSecond'));
 
 function beamAnimation(world: World): LayerAnimation {
   const beam = world.run.arsenal.beam;

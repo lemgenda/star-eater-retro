@@ -318,8 +318,8 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 - Statistics: kills, accuracy per weapon, time played, longest session,
   best level and score per mode, mastery progress (the Hangar tables).
 - Edit form: nickname (with a change limit, Decision 10), avatar reroll,
-  ship colours, country, language, public or private, email, password,
-  sessions, export, delete.
+  country, language, public or private, email, password, sessions, export,
+  delete. The ship's look is edited in the Hangar, which opens from here.
 - Public profiles are reachable from the leaderboard by nickname;
   private ones show only the nickname.
 
@@ -339,6 +339,10 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
   colour picker. A custom colour is the player's own choice and is not
   checked against the rules; a custom hull below 3:1 contrast is drawn
   with a light outline so the ship stays visible.
+- Revised 2026-12-24 (v0.59.0, owner): **colour wheels only**, in the Hangar.
+  No predefined colours are offered; a palette id saved earlier keeps its exact
+  colour. Modern also has a colour for each weapon and Futuristic an effect for
+  each weapon (Section 15.8).
 - Retro exposes one hull colour and applies it to every visible ship layer.
   Modern exposes independent hull and decal colours to Pilots and Aces.
   Futuristic exposes four fixed sprite-sheet designs to Aces; those designs
@@ -686,12 +690,25 @@ entry, like the Endless evolution.
   (`star-eater:v1:ship-look`) after sign-in and every profile load or
   save; signed out, the ship is gold. A custom hull below 3:1 contrast
   on the arena gets a light outline (`needsOutline`).
-- The profile form changes with the active style: Retro shows one colour
-  group; Modern shows separate hull and decal groups; Futuristic shows a
-  fixed-design selector. The Futuristic design is stored as
+- The Hangar form (`js/modules/ui/ship-loadout-form.ts`) changes with the
+  active style: Retro shows the hull wheel; Modern shows hull, decal or none,
+  and three weapon wheels; Futuristic shows a fixed-design selector and an
+  effect for each weapon. Signed out, the Hangar opens from the start screen
+  and shows an invitation instead of the form. The Futuristic design is stored as
   `futuristicDesign` in `profiles.futuristic_design` (migration
   `0010_futuristic_ship_design.sql`), accepts `white`, `black`, `blue` or
   `cherry`, and requires Ace access.
+- Weapon look (v0.59.0, `shared/weapon-loadout.ts`): `weaponColours` (a
+  `#rrggbb` colour or null for each of `blaster`, `beam` and `ion`; null follows
+  the decal) needs `styleModern`, and `weaponEffects` needs `styleFuturistic`.
+  Both are JSON in `profiles.weapon_colours` and `profiles.weapon_effects`
+  (migration `0012_weapon_loadout.sql`, two nullable columns). A stored effect
+  that is no longer offered reads as no choice. The look never changes damage,
+  range or hit areas.
+- Effects enemies use are not offered. A free weapon colour that is close to
+  enemy fire is allowed, with a warning.
+- The Santa ship has a fixed loadout (`SANTA_WEAPONS`), which the form does not
+  offer to change. The player's own choice returns after the season.
 
 ### 15.10 Presentation style (v0.47.0)
 
