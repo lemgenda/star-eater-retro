@@ -3,8 +3,8 @@
  * presenters back to front (guide 8.13, spec 20.1): arena (hazards,
  * telegraphs, radar), blasts (explosion art), entities (collectables, enemies), bosses, fire
  * (projectiles, player weapons), player, overlay (effects, cues, tints).
- * In Modern the collectables, enemies, bosses, wrecks and fire are page elements
- * between two canvases (`modern-object-layer.ts`).
+ * In Modern the collectables, enemies, bosses, wrecks, fire, explosions and
+ * the lights of the ship are page elements around the upper of two canvases (`modern-object-layer.ts`).
  * Rendering only reads the world; a presentation style changes the art a
  * presenter draws, never what the simulation does.
  *
@@ -24,6 +24,7 @@ import { BlastPresenter } from './blast-presenter.ts';
 import { BossPresenter, EyePresenter } from './boss-presenter.ts';
 import type { Effects } from './effects.ts';
 import { EntityPresenter } from './entity-presenter.ts';
+import type { Exhaust } from './exhaust.ts';
 import { FirePresenter } from './fire-presenter.ts';
 import { ModernEffectsLayer } from './modern-effects-layer.ts';
 import type { ModernObjectLayer } from './modern-object-layer.ts';
@@ -57,6 +58,7 @@ export class Renderer {
   readonly #front: readonly Presenter[];
   /** Modern's objects in the page; null until they are loaded, and the canvas draws them so long. */
   #objects: ModernObjectLayer | null = null;
+  readonly #exhaust: Exhaust;
   #askedObjects = false;
   readonly #look: () => ShipLook;
   /** Modern's canvas under the object layer. */
@@ -97,6 +99,8 @@ export class Renderer {
     this.#look = look;
     this.#under = underCanvas(canvas);
     const inPage = (): boolean => sprites.style === 'modern' && this.#objects !== null;
+    const player = new PlayerPresenter(sprites, renderLook, () => { this.#dirty = true; }, inPage);
+    this.#exhaust = player.exhaust;
     this.#back = [
       new ArenaPresenter(sprites, () => fliesSanta(look(), sprites.style), inPage),
       // Below everything that can hurt the player, so smoke never hides it.
@@ -107,7 +111,7 @@ export class Renderer {
     this.#front = [
       new EyePresenter(sprites, inPage),
       new FirePresenter(sprites, renderLook, inPage),
-      new PlayerPresenter(sprites, renderLook, () => { this.#dirty = true; }),
+      player,
       new OverlayPresenter(effects, () => sprites.style === 'modern'),
     ];
     this.#observer = new ResizeObserver((entries) => {
@@ -187,7 +191,7 @@ export class Renderer {
       under.setTransform(s, 0, 0, s, ox + sx * s, oy + sy * s);
       const frame = this.#scene(under, target, world, at, frameDt, w, h, grid);
       const css = this.#cssScale;
-      if (frame !== null) objects.render(frame, world, this.#effects.wrecks, { scale: s * css, x: (ox + sx * s) * css, y: (oy + sy * s) * css });
+      if (frame !== null) objects.render(frame, world, this.#effects, { scale: s * css, x: (ox + sx * s) * css, y: (oy + sy * s) * css });
     } else {
       this.#scene(target, target, world, at, frameDt, w, h, grid);
       this.#objects?.clear();
@@ -211,7 +215,7 @@ export class Renderer {
 
   async #loadObjects(): Promise<void> {
     const { ModernObjectLayer: Layer } = await import('./modern-object-layer.ts');
-    if (!this.#disposed) this.#objects = new Layer(this.#canvas, this.#look);
+    if (!this.#disposed) this.#objects = new Layer(this.#canvas, this.#look, this.#exhaust);
   }
 
   /** Draws the world, its lower half into `under`; the two are the same canvas unless page elements lie between them. */

@@ -3,7 +3,8 @@
  * page, not on the canvas (style contract, section 1). Each object keeps one
  * element for its life and only its transform changes per frame, which the
  * browser moves without painting again. The layer lies between two canvases:
- * hazards and cues below it, the player's ship above it. This module and its art
+ * hazards and cues below it, the player's ship above it. A second layer over the
+ * ship holds its shield, its brake jets and the sparks of every hit. This module and its art
  * are their own file, which `renderer.ts` loads when Modern is first shown.
  */
 import type { ShipLook } from '../accounts/ship-look.ts';
@@ -11,12 +12,16 @@ import type { World } from '../world/types.ts';
 import { bossDef } from '../config/game-config.ts';
 import { bossColour, bossDrawPos, HeadingTracker, wreckPose } from './boss-presenter.ts';
 import { COLLECTABLE_COLORS, collectableMotion, isBlinkedOut, phaseOf } from './collectable-painter.ts';
-import type { Wreck } from './effects.ts';
+import type { Effects, Wreck } from './effects.ts';
+import type { Exhaust } from './exhaust.ts';
 import { enemyColour } from './entity-presenter.ts';
+import { type ArenaPlace, ModernEffectBoxes } from './modern-effect-boxes.ts';
+import { effectsOver, effectsUnder } from './modern-effect-views.ts';
 import { objectPicture } from './modern-object-art.ts';
 import { ModernBeamLines } from './modern-beam-lines.ts';
 import { enemyBeams, PlayerBeams, shotViews } from './modern-fire-views.ts';
 import type { ObjectView } from './modern-object-view.ts';
+import { shipEffects } from './modern-ship-effects.ts';
 import type { DrawFrame } from './presenter.ts';
 
 type Pictures = (id: string, color: string | null) => string | null;
@@ -32,15 +37,13 @@ interface ObjectNode {
   opacity: number;
 }
 
-/** How the arena lies in the page: CSS pixels per arena unit, and its corner with the screen shake. */
-export interface ArenaPlace {
-  readonly scale: number;
-  readonly x: number;
-  readonly y: number;
-}
-
 export class ModernObjectLayer {
   readonly #host: HTMLElement;
+  /** Over the player's ship. */
+  readonly #front: HTMLElement;
+  readonly #effectsUnder: ModernEffectBoxes;
+  readonly #effectsOver: ModernEffectBoxes;
+  readonly #exhaust: Exhaust;
   readonly #pictures: Pictures;
   readonly #nodes = new Map<string, ObjectNode>();
   readonly #headings = new HeadingTracker();
@@ -51,19 +54,30 @@ export class ModernObjectLayer {
   #unit = 0;
 
   /** `before` is the canvas the objects lie under. */
-  constructor(before: HTMLCanvasElement, look: () => ShipLook, pictures: Pictures = objectPicture) {
+  constructor(before: HTMLCanvasElement, look: () => ShipLook, exhaust: Exhaust, pictures: Pictures = objectPicture) {
     this.#pictures = pictures;
-    this.#host = before.ownerDocument.createElement('div');
-    this.#host.className = 'modern-object-layer';
-    this.#host.setAttribute('aria-hidden', 'true');
+    const layer = (): HTMLElement => {
+      const host = before.ownerDocument.createElement('div');
+      host.className = 'modern-object-layer';
+      host.setAttribute('aria-hidden', 'true');
+      return host;
+    };
+    this.#host = layer();
+    this.#front = layer();
+    this.#exhaust = exhaust;
+    // First, so the beams of the enemies are drawn over the explosions.
+    this.#effectsUnder = new ModernEffectBoxes(this.#host, 'under');
+    this.#effectsOver = new ModernEffectBoxes(this.#front, 'over');
     this.#look = look;
     this.#under = new ModernBeamLines(this.#host, 'under');
     this.#over = new ModernBeamLines(this.#host, 'over');
     before.before(this.#host);
+    before.after(this.#front);
   }
 
   clear(): void {
     for (const beams of [this.#under, this.#over]) beams.render([], NOWHERE);
+    for (const boxes of [this.#effectsUnder, this.#effectsOver]) boxes.render([], NOWHERE);
     for (const node of this.#nodes.values()) remove(node);
     this.#nodes.clear();
     this.#headings.clear();
@@ -72,9 +86,10 @@ export class ModernObjectLayer {
   dispose(): void {
     this.clear();
     this.#host.remove();
+    this.#front.remove();
   }
 
-  render(f: DrawFrame, world: World, wrecks: readonly Wreck[], place: ArenaPlace): void {
+  render(f: DrawFrame, world: World, fx: Effects, place: ArenaPlace): void {
     if (this.#unit !== place.scale) {
       // Written only on a change: a new value makes the browser style every object again.
       this.#unit = place.scale;
@@ -83,8 +98,11 @@ export class ModernObjectLayer {
     const look = this.#look();
     this.#under.render(enemyBeams(world, look), place);
     this.#over.render(this.#playerBeams.strokes(f, world, look), place);
+    const ship = shipEffects(f, world, look, this.#exhaust);
+    this.#effectsUnder.render([...effectsUnder(fx, f.reducedMotion), ...ship.under], place);
+    this.#effectsOver.render([...ship.over, ...effectsOver(fx, f.reducedMotion)], place);
     const seen = new Set<string>();
-    for (const view of [...collectables(f, world), ...enemies(f, world), ...this.#bosses(f, world), ...wreckViews(f, world, wrecks), ...eyes(world), ...shotViews(f, world, look)]) {
+    for (const view of [...collectables(f, world), ...enemies(f, world), ...this.#bosses(f, world), ...wreckViews(f, world, fx.wrecks), ...eyes(world), ...shotViews(f, world, look)]) {
       const src = this.#pictures(view.sprite, view.color);
       if (src === null) continue;
       seen.add(view.key);

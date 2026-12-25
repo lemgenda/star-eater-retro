@@ -9,8 +9,11 @@ import { Exhaust, type ExhaustSource } from './exhaust.ts';
 import { drawPlayerBurstArt } from './player-fire-art.ts';
 import { PlayerPainter } from './player-painter.ts';
 import type { DrawFrame, Presenter } from './presenter.ts';
-import { ION_COLOUR, ionPulseRing } from './ship-module-painter.ts';
+import { ION_COLOUR, ionPulseRing, isBlinking } from './ship-module-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
+
+/** Each spark in the page is an element, and the ship's picture has flames of its own. */
+const PAGE_SPARKS = 0.3;
 
 function exhaustSource(world: World, f: DrawFrame): ExhaustSource | null {
   const pl = world.player;
@@ -31,11 +34,19 @@ export class PlayerPresenter implements Presenter {
   readonly #look: () => ShipLook;
   readonly #sprites: SpriteCache;
 
-  /** `repaint` asks for a frame when a ship picture has loaded. */
-  constructor(sprites: SpriteCache, look: () => ShipLook, repaint: () => void) {
-    this.#painter = new PlayerPainter(sprites, this.#exhaust, look, repaint);
+  readonly #inPage: () => boolean;
+
+  /** `repaint` asks for a frame when a ship picture has loaded; `inPage` is true while the page shows the effects of the ship. */
+  constructor(sprites: SpriteCache, look: () => ShipLook, repaint: () => void, inPage: () => boolean) {
+    this.#painter = new PlayerPainter(sprites, this.#exhaust, look, repaint, inPage);
+    this.#inPage = inPage;
     this.#look = look;
     this.#sprites = sprites;
+  }
+
+  /** The sparks behind the ship. */
+  get exhaust(): Exhaust {
+    return this.#exhaust;
   }
 
   reset(): void {
@@ -45,10 +56,10 @@ export class PlayerPresenter implements Presenter {
 
   draw(f: DrawFrame, world: World): void {
     this.#exhaust.reducedMotion = f.reducedMotion;
+    this.#exhaust.density = this.#inPage() ? PAGE_SPARKS : 1;
     if (f.dt > 0) this.#exhaust.update(exhaustSource(world, f), f.dt);
     const ctx = f.ctx;
     const pl = world.player;
-    const rules = world.config.rules;
     if (pl.lives <= 0) return;
     const p = f.at(pl);
     if (world.powers.ring !== null && this.#sprites.style !== 'modern') {
@@ -57,8 +68,7 @@ export class PlayerPresenter implements Presenter {
       const drawn = this.#sprites.style === 'futuristic' && drawPlayerBurstArt(ctx, this.#sprites, ion.effect, ring.origin, ring.radius, ring.maxRadius, f.reducedMotion);
       if (!drawn) ionPulseRing(ctx, ring.origin, ring.radius, ring.maxRadius, ion.colour ?? ION_COLOUR, this.#sprites.style);
     }
-    const blinking = pl.sinceHit < rules.player.invulnerability && Math.floor(f.time * 5) % 2 === 0;
-    this.#painter.draw(f, world, p, blinking);
+    this.#painter.draw(f, world, p, isBlinking(world, f.time));
   }
 }
 

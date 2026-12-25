@@ -140,8 +140,8 @@ beams since v0.69.0.
       ship both run at 60 frames a second.
 - [ ] Deploy the Worker with migration `0013_modern_ship_design.sql`, so that
       accounts keep the chosen Modern ship.
-- [ ] Shield ring, brake jets, exhaust sparks and Star Power, which are still
-      on the canvas, some with gradients.
+- [x] Shield ring, brake jets, exhaust sparks and Star Power as solid shapes in
+      the page (v0.71.0).
 - [x] Enemies and bosses (v0.68.0).
 - [x] Collectables (v0.68.0); their soft glow is still on the canvas.
 - [x] Projectiles and beams (v0.69.0). With 34 objects, half of them shots, and
@@ -153,7 +153,12 @@ beams since v0.69.0.
       needs 15 to 21 ms a frame instead of 30 to 36 ms, measured in turns.
 - [ ] The owner accepts the player's beam in Modern: enemy shots inside it are a
       little less bright than before.
-- [ ] Remaining effects, including explosions.
+- [x] Explosions, sprays of splinters and shock rings as solid shapes in the page
+      (v0.71.0). On a 1920 px screen, old and new run at 60 frames a second, in
+      turns; with seven kills a second during Star Power, 60 against 50 to 57.
+- [ ] The owner accepts the new explosions and lights of the ship.
+- [ ] Remaining gradients on the canvas: the glow of collectables and the light
+      of a black hole.
 - [x] Boss wrecks without the raster picture that `modern-effects-layer.ts`
       made with `toDataURL()` (v0.68.0).
 - [ ] Achievement badges.

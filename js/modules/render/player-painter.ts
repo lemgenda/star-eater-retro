@@ -27,7 +27,7 @@ import { detach } from '../core/detach.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { ModernShipPictures } from './modern-ship-pictures.ts';
 import { MOUNT_TABLES, type MountTable } from './ship-mounts.ts';
-import { beamWeapon, engine, engineGlow, ionCore, projectileWeapon, retroHull, shield, warnOff } from './ship-module-painter.ts';
+import { beamWeapon, engine, engineGlow, ionCore, projectileWeapon, retroHull, shield, shieldIntegrity, warnOff } from './ship-module-painter.ts';
 
 const STAR_BLUE = '#1e90ff';
 const TRAIL_LENGTH = 6;
@@ -68,16 +68,22 @@ export class PlayerPainter {
   readonly #repaint: () => void;
   #modernShips: ModernShipPictures | null = null;
   #askedModernShips = false;
+  /** Afterimages of Star Power, in its blue. */
+  #modernGhosts: ModernShipPictures | null = null;
+  readonly #inPage: () => boolean;
 
   /**
    * `look` reads the ship colours each frame, so a profile change shows at
-   * once; `repaint` asks for a frame when a ship picture has loaded.
+   * once; `repaint` asks for a frame when a ship picture has loaded;
+   * `inPage` is true while the page shows the effects around the ship
+   * (`modern-ship-effects.ts`), which are then not painted here.
    */
-  constructor(sprites: SpriteCache, exhaust: Exhaust, look: () => ShipLook, repaint: () => void = () => undefined) {
+  constructor(sprites: SpriteCache, exhaust: Exhaust, look: () => ShipLook, repaint: () => void = () => undefined, inPage: () => boolean = () => false) {
     this.#sprites = sprites;
     this.#exhaust = exhaust;
     this.#look = look;
     this.#repaint = repaint;
+    this.#inPage = inPage;
   }
 
   reset(): void {
@@ -87,28 +93,30 @@ export class PlayerPainter {
   draw(f: PaintFrame, world: World, p: Vec2, blinking: boolean): void {
     const pl = world.player;
     const size = world.config.rules.player.size;
+    const look = this.#look();
+    const layers = shipLayers(world, look, this.#sprites.style);
+    const inPage = this.#inPage();
     if (pl.starPower > 0) {
       this.#trail.unshift({ pos: { ...p }, facing: pl.facing });
       this.#trail.length = Math.min(this.#trail.length, TRAIL_LENGTH);
-      this.#starPower(f, p, pl.starPower, size);
-      if (starPowerBurns(world)) this.#aura(f, p, starPowerStats(world).auraRadius);
+      this.#afterimages(f, pl.starPower, size, layers, look);
+      if (!inPage) this.#starPower(f, p, pl.starPower);
+      if (!inPage && starPowerBurns(world)) this.#aura(f, p, starPowerStats(world).auraRadius);
     } else {
       this.#trail.length = 0;
-      if (pl.glow > 0) this.#glow(f, p);
+      if (!inPage && pl.glow > 0) this.#glow(f, p);
     }
-    this.#flame(f);
-    const look = this.#look();
-    const layers = shipLayers(world, look, this.#sprites.style);
+    if (!inPage) this.#flame(f);
+    const integrity = shieldIntegrity(pl);
     if (!blinking) {
       // The picture of the Modern ship has its own flames.
       if (this.#sprites.style !== 'modern' || this.#modernShips === null) this.#nozzle(f, p, pl.facing, pl.thrust, size);
-      this.#brakeNozzles(f, p, pl.facing, pl.braking, size);
-      this.#layers(f, layers, p, pl.facing, size, look, pl.health === null || pl.health.shieldMax <= 0 ? 1 : pl.health.shield / pl.health.shieldMax);
+      if (!inPage) this.#brakeNozzles(f, p, pl.facing, pl.braking, size);
+      this.#layers(f, layers, p, pl.facing, size, look, integrity);
     }
     const shieldLayer = layers.find((l) => l.id === 'shield');
-    if (shieldLayer?.visible === true) {
+    if (shieldLayer?.visible === true && !inPage) {
       const power = world.powers.shield;
-      const integrity = pl.health === null || pl.health.shieldMax <= 0 ? 1 : pl.health.shield / pl.health.shieldMax;
       const futuristicSpriteShield = this.#sprites.style === 'futuristic' && shipAppearanceConfig.futuristic.shields[look.futuristicDesign].source === 'sprite';
       if (!futuristicSpriteShield) {
         shield(f, shieldLayer, p, world.config.rules.powerups.shield.radius, power.status === 'active' ? power.remaining : Infinity, this.#sprites.style, integrity);
@@ -152,6 +160,7 @@ export class PlayerPainter {
   async #loadModernPictures(): Promise<void> {
     const { ModernShipPictures: Pictures } = await import('./modern-ship-pictures.ts');
     this.#modernShips = new Pictures(this.#repaint);
+    this.#modernGhosts = new Pictures(this.#repaint);
     this.#repaint();
   }
 
@@ -289,13 +298,26 @@ export class PlayerPainter {
     if (sprite !== null) ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
   }
 
-  /** A Star Power afterimage: the hull alone, translucent. */
-  #ghost(ctx: CanvasRenderingContext2D, p: Vec2, facing: number, size: number, alpha: number): void {
+  /** Afterimages of Star Power along the last places of the ship. */
+  #afterimages(f: PaintFrame, left: number, size: number, layers: readonly ShipLayer[], look: ShipLook): void {
+    const dim = warnOff(left, f.time) ? 0.45 : 1;
+    const picture = this.#sprites.style === 'modern' ? this.#modernGhosts?.get(layers, { ...look, hull: STAR_BLUE, decal: null }, false) ?? null : null;
+    f.ctx.save();
+    f.ctx.globalCompositeOperation = 'lighter';
+    this.#trail.slice(1).forEach((ghost, i) => {
+      this.#ghost(f.ctx, ghost.pos, ghost.facing, size, 0.28 * (1 - i / TRAIL_LENGTH) * dim, picture);
+    });
+    f.ctx.restore();
+  }
+
+  /** One afterimage, translucent: the ship of Modern, or the hull alone. */
+  #ghost(ctx: CanvasRenderingContext2D, p: Vec2, facing: number, size: number, alpha: number, picture: HTMLImageElement | null): void {
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.translate(p.x, p.y);
     ctx.rotate(facing);
-    if (this.#sprites.style === 'retro') retroHull(ctx, size, STAR_BLUE, 1);
+    if (picture !== null) drawNoseUp(ctx, picture, size * MODERN_SHIP_SPAN);
+    else if (this.#sprites.style === 'retro') retroHull(ctx, size, STAR_BLUE, 1);
     else {
       const sprite = this.#sprites.get('player-avatar', STAR_BLUE, size);
       if (sprite !== null) ctx.drawImage(sprite, -size / 2, -size / 2, size, size);
@@ -325,16 +347,13 @@ export class PlayerPainter {
     ctx.restore();
   }
 
-  /** Star Power: pulsing aura, turning light rays, orbiting sparks, afterimages. */
-  #starPower(f: PaintFrame, p: Vec2, left: number, size: number): void {
+  /** Star Power: pulsing aura, turning light rays, orbiting sparks. */
+  #starPower(f: PaintFrame, p: Vec2, left: number): void {
     const ctx = f.ctx;
     const t = f.reducedMotion ? 0 : f.time;
     const dim = warnOff(left, f.time) ? 0.45 : 1;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    this.#trail.slice(1).forEach((ghost, i) => {
-      this.#ghost(ctx, ghost.pos, ghost.facing, size, 0.28 * (1 - i / TRAIL_LENGTH) * dim);
-    });
     const r = 52 + Math.sin(t * 7) * 6;
     const g = ctx.createRadialGradient(p.x, p.y, 6, p.x, p.y, r);
     g.addColorStop(0, `rgba(190, 235, 255, ${0.9 * dim})`);

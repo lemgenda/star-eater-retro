@@ -9,6 +9,7 @@ import { bossDef } from '../../js/modules/config/game-config.ts';
 import { spawnEnemyOfType } from '../../js/modules/enemies/director.ts';
 import { assetRegistry } from '../../js/modules/render/asset-registry.ts';
 import { Effects } from '../../js/modules/render/effects.ts';
+import { Exhaust } from '../../js/modules/render/exhaust.ts';
 import { PROJECTILE_COLORS } from '../../js/modules/render/enemy-fire-colours.ts';
 import { shotViews } from '../../js/modules/render/modern-fire-views.ts';
 import { objectPicture } from '../../js/modules/render/modern-object-art.ts';
@@ -57,7 +58,7 @@ function scene(): World {
 
 function layerWith(): ModernObjectLayer {
   installCanvas();
-  return new ModernObjectLayer(byId('arena', HTMLCanvasElement), look, (id, color) => `data:,${id}${color ?? ''}`);
+  return new ModernObjectLayer(byId('arena', HTMLCanvasElement), look, new Exhaust(), (id, color) => `data:,${id}${color ?? ''}`);
 }
 
 const node = (kind: string): HTMLImageElement => {
@@ -71,7 +72,7 @@ describe('Modern object layer', () => {
   it('shows each object once, at its place and size on the page, and keeps its element', () => {
     const layer = layerWith();
     const world = scene();
-    layer.render(frame(), world, [], PLACE);
+    layer.render(frame(), world, new Effects(), PLACE);
     expect(count()).toBe(3);
     const enemy = node('enemy');
     const def = world.enemies[0]?.def;
@@ -82,7 +83,7 @@ describe('Modern object layer', () => {
     const pips = document.querySelector<HTMLImageElement>('.modern-pips')?.src ?? '';
     expect(decodeURIComponent(pips).split('<path')).toHaveLength(def.pips + 1);
     for (const enemyState of world.enemies) enemyState.pos = { x: 500, y: 300 };
-    layer.render(frame(), world, [], PLACE);
+    layer.render(frame(), world, new Effects(), PLACE);
     expect(node('enemy')).toBe(enemy);
     expect(enemy.style.transform).toContain(`translate(${(10 + 250 - size / 2).toFixed(2)}px`);
   });
@@ -92,23 +93,23 @@ describe('Modern object layer', () => {
     const world = scene();
     world.freeze = 1;
     for (const boss of world.bosses) boss.move.fade = 1;
-    layer.render(frame(), world, [], PLACE);
+    layer.render(frame(), world, new Effects(), PLACE);
     expect(node('enemy').src).toContain('#9fdfff');
     expect(node('boss').style.opacity).toBe('0.35');
     for (const enemy of world.enemies) enemy.spawning = 1;
-    layer.render(frame(), world, [], PLACE);
+    layer.render(frame(), world, new Effects(), PLACE);
     expect(node('enemy').style.opacity).toBe('0');
   });
 
   it('takes away what is gone, and blinks a collectable at the end of its life', () => {
     const layer = layerWith();
     const world = scene();
-    layer.render(frame(), world, [], PLACE);
+    layer.render(frame(), world, new Effects(), PLACE);
     for (const enemy of world.enemies) enemy.dead = true;
     for (const item of world.collectables) item.life = 0.5;
-    layer.render(frame({ time: 0 }), world, [], PLACE);
+    layer.render(frame({ time: 0 }), world, new Effects(), PLACE);
     expect(count()).toBe(1);
-    layer.render(frame({ time: 0.25 }), world, [], PLACE);
+    layer.render(frame({ time: 0.25 }), world, new Effects(), PLACE);
     expect(count()).toBe(2);
     layer.clear();
     expect(count()).toBe(0);
@@ -122,12 +123,12 @@ describe('Modern object layer', () => {
     const [star] = world.collectables;
     if (star === undefined) throw new Error('no star');
     const glint = (): HTMLElement | null => document.querySelector<HTMLElement>('.modern-glint');
-    layer.render(frame(), world, [], PLACE);
+    layer.render(frame(), world, new Effects(), PLACE);
     expect(glint()).toBeNull();
-    for (star.age = 1; glint() === null && star.age < 4; star.age += 0.1) layer.render(frame({ reducedMotion: false }), world, [], PLACE);
+    for (star.age = 1; glint() === null && star.age < 4; star.age += 0.1) layer.render(frame({ reducedMotion: false }), world, new Effects(), PLACE);
     expect(Number(glint()?.style.opacity)).toBeGreaterThan(0);
     star.dead = true;
-    layer.render(frame(), world, [], PLACE);
+    layer.render(frame(), world, new Effects(), PLACE);
     expect(glint()).toBeNull();
   });
 
@@ -138,15 +139,15 @@ describe('Modern object layer', () => {
     effects.bossDeath('skullReaper', { x: 300, y: 240 }, 80);
     const [wreck] = effects.wrecks;
     if (wreck === undefined) throw new Error('no wreck');
-    layer.render(frame({ reducedMotion: false }), world, effects.wrecks, PLACE);
+    layer.render(frame({ reducedMotion: false }), world, effects, PLACE);
     const first = node('wreck');
     expect(first.src).toContain('#ffffff');
     wreck.age = wreck.duration / 2;
-    layer.render(frame({ reducedMotion: false }), world, effects.wrecks, PLACE);
+    layer.render(frame({ reducedMotion: false }), world, effects, PLACE);
     expect(node('wreck')).toBe(first);
     expect(parseFloat(first.style.width)).toBeLessThan(40);
     expect(first.style.transform).not.toContain('rotate(0.0000rad)');
-    layer.render(frame(), world, effects.wrecks, PLACE);
+    layer.render(frame(), world, effects, PLACE);
     expect(first.style.transform).toContain('rotate(0.0000rad)');
   });
 });
@@ -165,7 +166,7 @@ describe('Modern fire', () => {
     const layer = layerWith();
     const world = scene();
     world.projectiles.push(shot({ skin: 'enemy-shooter-teal' }));
-    layer.render(frame(), world, [], PLACE);
+    layer.render(frame(), world, new Effects(), PLACE);
     const { size, angle, pivot } = iconPlace('shot-teal', 8, Math.PI / 2);
     const picture = node('shot');
     expect(picture.src).toContain('shot-teal');
@@ -175,7 +176,7 @@ describe('Modern fire', () => {
       `translate(${(10 + 100 - size * 0.5 * pivot.x).toFixed(2)}px, ${(20 + 50 - size * 0.5 * pivot.y).toFixed(2)}px) rotate(${angle.toFixed(4)}rad) scale(1.000)`,
     );
     for (const projectile of world.projectiles) projectile.dead = true;
-    layer.render(frame(), world, [], PLACE);
+    layer.render(frame(), world, new Effects(), PLACE);
     expect(document.querySelector('[data-object^="shot-"]')).toBeNull();
   });
 
@@ -199,11 +200,11 @@ describe('Modern fire', () => {
     const layer = layerWith();
     const world = scene();
     world.beams.push(beam({ age: 0.5 }));
-    layer.render(frame(), world, [], PLACE);
+    layer.render(frame(), world, new Effects(), PLACE);
     expect(lines('under').map((line) => line.getAttribute('stroke-dasharray'))).toEqual(['12 10']);
     const [first] = lines('under');
     world.beams[0] = beam();
-    layer.render(frame(), world, [], PLACE);
+    layer.render(frame(), world, new Effects(), PLACE);
     expect(lines('under').map((line) => line.getAttribute('stroke-dasharray'))).toEqual(['none', 'none']);
     expect(lines('under')[0]).toBe(first);
     expect(lines('under')[0]?.getAttribute('x2')).toBe('110.00');
@@ -217,10 +218,10 @@ describe('Modern fire', () => {
     world.bosses.length = 0;
     world.enemies.length = 0;
     Object.assign(world.run.arsenal.beam, { status: 'firing', timer: 0 });
-    layer.render(frame(), world, [], PLACE);
+    layer.render(frame(), world, new Effects(), PLACE);
     expect(lines('over')).toEqual([]);
     world.run.arsenal.beam.timer = 0.2;
-    layer.render(frame(), world, [], PLACE);
+    layer.render(frame(), world, new Effects(), PLACE);
     expect(lines('over')).toHaveLength(3);
   });
 
@@ -228,7 +229,7 @@ describe('Modern fire', () => {
     const layer = layerWith();
     const world = scene();
     world.eyes.push({ id: 5, boss: 1, pos: { x: 100, y: 100 }, life: 1, dead: false });
-    layer.render(frame(), world, [], PLACE);
+    layer.render(frame(), world, new Effects(), PLACE);
     expect(node('eye').dataset['depth']).toBe('eye');
     expect(objectPicture('boss-eye', null)).toContain(encodeURIComponent('#c77dff'));
   });

@@ -1501,7 +1501,7 @@ async function inspectStage1(page: Page): Promise<{
     return {
       tint: opacityOf('rect[fill="#ff283c"]'),
       flash: opacityOf('rect[fill="#fff"]'),
-      effectNodes: layer?.querySelector('svg')?.childElementCount ?? 0,
+      effectNodes: (layer?.querySelector('svg')?.childElementCount ?? 0) + document.querySelectorAll('.modern-effect:not([hidden])').length,
       notice: !notice.hidden && getComputedStyle(notice).opacity === '1' && notice.textContent.trim() !== '' &&
         noticeBox.width > 0 && noticeBox.left >= 0 && noticeBox.right <= innerWidth,
       noticeAboveEffects: layer !== null && (layer.compareDocumentPosition(notice) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
@@ -2075,6 +2075,11 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       productionShipFixtures.set(style + '|' + String(rank), fixture);
       if (layerFrames.includes(fixture.signature)) problems.push(label + ': ' + style + ' canonical ship layers did not change between mastery ranks');
       layerFrames.push(fixture.signature);
+      const last = rankFrames.at(-1);
+      if (style === 'modern' && last !== undefined) {
+        // The ship of Modern is one picture, and the one before it stays until the next is loaded.
+        await page.waitForFunction((before) => document.querySelector<HTMLCanvasElement>('#arena')?.toDataURL() !== before, last, { timeout: 5000 });
+      }
       const frame = await page.locator('#arena').evaluate((node) => (node as HTMLCanvasElement).toDataURL());
       if (rankFrames.includes(frame)) problems.push(label + ': ' + style + ' ship output did not change between mastery ranks');
       rankFrames.push(frame);

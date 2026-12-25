@@ -46,6 +46,8 @@ export function flameColor(heat: number): string {
 export class Exhaust {
   readonly particles: FlameParticle[] = [];
   reducedMotion = false;
+  /** Share of the sparks to make, 0 to 1. */
+  density = 1;
   #carry = 0;
   #lastThrust = 0;
 
@@ -73,7 +75,7 @@ export class Exhaust {
   update(src: ExhaustSource | null, dt: number): void {
     const thrust = src?.thrust ?? 0;
     if (src !== null && thrust > 0) {
-      const scale = this.reducedMotion ? 0.25 : 1;
+      const scale = (this.reducedMotion ? 0.25 : 1) * this.density;
       if (this.#lastThrust === 0) this.#emit(src, Math.round(IGNITION_PUFF * scale), 2);
       this.#carry += RATE * thrust * scale * dt;
       const whole = Math.floor(this.#carry);

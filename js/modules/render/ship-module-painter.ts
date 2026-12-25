@@ -13,6 +13,7 @@
  * a light core rim, which a dark custom hull cannot hide.
  */
 import type { Vec2 } from '../core/vec2.ts';
+import type { PlayerState, World } from '../world/types.ts';
 import type { ShipLayer } from './ship-layers.ts';
 import type { MountTable } from './ship-mounts.ts';
 import type { PaintFrame } from './presenter.ts';
@@ -175,6 +176,17 @@ const WARN_HZ = 2;
 
 /** True during the "off" half of a 2 Hz expiry warning (under the three-flashes limit). */
 export const warnOff = (left: number, time: number): boolean => left < WARN_LEFT && Math.floor(time * WARN_HZ * 2) % 2 === 1;
+
+/** The ship blinks while a hit cannot hurt it again. */
+export const isBlinking = (world: World, time: number): boolean =>
+  world.player.sinceHit < world.config.rules.player.invulnerability && Math.floor(time * 5) % 2 === 0;
+
+/** Share of the shield that is left; full where shields have no points. */
+export const shieldIntegrity = ({ health }: PlayerState): number =>
+  health === null || health.shieldMax <= 0 ? 1 : Math.min(1, Math.max(0, health.shield / health.shieldMax));
+
+/** Its points give the ring its weight, its level a little more. */
+export const shieldWidth = (integrity: number, variation: number): number => 1 + integrity * 3 + Math.max(0, variation - 1) * 0.35;
 
 /** Grows from the base look at variation 1 to the best at 10. */
 const grow = (variation: number, base: number, best: number): number => base + ((best - base) * (variation - 1)) / 9;
@@ -344,32 +356,17 @@ export function shield(
   const hull = layer.tint ?? SHIELD_RIM;
   const health = Math.min(1, Math.max(0, integrity));
   if (health <= 0) return;
-  const t = f.reducedMotion ? 0 : f.time;
-  const pulse = Math.sin(t * 5);
   const dim = warnOff(left, f.time) ? 0.4 : 1;
-  const r = radius + (style === 'modern' ? pulse * 1.5 : 0);
   ctx.save();
   ctx.beginPath();
-  ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-  // HP controls the base ring weight; shield level adds a separate bonus.
-  const baseThickness = 1 + health * 3;
-  const levelBonus = Math.max(0, layer.variation - 1) * 0.35;
-  const requestedWidth = baseThickness + levelBonus;
+  ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
+  const requestedWidth = shieldWidth(health, layer.variation);
   const baseWidth = style === 'retro' ? Math.max(1, Math.round(requestedWidth)) : requestedWidth;
-  const glowAlpha = health * dim * (style === 'modern' ? 0.82 + pulse * 0.12 : style === 'retro' ? 1 : 0.9);
-  // Keep the hull-coloured outer glow and the light inner rim as distinct
-  // passes. The rim preserves shield readability on very dark custom hulls.
+  // The light rim keeps the shield readable around a very dark hull colour.
   ctx.strokeStyle = hull;
-  ctx.globalAlpha = glowAlpha;
+  ctx.globalAlpha = health * dim * (style === 'retro' ? 1 : 0.9);
   ctx.lineWidth = baseWidth;
-  if (style === 'modern') {
-    ctx.shadowColor = hull;
-    ctx.shadowBlur = f.reducedMotion ? 0 : 5 + (pulse + 1) * 2;
-  }
   ctx.stroke();
-
-  ctx.shadowBlur = 0;
-  ctx.shadowColor = 'transparent';
   ctx.strokeStyle = SHIELD_RIM;
   ctx.globalAlpha = health * dim;
   ctx.lineWidth = Math.max(1, Math.min(baseWidth * 0.4, style === 'retro' ? 2 : 2.5));

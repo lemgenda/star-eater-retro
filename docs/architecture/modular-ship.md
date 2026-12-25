@@ -104,10 +104,13 @@ wing-tip emitters.
   | Projectile weapon | Longer; more rings; muzzle from 6                     |
   | Beam weapon       | Larger lens, longer claws                             |
   | Ion core          | One more lit segment each step                        |
-  | Shield            | Thicker ring; still drawn on the canvas               |
+  | Shield            | Thicker ring in the hull colour, with a light rim     |
 
   The beam emitters are drawn above the hull, because they sit on it; only the
   boom of the nose emitter lies in the beam layer.
+
+  Shield ring, brake jets, exhaust sparks and Star Power are solid shapes in
+  the page (`js/modules/render/modern-ship-effects.ts`), under or over the ship.
 - **Futuristic:** the player ship is drawn from checked-in 10-column by
   6-row WebP sheets, one top-down sheet per design: Comet, Hunter, Shadow,
   Striker, Thunder and the seasonal Santa. The older ids `white`, `black`,

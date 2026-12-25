@@ -48,7 +48,8 @@ body[data-style="modern"] .button-primary {
 /* Collectables, enemies, bosses and wrecks: the script moves them, nothing is painted again. */
 .modern-object,
 .modern-pips,
-.modern-glint {
+.modern-glint,
+.modern-effect {
   position: absolute;
   top: 0;
   left: 0;
@@ -84,6 +85,31 @@ body[data-style="modern"] .button-primary {
 .modern-beams-over,
 .modern-beams-over line {
   mix-blend-mode: screen;
+}
+
+/* One solid shape of an effect; the script sets its outline and colour. */
+.modern-effect {
+  box-sizing: border-box;
+}
+
+.modern-effect[data-shape="disc"] {
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.modern-effect[data-shape="ring"] {
+  border: 0 solid;
+  border-radius: 50%;
+}
+
+.modern-effect-cut {
+  display: block;
+  height: 100%;
+  background: currentcolor;
+}
+
+.modern-effect[data-depth="under"] {
+  z-index: -1;
 }
 
 /* White squares under an enemy, 6 arena units apart. */

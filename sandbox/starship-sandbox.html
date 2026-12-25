@@ -169,6 +169,27 @@
     --hull-color: #38bdf8;
     --decal-color: #f59e0b;
   }
+  #modern-effects {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .modern-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    box-sizing: border-box;
+  }
+  .modern-effect[data-shape="ring"] {
+    border: 0 solid;
+    border-radius: 50%;
+  }
+  .modern-effect-cut {
+    display: block;
+    height: 100%;
+    background: currentColor;
+  }
   .retro-mode canvas { image-rendering: pixelated; }
 </style>
 </head>
@@ -431,6 +452,7 @@
   <canvas id="gameCanvas"></canvas>
   <div id="css-shield"></div>
   <div id="svg-rig"></div>
+  <div id="modern-effects"></div>
   <div id="hud">
     <div><kbd>W</kbd> Thrusters &nbsp;|&nbsp; <kbd>S</kbd> Retro Brakes &nbsp;|&nbsp; <kbd>A</kbd>/<kbd>D</kbd> Steer &nbsp;|&nbsp; <kbd>Q</kbd> Shield &nbsp;|&nbsp; <kbd>Space</kbd> Fire &nbsp;|&nbsp; <kbd>Alt</kbd> Beam &nbsp;|&nbsp; <kbd>E</kbd> Ion Pulse</div>
     <div id="telemetry" style="color:#94a3b8;margin-top:2px;"></div>
@@ -447,6 +469,8 @@ import { centeredShipModuleMount, shipMountToArena } from '../shared/ship-mount-
 import { distancePointToSegment, nearestBandEntry, nearestCircleEntry, nearestRectEntry, pointAlongSegment } from '../shared/beam-geometry.ts';
 import { MODERN_SHIP_DESIGN_IDS } from '../shared/ship-designs.ts';
 import { MODERN_SHIP_SPAN } from '../shared/modern-ship-span.ts';
+import { ModernEffectBoxes } from '../js/modules/render/modern-effect-boxes.ts';
+import { brakeViews, shieldViews } from '../js/modules/render/modern-ship-effects.ts';
 import { modernShipSvg } from '../js/modules/render/modern-ship-pictures.ts';
 import { isSantaShipAvailable } from '../shared/seasonal-ships.ts';
 import giftUrl from '../assets/images/styles/modern/ships/vfx/gift.svg?url';
@@ -1472,6 +1496,8 @@ const arena = document.getElementById('arena');
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const cssShield = document.getElementById('css-shield');
+// Shield and brake jets of Modern: the same solid shapes as in the game.
+const modernEffects = new ModernEffectBoxes(document.getElementById('modern-effects'), 'over');
 const svgRig = document.getElementById('svg-rig');
 const telem = document.getElementById('telemetry');
 
@@ -1790,7 +1816,7 @@ function loop(now) {
       spawnParticle(ship.x - cos * 26 - sin * off, ship.y - sin * 26 + cos * off, ship.angle + Math.PI, 150, decalColor, 3);
     });
   }
-  if (keys['KeyS'] || keys['ArrowDown']) {
+  if ((keys['KeyS'] || keys['ArrowDown']) && vStyle !== '2d') {
     [-9, 9].forEach(off => {
       spawnParticle(ship.x + cos * 18 - sin * off, ship.y + sin * 18 + cos * off, ship.angle, 100, '#f8fafc', 2.2);
     });
@@ -2257,7 +2283,7 @@ function loop(now) {
     }
     ctx.restore();
     cssShield.style.display = 'none';
-    if (ship.shieldOn) {
+    if (ship.shieldOn && vStyle === '8bit') {
       const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
       drawShipShield(
         { ctx, time: now / 1000, reducedMotion: false },
@@ -2270,6 +2296,20 @@ function loop(now) {
       );
     }
   }
+
+  const modernSize = 86 + presentationById.hull.variation * 2.2;
+  modernEffects.render(vStyle !== '2d' ? [] : [
+    ...brakeViews(ship, ship.angle, keys['KeyS'] || keys['ArrowDown'] ? 1 : 0, modernSize, now / 1000),
+    ...(ship.shieldOn ? shieldViews(
+      ship,
+      gameConfig.powerups.shield.radius * (modernSize / gameConfig.player.size),
+      presentationById.shield.tint,
+      presentationById.shield.variation,
+      ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0,
+      1,
+      now / 1000
+    ) : [])
+  ], { scale: 1, x: 0, y: 0 });
 
   // Match production's canvas shield painter when the Futuristic sheet
   // has no shield layer; do not use a separate CSS approximation.
