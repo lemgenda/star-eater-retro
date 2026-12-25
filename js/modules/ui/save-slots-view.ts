@@ -9,7 +9,7 @@ import { AccountsError } from '../accounts/api-transport.ts';
 import type { SavePoint } from '../app/game-session.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { SaveWriter } from '../saves/save-writer.ts';
-import { byId, setText } from './dom.ts';
+import { byId, labelOf, setText } from './dom.ts';
 import { t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
 
@@ -38,6 +38,13 @@ export class SaveSlotsView {
   /** Whether any manual slot holds a save, for the title screen's Load button. */
   get anySaved(): boolean {
     return this.available && this.#manualSaves().length > 0;
+  }
+
+  /** The Save button of the pause window: shown when this account can save the run, with the tokens it holds. */
+  renderSaveButton(canSave: boolean): void {
+    const button = byId('pause-save', HTMLButtonElement);
+    button.hidden = !this.available || !canSave;
+    setText(labelOf(button), t('slots.saveButtonCount', { count: this.#writer.state.tokens.save }));
   }
 
   /** Save the run into a chosen slot; the slot once written, null when the player gives up. */

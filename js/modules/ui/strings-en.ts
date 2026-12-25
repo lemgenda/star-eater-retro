@@ -182,6 +182,7 @@ export const stringsEn = {
   'scores.assistMark': 'assist',
   'rules.heading': 'How to play',
   'rules.move': 'Move with W A S D or the arrow keys.',
+  'rules.touch': 'On a touch screen the left thumb steers with the joystick, and the round buttons on the right fire and use your powers.',
   'rules.goal': 'Collect 10 Gold Stars to clear a level. Avoid enemies, shots, beams and hazards.',
   'rules.specials': 'Green Star freezes enemies. Blue Star gives Star Power. Purple Star clears the screen. Red Rocket adds a life.',
   'rules.bosses': 'On boss levels collect Azure Bombs to damage the boss. A glowing core doubles the damage.',

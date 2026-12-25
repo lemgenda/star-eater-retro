@@ -11,6 +11,7 @@ import { edgeMark, surviveShare, flyerPos, outline } from './arena-cues.ts';
 import { bossDrawPos } from './boss-presenter.ts';
 import { COLLECTABLE_COLORS } from './collectable-painter.ts';
 import type { Effects } from './effects.ts';
+import { SCREEN_BLEED } from './overlay-presenter.ts';
 import { ION_COLOUR, withAlpha } from './ship-module-painter.ts';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -123,8 +124,9 @@ export class ModernEffectsLayer {
       const points = outline(share, width, height);
       if (points.length > 1) add('polyline', { points: points.map((point) => `${point.x},${point.y}`).join(' '), fill: 'none', stroke: 'rgba(127,212,255,0.7)', 'stroke-width': '3' });
     }
-    if (fx.hitTint > 0) add('rect', { x: '0', y: '0', width: String(width), height: String(height), fill: '#ff283c', opacity: String(0.18 * fx.hitTint) });
-    if (fx.flash > 0) add('rect', { x: '0', y: '0', width: String(width), height: String(height), fill: '#fff', opacity: String((reducedMotion ? 0.15 : 0.55) * fx.flash) });
+    const cover = { x: String(-SCREEN_BLEED), y: String(-SCREEN_BLEED), width: String(width + 2 * SCREEN_BLEED), height: String(height + 2 * SCREEN_BLEED) };
+    if (fx.hitTint > 0) add('rect', { ...cover, fill: '#ff283c', opacity: String(0.18 * fx.hitTint) });
+    if (fx.flash > 0) add('rect', { ...cover, fill: '#fff', opacity: String((reducedMotion ? 0.15 : 0.55) * fx.flash) });
     if (world.player.warped > 0) add('rect', { x: '4', y: '4', width: String(width - 8), height: String(height - 8), fill: 'none', stroke: '#c77dff', 'stroke-width': '8' });
     this.#svg.replaceChildren(...nodes);
   }

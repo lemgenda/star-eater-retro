@@ -139,6 +139,9 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 0 var(--notice-gap, 0.6rem);
+
+      /* Clear of the radar on the left and the pause button on the right. */
+      max-width: min(32rem, 100vw - 2 * var(--beside-gauges, 4.75rem));
       padding: 0.2rem var(--notice-gap, 0.6rem);
       font-size: var(--notice-text, 0.75rem);
       line-height: 1.3;

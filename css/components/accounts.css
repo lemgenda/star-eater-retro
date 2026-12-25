@@ -112,10 +112,6 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-#profile-form .field:not(.field-check) {
-  grid-template-columns: minmax(0, 1fr);
-}
-
 @media (hover: hover) {
   .profile-avatar-pick > .label-beside > .button-label {
     inset-inline: calc(100% + 0.25rem) auto;
@@ -219,13 +215,38 @@
 
 .stats-list {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  grid-template-columns: minmax(0, max-content) max-content;
   gap: 0.25rem 1rem;
   margin: 0 0 1rem;
 }
 
+/* On a narrow phone the names wrap, never the numbers. */
+.stats-list dt {
+  overflow-wrap: anywhere;
+}
+
 .stats-list dd {
   margin: 0;
+}
+
+/* The narrowest phones: room for the whole name of a style and of a statistic. */
+@media (width <= 22.5rem) {
+  .profile-look {
+    column-gap: 0.25rem;
+  }
+
+  .profile-look select {
+    padding-inline: 0.25rem;
+  }
+
+  body[data-style="futuristic"] .modal .profile-look select {
+    padding-inline: 0.125rem 1.75rem;
+    font-size: 0.75rem;
+  }
+
+  .stats-list {
+    column-gap: 0.25rem;
+  }
 }
 
 .badge-list {

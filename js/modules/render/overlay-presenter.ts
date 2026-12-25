@@ -8,6 +8,9 @@ import { drawSurviveRing, drawFlyers, drawRareMarkers } from './arena-cues.ts';
 import type { Effects } from './effects.ts';
 import { arenaFont, type DrawFrame, type Presenter } from './presenter.ts';
 
+/** How far a full-screen tint reaches past the field, so screen shake never bares an edge. */
+export const SCREEN_BLEED = 24;
+
 /**
  * Opacity of the white boss-defeat flash. Full by default: the flash is
  * part of the game's feel. A player who opts in to Reduced motion gets a
@@ -34,11 +37,11 @@ export class OverlayPresenter implements Presenter {
     drawSurviveRing(ctx, world, w, h);
     if (this.#effects.hitTint > 0) {
       ctx.fillStyle = `rgba(255, 40, 60, ${0.18 * this.#effects.hitTint})`;
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillRect(-SCREEN_BLEED, -SCREEN_BLEED, w + 2 * SCREEN_BLEED, h + 2 * SCREEN_BLEED);
     }
     if (this.#effects.flash > 0) {
       ctx.fillStyle = `rgba(255, 255, 255, ${flashAlpha(this.#effects.flash, f.reducedMotion)})`;
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillRect(-SCREEN_BLEED, -SCREEN_BLEED, w + 2 * SCREEN_BLEED, h + 2 * SCREEN_BLEED);
     }
     if (world.player.warped > 0) {
       ctx.strokeStyle = '#c77dff';

@@ -459,13 +459,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     });
   }
 
-  const pauseSave = byId('pause-save', HTMLButtonElement);
-  const renderPauseSave = (): void => {
-    const tokens = cloud?.writer.state.tokens.save ?? 0;
-    pauseSave.hidden = cloud?.slots.available !== true || session.savePoint === null;
-    setText(pauseSave, t('slots.saveButtonCount', { count: tokens }));
-  };
-  pauseSave.addEventListener('click', () => {
+  const renderPauseSave = (): void => cloud?.slots.renderSaveButton(session.savePoint !== null);
+  byId('pause-save', HTMLButtonElement).addEventListener('click', () => {
     const point = session.savePoint;
     if (point === null || cloud === null) return;
     detach(cloud.slots.save(point).then((slot) => {

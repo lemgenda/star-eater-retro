@@ -238,6 +238,14 @@ body[data-style="retro"] .bay-in-use {
   font-family: var(--font-readable);
 }
 
+/* The request to turn the phone speaks in the pixel font, like every other Retro window. */
+body[data-style="retro"] .bay-turn,
+body[data-style="retro"] .hangar-bay .bay-turn .button {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
 body:is([data-style="modern"], [data-style="retro"]) .hangar-bay .bay-part {
   gap: 4px;
   border: var(--bay-edge) solid #3a4886;
