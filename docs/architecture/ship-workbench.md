@@ -4,6 +4,19 @@ The standalone editor at `sandbox/starship-sandbox.html` is the authoring
 workbench for ship behavior and presentation. Runtime code must consume
 exported, versioned configuration rather than reimplementing editor values.
 
+## What the sandbox shares with the game
+
+The sandbox draws with the modules of the game and keeps only its controls:
+
+- `sandbox/game-arena.ts` puts the bots and obstacles into a game world and lets
+  the game draw enemies, beams, hazards, explosions, exhaust and score popups.
+- `sandbox/game-stage.html` shows the HUD or the background of the game in a
+  frame over and under the canvas. The controls are in "HUD & Background of the
+  Game"; they are not part of an exported configuration.
+- `sandbox/weapon-numbers.ts` reads the upgrade sliders from the mastery tracks
+  in `data/arsenal.json`.
+- The ship has the size of `data/game.json` at every rank.
+
 ## Flight configuration
 
 `data/ship-flight.json` is the applied flight-tuning source of truth.

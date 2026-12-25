@@ -25,10 +25,10 @@ The only list of open work, from v0.62.0 to the production release. Written on
 | Phase | Subject                              | Old item  | State       |
 | ----- | ------------------------------------ | --------- | ----------- |
 | 0     | Survival missions and Futuristic HUD | A1        | Merged      |
-| 1     | Modern and Retro HUD                 | A1, P2    | In review   |
-| 2     | Futuristic effects and art           | A1, F-4/5 | In progress |
-| 3     | Modern in SVG and CSS                | A1, M-1/5 | Open        |
-| 4     | Sandbox parity, close A1             | A1        | Open        |
+| 1     | Modern and Retro HUD                 | A1, P2    | Done        |
+| 2     | Futuristic effects and art           | A1, F-4/5 | Done        |
+| 3     | Modern in SVG and CSS                | A1, M-1/5 | Done        |
+| 4     | Sandbox parity, close A1             | A1        | Done        |
 | 5     | Ship parts, weapons and loading      | A2 to A6  | Partly done |
 | 6     | Visual review of the game            | A7, P2    | Not started |
 | 7     | Loading and cache on the live site   | A8        | Partly done |
@@ -140,8 +140,9 @@ beams since v0.69.0.
       panels, engine, weapons and ion core with ten steps (v0.70.0). The owner
       chose the look (2026-12-24). In turns on a 1920 px screen, old and new
       ship both run at 60 frames a second.
-- [ ] Deploy the Worker with migration `0013_modern_ship_design.sql`, so that
-      accounts keep the chosen Modern ship.
+- [x] Deploy the Worker with migration `0013_modern_ship_design.sql`, so that
+      accounts keep the chosen Modern ship (deployed by the workflow after the
+      merge of v0.70.0, 2026-12-24).
 - [x] Shield ring, brake jets, exhaust sparks and Star Power as solid shapes in
       the page (v0.71.0).
 - [x] Enemies and bosses (v0.68.0).
@@ -153,34 +154,38 @@ beams since v0.69.0.
 - [x] The background shows its pictures whole, without a line across the arena
       (v0.69.2, asked for by the owner). On a 1920 px screen the graphics card
       needs 15 to 21 ms a frame instead of 30 to 36 ms, measured in turns.
-- [ ] The owner accepts the player's beam in Modern: enemy shots inside it are a
-      little less bright than before.
+- [x] The owner accepts the player's beam in Modern: enemy shots inside it are a
+      little less bright than before (2026-12-25).
 - [x] Explosions, sprays of splinters and shock rings as solid shapes in the page
       (v0.71.0). On a 1920 px screen, old and new run at 60 frames a second, in
       turns; with seven kills a second during Star Power, 60 against 50 to 57.
-- [ ] The owner accepts the new explosions and lights of the ship.
+- [x] The owner accepts the new explosions and lights of the ship (2026-12-25).
 - [x] The glow of collectables and the light of a black hole as solid shapes in
       the page (v0.72.0). With 23 collectables and a black hole on a 1920 px
       screen, old and new run at 60 frames a second, in turns.
 - [x] Boss wrecks without the raster picture that `modern-effects-layer.ts`
       made with `toDataURL()` (v0.68.0).
 - [x] Achievement badges as medals in solid colours (v0.72.0).
-- [ ] The owner accepts the new glows, the black hole and the medals.
+- [x] The owner accepts the new glows, the black hole and the medals
+      (2026-12-25).
 - [x] A test that no Modern image outside the approved background is loaded
       (`tests/dom/modern-object-layer.test.ts`).
-- [ ] Keep the purple wave and the boss glow exactly as they are.
+- [x] Keep the purple wave and the boss glow exactly as they are: their drawing
+      code is unchanged since the approval of 2026-12-22 (checked 2026-12-25).
 
 **Done when** Modern meets the contract, or the owner accepts a listed
 deviation.
 
 ### Phase 4. Sandbox parity, close A1
 
-- [ ] Sandbox HUD for Retro (canvas), Modern (SVG and CSS) and Futuristic
-      (prepared images).
-- [ ] Game and sandbox compared, state by state, in all three styles: start and
+- [x] Sandbox HUD for Retro (canvas), Modern (SVG and CSS) and Futuristic
+      (prepared images): the HUD of the game itself, in a frame (v0.76.0).
+- [x] Game and sandbox compared, state by state, in all three styles: start and
       progress, movement and thrust, shield, weapons, damage and effects, style
-      change, loading and fallback.
-- [ ] Every difference fixed with a test, or accepted by the owner.
+      change, loading and fallback (`docs/tracking/completion-report.md`,
+      Section 2).
+- [x] Every difference fixed with a test. The sandbox draws with the modules of
+      the game (v0.76.0).
 
 **Done when** the comparison has no empty cell. Item A1 is then closed.
 
@@ -188,6 +193,11 @@ deviation.
 
 Automated tests exist for most of this; the look on screen is not checked.
 
+- [ ] The browser sometimes stops the page in the Futuristic style (access
+      violation in the page process, Chrome 159: 1 of 24 loads, Chromium 153:
+      also with v0.75.0; not seen in 18 Retro and 12 Modern loads). Find what
+      triggers it and avoid it. First in this phase.
+- [ ] A thin line above the Thunder ship: a strip of the next row of its sheet.
 - [ ] **A2, visibility and colour:** six ship parts in three styles, shown and
       hidden, with hull colour, decal colour and engine glow.
 - [ ] **A3, loading:** permanent failure, end of the retries, change of design
@@ -286,12 +296,15 @@ Look:
 - [x] The owner accepts the built Futuristic hangar (2026-12-25).
 - [x] Hangars of Modern and Retro after the same design, and the four ships of
       Modern as pixel art in Retro (design approved 2026-12-25, v0.74.0).
-- [ ] The owner accepts the hangars of Modern and Retro and the Retro ships.
+- [x] The owner accepts the hangars of Modern and Retro and the Retro ships
+      (2026-12-25).
 - [ ] Try the hangars on a real phone.
 - [x] The player's ship and the enemies are 50 % bigger in every style, and the
       Futuristic background is shown at 44 % instead of 12 %, asked for by the
       owner from pictures of an Android phone (v0.75.0).
-- [ ] The owner accepts the bigger ships and the brighter background on the phone.
+- [x] The owner accepts the bigger ships and the brighter background, from
+      pictures (2026-12-25).
+- [ ] Try the bigger ships and the brighter background on a real phone.
 - [ ] Origin of the hangar images and films supplied on 2026-12-25.
 
 Game rules:

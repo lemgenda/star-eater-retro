@@ -132,6 +132,16 @@
     background: radial-gradient(circle at center, #0d1528 0%, #050811 100%);
   }
   canvas { display: block; width: 100%; height: 100%; }
+  /* The game's own background and HUD (game-stage.html), under and over the canvas. */
+  .game-stage {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+    color-scheme: dark;
+  }
   #hud {
     position: absolute;
     top: 12px;
@@ -172,6 +182,7 @@
   /* Over the light of the collectables, under everything after it. */
   #gameCanvas { position: relative; }
   #modern-glow,
+  #modern-beams,
   #modern-effects {
     position: absolute;
     inset: 0;
@@ -197,6 +208,16 @@
     height: 100%;
     background: currentColor;
   }
+  /* The beam adds its light to what it crosses, as in css/components/style-modern.css. */
+  .modern-beams { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .modern-beams-over,
+  .modern-beams-over line { mix-blend-mode: screen; }
+  .modern-effects-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .modern-effects-layer svg { width: 100%; height: 100%; }
   .retro-mode canvas { image-rendering: pixelated; }
 </style>
 </head>
@@ -442,6 +463,8 @@
           <option value="missile">The Machine: missile</option>
         </select>
       </div>
+      <div class="row"><label for="droneEnemy">Drone Looks Like</label><select id="droneEnemy"><option value="">All enemies in turn</option></select></div>
+      <div class="row"><label for="starPower">Star Power</label><input type="checkbox" id="starPower"></div>
       <div class="row"><label for="showCollectables">Show Collectables</label><input type="checkbox" id="showCollectables"></div>
       <div class="row"><label for="droneHp">Bot HP</label><input type="range" id="droneHp" min="100" max="2000" step="50" value="600"><span class="val" id="val-droneHp">600</span></div>
       <div class="row"><label for="shieldMaxHp">Shield HP</label><input type="range" id="shieldMaxHp" min="0" max="2000" step="25" value="600"><span class="val" id="val-shieldMaxHp">600</span></div>
@@ -452,15 +475,48 @@
     </div>
   </div>
 
+  <div class="acc-item">
+    <button type="button" class="acc-head"><span>HUD & Background of the Game</span><span>▼</span></button>
+    <div class="acc-body">
+      <div class="row"><label for="showBackground">Show Background</label><input type="checkbox" id="showBackground"></div>
+      <div class="row">
+        <label for="hudMode">HUD</label>
+        <select id="hudMode">
+          <option value="off">Off</option>
+          <option value="campaign">Campaign</option>
+          <option value="endless">Survival</option>
+        </select>
+      </div>
+      <div class="row"><label for="hudRank">Rank</label><select id="hudRank"></select></div>
+      <div class="row"><label for="hudScore">Score</label><input type="range" id="hudScore" min="0" max="99999" step="1" value="1250"></div>
+      <div class="row"><label for="hudLives">Lives</label><input type="range" id="hudLives" min="1" max="9" value="3"></div>
+      <div class="row"><label for="hudStars">Stars / Mission Progress</label><input type="range" id="hudStars" min="0" max="10" value="4"></div>
+      <div class="row">
+        <label for="hudMission">Mission</label>
+        <select id="hudMission">
+          <option value="killAll">Destroy enemies</option>
+          <option value="hunt">Hunt</option>
+          <option value="survive">Survive</option>
+          <option value="waves">Waves</option>
+        </select>
+      </div>
+      <div class="row"><label for="hudStarTimers">Star Timers</label><input type="checkbox" id="hudStarTimers"></div>
+      <div class="row"><label for="hudBoss">Boss Bar</label><input type="checkbox" id="hudBoss"></div>
+    </div>
+  </div>
+
   <div id="upgrade-accordions" style="display:flex;flex-direction:column;gap:8px;"></div>
 </div>
 
 <div id="arena" tabindex="0" aria-label="Starship game arena">
+  <iframe class="game-stage" id="stage-background" title="Background of the game" tabindex="-1" src="./game-stage.html?part=background" hidden></iframe>
   <div id="modern-glow"></div>
   <canvas id="gameCanvas"></canvas>
+  <div id="modern-beams"></div>
   <div id="css-shield"></div>
   <div id="svg-rig"></div>
   <div id="modern-effects"></div>
+  <iframe class="game-stage" id="stage-hud" title="HUD of the game" tabindex="-1" src="./game-stage.html?part=hud" hidden></iframe>
   <div id="hud">
     <div><kbd>W</kbd> Thrusters &nbsp;|&nbsp; <kbd>S</kbd> Retro Brakes &nbsp;|&nbsp; <kbd>A</kbd>/<kbd>D</kbd> Steer &nbsp;|&nbsp; <kbd>Q</kbd> Shield &nbsp;|&nbsp; <kbd>Space</kbd> Fire &nbsp;|&nbsp; <kbd>Alt</kbd> Beam &nbsp;|&nbsp; <kbd>E</kbd> Ion Pulse</div>
     <div id="telemetry" style="color:#94a3b8;margin-top:2px;"></div>
@@ -477,6 +533,7 @@ import { centeredShipModuleMount, shipMountToArena } from '../shared/ship-mount-
 import { distancePointToSegment, nearestBandEntry, nearestCircleEntry, nearestRectEntry, pointAlongSegment } from '../shared/beam-geometry.ts';
 import { MODERN_SHIP_DESIGN_IDS } from '../shared/ship-designs.ts';
 import { MODERN_SHIP_SPAN } from '../shared/modern-ship-span.ts';
+import { ModernBeamLines } from '../js/modules/render/modern-beam-lines.ts';
 import { ModernEffectBoxes } from '../js/modules/render/modern-effect-boxes.ts';
 import { brakeViews, shieldViews } from '../js/modules/render/modern-ship-effects.ts';
 import { ModernShipPictures, modernShipSvg } from '../js/modules/render/modern-ship-pictures.ts';
@@ -492,8 +549,13 @@ import { collectableGlow } from '../js/modules/render/modern-glow-views.ts';
 import { drawProjectileArt, projectileArt } from '../js/modules/render/futuristic-projectile-art.ts';
 import { drawProjectileIcon, projectileIcon } from '../js/modules/render/projectile-icons.ts';
 import { SpriteCache } from '../js/modules/render/sprite-cache.ts';
+import { PILOT_RANKS } from '../shared/pilot-rank.ts';
+import { drawBrakeJets, drawNozzle } from '../js/modules/render/ship-light-painter.ts';
+import { drawShipParts, PREPARED_SHIP_HULL } from '../js/modules/render/ship-parts-painter.ts';
+import { beamNumbers, blasterNumbers, pulseNumbers } from './weapon-numbers.ts';
+import { ENEMY_IDS, GameArena, SHIP_SIZE } from './game-arena.ts';
 
-import { ION_COLOUR, drawBeamSegment as drawSharedBeamSegment, drawPlayerShot as drawSharedPlayerShot, ionPulseRing as drawIonPulseRing, shield as drawShipShield, WEAPON_COLOUR } from '../js/modules/render/ship-module-painter.ts';
+import { ION_COLOUR, drawBeamSegment as drawSharedBeamSegment, drawPlayerShot as drawSharedPlayerShot, ionPulseRing as drawIonPulseRing, playerBeamStrokes, shield as drawShipShield, WEAPON_COLOUR } from '../js/modules/render/ship-module-painter.ts';
 
 const SLIDERS = [
   { group: '4. Core Ship Modules', items: [
@@ -1512,25 +1574,42 @@ const cssShield = document.getElementById('css-shield');
 // Light of collectables under the canvas, shield and brake jets over it: the same solid shapes as in the game.
 const modernGlow = new ModernEffectBoxes(document.getElementById('modern-glow'), 'under');
 const modernEffects = new ModernEffectBoxes(document.getElementById('modern-effects'), 'over');
+// The player's beam in Modern: lines in the page over the enemies, under the ship.
+const modernBeams = new ModernBeamLines(document.getElementById('modern-beams'), 'over');
 const svgRig = document.getElementById('svg-rig');
+/** What the ship wears now, for the game's effects. */
+const currentLook = () => ({
+  hull: document.getElementById('hullColor').value,
+  decal: document.getElementById('decalNone').checked ? null : document.getElementById('decalColor').value,
+  futuristicDesign: document.getElementById('chassisPreset').value,
+  modernDesign: document.getElementById('modernDesign').value,
+  ...readWeaponLoadout()
+});
 const telem = document.getElementById('telemetry');
 
 let W = 800, H = 600;
 function resize() {
   W = arena.clientWidth;
   H = arena.clientHeight;
-  canvas.width = W;
-  canvas.height = H;
+  // Retro draws on its pixel grid, as in the game.
+  canvasGrid = gameArena?.grid ?? 1;
+  canvas.width = Math.round(W / canvasGrid);
+  canvas.height = Math.round(H / canvasGrid);
 }
+let gameArena = null;
+let canvasGrid = 1;
 window.addEventListener('resize', resize);
 resize();
+
+gameArena = new GameArena(ctx, gameSprites, document.getElementById('modern-effects'), currentLook);
+document.getElementById('droneEnemy').append(...ENEMY_IDS.map(id => new Option(id, id)));
 
 const ship = {
   x: W / 2, y: H / 2, vx: 0, vy: 0,
   angle: -Math.PI / 2, angVel: 0, bank: 0,
   hp: 1000, maxHp: 1000, shieldHp: 600, maxShieldHp: 600,
   shieldOn: true, beamOn: false, beamTimer: 0, beamSweep: 0, beamClosing: false,
-  fireTimer: 0, ionCd: 0
+  fireTimer: 0, ionCd: 0, ionWait: 0
 };
 
 const keys = {};
@@ -1553,7 +1632,7 @@ window.addEventListener('keydown', e => {
 });
 window.addEventListener('keyup', e => { keys[e.code] = false; });
 
-const projectiles = [], enemyProjs = [], particles = [], pulses = [], drones = [], floaters = [], environmentalObstacles = [];
+const projectiles = [], enemyProjs = [], pulses = [], drones = [], floaters = [], environmentalObstacles = [];
 const beamPreviewDebug = { segments: [], obstacles: environmentalObstacles, drones, ship };
 window.__sandboxBeamPreviewDebug = beamPreviewDebug;
 let pendingIonEcho = null;
@@ -1568,6 +1647,7 @@ function applyShipDamage(amount) {
     remaining -= absorbed;
   }
   if (remaining > 0) ship.hp = Math.max(0, ship.hp - remaining);
+  return remaining > 0;
 }
 
 function spawnDrone() {
@@ -1659,46 +1739,39 @@ document.getElementById('showcaseBtn').onclick = () => {
 
 function fireIon(isEcho) {
   if (!isEcho && ship.ionCd > 0) return;
-  const maxR = Math.min(W, H) * (0.12 + state.ionRadius * 0.032 + (state.ionSpeed === 10 ? 0.05 : 0));
+  const pulse = pulseNumbers(state, isEcho);
   pulses.push({
-    x: ship.x, y: ship.y, r: 0, maxR,
-    speed: 150 + state.ionSpeed * 35,
-    dmg: (30 + state.ionPower * 25) * (isEcho ? 0.5 : 1),
-    push: (120 + state.ionPower * 45) * (isEcho ? 0.5 : 1),
+    x: ship.x, y: ship.y, r: 0, maxR: pulse.radius,
+    speed: pulse.speed,
+    dmg: pulse.damage,
+    push: pulse.push,
     isEcho, enemy: false, hits: new Set()
   });
   if (!isEcho) {
-    let cd = 5.0 * (1 - (state.ionCool - 1) * 0.055);
-    if (state.ionPower === 10) cd *= 1.15;
-    ship.ionCd = Math.max(0.8, cd);
+    ship.ionCd = pulse.cooldown;
+    ship.ionWait = ship.ionCd;
   }
 }
 
 function fireProjectiles() {
   const cos = Math.cos(ship.angle), sin = Math.sin(ship.angle);
-  const spd = 340 + state.projSpeed * 65;
-  const rng = 180 + state.projRange * 65;
-  const dmg = 10 + state.projDmg * 8;
-  const mounts = [];
-  if (state.projDmg <= 2 || state.projDmg === 10) mounts.push({ f: 28, s: 0 });
-  if (state.projDmg >= 3) mounts.push({ f: 14, s: -13 }, { f: 14, s: 13 });
-  mounts.forEach(m => {
+  const blaster = blasterNumbers(state);
+  // A shot takes the speed of the ship with it and flies for a fixed time.
+  const vx = ship.vx + cos * blaster.speed, vy = ship.vy + sin * blaster.speed;
+  const maxDist = Math.hypot(vx, vy) * (blaster.range / blaster.speed);
+  const { modules } = buildMountTable(readMountSettings());
+  const mounts = blaster.wings ? [...modules.innerWingBlasters] : [...modules.noseBlasters];
+  if (blaster.thirdNose) mounts.push(...modules.thirdNoseBlaster);
+  // From the same mount points as the game.
+  const origins = mounts.map(mount => shipMountToArena({ x: ship.x, y: ship.y }, ship.angle, SHIP_SIZE, mount));
+  gameArena.fired(origins[0].x, origins[0].y, ship.angle);
+  origins.forEach(origin => {
     projectiles.push({
-      x: ship.x + cos * m.f - sin * m.s,
-      y: ship.y + sin * m.f + cos * m.s,
-      vx: ship.vx * 0.3 + cos * spd,
-      vy: ship.vy * 0.3 + sin * spd,
-      dist: 0, maxDist: rng, dmg, tier: state.projDmg
+      x: origin.x,
+      y: origin.y,
+      vx, vy,
+      dist: 0, maxDist, dmg: blaster.damage, tier: state.projDmg
     });
-  });
-}
-
-function spawnParticle(x, y, ang, spd, color, size) {
-  particles.push({
-    x, y,
-    vx: ship.vx * 0.25 + Math.cos(ang) * spd + (Math.random() - 0.5) * 28,
-    vy: ship.vy * 0.25 + Math.sin(ang) * spd + (Math.random() - 0.5) * 28,
-    life: 0.22 + Math.random() * 0.16, maxLife: 0.38, color, size
   });
 }
 
@@ -1715,6 +1788,37 @@ function drawSlicedLayer(sheet, row, tierIdx, targetSize, yOffset, mirrorX, xOff
   const drawY = -targetSize * 0.5 - cent.oy * targetSize + yOffset;
   ctx.drawImage(sheet.canvas, sx, sy, cw, ch, drawX, drawY, targetSize, targetSize);
   ctx.restore();
+}
+
+const stageControl = id => document.getElementById(id);
+stageControl('hudRank').replaceChildren(...PILOT_RANKS.map(rank => new Option(rank, rank)));
+/** Hands the sandbox's numbers to the game's own HUD and background. */
+function showGameStage(style, time) {
+  const mode = stageControl('hudMode').value;
+  const frames = { 'stage-background': stageControl('showBackground').checked, 'stage-hud': mode !== 'off' };
+  const stage = {
+    style, time,
+    mode: mode === 'endless' ? 'endless' : 'campaign',
+    rank: stageControl('hudRank').value,
+    score: Number(stageControl('hudScore').value),
+    lives: Number(stageControl('hudLives').value),
+    stars: Number(stageControl('hudStars').value),
+    mission: stageControl('hudMission').value,
+    shield: { on: ship.shieldOn, hp: ship.shieldHp, max: ship.maxShieldHp },
+    hull: { hp: ship.hp, max: ship.maxHp },
+    ionWait: ship.ionWait > 0 ? ship.ionCd / ship.ionWait : 0,
+    beamUsed: ship.beamOn ? (ship.beamTimer % 5) / 5 : null,
+    starTimers: stageControl('hudStarTimers').checked,
+    boss: stageControl('hudBoss').checked,
+    ship: { x: ship.x / W, y: ship.y / H }
+  };
+  for (const [id, shown] of Object.entries(frames)) {
+    const frame = stageControl(id);
+    frame.hidden = !shown;
+    // Until its page has loaded, a frame has no stage.
+    if (shown) frame.contentWindow.gameStage?.show(stage);
+  }
+  stageControl('hud').hidden = frames['stage-hud'];
 }
 
 let lastT = performance.now();
@@ -1742,8 +1846,9 @@ function loop(now) {
   // Use the production ship-layer contract for all progression-driven visuals.
   const shipPresentation = buildShipPresentation({
     style: ({ '8bit': 'retro', '2d': 'modern', '3d': 'futuristic' })[vStyle],
-    hullColour: hullColor,
-    decalColour: decalNone ? null : decalColor,
+    // Futuristic has no colours of its own, as in the game.
+    hullColour: vStyle === '3d' ? PREPARED_SHIP_HULL : hullColor,
+    decalColour: vStyle === '3d' || decalNone ? null : decalColor,
     engineRank: state.engine,
     hullRank: state.hull,
     beamRank: state.beamDmg,
@@ -1821,20 +1926,6 @@ function loop(now) {
   ship.vx = flight.vx;
   ship.vy = flight.vy;
 
-  // Exhaust remains a sandbox-only visual effect.
-  const cos = Math.cos(ship.angle), sin = Math.sin(ship.angle);
-  if (keys['KeyW'] || keys['ArrowUp']) {
-    const engineVariation = presentationById.engine.variation;
-    const nozzles = engineVariation >= 7 ? [-11, 0, 11] : engineVariation >= 4 ? [-7, 7] : [];
-    nozzles.forEach(off => {
-      spawnParticle(ship.x - cos * 26 - sin * off, ship.y - sin * 26 + cos * off, ship.angle + Math.PI, 150, decalColor, 3);
-    });
-  }
-  if ((keys['KeyS'] || keys['ArrowDown']) && vStyle !== '2d') {
-    [-9, 9].forEach(off => {
-      spawnParticle(ship.x + cos * 18 - sin * off, ship.y + sin * 18 + cos * off, ship.angle, 100, '#f8fafc', 2.2);
-    });
-  }
   ship.x += ship.vx * dt;
   ship.y += ship.vy * dt;
 
@@ -1848,7 +1939,7 @@ function loop(now) {
   // Firing & Cooldowns
   ship.fireTimer -= dt;
   if (keys['Space'] && ship.fireTimer <= 0) {
-    ship.fireTimer = Math.max(0.055, 0.36 - state.projRate * 0.03);
+    ship.fireTimer = blasterNumbers(state).interval;
     fireProjectiles();
   }
   if (ship.beamOn && !ship.beamClosing) ship.beamTimer += dt;
@@ -1870,6 +1961,7 @@ function loop(now) {
       if (Math.hypot(p.x - d.x, p.y - d.y) < d.r + 6) {
         d.hp -= p.dmg;
         floaters.push({ x: d.x, y: d.y - 20, txt: `-${Math.round(p.dmg)}`, col: '#38bdf8', life: 0.75 });
+        gameArena.shotHit(p.x, p.y, Math.atan2(p.vy, p.vx));
         hit = true; break;
       }
     }
@@ -1899,7 +1991,7 @@ function loop(now) {
     p.r = Math.min(p.maxR, p.r + p.speed * dt);
     if (p.enemy && !p.hitShip && Math.abs(Math.hypot(ship.x - p.x, ship.y - p.y) - p.r) <= p.speed * dt + 22) {
       p.hitShip = true;
-      applyShipDamage(p.dmg);
+      if (applyShipDamage(p.dmg)) gameArena.shipHit();
     }
     if (!p.enemy) {
       // Ion Pulse clears every hostile projectile the front reaches.
@@ -1912,12 +2004,14 @@ function loop(now) {
           p.hits.add(idx);
           d.hp -= p.dmg;
           const a = Math.atan2(d.y - p.y, d.x - p.x);
-          d.vx += Math.cos(a) * p.push; d.vy += Math.sin(a) * p.push;
+          // At once, as in the game.
+          d.x = Math.min(W - 40, Math.max(40, d.x + Math.cos(a) * p.push));
+          d.y = Math.min(H - 40, Math.max(40, d.y + Math.sin(a) * p.push));
         }
       });
     }
     if (p.r >= p.maxR) {
-      if (!p.enemy && !p.isEcho && state.ionPower === 10) pendingIonEcho = 0.25;
+      if (!p.enemy && !p.isEcho && pulseNumbers(state, false).echoes) pendingIonEcho = pulseNumbers(state, false).echoDelay;
       pulses.splice(i, 1);
     }
   }
@@ -1927,7 +2021,9 @@ function loop(now) {
   for (let i = enemyProjs.length - 1; i >= 0; i--) {
     const ep = enemyProjs[i];
     if (Math.hypot(ep.x - ship.x, ep.y - ship.y) < 22) {
-      applyShipDamage(ep.dmg);
+      const [kind, skin = null] = document.getElementById('enemyShot').value.split(':');
+      gameArena.enemyShotHit(ep.x, ep.y, Math.atan2(ep.vy, ep.vx), kind, skin);
+      if (applyShipDamage(ep.dmg)) gameArena.shipHit();
       enemyProjs.splice(i, 1);
     }
   }
@@ -1957,18 +2053,13 @@ function loop(now) {
       }
     }
     if (d.hp <= 0) {
+      gameArena.killed(d);
       drones.splice(i, 1);
       const respawn = setTimeout(() => { droneRespawns.delete(respawn); spawnDrone(); }, 1000);
       droneRespawns.add(respawn);
     }
   }
 
-  for (let i = particles.length - 1; i >= 0; i--) {
-    particles[i].x += particles[i].vx * dt;
-    particles[i].y += particles[i].vy * dt;
-    particles[i].life -= dt;
-    if (particles[i].life <= 0) particles.splice(i, 1);
-  }
   for (let i = floaters.length - 1; i >= 0; i--) {
     floaters[i].y -= 26 * dt;
     floaters[i].life -= dt;
@@ -1977,19 +2068,32 @@ function loop(now) {
 
   // RENDER
   beamPreviewDebug.segments.length = 0;
-  ctx.clearRect(0, 0, W, H);
-  ctx.strokeStyle = 'rgba(56, 189, 248, 0.06)';
-  ctx.lineWidth = 1;
-  for (let gx = 0; gx < W; gx += 60) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
-  for (let gy = 0; gy < H; gy += 60) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+  const spriteStyle = ({ '8bit': 'retro', '2d': 'modern', '3d': 'futuristic' })[vStyle];
+  useGameSprites(spriteStyle);
+  // The canvas follows the art on show, which changes when a style has loaded.
+  if (gameArena.grid !== canvasGrid) resize();
+  gameArena.update({
+    time: now / 1000, dt, width: W, height: H,
+    thrust: keys['KeyW'] || keys['ArrowUp'] ? 1 : 0,
+    starPower: document.getElementById('starPower').checked,
+    bots: drones, obstacles: environmentalObstacles,
+    enemy: document.getElementById('droneEnemy').value || null
+  }, ship);
+  const shake = gameArena.shake();
+  const { grid } = gameArena;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.setTransform(1 / grid, 0, 0, 1 / grid, Math.round(shake.x / grid), Math.round(shake.y / grid));
 
   const fireStyle = vStyle === '8bit' ? 'retro' : vStyle === '2d' ? 'modern' : 'futuristic';
   const fireLook = { decal: vStyle === '3d' || decalNone ? null : decalColor, futuristicDesign: document.getElementById('chassisPreset').value, ...readWeaponLoadout() };
   const weapons = drawnWeapons(fireLook, fireStyle);
   const santaFlies = fliesSanta(fireLook, fireStyle);
-  useGameSprites(fireStyle);
   ctx.imageSmoothingEnabled = fireStyle !== 'retro';
-  modernGlow.render(document.getElementById('showCollectables').checked ? drawCollectables(now / 1000, fireStyle === 'modern') : [], { scale: 1, x: 0, y: 0 });
+  const pictureTime = gameArena.pictureTime(now / 1000);
+  gameArena.drawBack();
+  const collectableLights = document.getElementById('showCollectables').checked ? drawCollectables(pictureTime, fireStyle === 'modern') : [];
+  modernGlow.render([...collectableLights, ...gameArena.viewsUnder()], { scale: 1, x: shake.x, y: shake.y });
 
   pulses.forEach(p => {
     if (!p.enemy) {
@@ -2003,50 +2107,13 @@ function loop(now) {
     ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.stroke();
   });
 
-  particles.forEach(pt => {
-    ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
-    ctx.fillStyle = pt.color;
-    ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
-  });
-  ctx.globalAlpha = 1;
-
-  environmentalObstacles.forEach(obstacle => {
-    const live = obstacle.state === 'live';
-    const color = live ? '#fb7185' : obstacle.state === 'telegraph' ? '#fbbf24' : '#94a3b8';
-    ctx.save();
-    ctx.globalAlpha = live ? 0.88 : obstacle.state === 'telegraph' ? 0.48 : 0.24;
-    ctx.strokeStyle = color;
-    ctx.fillStyle = color;
-    ctx.lineWidth = 2;
-    ctx.setLineDash(obstacle.state === 'telegraph' ? [7, 5] : []);
-    if (obstacle.type === 'circle') {
-      ctx.beginPath();
-      ctx.arc(obstacle.x, obstacle.y, obstacle.radius, 0, Math.PI * 2);
-      if (live) ctx.fill(); else ctx.stroke();
-    } else if (obstacle.type === 'rect') {
-      if (live) ctx.fillRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
-      ctx.strokeRect(obstacle.x, obstacle.y, obstacle.width, obstacle.height);
-    } else {
-      const top = obstacle.y - obstacle.height / 2;
-      const leftWidth = Math.max(0, Math.min(W, obstacle.gapX));
-      const rightX = Math.max(0, obstacle.gapX + obstacle.gapWidth);
-      const rightWidth = Math.max(0, W - rightX);
-      ctx.fillRect(0, top, leftWidth, obstacle.height);
-      ctx.strokeRect(0, top, leftWidth, obstacle.height);
-      ctx.fillRect(rightX, top, rightWidth, obstacle.height);
-      ctx.strokeRect(rightX, top, rightWidth, obstacle.height);
-    }
-    ctx.restore();
-  });
-
+  const beamStrokes = [];
   if (ship.beamOn) {
-    const hullSize = 86 + presentationById.hull.variation * 2.2;
-    const maxReach = 150 + state.beamReach * 48;
-    const reachSpeed = 600 + ((state.beamSpeed - 1) / 9) * 2400;
-    const reach = Math.min(maxReach, reachSpeed * ship.beamTimer);
-    const width = 1.5 + state.beamWidth * 1.1;
-    const dps = (35 + state.beamDmg * 28) * dt;
-    const dualBeam = state.beamDmg >= 8;
+    const hullSize = SHIP_SIZE;
+    const beam = beamNumbers(state);
+    const reach = Math.min(beam.range, beam.reachSpeed * ship.beamTimer);
+    const { width, dual: dualBeam } = beam;
+    const dps = beam.damagePerSecond * dt;
     const mounts = dualBeam ? activeMountTable.modules.wingTipLasers : activeMountTable.modules.noseEmitter;
     sweepLook ??= Math.floor(Math.random() * weapons.beams.length);
     mounts.forEach((mount, index) => {
@@ -2108,11 +2175,13 @@ function loop(now) {
       beamPreviewDebug.segments.push({ from: { ...from }, to: { ...clippedTo }, blocker: firstDrone !== null ? 'drone' : firstObstacle?.type ?? null });
       const beamLook = weapons.beams[((dualBeam ? 0 : sweepLook) + index) % weapons.beams.length];
       const beamSegment = { from, to: clippedTo, width };
-      if (fireStyle !== 'futuristic' || !drawPlayerBeamArt(ctx, fireSprites, beamLook.effect, beamSegment, state.beamDmg)) {
+      if (fireStyle === 'modern') beamStrokes.push(...playerBeamStrokes(beamSegment, beamLook.colour));
+      else if (fireStyle !== 'futuristic' || !drawPlayerBeamArt(ctx, fireSprites, beamLook.effect, beamSegment, state.beamDmg)) {
         drawSharedBeamSegment(ctx, beamSegment, beamLook.colour, fireStyle);
       }
     });
   } else sweepLook = null;
+  modernBeams.render(beamStrokes, { scale: 1, x: shake.x, y: shake.y });
 
   projectiles.forEach(p => {
     const shot = { pos: { x: p.x, y: p.y }, vel: { x: p.vx, y: p.vy } };
@@ -2120,7 +2189,7 @@ function loop(now) {
     if (fireStyle === 'modern' && weapons.blaster.effect === 'present' && drawGift(ctx, fireSprites, shot.pos)) return;
     const icon = { ...shot.pos, radius: SHOT_BODY, heading: Math.atan2(p.vy, p.vx) };
     if (drawProjectileIcon(ctx, gameSprites, 'shot-player', icon, weapons.blaster.colour ?? WEAPON_COLOUR.blaster)) return;
-    drawSharedPlayerShot(ctx, shot, weapons.blaster.colour, fireStyle, 48);
+    drawSharedPlayerShot(ctx, shot, weapons.blaster.colour, fireStyle, SHIP_SIZE);
   });
 
   const [shotKind, shotSkin = null] = document.getElementById('enemyShot').value.split(':');
@@ -2135,21 +2204,21 @@ function loop(now) {
     ctx.beginPath(); ctx.arc(ep.x, ep.y, flight.radius, 0, Math.PI * 2); ctx.fill();
   });
 
+  // The game shows no health of single enemies; the bar is a tool of the sandbox.
   drones.forEach(d => {
-    if (d.beam) {
-      ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(ship.x, ship.y); ctx.stroke();
-    }
-    ctx.save();
-    ctx.translate(d.x, d.y);
-    ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.arc(0, 0, d.r, 0, Math.PI * 2); ctx.stroke();
     ctx.fillStyle = '#f43f5e';
-    ctx.fillRect(-20, -d.r - 10, 40 * Math.max(0, d.hp / d.maxHp), 4);
-    ctx.restore();
+    ctx.fillRect(d.x - 20, d.y - d.r - 14, 40 * Math.max(0, d.hp / d.maxHp), 4);
   });
 
   // PLAYER SHIP RENDERING
+  const thrust = keys['KeyW'] || keys['ArrowUp'] ? 1 : 0;
+  const braking = keys['KeyS'] || keys['ArrowDown'] ? 1 : 0;
+  const paintFrame = { ctx, time: pictureTime, reducedMotion: false };
+  const shipLight = { x: ship.x, y: ship.y };
+  gameArena.drawBehindShip();
+  // The pictures of Retro and Modern have flames of their own.
+  if (fireStyle === 'futuristic') drawNozzle(paintFrame, shipLight, ship.angle, thrust, SHIP_SIZE);
+  if (fireStyle !== 'modern') drawBrakeJets(paintFrame, shipLight, ship.angle, braking, SHIP_SIZE);
   const bucketKey = getActiveBucketKey();
   const bucket = sheetCache[bucketKey];
   const activeSheet = bucket.top;
@@ -2175,7 +2244,7 @@ function loop(now) {
     const deg = (ship.angle * 180) / Math.PI + 90;
     const bankScale = 1 - Math.abs(ship.bank) * 0.16;
     svgRig.style.transform = `translate(-50%, -50%) rotate(${deg}deg) scaleX(${bankScale})`;
-    const rigSize = `${(86 + presentationById.hull.variation * 2.2) * MODERN_SHIP_SPAN}px`;
+    const rigSize = `${SHIP_SIZE * MODERN_SHIP_SPAN}px`;
     svgRig.style.width = rigSize;
     svgRig.style.height = rigSize;
     // The same picture as PlayerPainter's, with the seasonal Santa hull.
@@ -2196,13 +2265,17 @@ function loop(now) {
       const bankX = 1 - Math.abs(ship.bank) * 0.2;
       ctx.scale(bankX, 1);
       const picture = retroShips.get(shipPresentation, drawnLook, false, activeMountTable);
-      const span = (86 + presentationById.hull.variation * 2.2) * MODERN_SHIP_SPAN;
+      const span = SHIP_SIZE * MODERN_SHIP_SPAN;
       // The art points up; the canvas has the nose of the ship on +y.
       ctx.rotate(Math.PI);
       ctx.imageSmoothingEnabled = false;
       if (picture !== null) ctx.drawImage(picture, -span / 2, -span / 2, span, span);
+      else {
+        ctx.rotate(-Math.PI / 2);
+        drawShipParts(ctx, gameSprites, shipPresentation, hullColor, activeMountTable, SHIP_SIZE);
+      }
     } else if (useSpriteSheet) {
-      const hullSize = 86 + presentationById.hull.variation * 2.2;
+      const hullSize = SHIP_SIZE;
       // Place Futuristic layers from the same configured mounts as production.
       // The canvas is rotated by -PI/2 above, so ship-space anchors map to
       // (-y, x), matching PlayerPainter's sheet offsets.
@@ -2253,20 +2326,9 @@ function loop(now) {
         }
       }
     } else {
-      // Clean fallback silhouette when no sheet is loaded for this preset yet
-      const bankX = 1 - Math.abs(ship.bank) * 0.2;
-      ctx.scale(bankX, 1);
-      ctx.fillStyle = hullColor;
-      ctx.strokeStyle = decalColor;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, -32);
-      ctx.lineTo(26, 22);
-      ctx.lineTo(0, 14);
-      ctx.lineTo(-26, 22);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
+      // Until the sheet is loaded, the parts one by one, as in the game.
+      ctx.rotate(Math.PI / 2);
+      drawShipParts(ctx, gameSprites, shipPresentation, PREPARED_SHIP_HULL, activeMountTable, SHIP_SIZE);
     }
 
     if (showCross) {
@@ -2282,7 +2344,7 @@ function loop(now) {
   if (vStyle === '8bit' || vStyle === '2d') {
     cssShield.style.display = 'none';
     if (ship.shieldOn && vStyle === '8bit') {
-      const shipSize = 86 + presentationById.hull.variation * 2.2;
+      const shipSize = SHIP_SIZE;
       const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
       drawShipShield(
         { ctx, time: now / 1000, reducedMotion: false },
@@ -2296,25 +2358,25 @@ function loop(now) {
     }
   }
 
-  const modernSize = 86 + presentationById.hull.variation * 2.2;
   modernEffects.render(vStyle !== '2d' ? [] : [
-    ...brakeViews(ship, ship.angle, keys['KeyS'] || keys['ArrowDown'] ? 1 : 0, modernSize, now / 1000),
+    ...brakeViews(ship, ship.angle, braking, SHIP_SIZE, now / 1000),
     ...(ship.shieldOn ? shieldViews(
       ship,
-      gameConfig.powerups.shield.radius * (modernSize / gameConfig.player.size),
+      gameConfig.powerups.shield.radius * (SHIP_SIZE / gameConfig.player.size),
       presentationById.shield.tint,
       presentationById.shield.variation,
       ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0,
       1,
       now / 1000
-    ) : [])
-  ], { scale: 1, x: 0, y: 0 });
+    ) : []),
+    ...gameArena.viewsOver()
+  ], { scale: 1, x: shake.x, y: shake.y });
 
   // Match production's canvas shield painter when the Futuristic sheet
   // has no shield layer; do not use a separate CSS approximation.
   if (vStyle === '3d' && ship.shieldOn && (!useSpriteSheet || shieldSrc === 'css')) {
     const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
-    const hullSize = 86 + presentationById.hull.variation * 2.2;
+    const hullSize = SHIP_SIZE;
     const shieldRadius = gameConfig.powerups.shield.radius * (hullSize / gameConfig.player.size);
     cssShield.style.display = 'none';
     drawShipShield(
@@ -2330,6 +2392,7 @@ function loop(now) {
     cssShield.style.display = 'none';
   }
 
+  gameArena.drawFront();
   floaters.forEach(f => {
     ctx.globalAlpha = Math.max(0, f.life);
     ctx.fillStyle = f.col;
@@ -2338,6 +2401,7 @@ function loop(now) {
   });
   ctx.globalAlpha = 1;
 
+  showGameStage(styleId, now / 1000);
   const spd = Math.hypot(ship.vx, ship.vy);
   telem.textContent = `Preset: ${bucketKey.toUpperCase()} | Sheet: ${activeSheet ? activeSheet.name : 'NO MATCHING PRESET ASSET'} | View: TOP-DOWN | Vel: ${Math.round(spd)} u/s`;
   requestAnimationFrame(loop);

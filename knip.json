@@ -5,6 +5,7 @@
     "js/modules/audio/music/tick-worker.ts",
     "server/leaderboard/src/worker.ts",
     "scripts/*.ts",
+    "sandbox/*.ts",
     "tests/**/*.test.ts",
     "server/leaderboard/test/**/*.test.ts"
   ],
@@ -13,6 +14,7 @@
     "shared/**/*.ts",
     "tooling/**/*.ts",
     "scripts/**/*.ts",
+    "sandbox/*.ts",
     "server/leaderboard/src/**/*.ts",
     "server/leaderboard/test/**/*.ts",
     "tests/**/*.ts"

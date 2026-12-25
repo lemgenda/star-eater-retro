@@ -1,7 +1,8 @@
 # Completion Report
 
 The state of the project on the way to a production release: milestones,
-evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.68.0.
+evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.68.0;
+Sections 1 and 2 on 2026-12-25 at v0.76.0.
 
 This report sums up. The open work itself is listed in
 `docs/implementation-plan.md`, and the style contract is in
@@ -14,7 +15,7 @@ support one.
 
 | Item                      | State       | What is still missing             |
 | ------------------------- | ----------- | --------------------------------- |
-| A1 Style audit            | In progress | See Section 2                     |
+| A1 Style audit            | Closed      | See Section 2                     |
 | A2 Visibility and colours | Not closed  | Visual review, after A1           |
 | A3 Animation and loading  | Not closed  | Visual review, after A1           |
 | A4 Weapon art, placement  | Not closed  | Visual review, after A1           |
@@ -26,22 +27,54 @@ support one.
 ## 2. A1 by style
 
 - **Retro:** the game meets the contract in code; since v0.60.0 collectables and
-  projectiles are pixel bitmaps; v0.63.0 paints the whole HUD in pixels. Open:
-  the sandbox telemetry is a DOM overlay.
+  projectiles are pixel bitmaps; v0.63.0 paints the whole HUD in pixels.
 - **Modern:** v0.60.0 gives projectiles and collectables SVG icons, drawn into
   the canvas, and v0.63.0 rebuilds the HUD in SVG and CSS. Since v0.68.0
   collectables, enemies, bosses and wrecks are SVG pictures in the page, and
   since v0.69.0 shots and beams too. v0.70.0 draws the ship as SVG, v0.71.0 the
-  explosions and v0.72.0 the glows and badges as solid shapes. Open: the owner's
-  review of their look.
+  explosions and v0.72.0 the glows and badges as solid shapes. The owner accepted
+  their look on 2026-12-25.
 - **Futuristic:** v0.55.0 adds the prepared-image HUD and dialogs, 23
   collectables and four boss projectiles; v0.56.0 adds explosions; v0.57.0 adds
   animated projectiles with hits and enemy beams, and repairs 127 images;
   v0.58.0 adds icon buttons and the dialog frame with its close button; v0.59.0
   adds the player's shots, beams and ion bursts; v0.61.0 rebuilds the campaign
   HUD as the owner marked it, and v0.62.0 the Endless HUD with missions; v0.66.0
-  draws the boss attacks with their prepared art. Open: a matching sandbox HUD.
-- **All styles:** the state matrix of game against sandbox is not complete.
+  draws the boss attacks with their prepared art.
+
+### Game against sandbox
+
+Since v0.76.0 the sandbox shows the game's own HUD, background, enemies, beams,
+hazards, explosions, exhaust and score popups, and takes its weapon numbers from
+`data/arsenal.json`. Compared on 2026-12-25 from pictures of both, side by side.
+"Same" means that the two look the same in the pictures. "Code" means that both
+call the same painter, without a picture of that moment.
+
+| State                       | Retro | Modern | Futuristic |
+| --------------------------- | ----- | ------ | ---------- |
+| Start, HUD of the campaign  | Same  | Same   | Same       |
+| HUD of Survival             | Same  | Same   | Same       |
+| Progress of the ship        | Same  | Same   | Same       |
+| Movement and thrust         | Same  | Same   | Same       |
+| Reverse thrust              | Same  | Same   | Same       |
+| Shield                      | Same  | Same   | Same       |
+| Shots of the player         | Same  | Same   | Same       |
+| Beam of the player          | Same  | Same   | Same       |
+| Ion Pulse                   | Same  | Same   | Same       |
+| Star Power                  | Same  | Same   | Same       |
+| Shots and beams of enemies  | Same  | Same   | Same       |
+| Explosion and hit           | Same  | Same   | Same       |
+| Style change                | Same  | Same   | Same       |
+| Ship until its art is ready | Code  | None   | Same       |
+
+"None": the sandbox builds the Modern ship at once, so it has no such moment.
+The comparison found one fault of the game itself, fixed in v0.76.0: the shield
+could not be seen until the picture of a Futuristic ship was loaded.
+
+On purpose the sandbox is not a game: it has no bosses, afterimages of Star Power
+or sounds, its bots drift and show a health bar, and one of their attacks, the
+pulse, does not exist in the game. Modern enemies and shots are drawn on its
+canvas, as in the game until the page layer is loaded.
 
 ## 3. Validation evidence for v0.68.0
 

@@ -248,7 +248,8 @@ modules:
 - Presentation: Ship mount locations
   - Main implementation: `js/modules/render/ship-mounts.ts`
 - Presentation: Shield, aura and afterimages
-  - Main implementation: `js/modules/render/player-painter.ts`
+  - Main implementation: `js/modules/render/player-painter.ts`,
+    `ship-light-painter.ts`
 - Presentation: Exhaust flame
   - Main implementation: `js/modules/render/exhaust.ts`
 - Presentation: Explosions, bursts, screen shake and pickup flight

@@ -1,0 +1,40 @@
+import { describe, expect, it } from 'vitest';
+import { ionPulseStats } from '../../js/modules/powerups/power-stats.ts';
+import { beamStats, blasterStats, wingBeamStats } from '../../js/modules/weapons/weapon-stats.ts';
+import type { World } from '../../js/modules/world/types.ts';
+import { beamNumbers, blasterNumbers, pulseNumbers } from '../../sandbox/weapon-numbers.ts';
+import { SLIDERS } from '../helpers/sandbox.ts';
+import { config, newWorld } from '../helpers/world.ts';
+
+/** A Survival world with every counter far beyond its last milestone, or untouched. */
+function survival(uses: number): World {
+  const world = newWorld({ mode: 'endless' });
+  Object.assign(world.run.mastery.counters, { blasterShots: uses, beamEnergy: uses, ionPulses: uses });
+  return world;
+}
+
+describe('weapon numbers of the sandbox', () => {
+  it.each([['start', 0], ['best', 1e9]] as const)('are those of the game at the %s step', (step, uses) => {
+    const world = survival(uses);
+    const sliders = SLIDERS[step];
+    const shot = blasterStats(world);
+    expect(blasterNumbers(sliders)).toMatchObject({ speed: shot.bulletSpeed, range: shot.range, damage: shot.damage, interval: shot.fireInterval });
+    const { width, range, reachSpeed, damagePerSecond } = uses === 0 ? beamStats(world) : wingBeamStats(world);
+    expect(beamNumbers(sliders)).toEqual({ width, range, reachSpeed, damagePerSecond, dual: uses > 0 });
+    const pulse = ionPulseStats(world);
+    const shown = pulseNumbers(sliders, false);
+    expect(shown.damage).toBe(pulse.damage);
+    expect(shown.push).toBeCloseTo(pulse.push);
+    expect(shown.radius / shown.speed).toBeCloseTo(pulse.expandTime);
+  });
+
+  it('puts a middle step where its rank begins', () => {
+    const { milestone } = config().arsenal.noseBeam.stats.width;
+    expect(beamNumbers(SLIDERS.middle).width).toBeCloseTo(beamStats(survival(milestone / 2)).width);
+  });
+
+  it('adds the barrels at the ranks of the game', () => {
+    const at = (projDmg: number) => blasterNumbers({ ...SLIDERS.start, projDmg });
+    expect([at(2).wings, at(3).wings, at(9).thirdNose, at(10).thirdNose]).toEqual([false, true, false, true]);
+  });
+});

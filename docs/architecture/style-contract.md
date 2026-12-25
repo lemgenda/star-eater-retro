@@ -118,7 +118,9 @@ selection, tint, animation, or shield state.
   ship, and `retroHull()` only until the picture is ready; Futuristic uses
   `PlayerPainter` and top-down sheets.
 - Player Ion Pulse, projectile tracer and beam-segment rendering have shared
-  production/sandbox helpers. This does not imply enemy-effect parity.
+  production/sandbox helpers. Since v0.76.0 enemies, their beams, hazards,
+  explosions, exhaust, HUD and background in the sandbox come from the game's
+  modules too (`sandbox/game-arena.ts`, `sandbox/game-stage.ts`).
 
 ## 5. Invariants
 

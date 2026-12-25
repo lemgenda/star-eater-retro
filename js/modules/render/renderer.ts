@@ -32,6 +32,7 @@ import { OverlayPresenter } from './overlay-presenter.ts';
 import { PlayerPresenter } from './player-presenter.ts';
 import { RetroHudLayer } from './retro-hud-layer.ts';
 import type { DrawFrame, Presenter } from './presenter.ts';
+import { PREPARED_SHIP_HULL } from './ship-parts-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
 /** A second canvas right behind `canvas`, of the same size and place. */
@@ -94,7 +95,7 @@ export class Renderer {
     }
     const renderLook = (): ShipLook => {
       const current = look();
-      return sprites.style === 'futuristic' ? { ...current, hull: '#e8edf2', decal: null } : current;
+      return sprites.style === 'futuristic' ? { ...current, hull: PREPARED_SHIP_HULL, decal: null } : current;
     };
     this.#look = look;
     this.#under = underCanvas(canvas);
