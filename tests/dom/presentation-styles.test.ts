@@ -187,6 +187,41 @@ describe('art that did not load', () => {
   });
 });
 
+describe('a change of style', () => {
+  it('keeps the old art on show until all of the new art is there', async () => {
+    const waiting: (() => void)[] = [];
+    let slow = false;
+    class SlowImage {
+      readonly naturalWidth = 10;
+      readonly naturalHeight = 10;
+      decoding = 'auto';
+      src = '';
+      decode(): Promise<void> {
+        return slow ? new Promise((resolve) => { waiting.push(resolve); }) : Promise.resolve();
+      }
+    }
+    vi.stubGlobal('Image', SlowImage);
+    installCanvas();
+    const sprites = new SpriteCache(new AssetRegistry(
+      { 'design/base.svg': 'base-url' },
+      { futuristic: () => Promise.resolve(new Map([['boss', 'boss-url']])) },
+    ));
+    await sprites.load('retro');
+    slow = true;
+    const change = sprites.load('futuristic');
+    await vi.waitFor(() => { expect(waiting).toHaveLength(2); });
+    waiting[0]?.();
+    expect(sprites.style).toBe('retro');
+    expect(sprites.image('base')).not.toBeNull();
+    expect(sprites.image('boss')).toBeNull();
+    waiting[1]?.();
+    await change;
+    expect(sprites.style).toBe('futuristic');
+    expect(sprites.image('base')).not.toBeNull();
+    expect(sprites.image('boss')).not.toBeNull();
+  });
+});
+
 describe('style independence', () => {
   it('renders the same world with every style and ship design and leaves the world as it was', async () => {
     for (const style of VISUAL_STYLE_IDS) {

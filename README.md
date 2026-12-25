@@ -36,6 +36,53 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.76.6] - 2026-12-25
+
+#### Features & Architecture (v0.76.6)
+
+- **[FEAT] Files Stay in the Cache Longer** (`vite.config.ts`,
+  `deploy/htaccess`)
+  - **Mechanism**: `zod`, a third of the game script, is a file of its own that
+    a new version of the game does not change. Sounds are kept for a year instead
+    of an hour; their names carry a hash.
+  - **Control Planes**: none for players; repeat visits load less.
+  - **Invariants & Config**: `codeSplitting` group `zod`. With accounts the main
+    script is 422 kB instead of 536 kB, under the size at which the build warns.
+  - **Status**: Active; the sounds with the next deployment.
+
+#### Bug Fixes & Pathologies (v0.76.6)
+
+- **[PATHOLOGY-NEW] A White Ship at the Start in Futuristic**
+  - **Symptom**: for up to about a second and a half after a start or a change of
+    style, a plain white ship flew among plain discs.
+  - **Root Cause**: a change of style threw the old art away before the new art
+    had arrived, and the sheet of the ship was asked for only when it was drawn.
+  - **Remediation**: `SpriteCache.load` swaps the art when all of it is there, and
+    `StylePresenter` waits for `Renderer.prepare`, which loads the ship. The
+    weapon effects are asked for as soon as the style is on show.
+  - **Verification**: `tests/dom/presentation-styles.test.ts`,
+    `tests/unit/style-access.test.ts`, `tests/dom/futuristic-ship-sheets.test.ts`
+    and pictures of a start at 10 Mbit/s before and after.
+- **[PATHOLOGY-NEW] Empty Boxes in the HUD After a Lost Connection**
+  - **Symptom**: buttons and dials that failed to load stayed broken for the rest
+    of the run, while ships and enemies came back.
+  - **Root Cause**: only the art on the canvas was asked for again.
+  - **Remediation**: `ui/image-retry.ts` asks for every picture of the page again,
+    with the waits of `RetryWait`.
+  - **Verification**: `tests/dom/image-retry.test.ts` and a start with every
+    picture blocked for a while.
+
+#### System Boundaries (v0.76.6)
+
+- **[BOUNDARY] Frames From the Stylesheet Are Not Asked For Again**
+  - **Limitation**: HUD frames that failed to load come back only with the page.
+  - **Enforcement**: the browser decides when to load them; the numbers in them
+    are text and stay readable.
+- **[BOUNDARY] The Style Before Stays While a Style Loads**
+  - **Limitation**: on a slow connection a run can begin in Retro and change to
+    the chosen style once it is ready.
+  - **Enforcement**: waiting would hold up the start; no style shows holes.
+
 ### [v0.76.5] - 2026-12-25
 
 #### Features & Architecture (v0.76.5)

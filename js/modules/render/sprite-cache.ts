@@ -22,9 +22,24 @@ const isPixelArt = (name: string): name is keyof typeof RETRO_COLLECTABLES => Ob
 /** Every logical sprite id of the base art. */
 export const spriteNames = (): readonly string[] => assetRegistry.ids();
 
+/** The decoded image at `url`; null, and logged, when it cannot be loaded. */
+async function decoded(name: string, url: string, style: VisualStyleId): Promise<HTMLImageElement | null> {
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = url;
+  try {
+    await img.decode();
+    return img;
+  } catch (error) {
+    if (!(error instanceof DOMException)) throw error;
+    logger.warning('sprite.loadFailed', { name, style, ...errorContext(error) });
+    return null;
+  }
+}
+
 export class SpriteCache {
   readonly #registry: AssetRegistry;
-  readonly #images = new Map<string, HTMLImageElement>();
+  #images = new Map<string, HTMLImageElement>();
   readonly #tinted = new Map<string, HTMLCanvasElement>();
   /** Pixel bitmaps by their rows, then by colour. */
   readonly #pixels = new WeakMap<readonly string[], Map<string, HTMLCanvasElement>>();
@@ -45,37 +60,48 @@ export class SpriteCache {
     return this.#style;
   }
 
-  /** Loads `style`'s art (falling back to the base art per sprite) and drops the old rasters. */
+  /**
+   * Loads `style`'s art (falling back to the base art per sprite). The art on
+   * show stays until all of it has arrived or failed, so a change of style never
+   * shows a hole; what failed is asked for again when it is drawn.
+   */
   async load(style: VisualStyleId = DEFAULT_VISUAL_STYLE): Promise<void> {
     const urls = await this.#registry.resolve(style);
     const own = await this.#registry.own(style);
-    this.#images.clear();
+    const waiting = new Map(await this.#registry.choices(style));
+    const images = new Map<string, HTMLImageElement>();
+    const failed: string[] = [];
+    await Promise.all([...urls].map(async ([name, url]) => {
+      const img = await decoded(name, url, style);
+      if (img !== null) {
+        images.set(name, img);
+        return;
+      }
+      failed.push(name);
+      waiting.set(name, url);
+    }));
+    this.#images = images;
     this.#tinted.clear();
     this.#retry.clear();
+    for (const name of failed) this.#retry.failed(name);
     this.#style = style;
     this.#shaded = new Set(own.keys());
-    this.#waiting = new Map(await this.#registry.choices(style));
-    await Promise.all([...urls].map(([name, url]) => this.#fetch(name, url)));
+    this.#waiting = waiting;
   }
 
+  /** Fetches one waiting sprite of the style on show. */
   async #fetch(name: string, url: string): Promise<void> {
-    const style = this.#style;
-    const img = new Image();
-    img.decoding = 'async';
-    img.src = url;
-    try {
-      await img.decode();
-      if (style !== this.#style) return;
-      this.#images.set(name, img);
+    const images = this.#images;
+    const img = await decoded(name, url, this.#style);
+    // Another style may have come meanwhile, with images of its own.
+    if (images !== this.#images) return;
+    if (img !== null) {
+      images.set(name, img);
       this.#retry.succeeded(name);
-    } catch (error) {
-      if (!(error instanceof DOMException)) throw error;
-      if (style === this.#style) {
-        this.#retry.failed(name);
-        this.#waiting.set(name, url);
-      }
-      logger.warning('sprite.loadFailed', { name, style, ...errorContext(error) });
+      return;
     }
+    this.#retry.failed(name);
+    this.#waiting.set(name, url);
   }
 
   /** The decoded image itself, for art drawn frame by frame; null while it is not loaded. Asking for one that waits starts loading it. */

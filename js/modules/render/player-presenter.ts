@@ -3,6 +3,7 @@
  * flame, its layers and the shield (`player-painter.ts`). In Modern the
  * ring belongs to the SVG layer (`modern-effects-layer.ts`).
  */
+import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 import { drawnWeapons, type ShipLook } from '../accounts/ship-look.ts';
 import type { World } from '../world/types.ts';
 import { Exhaust, type ExhaustSource } from './exhaust.ts';
@@ -47,6 +48,11 @@ export class PlayerPresenter implements Presenter {
   /** The sparks behind the ship. */
   get exhaust(): Exhaust {
     return this.#exhaust;
+  }
+
+  /** Loads the pictures of the ship in `style` before it is drawn. */
+  prepare(style: VisualStyleId): Promise<void> {
+    return this.#painter.prepare(style);
   }
 
   reset(): void {

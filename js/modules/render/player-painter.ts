@@ -8,7 +8,7 @@
  * Futuristic draws the selected WebP sprite-sheet design. Flicker warnings
  * near expiry stay at 2 Hz, under the three-flashes limit.
  */
-import { pixelGridOf } from '../../../shared/visual-styles.ts';
+import { pixelGridOf, type VisualStyleId } from '../../../shared/visual-styles.ts';
 import { MODERN_SHIP_SPAN } from '../../../shared/modern-ship-span.ts';
 import { isSantaShipAvailable } from '../../../shared/seasonal-ships.ts';
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
@@ -90,6 +90,15 @@ export class PlayerPainter {
 
   reset(): void {
     this.#trail.length = 0;
+  }
+
+  /** Loads the pictures of the ship in `style` before it is drawn; a failure is logged and drawing asks for them again. */
+  async prepare(style: VisualStyleId): Promise<void> {
+    if (style === 'futuristic') await this.#futuristicSheets.prepare(flownDesign(this.#look()));
+    else if (!this.#askedDrawnShips) {
+      this.#askedDrawnShips = true;
+      await this.#loadDrawnShips();
+    }
   }
 
   draw(f: PaintFrame, world: World, p: Vec2, blinking: boolean): void {

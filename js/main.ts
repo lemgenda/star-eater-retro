@@ -174,7 +174,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       saveSettings(storage, settings);
     },
     saveProfile: (style) => accountBar?.saveProfile({ visualStyle: style }) ?? Promise.resolve(),
+    prepare: (style) => renderer.prepare(style),
     shown: (style) => {
+      renderer.requestWeapons();
       audio.setChipSounds(CHIP_SOUND_STYLES.includes(style));
     },
   });

@@ -2,7 +2,7 @@
 
 The state of the project on the way to a production release: milestones,
 evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.68.0;
-Sections 1 and 2 on 2026-12-25 at v0.76.5.
+Sections 1, 2 and 2.1 on 2026-12-25 at v0.76.6.
 
 This report sums up. The open work itself is listed in
 `docs/implementation-plan.md`, and the style contract is in
@@ -16,13 +16,13 @@ support one.
 | Item                      | State       | What is still missing             |
 | ------------------------- | ----------- | --------------------------------- |
 | A1 Style audit            | Closed      | See Section 2                     |
-| A2 Visibility and colours | Checked     | Owner's review of the look (A7)   |
-| A3 Animation and loading  | Checked     | Owner's review of the look (A7)   |
-| A4 Weapon art, placement  | Checked     | Owner's review of the look (A7)   |
-| A5 Beam origins           | Checked     | Owner's review of the look (A7)   |
-| A6 Rank-10 sweep          | Checked     | Owner's review of the look (A7)   |
-| A7 Review of the game     | Not started | Owner review of game and sandbox  |
-| A8 Deployed loading       | Not closed  | Load and cache tests, new release |
+| A2 Visibility and colours | Closed      | Look approved on 2026-12-25       |
+| A3 Animation and loading  | Closed      | Look approved on 2026-12-25       |
+| A4 Weapon art, placement  | Closed      | Look approved on 2026-12-25       |
+| A5 Beam origins           | Closed      | Look approved on 2026-12-25       |
+| A6 Rank-10 sweep          | Closed      | Look approved on 2026-12-25       |
+| A7 Review of the game     | Approved    | Owner's look at the sandbox       |
+| A8 Deployed loading       | Checked     | Sound cache, seen after deploy    |
 
 ## 2. A1 by style
 
@@ -180,6 +180,33 @@ error or failed request. The console and the network were clean in every case.
 - **For the owner:** the scenes in the windows "Game over" and "The End" show the
   old plain ship in all styles, not the ship of the player.
 
+### 2.1 Loading and cache (A8)
+
+Measured on 2026-12-25 on the live site, signed out, in a desktop window.
+
+| Visit  | Page loaded | Title ready | Files from the network | Data   |
+| ------ | ----------- | ----------- | ---------------------- | ------ |
+| First  | 2.1 s       | 2.4 s       | 99 of 100              | 871 kB |
+| Second | 0.5 s       | 1.4 s       | 12 of 105              | 340 kB |
+| Third  | 0.4 s       | 1.3 s       | 5 of 96                | 107 kB |
+
+The new files of a later visit are background pictures, picked at random.
+
+- **Cache:** the page itself is never kept, scripts and styles for a month,
+  pictures and fonts for a year. Sounds were kept for an hour; v0.76.6 asks for
+  a year. To be seen on the site after the next deployment.
+- **Start in Futuristic:** at 10 Mbit/s with a local server the style was ready
+  after 10.0 s at v0.76.5 and 8.9 s now, one run each. The plain white ship at
+  the start is gone. Until the style is ready the game shows the style before it.
+- **Files that fail:** with every picture blocked during a start, the ship,
+  enemies, collectables, buttons and dials came back within five seconds of the
+  end of the fault. A lost script shows "The game data failed to load", and a
+  reload works.
+- **Not covered:** frames of the HUD that come from the stylesheet stay away
+  until the page is loaded again; the browser decides that. The numbers stay readable.
+- **New builds:** the host fetched the last two builds by itself; they were live
+  71 and 91 seconds after they were made.
+
 ## 3. Validation evidence for v0.68.0
 
 Run on 2026-12-24 on Windows, gate by gate and not as one `validate:all`
@@ -200,7 +227,8 @@ command.
   (86 s alone), and in one the browser gate had two boss fights at 3 frames a
   second. Each passed when run by itself; the results above are from those runs.
 - **Bundle size:** the main script is 498 kB; with accounts it is 541 kB, so
-  that build shows Vite's size notice. Modern's objects and the staff tools are
+  that build shows Vite's size notice. Since v0.76.6 it is 422 kB with accounts,
+  and the notice is gone. Modern's objects and the staff tools are
   loaded on demand.
 - **Visual review by the agent:** Futuristic HUD, dialogs and gameplay at 1280,
   768, 390 and 320 px, with Modern and Retro checked for side effects. Touch
@@ -241,7 +269,7 @@ the 580 files above.
 - [ ] A1 to A8 closed with their evidence.
 - [ ] Owner decisions of Section 5 recorded.
 - [ ] Every gate green on the final commit, locally and in CI.
-- [ ] Owner approves the visual review of all three styles.
+- [x] Owner approves the visual review of all three styles (2026-12-25).
 - [ ] Owner merges and approves the deployment.
 - [ ] After the deployment: public files, scores, sign-in and saved style
       checked on the live site.

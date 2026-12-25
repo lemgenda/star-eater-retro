@@ -59,6 +59,9 @@ export default defineConfig(({ mode }) => ({
         chunkFileNames: 'js/modules/[name]-[hash].js',
         assetFileNames: ({ names }) =>
           `${assetDir(names[0] ?? '')}/[name]-[hash][extname]`,
+        // A third of the game script, and it hardly ever changes: as its own file it
+        // stays in the browser's cache when a new version of the game comes out.
+        codeSplitting: { groups: [{ name: 'zod', test: /node_modules[\\/]zod[\\/]/ }] },
       },
     },
   },

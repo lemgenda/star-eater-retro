@@ -153,6 +153,26 @@ describe('StylePresenter', () => {
     expect(r.loads).toEqual(['retro']);
   });
 
+  it('shows a style only when the ship of the player is ready for it too', async () => {
+    let ready = (): void => undefined;
+    const root = { dataset: {} as Record<string, string> };
+    const styles = new StylePresenter({
+      sprites: { style: 'retro', load: () => Promise.resolve() },
+      root: root as unknown as HTMLElement,
+      device: () => 'futuristic',
+      saveDevice: () => undefined,
+      saveProfile: () => Promise.resolve(),
+      prepare: () => new Promise((resolve) => { ready = resolve; }),
+    });
+    const shown = styles.account('ace', true);
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(root.dataset['style']).toBeUndefined();
+    ready();
+    await shown;
+    expect(root.dataset['style']).toBe('futuristic');
+  });
+
   it('stores a chosen style on the device and in the profile, and refuses one above the tier', async () => {
     const r = rig('retro');
     await r.styles.account('pilot', true);

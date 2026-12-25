@@ -101,10 +101,12 @@ export class FuturisticShipSheets {
   /** Starts loading a sheet unless it is there, on its way or waiting after a failure. Safe to call each frame. */
   request(design: FuturisticShipDesign): void {
     if (this.#loaded.has(design) || this.#pending.has(design) || !this.#retry.ready(design)) return;
-    detach(this.#requested(design), 'ship.futuristicSheetRejected');
+    detach(this.prepare(design), 'ship.futuristicSheetRejected');
   }
 
-  async #requested(design: FuturisticShipDesign): Promise<void> {
+  /** Loads a sheet before it is drawn. A failure is logged, and `request` asks for the sheet again. */
+  async prepare(design: FuturisticShipDesign): Promise<void> {
+    if (this.#loaded.has(design)) return;
     try {
       await this.load(design);
       this.#retry.succeeded(design);

@@ -32,6 +32,11 @@ export class RetryWait {
     return failure === undefined || this.#now() >= failure.until;
   }
 
+  /** Milliseconds until `key` may be asked for again; 0 when it may be now. */
+  remaining(key: string): number {
+    return Math.max(0, (this.#failures.get(key)?.until ?? 0) - this.#now());
+  }
+
   clear(): void {
     this.#failures.clear();
   }
