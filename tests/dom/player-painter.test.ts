@@ -115,8 +115,8 @@ describe('PlayerPainter Retro ship', () => {
       draw();
       expect(drawn).toHaveLength(1);
       const [ship, x, y, width, height] = drawn[0] ?? [];
-      expect(ship instanceof HTMLCanvasElement && ship.width).toBe(44);
-      expect([x, y, width, height]).toEqual([-44, -44, 88, 88]);
+      expect(ship instanceof HTMLCanvasElement && ship.width).toBe(66);
+      expect([x, y, width, height]).toEqual([-66, -66, 132, 132]);
     } finally {
       vi.unstubAllGlobals();
       vi.restoreAllMocks();

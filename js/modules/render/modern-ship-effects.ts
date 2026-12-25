@@ -67,18 +67,18 @@ const sparks = (exhaust: Exhaust): EffectView[] =>
   });
 
 /** Star Power: two discs of light, turning rays and three sparks in orbit. */
-function starPower(at: Vec2, left: number, f: DrawFrame): EffectView[] {
+function starPower(at: Vec2, left: number, size: number, f: DrawFrame): EffectView[] {
   const time = f.reducedMotion ? 0 : f.time;
   const dim = warnOff(left, f.time) ? 0.45 : 1;
   const pulse = 1 + Math.sin(time * 7) * 0.1;
-  const orbit = 46;
+  const orbit = size * 0.96;
   return [
-    { shape: 'rays', color: '#96d7ff', at, width: 156, angle: time * 1.6, scale: pulse, opacity: 0.5 * dim },
-    { shape: 'disc', color: '#1e90ff', at, width: 104, scale: pulse, opacity: 0.4 * dim },
-    { shape: 'disc', color: '#7fd4ff', at, width: 72, scale: pulse, opacity: 0.45 * dim },
+    { shape: 'rays', color: '#96d7ff', at, width: size * 3.25, angle: time * 1.6, scale: pulse, opacity: 0.5 * dim },
+    { shape: 'disc', color: '#1e90ff', at, width: size * 2.17, scale: pulse, opacity: 0.4 * dim },
+    { shape: 'disc', color: '#7fd4ff', at, width: size * 1.5, scale: pulse, opacity: 0.45 * dim },
     ...[0, 1, 2].map((i): EffectView => {
       const angle = (i * Math.PI * 2) / 3 - time * 4;
-      return { shape: 'disc', color: '#ffffff', at: { x: at.x + Math.cos(angle) * orbit, y: at.y + Math.sin(angle) * orbit }, width: 6, opacity: dim };
+      return { shape: 'disc', color: '#ffffff', at: { x: at.x + Math.cos(angle) * orbit, y: at.y + Math.sin(angle) * orbit }, width: size / 8, opacity: dim };
     }),
   ];
 }
@@ -93,10 +93,10 @@ export function shipEffects(f: DrawFrame, world: World, look: ShipLook, exhaust:
   const under: EffectView[] = [];
   const over: EffectView[] = [];
   if (pl.starPower > 0) {
-    under.push(...starPower(at, pl.starPower, f));
+    under.push(...starPower(at, pl.starPower, player.size, f));
     if (starPowerBurns(world)) under.push({ shape: 'ring', color: '#96d7ff', at, width: 2 * starPowerStats(world).auraRadius, line: 2, opacity: 0.8 });
   } else if (pl.glow > 0) {
-    for (const width of [72, 48]) under.push({ shape: 'disc', color: '#ffffff', at, width, opacity: 0.2 });
+    for (const width of [player.size * 1.5, player.size]) under.push({ shape: 'disc', color: '#ffffff', at, width, opacity: 0.2 });
   }
   under.push(...sparks(exhaust));
   if (!isBlinking(world, f.time)) over.push(...brakeViews(at, pl.facing, pl.braking, player.size, time));

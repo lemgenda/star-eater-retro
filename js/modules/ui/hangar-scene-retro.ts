@@ -3,6 +3,7 @@
  * shows four times as large. The ship turns in steps, as in an arcade game.
  */
 import type { ShipArt } from '../render/modern-ship-pictures.ts';
+import { RETRO_SHIP_PIXELS } from '../render/retro-ship-pixels.ts';
 import { MODERN_SHIP_SPAN } from '../../../shared/modern-ship-span.ts';
 import { PAD, type HangarScene } from './hangar-scene.ts';
 import { STAGE } from './hangar-outfit.ts';
@@ -13,8 +14,7 @@ const WIDTH = STAGE.width / PIXEL;
 const HEIGHT = STAGE.height / PIXEL;
 const MIDDLE = { x: PAD.x / PIXEL, y: PAD.y / PIXEL } as const;
 /** One pixel of the ship covers this many canvas pixels. */
-const SHIP_SCALE = 3;
-const SHIP_PIXELS = 44;
+const SHIP_SCALE = 2;
 const STEP = 22.5;
 
 const INK = '#05060f';
@@ -86,7 +86,7 @@ function paintHangar(fill: Fill): void {
 
 export class RetroScene implements HangarScene {
   readonly element = document.createElement('canvas');
-  readonly shipSize = (SHIP_PIXELS * SHIP_SCALE * PIXEL) / MODERN_SHIP_SPAN;
+  readonly shipSize = (RETRO_SHIP_PIXELS * SHIP_SCALE * PIXEL) / MODERN_SHIP_SPAN;
   readonly step = STEP;
   readonly #ctx: CanvasRenderingContext2D | null;
   readonly #floor = document.createElement('canvas');
@@ -125,7 +125,7 @@ export class RetroScene implements HangarScene {
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(this.#floor, 0, 0);
     if (this.#ship === null) return;
-    const size = SHIP_PIXELS * SHIP_SCALE;
+    const size = RETRO_SHIP_PIXELS * SHIP_SCALE;
     ctx.save();
     ctx.translate(MIDDLE.x, MIDDLE.y);
     ctx.rotate((this.#angle * Math.PI) / 180);

@@ -13,8 +13,8 @@ const game = JSON.parse(readFileSync(join(ROOT, 'data', 'game.json'), 'utf8')) a
 
 describe('sandbox shield geometry parity', () => {
   it('scales the configured production shield radius by the sandbox preview hull size', () => {
-    expect(game.player.size).toBe(48);
-    expect(game.powerups.shield.radius).toBe(36);
+    expect(game.player.size).toBe(72);
+    expect(game.powerups.shield.radius).toBe(54);
     expect(sandbox).toContain('gameConfig.powerups.shield.radius * (shipSize / gameConfig.player.size)');
     expect(sandbox).toContain('gameConfig.powerups.shield.radius * (hullSize / gameConfig.player.size)');
     expect(sandbox).toContain('gameConfig.powerups.shield.radius * (modernSize / gameConfig.player.size)');

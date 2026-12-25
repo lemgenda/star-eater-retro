@@ -111,11 +111,11 @@ export class PlayerPainter {
       this.#trail.unshift({ pos: { ...p }, facing: pl.facing });
       this.#trail.length = Math.min(this.#trail.length, TRAIL_LENGTH);
       this.#afterimages(f, pl.starPower, size, layers, look);
-      if (!inPage) this.#starPower(f, p, pl.starPower);
+      if (!inPage) this.#starPower(f, p, pl.starPower, size);
       if (!inPage && starPowerBurns(world)) this.#aura(f, p, starPowerStats(world).auraRadius);
     } else {
       this.#trail.length = 0;
-      if (!inPage && pl.glow > 0) this.#glow(f, p);
+      if (!inPage && pl.glow > 0) this.#glow(f, p, size);
     }
     if (!inPage) this.#flame(f);
     const integrity = shieldIntegrity(pl);
@@ -338,13 +338,14 @@ export class PlayerPainter {
     ctx.restore();
   }
 
-  #glow(f: PaintFrame, p: Vec2): void {
-    const g = f.ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, 40);
+  #glow(f: PaintFrame, p: Vec2, size: number): void {
+    const radius = size * 0.83;
+    const g = f.ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, radius);
     g.addColorStop(0, 'rgba(255,255,255,0.6)');
     g.addColorStop(1, 'rgba(0,0,0,0)');
     f.ctx.fillStyle = g;
     f.ctx.beginPath();
-    f.ctx.arc(p.x, p.y, 40, 0, Math.PI * 2);
+    f.ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
     f.ctx.fill();
   }
 
@@ -361,13 +362,16 @@ export class PlayerPainter {
   }
 
   /** Star Power: pulsing aura, turning light rays, orbiting sparks. */
-  #starPower(f: PaintFrame, p: Vec2, left: number): void {
+  #starPower(f: PaintFrame, p: Vec2, left: number, size: number): void {
     const ctx = f.ctx;
     const t = f.reducedMotion ? 0 : f.time;
     const dim = warnOff(left, f.time) ? 0.45 : 1;
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    const r = 52 + Math.sin(t * 7) * 6;
+    const r = size * (1.08 + Math.sin(t * 7) * 0.12);
+    const inner = size * 0.375;
+    const tip = r + size * 0.46;
+    const orbit = r - size * 0.17;
     const g = ctx.createRadialGradient(p.x, p.y, 6, p.x, p.y, r);
     g.addColorStop(0, `rgba(190, 235, 255, ${0.9 * dim})`);
     g.addColorStop(0.45, `rgba(30, 144, 255, ${0.55 * dim})`);
@@ -380,16 +384,16 @@ export class PlayerPainter {
     for (let i = 0; i < 8; i++) {
       const a = t * 1.6 + (i * Math.PI) / 4;
       ctx.beginPath();
-      ctx.moveTo(p.x + Math.cos(a - 0.08) * 18, p.y + Math.sin(a - 0.08) * 18);
-      ctx.lineTo(p.x + Math.cos(a) * (r + 22), p.y + Math.sin(a) * (r + 22));
-      ctx.lineTo(p.x + Math.cos(a + 0.08) * 18, p.y + Math.sin(a + 0.08) * 18);
+      ctx.moveTo(p.x + Math.cos(a - 0.08) * inner, p.y + Math.sin(a - 0.08) * inner);
+      ctx.lineTo(p.x + Math.cos(a) * tip, p.y + Math.sin(a) * tip);
+      ctx.lineTo(p.x + Math.cos(a + 0.08) * inner, p.y + Math.sin(a + 0.08) * inner);
       ctx.fill();
     }
     ctx.fillStyle = `rgba(255, 255, 255, ${dim})`;
     for (let i = 0; i < 3; i++) {
       const a = -t * 4 + (i * Math.PI * 2) / 3;
       ctx.beginPath();
-      ctx.arc(p.x + Math.cos(a) * (r - 8), p.y + Math.sin(a) * (r - 8), 3, 0, Math.PI * 2);
+      ctx.arc(p.x + Math.cos(a) * orbit, p.y + Math.sin(a) * orbit, size / 16, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();

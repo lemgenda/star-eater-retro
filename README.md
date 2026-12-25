@@ -36,6 +36,39 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.75.0] - 2026-12-25
+
+#### Features & Architecture (v0.75.0)
+
+- **[FEAT] Bigger Ships in Every Style**
+  - **Mechanism**: the player's ship and all 16 enemies are 50 % bigger, so that
+    they are easy to see on a phone. The area of an enemy that shots and beams
+    hit grows with it, and the shield still goes round the ship. Star Power and
+    the glow of the ship follow its size. The Retro ship has 66 by 66 pixels.
+  - **Control Planes**: `data/game.json`, `data/enemies.json`,
+    `js/modules/render/player-painter.ts`,
+    `js/modules/render/modern-ship-effects.ts`,
+    `js/modules/render/retro-ship-pixels.ts`.
+  - **Invariants & Config**: player size 48 to 72, shield radius 36 to 54, enemy
+    sizes 30, 32, 35 and 37 to 45, 48, 53 and 56. The radius at which the player
+    is hurt (16) and that of pickups (28), speeds and bosses are unchanged. The
+    fairness rules F1 to F11 pass.
+  - **Status**: Complete. `tests/integration/`, `tests/dom/player-painter.test.ts`.
+
+#### Bug Fixes & Pathologies (v0.75.0)
+
+- **[PATHOLOGY-NEW] The Futuristic Background Was Nearly Black**
+  - **Symptom**: on an Android phone the background pictures could hardly be seen.
+  - **Root Cause**: the pictures were dimmed twice, each layer to 30 to 50 % and
+    then the whole starfield to 40 %, so 12 % of the still pictures was left.
+  - **Remediation**: one dimming per layer in `css/components/starfield.css`; the
+    still pictures show at 44 %, the most that keeps every enemy shot 1.5:1
+    brighter than the whitest pixel of each layer. Where layers overlap, fewer
+    than 0.1 % of the pixels (points of stars) come closer, measured on four
+    backgrounds.
+  - **Verification**: `tests/unit/futuristic-style.test.ts`, and pictures at
+    915 by 427 px in the browser.
+
 ### [v0.74.0] - 2026-12-25
 
 #### Features & Architecture (v0.74.0)

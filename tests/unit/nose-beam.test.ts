@@ -756,7 +756,7 @@ describe('Nose Beam (design Section 4.2)', () => {
 
   it('recomputes beam occlusion when a live hazard moves away from the beam path', () => {
     const w = endlessWorld();
-    const target = enemyAhead(w, 150);
+    const target = enemyAhead(w, 180);
     const p = w.player;
     const mount = shipAppearanceConfig.mounts.retro.modules.noseEmitter[0];
     if (mount === undefined) throw new Error('Configured nose beam mount is missing');

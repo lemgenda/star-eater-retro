@@ -176,7 +176,7 @@ body:not(.reduced-motion) .star-layer-mid::before {
 .futuristic-tile-base {
   z-index: 0;
   inset: 0;
-  filter: brightness(0.3) saturate(0.7);
+  filter: brightness(0.44) saturate(0.7);
   mask-image:
     linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
     linear-gradient(to bottom, transparent, #000 16%, #000 84%, transparent);
@@ -191,19 +191,19 @@ body:not(.reduced-motion) .star-layer-mid::before {
 
 .futuristic-tile-stars {
   opacity: 0.32;
-  filter: brightness(0.5);
+  filter: brightness(0.75);
   transform: translate3d(calc(var(--px) * -5px), calc(var(--py) * -5px), 0);
 }
 
 .futuristic-tile-gas {
   opacity: 0.3;
-  filter: brightness(0.42);
+  filter: brightness(0.63);
   transform: translate3d(calc(var(--px) * -13px), calc(var(--py) * -13px), 0);
 }
 
 .futuristic-tile-galaxy {
   opacity: 0.34;
-  filter: brightness(0.45);
+  filter: brightness(0.68);
   transform: translate3d(calc(var(--px) * -25px), calc(var(--py) * -25px), 0);
 }
 
@@ -215,7 +215,7 @@ body:not(.reduced-motion) .star-layer-mid::before {
   background-repeat: no-repeat;
   background-size: auto 50%;
   opacity: 0.34;
-  filter: brightness(0.45);
+  filter: brightness(0.68);
   transform: translate3d(calc(var(--px) * -25px), calc(var(--py) * -25px), 0);
   will-change: transform;
 }
