@@ -8,6 +8,7 @@ import { EFFECT_CAPS, Effects } from '../../js/modules/render/effects.ts';
 import { Exhaust } from '../../js/modules/render/exhaust.ts';
 import { ModernEffectBoxes, type EffectView } from '../../js/modules/render/modern-effect-boxes.ts';
 import { effectsOver, effectsUnder } from '../../js/modules/render/modern-effect-views.ts';
+import { collectableGlow, glowsUnder } from '../../js/modules/render/modern-glow-views.ts';
 // Loaded up front, so no test waits for its import.
 import '../../js/modules/render/modern-object-layer.ts';
 import { brakeViews, shieldViews, shipEffects } from '../../js/modules/render/modern-ship-effects.ts';
@@ -99,6 +100,38 @@ describe('explosions, sprays and rings of Modern', () => {
     const before = scales();
     fx.update(0.2);
     expect(scales()).toEqual(before);
+  });
+});
+
+describe('the light of collectables and black holes in Modern', () => {
+  const item = { id: 1, kind: 'goldStar', pos: AT, age: 2, fadeIn: 0 } as const;
+
+  it('puts two discs in the colour of the item around it, dimmer while it fades in', () => {
+    const views = collectableGlow(item, 14, true);
+    expect(views.map((view) => [view.shape, view.color])).toEqual([['disc', '#ffd700'], ['disc', '#ffd700']]);
+    expect(views[0]?.at).toEqual(AT);
+    const faint = collectableGlow({ ...item, fadeIn: 0.3 }, 14, true);
+    expect(faint[0]?.opacity).toBeCloseTo((views[0]?.opacity ?? 0) * 0.4);
+  });
+
+  it('gives an Azure Bomb its target ring, except with Reduce motion', () => {
+    const bomb = { ...item, kind: 'azureBomb' } as const;
+    expect(collectableGlow(bomb, 14, false).map((view) => view.shape)).toEqual(['disc', 'disc', 'ring']);
+    expect(collectableGlow(bomb, 14, true).map((view) => view.shape)).toEqual(['disc', 'disc']);
+  });
+
+  it('shows a black hole while it is live, as wide as it pulls, and below the items', () => {
+    const world = newWorld();
+    const hole = { id: 5, kind: 'blackHole', shape: { type: 'circle', x: 300, y: 200, r: 90 }, telegraph: 1, active: 3, age: 0.5, dead: false };
+    world.hazards.push(hole as never);
+    world.collectables.push({ ...item, life: 5, dead: false });
+    expect(glowsUnder(frame(), world)).toHaveLength(2);
+    hole.age = 1.5;
+    const views = glowsUnder(frame(), world);
+    expect(views).toHaveLength(6);
+    expect(views[0]).toMatchObject({ shape: 'disc', width: 180 });
+    expect(views[3]?.color).toBe('#000000');
+    expect(views[4]?.color).toBe('#ffd700');
   });
 });
 

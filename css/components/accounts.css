@@ -291,6 +291,11 @@
   object-fit: contain;
 }
 
+/* Only Modern gives it a box of its own (badges-modern.css). */
+.badge-card-medal {
+  display: contents;
+}
+
 .badge-earned .badge-card-icon {
   border-color: var(--accent);
 }

@@ -1,0 +1,106 @@
+/*
+ * Achievement badges of Modern: a medal in two solid colours with the white
+ * picture on it. The files are white on black; `screen` drops the black, so the
+ * same files serve every style. A boss medal has the colour of its boss.
+ */
+body[data-style="modern"] {
+  .badge-card {
+    --medal: #2563a8;
+    --medal-rim: #7fc4ff;
+
+    border-radius: 0.75rem;
+    background: var(--surface);
+    box-shadow: none;
+  }
+
+  .badge-card[data-badge="bossMeteorCommander"] {
+    --medal: #14756f;
+    --medal-rim: #4fd6cd;
+  }
+
+  .badge-card[data-badge="bossSkullReaper"] {
+    --medal: #5c6470;
+    --medal-rim: #d5d9df;
+  }
+
+  .badge-card[data-badge="bossTheMachine"] {
+    --medal: #155fae;
+    --medal-rim: #5fb0ff;
+  }
+
+  .badge-card[data-badge="bossBiohazardTitan"] {
+    --medal: #b0306f;
+    --medal-rim: #ff9ccc;
+  }
+
+  .badge-card[data-badge="bossCosmicHorror"] {
+    --medal: #5f3fae;
+    --medal-rim: #b79cf0;
+  }
+
+  .badge-card:is([data-badge="firstBlood"], [data-badge="beamMaster"], [data-badge="marathon"]) {
+    --medal: #b3421f;
+    --medal-rim: #ffa27a;
+  }
+
+  .badge-card:is([data-badge="starHero"], [data-badge="veteran"], [data-badge="untouchable"]) {
+    --medal: #8f6200;
+    --medal-rim: #ffd34d;
+  }
+
+  .badge-card:is([data-badge="sharpshooter"], [data-badge="hoarder"]) {
+    --medal: #2b7a34;
+    --medal-rim: #86e08f;
+  }
+
+  .badge-card.badge-earned {
+    border-color: var(--medal-rim);
+  }
+
+  .badge-card.badge-locked {
+    --medal: #3a4152;
+    --medal-rim: #7b8499;
+  }
+
+  /* A hexagon in the rim colour with a smaller one on it. */
+  .badge-card-medal {
+    position: relative;
+    display: grid;
+    grid-row: 1 / 3;
+    grid-column: 1;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.5rem;
+    background: var(--medal-rim);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    isolation: isolate;
+  }
+
+  .badge-card-medal::before {
+    position: absolute;
+    inset: 0.2rem;
+    background: var(--medal);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    content: "";
+  }
+
+  .badge-card-icon {
+    position: relative;
+    width: 2.1rem;
+    height: 2.1rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    mix-blend-mode: screen;
+  }
+
+  .badge-card-name {
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+
+  .badge-card-description {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+}

@@ -143,7 +143,7 @@ beams since v0.69.0.
 - [x] Shield ring, brake jets, exhaust sparks and Star Power as solid shapes in
       the page (v0.71.0).
 - [x] Enemies and bosses (v0.68.0).
-- [x] Collectables (v0.68.0); their soft glow is still on the canvas.
+- [x] Collectables (v0.68.0) and their glow (v0.72.0).
 - [x] Projectiles and beams (v0.69.0). With 34 objects, half of them shots, and
       four beams, old canvas and new layer both run at 60 frames a second on
       the same computer when it is idle; the page needs 7.8 to 11.6 ms against
@@ -157,11 +157,13 @@ beams since v0.69.0.
       (v0.71.0). On a 1920 px screen, old and new run at 60 frames a second, in
       turns; with seven kills a second during Star Power, 60 against 50 to 57.
 - [ ] The owner accepts the new explosions and lights of the ship.
-- [ ] Remaining gradients on the canvas: the glow of collectables and the light
-      of a black hole.
+- [x] The glow of collectables and the light of a black hole as solid shapes in
+      the page (v0.72.0). With 23 collectables and a black hole on a 1920 px
+      screen, old and new run at 60 frames a second, in turns.
 - [x] Boss wrecks without the raster picture that `modern-effects-layer.ts`
       made with `toDataURL()` (v0.68.0).
-- [ ] Achievement badges.
+- [x] Achievement badges as medals in solid colours (v0.72.0).
+- [ ] The owner accepts the new glows, the black hole and the medals.
 - [x] A test that no Modern image outside the approved background is loaded
       (`tests/dom/modern-object-layer.test.ts`).
 - [ ] Keep the purple wave and the boss glow exactly as they are.

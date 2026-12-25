@@ -1,8 +1,10 @@
 /**
  * @vitest-environment jsdom
  */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
-import type { MyStats } from '../../shared/stats-contract.ts';
+import { ACHIEVEMENTS, type MyStats } from '../../shared/stats-contract.ts';
 import type { StatsApi } from '../../js/modules/accounts/stats-api.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
 import { setLocale } from '../../js/modules/ui/i18n.ts';
@@ -56,5 +58,18 @@ describe('stats panel', () => {
     expect(toggle.textContent).toBe('Show only the chosen badges');
     toggle.click();
     expect(visible()).toBe(1);
+  });
+
+  it('names each badge for its Modern medal, which colours only achievements that exist', async () => {
+    const api = { mine: () => Promise.resolve(MINE) } as unknown as StatsApi;
+    await new StatsPanel(api).load();
+    const ids = ACHIEVEMENTS.map((def) => def.id);
+    const cards = [...byId('stats-badges', HTMLUListElement).children].filter((li) => li instanceof HTMLElement);
+    expect(cards.map((li) => li.dataset['badge'])).toEqual(ids);
+    expect(cards.every((li) => li.querySelector('.badge-card-medal > img') !== null)).toBe(true);
+    const css = readFileSync(join(process.cwd(), 'css', 'components', 'badges-modern.css'), 'utf8');
+    const coloured = [...css.matchAll(/data-badge="(\w+)"/gu)].map((match) => match[1]);
+    expect(coloured.length).toBeGreaterThan(0);
+    expect(coloured.filter((id) => !(ids as readonly (string | undefined)[]).includes(id))).toEqual([]);
   });
 });

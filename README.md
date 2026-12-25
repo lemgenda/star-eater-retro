@@ -36,6 +36,37 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.72.0] - 2026-12-25
+
+#### Features & Architecture (v0.72.0)
+
+- **[FEAT] Modern Glows and Black Holes as Solid Shapes**
+  - **Mechanism**: in Modern a collectable shines as two discs in its colour,
+    one inside the other, and a live black hole is four discs that darken to a
+    black core. Both are page elements under the objects. The canvas keeps the
+    hatched warning of a black hole and its edge.
+  - **Control Planes**: `js/modules/render/modern-glow-views.ts`,
+    `js/modules/render/modern-object-layer.ts`,
+    `js/modules/render/collectable-painter.ts`,
+    `js/modules/render/arena-presenter.ts`, `sandbox/starship-sandbox.html`.
+  - **Invariants & Config**: the widest disc of a black hole is exactly as wide
+    as the hazard. Reduce motion keeps a steady glow. The purple wave and the
+    boss glow are unchanged, and so are Retro and Futuristic. With 23
+    collectables and a black hole on a 1920 px screen, old and new both run at
+    60 frames a second, in turns.
+  - **Status**: Complete. `tests/dom/modern-effects.test.ts`,
+    `tests/unit/enemy-hazard-presentation.test.ts`.
+- **[FEAT] Modern Achievement Medals**
+  - **Mechanism**: Modern shows each achievement as a six-sided medal in two
+    solid colours with its white picture. A boss medal has the colour of its
+    boss, and a locked one is grey. The names and descriptions on the cards are
+    larger.
+  - **Control Planes**: `css/components/badges-modern.css`,
+    `.badge-card-medal` and `data-badge` in `js/modules/ui/stats-panel.ts`.
+  - **Invariants & Config**: the badge files are unchanged and shared by all
+    styles; Retro and Futuristic look as before.
+  - **Status**: Complete. `tests/dom/stats-panel.test.ts`.
+
 ### [v0.71.0] - 2026-12-24
 
 #### Features & Architecture (v0.71.0)

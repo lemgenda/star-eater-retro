@@ -98,35 +98,15 @@ export class CollectablePainter {
     this.#sprites = sprites;
   }
 
-  /** `glowOnly`: the picture itself is a page element. */
-  draw(ctx: CanvasRenderingContext2D, item: CollectableState, radius: number, sprite: string, reduced: boolean, glowOnly = false): void {
+  /** `glow`: false where the light is a page element (`modern-glow-views.ts`). */
+  draw(ctx: CanvasRenderingContext2D, item: CollectableState, radius: number, sprite: string, reduced: boolean, glow = true): void {
     const color = COLLECTABLE_COLORS[item.kind];
     const m = collectableMotion(item.kind, item.age, phaseOf(item.id), reduced);
     const size = radius * 2.4;
     const x = item.pos.x + m.dx;
     const y = item.pos.y + m.dy;
     const fade = item.fadeIn > 0 ? 0.4 : 1;
-    ctx.save();
-    ctx.globalAlpha = fade;
-    ctx.globalCompositeOperation = 'lighter';
-    const halo = size * 0.95 * m.scale;
-    const g = ctx.createRadialGradient(x, y, 0, x, y, halo);
-    g.addColorStop(0, `${color}${alphaHex(0.45 * m.glow)}`);
-    g.addColorStop(1, `${color}00`);
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(x, y, halo, 0, Math.PI * 2);
-    ctx.fill();
-    if (m.ring !== null) {
-      ctx.globalAlpha = fade * (1 - m.ring) * 0.8;
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(x, y, radius * (1 + m.ring * 1.6), 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    ctx.restore();
-    if (glowOnly) return;
+    if (glow) this.#glow(ctx, m, x, y, radius, color, fade);
     ctx.save();
     ctx.globalAlpha = fade;
     const image = this.#sprites.get(sprite, color, size);
@@ -146,6 +126,30 @@ export class CollectablePainter {
     }
     ctx.restore();
     if (m.twinkle > 0) this.#twinkle(ctx, x + radius * 0.55, y - radius * 0.55, radius * 0.7 * m.twinkle, fade * m.twinkle);
+  }
+
+  /** The soft light around the item, and the target ring of an Azure Bomb. */
+  #glow(ctx: CanvasRenderingContext2D, m: Motion, x: number, y: number, radius: number, color: string, fade: number): void {
+    ctx.save();
+    ctx.globalAlpha = fade;
+    ctx.globalCompositeOperation = 'lighter';
+    const halo = radius * 2.28 * m.scale;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, halo);
+    g.addColorStop(0, `${color}${alphaHex(0.45 * m.glow)}`);
+    g.addColorStop(1, `${color}00`);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(x, y, halo, 0, Math.PI * 2);
+    ctx.fill();
+    if (m.ring !== null) {
+      ctx.globalAlpha = fade * (1 - m.ring) * 0.8;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x, y, radius * (1 + m.ring * 1.6), 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
   }
 
   /** A four-point glint. */

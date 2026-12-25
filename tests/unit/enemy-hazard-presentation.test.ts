@@ -48,7 +48,7 @@ function canvasRecorder() {
   };
 }
 
-function drawHazard(kind: HazardKind, shape: HazardShape, age: number) {
+function drawHazard(kind: HazardKind, shape: HazardShape, age: number, inPage = false) {
   const world = newWorld();
   spawnHazard(world, {
     kind,
@@ -68,7 +68,7 @@ function drawHazard(kind: HazardKind, shape: HazardShape, age: number) {
     width: world.config.rules.arena.width,
     height: world.config.rules.arena.height,
   };
-  new ArenaPresenter({ style: 'retro', image: () => null } as unknown as SpriteCache).draw(frame, world);
+  new ArenaPresenter({ style: inPage ? 'modern' : 'retro', image: () => null } as unknown as SpriteCache, () => false, () => inPage).draw(frame, world);
   return rec;
 }
 
@@ -91,6 +91,21 @@ describe('black-hole hazard presentation', () => {
     expect(rec.strokes).toContain(DANGER);
     expect(rec.dashes).toContainEqual([]);
     expect(rec.dashes).not.toContainEqual([10, 8]);
+  });
+});
+
+describe('hazards of Modern', () => {
+  const shape: HazardShape = { type: 'circle', x: 320, y: 180, r: 90 };
+
+  it('leaves the light of a black hole to the page and keeps its boundary', () => {
+    const rec = drawHazard('blackHole', shape, 0.6, true);
+    expect(rec.gradients).toBe(0);
+    expect(rec.fills).toBe(0);
+    expect(rec.strokes).toContain(DANGER);
+  });
+
+  it('still fills every other hazard', () => {
+    expect(drawHazard('toxicCloud', shape, 0.6, true).fills).toBe(1);
   });
 });
 

@@ -19,6 +19,7 @@
 @import url("components/hud-layout.css") layer(components);
 @import url("components/style-modern.css") layer(components);
 @import url("components/hud-modern.css") layer(components);
+@import url("components/badges-modern.css") layer(components);
 @import url("components/style-retro.css") layer(components);
 @import url("components/style-futuristic.css") layer(components);
 @import url("components/hud-stars.css") layer(components);

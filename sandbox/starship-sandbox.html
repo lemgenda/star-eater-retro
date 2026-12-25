@@ -169,6 +169,9 @@
     --hull-color: #38bdf8;
     --decal-color: #f59e0b;
   }
+  /* Over the light of the collectables, under everything after it. */
+  #gameCanvas { position: relative; }
+  #modern-glow,
   #modern-effects {
     position: absolute;
     inset: 0;
@@ -180,6 +183,10 @@
     top: 0;
     left: 0;
     box-sizing: border-box;
+  }
+  .modern-effect[data-shape="disc"] {
+    border-radius: 50%;
+    background: currentColor;
   }
   .modern-effect[data-shape="ring"] {
     border: 0 solid;
@@ -449,6 +456,7 @@
 </div>
 
 <div id="arena" tabindex="0" aria-label="Starship game arena">
+  <div id="modern-glow"></div>
   <canvas id="gameCanvas"></canvas>
   <div id="css-shield"></div>
   <div id="svg-rig"></div>
@@ -480,6 +488,7 @@ import { drawGift, drawPlayerBeamArt, drawPlayerBurstArt, drawPlayerShotArt, SHO
 import { PLAYER_FIRE_SPRITES } from '../js/modules/render/player-fire-sprites.ts';
 import { enemyFireColour, PROJECTILE_COLORS } from '../js/modules/render/enemy-fire-colours.ts';
 import { CollectablePainter } from '../js/modules/render/collectable-painter.ts';
+import { collectableGlow } from '../js/modules/render/modern-glow-views.ts';
 import { drawProjectileArt, projectileArt } from '../js/modules/render/futuristic-projectile-art.ts';
 import { drawProjectileIcon, projectileIcon } from '../js/modules/render/projectile-icons.ts';
 import { SpriteCache } from '../js/modules/render/sprite-cache.ts';
@@ -658,11 +667,13 @@ function useGameSprites(style) {
   gameSprites.load(style).catch(error => { console.error('sandbox.spritesFailed', error); });
 }
 const ENEMY_SHOT_RADIUS = Object.fromEntries(Object.keys(PROJECTILE_COLORS).map(kind => [kind, gameConfig.projectiles[`${kind}Radius`]]));
-/** Every collectable of the game in two rows, drawn by the game's painter. */
-function drawCollectables(time) {
-  Object.entries(gameConfig.collectables.kinds).forEach(([kind, { radius, sprite }], id) => {
+/** Every collectable of the game in two rows, drawn by the game's painter; returns the light Modern shows in the page. */
+function drawCollectables(time, modern) {
+  return Object.entries(gameConfig.collectables.kinds).flatMap(([kind, { radius, sprite }], id) => {
     const pos = { x: 60 + (id % 12) * 56, y: 110 + Math.floor(id / 12) * 60 };
-    collectables.draw(ctx, { id, kind, pos, age: time, fadeIn: 0 }, radius, sprite, false);
+    const item = { id, kind, pos, age: time, fadeIn: 0 };
+    collectables.draw(ctx, item, radius, sprite, false, !modern);
+    return modern ? collectableGlow(item, radius, false) : [];
   });
 }
 const fireControl = (kind, weapon) => document.getElementById(`fire${kind}${weapon[0].toUpperCase()}${weapon.slice(1)}`);
@@ -1496,7 +1507,8 @@ const arena = document.getElementById('arena');
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 const cssShield = document.getElementById('css-shield');
-// Shield and brake jets of Modern: the same solid shapes as in the game.
+// Light of collectables under the canvas, shield and brake jets over it: the same solid shapes as in the game.
+const modernGlow = new ModernEffectBoxes(document.getElementById('modern-glow'), 'under');
 const modernEffects = new ModernEffectBoxes(document.getElementById('modern-effects'), 'over');
 const svgRig = document.getElementById('svg-rig');
 const telem = document.getElementById('telemetry');
@@ -1975,7 +1987,7 @@ function loop(now) {
   const santaFlies = fliesSanta(fireLook, fireStyle);
   useGameSprites(fireStyle);
   ctx.imageSmoothingEnabled = fireStyle !== 'retro';
-  if (document.getElementById('showCollectables').checked) drawCollectables(now / 1000);
+  modernGlow.render(document.getElementById('showCollectables').checked ? drawCollectables(now / 1000, fireStyle === 'modern') : [], { scale: 1, x: 0, y: 0 });
 
   pulses.forEach(p => {
     if (!p.enemy) {
