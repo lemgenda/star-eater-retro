@@ -126,7 +126,24 @@ describe('model runner', () => {
     await expect(new StarEaterOnnxBot().act(observation())).rejects.toThrow('must be called before');
   });
 
-  it('picks the best move and thresholds fire and dash', async () => {
+  it('draws each move as often as the model rates it', async () => {
+    const { module } = runtime({ move_logits: [0, 5, 5, 0, 0, 0, 0, 0, 0] });
+    const moveAt = async (draw: number): Promise<number> => {
+      const bot = new StarEaterOnnxBot(HIDDEN, () => draw);
+      await bot.load('model.onnx', module);
+      return (await bot.act(observation())).move_dir;
+    };
+    expect([await moveAt(0), await moveAt(0.25), await moveAt(0.75), await moveAt(1)]).toEqual([0, 1, 2, 8]);
+  });
+
+  it('is loaded only once it has a model', async () => {
+    const bot = new StarEaterOnnxBot(HIDDEN);
+    expect(bot.isLoaded()).toBe(false);
+    await bot.load('model.onnx', runtime({}).module);
+    expect(bot.isLoaded()).toBe(true);
+  });
+
+  it('picks the likeliest move and thresholds fire and dash', async () => {
     const { module, feeds } = runtime({
       move_logits: [0, 1, 5, 2, 0, 0, 0, 0, 0],
       aim_xy: [0.5, -0.5],
@@ -135,7 +152,7 @@ describe('model runner', () => {
       value: [2],
       h_out: Array.from({ length: HIDDEN }, () => 0.25),
     });
-    const bot = new StarEaterOnnxBot(HIDDEN);
+    const bot = new StarEaterOnnxBot(HIDDEN, () => 0.5);
     await bot.load('model.onnx', module);
     expect(await bot.act(observation())).toEqual({ move_dir: 2, aim_x: 0.5, aim_y: -0.5, fire: 1, dash: 0, value: 2 });
     expect(feeds[0]?.['ego']?.dims).toEqual([1, 16]);

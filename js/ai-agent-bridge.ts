@@ -107,15 +107,29 @@ interface OrtModule {
   };
 }
 
+/** Below 1 the likelier moves are picked more often than the model says. */
+const MOVE_TEMPERATURE = 0.5;
+
+/** Draws a move at random, each as likely as the model rates it. */
+function pickMove(logits: Float32Array, random: () => number): number {
+  const best = Math.max(...logits);
+  const weights = Array.from(logits, (logit) => Math.exp((logit - best) / MOVE_TEMPERATURE));
+  let left = random() * weights.reduce((sum, weight) => sum + weight, 0);
+  const move = weights.findIndex((weight) => (left -= weight) <= 0);
+  return Math.max(0, move);
+}
+
 export class StarEaterOnnxBot {
   private session: OrtSession | null = null;
   private ort: OrtModule | null = null;
   private readonly hiddenDim: number;
+  private readonly random: () => number;
   private hiddenState: Float32Array;
   private role: ShooterRole = 'autopilot';
 
-  constructor(hiddenDim = 256) {
+  constructor(hiddenDim = 256, random: () => number = Math.random) {
     this.hiddenDim = hiddenDim;
+    this.random = random;
     this.hiddenState = new Float32Array(hiddenDim);
   }
 
@@ -162,29 +176,9 @@ export class StarEaterOnnxBot {
     };
 
     const outputs = await this.session.run(feeds);
-    const moveLogits = outputs['move_logits']?.data ?? new Float32Array(9);
-    const temp = 0.5;
-    let maxLogit = -Infinity;
-    for (let i = 0; i < moveLogits.length; i += 1) {
-      const v = moveLogits[i] ?? -Infinity;
-      if (v > maxLogit) maxLogit = v;
-    }
-    const probs = new Float32Array(moveLogits.length);
-    let sumProb = 0;
-    for (let i = 0; i < moveLogits.length; i += 1) {
-      const p = Math.exp(((moveLogits[i] ?? 0) - maxLogit) / temp);
-      probs[i] = p;
-      sumProb += p;
-    }
-    let r = Math.random() * (sumProb > 0 ? sumProb : 1);
-    let bestMove = 0;
-    for (let i = 0; i < probs.length; i += 1) {
-      r -= probs[i] ?? 0;
-      if (r <= 0) {
-        bestMove = i;
-        break;
-      }
-    }
+    const moveLogits = outputs['move_logits']?.data;
+    // Without an answer the ship stands still.
+    const bestMove = moveLogits === undefined ? 0 : pickMove(moveLogits, this.random);
 
     const aimXy = outputs['aim_xy']?.data ?? new Float32Array([1, 0]);
     const fire = (outputs['fire_logit']?.data[0] ?? 0) > 0 ? 1 : 0;
@@ -272,8 +266,7 @@ export function extractWorldObservation(world: World): AgentObservation {
   for (const c of world.collectables) {
     const dx = (c.pos.x - p.pos.x) / halfW;
     const dy = (c.pos.y - p.pos.y) / halfH;
-    const kind = String((c as unknown as Record<string, unknown>)['kind'] ?? 'star');
-    const priority = kind.includes('power') ? 2.0 : kind.includes('bonus') ? 1.5 : 1.0;
+    const priority = c.kind.includes('power') ? 2.0 : c.kind.includes('bonus') ? 1.5 : 1.0;
     raw.push({
       dist: Math.hypot(dx, dy),
       vec: [dx, dy, 0, 0, -1, 0, priority, 0.03],
