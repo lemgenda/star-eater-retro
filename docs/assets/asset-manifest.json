@@ -8045,8 +8045,7 @@
       "usageReferences": [
         "css/components/endings.css",
         "js/modules/render/player-painter.ts",
-        "js/modules/render/sprite-cache.ts",
-        "js/modules/ui/ship-loadout-form.ts"
+        "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
         "campaign",
@@ -8089,8 +8088,7 @@
       "usageStatus": "active",
       "usageReferences": [
         "js/modules/render/player-painter.ts",
-        "js/modules/render/sprite-cache.ts",
-        "js/modules/ui/ship-loadout-form.ts"
+        "js/modules/render/sprite-cache.ts"
       ],
       "gameModes": [
         "campaign",
@@ -15856,7 +15854,9 @@
       "license": null,
       "attribution": null,
       "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageReferences": [
+        "css/components/hangar-bay-drawn.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -15964,7 +15964,9 @@
       "license": null,
       "attribution": null,
       "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageReferences": [
+        "css/components/hangar-bay-drawn.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16216,7 +16218,9 @@
       "license": null,
       "attribution": null,
       "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageReferences": [
+        "css/components/hangar-bay-drawn.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16288,7 +16292,9 @@
       "license": null,
       "attribution": null,
       "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageReferences": [
+        "css/components/hangar-bay-drawn.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16612,7 +16618,9 @@
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
       "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageReferences": [
+        "css/components/hangar-bay-drawn.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16720,7 +16728,9 @@
       "license": null,
       "attribution": null,
       "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageReferences": [
+        "css/components/hangar-bay-drawn.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -17333,7 +17343,7 @@
       "attribution": null,
       "usageStatus": "active",
       "usageReferences": [
-        "js/modules/ui/ship-loadout-form.ts"
+        "js/modules/render/modern-ship-pictures.ts"
       ],
       "gameModes": [
         "campaign",
@@ -27709,6 +27719,7 @@
       "attribution": null,
       "usageStatus": "active",
       "usageReferences": [
+        "css/components/hangar-bay-drawn.css",
         "css/components/icons-modern.css",
         "index.html"
       ],
@@ -28181,6 +28192,7 @@
       "attribution": null,
       "usageStatus": "active",
       "usageReferences": [
+        "css/components/hangar-bay-drawn.css",
         "css/components/icons-modern.css",
         "index.html"
       ],

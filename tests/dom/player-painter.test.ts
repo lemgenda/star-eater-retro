@@ -93,6 +93,37 @@ describe('PlayerPainter Modern hull direction', () => {
   });
 });
 
+describe('PlayerPainter Retro ship', () => {
+  it('draws the ship as a canvas of pixels, each one cell of the Retro grid', async () => {
+    vi.stubGlobal('Image', class { complete = true; naturalWidth = 512; src = ''; });
+    try {
+      const { context } = installCanvas();
+      const pixels: ImageData = { data: new Uint8ClampedArray(352 * 352 * 4).fill(200), width: 352, height: 352, colorSpace: 'srgb' };
+      const drawn: unknown[][] = [];
+      const own = { getImageData: () => pixels, drawImage: (...args: unknown[]) => { drawn.push(args); } };
+      const ctx = new Proxy(context, { get: (target, key): unknown => Reflect.get(key in own ? own : target, key) });
+      vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => ctx);
+      const repaint = vi.fn();
+      const sprites = new class extends SpriteCache { override get style() { return 'retro' as const; } }();
+      const painter = new PlayerPainter(sprites, new Exhaust(), () => ({ hull: '#dcc300', decal: null, futuristicDesign: 'white', ...STANDARD_WEAPONS }), repaint);
+      const world = newWorld();
+      const draw = (): void => { painter.draw({ ctx, time: 0, reducedMotion: false }, world, world.player.pos, false); };
+      draw();
+      await vi.waitFor(() => { expect(repaint).toHaveBeenCalled(); });
+      draw();
+      drawn.length = 0;
+      draw();
+      expect(drawn).toHaveLength(1);
+      const [ship, x, y, width, height] = drawn[0] ?? [];
+      expect(ship instanceof HTMLCanvasElement && ship.width).toBe(44);
+      expect([x, y, width, height]).toEqual([-44, -44, 88, 88]);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+    }
+  });
+});
+
 describe('PlayerPainter Modern ship picture', () => {
   it('paints the parts one by one only until the picture is there', async () => {
     const images: { complete: boolean; naturalWidth: number }[] = [];

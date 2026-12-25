@@ -1,7 +1,9 @@
 /**
- * The ship of Modern as pictures: one for each combination of steps, parts
- * and colours the run reaches. `player-painter.ts` loads this module when
- * Modern first draws a ship, so the art stays out of the first download.
+ * The ships of Modern and Retro as pictures: one for each combination of
+ * steps, parts and colours the run reaches. Modern shows the SVG itself, Retro
+ * the same ship in pixels (`retro-ship-pixels.ts`). `player-painter.ts` loads
+ * this module when one of the two first draws a ship, so the art stays out of
+ * the first download.
  */
 import santaArt from '../../../assets/images/styles/modern/ships/santa.svg?raw';
 import { buildModernShipPicture } from '../../../shared/modern-ship-parts.ts';
@@ -10,71 +12,91 @@ import type { ShipMountTable } from '../../../shared/ship-mount-geometry.ts';
 import { drawnWeapons, fliesSanta, type ShipLook } from '../accounts/ship-look.ts';
 import type { ShipLayer } from './ship-layers.ts';
 import { MOUNT_TABLES } from './ship-mounts.ts';
+import { pixelShip } from './retro-ship-pixels.ts';
 import { BEAM_CORE, ION_COLOUR, WEAPON_COLOUR } from './ship-module-painter.ts';
 
 /** Enough for the changes of a few moments: thrust, cell empty or full, one more step. */
 const KEPT = 24;
 const LAST_STEP = 10;
+/** Retro has one colour to choose; the second colour of its ships is always this one. */
+const RETRO_DECAL = '#f4f4ff';
+
+/** The styles whose ship is drawn from its parts. */
+export type DrawnStyle = 'modern' | 'retro';
 
 /** The SVG of the ship; the sandbox shows the same. */
-export function modernShipSvg(layers: readonly ShipLayer[], look: ShipLook, mounts: ShipMountTable = MOUNT_TABLES.modern, shortFlame = false): string {
+export function modernShipSvg(layers: readonly ShipLayer[], look: ShipLook, mounts: ShipMountTable = MOUNT_TABLES.modern, shortFlame = false, style: DrawnStyle = 'modern'): string {
   // Each weapon has the colour of what it fires.
-  const { blaster, beams, ion } = drawnWeapons(look, 'modern');
+  const { blaster, beams, ion } = drawnWeapons(look, style);
   const port = beams[0].colour ?? WEAPON_COLOUR.beam;
   return buildModernShipPicture({
     layers,
     mounts,
     design: look.modernDesign,
     hull: look.hull,
-    decal: look.decal,
+    decal: style === 'retro' ? RETRO_DECAL : look.decal,
     blaster: blaster.colour ?? WEAPON_COLOUR.blaster,
     beams: [port, beams[1]?.colour ?? port],
     ion: ion.colour ?? ION_COLOUR,
     beamCore: BEAM_CORE,
     shortFlame,
-    ...(fliesSanta(look, 'modern') ? { ownHull: { id: 'santa', svg: santaArt } } : {}),
+    ...(fliesSanta(look, style) ? { ownHull: { id: 'santa', svg: santaArt } } : {}),
   });
 }
 
-/** The chosen ship at the first and at the last step, for the hangar. */
-export function modernShipPreview(look: ShipLook): readonly [string, string] {
-  const at = (step: number): string => modernShipSvg(buildShipPresentation({
-    style: 'modern', hullColour: look.hull, decalColour: look.decal,
-    engineRank: step, hullRank: step, beamRank: step, blasterRank: step, ionCoreRank: step, shieldRank: step,
-    beamVisible: true, beamAnimation: 'idle', blasterVisible: true, blasterAnimation: 'idle',
-    shieldVisible: false, thrusting: true, hullHit: false, blasterTracks: {}, beamTracks: {},
-    innerWingBlasters: step === LAST_STEP, thirdNoseBlaster: step === LAST_STEP, wingTipLasers: step === LAST_STEP,
-  }), look);
-  return [at(1), at(LAST_STEP)];
+/** The chosen ship with every upgrade, for the hangar. */
+export const finishedShipSvg = (look: ShipLook, style: DrawnStyle): string => modernShipSvg(buildShipPresentation({
+  style: 'modern', hullColour: look.hull, decalColour: look.decal ?? RETRO_DECAL,
+  engineRank: LAST_STEP, hullRank: LAST_STEP, beamRank: LAST_STEP, blasterRank: LAST_STEP, ionCoreRank: LAST_STEP, shieldRank: LAST_STEP,
+  beamVisible: true, beamAnimation: 'idle', blasterVisible: true, blasterAnimation: 'idle',
+  shieldVisible: false, thrusting: true, hullHit: false, blasterTracks: {}, beamTracks: {},
+  innerWingBlasters: true, thirdNoseBlaster: true, wingTipLasers: true,
+}), look, MOUNT_TABLES[style], false, style);
+
+/** An image of the SVG; the size lets every browser paint it on a canvas. */
+export function shipImage(svg: string): HTMLImageElement {
+  const image = new Image();
+  image.src = `data:image/svg+xml,${encodeURIComponent(svg.replace('<svg ', '<svg width="512" height="512" '))}`;
+  return image;
+}
+
+export type ShipArt = HTMLImageElement | HTMLCanvasElement;
+
+interface Picture {
+  readonly image: HTMLImageElement;
+  art: ShipArt | null;
 }
 
 export class ModernShipPictures {
-  readonly #images = new Map<string, HTMLImageElement>();
+  readonly #pictures = new Map<string, Picture>();
   readonly #ready: () => void;
-  #last: HTMLImageElement | null = null;
+  readonly #style: DrawnStyle;
+  #last: ShipArt | null = null;
 
   /** `ready` is called when a picture has loaded, so a paused game shows it too. */
-  constructor(ready: () => void) {
+  constructor(ready: () => void, style: DrawnStyle = 'modern') {
     this.#ready = ready;
+    this.#style = style;
   }
 
   /** The picture for these layers; the one before it while it loads, and null before the first. */
-  get(layers: readonly ShipLayer[], look: ShipLook, shortFlame: boolean): HTMLImageElement | null {
+  get(layers: readonly ShipLayer[], look: ShipLook, shortFlame: boolean, mounts: ShipMountTable = MOUNT_TABLES[this.#style]): ShipArt | null {
     const parts = layers.filter((layer) => layer.visible && layer.id !== 'shield')
       .map((layer) => `${layer.id}${String(layer.variation)}${layer.modules.map((module) => module.id).join()}`);
-    const key = [look.modernDesign, look.hull, look.decal, ...Object.values(look.weaponColours), fliesSanta(look, 'modern'), shortFlame, ...parts].join('|');
-    const image = this.#images.get(key) ?? this.#load(key, modernShipSvg(layers, look, MOUNT_TABLES.modern, shortFlame));
-    if (image.complete && image.naturalWidth > 0) this.#last = image;
+    const moved = mounts === MOUNT_TABLES[this.#style] ? '' : JSON.stringify(mounts);
+    const key = [look.modernDesign, look.hull, look.decal, ...Object.values(look.weaponColours), fliesSanta(look, this.#style), shortFlame, moved, ...parts].join('|');
+    const picture = this.#pictures.get(key) ?? this.#load(key, modernShipSvg(layers, look, mounts, shortFlame, this.#style));
+    const { image } = picture;
+    if (image.complete && image.naturalWidth > 0) this.#last = picture.art ??= this.#style === 'retro' ? pixelShip(image) : image;
     return this.#last;
   }
 
-  #load(key: string, svg: string): HTMLImageElement {
-    const image = new Image();
-    image.onload = this.#ready;
-    image.src = `data:image/svg+xml,${encodeURIComponent(svg)}`;
-    this.#images.set(key, image);
-    const oldest = this.#images.keys().next();
-    if (this.#images.size > KEPT && oldest.done !== true) this.#images.delete(oldest.value);
-    return image;
+  #load(key: string, svg: string): Picture {
+    const picture: Picture = { image: shipImage(svg), art: null };
+    picture.image.onload = this.#ready;
+    this.#pictures.set(key, picture);
+    const oldest = this.#pictures.keys().next();
+    if (this.#pictures.size > KEPT && oldest.done !== true) this.#pictures.delete(oldest.value);
+    return picture;
   }
 }

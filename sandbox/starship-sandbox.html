@@ -228,7 +228,7 @@
         </select>
       </div>
       <div class="row" id="modernDesignRow">
-        <label for="modernDesign">Modern Ship</label>
+        <label for="modernDesign">Ship</label>
         <select id="modernDesign">
           <option value="starfighter">Starfighter</option>
           <option value="battlestar">Battle Star</option>
@@ -479,7 +479,7 @@ import { MODERN_SHIP_DESIGN_IDS } from '../shared/ship-designs.ts';
 import { MODERN_SHIP_SPAN } from '../shared/modern-ship-span.ts';
 import { ModernEffectBoxes } from '../js/modules/render/modern-effect-boxes.ts';
 import { brakeViews, shieldViews } from '../js/modules/render/modern-ship-effects.ts';
-import { modernShipSvg } from '../js/modules/render/modern-ship-pictures.ts';
+import { ModernShipPictures, modernShipSvg } from '../js/modules/render/modern-ship-pictures.ts';
 import { isSantaShipAvailable } from '../shared/seasonal-ships.ts';
 import giftUrl from '../assets/images/styles/modern/ships/vfx/gift.svg?url';
 import { PLAYER_WEAPONS, WEAPON_EFFECTS } from '../shared/weapon-loadout.ts';
@@ -493,7 +493,7 @@ import { drawProjectileArt, projectileArt } from '../js/modules/render/futuristi
 import { drawProjectileIcon, projectileIcon } from '../js/modules/render/projectile-icons.ts';
 import { SpriteCache } from '../js/modules/render/sprite-cache.ts';
 
-import { ION_COLOUR, beamWeapon as drawBeamWeapon, drawBeamSegment as drawSharedBeamSegment, drawPlayerShot as drawSharedPlayerShot, engine as drawEngine, engineGlow as drawEngineGlow, ionCore as drawIonCore, ionPulseRing as drawIonPulseRing, projectileWeapon as drawProjectileWeapon, retroHull as drawRetroHull, shield as drawShipShield, WEAPON_COLOUR } from '../js/modules/render/ship-module-painter.ts';
+import { ION_COLOUR, drawBeamSegment as drawSharedBeamSegment, drawPlayerShot as drawSharedPlayerShot, ionPulseRing as drawIonPulseRing, shield as drawShipShield, WEAPON_COLOUR } from '../js/modules/render/ship-module-painter.ts';
 
 const SLIDERS = [
   { group: '4. Core Ship Modules', items: [
@@ -812,6 +812,8 @@ const mountSettingsByStyle = Object.fromEntries(
 const mountTablesByStyle = Object.fromEntries(
   Object.entries(shipAppearanceDefaults.mounts).map(([style, table]) => [style, structuredClone(table)])
 );
+/** The ship of Retro in pixels, the same pictures as in the game. */
+const retroShips = new ModernShipPictures(() => undefined, 'retro');
 let activeMountStyle = 'retro';
 
 function buildPresetConfig() {
@@ -1446,7 +1448,7 @@ function updateChassisPresetVisibility() {
   const isFuturistic = document.getElementById('visualStyle').value === '3d';
   // Chassis presets belong exclusively to the futuristic 3D visual style.
   document.getElementById('chassisPresetRow').hidden = !isFuturistic;
-  document.getElementById('modernDesignRow').hidden = document.getElementById('visualStyle').value !== '2d';
+  document.getElementById('modernDesignRow').hidden = document.getElementById('visualStyle').value === '3d';
   // Futuristic chassis use fixed sprite-sheet materials, not editable 2D colours.
   document.getElementById('hullColorRow').hidden = isFuturistic;
   document.getElementById('decalColorRow').hidden = isFuturistic;
@@ -2147,20 +2149,6 @@ function loop(now) {
     ctx.restore();
   });
 
-  // Shared back layers: engine glow, engine and beam modules render before the hull.
-  // This is the same painter and mount table used by PlayerPainter in the game.
-  // Modern has all its parts in one picture, below.
-  if (vStyle === '8bit') {
-    const shipSize = 86 + presentationById.hull.variation * 2.2;
-    ctx.save();
-    ctx.translate(ship.x, ship.y);
-    ctx.rotate(ship.angle - Math.PI / 2);
-    if (presentationById.engineGlow.visible) drawEngineGlow(ctx, presentationById.engineGlow, activeMountTable, shipSize);
-    if (presentationById.engine.visible) drawEngine(ctx, presentationById.engine, activeMountTable, shipSize);
-    if (presentationById.beamWeapon.visible) drawBeamWeapon(ctx, presentationById.beamWeapon, activeMountTable, shipSize);
-    ctx.restore();
-  }
-
   // PLAYER SHIP RENDERING
   const bucketKey = getActiveBucketKey();
   const bucket = sheetCache[bucketKey];
@@ -2172,6 +2160,14 @@ function loop(now) {
   const hasUsableSheet = Boolean(activeSheet?.canvas && activeSheet?.centers);
   const useSpriteSheet = vStyle === '3d' && hasUsableSheet;
 
+  // The chosen ship of Modern and Retro, as PlayerPainter draws it.
+  const drawnLook = {
+    hull: hullColor,
+    decal: decalNone ? null : decalColor,
+    futuristicDesign: document.getElementById('chassisPreset').value,
+    modernDesign: document.getElementById('modernDesign').value,
+    ...readWeaponLoadout()
+  };
   if (vStyle === '2d') {
     svgRig.style.display = 'block';
     svgRig.style.left = ship.x + 'px';
@@ -2183,13 +2179,7 @@ function loop(now) {
     svgRig.style.width = rigSize;
     svgRig.style.height = rigSize;
     // The same picture as PlayerPainter's, with the seasonal Santa hull.
-    const shipMarkup = modernShipSvg(shipPresentation, {
-      hull: hullColor,
-      decal: decalNone ? null : decalColor,
-      futuristicDesign: document.getElementById('chassisPreset').value,
-      modernDesign: document.getElementById('modernDesign').value,
-      ...readWeaponLoadout()
-    }, activeMountTable);
+    const shipMarkup = modernShipSvg(shipPresentation, drawnLook, activeMountTable);
     if (svgRig.dataset.markup !== shipMarkup) {
       svgRig.dataset.markup = shipMarkup;
       svgRig.innerHTML = shipMarkup;
@@ -2205,7 +2195,12 @@ function loop(now) {
     if (vStyle === '8bit') {
       const bankX = 1 - Math.abs(ship.bank) * 0.2;
       ctx.scale(bankX, 1);
-      drawRetroHull(ctx, 86 + presentationById.hull.variation * 2.2, hullColor, presentationById.hull.variation);
+      const picture = retroShips.get(shipPresentation, drawnLook, false, activeMountTable);
+      const span = (86 + presentationById.hull.variation * 2.2) * MODERN_SHIP_SPAN;
+      // The art points up; the canvas has the nose of the ship on +y.
+      ctx.rotate(Math.PI);
+      ctx.imageSmoothingEnabled = false;
+      if (picture !== null) ctx.drawImage(picture, -span / 2, -span / 2, span, span);
     } else if (useSpriteSheet) {
       const hullSize = 86 + presentationById.hull.variation * 2.2;
       // Place Futuristic layers from the same configured mounts as production.
@@ -2282,20 +2277,12 @@ function loop(now) {
     ctx.restore();
   }
 
-  // Shared front layers: projectile modules and the shield render after the hull.
+  // The shield renders after the ship.
   const styleId = vStyle === '8bit' ? 'retro' : vStyle === '2d' ? 'modern' : 'futuristic';
   if (vStyle === '8bit' || vStyle === '2d') {
-    const shipSize = 86 + presentationById.hull.variation * 2.2;
-    ctx.save();
-    ctx.translate(ship.x, ship.y);
-    ctx.rotate(ship.angle - Math.PI / 2);
-    if (vStyle === '8bit') {
-      if (presentationById.projectileWeapon.visible) drawProjectileWeapon(ctx, presentationById.projectileWeapon, activeMountTable, shipSize);
-      drawIonCore(ctx, presentationById.ionCore, shipSize, styleId);
-    }
-    ctx.restore();
     cssShield.style.display = 'none';
     if (ship.shieldOn && vStyle === '8bit') {
+      const shipSize = 86 + presentationById.hull.variation * 2.2;
       const shieldHealth = ship.maxShieldHp > 0 ? Math.max(0, Math.min(1, ship.shieldHp / ship.maxShieldHp)) : 0;
       drawShipShield(
         { ctx, time: now / 1000, reducedMotion: false },

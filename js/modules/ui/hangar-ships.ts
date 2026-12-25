@@ -7,8 +7,9 @@
 import type { CanonicalFuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import { assetId } from '../render/asset-id.ts';
 import type { HangarPart } from './hangar-cards.ts';
+import { STAGE } from './hangar-outfit.ts';
 
-export const FILM = { width: 960, height: 540, framesPerSecond: 24, seconds: 10 } as const;
+export const FILM = { ...STAGE, framesPerSecond: 24, seconds: 10 } as const;
 
 type Mark = readonly [x: number, y: number, frame: number];
 type Marks = Readonly<Record<HangarPart, Mark>>;

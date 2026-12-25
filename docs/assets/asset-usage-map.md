@@ -61,7 +61,8 @@ approved Futuristic WebP object-art contract.
 
 - **Modern hull:** `player-painter.ts` builds an SVG in code, loads it as an
   image and draws it on the arena canvas. The ship modules are canvas painters.
-- **Retro hull:** drawn in code on the canvas (`retroHull`), with no image file.
+- **Retro ship:** pixels made in code from the parts of the Modern ship
+  (`retro-ship-pixels.ts`), with no image file.
 - **Futuristic player ships:** the WebP sheets are decoded to a canvas by
   `futuristic-ship-sheets.ts` and drawn one cell at a time.
 - **Modern effects layer:** five effects are live SVG over the canvas in

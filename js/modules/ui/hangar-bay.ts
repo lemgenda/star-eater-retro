@@ -1,27 +1,23 @@
 /**
- * The hangar of Futuristic ("Pimp your Ride"). The arrows change the ship, a
- * part button turns the ship to that part and opens its information cards, and
- * three lists choose the look of the weapons. Only "Select this configuration"
- * saves; closing the window drops every other change.
+ * The hangar ("Pimp your Ride"). The arrows change the ship, a part button
+ * turns the ship to that part and opens its information cards, and the choices
+ * of the style (`hangar-outfit.ts`) change the look. Only "Select this
+ * configuration" saves; closing the window drops every other change.
  */
 import type { Profile, ProfileUpdate } from '../../../shared/accounts-contract.ts';
-import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS, canonicalFuturisticShipDesign, DEFAULT_FUTURISTIC_SHIP_DESIGN, type CanonicalFuturisticShipDesign } from '../../../shared/ship-designs.ts';
-import { isSantaShipAvailable } from '../../../shared/seasonal-ships.ts';
-import { DEFAULT_WEAPON_EFFECTS, PLAYER_WEAPONS, WEAPON_EFFECTS, weaponEffectsSchema, type PlayerWeapon, type WeaponEffects } from '../../../shared/weapon-loadout.ts';
+import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 import { AccountsError } from '../accounts/api-transport.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { detach } from '../core/detach.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { ComponentLevels } from '../endless/components.ts';
-import { PLAYER_FIRE_SPRITES } from '../render/player-fire-sprites.ts';
 import type { HangarSnapshot } from '../world/types.ts';
 import { authErrorText } from './auth-dialogs.ts';
 import { byId, make, setText } from './dom.ts';
 import { placeBubble } from './hangar-bubble.ts';
 import { HANGAR_PARTS, hangarCards, type HangarCard, type HangarPart } from './hangar-cards.ts';
-import { hangarShip } from './hangar-ships.ts';
+import type { HangarOutfit, OutfitMaker } from './hangar-outfit.ts';
 import { t } from './i18n.ts';
-import { ShipFilm } from './ship-film.ts';
 
 export interface HangarBayOptions {
   readonly config: GameConfig;
@@ -38,33 +34,19 @@ export interface HangarBayOptions {
   readonly wantsLandscape: () => boolean;
 }
 
-interface Configuration {
-  readonly design: CanonicalFuturisticShipDesign;
-  readonly effects: WeaponEffects;
-}
-
-/** The effect word of each weapon in the sprite ids, and the fixed weapons of the Santa ship. */
-const FIRE: Readonly<Record<PlayerWeapon, { readonly word: string; readonly santa: string }>> = {
-  blaster: { word: 'shot', santa: 'player-shot-present' },
-  beam: { word: 'beam', santa: 'player-beam-xmas-red' },
-  ion: { word: 'burst', santa: 'player-burst-wreath' },
-};
-
 const button = (id: string): HTMLButtonElement => byId(id, HTMLButtonElement);
-const sameLook = (a: Configuration, b: Configuration): boolean =>
-  // The Santa ship ignores the chosen effects.
-  a.design === b.design && (a.design === 'santa' || PLAYER_WEAPONS.every((weapon) => a.effects[weapon] === b.effects[weapon]));
 
 export class HangarBay {
   readonly dialog = byId('dlg-bay', HTMLDialogElement);
   readonly #o: HangarBayOptions;
-  readonly #film: ShipFilm;
+  readonly #outfits = new Map<VisualStyleId, HangarOutfit>();
+  /** The outfit of the style on screen. */
+  #outfit: HangarOutfit | null = null;
   readonly #select = button('bay-select');
   readonly #hold = button('bay-hold');
   readonly #bubble = byId('bay-bubble', HTMLElement);
   readonly #mark = byId('bay-mark', HTMLElement);
   readonly #parts = new Map<HangarPart, HTMLButtonElement>();
-  #shown: Configuration = { design: DEFAULT_FUTURISTIC_SHIP_DESIGN, effects: DEFAULT_WEAPON_EFFECTS };
   #part: HangarPart | null = null;
   #cards: readonly HangarCard[] = [];
   #card = 0;
@@ -72,7 +54,6 @@ export class HangarBay {
 
   constructor(options: HangarBayOptions) {
     this.#o = options;
-    this.#film = new ShipFilm(byId('bay-film', HTMLElement), options.calm);
     for (const part of HANGAR_PARTS) {
       const control = button(`bay-part-${part}`);
       this.#parts.set(part, control);
@@ -85,7 +66,7 @@ export class HangarBay {
     this.#on('bay-card-previous', () => { this.#turnCard(-1); });
     this.#on('bay-card-next', () => { this.#turnCard(1); });
     this.#on('bay-hold', () => {
-      this.#film.held = !this.#film.held;
+      if (this.#outfit !== null) this.#outfit.held = !this.#outfit.held;
       this.#drawHold();
     });
     this.#on('bay-stay', () => {
@@ -96,14 +77,6 @@ export class HangarBay {
     this.#select.addEventListener('click', () => {
       detach(this.#save(), 'hangar.saveRejected');
     });
-    for (const weapon of PLAYER_WEAPONS) {
-      const list = this.#list(weapon);
-      list.addEventListener('change', () => {
-        this.#shown = { ...this.#shown, effects: weaponEffectsSchema.parse({ ...this.#shown.effects, [weapon]: list.value }) };
-        this.#say('', false);
-        this.#drawChoice();
-      });
-    }
     // Escape closes the information first, then the window.
     this.dialog.addEventListener('cancel', (event) => {
       if (this.#part === null) return;
@@ -112,68 +85,53 @@ export class HangarBay {
     });
     this.dialog.addEventListener('close', () => {
       this.#part = null;
-      this.#film.close();
+      this.#outfit?.close();
     });
     window.addEventListener('resize', () => {
       if (this.dialog.open) this.#place();
     });
   }
 
-  /** Fill the window from the saved profile; call it once the dialog is open. */
-  show(): void {
-    this.#shown = this.#saved();
+  /** Fill the window from the saved profile, with what the style brings; call it once the dialog is open. */
+  show(style: VisualStyleId, Outfit: OutfitMaker): void {
+    const outfit = this.#outfits.get(style) ?? new Outfit({
+      profile: this.#o.profile,
+      calm: this.#o.calm,
+      changed: () => {
+        this.#say('', false);
+        this.#drawChoice();
+      },
+    });
+    this.#outfits.set(style, outfit);
+    this.#outfit = outfit;
+    byId('bay-effects', HTMLElement).hidden = style !== 'futuristic';
+    byId('bay-colours', HTMLElement).hidden = style === 'futuristic';
     this.#part = null;
     this.#keepUpright(!this.#o.wantsLandscape());
     this.#say('', false);
-    this.#film.open();
-    this.#showShip(0);
-    this.#film.turn();
+    outfit.open();
+    this.#drawShip();
+    outfit.turn();
   }
 
   #on(id: string, action: () => void): void {
     button(id).addEventListener('click', action);
   }
 
-  readonly #list = (weapon: PlayerWeapon): HTMLSelectElement => byId(`bay-effect-${weapon}`, HTMLSelectElement);
-
   #keepUpright(upright: boolean): void {
     this.dialog.toggleAttribute('data-upright', upright);
   }
 
-  /** The ships on offer: Santa only in season. */
-  #ships(): CanonicalFuturisticShipDesign[] {
-    const santa = isSantaShipAvailable();
-    return CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS.filter((id) => id !== 'santa' || santa);
-  }
-
-  #saved(): Configuration {
-    const profile = this.#o.profile();
-    const design = canonicalFuturisticShipDesign(profile?.futuristicDesign ?? null) ?? DEFAULT_FUTURISTIC_SHIP_DESIGN;
-    return {
-      design: this.#ships().includes(design) ? design : DEFAULT_FUTURISTIC_SHIP_DESIGN,
-      effects: profile?.weaponEffects ?? DEFAULT_WEAPON_EFFECTS,
-    };
-  }
-
-  readonly #shipName = (): string => t(this.#shown.design === 'santa' ? 'bay.santa.name' : `ship.design.${this.#shown.design}`);
-
   #changeShip(direction: -1 | 1): void {
     this.#o.click();
-    const ships = this.#ships();
-    const next = ships[(ships.indexOf(this.#shown.design) + direction + ships.length) % ships.length];
-    if (next === undefined) return;
-    this.#shown = { ...this.#shown, design: next };
+    this.#outfit?.change(direction);
     this.#say('', false);
-    this.#showShip(direction);
+    this.#drawShip();
     this.#choosePart(this.#part, this.#card);
   }
 
-  #showShip(direction: -1 | 0 | 1): void {
-    const ship = hangarShip(this.#shown.design);
-    this.#film.show({ still: ship.still, film: ship.film, name: this.#shipName() }, direction);
-    this.dialog.style.setProperty('--bay-emblem', `url("${ship.emblem}")`);
-    this.dialog.style.setProperty('--bay-parts', `url("${ship.parts}")`);
-    setText(byId('bay-ship-name', HTMLElement), this.#shipName());
+  #drawShip(): void {
+    setText(byId('bay-ship-name', HTMLElement), this.#outfit?.shipName ?? '');
     this.#drawChoice();
     this.#drawPart();
   }
@@ -185,10 +143,10 @@ export class HangarBay {
     this.#cards = part === null ? [] : hangarCards(this.#o.config, this.#o.progress(), this.#o.levels(), part);
     this.#drawPart();
     if (part === null) {
-      this.#film.turn();
+      this.#outfit?.turn();
       return;
     }
-    this.#film.goTo(hangarShip(this.#shown.design).marks[part][2], () => {
+    this.#outfit?.turnTo(part, () => {
       this.#bubble.hidden = false;
       this.#mark.hidden = false;
       this.#drawCard();
@@ -211,7 +169,7 @@ export class HangarBay {
   }
 
   #drawHold(): void {
-    const { held } = this.#film;
+    const held = this.#outfit?.held ?? false;
     this.#hold.dataset['held'] = String(held);
     this.#hold.setAttribute('aria-label', t(held ? 'bay.move' : 'bay.pause'));
     this.#hold.title = t(held ? 'bay.move' : 'bay.pause');
@@ -236,36 +194,26 @@ export class HangarBay {
   }
 
   #place(): void {
-    const mark = this.#part === null ? null : hangarShip(this.#shown.design).marks[this.#part];
+    const mark = this.#part === null ? null : this.#outfit?.mark(this.#part) ?? null;
     placeBubble({ frame: byId('bay-window', HTMLElement), bubble: this.#bubble, mark: this.#mark, arrow: button('bay-previous') }, mark);
   }
 
-  /** The weapon lists and the button that saves. */
+  /** The choices of the style and the button that saves. */
   #drawChoice(): void {
-    const santa = this.#shown.design === 'santa';
-    for (const weapon of PLAYER_WEAPONS) {
-      const { word, santa: fixed } = FIRE[weapon];
-      const list = this.#list(weapon);
-      const effect = this.#shown.effects[weapon];
-      list.disabled = santa;
-      if (santa) list.replaceChildren(new Option(t(`bay.santa.${weapon}`)));
-      else list.replaceChildren(...WEAPON_EFFECTS[weapon].map((id) => new Option(t(`ship.effect.${id}`), id, id === effect, id === effect)));
-      const url = PLAYER_FIRE_SPRITES.get(santa ? fixed : `player-${word}-${effect}`);
-      byId(`bay-picture-${weapon}`, HTMLElement).style.backgroundImage = url === undefined ? 'none' : `url("${url}")`;
-    }
-    const inUse = sameLook(this.#shown, this.#saved());
+    this.#outfit?.draw();
+    const inUse = this.#outfit?.saved ?? true;
     this.#select.disabled = inUse || this.#saving;
     setText(this.#select, t(inUse ? 'bay.selected' : 'bay.select'));
     setText(byId('bay-in-use', HTMLElement), inUse ? t('bay.inUse') : '');
   }
 
   async #save(): Promise<void> {
-    const { design, effects } = this.#shown;
+    if (this.#outfit === null) return;
     this.#saving = true;
     this.#say('', false);
     this.#drawChoice();
     try {
-      await this.#o.save(design === 'santa' ? { futuristicDesign: design } : { futuristicDesign: design, weaponEffects: effects });
+      await this.#o.save(this.#outfit.update());
       this.#o.click();
       this.#say(t('ship.saved'), true);
     } catch (error) {

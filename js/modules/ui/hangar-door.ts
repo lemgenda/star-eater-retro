@@ -1,16 +1,25 @@
 /**
- * Opens the hangar of the style on screen. Both windows are files of their own,
- * fetched when a player first opens them.
+ * Opens the hangar of the style on screen, or without an account the list of
+ * weapon values. Each is a file of its own, fetched when a player first opens
+ * it.
  */
 import type { LandscapeDialog } from '../app/landscape-dialog.ts';
+import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, type VisualStyleId } from '../../../shared/visual-styles.ts';
 import { byId } from './dom.ts';
 import type { HangarBay, HangarBayOptions } from './hangar-bay.ts';
 import type { HangarModal } from './hangar-modal.ts';
+import type { OutfitMaker } from './hangar-outfit.ts';
 import type { ModalController } from './modal-controller.ts';
 
 export interface HangarDoorOptions extends HangarBayOptions {
   readonly modals: ModalController;
   readonly turn: Pick<LandscapeDialog, 'open' | 'close'>;
+}
+
+async function outfitOf(style: VisualStyleId): Promise<OutfitMaker> {
+  if (style === 'futuristic') return (await import('./hangar-futuristic.ts')).FuturisticOutfit;
+  const { ModernOutfit, RetroOutfit } = await import('./hangar-drawn.ts');
+  return style === 'modern' ? ModernOutfit : RetroOutfit;
 }
 
 export class HangarDoor {
@@ -28,7 +37,7 @@ export class HangarDoor {
     if (this.#open) return;
     this.#open = true;
     try {
-      if (document.body.dataset['style'] === 'futuristic' && this.#o.profile() !== null) await this.#openBay();
+      if (this.#o.profile() !== null) await this.#openBay();
       else await this.#openModal();
     } finally {
       this.#open = false;
@@ -39,10 +48,11 @@ export class HangarDoor {
     // The browser allows fullscreen only right after the tap, so this comes before the download.
     const turned = this.#o.turn.open();
     try {
-      const { HangarBay: Bay } = await import('./hangar-bay.ts');
+      const style = VISUAL_STYLE_IDS.find((id) => id === document.body.dataset['style']) ?? DEFAULT_VISUAL_STYLE;
+      const [{ HangarBay: Bay }, Outfit] = await Promise.all([import('./hangar-bay.ts'), outfitOf(style)]);
       this.#bay ??= new Bay(this.#o);
       const closed = this.#o.modals.open(this.#bay.dialog, { dismissable: true });
-      this.#bay.show();
+      this.#bay.show(style, Outfit);
       await closed;
     } finally {
       await turned;

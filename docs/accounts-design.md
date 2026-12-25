@@ -354,10 +354,12 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
   No predefined colours are offered; a palette id saved earlier keeps its exact
   colour. Modern also has a colour for each weapon and Futuristic an effect for
   each weapon (Section 15.8).
-- Retro exposes one hull colour and applies it to every visible ship layer.
+- Retro exposes one hull colour; the second colour of its ship is always
+  white and its weapons keep fixed colours. It shares the chosen ship of
+  Modern (`modernDesign`) since v0.74.0.
   Modern exposes independent hull and decal colours to Pilots and Aces.
   Futuristic exposes four fixed sprite-sheet designs to Aces; those designs
-  are not recolourable. Tourists keep the default gold Retro ship. The
+  are not recolourable. Tourists fly the gold Starfighter in Retro. The
   choices are stored in the profile and cached in the browser.
 
 ## 11. Privacy and compliance (EU, GDPR)
@@ -705,13 +707,14 @@ entry, like the Survival evolution.
   (`star-eater:v1:ship-look`) after sign-in and every profile load or
   save; signed out, the ship is gold. A custom hull below 3:1 contrast
   on the arena gets a light outline (`needsOutline`).
-- The Hangar form (`js/modules/ui/ship-loadout-form.ts`) changes with the
-  active style: Retro shows the hull wheel; Modern shows four ships, hull,
-  decal or none,
-  and three weapon wheels. Futuristic has a window of its own since v0.73.0
-  (`js/modules/ui/hangar-bay.ts`): arrows change the ship, three lists the
-  weapon effects, and one button saves both. Signed out, the Hangar opens from
-  the start screen and shows an invitation instead of the form. The Futuristic
+- Signed in, the Hangar is one window in every style since v0.74.0
+  (`js/modules/ui/hangar-bay.ts`): arrows change the ship, and one button saves
+  everything. The choices follow the style: Retro shows four ships and the hull
+  wheel; Modern the same ships (and Santa in season) with hull, decal or none,
+  and three weapon wheels (`js/modules/ui/hangar-drawn.ts`); Futuristic its own
+  ships and three lists of weapon effects
+  (`js/modules/ui/hangar-futuristic.ts`). Signed out, the Hangar opens from the
+  start screen and shows an invitation and the list of values. The Futuristic
   design is stored as `futuristicDesign` in `profiles.futuristic_design`
   (migration `0010_futuristic_ship_design.sql`), accepts `white`, `black`,
   `blue` or `cherry`, and requires Ace access.
