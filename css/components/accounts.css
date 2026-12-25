@@ -363,18 +363,6 @@
   filter: drop-shadow(1px 0 0 #eaf8f8) drop-shadow(-1px 0 0 #eaf8f8) drop-shadow(0 1px 0 #eaf8f8) drop-shadow(0 -1px 0 #eaf8f8);
 }
 
-/* The first hull of a sheet of 10 by 6 cells. */
-.ship-preview[data-art="sheet"],
-.ship-preview[data-art="santa-sheet"] {
-  background: var(--ship-image) 0 0 / 1000% 600% no-repeat;
-}
-
-/* Santa in the full sleigh: the last cell of the bottom and the top row. */
-.ship-preview[data-art="santa-sheet"] {
-  background-image: var(--ship-image), var(--ship-image);
-  background-position: 100% 100%, 100% 0;
-}
-
 /* The Modern ship at its first and its last upgrade step, side by side. */
 .ship-preview[data-art="modern"] {
   background-image: var(--ship-image);
@@ -420,8 +408,7 @@
   block-size: 7.5rem;
 }
 
-#ship-modern-design-field,
-#ship-futuristic-design-field {
+#ship-modern-design-field {
   grid-template-columns: minmax(0, 1fr);
 }
 
@@ -439,47 +426,4 @@
   inline-size: 2.75rem;
   block-size: 2.75rem;
   padding: 0;
-}
-
-.ship-effects {
-  min-inline-size: 0;
-  margin: 0 0 1rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--surface-2);
-}
-
-.effect-choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-}
-
-.effect-choice {
-  display: inline-flex;
-  gap: 0.5rem;
-  align-items: center;
-  min-block-size: 2.75rem;
-}
-
-.effect-picture {
-  inline-size: 3rem;
-  block-size: 3rem;
-  background-repeat: no-repeat;
-}
-
-/* One frame of the six in a shot or burst sheet, one row of the ten in a beam sheet. */
-.effect-picture-shot {
-  background-position: 20% 0;
-  background-size: 600% 100%;
-}
-
-.effect-picture-burst {
-  background-position: 40% 0;
-  background-size: 600% 100%;
-}
-
-.effect-picture-beam {
-  inline-size: 6rem;
-  background-position: 0 66.7%;
-  background-size: 100% 1000%;
 }

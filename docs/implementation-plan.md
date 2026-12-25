@@ -111,7 +111,8 @@ code loads are not needed; the reason for each is in the asset manifest.
       They do; the bosses did not and have a soft light behind them now.
 - [x] Set the right manifest status for the loaded background tiles, and check
       that their edges meet.
-- [x] Draw the Futuristic files in use within the 15 MiB budget (14.55 MiB).
+- [x] Draw the Futuristic files in use within the 15 MiB budget (14.97 MiB with
+      the hangar of v0.73.0).
 - [x] The owner accepts the boss attacks and the light behind the bosses
       (2026-12-24).
 
@@ -276,7 +277,13 @@ Look:
 - [ ] Futuristic beam weapon above or below the hull. Today the hull covers it.
 - [ ] Any new Retro background. The existing one stays until then.
 - [ ] Mount marks A to F, and whether `Futuristic3D.jpg` is still needed.
-- [ ] Hangar, icon buttons and dialog windows of v0.58.0 and v0.59.0.
+- [ ] Icon buttons and dialog windows of v0.58.0 and v0.59.0.
+- [x] New hangar for Futuristic, "Pimp your Ride": turning ships, a button for
+      each part, one place to save (design approved 2026-12-25, v0.73.0).
+- [ ] The owner accepts the built hangar, also on a real phone.
+- [ ] Hangars of Modern and Retro after the same design. Show each design to the
+      owner before it is built.
+- [ ] Origin of the hangar images and films supplied on 2026-12-25.
 
 Game rules:
 
@@ -284,7 +291,7 @@ Game rules:
 - [ ] Balance of the two- and three-shot volleys in Survival.
 - [ ] Mastery goals (D-07), from measured play time.
 - [ ] Whether the present and the nickname token become items in the game.
-- [ ] Whether the seven sounds that are only synthesised need recordings.
+- [ ] Whether the 24 sounds that are only synthesised need recordings.
 - [ ] Santa season: whether it is still wanted, and its six open points
       (`docs/events/santa-season-2026.md`).
 

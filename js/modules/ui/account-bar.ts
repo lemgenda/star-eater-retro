@@ -3,10 +3,9 @@
  * and sign-out buttons. Owns the dialogs' wiring so the orchestrator only
  * constructs it (docs/accounts-design.md, phase B).
  */
-import type { Me, Profile } from '../../../shared/accounts-contract.ts';
+import type { Me, Profile, ProfileUpdate } from '../../../shared/accounts-contract.ts';
 import type { Locale } from '../../../shared/locales.ts';
 import { AccountsApi } from '../accounts/accounts-api.ts';
-import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 import { AccountsError, type ApiTransport } from '../accounts/api-transport.ts';
 import { takeAuthLink } from '../accounts/auth-link.ts';
 import { errorContext, logger } from '../core/logger.ts';
@@ -39,6 +38,7 @@ export class AccountBar {
   readonly #profile: ProfileDialog;
   readonly #hangar: HangarForm;
   #me: Me | null = null;
+  #loaded: Profile | null = null;
   /** The language of the account's emails; null while no profile is loaded. */
   #emailLocale: Locale | null = null;
   /** The account `onChange` last heard about, so a redraw alone does not repeat it. */
@@ -61,6 +61,7 @@ export class AccountBar {
     this.#onChange = onChange;
     this.#hangar = new HangarForm(this.#api);
     this.#onProfile = (profile) => {
+      this.#loaded = profile;
       this.#emailLocale = profile?.locale ?? null;
       this.#hangar.show(profile);
       onProfile(profile);
@@ -136,9 +137,14 @@ export class AccountBar {
     return this.#me;
   }
 
-  /** Store the chosen presentation style in the profile (D-14); the Worker refuses one above the tier. */
-  async saveStyle(style: VisualStyleId): Promise<void> {
-    this.#onProfile(await this.#api.updateProfile({ visualStyle: style }));
+  /** The profile last loaded or saved; null when signed out. */
+  get profile(): Profile | null {
+    return this.#loaded;
+  }
+
+  /** Store a change of the profile, for example the presentation style (D-14); the Worker refuses one above the tier. */
+  async saveProfile(update: ProfileUpdate): Promise<void> {
+    this.#onProfile(await this.#api.updateProfile(update));
   }
 
   /** Emails follow the language chosen in Settings; null is no choice and changes nothing. */

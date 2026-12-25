@@ -1,7 +1,7 @@
 {
   "$schema": "tooling/asset-manifest.ts",
   "version": 1,
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "assets": [
     {
       "id": "audio.boss-die.m4a",
@@ -21666,6 +21666,1056 @@
       "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
+      "id": "images.styles.futuristic.hud.hangar.arrow-left",
+      "name": "arrow left",
+      "path": "assets/images/styles/futuristic/hud/hangar/arrow-left.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar arrow left",
+      "dimensions": {
+        "width": 45,
+        "height": 121,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 1964,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hangar-bay.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Packed again from the owner's file; the picture is unchanged. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.arrow-right",
+      "name": "arrow right",
+      "path": "assets/images/styles/futuristic/hud/hangar/arrow-right.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar arrow right",
+      "dimensions": {
+        "width": 45,
+        "height": 121,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 2014,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hangar-bay.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Packed again from the owner's file; the picture is unchanged. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.callout-pointer",
+      "name": "callout pointer",
+      "path": "assets/images/styles/futuristic/hud/hangar/callout-pointer.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar information bubble: pointer",
+      "dimensions": {
+        "width": 27,
+        "height": 50,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 742,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hangar-bay.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Cut from hud/hud-elements/side-pointer-callout.webp and made symmetrical. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.callout",
+      "name": "callout",
+      "path": "assets/images/styles/futuristic/hud/hangar/callout.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar information bubble: frame",
+      "dimensions": {
+        "width": 280,
+        "height": 170,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 5984,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hangar-bay.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Cut from hud/hud-elements/side-pointer-callout.webp and made symmetrical. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.close",
+      "name": "close",
+      "path": "assets/images/styles/futuristic/hud/hangar/close.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar close button",
+      "dimensions": {
+        "width": 107,
+        "height": 117,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3432,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hangar-bay.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Packed again from the owner's file; the picture is unchanged. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.emblem-comet",
+      "name": "emblem comet",
+      "path": "assets/images/styles/futuristic/hud/hangar/emblem-comet.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar emblem of the comet ship",
+      "dimensions": {
+        "width": 88,
+        "height": 84,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 1166,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Cut from the owner's information card of the ship. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.emblem-hunter",
+      "name": "emblem hunter",
+      "path": "assets/images/styles/futuristic/hud/hangar/emblem-hunter.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar emblem of the hunter ship",
+      "dimensions": {
+        "width": 88,
+        "height": 84,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 1278,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Cut from the owner's information card of the ship. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.emblem-santa",
+      "name": "emblem santa",
+      "path": "assets/images/styles/futuristic/hud/hangar/emblem-santa.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar emblem of the santa ship",
+      "dimensions": {
+        "width": 88,
+        "height": 84,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 1766,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Cut from the owner's information card of the ship. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.emblem-shadow",
+      "name": "emblem shadow",
+      "path": "assets/images/styles/futuristic/hud/hangar/emblem-shadow.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar emblem of the shadow ship",
+      "dimensions": {
+        "width": 88,
+        "height": 84,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 1122,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Cut from the owner's information card of the ship. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.emblem-striker",
+      "name": "emblem striker",
+      "path": "assets/images/styles/futuristic/hud/hangar/emblem-striker.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar emblem of the striker ship",
+      "dimensions": {
+        "width": 88,
+        "height": 84,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 1038,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Cut from the owner's information card of the ship. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.emblem-thunder",
+      "name": "emblem thunder",
+      "path": "assets/images/styles/futuristic/hud/hangar/emblem-thunder.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar emblem of the thunder ship",
+      "dimensions": {
+        "width": 88,
+        "height": 84,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 1384,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Cut from the owner's information card of the ship. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.frame",
+      "name": "frame",
+      "path": "assets/images/styles/futuristic/hud/hangar/frame.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar window frame",
+      "dimensions": {
+        "width": 1344,
+        "height": 639,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 45544,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hangar-bay.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Packed again from the owner's file; the picture is unchanged. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.parts-comet",
+      "name": "parts comet",
+      "path": "assets/images/styles/futuristic/hud/hangar/parts-comet.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar pictures of the six parts of the comet ship, side by side",
+      "dimensions": {
+        "width": 444,
+        "height": 74,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4804,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Cut from the owner's information card of the ship. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.parts-hunter",
+      "name": "parts hunter",
+      "path": "assets/images/styles/futuristic/hud/hangar/parts-hunter.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar pictures of the six parts of the hunter ship, side by side",
+      "dimensions": {
+        "width": 444,
+        "height": 74,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4710,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Cut from the owner's information card of the ship. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.parts-santa",
+      "name": "parts santa",
+      "path": "assets/images/styles/futuristic/hud/hangar/parts-santa.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar pictures of the six parts of the santa ship, side by side",
+      "dimensions": {
+        "width": 444,
+        "height": 74,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 5002,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Cut from the owner's information card of the ship. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.parts-shadow",
+      "name": "parts shadow",
+      "path": "assets/images/styles/futuristic/hud/hangar/parts-shadow.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar pictures of the six parts of the shadow ship, side by side",
+      "dimensions": {
+        "width": 444,
+        "height": 74,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 5050,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Cut from the owner's information card of the ship. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.parts-striker",
+      "name": "parts striker",
+      "path": "assets/images/styles/futuristic/hud/hangar/parts-striker.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar pictures of the six parts of the striker ship, side by side",
+      "dimensions": {
+        "width": 444,
+        "height": 74,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4808,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Cut from the owner's information card of the ship. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.parts-thunder",
+      "name": "parts thunder",
+      "path": "assets/images/styles/futuristic/hud/hangar/parts-thunder.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar pictures of the six parts of the thunder ship, side by side",
+      "dimensions": {
+        "width": 444,
+        "height": 74,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 5302,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Cut from the owner's information card of the ship. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.still-comet",
+      "name": "still comet",
+      "path": "assets/images/styles/futuristic/hud/hangar/still-comet.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar still of the comet ship, shown until its film plays",
+      "dimensions": {
+        "width": 960,
+        "height": 540,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 56870,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The first frame of the converted film. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.still-hunter",
+      "name": "still hunter",
+      "path": "assets/images/styles/futuristic/hud/hangar/still-hunter.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar still of the hunter ship, shown until its film plays",
+      "dimensions": {
+        "width": 960,
+        "height": 540,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 57024,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The first frame of the converted film. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.still-santa",
+      "name": "still santa",
+      "path": "assets/images/styles/futuristic/hud/hangar/still-santa.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar still of the santa ship, shown until its film plays",
+      "dimensions": {
+        "width": 960,
+        "height": 540,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 57322,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The first frame of the converted film. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.still-shadow",
+      "name": "still shadow",
+      "path": "assets/images/styles/futuristic/hud/hangar/still-shadow.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar still of the shadow ship, shown until its film plays",
+      "dimensions": {
+        "width": 960,
+        "height": 540,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 54202,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The first frame of the converted film. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.still-striker",
+      "name": "still striker",
+      "path": "assets/images/styles/futuristic/hud/hangar/still-striker.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar still of the striker ship, shown until its film plays",
+      "dimensions": {
+        "width": 960,
+        "height": 540,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 53738,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The first frame of the converted film. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.still-thunder",
+      "name": "still thunder",
+      "path": "assets/images/styles/futuristic/hud/hangar/still-thunder.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar still of the thunder ship, shown until its film plays",
+      "dimensions": {
+        "width": 960,
+        "height": 540,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 57238,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The first frame of the converted film. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hangar.title-icon",
+      "name": "title icon",
+      "path": "assets/images/styles/futuristic/hud/hangar/title-icon.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar symbol in the title of the hangar",
+      "dimensions": {
+        "width": 133,
+        "height": 128,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 2522,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/hangar-bay.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Cut from hud/icon-buttons/hangar.webp. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
       "id": "images.styles.futuristic.hud.hud-elements.slider",
       "name": "slider",
       "path": "assets/images/styles/futuristic/hud/hud-elements/slider.webp",
@@ -29775,6 +30825,258 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 3.0; see asset-provenance.json."
+    },
+    {
+      "id": "video.hangar.comet",
+      "name": "hangar film comet",
+      "path": "assets/video/hangar/comet.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar film of the comet ship: one loop on its platform",
+      "dimensions": {
+        "width": 960,
+        "height": 540,
+        "unit": "px"
+      },
+      "frameCount": 240,
+      "frameRate": 24,
+      "duration": 10,
+      "format": "mp4",
+      "fileSize": 809522,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.hangar.hunter",
+      "name": "hangar film hunter",
+      "path": "assets/video/hangar/hunter.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar film of the hunter ship: one loop on its platform",
+      "dimensions": {
+        "width": 960,
+        "height": 540,
+        "unit": "px"
+      },
+      "frameCount": 240,
+      "frameRate": 24,
+      "duration": 10,
+      "format": "mp4",
+      "fileSize": 881161,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.hangar.santa",
+      "name": "hangar film santa",
+      "path": "assets/video/hangar/santa.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar film of the santa ship: one loop on its platform",
+      "dimensions": {
+        "width": 960,
+        "height": 540,
+        "unit": "px"
+      },
+      "frameCount": 240,
+      "frameRate": 24,
+      "duration": 10,
+      "format": "mp4",
+      "fileSize": 1261885,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.hangar.shadow",
+      "name": "hangar film shadow",
+      "path": "assets/video/hangar/shadow.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar film of the shadow ship: one loop on its platform",
+      "dimensions": {
+        "width": 960,
+        "height": 540,
+        "unit": "px"
+      },
+      "frameCount": 240,
+      "frameRate": 24,
+      "duration": 10,
+      "format": "mp4",
+      "fileSize": 949630,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.hangar.striker",
+      "name": "hangar film striker",
+      "path": "assets/video/hangar/striker.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar film of the striker ship: one loop on its platform",
+      "dimensions": {
+        "width": 960,
+        "height": 540,
+        "unit": "px"
+      },
+      "frameCount": 240,
+      "frameRate": 24,
+      "duration": 10,
+      "format": "mp4",
+      "fileSize": 846253,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.hangar.thunder",
+      "name": "hangar film thunder",
+      "path": "assets/video/hangar/thunder.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "hangar",
+      "description": "Hangar film of the thunder ship: one loop on its platform",
+      "dimensions": {
+        "width": 960,
+        "height": 540,
+        "unit": "px"
+      },
+      "frameCount": 240,
+      "frameRate": 24,
+      "duration": 10,
+      "format": "mp4",
+      "fileSize": 896534,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/hangar-ships.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     }
   ]
 }

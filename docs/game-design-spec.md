@@ -1760,7 +1760,8 @@ Implementation notes (v0.45.0, Stage 6):
   `tests/integration/simulation.test.ts` plays Survival with the jets at
   3x, and F1, F4, F8 and F10 stay green, so no cap is needed.
 - The Hangar shows a rank column (0 to 10) and one row per milestone
-  with the track and rank that unlocks it.
+  with the track and rank that unlocks it. In Futuristic each track,
+  milestone and ship component is a card of one of six ship parts.
 
 ### 20.6 Modular ship layers
 

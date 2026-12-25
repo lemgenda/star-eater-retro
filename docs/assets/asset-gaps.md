@@ -14,13 +14,13 @@ files under `assets/`. The manifest is the file-level source of truth.
 - The six player and Xmas chassis sheets are loaded from
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox.
-- The Futuristic folder holds 312 files, 20.63 MiB:
-  - 238 have the manifest status `active`: six chassis sheets, 21 boss and enemy
+- The Futuristic folder holds 337 files, 21.04 MiB:
+  - 263 have the manifest status `active`: six chassis sheets, 21 boss and enemy
     sprites, 18 space objects, 23 collectables, 12 projectile sheets, eight
     enemy beams, four player beams, six ion bursts, two explosion strips, 13 boss
     effects, 25 background tiles, 53 HUD
-    elements, 40 icon button images, two mode icons and five mission icons. The
-    game loads all of them.
+    elements, 40 icon button images, two mode icons, five mission icons and 25
+    hangar images. The game loads all of them.
   - 14 have the status `referenced`: the images of seven icon buttons
     (`game-specs`, `hotseat-coop`, `network-coop`, `sandbox`, `skynet`,
     `skynet-home-team`, `skynet-team`) that have rules in
@@ -29,8 +29,10 @@ files under `assets/`. The manifest is the file-level source of truth.
     single-frame projectiles that the sheets replace, 16 other VFX files, 20 HUD
     elements, five game-mode icons, five uncut HUD sheets and two collectables
     (`nick_changer_token` and `present`) that no game data names.
-- All active Futuristic files total 14.55 MiB, within the 15 MiB budget the owner
-  set on 2026-12-24.
+- All active Futuristic files total 14.97 MiB, within the 15 MiB budget the owner
+  set on 2026-12-24. The next Futuristic image needs room made first.
+- The six films of the hangar are in `assets/video/hangar/`, 5.38 MiB (5.6 MB),
+  with a budget of their own that the owner approved on 2026-12-25.
 - Every raster image was audited on 2026-12-24, and 127 damaged ones were
   repaired: fringed or holed HUD parts, pickups and ships with missing pieces,
   black or white remains of a removed background, and Modern space objects with
@@ -79,8 +81,9 @@ made for Modern; its contract forbids it.
 
 ## Blockers and Owner Decisions
 
-- **Licences:** 580 files are marked `needs-licence`: 75 audio files, 32 badge
-  icons, 312 Futuristic files, 161 Modern files and 18 Retro space objects. This
+- **Licences:** 611 files are marked `needs-licence`: 75 audio files, 32 badge
+  icons, 332 Futuristic files, 148 Modern files, 18 Retro space objects and six
+  hangar films. This
   is an unresolved clearance status, not a finding of infringement. See
   `asset-licensing.md`.
 - **Origin:** 162 images added on 2026-12-23 have no origin statement. 54 of

@@ -3,6 +3,7 @@
  */
 import { describe, expect, it, vi } from 'vitest';
 import { LandscapePlay, type QueryWatch, type ScreenPort } from '../../js/modules/app/landscape-play.ts';
+import { fakeScreen } from '../helpers/fake-screen.ts';
 
 class Query implements QueryWatch {
   matches: boolean;
@@ -20,33 +21,6 @@ class Query implements QueryWatch {
     this.matches = matches;
     for (const listener of this.#listeners) listener();
   }
-}
-
-function fakeScreen(overrides: Partial<ScreenPort> = {}): ScreenPort & { calls: string[] } {
-  const calls: string[] = [];
-  let full = false;
-  return {
-    calls,
-    isFullscreen: () => full,
-    enterFullscreen: () => {
-      calls.push('fullscreen');
-      full = true;
-      return Promise.resolve();
-    },
-    exitFullscreen: () => {
-      calls.push('exit');
-      full = false;
-      return Promise.resolve();
-    },
-    lock: (to) => {
-      calls.push(to);
-      return Promise.resolve();
-    },
-    unlockOrientation: () => {
-      calls.push('unlock');
-    },
-    ...overrides,
-  };
 }
 
 function setup(o: { touch?: boolean; lock?: boolean; screen?: ScreenPort } = {}) {

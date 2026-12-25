@@ -32,7 +32,7 @@ Every image in the repository is an SVG or a WebP
 
 ## Totals
 
-714 files, 27.22 MiB (files under `assets/`, which the game and the sandbox
+745 files, 33.02 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -47,7 +47,7 @@ share).
 | Explosions and Impacts | 6 | |
 | Fonts | 9 | |
 | HUD and Gameplay UI | 215 | |
-| Menus and Modals | 42 | |
+| Menus and Modals | 73 | |
 | Player Ship | 22 | |
 | Player Weapons | 13 | |
 | Projectiles | 29 | |
@@ -55,7 +55,7 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 539 | |
+| active | 570 | |
 | unused | 63 | |
 | referenced | 53 | |
 | duplicate | 1 | |
@@ -63,7 +63,7 @@ share).
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 580 | |
+| Not recorded | 611 | |
 | OFL-1.1 | 9 | |
 | project-owned | 58 | |
 | CC-BY-4.0 | 57 | |
@@ -86,22 +86,22 @@ questions about a file:
   `docs/architecture/style-contract.md`, Section 1, and in
   `docs/tracking/completion-report.md`.
 
-The provenance register contains exactly 603 records: 75 audio files,
-32 badge SVGs, 312 Futuristic files, 166 Modern files (122 SVG, 42 WebP,
-1 CSS, 1 SCSS) and 18 Retro space objects. It records a SHA-256 for each
-file and the exact evidence limits. Thirteen Modern HUD SVGs, including the
-pause icon, have an embedded Font Awesome Free 7.1.0 notice and are recorded
-as CC-BY-4.0 with attribution. The five mission icons come
-from Game Icons, as SVG for Modern and rendered for Futuristic; all ten files
-are recorded as CC-BY-3.0 with their authors. The other 580 records
-retain `license: null` and `needs-licence`, which says that no licence is
-recorded, not where a file came from.
+The provenance register contains exactly 634 records: 75 audio files,
+32 badge SVGs, 337 Futuristic files, 166 Modern files (122 SVG, 42 WebP,
+1 CSS, 1 SCSS), 18 Retro space objects and six hangar films. It records a
+SHA-256 for each file and the exact evidence limits. Thirteen Modern HUD SVGs,
+including the pause icon, have an embedded Font Awesome Free 7.1.0 notice and
+are recorded as CC-BY-4.0 with attribution. The five mission icons come from
+Game Icons, as SVG for Modern and rendered for Futuristic; all ten files are
+recorded as CC-BY-3.0 with their authors. The other 611 records retain `license:
+null` and `needs-licence`, which says that no licence is recorded, not where a
+file came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
 | owner-confirmed | 353 | 75 audio, 32 badges, 168 Futuristic, 78 Modern |
 | partially-verified | 69 | 13 HUD SVGs, 56 Iconify icons |
-| unverified | 181 | 179 images of 2026-12-23 and 24, 2 Modern stylesheets |
+| unverified | 212 | 210 files of 2026-12-23 to 25, 2 Modern stylesheets |
 | verified | 0 | |
 
 A provenance status describes origin only. It does not establish copyright
@@ -122,12 +122,12 @@ tiles and space objects are WebP, an approved exception to the vector-only rule
 that covers no other Modern artwork. The full SVG/CSS-only world-renderer
 contract is Phase 3 of `docs/implementation-plan.md`.
 
-`assets/images/styles/futuristic/` contains 312 files, including 54 icon button
+`assets/images/styles/futuristic/` contains 337 files, including 54 icon button
 WebPs (27 normal and hover pairs), 73 single HUD elements, seven game-mode
-icons, five mission icons, 18 space objects, backgrounds, boss/enemy art,
-player/Xmas ship art and VFX. The registry maps 21 boss/enemy sprites, 23
-collectables, four boss projectile and four enemy shot sheets, eight enemy beams
-and two explosion strips to logical IDs, and
+icons, five mission icons, 25 hangar images, 18 space objects,
+backgrounds, boss/enemy art, player/Xmas ship art and VFX. The registry maps 21
+boss/enemy sprites, 23 collectables, four boss projectile and four enemy shot
+sheets, eight enemy beams and two explosion strips to logical IDs, and
 `js/modules/render/boss-attack-sprites.ts` maps the 13 boss effects; six
 player/Xmas chassis sheets are loaded by production and sandbox. The HUD uses 44
 HUD elements, two mode icons and the mission icons through

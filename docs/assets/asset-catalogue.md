@@ -2,9 +2,9 @@
 
 # Asset Catalogue
 
-Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
+Generated from `asset-manifest.json` (snapshot 2026-12-25). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**714 files · 27870.0 KiB total.**
+**745 files · 33808.5 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -621,7 +621,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 
 ## Menus and Modals
 
-42 files · 101.1 KiB.
+73 files · 6039.5 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -667,6 +667,37 @@ Generated from `asset-manifest.json` (snapshot 2026-12-24). This catalogue is a 
 | `assets/images/design/achievement-star-hero.svg` | 16 × 16 | 3.5 KiB | project-owned | active | keep |
 | `assets/images/design/achievement-untouchable.svg` | 16 × 16 | 4.6 KiB | project-owned | active | keep |
 | `assets/images/design/achievement-veteran.svg` | 16 × 16 | 4.5 KiB | project-owned | active | keep |
+| `assets/images/styles/futuristic/hud/hangar/arrow-left.webp` | 45 × 121 | 1.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/arrow-right.webp` | 45 × 121 | 2.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/callout-pointer.webp` | 27 × 50 | 0.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/callout.webp` | 280 × 170 | 5.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/close.webp` | 107 × 117 | 3.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/emblem-comet.webp` | 88 × 84 | 1.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/emblem-hunter.webp` | 88 × 84 | 1.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/emblem-santa.webp` | 88 × 84 | 1.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/emblem-shadow.webp` | 88 × 84 | 1.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/emblem-striker.webp` | 88 × 84 | 1.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/emblem-thunder.webp` | 88 × 84 | 1.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/frame.webp` | 1344 × 639 | 44.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/parts-comet.webp` | 444 × 74 | 4.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/parts-hunter.webp` | 444 × 74 | 4.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/parts-santa.webp` | 444 × 74 | 4.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/parts-shadow.webp` | 444 × 74 | 4.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/parts-striker.webp` | 444 × 74 | 4.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/parts-thunder.webp` | 444 × 74 | 5.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/still-comet.webp` | 960 × 540 | 55.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/still-hunter.webp` | 960 × 540 | 55.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/still-santa.webp` | 960 × 540 | 56.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/still-shadow.webp` | 960 × 540 | 52.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/still-striker.webp` | 960 × 540 | 52.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/still-thunder.webp` | 960 × 540 | 55.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/title-icon.webp` | 133 × 128 | 2.5 KiB | Not recorded | active | needs-licence |
+| `assets/video/hangar/comet.mp4` | 960 × 540 | 790.5 KiB | Not recorded | active | needs-licence |
+| `assets/video/hangar/hunter.mp4` | 960 × 540 | 860.5 KiB | Not recorded | active | needs-licence |
+| `assets/video/hangar/santa.mp4` | 960 × 540 | 1232.3 KiB | Not recorded | active | needs-licence |
+| `assets/video/hangar/shadow.mp4` | 960 × 540 | 927.4 KiB | Not recorded | active | needs-licence |
+| `assets/video/hangar/striker.mp4` | 960 × 540 | 826.4 KiB | Not recorded | active | needs-licence |
+| `assets/video/hangar/thunder.mp4` | 960 × 540 | 875.5 KiB | Not recorded | active | needs-licence |
 
 ## Player Ship
 

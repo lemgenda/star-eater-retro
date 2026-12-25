@@ -13,13 +13,15 @@
  */
 import * as z from 'zod';
 import type { EndlessRules } from '../config/endless-schema.ts';
+import type { GameConfig } from '../config/game-config.ts';
+import { noComponents, type ComponentLevels } from './components.ts';
 import { EMPTY_HANGAR } from '../mastery/mastery-tracker.ts';
 import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 import { ELITE_BADGE } from '../../../shared/pilot-rank.ts';
 import { fullyUpgraded } from '../profile/elite-ace.ts';
 import { loadProfile, recordBadge, recordBadges, recordRun, toSnapshot } from '../profile/hangar-profile.ts';
-import { runSnapshotSchema, SNAPSHOT_FORMAT, snapshotFormatSchema, type RunSnapshot } from '../saves/run-snapshot.ts';
+import { runSnapshotSchema, SNAPSHOT_FORMAT, snapshotFormatSchema, snapshotLevels, type RunSnapshot } from '../saves/run-snapshot.ts';
 import type { GameMode, HangarSnapshot, World } from '../world/types.ts';
 
 /** The mirror: the run's latest level start, or null right after a confirmed new run. */
@@ -83,4 +85,10 @@ export function hangarView(storage: StoragePort, rules: EndlessRules): HangarSna
     energyCapacity: run.arsenal.energyCapacity,
     ship: EMPTY_HANGAR.ship,
   };
+}
+
+/** The component levels of the current Endless run, for the Hangar screen; none without a run. */
+export function hangarLevels(storage: StoragePort, config: GameConfig): ComponentLevels {
+  const run = loadEndlessRun(storage);
+  return run === null ? noComponents() : snapshotLevels(config, run);
 }
