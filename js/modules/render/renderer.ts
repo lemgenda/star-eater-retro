@@ -13,11 +13,11 @@
  * sprites and drawn effects share one grid. Its animation clock moves in
  * whole steps (`PIXEL_ANIMATION_FPS`); positions still follow the world.
  */
-import { PIXEL_ANIMATION_FPS, pixelGridOf } from '../../../shared/visual-styles.ts';
+import { PIXEL_ANIMATION_FPS, pixelGridOf, type VisualStyleId } from '../../../shared/visual-styles.ts';
 import { detach } from '../core/detach.ts';
 import { lerp } from '../core/math.ts';
 import type { Vec2 } from '../core/vec2.ts';
-import { fliesSanta, type ShipLook } from '../accounts/ship-look.ts';
+import { drawnWeapons, fliesSanta, type ShipLook } from '../accounts/ship-look.ts';
 import type { Body, World } from '../world/types.ts';
 import { ArenaPresenter, drawGrid } from './arena-presenter.ts';
 import { BlastPresenter } from './blast-presenter.ts';
@@ -29,6 +29,7 @@ import { FirePresenter } from './fire-presenter.ts';
 import { ModernEffectsLayer } from './modern-effects-layer.ts';
 import type { ModernObjectLayer } from './modern-object-layer.ts';
 import { OverlayPresenter } from './overlay-presenter.ts';
+import { requestPlayerFire } from './player-fire-art.ts';
 import { PlayerPresenter } from './player-presenter.ts';
 import { RetroHudLayer } from './retro-hud-layer.ts';
 import type { DrawFrame, Presenter } from './presenter.ts';
@@ -52,6 +53,7 @@ export class Renderer {
   readonly #ctx: CanvasRenderingContext2D;
   readonly #effects: Effects;
   readonly #sprites: SpriteCache;
+  readonly #player: PlayerPresenter;
   readonly #modernEffects: ModernEffectsLayer;
   readonly #retroHud: RetroHudLayer;
   /** What lies under the objects, and what lies over them. */
@@ -101,6 +103,7 @@ export class Renderer {
     this.#under = underCanvas(canvas);
     const inPage = (): boolean => sprites.style === 'modern' && this.#objects !== null;
     const player = new PlayerPresenter(sprites, renderLook, () => { this.#dirty = true; }, inPage);
+    this.#player = player;
     this.#exhaust = player.exhaust;
     this.#back = [
       new ArenaPresenter(sprites, () => fliesSanta(look(), sprites.style), inPage),
@@ -133,6 +136,16 @@ export class Renderer {
     this.#under.canvas.height = this.#canvas.height;
     this.#cssScale = width / pixelWidth;
     this.#dirty = true;
+  }
+
+  /** Loads what the ship of this player needs in `style`, before that style is shown. */
+  prepare(style: VisualStyleId): Promise<void> {
+    return this.#player.prepare(style);
+  }
+
+  /** Starts loading the weapon effects of this player for the style on show, so the first shot has them. */
+  requestWeapons(): void {
+    if (this.#sprites.style === 'futuristic') requestPlayerFire(this.#sprites, drawnWeapons(this.#look(), 'futuristic'));
   }
 
   /** True after a resize cleared the canvas or a ship picture loaded, until the next render. */

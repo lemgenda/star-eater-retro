@@ -30,7 +30,7 @@ The only list of open work, from v0.62.0 to the production release. Written on
 | 3     | Modern in SVG and CSS                | A1, M-1/5 | Done        |
 | 4     | Sandbox parity, close A1             | A1        | Done        |
 | 5     | Ship parts, weapons and loading      | A2 to A6  | Partly done |
-| 6     | Visual review of the game            | A7, P2    | Not started |
+| 6     | Visual review of the game            | A7, P2    | Done        |
 | 7     | Loading and cache on the live site   | A8        | Partly done |
 | 8     | Saving and importing ship settings   | B         | Partly done |
 | 9     | Sandbox and staff tools              | P3        | Open        |
@@ -226,23 +226,24 @@ is still open here.
 - [x] Desktop, tablet, phone and 320 px, with console and network checked.
 - [x] For each case: size, style, state, expected, seen and decision.
 - [x] Retro pixel scaling and the Exo 2 fallback font.
-- [ ] Owner approves the look of the three styles.
+- [x] Owner approves the look of the three styles (2026-12-25).
 
 **Done when** the owner has approved all three styles.
 
 ### Phase 7. Loading and cache on the live site
 
 - [x] Public files identical to the build, and headers checked, on 2026-12-23.
-- [ ] First load against repeat load, measured.
-- [ ] Futuristic art loaded before it is needed: now a white ship and plain discs
-      stand in for up to a second and a half at the start and after a style
-      change.
-- [ ] Recovery after a failed request.
-- [ ] The main script of a build with accounts is 541 kB, over the 500 kB at
-      which the build warns: load the account dialogs or one language on demand.
-- [ ] Decide whether hashed sounds are cached as long as the other files.
-- [ ] Web host fetches new builds by itself (its cron job, `hosting-lemgenda.md`,
-      Section 5).
+- [x] First load against repeat load, measured.
+- [x] Futuristic art loaded before it is needed (v0.76.6): the old style stays on
+      show until the new one is complete, with the ship of the player.
+- [x] Recovery after a failed request.
+- [x] The main script of a build with accounts under 500 kB: `zod` is a file of
+      its own, and the main script fell from 536 kB to 422 kB.
+- [x] Sounds, which carry a hash in their name, are cached as long as the
+      pictures (`deploy/htaccess`).
+- [x] Web host fetches new builds by itself: seen for the builds of v0.76.4 and
+      v0.76.5.
+- [ ] After the next deployment: a sound on the live site is kept for a year.
 
 **Done when** the results are in the completion report. Item A8 is then closed.
 

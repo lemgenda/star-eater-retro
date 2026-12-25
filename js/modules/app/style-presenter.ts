@@ -22,6 +22,8 @@ export interface StylePresenterOptions {
   readonly saveDevice: (style: VisualStyleId) => void;
   /** Stores the choice in the signed-in profile; rejects when the server refuses or cannot be reached. */
   readonly saveProfile: (style: VisualStyleId) => Promise<void>;
+  /** Loads what the ship of the player needs in a style, before it is shown. Never rejects for art that is missing. */
+  readonly prepare?: (style: VisualStyleId) => Promise<void>;
   /** Tells the rest of the presentation (the sound set) which style is shown. */
   readonly shown?: (style: VisualStyleId) => void;
 }
@@ -105,10 +107,9 @@ export class StylePresenter {
   show(): Promise<void> {
     const style = this.current;
     const next = this.#queue.then(async () => {
-      if (this.#loaded !== style || this.#o.sprites.style !== style) {
-        await this.#o.sprites.load(style);
-        this.#loaded = style;
-      }
+      const stale = this.#loaded !== style || this.#o.sprites.style !== style;
+      await Promise.all([stale ? this.#o.sprites.load(style) : undefined, this.#o.prepare?.(style)]);
+      this.#loaded = style;
       this.#o.root.dataset['style'] = style;
       syncHudIcons(this.#o.root, style);
       this.#o.shown?.(style);

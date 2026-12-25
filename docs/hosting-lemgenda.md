@@ -131,7 +131,8 @@ If the document root of `lemgenda.hr` is not `public_html`, change
 
 The build also carries a `.htaccess` (`deploy/htaccess`) for the game
 folder: the site's own rules strip `.html` from addresses, which would
-loop on `index.html`, so the folder turns rewriting off.
+loop on `index.html`, so the folder turns rewriting off. It also sets how
+long browsers keep files: never the pages, and for a year the sounds.
 
 ## 6. First admin
 

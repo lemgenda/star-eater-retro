@@ -148,6 +148,28 @@ describe('Futuristic ship sheets', () => {
     }
   });
 
+  it('prepares a sheet once, and a failure is logged and leaves the ship to a later request', async () => {
+    let time = 0;
+    FakeImage.decodeResult = () => Promise.reject(new Error('no connection'));
+    vi.stubGlobal('Image', FakeImage);
+    const sheets = new FuturisticShipSheets(() => undefined, new RetryWait(() => time));
+    await sheets.prepare('comet');
+    expect(sheets.get('comet')).toBeNull();
+    sheets.request('comet');
+    expect(FakeImage.instances).toHaveLength(1);
+    time = 250;
+    FakeImage.decodeResult = () => Promise.resolve();
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => ({
+      drawImage: vi.fn(),
+      putImageData: vi.fn(),
+      getImageData: (_x: number, _y: number, width: number, height: number) => ({ data: new Uint8ClampedArray(width * height * 4).fill(255) }),
+    }) as unknown as CanvasRenderingContext2D);
+    sheets.request('comet');
+    await vi.waitFor(() => { expect(sheets.get('comet')).not.toBeNull(); });
+    await sheets.prepare('comet');
+    expect(FakeImage.instances).toHaveLength(2);
+  });
+
   it('draws each independently progressed component from its own row and upgrade column', () => {
     const canvas = document.createElement('canvas');
     const sheet: ProcessedSheet = {

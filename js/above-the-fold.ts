@@ -7,6 +7,7 @@ import { errorContext, logger } from './modules/core/logger.ts';
 import { readSavedLocale } from './modules/persistence/saved-locale.ts';
 import { applyStaticText, byId } from './modules/ui/dom.ts';
 import { showFatal } from './modules/ui/fatal-error.ts';
+import { retryImages } from './modules/ui/image-retry.ts';
 import { wireModalClose } from './modules/ui/modal-close.ts';
 import { paintRetroIcons } from './modules/ui/retro-icon-buttons.ts';
 import { pickLocale, setLocale } from './modules/ui/i18n.ts';
@@ -31,6 +32,7 @@ setLocale(locale);
 document.documentElement.lang = locale;
 applyStaticText();
 paintRetroIcons();
+retryImages(document);
 wireModalClose();
 
 const intro = byId('dlg-intro', HTMLDialogElement);
