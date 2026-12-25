@@ -43,15 +43,39 @@ tests.
 
 ## Workbench session versus applied game configuration
 
-**Export Workbench Config** saves the complete editor session: selected
-visual style, chassis preset, hull/decal controls, shield source, asset
-mapper settings, sheet assignments and flight settings. It is intended
-for restoring a sandbox session.
+**Export Workbench Config** saves the complete editor session: visual style,
+design of the drawn and of the Futuristic ship, hull, decal and weapon choices,
+flight settings, the mount table of each style, the upgrade sliders, and for
+each Futuristic design its mapper settings (with its own shield source) and the
+name of its picture. The browser keeps the same data, so a reload brings the
+session back. The controls of the showcase, the drones and the HUD are not saved.
 
 **Export Game Flight Settings** saves only the versioned runtime flight
 configuration. This separation prevents editor-only state (for example,
 a local file assignment or crosshair) from being mistaken for a setting
 the game can load.
+
+## Importing
+
+**Import** takes all three files and pictures. One reader,
+`sandbox/workbench-config.ts`, serves the import and the reload:
+
+- The file is read completely before anything changes. A file with broken mount
+  tables, a wrong version or unusable flight settings is refused, and the session
+  stays as it was.
+- What a file does not hold stays as it is. For a design the file does list, a
+  missing or unusable mapper field takes the value of the game. Unknown fields
+  are ignored.
+- Files of any age work: those with one shield source for all designs (it goes to
+  the design they show), with only the mount sliders, with old design ids such as
+  `white`, and without names of pictures (the design keeps the game's picture).
+- A value finer than the step of its slider is kept until the slider is moved.
+
+A picture given through **Import** goes to the design on show in Futuristic. Files
+and the browser keep only its name, so after an import or a reload the sandbox
+names the missing pictures at the top of the sidebar. **Choose Pictures** gives
+them back, each to the design that waits for that name; **Use the Game's
+Pictures** drops them.
 
 ## Applied appearance configuration
 
@@ -73,7 +97,8 @@ The shared `shared/ship-appearance.ts` schema validates:
 4. Mount coordinates for nose blasters, inner-wing blasters, the third
    nose blaster, beam emitter, wing-tip lasers and engine, per style.
    The sandbox exposes normalized coordinate controls and preserves
-   mirrored mount pairs; the current anchor set is shared across styles.
+   mirrored mount pairs. Each style has a table of its own; at present all
+   three hold the same points.
 
 The game reads these settings in its style defaults, ship-look defaults,
 Futuristic sheet loader, shield renderer and mount table. The sandbox
@@ -83,6 +108,10 @@ paths, not image bytes: before applying the config, copy any new custom
 sheet to the same path under `assets/images/styles/futuristic/ships/`, as a
 WebP file whose name ends in `_topdown.webp`. The game and the sandbox
 share that folder.
+
+The old design ids `white`, `black`, `blue` and `cherry` have no controls. The
+export gives them the values of the design they stand for (Hunter, Shadow, Comet
+and Striker).
 
 Profile-owned hull/decal choices and Futuristic design choices continue
 to take precedence over defaults. Account tier checks still decide which

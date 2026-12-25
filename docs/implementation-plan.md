@@ -31,8 +31,8 @@ The only list of open work, from v0.62.0 to the production release. Written on
 | 4     | Sandbox parity, close A1             | A1        | Done        |
 | 5     | Ship parts, weapons and loading      | A2 to A6  | Partly done |
 | 6     | Visual review of the game            | A7, P2    | Done        |
-| 7     | Loading and cache on the live site   | A8        | Partly done |
-| 8     | Saving and importing ship settings   | B         | Partly done |
+| 7     | Loading and cache on the live site   | A8        | Done        |
+| 8     | Saving and importing ship settings   | B         | Done        |
 | 9     | Sandbox and staff tools              | P3        | Open        |
 | 10    | Owner decisions and licences         | P5        | Open        |
 | 11    | Release                              | P4        | Open        |
@@ -243,7 +243,8 @@ is still open here.
       pictures (`deploy/htaccess`).
 - [x] Web host fetches new builds by itself: seen for the builds of v0.76.4 and
       v0.76.5.
-- [ ] After the next deployment: a sound on the live site is kept for a year.
+- [x] A sound on the live site is kept for a year: seen on 2026-12-25 for a fresh
+      request. Copies Cloudflare took before run out after four hours.
 
 **Done when** the results are in the completion report. Item A8 is then closed.
 
@@ -251,13 +252,13 @@ is still open here.
 
 - [x] Hull and shield direction and uneven mount tables survive saving and
       importing.
-- [ ] Every other appearance field, with old and unknown fields.
-- [ ] Image assignments and mapper settings of each design.
-- [ ] Own images after an import: the file holds names, not pictures, so the
+- [x] Every other appearance field, with old and unknown fields.
+- [x] Image assignments and mapper settings of each design.
+- [x] Own images after an import: the file holds names, not pictures, so the
       sandbox must ask for them again and reconnect them.
-- [ ] All five designs and Santa through selecting, saving, importing and style
+- [x] All five designs and Santa through selecting, saving, importing and style
       change.
-- [ ] `docs/architecture/ship-workbench.md` checked against the code.
+- [x] `docs/architecture/ship-workbench.md` checked against the code.
 
 **Done when** nothing is lost on any way out and back in.
 

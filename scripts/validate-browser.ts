@@ -28,6 +28,7 @@ import { stringsEn } from '../js/modules/ui/strings-en.ts';
 import { stringsHr } from '../js/modules/ui/strings-hr.ts';
 import { MODERN_SHIP_DESIGN_IDS } from '../shared/ship-designs.ts';
 import { FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/ship-presentation.ts';
+import { sandboxRoundTrip } from './sandbox-round-trip.ts';
 
 const root = join(import.meta.dirname, '..');
 const AXE = join(root, 'node_modules', 'axe-core', 'axe.min.js');
@@ -1062,6 +1063,11 @@ async function sandbox(browser: Browser): Promise<void> {
 
     // Restore the baseline appearance before the remaining independent style
     // and asset-mapper checks continue.
+    await sandboxRoundTrip(page, root, check);
+    check(await page.locator('input[data-k="shield"]').inputValue() === '7', 'the upgrade sliders should survive the reloads.');
+    for (const id of ['hull', 'shield', 'engine']) await setUpgrade('4. Core Ship Modules', id, '10');
+    await setUpgrade('5. Projectile Weapon', 'projDmg', '10');
+    await setUpgrade('6. Beam Weapon', 'beamDmg', '10');
     await importProductionAppearance(firstAppearanceExport, 'restore-baseline-ship-appearance.json');
 
     // The obstacle and beam-preview probes above can run long enough for

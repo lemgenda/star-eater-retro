@@ -22,7 +22,7 @@ support one.
 | A5 Beam origins           | Closed      | Look approved on 2026-12-25       |
 | A6 Rank-10 sweep          | Closed      | Look approved on 2026-12-25       |
 | A7 Review of the game     | Approved    | Owner's look at the sandbox       |
-| A8 Deployed loading       | Checked     | Sound cache, seen after deploy    |
+| A8 Deployed loading       | Closed      | See Section 2.1                   |
 
 ## 2. A1 by style
 
@@ -193,8 +193,8 @@ Measured on 2026-12-25 on the live site, signed out, in a desktop window.
 The new files of a later visit are background pictures, picked at random.
 
 - **Cache:** the page itself is never kept, scripts and styles for a month,
-  pictures and fonts for a year. Sounds were kept for an hour; v0.76.6 asks for
-  a year. To be seen on the site after the next deployment.
+  pictures and fonts for a year. Sounds were kept for an hour; since v0.76.6
+  it is a year, seen on the live site on 2026-12-25.
 - **Start in Futuristic:** at 10 Mbit/s with a local server the style was ready
   after 10.0 s at v0.76.5 and 8.9 s now, one run each. The plain white ship at
   the start is gone. Until the style is ready the game shows the style before it.
@@ -242,6 +242,12 @@ command.
   Endless HUD, the controls and HUD on phones, and the Futuristic boss attacks
   with the light behind the bosses. Dialogs, gameplay and the
   Campaign HUD in Modern and Retro still wait for a review.
+
+- **Ship settings in the sandbox (v0.76.8):** all five designs and Santa, each
+  with its own picture, shield and threshold, through selecting, change of style,
+  reload, export and import, in Chromium. Nothing was lost.
+  `scripts/sandbox-round-trip.ts` repeats the part with an own picture in the
+  browser gate.
 
 ## 4. Assets
 

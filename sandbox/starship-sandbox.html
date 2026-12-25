@@ -26,6 +26,8 @@
     flex-direction: column;
     gap: 8px;
   }
+  /* The sidebar scrolls: an open section must not squeeze the headings under it. */
+  #sidebar > * { flex: none; }
   h2 { font-size: 15px; color: #38bdf8; letter-spacing: 0.4px; margin-bottom: 2px; }
   .acc-item {
     border: 1px solid #1e293b;
@@ -87,6 +89,15 @@
   button.btn.sec { background: #334155; }
   button.btn.sec:hover { background: #475569; }
   .btn-row { display: flex; gap: 6px; }
+  #missingSheets {
+    display: grid;
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid #f59e0b;
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
   #file-list {
     max-height: 155px;
     overflow-y: auto;
@@ -225,6 +236,14 @@
 
 <div id="sidebar">
   <h2>Starship 0G Sandbox</h2>
+
+  <div id="missingSheets" role="status" hidden>
+    <p id="missingSheetsText"></p>
+    <div class="btn-row">
+      <button type="button" class="btn" id="giveSheetsBtn">Choose Pictures</button>
+      <button type="button" class="btn sec" id="useGameSheetsBtn">Use the Game's Pictures</button>
+    </div>
+  </div>
 
   <div class="acc-item open">
     <button type="button" class="acc-head"><span>1. Style, Colors & 0G Physics</span><span>▼</span></button>
@@ -377,7 +396,7 @@
       </div>
       <div class="btn-row">
         <button type="button" class="btn sec" id="importPresetConfigBtn">Import</button>
-        <input type="file" id="presetConfigInput" accept="application/json,.json" style="display:none;">
+        <input type="file" id="presetConfigInput" accept="application/json,.json,image/webp" multiple style="display:none;">
         <button type="button" class="btn sec" id="resetPresetConfigBtn">Reset</button>
         <span id="presetConfigStatus" role="status" aria-live="polite" style="font-size:10px;color:#94a3b8;"></span>
       </div>
@@ -527,11 +546,11 @@
 import { stepShipFlight } from '../shared/ship-flight-physics.js';
 import shipFlightConfig from '../data/ship-flight.json';
 import gameConfig from '../data/game.json';
-import { shipAppearanceConfig as shipAppearanceDefaults, parseShipAppearanceConfig } from '../shared/ship-appearance.ts';
+import { shipAppearanceConfig as shipAppearanceDefaults } from '../shared/ship-appearance.ts';
 import { buildShipPresentation, FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/ship-presentation.ts';
 import { centeredShipModuleMount, shipMountToArena } from '../shared/ship-mount-geometry.ts';
 import { distancePointToSegment, nearestBandEntry, nearestCircleEntry, nearestRectEntry, pointAlongSegment } from '../shared/beam-geometry.ts';
-import { MODERN_SHIP_DESIGN_IDS } from '../shared/ship-designs.ts';
+import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS as DESIGNS } from '../shared/ship-designs.ts';
 import { MODERN_SHIP_SPAN } from '../shared/modern-ship-span.ts';
 import { ModernBeamLines } from '../js/modules/render/modern-beam-lines.ts';
 import { ModernEffectBoxes } from '../js/modules/render/modern-effect-boxes.ts';
@@ -554,6 +573,7 @@ import { drawBrakeJets, drawNozzle } from '../js/modules/render/ship-light-paint
 import { drawSheetCell, sheetRowCuts } from '../js/modules/render/ship-sheet-rows.ts';
 import { drawShipParts, PREPARED_SHIP_HULL } from '../js/modules/render/ship-parts-painter.ts';
 import { beamNumbers, blasterNumbers, pulseNumbers } from './weapon-numbers.ts';
+import { appearanceFile, gameSettings, gameSheet, isSheetFile, MAPPER_BUCKETS, mirroredMount, mountSliders, ownSheet, parseWorkbenchFile, STYLE_OPTIONS, WORKBENCH_VERSION } from './workbench-config.ts';
 import { ENEMY_IDS, GameArena, SHIP_SIZE } from './game-arena.ts';
 
 import { ION_COLOUR, drawBeamSegment as drawSharedBeamSegment, drawPlayerShot as drawSharedPlayerShot, ionPulseRing as drawIonPulseRing, playerBeamStrokes, shield as drawShipShield, WEAPON_COLOUR } from '../js/modules/render/ship-module-painter.ts';
@@ -584,6 +604,7 @@ const SLIDERS = [
   ]}
 ];
 
+const UPGRADE_DEFAULTS = Object.fromEntries(SLIDERS.flatMap(sec => sec.items.map(s => [s.id, s.val])));
 const state = {};
 const upgContainer = document.getElementById('upgrade-accordions');
 SLIDERS.forEach(sec => {
@@ -620,88 +641,94 @@ document.getElementById('sidebar').addEventListener('input', e => {
   if (e.target.dataset.k) {
     state[e.target.dataset.k] = Number(e.target.value);
     document.getElementById('val-' + e.target.dataset.k).textContent = e.target.value;
+    persistPresetConfig();
   } else if (e.target.id && document.getElementById('val-' + e.target.id)) {
     document.getElementById('val-' + e.target.id).textContent = e.target.value;
   }
   if (FLIGHT_CONTROL_IDS.includes(e.target.id)) persistPresetConfig();
 });
 
-const PRESET_META = {
-  santa:   { hull: '#c51f2b', decal: '#f6f0e5', orient: 'down' },
-  comet:   { hull: '#38bdf8', decal: '#f97316', orient: 'down' },
-  hunter:  { hull: '#cbd5e1', decal: '#38bdf8', orient: 'down' },
-  shadow:  { hull: '#1e293b', decal: '#f59e0b', orient: 'down' },
-  striker: { hull: '#be123c', decal: '#94a3b8', orient: 'down' },
-  thunder: { hull: '#eab308', decal: '#38bdf8', orient: 'down' }
-};
+function applyUpgrades(saved) {
+  for (const [id, value] of Object.entries(saved)) {
+    if (!Object.hasOwn(UPGRADE_DEFAULTS, id)) continue;
+    state[id] = value;
+    document.querySelector(`[data-k="${id}"]`).value = String(value);
+    document.getElementById('val-' + id).textContent = String(value);
+  }
+}
 
-// Each Futuristic preset owns one 10x6 top-down sheet; Retro has no sprite sheet.
-const ASSET_MAPPER_DEFAULTS = Object.fromEntries([
-  'comet', 'hunter', 'shadow', 'striker', 'thunder', 'santa', '8bit'
-].map(key => [key, { orientation: 'down', shieldOrientation: 'down', shieldSource: 'sprite', shieldY: 0, shieldScale: 145, keyThresh: 24, showCrosshair: false }]));
-const assetMapperSettings = Object.fromEntries(
-  Object.entries(ASSET_MAPPER_DEFAULTS).map(([key, value]) => [key, { ...value }])
-);
-const assetMapperRevisions = Object.fromEntries(
-  Object.keys(ASSET_MAPPER_DEFAULTS).map(key => [key, 0])
-);
+/**
+ * A slider has coarse steps, a file may not. The value of the file is kept
+ * until the slider is moved, so looking at a setting never rounds it.
+ */
+const exactValues = new Map();
+function showExact(id, shown, exact) {
+  const control = document.getElementById(id);
+  control.value = String(shown);
+  exactValues.set(id, { shown: control.value, exact });
+  document.getElementById('val-' + id).textContent = control.value;
+}
+function readExact(id, fromSlider = Number) {
+  const { value } = document.getElementById(id);
+  const kept = exactValues.get(id);
+  return kept?.shown === value ? kept.exact : fromSlider(value);
+}
 
-const sheetCache = Object.fromEntries(
-  Object.keys(ASSET_MAPPER_DEFAULTS).map(key => [key, { top: null }])
-);
+// Each Futuristic design owns one 10x6 top-down sheet; Retro has no sprite sheet.
+const assetMapperSettings = Object.fromEntries(MAPPER_BUCKETS.map(key => [key, gameSettings(key)]));
+const assetMapperRevisions = Object.fromEntries(MAPPER_BUCKETS.map(key => [key, 0]));
+
+/** The picture of each design: its name until the picture is there and measured, then the measured sheet. */
+const waitingFor = choice => ({ ...choice, pendingRestore: true });
+const sheetCache = Object.fromEntries(MAPPER_BUCKETS.map(key => [key, { top: key === '8bit' ? null : waitingFor(gameSheet(key)) }]));
+/** The pictures at hand: those of the ship folder, and those the user gave. */
 const loadedFiles = [];
+/** Names that the ship folder does not have. */
+const absentSheets = new Set();
+const requestedSheets = new Set();
 
-const PRESET_CONFIG_VERSION = 1;
 const PRESET_CONFIG_STORAGE_KEY = 'star-eater-sandbox-preset-config-v1';
 
 const FLIGHT_DEFAULTS = shipFlightConfig.flight;
 const FLIGHT_CONTROL_IDS = ['zeroG', 'driftPct', 'turnSpd', 'spinPct', 'flightAcceleration', 'flightBrakeRatio', 'flightMaxSpeed'];
 const MOUNT_CONTROL_IDS = ['mountNoseX', 'mountNoseY', 'mountWingX', 'mountWingY', 'mountThirdX', 'mountEmitterX', 'mountTipX', 'mountTipY', 'mountEngineX', 'mountEngineY'];
 
+const share = value => Number(value) / 100;
 function readFlightSettings() {
   return {
     zeroG: document.getElementById('zeroG').checked,
-    driftPct: Number(document.getElementById('driftPct').value) / 100,
-    turnSpeed: Number(document.getElementById('turnSpd').value),
-    spinInertia: Number(document.getElementById('spinPct').value) / 100,
-    acceleration: Number(document.getElementById('flightAcceleration').value),
-    brakeRatio: Number(document.getElementById('flightBrakeRatio').value) / 100,
-    maxSpeed: Number(document.getElementById('flightMaxSpeed').value)
+    driftPct: readExact('driftPct', share),
+    turnSpeed: readExact('turnSpd'),
+    spinInertia: readExact('spinPct', share),
+    acceleration: readExact('flightAcceleration'),
+    brakeRatio: readExact('flightBrakeRatio', share),
+    maxSpeed: readExact('flightMaxSpeed')
   };
 }
 
-function applyFlightSettings(incoming = FLIGHT_DEFAULTS) {
-  const values = {
-    zeroG: Boolean(incoming.zeroG ?? FLIGHT_DEFAULTS.zeroG),
-    driftPct: Math.max(0, Math.min(98, Number((Number(incoming.driftPct ?? FLIGHT_DEFAULTS.driftPct) * 100).toFixed(1)))),
-    turnSpd: Math.max(0.5, Math.min(8.5, Number(incoming.turnSpeed ?? FLIGHT_DEFAULTS.turnSpeed))),
-    spinPct: Math.max(0, Math.min(95, Math.round(Number(incoming.spinInertia ?? FLIGHT_DEFAULTS.spinInertia) * 100))),
-    flightAcceleration: Math.max(100, Math.min(2000, Number(incoming.acceleration ?? FLIGHT_DEFAULTS.acceleration))),
-    flightBrakeRatio: Math.max(0, Math.min(100, Math.round(Number(incoming.brakeRatio ?? FLIGHT_DEFAULTS.brakeRatio) * 100))),
-    flightMaxSpeed: Math.max(100, Math.min(600, Number(incoming.maxSpeed ?? FLIGHT_DEFAULTS.maxSpeed)))
-  };
-  document.getElementById('zeroG').checked = values.zeroG;
-  for (const id of ['driftPct', 'turnSpd', 'spinPct', 'flightAcceleration', 'flightBrakeRatio', 'flightMaxSpeed']) {
-    const key = id === 'driftPct' ? 'driftPct' : id === 'turnSpd' ? 'turnSpd' : id === 'spinPct' ? 'spinPct' : id;
-    const value = values[key];
-    document.getElementById(id).value = String(value);
-    document.getElementById('val-' + id).textContent = String(value);
-  }
+function applyFlightSettings(flight) {
+  const percent = value => Number((value * 100).toFixed(1));
+  document.getElementById('zeroG').checked = flight.zeroG;
+  showExact('driftPct', percent(flight.driftPct), flight.driftPct);
+  showExact('turnSpd', flight.turnSpeed, flight.turnSpeed);
+  showExact('spinPct', percent(flight.spinInertia), flight.spinInertia);
+  showExact('flightAcceleration', flight.acceleration, flight.acceleration);
+  showExact('flightBrakeRatio', percent(flight.brakeRatio), flight.brakeRatio);
+  showExact('flightMaxSpeed', flight.maxSpeed, flight.maxSpeed);
 }
 
 function readMountSettings() {
   return Object.fromEntries(MOUNT_CONTROL_IDS.map(id => [id, Number(document.getElementById(id).value)]));
 }
 
-function applyMountSettings(incoming = {}) {
-  document.getElementById('shieldSource').addEventListener('change', saveVisibleAssetMapperSettings);
-
-MOUNT_CONTROL_IDS.forEach(id => {
-    const fallback = Number(document.getElementById(id).defaultValue);
-    const value = Number.isFinite(Number(incoming[id])) ? Math.max(-0.5, Math.min(0.5, Number(incoming[id]))) : fallback;
-    document.getElementById(id).value = String(value);
-    document.getElementById('val-' + id).textContent = value.toFixed(2);
-  });
+/** Show the mount table of the style in the list. */
+function showMounts() {
+  document.getElementById('mountStyle').value = activeMountStyle;
+  const sliders = mountSliders(mountTablesByStyle[activeMountStyle]);
+  for (const id of MOUNT_CONTROL_IDS) {
+    document.getElementById(id).value = String(sliders[id]);
+    document.getElementById('val-' + id).textContent = sliders[id].toFixed(2);
+  }
 }
 
 /** The production weapon art, fetched when it is first drawn. */
@@ -743,9 +770,6 @@ const fireControl = (kind, weapon) => document.getElementById(`fire${kind}${weap
 for (const weapon of PLAYER_WEAPONS) {
   fireControl('Effect', weapon).replaceChildren(...WEAPON_EFFECTS[weapon].map(effect => new Option(effect, effect)));
 }
-function applyModernDesign(saved) {
-  if (MODERN_SHIP_DESIGN_IDS.includes(saved)) document.getElementById('modernDesign').value = saved;
-}
 /** The hangar's weapon choice; a colour not yet picked follows the decal, as in the game. */
 function readWeaponLoadout() {
   return {
@@ -769,70 +793,10 @@ function applyWeaponLoadout(saved) {
 /** Which of Santa's beams a single beam shows during this sweep. */
 let sweepLook = null;
 
-function applyAppearanceDefaults() {
-  applyWeaponLoadout();
-  const defaults = shipAppearanceDefaults.defaults;
-  const styleValue = { retro: '8bit', modern: '2d', futuristic: '3d' }[defaults.visualStyle];
-  document.getElementById('visualStyle').value = styleValue;
-  document.getElementById('chassisPreset').value = defaults.futuristicDesign;
-  document.getElementById('hullColor').value = defaults.hullColor;
-  document.getElementById('decalNone').checked = defaults.decalColor === null;
-  if (defaults.decalColor !== null) document.getElementById('decalColor').value = defaults.decalColor;
-  for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'santa']) {
-    assetMapperSettings[design].orientation = shipAppearanceDefaults.futuristic.orientations[design];
-    assetMapperSettings[design].shieldSource = shipAppearanceDefaults.futuristic.shields[design].source;
-    assetMapperSettings[design].keyThresh = shipAppearanceDefaults.futuristic.keyThresholds[design];
-    const shield = shipAppearanceDefaults.futuristic.shields[design];
-    assetMapperSettings[design].shieldOrientation = shield.orientation;
-    assetMapperSettings[design].shieldY = shield.yOffset;
-    assetMapperSettings[design].shieldScale = shield.scale * 100;
-  }
-
-  for (const style of ['retro', 'modern', 'futuristic']) {
-    mountTablesByStyle[style] = structuredClone(shipAppearanceDefaults.mounts[style]);
-    mountSettingsByStyle[style] = mountSettingsFromTable(mountTablesByStyle[style]);
-  }
-  activeMountStyle = 'retro';
-  document.getElementById('mountStyle').value = activeMountStyle;
-  applyMountSettings(mountSettingsByStyle[activeMountStyle]);
-}
-
-function mirroredMount(x, y) {
-  return Math.abs(y) < 1e-9 ? [{ x, y: 0 }] : [{ x, y: -y }, { x, y }];
-}
-
-function buildMountTable(settings) {
-  return {
-    modules: {
-      noseBlasters: mirroredMount(settings.mountNoseX, settings.mountNoseY),
-      innerWingBlasters: mirroredMount(settings.mountWingX, settings.mountWingY),
-      thirdNoseBlaster: [{ x: settings.mountThirdX, y: 0 }],
-      noseEmitter: [{ x: settings.mountEmitterX, y: 0 }],
-      wingTipLasers: mirroredMount(settings.mountTipX, settings.mountTipY)
-    },
-    engine: { x: settings.mountEngineX, y: settings.mountEngineY }
-  };
-}
-
-function mountSettingsFromTable(table) {
-  return {
-    mountNoseX: table.modules.noseBlasters[0].x,
-    mountNoseY: Math.abs(table.modules.noseBlasters[0].y),
-    mountWingX: table.modules.innerWingBlasters[0].x,
-    mountWingY: Math.abs(table.modules.innerWingBlasters[0].y),
-    mountThirdX: table.modules.thirdNoseBlaster[0].x,
-    mountEmitterX: table.modules.noseEmitter[0].x,
-    mountTipX: table.modules.wingTipLasers[0].x,
-    mountTipY: Math.abs(table.modules.wingTipLasers[0].y),
-    mountEngineX: table.engine.x,
-    mountEngineY: table.engine.y
-  };
-}
-
 function updateMountTableFromControl(id) {
   const table = mountTablesByStyle[activeMountStyle];
   const value = Number(document.getElementById(id).value);
-  const settings = mountSettingsByStyle[activeMountStyle];
+  const settings = readMountSettings();
   switch (id) {
     case 'mountNoseX':
     case 'mountNoseY':
@@ -869,9 +833,6 @@ function updateMountTableFromControl(id) {
       break;
   }
 }
-const mountSettingsByStyle = Object.fromEntries(
-  Object.entries(shipAppearanceDefaults.mounts).map(([style, table]) => [style, mountSettingsFromTable(table)])
-);
 const mountTablesByStyle = Object.fromEntries(
   Object.entries(shipAppearanceDefaults.mounts).map(([style, table]) => [style, structuredClone(table)])
 );
@@ -880,118 +841,137 @@ const retroShips = new ModernShipPictures(() => undefined, 'retro');
 let activeMountStyle = 'retro';
 
 function buildPresetConfig() {
-  mountSettingsByStyle[activeMountStyle] = readMountSettings();
-  const assignments = {};
-  Object.keys(sheetCache).forEach(key => {
-    assignments[key] = { top: sheetCache[key].top?.name || null };
-  });
   return {
-    version: PRESET_CONFIG_VERSION,
+    version: WORKBENCH_VERSION,
     exportedAt: new Date().toISOString(),
     visualStyle: document.getElementById('visualStyle').value,
     chassisPreset: document.getElementById('chassisPreset').value,
     modernDesign: document.getElementById('modernDesign').value,
+    mountStyle: activeMountStyle,
     appearance: {
       hullColor: document.getElementById('hullColor').value,
       decalColor: document.getElementById('decalColor').value,
       decalNone: document.getElementById('decalNone').checked,
-      shieldSource: document.getElementById('shieldSource').value,
       ...readWeaponLoadout()
     },
     flight: readFlightSettings(),
-    mounts: mountSettingsByStyle,
     mountTables: mountTablesByStyle,
-    settings: Object.fromEntries(Object.entries(assetMapperSettings).map(([key, value]) => [key, { ...value }])),
-    assignments
+    upgrades: { ...state },
+    settings: assetMapperSettings,
+    assignments: Object.fromEntries(DESIGNS.map(key => {
+      const { name, own } = sheetCache[key].top;
+      return [key, own ? { top: name, own } : { top: name }];
+    }))
   };
 }
 
 function persistPresetConfig() {
+  const status = document.getElementById('presetConfigStatus');
   try {
     localStorage.setItem(PRESET_CONFIG_STORAGE_KEY, JSON.stringify(buildPresetConfig()));
-    const status = document.getElementById('presetConfigStatus');
-    if (status) status.textContent = 'Saved locally';
+    status.textContent = 'Saved locally';
   } catch (error) {
     console.warn('Could not save preset configuration', error);
-    const status = document.getElementById('presetConfigStatus');
-    if (status) status.textContent = 'Local save unavailable';
+    status.textContent = 'Local save unavailable';
   }
 }
 
+/** Put the parts of a session or a file into the controls; a part that is not there stays as it is. */
+function applyWorkbenchParts(parts) {
+  const setIfGiven = (id, value) => {
+    if (value !== undefined) document.getElementById(id).value = value;
+  };
+  for (const id of ['visualStyle', 'chassisPreset', 'modernDesign', 'hullColor', 'decalColor']) setIfGiven(id, parts[id]);
+  if (parts.decalNone !== undefined) document.getElementById('decalNone').checked = parts.decalNone;
+  if (parts.weapons !== undefined) applyWeaponLoadout(parts.weapons);
+  if (parts.flight !== undefined) applyFlightSettings(parts.flight);
+  if (parts.upgrades !== undefined) applyUpgrades(parts.upgrades);
+  if (parts.mountTables !== undefined) Object.assign(mountTablesByStyle, structuredClone(parts.mountTables));
+  activeMountStyle = parts.mountStyle ?? activeMountStyle;
+  showMounts();
+  for (const key of MAPPER_BUCKETS) {
+    const before = assetMapperSettings[key].keyThresh;
+    Object.assign(assetMapperSettings[key], parts.settings?.[key]);
+    if (key === '8bit') continue;
+    const current = sheetCache[key].top;
+    const choice = parts.assignments?.[key] ?? current;
+    // Measuring a sheet takes time: only for another picture or another threshold.
+    if (choice.name !== current.name || choice.own !== current.own || assetMapperSettings[key].keyThresh !== before) {
+      sheetCache[key].top = waitingFor({ name: choice.name, own: choice.own });
+    }
+  }
+}
+
+/** The settings of the game, for the first visit and for Reset. */
+function applyGameDefaults() {
+  const { defaults, mounts } = shipAppearanceDefaults;
+  applyWorkbenchParts({
+    visualStyle: STYLE_OPTIONS[defaults.visualStyle],
+    chassisPreset: defaults.futuristicDesign,
+    modernDesign: document.getElementById('modernDesign').options[0].value,
+    hullColor: defaults.hullColor,
+    decalColor: defaults.decalColor ?? undefined,
+    decalNone: defaults.decalColor === null,
+    weapons: {},
+    flight: FLIGHT_DEFAULTS,
+    upgrades: UPGRADE_DEFAULTS,
+    mountTables: mounts,
+    mountStyle: defaults.visualStyle,
+    settings: Object.fromEntries(MAPPER_BUCKETS.map(key => [key, gameSettings(key)])),
+    assignments: Object.fromEntries(DESIGNS.map(key => [key, gameSheet(key)]))
+  });
+}
+
 function restoreSavedPresetConfig() {
+  const saved = localStorage.getItem(PRESET_CONFIG_STORAGE_KEY);
+  if (saved === null) return;
   try {
-    const saved = JSON.parse(localStorage.getItem(PRESET_CONFIG_STORAGE_KEY) || 'null');
-    if (!saved || saved.version !== PRESET_CONFIG_VERSION) return;
-    Object.keys(ASSET_MAPPER_DEFAULTS).forEach(key => {
-      const incoming = saved.settings?.[key];
-      if (incoming) {
-        assetMapperSettings[key] = {
-          orientation: incoming.orientation === 'up' ? 'up' : 'down',
-          shieldOrientation: incoming.shieldOrientation === 'up' || incoming.shieldOrientation === 'down' ? incoming.shieldOrientation : (shipAppearanceDefaults.futuristic.shields[key]?.orientation ?? 'down'),
-          shieldSource: incoming.shieldSource === 'css' ? 'css' : 'sprite',
-          shieldY: Number.isFinite(Number(incoming.shieldY)) ? Math.max(-60, Math.min(60, Number(incoming.shieldY))) : 0,
-          shieldScale: Number.isFinite(Number(incoming.shieldScale)) ? Math.max(80, Math.min(200, Number(incoming.shieldScale))) : 145,
-          keyThresh: Number.isFinite(Number(incoming.keyThresh)) ? Math.max(0, Math.min(80, Number(incoming.keyThresh))) : 24,
-          showCrosshair: Boolean(incoming.showCrosshair)
-        };
-      }
-      const name = saved.assignments?.[key]?.top;
-      if (typeof name === 'string') sheetCache[key].top = { name, pendingRestore: true };
-    });
-    if (['3d', '2d', '8bit'].includes(saved.visualStyle)) document.getElementById('visualStyle').value = saved.visualStyle;
-    const legacyDesigns = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' };
-    const savedDesign = legacyDesigns[saved.chassisPreset] || saved.chassisPreset;
-    if (Object.hasOwn(PRESET_META, savedDesign)) document.getElementById('chassisPreset').value = savedDesign;
-    applyModernDesign(saved.modernDesign);
-    if (saved.flight) applyFlightSettings(saved.flight);
-    if (saved.mounts) {
-      if (['retro', 'modern', 'futuristic'].every(style => saved.mounts[style])) {
-        Object.assign(mountSettingsByStyle, saved.mounts);
-      } else {
-        for (const style of ['retro', 'modern', 'futuristic']) mountSettingsByStyle[style] = { ...saved.mounts };
-      }
-      if (saved.mountTables && ['retro', 'modern', 'futuristic'].every(style => saved.mountTables[style])) {
-        for (const style of ['retro', 'modern', 'futuristic']) mountTablesByStyle[style] = structuredClone(saved.mountTables[style]);
-      } else {
-        for (const style of ['retro', 'modern', 'futuristic']) mountTablesByStyle[style] = buildMountTable(mountSettingsByStyle[style]);
-      }
-      applyMountSettings(mountSettingsByStyle[activeMountStyle]);
-    }
-    if (saved.appearance) {
-      if (/^#[0-9a-f]{6}$/i.test(saved.appearance.hullColor || '')) document.getElementById('hullColor').value = saved.appearance.hullColor;
-      if (/^#[0-9a-f]{6}$/i.test(saved.appearance.decalColor || '')) document.getElementById('decalColor').value = saved.appearance.decalColor;
-      document.getElementById('decalNone').checked = Boolean(saved.appearance.decalNone);
-      applyWeaponLoadout(saved.appearance);
-      if (['sprite', 'css'].includes(saved.appearance.shieldSource)) {
-        const bucket = Object.hasOwn(PRESET_META, savedDesign) ? savedDesign : '8bit';
-        assetMapperSettings[bucket].shieldSource = saved.appearance.shieldSource;
-      }
-    }
+    applyWorkbenchParts(parseWorkbenchFile(JSON.parse(saved)));
   } catch (error) {
     console.warn('Could not restore saved preset configuration', error);
   }
 }
 
+const sourceOf = choice => loadedFiles.find(entry => entry.name === choice.name && entry.own === choice.own);
+
+/** Measure the pictures that designs wait for and that are at hand; ask for the others. */
 function restorePendingSheetAssignments() {
-  Object.keys(sheetCache).forEach(bucketKey => {
-    const assignment = sheetCache[bucketKey].top;
-    if (!assignment?.pendingRestore) return;
-    const source = loadedFiles.find(entry => entry.name === assignment.name);
-    if (!source) return;
-    assignment.pendingRestore = false;
+  for (const bucketKey of DESIGNS) {
+    const choice = sheetCache[bucketKey].top;
+    if (!choice.pendingRestore || choice.measuring) continue;
+    const source = sourceOf(choice);
+    if (source === undefined) {
+      if (!choice.own) requestGameSheet(choice.name);
+      continue;
+    }
+    choice.measuring = true;
     processSheetWithCellCenters(source.img, assetMapperSettings[bucketKey].keyThresh).then(processed => {
-      processed.name = source.name;
-      sheetCache[bucketKey].top = processed;
-      if (getActiveBucketKey() === bucketKey) renderFileMapper();
+      // Another picture may have been chosen meanwhile.
+      if (sheetCache[bucketKey].top !== choice) return;
+      sheetCache[bucketKey].top = Object.assign(processed, { name: choice.name, own: choice.own });
+      renderFileMapper();
     }).catch(error => {
-      assignment.pendingRestore = true;
-      console.error('Could not restore assigned sprite sheet', source.name, error);
+      choice.measuring = false;
+      console.error('Could not restore assigned sprite sheet', choice.name, error);
     });
-  });
+  }
+  showMissingSheets();
 }
 
-applyFlightSettings(FLIGHT_DEFAULTS);
-applyAppearanceDefaults();
+/** The designs whose picture is not at hand and will not come by itself. */
+const designsWithoutSheet = () => DESIGNS.filter(key => {
+  const choice = sheetCache[key].top;
+  return choice.pendingRestore && sourceOf(choice) === undefined && (choice.own || absentSheets.has(choice.name));
+});
+
+function showMissingSheets() {
+  const missing = designsWithoutSheet();
+  document.getElementById('missingSheets').hidden = missing.length === 0;
+  const names = missing.map(key => `${sheetCache[key].top.name.split('/').at(-1)} (${key[0].toUpperCase()}${key.slice(1)})`);
+  document.getElementById('missingSheetsText').textContent = missing.length === 0 ? '' : `A file keeps the names of pictures, not the pictures. Please choose again: ${names.join(', ')}.`;
+}
+
+applyGameDefaults();
 restoreSavedPresetConfig();
 
 function getActiveBucketKey() {
@@ -1011,9 +991,7 @@ function saveVisibleAssetMapperSettings() {
   settings.orientation = document.getElementById('orientation').value;
   settings.shieldOrientation = document.getElementById('shieldOrientation').value;
   settings.shieldSource = document.getElementById('shieldSource').value;
-  settings.shieldY = Number(document.getElementById('shieldY').value);
-  settings.shieldScale = Number(document.getElementById('shieldScale').value);
-  settings.keyThresh = Number(document.getElementById('keyThresh').value);
+  for (const id of ['shieldY', 'shieldScale', 'keyThresh']) settings[id] = readExact(id);
   settings.showCrosshair = document.getElementById('showCrosshair').checked;
   persistPresetConfig();
 }
@@ -1024,12 +1002,7 @@ function applyAssetMapperSettings(bucketKey) {
   document.getElementById('orientation').value = settings.orientation;
   document.getElementById('shieldOrientation').value = settings.shieldOrientation;
   document.getElementById('shieldSource').value = settings.shieldSource;
-  document.getElementById('shieldY').value = settings.shieldY;
-  document.getElementById('val-shieldY').textContent = settings.shieldY;
-  document.getElementById('shieldScale').value = settings.shieldScale;
-  document.getElementById('val-shieldScale').textContent = settings.shieldScale;
-  document.getElementById('keyThresh').value = settings.keyThresh;
-  document.getElementById('val-keyThresh').textContent = settings.keyThresh;
+  for (const id of ['shieldY', 'shieldScale', 'keyThresh']) showExact(id, settings[id], settings[id]);
   document.getElementById('showCrosshair').checked = settings.showCrosshair;
 }
 
@@ -1037,13 +1010,14 @@ function reprocessBucketSheets(bucketKey) {
   const revision = ++assetMapperRevisions[bucketKey];
   const current = sheetCache[bucketKey].top;
   if (!current) return;
-  const source = loadedFiles.find(entry => entry.name === current.name);
+  const source = sourceOf(current);
   if (!source) return;
   processSheetWithCellCenters(source.img, assetMapperSettings[bucketKey].keyThresh).then(processed => {
-    if (assetMapperRevisions[bucketKey] !== revision) return;
-    processed.name = source.name;
-    sheetCache[bucketKey].top = processed;
-  }).catch(error => console.error('Failed to reprocess sprite sheet', source.name, error));
+    const now = sheetCache[bucketKey].top;
+    if (assetMapperRevisions[bucketKey] !== revision || now.name !== current.name || now.own !== current.own) return;
+    sheetCache[bucketKey].top = Object.assign(processed, { name: current.name, own: current.own });
+    renderFileMapper();
+  }).catch(error => console.error('Could not reprocess sprite sheet', current.name, error));
 }
 
 function processSheetWithCellCenters(img, threshold) {
@@ -1139,13 +1113,6 @@ function processSheetWithCellCenters(img, threshold) {
     }
   });
 }
-function classifyFileName(name) {
-  const basename = name.toLowerCase().split('/').pop() || name.toLowerCase();
-  const stem = basename.replace(/\.[^.]+$/u, '').replace(/_topdown$/u, '');
-  const preset = ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'santa'].find(key => stem === key || stem.startsWith(key + '_'));
-  return { bucket: preset || '8bit', slot: 'top' };
-}
-
 function renderFileMapper() {
   const list = document.getElementById('file-list');
   const activeBucket = getActiveBucketKey();
@@ -1155,124 +1122,110 @@ function renderFileMapper() {
   loadedFiles.forEach(entry => {
     const row = document.createElement('div');
     row.className = 'file-row';
-    const isTop = currentSet.top && currentSet.top.name === entry.name;
-    row.innerHTML = `
-      <span class="file-name" title="${entry.name}">${entry.name}</span>
-      <button type="button" class="mini-btn ${isTop ? 'active' : ''}" data-slot="top">Top-down sheet</button>
-    `;
-    row.addEventListener('click', e => {
-      const btn = e.target.closest('.mini-btn');
-      if (!btn) return;
-      const slot = btn.dataset.slot;
+    const isTop = currentSet.top && !currentSet.top.pendingRestore && currentSet.top.name === entry.name && currentSet.top.own === entry.own;
+    const label = document.createElement('span');
+    label.className = 'file-name';
+    label.title = entry.name;
+    label.textContent = entry.name;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = `mini-btn ${isTop ? 'active' : ''}`;
+    button.dataset.slot = 'top';
+    button.textContent = 'Top-down sheet';
+    button.addEventListener('click', () => {
       const bucketKey = getActiveBucketKey();
-      const thresh = assetMapperSettings[bucketKey].keyThresh;
-      processSheetWithCellCenters(entry.img, thresh).then(processed => {
-        processed.name = entry.name;
-        sheetCache[bucketKey][slot] = processed;
-        persistPresetConfig();
-        renderFileMapper();
-      }).catch(error => console.error('Failed to process sprite sheet', entry.name, error));
+      if (bucketKey !== '8bit') chooseSheet(bucketKey, entry);
     });
+    row.append(label, button);
     list.appendChild(row);
   });
 }
 
-function handleIncomingFiles(fileList) {
-  Array.from(fileList).forEach(file => {
-    if (!file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      const img = new Image();
-      img.onload = () => {
-        const existingIdx = loadedFiles.findIndex(f => f.name === file.name);
-        const entry = { name: file.name, img };
-        if (existingIdx >= 0) loadedFiles[existingIdx] = entry;
-        else loadedFiles.push(entry);
-        restorePendingSheetAssignments();
-
-        const { bucket, slot } = classifyFileName(file.name);
-        const thresh = assetMapperSettings[bucket].keyThresh;
-        processSheetWithCellCenters(img, thresh).then(processed => {
-          processed.name = file.name;
-          sheetCache[bucket][slot] = processed;
-          persistPresetConfig();
-          renderFileMapper();
-        }).catch(error => console.error('Failed to process uploaded sprite sheet', file.name, error));
-      };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
+function chooseSheet(bucketKey, { name, own }) {
+  sheetCache[bucketKey].top = waitingFor({ name, own });
+  restorePendingSheetAssignments();
+  persistPresetConfig();
 }
 
-const BUILTIN_ASSETS = [...new Set(Object.values(shipAppearanceDefaults.futuristic.sheets))];
+/** Keep a picture at hand; a newer one of the same name takes its place. */
+function addPicture(entry) {
+  const at = loadedFiles.findIndex(file => file.name === entry.name && file.own === entry.own);
+  if (at >= 0) loadedFiles[at] = entry;
+  else loadedFiles.push(entry);
+}
 
-
-/** Load the checked-in sprite sheets automatically; manual uploads can still replace them. */
-function loadBundledAssets() {
-  const pending = [];
-  let processingScheduled = false;
-
-  function processNextAsset() {
-    processingScheduled = false;
-    const asset = pending.shift();
-    if (!asset) return;
-
-    const { name, img } = asset;
-    const configured = Object.entries(shipAppearanceDefaults.futuristic.sheets)
-      .find(([, filename]) => filename === name);
-    const bucket = configured?.[0] ?? classifyFileName(name).bucket;
-    const slot = 'top';
-    processSheetWithCellCenters(img, assetMapperSettings[bucket].keyThresh).then(processed => {
-      processed.name = name;
-      sheetCache[bucket][slot] = processed;
-      renderFileMapper();
-    }).catch(error => console.error('Failed to process bundled sprite sheet', name, error))
-      .finally(() => {
-        if (pending.length) scheduleNextAsset();
-      });
+/** A picture of the user: for the designs that wait for it, or else for the design on show. */
+async function takePicture(file) {
+  const waiting = designsWithoutSheet().filter(key => isSheetFile(sheetCache[key].top, file.name));
+  if (waiting.length === 0 && document.getElementById('visualStyle').value !== '3d') {
+    throw new Error('Choose the Futuristic style and a ship first, then import its picture.');
   }
-
-  function scheduleNextAsset() {
-    if (processingScheduled || !pending.length) return;
-    processingScheduled = true;
-    window.setTimeout(processNextAsset, 0);
+  const img = new Image();
+  const url = URL.createObjectURL(file);
+  try {
+    img.src = url;
+    await img.decode();
+  } catch (error) {
+    throw new Error(`${file.name} is not a picture that can be shown.`, { cause: error });
+  } finally {
+    URL.revokeObjectURL(url);
   }
+  const designs = waiting.length > 0 ? waiting : [document.getElementById('chassisPreset').value];
+  for (const key of designs) {
+    const choice = ownSheet(key, file.name);
+    addPicture({ ...choice, img });
+    chooseSheet(key, choice);
+  }
+  return `${file.name} is now the picture of ${designs.map(key => key[0].toUpperCase() + key.slice(1)).join(', ')}`;
+}
 
+/** Load a sheet from the ship folder of the game, once; a failed load is tried again. */
+function requestGameSheet(name) {
+  if (requestedSheets.has(name)) return;
+  requestedSheets.add(name);
   const maxLoadAttempts = 3;
-
-  BUILTIN_ASSETS.forEach(name => {
-    const img = new Image();
-    let loadAttempts = 0;
-    const load = () => {
-      loadAttempts += 1;
-      img.onload = () => {
-        const entry = { name, img };
-        const existingIdx = loadedFiles.findIndex(file => file.name === name);
-        if (existingIdx >= 0) loadedFiles[existingIdx] = entry;
-        else loadedFiles.push(entry);
-        restorePendingSheetAssignments();
-        // Show discovered assets immediately; pixel analysis runs asynchronously.
-        renderFileMapper();
-        pending.push(entry);
-        scheduleNextAsset();
-      };
-      img.onerror = () => {
-        if (loadAttempts < maxLoadAttempts) {
-          // A transient CDN/cache/network failure must not permanently strand
-          // this preset on the fallback silhouette. Retry with bounded delay.
-          window.setTimeout(load, 250 * loadAttempts);
-          return;
-        }
-        console.error('Sandbox sprite sheet failed to load after retries', { name, attempts: loadAttempts });
-      };
-      img.src = `../assets/images/styles/futuristic/ships/${name}`;
+  const img = new Image();
+  let loadAttempts = 0;
+  const load = () => {
+    loadAttempts += 1;
+    img.onload = () => {
+      addPicture({ name, own: false, img });
+      absentSheets.delete(name);
+      restorePendingSheetAssignments();
+      // Show discovered assets immediately; pixel analysis runs asynchronously.
+      renderFileMapper();
     };
-    load();
-  });
+    img.onerror = () => {
+      if (loadAttempts < maxLoadAttempts) {
+        // A transient CDN/cache/network failure must not permanently strand
+        // this preset on the fallback silhouette. Retry with bounded delay.
+        window.setTimeout(load, 250 * loadAttempts);
+        return;
+      }
+      requestedSheets.delete(name);
+      absentSheets.add(name);
+      showMissingSheets();
+      console.error('Sandbox sprite sheet failed to load after retries', { name, attempts: loadAttempts });
+    };
+    img.src = `../assets/images/styles/futuristic/ships/${name}`;
+  };
+  load();
+}
+
+/** Load the checked-in sprite sheets automatically; pictures of the user can still replace them. */
+function loadBundledAssets() {
+  for (const design of DESIGNS) requestGameSheet(gameSheet(design).name);
 }
 
 loadBundledAssets();
+restorePendingSheetAssignments();
+
+document.getElementById('giveSheetsBtn').addEventListener('click', () => {
+  document.getElementById('presetConfigInput').click();
+});
+document.getElementById('useGameSheetsBtn').addEventListener('click', () => {
+  for (const key of designsWithoutSheet()) chooseSheet(key, gameSheet(key));
+});
 
 document.getElementById('exportPresetConfigBtn').addEventListener('click', () => {
   saveVisibleAssetMapperSettings();
@@ -1304,44 +1257,20 @@ document.getElementById('exportGameFlightConfigBtn').addEventListener('click', (
 document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click', () => {
   try {
     saveVisibleAssetMapperSettings();
-    const design = document.getElementById('chassisPreset').value;
-    const designSources = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' };
-    const designIds = Object.keys(shipAppearanceDefaults.futuristic.sheets);
-    const sheets = {};
-    const orientations = {};
-    const keyThresholds = {};
-    const shields = {};
-    for (const key of designIds) {
-      const sourceKey = designSources[key] || key;
-      const assignment = sheetCache[sourceKey]?.top;
-      if (!assignment?.name || assignment.pendingRestore) throw new Error('Missing processed top-down sheet for ' + sourceKey + ' preset.');
-      sheets[key] = assignment.name;
-      orientations[key] = assetMapperSettings[sourceKey].orientation;
-      keyThresholds[key] = assetMapperSettings[sourceKey].keyThresh;
-      const sourceShield = assetMapperSettings[sourceKey];
-      shields[key] = {
-        source: sourceShield.shieldSource,
-        orientation: sourceShield.shieldOrientation,
-        scale: sourceShield.shieldScale / 100,
-        yOffset: sourceShield.shieldY
-      };
-    }
-    mountSettingsByStyle[activeMountStyle] = readMountSettings();
-    const mounts = Object.fromEntries(
-      ['retro', 'modern', 'futuristic'].map(style => [style, structuredClone(mountTablesByStyle[style])])
-    );
-    const gameConfig = {
-      version: 1,
-      defaults: {
-        visualStyle: ({ '3d': 'futuristic', '2d': 'modern', '8bit': 'retro' })[document.getElementById('visualStyle').value],
-        futuristicDesign: design,
+    const [missing] = designsWithoutSheet();
+    if (missing !== undefined) throw new Error('Missing top-down sheet for ' + missing + ': choose the picture first.');
+    const styleOf = Object.fromEntries(Object.entries(STYLE_OPTIONS).map(([style, option]) => [option, style]));
+    const gameConfig = appearanceFile(
+      {
+        visualStyle: styleOf[document.getElementById('visualStyle').value],
+        futuristicDesign: document.getElementById('chassisPreset').value,
         hullColor: document.getElementById('hullColor').value,
         decalColor: document.getElementById('decalNone').checked ? null : document.getElementById('decalColor').value
       },
-      futuristic: { sheets, orientations, keyThresholds, shields },
-      mounts
-    };
-    parseShipAppearanceConfig(gameConfig);
+      assetMapperSettings,
+      Object.fromEntries(DESIGNS.map(key => [key, sheetCache[key].top])),
+      mountTablesByStyle
+    );
     const blob = new Blob([JSON.stringify(gameConfig, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -1361,148 +1290,58 @@ document.getElementById('importPresetConfigBtn').addEventListener('click', () =>
   document.getElementById('presetConfigInput').click();
 });
 
+const IMPORT_STATUS = {
+  workbench: 'Configuration imported',
+  appearance: 'Production appearance settings imported',
+  flight: 'Flight settings imported'
+};
+
 document.getElementById('presetConfigInput').addEventListener('change', async event => {
-  const file = event.target.files?.[0];
-  if (!file) return;
+  const files = [...event.target.files];
+  event.target.value = '';
   try {
-    const imported = JSON.parse(await file.text());
-    if (imported.defaults && imported.futuristic && imported.mounts) {
-      const config = parseShipAppearanceConfig(imported);
-      const designSources = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' };
-      const design = config.defaults.futuristicDesign;
-      const sourceDesign = designSources[design] || design;
-      document.getElementById('visualStyle').value = ({ retro: '8bit', modern: '2d', futuristic: '3d' })[config.defaults.visualStyle];
-      document.getElementById('chassisPreset').value = Object.hasOwn(PRESET_META, sourceDesign) ? sourceDesign : 'hunter';
-      document.getElementById('hullColor').value = config.defaults.hullColor;
-      document.getElementById('decalNone').checked = config.defaults.decalColor === null;
-      if (config.defaults.decalColor !== null) document.getElementById('decalColor').value = config.defaults.decalColor;
-      for (const key of ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'santa']) {
-        const preset = config.futuristic;
-        assetMapperSettings[key].orientation = preset.orientations[key];
-        assetMapperSettings[key].shieldOrientation = preset.shields[key].orientation;
-        assetMapperSettings[key].keyThresh = preset.keyThresholds[key];
-        assetMapperSettings[key].shieldSource = preset.shields[key].source;
-        assetMapperSettings[key].shieldScale = preset.shields[key].scale * 100;
-        assetMapperSettings[key].shieldY = preset.shields[key].yOffset;
-        sheetCache[key].top = { name: preset.sheets[key], pendingRestore: true };
+    let status = '';
+    for (const file of files) {
+      if (file.type.startsWith('image/')) {
+        status = await takePicture(file);
+        continue;
       }
-      for (const style of ['retro', 'modern', 'futuristic']) {
-        mountTablesByStyle[style] = structuredClone(config.mounts[style]);
-        mountSettingsByStyle[style] = mountSettingsFromTable(config.mounts[style]);
-      }
-      activeMountStyle = config.defaults.visualStyle;
-      document.getElementById('mountStyle').value = activeMountStyle;
-      applyMountSettings(mountSettingsByStyle[activeMountStyle]);
-      updateChassisPresetVisibility();
-      applyAssetMapperSettings(getActiveBucketKey());
-      restorePendingSheetAssignments();
-      persistPresetConfig();
-      renderFileMapper();
-      document.getElementById('presetConfigStatus').textContent = 'Production appearance settings imported';
-      return;
+      // Read all of it before anything changes: a broken file leaves the session as it was.
+      const parts = parseWorkbenchFile(JSON.parse(await file.text()));
+      applyWorkbenchParts(parts);
+      showImportedParts();
+      status = IMPORT_STATUS[parts.kind];
     }
-    if (imported.version !== PRESET_CONFIG_VERSION || !imported.settings || !imported.assignments) {
-      throw new Error('Unsupported or invalid configuration file.');
-    }
-    Object.keys(ASSET_MAPPER_DEFAULTS).forEach(key => {
-      const incoming = imported.settings[key];
-      if (incoming) {
-        assetMapperSettings[key] = {
-          orientation: incoming.orientation === 'up' ? 'up' : 'down',
-          shieldOrientation: incoming.shieldOrientation === 'up' || incoming.shieldOrientation === 'down' ? incoming.shieldOrientation : (shipAppearanceDefaults.futuristic.shields[key]?.orientation ?? 'down'),
-          shieldSource: incoming.shieldSource === 'css' ? 'css' : 'sprite',
-          shieldY: Number.isFinite(Number(incoming.shieldY)) ? Math.max(-60, Math.min(60, Number(incoming.shieldY))) : 0,
-          shieldScale: Number.isFinite(Number(incoming.shieldScale)) ? Math.max(80, Math.min(200, Number(incoming.shieldScale))) : 145,
-          keyThresh: Number.isFinite(Number(incoming.keyThresh)) ? Math.max(0, Math.min(80, Number(incoming.keyThresh))) : 24,
-          showCrosshair: Boolean(incoming.showCrosshair)
-        };
-      }
-      const name = imported.assignments[key]?.top;
-      sheetCache[key].top = typeof name === 'string' ? { name, pendingRestore: true } : null;
-    });
-    if (['3d', '2d', '8bit'].includes(imported.visualStyle)) document.getElementById('visualStyle').value = imported.visualStyle;
-    const importedLegacy = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' };
-    const importedDesign = importedLegacy[imported.chassisPreset] || imported.chassisPreset;
-    if (Object.hasOwn(PRESET_META, importedDesign)) document.getElementById('chassisPreset').value = importedDesign;
-    applyModernDesign(imported.modernDesign);
-    if (imported.flight) applyFlightSettings(imported.flight);
-    const mountStyles = ['retro', 'modern', 'futuristic'];
-    const hasCompleteMountTables = imported.mountTables
-      && mountStyles.every(style => imported.mountTables[style]);
-    if (hasCompleteMountTables) {
-      // New workbench exports retain the complete production geometry. Keep
-      // those tables authoritative; the slider values are only an editor view
-      // and cannot represent asymmetric paired mounts.
-      for (const style of mountStyles) {
-        mountTablesByStyle[style] = structuredClone(imported.mountTables[style]);
-        mountSettingsByStyle[style] = mountSettingsFromTable(mountTablesByStyle[style]);
-      }
-    } else if (imported.mounts) {
-      // Backward compatibility for older workbench files that predate the
-      // full mountTables field and contain only slider-oriented settings.
-      if (mountStyles.every(style => imported.mounts[style])) {
-        for (const style of mountStyles) mountSettingsByStyle[style] = { ...imported.mounts[style] };
-      } else {
-        for (const style of mountStyles) mountSettingsByStyle[style] = { ...imported.mounts };
-      }
-      for (const style of mountStyles) mountTablesByStyle[style] = buildMountTable(mountSettingsByStyle[style]);
-    }
-    if (hasCompleteMountTables || imported.mounts) {
-      applyMountSettings(mountSettingsByStyle[activeMountStyle]);
-    }
-    if (imported.appearance) {
-      if (/^#[0-9a-f]{6}$/i.test(imported.appearance.hullColor || '')) document.getElementById('hullColor').value = imported.appearance.hullColor;
-      if (/^#[0-9a-f]{6}$/i.test(imported.appearance.decalColor || '')) document.getElementById('decalColor').value = imported.appearance.decalColor;
-      document.getElementById('decalNone').checked = Boolean(imported.appearance.decalNone);
-      applyWeaponLoadout(imported.appearance);
-      if (['sprite', 'css'].includes(imported.appearance.shieldSource)) {
-        const bucket = Object.hasOwn(PRESET_META, importedDesign) ? importedDesign : '8bit';
-        assetMapperSettings[bucket].shieldSource = imported.appearance.shieldSource;
-      }
-    }
-    updateChassisPresetVisibility();
-    applyAssetMapperSettings(getActiveBucketKey());
-    restorePendingSheetAssignments();
-    persistPresetConfig();
-    renderFileMapper();
-    document.getElementById('presetConfigStatus').textContent = 'Configuration imported';
+    if (status !== '') document.getElementById('presetConfigStatus').textContent = status;
   } catch (error) {
-    alert('Could not import configuration: ' + error.message);
-  } finally {
-    event.target.value = '';
+    alert('Could not import: ' + error.message);
   }
 });
 
-document.getElementById('resetPresetConfigBtn').addEventListener('click', () => {
-  if (!confirm('Reset saved settings and sheet assignments to defaults?')) return;
-  localStorage.removeItem(PRESET_CONFIG_STORAGE_KEY);
-  Object.keys(ASSET_MAPPER_DEFAULTS).forEach(key => {
-    assetMapperSettings[key] = { ...ASSET_MAPPER_DEFAULTS[key] };
-    sheetCache[key] = { top: null };
-  });
-  applyFlightSettings(FLIGHT_DEFAULTS);
-  applyAppearanceDefaults();
+function showImportedParts() {
   updateChassisPresetVisibility();
   applyAssetMapperSettings(getActiveBucketKey());
-  loadBundledAssets();
-  document.getElementById('presetConfigStatus').textContent = 'Saved configuration reset';
+  restorePendingSheetAssignments();
+  persistPresetConfig();
   renderFileMapper();
+}
+
+document.getElementById('resetPresetConfigBtn').addEventListener('click', () => {
+  if (!confirm('Reset saved settings and sheet assignments to defaults?')) return;
+  applyGameDefaults();
+  showImportedParts();
+  localStorage.removeItem(PRESET_CONFIG_STORAGE_KEY);
+  document.getElementById('presetConfigStatus').textContent = 'Saved configuration reset';
 });
 
 document.getElementById('mountStyle').addEventListener('change', e => {
-  mountSettingsByStyle[activeMountStyle] = readMountSettings();
   activeMountStyle = e.target.value;
-  applyMountSettings(mountSettingsByStyle[activeMountStyle]);
+  showMounts();
   persistPresetConfig();
 });
 
 document.getElementById('chassisPreset').addEventListener('change', e => {
   saveVisibleAssetMapperSettings();
-  const m = PRESET_META[e.target.value];
-  if (m) {
-    document.getElementById('hullColor').value = m.hull;
-    document.getElementById('decalColor').value = m.decal;
-  }
   applyAssetMapperSettings(e.target.value);
   renderFileMapper();
   // Move gameplay focus off the native preset select so WASD keys cannot
@@ -1540,7 +1379,6 @@ persistPresetConfig();
 MOUNT_CONTROL_IDS.forEach(id => {
   const control = document.getElementById(id);
   control.addEventListener('input', () => {
-    mountSettingsByStyle[activeMountStyle] = readMountSettings();
     updateMountTableFromControl(id);
     document.getElementById('val-' + id).textContent = Number(control.value).toFixed(2);
     persistPresetConfig();
@@ -1562,7 +1400,7 @@ for (const weapon of PLAYER_WEAPONS) {
   fireControl('Effect', weapon).addEventListener('change', persistPresetConfig);
 }
 
-['orientation', 'shieldOrientation', 'shieldY', 'shieldScale', 'keyThresh', 'showCrosshair'].forEach(id => {
+['orientation', 'shieldOrientation', 'shieldSource', 'shieldY', 'shieldScale', 'keyThresh', 'showCrosshair'].forEach(id => {
   const control = document.getElementById(id);
   control.addEventListener('input', saveVisibleAssetMapperSettings);
   control.addEventListener('change', () => {
@@ -1763,7 +1601,7 @@ function fireProjectiles() {
   // A shot takes the speed of the ship with it and flies for a fixed time.
   const vx = ship.vx + cos * blaster.speed, vy = ship.vy + sin * blaster.speed;
   const maxDist = Math.hypot(vx, vy) * (blaster.range / blaster.speed);
-  const { modules } = buildMountTable(readMountSettings());
+  const { modules } = mountTablesByStyle[activeMountStyle];
   const mounts = blaster.wings ? [...modules.innerWingBlasters] : [...modules.noseBlasters];
   if (blaster.thirdNose) mounts.push(...modules.thirdNoseBlaster);
   // From the same mount points as the game.
@@ -1882,7 +1720,7 @@ function loop(now) {
   });
   if (new URLSearchParams(location.search).has('a1test')) window.__sandboxShipPresentation = shipPresentation;
   const presentationById = Object.fromEntries(shipPresentation.map(layer => [layer.id, layer]));
-  const activeMountTable = buildMountTable(readMountSettings());
+  const activeMountTable = mountTablesByStyle[activeMountStyle];
 
   document.body.className = vStyle === '8bit' ? 'retro-mode' : '';
   document.getElementById('decalColor').disabled = decalNone;

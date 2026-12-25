@@ -36,6 +36,45 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.76.8] - 2026-12-25
+
+#### Features & Architecture (v0.76.8)
+
+- **[FEAT] One Reader for the Files of the Ship Sandbox**
+  (`sandbox/workbench-config.ts`)
+  - **Mechanism**: import and reload share one reader for the workbench file, the
+    appearance file and, new, the flight file of the game. It reads a file
+    completely before anything changes.
+  - **Control Planes**: Import also takes pictures. After an import or a reload
+    the sandbox names the pictures it needs again.
+  - **Invariants & Config**: a part that a file does not hold stays; a missing
+    mapper field takes the value of the game; values finer than a slider step are
+    kept.
+  - **Status**: complete; described in `docs/architecture/ship-workbench.md`.
+
+#### Bug Fixes & Pathologies (v0.76.8)
+
+- **[PATHOLOGY-NEW] The Sandbox Lost Ship Settings**
+  - **Symptom**: choosing a Futuristic ship replaced the hull and decal colours.
+    An export made in Retro or Modern lost the shield source of the ship. A
+    chosen picture was gone after a reload, upgrade sliders were not saved, and
+    a broken file was applied halfway.
+  - **Root Cause**: import and reload each had their own copy of the rules, the
+    game's pictures overwrote the saved choice when they loaded, and there was no
+    control for a picture of one's own.
+  - **Remediation**: the shared reader; a design always has a choice, and loading
+    a picture only serves the designs that wait for it.
+  - **Verification**: `tests/unit/sandbox-workbench-config.test.ts` and
+    `scripts/sandbox-round-trip.ts` in the browser gate.
+
+#### System Boundaries (v0.76.8)
+
+- **[BOUNDARY] Files Hold Names of Pictures**
+  - **Limitation**: neither the browser nor an exported file keeps a picture the
+    user gave, only its name.
+  - **Enforcement**: the sandbox asks for it, and the game export refuses while
+    one is missing.
+
 ### [v0.76.7] - 2026-12-25
 
 #### Bug Fixes & Pathologies (v0.76.7)
