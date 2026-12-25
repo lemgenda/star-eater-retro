@@ -714,8 +714,22 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const onnxBot = new StarEaterOnnxBot(256);
   let autopilotEnabled = false;
   let botPending = false;
+  let botLoadPromise: Promise<void> | null = null;
   let lastBotAction: AgentAction | null = null;
   let lastRecordedScore = 0;
+
+  function ensureBotLoaded(): void {
+    if (onnxBot.isLoaded() || botLoadPromise !== null) return;
+    botLoadPromise = import('onnxruntime-web')
+      .then((ort) => onnxBot.load('/models/shooter_agent_gru.onnx', ort as unknown as Parameters<StarEaterOnnxBot['load']>[1]))
+      .then(() => {
+        logger.info('ai.autopilot.loaded', { model: '/models/shooter_agent_gru.onnx' });
+      })
+      .catch((err: unknown) => {
+        botLoadPromise = null;
+        logger.warning('ai.autopilot.loadFailed', errorContext(err));
+      });
+  }
 
   window.addEventListener('keydown', (ev) => {
     if (ev.key === 'F8') {
@@ -732,6 +746,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       autopilotEnabled = !autopilotEnabled;
       onnxBot.resetEpisode();
       lastBotAction = null;
+      if (autopilotEnabled) ensureBotLoaded();
       logger.info('ai.autopilot.toggled', { enabled: autopilotEnabled });
     }
   });
@@ -743,6 +758,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       autopilotEnabled = enabled;
       onnxBot.resetEpisode();
       lastBotAction = null;
+      if (enabled) ensureBotLoaded();
     },
   };
 
@@ -760,7 +776,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         fireHeld: fireToggle.update(snap.fireHeld, settings.holdToggle),
         beamHeld: beamToggle.update(snap.beamHeld, settings.holdToggle),
       };
-      if (world !== null && autopilotEnabled) {
+      if (world !== null && autopilotEnabled && onnxBot.isLoaded()) {
         if (!botPending) {
           botPending = true;
           const obs = extractWorldObservation(world);

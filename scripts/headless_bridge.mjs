@@ -318,9 +318,16 @@ class HeadlessStarEaterSim {
     p.x = Math.max(-ARENA_HALF, Math.min(ARENA_HALF, p.x + p.vx * DT));
     p.y = Math.max(-ARENA_HALF, Math.min(ARENA_HALF, p.y + p.vy * DT));
 
-    // Penalize corner/wall hugging and reward closing distance to stars
-    if (Math.abs(p.x) > 0.88 || Math.abs(p.y) > 0.88) {
-      reward -= 0.05;
+    // Penalize corner/wall hugging and outward wall-pinning; reward inward escape and star approach
+    if (Math.abs(p.x) > 0.85 || Math.abs(p.y) > 0.85) {
+      reward -= 0.15;
+      const pushingOut =
+        (Math.abs(p.x) > 0.85 && p.x * dx > 0) || (Math.abs(p.y) > 0.85 && p.y * dy > 0);
+      if (pushingOut) {
+        reward -= 0.05;
+      } else if (dx !== 0 || dy !== 0) {
+        reward += 0.02;
+      }
     }
     if (this.stars.length > 0) {
       const nextStarDist = Math.min(...this.stars.map((s) => Math.hypot(p.x - s.x, p.y - s.y)));

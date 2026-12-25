@@ -133,6 +133,10 @@ export class StarEaterOnnxBot {
     this.resetEpisode();
   }
 
+  isLoaded(): boolean {
+    return this.session !== null && this.ort !== null;
+  }
+
   resetEpisode(): void {
     this.hiddenState.fill(0);
   }
@@ -159,13 +163,26 @@ export class StarEaterOnnxBot {
 
     const outputs = await this.session.run(feeds);
     const moveLogits = outputs['move_logits']?.data ?? new Float32Array(9);
+    const temp = 0.5;
+    let maxLogit = -Infinity;
+    for (let i = 0; i < moveLogits.length; i += 1) {
+      const v = moveLogits[i] ?? -Infinity;
+      if (v > maxLogit) maxLogit = v;
+    }
+    const probs = new Float32Array(moveLogits.length);
+    let sumProb = 0;
+    for (let i = 0; i < moveLogits.length; i += 1) {
+      const p = Math.exp(((moveLogits[i] ?? 0) - maxLogit) / temp);
+      probs[i] = p;
+      sumProb += p;
+    }
+    let r = Math.random() * (sumProb > 0 ? sumProb : 1);
     let bestMove = 0;
-    let bestScore = moveLogits[0] ?? -Infinity;
-    for (let i = 1; i < moveLogits.length; i += 1) {
-      const score = moveLogits[i] ?? -Infinity;
-      if (score > bestScore) {
-        bestScore = score;
+    for (let i = 0; i < probs.length; i += 1) {
+      r -= probs[i] ?? 0;
+      if (r <= 0) {
         bestMove = i;
+        break;
       }
     }
 
@@ -243,6 +260,8 @@ export function extractWorldObservation(world: World): AgentObservation {
     });
   }
   for (const pr of world.projectiles) {
+    const prRec = pr as unknown as Record<string, unknown>;
+    if (prRec['friendly'] === true || prRec['owner'] === 'player') continue;
     const dx = (pr.pos.x - p.pos.x) / halfW;
     const dy = (pr.pos.y - p.pos.y) / halfH;
     raw.push({
@@ -253,9 +272,11 @@ export function extractWorldObservation(world: World): AgentObservation {
   for (const c of world.collectables) {
     const dx = (c.pos.x - p.pos.x) / halfW;
     const dy = (c.pos.y - p.pos.y) / halfH;
+    const kind = String((c as unknown as Record<string, unknown>)['kind'] ?? 'star');
+    const priority = kind.includes('power') ? 2.0 : kind.includes('bonus') ? 1.5 : 1.0;
     raw.push({
       dist: Math.hypot(dx, dy),
-      vec: [dx, dy, 0, 0, -1, 0, 1, 0.03],
+      vec: [dx, dy, 0, 0, -1, 0, priority, 0.03],
     });
   }
   raw.sort((a, b) => a.dist - b.dist);
@@ -295,9 +316,18 @@ export function snapshotToAgentAction(snap: InputSnapshot, facing: number): Agen
 
 export function agentActionToSnapshot(action: AgentAction): InputSnapshot {
   const vec = MOVE_VECTORS[Math.max(0, Math.min(8, action.move_dir))] ?? [0, 0];
+  let moveX = vec[0];
+  let moveY = vec[1];
+  if (action.move_dir === 0 && action.fire > 0) {
+    const aimMag = Math.hypot(action.aim_x, action.aim_y);
+    if (aimMag > 0.1) {
+      moveX = (action.aim_x / aimMag) * 0.25;
+      moveY = (action.aim_y / aimMag) * 0.25;
+    }
+  }
   return {
-    moveX: vec[0],
-    moveY: vec[1],
+    moveX,
+    moveY,
     shieldPressed: action.dash > 0,
     ionPressed: false,
     fireHeld: action.fire > 0,
