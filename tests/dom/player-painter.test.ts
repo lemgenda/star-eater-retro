@@ -291,6 +291,30 @@ describe('PlayerPainter Futuristic sheet fallback transition', () => {
   });
 });
 
+describe('PlayerPainter shield without a Futuristic sheet', () => {
+  it('draws the ring while the sheet, which has the shield, is not there', () => {
+    const recording = installCanvas();
+    vi.stubGlobal('Image', class { decoding = 'async'; src = ''; decode(): Promise<void> { return new Promise(() => undefined); } });
+    try {
+      const sprites = new SpriteCache();
+      vi.spyOn(sprites, 'style', 'get').mockReturnValue('futuristic');
+      expect(shipAppearanceConfig.futuristic.shields.comet.source).toBe('sprite');
+      const painter = new PlayerPainter(sprites, new Exhaust(), () => ({ hull: '#e8edf2', decal: null, futuristicDesign: 'comet', ...STANDARD_WEAPONS }));
+      const world = newWorld();
+      const callsWith = (status: 'ready' | 'active'): number => {
+        world.powers.shield.status = status;
+        const from = recording.calls.length;
+        painter.draw({ ctx: recording.context, time: 0, reducedMotion: false }, world, world.player.pos, false);
+        return recording.calls.length - from;
+      };
+      expect(callsWith('active')).toBeGreaterThan(callsWith('ready'));
+    } finally {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+    }
+  });
+});
+
 describe('PlayerPainter Futuristic runtime parity', () => {
   it('renders every canonical sheet with independent hull/shield orientation and configured shield geometry', async () => {
     interface SheetDraw {

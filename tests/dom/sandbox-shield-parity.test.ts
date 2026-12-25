@@ -12,12 +12,16 @@ const game = JSON.parse(readFileSync(join(ROOT, 'data', 'game.json'), 'utf8')) a
 };
 
 describe('sandbox shield geometry parity', () => {
-  it('scales the configured production shield radius by the sandbox preview hull size', () => {
+  it('shows the shield as large as the game does, around a ship of the size in the game', () => {
     expect(game.player.size).toBe(72);
     expect(game.powerups.shield.radius).toBe(54);
     expect(sandbox).toContain('gameConfig.powerups.shield.radius * (shipSize / gameConfig.player.size)');
     expect(sandbox).toContain('gameConfig.powerups.shield.radius * (hullSize / gameConfig.player.size)');
-    expect(sandbox).toContain('gameConfig.powerups.shield.radius * (modernSize / gameConfig.player.size)');
+    expect(sandbox).toContain('gameConfig.powerups.shield.radius * (SHIP_SIZE / gameConfig.player.size)');
+    // The ship keeps one size, at every rank of the hull.
+    expect(sandbox).toContain('const shipSize = SHIP_SIZE;');
+    expect(sandbox).toContain('const hullSize = SHIP_SIZE;');
+    expect(sandbox).not.toContain('86 +');
     expect(sandbox).not.toContain('38 + state.shield * 2.5');
     expect(sandbox).not.toContain('const sSize = 72 + shieldLine;');
   });

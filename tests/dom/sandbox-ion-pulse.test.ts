@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { pulseNumbers } from '../../sandbox/weapon-numbers.ts';
+import { SLIDERS } from '../helpers/sandbox.ts';
 
 const sandbox = readFileSync(join(process.cwd(), 'sandbox', 'starship-sandbox.html'), 'utf8');
 
@@ -23,17 +25,16 @@ describe('sandbox Ion Pulse parity contract', () => {
   });
 
   it('uses the production secondary-pulse timing and half-strength contract', () => {
-    expect(sandbox).toContain('pendingIonEcho = 0.25');
+    const [first, second] = [pulseNumbers(SLIDERS.best, false), pulseNumbers(SLIDERS.best, true)];
+    expect(first).toMatchObject({ echoes: true, echoDelay: 0.25, damage: 100, push: 120 });
+    expect(second).toMatchObject({ radius: first.radius, damage: 50, push: 60 });
+    expect(pulseNumbers(SLIDERS.start, false).echoes).toBe(false);
     expect(sandbox).toContain('pendingIonEcho -= dt');
     expect(sandbox).toContain('fireIon(true)');
-    expect(sandbox).toContain('dmg: (30 + state.ionPower * 25) * (isEcho ? 0.5 : 1)');
-    expect(sandbox).toContain('push: (120 + state.ionPower * 45) * (isEcho ? 0.5 : 1)');
-    expect(sandbox).not.toContain('(isEcho ? 0.65 : 1)');
-    expect(sandbox).not.toContain('(isEcho ? 0.85 : 1)');
   });
 
   it('starts at zero radius and clamps expansion to the configured maximum', () => {
-    expect(sandbox).toContain('x: ship.x, y: ship.y, r: 0, maxR');
+    expect(sandbox).toContain('x: ship.x, y: ship.y, r: 0, maxR: pulse.radius');
     expect(sandbox).toContain('p.r = Math.min(p.maxR, p.r + p.speed * dt)');
   });
 });

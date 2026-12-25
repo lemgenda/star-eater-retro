@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Game stage in the sandbox</title>
+<link rel="stylesheet" href="../css/above-the-fold.css">
+<style>
+  /* The sandbox shows its own canvas between the two copies of this page. */
+  html, body { background: transparent !important; overflow: hidden; }
+  body[data-part="hud"] .arena { visibility: hidden; }
+  body[data-part="background"] .starfield { position: fixed; }
+</style>
+<script type="module" src="./game-stage.ts"></script>
+<!-- After the files of this page: the markup of the game names its own from the project folder. -->
+<base href="../">
+</head>
+<body>
+</body>
+</html>

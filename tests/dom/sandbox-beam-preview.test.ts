@@ -15,8 +15,7 @@ describe('sandbox beam preview contract', () => {
 
   it('expands from the mount according to the beam-speed mastery slider', () => {
     expect(sandbox).toContain('ship.beamTimer += dt');
-    expect(sandbox).toContain('const reachSpeed = 600 + ((state.beamSpeed - 1) / 9) * 2400');
-    expect(sandbox).toContain('Math.min(maxReach, reachSpeed * ship.beamTimer)');
+    expect(sandbox).toContain('Math.min(beam.range, beam.reachSpeed * ship.beamTimer)');
   });
 
   it('clips at the first drone and clears enemy projectiles along the reached segment', () => {
@@ -29,7 +28,7 @@ describe('sandbox beam preview contract', () => {
 
   it('shares production rectangle and band occlusion geometry with sandbox obstacles', () => {
     expect(sandbox).toContain("import { distancePointToSegment, nearestBandEntry, nearestCircleEntry, nearestRectEntry, pointAlongSegment } from '../shared/beam-geometry.ts'");
-    expect(sandbox).toContain('const projectiles = [], enemyProjs = [], particles = [], pulses = [], drones = [], floaters = [], environmentalObstacles = []');
+    expect(sandbox).toContain('const projectiles = [], enemyProjs = [], pulses = [], drones = [], floaters = [], environmentalObstacles = []');
     expect(sandbox).toContain("document.getElementById('spawnCircleObstacleBtn')");
     expect(sandbox).toContain("document.getElementById('spawnRectObstacleBtn')");
     expect(sandbox).toContain("document.getElementById('spawnBandObstacleBtn')");

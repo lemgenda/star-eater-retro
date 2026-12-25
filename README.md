@@ -36,6 +36,56 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.76.0] - 2026-12-25
+
+#### Features & Architecture (v0.76.0)
+
+- **[FEAT] The Sandbox Shows the Real Game**
+  - **Mechanism**: the ship sandbox shows the HUD and the background of the game
+    in frames over and under its canvas, and draws enemies, beams, hazards,
+    explosions, exhaust, Star Power and score popups with the modules of the
+    game. The lights and the parts of the ship moved out of `player-painter.ts`
+    into two painters that both use.
+  - **Control Planes**: `sandbox/game-arena.ts`, `sandbox/game-stage.ts`,
+    `sandbox/weapon-numbers.ts`, `js/modules/render/ship-light-painter.ts`,
+    `js/modules/render/ship-parts-painter.ts`; in the sandbox, the group "HUD &
+    Background of the Game", Drone Looks Like and Star Power.
+  - **Invariants & Config**: the game looks and plays as before. `sandbox/` is
+    type-checked and linted now, and is still not part of the published site.
+  - **Status**: Complete. `tests/dom/sandbox-game-arena.test.ts`,
+    `tests/unit/sandbox-weapon-numbers.test.ts`, and `npm run validate:browser`.
+
+#### Bug Fixes & Pathologies (v0.76.0)
+
+- **[PATHOLOGY-NEW] The Sandbox Had Its Own Sizes and Weapon Numbers**
+  - **Symptom**: in the sandbox the ship was up to 50 % bigger than in the game
+    and grew with its hull, beams were thinner, and shots started beside the
+    barrels.
+  - **Root Cause**: size, speed, range, width and barrel places were written into
+    the page a second time and did not follow the game.
+  - **Remediation**: the size comes from `data/game.json`, the numbers from the
+    mastery tracks in `data/arsenal.json` and the barrels from the mount table.
+  - **Verification**: `tests/unit/sandbox-weapon-numbers.test.ts`,
+    `tests/dom/sandbox-shield-parity.test.ts`,
+    `tests/dom/sandbox-game-arena.test.ts`, and pictures of game and sandbox
+    side by side in ten states and three styles.
+
+- **[PATHOLOGY-NEW] No Shield Until the Futuristic Ship Was Loaded**
+  - **Symptom**: in the Futuristic style an active shield could not be seen while
+    the picture of the ship was loading, or when it could not be loaded.
+  - **Root Cause**: the shield is part of that picture, and the ring was left out
+    for every ship whose picture has a shield, also before the picture was there.
+  - **Remediation**: `js/modules/render/player-painter.ts` draws the ring until
+    the picture is ready.
+  - **Verification**: `tests/dom/player-painter.test.ts`.
+
+#### System Boundaries (v0.76.0)
+
+- **[BOUNDARY] What the Sandbox Leaves Out**
+  - **Limitation**: the sandbox has no bosses, afterimages of Star Power or sounds.
+    Modern enemies and shots lie on its canvas, not in the page.
+  - **Enforcement**: listed in `docs/tracking/completion-report.md`, Section 2.
+
 ### [v0.75.0] - 2026-12-25
 
 #### Features & Architecture (v0.75.0)

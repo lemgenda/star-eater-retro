@@ -10,7 +10,7 @@ describe('sandbox ship presentation contract integration', () => {
     expect(sandbox).toContain("import { buildShipPresentation, FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/ship-presentation.ts'");
     expect(sandbox).toContain("from '../js/modules/render/ship-module-painter.ts'");
     expect(sandbox).toContain("style: ({ '8bit': 'retro', '2d': 'modern', '3d': 'futuristic' })[vStyle]");
-    expect(sandbox).toContain('decalColour: decalNone ? null : decalColor');
+    expect(sandbox).toContain("decalColour: vStyle === '3d' || decalNone ? null : decalColor");
     expect(sandbox).toContain('const presentationById = Object.fromEntries(shipPresentation.map(layer => [layer.id, layer]))');
   });
 

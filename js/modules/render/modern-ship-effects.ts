@@ -60,14 +60,15 @@ export function brakeViews(at: Vec2, facing: number, braking: number, size: numb
   }));
 }
 
-const sparks = (exhaust: Exhaust): EffectView[] =>
+/** The sparks behind the ship. */
+export const sparkViews = (exhaust: Exhaust): EffectView[] =>
   exhaust.particles.map((spark) => {
     const heat = spark.life / spark.max;
     return { shape: 'disc', color: flameColor(heat), at: spark, width: 10, scale: (spark.size * (0.5 + 0.5 * heat)) / 6, opacity: Math.min(1, heat * 1.4) };
   });
 
 /** Star Power: two discs of light, turning rays and three sparks in orbit. */
-function starPower(at: Vec2, left: number, size: number, f: DrawFrame): EffectView[] {
+export function starPowerViews(at: Vec2, left: number, size: number, f: Pick<DrawFrame, 'time' | 'reducedMotion'>): EffectView[] {
   const time = f.reducedMotion ? 0 : f.time;
   const dim = warnOff(left, f.time) ? 0.45 : 1;
   const pulse = 1 + Math.sin(time * 7) * 0.1;
@@ -93,12 +94,12 @@ export function shipEffects(f: DrawFrame, world: World, look: ShipLook, exhaust:
   const under: EffectView[] = [];
   const over: EffectView[] = [];
   if (pl.starPower > 0) {
-    under.push(...starPower(at, pl.starPower, player.size, f));
+    under.push(...starPowerViews(at, pl.starPower, player.size, f));
     if (starPowerBurns(world)) under.push({ shape: 'ring', color: '#96d7ff', at, width: 2 * starPowerStats(world).auraRadius, line: 2, opacity: 0.8 });
   } else if (pl.glow > 0) {
     for (const width of [player.size * 1.5, player.size]) under.push({ shape: 'disc', color: '#ffffff', at, width, opacity: 0.2 });
   }
-  under.push(...sparks(exhaust));
+  under.push(...sparkViews(exhaust));
   if (!isBlinking(world, f.time)) over.push(...brakeViews(at, pl.facing, pl.braking, player.size, time));
   const shield = shipLayers(world, look, 'modern').find((layer) => layer.id === 'shield');
   if (shield?.visible === true) {
