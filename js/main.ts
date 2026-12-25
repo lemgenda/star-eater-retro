@@ -718,12 +718,14 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   let lastBotAction: AgentAction | null = null;
   let lastRecordedScore = 0;
 
+  // Relative: the site lies in a folder of its host.
+  const botModel = './models/shooter_agent_gru.onnx';
   function ensureBotLoaded(): void {
     if (onnxBot.isLoaded() || botLoadPromise !== null) return;
     botLoadPromise = import('onnxruntime-web')
-      .then((ort) => onnxBot.load('/models/shooter_agent_gru.onnx', ort as unknown as Parameters<StarEaterOnnxBot['load']>[1]))
+      .then((ort) => onnxBot.load(botModel, ort as unknown as Parameters<StarEaterOnnxBot['load']>[1]))
       .then(() => {
-        logger.info('ai.autopilot.loaded', { model: '/models/shooter_agent_gru.onnx' });
+        logger.info('ai.autopilot.loaded', { model: botModel });
       })
       .catch((err: unknown) => {
         botLoadPromise = null;

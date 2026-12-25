@@ -193,10 +193,13 @@ deviation.
 
 Automated tests exist for most of this; the look on screen is not checked.
 
-- [ ] The browser sometimes stops the page in the Futuristic style (access
-      violation in the page process, Chrome 159: 1 of 24 loads, Chromium 153:
-      also with v0.75.0; not seen in 18 Retro and 12 Modern loads). Find what
-      triggers it and avoid it. First in this phase.
+- [ ] The browser sometimes stopped the page in the Futuristic style (access
+      violation in the page process, Chrome 159 and Chromium 153, one computer).
+      Seen a few times on 2026-12-25, then not in 108 loads of v0.76.0 and 48 of
+      v0.75.0, so it is not known which versions have it. Catch it with a crash
+      report and find what triggers it. First in this phase.
+- [ ] Autopilot (F9): the security policy of the page blocks its AI runtime, so
+      it does not load. The owner decides whether players may have it.
 - [ ] A thin line above the Thunder ship: a strip of the next row of its sheet.
 - [ ] **A2, visibility and colour:** six ship parts in three styles, shown and
       hidden, with hull colour, decal colour and engine glow.

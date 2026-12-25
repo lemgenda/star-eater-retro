@@ -36,6 +36,31 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.76.1] - 2026-12-25
+
+#### Bug Fixes & Pathologies (v0.76.1)
+
+- **[PATHOLOGY-NEW] The Builds of the Website Failed**
+  - **Symptom**: since the AI training update on `main` the website and cPanel
+    builds stopped at the code check, so v0.76.0 did not go live.
+  - **Root Cause**: two lint errors in `js/ai-agent-bridge.ts`. Behind them a
+    test failed too: without an answer from the model the bot moved at random
+    instead of standing still.
+  - **Remediation**: the errors are fixed, and the bot stands still without an
+    answer. It still draws its moves at random, now from a source that a test
+    can set. The address of the model is relative, because the site lies in a
+    folder of its host. `onnxruntime-web` is pinned to 1.31.1.
+  - **Verification**: `tests/unit/ai-agent-bridge.test.ts`, `npm run check`.
+
+#### System Boundaries (v0.76.1)
+
+- **[BOUNDARY] The Autopilot Does Not Load in the Built Site**
+  - **Limitation**: F9 switches the autopilot on, but its AI runtime needs
+    WebAssembly, which the security policy of the page does not allow.
+  - **Enforcement**: the policy in `index.html`; the event
+    `ai.autopilot.loadFailed`. The build still carries the runtime of 29.5 MB,
+    which is loaded only after F9.
+
 ### [v0.76.0] - 2026-12-25
 
 #### Features & Architecture (v0.76.0)
