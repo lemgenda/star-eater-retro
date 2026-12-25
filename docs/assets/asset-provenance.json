@@ -8286,6 +8286,956 @@
       "creationClassification": "origin not stated"
     },
     {
+      "path": "assets/images/styles/futuristic/hud/hangar/arrow-left.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 1964,
+      "sha256": "a38f7a6900137e14bb59e35547c5954eaad0416753b447b5a2000b557c0efa21",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Packed again from the owner's file; the picture is unchanged.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 45,
+        "height": 121,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/arrow-right.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 2014,
+      "sha256": "59ad644ce835d97f8ac31e5fd98376933395c971fc2b68eda887d07dd186380e",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Packed again from the owner's file; the picture is unchanged.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 45,
+        "height": 121,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/callout-pointer.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 742,
+      "sha256": "abd9752fa20a6b3069900903d3ee723dd8021fd9961502a9356f56d6e2311aaf",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Cut from hud/hud-elements/side-pointer-callout.webp and made symmetrical.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 27,
+        "height": 50,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/callout.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 5984,
+      "sha256": "1492db56ac07ddab6102dfde35217b604e14bc047cc9b9ed66beb3b65fc12aa4",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Cut from hud/hud-elements/side-pointer-callout.webp and made symmetrical.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 280,
+        "height": 170,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/close.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3432,
+      "sha256": "d593dac3fb8d5ebc093a03ebce5da17be52971661bd48db0a51355857e7be69a",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Packed again from the owner's file; the picture is unchanged.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 107,
+        "height": 117,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/emblem-comet.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 1166,
+      "sha256": "e751f7e21686a02ac5aa5f5b177ec623c99b75c8939291f2f77467a9afb2c1f4",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Cut from the owner's information card of the ship.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 88,
+        "height": 84,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/emblem-hunter.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 1278,
+      "sha256": "2465271bb7bd1090e14693f9051cb77dcb9c524ed2f733297dc20bcbac02027d",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Cut from the owner's information card of the ship.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 88,
+        "height": 84,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/emblem-santa.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 1766,
+      "sha256": "0cd47456fc91a661769e63734d7e35fb2c832004773099c34264dd241ed544b3",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Cut from the owner's information card of the ship.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 88,
+        "height": 84,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/emblem-shadow.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 1122,
+      "sha256": "3c4accd89d41037c5c0e67dedec0b6288ef93fa18e1a64a9cb6753dbe8d36271",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Cut from the owner's information card of the ship.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 88,
+        "height": 84,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/emblem-striker.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 1038,
+      "sha256": "3d8e1003e64b6a4c706217d00745099c08acbfa553b6aa8035e417ec37bf47e2",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Cut from the owner's information card of the ship.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 88,
+        "height": 84,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/emblem-thunder.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 1384,
+      "sha256": "350e58585d7a2c5450dc04788d1109a4baa28bf86669a0873dc758dcc1698229",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Cut from the owner's information card of the ship.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 88,
+        "height": 84,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/frame.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 45544,
+      "sha256": "3708683995962277d1ef8c37f811ae66ec69ccf3c8c2d50a81bfbc7d81fb80ac",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Packed again from the owner's file; the picture is unchanged.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 1344,
+        "height": 639,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/parts-comet.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4804,
+      "sha256": "ca8b64c011519239ae868b3941db4eb5d4521fa48d5cc8405056bde66ee0c1c2",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Cut from the owner's information card of the ship.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 444,
+        "height": 74,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/parts-hunter.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4710,
+      "sha256": "45063e304dcfaa32946c470ccbf0a178dbe3c876f894129cb3cdd366a971d449",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Cut from the owner's information card of the ship.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 444,
+        "height": 74,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/parts-santa.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 5002,
+      "sha256": "d3aa1c959c14055d52b49423958f2afb37fa48a1246a06125a7bb9d7a5ef972c",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Cut from the owner's information card of the ship.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 444,
+        "height": 74,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/parts-shadow.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 5050,
+      "sha256": "5067814b51f332f02195e2ccdbf106c405f74e70b99356eed83213b2eee6190e",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Cut from the owner's information card of the ship.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 444,
+        "height": 74,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/parts-striker.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4808,
+      "sha256": "c49a454abebf76c0cc963e289d786a0b299a1e12d66643fb683715be65991a1a",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Cut from the owner's information card of the ship.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 444,
+        "height": 74,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/parts-thunder.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 5302,
+      "sha256": "726942cfa4eedcf2def2a3a7b57103b915e0b47c31519a5ef426e4d067a50c23",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Cut from the owner's information card of the ship.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 444,
+        "height": 74,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/still-comet.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 56870,
+      "sha256": "d3909eca383be0e043844a988d22bf3f8815ad1be26c4bedcd689957f915f5c5",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. The first frame of the converted film.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 960,
+        "height": 540,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/still-hunter.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 57024,
+      "sha256": "78c8e31178ddf6297496d41fd5f6b589217eb508dda0b1dad6ede6a1a39394f3",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. The first frame of the converted film.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 960,
+        "height": 540,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/still-santa.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 57322,
+      "sha256": "caa4ebe0efdaeb96c0f816982ed0c73ae8ce470569e779137a280f30e4c1146f",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. The first frame of the converted film.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 960,
+        "height": 540,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/still-shadow.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 54202,
+      "sha256": "46ef936a3786a22f21e0cd8e1429eddda95934c009b80f6c371c4506b0540f5b",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. The first frame of the converted film.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 960,
+        "height": 540,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/still-striker.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 53738,
+      "sha256": "1cb8313ea2fca395aa9733e7986725c4fc1343763d6d4a6efeaf1439d18fef89",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. The first frame of the converted film.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 960,
+        "height": 540,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/still-thunder.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 57238,
+      "sha256": "0985c1aa68c1af105a6137fe3c4bbace8341397c0a2222ca6081b158c1923789",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. The first frame of the converted film.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 960,
+        "height": 540,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hangar/title-icon.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 2522,
+      "sha256": "778cedb7a0615a370c8a5bad31af3406a4edf30129a861815693353e0471cbb5",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Cut from hud/icon-buttons/hangar.webp.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 133,
+        "height": 128,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
       "path": "assets/images/styles/futuristic/hud/hud-elements/slider.webp",
       "category": "futuristic",
       "fileType": "webp",
@@ -23637,6 +24587,234 @@
       },
       "verificationDate": "2026-12-24",
       "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/video/hangar/comet.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 809522,
+      "sha256": "5a71a0aab2b43c1ebbcbe61bf14b6f4bef5accf31a787560fb0f448614613308",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 960,
+        "height": 540,
+        "mode": "H.264 High, yuv420p",
+        "frames": 240
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/video/hangar/hunter.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 881161,
+      "sha256": "6d844b47f9ec4058929f2a90be9292234e0cc61a9b642598cdfdb5b3d28fe8c1",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 960,
+        "height": 540,
+        "mode": "H.264 High, yuv420p",
+        "frames": 240
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/video/hangar/santa.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 1261885,
+      "sha256": "26d05daacfbcd87d81dfee36447ba62942314c82621719fe68c38c9fea76b24e",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 960,
+        "height": 540,
+        "mode": "H.264 High, yuv420p",
+        "frames": 240
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/video/hangar/shadow.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 949630,
+      "sha256": "2290d7d1acf901ca7b81fb6f83d0d0d6be4fbb86aa7d53968a4a21225be705d6",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 960,
+        "height": 540,
+        "mode": "H.264 High, yuv420p",
+        "frames": 240
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/video/hangar/striker.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 846253,
+      "sha256": "f25622356edde3696210776db22f2457509009a28c6acebf234ddfb8b3c3f8a6",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 960,
+        "height": 540,
+        "mode": "H.264 High, yuv420p",
+        "frames": 240
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/video/hangar/thunder.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 896534,
+      "sha256": "3fa33de80a0f66459de20bb633467665f6c5e9a004e9523fc77f81be257d153f",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 960,
+        "height": 540,
+        "mode": "H.264 High, yuv420p",
+        "frames": 240
+      },
+      "verificationDate": "2026-12-25",
+      "creationClassification": "origin not stated"
     }
   ],
   "providerTerms": {

@@ -631,6 +631,7 @@ export const SOUND_IDS = [
   'boss-warp',
   'ui-game-over',
   'ui-click',
+  'ui-metal-click',
 ] as const;
 const soundIdSchema = z.enum(SOUND_IDS);
 

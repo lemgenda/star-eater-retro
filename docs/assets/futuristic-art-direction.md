@@ -59,6 +59,10 @@ mount point lies on the hull.
 - **Budget: 15 MiB** for the Futuristic files the game uses, set by the owner on
   2026-12-24. `tests/unit/futuristic-style.test.ts` fails above it. Current
   totals are in `README.md` here.
+- **Hangar films: 5.7 MB** for the six files in `assets/video/hangar/`, from the
+  owner's approval of 2026-12-25. A film is 960 x 540, H.264, 24 frames per
+  second, without sound, one loop of 10 seconds with a single keyframe: more
+  keyframes show as a pulse.
 - **Loading.** Which file is loaded where is in `asset-usage-map.md`.
 
 ## Combat Readability

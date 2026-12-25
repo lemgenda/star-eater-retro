@@ -7,6 +7,7 @@ import { GameSession, type SessionHooks } from '../../js/modules/app/game-sessio
 import type { EndlessRules } from '../../js/modules/config/endless-schema.ts';
 import {
   hangarForRun,
+  hangarLevels,
   hangarView,
   hasEndlessRun,
   keepRunProgress,
@@ -23,6 +24,7 @@ import { STORAGE_KEYS } from '../../js/modules/persistence/storage-keys.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 import { fullyUpgraded } from '../../js/modules/profile/elite-ace.ts';
 import { ELITE_BADGE } from '../../shared/pilot-rank.ts';
+import { noComponents } from '../../js/modules/endless/components.ts';
 import { defaultProfile, loadProfile } from '../../js/modules/profile/hangar-profile.ts';
 import { MASTERY_COUNTERS } from '../../shared/progress-contract.ts';
 import { COMPONENT_IDS } from '../../js/modules/config/endless-schema.ts';
@@ -177,6 +179,17 @@ describe('what a run starts with', () => {
     expect(view.counters.ionPulses).toBe(7);
     expect(view.badges).toEqual(['Sharpshooter', 'Ion']);
     expect(hangarView(s, rules(false)).counters.blasterShots).toBe(900);
+  });
+
+  it('shows the component levels of the run in the Hangar, also of a save from before components', () => {
+    const s = store();
+    expect(hangarLevels(s, config())).toEqual(noComponents());
+    const old = endlessSnapshot();
+    delete old.components;
+    saveEndlessRun(s, { ...old, components: { ...noComponents(), armourPlating: 4 } });
+    expect(hangarLevels(s, config()).armourPlating).toBe(4);
+    saveEndlessRun(s, { ...old, arsenal: { ...old.arsenal, capacity: config().endless.components.ammoMagazine.max } });
+    expect(hangarLevels(s, config()).ammoMagazine).toBe(config().endless.components.ammoMagazine.steps);
   });
 });
 

@@ -123,18 +123,18 @@ describe('asset manifest', () => {
     }
   });
 
-  it('audits all 603 registered assets with matching paths, sizes, hashes, and licence states', () => {
-    expect(provenance.records).toHaveLength(603);
-    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(603);
+  it('audits all 634 registered assets with matching paths, sizes, hashes, and licence states', () => {
+    expect(provenance.records).toHaveLength(634);
+    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(634);
     expect(Object.fromEntries(provenance.statusValues.map((status) => [
       status,
       provenance.records.filter((record) => record.verificationStatus === status).length,
-    ]))).toEqual({ 'verified': 0, 'owner-confirmed': 353, 'partially-verified': 69, 'unverified': 181, 'requires-replacement': 0 });
+    ]))).toEqual({ 'verified': 0, 'owner-confirmed': 353, 'partially-verified': 69, 'unverified': 212, 'requires-replacement': 0 });
     expect(Object.keys(provenance.statusDefinitions).sort()).toEqual([...provenance.statusValues].sort());
-    expect(Object.fromEntries(['audio', 'badges', 'futuristic', 'modern', 'retro'].map((category) => [
+    expect(Object.fromEntries(['audio', 'badges', 'futuristic', 'modern', 'retro', 'video'].map((category) => [
       category,
       provenance.records.filter((record) => record.category === category).length,
-    ]))).toEqual({ audio: 75, badges: 32, futuristic: 312, modern: 166, retro: 18 });
+    ]))).toEqual({ audio: 75, badges: 32, futuristic: 337, modern: 166, retro: 18, video: 6 });
 
     for (const record of provenance.records) {
       const path = join(ROOT, record.path);
@@ -194,7 +194,7 @@ describe('asset manifest', () => {
 
   it('claims no origin or licence for art that has no owner statement', () => {
     const unstated = provenance.records.filter((record) => record.verificationStatus === 'unverified');
-    expect(unstated).toHaveLength(181);
+    expect(unstated).toHaveLength(212);
     for (const record of unstated) {
       expect(record.ownerProvenanceStatement, record.path).toBeNull();
       expect(record.license, record.path).toBeNull();

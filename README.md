@@ -36,6 +36,55 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.73.0] - 2026-12-25
+
+#### Features & Architecture (v0.73.0)
+
+- **[FEAT] A New Hangar for Futuristic, "Pimp your Ride"**
+  - **Mechanism**: the ship turns on its platform in a short film. The arrows
+    change the ship. Each of six part buttons runs the film to the picture that
+    shows the part, stops there and opens a bubble with its mastery, milestone
+    and component cards. Three lists choose the weapon effects. The title is
+    "Sredi svoj brod" in Croatian.
+  - **Control Planes**: `js/modules/ui/hangar-bay.ts`,
+    `js/modules/ui/ship-film.ts`, `js/modules/ui/hangar-cards.ts`,
+    `js/modules/ui/hangar-bubble.ts`, `js/modules/ui/hangar-ships.ts`,
+    `js/modules/ui/hangar-door.ts`, `css/components/hangar-bay.css`,
+    `ui-metal-click` in `js/modules/audio/sfx/patches.ts`.
+  - **Invariants & Config**: only "Select this configuration" saves. Santa is on
+    offer in season only, with fixed weapons. Escape closes the bubble before
+    the window. Reduce motion and the pause button hold the ship. The films
+    always run forward, because a browser cannot play them backwards smoothly.
+  - **Status**: Complete. `tests/dom/hangar-bay.test.ts`,
+    `tests/unit/hangar-cards.test.ts`, `scripts/validate-browser.ts`.
+- **[FEAT] The Hangar Opens Sideways on Phones**
+  - **Mechanism**: on a touch screen the window goes fullscreen and turns to
+    landscape, and gives both back when it closes. Where the browser has no
+    lock, an upright phone is asked to turn and can also stay upright.
+  - **Control Planes**: `js/modules/app/landscape-dialog.ts`, `landscapeLock` in
+    Settings.
+  - **Invariants & Config**: a page that was in fullscreen before stays there.
+  - **Status**: Complete. `tests/unit/landscape-dialog.test.ts`.
+- **[FEAT] One Hangar Window per Style, Loaded on Demand**
+  - **Mechanism**: both hangar windows are files of their own, fetched when a
+    player first opens them. The old window serves Retro and Modern, and its
+    Futuristic ship list and effect pictures are removed.
+  - **Control Planes**: `js/modules/ui/hangar-door.ts`,
+    `js/modules/ui/hangar-numbers.ts`, `js/modules/ui/ship-loadout-form.ts`,
+    `hangarLevels` in `js/modules/endless/endless-run.ts`.
+  - **Invariants & Config**: 25 images and six films added; the Futuristic images
+    in use are 14.97 of 15 MiB, and the films have a budget of 5.7 MB.
+  - **Status**: Complete. `tests/unit/futuristic-style.test.ts`,
+    `tests/unit/asset-manifest.test.ts`.
+
+#### System Boundaries (v0.73.0)
+
+- **[BOUNDARY] The Ships Sway Instead of Turning Fully**
+  - **Limitation**: the supplied films show no full turn, so some parts share
+    one picture of the ship, and the bubble covers part of it.
+  - **Enforcement**: the marks in `js/modules/ui/hangar-ships.ts` name the
+    picture and place of each part. The hangar was not tested on a real phone.
+
 ### [v0.72.0] - 2026-12-25
 
 #### Features & Architecture (v0.72.0)

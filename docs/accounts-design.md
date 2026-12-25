@@ -708,12 +708,13 @@ entry, like the Survival evolution.
 - The Hangar form (`js/modules/ui/ship-loadout-form.ts`) changes with the
   active style: Retro shows the hull wheel; Modern shows four ships, hull,
   decal or none,
-  and three weapon wheels; Futuristic shows a fixed-design selector and an
-  effect for each weapon. Signed out, the Hangar opens from the start screen
-  and shows an invitation instead of the form. The Futuristic design is stored as
-  `futuristicDesign` in `profiles.futuristic_design` (migration
-  `0010_futuristic_ship_design.sql`), accepts `white`, `black`, `blue` or
-  `cherry`, and requires Ace access.
+  and three weapon wheels. Futuristic has a window of its own since v0.73.0
+  (`js/modules/ui/hangar-bay.ts`): arrows change the ship, three lists the
+  weapon effects, and one button saves both. Signed out, the Hangar opens from
+  the start screen and shows an invitation instead of the form. The Futuristic
+  design is stored as `futuristicDesign` in `profiles.futuristic_design`
+  (migration `0010_futuristic_ship_design.sql`), accepts `white`, `black`,
+  `blue` or `cherry`, and requires Ace access.
 - Modern ship (v0.70.0): `modernDesign` is one of `starfighter`, `battlestar`,
   `scout` and `interceptor` (`MODERN_SHIP_DESIGN_IDS` in
   `shared/ship-designs.ts`) or null for the first, needs `styleModern`, and is

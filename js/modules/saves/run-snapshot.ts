@@ -9,7 +9,7 @@
 import * as z from 'zod';
 import { MASTERY_COUNTERS, type MasteryCounter, type TokenPurse } from '../../../shared/progress-contract.ts';
 import { COMPONENT_IDS, FIELD_MISSION_IDS, PERK_IDS } from '../config/endless-schema.ts';
-import { componentsFromValues, noComponents } from '../endless/components.ts';
+import { componentsFromValues, noComponents, type ComponentLevels } from '../endless/components.ts';
 import { missionChoice, type MissionChoice } from '../endless/missions.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { collectableKindSchema, enemyTypeIdSchema, rewardIdSchema } from '../config/schemas.ts';
@@ -154,6 +154,10 @@ function migrateComponents(config: GameConfig, snap: RunSnapshot): World['run'][
     energyCapacity: snap.arsenal.energyCapacity,
   });
 }
+
+/** The component levels a snapshot holds, for a look at the run without restoring it. */
+export const snapshotLevels = (config: GameConfig, snap: RunSnapshot): ComponentLevels =>
+  snap.components === undefined ? migrateComponents(config, snap) : { ...noComponents(), ...clampLevels(config, snap.components) };
 
 export interface RestoreOptions {
   readonly seed: number;

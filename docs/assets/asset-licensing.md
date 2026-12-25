@@ -1,6 +1,6 @@
 # Asset Provenance and Licensing Reconciliation
 
-Audit date: 2026-12-22, updated 2026-12-24. Baseline:
+Audit date: 2026-12-22, updated 2026-12-25. Baseline:
 `b92c8076ecf26c24ce4b8b7baa4bbdabc866822c`.
 The file-level register at `docs/assets/asset-provenance.json` contains exactly
 593 records. It records SHA-256 of raw file bytes, source claims, evidence,
@@ -23,13 +23,20 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Status and finding: Owner-confirmed Game-icons Space source group; no
     individual geometry match is verified.
 - Group: Futuristic
-  - Files: 312
-  - File types: 312 WebP
+  - Files: 337
+  - File types: 337 WebP
   - Status and finding: 184 owner-confirmed Gemini generation based on Iconify;
     source icon/set/licence and transformation remain unresolved. 112 added on
     2026-12-23 without an origin statement: unverified. 11 made in this project
     on 2026-12-24 from owner-supplied art: ten button images and a dialog frame.
     Five mission icons of the same day are rendered from Game Icons (CC BY 3.0).
+    25 hangar images made on 2026-12-25 from files the owner supplied, without an
+    origin statement: unverified.
+- Group: Hangar films
+  - Files: 6
+  - File types: 6 MP4
+  - Status and finding: Converted on 2026-12-25 from films the owner supplied,
+    without an origin statement: unverified.
 - Group: Modern
   - Files: 166
   - File types: 122 SVG, 42 WebP, 1 CSS, 1 SCSS
@@ -49,16 +56,16 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Status and finding: Added on 2026-12-23 without an origin statement:
     unverified.
 - Group: **Total**
-  - Files: **603**
+  - Files: **634**
 
 Register statuses: **353 owner-confirmed** (75 audio, 32 badges, 168 Futuristic,
 78 Modern), **69 partially-verified** (13 Modern HUD SVGs with an embedded
 Font Awesome Free 7.1.0 notice, including the pause icon, 15 button images
 with Material Design Icons, one Ant Design icon, 30 projectile and
-collectable icons and ten mission icon files), **181 unverified**
-(179 images added on 2026-12-23 and 24, and two Modern stylesheets) and
+collectable icons and ten mission icon files), **212 unverified**
+(210 images and films added on 2026-12-23 to 25, and two Modern stylesheets) and
 **0 verified**. The owner statements of 2026-12-22 predate the added images, so
-the register does not apply them. In the asset manifest, 580 of these files
+the register does not apply them. In the asset manifest, 611 of these files
 keep `license: null` and `needs-licence`; the 13 Font Awesome files
 record `CC-BY-4.0`. No Iconify set or individual Game-icons icon is marked
 verified because source-asset comparison was unavailable. No file is treated as
@@ -960,17 +967,18 @@ share their open questions.
 
 ## Futuristic group
 
-The 312 individual files are inventoried and hashed. Except for the ten button
+The 337 individual files are inventoried and hashed. Except for the ten button
 images and five mission icons of 2026-12-24, none has a source icon, collection
 or comparison record; only the mission icons have a licence record. For 184
 files the register records the owner-confirmed Gemini/Iconify statement and the
 exact missing source, licence, transformation and attribution evidence. The 112
-files added on 2026-12-23 have no origin statement.
+files added on 2026-12-23 have no origin statement, nor do the 25 hangar images
+of 2026-12-25.
 
 The mission icons (`hud-icons/mission-*.webp`) are metal renderings of
 crossed-swords, missile-swarm and crowned-skull by Lorc and of crosshair and
 heart-shield by Delapouite, from Game-icons.net under CC BY 3.0. The game credits
-both authors in its footer and in How to play. The group is not classified as 312
+both authors in its footer and in How to play. The group is not classified as 337
 independent original works.
 
 ## Audio group

@@ -7,6 +7,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { stylesFor, TIERS } from '../../shared/accounts-contract.ts';
+import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS } from '../../shared/ship-designs.ts';
 import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
 import { PROJECTILE_COLORS } from '../../js/modules/render/enemy-fire-colours.ts';
 import { enemySpriteRotation } from '../../js/modules/render/entity-presenter.ts';
@@ -17,6 +18,12 @@ const read = (...path: string[]): string => readFileSync(join(ROOT, ...path), 'u
 
 /** Budget for the Futuristic files in use, set by the owner on 2026-12-24 (docs/assets/futuristic-art-direction.md). */
 const FUTURISTIC_BUDGET_BYTES = 15 * 1024 * 1024;
+/** The six films of the hangar have a budget of their own (owner, 2026-12-25: 5.6 MB). */
+const HANGAR_FILMS_BUDGET_BYTES = 5.7 * 1000 * 1000;
+
+const manifest = JSON.parse(read('docs', 'assets', 'asset-manifest.json')) as {
+  assets: { path: string; fileSize: number; usageStatus: string }[];
+};
 
 describe('the Futuristic style pack', () => {
   it('inventories every nested Futuristic file and keeps the files in use within the 15 MiB budget', () => {
@@ -26,19 +33,22 @@ describe('the Futuristic style pack', () => {
       return entry.isDirectory() ? walk(path) : [path];
     });
     const files = walk(dir);
-    const manifest = JSON.parse(read('docs', 'assets', 'asset-manifest.json')) as {
-      assets: { path: string; fileSize: number; usageStatus: string }[];
-    };
     const entries = manifest.assets.filter((asset) => asset.path.startsWith('assets/images/styles/futuristic/'));
     const relativePaths = files.map((file) => file.slice(ROOT.length + 1).replaceAll('\\', '/')).sort();
-    expect(entries).toHaveLength(312);
+    expect(entries).toHaveLength(337);
     expect(relativePaths).toEqual(entries.map((asset) => asset.path).sort());
     const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0);
     expect(totalBytes).toBe(entries.reduce((sum, asset) => sum + asset.fileSize, 0));
     const active = entries.filter((asset) => asset.usageStatus === 'active');
-    expect(active).toHaveLength(238);
+    expect(active).toHaveLength(263);
     const activeBytes = active.reduce((sum, asset) => sum + asset.fileSize, 0);
     expect(activeBytes).toBeLessThanOrEqual(FUTURISTIC_BUDGET_BYTES);
+  });
+
+  it('keeps the six films of the hangar within their own budget, one per ship', () => {
+    const films = manifest.assets.filter((asset) => asset.path.startsWith('assets/video/'));
+    expect(films.map((asset) => asset.path)).toEqual([...CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS].sort().map((id) => `assets/video/hangar/${id}.mp4`));
+    expect(films.reduce((sum, asset) => sum + asset.fileSize, 0)).toBeLessThanOrEqual(HANGAR_FILMS_BUDGET_BYTES);
   });
 
   it('loads Futuristic gameplay sprites from nested paths on demand, and only Ace and above may show the style', () => {

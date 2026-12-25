@@ -50,13 +50,13 @@ import { wireStartLayout } from './modules/ui/start-layout.ts';
 import { applyTouchLayout } from './modules/ui/touch-layout.ts';
 import { byId, labelOf, setText } from './modules/ui/dom.ts';
 import { showFatal } from './modules/ui/fatal-error.ts';
-import { HangarModal } from './modules/ui/hangar-modal.ts';
 import { SurvivalGate } from './modules/ui/survival-gate.ts';
 import { EndlessRunView } from './modules/ui/endless-run-view.ts';
-import { hangarView, loadEndlessRun } from './modules/endless/endless-run.ts';
+import { hangarLevels, hangarView, loadEndlessRun } from './modules/endless/endless-run.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
 import { MissionPanel } from './modules/ui/mission-panel.ts';
+import { LandscapeDialog } from './modules/app/landscape-dialog.ts';
 import { browserScreen, LandscapePlay } from './modules/app/landscape-play.ts';
 import { AccountBar } from './modules/ui/account-bar.ts';
 import { IntroName } from './modules/ui/intro-name.ts';
@@ -67,6 +67,7 @@ import { drawnWeapons, loadShipLook, saveShipLook } from './modules/accounts/shi
 import { StatTracker } from './modules/stats/stat-tracker.ts';
 import { achievementName } from './modules/ui/achievement-text.ts';
 import { t } from './modules/ui/i18n.ts';
+import { HangarDoor } from './modules/ui/hangar-door.ts';
 import { ModalController } from './modules/ui/modal-controller.ts';
 import { Parallax } from './modules/ui/parallax.ts';
 import { PerkModal } from './modules/ui/perk-modal.ts';
@@ -164,7 +165,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       settings = { ...settings, visualStyle: style };
       saveSettings(storage, settings);
     },
-    saveProfile: (style) => accountBar?.saveStyle(style) ?? Promise.resolve(),
+    saveProfile: (style) => accountBar?.saveProfile({ visualStyle: style }) ?? Promise.resolve(),
     shown: (style) => {
       audio.setChipSounds(CHIP_SOUND_STYLES.includes(style));
     },
@@ -224,7 +225,6 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     },
   });
   const scores = new HighScoreModal(leaderboard, () => loadHighScores(storage));
-  const hangar = new HangarModal(config, () => hangarView(storage, config.endless));
 
   const applySettings = (): void => {
     applyTouchLayout(document.documentElement, settings);
@@ -611,9 +611,22 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     detach(playWhile(audio, WINNER_THEME, modals.open(scores.dialog, { dismissable: true })), 'scores.musicRejected');
     detach(scores.show(), 'scores.showRejected');
   });
+  const hangarDoor = new HangarDoor({
+    config,
+    modals,
+    turn: new LandscapeDialog({ screen: browserScreen, touch: window.matchMedia('(pointer: coarse)'), lockEnabled: () => settings.landscapeLock }),
+    progress: () => hangarView(storage, config.endless),
+    levels: () => hangarLevels(storage, config),
+    profile: () => accountBar?.profile ?? null,
+    save: (update) => accountBar?.saveProfile(update) ?? Promise.resolve(),
+    click: () => {
+      audio.play('ui-metal-click');
+    },
+    calm: () => settings.reducedMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    wantsLandscape: () => settings.landscapeLock,
+  });
   const openHangar = (): void => {
-    openNested(hangar.dialog);
-    detach(hangar.renderAsync(), 'hangar.renderRejected');
+    detach(hangarDoor.open(), 'hangar.openRejected');
   };
   byId('intro-hangar', HTMLButtonElement).addEventListener('click', openHangar);
   byId('intro-settings', HTMLButtonElement).addEventListener('click', () => {

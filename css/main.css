@@ -22,5 +22,6 @@
 @import url("components/badges-modern.css") layer(components);
 @import url("components/style-retro.css") layer(components);
 @import url("components/style-futuristic.css") layer(components);
+@import url("components/hangar-bay.css") layer(components);
 @import url("components/hud-stars.css") layer(components);
 @import url("components/touch-landscape.css") layer(components);

@@ -66,6 +66,16 @@ export interface LandscapePlayOptions {
 /** Browsers refuse fullscreen or a lock with these; the run goes on without them. */
 const isRefusal = (error: unknown): boolean => error instanceof DOMException || error instanceof TypeError;
 
+/** Runs a request to the browser; a refusal is logged and the caller goes on without it. */
+export async function requestScreen(request: () => Promise<void>): Promise<void> {
+  try {
+    await request();
+  } catch (error) {
+    if (!isRefusal(error)) throw error;
+    logger.info('play.screenRefused', errorContext(error));
+  }
+}
+
 export class LandscapePlay {
   readonly #o: LandscapePlayOptions;
   /** The last request for fullscreen; the lock works only after it. */
@@ -89,7 +99,7 @@ export class LandscapePlay {
     if (!this.#o.touch.matches) return Promise.resolve();
     this.#o.root.dataset['play'] = 'touch';
     if (!this.#o.lockEnabled() || this.#o.screen.isFullscreen()) return this.#entering;
-    this.#entering = this.#attempt(() => this.#o.screen.enterFullscreen());
+    this.#entering = requestScreen(() => this.#o.screen.enterFullscreen());
     return this.#entering;
   }
 
@@ -110,17 +120,7 @@ export class LandscapePlay {
     this.#wanted = to;
     await (to === 'landscape' ? this.enter() : this.#entering);
     // Without fullscreen there is no lock to change, and the device turns freely.
-    if (this.#wanted === to && this.#o.screen.isFullscreen()) await this.#attempt(() => this.#o.screen.lock(to));
-  }
-
-  /** Runs a request to the browser; a refusal is logged and the run goes on without it. */
-  async #attempt(request: () => Promise<void>): Promise<void> {
-    try {
-      await request();
-    } catch (error) {
-      if (!isRefusal(error)) throw error;
-      logger.info('play.screenRefused', errorContext(error));
-    }
+    if (this.#wanted === to && this.#o.screen.isFullscreen()) await requestScreen(() => this.#o.screen.lock(to));
   }
 
   /** Back at the title: the page and the screen are the player's again. */
@@ -130,6 +130,6 @@ export class LandscapePlay {
     delete this.#o.root.dataset['play'];
     this.#o.screen.unlockOrientation();
     if (!this.#o.screen.isFullscreen()) return;
-    await this.#attempt(() => this.#o.screen.exitFullscreen());
+    await requestScreen(() => this.#o.screen.exitFullscreen());
   }
 }

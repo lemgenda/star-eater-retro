@@ -84,4 +84,6 @@ export const PATCHES: Readonly<Record<SoundId, readonly Patch[]>> = {
   ],
   'ui-game-over': [tone('triangle', 440, 110, 1.2, 0.3)],
   'ui-click': [tone('square', 1000, 1000, 0.03, 0.1)],
+  // A latch falling into place: a knock, then the ring of the plate.
+  'ui-metal-click': [noise(0.03, 0.22), tone('triangle', 420, 400, 0.05, 0.2), tone('triangle', 2960, 2900, 0.06, 0.09), tone('sine', 1870, 1840, 0.16, 0.08)],
 };

@@ -96,12 +96,12 @@ four galaxy tiles) and 18 space objects. These facts about it are separate:
 
 ## Futuristic images that the game does not show
 
-`assets/images/styles/futuristic/` holds 312 files. The game loads the six
+`assets/images/styles/futuristic/` holds 337 files. The game loads the six
 chassis sheets, the 21 boss and enemy sprites, the 18 space objects, the 25
 background tiles, 23 collectables, 12 projectile sheets, eight enemy beams, four
 player beams, six ion bursts, two explosion strips, 13 boss effects, 53 HUD
-elements, 40 icon button images, two mode icons and five mission icons: 238
-files. The other 74 are not loaded:
+elements, 40 icon button images, two mode icons, five mission icons and 25
+hangar images: 263 files. The other 74 are not loaded:
 
 - 16 VFX files: beams, explosions and projectiles that no weapon or enemy uses,
   and earlier versions of the player effects;
@@ -137,7 +137,7 @@ The tentacle whip has no prepared art and keeps its drawn shape.
 
 Each needs a provenance and licence review before it can be considered
 production-ready. The manifest records the
-measured dimensions and transparency of all 312 files, and the frame counts of
+measured dimensions and transparency of all 337 files, and the frame counts of
 the 73 VFX files, but no licence for any of them. The VFX sheets were inspected
 at source resolution on 2026-12-24: strips have six square frames, beam sheets
 ten rows of 128 px, and no sheet has an opaque background. Exact duplicates stay
