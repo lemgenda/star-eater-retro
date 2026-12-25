@@ -36,6 +36,23 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.76.2] - 2026-12-25
+
+#### Features & Architecture (v0.76.2)
+
+- **[FEAT] The Autopilot Is a Tool for Development Only**
+  - **Mechanism**: the autopilot moved from `js/main.ts` into its own module, and
+    only the development server includes it. There F9 loads the trained model and
+    flies the ship. In the published site F9 does nothing.
+  - **Control Planes**: `js/modules/app/autopilot.ts`, `js/main.ts`
+    (`import.meta.env.DEV`).
+  - **Invariants & Config**: the security policy of the page is unchanged. The
+    built site is 32 MB instead of 61 MB, because the AI runtime is no longer
+    part of it; `onnxruntime-web` is a development dependency. Recording with F8
+    works everywhere, as before.
+  - **Status**: Complete. `tests/unit/autopilot.test.ts`, and the model loaded on
+    the development server.
+
 ### [v0.76.1] - 2026-12-25
 
 #### Bug Fixes & Pathologies (v0.76.1)

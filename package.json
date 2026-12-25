@@ -1,6 +1,6 @@
 {
   "name": "star-eater-retro",
-  "version": "0.76.1",
+  "version": "0.76.2",
   "private": true,
   "description": "Retro arcade space survival and star collection game.",
   "license": "UNLICENSED",
@@ -27,7 +27,6 @@
     "check": "npm run typecheck && npm run lint && npm run lint:unused && npm run lint:css && npm run validate:html && npm run test"
   },
   "dependencies": {
-    "onnxruntime-web": "1.31.1",
     "zod": "4.6.7"
   },
   "overrides": {
@@ -48,6 +47,7 @@
     "jsdom": "29.1.1",
     "knip": "6.55.0",
     "markdownlint-cli2": "0.24.2",
+    "onnxruntime-web": "1.31.1",
     "playwright": "1.63.0",
     "sql.js": "1.17.0",
     "stylelint": "17.16.0",

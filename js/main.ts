@@ -5,6 +5,7 @@
 import '../css/main.css';
 import { playerNameSchema } from '../shared/leaderboard-contract.ts';
 import { CHIP_SOUND_STYLES } from '../shared/visual-styles.ts';
+import { Autopilot } from './modules/app/autopilot.ts';
 import { readDevOptions } from './modules/app/dev-options.ts';
 import { GameSession } from './modules/app/game-session.ts';
 import { connectHaptics, deviceVibrate } from './modules/app/haptics.ts';
@@ -75,15 +76,13 @@ import { SettingsModal } from './modules/ui/settings-modal.ts';
 import { StylePicker } from './modules/ui/style-picker.ts';
 import { chooseRun } from './modules/ui/start-menu.ts';
 import { StylePresenter } from './modules/app/style-presenter.ts';
-import type { World } from './modules/world/types.ts';
+import type { InputSnapshot, World } from './modules/world/types.ts';
 import { detach } from './modules/core/detach.ts';
 import {
   StarEaterBcRecorder,
   StarEaterOnnxBot,
-  agentActionToSnapshot,
   extractWorldObservation,
   snapshotToAgentAction,
-  type AgentAction,
 } from './ai-agent-bridge.ts';
 
 function readConfig(): GameConfig | null {
@@ -98,6 +97,15 @@ function readConfig(): GameConfig | null {
 }
 
 const fallbackName = (): string => `PILOT${String(crypto.getRandomValues(new Uint16Array(1))[0] ?? 0).padStart(4, '0').slice(-4)}`;
+
+/** The autopilot with its trained model. Relative address: the site lies in a folder of its host. */
+function devAutopilot(): Autopilot {
+  const bot = new StarEaterOnnxBot(256);
+  return new Autopilot(bot, async () => {
+    const ort = await import('onnxruntime-web');
+    await bot.load('./models/shooter_agent_gru.onnx', ort as unknown as Parameters<StarEaterOnnxBot['load']>[1]);
+  });
+}
 
 export async function boot(intro: HTMLDialogElement): Promise<void> {
   const config = readConfig();
@@ -711,27 +719,10 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const fireToggle = new HoldToggle();
   const beamToggle = new HoldToggle();
   const bcRecorder = new StarEaterBcRecorder();
-  const onnxBot = new StarEaterOnnxBot(256);
-  let autopilotEnabled = false;
-  let botPending = false;
-  let botLoadPromise: Promise<void> | null = null;
-  let lastBotAction: AgentAction | null = null;
   let lastRecordedScore = 0;
 
-  // Relative: the site lies in a folder of its host.
-  const botModel = './models/shooter_agent_gru.onnx';
-  function ensureBotLoaded(): void {
-    if (onnxBot.isLoaded() || botLoadPromise !== null) return;
-    botLoadPromise = import('onnxruntime-web')
-      .then((ort) => onnxBot.load(botModel, ort as unknown as Parameters<StarEaterOnnxBot['load']>[1]))
-      .then(() => {
-        logger.info('ai.autopilot.loaded', { model: botModel });
-      })
-      .catch((err: unknown) => {
-        botLoadPromise = null;
-        logger.warning('ai.autopilot.loadFailed', errorContext(err));
-      });
-  }
+  // Only on the development server: the build drops it with its AI runtime.
+  const autopilot = import.meta.env.DEV ? devAutopilot() : null;
 
   window.addEventListener('keydown', (ev) => {
     if (ev.key === 'F8') {
@@ -744,24 +735,12 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         lastRecordedScore = session.world?.run.score ?? 0;
         logger.info('ai.bc.started', {});
       }
-    } else if (ev.key === 'F9') {
-      autopilotEnabled = !autopilotEnabled;
-      onnxBot.resetEpisode();
-      lastBotAction = null;
-      if (autopilotEnabled) ensureBotLoaded();
-      logger.info('ai.autopilot.toggled', { enabled: autopilotEnabled });
-    }
+    } else if (ev.key === 'F9') autopilot?.toggle();
   });
 
   (window as unknown as Record<string, unknown>)['__starEaterAi'] = {
     bcRecorder,
-    onnxBot,
-    setAutopilot: (enabled: boolean) => {
-      autopilotEnabled = enabled;
-      onnxBot.resetEpisode();
-      lastBotAction = null;
-      if (enabled) ensureBotLoaded();
-    },
+    ...(autopilot === null ? {} : { setAutopilot: (enabled: boolean) => { autopilot.set(enabled); } }),
   };
 
   let last = performance.now();
@@ -773,30 +752,12 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       const snap = readSnapshot(keyboard, touch, pad);
       if (session.state !== 'playing') return;
       const world = session.world;
-      let effectiveSnap = {
+      let effectiveSnap: InputSnapshot = {
         ...snap,
         fireHeld: fireToggle.update(snap.fireHeld, settings.holdToggle),
         beamHeld: beamToggle.update(snap.beamHeld, settings.holdToggle),
       };
-      if (world !== null && autopilotEnabled && onnxBot.isLoaded()) {
-        if (!botPending) {
-          botPending = true;
-          const obs = extractWorldObservation(world);
-          onnxBot.act(obs).then(
-            (act) => {
-              lastBotAction = act;
-              botPending = false;
-            },
-            (err: unknown) => {
-              botPending = false;
-              logger.warning('ai.autopilot.actFailed', errorContext(err));
-            },
-          );
-        }
-        if (lastBotAction !== null) {
-          effectiveSnap = agentActionToSnapshot(lastBotAction);
-        }
-      }
+      if (world !== null && autopilot !== null) effectiveSnap = autopilot.drive(world, effectiveSnap);
       if (world !== null && bcRecorder.isRecording()) {
         const obs = extractWorldObservation(world);
         const deltaScore = world.run.score - lastRecordedScore;
