@@ -6,7 +6,7 @@
  * from the bubble. In the upright layout the bubble stands below the window and
  * a pointer takes the place of the line.
  */
-import { FILM } from './hangar-ships.ts';
+import { STAGE } from './hangar-outfit.ts';
 
 interface BubbleParts {
   readonly frame: HTMLElement;
@@ -31,8 +31,8 @@ const px = (value: number): string => `${Math.round(value).toString()}px`;
 export function placeBubble({ frame, bubble, mark, arrow }: BubbleParts, at: readonly [x: number, y: number, ...rest: number[]] | null): void {
   const width = frame.clientWidth;
   const height = frame.clientHeight;
-  const filmHeight = Math.max(height, (width * FILM.height) / FILM.width);
-  const filmWidth = (filmHeight * FILM.width) / FILM.height;
+  const filmHeight = Math.max(height, (width * STAGE.height) / STAGE.width);
+  const filmWidth = (filmHeight * STAGE.width) / STAGE.height;
   const slack = Math.min(0, width - filmWidth);
   const top = (height - filmHeight) / 2;
   frame.style.setProperty('--film-height', px(filmHeight));
@@ -41,7 +41,7 @@ export function placeBubble({ frame, bubble, mark, arrow }: BubbleParts, at: rea
     frame.style.setProperty('--film-left', px(slack / 2));
     return;
   }
-  const scale = filmWidth / FILM.width;
+  const scale = filmWidth / STAGE.width;
   const below = getComputedStyle(bubble).position !== 'absolute';
   // The arrows stand halfway up the window, or on phones in its lower corners.
   const low = arrow.offsetTop > height / 2;
@@ -68,8 +68,8 @@ export function placeBubble({ frame, bubble, mark, arrow }: BubbleParts, at: rea
     return;
   }
   const bubbleTop = clamp(y - bubble.offsetHeight / 2, MARGIN, Math.max(MARGIN, floor - bubble.offsetHeight - MARGIN));
-  bubble.style.setProperty('--bubble-x', px(frame.offsetLeft + bubbleLeft));
-  bubble.style.setProperty('--bubble-y', px(frame.offsetTop + bubbleTop));
+  bubble.style.setProperty('--bubble-x', px(frame.offsetLeft + frame.clientLeft + bubbleLeft));
+  bubble.style.setProperty('--bubble-y', px(frame.offsetTop + frame.clientTop + bubbleTop));
   // The line runs from the mark to the middle of the bubble, which covers its end.
   const across = bubbleLeft + bubble.offsetWidth / 2 - x;
   const down = bubbleTop + bubble.offsetHeight / 2 - y;

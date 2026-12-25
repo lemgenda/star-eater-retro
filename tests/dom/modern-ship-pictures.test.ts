@@ -3,7 +3,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ShipLook } from '../../js/modules/accounts/ship-look.ts';
-import { ModernShipPictures, modernShipSvg } from '../../js/modules/render/modern-ship-pictures.ts';
+import { ModernShipPictures, modernShipSvg, shipImage, type ShipArt } from '../../js/modules/render/modern-ship-pictures.ts';
 import { MODERN_SHIP_DESIGN_IDS } from '../../shared/ship-designs.ts';
 import { shipLayers } from '../../js/modules/render/ship-layers.ts';
 import { STANDARD_WEAPONS } from '../helpers/ship-look.ts';
@@ -35,7 +35,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('pictures of the Modern ship', () => {
+describe('pictures of the drawn ships', () => {
   it('draws the chosen ship, with each weapon in the colour of what it fires', () => {
     const layers = shipLayers(newWorld(), LOOK, 'modern').map((layer) => ({ ...layer, visible: true }));
     const drawn = MODERN_SHIP_DESIGN_IDS.map((modernDesign) => modernShipSvg(layers, { ...LOOK, modernDesign }));
@@ -52,9 +52,10 @@ describe('pictures of the Modern ship', () => {
       const layers = shipLayers(world, LOOK, 'modern');
       pictures.get(layers, LOOK, false);
       pictures.get(layers, LOOK, false);
-      expect(SlowImage.made.at(-1)?.src).toBe(`data:image/svg+xml,${encodeURIComponent(modernShipSvg(layers, LOOK))}`);
+      expect(SlowImage.made.at(-1)?.src).toBe(shipImage(modernShipSvg(layers, LOOK)).src);
     }
-    expect(SlowImage.made).toHaveLength(10);
+    // The comparison makes a second image each time.
+    expect(SlowImage.made).toHaveLength(20);
     expect(new Set(SlowImage.made.map((image) => image.src)).size).toBe(10);
   });
 
@@ -62,7 +63,7 @@ describe('pictures of the Modern ship', () => {
     const world = newWorld();
     const ready = vi.fn();
     const pictures = new ModernShipPictures(ready);
-    const get = (): HTMLImageElement | null => pictures.get(shipLayers(world, LOOK, 'modern'), LOOK, false);
+    const get = (): ShipArt | null => pictures.get(shipLayers(world, LOOK, 'modern'), LOOK, false);
     expect(get()).toBeNull();
     SlowImage.made[0]?.finish();
     expect(ready).toHaveBeenCalledTimes(1);

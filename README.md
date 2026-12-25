@@ -36,6 +36,48 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.74.0] - 2026-12-25
+
+#### Features & Architecture (v0.74.0)
+
+- **[FEAT] Four Pixel Ships in Retro**
+  - **Mechanism**: Retro flies the Starfighter, the Battle Star, the Scout and the
+    Interceptor of Modern as pixel art. The SVG picture of the ship is reduced to
+    44 by 44 pixels: each takes the colour that fills most of its square, and one
+    dark pixel runs round the ship. Every upgrade part shows as in Modern. Players
+    without an account fly the Starfighter.
+  - **Control Planes**: `js/modules/render/retro-ship-pixels.ts`,
+    `js/modules/render/modern-ship-pictures.ts`,
+    `js/modules/render/player-painter.ts`, `sandbox/starship-sandbox.html`.
+  - **Invariants & Config**: one pixel of the ship is one cell of the Retro grid.
+    Size of the ship for collisions, speed and weapons are unchanged. Both styles
+    share `modernDesign`; the second colour of the Retro ship stays white.
+  - **Status**: Complete. `tests/unit/retro-ship-pixels.test.ts`,
+    `tests/dom/player-painter.test.ts`.
+- **[FEAT] "Pimp your Ride" in Modern and Retro**
+  - **Mechanism**: both styles get the hangar window of Futuristic. The drawn ship
+    turns on a pad, runs the short way to a chosen part and shows its cards. Modern
+    has squares for the hull, the decal, no decal and the fire of each weapon, and
+    Santa in season; Retro has the hull colour and turns the ship in 16 steps. Each
+    style brings its ships, stage and choices as an outfit, loaded on demand.
+  - **Control Planes**: `js/modules/ui/hangar-outfit.ts`,
+    `js/modules/ui/hangar-drawn.ts`, `js/modules/ui/hangar-futuristic.ts`,
+    `js/modules/ui/hangar-scene-modern.ts`,
+    `js/modules/ui/hangar-scene-retro.ts`, `js/modules/ui/ship-turntable.ts`,
+    `js/modules/ui/hangar-bay.ts`, `js/modules/ui/hangar-door.ts`,
+    `css/components/hangar-bay-drawn.css`.
+  - **Invariants & Config**: nothing is saved before "Select this configuration".
+    The old look form (`HangarForm`, `ShipLoadoutForm`) is gone; without an account
+    the Hangar still lists the values. The scene of Modern has no gradient.
+  - **Status**: Complete. `tests/dom/hangar-drawn.test.ts`,
+    `tests/dom/hangar-bay.test.ts`, `scripts/validate-browser.ts`.
+
+#### System Boundaries (v0.74.0)
+
+- **[BOUNDARY] The Drawn Hangars Were Not Tried on a Real Phone**
+  - **Limitation**: they were checked in a desktop browser at phone sizes only.
+  - **Enforcement**: an open item in `docs/implementation-plan.md`.
+
 ### [v0.73.1] - 2026-12-25
 
 #### Features & Architecture (v0.73.1)

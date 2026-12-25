@@ -15,12 +15,7 @@ describe('sandbox ship presentation contract integration', () => {
   });
 
   it('gates shared component painters and Futuristic sheet rows by canonical layer visibility', () => {
-    expect(sandbox).toContain('if (presentationById.engineGlow.visible) drawEngineGlow');
-    expect(sandbox).toContain('if (presentationById.engine.visible) drawEngine');
-    expect(sandbox).toContain('if (presentationById.beamWeapon.visible) drawBeamWeapon');
     expect(sandbox).toContain('if (!layer.visible) continue');
-    expect(sandbox).toContain('if (presentationById.projectileWeapon.visible) drawProjectileWeapon');
-    expect(sandbox).toContain('drawIonCore(ctx, presentationById.ionCore');
     expect(sandbox).toContain('drawShipShield(');
     expect(sandbox).toContain('img.src = `../assets/images/styles/futuristic/ships/${name}`');
   });
@@ -32,8 +27,9 @@ describe('sandbox ship presentation contract integration', () => {
   });
 
   it('keeps hull/decal colour ownership style-specific', () => {
-    expect(sandbox).toContain('drawRetroHull(ctx, 86 + presentationById.hull.variation * 2.2, hullColor');
-    expect(sandbox).toContain('modernShipSvg(shipPresentation, {');
+    expect(sandbox).toContain("new ModernShipPictures(() => undefined, 'retro')");
+    expect(sandbox).toContain('retroShips.get(shipPresentation, drawnLook, false, activeMountTable)');
+    expect(sandbox).toContain('modernShipSvg(shipPresentation, drawnLook, activeMountTable)');
     expect(sandbox).toContain('decal: decalNone ? null : decalColor');
   });
 });

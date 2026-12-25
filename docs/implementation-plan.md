@@ -84,7 +84,8 @@ The owner wants the same HUD work as in Futuristic, for Campaign and Survival.
       map and Profile, touch settings, vibration and install as an app.
 - [x] The owner played on a real iPhone and Android phone: looks right
       (2026-12-24).
-- [ ] Try it on a real iPad, and try vibration and the installed app.
+- [x] The installed app works on the owner's Android phone (2026-12-25). An iPad
+      and an iPhone are skipped: the owner has none to test on.
 - [x] The owner accepts the phone controls and the HUD on phones (2026-12-24).
 - [x] The owner accepts both HUDs: Survival, and Campaign in Modern and Retro on
       a desktop (2026-12-24).
@@ -282,9 +283,11 @@ Look:
       each part, one place to save (design approved 2026-12-25, v0.73.0).
 - [x] Slim right box and a small bubble beside the ship, asked for by the owner
       (v0.73.1).
-- [ ] The owner accepts the built hangar, also on a real phone.
-- [ ] Hangars of Modern and Retro after the same design. Show each design to the
-      owner before it is built.
+- [x] The owner accepts the built Futuristic hangar (2026-12-25).
+- [x] Hangars of Modern and Retro after the same design, and the four ships of
+      Modern as pixel art in Retro (design approved 2026-12-25, v0.74.0).
+- [ ] The owner accepts the hangars of Modern and Retro and the Retro ships.
+- [ ] Try the hangars on a real phone.
 - [ ] Origin of the hangar images and films supplied on 2026-12-25.
 
 Game rules:

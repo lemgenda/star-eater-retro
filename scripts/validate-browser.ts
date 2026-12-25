@@ -40,15 +40,12 @@ const INTRO_DIALOGS = [
   ['#intro-profile', '#dlg-profile'],
 ] as const;
 
-/** Futuristic has a hangar window of its own. */
-const hangarOf = (style: string): string => (style === 'futuristic' ? '#dlg-bay' : '#dlg-hangar');
-
 /** Signed in, the hangar opens from the profile. */
 async function openHangar(page: Page): Promise<boolean> {
   await page.click('#intro-profile');
   if (!(await opened(page, '#dlg-profile'))) return false;
   await page.click('#profile-hangar');
-  return opened(page, hangarOf(await page.evaluate(() => document.body.dataset['style'] ?? '')));
+  return opened(page, '#dlg-bay');
 }
 
 /** Closes the hangar and then the profile under it. */
@@ -177,13 +174,13 @@ async function styled(page: Page, label: string, name: string, style: CheckedSty
   await page.screenshot({ path: join(SHOTS, `${label.replace(/\W+/gu, '-')}-${style}-${name.replace(/\W+/gu, '')}.png`) });
 }
 
-/** The Futuristic hangar: a part stops the ship and opens its card; Escape closes the card first. */
-async function hangarBay(page: Page, label: string): Promise<void> {
+/** The hangar: a part stops the ship and opens its card; Escape closes the card first. */
+async function hangarBay(page: Page, label: string, style: CheckedStyle): Promise<void> {
   await page.click('#bay-part-lasers');
   const shown = await page.waitForSelector('#bay-bubble:not([hidden])', { timeout: 10_000 }).then(() => true, () => false);
   if (!shown) problems.push(`${label}: a part of the hangar opened no information`);
-  if (!(await page.evaluate(() => document.querySelector<HTMLVideoElement>('.bay-ship')?.paused))) problems.push(`${label}: the ship still turns behind the information`);
-  await audit(page, `${label} futuristic #dlg-bay with a card`);
+  if (style === 'futuristic' && !(await page.evaluate(() => document.querySelector<HTMLVideoElement>('.bay-ship')?.paused))) problems.push(`${label}: the ship still turns behind the information`);
+  await audit(page, `${label} ${style} #dlg-bay with a card`);
   await page.keyboard.press('Escape');
   if (await page.isVisible('#bay-bubble')) problems.push(`${label}: Escape left the information open`);
   if (!(await opened(page, '#dlg-bay'))) problems.push(`${label}: Escape closed the hangar with the information`);
@@ -208,9 +205,9 @@ async function dialogsIn(page: Page, label: string, style: CheckedStyle): Promis
     await opened(page, '#dlg-intro');
   }
   if (await openHangar(page)) {
-    await audit(page, `${label} ${style} ${hangarOf(style)}`);
-    await styled(page, label, hangarOf(style), style);
-    if (style === 'futuristic') await hangarBay(page, label);
+    await audit(page, `${label} ${style} #dlg-bay`);
+    await styled(page, label, '#dlg-bay', style);
+    await hangarBay(page, label, style);
   } else problems.push(`${label} ${style}: the hangar did not open from the profile`);
   await closeHangar(page);
 }

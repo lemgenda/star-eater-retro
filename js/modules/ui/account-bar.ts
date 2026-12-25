@@ -11,7 +11,6 @@ import { takeAuthLink } from '../accounts/auth-link.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { AuthDialogs } from './auth-dialogs.ts';
 import { byId, setText } from './dom.ts';
-import { HangarForm } from './hangar-form.ts';
 import { ProfileDialog } from './profile-dialog.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
@@ -36,7 +35,6 @@ export class AccountBar {
   readonly #onProfile: (profile: Profile | null) => void;
   readonly #dialogs: AuthDialogs;
   readonly #profile: ProfileDialog;
-  readonly #hangar: HangarForm;
   #me: Me | null = null;
   #loaded: Profile | null = null;
   /** The language of the account's emails; null while no profile is loaded. */
@@ -59,14 +57,11 @@ export class AccountBar {
   ) {
     this.#api = new AccountsApi(apiBase);
     this.#onChange = onChange;
-    this.#hangar = new HangarForm(this.#api);
     this.#onProfile = (profile) => {
       this.#loaded = profile;
       this.#emailLocale = profile?.locale ?? null;
-      this.#hangar.show(profile);
       onProfile(profile);
     };
-    this.#hangar.onSaved = this.#onProfile;
     this.#modals = modals;
     const stats = new StatsPanel(new StatsApi(this.#api.transport));
     this.#dialogs = new AuthDialogs({
@@ -100,10 +95,7 @@ export class AccountBar {
         detach(stats.load(), 'stats.loadRejected');
       },
       onProfile: this.#onProfile,
-      onHangar: () => {
-        this.#hangar.refresh();
-        onHangar();
-      },
+      onHangar,
     });
     this.#signOut.addEventListener('click', () => {
       detach(this.#dialogs.signOut(), 'accounts.signOutRejected');

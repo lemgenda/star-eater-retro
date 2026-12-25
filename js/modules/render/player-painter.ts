@@ -2,12 +2,14 @@
  * Draws the player ship and everything worn on it: the thruster flame,
  * the Star Power aura with afterimages, then the ship's layers back to
  * front (spec 20.6) through one ship transform: engine glow, engine, beam
- * weapon, hull, projectile weapon, decal and shield. Retro uses one tint
- * for all ship layers, Modern is one SVG picture of all its parts in the
- * account's hull and decal colours (`shared/modern-ship-parts.ts`), and Futuristic draws the selected WebP sprite-sheet design. Flicker warnings
+ * weapon, hull, projectile weapon, decal and shield. Modern is
+ * one SVG picture of all its parts in the account's hull and decal colours
+ * (`shared/modern-ship-parts.ts`), Retro is the same ship in pixels, and
+ * Futuristic draws the selected WebP sprite-sheet design. Flicker warnings
  * near expiry stay at 2 Hz, under the three-flashes limit.
  */
 import { needsOutline } from '../../../shared/ship-colours.ts';
+import { pixelGridOf } from '../../../shared/visual-styles.ts';
 import { MODERN_SHIP_SPAN } from '../../../shared/modern-ship-span.ts';
 import { isSantaShipAvailable } from '../../../shared/seasonal-ships.ts';
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
@@ -25,14 +27,20 @@ import { shipLayers, type ShipLayer, type ShipLayerId } from './ship-layers.ts';
 import { drawFuturisticSheetLayer, FuturisticShipSheets } from './futuristic-ship-sheets.ts';
 import { detach } from '../core/detach.ts';
 import { errorContext, logger } from '../core/logger.ts';
-import type { ModernShipPictures } from './modern-ship-pictures.ts';
+import type { DrawnStyle, ModernShipPictures, ShipArt } from './modern-ship-pictures.ts';
 import { MOUNT_TABLES, type MountTable } from './ship-mounts.ts';
 import { beamWeapon, engine, engineGlow, ionCore, projectileWeapon, retroHull, shield, shieldIntegrity, warnOff } from './ship-module-painter.ts';
 
 const STAR_BLUE = '#1e90ff';
 const TRAIL_LENGTH = 6;
-/** Flame pictures of the Modern ship per second. */
+/** Flame pictures of the ship per second. */
 const FLICKER_FPS = 12;
+
+/** The pictures of a drawn ship, and its afterimages of Star Power in their blue. */
+interface DrawnShip {
+  readonly ship: ModernShipPictures;
+  readonly ghost: ModernShipPictures;
+}
 
 /** What the ship's layers are drawn with this frame. */
 interface LayerFrame {
@@ -50,8 +58,13 @@ const OUTLINE_OFFSETS: readonly (readonly [number, number])[] = [
   [0, 2],
 ];
 
-/** Draws a ship whose art points up, turned so its nose lies on +x of ship space. */
-function drawNoseUp(ctx: CanvasRenderingContext2D, image: HTMLImageElement, size: number): void {
+/**
+ * Draws a ship whose art points up, turned so its nose lies on +x of ship
+ * space. A pixel of the Retro ship is one cell of the arena's pixel grid.
+ */
+function drawNoseUp(ctx: CanvasRenderingContext2D, image: ShipArt, shipSize: number): void {
+  const grid = pixelGridOf('retro') ?? 1;
+  const size = image instanceof HTMLCanvasElement ? image.width * grid : shipSize * MODERN_SHIP_SPAN;
   ctx.save();
   ctx.rotate(Math.PI / 2);
   ctx.drawImage(image, -size / 2, -size / 2, size, size);
@@ -66,10 +79,8 @@ export class PlayerPainter {
   readonly #futuristicSheets = new FuturisticShipSheets();
   #requestedSheet: FuturisticShipDesign | null = null;
   readonly #repaint: () => void;
-  #modernShips: ModernShipPictures | null = null;
-  #askedModernShips = false;
-  /** Afterimages of Star Power, in its blue. */
-  #modernGhosts: ModernShipPictures | null = null;
+  #drawnShips: Readonly<Record<DrawnStyle, DrawnShip>> | null = null;
+  #askedDrawnShips = false;
   readonly #inPage: () => boolean;
 
   /**
@@ -109,8 +120,8 @@ export class PlayerPainter {
     if (!inPage) this.#flame(f);
     const integrity = shieldIntegrity(pl);
     if (!blinking) {
-      // The picture of the Modern ship has its own flames.
-      if (this.#sprites.style !== 'modern' || this.#modernShips === null) this.#nozzle(f, p, pl.facing, pl.thrust, size);
+      // The picture of a drawn ship has its own flames.
+      if (this.#drawnShip() === null) this.#nozzle(f, p, pl.facing, pl.thrust, size);
       if (!inPage) this.#brakeNozzles(f, p, pl.facing, pl.braking, size);
       this.#layers(f, layers, p, pl.facing, size, look, integrity);
     }
@@ -142,25 +153,27 @@ export class PlayerPainter {
       }
     }
     const shortFlame = !f.reducedMotion && layers.some((layer) => layer.id === 'engineGlow' && layer.visible) && Math.floor(f.time * FLICKER_FPS) % 2 === 1;
-    const picture = this.#sprites.style === 'modern' ? this.#modernPictures()?.get(layers, look, shortFlame) ?? null : null;
-    if (picture !== null) drawNoseUp(ctx, picture, size * MODERN_SHIP_SPAN);
+    const picture = this.#drawnShip()?.ship.get(layers, look, shortFlame) ?? null;
+    if (picture !== null) drawNoseUp(ctx, picture, size);
     else for (const layer of layers) if (layer.visible) this.#layer(frame, layer, look);
     ctx.restore();
   }
 
-  /** The pictures of the Modern ship; the first call loads their module. Until then the parts are painted one by one. */
-  #modernPictures(): ModernShipPictures | null {
-    if (!this.#askedModernShips) {
-      this.#askedModernShips = true;
-      detach(this.#loadModernPictures(), 'ship.modernPicturesLoadRejected');
+  /** The pictures of the ship in Modern and Retro; the first call loads their module. Until then the parts are painted one by one. */
+  #drawnShip(): DrawnShip | null {
+    const { style } = this.#sprites;
+    if (style === 'futuristic') return null;
+    if (!this.#askedDrawnShips) {
+      this.#askedDrawnShips = true;
+      detach(this.#loadDrawnShips(), 'ship.picturesLoadRejected');
     }
-    return this.#modernShips;
+    return this.#drawnShips?.[style] ?? null;
   }
 
-  async #loadModernPictures(): Promise<void> {
+  async #loadDrawnShips(): Promise<void> {
     const { ModernShipPictures: Pictures } = await import('./modern-ship-pictures.ts');
-    this.#modernShips = new Pictures(this.#repaint);
-    this.#modernGhosts = new Pictures(this.#repaint);
+    const drawn = (style: DrawnStyle): DrawnShip => ({ ship: new Pictures(this.#repaint, style), ghost: new Pictures(this.#repaint, style) });
+    this.#drawnShips = { modern: drawn('modern'), retro: drawn('retro') };
     this.#repaint();
   }
 
@@ -301,7 +314,7 @@ export class PlayerPainter {
   /** Afterimages of Star Power along the last places of the ship. */
   #afterimages(f: PaintFrame, left: number, size: number, layers: readonly ShipLayer[], look: ShipLook): void {
     const dim = warnOff(left, f.time) ? 0.45 : 1;
-    const picture = this.#sprites.style === 'modern' ? this.#modernGhosts?.get(layers, { ...look, hull: STAR_BLUE, decal: null }, false) ?? null : null;
+    const picture = this.#drawnShip()?.ghost.get(layers, { ...look, hull: STAR_BLUE, decal: null }, false) ?? null;
     f.ctx.save();
     f.ctx.globalCompositeOperation = 'lighter';
     this.#trail.slice(1).forEach((ghost, i) => {
@@ -310,13 +323,13 @@ export class PlayerPainter {
     f.ctx.restore();
   }
 
-  /** One afterimage, translucent: the ship of Modern, or the hull alone. */
-  #ghost(ctx: CanvasRenderingContext2D, p: Vec2, facing: number, size: number, alpha: number, picture: HTMLImageElement | null): void {
+  /** One afterimage, translucent: the drawn ship, or the hull alone. */
+  #ghost(ctx: CanvasRenderingContext2D, p: Vec2, facing: number, size: number, alpha: number, picture: ShipArt | null): void {
     ctx.save();
     ctx.globalAlpha = alpha;
     ctx.translate(p.x, p.y);
     ctx.rotate(facing);
-    if (picture !== null) drawNoseUp(ctx, picture, size * MODERN_SHIP_SPAN);
+    if (picture !== null) drawNoseUp(ctx, picture, size);
     else if (this.#sprites.style === 'retro') retroHull(ctx, size, STAR_BLUE, 1);
     else {
       const sprite = this.#sprites.get('player-avatar', STAR_BLUE, size);

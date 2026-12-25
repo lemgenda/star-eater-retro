@@ -8,6 +8,7 @@ import { noComponents } from '../../js/modules/endless/components.ts';
 import { defaultProfile } from '../../js/modules/profile/hangar-profile.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
 import { HangarDoor } from '../../js/modules/ui/hangar-door.ts';
+import { FuturisticOutfit } from '../../js/modules/ui/hangar-futuristic.ts';
 import { HangarBay, type HangarBayOptions } from '../../js/modules/ui/hangar-bay.ts';
 import { placeBubble } from '../../js/modules/ui/hangar-bubble.ts';
 import { HANGAR_PARTS } from '../../js/modules/ui/hangar-cards.ts';
@@ -87,7 +88,7 @@ function open(over: Partial<Profile> = {}, options: Partial<HangarBayOptions> = 
     config: config(), progress: defaultProfile, levels: noComponents, profile: () => current, save, click: sound, calm: () => false, wantsLandscape: () => true, ...options,
   });
   bay.dialog.showModal();
-  bay.show();
+  bay.show('futuristic', FuturisticOutfit);
   return { bay, save, sound };
 }
 
@@ -265,7 +266,7 @@ describe('the Futuristic hangar', () => {
     expect(bay.dialog.open).toBe(false);
     expect(byId('bay-film', HTMLElement).children).toHaveLength(0);
     bay.dialog.showModal();
-    bay.show();
+    bay.show('futuristic', FuturisticOutfit);
     expect(text('bay-ship-name')).toBe('Thunder');
   });
 
@@ -321,9 +322,9 @@ describe('the hangar button', () => {
     return { opened, turn };
   };
 
-  it('opens the window of the style and holds a phone sideways only in Futuristic', async () => {
+  it.each(['futuristic', 'modern', 'retro'])('opens the window of %s and holds a phone sideways while it is open', async (style) => {
     vi.useRealTimers();
-    document.body.dataset['style'] = 'futuristic';
+    document.body.dataset['style'] = style;
     const { opened, turn } = door(true);
     const closed = opened.open();
     await opened.open();
@@ -336,10 +337,10 @@ describe('the hangar button', () => {
     expect(turn.close).toHaveBeenCalledTimes(1);
   });
 
-  it.each([['modern', true], ['futuristic', false]])('opens the list of values in %s (signed in: %s)', async (style, signedIn) => {
+  it.each(['modern', 'futuristic'])('opens the list of values in %s without an account', async (style) => {
     vi.useRealTimers();
     document.body.dataset['style'] = style;
-    const { opened, turn } = door(signedIn);
+    const { opened, turn } = door(false);
     const closed = opened.open();
     const modal = byId('dlg-hangar', HTMLDialogElement);
     expect(modal.open).toBe(true);
