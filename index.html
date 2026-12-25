@@ -27,7 +27,7 @@
     <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-D4m5gvD4.webp">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-6qWgEg0K.js"></script>
+    <script type="module" crossorigin src="./js/main-B2z7pgA3.js"></script>
     <link rel="stylesheet" crossorigin href="./css/main-_KWI-OXk.css">
   </head>
   <body>
@@ -446,29 +446,6 @@
       <div class="modal-body" role="group" aria-labelledby="hangar-title" tabindex="0">
         <h2 id="hangar-title" data-i18n="hangar.heading">Hangar</h2>
         <p class="note" id="hangar-signin" data-i18n="ship.signIn">Sign in to choose the look of your ship and its weapons.</p>
-        <form class="auth-form" id="hangar-form" hidden>
-          <h3 data-i18n="ship.heading">Ship appearance</h3>
-          <span class="ship-preview" id="ship-preview" aria-hidden="true"><span class="ship-preview-hull"></span><span class="ship-preview-decal"></span></span>
-          <p class="field" id="ship-modern-design-field"><label for="ship-modern-design" data-i18n="ship.design">Ship design</label> <select id="ship-modern-design" name="modernDesign" autocomplete="off"><option value="starfighter" data-i18n="ship.design.starfighter">Starfighter</option><option value="battlestar" data-i18n="ship.design.battlestar">Battle Star</option><option value="scout" data-i18n="ship.design.scout">Scout</option><option value="interceptor" data-i18n="ship.design.interceptor">Interceptor</option><option value="santa" data-i18n="ship.design.santa">Santa (Dec 15 – Jan 15)</option></select></p>
-          <div id="ship-colours">
-            <p class="field ship-wheel" id="ship-base-field"><label for="ship-base" data-i18n="ship.base">Hull colour</label> <input id="ship-base" type="color" value="#dcc300" autocomplete="off"></p>
-            <p class="field ship-wheel" id="ship-decal-field"><label for="ship-decal" data-i18n="ship.decal">Decal colour</label> <input id="ship-decal" type="color" value="#dcc300" autocomplete="off"></p>
-            <p class="field field-check" id="ship-decal-none-field"><input id="ship-decal-none" type="checkbox"> <label for="ship-decal-none" data-i18n="ship.noDecal">No decal</label></p>
-            <p class="note" id="ship-outline-note" role="status"></p>
-          </div>
-          <div id="ship-weapon-colours">
-            <h3 data-i18n="ship.weaponColours">Weapon fire colours</h3>
-            <p class="field ship-wheel" id="ship-fire-blaster-field"><label for="ship-fire-blaster" data-i18n="ship.weapon.blaster">StarBlaster</label> <input id="ship-fire-blaster" type="color" value="#dcc300" autocomplete="off"></p>
-            <p class="field ship-wheel" id="ship-fire-beam-field"><label for="ship-fire-beam" data-i18n="ship.weapon.beam">Nose Beam and wing beams</label> <input id="ship-fire-beam" type="color" value="#dcc300" autocomplete="off"></p>
-            <p class="field ship-wheel" id="ship-fire-ion-field"><label for="ship-fire-ion" data-i18n="ship.weapon.ion">Ion Pulse</label> <input id="ship-fire-ion" type="color" value="#dcc300" autocomplete="off"></p>
-            <p class="note" id="ship-fire-note" role="status"></p>
-          </div>
-          <p class="note" id="ship-santa-note" data-i18n="ship.santaNote" hidden>The Santa ship has its own weapons. They cannot be changed.</p>
-          <p class="form-error" id="hangar-error" role="alert"></p>
-          <div class="modal-actions">
-            <button type="submit" class="button button-primary" data-i18n="ship.save">Save ship</button>
-          </div>
-        </form>
         <h3 data-i18n="hangar.progress.heading">Weapon mastery</h3>
         <p data-i18n="hangar.note">Weapons grow with use during your Survival run; a new run starts them over, and badges stay. The campaign always uses the starting values.</p>
         <p id="hangar-summary"></p>
@@ -512,11 +489,21 @@
             <button type="button" class="bay-part" id="bay-part-lasers" aria-pressed="false"><span class="bay-part-picture" aria-hidden="true"></span><span class="bay-part-name" data-i18n="bay.part.lasers">Lasers</span></button>
             <button type="button" class="bay-part" id="bay-part-ion" aria-pressed="false"><span class="bay-part-picture" aria-hidden="true"></span><span class="bay-part-name bay-name-long" data-i18n="bay.part.ion">Ion Core</span><span class="bay-part-name bay-name-short" data-i18n="bay.part.ionShort">Ion Core</span></button>
           </div>
-          <div class="bay-effects" role="group" aria-label="Weapon effects" data-i18n-label="bay.effects">
+          <div class="bay-effects" id="bay-effects" role="group" aria-label="Weapon effects" data-i18n-label="bay.effects">
             <p class="bay-effect"><label for="bay-effect-blaster" data-i18n="bay.part.blasters">Blasters</label> <select id="bay-effect-blaster" autocomplete="off"></select> <span class="effect-picture effect-picture-shot" id="bay-picture-blaster" aria-hidden="true"></span></p>
             <p class="bay-effect"><label for="bay-effect-beam" data-i18n="bay.part.lasers">Lasers</label> <select id="bay-effect-beam" autocomplete="off"></select> <span class="effect-picture effect-picture-beam" id="bay-picture-beam" aria-hidden="true"></span></p>
             <p class="bay-effect"><label for="bay-effect-ion" data-i18n="bay.part.ion">Ion Core</label> <select id="bay-effect-ion" autocomplete="off"></select> <span class="effect-picture effect-picture-burst" id="bay-picture-ion" aria-hidden="true"></span></p>
           </div>
+          <div class="bay-colours" id="bay-colours" role="group" aria-labelledby="bay-colours-heading" hidden>
+            <h4 class="bay-colours-heading" id="bay-colours-heading" data-i18n="bay.colours">Colours</h4>
+            <label class="bay-colour"><input id="bay-colour-hull" type="color" value="#dcc300" autocomplete="off"><span class="bay-colour-name" id="bay-colour-hull-name">Hull</span></label>
+            <label class="bay-colour bay-colour-more"><input id="bay-colour-decal" type="color" value="#dcc300" autocomplete="off"><span class="bay-colour-name" data-i18n="bay.decal">Decal</span></label>
+            <button type="button" class="bay-colour bay-colour-more" id="bay-no-decal" aria-pressed="false" aria-label="No decal" data-i18n-label="ship.noDecal"><span class="bay-no-colour" aria-hidden="true"></span><span class="bay-colour-name" data-i18n="bay.noDecal">No decal</span></button>
+            <label class="bay-colour bay-colour-more"><input id="bay-colour-blaster" type="color" value="#dcc300" autocomplete="off"><span class="bay-colour-name" data-i18n="bay.part.blasters">Blasters</span></label>
+            <label class="bay-colour bay-colour-more"><input id="bay-colour-beam" type="color" value="#dcc300" autocomplete="off"><span class="bay-colour-name" data-i18n="bay.part.lasers">Lasers</span></label>
+            <label class="bay-colour bay-colour-more"><input id="bay-colour-ion" type="color" value="#dcc300" autocomplete="off"><span class="bay-colour-name" data-i18n="bay.part.ionShort">Ion Core</span></label>
+          </div>
+          <p class="bay-note" id="bay-note" role="status"></p>
           <button type="button" class="bay-select" id="bay-select" data-i18n="bay.select">Select this configuration</button>
           <p class="bay-message" id="bay-message" role="status"></p>
         </div>

@@ -1,0 +1,1 @@
+var e={width:960,height:540};export{e as t};
