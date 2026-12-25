@@ -117,8 +117,9 @@ wing-tip emitters.
   `blue` and `cherry` map to four of them. The rows are hull, shield,
   engine, projectile weapon, beam weapon and ion core; columns 1 to 10 are
   the visual upgrade tiers. `futuristic-ship-sheets.ts` loads and keys the
-  selected sheet. These fixed designs are not tinted by the account colour
-  palette.
+  selected sheet; `ship-sheet-rows.ts` cuts its rows at the empty gaps
+  between them, for the game and the sandbox. These fixed designs
+  are not tinted by the account colour palette.
 
 The Futuristic sheets live in
 `assets/images/styles/futuristic/ships/{player,xmas}/` and are shared by the

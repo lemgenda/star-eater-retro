@@ -551,6 +551,7 @@ import { drawProjectileIcon, projectileIcon } from '../js/modules/render/project
 import { SpriteCache } from '../js/modules/render/sprite-cache.ts';
 import { PILOT_RANKS } from '../shared/pilot-rank.ts';
 import { drawBrakeJets, drawNozzle } from '../js/modules/render/ship-light-painter.ts';
+import { drawSheetCell, sheetRowCuts } from '../js/modules/render/ship-sheet-rows.ts';
 import { drawShipParts, PREPARED_SHIP_HULL } from '../js/modules/render/ship-parts-painter.ts';
 import { beamNumbers, blasterNumbers, pulseNumbers } from './weapon-numbers.ts';
 import { ENEMY_IDS, GameArena, SHIP_SIZE } from './game-arena.ts';
@@ -1059,6 +1060,7 @@ function processSheetWithCellCenters(img, threshold) {
 
       let minX = c.width, minY = c.height, maxX = -1, maxY = -1;
       let scanY = 0;
+      const ink = new Uint32Array(c.height);
       const rowsPerChunk = Math.max(1, Math.floor(32768 / c.width));
       const schedule = step => window.setTimeout(step, 0);
 
@@ -1073,6 +1075,7 @@ function processSheetWithCellCenters(img, threshold) {
               if (px > maxX) maxX = px;
               if (py < minY) minY = py;
               if (py > maxY) maxY = py;
+              ink[py]++;
             } else {
               d[i + 3] = 0;
             }
@@ -1093,6 +1096,7 @@ function processSheetWithCellCenters(img, threshold) {
         const gridH = maxY - minY + 1;
         const cellW = gridW / 10;
         const cellH = gridH / 6;
+        const rowCuts = sheetRowCuts(ink, minY, maxY);
         const centers = Array.from({ length: 6 }, () => Array(10));
         let cellIndex = 0;
 
@@ -1100,9 +1104,9 @@ function processSheetWithCellCenters(img, threshold) {
           const r = Math.floor(cellIndex / 10);
           const col = cellIndex % 10;
           const sx = Math.floor(minX + col * cellW);
-          const sy = Math.floor(minY + r * cellH);
+          const sy = rowCuts[r];
           const sw = Math.max(1, Math.floor(cellW));
-          const sh = Math.max(1, Math.floor(cellH));
+          const sh = Math.max(1, rowCuts[r + 1] - sy);
           let cMinX = sw, cMinY = sh, cMaxX = 0, cMaxY = 0, found = false;
           for (let yy = 0; yy < sh; yy++) {
             let alphaIndex = ((sy + yy) * c.width + sx) * 4 + 3;
@@ -1118,12 +1122,12 @@ function processSheetWithCellCenters(img, threshold) {
           }
           centers[r][col] = found ? {
             ox: ((cMinX + cMaxX) * 0.5 - sw * 0.5) / sw,
-            oy: ((cMinY + cMaxY) * 0.5 - sh * 0.5) / sh
+            oy: ((cMinY + cMaxY) * 0.5 - cellH * 0.5) / cellH
           } : { ox: 0, oy: 0 };
 
           cellIndex++;
           if (cellIndex < 60) schedule(scanNextCell);
-          else resolve({ canvas: c, minX, minY, gridW, gridH, centers });
+          else resolve({ canvas: c, minX, gridW, gridH, rowCuts, centers });
         }
 
         schedule(scanNextCell);
@@ -1776,17 +1780,9 @@ function fireProjectiles() {
 }
 
 function drawSlicedLayer(sheet, row, tierIdx, targetSize, yOffset, mirrorX, xOffset = 0) {
-  const cw = sheet.gridW / 10;
-  const ch = sheet.gridH / 6;
-  const sx = sheet.minX + tierIdx * cw;
-  const sy = sheet.minY + row * ch;
-  const cent = sheet.centers?.[row]?.[tierIdx] || { ox: 0, oy: 0 };
-
   ctx.save();
   if (mirrorX) ctx.scale(-1, 1);
-  const drawX = -targetSize * 0.5 - cent.ox * targetSize + xOffset;
-  const drawY = -targetSize * 0.5 - cent.oy * targetSize + yOffset;
-  ctx.drawImage(sheet.canvas, sx, sy, cw, ch, drawX, drawY, targetSize, targetSize);
+  drawSheetCell(ctx, sheet, row, tierIdx, targetSize, xOffset, yOffset);
   ctx.restore();
 }
 

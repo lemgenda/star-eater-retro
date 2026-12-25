@@ -195,12 +195,14 @@ Automated tests exist for most of this; the look on screen is not checked.
 
 - [ ] The browser sometimes stopped the page in the Futuristic style (access
       violation in the page process, Chrome 159 and Chromium 153, one computer).
-      Seen a few times on 2026-12-25, then not in 108 loads of v0.76.0 and 48 of
-      v0.75.0, so it is not known which versions have it. Catch it with a crash
-      report and find what triggers it. First in this phase.
+      Seen a few times on 2026-12-25, then not in 298 loads of v0.76.0 and 48 of
+      v0.75.0, up to ten games at once, so the trigger and the versions are not
+      known. Taken up again when it is seen or a crash report is there.
 - [x] Autopilot (F9): players do not get it (owner, 2026-12-25). It works on the
       development server only; the website is built without it (v0.76.2).
-- [ ] A thin line above the Thunder ship: a strip of the next row of its sheet.
+- [x] A thin line above the Thunder ship: a strip of the next row of its sheet.
+      All six sheets were cut at even steps; they are now cut at their gaps, and
+      each ship sits in the middle of its shield (owner, 2026-12-25; v0.76.3).
 - [ ] **A2, visibility and colour:** six ship parts in three styles, shown and
       hidden, with hull colour, decal colour and engine glow.
 - [ ] **A3, loading:** permanent failure, end of the retries, change of design

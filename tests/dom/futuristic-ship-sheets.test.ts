@@ -118,16 +118,16 @@ describe('Futuristic ship sheets', () => {
     const sheet: ProcessedSheet = {
       canvas,
       minX: 10,
-      minY: 20,
       gridW: 100,
       gridH: 60,
+      rowCuts: [20, 30, 40, 50, 60, 70, 80],
       centers: Array.from({ length: 6 }, () => Array.from({ length: 10 }, () => ({ ox: 0, oy: 0 }))),
     };
     const sourceRects: number[][] = [];
     const drawImage = vi.fn((...args: [CanvasImageSource, number, number, number, number, number, number, number, number]) => {
       sourceRects.push([args[1], args[2], args[3], args[4]]);
     });
-    const context = { drawImage, save: vi.fn(), restore: vi.fn() } as unknown as CanvasRenderingContext2D;
+    const context = { drawImage } as unknown as CanvasRenderingContext2D;
     const variations = {
       engine: 10,
       beamWeapon: 8,
@@ -152,14 +152,10 @@ describe('Futuristic ship sheets', () => {
   it('draws the selected row and upgrade column using the sandbox cell-centre offsets', () => {
     const canvas = document.createElement('canvas');
     const centers = Array.from({ length: 6 }, () => Array.from({ length: 10 }, () => ({ ox: 0.1, oy: -0.1 })));
-    const sheet: ProcessedSheet = { canvas, minX: 10, minY: 20, gridW: 100, gridH: 60, centers };
+    const sheet: ProcessedSheet = { canvas, minX: 10, gridW: 100, gridH: 60, rowCuts: [20, 28, 40, 50, 60, 70, 80], centers };
     const drawImage = vi.fn();
-    const save = vi.fn();
-    const restore = vi.fn();
-    const context = { drawImage, save, restore } as unknown as CanvasRenderingContext2D;
+    const context = { drawImage } as unknown as CanvasRenderingContext2D;
     drawFuturisticSheetLayer(context, sheet, 0, 2, 50, 0, 3);
-    expect(drawImage).toHaveBeenCalledWith(canvas, 20, 20, 10, 10, -30, -17, 50, 50);
-    expect(save).toHaveBeenCalledOnce();
-    expect(restore).toHaveBeenCalledOnce();
+    expect(drawImage).toHaveBeenCalledWith(canvas, 20, 20, 10, 8, -30, -17, 50, 40);
   });
 });

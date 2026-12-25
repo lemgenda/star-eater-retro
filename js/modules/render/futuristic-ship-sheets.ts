@@ -5,16 +5,12 @@
  */
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
+import { drawSheetCell, SHEET_COLUMNS, sheetRowCuts, type SheetGrid } from './ship-sheet-rows.ts';
 
 const FILES = import.meta.glob<string>(['../../../assets/images/styles/futuristic/ships/player/*.webp', '../../../assets/images/styles/futuristic/ships/xmas/*.webp'], { query: '?url', import: 'default', eager: true });
 
-export interface ProcessedSheet {
+export interface ProcessedSheet extends SheetGrid {
   readonly canvas: HTMLCanvasElement;
-  readonly minX: number;
-  readonly minY: number;
-  readonly gridW: number;
-  readonly gridH: number;
-  readonly centers: readonly (readonly { ox: number; oy: number }[])[];
 }
 
 function filename(design: FuturisticShipDesign): string {
@@ -42,6 +38,7 @@ async function processSheet(name: string, keyThreshold: number): Promise<Process
   const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
   const data = pixels.data;
   let minX = canvas.width, minY = canvas.height, maxX = -1, maxY = -1;
+  const ink = new Uint32Array(canvas.height);
   for (let y = 0; y < canvas.height; y++) {
     for (let x = 0; x < canvas.width; x++) {
       const i = (y * canvas.width + x) * 4;
@@ -53,6 +50,7 @@ async function processSheet(name: string, keyThreshold: number): Promise<Process
       if (visible) {
         minX = Math.min(minX, x); maxX = Math.max(maxX, x);
         minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+        ink[y] = (ink[y] ?? 0) + 1;
       } else data[i + 3] = 0;
     }
   }
@@ -60,13 +58,13 @@ async function processSheet(name: string, keyThreshold: number): Promise<Process
   if (maxX < minX || maxY < minY) throw new Error(`Futuristic ship sheet has no visible pixels: ${name}`);
   const gridW = maxX - minX + 1;
   const gridH = maxY - minY + 1;
-  const cellW = gridW / 10;
+  const cellW = gridW / SHEET_COLUMNS;
   const cellH = gridH / 6;
-  const centers = Array.from({ length: 6 }, (_, row) => Array.from({ length: 10 }, (_, column) => {
+  const rowCuts = sheetRowCuts(ink, minY, maxY);
+  const centers = rowCuts.slice(0, -1).map((sy, row) => Array.from({ length: SHEET_COLUMNS }, (_, column) => {
     const sx = Math.floor(minX + column * cellW);
-    const sy = Math.floor(minY + row * cellH);
     const sw = Math.max(1, Math.floor(cellW));
-    const sh = Math.max(1, Math.floor(cellH));
+    const sh = Math.max(1, (rowCuts[row + 1] ?? sy) - sy);
     const cell = ctx.getImageData(sx, sy, sw, sh).data;
     let left = sw, top = sh, right = -1, bottom = -1;
     for (let y = 0; y < sh; y++) {
@@ -79,10 +77,10 @@ async function processSheet(name: string, keyThreshold: number): Promise<Process
     }
     return right < left || bottom < top ? { ox: 0, oy: 0 } : {
       ox: ((left + right) * 0.5 - sw * 0.5) / sw,
-      oy: ((top + bottom) * 0.5 - sh * 0.5) / sh,
+      oy: ((top + bottom) * 0.5 - cellH * 0.5) / cellH,
     };
   }));
-  return { canvas, minX, minY, gridW, gridH, centers };
+  return { canvas, minX, gridW, gridH, rowCuts, centers };
 }
 
 export class FuturisticShipSheets {
@@ -126,13 +124,6 @@ export function drawFuturisticSheetLayer(
   xOffset = 0,
   yOffset = 0,
 ): void {
-  const cellW = sheet.gridW / 10;
-  const cellH = sheet.gridH / 6;
-  const column = Math.max(0, Math.min(9, Math.floor(variation) - 1));
-  const sx = sheet.minX + column * cellW;
-  const sy = sheet.minY + row * cellH;
-  const center = sheet.centers[row]?.[column] ?? { ox: 0, oy: 0 };
-  ctx.save();
-  ctx.drawImage(sheet.canvas, sx, sy, cellW, cellH, -size / 2 - center.ox * size + xOffset, -size / 2 - center.oy * size + yOffset, size, size);
-  ctx.restore();
+  const column = Math.max(0, Math.min(SHEET_COLUMNS - 1, Math.floor(variation) - 1));
+  drawSheetCell(ctx, sheet, row, column, size, xOffset, yOffset);
 }
