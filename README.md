@@ -36,6 +36,81 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.76.5] - 2026-12-25
+
+#### Features & Architecture (v0.76.5)
+
+- **[FEAT] Touch Controls in "How to Play"**
+  - **Mechanism**: one more line says what the thumbs do; until now the window
+    named only keys, on phones too.
+  - **Control Planes**: `index.html`, `strings-en.ts` and `strings-hr.ts`
+    (`rules.touch`).
+  - **Invariants & Config**: English and Croatian say the same.
+  - **Status**: Active.
+
+#### Bug Fixes & Pathologies (v0.76.5)
+
+- **[PATHOLOGY-NEW] The Ship Stopped at an Invisible Wall**
+  - **Symptom**: in a low, wide desktop window the ship could not reach the sides
+    of the frame: 304 px on each side at 1366 x 650, 82 px at 1440 x 900. The red
+    tint of a hit ended there too, with a hard edge.
+  - **Root Cause**: the canvas filled the frame, but the field on it is always
+    16:9. Only touch play drew the edge.
+  - **Remediation**: the canvas and the layers of Modern are now as large as the
+    field, in the middle of the frame, with the thin edge line touch play has
+    (`starfield.css`, `style-modern.css`). The tints reach 24 units past the
+    field, so screen shake bares no strip (`SCREEN_BLEED`).
+  - **Verification**: `tests/dom/render-layers.test.ts`, a new check of the
+    browser gate, and measured boxes at five sizes in all styles.
+- **[PATHOLOGY-NEW] Buttons Covered Notices on Very Small Phones**
+  - **Symptom**: at 568 x 320 the radar and the pause button hid the first and
+    the last word of a notice.
+  - **Root Cause**: a notice could be nearly as wide as the screen.
+  - **Remediation**: its width leaves both sides free and the text wraps
+    (`touch-landscape.css`).
+  - **Verification**: the touch scenario of the browser gate checks it.
+- **[PATHOLOGY-NEW] Retro Form Fields Left a 320 px Window**
+  - **Symptom**: the fields for email, password and level touched the right edge.
+  - **Root Cause**: a field was never narrower than its 20 wide pixel letters.
+  - **Remediation**: the column of a field may shrink (`above-the-fold.css`).
+  - **Verification**: a new check of the browser gate at 320 px.
+- **[PATHOLOGY-NEW] Statistics Off the Screen in the Retro Profile**
+  - **Symptom**: at 320 px every number of the statistics was past the right edge;
+    at 390 px the last column touched it. In Futuristic the name of the style was
+    cut off at 320 px.
+  - **Root Cause**: the names of the statistics could not wrap.
+  - **Remediation**: the names wrap, the numbers do not, and the gaps are smaller
+    on the narrowest phones (`accounts.css`).
+  - **Verification**: a new check of the browser gate at 320 px.
+- **[PATHOLOGY-NEW] One Retro Window in the Wrong Font**
+  - **Symptom**: "Turn your phone sideways to open the hangar" was in the system
+    font.
+  - **Root Cause**: it took the readable font of the hangar panel.
+  - **Remediation**: it uses the pixel font (`hangar-bay-drawn.css`).
+  - **Verification**: pictures at 390 and 320 px.
+- **[PATHOLOGY-NEW] The Save Button of the Pause Window Lost Its Icon**
+  - **Symptom**: in Retro the Save button was bare text; in Modern and Futuristic
+    its label was not laid out as a label.
+  - **Root Cause**: each opening of the pause window wrote the number of Save
+    Tokens over the whole content of the button, with it the drawn icon and the
+    label element.
+  - **Remediation**: `SaveSlotsView.renderSaveButton` writes into the label only.
+  - **Verification**: `tests/dom/save-slots-view.test.ts` and a browser gate check
+    of every button of the pause window in each style.
+- **[PATHOLOGY-NEW] A Croatian Label Broke Without a Hyphen**
+  - **Symptom**: in Retro the button that goes on into Survival was split in the
+    middle of a word.
+  - **Root Cause**: this label had no soft hyphen; the others have one.
+  - **Remediation**: it has one now (`end.endless` in `strings-hr.ts`).
+  - **Verification**: the same text as the labels seen to break correctly.
+
+#### System Boundaries (v0.76.5)
+
+- **[BOUNDARY] Plain Shapes While Futuristic Art Loads**
+  - **Limitation**: for up to about a second and a half after the start of a run
+    or a change of style, Futuristic shows a white ship and plain discs.
+  - **Enforcement**: open item of Phase 7 in `docs/implementation-plan.md`.
+
 ### [v0.76.4] - 2026-12-25
 
 #### Bug Fixes & Pathologies (v0.76.4)

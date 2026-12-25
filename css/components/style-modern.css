@@ -31,6 +31,10 @@ body[data-style="modern"] .button-primary {
 .modern-under-canvas {
   position: absolute;
   inset: 0;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
   pointer-events: none;
 }
 
@@ -38,11 +42,6 @@ body[data-style="modern"] .button-primary {
 .modern-object-layer {
   overflow: hidden;
   contain: strict;
-}
-
-.modern-under-canvas {
-  width: 100%;
-  height: 100%;
 }
 
 /* Collectables, enemies, bosses and wrecks: the script moves them, nothing is painted again. */

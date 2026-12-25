@@ -14,8 +14,16 @@
   background: radial-gradient(ellipse at 50% 120%, #10163a 0%, var(--bg) 60%);
 }
 
+/*
+ * The field is 16:9, whatever room the frame has: the background crosses its
+ * edge, a thin line marks where the ship has to stop.
+ */
 .arena-canvas {
   position: relative;
+  width: auto;
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  outline: 1px solid var(--surface-2);
 }
 
 .nebula,

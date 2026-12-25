@@ -9,6 +9,7 @@ import type { SaveWriter } from '../../js/modules/saves/save-writer.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
 import { setLocale } from '../../js/modules/ui/i18n.ts';
 import { ModalController } from '../../js/modules/ui/modal-controller.ts';
+import { paintRetroIcons } from '../../js/modules/ui/retro-icon-buttons.ts';
 import { SaveSlotsView, slotNumber } from '../../js/modules/ui/save-slots-view.ts';
 import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { logRecords } from '../setup.ts';
@@ -50,6 +51,21 @@ describe('SaveSlotsView', () => {
     expect(byId('slot-manual-1', HTMLButtonElement).disabled).toBe(true);
     expect(byId('slot-manual-2', HTMLButtonElement).textContent).toBe('Slot 2: Survival, level 81, 5000 points');
     expect(byId('slots-tokens', HTMLElement).textContent).toContain('Load Tokens: 1');
+  });
+
+  it('keeps the icon and the label of the Save button in the pause window', () => {
+    paintRetroIcons();
+    const { writer, view } = setup({ save: 2, load: 0 });
+    const button = byId('pause-save', HTMLButtonElement);
+    view.renderSaveButton(true);
+    expect(button.hidden).toBe(false);
+    expect(button.querySelector('canvas.retro-icon')).not.toBeNull();
+    expect(button.querySelector('.button-label')?.textContent).toBe('Save game (2 Save Tokens)');
+    view.renderSaveButton(false);
+    expect(button.hidden).toBe(true);
+    writer.may.mockReturnValue(false);
+    view.renderSaveButton(true);
+    expect(button.hidden).toBe(true);
   });
 
   it('saves into an empty slot without asking', async () => {

@@ -6,11 +6,12 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createBoss } from '../../js/modules/bosses/boss-system.ts';
 import { bossDef } from '../../js/modules/config/game-config.ts';
-import type { BossState, World } from '../../js/modules/world/types.ts';
+import type { Body, BossState, World } from '../../js/modules/world/types.ts';
 import { Effects } from '../../js/modules/render/effects.ts';
 // Loaded up front, so no test waits for its import.
 import '../../js/modules/render/modern-object-layer.ts';
 import { ModernEffectsLayer } from '../../js/modules/render/modern-effects-layer.ts';
+import { OverlayPresenter } from '../../js/modules/render/overlay-presenter.ts';
 import { Renderer } from '../../js/modules/render/renderer.ts';
 import { RetroHudLayer } from '../../js/modules/render/retro-hud-layer.ts';
 import { AssetRegistry } from '../../js/modules/render/asset-registry.ts';
@@ -31,6 +32,9 @@ afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
+
+/** The strongest screen shake moves the picture this far (`renderer.ts`). */
+const SHAKE_REACH = 10;
 
 const sprites = (): SpriteCache => new SpriteCache(new AssetRegistry({}, {}));
 
@@ -105,6 +109,33 @@ describe('Modern effects layer', () => {
     expect(host.querySelector('rect[fill="#ff283c"]')).not.toBeNull();
     expect(host.querySelector('rect[fill="#fff"]')).not.toBeNull();
     layer.dispose();
+  });
+
+  it('tints past every edge of the field, so screen shake never bares a strip', () => {
+    const rec = installCanvas();
+    const canvas = byId('arena', HTMLCanvasElement);
+    const layer = new ModernEffectsLayer(canvas, look);
+    const world = newWorld();
+    const effects = new Effects();
+    effects.hitTint = 1;
+    effects.flash = 1;
+    const covers = (x: number, y: number, width: number, height: number): boolean =>
+      x <= -SHAKE_REACH && y <= -SHAKE_REACH && x + width >= 1280 + SHAKE_REACH && y + height >= 720 + SHAKE_REACH;
+
+    layer.render(world, effects, 1280, 720, 1, false);
+    const rects = [...document.querySelectorAll('.modern-effects-layer rect:is([fill="#ff283c"], [fill="#fff"])')];
+    const side = (rect: Element, name: string): number => Number(rect.getAttribute(name));
+    expect(rects.map((rect) => covers(side(rect, 'x'), side(rect, 'y'), side(rect, 'width'), side(rect, 'height')))).toEqual([true, true]);
+    layer.dispose();
+
+    const fill = vi.fn<CanvasRenderingContext2D['fillRect']>();
+    const ctx = new Proxy(rec.context, {
+      get: (target, key): unknown => (key === 'fillRect' ? fill : Reflect.get(target, key)),
+      set: (target, key, value) => Reflect.set(target, key, value),
+    });
+    const frame = { ctx, time: 0, dt: 0, reducedMotion: false, at: (body: Body) => body.pos, width: 1280, height: 720 };
+    new OverlayPresenter(effects).draw(frame, world);
+    expect(fill.mock.calls.filter((call) => covers(...call))).toHaveLength(2);
   });
 });
 

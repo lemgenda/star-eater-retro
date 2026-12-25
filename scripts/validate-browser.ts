@@ -1825,6 +1825,59 @@ async function stage1(browser: Browser, page: Page, origin: string, locale: stri
   await stage1Touch(browser, origin, locale, label, shoot, record);
 }
 
+/** On the narrowest phone a notice keeps clear of the radar and the pause button beside it. */
+async function noticeStandsClear(page: Page): Promise<boolean> {
+  // Touch play is full screen, and the browser refuses to resize a full-screen window.
+  await page.evaluate(async () => {
+    if (document.fullscreenElement !== null) await document.exitFullscreen();
+  });
+  await page.setViewportSize({ width: 568, height: 320 });
+  await settleNotice(page);
+  const clear = await page.evaluate(() => {
+    const notice = document.querySelector('#notice')?.getBoundingClientRect();
+    if (notice === undefined || notice.width === 0) return false;
+    return ['.power[data-hud="radar"]', '#btn-pause'].every((selector) => {
+      const box = document.querySelector(selector)?.getBoundingClientRect();
+      return box !== undefined && box.width > 0 && (box.right <= notice.left || box.left >= notice.right || box.bottom <= notice.top || box.top >= notice.bottom);
+    });
+  });
+  await page.setViewportSize({ width: 844, height: 390 });
+  await settleNotice(page);
+  return clear;
+}
+
+/** The canvas is as large as the 16:9 field in a low, wide window, and fields and statistics stay inside a 320 px window. */
+async function layoutFits(page: Page, label: string, style: CheckedStyle): Promise<void> {
+  const size = page.viewportSize();
+  await page.setViewportSize({ width: 1366, height: 650 });
+  const ratio = await page.evaluate(() => {
+    const box = document.querySelector('#arena')?.getBoundingClientRect();
+    return box === undefined ? 0 : box.width / box.height;
+  });
+  if (Math.abs(ratio - 16 / 9) > 0.02) problems.push(`${label}: the ${style} play field is not 16:9 in a low, wide window (${ratio.toFixed(2)})`);
+  await page.setViewportSize({ width: 320, height: 568 });
+  const outside = await page.evaluate(() => {
+    const dialog = document.querySelector<HTMLDialogElement>('#dlg-login');
+    if (dialog === null) return ['no sign-in dialog'];
+    dialog.showModal();
+    const found = [...dialog.querySelectorAll('.field input')].filter((input) => {
+      const field = input.closest('.field')?.getBoundingClientRect();
+      return field === undefined || input.getBoundingClientRect().right > field.right + 1;
+    }).map((input) => input.id);
+    dialog.close();
+    const profile = document.querySelector<HTMLDialogElement>('#dlg-profile');
+    const stats = document.querySelector<HTMLElement>('#stats-list');
+    if (profile === null || stats === null) return [...found, 'no profile'];
+    profile.showModal();
+    if (stats.childElementCount === 0) found.push('no statistics');
+    if (stats.scrollWidth > stats.clientWidth) found.push('stats-list');
+    profile.close();
+    return found;
+  });
+  if (outside.length > 0) problems.push(`${label}: ${style} fields or statistics leave a 320 px window: ${outside.join(', ')}`);
+  if (size !== null) await page.setViewportSize(size);
+}
+
 /** The phone layout: effects, notice and touch controls together, then a real tap on the shield. */
 async function stage1Touch(
   browser: Browser,
@@ -1863,6 +1916,7 @@ async function stage1Touch(
       const knob = document.querySelector('#touch-knob')?.getBoundingClientRect();
       return { width: box?.width ?? 0, height: box?.height ?? 0, knob: knob?.width ?? 0 };
     });
+    const noticeClear = await noticeStandsClear(page);
     const screenshot = await shoot(page, 'touch-controls-over-effects');
     await resumeStage1Run(page);
     // The way it is played: one thumb holds the stick while the other taps.
@@ -1878,9 +1932,9 @@ async function stage1Touch(
     await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     record(
       'Touch controls remain above decorative effects and usable',
-      seen.tint > 0.1 && seen.notice && seen.noticeAboveEffects && seen.effectsPointerEvents === 'none' && buttons.every(Boolean) && stick.knob > 20 && Math.abs(stick.width - stick.height) < 1 && layout.pageWidth <= layout.screenWidth && shieldRaised,
+      seen.tint > 0.1 && seen.notice && seen.noticeAboveEffects && seen.effectsPointerEvents === 'none' && buttons.every(Boolean) && stick.knob > 20 && Math.abs(stick.width - stick.height) < 1 && layout.pageWidth <= layout.screenWidth && noticeClear && shieldRaised,
       screenshot,
-      { ...seen, ...layout, buttons, stick, shieldRaised },
+      { ...seen, ...layout, buttons, stick, noticeClear, shieldRaised },
     );
   } finally {
     await context.close();
@@ -2143,8 +2197,13 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     await page.waitForTimeout(350);
     await page.screenshot({ path: join(SHOTS, `${label}-production-gameplay-${style}-mobile.png`) });
     await page.setViewportSize({ width: 1280, height: 800 });
+    await layoutFits(page, label, style);
     await page.click('#btn-pause');
     if (!(await opened(page, '#dlg-pause'))) problems.push(`${label}: the pause dialog did not open in ${style}`);
+    const bare = await page.locator('#dlg-pause [data-icon]').evaluateAll((buttons) => buttons
+      .filter((button) => button.querySelector('.button-label') === null || button.querySelector('canvas') === null)
+      .map((button) => button.id));
+    if (bare.length > 0) problems.push(`${label}: buttons of the pause window lost their icon or label in ${style}: ${bare.join(', ')}`);
     await page.click('#dlg-pause button[value="quit"]');
     if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: quitting did not return to the title after ${style}`);
   }

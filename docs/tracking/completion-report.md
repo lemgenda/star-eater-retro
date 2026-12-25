@@ -2,7 +2,7 @@
 
 The state of the project on the way to a production release: milestones,
 evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.68.0;
-Sections 1 and 2 on 2026-12-25 at v0.76.4.
+Sections 1 and 2 on 2026-12-25 at v0.76.5.
 
 This report sums up. The open work itself is listed in
 `docs/implementation-plan.md`, and the style contract is in
@@ -131,6 +131,54 @@ not depend on the look.
 
 "Fixed": the two beams left the wing tips and crossed behind the ship. With
 Reduce motion they stay straight and fade.
+
+### Visual review of the whole game
+
+Looked at on 2026-12-25 for v0.76.5 in Chromium, with a signed-in test account.
+Expected: nothing cut off, covered, out of place or in the wrong style, and no
+error or failed request. The console and the network were clean in every case.
+"Right" means seen as expected; "Fixed" means corrected in v0.76.5.
+
+| Size              | State                 | Retro     | Modern | Futuristic  |
+| ----------------- | --------------------- | --------- | ------ | ----------- |
+| 1440 x 900        | 25 windows            | Right     | Right  | Right       |
+| 768 x 1024        | 25 windows            | Right     | Right  | Right       |
+| 390 x 844         | 25 windows            | Fixed (1) | Right  | Right       |
+| 320 x 568         | 25 windows            | Fixed (2) | Right  | Fixed (2)   |
+| 1440 x 900        | Play, powers, hit     | Fixed (3) | Fixed  | Fixed       |
+| 1366 x 650        | Play field            | Fixed (3) | Fixed  | Fixed       |
+| 1024 x 768, touch | Play, notice          | Right     | Right  | Right       |
+| 844 x 390, touch  | Play, boss, notice    | Right     | Right  | Right       |
+| 568 x 320, touch  | Play, boss, notice    | Fixed (4) | Fixed  | Fixed       |
+| 1280 x 860        | All five bosses       | Right     | Right  | Right       |
+| 1280 x 860        | Six designs, rank 9   | -         | -      | Right       |
+| 1280 x 860        | Style changed in play | Right     | Right  | Phase 7 (5) |
+
+1. The request to turn the phone was in the system font, and the statistics of
+   the profile touched the right edge.
+2. Form fields touched the right edge of the window, and the numbers of the
+   profile were past it. In Futuristic the name of the style was cut off there.
+3. The ship stopped before the side of the frame, and the red tint with it.
+4. The radar and the pause button covered a notice.
+5. Plain shapes until the pictures are loaded, for about a second.
+
+- **Retro scaling:** the canvas is drawn with hard pixels (`pixelated`), on one
+  grid for ships, enemies and effects.
+- **Exo 2:** Modern and Futuristic load it from the site; `system-ui` stands in
+  until then, and nothing is cut off with it.
+- **Pause window in a run:** the Save button had lost its icon in Retro and the
+  layout of its label in all styles; fixed. The first pass opened this window
+  without a run, where the button is hidden, and missed it.
+- **Croatian:** all windows in Retro and Futuristic too. One button label broke
+  without a hyphen; fixed.
+- **Not filled:** the windows for perks, staff tools, saves, "Game over" and "The
+  End" were opened without the content of a real run.
+- **Phone of the owner:** hangar, play and windows in all three styles, no other
+  fault than the Save button (2026-12-25). The version on it was not noted, so
+  the fixes of v0.76.5 are still to be seen there.
+- **Not seen:** Safari and Firefox.
+- **For the owner:** the scenes in the windows "Game over" and "The End" show the
+  old plain ship in all styles, not the ship of the player.
 
 ## 3. Validation evidence for v0.68.0
 

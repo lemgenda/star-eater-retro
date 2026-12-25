@@ -220,12 +220,12 @@ is still open here.
 
 ### Phase 6. Visual review of the game
 
-- [ ] All three styles in the live game: ranks, shields, thrust, weapons, damage,
+- [x] All three styles in the live game: ranks, shields, thrust, weapons, damage,
       effects, loading and style change.
-- [ ] All Futuristic designs: Comet, Hunter, Shadow, Striker, Thunder and Santa.
-- [ ] Desktop, tablet, phone and 320 px, with console and network checked.
-- [ ] For each case: size, style, state, expected, seen and decision.
-- [ ] Retro pixel scaling and the Exo 2 fallback font.
+- [x] All Futuristic designs: Comet, Hunter, Shadow, Striker, Thunder and Santa.
+- [x] Desktop, tablet, phone and 320 px, with console and network checked.
+- [x] For each case: size, style, state, expected, seen and decision.
+- [x] Retro pixel scaling and the Exo 2 fallback font.
 - [ ] Owner approves the look of the three styles.
 
 **Done when** the owner has approved all three styles.
@@ -234,6 +234,9 @@ is still open here.
 
 - [x] Public files identical to the build, and headers checked, on 2026-12-23.
 - [ ] First load against repeat load, measured.
+- [ ] Futuristic art loaded before it is needed: now a white ship and plain discs
+      stand in for up to a second and a half at the start and after a style
+      change.
 - [ ] Recovery after a failed request.
 - [ ] The main script of a build with accounts is 541 kB, over the 500 kB at
       which the build warns: load the account dialogs or one language on demand.
@@ -343,7 +346,26 @@ Repository and hosting:
 
 **Done when** the live check has passed.
 
-## 3. Not planned
+## 3. After the handover
+
+Asked for by the owner on 2026-12-25; the owner is still thinking about the
+layout. Show a design for approval before building.
+
+- [ ] A start screen of its own instead of a window over the play field; the play
+      field appears when a run starts.
+- [ ] Landscape for the entire game on phones and tablets, windows too. This
+      replaces upright windows. Safari on iPhone cannot lock, so it gets the
+      request to turn the phone. To decide with the design: sign-in with the
+      keyboard open, and a way to stay upright for players who cannot turn the
+      device.
+- [ ] Windows more compact.
+- [ ] Settings show only what the device can use: no touch controls and no
+      "Fullscreen and landscape during play" with only a mouse, no key bindings
+      and no single-key shortcuts with only a touch screen. A device with both
+      shows both, and hiding a setting never changes it. The owner checks it on
+      a desktop, an Android phone and a laptop with a touch screen.
+
+## 4. Not planned
 
 - Icons exist for co-op on one screen, co-op over a network and the Skynet
   modes. No such mode is specified, so the icons are not used.
