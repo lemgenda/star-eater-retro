@@ -146,7 +146,7 @@ export class ArenaPresenter implements Presenter {
   readonly #inPage: () => boolean;
   readonly #bossArt: BossArt;
 
-  /** `santa` says whether the player flies the Santa ship, whose red beam enemy beams must not match; `inPage` that Modern shows the beams as page elements. */
+  /** `santa` says whether the player flies the Santa ship, whose red beam enemy beams must not match; `inPage` that Modern shows the beams and the black holes as page elements. */
   constructor(sprites: SpriteCache, santa: () => boolean = () => false, inPage: () => boolean = () => false) {
     this.#sprites = sprites;
     this.#santa = santa;
@@ -161,7 +161,7 @@ export class ArenaPresenter implements Presenter {
   draw(f: DrawFrame, world: World): void {
     const pictures = this.#sprites.style === 'futuristic';
     if (pictures) this.#bossArt.begin(f, world);
-    for (const hz of world.hazards) hazard(f.ctx, hz, world, pictures && this.#bossArt.hazard(f, hz));
+    for (const hz of world.hazards) hazard(f.ctx, hz, world, pictures ? this.#bossArt.hazard(f, hz) : hz.kind === 'blackHole' && this.#inPage());
     const santa = this.#santa();
     if (!this.#inPage()) for (const b of world.beams) beam(f.ctx, b, this.#sprites, santa);
     radar(f, world);

@@ -31,8 +31,9 @@ support one.
 - **Modern:** v0.60.0 gives projectiles and collectables SVG icons, drawn into
   the canvas, and v0.63.0 rebuilds the HUD in SVG and CSS. Since v0.68.0
   collectables, enemies, bosses and wrecks are SVG pictures in the page, and
-  since v0.69.0 shots and beams too. Ship modules, explosions and glows are still
-  painted on canvas. The contract asks for SVG or CSS.
+  since v0.69.0 shots and beams too. v0.70.0 draws the ship as SVG, v0.71.0 the
+  explosions and v0.72.0 the glows and badges as solid shapes. Open: the owner's
+  review of their look.
 - **Futuristic:** v0.55.0 adds the prepared-image HUD and dialogs, 23
   collectables and four boss projectiles; v0.56.0 adds explosions; v0.57.0 adds
   animated projectiles with hits and enemy beams, and repairs 127 images;

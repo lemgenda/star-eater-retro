@@ -17,6 +17,7 @@ import type { Exhaust } from './exhaust.ts';
 import { enemyColour } from './entity-presenter.ts';
 import { type ArenaPlace, ModernEffectBoxes } from './modern-effect-boxes.ts';
 import { effectsOver, effectsUnder } from './modern-effect-views.ts';
+import { glowsUnder } from './modern-glow-views.ts';
 import { objectPicture } from './modern-object-art.ts';
 import { ModernBeamLines } from './modern-beam-lines.ts';
 import { enemyBeams, PlayerBeams, shotViews } from './modern-fire-views.ts';
@@ -99,7 +100,7 @@ export class ModernObjectLayer {
     this.#under.render(enemyBeams(world, look), place);
     this.#over.render(this.#playerBeams.strokes(f, world, look), place);
     const ship = shipEffects(f, world, look, this.#exhaust);
-    this.#effectsUnder.render([...effectsUnder(fx, f.reducedMotion), ...ship.under], place);
+    this.#effectsUnder.render([...glowsUnder(f, world), ...effectsUnder(fx, f.reducedMotion), ...ship.under], place);
     this.#effectsOver.render([...ship.over, ...effectsOver(fx, f.reducedMotion)], place);
     const seen = new Set<string>();
     for (const view of [...collectables(f, world), ...enemies(f, world), ...this.#bosses(f, world), ...wreckViews(f, world, fx.wrecks), ...eyes(world), ...shotViews(f, world, look)]) {

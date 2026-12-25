@@ -33,7 +33,7 @@ export class EntityPresenter implements Presenter {
   }
 
   draw(f: DrawFrame, world: World): void {
-    this.#collectables(f, world);
+    if (!this.#inPage()) this.#collectables(f, world);
     this.#enemies(f, world);
   }
 
@@ -43,7 +43,7 @@ export class EntityPresenter implements Presenter {
       if (c.dead) continue;
       if (isBlinkedOut(c, rules.blinkLast, f.time)) continue;
       const def = rules.kinds[c.kind];
-      this.#pickups.draw(f.ctx, c, def.radius, def.sprite, f.reducedMotion, this.#inPage());
+      this.#pickups.draw(f.ctx, c, def.radius, def.sprite, f.reducedMotion);
     }
   }
 

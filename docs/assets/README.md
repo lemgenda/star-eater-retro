@@ -161,7 +161,8 @@ Run them with Python 3 and `numpy`, `scipy` and `Pillow`:
 appropriate Retro or Modern style folder into `assets/images/styles/`
 and update the manifest.
 
-Achievement badges are UI, not sprites, and have no style sets.
+Achievement badges are UI, not sprites, and have no style sets. Modern puts
+the same files on coloured medals with CSS.
 
 ## Reference Material
 

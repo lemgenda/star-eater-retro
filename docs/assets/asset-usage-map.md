@@ -253,7 +253,8 @@ modules:
 - Presentation: Explosions, bursts, screen shake and pickup flight
   - Main implementation: `js/modules/render/effects.ts`
 - Presentation: Collectable blink and glow
-  - Main implementation: `js/modules/render/collectable-painter.ts`
+  - Main implementation: `js/modules/render/collectable-painter.ts`; in Modern
+    `js/modules/render/modern-glow-views.ts`
 - Presentation: Rare markers and the survival mission ring
   - Main implementation: `js/modules/render/arena-cues.ts`
 - Presentation: HUD, menus and dialogs

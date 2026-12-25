@@ -98,6 +98,7 @@ export class StatsPanel {
         const got = earned.get(def.id);
         const masked = def.hidden && got === undefined;
         const li = document.createElement('li');
+        li.dataset['badge'] = def.id;
         li.className = got === undefined ? 'badge badge-card badge-locked' : 'badge badge-card badge-earned';
         const img = document.createElement('img');
         img.src = badgeUrl(def.icon);
@@ -106,6 +107,10 @@ export class StatsPanel {
         img.decoding = 'async';
         img.width = 48;
         img.height = 48;
+        // Modern draws a coloured medal around the picture (css/components/badges-modern.css).
+        const medal = document.createElement('span');
+        medal.className = 'badge-card-medal';
+        medal.append(img);
         const label = document.createElement('label');
         label.className = 'badge-card-label';
         const box = document.createElement('input');
@@ -121,7 +126,7 @@ export class StatsPanel {
         const desc = document.createElement('small');
         desc.className = 'badge-card-description';
         desc.textContent = masked ? '' : achievementDesc(def.id);
-        label.append(box, img, name, desc);
+        label.append(box, medal, name, desc);
         li.append(label);
         return li;
       }),
