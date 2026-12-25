@@ -36,6 +36,27 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.76.7] - 2026-12-25
+
+#### Bug Fixes & Pathologies (v0.76.7)
+
+- **[PATHOLOGY-NEW] "How to Play" Named Stars That Are Not Stars**
+  - **Symptom**: the window and the manual spoke of a Green, a Blue and a Purple
+    Star, which Retro and Modern draw as a snowflake, a lightning bolt and rings.
+    The Purple Star was said to clear the screen, but it sends out a shock wave.
+  - **Root Cause**: the text stayed when the pictures changed.
+  - **Remediation**: a new line says what each looks like, that the colour is the
+    same in every style, and what the Blue and the Purple Star do. English and
+    Croatian, in the window (`rules.looks`, `rules.specials`) and the manuals.
+  - **Verification**: the pictures of all three styles beside the text.
+- **[PATHOLOGY-NEW] Old Credits in the Text of the Page**
+  - **Symptom**: `index.html` named two of the eight icon sources until the
+    script put in the full list.
+  - **Root Cause**: nothing compared the page with the English strings.
+  - **Remediation**: the page carries the full list, and a test compares all of
+    its text with the strings.
+  - **Verification**: `tests/dom/page-text.test.ts`.
+
 ### [v0.76.6] - 2026-12-25
 
 #### Features & Architecture (v0.76.6)

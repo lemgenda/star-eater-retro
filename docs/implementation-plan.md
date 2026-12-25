@@ -349,8 +349,16 @@ Repository and hosting:
 
 ## 3. After the handover
 
-Asked for by the owner on 2026-12-25; the owner is still thinking about the
-layout. Show a design for approval before building.
+Asked for by the owner on 2026-12-25. Show a design for approval before building.
+The mockups of the owner show the start screen as the cockpit of a ship: the
+campaign map on the left screen, the pilot on the right screen and the buttons on
+the console. Windows open in a green holoscreen in the middle, and large ones are
+split into groups to page through. A clickable preview was shown on 2026-12-25.
+
+Decided by the owner on 2026-12-25: all three styles have the same layout, each
+in its own look. Every window opens from the start screen, the hangar too, and no
+window opens another one. Continue and Load game take places of the coloured
+buttons, which are placeholders. The arrangement of the buttons is still open.
 
 - [ ] A start screen of its own instead of a window over the play field; the play
       field appears when a run starts.
@@ -360,6 +368,7 @@ layout. Show a design for approval before building.
       keyboard open, and a way to stay upright for players who cannot turn the
       device.
 - [ ] Windows more compact.
+- [ ] "How to play" shows the picture of each item in the style that is on show.
 - [ ] Settings show only what the device can use: no touch controls and no
       "Fullscreen and landscape during play" with only a mouse, no key bindings
       and no single-key shortcuts with only a touch screen. A device with both
