@@ -280,6 +280,8 @@ Look:
 - [ ] Icon buttons and dialog windows of v0.58.0 and v0.59.0.
 - [x] New hangar for Futuristic, "Pimp your Ride": turning ships, a button for
       each part, one place to save (design approved 2026-12-25, v0.73.0).
+- [x] Slim right box and a small bubble beside the ship, asked for by the owner
+      (v0.73.1).
 - [ ] The owner accepts the built hangar, also on a real phone.
 - [ ] Hangars of Modern and Retro after the same design. Show each design to the
       owner before it is built.

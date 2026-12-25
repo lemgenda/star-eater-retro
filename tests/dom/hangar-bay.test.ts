@@ -154,11 +154,11 @@ describe('the Futuristic hangar', () => {
     expect(shown('bay-bubble') && shown('bay-mark')).toBe(true);
     expect(film(video())).toMatchObject({ playing: false, time: (hangarShip('thunder').marks.lasers[2] + 0.5) / FILM.framesPerSecond });
     expect(byId('bay-part-lasers', HTMLElement).getAttribute('aria-pressed')).toBe('true');
-    expect(text('bay-card-part')).toBe('Lasers 1/11');
+    expect([text('bay-card-part'), text('bay-card-count')]).toEqual(['Lasers', '1 / 11']);
     click('bay-card-previous');
-    expect(text('bay-card-part')).toBe('Lasers 11/11');
+    expect(text('bay-card-count')).toBe('11 / 11');
     click('bay-card-next');
-    expect(text('bay-card-part')).toBe('Lasers 1/11');
+    expect(text('bay-card-count')).toBe('1 / 11');
   });
 
   it('keeps the part open on the next ship', () => {
@@ -168,7 +168,7 @@ describe('the Futuristic hangar', () => {
     click('bay-next');
     vi.advanceTimersByTime(1000);
     expect(shown('bay-bubble')).toBe(true);
-    expect(text('bay-card-part')).toBe('Hull 1/2');
+    expect(text('bay-card-part')).toBe('Hull');
   });
 
   it('turns on when the part is pressed again, and Escape closes the cards before the window', () => {
@@ -284,27 +284,30 @@ describe('the place of the bubble', () => {
     for (const [name, value] of Object.entries(sizes)) Object.defineProperty(el, name, { value, configurable: true });
     return el;
   };
-  const place = (width: number, height: number, at: readonly [number, number] | null) => {
+  const place = (width: number, height: number, at: readonly [number, number] | null, arrowTop = 200) => {
     const frame = size(document.createElement('div'), { clientWidth: width, clientHeight: height, offsetLeft: 0, offsetTop: 0 });
-    const bubble = size(document.createElement('div'), { offsetWidth: 240, offsetHeight: 200 });
+    const bubble = size(document.createElement('div'), { offsetWidth: 180, offsetHeight: 160 });
+    const arrow = size(document.createElement('button'), { offsetLeft: -20, offsetTop: arrowTop, offsetWidth: 40 });
     bubble.style.position = 'absolute';
     const mark = document.createElement('span');
-    placeBubble({ frame, bubble, mark }, at);
+    placeBubble({ frame, bubble, mark, arrow }, at);
     const px = (el: HTMLElement, name: string): number => Number.parseFloat(el.style.getPropertyValue(name));
-    return { side: bubble.dataset['side'], left: px(frame, '--film-left'), x: px(bubble, '--bubble-x'), y: px(bubble, '--bubble-y'), mark: px(mark, '--mark-x') };
+    return { left: px(frame, '--film-left'), x: px(bubble, '--bubble-x'), y: px(bubble, '--bubble-y'), mark: px(mark, '--mark-x'), line: px(mark, '--line') };
   };
 
-  it('stands beside the part, inside the window, on the side with more room', () => {
-    const left = place(960, 540, [300, 500]);
-    expect(left).toMatchObject({ side: 'right', mark: 300, x: 324, y: 340 });
-    const right = place(960, 540, [700, 20]);
-    expect(right).toMatchObject({ side: 'left', x: 436, y: 0 });
+  it('keeps to the side of the window nearer to the part, past the arrow, with a line to the part', () => {
+    expect(place(960, 540, [300, 500])).toEqual({ left: 0, mark: 300, x: 24, y: 376, line: 191 });
+    expect(place(960, 540, [700, 20])).toMatchObject({ mark: 700, x: 756, y: 4 });
   });
 
-  it('moves a film that is wider than its window until part and bubble both fit', () => {
-    expect(place(400, 540, null).left).toBe(-280);
-    const { left, mark, x } = place(400, 540, [300, 200]);
-    expect([left, mark, x]).toEqual([-240, 60, 84]);
+  it('stays above arrows in the lower corners', () => {
+    expect(place(960, 540, [300, 500], 460)).toMatchObject({ x: 4, y: 296 });
+  });
+
+  it('moves a film that is wider than its window away from the bubble, and never covers the part', () => {
+    expect(place(700, 540, null).left).toBe(-130);
+    expect(place(700, 540, [300, 200])).toMatchObject({ left: 0, mark: 300, x: 24 });
+    expect(place(860, 540, [200, 200])).toMatchObject({ left: -100, mark: 100, x: 656 });
   });
 });
 

@@ -36,6 +36,25 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.73.1] - 2026-12-25
+
+#### Features & Architecture (v0.73.1)
+
+- **[FEAT] Slim Hangar Box and a Small Bubble Beside the Ship**
+  - **Mechanism**: on wide screens the right box is 37 % narrower and the window
+    of the ship gets its room. The information bubble is about a third smaller,
+    keeps to the side of the window nearer to the part, and a thin line joins it
+    to the ring on the part. Where the ring would be covered, the bubble takes
+    the other side. On phones held sideways the ship arrows stand in the lower
+    corners.
+  - **Control Planes**: `js/modules/ui/hangar-bubble.ts`,
+    `js/modules/ui/hangar-cards.ts`, `css/components/hangar-bay.css`,
+    `assets/images/styles/futuristic/hud/hangar/frame.webp`.
+  - **Invariants & Config**: a card leaves out values that do not exist, such as
+    a campaign value of the lasers. Texts are at least 12 px.
+  - **Status**: Complete. `tests/dom/hangar-bay.test.ts`,
+    `tests/unit/hangar-cards.test.ts`.
+
 ### [v0.73.0] - 2026-12-25
 
 #### Features & Architecture (v0.73.0)
@@ -81,7 +100,7 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 - **[BOUNDARY] The Ships Sway Instead of Turning Fully**
   - **Limitation**: the supplied films show no full turn, so some parts share
-    one picture of the ship, and the bubble covers part of it.
+    one picture of the ship.
   - **Enforcement**: the marks in `js/modules/ui/hangar-ships.ts` name the
     picture and place of each part. The hangar was not tested on a real phone.
 

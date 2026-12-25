@@ -22145,7 +22145,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 45544,
+      "fileSize": 46872,
       "transparency": true,
       "colourSpace": null,
       "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
@@ -22167,7 +22167,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Packed again from the owner's file; the picture is unchanged. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Changed from the owner's file on 2026-12-25: the bar between the two windows stands 140 px further to the right. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hangar.parts-comet",

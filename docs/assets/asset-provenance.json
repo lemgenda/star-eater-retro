@@ -8707,13 +8707,13 @@
       "path": "assets/images/styles/futuristic/hud/hangar/frame.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 45544,
-      "sha256": "3708683995962277d1ef8c37f811ae66ec69ccf3c8c2d50a81bfbc7d81fb80ac",
+      "fileSize": 46872,
+      "sha256": "56872edfea8a63d3c3fa1f219f23186a41af80fe2ebcac2206b32380c2f2143f",
       "verificationStatus": "unverified",
       "sourceProvider": null,
       "ownerProvenanceStatement": null,
       "evidence": [
-        "Made in this project on 2026-12-25 from a file the project owner supplied. Packed again from the owner's file; the picture is unchanged.",
+        "Made in this project on 2026-12-25 from a file the project owner supplied. Changed from the owner's file on 2026-12-25: the bar between the two windows stands 140 px further to the right.",
         "File metadata recorded below"
       ],
       "sourceUrl": null,
@@ -8726,7 +8726,7 @@
       "requiredAttribution": null,
       "sourceComparison": "Format and metadata inspected; no source comparison was made.",
       "matchClassification": "no-match",
-      "modifiedFromSource": false,
+      "modifiedFromSource": true,
       "uncertainty": [
         "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
         "Origin, author, licence and required attribution are unknown."

@@ -221,7 +221,8 @@ export class HangarBay {
     const card = this.#cards[this.#card];
     if (card === undefined || this.#part === null) return;
     const count = this.#cards.length;
-    setText(byId('bay-card-part', HTMLElement), `${t(`bay.part.${this.#part}`)} ${(this.#card + 1).toString()}/${count.toString()}`);
+    setText(byId('bay-card-part', HTMLElement), t(`bay.part.${this.#part}`));
+    setText(byId('bay-card-count', HTMLElement), `${(this.#card + 1).toString()} / ${count.toString()}`);
     setText(byId('bay-card-title', HTMLElement), card.title);
     byId('bay-card-rows', HTMLElement).replaceChildren(
       ...card.rows.map((row) => {
@@ -236,7 +237,7 @@ export class HangarBay {
 
   #place(): void {
     const mark = this.#part === null ? null : hangarShip(this.#shown.design).marks[this.#part];
-    placeBubble({ frame: byId('bay-window', HTMLElement), bubble: this.#bubble, mark: this.#mark }, mark);
+    placeBubble({ frame: byId('bay-window', HTMLElement), bubble: this.#bubble, mark: this.#mark, arrow: button('bay-previous') }, mark);
   }
 
   /** The weapon lists and the button that saves. */

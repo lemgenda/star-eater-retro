@@ -620,6 +620,7 @@ export const stringsEn = {
   'bay.part.ion': 'Ion Core',
   'bay.part.ionShort': 'Ion Core',
   'bay.level': 'Level',
+  'bay.now': 'Now',
   'bay.unlocksAt': 'Unlocks at',
   'bay.status': 'Status',
   'bay.santa.name': 'Santa’s Sled',
