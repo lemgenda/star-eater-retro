@@ -2,7 +2,7 @@
 
 The state of the project on the way to a production release: milestones,
 evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.68.0;
-Sections 1 and 2 on 2026-12-25 at v0.76.0.
+Sections 1 and 2 on 2026-12-25 at v0.76.4.
 
 This report sums up. The open work itself is listed in
 `docs/implementation-plan.md`, and the style contract is in
@@ -16,11 +16,11 @@ support one.
 | Item                      | State       | What is still missing             |
 | ------------------------- | ----------- | --------------------------------- |
 | A1 Style audit            | Closed      | See Section 2                     |
-| A2 Visibility and colours | Not closed  | Visual review, after A1           |
-| A3 Animation and loading  | Not closed  | Visual review, after A1           |
-| A4 Weapon art, placement  | Not closed  | Visual review, after A1           |
-| A5 Beam origins           | Not closed  | Visual review, after A1           |
-| A6 Rank-10 sweep          | Not closed  | Visual review, after A1           |
+| A2 Visibility and colours | Checked     | Owner's review of the look (A7)   |
+| A3 Animation and loading  | Checked     | Owner's review of the look (A7)   |
+| A4 Weapon art, placement  | Checked     | Owner's review of the look (A7)   |
+| A5 Beam origins           | Checked     | Owner's review of the look (A7)   |
+| A6 Rank-10 sweep          | Checked     | Owner's review of the look (A7)   |
 | A7 Review of the game     | Not started | Owner review of game and sandbox  |
 | A8 Deployed loading       | Not closed  | Load and cache tests, new release |
 
@@ -75,6 +75,62 @@ On purpose the sandbox is not a game: it has no bosses, afterimages of Star Powe
 or sounds, its bots drift and show a health bar, and one of their attacks, the
 pulse, does not exist in the game. Modern enemies and shots are drawn on its
 canvas, as in the game until the page layer is loaded.
+
+### Ship parts, weapons and loading
+
+Looked at on 2026-12-25 for v0.76.4, in pictures drawn by the code of the game.
+"Right" means as the ship layer sheet (`docs/architecture/modular-ship.md`) says.
+
+**A2, parts and colours.** All four ships of Retro and Modern and all six of
+Futuristic, at rank 5 and 10.
+
+| What was looked at            | Retro | Modern | Futuristic         |
+| ----------------------------- | ----- | ------ | ------------------ |
+| Guns and beam emitter, shown  | Right | Right  | Right              |
+| The same, hidden              | Right | Right  | Right              |
+| Engine glow, on and off       | Right | Right  | Right              |
+| Shield, on and off            | Right | Right  | Right              |
+| Ion core                      | Right | Right  | Right              |
+| Two hull colours              | Right | Right  | No change, planned |
+| Two decal colours, and none   | Right | Right  | No change, planned |
+| Light outline of a dark hull  | Right | Right  | Has no colours     |
+
+**A3, loading.** Futuristic, with the picture of the ship blocked or held back.
+
+| What was looked at       | Game                         | Sandbox            |
+| ------------------------ | ---------------------------- | ------------------ |
+| Picture cannot be loaded | Ship drawn from its parts    | The same           |
+| Retries                  | Fixed: longer waits, to 30 s | Three, then stops  |
+| Another design meanwhile | Loads at once (test)         | Shown at once      |
+| Connection comes back    | Ship appears by itself       | After a reload     |
+| Ship loads while paused  | Fixed: shown at once (test)  | Never pauses       |
+
+**A4 and A5, mounts and beam origins.** Every mount marked on every ship, at
+ranks 1, 3, 8 and 10; the beam in the running game at each of the ten ranks.
+
+| What was looked at           | Retro | Modern | Futuristic                  |
+| ---------------------------- | ----- | ------ | --------------------------- |
+| Nose gun, wing guns, third   | Right | Right  | Right                       |
+| Nose beam, ranks 1 to 7      | Right | Right  | Fixed: began off the nose   |
+| Wing beams, ranks 8 to 10    | Right | Right  | Beside the wing on some (1) |
+| Long beam                    | Right | Right  | Fixed: seams in the picture |
+
+(1) The mount lies a little outside the wing of Comet and Shadow; the beam is
+wide enough to touch it. All designs share one set of mounts, because hits must
+not depend on the look.
+
+**A6, sweep at rank 10.** Half way through, in the running game.
+
+| Size and setting          | Retro | Modern | Futuristic |
+| ------------------------- | ----- | ------ | ---------- |
+| 1440 x 900                | Fixed | Fixed  | Fixed      |
+| 1024 x 768, touch         | Fixed | Fixed  | Fixed      |
+| 844 x 390, touch          | Fixed | Fixed  | Fixed      |
+| 640 x 320, touch          | Fixed | Fixed  | Fixed      |
+| 1440 x 900, Reduce motion | Right | Right  | Right      |
+
+"Fixed": the two beams left the wing tips and crossed behind the ship. With
+Reduce motion they stay straight and fade.
 
 ## 3. Validation evidence for v0.68.0
 

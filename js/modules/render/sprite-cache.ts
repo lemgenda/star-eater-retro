@@ -8,6 +8,7 @@
  */
 import { detach } from '../core/detach.ts';
 import { errorContext, logger } from '../core/logger.ts';
+import { RetryWait } from '../core/retry-wait.ts';
 import { DEFAULT_VISUAL_STYLE, PIXEL_ART_STYLES, pixelGridOf, type VisualStyleId } from '../../../shared/visual-styles.ts';
 import { assetRegistry, type AssetRegistry } from './asset-registry.ts';
 import { RETRO_COLLECTABLES } from './retro-collectables.ts';
@@ -29,12 +30,14 @@ export class SpriteCache {
   readonly #pixels = new WeakMap<readonly string[], Map<string, HTMLCanvasElement>>();
   /** Sprites drawn from the style's own shaded art rather than the base art. */
   #shaded = new Set<string>();
-  /** Art still to be fetched when it is first asked for. */
+  /** Art to be fetched when it is asked for: choices, and what failed to load. */
   #waiting = new Map<string, string>();
   #style: VisualStyleId = DEFAULT_VISUAL_STYLE;
+  readonly #retry: RetryWait;
 
-  constructor(registry: AssetRegistry = assetRegistry) {
+  constructor(registry: AssetRegistry = assetRegistry, retry: RetryWait = new RetryWait()) {
     this.#registry = registry;
+    this.#retry = retry;
   }
 
   /** The style whose art is loaded. */
@@ -48,6 +51,7 @@ export class SpriteCache {
     const own = await this.#registry.own(style);
     this.#images.clear();
     this.#tinted.clear();
+    this.#retry.clear();
     this.#style = style;
     this.#shaded = new Set(own.keys());
     this.#waiting = new Map(await this.#registry.choices(style));
@@ -61,17 +65,23 @@ export class SpriteCache {
     img.src = url;
     try {
       await img.decode();
-      if (style === this.#style) this.#images.set(name, img);
+      if (style !== this.#style) return;
+      this.#images.set(name, img);
+      this.#retry.succeeded(name);
     } catch (error) {
       if (!(error instanceof DOMException)) throw error;
+      if (style === this.#style) {
+        this.#retry.failed(name);
+        this.#waiting.set(name, url);
+      }
       logger.warning('sprite.loadFailed', { name, style, ...errorContext(error) });
     }
   }
 
-  /** The decoded image itself, for art drawn frame by frame; null while it is not loaded. Asking for a choice starts loading it. */
+  /** The decoded image itself, for art drawn frame by frame; null while it is not loaded. Asking for one that waits starts loading it. */
   image(name: string): HTMLImageElement | null {
     const url = this.#waiting.get(name);
-    if (url !== undefined) {
+    if (url !== undefined && this.#retry.ready(name)) {
       this.#waiting.delete(name);
       detach(this.#fetch(name, url), 'sprite.choiceRejected');
     }
@@ -111,8 +121,8 @@ export class SpriteCache {
     const hit = this.#tinted.get(key);
     if (hit !== undefined) return hit;
     const bitmap = this.#style === 'retro' && isPixelArt(name) ? this.pixels(RETRO_COLLECTABLES[name], color) : null;
-    const img = this.#images.get(name);
-    if (bitmap === null && img === undefined) return null;
+    const img = bitmap === null ? this.image(name) : null;
+    if (bitmap === null && img === null) return null;
     const canvas = document.createElement('canvas');
     canvas.width = px;
     canvas.height = px;
@@ -124,7 +134,7 @@ export class SpriteCache {
       this.#tinted.set(key, canvas);
       return canvas;
     }
-    if (img === undefined) return null;
+    if (img === null) return null;
     const ratio = img.naturalWidth > 0 ? img.naturalHeight / img.naturalWidth : 1;
     const w = ratio > 1 ? px / ratio : px;
     const h = ratio > 1 ? px : px * ratio;

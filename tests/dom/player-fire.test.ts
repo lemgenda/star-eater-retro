@@ -109,7 +109,33 @@ describe('the weapon look a player chose', () => {
     const { ctx, pictures } = recorder();
     drawPlayerBeamArt(ctx, spritesOf('futuristic'), 'plasma', { from: { x: 0, y: 0 }, to: { x: 500, y: 0 }, width: 20 }, 1);
     // Size 1 of the plasma sheet has a core of 10 rows, so the art is drawn at twice its size.
-    expect(pictures[0]?.args).toEqual([0, 0, 250, 128, 0, -118, 500, 256]);
+    expect(pictures.at(-1)?.args).toEqual([0, 0, 250, 128, 0, -118, 500, 256]);
+  });
+
+  it('turns every second piece of a long beam round, so its ends meet without a seam', () => {
+    const { ctx, pictures } = recorder();
+    drawPlayerBeamArt(ctx, spritesOf('futuristic'), 'plasma', { from: { x: 0, y: 0 }, to: { x: 768, y: 0 }, width: 20 }, 1);
+    expect(pictures.slice(-2).map(({ args }) => args)).toEqual([
+      [0, 0, 256, 128, 0, -118, 512, 256],
+      // The second piece begins with the last column of the art.
+      [128, 0, 128, 128, -256, -118, 256, 256],
+    ]);
+  });
+
+  it('starts a beam round, from behind its origin up to its full width', () => {
+    const start = (width: number, length: number): readonly (readonly number[])[] => {
+      const { ctx, pictures } = recorder();
+      drawPlayerBeamArt(ctx, spritesOf('futuristic'), 'plasma', { from: { x: 0, y: 0 }, to: { x: length, y: 0 }, width }, 1);
+      return pictures.map(({ args }) => args.slice(4)).filter(([x = 0]) => x < 0);
+    };
+    const slices = start(20, 500);
+    expect(slices[0]?.[0]).toBeCloseTo(-10);
+    const heights = slices.map(([, , , height = 0]) => height);
+    expect(heights).toEqual(heights.toSorted((a, b) => a - b));
+    expect(heights.at(-1)).toBeLessThanOrEqual(256);
+    // A thin beam still reaches the nose of the drawn ship; a beam without length shows nothing.
+    expect(start(2, 500)[0]?.[0]).toBeCloseTo(-8);
+    expect(start(20, 0)).toEqual([]);
   });
 
   it('puts the ring of a pulse on the front that hits', () => {

@@ -26,6 +26,7 @@ import { shipLayers, type ShipLayer, type ShipLayerId } from './ship-layers.ts';
 import { drawFuturisticSheetLayer, FuturisticShipSheets } from './futuristic-ship-sheets.ts';
 import { detach } from '../core/detach.ts';
 import { errorContext, logger } from '../core/logger.ts';
+import { RetryWait } from '../core/retry-wait.ts';
 import type { DrawnStyle, ModernShipPictures, ShipArt } from './modern-ship-pictures.ts';
 import { drawAura, drawBrakeJets, drawFlame, drawNozzle, drawPickupGlow, drawStarPower } from './ship-light-painter.ts';
 import { retroHull, shield, shieldIntegrity, warnOff } from './ship-module-painter.ts';
@@ -65,11 +66,11 @@ export class PlayerPainter {
   readonly #exhaust: Exhaust;
   readonly #trail: { pos: Vec2; facing: number }[] = [];
   readonly #look: () => ShipLook;
-  readonly #futuristicSheets = new FuturisticShipSheets();
-  #requestedSheet: FuturisticShipDesign | null = null;
+  readonly #futuristicSheets: FuturisticShipSheets;
   readonly #repaint: () => void;
   #drawnShips: Readonly<Record<DrawnStyle, DrawnShip>> | null = null;
   #askedDrawnShips = false;
+  readonly #retry = new RetryWait();
   readonly #inPage: () => boolean;
 
   /**
@@ -83,6 +84,7 @@ export class PlayerPainter {
     this.#exhaust = exhaust;
     this.#look = look;
     this.#repaint = repaint;
+    this.#futuristicSheets = new FuturisticShipSheets(repaint);
     this.#inPage = inPage;
   }
 
@@ -134,7 +136,7 @@ export class PlayerPainter {
     ctx.rotate(facing);
     if (this.#sprites.style === 'futuristic') {
       const design = flownDesign(look);
-      this.#requestFuturisticSheets(design);
+      this.#futuristicSheets.request(design);
       const sheet = this.#futuristicSheets.get(design);
       if (sheet !== null) {
         this.#drawFuturisticLayers(ctx, sheet, layers, size, design, shieldIntegrity);
@@ -153,7 +155,7 @@ export class PlayerPainter {
   #drawnShip(): DrawnShip | null {
     const { style } = this.#sprites;
     if (style === 'futuristic') return null;
-    if (!this.#askedDrawnShips) {
+    if (!this.#askedDrawnShips && this.#retry.ready('pictures')) {
       this.#askedDrawnShips = true;
       detach(this.#loadDrawnShips(), 'ship.picturesLoadRejected');
     }
@@ -161,22 +163,17 @@ export class PlayerPainter {
   }
 
   async #loadDrawnShips(): Promise<void> {
-    const { ModernShipPictures: Pictures } = await import('./modern-ship-pictures.ts');
-    const drawn = (style: DrawnStyle): DrawnShip => ({ ship: new Pictures(this.#repaint, style), ghost: new Pictures(this.#repaint, style) });
-    this.#drawnShips = { modern: drawn('modern'), retro: drawn('retro') };
-    this.#repaint();
-  }
-
-  #requestFuturisticSheets(design: FuturisticShipDesign): void {
-    if (this.#requestedSheet === design) return;
-    this.#requestedSheet = design;
-    this.#futuristicSheets.load(design).catch((error: unknown) => {
-      // Permit a later frame to retry after a transient decode/processing failure.
-      // Do not clear a newer design request if the player changed presets meanwhile.
-      if (this.#requestedSheet === design) this.#requestedSheet = null;
+    try {
+      const { ModernShipPictures: Pictures } = await import('./modern-ship-pictures.ts');
+      const drawn = (style: DrawnStyle): DrawnShip => ({ ship: new Pictures(this.#repaint, style), ghost: new Pictures(this.#repaint, style) });
+      this.#drawnShips = { modern: drawn('modern'), retro: drawn('retro') };
+      this.#repaint();
+    } catch (error) {
       if (!(error instanceof Error)) throw error;
-      logger.warning('ship.futuristicSheetLoadFailed', { design, ...errorContext(error) });
-    });
+      this.#retry.failed('pictures');
+      this.#askedDrawnShips = false;
+      logger.warning('ship.picturesLoadFailed', errorContext(error));
+    }
   }
 
   #drawFuturisticLayers(

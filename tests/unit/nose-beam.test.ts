@@ -407,6 +407,10 @@ describe('Nose Beam (design Section 4.2)', () => {
     if (initialLeft === undefined || initialRight === undefined || halfwayLeft === undefined || halfwayRight === undefined) {
       throw new Error('Expected both wing-beam sweep angles');
     }
+    // The beams turn on the wing tips; they never leave them.
+    expect(initial.map((s) => s.from)).toEqual(shipAppearanceConfig.mounts.retro.modules.wingTipLasers
+      .map((mount) => shipMountToArena(w.player.pos, w.player.facing, w.config.rules.player.size, mount)));
+    expect(halfway.map((s) => s.from)).toEqual(initial.map((s) => s.from));
     const delta = 50 * Math.PI / 180;
     expect(halfwayLeft - initialLeft).toBeCloseTo(-delta);
     expect(halfwayRight - initialRight).toBeCloseTo(delta);

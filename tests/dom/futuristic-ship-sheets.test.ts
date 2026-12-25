@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FUTURISTIC_SHIP_DESIGN_IDS } from '../../shared/ship-designs.ts';
 import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
 import { FUTURISTIC_SHEET_LAYER_ORDER } from '../../shared/ship-presentation.ts';
+import { RetryWait } from '../../js/modules/core/retry-wait.ts';
 import { drawFuturisticSheetLayer, FuturisticShipSheets, type ProcessedSheet } from '../../js/modules/render/futuristic-ship-sheets.ts';
 
 class FakeImage {
@@ -102,6 +103,40 @@ describe('Futuristic ship sheets', () => {
     await expect(sheets.load('white')).resolves.toBeUndefined();
     expect(sheets.get('white')).not.toBeNull();
     expect(FakeImage.instances).toHaveLength(2);
+  });
+
+  it('waits longer after each failure, keeps the other designs free, and recovers', async () => {
+    let time = 0;
+    let broken = true;
+    FakeImage.decodeResult = () => broken ? Promise.reject(new Error('no connection')) : Promise.resolve();
+    const context = {
+      drawImage: vi.fn(),
+      getImageData: vi.fn((_x: number, _y: number, width: number, height: number) => ({ data: new Uint8ClampedArray(width * height * 4).fill(255) })),
+      putImageData: vi.fn(),
+    } as unknown as CanvasRenderingContext2D;
+    vi.stubGlobal('Image', FakeImage);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => context);
+    const ready = vi.fn();
+    const sheets = new FuturisticShipSheets(ready, new RetryWait(() => time));
+    /** Ten minutes of frames at 10 a second. */
+    for (let frame = 0; frame < 6000; frame++) {
+      time += 100;
+      sheets.request('comet');
+      if (frame < 200 || frame % 50 === 0) await new Promise((resolve) => { setTimeout(resolve, 0); });
+    }
+    const asked = FakeImage.instances.length;
+    expect(asked).toBeGreaterThan(20);
+    expect(asked).toBeLessThan(30);
+    broken = false;
+    // A change of design does not wait for the broken one.
+    sheets.request('hunter');
+    await vi.waitFor(() => { expect(sheets.get('hunter')).not.toBeNull(); });
+    expect(sheets.get('comet')).toBeNull();
+    expect(ready).toHaveBeenCalledTimes(1);
+    time += 30_000;
+    sheets.request('comet');
+    await vi.waitFor(() => { expect(sheets.get('comet')).not.toBeNull(); });
+    expect(ready).toHaveBeenCalledTimes(2);
   });
 
   it('configures the Shadow shield orientation independently of hull orientation', () => {
