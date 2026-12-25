@@ -10,6 +10,9 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { assetId } from '../../js/modules/render/asset-id.ts';
 import { AssetRegistry, assetRegistry } from '../../js/modules/render/asset-registry.ts';
+import type { ShipLook } from '../../js/modules/accounts/ship-look.ts';
+import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS, MODERN_SHIP_DESIGN_IDS } from '../../shared/ship-designs.ts';
+import { RetryWait } from '../../js/modules/core/retry-wait.ts';
 import { Effects } from '../../js/modules/render/effects.ts';
 import { Renderer } from '../../js/modules/render/renderer.ts';
 import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
@@ -155,8 +158,37 @@ describe('Futuristic sprite colour handling', () => {
   });
 });
 
+describe('art that did not load', () => {
+  it('is asked for again after a wait, and shown once it is there', async () => {
+    let broken = true;
+    let asked = 0;
+    class FlakyImage {
+      readonly naturalWidth = 10;
+      readonly naturalHeight = 10;
+      decoding = 'auto';
+      src = '';
+      decode(): Promise<void> {
+        asked += 1;
+        return broken ? Promise.reject(new DOMException('no connection', 'EncodingError')) : Promise.resolve();
+      }
+    }
+    vi.stubGlobal('Image', FlakyImage);
+    installCanvas();
+    let time = 0;
+    const sprites = new SpriteCache(new AssetRegistry({ 'design/base.svg': 'base-url' }, {}), new RetryWait(() => time));
+    await sprites.load('futuristic');
+    for (let frame = 0; frame < 100; frame++) expect(sprites.get('base', '#ff6b6b', 32)).toBeNull();
+    expect(asked).toBe(1);
+    broken = false;
+    time = 250;
+    expect(sprites.get('base', '#ff6b6b', 32)).toBeNull();
+    await vi.waitFor(() => { expect(sprites.get('base', '#ff6b6b', 32)).not.toBeNull(); });
+    expect(asked).toBe(2);
+  });
+});
+
 describe('style independence', () => {
-  it('renders the same world with every style and leaves the world as it was', async () => {
+  it('renders the same world with every style and ship design and leaves the world as it was', async () => {
     for (const style of VISUAL_STYLE_IDS) {
       const sprites = new SpriteCache(new AssetRegistry({}, {}));
       await sprites.load(style);
@@ -166,12 +198,16 @@ describe('style independence', () => {
       world.player.lives = 9;
       run(world, 12, botInput);
       const before = JSON.stringify({ player: world.player, enemies: world.enemies, bosses: world.bosses, rules: world.config.rules });
-      const renderer = new Renderer(byId('arena', HTMLCanvasElement), sprites, new Effects(), () => ({
-        hull: '#daa520',
-        decal: '#ffffff',
-        futuristicDesign: 'white', ...STANDARD_WEAPONS,
-      }));
-      for (let i = 0; i < 5; i++) renderer.render(world, 0.5, 1 / 60);
+      let look: ShipLook = { hull: '#daa520', decal: '#ffffff', futuristicDesign: 'white', ...STANDARD_WEAPONS };
+      const renderer = new Renderer(byId('arena', HTMLCanvasElement), sprites, new Effects(), () => look);
+      for (const futuristicDesign of CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS) {
+        look = { ...look, futuristicDesign };
+        renderer.render(world, 0.5, 1 / 60);
+      }
+      for (const modernDesign of MODERN_SHIP_DESIGN_IDS) {
+        look = { ...look, modernDesign };
+        renderer.render(world, 0.5, 1 / 60);
+      }
       renderer.dispose();
       const after = JSON.stringify({ player: world.player, enemies: world.enemies, bosses: world.bosses, rules: world.config.rules });
       expect(after, style).toBe(before);

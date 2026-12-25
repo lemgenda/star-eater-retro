@@ -55,7 +55,12 @@ const BEAM_CORES: Readonly<Record<BeamEffect, readonly (readonly [number, number
   'xmas-red': [[61, 66], [60, 68], [58, 70], [57, 73], [55, 73], [55, 74], [54, 75], [52, 78], [50, 80], [48, 83]],
 };
 
-/** Draws a beam at `size` 1 to 10 with its core as wide as the beam; false while its sheet is missing. */
+/** The rounded start of a beam reaches at least this far back, to the nose of the drawn ship (arena units). */
+const BEAM_START = 8;
+/** Length of one slice of that start, in arena units: short enough to look round. */
+const START_SLICE = 0.7;
+
+/** Draws a beam at `size` 1 to 10 with its core as wide as the beam and a round start behind its origin; false while its sheet is missing. */
 export function drawPlayerBeamArt(ctx: CanvasRenderingContext2D, sprites: Sprites, effect: BeamEffect, segment: BeamVisualSegment, size: number): boolean {
   const sheet = sprites.image(`player-beam-${effect}`);
   if (sheet === null) return false;
@@ -68,13 +73,31 @@ export function drawPlayerBeamArt(ctx: CanvasRenderingContext2D, sprites: Sprite
   ctx.globalAlpha *= segment.opacity ?? 1;
   ctx.translate(segment.from.x, segment.from.y);
   ctx.rotate(Math.atan2(segment.to.y - segment.from.y, segment.to.x - segment.from.x));
-  for (let x = 0; x < length; x += tile) {
-    const part = Math.min(1, (length - x) / tile);
+  const middle = (top + bottom + 1) / 2;
+  const start = Math.max(BEAM_START, segment.width / 2);
+  const slices = length > 0 ? Math.ceil(start / START_SLICE) : 0;
+  for (let i = slices; i > 0; i--) {
+    const step = start / slices;
+    const height = scale * Math.sqrt(1 - ((i - 0.5) / slices) ** 2);
+    // The first columns of the art mirrored, so that no seam shows where the beam begins.
     ctx.drawImage(
       sheet,
-      0, row * BEAM_ROW, sheet.naturalWidth * part, BEAM_ROW,
-      x, -((top + bottom + 1) / 2) * scale, tile * part, BEAM_ROW * scale,
+      ((i - 1) * step) / scale, row * BEAM_ROW, step / scale, BEAM_ROW,
+      -i * step, -middle * height, step, BEAM_ROW * height,
     );
+  }
+  for (let x = 0, mirrored = false; x < length; x += tile, mirrored = !mirrored) {
+    const part = Math.min(1, (length - x) / tile);
+    ctx.save();
+    ctx.translate(x, 0);
+    // The ends of the art do not match, so every second piece runs backwards.
+    if (mirrored) ctx.scale(-1, 1);
+    ctx.drawImage(
+      sheet,
+      mirrored ? sheet.naturalWidth * (1 - part) : 0, row * BEAM_ROW, sheet.naturalWidth * part, BEAM_ROW,
+      mirrored ? -tile * part : 0, -middle * scale, tile * part, BEAM_ROW * scale,
+    );
+    ctx.restore();
   }
   ctx.restore();
   return true;

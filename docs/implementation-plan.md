@@ -203,18 +203,20 @@ Automated tests exist for most of this; the look on screen is not checked.
 - [x] A thin line above the Thunder ship: a strip of the next row of its sheet.
       All six sheets were cut at even steps; they are now cut at their gaps, and
       each ship sits in the middle of its shield (owner, 2026-12-25; v0.76.3).
-- [ ] **A2, visibility and colour:** six ship parts in three styles, shown and
+- [x] **A2, visibility and colour:** six ship parts in three styles, shown and
       hidden, with hull colour, decal colour and engine glow.
-- [ ] **A3, loading:** permanent failure, end of the retries, change of design
+- [x] **A3, loading:** permanent failure, end of the retries, change of design
       while loading, and recovery, in the game and the sandbox.
-- [ ] **A4, weapon placement:** every mount, angle, size and offset against the
+- [x] **A4, weapon placement:** every mount, angle, size and offset against the
       drawn art, for all styles and Futuristic designs.
-- [ ] **A5, beam origin:** every rank and style, seen on screen.
-- [ ] **A6, rank 10 sweep:** seen in the game at several sizes and with reduced
+- [x] **A5, beam origin:** every rank and style, seen on screen.
+- [x] **A6, rank 10 sweep:** seen in the game at several sizes and with reduced
       motion.
-- [ ] Changing style or design leaves hitboxes, balance and score limits alone.
+- [x] Changing style or design leaves hitboxes, balance and score limits alone.
 
-**Done when** A2 to A6 each have a filled table of what was looked at.
+**Done when** A2 to A6 each have a filled table of what was looked at. The tables
+are in `docs/tracking/completion-report.md`, Section 2 (v0.76.4); only the crash
+is still open here.
 
 ### Phase 6. Visual review of the game
 

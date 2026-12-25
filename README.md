@@ -36,6 +36,43 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.76.4] - 2026-12-25
+
+#### Bug Fixes & Pathologies (v0.76.4)
+
+- **[PATHOLOGY-NEW] The Closing Sweep Left the Wing Tips**
+  - **Symptom**: at beam rank 10 the two beams swung out from behind the ship and
+    crossed there, in all three styles.
+  - **Root Cause**: the start of each beam was turned with the beam, not with the
+    ship.
+  - **Remediation**: `js/modules/weapons/nose-beam.ts` turns only the direction.
+    Hits and damage are as before, as the sweep hurts nothing. In the sandbox the
+    sweep now fades and hurts nothing either, as in the game.
+  - **Verification**: `tests/unit/nose-beam.test.ts`; pictures at four sizes and
+    with Reduce motion.
+- **[PATHOLOGY-NEW] Art That Failed to Load Was Asked for Too Often or Never**
+  - **Symptom**: without a connection the game asked for a Futuristic ship again
+    in every frame, while other art was never asked for again. A ship that loaded
+    during a pause stayed hidden until play went on.
+  - **Root Cause**: no wait between two tries of a ship, no second try for other
+    art, and no new frame after loading.
+  - **Remediation**: one rule for all of it, `js/modules/core/retry-wait.ts`: a
+    quarter of a second, then twice as long each time, up to 30 seconds. The ship
+    draws a frame when it is there.
+  - **Verification**: `tests/unit/retry-wait.test.ts`,
+    `tests/dom/futuristic-ship-sheets.test.ts`,
+    `tests/dom/presentation-styles.test.ts`, and a run with the picture blocked.
+- **[PATHOLOGY-NEW] Futuristic Beams Began in Front of the Ship**
+  - **Symptom**: a hard edge with a gap before the nose, and lines across a long
+    beam.
+  - **Root Cause**: the picture was cut at the mount, and its two ends do not
+    match where it repeats.
+  - **Remediation**: the beam has a round start that reaches the ship, and every
+    second piece runs backwards (`js/modules/render/player-fire-art.ts`). Reach
+    and width are unchanged.
+  - **Verification**: `tests/dom/player-fire.test.ts`; pictures of all six ships
+    and of all ten ranks.
+
 ### [v0.76.3] - 2026-12-25
 
 #### Bug Fixes & Pathologies (v0.76.3)

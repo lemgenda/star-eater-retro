@@ -55,7 +55,8 @@ function segment(
 ): BeamSegment {
   const p = world.player;
   const dir = fromAngle(angle);
-  const from = shipMountToArena(p.pos, angle, world.config.rules.player.size, mount);
+  // The emitter is bolted to the ship: only the beam turns away from the nose in the rear sweep.
+  const from = shipMountToArena(p.pos, p.facing, world.config.rules.player.size, mount);
   return {
     from,
     to: add(from, scale(dir, reach)),

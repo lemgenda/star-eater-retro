@@ -67,6 +67,11 @@ wing-tip emitters.
 
 `tests/unit/ship-layers.test.ts` checks this table against the code.
 
+The mounts are where shots and beams really start, the same in every style. The
+art of a Futuristic beam also has a round start behind its mount, which reaches
+the nose of the drawn ship. In the sweep of rank 10 the beams turn on the wing
+tips, which stay where they are.
+
 ## 3. Transform and Colour
 
 - **One transform:** every layer is drawn after one translate to the

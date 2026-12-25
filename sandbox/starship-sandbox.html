@@ -2109,7 +2109,9 @@ function loop(now) {
     const beam = beamNumbers(state);
     const reach = Math.min(beam.range, beam.reachSpeed * ship.beamTimer);
     const { width, dual: dualBeam } = beam;
-    const dps = beam.damagePerSecond * dt;
+    // As in the game, the sweep after the beam only looks like one: it fades and hurts nothing.
+    const opacity = ship.beamClosing ? 1 - ship.beamSweep / (100 * Math.PI / 180) : 1;
+    const dps = ship.beamClosing ? 0 : beam.damagePerSecond * dt;
     const mounts = dualBeam ? activeMountTable.modules.wingTipLasers : activeMountTable.modules.noseEmitter;
     sweepLook ??= Math.floor(Math.random() * weapons.beams.length);
     mounts.forEach((mount, index) => {
@@ -2162,7 +2164,7 @@ function loop(now) {
         ? pointAlongSegment(from, fullTo, firstDistance)
         : fullTo;
       if (firstDrone !== null) firstDrone.hp -= dps;
-      for (let i = enemyProjs.length - 1; i >= 0; i--) {
+      for (let i = ship.beamClosing ? -1 : enemyProjs.length - 1; i >= 0; i--) {
         const projectile = enemyProjs[i];
         if (distancePointToSegment({ x: projectile.x, y: projectile.y }, from, clippedTo) <= width * 0.5 + 3) {
           enemyProjs.splice(i, 1);
@@ -2170,7 +2172,7 @@ function loop(now) {
       }
       beamPreviewDebug.segments.push({ from: { ...from }, to: { ...clippedTo }, blocker: firstDrone !== null ? 'drone' : firstObstacle?.type ?? null });
       const beamLook = weapons.beams[((dualBeam ? 0 : sweepLook) + index) % weapons.beams.length];
-      const beamSegment = { from, to: clippedTo, width };
+      const beamSegment = { from, to: clippedTo, width, opacity };
       if (fireStyle === 'modern') beamStrokes.push(...playerBeamStrokes(beamSegment, beamLook.colour));
       else if (fireStyle !== 'futuristic' || !drawPlayerBeamArt(ctx, fireSprites, beamLook.effect, beamSegment, state.beamDmg)) {
         drawSharedBeamSegment(ctx, beamSegment, beamLook.colour, fireStyle);

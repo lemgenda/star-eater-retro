@@ -5,6 +5,9 @@
  */
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
+import { detach } from '../core/detach.ts';
+import { errorContext, logger } from '../core/logger.ts';
+import { RetryWait } from '../core/retry-wait.ts';
 import { drawSheetCell, SHEET_COLUMNS, sheetRowCuts, type SheetGrid } from './ship-sheet-rows.ts';
 
 const FILES = import.meta.glob<string>(['../../../assets/images/styles/futuristic/ships/player/*.webp', '../../../assets/images/styles/futuristic/ships/xmas/*.webp'], { query: '?url', import: 'default', eager: true });
@@ -86,6 +89,32 @@ async function processSheet(name: string, keyThreshold: number): Promise<Process
 export class FuturisticShipSheets {
   readonly #loaded = new Map<string, ProcessedSheet>();
   readonly #pending = new Map<string, Promise<ProcessedSheet>>();
+  readonly #ready: () => void;
+  readonly #retry: RetryWait;
+
+  /** `ready` is called when a requested sheet has loaded, so a paused game shows it too. */
+  constructor(ready: () => void = () => undefined, retry: RetryWait = new RetryWait()) {
+    this.#ready = ready;
+    this.#retry = retry;
+  }
+
+  /** Starts loading a sheet unless it is there, on its way or waiting after a failure. Safe to call each frame. */
+  request(design: FuturisticShipDesign): void {
+    if (this.#loaded.has(design) || this.#pending.has(design) || !this.#retry.ready(design)) return;
+    detach(this.#requested(design), 'ship.futuristicSheetRejected');
+  }
+
+  async #requested(design: FuturisticShipDesign): Promise<void> {
+    try {
+      await this.load(design);
+      this.#retry.succeeded(design);
+      this.#ready();
+    } catch (error) {
+      if (!(error instanceof Error)) throw error;
+      this.#retry.failed(design);
+      logger.warning('ship.futuristicSheetLoadFailed', { design, ...errorContext(error) });
+    }
+  }
 
   async load(design: FuturisticShipDesign): Promise<void> {
     await this.#sheet(design);
