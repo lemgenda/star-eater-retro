@@ -36,6 +36,25 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.76.3] - 2026-12-25
+
+#### Bug Fixes & Pathologies (v0.76.3)
+
+- **[PATHOLOGY-NEW] Futuristic Ships Sat Too Far Back in Their Shield**
+  - **Symptom**: a thin line at the nose of the ship, plainest on Shadow and
+    Thunder, and the hull 9 to 18 % of its size off its centre. The Comet jumped
+    between upgrade levels, and the ion core of Santa was misplaced at levels 8
+    to 10.
+  - **Root Cause**: the six rows of a ship sheet are not evenly spaced, but were
+    cut at even steps. The hull took a strip of the shield along, which also
+    counted when its centre was measured.
+  - **Remediation**: each row is cut at the empty gap next to its even place, and
+    its centre is measured from that cut. The game and the sandbox use the same
+    code, `js/modules/render/ship-sheet-rows.ts`. The owner chose the new look.
+  - **Verification**: `tests/unit/ship-sheet-rows.test.ts`,
+    `tests/dom/futuristic-ship-sheets.test.ts`, and pictures of all six ships at
+    eight levels.
+
 ### [v0.76.2] - 2026-12-25
 
 #### Features & Architecture (v0.76.2)
