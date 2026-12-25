@@ -17,4 +17,11 @@ Options -Indexes
     Header always set Pragma "no-cache"
     Header always set Expires "0"
   </FilesMatch>
+
+  # Sounds and music carry a hash in their name, so a changed sound is a new
+  # file. The site keeps them for an hour only; keep them as long as the pictures.
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(m4a|mp3|opus)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+    Header unset Expires
+  </FilesMatch>
 </IfModule>
