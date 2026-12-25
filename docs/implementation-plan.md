@@ -288,6 +288,10 @@ Look:
       Modern as pixel art in Retro (design approved 2026-12-25, v0.74.0).
 - [ ] The owner accepts the hangars of Modern and Retro and the Retro ships.
 - [ ] Try the hangars on a real phone.
+- [x] The player's ship and the enemies are 50 % bigger in every style, and the
+      Futuristic background is shown at 44 % instead of 12 %, asked for by the
+      owner from pictures of an Android phone (v0.75.0).
+- [ ] The owner accepts the bigger ships and the brighter background on the phone.
 - [ ] Origin of the hangar images and films supplied on 2026-12-25.
 
 Game rules:

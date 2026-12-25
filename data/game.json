@@ -10,7 +10,7 @@
     "wallBounce": 0.35
   },
   "player": {
-    "size": 48,
+    "size": 72,
     "hurtRadius": 16,
     "pickupRadius": 28,
     "maxSpeed": 300,
@@ -116,7 +116,7 @@
     "shield": {
       "base": { "duration": 10, "cooldown": 30, "freeze": 2 },
       "extended": { "duration": 15, "cooldown": 25, "freeze": 3 },
-      "radius": 36,
+      "radius": 54,
       "knockback": 140,
       "bossKnockback": 100
     },

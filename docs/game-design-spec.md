@@ -209,7 +209,7 @@ Survival Mode.
 
 | Property         | Value                                        |
 | ---------------- | -------------------------------------------- |
-| Sprite           | `player-avatar.svg`, 48 px, goldenrod        |
+| Size             | 72 px (48 px before v0.75.0)                 |
 | Hurtbox          | Circle, radius 16 px                         |
 | Pickup radius    | Circle, radius 28 px                         |
 | Max speed        | 300 px/s, diagonals normalised               |
@@ -218,7 +218,7 @@ Survival Mode.
 | Facing           | Rotates toward velocity, 0.2 smoothing       |
 | Thrust particles | While moving, 0.3 chance per tick, 0.3-0.5 s |
 
-The hurtbox is smaller than the sprite and the pickup radius is larger. This
+The hurtbox is much smaller than the ship and the pickup radius is larger. This
 is deliberate arcade fairness: near misses feel good, near pickups count.
 
 ### 5.2 Controls
@@ -537,10 +537,10 @@ hit removes 10 HP, so 10, 20 and 30 HP mean one, two and three hits.
 
 | Variant | Lv    | HP  | Spd | Size | Pts | Move               | Aim       |
 | ------- | ----- | --- | --- | ---- | --- | ------------------ | --------- |
-| Teal    | 1-3   | 10  | 90  | 30   | 10  | wander             | current   |
-| Silver  | 4-6   | 20  | 80  | 32   | 12  | alternatingPursuit | lead      |
-| Blue    | 7-10  | 10  | 120 | 30   | 15  | pressurePursuit    | intercept |
-| Pink    | 11-14 | 10  | 140 | 30   | 18  | flank              | intBiased |
+| Teal    | 1-3   | 10  | 90  | 45   | 10  | wander             | current   |
+| Silver  | 4-6   | 20  | 80  | 48   | 12  | alternatingPursuit | lead      |
+| Blue    | 7-10  | 10  | 120 | 45   | 15  | pressurePursuit    | intercept |
+| Pink    | 11-14 | 10  | 140 | 45   | 18  | flank              | intBiased |
 
 | Variant | Windup | Charge spd | Distance | Steer   | Cooldown |
 | ------- | ------ | ---------- | -------- | ------- | -------- |
@@ -556,10 +556,10 @@ line along the charge direction.
 
 | Variant | Lv    | HP  | Spd | Size | Pts | Move        | Aim       |
 | ------- | ----- | --- | --- | ---- | --- | ----------- | --------- |
-| Teal    | 16-18 | 10  | 90  | 30   | 25  | strafe      | current   |
-| Silver  | 19-21 | 20  | 75  | 32   | 28  | orbit       | lead      |
-| Blue    | 22-25 | 10  | 110 | 30   | 32  | figureEight | intercept |
-| Pink    | 26-29 | 10  | 130 | 30   | 35  | flank       | intBiased |
+| Teal    | 16-18 | 10  | 90  | 45   | 25  | strafe      | current   |
+| Silver  | 19-21 | 20  | 75  | 48   | 28  | orbit       | lead      |
+| Blue    | 22-25 | 10  | 110 | 45   | 32  | figureEight | intercept |
+| Pink    | 26-29 | 10  | 130 | 45   | 35  | flank       | intBiased |
 
 | Variant | Band (px) | Shots | Spread | Proj spd | Windup | Cooldown |
 | ------- | --------- | ----- | ------ | -------- | ------ | -------- |
@@ -574,10 +574,10 @@ Projectile: `projectile-burst.svg`, radius 8 px, range 800 px.
 
 | Variant | Lv    | HP  | Spd | Size | Pts | Move              | Aim       |
 | ------- | ----- | --- | --- | ---- | --- | ----------------- | --------- |
-| Teal    | 31-33 | 10  | 70  | 30   | 40  | strafe            | current   |
-| Silver  | 34-36 | 20  | 60  | 32   | 45  | blindSpot         | lead      |
-| Blue    | 37-40 | 10  | 90  | 30   | 50  | interceptPosition | intercept |
-| Pink    | 41-44 | 10  | 110 | 30   | 55  | flank             | intBiased |
+| Teal    | 31-33 | 10  | 70  | 45   | 40  | strafe            | current   |
+| Silver  | 34-36 | 20  | 60  | 48   | 45  | blindSpot         | lead      |
+| Blue    | 37-40 | 10  | 90  | 45   | 50  | interceptPosition | intercept |
+| Pink    | 41-44 | 10  | 110 | 45   | 55  | flank             | intBiased |
 
 | Variant | Band (px) | Telegraph | Active | Sweep  | Track  | Cooldown |
 | ------- | --------- | --------- | ------ | ------ | ------ | -------- |
@@ -594,10 +594,10 @@ others track the player at the listed angular speed (Section 15, F3).
 
 | Variant | Lv    | HP  | Spd | Size | Pts | Move              | Burst % |
 | ------- | ----- | --- | --- | ---- | --- | ----------------- | ------- |
-| Teal    | 46-48 | 20  | 50  | 35   | 60  | pressurePursuit   | 70      |
-| Silver  | 49-51 | 30  | 40  | 37   | 65  | blindSpot         | 60      |
-| Blue    | 52-55 | 20  | 65  | 35   | 70  | interceptPosition | 40      |
-| Pink    | 56-59 | 20  | 90  | 35   | 75  | flank             | 30      |
+| Teal    | 46-48 | 20  | 50  | 53   | 60  | pressurePursuit   | 70      |
+| Silver  | 49-51 | 30  | 40  | 56   | 65  | blindSpot         | 60      |
+| Blue    | 52-55 | 20  | 65  | 53   | 70  | interceptPosition | 40      |
+| Pink    | 56-59 | 20  | 90  | 53   | 75  | flank             | 30      |
 
 A Destroyer uses the burst and beam parameters of the Shooter and Beam
 Shooter of the same variant, with one shared cooldown: Teal 3.6 s, Silver
@@ -1396,9 +1396,9 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
   left, top-down camera, white-hot emissive accents the gameplay colour
   tints) and a 1.5 MiB budget, loaded only for Ace players who show
   it; the Exo 2 font, near-square panels with a cyan edge glow, and the
-  starfield dimmed to 40 % so no background detail reaches projectile
-  brightness. The ship mount table now fits the hull design all styles
-  draw.
+  starfield dimmed (to 44 % since v0.75.0) so no background detail
+  reaches projectile brightness. The ship mount table now fits the hull design
+  all styles draw.
 - Built in v0.61.0, Futuristic 3D (owner, 2026-12-24): the campaign HUD shows
   images and numbers without words, which stay for screen readers. The best
   score is a gold star and a number on its plate. The first row has the icon of

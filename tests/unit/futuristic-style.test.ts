@@ -90,17 +90,27 @@ describe('Futuristic enemy avatar orientation', () => {
 
 describe('combat readability in Futuristic', () => {
   const starfield = read('css', 'components', 'starfield.css');
-  const twinkle = Math.max(...[...starfield.matchAll(/brightness\(([\d.]+)\)/gu)].map((m) => Number(m[1])));
-  const cap = Number(/body\[data-style="futuristic"\] \.starfield \{\s*filter: brightness\(([\d.]+)\)/u.exec(read('css', 'components', 'style-futuristic.css'))?.[1]);
-  const brightestStar = luminance(grey(Math.min(1, twinkle) * cap));
+  const light = (part: string): number => {
+    const rule = new RegExp(`\\n\\.futuristic-tile-${part} \\{([^}]*)\\}`, 'u').exec(starfield)?.[1] ?? '';
+    return Number(/brightness\(([\d.]+)\)/u.exec(rule)?.[1]) * Number(/opacity: ([\d.]+)/u.exec(rule)?.[1] ?? 1);
+  };
+  const lights = ['base', 'stars', 'gas', 'galaxy', 'object'].map(light);
 
-  it('dims the starfield so its whitest star at full twinkle stays below every projectile', () => {
-    expect(twinkle).toBeGreaterThanOrEqual(1);
-    expect(cap).toBeGreaterThan(0);
-    for (const [kind, colour] of Object.entries(PROJECTILE_COLORS)) {
-      expect(luminance(colour), kind).toBeGreaterThan(brightestStar);
-      expect(contrast(luminance(colour), brightestStar), kind).toBeGreaterThanOrEqual(1.5);
+  it('dims every background picture so its whitest pixel stays below every projectile', () => {
+    // One dimming only: a second one over the whole starfield made the pictures nearly black.
+    expect(read('css', 'components', 'style-futuristic.css')).not.toContain('brightness(');
+    for (const cap of lights) {
+      expect(cap).toBeGreaterThan(0);
+      for (const [kind, colour] of Object.entries(PROJECTILE_COLORS)) {
+        const picture = luminance(grey(cap));
+        expect(luminance(colour), kind).toBeGreaterThan(picture);
+        expect(contrast(luminance(colour), picture), kind).toBeGreaterThanOrEqual(1.5);
+      }
     }
+  });
+
+  it('keeps the still background pictures bright enough to be seen on a phone', () => {
+    expect(light('base')).toBeGreaterThanOrEqual(0.4);
   });
 
   it('keeps every projectile at 3:1 or more against the arena background', () => {

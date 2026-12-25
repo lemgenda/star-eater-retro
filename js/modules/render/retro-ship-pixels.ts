@@ -5,7 +5,7 @@
  */
 
 /** Pixels along each side of the ship's picture. */
-const RETRO_SHIP_PIXELS = 44;
+export const RETRO_SHIP_PIXELS = 66;
 /** Samples along each side of one pixel. */
 const SAMPLES = 8;
 const INK = 0x05060f;

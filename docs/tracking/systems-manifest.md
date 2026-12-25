@@ -338,8 +338,8 @@ is frozen. Spec Section 17 is the feedback map.
 Built in v0.50.0: the Futuristic 3D style. Art direction and budget in
 `docs/assets/futuristic-art-direction.md`; the page theme
 (`css/components/style-futuristic.css`): Exo 2, near-square panels with
-a cyan edge glow, and the starfield dimmed to 40 %. The mount table is
-refitted to the hull design every style draws
+a cyan edge glow, and a dimmed starfield (to 44 % since v0.75.0). The
+mount table is refitted to the hull design every style draws
 (`js/modules/render/ship-mounts.ts`). The browser gate checks every
 dialog in Futuristic too. Briefs F-1 to F-6 for the art a 3D package
 must make.

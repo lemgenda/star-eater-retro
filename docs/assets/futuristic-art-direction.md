@@ -75,10 +75,10 @@ mount point lies on the hull.
 - **Projectiles stand out.** Every enemy projectile colour keeps 3:1 or
   more against the arena background.
 - **No background detail at projectile brightness.** The Futuristic
-  theme dims the starfield to 40 % (`css/components/style-futuristic.css`),
-  so the whitest star at its brightest twinkle stays at least 1.5:1
-  darker than the dimmest projectile. The present
-  background and projectile images have not been measured against this rule.
+  style shows the still pictures at 44 % and the moving layers at 24 % or
+  less (`css/components/starfield.css`), so the whitest pixel of a picture
+  stays at least 1.5:1 darker than the dimmest projectile. Until v0.75.0 a
+  second dimming to 40 % made the pictures nearly black on a phone.
 - **Glows do not hide hits.** Bloom stays inside the sprite canvas and
   under 85 % opacity, so a projectile over a ship is still seen. New
   effect sheets need this check before use.
