@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-25). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**745 files · 33808.5 KiB total.**
+**745 files · 33809.8 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -198,7 +198,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-25). This catalogue is a 
 
 ## Collectibles
 
-73 files · 568.4 KiB.
+73 files · 6040.8 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -621,7 +621,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-25). This catalogue is a 
 
 ## Menus and Modals
 
-73 files · 6039.5 KiB.
+73 files · 6040.8 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -678,7 +678,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-25). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hangar/emblem-shadow.webp` | 88 × 84 | 1.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hangar/emblem-striker.webp` | 88 × 84 | 1.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hangar/emblem-thunder.webp` | 88 × 84 | 1.4 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hangar/frame.webp` | 1344 × 639 | 44.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hangar/frame.webp` | 1344 × 639 | 45.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hangar/parts-comet.webp` | 444 × 74 | 4.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hangar/parts-hunter.webp` | 444 × 74 | 4.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hangar/parts-santa.webp` | 444 × 74 | 4.9 KiB | Not recorded | active | needs-licence |

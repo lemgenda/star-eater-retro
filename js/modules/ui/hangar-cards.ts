@@ -49,8 +49,6 @@ const COMPONENT_TEXT: Readonly<Record<ComponentId, (value: number) => string>> =
   energyCell: (value) => formatNumber(value),
 };
 
-const NOTHING = '-';
-
 const progress = (uses: number, goal: number): string => `${formatNumber(Math.min(uses, goal))} / ${formatNumber(goal)}`;
 const percentOf = (uses: number, goal: number): number => Math.floor(Math.min(1, uses / goal) * 100);
 const badgeState = (earned: boolean): string => t(earned ? 'hangar.earned' : 'hangar.locked');
@@ -64,12 +62,12 @@ function trackCard(config: GameConfig, profile: HangarSnapshot, ref: MasteryTrac
     title: dataLabel(`hangar.stat.${stat}`),
     percent: Math.floor(masteryFraction(track, uses, 1) * 100),
     rows: [
-      { label: t('hangar.campaign'), value: ref.inCampaign ? statText(stat, track.start) : NOTHING },
-      { label: t('hangar.endless'), value: statText(stat, masteryValue(track, uses, masteryExponent)) },
-      { label: t('hangar.rank'), value: `${masteryRank(track, uses, masteryRanks).toString()} / ${masteryRanks.toString()}` },
+      ...(ref.inCampaign ? [{ label: t('hangar.campaign'), value: statText(stat, track.start) }] : []),
+      { label: t('bay.now'), value: statText(stat, masteryValue(track, uses, masteryExponent)) },
       { label: t('hangar.best'), value: statText(stat, track.best) },
+      { label: t('hangar.rank'), value: `${masteryRank(track, uses, masteryRanks).toString()} / ${masteryRanks.toString()}` },
       { label: t('hangar.progress'), value: progress(uses, track.milestone) },
-      { label: t('hangar.badge'), value: track.badge === undefined ? NOTHING : `${track.badge}: ${badgeState(earned)}`, earned },
+      ...(track.badge === undefined ? [] : [{ label: track.badge, value: badgeState(earned), earned }]),
     ],
   };
 }
@@ -100,9 +98,8 @@ function componentCard(config: GameConfig, levels: ComponentLevels, id: Componen
     title: t(`component.${id}`),
     percent: percentOf(level, def.steps),
     rows: [
-      // Components are collected in Survival only; the campaign ship has none.
-      { label: t('hangar.campaign'), value: NOTHING },
-      { label: t('hangar.endless'), value: text(valueAt(def, level)) },
+      // Components are collected in Survival only, so there is no campaign value.
+      { label: t('bay.now'), value: text(valueAt(def, level)) },
       { label: t('bay.level'), value: `${level.toString()} / ${def.steps.toString()}` },
       { label: t('hangar.best'), value: text(valueAt(def, def.steps)) },
     ],

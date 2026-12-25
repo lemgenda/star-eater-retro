@@ -1,8 +1,10 @@
 /**
  * Where the mark and the information bubble of the Futuristic hangar go. The
- * film covers its window; where the window is narrower than the film, the film
- * moves sideways so that the part and its bubble both have room. In the upright
- * layout the bubble stands below the window and only its pointer moves.
+ * ships stand in the middle of the film, so the bubble keeps to the side of the
+ * window that is nearer to the part, and a line joins the two. The film covers
+ * its window; where the window is narrower than the film, the film moves away
+ * from the bubble. In the upright layout the bubble stands below the window and
+ * a pointer takes the place of the line.
  */
 import { FILM } from './hangar-ships.ts';
 
@@ -10,18 +12,23 @@ interface BubbleParts {
   readonly frame: HTMLElement;
   readonly bubble: HTMLElement;
   readonly mark: HTMLElement;
+  /** The left ship arrow; the right one is its mirror image. */
+  readonly arrow: HTMLElement;
 }
 
-/** Room between the mark and the edge of the window it moves to, and between the mark and the bubble. */
-const EDGE = 60;
-const GAP = 24;
+/** The middle of the ships in the film: a part left of it has its bubble at the left edge. */
+const SHIP_MIDDLE = 500;
+/** Room around the bubble. */
+const MARGIN = 4;
+/** The ring of the mark and a little air: the bubble must not cover this. */
+const RING = 16;
 /** The pointer stays off the corners of the bubble. */
 const CORNER = 40;
 
 const clamp = (value: number, low: number, high: number): number => Math.max(low, Math.min(high, value));
 const px = (value: number): string => `${Math.round(value).toString()}px`;
 
-export function placeBubble({ frame, bubble, mark }: BubbleParts, at: readonly [x: number, y: number, ...rest: number[]] | null): void {
+export function placeBubble({ frame, bubble, mark, arrow }: BubbleParts, at: readonly [x: number, y: number, ...rest: number[]] | null): void {
   const width = frame.clientWidth;
   const height = frame.clientHeight;
   const filmHeight = Math.max(height, (width * FILM.height) / FILM.width);
@@ -35,23 +42,37 @@ export function placeBubble({ frame, bubble, mark }: BubbleParts, at: readonly [
     return;
   }
   const scale = filmWidth / FILM.width;
-  // A part on the left half has its bubble on the right, and the other way round.
-  const right = at[0] < FILM.width / 2;
-  const left = clamp((right ? EDGE : width - EDGE) - at[0] * scale, slack, 0);
-  frame.style.setProperty('--film-left', px(left));
-  const x = left + at[0] * scale;
+  const below = getComputedStyle(bubble).position !== 'absolute';
+  // The arrows stand halfway up the window, or on phones in its lower corners.
+  const low = arrow.offsetTop > height / 2;
+  const inset = low ? MARGIN : Math.max(0, arrow.offsetLeft + arrow.offsetWidth) + MARGIN;
+  const floor = low ? arrow.offsetTop : height;
+  const place = (onLeft: boolean): { left: number; x: number; bubbleLeft: number } => {
+    const left = onLeft ? 0 : slack;
+    return { left, x: left + at[0] * scale, bubbleLeft: onLeft ? inset : width - inset - bubble.offsetWidth };
+  };
+  /** Whether the part is in the window and beside the bubble. */
+  const clear = ({ x, bubbleLeft }: { x: number; bubbleLeft: number }): boolean =>
+    x > RING && x < width - RING && (x < bubbleLeft - RING || x > bubbleLeft + bubble.offsetWidth + RING);
+  const near = at[0] < SHIP_MIDDLE;
+  const nearer = place(near);
+  const farther = place(!near);
+  const { left, x, bubbleLeft } = !below && !clear(nearer) && clear(farther) ? farther : nearer;
   const y = top + at[1] * scale;
+  frame.style.setProperty('--film-left', px(left));
   mark.style.setProperty('--mark-x', px(x));
   mark.style.setProperty('--mark-y', px(y));
-  if (getComputedStyle(bubble).position !== 'absolute') {
+  if (below) {
+    mark.style.setProperty('--line', '0px');
     bubble.style.setProperty('--pointer-x', px(clamp(x, CORNER, width - CORNER)));
     return;
   }
-  bubble.dataset['side'] = right ? 'right' : 'left';
-  const foot = Number.parseFloat(getComputedStyle(bubble).getPropertyValue('--foot')) || 0;
-  const bubbleLeft = clamp(right ? x + GAP : x - GAP - bubble.offsetWidth, 0, Math.max(0, width - bubble.offsetWidth));
-  const bubbleTop = clamp(y - bubble.offsetHeight / 2, 0, Math.max(0, height - bubble.offsetHeight - foot));
+  const bubbleTop = clamp(y - bubble.offsetHeight / 2, MARGIN, Math.max(MARGIN, floor - bubble.offsetHeight - MARGIN));
   bubble.style.setProperty('--bubble-x', px(frame.offsetLeft + bubbleLeft));
   bubble.style.setProperty('--bubble-y', px(frame.offsetTop + bubbleTop));
-  bubble.style.setProperty('--pointer-y', px(clamp(y - bubbleTop, CORNER, Math.max(CORNER, bubble.offsetHeight - CORNER))));
+  // The line runs from the mark to the middle of the bubble, which covers its end.
+  const across = bubbleLeft + bubble.offsetWidth / 2 - x;
+  const down = bubbleTop + bubble.offsetHeight / 2 - y;
+  mark.style.setProperty('--line', px(Math.hypot(across, down)));
+  mark.style.setProperty('--turn', `${Math.atan2(down, across).toFixed(3)}rad`);
 }

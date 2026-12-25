@@ -622,6 +622,7 @@ export const stringsHr = {
   'bay.part.ion': 'Ionska jezgra',
   'bay.part.ionShort': 'Jezgra',
   'bay.level': 'Razina',
+  'bay.now': 'Sada',
   'bay.unlocksAt': 'Otključava se',
   'bay.status': 'Stanje',
   'bay.santa.name': 'Djedove saonice',

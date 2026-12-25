@@ -51,8 +51,8 @@ describe('hangar cards', () => {
 
   it('reads the hull and armour from the components of the run, which the campaign does not have', () => {
     const card = find(cards('hull', defaultProfile(), { ...noComponents(), structuralIntegrity: 10 }), t('component.structuralIntegrity'));
-    expect(value(card, 'Campaign')).toBe('-');
-    expect(value(card, 'Survival now')).toBe('1,000 HP');
+    expect(value(card, 'Campaign')).toBeUndefined();
+    expect(value(card, 'Now')).toBe('1,000 HP');
     expect(value(card, 'Level')).toBe('10 / 10');
     expect(card.percent).toBe(100);
   });
