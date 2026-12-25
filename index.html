@@ -27,7 +27,7 @@
     <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-D4m5gvD4.webp">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-CrJMkekO.js"></script>
+    <script type="module" crossorigin src="./js/main-B3SwLJl5.js"></script>
     <link rel="stylesheet" crossorigin href="./css/main-_KWI-OXk.css">
   </head>
   <body>
@@ -449,7 +449,6 @@
         <form class="auth-form" id="hangar-form" hidden>
           <h3 data-i18n="ship.heading">Ship appearance</h3>
           <span class="ship-preview" id="ship-preview" aria-hidden="true"><span class="ship-preview-hull"></span><span class="ship-preview-decal"></span></span>
-          <p class="field" id="ship-futuristic-design-field"><label for="ship-futuristic-design" data-i18n="ship.design">Ship design</label> <select id="ship-futuristic-design" name="futuristicDesign" autocomplete="off"><option value="comet" data-i18n="ship.design.comet">Blue and orange</option><option value="hunter" data-i18n="ship.design.hunter">White and gunmetal</option><option value="shadow" data-i18n="ship.design.shadow">Black and gold</option><option value="striker" data-i18n="ship.design.striker">Cherry red and chrome</option><option value="thunder" data-i18n="ship.design.thunder">Thunder</option><option value="santa" data-i18n="ship.design.santa">Santa (Dec 15 – Jan 15)</option></select></p>
           <p class="field" id="ship-modern-design-field"><label for="ship-modern-design" data-i18n="ship.design">Ship design</label> <select id="ship-modern-design" name="modernDesign" autocomplete="off"><option value="starfighter" data-i18n="ship.design.starfighter">Starfighter</option><option value="battlestar" data-i18n="ship.design.battlestar">Battle Star</option><option value="scout" data-i18n="ship.design.scout">Scout</option><option value="interceptor" data-i18n="ship.design.interceptor">Interceptor</option><option value="santa" data-i18n="ship.design.santa">Santa (Dec 15 – Jan 15)</option></select></p>
           <div id="ship-colours">
             <p class="field ship-wheel" id="ship-base-field"><label for="ship-base" data-i18n="ship.base">Hull colour</label> <input id="ship-base" type="color" value="#dcc300" autocomplete="off"></p>
@@ -464,12 +463,6 @@
             <p class="field ship-wheel" id="ship-fire-ion-field"><label for="ship-fire-ion" data-i18n="ship.weapon.ion">Ion Pulse</label> <input id="ship-fire-ion" type="color" value="#dcc300" autocomplete="off"></p>
             <p class="note" id="ship-fire-note" role="status"></p>
           </div>
-          <div id="ship-weapon-effects">
-            <h3 data-i18n="ship.weaponEffects">Weapon effects</h3>
-            <fieldset class="ship-effects" id="ship-effect-blaster-field"><legend data-i18n="ship.weapon.blaster">StarBlaster</legend><div class="effect-choices" id="ship-effect-blaster"></div></fieldset>
-            <fieldset class="ship-effects" id="ship-effect-beam-field"><legend data-i18n="ship.weapon.beam">Nose Beam and wing beams</legend><div class="effect-choices" id="ship-effect-beam"></div></fieldset>
-            <fieldset class="ship-effects" id="ship-effect-ion-field"><legend data-i18n="ship.weapon.ion">Ion Pulse</legend><div class="effect-choices" id="ship-effect-ion"></div></fieldset>
-          </div>
           <p class="note" id="ship-santa-note" data-i18n="ship.santaNote" hidden>The Santa ship has its own weapons. They cannot be changed.</p>
           <p class="form-error" id="hangar-error" role="alert"></p>
           <div class="modal-actions">
@@ -482,6 +475,53 @@
         <div id="hangar-tables"></div>
       </div>
       <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
+    </dialog>
+
+    <dialog id="dlg-bay" class="hangar-bay" aria-labelledby="bay-title">
+      <div class="bay-turn">
+        <svg class="bay-turn-picture" viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="8" width="34" height="60" rx="5" opacity=".45"/><rect x="34" y="58" width="60" height="34" rx="5"/><path d="M58 20q20 2 22 24m-8-8 8 9 8-9"/></svg>
+        <p data-i18n="bay.turn">Turn your phone sideways to open the hangar.</p>
+        <button type="button" class="button" id="bay-stay" data-i18n="bay.stay">Stay upright</button>
+        <button type="button" class="button" id="bay-turn-close" data-i18n="settings.close">Close</button>
+      </div>
+      <div class="bay-stage">
+        <h2 class="bay-title" id="bay-title" data-i18n="bay.heading">Pimp your Ride</h2>
+        <div class="bay-window" id="bay-window">
+          <div class="bay-film" id="bay-film"></div>
+          <button type="button" class="bay-hold" id="bay-hold" aria-label="Pause the ship"></button>
+          <button type="button" class="bay-arrow bay-arrow-left" id="bay-previous" aria-label="Previous ship" data-i18n-label="bay.previousShip"></button>
+          <button type="button" class="bay-arrow bay-arrow-right" id="bay-next" aria-label="Next ship" data-i18n-label="bay.nextShip"></button>
+          <span class="bay-mark" id="bay-mark" hidden></span>
+        </div>
+        <div class="bay-bubble" id="bay-bubble" hidden>
+          <div class="bay-card-head">
+            <button type="button" class="bay-card-turn" id="bay-card-previous" aria-label="Previous card" data-i18n-label="bay.previousCard">&lsaquo;</button>
+            <p class="bay-card-heading" aria-live="polite"><strong id="bay-card-part"></strong> <span id="bay-card-title"></span></p>
+            <button type="button" class="bay-card-turn" id="bay-card-next" aria-label="Next card" data-i18n-label="bay.nextCard">&rsaquo;</button>
+          </div>
+          <dl class="bay-card-rows" id="bay-card-rows"></dl>
+          <div class="bay-card-meter" id="bay-card-meter"></div>
+        </div>
+        <div class="bay-panel">
+          <h3 class="bay-name"><span class="bay-emblem" aria-hidden="true"></span><span id="bay-ship-name">Hunter</span> <span class="bay-in-use" id="bay-in-use"></span></h3>
+          <div class="bay-parts" role="group" aria-label="Ship parts" data-i18n-label="bay.parts">
+            <button type="button" class="bay-part" id="bay-part-hull" aria-pressed="false"><span class="bay-part-picture" aria-hidden="true"></span><span class="bay-part-name" data-i18n="bay.part.hull">Hull</span></button>
+            <button type="button" class="bay-part" id="bay-part-shield" aria-pressed="false"><span class="bay-part-picture" aria-hidden="true"></span><span class="bay-part-name" data-i18n="bay.part.shield">Shield</span></button>
+            <button type="button" class="bay-part" id="bay-part-engines" aria-pressed="false"><span class="bay-part-picture" aria-hidden="true"></span><span class="bay-part-name" data-i18n="bay.part.engines">Engines</span></button>
+            <button type="button" class="bay-part" id="bay-part-blasters" aria-pressed="false"><span class="bay-part-picture" aria-hidden="true"></span><span class="bay-part-name" data-i18n="bay.part.blasters">Blasters</span></button>
+            <button type="button" class="bay-part" id="bay-part-lasers" aria-pressed="false"><span class="bay-part-picture" aria-hidden="true"></span><span class="bay-part-name" data-i18n="bay.part.lasers">Lasers</span></button>
+            <button type="button" class="bay-part" id="bay-part-ion" aria-pressed="false"><span class="bay-part-picture" aria-hidden="true"></span><span class="bay-part-name bay-name-long" data-i18n="bay.part.ion">Ion Core</span><span class="bay-part-name bay-name-short" data-i18n="bay.part.ionShort">Ion Core</span></button>
+          </div>
+          <div class="bay-effects" role="group" aria-label="Weapon effects" data-i18n-label="bay.effects">
+            <p class="bay-effect"><label for="bay-effect-blaster" data-i18n="bay.part.blasters">Blasters</label> <select id="bay-effect-blaster" autocomplete="off"></select> <span class="effect-picture effect-picture-shot" id="bay-picture-blaster" aria-hidden="true"></span></p>
+            <p class="bay-effect"><label for="bay-effect-beam" data-i18n="bay.part.lasers">Lasers</label> <select id="bay-effect-beam" autocomplete="off"></select> <span class="effect-picture effect-picture-beam" id="bay-picture-beam" aria-hidden="true"></span></p>
+            <p class="bay-effect"><label for="bay-effect-ion" data-i18n="bay.part.ion">Ion Core</label> <select id="bay-effect-ion" autocomplete="off"></select> <span class="effect-picture effect-picture-burst" id="bay-picture-ion" aria-hidden="true"></span></p>
+          </div>
+          <button type="button" class="bay-select" id="bay-select" data-i18n="bay.select">Select this configuration</button>
+          <p class="bay-message" id="bay-message" role="status"></p>
+        </div>
+        <button type="button" class="bay-close" id="bay-close" aria-label="Close" data-i18n-label="settings.close"></button>
+      </div>
     </dialog>
 
     <dialog id="dlg-signup" class="modal" aria-labelledby="signup-title">
