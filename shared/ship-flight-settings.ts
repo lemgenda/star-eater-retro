@@ -18,3 +18,6 @@ const shipFlightSchema = z.object({
 
 /** Validated shared defaults exported by the sandbox and consumed by the game. */
 export const shipFlightSettings = shipFlightSchema.parse(raw);
+
+/** Parse a flight file against the contract of the game. */
+export const parseShipFlightSettings = (value: unknown): z.infer<typeof shipFlightSchema> => shipFlightSchema.parse(value);

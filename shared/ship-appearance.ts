@@ -7,7 +7,7 @@ const pointSchema = z.object({
   x: z.number().min(-0.5).max(0.5),
   y: z.number().min(-0.5).max(0.5),
 });
-const mountSchema = z.object({
+export const shipMountSchema = z.object({
   modules: z.object({
     noseBlasters: z.array(pointSchema).min(1).max(2),
     innerWingBlasters: z.array(pointSchema).min(1).max(2),
@@ -39,9 +39,9 @@ const appearanceSchema = z.object({
     shields: designRecord(shieldSchema),
   }),
   mounts: z.object({
-    retro: mountSchema,
-    modern: mountSchema,
-    futuristic: mountSchema,
+    retro: shipMountSchema,
+    modern: shipMountSchema,
+    futuristic: shipMountSchema,
   }),
 });
 export const shipAppearanceConfig = appearanceSchema.parse(appearanceJson);

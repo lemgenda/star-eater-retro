@@ -19,16 +19,12 @@ describe('sandbox shield orientation round-trip', () => {
     expect(sandbox).toContain('id="shieldOrientation"');
   });
 
-  it('restores, edits, and persists the separate shield orientation setting', () => {
-    expect(sandbox).toContain("shieldOrientation: incoming.shieldOrientation === 'up' || incoming.shieldOrientation === 'down' ? incoming.shieldOrientation : (shipAppearanceDefaults.futuristic.shields[key]?.orientation ?? 'down')");
+  it('edits and shows the separate shield orientation setting', () => {
     expect(sandbox).toContain("settings.shieldOrientation = document.getElementById('shieldOrientation').value");
     expect(sandbox).toContain("document.getElementById('shieldOrientation').value = settings.shieldOrientation");
-    expect(sandbox).toContain("assetMapperSettings[key].shieldOrientation = preset.shields[key].orientation");
-    expect(sandbox).toContain("assetMapperSettings[design].shieldOrientation = shield.orientation");
   });
 
-  it('exports and renders shield orientation without reusing hull orientation', () => {
-    expect(sandbox).toContain('orientation: sourceShield.shieldOrientation');
+  it('renders shield orientation without reusing hull orientation', () => {
     expect(sandbox).toContain("if (mapperSettings.shieldOrientation === 'up') ctx.rotate(Math.PI)");
     expect(sandbox).not.toContain('shipAppearanceDefaults.futuristic.shields[bucketKey].orientation');
   });

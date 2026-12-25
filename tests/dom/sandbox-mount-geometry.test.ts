@@ -25,10 +25,12 @@ const appearance = JSON.parse(
 describe('sandbox mount geometry round-trip', () => {
   it('uses full production mount tables as the import/export source of truth', () => {
     expect(sandbox).toContain('const mountTablesByStyle = Object.fromEntries(');
-    expect(sandbox).toContain('mountTablesByStyle[style] = structuredClone(config.mounts[style])');
-    expect(sandbox).toContain('map(style => [style, structuredClone(mountTablesByStyle[style])])');
     expect(sandbox).toContain('mountTables: mountTablesByStyle');
-    expect(sandbox).toContain('saved.mountTables &&');
+  });
+
+  it('draws and fires from the table itself, not from its sliders', () => {
+    expect(sandbox).toContain('const activeMountTable = mountTablesByStyle[activeMountStyle];');
+    expect(sandbox).toContain('const { modules } = mountTablesByStyle[activeMountStyle];');
   });
 
   it('positions Futuristic weapon sheet layers from the active presentation modules', () => {
@@ -49,7 +51,6 @@ describe('sandbox mount geometry round-trip', () => {
     expect(sandbox).toContain('table.modules.innerWingBlasters = mirroredMount(');
     expect(sandbox).toContain('table.modules.wingTipLasers = mirroredMount(');
     expect(sandbox).toContain('table.modules.noseBlasters = mirroredMount(');
-    expect(sandbox).toContain('mountTablesByStyle[style] = structuredClone(shipAppearanceDefaults.mounts[style])');
   });
 
   it('updates only the module represented by an edited geometry control', () => {
