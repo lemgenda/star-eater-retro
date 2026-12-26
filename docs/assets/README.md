@@ -32,7 +32,7 @@ Every image in the repository is an SVG or a WebP
 
 ## Totals
 
-701 files, 27.50 MiB (files under `assets/`, which the game and the sandbox
+701 files, 27.52 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -65,8 +65,8 @@ share).
 | Not recorded | 545 | |
 | OFL-1.1 | 9 | |
 | project-owned | 48 | |
-| CC-BY-4.0 | 57 | |
-| CC-BY-3.0 | 42 | |
+| CC-BY-4.0 | 40 | |
+| CC-BY-3.0 | 59 | |
 
 The usage status is a manifest label. It answers only one of four separate
 questions about a file:

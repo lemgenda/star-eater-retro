@@ -12,12 +12,20 @@ import { RetryWait } from '../core/retry-wait.ts';
 import { DEFAULT_VISUAL_STYLE, PIXEL_ART_STYLES, pixelGridOf, type VisualStyleId } from '../../../shared/visual-styles.ts';
 import { assetRegistry, type AssetRegistry } from './asset-registry.ts';
 import { RETRO_COLLECTABLES } from './retro-collectables.ts';
+import { retroUnit } from './retro-units.ts';
 
 /** Fixed tones of a pixel bitmap; `#` takes the gameplay colour. */
 const HIGHLIGHT = '#ffffff';
 const DARK = '#10131f';
+/** The variants of one enemy differ a little in size but share one bitmap. */
+const NEAR_SIZE = 1.1;
+/** Black over the gameplay colour, for its shadow. */
+const SHADOW = 'rgb(0 0 0 / 40%)';
 
 const isPixelArt = (name: string): name is keyof typeof RETRO_COLLECTABLES => Object.hasOwn(RETRO_COLLECTABLES, name);
+
+/** What Retro draws for a sprite id, pixel by pixel; null where it tints the base art. */
+const retroPixels = (name: string): readonly string[] | null => (isPixelArt(name) ? RETRO_COLLECTABLES[name] : retroUnit(name));
 
 /** Every logical sprite id of the base art. */
 export const spriteNames = (): readonly string[] => assetRegistry.ids();
@@ -129,7 +137,10 @@ export class SpriteCache {
       for (let x = 0; x < row.length; x++) {
         const tone = row[x];
         if (tone === '.') continue;
-        ctx.fillStyle = tone === '#' ? color : tone === '+' ? HIGHLIGHT : DARK;
+        ctx.fillStyle = tone === '#' || tone === '-' ? color : tone === '+' ? HIGHLIGHT : DARK;
+        ctx.fillRect(x, y, 1, 1);
+        if (tone !== '-') continue;
+        ctx.fillStyle = SHADOW;
         ctx.fillRect(x, y, 1, 1);
       }
     }
@@ -146,7 +157,8 @@ export class SpriteCache {
     const key = `${name}|${color}|${px}`;
     const hit = this.#tinted.get(key);
     if (hit !== undefined) return hit;
-    const bitmap = this.#style === 'retro' && isPixelArt(name) ? this.pixels(RETRO_COLLECTABLES[name], color) : null;
+    const rows = this.#style === 'retro' ? retroPixels(name) : null;
+    const bitmap = rows === null ? null : this.pixels(rows, color);
     const img = bitmap === null ? this.image(name) : null;
     if (bitmap === null && img === null) return null;
     const canvas = document.createElement('canvas');
@@ -155,8 +167,12 @@ export class SpriteCache {
     const ctx = canvas.getContext('2d');
     if (ctx === null) return null;
     if (bitmap !== null) {
-      // Pixel for pixel: a bitmap is centred, never scaled.
-      ctx.drawImage(bitmap, Math.floor((px - bitmap.width) / 2), Math.floor((px - bitmap.height) / 2));
+      // Pixel for pixel and centred. A bitmap changes its size only to fit a small
+      // picture of the HUD, or when the wreck of a boss grows.
+      const fits = bitmap.width <= px && (isPixelArt(name) || px <= bitmap.width * NEAR_SIZE);
+      const side = fits ? bitmap.width : px;
+      ctx.imageSmoothingEnabled = side < bitmap.width;
+      ctx.drawImage(bitmap, Math.floor((px - side) / 2), Math.floor((px - side) / 2), side, side);
       this.#tinted.set(key, canvas);
       return canvas;
     }

@@ -174,6 +174,31 @@ the repository `game-icons/icons`; none differs in shape. The `license.txt` ther
 puts this author under CC BY 3.0 and asks for credit. The game gives it under
 "How to play" and under the play field, and `legal.html` repeats it.
 
+## Enemy and boss icons
+
+The 21 files `enemy-*.svg` and `boss-*.svg` in `assets/images/design/` were
+replaced on 2026-12-26 with the icons the owner chose. The path data of each was
+matched with the icon of this name in the Iconify copy of its set, and the
+folder of the author in the repository `game-icons/icons` gives the author:
+
+| Unit | Icon | Author or set | Licence |
+| --- | --- | --- | --- |
+| Rammer | asteroid | Delapouite | CC BY 3.0 |
+| Shooter | shuttle-space | Font Awesome Free 6 | CC BY 4.0 |
+| Beam Shooter | defense-satellite | Delapouite | CC BY 3.0 |
+| Destroyer | spider-bot | Delapouite | CC BY 3.0 |
+| Meteor Commander | burning-meteor | Lorc | CC BY 3.0 |
+| Skull Reaper | grim-reaper | Lorc | CC BY 3.0 |
+| The Machine | missile-mech | Lorc | CC BY 3.0 |
+| Biohazard Titan | poison-gas | Lorc | CC BY 3.0 |
+| Cosmic Horror | tentacles-skull | Lorc | CC BY 3.0 |
+
+The credits in the game and in `legal.html` already name both sets and both
+authors. The Retro bitmaps in `js/modules/render/retro-units.ts` are drawn after
+these icons, so the same credit covers them. The Cosmic Horror was until then a
+turned brand icon of Font Awesome, the emblem of the Rebel Alliance, which is a
+trademark of others; no file of the game carries it any more.
+
 ## Font Awesome HUD icons
 
 Thirteen Modern HUD SVGs contain an embedded notice naming Font Awesome Free
@@ -194,7 +219,7 @@ Thirteen Modern HUD SVGs contain an embedded notice naming Font Awesome Free
 - `hud-top-highscore.svg`
 - `hud-top-star.svg`
 
-The path data of each file is identical to a file under `assets/images/branding/`
+When compared, the path data of each file was identical to a file under `assets/images/branding/`
 or `assets/images/design/` that carries the same notice and is already recorded
 as CC BY 4.0. This shows consistency inside the repository. The upstream Font
 Awesome files were not compared, so all 13 are `partially-verified`. The local

@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**701 files · 28159.8 KiB total.**
+**701 files · 28181.1 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -166,15 +166,15 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 
 ## Bosses
 
-11 files · 337.8 KiB.
+11 files · 339.9 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/design/boss-biohazard-titan.svg` | 640 × 640 | 2.0 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/boss-cosmic-horror.svg` | 640 × 640 | 0.9 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/boss-meteor-commander.svg` | 640 × 640 | 1.8 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/boss-skull-reaper.svg` | 640 × 640 | 0.9 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/boss-the-machine.svg` | 640 × 640 | 1.3 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/boss-biohazard-titan.svg` | 512 × 512 | 2.8 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/design/boss-cosmic-horror.svg` | 512 × 512 | 1.4 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/design/boss-meteor-commander.svg` | 512 × 512 | 1.0 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/design/boss-skull-reaper.svg` | 512 × 512 | 0.7 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/design/boss-the-machine.svg` | 512 × 512 | 3.3 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/futuristic/ships/bosses/biohazard-titan/biohazard-titan.webp` | 512 × 512 | 32.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/cosmic-horror/cosmic-horror.webp` | 512 × 512 | 40.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/bosses/meteor-commander/meteor-commander.webp` | 512 × 512 | 40.3 KiB | Not recorded | active | needs-licence |
@@ -279,26 +279,26 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 
 ## Enemies
 
-32 files · 215.5 KiB.
+32 files · 234.6 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/design/enemy-beam-shooter-blue.svg` | 640 × 640 | 1.0 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-beam-shooter-pink.svg` | 640 × 640 | 1.0 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-beam-shooter-silver.svg` | 640 × 640 | 1.0 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-beam-shooter-teal.svg` | 640 × 640 | 1.0 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-destroyer-blue.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-destroyer-pink.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-destroyer-silver.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-destroyer-teal.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-rammer-blue.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-rammer-pink.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-rammer-silver.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-rammer-teal.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-shooter-blue.svg` | 640 × 640 | 0.9 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-shooter-pink.svg` | 640 × 640 | 0.9 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-shooter-silver.svg` | 640 × 640 | 0.9 KiB | CC-BY-4.0 | active | adapt |
-| `assets/images/design/enemy-shooter-teal.svg` | 640 × 640 | 0.9 KiB | CC-BY-4.0 | active | adapt |
+| `assets/images/design/enemy-beam-shooter-blue.svg` | 512 × 512 | 2.2 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/design/enemy-beam-shooter-pink.svg` | 512 × 512 | 2.2 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/design/enemy-beam-shooter-silver.svg` | 512 × 512 | 2.2 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/design/enemy-beam-shooter-teal.svg` | 512 × 512 | 2.2 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/design/enemy-destroyer-blue.svg` | 512 × 512 | 1.6 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/design/enemy-destroyer-pink.svg` | 512 × 512 | 1.6 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/design/enemy-destroyer-silver.svg` | 512 × 512 | 1.6 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/design/enemy-destroyer-teal.svg` | 512 × 512 | 1.6 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/design/enemy-rammer-blue.svg` | 512 × 512 | 3.6 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/design/enemy-rammer-pink.svg` | 512 × 512 | 3.6 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/design/enemy-rammer-silver.svg` | 512 × 512 | 3.6 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/design/enemy-rammer-teal.svg` | 512 × 512 | 3.6 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/design/enemy-shooter-blue.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/design/enemy-shooter-pink.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/design/enemy-shooter-silver.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | active | keep |
+| `assets/images/design/enemy-shooter-teal.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | active | keep |
 | `assets/images/styles/futuristic/ships/enemies/beam-shooter/blue-beam-shooter.webp` | 256 × 256 | 13.9 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/beam-shooter/pink-beam-shooter.webp` | 256 × 256 | 13.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/enemies/beam-shooter/silver-beam-shooter.webp` | 256 × 256 | 14.4 KiB | Not recorded | active | needs-licence |

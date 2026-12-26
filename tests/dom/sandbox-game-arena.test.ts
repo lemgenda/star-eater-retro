@@ -73,6 +73,8 @@ describe('the arena of the game in the sandbox', () => {
   it('warns before a bot attacks', () => {
     const shown = arena('retro');
     shown.update(frame({ bots: [BOT] }), SHIP);
+    // The first frame also paints the sprites once for the cache.
+    shown.drawBack();
     const calm = during(() => { shown.drawBack(); });
     shown.update(frame({ bots: [{ ...BOT, cd: 0.3 }] }), SHIP);
     expect(during(() => { shown.drawBack(); }).length).toBeGreaterThan(calm.length);

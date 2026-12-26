@@ -36,6 +36,44 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.84.0] - 2026-12-26
+
+#### Features & Architecture (v0.84.0)
+
+- **[FEAT] Render: New Enemies and Bosses in Modern and Retro**
+  (`assets/images/design/`, `js/modules/render/retro-units.ts`)
+  - **Mechanism**: the owner's icons replace the 21 base sprites: asteroid,
+    shuttle, defence satellite, spider craft, burning meteor, reaper, war robot,
+    toxic skull and tentacled skull. Retro draws the same subjects from nine
+    bitmaps with highlight, shadow and dark tones; `paintUnit` gives each bitmap
+    pixel one cell of the grid.
+  - **Control Planes**: Campaign and Survival, the mission panel, the ship
+    sandbox and the showroom in the styles Modern and Retro.
+  - **Invariants & Config**: colours, pips, sizes, speeds and hit areas are the
+    old ones. Futuristic keeps its own sprites.
+  - **Status**: `ACTIVE`
+- **[FEAT] Render: Units Point Where They Should**
+  (`js/modules/render/unit-painter.ts`)
+  - **Mechanism**: `enemyTurn` turns a Beam Shooter along its beam from the
+    warning on, so the beam leaves its barrel; every other enemy points along
+    its flight. `bossesTurn` keeps the bosses of Modern and Retro upright.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: drawing only; the simulation does not change.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.84.0)
+
+- **[PATHOLOGY-NEW] A Trademark as the Cosmic Horror**
+  (`assets/images/design/boss-cosmic-horror.svg`)
+  - **Symptom / Recognition**: the boss was a turned emblem of the Rebel
+    Alliance in Modern and Retro.
+  - **Root Cause**: a brand icon of Font Awesome served as a stand-in sprite;
+    its licence does not cover the trademark.
+  - **Remediation**: a tentacled skull by Lorc (CC BY 3.0) takes its place, and
+    `docs/assets/asset-licensing.md` names the source of all 21 sprites.
+  - **Verification**: `tests/unit/retro-units.test.ts`; the path data of the file
+    was matched with its named source.
+
 ### [v0.83.0] - 2026-12-26
 
 #### Features & Architecture (v0.83.0)

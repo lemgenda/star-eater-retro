@@ -24,7 +24,7 @@ function renderEnemy(style: SpriteCache['style'], heading: number): number[] {
     frozen: 0,
     heading,
     def: { size: 24, color: '#20b2aa', sprite: 'enemy-rammer-teal', pips: 0 },
-    attack: { phase: 'idle' },
+    attack: { phase: 'idle', beamId: null },
   };
   const world = {
     collectables: [],

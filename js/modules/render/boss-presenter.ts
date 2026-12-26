@@ -13,6 +13,7 @@ import { drawBossEye, drawBossSpiral } from './futuristic-boss-art.ts';
 import { dot, type DrawFrame, type Presenter } from './presenter.ts';
 import { withAlpha } from './ship-module-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
+import { bossesTurn, paintUnit } from './unit-painter.ts';
 
 /** Radians per second a boss's facing can turn toward its motion. */
 const BOSS_TURN_RATE = 4;
@@ -65,7 +66,7 @@ export const bossColour = (b: BossState, time: number): string =>
  * Smoothed facing from on-screen motion. A boss sprite faces down the
  * screen (toward the player) at rest, so its bottom edge leads.
  */
-export class HeadingTracker {
+class HeadingTracker {
   readonly #headings = new Map<EntityId, { heading: number; last: Vec2 }>();
 
   clear(): void {
@@ -115,7 +116,7 @@ export class BossPresenter implements Presenter {
     for (const b of world.bosses) {
       if (b.dead || inPage) continue;
       const p = bossDrawPos(world, b, f.at(b), f.reducedMotion);
-      const angle = f.reducedMotion ? 0 : this.#headings.turn(b.id, p, f.dt);
+      const angle = f.reducedMotion || !bossesTurn(this.#sprites.style) ? 0 : this.#headings.turn(b.id, p, f.dt);
       if (this.#sprites.style === 'futuristic') drawBossSpiral(f, this.#sprites, b, p);
       ctx.save();
       if (b.move.fade > 0) ctx.globalAlpha = 0.35;
@@ -130,11 +131,9 @@ export class BossPresenter implements Presenter {
         ctx.fill();
       }
       const color = bossColour(b, f.time);
-      const sprite = this.#sprites.get(b.def.sprite, color, b.def.size);
       ctx.translate(p.x, p.y);
       ctx.rotate(angle);
-      if (sprite !== null) ctx.drawImage(sprite, -b.def.size / 2, -b.def.size / 2, b.def.size, b.def.size);
-      else dot(ctx, { x: 0, y: 0 }, b.def.size / 2, color);
+      paintUnit(ctx, this.#sprites, { sprite: b.def.sprite, color, size: b.def.size });
       ctx.rotate(-angle);
       if (canvasEffects && b.transition > 0) {
         ctx.strokeStyle = '#ffffff';
@@ -152,13 +151,11 @@ export class BossPresenter implements Presenter {
     for (const w of this.#effects.wrecks) {
       const def = bossDef(world.config, w.boss);
       const pose = wreckPose(w, def.color, f.reducedMotion);
-      const sprite = this.#sprites.get(def.sprite, pose.color, pose.size);
       ctx.save();
       ctx.translate(pose.at.x, pose.at.y);
       ctx.rotate(pose.angle);
       ctx.globalAlpha = pose.opacity;
-      if (sprite !== null) ctx.drawImage(sprite, -pose.size / 2, -pose.size / 2, pose.size, pose.size);
-      else dot(ctx, { x: 0, y: 0 }, pose.size / 2, def.color);
+      paintUnit(ctx, this.#sprites, { sprite: def.sprite, color: pose.color, size: pose.size });
       ctx.restore();
     }
   }

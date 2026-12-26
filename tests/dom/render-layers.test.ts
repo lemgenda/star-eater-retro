@@ -190,6 +190,8 @@ describe('world effect ownership', () => {
             expect(document.querySelector<HTMLElement>('.modern-under-canvas')?.hidden).toBe(false);
           });
         }
+        // The first frame also paints the sprites once for the cache.
+        frame();
         const plain = frame();
         turnOn(world, boss, effects);
         const shown = frame();

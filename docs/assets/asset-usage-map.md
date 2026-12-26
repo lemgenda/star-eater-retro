@@ -36,8 +36,9 @@ this document describes how those files are loaded, selected and drawn.
 
 The registry loads style-owned sprites only for the active visual style:
 
-- **Retro: none.** Gameplay sprites are drawn on the pixel grid from the base
-  art. `assets/images/styles/retro/` holds backgrounds only.
+- **Retro: none.** Collectables, shots, enemies and bosses are bitmaps in the
+  code (`retro-collectables.ts`, `retro-projectiles.ts`, `retro-units.ts`).
+  `assets/images/styles/retro/` holds backgrounds only.
 - **Modern: none.** Objects use the base SVG files, drawn through `SpriteCache`
   as canvas rasters, not as live SVG. The former 32-file WebP pack is no longer
   in the tree. The four outline SVGs in `modern/collectables/` are masks of the

@@ -10,7 +10,7 @@
 import type { ShipLook } from '../accounts/ship-look.ts';
 import type { World } from '../world/types.ts';
 import { bossDef } from '../config/game-config.ts';
-import { bossColour, bossDrawPos, HeadingTracker, wreckPose } from './boss-presenter.ts';
+import { bossColour, bossDrawPos, wreckPose } from './boss-presenter.ts';
 import { COLLECTABLE_COLORS, collectableMotion, isBlinkedOut, phaseOf } from './collectable-painter.ts';
 import type { Effects, Wreck } from './effects.ts';
 import type { Exhaust } from './exhaust.ts';
@@ -24,6 +24,7 @@ import { enemyBeams, PlayerBeams, shotViews } from './modern-fire-views.ts';
 import type { ObjectView } from './modern-object-view.ts';
 import { shipEffects } from './modern-ship-effects.ts';
 import type { DrawFrame } from './presenter.ts';
+import { enemyTurn } from './unit-painter.ts';
 
 type Pictures = (id: string, color: string | null) => string | null;
 
@@ -47,7 +48,6 @@ export class ModernObjectLayer {
   readonly #exhaust: Exhaust;
   readonly #pictures: Pictures;
   readonly #nodes = new Map<string, ObjectNode>();
-  readonly #headings = new HeadingTracker();
   readonly #look: () => ShipLook;
   readonly #under: ModernBeamLines;
   readonly #over: ModernBeamLines;
@@ -81,7 +81,6 @@ export class ModernObjectLayer {
     for (const boxes of [this.#effectsUnder, this.#effectsOver]) boxes.render([], NOWHERE);
     for (const node of this.#nodes.values()) remove(node);
     this.#nodes.clear();
-    this.#headings.clear();
   }
 
   dispose(): void {
@@ -103,7 +102,7 @@ export class ModernObjectLayer {
     this.#effectsUnder.render([...glowsUnder(f, world), ...effectsUnder(fx, f.reducedMotion), ...ship.under], place);
     this.#effectsOver.render([...ship.over, ...effectsOver(fx, f.reducedMotion)], place);
     const seen = new Set<string>();
-    for (const view of [...collectables(f, world), ...enemies(f, world), ...this.#bosses(f, world), ...wreckViews(f, world, fx.wrecks), ...eyes(world), ...shotViews(f, world, look)]) {
+    for (const view of [...collectables(f, world), ...enemies(f, world), ...bosses(f, world), ...wreckViews(f, world, fx.wrecks), ...eyes(world), ...shotViews(f, world, look)]) {
       const src = this.#pictures(view.sprite, view.color);
       if (src === null) continue;
       seen.add(view.key);
@@ -114,22 +113,6 @@ export class ModernObjectLayer {
       remove(node);
       this.#nodes.delete(key);
     }
-  }
-
-  #bosses(f: DrawFrame, world: World): ObjectView[] {
-    if (world.bosses.length === 0) this.#headings.clear();
-    return world.bosses.filter((b) => !b.dead).map((b) => {
-      const at = bossDrawPos(world, b, f.at(b), f.reducedMotion);
-      return {
-        key: `boss-${String(b.id)}`,
-        sprite: b.def.sprite,
-        color: bossColour(b, f.time),
-        at,
-        size: b.def.size,
-        angle: f.reducedMotion ? 0 : this.#headings.turn(b.id, at, f.dt),
-        opacity: b.move.fade > 0 ? 0.35 : 1,
-      };
-    });
   }
 
   #show(view: ObjectView, src: string, place: ArenaPlace): void {
@@ -253,6 +236,18 @@ function collectables(f: DrawFrame, world: World): ObjectView[] {
   });
 }
 
+function bosses(f: DrawFrame, world: World): ObjectView[] {
+  return world.bosses.filter((b) => !b.dead).map((b) => ({
+    key: `boss-${String(b.id)}`,
+    sprite: b.def.sprite,
+    color: bossColour(b, f.time),
+    at: bossDrawPos(world, b, f.at(b), f.reducedMotion),
+    size: b.def.size,
+    angle: 0,
+    opacity: b.move.fade > 0 ? 0.35 : 1,
+  }));
+}
+
 function enemies(f: DrawFrame, world: World): ObjectView[] {
   return world.enemies.filter((e) => !e.dead).map((e) => ({
     key: `enemy-${String(e.id)}`,
@@ -260,7 +255,7 @@ function enemies(f: DrawFrame, world: World): ObjectView[] {
     color: enemyColour(e, world),
     at: f.at(e),
     size: e.def.size,
-    angle: e.heading,
+    angle: enemyTurn(e, world),
     // Its portal is open: the picture loads, but only the ring shows.
     opacity: e.spawning > 0 ? 0 : 1,
     pips: e.def.pips,
