@@ -13,10 +13,16 @@
   ],
   "icons": [
     {
-      "src": "assets/images/branding/icon-512-X7_5DZIG.webp",
+      "src": "assets/images/branding/icon-512--bgPsxDD.webp",
       "sizes": "512x512",
       "type": "image/webp",
       "purpose": "any"
+    },
+    {
+      "src": "assets/images/design/maskable-512-CU_yszjN.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "maskable"
     }
   ]
 }
