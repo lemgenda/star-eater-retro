@@ -631,7 +631,7 @@ of the owner on 2026-12-26:
   hangar.
 - **Every time,** unless "Cut scenes" is switched off in Settings (new option).
 
-Converted on 2026-12-26: 1280 x 720, 24 frames a second, no sound, 12.6 MiB for
+Converted on 2026-12-26: 1280 x 720, 24 frames a second, no sound, 7.6 MiB for
 all 18 against 40.9 MiB. Built in v0.88.0.
 
 How it is built:

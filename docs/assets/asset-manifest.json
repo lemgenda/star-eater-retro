@@ -17571,46 +17571,6 @@
       "notes": "The statement of the owner was not checked independently; no licence is recorded."
     },
     {
-      "id": "images.styles.futuristic.hud.hud-elements.important-hover",
-      "name": "important hover",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/important-hover.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: important hover",
-      "dimensions": {
-        "width": 266,
-        "height": 76,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 9380,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "hover",
-      "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
       "id": "images.styles.futuristic.hud.hud-elements.important-normal",
       "name": "important normal",
       "path": "assets/images/styles/futuristic/hud/hud-elements/important-normal.webp",
@@ -18071,86 +18031,6 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "The statement of the owner was not checked independently; no licence is recorded."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.main-modal-window",
-      "name": "main modal window",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/main-modal-window.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: main modal window",
-      "dimensions": {
-        "width": 928,
-        "height": 444,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 49350,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded. Repaired on 2026-12-24 at the request of the owner: painted close button covered with the mirrored corner of the same image."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.main-modal-window-close",
-      "name": "main modal window close",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/main-modal-window-close.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: main modal window close",
-      "dimensions": {
-        "width": 928,
-        "height": 444,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 36350,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded. Made in this project on 2026-12-24 from main-modal-window.webp: a socket for the close button in the top right corner."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.pause",
@@ -19665,46 +19545,6 @@
       "notes": "Cut from hud/icon-buttons/hangar.webp. The statement of the owner was not checked independently; no licence is recorded."
     },
     {
-      "id": "images.styles.futuristic.hud.hud-elements.slider",
-      "name": "slider",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/slider.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: slider",
-      "dimensions": {
-        "width": 244,
-        "height": 36,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 2540,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
       "id": "images.styles.futuristic.hud.hud-elements.sound-off",
       "name": "sound off",
       "path": "assets/images/styles/futuristic/hud/hud-elements/sound-off.webp",
@@ -20023,46 +19863,6 @@
       "usageReferences": [
         "css/components/hud-futuristic.css"
       ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.textbox",
-      "name": "textbox",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/textbox.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: textbox",
-      "dimensions": {
-        "width": 245,
-        "height": 52,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 2166,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -20818,1046 +20618,6 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "The statement of the owner was not checked independently; no licence is recorded. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.close-hover",
-      "name": "close hover",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/close-hover.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: close-hover.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 25374,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.save-game-hover",
-      "name": "save-game-hover hover",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/save-game-hover.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: save-game-hover.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 12366,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:content-save. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.continue-hover",
-      "name": "continue-hover hover",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/continue-hover.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: continue-hover.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 12480,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:fast-forward. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.resume-hover",
-      "name": "resume-hover hover",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/resume-hover.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: resume-hover.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 12144,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:play. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.close",
-      "name": "close",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/close.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: close.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 23944,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.save-game",
-      "name": "save-game",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/save-game.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: save-game.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 5292,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:content-save. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.continue",
-      "name": "continue",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/continue.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: continue.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 5336,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:fast-forward. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.resume",
-      "name": "resume",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/resume.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: resume.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 5060,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:play. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.finish-game-hover",
-      "name": "finish game hover",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/finish-game-hover.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: finish-game-hover.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 36542,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.finish-game",
-      "name": "finish game",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/finish-game.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: finish-game.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 25360,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.game-settings-hover",
-      "name": "game settings hover",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/game-settings-hover.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: game-settings-hover.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 35664,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.game-settings",
-      "name": "game settings",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/game-settings.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: game-settings.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 24522,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.hangar-hover",
-      "name": "hangar hover",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/hangar-hover.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: hangar-hover.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 36522,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.hangar",
-      "name": "hangar",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/hangar.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: hangar.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 25350,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.log-in-hover",
-      "name": "log in hover",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/log-in-hover.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: log-in-hover.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 35392,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.log-in",
-      "name": "log in",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/log-in.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: log-in.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 24322,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.log-out-hover",
-      "name": "log out hover",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/log-out-hover.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: log-out-hover.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 35676,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.log-out",
-      "name": "log out",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/log-out.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: log-out.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 24732,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.register-hover",
-      "name": "register hover",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/register-hover.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: register-hover.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 34762,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.register",
-      "name": "register",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/register.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: register.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 23646,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.replay-hover",
-      "name": "replay hover",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/replay-hover.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: replay-hover.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 35076,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.replay",
-      "name": "replay",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/replay.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: replay.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 24154,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.reset-hover",
-      "name": "reset hover",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/reset-hover.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: reset-hover.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 35760,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.reset",
-      "name": "reset",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/reset.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: reset.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 24760,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.survival-hover",
-      "name": "survival hover",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/survival-hover.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "icon-buttons",
-      "description": "Futuristic style HUD asset: survival hover",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 14052,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "hover",
-      "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.survival",
-      "name": "survival",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/survival.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "icon-buttons",
-      "description": "Futuristic style HUD asset: survival",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 9206,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded."
     },
     {
       "id": "images.styles.modern.background.spawnable-objects.alien-ocean-planet",
@@ -23253,166 +22013,6 @@
       "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
     },
     {
-      "id": "images.styles.modern.hud.icon-buttons.save-game",
-      "name": "save-game",
-      "path": "assets/images/styles/modern/hud/icon-buttons/save-game.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Modern style asset: save-game.svg",
-      "dimensions": {
-        "width": 24,
-        "height": 24,
-        "unit": "viewBox"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 290,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Iconify icon mdi:content-save (Material Design Icons by Pictogrammers). See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Colour set to currentColor; geometry unchanged. The collection states Apache-2.0; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.modern.hud.icon-buttons.load-game",
-      "name": "load-game",
-      "path": "assets/images/styles/modern/hud/icon-buttons/load-game.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Modern style asset: load-game.svg",
-      "dimensions": {
-        "width": 24,
-        "height": 24,
-        "unit": "viewBox"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 273,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Iconify icon mdi:folder-open (Material Design Icons by Pictogrammers). See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not used since a game mode offers its saved games (v0.82.0). Colour set to currentColor; geometry unchanged. The collection states Apache-2.0; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.modern.hud.icon-buttons.continue",
-      "name": "continue",
-      "path": "assets/images/styles/modern/hud/icon-buttons/continue.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Modern style asset: continue.svg",
-      "dimensions": {
-        "width": 24,
-        "height": 24,
-        "unit": "viewBox"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 188,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Iconify icon mdi:fast-forward (Material Design Icons by Pictogrammers). See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Colour set to currentColor; geometry unchanged. The collection states Apache-2.0; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.modern.hud.icon-buttons.resume",
-      "name": "resume",
-      "path": "assets/images/styles/modern/hud/icon-buttons/resume.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Modern style asset: resume.svg",
-      "dimensions": {
-        "width": 24,
-        "height": 24,
-        "unit": "viewBox"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 166,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Iconify icon mdi:play (Material Design Icons by Pictogrammers). See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Colour set to currentColor; geometry unchanged. The collection states Apache-2.0; see asset-provenance.json."
-    },
-    {
       "id": "images.styles.modern.hud.icon-buttons.high-scores",
       "name": "high-scores",
       "path": "assets/images/styles/modern/hud/icon-buttons/high-scores.svg",
@@ -23454,46 +22054,6 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "Colour set to currentColor; geometry unchanged. The collection states Apache-2.0; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.modern.hud.icon-buttons.finish-game",
-      "name": "finish game",
-      "path": "assets/images/styles/modern/hud/icon-buttons/finish-game.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Modern style asset: finish-game.svg",
-      "dimensions": {
-        "width": 24,
-        "height": 24,
-        "unit": "viewBox"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 211,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
     },
     {
       "id": "images.styles.modern.hud.icon-buttons.game-manual",
@@ -23955,86 +22515,6 @@
         "css/components/icons-modern.css",
         "index.html"
       ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.modern.hud.icon-buttons.replay",
-      "name": "replay",
-      "path": "assets/images/styles/modern/hud/icon-buttons/replay.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Modern style asset: replay.svg",
-      "dimensions": {
-        "width": 24,
-        "height": 24,
-        "unit": "viewBox"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 182,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.modern.hud.icon-buttons.reset",
-      "name": "reset",
-      "path": "assets/images/styles/modern/hud/icon-buttons/reset.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Modern style asset: reset.svg",
-      "dimensions": {
-        "width": 24,
-        "height": 24,
-        "unit": "viewBox"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 327,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -28715,7 +27195,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 713796,
+      "fileSize": 427315,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -28757,7 +27237,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 637487,
+      "fileSize": 385615,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -28799,7 +27279,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 672506,
+      "fileSize": 398824,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -28841,7 +27321,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 1177549,
+      "fileSize": 687937,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -28883,7 +27363,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 574556,
+      "fileSize": 361574,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -28925,7 +27405,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 800305,
+      "fileSize": 488100,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -28967,7 +27447,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 864011,
+      "fileSize": 522559,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -29009,7 +27489,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 845487,
+      "fileSize": 441212,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -29051,7 +27531,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 832272,
+      "fileSize": 493947,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -29093,7 +27573,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 635945,
+      "fileSize": 390072,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -29135,7 +27615,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 682135,
+      "fileSize": 400706,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -29177,7 +27657,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 1016357,
+      "fileSize": 638148,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -29219,7 +27699,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 605326,
+      "fileSize": 368392,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -29261,7 +27741,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 520508,
+      "fileSize": 325583,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -29303,7 +27783,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 851473,
+      "fileSize": 516090,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -29345,7 +27825,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 651822,
+      "fileSize": 409033,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -29387,7 +27867,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 790114,
+      "fileSize": 499450,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
@@ -29429,7 +27909,7 @@
       "frameRate": 24,
       "duration": 5.2,
       "format": "mp4",
-      "fileSize": 365103,
+      "fileSize": 239407,
       "transparency": false,
       "colourSpace": null,
       "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",

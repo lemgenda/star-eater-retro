@@ -123,18 +123,18 @@ describe('asset manifest', () => {
     }
   });
 
-  it('audits all 594 registered assets with matching paths, sizes, hashes, and licence states', () => {
-    expect(provenance.records).toHaveLength(594);
-    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(594);
+  it('audits all 556 registered assets with matching paths, sizes, hashes, and licence states', () => {
+    expect(provenance.records).toHaveLength(556);
+    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(556);
     expect(Object.fromEntries(provenance.statusValues.map((status) => [
       status,
       provenance.records.filter((record) => record.verificationStatus === status).length,
-    ]))).toEqual({ 'verified': 32, 'owner-confirmed': 450, 'partially-verified': 98, 'unverified': 14, 'requires-replacement': 0 });
+    ]))).toEqual({ 'verified': 32, 'owner-confirmed': 422, 'partially-verified': 88, 'unverified': 14, 'requires-replacement': 0 });
     expect(Object.keys(provenance.statusDefinitions).sort()).toEqual([...provenance.statusValues].sort());
     expect(Object.fromEntries(['audio', 'badges', 'futuristic', 'modern', 'retro', 'video'].map((category) => [
       category,
       provenance.records.filter((record) => record.category === category).length,
-    ]))).toEqual({ audio: 75, badges: 32, futuristic: 299, modern: 146, retro: 18, video: 24 });
+    ]))).toEqual({ audio: 75, badges: 32, futuristic: 268, modern: 139, retro: 18, video: 24 });
 
     for (const record of provenance.records) {
       const path = join(ROOT, record.path);
@@ -209,12 +209,12 @@ describe('asset manifest', () => {
     for (const sheet of sheets) expect(sheet.dimensions, sheet.path).toMatchObject({ width: 10 * 256, height: 6 * 256 });
   });
 
-  it('accounts for every Modern file type and validates all 104 Modern SVGs', () => {
+  it('accounts for every Modern file type and validates all 97 Modern SVGs', () => {
     const modern = provenance.records.filter((record) => record.category === 'modern');
     expect(Object.fromEntries(['svg', 'webp', 'css', 'scss'].map((fileType) => [
       fileType,
       modern.filter((record) => record.fileType === fileType).length,
-    ]))).toEqual({ svg: 104, webp: 42, css: 0, scss: 0 });
-    expect(modern.filter((record) => record.fileType === 'svg' && record.svgMetadata?.xmlWellFormed)).toHaveLength(104);
+    ]))).toEqual({ svg: 97, webp: 42, css: 0, scss: 0 });
+    expect(modern.filter((record) => record.fileType === 'svg' && record.svgMetadata?.xmlWellFormed)).toHaveLength(97);
   });
 });
