@@ -19,6 +19,8 @@ admins can play it** (owner, 2026-12-26). `SANTA_ACCESS` in
 8. A nickname cannot be changed without a token. Every registered player who
    holds none gets one each 30 days. This holds for all players and all year.
 9. No achievements this season, while only staff play.
+10. The Santa ship flies at most 1.5 times as fast as a new ship. Everything else
+    follows the skill of the day.
 
 ## Calendar
 

@@ -36,6 +36,20 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.81.3] - 2026-12-26
+
+#### Features & Architecture (v0.81.3)
+
+- **[FEAT] Simulation: Speed Limit of the Santa Ship**
+  (`js/modules/endless/ship-mastery.ts`)
+  - **Mechanism**: the Rear Jets follow the skill of the day and made the ship
+    2.88 times as fast as a new one at skill 9. `jetsMultiplier` now stops at
+    1.5 in Santa Adventure (owner, 2026-12-26).
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `rearJets.santaMax` in `data/arsenal.json`. Survival
+    keeps its 3 times.
+  - **Status**: `ACTIVE`
+
 ### [v0.81.2] - 2026-12-26
 
 #### Features & Architecture (v0.81.2)

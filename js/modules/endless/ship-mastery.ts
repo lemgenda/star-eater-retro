@@ -21,9 +21,13 @@ export const capacitorValue = (world: World): number => value(world, world.confi
 /** Shield HP per second the Regulator gives. */
 const regulatorValue = (world: World): number => value(world, world.config.arsenal.shieldRegulator.stats.regen, 'shieldRegenerated');
 
-/** Speed multiplier of the Rear Jets: 1 outside Endless (P-07). */
-export const jetsMultiplier = (world: World): number =>
-  world.run.mode === 'endless' ? value(world, world.config.arsenal.rearJets.stats.speed, 'thrustSeconds') : 1;
+/** Speed multiplier of the Rear Jets: 1 outside Endless (P-07), and limited for the Santa ship, which nobody grows into. */
+export function jetsMultiplier(world: World): number {
+  if (world.run.mode !== 'endless') return 1;
+  const { stats, santaMax } = world.config.arsenal.rearJets;
+  const speed = value(world, stats.speed, 'thrustSeconds');
+  return world.run.santa === null ? speed : Math.min(speed, santaMax);
+}
 
 /**
  * Fit the Capacitor and Regulator to the pool: its maximum and its rate

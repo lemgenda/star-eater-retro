@@ -46,6 +46,25 @@ describe('the Santa ship', () => {
     expect(blasterStats(low).damage).toBeLessThan(blasterStats(full).damage);
   });
 
+  it('flies at most half as fast again as a new ship, whatever the skill of the day', () => {
+    const top = (world: World): number => {
+      let fastest = 0;
+      run(world, 1, () => {
+        fastest = Math.max(fastest, Math.hypot(world.player.vel.x, world.player.vel.y));
+        return { ...NO_INPUT, moveX: 1 };
+      });
+      return fastest;
+    };
+    const { maxSpeed } = config().rules.player;
+    for (const skill of [5, 10]) {
+      const world = active(santaRun({ skill }));
+      world.player.pos = { x: 100, y: 360 };
+      const speed = top(world);
+      expect(speed).toBeGreaterThan(maxSpeed);
+      expect(speed).toBeLessThanOrEqual(maxSpeed * 1.5 + 1e-6);
+    }
+  });
+
   it('carries the Nose Beam from the skill level that unlocks it in Survival', () => {
     expect(hasNoseBeam(santaRun({ skill: 4 }))).toBe(false);
     expect(hasNoseBeam(santaRun({ skill: 5 }))).toBe(true);
