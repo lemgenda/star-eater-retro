@@ -101,6 +101,9 @@ async function popup(page: Page, where: string, mode: 'campaign' | 'survival', h
   await audit(page, where);
   await page.keyboard.press('Escape');
   await page.waitForSelector('#dlg-choice', { state: 'hidden' });
+  const opener = mode === 'campaign' ? 'intro-start' : 'intro-endless';
+  const returned = await page.waitForFunction((id) => document.activeElement?.id === id, opener, { timeout: 5000 }).then(() => true, () => false);
+  check(returned, `${where}: the focus does not return to #${opener}`);
 }
 
 /** `page` shows the start screen of a signed-in player who has a run of each mode and two saved games. */
@@ -121,6 +124,8 @@ export async function startScreen(page: Page, label: string, { shots, audit, che
       for (const mode of ['campaign', 'survival'] as const) await popup(page, `${where} ${mode} popup`, mode, height, { shots, audit, check });
     }
     await page.setViewportSize({ width: 1366, height: 768 });
+    // The page hears of its new size a moment later. Until then it is the plain list, where Escape closes nothing.
+    await page.waitForSelector('#dlg-intro[data-view="desk"]', { timeout: 5000 });
     await byKeyboard(page, `${label} start screen ${style}`, check);
     // Text at twice its size, as a player can set it in the browser.
     await page.evaluate(() => {
@@ -128,7 +133,7 @@ export async function startScreen(page: Page, label: string, { shots, audit, che
       window.dispatchEvent(new Event('resize'));
     });
     const large = `${label} start screen ${style} with large text`;
-    check(await page.locator('#dlg-intro').getAttribute('data-view') === 'list', `${large}: it is not a plain list`);
+    check(await page.waitForSelector('#dlg-intro[data-view="list"]', { timeout: 5000 }).then(() => true, () => false), `${large}: it is not a plain list`);
     for (const fault of await faults(page)) check(false, `${large}: ${fault}`);
     await page.evaluate(() => {
       document.documentElement.style.removeProperty('font-size');
