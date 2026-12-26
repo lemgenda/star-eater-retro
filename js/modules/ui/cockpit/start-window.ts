@@ -1,7 +1,7 @@
 /**
  * The start window in the green holoscreen: who flies and the campaign map.
- * It is open when the page loads and can be closed; the side screens of the
- * cockpit open it again, each on its own page.
+ * It is open when the page loads and can be closed; after a run it stays
+ * closed. The side screens of the cockpit open it again, each on its own page.
  */
 import type { PilotRank } from '../../../../shared/pilot-rank.ts';
 import { byId, setText } from '../dom.ts';
@@ -76,10 +76,15 @@ export class StartWindow {
 
   /** The focus goes to the side screen that opens the same page again. */
   close(): void {
+    this.rest();
+    screenOf(this.#page).focus();
+  }
+
+  /** Closed without moving the focus: the start screen after a run. */
+  rest(): void {
     this.#window.removeAttribute('data-open');
     for (const page of PAGES) screenOf(page).setAttribute('aria-expanded', 'false');
     this.#light(null);
-    screenOf(this.#page).focus();
   }
 
   /** The greeting and the words on the side screens; also after a language change. */

@@ -98,15 +98,15 @@ four galaxy tiles) and 18 space objects. These facts about it are separate:
 
 ## Futuristic images that the game does not show
 
-`assets/images/styles/futuristic/` holds 325 files. The game loads the six
+`assets/images/styles/futuristic/` holds 299 files. The game loads the six
 chassis sheets, the 21 boss and enemy sprites, the 18 space objects, the 25
 background tiles, 25 collectables, 12 projectile sheets, eight enemy beams, four
 player beams, six ion bursts, two explosion strips, 13 boss effects, 48 HUD
 elements, two mode icons, five mission icons, 25 hangar images, the 40 pictures
 of the cockpit (the background, 37 button images and two switches), the two shapes
-of the logo and the popup frame: 263 files. The other 62 are not shown:
+of the logo and the popup frame: 263 files. The other 36 are not shown:
 
-- all 52 icon button images in `hud/icon-buttons/`: the console of the cockpit has
+- all 26 icon button images in `hud/icon-buttons/`: the console of the cockpit has
   buttons of its own (v0.82.0), and the green windows have words on their
   buttons (v0.85.0);
 - five pieces of the old windows in `hud/hud-elements/`: `important-hover`,

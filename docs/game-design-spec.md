@@ -1482,6 +1482,11 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
   with what a restart loses. Five later modes are shown switched off. A window
   below 560 x 300, an upright one, and text at 125 % or more get a plain list of
   the same buttons with names.
+- Built in v0.89.0, all styles: the right screen of the cockpit shows the best
+  score with the rank and name of its holder. An amber lamp on Survival tells a
+  guest that it needs an account; a red lamp, with a text on the right screen
+  and in the start window, says that the server does not answer. The start
+  window opens by itself only when the page loads, not after a run.
 - Built in v0.57.0, Futuristic 3D: enemy shots and beams show prepared art in
   the colour of the ship that fires them. Shots and boss projectiles alternate
   two flight frames, and play four hit frames where they strike the ship or its

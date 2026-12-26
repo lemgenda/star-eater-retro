@@ -196,6 +196,53 @@ body:has(.holo[open]) :is(.cockpit-plate, .cockpit-logo) {
   display: none;
 }
 
+/* A warning lamp with its text, and the lamp on a button that needs something first */
+.cockpit-warning[hidden] {
+  display: none;
+}
+
+.cockpit-warning::before {
+  display: inline-block;
+  width: 0.65em;
+  height: 0.65em;
+  margin-inline-end: 0.45em;
+  background: #ff5c5c;
+  content: "";
+}
+
+.start-page > .cockpit-warning {
+  margin: 0;
+  color: #ffc9c9;
+}
+
+.button-lamp {
+  display: none;
+}
+
+body:not([data-style="retro"]) .cockpit-warning::before,
+body:not([data-style="retro"]) .button-lamp {
+  border-radius: 50%;
+}
+
+.console-button[data-lamp] > .button-lamp {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  inset: 0 0 auto auto;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #05070b;
+  background: #ffc65c;
+}
+
+.console-button[data-lamp="red"] > .button-lamp {
+  background: #ff5c5c;
+}
+
+.cockpit[data-view="list"] .button-lamp {
+  inset: 2px auto auto 40px;
+}
+
 #cockpit-map {
   color: #bfeeff;
 }
@@ -513,6 +560,11 @@ body:has(.holo[open]) :is(.cockpit-plate, .cockpit-logo) {
 .cockpit[data-view="phone"] .start-page > .start-note {
   font-size: calc(13 * var(--px));
   line-height: 1.2;
+}
+
+/* A sideways phone has no room for the notes below the warning. */
+.cockpit[data-view="phone"] .cockpit-warning:not([hidden]) ~ .start-note {
+  display: none;
 }
 
 .cockpit[data-view="phone"] .start-page > .level-map {

@@ -2280,6 +2280,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     for (const part of await misplaced(page, '#dlg-pause')) problems.push(`${label}: ${style} pause window: outside the window: ${part}`);
     await page.click('#dlg-pause button[value="quit"]');
     if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: quitting did not return to the title after ${style}`);
+    if (await page.locator('#start-window[data-open]').count() > 0) problems.push(`${label}: the start window opened by itself after a run in ${style}`);
   }
 
   await stage1(browser, page, origin, locale, label);
