@@ -4,6 +4,7 @@
 @import url("components/touch-play.css") layer(components);
 @import url("components/starfield.css") layer(components);
 @import url("components/cutscene.css") layer(components);
+@import url("components/scene.css") layer(components);
 @import url("components/endings.css") layer(components);
 @import url("components/hud-cues.css") layer(components);
 @import url("components/icon-buttons.css") layer(components);

@@ -12,6 +12,8 @@ import { VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
 import { PROJECTILE_COLORS } from '../../js/modules/render/enemy-fire-colours.ts';
 import { enemySpriteRotation } from '../../js/modules/render/entity-presenter.ts';
 import { MOUNT_TABLES } from '../../js/modules/render/ship-mounts.ts';
+import { filmName } from '../../js/modules/scenes/film-shelf.ts';
+import { SCENE_IDS } from '../../js/modules/scenes/scene-ids.ts';
 
 const ROOT = process.cwd();
 const read = (...path: string[]): string => readFileSync(join(ROOT, ...path), 'utf8');
@@ -20,6 +22,8 @@ const read = (...path: string[]): string => readFileSync(join(ROOT, ...path), 'u
 const FUTURISTIC_BUDGET_BYTES = 15 * 1024 * 1024;
 /** The six films of the hangar have a budget of their own (owner, 2026-12-25: 5.6 MB). */
 const HANGAR_FILMS_BUDGET_BYTES = 5.7 * 1000 * 1000;
+/** The 18 films of the cut scenes, fetched one by one when their scene is near. */
+const SCENE_FILMS_BUDGET_BYTES = 13.5 * 1000 * 1000;
 
 /** The pictures of the start screen in all styles have a third one (owner, 2026-12-26: 2 MB). */
 const COCKPIT_BUDGET_BYTES = 2 * 1000 * 1000;
@@ -57,9 +61,15 @@ describe('the Futuristic style pack', () => {
   });
 
   it('keeps the six films of the hangar within their own budget, one per ship', () => {
-    const films = manifest.assets.filter((asset) => asset.path.startsWith('assets/video/'));
+    const films = manifest.assets.filter((asset) => asset.path.startsWith('assets/video/hangar/'));
     expect(films.map((asset) => asset.path)).toEqual([...CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS].sort().map((id) => `assets/video/hangar/${id}.mp4`));
     expect(films.reduce((sum, asset) => sum + asset.fileSize, 0)).toBeLessThanOrEqual(HANGAR_FILMS_BUDGET_BYTES);
+  });
+
+  it('keeps the films of the cut scenes within their own budget, one per scene', () => {
+    const films = manifest.assets.filter((asset) => asset.path.startsWith('assets/video/scenes/'));
+    expect(films.map((asset) => asset.path).sort()).toEqual(SCENE_IDS.map((id) => `assets/video/scenes/${filmName(id)}.mp4`).sort());
+    expect(films.reduce((sum, asset) => sum + asset.fileSize, 0)).toBeLessThanOrEqual(SCENE_FILMS_BUDGET_BYTES);
   });
 
   it('loads Futuristic gameplay sprites from nested paths on demand, and only Ace and above may show the style', () => {

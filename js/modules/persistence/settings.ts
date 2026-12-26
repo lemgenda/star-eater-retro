@@ -78,6 +78,8 @@ const settingsSchema = z.object({
   /** Only the music; off for older saves. */
   musicMuted: z.boolean().default(false),
   reducedMotion: z.boolean(),
+  /** Films and drawn scenes at the start, the bosses and the end; defaults on for older saves. */
+  cutScenes: z.boolean().default(true),
   disableInversion: z.boolean(),
   readableFont: z.boolean(),
   singleKeyShortcuts: z.boolean(),
@@ -108,6 +110,7 @@ export const defaultSettings = (): Settings => ({
   muted: false,
   musicMuted: false,
   reducedMotion: false,
+  cutScenes: true,
   disableInversion: false,
   readableFont: false,
   singleKeyShortcuts: true,

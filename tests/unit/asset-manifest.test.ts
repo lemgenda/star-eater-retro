@@ -123,18 +123,18 @@ describe('asset manifest', () => {
     }
   });
 
-  it('audits all 602 registered assets with matching paths, sizes, hashes, and licence states', () => {
-    expect(provenance.records).toHaveLength(602);
-    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(602);
+  it('audits all 620 registered assets with matching paths, sizes, hashes, and licence states', () => {
+    expect(provenance.records).toHaveLength(620);
+    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(620);
     expect(Object.fromEntries(provenance.statusValues.map((status) => [
       status,
       provenance.records.filter((record) => record.verificationStatus === status).length,
-    ]))).toEqual({ 'verified': 32, 'owner-confirmed': 454, 'partially-verified': 102, 'unverified': 14, 'requires-replacement': 0 });
+    ]))).toEqual({ 'verified': 32, 'owner-confirmed': 472, 'partially-verified': 102, 'unverified': 14, 'requires-replacement': 0 });
     expect(Object.keys(provenance.statusDefinitions).sort()).toEqual([...provenance.statusValues].sort());
     expect(Object.fromEntries(['audio', 'badges', 'futuristic', 'modern', 'retro', 'video'].map((category) => [
       category,
       provenance.records.filter((record) => record.category === category).length,
-    ]))).toEqual({ audio: 75, badges: 32, futuristic: 325, modern: 146, retro: 18, video: 6 });
+    ]))).toEqual({ audio: 75, badges: 32, futuristic: 325, modern: 146, retro: 18, video: 24 });
 
     for (const record of provenance.records) {
       const path = join(ROOT, record.path);
@@ -183,9 +183,9 @@ describe('asset manifest', () => {
     }
   });
 
-  it('records the origin of the hangar films and their stills as the owner stated it, without a licence', () => {
+  it('records the origin of the films and the hangar stills as the owner stated it, without a licence', () => {
     const films = provenance.records.filter((record) => record.path.startsWith('assets/video/') || record.path.includes('/hud/hangar/still-'));
-    expect(films).toHaveLength(12);
+    expect(films).toHaveLength(30);
     for (const record of films) {
       expect(record.verificationStatus, record.path).toBe('owner-confirmed');
       expect(record.ownerProvenanceStatement, record.path).toContain('Owner statement, 2026-12-26');

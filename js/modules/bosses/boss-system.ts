@@ -50,6 +50,7 @@ export function createBoss(world: World, def: BossDef, mini: boolean, slot: numb
     hp,
     maxHp: hp,
     phase: 1,
+    critical: false,
     transition: 0,
     cooldown: def.baseCooldown,
     history: [],
@@ -166,6 +167,10 @@ function updateScheduler(world: World, boss: BossState, dt: number): void {
 function checkPhase(world: World, boss: BossState): void {
   const r = world.config.rules.bossRules;
   const ratio = boss.hp / boss.maxHp;
+  if (!boss.critical && ratio <= r.critical) {
+    boss.critical = true;
+    world.events.enqueue('boss:critical', { boss: boss.def.id });
+  }
   const next = ratio <= r.phase3 ? 3 : ratio <= r.phase2 ? 2 : 1;
   if (next <= boss.phase) return;
   boss.phase = next;

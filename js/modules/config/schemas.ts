@@ -549,6 +549,7 @@ export const gameFileSchema = z.object({
   bossRules: z.object({
     phase2: fraction,
     phase3: fraction,
+    critical: fraction,
     transition: positive,
     minTelegraph: positive,
     vulnerableMultiplier: positive,

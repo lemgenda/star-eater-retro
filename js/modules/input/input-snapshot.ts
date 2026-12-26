@@ -52,6 +52,13 @@ export class GamepadInput {
     return this.#pressed.delete(button);
   }
 
+  /** Whether any button was pressed; forgets them all. */
+  takeAny(): boolean {
+    const any = this.#pressed.size > 0;
+    this.#pressed.clear();
+    return any;
+  }
+
   takePause(): boolean {
     return this.take(BUTTON_START);
   }

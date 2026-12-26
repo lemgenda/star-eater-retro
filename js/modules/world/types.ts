@@ -337,6 +337,8 @@ export interface BossState extends Body {
   hp: number;
   readonly maxHp: number;
   phase: 1 | 2 | 3;
+  /** Its last stand was announced (`bossRules.critical`). */
+  critical: boolean;
   transition: number;
   cooldown: number;
   history: BossAttackId[];

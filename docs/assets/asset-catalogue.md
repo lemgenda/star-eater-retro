@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**708 files · 28281.0 KiB total.**
+**726 files · 41207.5 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -562,7 +562,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 
 ## Menus and Modals
 
-110 files · 6213.7 KiB.
+128 files · 19140.2 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -676,6 +676,24 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 | `assets/video/hangar/shadow.mp4` | 960 × 540 | 927.4 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/striker.mp4` | 960 × 540 | 826.4 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/thunder.mp4` | 960 × 540 | 875.5 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/biohazard-titan-defeat-intro.mp4` | 1280 × 720 | 697.1 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/biohazard-titan-defeat.mp4` | 1280 × 720 | 622.5 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/biohazard-titan-intro.mp4` | 1280 × 720 | 656.7 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/cosmic-horror-defeat-intro.mp4` | 1280 × 720 | 1150.0 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/cosmic-horror-defeat.mp4` | 1280 × 720 | 561.1 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/cosmic-horror-intro.mp4` | 1280 × 720 | 781.5 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/game-over.mp4` | 1280 × 720 | 843.8 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/main-intro.mp4` | 1280 × 720 | 825.7 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/meteor-commander-defeat-intro.mp4` | 1280 × 720 | 812.8 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/meteor-commander-defeat.mp4` | 1280 × 720 | 621.0 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/meteor-commander-intro.mp4` | 1280 × 720 | 666.1 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/skull-reaper-defeat-intro.mp4` | 1280 × 720 | 992.5 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/skull-reaper-defeat.mp4` | 1280 × 720 | 591.1 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/skull-reaper-intro.mp4` | 1280 × 720 | 508.3 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/the-machine-defeat-intro.mp4` | 1280 × 720 | 831.5 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/the-machine-defeat.mp4` | 1280 × 720 | 636.5 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/the-machine-intro.mp4` | 1280 × 720 | 771.6 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/victory.mp4` | 1280 × 720 | 356.5 KiB | Not recorded | active | needs-licence |
 
 ## Player Ship
 

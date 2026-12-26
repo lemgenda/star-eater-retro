@@ -32,7 +32,7 @@ Every image in the repository is an SVG or a WebP
 
 ## Totals
 
-708 files, 27.62 MiB (files under `assets/`, which the game and the sandbox
+726 files, 40.24 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -47,7 +47,7 @@ share).
 | Explosions and Impacts | 2 | |
 | Fonts | 9 | |
 | HUD and Gameplay UI | 190 | |
-| Menus and Modals | 110 | |
+| Menus and Modals | 128 | |
 | Player Ship | 10 | |
 | Player Weapons | 5 | |
 | Projectiles | 24 | |
@@ -55,14 +55,14 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 597 | |
+| active | 615 | |
 | unused | 78 | |
 | referenced | 32 | |
 | duplicate | 1 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 554 | |
+| Not recorded | 572 | |
 | OFL-1.1 | 9 | |
 | project-owned | 46 | |
 | CC-BY-4.0 | 40 | |
@@ -83,21 +83,21 @@ questions about a file:
   `docs/architecture/style-contract.md`, Section 1, and in
   `docs/tracking/completion-report.md`.
 
-The provenance register contains exactly 602 records: 75 audio files,
+The provenance register contains exactly 620 records: 75 audio files,
 32 badge SVGs, 325 Futuristic files, 146 Modern files (104 SVG, 42
-WebP), 18 Retro space objects and six hangar films. It records a
+WebP), 18 Retro space objects and 24 films. It records a
 SHA-256 for each file and the exact evidence limits. Thirteen Modern HUD SVGs,
 including the pause icon, have an embedded Font Awesome Free 7.1.0 notice and
 are recorded as CC-BY-4.0 with attribution. The five mission icons come from
 Game Icons, as SVG for Modern and rendered for Futuristic; all ten files are
 recorded as CC-BY-3.0 with their authors. The 32 badge
-icons are CC-BY-3.0 as well, by Delapouite. The other 543 records retain `license:
+icons are CC-BY-3.0 as well, by Delapouite. The other 561 records retain `license:
 null` and `needs-licence`, which says that no licence is recorded, not where a
 file came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
-| owner-confirmed | 454 | 75 audio, 6 films, rest style pictures |
+| owner-confirmed | 472 | 75 audio, 24 films, rest style pictures |
 | partially-verified | 102 | icons, start screen pictures, logo |
 | unverified | 14 | game mode icons of Modern |
 | verified | 32 | badge icons |

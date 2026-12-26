@@ -82,6 +82,7 @@ import { StylePicker } from './modules/ui/style-picker.ts';
 import { chooseRun } from './modules/ui/start-menu.ts';
 import { isSantaChoice } from './modules/ui/santa-invitation.ts';
 import { SantaDoor } from './modules/app/santa-door.ts';
+import { createScenes } from './modules/scenes/scene-setup.ts';
 import { StylePresenter } from './modules/app/style-presenter.ts';
 import type { InputSnapshot, World } from './modules/world/types.ts';
 import { detach } from './modules/core/detach.ts';
@@ -146,6 +147,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
     title: byId('cutscene-title', HTMLElement),
     sub: byId('cutscene-sub', HTMLElement),
   });
+  const scenes = createScenes({ style: () => sprites.style, enabled: () => dev.cutScenes && settings.cutScenes && !settings.reducedMotion });
   const notice = new Notice({
     root: byId('notice', HTMLElement),
     title: byId('notice-title', HTMLElement),
@@ -186,6 +188,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
     shown: (style) => {
       renderer.requestWeapons();
       audio.setChipSounds(CHIP_SOUND_STYLES.includes(style));
+      scenes.prepareIntro();
     },
   });
   // Accounts share the leaderboard Worker; without one the game stays local only.
@@ -320,6 +323,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
         }),
         announcer.connect(world.events),
         runSummary.attach(world, world.events),
+        scenes.attach(world),
         // The event keeps its own counts.
         world.run.santa === null ? stats.attach(world) : () => undefined,
         santa?.attach(world) ?? (() => undefined),
@@ -329,10 +333,12 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
       };
     },
     gameOver(world, canContinue) {
-      detach(runEnd.gameOver(world, canContinue), 'run.gameOverRejected');
+      // The lives of the event come back tomorrow: no scene of a lost war.
+      const scene = world.run.santa === null ? scenes.show('game-over') : Promise.resolve(false);
+      detach(scene.then(() => runEnd.gameOver(world, canContinue)), 'run.gameOverRejected');
     },
     victory(world) {
-      detach(runEnd.victory(world), 'run.victoryRejected');
+      detach(scenes.show('victory').then(() => runEnd.victory(world)), 'run.victoryRejected');
     },
     perkOffer(world, choices, reason) {
       detach(perkModal.choose(choices, world.run.perks, reason).then((id) => {
@@ -567,11 +573,16 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
   document.addEventListener('visibilitychange', () => {
     audio.setHidden(document.hidden);
     if (document.hidden) {
+      scenes.skipAll();
       togglePause();
       detach(stats.flush(true), 'stats.flushRejected');
     }
   });
-  window.addEventListener('blur', togglePause);
+  window.addEventListener('blur', () => {
+    // The scene of a new game may end on its own: nothing runs yet.
+    if (session.state !== 'title') scenes.skipAll();
+    togglePause();
+  });
 
   /** The rank of whoever plays on this device. */
   const ownRank = (): PilotRank => {
@@ -708,6 +719,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
 
   const showIntro = async (): Promise<void> => {
     audio.playMusic(MENU_THEME);
+    scenes.prepareIntro();
     // A finished or abandoned run may have grown the hangar: merge it into the account.
     detach(cloud?.sync.push(), 'cloud.pushRejected');
     await play(await chooseRun(waitForIntro));
@@ -752,6 +764,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
       return;
     }
     const stored = choice === 'endless' ? loadEndlessRun(storage) : null;
+    const introduced = stored === null && await scenes.show('main-intro');
     await session.start({
       mode: choice === 'endless' ? 'endless' : 'campaign',
       assist: assistInput.checked,
@@ -761,6 +774,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
       ...(tokens === undefined ? {} : { tokens }),
       ...(stored === null ? {} : { resume: stored }),
     });
+    // The player looked away during the scene: the run waits.
+    if (introduced && !document.hasFocus()) togglePause();
   };
 
   applySettings();
@@ -807,6 +822,10 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
   startLoop({
     step(dt) {
       pad.poll(connectedPads(navigator));
+      if (scenes.busy) {
+        if (pad.takeAny()) scenes.press();
+        return;
+      }
       if (pad.takePause()) togglePause();
       const snap = readSnapshot(keyboard, touch, pad);
       if (session.state !== 'playing') return;
@@ -830,7 +849,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
       const frameDt = Math.min(0.1, (now - last) / 1000);
       last = now;
       const world = session.world;
-      const frozen = session.state !== 'playing';
+      const frozen = session.state !== 'playing' || scenes.busy;
       // The HUD first: Retro paints a copy of it.
       if (world !== null) {
         hud.update(world);
@@ -838,7 +857,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
       }
       if (redraw.due(now, frozen, renderer.dirty)) renderer.render(world, frozen ? 1 : alpha, frozen ? 0 : frameDt);
       audio.setThrust(frozen || world === null ? 0 : engineLevel(world));
-      cutscene.sync(world, frozen);
+      cutscene.sync(scenes.covers(world) ? null : world, frozen);
       notice.sync(frozen ? 0 : frameDt);
       parallax.update(world);
     },

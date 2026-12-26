@@ -35,11 +35,14 @@ import { reloadSandbox } from './sandbox-reload.ts';
 import { sandboxSite } from './sandbox-site.ts';
 import { serveGameSetup } from './serve-game-setup.ts';
 import { eachPage, misplaced, tooWide } from './holo-windows.ts';
+import { cutScenes, SCENE_STYLES } from './cut-scenes.ts';
 import { startCampaign, startScreen } from './start-screen.ts';
 
 const root = join(import.meta.dirname, '..');
 const AXE = join(root, 'node_modules', 'axe-core', 'axe.min.js');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
+/** The scenes have a check of their own (`scripts/cut-scenes.ts`); everywhere else they would only take time. */
+const NO_SCENES = '?cutscenes=off';
 const DOCS = ['manual.html', 'manual-hr.html', 'legal.html', 'legal-hr.html', 'src/docs/game-spec.html', 'src/docs/game-spec-hr.html'];
 const INTRO_DIALOGS = [
   ['#intro-rules', '#dlg-rules'],
@@ -1420,7 +1423,7 @@ async function changeASetting(page: Page): Promise<void> {
 }
 
 async function startStage1Run(page: Page, origin: string): Promise<void> {
-  await page.goto(origin + '?invincible&level=15', { waitUntil: 'networkidle' });
+  await page.goto(origin + NO_SCENES + '&invincible&level=15', { waitUntil: 'networkidle' });
   await page.waitForSelector('#dlg-intro[open]');
   await chooseStyle(page, 'modern');
   await changeASetting(page);
@@ -1912,7 +1915,7 @@ async function startScreens(browser: Browser, origin: string, locale: string, la
     });
     const page = await context.newPage();
     watch(page, `${label} start screen`);
-    await page.goto(origin, { waitUntil: 'networkidle' });
+    await page.goto(origin + NO_SCENES, { waitUntil: 'networkidle' });
     await opened(page, '#dlg-intro');
     await startScreen(page, label, {
       shots: SHOTS,
@@ -1921,6 +1924,31 @@ async function startScreens(browser: Browser, origin: string, locale: string, la
         if (!condition) problems.push(message);
       },
     });
+  } finally {
+    await context.close();
+  }
+}
+
+/** The scenes at the start and around a boss, in every style; a context where axe may run. */
+async function scenesOf(browser: Browser, origin: string, locale: string, label: string): Promise<void> {
+  const context = await browser.newContext({ locale, viewport: { width: 1280, height: 800 }, bypassCSP: true, reducedMotion: 'no-preference' });
+  try {
+    await mockAceAccount(context, locale);
+    // One after another: films and three games at once are too much for a browser without a graphics card.
+    for (const style of SCENE_STYLES) {
+      const page = await context.newPage();
+      watch(page, `${label} ${style} scenes`);
+      await cutScenes(page, style, label, {
+        shots: SHOTS,
+        origin,
+        audit,
+        choose: chooseStyle,
+        check: (condition, message) => {
+          if (!condition) problems.push(message);
+        },
+      });
+      await page.close();
+    }
   } finally {
     await context.close();
   }
@@ -2023,7 +2051,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   const profileLoaded = page.waitForResponse((response) =>
     response.url().endsWith('/api/v1/me/profile') && response.request().method() === 'GET' && response.status() === 200,
   );
-  await page.goto(origin, { waitUntil: 'networkidle' });
+  await page.goto(origin + NO_SCENES, { waitUntil: 'networkidle' });
   await profileLoaded;
   if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the intro dialog did not open`);
   await checkLinks(page, origin, label);
@@ -2264,7 +2292,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   for (const style of ['retro', 'modern', 'futuristic'] as const) {
     const bossPage = await play.newPage();
     watch(bossPage, label + ' boss ' + style);
-    await bossPage.goto(origin + '?invincible&level=15', { waitUntil: 'networkidle' });
+    await bossPage.goto(origin + NO_SCENES + '&invincible&level=15', { waitUntil: 'networkidle' });
     if (!(await opened(bossPage, '#dlg-intro'))) problems.push(label + ': boss fixture intro did not open for ' + style);
     await chooseStyle(bossPage, style);
     await startCampaign(bossPage);
@@ -2296,7 +2324,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   for (const [level, bossId] of [[30, 'skullReaper'], [45, 'theMachine'], [60, 'biohazardTitan'], [75, 'cosmicHorror']] as const) {
     const bossPage = await play.newPage();
     watch(bossPage, label + ' boss ' + bossId);
-    await bossPage.goto(origin + '?invincible&level=' + String(level), { waitUntil: 'networkidle' });
+    await bossPage.goto(origin + NO_SCENES + '&invincible&level=' + String(level), { waitUntil: 'networkidle' });
     if (!(await opened(bossPage, '#dlg-intro'))) problems.push(label + ': boss fixture intro did not open for ' + bossId);
     await chooseStyle(bossPage, 'futuristic');
     await startCampaign(bossPage);
@@ -2355,7 +2383,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   }
 
   const axePage = await axe.newPage();
-  await axePage.goto(origin, { waitUntil: 'networkidle' });
+  await axePage.goto(origin + NO_SCENES, { waitUntil: 'networkidle' });
   await opened(axePage, '#dlg-intro');
   await axePage.click('#intro-settings');
   if (await opened(axePage, '#dlg-settings')) {
@@ -2410,6 +2438,7 @@ async function run(): Promise<void> {
     await documents(browser, origin);
     for (const locale of ['en-US', 'hr-HR']) {
       await startScreens(browser, origin, locale, `index.html (${locale})`);
+      await scenesOf(browser, origin, locale, `index.html (${locale})`);
       await game(browser, origin, locale);
     }
     await sandbox(browser);

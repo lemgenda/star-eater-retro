@@ -22,13 +22,21 @@ describe('dev options', () => {
 
   it('honours ?level=N from 1 to 75 only on the dev server', () => {
     expect(readDevOptions('?level=15', true).startLevel).toBe(15);
-    expect(readDevOptions('?level=75&invincible', true)).toEqual({ invincible: true, startLevel: 75 });
+    expect(readDevOptions('?level=75&invincible', true)).toEqual({ invincible: true, startLevel: 75, cutScenes: true });
     expect(readDevOptions('?invincible', true).startLevel).toBe(INVINCIBLE_START_LEVEL);
     expect(INVINCIBLE_START_LEVEL).toBe(14);
     for (const bad of ['?level=0', '?level=76', '?level=2.5', '?level=x', '']) {
       expect(readDevOptions(bad, true).startLevel).toBeNull();
     }
     expect(readDevOptions('?level=15', false).startLevel).toBeNull();
+  });
+});
+
+describe('cut scenes option', () => {
+  it('leaves the scenes out with ?cutscenes=off on the dev server only', () => {
+    expect(readDevOptions('?cutscenes=off', true).cutScenes).toBe(false);
+    expect(readDevOptions('', true).cutScenes).toBe(true);
+    expect(readDevOptions('?cutscenes=off', false).cutScenes).toBe(true);
   });
 });
 

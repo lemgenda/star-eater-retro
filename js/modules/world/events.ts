@@ -80,6 +80,8 @@ export interface GameEvents {
   'boss:intro': { boss: BossId; mini: boolean };
   'boss:damaged': { boss: BossId; hp: number; max: number; amount: number };
   'boss:phase': { boss: BossId; phase: 1 | 2 | 3 };
+  /** Once per boss: it is nearly beaten (`bossRules.critical`). */
+  'boss:critical': { boss: BossId };
   'boss:attack': { boss: BossId; attack: BossAttackId };
   'boss:vulnerable': { boss: BossId; duration: number };
   /** `last`: no other boss of the level is left. */

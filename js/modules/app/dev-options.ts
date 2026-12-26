@@ -5,10 +5,12 @@
  * 14, one level before the first boss; `?level=N` starts the campaign at
  * level N (1 to 75) instead, for reaching any boss or ending quickly.
  * Either makes the run a practice run: never ranked or saved.
+ * `?cutscenes=off` leaves out the scenes, whatever the settings say.
  */
 export interface DevOptions {
   readonly invincible: boolean;
   readonly startLevel: number | null;
+  readonly cutScenes: boolean;
 }
 
 const MAX_LEVEL = 75;
@@ -21,8 +23,8 @@ function readLevel(params: URLSearchParams): number | null {
 }
 
 export function readDevOptions(search: string, dev: boolean): DevOptions {
-  if (!dev) return { invincible: false, startLevel: null };
+  if (!dev) return { invincible: false, startLevel: null, cutScenes: true };
   const params = new URLSearchParams(search);
   const invincible = params.has('invincible');
-  return { invincible, startLevel: readLevel(params) ?? (invincible ? INVINCIBLE_START_LEVEL : null) };
+  return { invincible, startLevel: readLevel(params) ?? (invincible ? INVINCIBLE_START_LEVEL : null), cutScenes: params.get('cutscenes') !== 'off' };
 }

@@ -29736,6 +29736,762 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "video.scenes.biohazard-titan-defeat-intro",
+      "name": "scene film biohazard titan defeat intro",
+      "path": "assets/video/scenes/biohazard-titan-defeat-intro.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: biohazard titan defeat intro",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 713796,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.biohazard-titan-defeat",
+      "name": "scene film biohazard titan defeat",
+      "path": "assets/video/scenes/biohazard-titan-defeat.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: biohazard titan defeat",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 637487,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.biohazard-titan-intro",
+      "name": "scene film biohazard titan intro",
+      "path": "assets/video/scenes/biohazard-titan-intro.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: biohazard titan intro",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 672506,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.cosmic-horror-defeat-intro",
+      "name": "scene film cosmic horror defeat intro",
+      "path": "assets/video/scenes/cosmic-horror-defeat-intro.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: cosmic horror defeat intro",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 1177549,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.cosmic-horror-defeat",
+      "name": "scene film cosmic horror defeat",
+      "path": "assets/video/scenes/cosmic-horror-defeat.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: cosmic horror defeat",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 574556,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.cosmic-horror-intro",
+      "name": "scene film cosmic horror intro",
+      "path": "assets/video/scenes/cosmic-horror-intro.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: cosmic horror intro",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 800305,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.game-over",
+      "name": "scene film game over",
+      "path": "assets/video/scenes/game-over.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: game over",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 864011,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.main-intro",
+      "name": "scene film main intro",
+      "path": "assets/video/scenes/main-intro.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: main intro",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 845487,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.meteor-commander-defeat-intro",
+      "name": "scene film meteor commander defeat intro",
+      "path": "assets/video/scenes/meteor-commander-defeat-intro.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: meteor commander defeat intro",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 832272,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.meteor-commander-defeat",
+      "name": "scene film meteor commander defeat",
+      "path": "assets/video/scenes/meteor-commander-defeat.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: meteor commander defeat",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 635945,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.meteor-commander-intro",
+      "name": "scene film meteor commander intro",
+      "path": "assets/video/scenes/meteor-commander-intro.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: meteor commander intro",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 682135,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.skull-reaper-defeat-intro",
+      "name": "scene film skull reaper defeat intro",
+      "path": "assets/video/scenes/skull-reaper-defeat-intro.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: skull reaper defeat intro",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 1016357,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.skull-reaper-defeat",
+      "name": "scene film skull reaper defeat",
+      "path": "assets/video/scenes/skull-reaper-defeat.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: skull reaper defeat",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 605326,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.skull-reaper-intro",
+      "name": "scene film skull reaper intro",
+      "path": "assets/video/scenes/skull-reaper-intro.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: skull reaper intro",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 520508,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.the-machine-defeat-intro",
+      "name": "scene film the machine defeat intro",
+      "path": "assets/video/scenes/the-machine-defeat-intro.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: the machine defeat intro",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 851473,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.the-machine-defeat",
+      "name": "scene film the machine defeat",
+      "path": "assets/video/scenes/the-machine-defeat.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: the machine defeat",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 651822,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.the-machine-intro",
+      "name": "scene film the machine intro",
+      "path": "assets/video/scenes/the-machine-intro.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: the machine intro",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 790114,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "video.scenes.victory",
+      "name": "scene film victory",
+      "path": "assets/video/scenes/victory.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film of a cut scene: victory",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 124,
+      "frameRate": 24,
+      "duration": 5.2,
+      "format": "mp4",
+      "fileSize": 365103,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/film-shelf.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
     }
   ]
 }
