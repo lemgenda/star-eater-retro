@@ -4,6 +4,7 @@
  * the browser moves one painted layer instead of six. Black and the plain space
  * of the pictures disappear by blending (`css/components/starfield.css`).
  */
+import { LAYERS, moveLayers, type LayerId, type LayerSpeeds } from './background-layers.ts';
 import { choose, randomCells, shuffled } from './random-pick.ts';
 
 const URLS = Object.entries(import.meta.glob<string>(
@@ -12,14 +13,14 @@ const URLS = Object.entries(import.meta.glob<string>(
 )).sort(([a], [b]) => a.localeCompare(b));
 const having = (part: string): readonly string[] => URLS.filter(([path]) => path.includes(part)).map(([, url]) => url);
 
-const PICTURES = {
+const PICTURES: Readonly<Record<LayerId, readonly string[]>> = {
   base: having('/background-layer-'),
   stars: having('-stars-'),
   gas: having('-gas-tile'),
   galaxy: having('-glaxy-object-'),
   object: having('/spawnable-objects/'),
 };
-type LayerId = keyof typeof PICTURES;
+const SPEEDS: LayerSpeeds = { stars: 5, gas: 15, galaxy: 25, object: 25 };
 
 const COLUMNS = 3;
 const ROWS = 2;
@@ -72,13 +73,17 @@ export class ModernBackground {
     root.append(host);
   }
 
-  /** A new composition for a level. */
-  render(random: () => number = Math.random): void {
+  /** The steps that show a new composition for a level, one for each layer. */
+  change(random: () => number = Math.random): (() => void)[] {
     const composition = compose(random);
-    for (const id of Object.keys(PICTURES) as LayerId[]) {
+    return LAYERS.map((id) => () => {
       const { style } = this.#layers[id];
       style.backgroundImage = composition[id].map(({ url }) => `url("${url}")`).join(', ');
       style.backgroundPosition = composition[id].map(({ at }) => at).join(', ');
-    }
+    });
+  }
+
+  move(x: number, y: number): void {
+    moveLayers(this.#layers, SPEEDS, x, y);
   }
 }

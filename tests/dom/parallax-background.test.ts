@@ -17,31 +17,18 @@ function pictures(root: HTMLElement, layer: string): { url: string; at: string }
   return [...(style?.backgroundImage ?? '').matchAll(/url\("?([^")]+)"?\)/gu)].map((match, index) => ({ url: match[1] ?? '', at: places[index] ?? '' }));
 }
 
-describe('Futuristic parallax compositor', () => {
-  it('creates six base/stars/gas/galaxy tile cells', () => {
-    const root = document.createElement('div');
-    const parallax = new Parallax(root);
-    expect(parallax).toBeInstanceOf(Parallax);
-    expect(root.querySelectorAll('.futuristic-tile')).toHaveLength(6);
-    expect(root.querySelectorAll('.futuristic-tile-base')).toHaveLength(6);
-    expect(root.querySelectorAll('.futuristic-tile-stars')).toHaveLength(6);
-    expect(root.querySelectorAll('.futuristic-tile-object')).toHaveLength(6);
-    expect(root.dataset['backgroundLevel']).toBe('0');
-  });
+/** The tiles of one layer of Retro or Futuristic that show a picture. */
+const shownTiles = (root: HTMLElement, style: string, layer: string): HTMLElement[] =>
+  [...root.querySelectorAll<HTMLElement>(`.${style}-layer-${layer} > *`)].filter((element) => element.style.backgroundImage !== 'none');
 
-  it('provides six Retro WebP tile cells with independent star, gas, galaxy and object layers', () => {
-    document.body.dataset['style'] = 'retro';
+describe('Futuristic parallax compositor', () => {
+  it.each(['retro', 'futuristic'] as const)('holds the six tiles of %s in five layers, so five are blended and moved and not thirty', (style) => {
     const root = document.createElement('div');
-    const parallax = new Parallax(root);
-    expect(root.querySelectorAll('.retro-tile')).toHaveLength(6);
-    expect(root.querySelectorAll('.retro-tile-base')).toHaveLength(6);
-    expect(root.querySelectorAll('.retro-tile-stars')).toHaveLength(6);
-    expect(root.querySelectorAll('.retro-tile-gas')).toHaveLength(6);
-    expect(root.querySelectorAll('.retro-tile-galaxy')).toHaveLength(6);
-    expect(root.querySelectorAll('.retro-tile-object')).toHaveLength(6);
-    expect(root.querySelector('.star-layer-far')).toBeNull();
-    expect(parallax).toBeInstanceOf(Parallax);
-    delete document.body.dataset['style'];
+    new Parallax(root);
+    const layers = [...root.querySelectorAll(`.${style}-background > *`)];
+    expect(layers.map((element) => element.className.split('-').at(-1))).toEqual(['base', 'stars', 'gas', 'galaxy', 'object']);
+    for (const layer of layers) expect(layer.querySelectorAll(`.${style}-tile`)).toHaveLength(6);
+    expect(root.dataset['backgroundLevel']).toBe('0');
   });
 
   it('holds the six cells of Modern in five layers, every picture whole', () => {
@@ -66,8 +53,7 @@ describe('Futuristic parallax compositor', () => {
         const root = document.createElement('div');
         new Parallax(root);
         for (const layer of ['gas', 'galaxy', 'object'] as const) {
-          const visible = style === 'modern' ? pictures(root, layer) : [...root.querySelectorAll<HTMLElement>(`.${style}-tile-${layer}`)]
-            .filter((element) => !element.hidden);
+          const visible = style === 'modern' ? pictures(root, layer) : shownTiles(root, style, layer);
           expect(visible.length, `${style} should retain at least one visible ${layer} cell`).toBeGreaterThan(0);
         }
       }
@@ -81,7 +67,7 @@ describe('Futuristic parallax compositor', () => {
     const root = document.createElement('div');
     new Parallax(root);
     for (const style of ['retro', 'futuristic'] as const) {
-      const shown = [...root.querySelectorAll<HTMLElement>(`.${style}-tile-object`)].filter((element) => !element.hidden);
+      const shown = shownTiles(root, style, 'object');
       expect(shown.length, style).toBeGreaterThan(0);
       for (const element of shown) {
         expect(element.style.backgroundImage, style).toMatch(new RegExp(`styles/${style}/background/spawnable-objects/[a-z-]+\\.webp`, 'u'));
@@ -117,9 +103,35 @@ describe('Futuristic parallax compositor', () => {
 
     parallax.update(world);
     expect(root.dataset['backgroundLevel']).toBe('7');
-    expect(root.style.getPropertyValue('--px')).toBe('0.500');
-    expect(root.style.getPropertyValue('--py')).toBe('-0.500');
+    // Against the ship, the far layers slowest; the ground stands still.
+    const speeds = { retro: [5, 15, 25, 25], modern: [5, 15, 25, 25], futuristic: [5, 13, 25, 25] };
+    for (const [style, expected] of Object.entries(speeds)) {
+      const moved = [...root.querySelectorAll<HTMLElement>(`.${style}-background > *`)].map((element) => element.style.transform);
+      expect(moved, style).toEqual(['', ...expected.map((speed) => `translate3d(${(-speed / 2).toFixed(2)}px, ${(speed / 2).toFixed(2)}px, 0)`)]);
+    }
     parallax.update(null);
     expect(root.dataset['backgroundLevel']).toBe('7');
+  });
+
+  it.each(['retro', 'modern', 'futuristic'])('changes %s layer by layer at the start of a level, never all pictures in one frame', (style) => {
+    const root = document.createElement('div');
+    const parallax = new Parallax(root);
+    const world = {
+      run: { level: 7 },
+      config: { rules: { arena: { width: 1280, height: 720 } } },
+      player: { pos: { x: 640, y: 360 } },
+    } as unknown as World;
+    const layers = (): string[] => [...root.querySelectorAll(`.${style}-background > *`)].map((element) => element.outerHTML);
+    let before = layers();
+    let changed = 0;
+    for (let frame = 0; frame < 20; frame++) {
+      parallax.update(world);
+      const after = layers();
+      const now = after.filter((html, index) => html !== before[index]).length;
+      expect(now).toBeLessThanOrEqual(1);
+      changed += now;
+      before = after;
+    }
+    expect(changed).toBeGreaterThanOrEqual(3);
   });
 });

@@ -8,6 +8,7 @@
 import type { World } from '../world/types.ts';
 import { ModernBackground } from './modern-background.ts';
 import { choose, randomCells, randomIndex, shuffled } from './random-pick.ts';
+import { TileBackground } from './tile-background.ts';
 
 const fileName = (path: string): string => path.slice(path.lastIndexOf('/') + 1);
 
@@ -77,84 +78,45 @@ function assetUrl(name: string): string {
   return url;
 }
 
-/** A random place in the tile, kept off its edges to leave room for the parallax shift. */
-function objectPosition(): string {
-  const percent = (): string => `${Math.round(15 + Math.random() * 70)}%`;
-  return `${percent()} ${percent()}`;
-}
-
-function layer(className: string): HTMLDivElement {
-  const element = document.createElement('div');
-  element.className = className;
-  return element;
-}
+/** A new background arrives one layer every so many frames, a quarter of a second in all. */
+const FRAMES_PER_LAYER = 3;
 
 export class Parallax {
   readonly #root: HTMLElement;
-  readonly #retroTiles: readonly { readonly base: HTMLDivElement; readonly stars: HTMLDivElement; readonly gas: HTMLDivElement; readonly galaxy: HTMLDivElement; readonly object: HTMLDivElement }[];
+  readonly #retro: TileBackground;
   readonly #modern: ModernBackground;
-  readonly #tiles: readonly {
-    readonly base: HTMLDivElement;
-    readonly stars: HTMLDivElement;
-    readonly gas: HTMLDivElement;
-    readonly galaxy: HTMLDivElement;
-    readonly object: HTMLDivElement;
-  }[];
+  readonly #futuristic: TileBackground;
   #x = 0;
   #y = 0;
   #level: number | null = null;
+  /** What is still to change for this level, one entry for each layer. */
+  #waiting: (() => void)[] = [];
+  #frame = 0;
 
   constructor(root: HTMLElement) {
     this.#root = root;
-    const background = layer('futuristic-background');
-    const grid = layer('futuristic-tile-grid');
-    const tiles = Array.from({ length: 6 }, () => {
-      const tile = layer('futuristic-tile');
-      const base = layer('futuristic-tile-base');
-      const stars = layer('futuristic-tile-layer futuristic-tile-stars');
-      const gas = layer('futuristic-tile-layer futuristic-tile-gas');
-      const galaxy = layer('futuristic-tile-layer futuristic-tile-galaxy');
-      const object = layer('futuristic-tile-object');
-      tile.append(base, stars, gas, galaxy, object);
-      grid.append(tile);
-      return { base, stars, gas, galaxy, object };
-    });
-    background.append(grid);
-    this.#root.append(background);
-    this.#tiles = tiles;
-    const retroBackground = layer('retro-background');
-    const retroGrid = layer('retro-tile-grid');
-    this.#retroTiles = Array.from({ length: 6 }, () => {
-      const tile = layer('retro-tile');
-      const base = layer('retro-tile-base');
-      const stars = layer('retro-tile-layer retro-tile-stars');
-      const gas = layer('retro-tile-layer retro-tile-gas');
-      const galaxy = layer('retro-tile-layer retro-tile-galaxy');
-      const object = layer('retro-tile-object');
-      tile.append(base, stars, gas, galaxy, object);
-      retroGrid.append(tile);
-      return { base, stars, gas, galaxy, object };
-    });
-    retroBackground.append(retroGrid);
-    this.#root.append(retroBackground);
-    this.#modern = new ModernBackground(this.#root);
-    this.#renderLevel(0);
+    this.#futuristic = new TileBackground(root, 'futuristic', { stars: 5, gas: 13, galaxy: 25, object: 25 });
+    this.#retro = new TileBackground(root, 'retro', { stars: 5, gas: 15, galaxy: 25, object: 25 });
+    this.#modern = new ModernBackground(root);
+    this.#startLevel(0);
+    for (const change of this.#waiting) change();
+    this.#waiting = [];
   }
 
   update(world: World | null): void {
     if (world === null) return;
-    if (world.run.level !== this.#level) this.#renderLevel(world.run.level);
+    if (world.run.level !== this.#level) this.#startLevel(world.run.level);
+    else if (this.#waiting.length > 0 && this.#frame++ % FRAMES_PER_LAYER === 0) this.#waiting.shift()?.();
     const { width, height } = world.config.rules.arena;
     const x = (world.player.pos.x / width) * 2 - 1;
     const y = (world.player.pos.y / height) * 2 - 1;
     if (Math.abs(x - this.#x) < 0.004 && Math.abs(y - this.#y) < 0.004) return;
     this.#x = x;
     this.#y = y;
-    this.#root.style.setProperty('--px', x.toFixed(3));
-    this.#root.style.setProperty('--py', y.toFixed(3));
+    for (const background of [this.#retro, this.#modern, this.#futuristic]) background.move(x, y);
   }
 
-  #renderRetroLevel(): void {
+  #retroChange(): (() => void)[] {
     const pick = <T,>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)] as T;
     const url = (name: string): string => {
       const found = RETRO_URL_BY_NAME.get(name);
@@ -162,50 +124,32 @@ export class Parallax {
       return found;
     };
     const bases = shuffled(RETRO_BASE_TILES, Math.random).slice(0, 6);
-    const gasCells = randomCells(this.#retroTiles.length, 0.65, Math.random);
-    const galaxyCells = randomCells(this.#retroTiles.length, 0.5, Math.random);
-    for (let i = 0; i < this.#retroTiles.length; i++) {
-      const tile = this.#retroTiles[i];
-      const base = bases[i];
-      if (tile === undefined || base === undefined) continue;
-      const gasName = gasCells.has(i) ? pick(RETRO_GAS_TILES) : null;
-      const galaxyName = galaxyCells.has(i) ? pick(RETRO_GALAXY_TILES) : null;
-      tile.base.style.backgroundImage = `url("${url(base)}")`;
-      tile.stars.style.backgroundImage = `url("${url(pick(RETRO_STAR_TILES))}")`;
-      tile.gas.style.backgroundImage = gasName === null ? 'none' : `url("${url(gasName)}")`;
-      tile.galaxy.style.backgroundImage = galaxyName === null ? 'none' : `url("${url(galaxyName)}")`;
-      tile.object.style.backgroundImage = galaxyName === null ? 'none' : `url("${url(pick(RETRO_OBJECTS))}")`;
-      tile.object.style.backgroundPosition = objectPosition();
-      tile.gas.hidden = gasName === null;
-      tile.galaxy.hidden = galaxyName === null;
-      tile.object.hidden = galaxyName === null;
-    }
+    const gasCells = randomCells(bases.length, 0.65, Math.random);
+    const galaxyCells = randomCells(bases.length, 0.5, Math.random);
+    return this.#retro.change(bases.map((base, cell) => ({
+      base: url(base),
+      stars: url(pick(RETRO_STAR_TILES)),
+      gas: gasCells.has(cell) ? url(pick(RETRO_GAS_TILES)) : null,
+      galaxy: galaxyCells.has(cell) ? url(pick(RETRO_GALAXY_TILES)) : null,
+      object: galaxyCells.has(cell) ? url(pick(RETRO_OBJECTS)) : null,
+    })));
   }
 
-  #renderLevel(level: number): void {
+  /** Pick the pictures of a level. They are shown layer by layer: all at once held up the first frames of the level. */
+  #startLevel(level: number): void {
     this.#level = level;
     this.#root.dataset['backgroundLevel'] = String(level);
-    this.#renderRetroLevel();
-    this.#modern.render();
-    const layout = generateBackgroundLayout();
-    for (let i = 0; i < this.#tiles.length; i++) {
-      const tile = layout[i];
-      const elements = this.#tiles[i];
-      if (tile === undefined || elements === undefined) continue;
-      elements.base.style.backgroundImage = `url("${assetUrl(tile.base)}")`;
-      elements.stars.style.backgroundImage = `url("${assetUrl(tile.stars)}")`;
-      elements.gas.style.backgroundImage = tile.gas === null ? 'none' : `url("${assetUrl(tile.gas)}")`;
-      elements.galaxy.style.backgroundImage = tile.galaxy === null ? 'none' : `url("${assetUrl(tile.galaxy)}")`;
-      elements.object.style.backgroundImage = tile.object === null ? 'none' : `url("${assetUrl(tile.object)}")`;
-      elements.object.style.backgroundPosition = objectPosition();
-      elements.gas.hidden = tile.gas === null;
-      elements.galaxy.hidden = tile.galaxy === null;
-      elements.object.hidden = tile.object === null;
-      elements.base.dataset['asset'] = tile.base;
-      elements.stars.dataset['asset'] = tile.stars;
-      elements.gas.dataset['asset'] = tile.gas ?? '';
-      elements.galaxy.dataset['asset'] = tile.galaxy ?? '';
-      elements.object.dataset['asset'] = tile.object ?? '';
-    }
+    const url = (name: string | null): string | null => (name === null ? null : assetUrl(name));
+    const changes = [this.#retroChange(), this.#modern.change(), this.#futuristic.change(generateBackgroundLayout().map((tile) => ({
+      base: assetUrl(tile.base),
+      stars: assetUrl(tile.stars),
+      gas: url(tile.gas),
+      galaxy: url(tile.galaxy),
+      object: url(tile.object),
+    })))];
+    this.#frame = 0;
+    this.#waiting = (changes[0] ?? []).map((_, layer) => () => {
+      for (const style of changes) style[layer]?.();
+    });
   }
 }

@@ -45,8 +45,8 @@ describe('Futuristic background layout', () => {
   it('lets neighbouring Futuristic tiles overlap and fades only their still picture', () => {
     const css = readFileSync(join(import.meta.dirname, '..', '..', 'css', 'components', 'starfield.css'), 'utf8');
     const rule = (selector: string): string => css.split(`\n${selector} {`)[1]?.split('}')[0] ?? '';
-    expect(rule('.futuristic-tile')).toContain('margin: -8%');
+    expect(rule('.futuristic-tile')).toContain('margin: -10%');
     expect(rule('.futuristic-tile')).not.toContain('mask');
-    expect(rule('.futuristic-tile-base')).toContain('mask-composite: intersect');
+    expect(rule('.futuristic-layer-base .futuristic-tile')).toContain('mask-composite: intersect');
   });
 });
