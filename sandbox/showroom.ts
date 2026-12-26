@@ -17,7 +17,7 @@ import { syncHudIcons } from '../js/modules/ui/modern-hud-icons.ts';
 import { Parallax } from '../js/modules/ui/parallax.ts';
 import type { ChosenAttack } from '../js/modules/world/types.ts';
 import { VISUAL_STYLE_IDS } from '../shared/visual-styles.ts';
-import page from '../index.html?raw';
+import { gameMarkup } from './game-markup.ts';
 import { attacksOf, choicesOf, SHIP_PATHS, SHOWN_BOSSES, SHOWN_ENEMIES, ShowroomWorld, type Act, type Phase } from './showroom-world.ts';
 
 declare global {
@@ -31,11 +31,8 @@ const STEP = 1 / 60;
 /** A page that was hidden does not catch up. */
 const LONGEST_FRAME = 0.1;
 
-const source = new DOMParser().parseFromString(page, 'text/html');
-const game = byId('game', HTMLElement, source);
-// The icons' own addresses are relative to the game's page: give them the bundled ones before they load.
-syncHudIcons(game, 'retro');
-byId('showroom-stage', HTMLElement).append(document.adoptNode(game));
+const game = gameMarkup();
+byId('showroom-stage', HTMLElement).append(game);
 
 const field = (id: string): HTMLSelectElement => byId(id, HTMLSelectElement);
 const canvas = byId('arena', HTMLCanvasElement);

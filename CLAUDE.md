@@ -30,6 +30,7 @@ task workflows live in `.claude/skills/`.
 | `docs/tracking/` | Completion report; upgrade, spawn and systems manifests |
 | `docs/assets/` | Asset inventory: manifest, catalogue, licensing |
 | `deploy/`, `.github/workflows/` | cPanel deploy files; CI and deploy jobs |
+| `sandbox/` | Staff tools: ship workbench and showroom, built with the site |
 | `tooling/` | Build helpers: page list, SEO metadata and sitemap |
 | `scripts/` | Validation scripts: W3C checker, browser gate |
 

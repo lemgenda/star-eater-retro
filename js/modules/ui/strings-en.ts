@@ -397,6 +397,7 @@ export const stringsEn = {
   'mfa.codeOrRecovery': '6-digit code or a recovery code',
   'mfa.unlock': 'Unlock staff tools',
   'mfa.wrong': 'That code is wrong or was already used.',
+  'staff.sandbox': 'Open the ship sandbox',
   'staff.player': 'Player',
   'staff.users': 'Players',
   'staff.query': 'Nickname starts with (admins: or an exact email)',

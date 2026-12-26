@@ -4,17 +4,8 @@ import { loadEnv } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { PAGES } from './tooling/pages.ts';
 import { siteMeta, siteUrl } from './tooling/site-meta.ts';
+import { siteOutput } from './tooling/site-output.ts';
 import { webManifest } from './tooling/web-manifest.ts';
-
-const assetDir = (name: string): string => {
-  if (name.endsWith('.css')) return 'css';
-  if (/\.(?:woff2|ttf|otf)$/.test(name)) return 'assets/fonts';
-  if (/\.(?:opus|m4a|mp3)$/.test(name)) return 'assets/audio/design';
-  if (/^(?:hud-|icon-|apple-touch)/.test(name)) {
-    return 'assets/images/branding';
-  }
-  return 'assets/images/design';
-};
 
 const root = import.meta.dirname;
 
@@ -54,15 +45,7 @@ export default defineConfig(({ mode }) => ({
     assetsInlineLimit: 0,
     rolldownOptions: {
       input: Object.fromEntries(Object.entries(PAGES).map(([name, page]) => [name, resolve(root, page)])),
-      output: {
-        entryFileNames: 'js/[name]-[hash].js',
-        chunkFileNames: 'js/modules/[name]-[hash].js',
-        assetFileNames: ({ names }) =>
-          `${assetDir(names[0] ?? '')}/[name]-[hash][extname]`,
-        // A third of the game script, and it hardly ever changes: as its own file it
-        // stays in the browser's cache when a new version of the game comes out.
-        codeSplitting: { groups: [{ name: 'zod', test: /node_modules[\\/]zod[\\/]/ }] },
-      },
+      output: siteOutput,
     },
   },
   test: {

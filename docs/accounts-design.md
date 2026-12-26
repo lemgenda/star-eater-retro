@@ -595,6 +595,9 @@ entry, like the Survival evolution.
   consents in the setup form), send reset links, delete non-admin
   accounts, reset a lost second factor and read the audit log. Every
   staff action is audited.
+- The ship sandbox (since v0.79.0): a link in Staff tools for moderators
+  and admins, in a new tab. The page itself holds no secrets and changes
+  nothing in the game, so its address is not protected.
 - Admin test runs: Indestructible, Warp and Killer Ram in Staff tools
   (since v0.64.0), shown to admins after the second factor and applied
   from the next run. Warp's key opens a level box during

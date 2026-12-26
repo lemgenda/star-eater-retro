@@ -29,6 +29,7 @@
     "sandbox",
     "tooling",
     "vite.config.ts",
+    "vite.tools.config.ts",
     "eslint.config.ts"
   ]
 }

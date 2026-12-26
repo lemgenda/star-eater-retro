@@ -399,6 +399,7 @@ export const stringsHr = {
   'mfa.codeOrRecovery': '6-znamenkasti kod ili kod za oporavak',
   'mfa.unlock': 'Otključaj alate osoblja',
   'mfa.wrong': 'Kod nije točan ili je već iskorišten.',
+  'staff.sandbox': 'Otvori radionicu brodova',
   'staff.player': 'Igrač',
   'staff.users': 'Igrači',
   'staff.query': 'Nadimak počinje s (administratori: ili točan email)',

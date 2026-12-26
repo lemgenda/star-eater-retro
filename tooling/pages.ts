@@ -11,3 +11,13 @@ export const PAGES = {
   legal: 'legal.html',
   legalHr: 'legal-hr.html',
 } as const;
+
+/**
+ * Tools for staff, built with the site and linked from Staff tools. They are in
+ * English only and marked `noindex`; the W3C gate checks them like every page.
+ */
+export const TOOL_PAGES = {
+  sandbox: 'sandbox/starship-sandbox.html',
+  showroom: 'sandbox/showroom.html',
+  gameStage: 'sandbox/game-stage.html',
+} as const;

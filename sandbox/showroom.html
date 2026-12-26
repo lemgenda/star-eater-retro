@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <title>Boss and enemy showroom</title>
 <link rel="stylesheet" href="../css/above-the-fold.css">
 <link rel="stylesheet" href="./showroom.css">
 <script type="module" src="./showroom.ts"></script>
-<!-- After the files of this page: the markup of the game names its own from the project folder. -->
-<base href="../">
 </head>
 <body>
 <main class="showroom">
@@ -55,7 +55,7 @@
     </div>
     <h2>Its numbers</h2>
     <dl id="show-numbers"></dl>
-    <p><a href="sandbox/starship-sandbox.html">Back to the ship sandbox</a></p>
+    <p><a href="./starship-sandbox.html">Back to the ship sandbox</a></p>
   </form>
   <div class="showroom-stage" id="showroom-stage"></div>
 </main>

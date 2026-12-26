@@ -36,6 +36,28 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.79.0] - 2026-12-26
+
+#### Features & Architecture (v0.79.0)
+
+- **[FEAT] Ship Sandbox on the Website, for Staff** (`vite.tools.config.ts`)
+  - **Mechanism**: Staff tools link to the sandbox and its showroom in a new tab,
+    after the second factor. A build of their own adds the pages to `dist/`, so
+    the files of the game are not split for them.
+  - **Control Planes**: `TOOL_PAGES` in `tooling/pages.ts`; `npm run build` runs
+    both builds; `tooling/site-output.ts` names the files of both.
+  - **Invariants & Config**: the pages are `noindex`, carry a Content Security
+    Policy, and pass the W3C and axe checks. `scripts/sandbox-site.ts` opens the
+    built pages in the browser gate. Every control of the sandbox has a label.
+  - **Status**: complete.
+
+#### System Boundaries (v0.79.0)
+
+- **[BOUNDARY] The Address of the Sandbox Is Not Protected**
+  - **Limitation**: whoever knows the address can open the page. It holds no
+    secrets and cannot change the game.
+  - **Enforcement**: saving for the game will be checked on the server.
+
 ### [v0.78.0] - 2026-12-26
 
 #### Features & Architecture (v0.78.0)

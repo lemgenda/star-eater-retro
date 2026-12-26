@@ -4,6 +4,10 @@ The standalone editor at `sandbox/starship-sandbox.html` is the authoring
 workbench for ship behavior and presentation. Runtime code must consume
 exported, versioned configuration rather than reimplementing editor values.
 
+Staff open it from Staff tools in the game. `vite.tools.config.ts` builds the
+pages of `TOOL_PAGES` (`tooling/pages.ts`) into the site after the game, so the
+files of the game stay the same with or without them.
+
 ## What the sandbox shares with the game
 
 The sandbox draws with the modules of the game and keeps only its controls:
