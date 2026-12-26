@@ -564,38 +564,38 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/badge-icons/alien-bug.svg` | 512 × 512 | 4.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/alien-egg.svg` | 512 × 512 | 2.9 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/apollo-capsule.svg` | 512 × 512 | 1.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/asteroid.svg` | 512 × 512 | 3.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/astronaut-helmet.svg` | 512 × 512 | 2.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/beam-satellite.svg` | 512 × 512 | 2.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/death-star.svg` | 512 × 512 | 0.7 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/defense-satellite.svg` | 512 × 512 | 2.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/distress-signal.svg` | 512 × 512 | 1.1 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/earth-africa-europe.svg` | 512 × 512 | 1.5 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/earth-america.svg` | 512 × 512 | 1.0 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/earth-asia-oceania.svg` | 512 × 512 | 1.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/exploding-planet.svg` | 512 × 512 | 0.9 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/galaxy.svg` | 512 × 512 | 2.7 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/interceptor-ship.svg` | 512 × 512 | 1.0 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/jupiter.svg` | 512 × 512 | 1.5 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/lunar-module.svg` | 512 × 512 | 1.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/mars-curiosity.svg` | 512 × 512 | 2.5 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/mars-pathfinder.svg` | 512 × 512 | 1.0 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/moon-orbit.svg` | 512 × 512 | 1.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/observatory.svg` | 512 × 512 | 2.3 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/planet-conquest.svg` | 512 × 512 | 0.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/planet-core.svg` | 512 × 512 | 0.6 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/rocket-thruster.svg` | 512 × 512 | 3.8 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/satellite-communication.svg` | 512 × 512 | 1.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/scout-ship.svg` | 512 × 512 | 1.4 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/solar-system.svg` | 512 × 512 | 2.1 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/space-shuttle.svg` | 512 × 512 | 3.2 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/spaceship.svg` | 512 × 512 | 1.0 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/starfighter.svg` | 512 × 512 | 1.5 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/ufo.svg` | 512 × 512 | 3.5 KiB | Not recorded | referenced | needs-licence |
-| `assets/images/badge-icons/ursa-major.svg` | 512 × 512 | 1.2 KiB | Not recorded | referenced | needs-licence |
+| `assets/images/badge-icons/alien-bug.svg` | 512 × 512 | 4.6 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/alien-egg.svg` | 512 × 512 | 2.9 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/apollo-capsule.svg` | 512 × 512 | 1.4 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/asteroid.svg` | 512 × 512 | 3.6 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/astronaut-helmet.svg` | 512 × 512 | 2.6 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/beam-satellite.svg` | 512 × 512 | 2.4 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/death-star.svg` | 512 × 512 | 0.7 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/defense-satellite.svg` | 512 × 512 | 2.4 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/distress-signal.svg` | 512 × 512 | 1.1 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/earth-africa-europe.svg` | 512 × 512 | 1.5 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/earth-america.svg` | 512 × 512 | 1.0 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/earth-asia-oceania.svg` | 512 × 512 | 1.6 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/exploding-planet.svg` | 512 × 512 | 0.9 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/galaxy.svg` | 512 × 512 | 2.7 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/interceptor-ship.svg` | 512 × 512 | 1.0 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/jupiter.svg` | 512 × 512 | 1.5 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/lunar-module.svg` | 512 × 512 | 1.8 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/mars-curiosity.svg` | 512 × 512 | 2.5 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/mars-pathfinder.svg` | 512 × 512 | 1.0 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/moon-orbit.svg` | 512 × 512 | 1.4 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/observatory.svg` | 512 × 512 | 2.3 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/planet-conquest.svg` | 512 × 512 | 0.6 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/planet-core.svg` | 512 × 512 | 0.6 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/rocket-thruster.svg` | 512 × 512 | 3.8 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/satellite-communication.svg` | 512 × 512 | 1.4 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/scout-ship.svg` | 512 × 512 | 1.4 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/solar-system.svg` | 512 × 512 | 2.1 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/space-shuttle.svg` | 512 × 512 | 3.2 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/spaceship.svg` | 512 × 512 | 1.0 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/starfighter.svg` | 512 × 512 | 1.5 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/ufo.svg` | 512 × 512 | 3.5 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/ursa-major.svg` | 512 × 512 | 1.2 KiB | CC-BY-3.0 | referenced | keep |
 | `assets/images/styles/futuristic/hud/hangar/arrow-left.webp` | 45 × 121 | 1.9 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hangar/arrow-right.webp` | 45 × 121 | 2.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hangar/callout-pointer.webp` | 27 × 50 | 0.7 KiB | Not recorded | active | needs-licence |

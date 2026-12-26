@@ -36,6 +36,20 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.80.2] - 2026-12-26
+
+#### Features & Architecture (v0.80.2)
+
+- **[FEAT] Origin of Images and Badge Icons** (`docs/assets/asset-provenance.json`)
+  - **Mechanism**: the owner stated the origin of 156 images: Gemini, from own
+    prompts. All 32 badge icons were compared with the originals of
+    Game-icons.net: they are icons by Delapouite, unchanged.
+  - **Control Planes**: the provenance register, the asset manifest and their
+    summaries.
+  - **Invariants & Config**: licence CC BY 3.0; the credit was already in the
+    game and on the legal page. 493 files are left without a recorded licence.
+  - **Status**: complete.
+
 ### [v0.80.1] - 2026-12-26
 
 #### Features & Architecture (v0.80.1)

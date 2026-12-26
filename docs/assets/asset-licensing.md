@@ -15,64 +15,65 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Files: 75
   - File types: 25 MP3, 25 M4A, 25 Opus
   - Status and finding: Owner-confirmed ChatGPT generation (explicit
-    confirmation, 2026-12-22); no generation records, and rights remain
+    confirmation, 2026-12-22; on the account of the owner and without other
+    recordings, 2026-12-26); no generation records, and rights remain
     unresolved.
 - Group: Badge icons
   - Files: 32
   - File types: 32 SVG
-  - Status and finding: Owner-confirmed Game-icons Space source group; no
-    individual geometry match is verified.
+  - Status and finding: Icons by Delapouite from Game-icons.net (CC BY 3.0),
+    each compared with its original on 2026-12-26.
 - Group: Futuristic
   - Files: 283
   - File types: 283 WebP
   - Status and finding: 142 owner-confirmed Gemini generation based on Iconify;
-    source icon/set/licence and transformation remain unresolved. 93 added on
-    2026-12-23 and eight of 2026-12-24 have no origin statement: unverified. 11
+    source icon/set/licence and transformation remain unresolved. 120 added on
+    2026-12-23 to 25 are owner-confirmed on 2026-12-26: Gemini (Nano Banana 3),
+    from the prompts of the owner. 11
     made in this project on 2026-12-24 from owner-supplied art: ten button
     images and a dialog frame. Five mission icons of the same day are rendered
     from Game Icons (CC BY 3.0). 25 hangar images made on 2026-12-25 from files
-    the owner supplied: six are stills of the films below, owner-confirmed; 19
-    have no origin statement and are unverified.
+    the owner supplied: six are stills of the films below, 19 are part of the 120.
 - Group: Hangar films
   - Files: 6
   - File types: 6 MP4
   - Status and finding: Converted on 2026-12-25 from films the owner supplied.
-    Owner-confirmed on 2026-12-26: made in Canva from the prompts of the owner and
-    images generated with Gemini (Nano Banana 3). No licence is recorded.
+    Owner-confirmed on 2026-12-26: made in Canva from the prompts of the owner
+    and images generated with Gemini (Nano Banana 3). No licence is recorded.
 - Group: Modern
   - Files: 134
   - File types: 92 SVG, 42 WebP
   - Status and finding: 48 images owner-confirmed as an Iconify source group,
     except Santa (Gemini); 13 HUD SVGs partially verified through embedded Font
-    Awesome Free notices; 32 images added on 2026-12-23
-    unverified; 5 button icons from Material Design Icons and the
-    gift of the Santa ship from Ant Design Icons partially verified. 30 icons of
+    Awesome Free notices; 18 space objects owner-confirmed on 2026-12-26
+    (Gemini); 14 game mode icons unverified: each names an Iconify icon but is
+    a different drawing; 5 button icons from Material Design Icons and the gift
+    of the Santa ship from Ant Design Icons partially verified. 30 icons of
     projectiles and collectables from Phosphor, Material Design Icons, Font
     Awesome 6, Fluent UI, Game Icons and Emoji One, partially verified. Five
     mission icons from Game Icons (CC BY 3.0), partially verified. The Retro
     bitmaps in `js/modules/render/retro-collectables.ts` and
-    `retro-projectiles.ts` show the same subjects and share their open questions.
+    `retro-projectiles.ts` show the same subjects and share their open
+    questions.
 - Group: Retro space objects
   - Files: 18
   - File types: 18 WebP
-  - Status and finding: Added on 2026-12-23 without an origin statement:
-    unverified.
+  - Status and finding: Added on 2026-12-23. Owner-confirmed on 2026-12-26:
+    Gemini (Nano Banana 3), from the prompts of the owner.
 - Group: **Total**
   - Files: **548**
 
-Register statuses: **309 owner-confirmed** (75 audio, 32 badges, 148 Futuristic,
-48 Modern, 6 films), **69 partially-verified** (13 Modern HUD SVGs with an embedded
-Font Awesome Free 7.1.0 notice, including the pause icon, 15 button images
-with Material Design Icons, one Ant Design icon, 30 projectile and
-collectable icons and ten mission icon files), **170 unverified**
-(images added on 2026-12-23 to 25) and
-**0 verified**. The owner statements of 2026-12-22 predate the added images, so
-the register does not apply them. In the asset manifest, 525 of these files
-keep `license: null` and `needs-licence`; the 13 Font Awesome files
-record `CC-BY-4.0`. No Iconify set or individual Game-icons icon is marked
-verified because source-asset comparison was unavailable. No file is treated as
-licensed without a recorded licence, and none is recorded as legally cleared.
-`requires-replacement` is not assigned: provenance uncertainty alone
+Register statuses: **433 owner-confirmed** (75 audio, 268 Futuristic, 66
+Modern, 18 Retro, 6 films), **69 partially-verified** (13 Modern HUD SVGs with
+an embedded Font Awesome Free 7.1.0 notice, including the pause icon, 15 button
+images with Material Design Icons, one Ant Design icon, 30 projectile and
+collectable icons and ten mission icon files), **14 unverified** (game mode
+icons of Modern) and **32 verified** (the badge icons). In the asset manifest,
+493 of these files keep `license: null` and `needs-licence`; the 13 Font
+Awesome files record `CC-BY-4.0`. No Iconify set or other Game-icons icon is
+marked verified because source-asset comparison was unavailable. No file is
+treated as licensed without a recorded licence, and none is recorded as legally
+cleared. `requires-replacement` is not assigned: provenance uncertainty alone
 is not a decision to replace an asset.
 
 ## Status definitions
@@ -164,167 +165,13 @@ the author's own intellectual creation through free and creative choices; the
 extent of human contribution to these unrecorded generations is unknown. These
 are evidence limits, not legal advice or a definitive infringement finding.
 
-## Individual Game-icons candidates
+## Badge icons from Game Icons
 
-Owner identifies the set as coming from the Space tag. The official site says
-icons are provided under CC BY 3.0 and requests original-author credit; the
-individual pages below identify Delapouite under CC BY 3.0. These are filename
-candidates only: local-to-source geometry has not been compared, so none is
-attributed as a verified match. The other badge files have no individual
-candidate page established in this audit. CC0 exceptions must be checked on the
-actual source page before attribution or licensing is recorded.
-
-- Local file: `assets/images/badge-icons/alien-bug.svg`
-  - Candidate individual page: [Alien
-    bug](https://game-icons.net/1x1/delapouite/alien-bug.html)
-  - Page author/licence: Delapouite, CC BY 3.0
-  - Match: Unverified; no geometry comparison
-- Local file: `assets/images/badge-icons/apollo-capsule.svg`
-  - Candidate individual page: [Apollo
-    capsule](https://game-icons.net/1x1/delapouite/apollo-capsule.html)
-  - Page author/licence: Delapouite, CC BY 3.0
-  - Match: Unverified; no geometry comparison
-- Local file: `assets/images/badge-icons/asteroid.svg`
-  - Candidate individual page:
-    [Asteroid](https://game-icons.net/1x1/delapouite/asteroid.html)
-  - Page author/licence: Delapouite, CC BY 3.0
-  - Match: Unverified; no geometry comparison
-- Local file: `assets/images/badge-icons/astronaut-helmet.svg`
-  - Candidate individual page: [Astronaut
-    helmet](https://game-icons.net/1x1/delapouite/astronaut-helmet.html)
-  - Page author/licence: Delapouite, CC BY 3.0
-  - Match: Unverified; no geometry comparison
-- Local file: `assets/images/badge-icons/beam-satellite.svg`
-  - Candidate individual page: [Beam
-    satellite](https://game-icons.net/1x1/delapouite/beam-satellite.html)
-  - Page author/licence: Delapouite, CC BY 3.0
-  - Match: Unverified; no geometry comparison
-- Local file: `assets/images/badge-icons/defense-satellite.svg`
-  - Candidate individual page: [Defense
-    satellite](https://game-icons.net/1x1/delapouite/defense-satellite.html)
-  - Page author/licence: Delapouite, CC BY 3.0
-  - Match: Unverified; no geometry comparison
-- Local file: `assets/images/badge-icons/distress-signal.svg`
-  - Candidate individual page: [Distress
-    signal](https://game-icons.net/1x1/delapouite/distress-signal.html)
-  - Page author/licence: Delapouite, CC BY 3.0
-  - Match: Unverified; no geometry comparison
-- Local file: `assets/images/badge-icons/earth-africa-europe.svg`
-  - Candidate individual page: [Earth Africa &
-    Europe](https://game-icons.net/1x1/delapouite/earth-africa-europe.html)
-  - Page author/licence: Delapouite, CC BY 3.0
-  - Match: Unverified; no geometry comparison
-- Local file: `assets/images/badge-icons/earth-america.svg`
-  - Candidate individual page: [Earth
-    America](https://game-icons.net/1x1/delapouite/earth-america.html)
-  - Page author/licence: Delapouite, CC BY 3.0
-  - Match: Unverified; no geometry comparison
-- Local file: `assets/images/badge-icons/earth-asia-oceania.svg`
-  - Candidate individual page: [Earth Asia &
-    Oceania](https://game-icons.net/1x1/delapouite/earth-asia-oceania.html)
-  - Page author/licence: Delapouite, CC BY 3.0
-  - Match: Unverified; no geometry comparison
-- Local file: `assets/images/badge-icons/exploding-planet.svg`
-  - Candidate individual page: [Exploding
-    planet](https://game-icons.net/1x1/delapouite/exploding-planet.html)
-  - Page author/licence: Delapouite, CC BY 3.0
-  - Match: Unverified; no geometry comparison
-- Local file: `assets/images/badge-icons/galaxy.svg`
-  - Candidate individual page:
-    [Galaxy](https://game-icons.net/1x1/delapouite/galaxy.html)
-  - Page author/licence: Delapouite, CC BY 3.0
-  - Match: Unverified; no geometry comparison
-- Local file: `assets/images/badge-icons/interceptor-ship.svg`
-  - Candidate individual page: [Interceptor
-    ship](https://game-icons.net/1x1/delapouite/interceptor-ship.html)
-  - Page author/licence: Delapouite, CC BY 3.0
-  - Match: Unverified; no geometry comparison
-- Local file: `assets/images/badge-icons/jupiter.svg`
-  - Candidate individual page:
-    [Jupiter](https://game-icons.net/1x1/delapouite/jupiter.html)
-  - Page author/licence: Delapouite, CC BY 3.0
-  - Match: Unverified; no geometry comparison
-- Local file: `assets/images/badge-icons/lunar-module.svg`
-  - Candidate individual page: [Lunar
-    module](https://game-icons.net/1x1/delapouite/lunar-module.html)
-  - Page author/licence: Delapouite, CC BY 3.0
-  - Match: Unverified; no geometry comparison
-- Local file: `assets/images/badge-icons/moon-orbit.svg`
-  - Candidate individual page: [Moon
-    orbit](https://game-icons.net/1x1/delapouite/moon-orbit.html)
-  - Page author/licence: Delapouite, CC BY 3.0
-  - Match: Unverified; no geometry comparison
-
-The following badge files did not have an individual page candidate
-established in this audit. For each, the original icon name/page, author,
-licence, local comparison, modification state and attribution remain
-unresolved. Obtain the original SVGs or perform a reproducible source-to-local
-comparison before adding author credits or a blanket licence.
-
-- Local file: `assets/images/badge-icons/alien-egg.svg`
-  - Page/creator/licence: No individual page identified
-  - Match: Unverified
-  - Notes: No match established
-- Local file: `assets/images/badge-icons/death-star.svg`
-  - Page/creator/licence: No individual page identified
-  - Match: Unverified
-  - Notes: No match established
-- Local file: `assets/images/badge-icons/mars-curiosity.svg`
-  - Page/creator/licence: No individual page identified
-  - Match: Unverified
-  - Notes: No match established
-- Local file: `assets/images/badge-icons/mars-pathfinder.svg`
-  - Page/creator/licence: No individual page identified
-  - Match: Unverified
-  - Notes: No match established
-- Local file: `assets/images/badge-icons/observatory.svg`
-  - Page/creator/licence: No individual page identified
-  - Match: Unverified
-  - Notes: No match established
-- Local file: `assets/images/badge-icons/planet-conquest.svg`
-  - Page/creator/licence: No individual page identified
-  - Match: Unverified
-  - Notes: No match established
-- Local file: `assets/images/badge-icons/planet-core.svg`
-  - Page/creator/licence: No individual page identified
-  - Match: Unverified
-  - Notes: No match established
-- Local file: `assets/images/badge-icons/rocket-thruster.svg`
-  - Page/creator/licence: No individual page identified
-  - Match: Unverified
-  - Notes: No match established
-- Local file: `assets/images/badge-icons/satellite-communication.svg`
-  - Page/creator/licence: No individual page identified
-  - Match: Unverified
-  - Notes: No match established
-- Local file: `assets/images/badge-icons/scout-ship.svg`
-  - Page/creator/licence: No individual page identified
-  - Match: Unverified
-  - Notes: No match established
-- Local file: `assets/images/badge-icons/solar-system.svg`
-  - Page/creator/licence: No individual page identified
-  - Match: Unverified
-  - Notes: No match established
-- Local file: `assets/images/badge-icons/space-shuttle.svg`
-  - Page/creator/licence: No individual page identified
-  - Match: Unverified
-  - Notes: No match established
-- Local file: `assets/images/badge-icons/spaceship.svg`
-  - Page/creator/licence: No individual page identified
-  - Match: Unverified
-  - Notes: No match established
-- Local file: `assets/images/badge-icons/starfighter.svg`
-  - Page/creator/licence: No individual page identified
-  - Match: Unverified
-  - Notes: No match established
-- Local file: `assets/images/badge-icons/ufo.svg`
-  - Page/creator/licence: No individual page identified
-  - Match: Unverified
-  - Notes: No match established
-- Local file: `assets/images/badge-icons/ursa-major.svg`
-  - Page/creator/licence: No individual page identified
-  - Match: Unverified
-  - Notes: No match established
+All 32 files in `assets/images/badge-icons/` are icons by Delapouite from
+Game-icons.net. On 2026-12-26 each was drawn beside the file of the same name in
+the repository `game-icons/icons`; none differs in shape. The `license.txt` there
+puts this author under CC BY 3.0 and asks for credit. The game gives it under
+"How to play" and under the play field, and `legal.html` repeats it.
 
 ## Font Awesome HUD icons
 
@@ -800,8 +647,7 @@ of third-party samples.
 - Font Awesome: retain the embedded attribution notice in all 13 Modern HUD SVGs.
 - Iconify: no source set is verified, so no set-specific credit has been
   asserted. Once a match is established, follow that set's licence and notice.
-- Game-icons.net: no individual badge match is verified; do not publish generic
-  credits that imply all badge identities/authors are confirmed.
+- Game-icons.net: the badge and mission icons need the credit the game shows.
 - AI output: no provider output licence is assigned in the manifest.
 - Resolve the conflicts and missing records listed in the JSON register before
   treating any owner-confirmed group as legally cleared. Replacement decisions

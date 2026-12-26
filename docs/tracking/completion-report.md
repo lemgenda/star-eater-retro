@@ -1,8 +1,8 @@
 # Completion Report
 
 The state of the project on the way to a production release: milestones,
-evidence, blockers and release readiness. Reviewed 2026-12-24 at v0.68.0;
-Sections 1, 2 and 2.1 on 2026-12-25 at v0.76.6.
+evidence, blockers and release readiness. Reviewed 2026-12-26 at v0.80.1;
+Sections 2 and 2.1 on 2026-12-25 at v0.76.6.
 
 This report sums up. The open work itself is listed in
 `docs/implementation-plan.md`, and the style contract is in
@@ -207,37 +207,38 @@ The new files of a later visit are background pictures, picked at random.
 - **New builds:** the host fetched the last two builds by itself; they were live
   71 and 91 seconds after they were made.
 
-## 3. Validation evidence for v0.68.0
+## 3. Validation evidence for v0.80.1
 
-Run on 2026-12-24 on Windows, gate by gate and not as one `validate:all`
+Run on 2026-12-26 on Windows, gate by gate and not as one `validate:all`
 command.
 
 | Gate                                   | Result                              |
 | -------------------------------------- | ----------------------------------- |
 | `npm audit`                            | 0 vulnerabilities                   |
 | Types, ESLint, knip, stylelint, HTML   | No errors, no warnings              |
-| `test:coverage`                        | 1,511 passed; 92.95 % lines         |
+| `test:coverage`                        | 1,755 passed; 93.70 % lines         |
 | `lint:md`                              | No issues                           |
 | `build`                                | No code warnings; a timing notice   |
 | `validate:w3c`                         | No errors                           |
 | `validate:browser`                     | 28 of 28 scenarios, 0 problems      |
 
-- **Test load:** with `VITEST_MAX_WORKERS=3`, on a computer that other programs
-  keep busy. In two earlier full runs the bot fight of level 75 passed its 240 s
-  (86 s alone), and in one the browser gate had two boss fights at 3 frames a
-  second. Each passed when run by itself; the results above are from those runs.
+- **On GitHub:** one of two runs of v0.80.0 timed out at a reload of the
+  sandbox. The gate waited for a quiet network; fixed in v0.80.1.
+- **Known and not explained:** the browser once closed the page of the
+  Futuristic style with an access violation. It never came back in later runs, and
+  the owner agreed to close it as not reproducible (2026-12-26).
 - **Bundle size:** the main script is 498 kB; with accounts it is 541 kB, so
   that build shows Vite's size notice. Since v0.76.6 it is 422 kB with accounts,
   and the notice is gone. Modern's objects and the staff tools are
   loaded on demand.
-- **Visual review by the agent:** Futuristic HUD, dialogs and gameplay at 1280,
-  768, 390 and 320 px, with Modern and Retro checked for side effects. Touch
-  play and the folded windows in all styles at 844 x 390, 667 x 375, 390 x 844,
-  320 x 700 and 1024 x 768 in an emulated phone. No real device was used. The
-  way into Survival as a guest and as a new player (v0.67.0) at 1280, 844 x 390
-  and 320 px, in Retro, with a stand-in for the Worker. Every enemy, collectable
-  and two bosses in Modern, old canvas against new pictures, at 1280 and
-  844 x 390 (v0.68.0).
+- **Visual review by the agent, at v0.68.0:** Futuristic HUD, dialogs and
+  gameplay at 1280, 768, 390 and 320 px, with Modern and Retro checked for side
+  effects. Touch play and the folded windows in all styles at 844 x 390, 667 x
+  375, 390 x 844, 320 x 700 and 1024 x 768 in an emulated phone. No real device
+  was used. The way into Survival as a guest and as a new player (v0.67.0) at
+  1280, 844 x 390 and 320 px, in Retro, with a stand-in for the Worker. Every
+  enemy, collectable and two bosses in Modern, old canvas against new pictures,
+  at 1280 and 844 x 390 (v0.68.0).
 - **Owner review:** the owner accepted the Futuristic campaign HUD and the
   Endless HUD, the controls and HUD on phones, and the Futuristic boss attacks
   with the light behind the bosses. On 2026-12-25 the
@@ -249,11 +250,16 @@ command.
   `scripts/sandbox-round-trip.ts` repeats the part with an own picture in the
   browser gate.
 
+- **Sandbox and staff tools (v0.77.0 to v0.80.1):** ship editor, showroom, saving
+  a setup and player ranks, in the built site with a stand-in for the Worker, and
+  the sandbox at 390 x 844 and 844 x 390. The live server and database were not
+  used.
+
 ## 4. Assets
 
 - 649 files; 580 are `active`, 18 unused. Totals are in
   `docs/assets/README.md`.
-- 525 files have no recorded licence. The origin of 170 is unverified. An
+- 493 files have no recorded licence. The origin of 14 is unverified. An
   origin that the owner confirmed is not a licence.
 - The Futuristic files in use are 14.97 MiB; the owner set the budget to
   15 MiB on 2026-12-24. The six hangar films are 5.38 MiB, with a budget of
@@ -264,10 +270,9 @@ command.
 The full list is in `docs/implementation-plan.md`, Phase 10. Those that hold up
 the next steps:
 
-1. **Licences:** the 525 files above, and the origin of 170 of them.
-2. **Enemy beam files:** say how the eight images replaced on 2026-12-24 were
-   made.
-3. **GitHub:** protect `main`; it was not protected on 2026-12-26.
+1. **Licences:** the 493 files above, and the origin of 14 of them.
+2. **GitHub:** switch on the rule that protects `main`; it is there, but was off
+   on 2026-12-26.
 
 ## 6. Release checklist
 

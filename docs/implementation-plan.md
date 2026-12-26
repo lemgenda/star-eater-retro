@@ -292,13 +292,17 @@ Runs beside the other phases. Nothing here is decided by an agent.
 
 Licences and origin:
 
-- [ ] Licence of the 25 sounds (75 files), or replacements.
-- [ ] Licence and credit of the 32 badge icons, or replacements.
-- [ ] Origin of the 143 images added on 2026-12-23 that are left.
-- [ ] Origin of the eight enemy beam images replaced on 2026-12-24.
-- [ ] Which file belongs to the teal and which to the silver enemies; the sheets
-      look alike.
-- [ ] Licence of the remaining Futuristic and Modern files.
+- [x] Origin of the 25 sounds (75 files): made with ChatGPT on the account of the
+      owner, without other recordings (2026-12-26). No licence text is recorded.
+- [x] Licence and credit of the 32 badge icons: by Delapouite, CC BY 3.0, the same
+      as the originals, and credited in the game (v0.80.2).
+- [x] Origin of the images of 2026-12-23 to 25, enemy beams and hangar included:
+      generated with Gemini (Nano Banana 3) from the prompts of the owner
+      (2026-12-26). No licence text is recorded.
+- [ ] Origin of the 14 game mode icons of Modern: each names an Iconify icon but
+      is a different drawing.
+- [ ] Shots and beams of the teal and silver enemies in Futuristic: both are light
+      blue. Keep them, or make silver whiter. Their ships differ clearly.
 - [x] Unused files deleted at the request of the owner: 96 of 745. The five
       pictures of the present and the nickname token are back (v0.76.11).
 - [x] Duplicate files stay: they do no harm (owner, 2026-12-26).
@@ -309,7 +313,8 @@ Look:
       (owner, 2026-12-26).
 - [x] The Futuristic beam weapon stays below the hull (owner, 2026-12-26).
 - [x] The Retro background stays as it is (owner, 2026-12-26).
-- [ ] Mount marks A to F, and whether `Futuristic3D.jpg` is still needed.
+- [x] Mount marks A to F approved; `Futuristic3D.jpg` is not needed (owner,
+      2026-12-26).
 - [x] Icon buttons and dialog windows of v0.58.0 and v0.59.0: accepted (owner,
       2026-12-26).
 - [x] New hangar for Futuristic, "Pimp your Ride": turning ships, a button for
@@ -331,27 +336,30 @@ Look:
       (2026-12-25).
 - [x] Origin of the six hangar films and their stills: made in Canva from images
       generated with Gemini, from the prompts of the owner (2026-12-26).
-- [ ] Origin of the other 19 hangar images: part pictures, emblems and frame.
-- [ ] Which ship sheets the statement of 2026-12-26 about 3D renders covers, and
-      whether Iconify was a source for them.
+- [x] The statement of 2026-12-26 covers all images the owner supplied, the ship
+      sheets included.
 
 Game rules:
 
 - [x] Two wing beams on one target: both do damage, as today (owner,
       2026-12-26).
-- [ ] Balance of the two- and three-shot volleys in Survival.
-- [ ] Mastery goals (D-07), from measured play time.
+- [x] Balance of the two- and three-shot volleys in Survival: as today (owner,
+      2026-12-26).
+- [x] Mastery goals (D-07): the numbers of today go into the release; they change
+      when real play times are there (owner, 2026-12-26).
 - [x] The present and the nickname token are items (owner, 2026-12-26). Their
       rules are in `docs/events/santa-season-2026.md`; they are built with Santa
       Adventure. Modern still needs a solid picture of the present, and Retro one
       of each.
 - [x] The 24 sounds that are only synthesised stay so (owner, 2026-12-26).
-- [ ] Santa season: whether it is still wanted, and its six open points
+- [x] Santa season: built for 2026/27, for testing (owner, 2026-12-26).
+- [ ] Santa season: its open rules
       (`docs/events/santa-season-2026.md`).
 
 Repository and hosting:
 
-- [ ] Protect `main` on GitHub: pull request and checks required.
+- [ ] Protect `main` on GitHub: agreed (owner, 2026-12-26). The rule "Push
+      protection" exists and has to be switched on by the owner.
 - [x] The `SITE_URL` variable for the build is set (seen on 2026-12-26).
 
 **Done when** each line has an answer, recorded in the document it affects.

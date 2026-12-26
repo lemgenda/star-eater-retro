@@ -151,9 +151,8 @@ in place pending owner confirmation.
 - The 32-file set under `assets/images/badge-icons/` is loaded by
   the eager Vite glob in `js/modules/ui/stats-panel.ts`. The stats panel
   maps an achievement icon ID to its SVG URL and displays it as an image.
-- The owner confirmed that those 32 badge icons come from the Game-icons.net
-  Space group. No licence is recorded, so they are marked `needs-licence` in the
-  manifest and need licence evidence and credit, or replacement.
+- They are icons by Delapouite from Game-icons.net (CC BY 3.0), compared with
+  the originals on 2026-12-26 and credited in the game.
 
 ## Futuristic player ship sheets
 
